@@ -1,0 +1,5 @@
+.radioCardChecked {
+	&[data-checked='true'] {
+		border-color: var(--mantine-primary-color-filled);
+	}
+}

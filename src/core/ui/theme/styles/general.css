@@ -1,0 +1,73 @@
+html  {
+    font-size: 85%;
+}
+:root{
+    --mantine-scale:1.2
+}
+
+
+@media(min-width:1700px){
+    html{
+        font-size: 89%;
+
+    }
+    :root{
+        --mantine-scale:1.16
+    }
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.primary-color-light{
+   color: var(--mantine-primary-color-filled)
+}
+
+.white-space-pre-line{
+    white-space: pre-line;
+}
+.text-ellipsis{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.break-word {
+	word-break: break-word;
+	overflow-wrap: break-word;
+}
+.word-break-all {
+    word-break: break-all;
+}
+
+.fit-content-width {
+    width: fit-content;
+}
+
+.ltr:dir(rtl){
+    direction: ltr;
+    text-align: right;
+}
+
+.image-fit-contain {
+    object-fit: contain;
+}
+.image-fit-cover{
+    object-fit: cover;
+}
+.image-fit-fill{
+    object-fit: fill;
+}
+
+.w-100{
+    width:100%
+}
+.border-radius-lg{
+    border-radius: var(--mantine-radius-lg);
+}
+.border-solid-light{
+    border:1px solid var(--mantine-border-light)
+}
+.pre-wrap {
+    white-space: pre-wrap;
+}

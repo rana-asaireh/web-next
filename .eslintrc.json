@@ -1,0 +1,53 @@
+{
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "next/core-web-vitals",
+    "prettier"
+  ],
+	"plugins": ["@typescript-eslint", "react"],
+	"rules": {
+		"@next/next/no-html-link-for-pages": ["error", "./src"],
+		"no-console": "error",
+		"no-unused-vars": "off",
+		"@typescript-eslint/no-unused-vars": ["error",{
+      "argsIgnorePattern": "^_",
+      "caughtErrorsIgnorePattern": "^_"
+
+    }],
+		"no-var": "error",
+		"no-case-declarations": "error",
+		"no-const-assign": "error",
+		"no-debugger": "error",
+		"no-dupe-else-if": "error",
+		"no-duplicate-case": "error",
+		"no-empty-function": "error",
+		"no-empty-pattern": "error",
+		"no-useless-catch": "warn",
+		"import/export": "error",
+		"import/no-unused-modules": "error",
+		"@next/next/no-img-element": "error",
+		"@typescript-eslint/no-explicit-any": "error",
+		"react-hooks/exhaustive-deps": "warn",
+		"indent": ["error", "tab", {"SwitchCase": 1}],
+		"@typescript-eslint/explicit-module-boundary-types": "error",
+		"padding-line-between-statements": [
+			"error",
+			{"blankLine": "always", "prev": "directive", "next": "*"},
+			{"blankLine": "always", "prev": "*", "next": "return"},
+			{"blankLine": "always", "prev": "*", "next": "function"},
+			{
+				"blankLine": "always",
+				"prev": "import",
+				"next": ["function", "block", "expression", "class", "export", "const"]
+			}
+		],
+    "max-lines": ["error", {"max": 500, "skipComments": true}]},
+	"settings": {
+		"react": {
+			"version": "detect"
+		}
+	},
+	"ignorePatterns": ["node_modules/", ".next/", "public/", "next-env.d.ts", "test/","src/core/ui/components/jb-inputs/jb-editor/languages/"
+  ]
+}

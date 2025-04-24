@@ -1,0 +1,54 @@
+import {revalidateByBaseApiKeys} from '@/core/utils/swr';
+import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {UseFormReturn} from 'react-hook-form';
+
+export const useDropdownStatusSearch = ({
+	revalidateApiKey,
+	name,
+	defaultSelectedValue = 'all'
+}: {
+	revalidateApiKey: string;
+	name: string;
+	defaultSelectedValue?: string;
+}): {
+	selectedValue: string;
+	handleUrlQuery: ({
+		methods,
+		name
+	}: {
+		methods: UseFormReturn<{[key: string]: string}>;
+		name: string;
+	}) => void;
+} => {
+	const router = useRouter();
+	const pathname = usePathname();
+	const searchParams = useSearchParams();
+	const selectedValue = searchParams.get(name) || defaultSelectedValue;
+
+	const handleUrlQuery = ({
+		methods,
+		name
+	}: {
+		methods: UseFormReturn<{[key: string]: string}>;
+		name: string;
+	}) => {
+		const value = methods.getValues(name);
+		if (value === selectedValue) return;
+		const existingParams = new URLSearchParams(searchParams);
+		existingParams.set(name, value);
+		methods.setValue(name, value);
+		existingParams.delete('page');
+		// this line if the selected value will not pass to the Backend make the value of it null
+		if (value === 'null') existingParams.delete(name);
+		const query = existingParams.toString();
+		router.push(`${pathname}?${query}`);
+		revalidateByBaseApiKeys({
+			keysToRevalidate: [`${revalidateApiKey}?${query}`]
+		});
+	};
+
+	return {
+		selectedValue,
+		handleUrlQuery
+	};
+};

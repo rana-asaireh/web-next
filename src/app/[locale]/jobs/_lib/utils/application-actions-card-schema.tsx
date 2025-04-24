@@ -1,0 +1,85 @@
+import {IJobCardActionButton} from '@core/ui/components/jb-list-primary-card-action-buttons/models/jb-list-primary-card-actions-buttons.interface';
+import InviteCandidateToJob from '@jobs/_lib/components/card-actions/invite-candidate-to-job';
+import ViewCvCardAction from '@jobs/_lib/components/card-actions/view-cv-card-action';
+import MoveToStage from '@jobs/_lib/components/card-actions/move-to-stage';
+import {IApplicationActionsCardSchema} from '@jobs/_lib/models/job-applications';
+import ViewProfileVideoActionCard from '@jobs/_lib/components/card-actions/view-profile-video-card-action';
+import ViewDocumentsList from '@jobs/_lib/components/card-actions/view-documents-list';
+import RateApplication from '@jobs/_lib/components/card-actions/rate-application';
+import DownloadProfile from '@jobs/_lib/components/card-actions/download-profile';
+
+export const getApplicationActionsCardSchema = ({
+	candidateId,
+	cvId,
+	applicationId,
+	currentStage,
+	videoProfileId,
+	deletedJobseeker
+}: IApplicationActionsCardSchema): IJobCardActionButton[] => {
+	const cardActionItems = [
+		{
+			name: 'move-to-unsuccessful-stage',
+			Component: MoveToStage,
+			props: {
+				applicationId,
+				currentStage,
+				isUnsuccessful: true
+			},
+			hideOnDeletedUser: true
+		},
+		{
+			name: 'move-application-to-next-stage',
+			Component: MoveToStage,
+			props: {applicationId, currentStage},
+			hideOnDeletedUser: true
+		},
+		{
+			name: 'documents-list',
+			Component: ViewDocumentsList,
+			props: {
+				applicationId
+			},
+			hideOnDeletedUser: false
+		},
+		{
+			name: 'rate-application',
+			Component: RateApplication,
+			props: {applicationId},
+			hideOnDeletedUser: true
+		},
+		{
+			name: 'show-video-profile',
+			Component: ViewProfileVideoActionCard,
+			props: {
+				videoProfileId
+			},
+			hideOnDeletedUser: false
+		},
+		{
+			name: 'show-cv',
+			Component: ViewCvCardAction,
+			props: {
+				cv: cvId
+			},
+			hideOnDeletedUser: false
+		},
+		{
+			name: 'download-profile',
+			Component: DownloadProfile,
+			props: {
+				candidateId
+			},
+			hideOnDeletedUser: true
+		},
+		{
+			name: 'invite-candidates-to-apply',
+			Component: InviteCandidateToJob,
+			props: {candidateId},
+			hideOnDeletedUser: true
+		}
+	];
+
+	return cardActionItems.filter(
+		(item) => !(deletedJobseeker && item.hideOnDeletedUser)
+	);
+};

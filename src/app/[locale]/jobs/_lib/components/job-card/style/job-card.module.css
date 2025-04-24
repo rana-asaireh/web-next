@@ -1,0 +1,5 @@
+
+.jobCardCheckBoxLabel {
+    font-size: var(--mantine-font-size-md);
+    font-weight: bold;
+}

@@ -1,0 +1,27 @@
+.signupAccountTypeCard {
+	width: 15rem;
+	height: 15rem;
+	border: none;
+	opacity: 0.7;
+	box-shadow: var(--mantine-shadow-md);
+	border-radius: var(--mantine-radius-lg);
+	padding: var(--mantine-spacing-xl);
+}
+
+.activeSignupAccountTypeCard {
+	opacity: 1;
+	box-shadow: var(--mantine-shadow-lg);
+	border: 1px solid var(--mantine-color-info-6);
+}
+
+.signupAccountTypeCardTitle {
+	font-weight: normal;
+}
+
+.activeSignupAccountTypeCardTitle {
+	font-weight: bold;
+}
+
+.signupAccountTypeCardContent {
+    height: 100%;
+}

@@ -1,0 +1,24 @@
+
+.separator{
+    height:0.250rem;
+    margin-inline: -2rem;
+    margin-bottom:1.1rem;
+}
+.step{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap:var(--mantine-spacing-sm);
+}
+.stepBody{
+    margin:0;
+}
+
+.stepLabel{
+    font-weight: bold;
+    font-size:var(--mantine-font-size-xs)
+}
+
+.stepIcon{
+    padding-top: 1px;
+}

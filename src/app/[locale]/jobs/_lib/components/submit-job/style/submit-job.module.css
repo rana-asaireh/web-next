@@ -1,0 +1,11 @@
+.infoBox{
+    border-left:1px solid var(--mantine-color-info-5);
+
+}
+
+.clearChanges{
+    height:14px;
+    margin:0 4px 0 4px;
+    border-width: 0 1px 0 0;
+    border-color: var(--mantine-color-info-2);
+}

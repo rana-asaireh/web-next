@@ -1,0 +1,30 @@
+@import '@core/ui/theme/variables.css';
+
+/* border radius */
+.radius-top-0 {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.radius-bottom-0 {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.radius-0 {
+	border-radius: 0;
+}
+
+.phone-unicode {
+	unicode-bidi: plaintext;
+}
+
+.text-wrap {
+	word-break: break-all;
+	overflow-wrap: break-word;
+}
+
+/* This class is used to hide the reCAPTCHA badge */
+.grecaptcha-badge {
+	visibility: hidden;
+}

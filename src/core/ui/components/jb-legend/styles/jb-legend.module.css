@@ -1,0 +1,10 @@
+.square{
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.125rem;
+}
+.circle{
+    width: 1rem;
+    height: 1rem;
+    border-radius: 100%;
+}

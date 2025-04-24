@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# Run build before pushing changes
+npm run build

@@ -1,0 +1,28 @@
+import {Roboto} from 'next/font/google';
+import localFont from 'next/font/local';
+
+export const fsAlbert = localFont({
+	src: [
+		{
+			path: './FS-Albert-Arabic-Web-Bold.ttf',
+			style: 'normal',
+			weight: 'bold'
+		},
+		{
+			path: './FS-Albert-Arabic-Web-Light.ttf',
+			style: 'normal',
+			weight: 'normal'
+		}
+	],
+	display: 'swap',
+	variable: '--fs-albert',
+	adjustFontFallback: false
+});
+
+export const roboto = Roboto({
+	weight: ['400', '500', '700'],
+	subsets: ['latin'],
+	variable: '--fs-roboto',
+	display: 'swap',
+	adjustFontFallback: false
+});

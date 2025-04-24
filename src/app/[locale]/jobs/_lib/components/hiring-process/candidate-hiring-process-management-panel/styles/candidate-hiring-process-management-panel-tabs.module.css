@@ -1,0 +1,5 @@
+.activeTab {
+	&[data-active='true'] {
+		font-weight: 600 !important;
+	}
+}

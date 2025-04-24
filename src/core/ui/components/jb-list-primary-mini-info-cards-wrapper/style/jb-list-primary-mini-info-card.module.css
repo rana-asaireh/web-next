@@ -1,0 +1,9 @@
+.miniInfoCard {
+	background-color: var(--mantine-color-info-0);
+	border-radius: var(--mantine-radius-lg);
+	padding: var(--mantine-spacing-sm);
+}
+
+.miniInfoCardActive {
+	border: 2px solid var(--mantine-color-info-6);
+}

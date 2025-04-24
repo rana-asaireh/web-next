@@ -1,0 +1,6 @@
+.activeSubscriptionBg:dir(rtl) {
+    background-image: linear-gradient(to left, #c4ddfc , #eef8ca);
+}
+.activeSubscriptionBg:dir(ltr){
+    background-image: linear-gradient(to right, #c4ddfc , #eef8ca);
+}

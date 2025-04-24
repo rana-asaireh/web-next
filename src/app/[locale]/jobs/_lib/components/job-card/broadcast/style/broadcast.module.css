@@ -1,0 +1,5 @@
+.broadcastAvatarContainer {
+    background-color:  var(--mantine-color-info-0);
+    border: 1px solid var(--mantine-color-info-1);
+    border-radius: var(--mantine-radius-lg);
+}

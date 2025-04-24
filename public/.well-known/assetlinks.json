@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jobbit.app",
+      "sha256_cert_fingerprints": [
+        "DF:52:E2:3D:56:36:44:C6:9A:3F:1F:34:A2:60:CA:4B:7F:BB:0A:9D:6D:BD:B1:A3:B9:F3:31:FE:39:DC:4F:17",
+        "C2:5E:47:C1:59:BE:54:0A:0B:65:BD:F1:DF:49:04:68:A5:1E:43:8E:F6:C6:57:79:9A:2E:F6:29:0D:5B:43:CE"
+      ]
+    }
+  }
+]

@@ -1,0 +1,4 @@
+.numberOfAvatar span{
+    font-size: var(--mantine-font-size-xs);
+    font-weight: normal;
+}

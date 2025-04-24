@@ -1,0 +1,4 @@
+.ltr:dir(rtl){
+    direction: ltr;
+    text-align: right;
+}

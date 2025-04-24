@@ -1,0 +1,10 @@
+.inner,
+.label {
+	width: 100%;
+}
+.label {
+	& p {
+		font-size: 13px !important;
+		color: #000;
+	}
+}

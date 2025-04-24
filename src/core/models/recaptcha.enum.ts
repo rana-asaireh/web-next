@@ -1,0 +1,6 @@
+export enum RecaptchaActionEnum {
+	LOGIN = 'LOGIN',
+	SIGNUP = 'SIGNUP',
+	FORGET_PASSWORD = 'FORGET_PASSWORD',
+	RESET_PASSWORD = 'RESET_PASSWORD'
+}
