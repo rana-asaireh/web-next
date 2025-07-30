@@ -1,4 +1,4 @@
-import {Plugin} from '@core/models/plugin-manager.type';
+import {Plugin} from '@core-adapter/_lib/model/plugin-manager.type';
 
 /**
  * Resolves plugin dependencies by enabling the necessary plugins based on the provided flags.
