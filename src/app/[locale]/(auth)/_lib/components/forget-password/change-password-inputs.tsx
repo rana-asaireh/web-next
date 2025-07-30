@@ -1,8 +1,7 @@
 import React from 'react';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {IChangePasswordInputsProps} from '@auth/_lib/models/change-password-input.interface';
-
 import {Grid} from '@mantine/core';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const ChangePasswordInputs: React.FC<IChangePasswordInputsProps> = ({
 	changePasswordInputSchema
@@ -11,7 +10,7 @@ const ChangePasswordInputs: React.FC<IChangePasswordInputsProps> = ({
 		<Grid gutter="lg">
 			{changePasswordInputSchema.map((inputSchema) => (
 				<Grid.Col key={inputSchema.name}>
-					<JbInputsRenderer inputSchema={inputSchema} />
+					<KbInputsRenderer inputSchema={inputSchema} />
 				</Grid.Col>
 			))}
 		</Grid>

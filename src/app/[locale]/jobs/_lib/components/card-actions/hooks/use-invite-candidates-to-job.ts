@@ -1,11 +1,9 @@
 import {useState} from 'react';
 import {IInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {showSuccessToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 const useInviteCandidatesToJob = (): {
 	error: Errors | null;
@@ -35,7 +33,7 @@ const useInviteCandidatesToJob = (): {
 		resetErrors();
 		setIsSubmitted(true);
 		try {
-			await jbFetch(JOBS_API_LINKS.INVITE_CANDIDATES_TO_JOB, {
+			await kbFetch(JOBS_API_LINKS.INVITE_CANDIDATES_TO_JOB, {
 				method: 'POST',
 				payload
 			});

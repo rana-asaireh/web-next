@@ -1,13 +1,16 @@
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {useState} from 'react';
-import {getStreamableFileUrl, previewFile} from '@core/utils/files';
-import useFileUpload from '@/core/ui/components/jb-inputs/jb-file-input/hooks/use-file-upload';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useLocale} from 'next-intl';
-import {showDangerToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {generateUserProfileTemplate} from '@users/_lib/utils/user-profile-template-utils/generate-user-profile-template';
+import {useFileUpload} from '@bloovo/web-core/inputs';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	getStreamableFileUrl,
+	previewFile,
+	kbFetch,
+	showDangerToast
+} from '@bloovo/web-core/utils';
 
 const useDownloadProfile = ({
 	t
@@ -53,7 +56,7 @@ const useDownloadProfile = ({
 	}): Promise<void> => {
 		setIsLoadingDownloadProfile(true);
 		try {
-			const {data} = await jbFetch<{data: IApplicant}>(
+			const {data} = await kbFetch<{data: IApplicant}>(
 				`${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${candidateId}`
 			);
 			const blobResponse = await generateUserProfileTemplate({

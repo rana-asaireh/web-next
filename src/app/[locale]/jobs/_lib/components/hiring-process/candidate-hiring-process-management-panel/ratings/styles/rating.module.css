@@ -2,3 +2,7 @@
 	white-space: pre-wrap;
     text-align: justify
 }
+
+.progressSection {
+    border-radius: var(--mantine-radius-sm) !important;
+}

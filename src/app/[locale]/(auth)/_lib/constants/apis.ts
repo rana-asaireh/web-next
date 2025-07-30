@@ -10,5 +10,10 @@ export const API_LINKS = {
 	EMPLOYER_PROFILE: '/settings/employers/profile',
 	REFRESH_TOKEN: '/auth/refresh',
 	CONFIRM_CANDIDATE: '/settings/users/confirm',
-	EMPLOYEE_CONFIRMATION_STATUS: '/settings/users/confirmation-status'
+	EMPLOYEE_CONFIRMATION_STATUS: '/settings/users/confirmation-status',
+	ACTIVATE_EMPLOYER_ACCOUNT: (employerId: string): string =>
+		`/auth/employer/activate?id=${employerId}`,
+	JOBSEEKER_SIGNUP: '/settings/users/jobseeker/signup',
+	RESEND_PASSWORD:
+		'/jobs-management/applications/resend-password-update-email'
 };

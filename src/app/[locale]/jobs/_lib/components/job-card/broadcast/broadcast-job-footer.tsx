@@ -1,8 +1,7 @@
 import React from 'react';
-import JbButton from '@core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
 import {IconBroadcast} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 interface BroadcastModalProps {
 	onCloseModal: () => void;
 	onSubmitClick: () => void;
@@ -14,12 +13,12 @@ const BroadcastJobFooter: React.FC<BroadcastModalProps> = ({
 }) => {
 	const t = useTranslations('jobs');
 
-	const closeButtonProps: IJbButton = {
+	const closeButtonProps: IKbButton = {
 		label: t('cancel'),
 		variant: 'linkOutline',
 		fullWidth: false
 	};
-	const submitButtonProps: IJbButton = {
+	const submitButtonProps: IKbButton = {
 		label: t('broadcast_to_all'),
 		variant: 'gradient',
 		fullWidth: false,
@@ -28,14 +27,14 @@ const BroadcastJobFooter: React.FC<BroadcastModalProps> = ({
 
 	return (
 		<>
-			<JbButton
+			<KbButton
 				schema={closeButtonProps}
 				onClick={onCloseModal}
-			></JbButton>
-			<JbButton
+			></KbButton>
+			<KbButton
 				schema={submitButtonProps}
 				onClick={onSubmitClick}
-			></JbButton>
+			></KbButton>
 		</>
 	);
 };

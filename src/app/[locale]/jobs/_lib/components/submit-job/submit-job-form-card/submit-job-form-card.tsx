@@ -1,8 +1,8 @@
 import React, {ReactNode} from 'react';
 import {Card, Grid, GridCol, Title, Text, Input} from '@mantine/core';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
 const SubmitJobFormCard = ({
 	schema,
@@ -60,23 +60,35 @@ const SubmitJobFormCard = ({
 												key={child.name}
 												span={child.columnsSpan}
 											>
-												<JbInputsRenderer
+												<KbInputsRenderer
 													inputSchema={child}
-												></JbInputsRenderer>
+												></KbInputsRenderer>
 											</GridCol>
 										);
 									})}
 								</Grid>
 							)}
 
-							{Component && (
-								<Component schema={field}></Component>
-							)}
+							{Component &&
+								(field?.inputType != INPUT_TYPE?.TEXT_EDITOR ? (
+									<>
+										<Component schema={field}></Component>
+									</>
+								) : (
+									<KbInputsRenderer
+										inputSchema={{
+											...field,
+											component: Component
+										}}
+									></KbInputsRenderer>
+								))}
 
 							{field.inputType !== 'composite' && !Component && (
-								<JbInputsRenderer
-									inputSchema={field}
-								></JbInputsRenderer>
+								<>
+									<KbInputsRenderer
+										inputSchema={field}
+									></KbInputsRenderer>
+								</>
 							)}
 						</GridCol>
 					);

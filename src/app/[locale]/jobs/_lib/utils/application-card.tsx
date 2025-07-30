@@ -1,8 +1,7 @@
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {IMiniInfoCard} from '@core/ui/components/jb-list-primary-mini-info-cards-wrapper/models/jb-list-primary-mini-info-card.interface';
-import {isNullable} from '@/core/utils/general';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema, IMiniInfoCard} from '@bloovo/web-core/ui';
+import {isNullable, formatFloatNumber} from '@bloovo/web-core/utils';
 
 export const getApplicationCheckboxSchema = ({
 	candidateId,
@@ -53,7 +52,7 @@ export const applicationMiniInfoCards = ({
 		},
 		{
 			value: !isNullable({value: expectedMonthSalary})
-				? expectedMonthSalary
+				? formatFloatNumber({value: expectedMonthSalary})
 				: '-',
 			label: t('expected_monthly_salary')
 		},

@@ -1,7 +1,9 @@
 import React from 'react';
-import JbUserPicture from '@core/ui/components/jb-user-picture/jb-user-picture';
 import {Card, Center} from '@mantine/core';
-import {getValidUserPicture} from '@core/utils/general';
+import bgMale from '@public/images/bg/male.webp';
+import bgFemale from '@public/images/bg/female.webp';
+import {getValidUserPicture} from '@bloovo/web-core/utils';
+import {KbUserPicture} from '@bloovo/web-core/ui';
 
 const UserPicture = ({
 	userPictureData
@@ -14,12 +16,17 @@ const UserPicture = ({
 	};
 }): React.ReactNode => {
 	const {isLoadingData, profilePicture, gender} = userPictureData || {};
-	const srcImage = getValidUserPicture({pictureUrl: profilePicture, gender});
+	const srcImage = getValidUserPicture({
+		bgFemale,
+		bgMale,
+		pictureUrl: profilePicture,
+		gender
+	});
 
 	return (
 		<Card withBorder={true} p="0" shadow="0">
 			<Center h="160" w="160">
-				<JbUserPicture
+				<KbUserPicture
 					userPictureData={{
 						srcImage: isLoadingData ? '' : srcImage,
 						withDefaultImage: false,

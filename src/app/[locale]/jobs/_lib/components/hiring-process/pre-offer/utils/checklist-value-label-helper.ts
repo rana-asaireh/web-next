@@ -1,16 +1,13 @@
-import {IJbCheckbox} from '@core/ui/components/jb-inputs/jb-checkbox/models/jb-checkbox.interface';
-import {IJbRadio} from '@core/ui/components/jb-inputs/jb-radio/models/jb-radio.interface';
-import {IJbSelect} from '@core/ui/components/jb-inputs/jb-select/models/jb-select.interface';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {LANGUAGES as LANGUAGESTYPE} from '@core/models/core.type';
+import {IKbCheckbox, IKbRadio, IKbSelect} from '@bloovo/web-core/inputs';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {ITranslatedEntity, IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
 
 export function getLookupMultiSelectValuesLabel({
 	lookupValues,
 	locale
 }: {
 	lookupValues: ITranslatedEntity[];
-	locale: LANGUAGESTYPE;
+	locale: LANGUAGES_ABBREVIATION;
 }): string[] {
 	return lookupValues?.map(
 		(checklistValue) =>
@@ -24,10 +21,10 @@ export function getSingleCheckListValueLabel({
 	checkListValue
 }: {
 	checkListSchema:
-		| IJbCheckbox
-		| IJbRadio
-		| IJbSelect
-		| IJbPrimaryFiltersSchema;
+		| IKbCheckbox
+		| IKbRadio
+		| IKbSelect
+		| IKbPrimaryFiltersSchema;
 	checkListValue: string | string[] | undefined;
 }): string {
 	return (checkListSchema?.options?.find(
@@ -41,10 +38,10 @@ export function getMultipleCheckListValuesLabel({
 }: {
 	checkListValue?: string[];
 	checkListSchema:
-		| IJbCheckbox
-		| IJbRadio
-		| IJbSelect
-		| IJbPrimaryFiltersSchema;
+		| IKbCheckbox
+		| IKbRadio
+		| IKbSelect
+		| IKbPrimaryFiltersSchema;
 }): string[] | undefined {
 	return checkListValue?.map((checklistVal) => {
 		return (checkListSchema?.options?.find(

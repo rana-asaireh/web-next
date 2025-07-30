@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
 import MainLayoutHeaderMessages from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-messages';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 // Mock Mantine and Tabler Icons
 jest.mock('@mantine/core', () => {

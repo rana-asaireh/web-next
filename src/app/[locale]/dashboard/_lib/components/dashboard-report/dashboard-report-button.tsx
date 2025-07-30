@@ -1,24 +1,35 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {getDashboardReportButtonSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {useDashboardReport} from './hooks/use-dashboard-report';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const DashboardReportButton = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {exportData, loading} = useDashboardReport({t});
 
 	return (
-		<JbButton
-			schema={{
-				...getDashboardReportButtonSchema({
-					t
-				}),
-				loading
-			}}
-			onClick={exportData}
-		/>
+		<KbProtectedButton
+			requiredPermissions={[
+				USER_PERMISSIONS.VIEW_DASHBOARD,
+				USER_PERMISSIONS.EXPORT_DASHBOARD_REPORT
+			]}
+			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+		>
+			<KbButton
+				schema={{
+					...getDashboardReportButtonSchema({
+						t
+					}),
+					loading
+				}}
+				onClick={exportData}
+			/>
+		</KbProtectedButton>
 	);
 };
 

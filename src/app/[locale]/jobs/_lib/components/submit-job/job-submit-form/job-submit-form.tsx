@@ -3,7 +3,6 @@ import {Box, Divider} from '@mantine/core';
 import SubmitJobSkills from '@jobs/_lib/components/submit-job/submit-job-skills/submit-job-skills';
 import SubmitJobBenefits from '@jobs/_lib/components/submit-job/submit-job-benefits/submit-job-benefits';
 import React, {ReactNode} from 'react';
-
 import {useTranslations} from 'next-intl';
 import {
 	getJobAdditionalInformationSchema,
@@ -14,17 +13,23 @@ import {
 	getJobRequirementsSchema,
 	getSummarySchema
 } from '@jobs/_lib/schemas/job-submit-schema/job-submit-schema';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
 const JobSubmitForm = (): ReactNode => {
 	const t = useTranslations('jobs');
-	const jobInformationSchema = getJobInformationSchema({t});
+	const {lookupType} = useUserLookupType();
+	const jobInformationSchema = getJobInformationSchema({
+		t,
+		lookupType
+	});
 	const jobAdditionalInformationSchema = getJobAdditionalInformationSchema({
-		t
+		t,
+		lookupType
 	});
 	const summarySchema = getSummarySchema({t});
 	const descriptionSchema = getDescriptionSchema({t});
 	const jobRequirementsSchema = getJobRequirementsSchema({t});
-	// const fillUsingAiButton: IJbButton = {
+	// const fillUsingAiButton: IKbButton = {
 	// 	label: t('fill_using_ai'),
 	// 	variant: 'gradient',
 	// 	rightSection: <IconSparkles></IconSparkles>
@@ -38,7 +43,7 @@ const JobSubmitForm = (): ReactNode => {
 				></SubmitJobFormCard>
 			</Box>
 			{/* <Container fluid my='md' p={0}>
-				<JbButton schema={fillUsingAiButton} />
+				<KbButton schema={fillUsingAiButton} />
 			</Container> */}
 			<SubmitJobFormCard
 				schema={jobAdditionalInformationSchema}

@@ -1,13 +1,12 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {IJbSegmentedControl} from '@core/ui/components/jb-segmented-control/models/jb-segmented-control.interface';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {FieldValues} from 'react-hook-form';
-import {Override} from '@core/models/general';
+import {Override, ITranslateFunction} from '@bloovo/web-core/models';
 import {
-	IJbTableBodyRow,
-	IJbTableHead,
-	IJbTableRow
-} from '@/core/ui/components/jb-table/models/jb-table.interface';
+	IKbSegmentedControl,
+	InputSchema,
+	IKbTableHead,
+	IKbTableRow,
+	IKbTableBodyRow
+} from '@bloovo/web-core/ui';
+import {FieldValues} from 'react-hook-form';
 
 interface Vacancies {
 	value: number;
@@ -59,7 +58,7 @@ export interface IDashboardVacancyDetails {
 		t
 	}: {
 		t: ITranslateFunction;
-	}) => IJbSegmentedControl;
+	}) => IKbSegmentedControl;
 	getVacancyYearSchema: ({
 		options,
 		t
@@ -81,7 +80,7 @@ export interface IDashboardVacancyDetails {
 		t
 	}: {
 		t: ITranslateFunction;
-	}) => IJbTableHead;
+	}) => IKbTableHead;
 	getAllCountriesOrCitiesInfo: ({
 		allCitiesOrCountries,
 		page,
@@ -90,15 +89,15 @@ export interface IDashboardVacancyDetails {
 		t: ITranslateFunction;
 		allCitiesOrCountries?: AllCitiesOrCountries;
 		page: number;
-	}) => IJbTableRow | undefined;
+	}) => IKbTableRow | undefined;
 
 	getVacancyAnalyticsDetailsBody: ({
 		buckets
 	}: {
 		buckets?: IDashboardVacanciesAnalysisBucket[];
-	}) => IJbTableBodyRow | undefined;
+	}) => IKbTableBodyRow | undefined;
 	getFormattedAllCountriesOrCities: (
-		allCitiesOrCountriesInfo: IJbTableRow | undefined
+		allCitiesOrCountriesInfo: IKbTableRow | undefined
 	) => IDashboardVacanciesAnalysisBucket;
 	getApiQueryParamPage: ({
 		searchParamsVacancyAnalysisType,

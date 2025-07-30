@@ -4,16 +4,16 @@ import {
 	IUseDashboardJobsByLocationsResponse
 } from '@dashboard/_lib/models/dashboard-jobs-by-locations.interface';
 import {useSearchParams} from 'next/navigation';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {FieldValues, useFormContext} from 'react-hook-form';
 import {useEffect, useState} from 'react';
 import useDashboardFilterByTimePeriod from '@dashboard/_lib/components/dashboard-filter-by-time-period/hooks/use-dashboard-filter-by-time-period';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
 import {
 	DashboardFilterByTimePeriodInputKeyType,
 	IDashboardFilterByTimeDefaultInputData
 } from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 export const useDashboardJobsByLocations =
 	(): IUseDashboardJobsByLocationsResponse => {
@@ -37,14 +37,14 @@ export const useDashboardJobsByLocations =
 		});
 
 		const {data: jobsByLocationData, isLoading} =
-			useJbFetch<IDashboardByLocations>({
+			useKbFetch<IDashboardByLocations>({
 				url: `${API_LINKS.DASHBOARD_BY_LOCATION}${queryString}`,
 				swrOptions: {
 					revalidateOnMount: true
 				}
 			});
 
-		const {data: yearsOfVacancy} = useJbFetch<string[]>({
+		const {data: yearsOfVacancy} = useKbFetch<string[]>({
 			url: API_LINKS.VACANCIES_YEARS
 		});
 		const jobsByLocationsHeaderInputData: IDashboardFilterByTimeDefaultInputData =

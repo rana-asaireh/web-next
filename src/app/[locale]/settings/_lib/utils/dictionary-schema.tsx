@@ -1,23 +1,21 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import {IJbTableHead} from '@/core/ui/components/jb-table/models/jb-table.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
-import {
-	IconAdjustmentsHorizontal,
-	IconChevronDown,
-	IconPlus,
-	IconRefresh
-} from '@tabler/icons-react';
-import {IJbPrimaryFiltersSchema} from '@/core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import JbDropdownByApi from '@/core/ui/components/jb-dropdown-by-api/jb-dropdown-by-api';
+import {IconPlus, IconRefresh} from '@tabler/icons-react';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	IKbButton,
+	InputSchema,
+	KbDropdownByApi,
+	IKbPrimaryFiltersSchema,
+	IKbTableHead
+} from '@bloovo/web-core/ui';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getAddNewDictionaryButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('add_new_button'),
 		fullWidth: false,
@@ -28,25 +26,12 @@ export const getSyncDictionaryButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('sync_button'),
 		fullWidth: true,
 
 		leftSection: <IconRefresh size={20} stroke={2} />
-	};
-};
-export const getDictionaryFilterButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IJbButton => {
-	return {
-		label: t('filter'),
-		fullWidth: true,
-		variant: 'linkOutline',
-		leftSection: <IconAdjustmentsHorizontal size={20} />,
-		rightSection: <IconChevronDown size={20} />
 	};
 };
 export const getDictionaryFormSchema = ({
@@ -58,12 +43,13 @@ export const getDictionaryFormSchema = ({
 }): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.SELECT,
+		SWRConfig,
 		name: 'category',
 		label: t('category'),
 		placeholder: t('select'),
 		validations: [{rule: 'required'}],
 		isDebounced: true,
-		component: JbDropdownByApi,
+		component: KbDropdownByApi,
 		options: [],
 		fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
 		disabled: isEditMode
@@ -97,15 +83,16 @@ export const getDictionaryFilterFormSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => {
+}): IKbPrimaryFiltersSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
+			SWRConfig,
 			name: 'category',
 			accordianLabel: 'category',
 			placeholder: t('select'),
 			isDebounced: true,
-			component: JbDropdownByApi,
+			component: KbDropdownByApi,
 			fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 		}
 	];
@@ -115,7 +102,7 @@ export const getDictionaryTableHeadSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbTableHead => [
+}): IKbTableHead => [
 	{key: 'category', value: t('category')},
 	{key: 'key', value: t('key')},
 	{key: 'arabic', value: t('arabic')},

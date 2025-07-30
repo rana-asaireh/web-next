@@ -1,17 +1,15 @@
 import {useState} from 'react';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {FieldValues} from 'react-hook-form';
-import useError from '@hooks/use-error';
-import {showSuccessToast} from '@core/utils/notifications';
-import {revalidateByExactMatchApiKeys} from '@core/utils/swr';
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {useRouter} from 'next/navigation';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {Errors} from '@core/models/error.class';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
-import {setUserDataToken} from '@core/utils/token-management';
-import {useCurrentUser} from '@/core/context/current-user-provider';
+import {setUserDataToken} from '@auth/_lib/utils/token-management';
+import {useCurrentUser} from '@/providers/current-user-provider';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 const useSubmitEditProfile = (): {
 	loading: boolean;
@@ -36,7 +34,7 @@ const useSubmitEditProfile = (): {
 	}: {
 		payload: FieldValues;
 	}): Promise<unknown | undefined> => {
-		return await jbFetch(API_LINKS.EDIT_PROFILE, {
+		return await kbFetch(API_LINKS.EDIT_PROFILE, {
 			method: 'PATCH',
 			payload
 		});
@@ -66,7 +64,9 @@ const useSubmitEditProfile = (): {
 					),
 					t
 				});
-				await updateUserDataCookie({data});
+				await updateUserDataCookie({
+					data
+				});
 				await Promise.all([
 					revalidateByExactMatchApiKeys({
 						keysToRevalidate: [
@@ -92,7 +92,7 @@ const useSubmitEditProfile = (): {
 		const currentUser = await getCurrentUser();
 
 		if (currentUser) {
-			currentUser.companyName = data.companyName;
+			currentUser.translations = data.translations;
 			await setUserDataToken({
 				currentUser
 			});

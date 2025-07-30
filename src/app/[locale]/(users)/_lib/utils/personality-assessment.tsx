@@ -1,8 +1,8 @@
+import {IconSizeValues} from '@bloovo/web-core/theme';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbButton} from '@bloovo/web-core/ui';
 import {IconFileText, IconUserPlus} from '@tabler/icons-react';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
-import {ITranslateFunction} from '@core/models/translation.interface';
 import React from 'react';
-import {IconSizeValues} from '@core/ui/theme/constants';
 
 export const getInviteButtonSchema = ({
 	isCandidateInvited,
@@ -10,7 +10,7 @@ export const getInviteButtonSchema = ({
 }: {
 	isCandidateInvited: boolean;
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	const buttonLabel = isCandidateInvited ? 're_invite_now' : 'invite_now';
 	const buttonVariant = isCandidateInvited ? 'default' : 'filled';
 
@@ -25,7 +25,7 @@ export const getDownloadReportButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('download_report'),
 		leftSection: <IconFileText size={IconSizeValues.lg} />,

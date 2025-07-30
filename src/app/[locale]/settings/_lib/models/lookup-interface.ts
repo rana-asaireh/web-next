@@ -1,9 +1,8 @@
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbListCardItem} from '@/core/ui/components/jb-list-secondary-card/models/jb-list-secondary-card-interface';
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 
 export interface IDropdownLookups extends IElasticResponse {
-	docs: IJbListCardItem[];
+	docs: IKbListCardItem[];
 }
 export interface IDropdownLookupListWrapper {
 	searchParams: Record<string, string | string[]>;
@@ -21,7 +20,7 @@ export interface IDropdownLookupListWrapper {
 		item
 	}: {
 		actionType: string;
-		item: IJbListCardItem;
+		item: IKbListCardItem;
 	}) => Promise<void>;
-	onClickEditButton: ({item}: {item: IJbListCardItem}) => void;
+	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 }

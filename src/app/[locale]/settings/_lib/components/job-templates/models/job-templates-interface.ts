@@ -1,15 +1,12 @@
-import {Errors} from '@/core/models/error.class';
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
+import {Errors} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
 export interface IJobTemplates extends IElasticResponse {
 	docs: IJobTemplate[];
 }
 
-export interface IJobTemplate {
-	_id: string;
-	deleted: boolean;
-	name: string;
+export interface IJobTemplate extends IKbListCardItem {
 	createdAt: string;
 }
 export interface IUseJobTemplate {

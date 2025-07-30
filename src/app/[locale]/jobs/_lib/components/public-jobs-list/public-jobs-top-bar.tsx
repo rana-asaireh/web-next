@@ -1,7 +1,7 @@
 import {Grid, Text, GridCol} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import TopSearchWrapper from '@/core/ui/components/jb-top-shared-bar/top-search-wrapper';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
+import {TopSearchWrapper} from '@bloovo/web-core/ui';
 
 const PublicJobsTopBar = (): React.ReactElement => {
 	const t = useTranslations('landing-page');
@@ -15,7 +15,7 @@ const PublicJobsTopBar = (): React.ReactElement => {
 					</Text>
 				</GridCol>
 				<GridCol span={{lg: 4}}>
-					<TopSearchPrimaryInput />
+					<KbTopSearchPrimaryInput />
 				</GridCol>
 			</Grid>
 		</TopSearchWrapper>

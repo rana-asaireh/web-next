@@ -1,18 +1,16 @@
 'use client';
 
-import {AppShell, Container} from '@mantine/core';
 import React from 'react';
-
-import PublicLayoutHeader from '@public-module/_lib/components/public-layout/public-layout-header';
+import {AppShell} from '@mantine/core';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const PublicLayout: React.FC<{
 	children: React.ReactNode;
 }> = ({children}) => {
 	return (
 		<AppShell>
-			<PublicLayoutHeader />
-			<AppShell.Main bg="body" p="lg">
-				<Container size="xl">{children}</Container>
+			<AppShell.Main bg={LAYOUT_COLORS.BODY_BG} p={0}>
+				{children}
 			</AppShell.Main>
 		</AppShell>
 	);

@@ -7,12 +7,12 @@ import EmployerProfileBasicInfoCard from '@users/_lib/components/employer/employ
 import EmployerSideCard from '@users/_lib/components/employer/employer-side-info-card/employer-side-card';
 import EmployerAboutCompany from '@users/_lib/components/employer/employer-about-company/employer-about-company';
 import EmployerProfileCoverContainer from '@users/_lib/components/employer/employer-profile-cover/employer-profile-cover';
-import JbNoResultWrapper from '@/core/ui/components/jb-no-result-found/jb-no-result-wrapper';
 import EmployerProfileLoading from '@users/employer/profile/loading';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {useConfirmEmail} from '@auth/_lib/hooks/use-confirm-email';
 import useFetchEmployerData from '@users/_lib/hooks/use-fetch-employer-data';
+import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
 const EmployerProfile = (): React.ReactNode => {
 	const {employerData, isLoading} = useFetchEmployerData();
@@ -55,7 +55,7 @@ const EmployerProfile = (): React.ReactNode => {
 					</GridCol>
 				</Grid>
 			)}
-			{!employerData?._id && !isLoading && <JbNoResultWrapper />}
+			{!employerData?._id && !isLoading && <KbNoResultWrapper />}
 		</>
 	);
 };

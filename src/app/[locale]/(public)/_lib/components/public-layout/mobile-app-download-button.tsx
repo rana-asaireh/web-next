@@ -1,18 +1,17 @@
 'use client';
 
 import {Flex, Text, ThemeIcon} from '@mantine/core';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import {useLocale, useTranslations} from 'next-intl';
 import useMobileAppLink from './hooks/use-mobile-app-link';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
 import {IconArrowUpLeft, IconArrowUpRight} from '@tabler/icons-react';
-import {LANGUAGES} from '@/core/constants/general';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {LANGUAGES} from '@bloovo/web-core/constants';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
 const MobileAppDownloadButton = (): React.ReactNode => {
 	const t = useTranslations('jobseeker');
 
-	const getAppLinkSchema: IJbButton = {
+	const getAppLinkSchema: IKbButton = {
 		fullWidth: false,
 		radius: 'xl',
 		size: 'lg',
@@ -32,7 +31,7 @@ const MobileAppDownloadButton = (): React.ReactNode => {
 
 	return (
 		<Flex align="center">
-			<JbButton schema={getAppLinkSchema} onClick={getAppLink}></JbButton>
+			<KbButton schema={getAppLinkSchema} onClick={getAppLink}></KbButton>
 			<ThemeIcon
 				size="50px"
 				radius="xl"

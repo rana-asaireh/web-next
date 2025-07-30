@@ -1,15 +1,14 @@
 import React, {Dispatch, SetStateAction, useEffect} from 'react';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import usePreOfferReject from '@jobs/_lib/components/hiring-process/pre-offer/hooks/use-pre-offer-reject';
 import PreOfferRejectModal from '@jobs/_lib/components/hiring-process/pre-offer/pre-offer-incharge-upload/pre-offer-reject/pre-offer-reject-modal/pre-offer-reject-modal';
-import {FormProvider, useForm} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@core/utils/validations/schema-validations/form-schema.validation';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
+import {FormProvider} from 'react-hook-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {getRejectModalFieldValue} from '@jobs/_lib/components/hiring-process/pre-offer/utils/pre-offer';
-import {LANGUAGES} from '@core/models/core.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {InputSchema, KbModal} from '@bloovo/web-core/ui';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const PreOfferReject = ({
 	openRejectModal,
@@ -27,7 +26,7 @@ const PreOfferReject = ({
 	const {modalSchema} = usePreOfferReject();
 
 	const t = useTranslations('jobs');
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const inputSchema: InputSchema = {
 		inputType: INPUT_TYPE.TEXT_AREA,
 		name: 'reason',
@@ -41,12 +40,8 @@ const PreOfferReject = ({
 		]
 	};
 
-	const methods = useForm<{reason: string}>({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: [inputSchema]
-			})
-		)
+	const methods = useZodForm<{reason: string}>({
+		inputSchema: [inputSchema]
 	});
 
 	const reject = (data: {reason: string}) => {
@@ -58,12 +53,13 @@ const PreOfferReject = ({
 
 	return (
 		<FormProvider {...methods}>
-			<JbModal
+			<KbModal
 				modalSchema={modalSchema}
 				opened={openRejectModal}
 				setOpened={setOpenRejectModal}
 				onCloseModal={() => setOpenRejectModal(false)}
 				onSubmitClick={methods.handleSubmit((data) => reject(data))}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<PreOfferRejectModal
 					inputSchema={inputSchema}
@@ -74,7 +70,7 @@ const PreOfferReject = ({
 						locale
 					})}
 				></PreOfferRejectModal>
-			</JbModal>
+			</KbModal>
 		</FormProvider>
 	);
 };

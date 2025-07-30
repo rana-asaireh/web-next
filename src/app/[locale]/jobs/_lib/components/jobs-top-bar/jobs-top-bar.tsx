@@ -1,21 +1,19 @@
 import {Grid, Flex, GridCol} from '@mantine/core';
 import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import TopSearchWrapper from '@/core/ui/components/jb-top-shared-bar/top-search-wrapper';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {IKbButton, TopSearchWrapper, KbButton} from '@bloovo/web-core/ui';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const JobsTopBar = (): React.ReactElement => {
 	const t = useTranslations('jobs');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
-	const addNewJobButtonSchema: IJbButton = {
+	const addNewJobButtonSchema: IKbButton = {
 		label: t('add_new_job'),
 		fullWidth: false,
 		leftSection: <IconPlus size={20} stroke={2} />
@@ -25,7 +23,12 @@ const JobsTopBar = (): React.ReactElement => {
 		<TopSearchWrapper>
 			<Grid>
 				<GridCol span={{base: 'auto', lg: 6}}>
-					<TopSearchPrimaryInput />
+					<KbTopSearchPrimaryInput
+						resetConfig={{
+							resetAdvanceFilter: true,
+							canReset: true
+						}}
+					/>
 				</GridCol>
 				{(hasPermission({
 					requiredPermissions: [
@@ -38,9 +41,9 @@ const JobsTopBar = (): React.ReactElement => {
 					})) && (
 					<GridCol span={{base: 'auto', lg: 6}}>
 						<Flex justify="flex-end" gap="sm">
-							<JbLink href={JOBS_ROUTES.ADD_JOB}>
-								<JbButton schema={addNewJobButtonSchema} />
-							</JbLink>
+							<KbLink href={JOBS_ROUTES.ADD_JOB}>
+								<KbButton schema={addNewJobButtonSchema} />
+							</KbLink>
 						</Flex>
 					</GridCol>
 				)}

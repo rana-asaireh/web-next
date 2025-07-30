@@ -38,11 +38,8 @@ export const JOBSEEKER_ROUTES = {
 
 export const ACCOUNT_ADMIN = 'account-admin';
 
-export const ADMIN_ROUTES = {
-	DICTIONARY_SETTINGS: '/settings/dictionary',
-	ADMIN_DASHBOARD: '#', //TODO: to be updated on coming work
+export const ADMIN_EMPLOYERS_ROUTES = {
 	ADMIN_EMPLOYERS: '/employer/list',
-	ADMIN_JOBS: '/jobs/admin-list',
 	COMPANIES: '#',
 	EMPLOYERS_PROFILE: `/employer/[employerId]`
 };

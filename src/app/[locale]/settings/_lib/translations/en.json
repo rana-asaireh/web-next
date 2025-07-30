@@ -124,6 +124,7 @@
 		"updated_successfully":"Edited Successfully!",
 		"updated_successfully_message":"Phrase has been edited successfully.",
 		"deleted_successfully":"Deleted Successfully!",
-		"deleted_successfully_message":"Phrase has been deleted successfully."
+		"deleted_successfully_message":"Phrase has been deleted successfully.",
+		"synced_successfully_message":"Translations have been synced successfully."
 	}
 }

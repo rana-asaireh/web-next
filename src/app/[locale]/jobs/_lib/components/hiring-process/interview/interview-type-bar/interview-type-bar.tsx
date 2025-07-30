@@ -1,8 +1,8 @@
 import {ButtonGroup, Stack} from '@mantine/core';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {Dispatch, SetStateAction} from 'react';
 import {useTranslations} from 'next-intl';
 import {InterviewType} from '@jobs/_lib/models/hiring-process/interview.type';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewTypeBar = ({
 	interviewType = 'fixed',
@@ -23,7 +23,7 @@ const InterviewTypeBar = ({
 		<Stack>
 			<ButtonGroup w={{lg: '30%'}} mt="xs">
 				{interviewTypes.map(({label, type}) => (
-					<JbButton
+					<KbButton
 						key={type}
 						schema={{
 							label: label,

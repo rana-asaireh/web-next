@@ -1,4 +1,4 @@
-import {revalidateByBaseApiKeys} from '@/core/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {UseFormReturn} from 'react-hook-form';
 

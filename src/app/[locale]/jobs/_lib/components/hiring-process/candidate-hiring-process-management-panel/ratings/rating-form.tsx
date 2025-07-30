@@ -1,36 +1,32 @@
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {Divider, Flex, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {FormProvider, useForm} from 'react-hook-form';
-import JbRate from '@/core/ui/components/jb-rate/jb-rate';
+import {FormProvider} from 'react-hook-form';
 import useCreateRating from './hooks/use-create-rating';
 import {useState} from 'react';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
 import {getRatingFormSchema} from '@jobs/_lib/utils/hiring-process/schemas/rating-form-schema';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {
+	IKbButton,
+	KbButton,
+	KbInputsRenderer,
+	KbRate
+} from '@bloovo/web-core/ui';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const RatingForm = (): React.ReactNode => {
 	const t = useTranslations('rating');
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 	const [rate, setRate] = useState(0);
 	const {createRating, isLoading} = useCreateRating();
 	const ratingFormSchema = getRatingFormSchema({t});
-
-	const methods = useForm<{comment: string}>({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: [ratingFormSchema]
-			})
-		)
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
+	const methods = useZodForm<{comment: string}>({
+		inputSchema: [ratingFormSchema]
 	});
 
-	const rateButtonSchema: IJbButton = {
+	const rateButtonSchema: IKbButton = {
 		type: 'submit',
 		label: t('rate'),
 		fullWidth: false,
@@ -55,7 +51,7 @@ const RatingForm = (): React.ReactNode => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(submitRating)}>
 				<Stack px="md" gap="sm">
-					<JbRate
+					<KbRate
 						schema={{
 							name: 'rating',
 							label: t('add_new_rate'),
@@ -64,21 +60,21 @@ const RatingForm = (): React.ReactNode => {
 						value={rate}
 						onChange={(event) => setRate(event?.value)}
 					/>
-					<JbInputsRenderer inputSchema={ratingFormSchema} />
+					<KbInputsRenderer inputSchema={ratingFormSchema} />
 				</Stack>
-				{(hasPermission({
+				{hasPermission({
 					requiredPermissions: [USER_PERMISSIONS.ADD_RATING]
 				}) ||
-					isAllowedUserTypeToPerformAction({
-						userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
-					})) && (
-					<>
-						<Divider my="md" />
-						<Flex justify="flex-end" px="md">
-							<JbButton schema={rateButtonSchema} />
-						</Flex>
-					</>
-				)}
+					(isAllowedUserTypeToPerformAction({
+						userTypes: [USER_TYPE.EMPLOYER]
+					}) && (
+						<>
+							<Divider my="md" />
+							<Flex justify="flex-end" px="md">
+								<KbButton schema={rateButtonSchema} />
+							</Flex>
+						</>
+					))}
 			</form>
 		</FormProvider>
 	);

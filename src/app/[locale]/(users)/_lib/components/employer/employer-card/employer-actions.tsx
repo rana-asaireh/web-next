@@ -1,10 +1,11 @@
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import {Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IEmployer} from '@users/_lib/models/employers.interface';
-import JbButton from '@core/ui/components/jb-button/jb-button';
 import {getActivationButtonSchema} from '@users/_lib/utils/employers-filter-schema';
 import useEmployerActions from '@users/_lib/components/employer/employer-card/hooks/use-employer-actions';
+import {KbButton, KbModal} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
 
 const EmployerActions = ({
 	employer,
@@ -14,7 +15,11 @@ const EmployerActions = ({
 	queryString?: string;
 }): React.ReactNode => {
 	const t = useTranslations('employer');
-	const {isActive, companyName} = employer;
+	const {isActive, translations} = employer;
+	const {getTranslatedCompanyName} = useCompanyData();
+	const companyName = getTranslatedCompanyName({
+		companyName: translations
+	});
 	const {
 		handleActivationModal,
 		isActivationModalOpen,
@@ -25,14 +30,14 @@ const EmployerActions = ({
 	return (
 		<Flex gap="sm" justify="flex-end">
 			{!isActive && (
-				<JbButton
+				<KbButton
 					schema={getActivationButtonSchema({
 						t
 					})}
 					onClick={handleActivationModal}
 				/>
 			)}
-			<JbModal
+			<KbModal
 				modalSchema={{
 					size: 'sm',
 					growSubmitButtons: true,
@@ -42,13 +47,14 @@ const EmployerActions = ({
 				opened={isActivationModalOpen}
 				setOpened={handleActivationModal}
 				onSubmitClick={handleEmployerActivation}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<Text>
 					{t('activation_employer_message', {
 						companyName
 					})}
 				</Text>
-			</JbModal>
+			</KbModal>
 		</Flex>
 	);
 };

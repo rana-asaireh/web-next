@@ -1,11 +1,10 @@
 import {Flex, Grid, GridCol, Skeleton} from '@mantine/core';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {useTranslations} from 'next-intl';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import React from 'react';
 import useDashboardFilterByTimePeriod from '@dashboard/_lib/components/dashboard-filter-by-time-period/hooks/use-dashboard-filter-by-time-period';
 import {getDashboardSegmentsDateButtonsSchema} from '@dashboard/_lib/utils/dashboard-filter-by-time-period-schema';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const DashboardFilterByTimePeriod: React.FC<{
 	isLoading: boolean;
@@ -25,7 +24,7 @@ const DashboardFilterByTimePeriod: React.FC<{
 	const renderDatesInputsFields = (fields: InputSchema[]) =>
 		fields?.map((field) => (
 			<GridCol span="auto" miw="180px" key={field.name}>
-				<JbInputsRenderer inputSchema={field} />
+				<KbInputsRenderer inputSchema={field} />
 			</GridCol>
 		));
 
@@ -45,7 +44,7 @@ const DashboardFilterByTimePeriod: React.FC<{
 				</Grid>
 			))}
 
-			<JbInputsRenderer
+			<KbInputsRenderer
 				inputSchema={dashboardSegmentsDateButtonsSchema}
 				onInputChange={(event) =>
 					onSegmentChange({

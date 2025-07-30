@@ -1,10 +1,12 @@
+'use client';
+
 import React from 'react';
 import {Group, Stack, Text} from '@mantine/core';
 import AuthWrapperBackground from '../auth-wrapper-background/auth-wrapper-background';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {useTranslations} from 'next-intl';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
 import SignupForm from './signup-form';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const SignupWrapper = (): React.ReactNode => {
 	const t = useTranslations('auth');
@@ -15,7 +17,7 @@ const SignupWrapper = (): React.ReactNode => {
 				<SignupForm />
 				<Group gap="sm">
 					<Text>{t('already_have_account')}</Text>
-					<JbLink href={ROUTES.LOGIN}>{t('sign_in')}</JbLink>
+					<KbLink href={ROUTES.LOGIN}>{t('sign_in')}</KbLink>
 				</Group>
 			</Stack>
 		</AuthWrapperBackground>

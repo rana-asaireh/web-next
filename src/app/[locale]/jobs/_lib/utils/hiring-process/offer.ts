@@ -1,11 +1,10 @@
 import {mutate} from 'swr';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {IJobDoc} from '@jobs/_lib/models/job-doc';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
-import {getDataTranslation} from '@/core/utils/general';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {Variant} from '@/core/ui/components/jb-button/models/jb-button.type';
+import {ITranslatedEntity, Variant} from '@bloovo/web-core/ui';
+import {getDataTranslation, formatFloatNumber} from '@bloovo/web-core/utils';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const revalidateProcessLogs = ({
 	applicationId
@@ -72,7 +71,11 @@ export const getOfferLettersSideCardData = ({
 		},
 		{
 			label: t('expected_monthly_salary'),
-			value: `${applicant?.expectedMonthSalary || ' - '}`
+			value: applicant?.expectedMonthSalary
+				? formatFloatNumber({
+					value: applicant.expectedMonthSalary
+				})
+				: ' - '
 		}
 	];
 };

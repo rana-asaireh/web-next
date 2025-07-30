@@ -1,13 +1,15 @@
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
-import {showDangerToast, showSuccessToast} from '@/core/utils/notifications';
-import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useSearchParams} from 'next/navigation';
-import {Errors} from '@core/models/error.class';
 import {useState} from 'react';
 import dayjs from 'dayjs';
 import {FieldValues, useFormContext} from 'react-hook-form';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {
+	kbFetch,
+	showDangerToast,
+	showSuccessToast
+} from '@bloovo/web-core/utils';
 
 export const useDashboardReport = ({
 	t
@@ -52,7 +54,7 @@ export const useDashboardReport = ({
 				...additionalParams
 			}).toString();
 
-			await jbFetch(
+			await kbFetch(
 				`${API_LINKS.DASHBOARD_REPORT}?${generateExportDashboardQuery}`
 			);
 			showSuccessToast({

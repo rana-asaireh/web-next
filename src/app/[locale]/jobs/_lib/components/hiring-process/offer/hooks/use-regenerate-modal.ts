@@ -1,7 +1,7 @@
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
 import {useState, useCallback} from 'react';
 import {IOffer} from '@jobs/_lib/models/hiring-process/offer.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
 
 const useRegenerateModal = ({
 	regenerateOfferCallback,

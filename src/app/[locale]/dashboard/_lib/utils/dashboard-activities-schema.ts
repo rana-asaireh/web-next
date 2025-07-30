@@ -1,12 +1,12 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbSegmentedControl} from '@/core/ui/components/jb-segmented-control/models/jb-segmented-control.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbSegmentedControl} from '@bloovo/web-core/ui';
 
 export const getDashboardSegmentedActivitiesSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbSegmentedControl => {
+}): IKbSegmentedControl => {
 	return {
 		name: 'timeRange',
 		inputType: INPUT_TYPE.SEGMENTED_CONTROL,

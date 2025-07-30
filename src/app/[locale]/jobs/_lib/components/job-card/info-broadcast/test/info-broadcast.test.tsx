@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen, fireEvent} from '@testing-library/react';
-import {renderWithMantineProvider} from '@core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import BodyInfoBroadcast from '@jobs/_lib/components/job-card/info-broadcast/info-broadcast-body';
 
 jest.mock('next-intl', () => ({

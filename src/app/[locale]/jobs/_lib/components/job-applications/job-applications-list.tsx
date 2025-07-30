@@ -2,24 +2,27 @@
 
 import React from 'react';
 import {Box, CardSection, Flex, Grid, GridCol, Stack} from '@mantine/core';
-import JbListPrimaryCard from '@core/ui/components/jb-list-primary-card/jb-list-primary-card';
 import ApplicationMiniInfoCard from '@jobs/_lib/components/job-applications/application-mini-info-card';
 import ApplicationCardHeader from '@jobs/_lib/components/job-applications/application-card-header';
 import ApplicationSkillsProgress from '@jobs/_lib/components/job-applications/applicant-skills';
-import JbRing from '@/core/ui/components/jb-ring/jb-ring';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
-import JbPagination from '@/core/ui/components/jb-pagination/jb-pagination';
 import JobsUserInfoCardWrapper from '@jobs/_lib/components/user-info-card/jobs-user-info-card-wrapper';
-import JbNoResultWrapper from '@/core/ui/components/jb-no-result-found/jb-no-result-wrapper';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
-import JbNumberOfListItems from '@core/ui/components/jb-number-of-list-items/jb-number-of-list-items';
-import {CURSOR_TYPES, USER_TYPE} from '@core/constants/general';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {CURSOR_TYPES} from '@bloovo/web-core/constants';
+import {
+	KbListPrimaryCard,
+	KbRing,
+	KbNoResultWrapper
+} from '@bloovo/web-core/ui';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {KbNumberOfListItems} from '@core-adapter/_lib/components/kb-number-of-list-items/kb-number-of-list-items';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const JobApplicationsList = ({
 	searchParams
@@ -28,7 +31,7 @@ const JobApplicationsList = ({
 }): React.ReactNode => {
 	const t = useTranslations('jobs');
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data} = useJbFetch<IJobApplications>({
+	const {data} = useKbFetch<IJobApplications>({
 		url: JOBS_API_LINKS.JOB_APPLICATIONS_LIST + queryString,
 		swrOptions: {
 			revalidateOnMount: true
@@ -51,11 +54,17 @@ const JobApplicationsList = ({
 				<Stack gap="sm">
 					{data?.docs?.map(
 						(
-							{_id, jobseeker, currentStage, matchingScore},
+							{
+								_id,
+								jobseeker,
+								currentStage,
+								matchingScore,
+								jobPost: jobPostId
+							},
 							index
 						) => {
 							return (
-								<JbListPrimaryCard
+								<KbListPrimaryCard
 									key={_id}
 									headerChildren={
 										<ApplicationCardHeader
@@ -69,10 +78,14 @@ const JobApplicationsList = ({
 											deletedJobseeker={
 												jobseeker?.deleted
 											}
+											jobPostId={jobPostId}
+											isPasswordUpdated={
+												jobseeker?.isPasswordUpdated
+											}
 										/>
 									}
 								>
-									<JbLink
+									<KbLink
 										key={_id}
 										href={hiringProcessLink({_id})}
 										cursor={cursorType}
@@ -90,7 +103,7 @@ const JobApplicationsList = ({
 													gap="sm"
 													my="sm"
 												>
-													<JbRing
+													<KbRing
 														label={t(
 															'ai_matching_percentage'
 														)}
@@ -100,7 +113,7 @@ const JobApplicationsList = ({
 												</Flex>
 											</GridCol>
 										</Grid>
-									</JbLink>
+									</KbLink>
 									<CardSection
 										withBorder
 										inheritPadding
@@ -123,7 +136,7 @@ const JobApplicationsList = ({
 											/>
 										</CardSection>
 									)}
-								</JbListPrimaryCard>
+								</KbListPrimaryCard>
 							);
 						}
 					)}
@@ -134,11 +147,11 @@ const JobApplicationsList = ({
 						align="center"
 						gap="sm"
 					>
-						<JbNumberOfListItems
+						<KbNumberOfListItems
 							label={t('number_of_candidates')}
 							total={data.total}
 						/>
-						<JbPagination
+						<KbPagination
 							page={data.page}
 							pages={data.pages}
 							queryString={queryString}
@@ -146,7 +159,7 @@ const JobApplicationsList = ({
 					</Flex>
 				</Stack>
 			) : (
-				<JbNoResultWrapper />
+				<KbNoResultWrapper />
 			)}
 		</Box>
 	);

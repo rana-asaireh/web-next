@@ -1,9 +1,7 @@
 'use client';
 
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Card, Group, Stack, Text} from '@mantine/core';
-import {formatDate} from '@/core/utils/time';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	formatCountryCityLabel,
@@ -11,13 +9,18 @@ import {
 } from '@jobs/_lib/utils/job-card';
 import {IJobsList} from '@jobs/_lib/models/jobs-list';
 import {useLocale, useTranslations} from 'next-intl';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOB_STATUS} from '@jobs/_lib/constants/constants';
 import JobsAwaitChangesMessage from '@jobs/_lib/components/jobs-await-changes-message/jobs-await-changes-message';
-import {getNameTranslation} from '@/core/utils/general';
-import JbUserPicture from '@core/ui/components/jb-user-picture/jb-user-picture';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_TYPE} from '@core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {
+	LANGUAGES_ABBREVIATION,
+	LanguagesAbbreviations
+} from '@bloovo/web-core/models';
+import {KbUserPicture} from '@bloovo/web-core/ui';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
 
 const JobCardBody = ({
 	index,
@@ -27,8 +30,8 @@ const JobCardBody = ({
 	queryString?: string;
 }): React.ReactNode => {
 	const t = useTranslations('jobs');
-	const locale = useLocale();
-	const {data} = useJbFetch<IJobsList>({
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
+	const {data} = useKbFetch<IJobsList>({
 		url: `${JOBS_API_LINKS.JOBS_LIST}${queryString}`
 	});
 	const {
@@ -38,10 +41,14 @@ const JobCardBody = ({
 		unsavedChanges,
 		updatedAt,
 		companyLogo,
-		companyName
+		companyTranslations
 	} = data?.docs?.[index] || {};
 
-	const jobStatusEmployer = getNameTranslation({
+	const {getTranslatedCompanyName} = useCompanyData();
+	const companyName = getTranslatedCompanyName({
+		companyName: companyTranslations
+	});
+	const jobStatusEmployer = getFieldTranslation({
 		field: jobStatus,
 		locale: 'EN'
 	});
@@ -67,7 +74,7 @@ const JobCardBody = ({
 							radius="sm"
 							withBorder
 						>
-							<JbUserPicture
+							<KbUserPicture
 								iconSize={80}
 								userPictureData={{
 									srcImage: companyLogo
@@ -122,14 +129,14 @@ const JobCardBody = ({
 				size="sm"
 				c={getJobStatusColor({
 					status:
-						getNameTranslation({
+						getFieldTranslation({
 							field: jobStatus,
 							locale: 'EN'
 						}) || ''
 				})}
 				fw="bold"
 			>
-				{getNameTranslation({
+				{getFieldTranslation({
 					field: jobStatus,
 					locale: locale.toUpperCase()
 				})}

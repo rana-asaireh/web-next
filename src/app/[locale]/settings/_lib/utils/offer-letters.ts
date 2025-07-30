@@ -1,4 +1,4 @@
-import {revalidateByExactMatchApiKeys} from '@/core/utils/swr';
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {OFFERS_SETTINGS_API_LINKS} from '../constants/api';
 import {mutate} from 'swr';
 

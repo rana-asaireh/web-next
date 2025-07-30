@@ -1,6 +1,6 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {Flex, Text} from '@mantine/core';
-import {formatDate, getFormattedDateDifference} from '@core/utils/time';
+import {formatDate, getFormattedDateDifference} from '@bloovo/web-core/utils';
 
 const JobseekerDateFormater = ({
 	endDate,
@@ -14,6 +14,8 @@ const JobseekerDateFormater = ({
 	const t = useTranslations('job_seeker');
 	const locale = useLocale();
 	const isPresentStatus = isPresent || !endDate;
+
+	if (!startDate && !endDate) return <Text size="sm"> - </Text>;
 
 	return (
 		<>

@@ -1,10 +1,10 @@
 import React, {ReactNode} from 'react';
 import {Stack, ThemeIcon} from '@mantine/core';
 import {IconMenu3} from '@tabler/icons-react';
-import JbDrawer from '@core/ui/components/jb-drawer/jb-drawer';
 import {useDisclosure} from '@mantine/hooks';
 import AuthUnauthorizedLinks from '@auth/_lib/components/auth-layout/auth-unauthorized-links';
 import PublicLayoutDrawer from '@public-module/_lib/components/public-layout/public-layout-drawer';
+import {KbDrawer} from '@bloovo/web-core/ui';
 
 const MainLayoutHeaderUnauthorizedUserMenuMobile = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
@@ -20,7 +20,7 @@ const MainLayoutHeaderUnauthorizedUserMenuMobile = (): ReactNode => {
 				<IconMenu3 />
 			</ThemeIcon>
 
-			<JbDrawer
+			<KbDrawer
 				onClose={close}
 				opened={opened}
 				withHeader={false}
@@ -31,7 +31,7 @@ const MainLayoutHeaderUnauthorizedUserMenuMobile = (): ReactNode => {
 						<AuthUnauthorizedLinks size="24" onClose={close} />
 					</Stack>
 				</PublicLayoutDrawer>
-			</JbDrawer>
+			</KbDrawer>
 		</>
 	);
 };

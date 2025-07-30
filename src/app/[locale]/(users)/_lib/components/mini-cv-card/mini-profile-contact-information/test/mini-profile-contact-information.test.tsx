@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@core/utils/testing/render';
 import {useTranslations} from 'next-intl';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import MiniProfileContactInformation from '@users/_lib/components/mini-cv-card/mini-profile-contact-information/mini-profile-contact-information';
 
 jest.mock('next-intl', () => ({

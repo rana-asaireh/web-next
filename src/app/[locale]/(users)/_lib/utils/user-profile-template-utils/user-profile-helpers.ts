@@ -1,21 +1,26 @@
 /* eslint-disable max-lines */
-import {infoColorsArray, miscColorsArray} from '@core/ui/theme/constants';
 import jsPDF from 'jspdf';
-import {
-	getDataTranslation,
-	getValidUserPicture,
-	isTextArabic
-} from '@core/utils/general';
-import {formatDate} from '@core/utils/time';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {convertImageToBase64, getStreamableFileUrl} from '@core/utils/files';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import facebookIcon from '@public/images/social/facebook.svg';
 import instagramIcon from '@public/images/social/instagram.svg';
 import linkedInIcon from '@public/images/social/linkedin.svg';
 import xIcon from '@public/images/social/x.svg';
 import {AlignType} from '@users/_lib/models/user-profile-template.type';
+import bgFemale from '@public/images/bg/female.webp';
+import bgMale from '@public/images/bg/male.webp';
+import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
+import {
+	convertImageToBase64,
+	formatDate,
+	getDataTranslation,
+	getStreamableFileUrl,
+	getValidUserPicture,
+	isTextArabic
+} from '@bloovo/web-core/utils';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {ISharedProfileCard} from '@users/_lib/models/shared-profile.interface';
+import {useTranslations} from 'next-intl';
 
 export const getPositionX = ({
 	positionX,
@@ -384,7 +389,7 @@ export const getUserPicture = ({
 		? getStreamableFileUrl({id: profilePicture})
 		: undefined;
 
-	return getValidUserPicture({pictureUrl, gender});
+	return getValidUserPicture({pictureUrl, gender, bgFemale, bgMale});
 };
 
 export const addTitleWithDateHelper = ({
@@ -437,6 +442,30 @@ export const addTitleWithDateHelper = ({
 	return positionY;
 };
 
+export const getSharedProfileCards = (
+	cvUrl: string | undefined,
+	profileVideoUrl: string | undefined,
+	t: ReturnType<typeof useTranslations>,
+	SHARED_PROFILE_ICONS: Record<string, string>,
+	openVideoModal: () => void
+): ISharedProfileCard[] =>
+	[
+		cvUrl && {
+			key: 'cv',
+			label: t('my_cv'),
+			iconSrc: SHARED_PROFILE_ICONS.CV,
+			url: cvUrl,
+			alt: 'CV Icon'
+		},
+		profileVideoUrl && {
+			key: 'video',
+			label: t('my_video'),
+			iconSrc: SHARED_PROFILE_ICONS.VIDEO,
+			onClick: openVideoModal,
+			alt: 'Video Icon'
+		}
+	].filter(Boolean) as ISharedProfileCard[];
+
 /*Sections Methods*/
 
 export const addPageDesign = async ({
@@ -487,7 +516,8 @@ export const getContactInformation = async ({
 	pageWidth,
 	isArabic,
 	currentHeight,
-	align
+	align,
+	t
 }: {
 	positionX: number;
 	doc: jsPDF;
@@ -497,11 +527,12 @@ export const getContactInformation = async ({
 	isArabic: boolean;
 	currentHeight: number;
 	align: AlignType;
+	t: ITranslateFunction;
 }): Promise<void> => {
 	//this is the list of contact information, added in new array to loop into exist one only
 	const contactInfo = [
 		data?.currentCityOfResidence && data?.currentCountryOfResidence
-			? `${getValueByKey({key: data?.currentCityOfResidence, locale})}, ${getValueByKey({key: data?.currentCountryOfResidence, locale})}`
+			? `${getValueByKey({key: data?.currentCityOfResidence, locale})}${t('comma')} ${getValueByKey({key: data?.currentCountryOfResidence, locale})}`
 			: null,
 		data?.email || null,
 		data?.mobileNumber || null

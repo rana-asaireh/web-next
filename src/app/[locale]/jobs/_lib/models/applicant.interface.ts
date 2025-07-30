@@ -1,8 +1,8 @@
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
 import {ILanguages, ISkill} from './job-doc';
 import {ISocialLinks} from '@users/_lib/models/employer-profile.interface';
 import {AssessmentStatus} from '@users/_lib/models/applicant-data.enum';
-import {IFileResponseWithInfo} from '@/core/models/api-response.interface';
+import {IFileResponseWithInfo} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 export interface IApplicant {
 	_id: string;

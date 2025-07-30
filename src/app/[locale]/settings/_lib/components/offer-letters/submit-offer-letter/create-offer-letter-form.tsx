@@ -3,21 +3,22 @@
 import {Box, Card, Divider, Grid, GridCol, Text} from '@mantine/core';
 import {ReactNode} from 'react';
 import OfferLetterVariablesList from '@settings/_lib/components/offer-letters/offer-letter-variables-list';
-import {FormProvider, useForm} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {
 	getOfferLetterEditorSchema,
 	getOfferLetterNameSchema
 } from '@settings/_lib/utils/offer-letter-schema';
 import {useTranslations} from 'next-intl';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import OfferLetterEditor from '../offer-letter-editor';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import useOfferLetter from '../hooks/use-offer-letter';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
 import {IOfferLetterPayload} from '../models/offer-letter.interface';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {
+	KbInputsRenderer,
+	KbBlockquoteMessage,
+	KbButton
+} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const CreateOfferLetterForm = (): ReactNode => {
 	const t = useTranslations('offer_letters');
@@ -25,12 +26,8 @@ const CreateOfferLetterForm = (): ReactNode => {
 	const {submitOfferLetter, loadingSubmit, error} = useOfferLetter({t});
 
 	const allSchemas = [offerLetterNameSchema, getOfferLetterEditorSchema({t})];
-	const methods = useForm<IOfferLetterPayload>({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: allSchemas
-			})
-		)
+	const methods = useZodForm<IOfferLetterPayload>({
+		inputSchema: allSchemas
 	});
 
 	const onSubmitOfferLetter = async (data: IOfferLetterPayload) => {
@@ -44,7 +41,7 @@ const CreateOfferLetterForm = (): ReactNode => {
 					<GridCol span={{sm: 5, md: 3.5}}>
 						<Card shadow="sm" radius="md" px={0}>
 							<Box px="lg" mb="md">
-								<JbInputsRenderer
+								<KbInputsRenderer
 									inputSchema={offerLetterNameSchema}
 								/>
 							</Box>
@@ -58,16 +55,16 @@ const CreateOfferLetterForm = (): ReactNode => {
 							<Divider />
 							{error?.message && (
 								<Box mt="md">
-									<JbBlockquoteMessage>
+									<KbBlockquoteMessage>
 										<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 											{error?.message}
 										</Text>
-									</JbBlockquoteMessage>
+									</KbBlockquoteMessage>
 								</Box>
 							)}
 							<Grid justify="flex-end" align="center" p="lg">
 								<GridCol span={2}>
-									<JbButton
+									<KbButton
 										schema={{
 											fullWidth: true,
 											label: t('save'),

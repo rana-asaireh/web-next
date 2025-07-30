@@ -6,7 +6,7 @@ import {Container, Loader, Stack, Text, Title} from '@mantine/core';
 import AuthCardHeader from '@auth/_lib/components/auth-card-header/auth-card-header';
 import {useTranslations} from 'next-intl';
 import ChangePasswordForm from '@auth/_lib/components/forget-password/change-password-form';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useSearchParams} from 'next/navigation';
 import {useChangePassword} from '@auth/_lib/hooks/use-change-password';
 

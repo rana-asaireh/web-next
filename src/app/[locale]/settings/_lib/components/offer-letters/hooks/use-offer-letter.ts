@@ -1,10 +1,7 @@
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
-import useError from '@hooks/use-error';
-import {Errors} from '@core/models/error.class';
 import {useParams, useRouter} from 'next/navigation';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IOfferLetter,
@@ -14,8 +11,9 @@ import {
 	revalidateOfferLettersList,
 	revalidateOfferLettersListByKeys
 } from '@settings/_lib/utils/offer-letters';
-import {showSuccessToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 const useOfferLetter = ({
 	t
@@ -47,7 +45,7 @@ const useOfferLetter = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 
-	const {data, isLoading} = useJbFetch<IOfferLetter>({
+	const {data, isLoading} = useKbFetch<IOfferLetter>({
 		url: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTER}`.replace(
 			'{id}',
 			offerLetterId
@@ -63,7 +61,7 @@ const useOfferLetter = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			const response = await jbFetch<IOfferLetter>(
+			const response = await kbFetch<IOfferLetter>(
 				offerLetterId
 					? OFFERS_SETTINGS_API_LINKS.EDIT_OFFER_LETTER.replace(
 						'{id}',
@@ -99,7 +97,7 @@ const useOfferLetter = ({
 		queryString?: string;
 	}): Promise<void> => {
 		try {
-			await jbFetch(
+			await kbFetch(
 				`${OFFERS_SETTINGS_API_LINKS.DELETE_OFFER_LETTER.replace('{id}', offerLetterId)}?restore=${restore}`,
 				{
 					method: 'DELETE'

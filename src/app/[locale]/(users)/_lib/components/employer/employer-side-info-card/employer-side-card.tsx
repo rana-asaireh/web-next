@@ -3,15 +3,14 @@
 import React from 'react';
 import {Box, Divider, Title} from '@mantine/core';
 import EmployerSideCardContentBody from './employer-side-card-content-body';
-import JbMap from '@/core/ui/components/jb-map/jb-map';
 import {
 	getEmployerProfileDetails,
 	getEmployerLocation
 } from '@users/_lib/utils/employer-profile';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
 import {useLocale, useTranslations} from 'next-intl';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
 import useFetchEmployerData from '@users/_lib/hooks/use-fetch-employer-data';
+import {ITranslations, KbMap} from '@bloovo/web-core/ui';
 
 const EmployerSideCard = (): React.ReactNode => {
 	const t = useTranslations('employer');
@@ -30,7 +29,7 @@ const EmployerSideCard = (): React.ReactNode => {
 				{t('location')}
 			</Title>
 			<Box>
-				<JbMap
+				<KbMap
 					address={getEmployerLocation({
 						profileData: employerData as IEmployer
 					})}

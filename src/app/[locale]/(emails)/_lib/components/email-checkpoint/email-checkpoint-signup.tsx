@@ -1,17 +1,17 @@
 import React, {ReactNode} from 'react';
 import {ThemeIcon, Title} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
 import {IconCheckbox} from '@tabler/icons-react';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import JbPageFeedback from '@/core/ui/components/jb-page-feedback/jb-page-feedback';
+import KbPageFeedback from '@emails/_lib/components/kb-page-feedback/kb-page-feedback';
 
 const EmailCheckPointSignup: () => ReactNode = () => {
 	const t = useTranslations('auth');
 	const buttonTitle = t('go_to_login');
 
 	return (
-		<JbPageFeedback
+		<KbPageFeedback
 			title={
 				<Title
 					order={3}

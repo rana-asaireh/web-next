@@ -1,6 +1,5 @@
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {getValidVideoUrl} from '@/core/utils/files';
-import {showWarningToast} from '@/core/utils/notifications';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getValidVideoUrl, showWarningToast} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
 import {useState} from 'react';
 

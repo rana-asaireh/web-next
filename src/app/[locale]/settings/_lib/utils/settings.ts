@@ -1,7 +1,7 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 const getDefaultOptions = ({t}: {t: ITranslateFunction}) => [
 	{id: 'all', value: 'all', label: t('all')},
@@ -15,13 +15,14 @@ export const getDropdownDynamicStatusSearchSchema = ({
 	name
 }: {
 	t: ITranslateFunction;
-	options?: IJbOption[];
+	options?: IKbOption[];
 	name: string;
 }): InputSchema => {
 	return {
 		name,
 		clearable: false,
 		inputType: INPUT_TYPE.SELECT,
+		SWRConfig,
 		placeholder: t('select'),
 		options: options || getDefaultOptions({t})
 	};

@@ -1,6 +1,6 @@
 import {HIRING_PROCESS_STAGES_COMPONENTS_MAP} from '@jobs/_lib/constants/hiring-process';
 import {IHiringProcessStagePayload} from '@jobs/_lib/models/hiring-process/hiring-process-stages.interface';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {HIRING_PROCESS_STATUS} from '@jobs/_lib/constants/hiring-process';
 import {HiringProcessStage} from '@jobs/_lib/models/hiring-process.type';
 import {
@@ -8,7 +8,7 @@ import {
 	JOBS_API_LINKS
 } from '@jobs/_lib/constants/apis';
 import {mutate} from 'swr';
-import {revalidateByBaseApiKeys} from '@core/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const getHiringProcessStageActiveComponent = (
 	hiringProcessStage?: HiringProcessStage
@@ -67,20 +67,4 @@ export const revalidateRatings = ({
 	mutate(
 		`${HIRING_PROCESS_API_LINKS.GET_RATINGS}?jobApplication=${applicationId as string}`
 	);
-};
-
-export const formatReviwerRateName = ({
-	ratingEmployerFullName,
-	companyName,
-	fullName
-}: {
-	ratingEmployerFullName?: string;
-	companyName?: string;
-	fullName?: string;
-}): string => {
-	return `${
-		companyName
-			? ratingEmployerFullName + ` (${companyName})`
-			: fullName || ''
-	}`;
 };

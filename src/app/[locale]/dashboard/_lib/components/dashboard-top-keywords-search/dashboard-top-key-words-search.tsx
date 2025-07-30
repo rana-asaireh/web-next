@@ -1,18 +1,21 @@
 import React, {ReactNode} from 'react';
 import {Box, Divider, Group, Skeleton, Stack, Text} from '@mantine/core';
-import JbStatisticCard from '@core/ui/components/jb-statistic-card/jb-statistic-card';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import JbButton from '@core/ui/components/jb-button/jb-button';
-import DashboardIconInfoCard from '@locale/dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
+import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconSearch} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@hooks/use-jb-fetch';
-import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
-import {IDashboardTopKeywordsSearch} from '@locale/dashboard/_lib/models/dsahboard-top-keywords-search.interface';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {IDashboardTopKeywordsSearch} from '@dashboard/_lib/models/dashboard-top-keywords-search.interface';
 import {useRouter, useSearchParams} from 'next/navigation';
-import {DASHBOARD_ROUTES} from '@locale/dashboard/_lib/constants/constants';
-import JbNoResultWrapper from '@core/ui/components/jb-no-result-found/jb-no-result-wrapper';
-import {formatNumber} from '@/core/utils/general';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {useCurrentUser} from '@providers/current-user-provider';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {formatNumber} from '@bloovo/web-core/utils';
+import {
+	KbButton,
+	KbNoResultWrapper,
+	KbStatisticCard
+} from '@bloovo/web-core/ui';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const DashboardTopKeyWordsSearch = (): ReactNode => {
 	const searchParams = useSearchParams();
@@ -21,7 +24,7 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 		['category', 'candidate-search']
 	])?.toString();
 	const t = useTranslations('dashboard');
-	const {data, isLoading} = useJbFetch<IDashboardTopKeywordsSearch>({
+	const {data, isLoading} = useKbFetch<IDashboardTopKeywordsSearch>({
 		url: `${API_LINKS.CANDIDATE_SEARCH}?${queryString}`,
 		swrOptions: {
 			revalidateOnMount: true
@@ -29,16 +32,20 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 	});
 	const router = useRouter();
 
-	const topKeywordsSearchBuckets = data?.topKeyword.buckets;
+	const topKeywordsSearchBuckets = data?.topKeyword?.buckets;
 	const topKeywordsSearchBucketsLength = topKeywordsSearchBuckets?.length;
-
 	const canShowMoreButton = Number(topKeywordsSearchBucketsLength) > 2;
+
+	const {user} = useCurrentUser();
+	const topKeywordsSearchPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(
+		user?.type
+	);
 
 	return (
 		<>
 			<Divider mx="-md" />
 			<Box py="md">
-				<JbStatisticCard
+				<KbStatisticCard
 					label={t('no_of_searches_in_candidate_search')}
 					value={formatNumber({value: data?.total?.value})}
 					isLoading={isLoading}
@@ -50,16 +57,14 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 					{t('top_keywords_searched')}
 				</Text>
 				{!isLoading && canShowMoreButton && (
-					<JbButton
+					<KbButton
 						schema={{
 							label: t('more'),
 							variant: 'default',
 							fullWidth: false
 						}}
-						onClick={() =>
-							router.push(DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH)
-						}
-					></JbButton>
+						onClick={() => router.push(topKeywordsSearchPage)}
+					/>
 				)}
 				{isLoading && <Skeleton w={60} h={40} />}
 			</Group>
@@ -69,21 +74,29 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 				{!isLoading &&
 					topKeywordsSearchBuckets
 						?.slice(0, 2)
-						?.map(({key, doc_count}) => (
-							<DashboardIconInfoCard
-								key={key}
-								Icon={IconSearch}
-								value={doc_count}
-								title={key}
-							></DashboardIconInfoCard>
-						))}
+						?.map(
+							({
+								key,
+								doc_count
+							}: {
+								key: string;
+								doc_count: string;
+							}) => (
+								<DashboardIconInfoCard
+									key={`${doc_count}${key}`}
+									Icon={IconSearch}
+									value={doc_count}
+									title={key}
+								></DashboardIconInfoCard>
+							)
+						)}
 				{!isLoading && !topKeywordsSearchBucketsLength && (
-					<JbNoResultWrapper />
+					<KbNoResultWrapper />
 				)}
 				{isLoading &&
 					[...Array(2)]?.map((key, index) => (
 						<DashboardIconInfoCard
-							key={index}
+							key={`${index}${key}`}
 							Icon={IconSearch}
 							isLoading={isLoading}
 							title={key}

@@ -1,5 +1,5 @@
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isEmployee, isEmployer} from '@users/employer/_guards/guard';
+import {isEmployer, isEmployee} from '@users/_lib/utils/user-type';
 import {
 	extractUserPermissionsKeys,
 	hasPermissions

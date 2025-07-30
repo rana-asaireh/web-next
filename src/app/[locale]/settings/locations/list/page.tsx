@@ -10,8 +10,8 @@ import AddLocationItemForm from '@settings/_lib/components/dropdown-values/locat
 
 import EditLocationItemForm from '@settings/_lib/components/dropdown-values/locations/location-form/edit-location-item-form';
 import {ILocation} from '@settings/_lib/models/locations-interface';
-import {IJbListCardItem} from '@/core/ui/components/jb-list-secondary-card/models/jb-list-secondary-card-interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 const LocationsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -20,7 +20,9 @@ const LocationsPage = (props: {
 	const t = useTranslations('locations');
 	const [openAddLocation, setOpenAddLocation] = useState(false);
 	const [openEditLocation, setOpenEditLocation] = useState(false);
-	const [locationItem, setLocationItem] = useState<IJbListCardItem>();
+	const [locationItem, setLocationItem] = useState<
+		IKbListCardItem | ILocation
+	>();
 
 	const {deleteLocationItem} = useLocationItemForm({t});
 
@@ -29,7 +31,7 @@ const LocationsPage = (props: {
 		item
 	}: {
 		actionType: string;
-		item: IJbListCardItem;
+		item: IKbListCardItem;
 	}) => {
 		await deleteLocationItem({
 			restore: actionType != 'delete',
@@ -37,7 +39,7 @@ const LocationsPage = (props: {
 		});
 	};
 
-	const onClickEditButton = async ({item}: {item: IJbListCardItem}) => {
+	const onClickEditButton = async ({item}: {item: IKbListCardItem}) => {
 		setLocationItem(item);
 		setOpenEditLocation(true);
 	};

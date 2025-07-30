@@ -1,8 +1,8 @@
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
-import {ITranslateFunction} from '@core/models/translation.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {useFormContext} from 'react-hook-form';
 
 const useSubmitJobSkills = (): {
-	// Used to get the name of field that is used in useFieldArray({name: 'skills'});
 	getFieldArray: ({
 		schema,
 		index,
@@ -14,7 +14,11 @@ const useSubmitJobSkills = (): {
 		key: string;
 		t: ITranslateFunction;
 	}) => InputSchema;
+	syncFieldState: ({index, key}: {index: number; key: string}) => void;
 } => {
+	const {getValues, setValue} = useFormContext();
+
+	// Used to get the name of field that is used in useFieldArray({name: 'skills'});
 	const getFieldArray = ({
 		schema,
 		index,
@@ -53,8 +57,17 @@ const useSubmitJobSkills = (): {
 		};
 	};
 
+	// This function is used to sync the state of the field with the form values.
+	// It ensures that the field value is updated in the form context when the input changes.
+	const syncFieldState = ({index, key}: {index: number; key: string}) => {
+		const keyName = `skills.${index}.${key}`;
+		const keyValue = getValues(keyName) || '';
+		setValue(keyName, keyValue);
+	};
+
 	return {
-		getFieldArray
+		getFieldArray,
+		syncFieldState
 	};
 };
 

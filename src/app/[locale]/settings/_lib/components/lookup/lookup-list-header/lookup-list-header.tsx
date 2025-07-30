@@ -1,12 +1,13 @@
 'use client';
 
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {Flex, Title} from '@mantine/core';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {IconPlus} from '@tabler/icons-react';
-import {USER_TYPE} from '@/core/constants/general';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const LookupListHeader = ({
 	revalidateApiKey,
@@ -30,22 +31,22 @@ const LookupListHeader = ({
 				<Title order={3}>{t('title')}</Title>
 				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
-					<JbButton
-						schema={{
-							label: t('add_new_button'),
-							fullWidth: false,
-							leftSection: <IconPlus size={20} stroke={2} />,
-							requiredPermissions,
-							allowedUserTypes: [
-								USER_TYPE.EMPLOYER,
-								USER_TYPE.ADMIN
-							]
-						}}
-						onClick={onClickAddButton}
-					/>
+					<KbProtectedButton
+						requiredPermissions={requiredPermissions}
+						allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+					>
+						<KbButton
+							schema={{
+								label: t('add_new_button'),
+								fullWidth: false,
+								leftSection: <IconPlus size={20} stroke={2} />
+							}}
+							onClick={onClickAddButton}
+						/>
+					</KbProtectedButton>
 				</Flex>
 			</Flex>
-			<TopSearchPrimaryInput />
+			<KbTopSearchPrimaryInput />
 		</>
 	);
 };

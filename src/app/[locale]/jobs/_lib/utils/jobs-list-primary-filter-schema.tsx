@@ -1,12 +1,12 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {ITranslateFunction} from '@core/models/translation.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
 
 export const jobsListPrimaryFilterSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => [
+}): IKbPrimaryFiltersSchema[] => [
 	{
 		inputType: INPUT_TYPE.CHECKBOX,
 		name: 'country',

@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
 import AuthCardHeader from '../auth-card-header';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {MantineSize, Text, Title} from '@mantine/core';
 
 describe('AuthCardHeader Component', () => {

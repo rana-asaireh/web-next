@@ -1,5 +1,5 @@
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import ListCountPreview from '@jobs/_lib/components/list-count-preview/list-count-preview';
 
 describe('ListCountPreview', () => {

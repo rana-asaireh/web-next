@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import SignupWrapper from '@auth/_lib/components/signup/signup-wrapper';
 
@@ -23,7 +23,7 @@ jest.mock('../signup-form', () => ({
 	default: () => <div data-testid="signup-form">Signup Form</div>
 }));
 
-jest.mock('@/core/ui/components/jb-link/jb-link', () => ({
+jest.mock('@bloovo/web-core/ui', () => ({
 	__esModule: true,
 	default: ({children, href}: {children: React.ReactNode; href: string}) => (
 		<a href={href}>{children}</a>

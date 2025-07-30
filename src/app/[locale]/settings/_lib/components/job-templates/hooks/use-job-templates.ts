@@ -1,6 +1,3 @@
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
@@ -11,9 +8,10 @@ import {
 	revalidateJobTemplateListAfterDelete
 } from '@settings/_lib/utils/job-templates';
 import {IUseJobTemplate} from '../models/job-templates-interface';
-import {ISingleErrorMessage} from '@/core/models/error.interface';
 import {useTranslations} from 'next-intl';
-import {showSuccessToast} from '@/core/utils/notifications';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors, ISingleErrorMessage} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 export const useJobTemplates = (): IUseJobTemplate => {
 	const [loading, setLoading] = useState(false);
@@ -24,7 +22,7 @@ export const useJobTemplates = (): IUseJobTemplate => {
 		resetErrors();
 		setLoading(true);
 		try {
-			await jbFetch(JOB_TEMPLATES_LINKS.CREATE_JOB_TEMPLATE, {
+			await kbFetch(JOB_TEMPLATES_LINKS.CREATE_JOB_TEMPLATE, {
 				method: 'POST',
 				payload: {...data}
 			});
@@ -50,7 +48,7 @@ export const useJobTemplates = (): IUseJobTemplate => {
 		restore: boolean;
 	}): Promise<void> => {
 		try {
-			await jbFetch(
+			await kbFetch(
 				`${JOB_TEMPLATES_LINKS.DELETE_JOB_TEMPLATE(templateId)}?restore=${restore}`,
 				{
 					method: 'DELETE'
@@ -74,7 +72,7 @@ export const useJobTemplates = (): IUseJobTemplate => {
 		resetErrors();
 		setLoading(true);
 		try {
-			await jbFetch(
+			await kbFetch(
 				JOB_TEMPLATES_LINKS.UPDATE_JOB_TEMPLATE(jobTemplateId),
 				{
 					method: 'PUT',

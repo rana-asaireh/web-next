@@ -1,21 +1,23 @@
 'use client';
 
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
 import {Stack, Text} from '@mantine/core';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {ILocation} from '@settings/_lib/models/locations-interface';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {getLocationSchemaForm} from '@settings/_lib/utils/locations-schema';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import {handleFormErrors} from '@/core/error/error';
-import {removeEmptyFields} from '@/core/utils/other/form';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
 import {useEffect} from 'react';
 import {useLocationItemForm} from './hooks/use-location-item-form';
-import JbMap from '@/core/ui/components/jb-map/jb-map';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	KbModal,
+	KbInputsRenderer,
+	KbMap,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import {removeEmptyFields} from '@bloovo/web-core/utils';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const EditLocationItemForm = ({
 	opened,
@@ -40,12 +42,8 @@ const EditLocationItemForm = ({
 				closeLocationModal: close
 			});
 	};
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: schemaForm
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: schemaForm
 	});
 	const address = methods.watch('mapLocation');
 
@@ -55,7 +53,7 @@ const EditLocationItemForm = ({
 
 	return (
 		<FormProvider {...methods}>
-			<JbModal
+			<KbModal
 				modalSchema={{
 					size: 'sm',
 					growSubmitButtons: true,
@@ -70,25 +68,26 @@ const EditLocationItemForm = ({
 					handleEdit,
 					handleFormErrors
 				)}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<Stack>
 					{schemaForm.map((schema) => (
-						<JbInputsRenderer
+						<KbInputsRenderer
 							inputSchema={schema}
 							key={schema.name}
 						/>
 					))}
-					<JbMap address={address} />
+					<KbMap address={address} />
 				</Stack>
 
 				{error?.message && (
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 							{error?.message}
 						</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				)}
-			</JbModal>
+			</KbModal>
 		</FormProvider>
 	);
 };

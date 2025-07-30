@@ -1,5 +1,7 @@
 {
   "dashboard": {
+  
+    "employer_name_placeholder": "Enter Employer Name",
     "export":"Export",
     "generate_report":"Generating Report",
     "generate_report_description":"Your exported dashboard data report is being generated, and will be sent to your email once done.",

@@ -1,15 +1,19 @@
-import JbRate from '@/core/ui/components/jb-rate/jb-rate';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {Badge, Group, Stack, Text, Title} from '@mantine/core';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {Badge, Group, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import classes from './styles/rating.module.css';
+import {KbRate} from '@bloovo/web-core/ui';
+import ReviewerNameTitle from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/reviewer-name-title';
+import React from 'react';
 
 const RateItemDetails = ({
-	reviewerName,
+	fullName,
+	companyName,
 	ratingValue,
 	review
 }: {
-	reviewerName: string;
+	companyName?: string;
+	fullName?: string;
 	ratingValue: number;
 	review: string;
 }): React.ReactNode => {
@@ -17,11 +21,12 @@ const RateItemDetails = ({
 
 	return (
 		<Stack gap="sm">
-			<Title fz="sm" tt="capitalize">
-				{reviewerName}
-			</Title>
+			<ReviewerNameTitle
+				primaryName={fullName}
+				secondaryInfo={companyName}
+			/>
 			<Group gap="sm">
-				<JbRate
+				<KbRate
 					schema={{name: 'rate', readonly: true}}
 					value={ratingValue}
 				/>

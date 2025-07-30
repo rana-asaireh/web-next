@@ -1,36 +1,36 @@
 'use client';
 
-import {use} from 'react';
 import {Flex, Stack, Title} from '@mantine/core';
-import {convertSearchParamsToQueryString} from '@core/utils/general';
 import React from 'react';
 import EmployersTopBar from '@users/_lib/components/employer/employers-top-bar/employers-top-bar';
-import JbStatisticCards from '@core/ui/components/jb-statistic-cards/jb-statistic-cards';
-import JbPagination from '@core/ui/components/jb-pagination/jb-pagination';
 import EmployersListLoading from './loading';
-import JbNoResultWrapper from '@core/ui/components/jb-no-result-found/jb-no-result-wrapper';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useTranslations} from 'next-intl';
 import {generateEmployersStatisticData} from '@users/_lib/utils/employee-statistic-data';
 import {IEmployersList} from '@users/_lib/models/employers.interface';
 import {IEmployersStaticData} from '@users/_lib/models/employers.interface';
-import {EMPLOYERS_API_LINKS} from '@users/_lib/constants/apis';
+import {EMPLOYERS_APIS} from '@users/_lib/constants/apis';
 import EmployersWrapper from '@users/_lib/components/employer/employers-wrapper/employers-wrapper';
+import {KbStatisticCards, KbNoResultWrapper} from '@bloovo/web-core/ui';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {useSearchParams} from 'next/navigation';
 
-const EmployersList = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): React.ReactNode => {
-	const searchParams = use(props.searchParams);
+const EmployersList = (): React.ReactNode => {
 	const t = useTranslations('employer');
-	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data, isLoading} = useJbFetch<IEmployersList>({
-		url: `${EMPLOYERS_API_LINKS.EMPLOYERS_LIST}${queryString}`
+	const searchParams = useSearchParams();
+	const searchParamsEntities = Object.fromEntries(searchParams?.entries());
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: searchParamsEntities
+	});
+	const {data, isLoading} = useKbFetch<IEmployersList>({
+		url: `${EMPLOYERS_APIS.EMPLOYERS_LIST}${queryString}`
 	});
 	const {page, pages, docs} = (data as IEmployersList) || {};
 	const dataLength = docs?.length;
 	const {data: employeesStatisticData, isLoading: isEmployeeDataLoading} =
-		useJbFetch<IEmployersStaticData>({
-			url: EMPLOYERS_API_LINKS.EMPLOYERS_BREAKDOWN
+		useKbFetch<IEmployersStaticData>({
+			url: EMPLOYERS_APIS.EMPLOYERS_BREAKDOWN
 		});
 	const statisticData = generateEmployersStatisticData({
 		statisticData: employeesStatisticData
@@ -42,11 +42,11 @@ const EmployersList = (props: {
 				{t('employers')}
 			</Title>
 			<Stack h="100%">
-				<JbStatisticCards
+				<KbStatisticCards
 					statisticData={statisticData}
 					isLoading={isEmployeeDataLoading}
 				/>
-				<EmployersTopBar searchParams={searchParams} />
+				<EmployersTopBar searchParams={searchParamsEntities} />
 				{!!dataLength && !isLoading && (
 					<EmployersWrapper
 						employers={docs}
@@ -55,7 +55,7 @@ const EmployersList = (props: {
 				)}
 				{!!pages && (
 					<Flex justify="flex-end" mt="lg">
-						<JbPagination
+						<KbPagination
 							page={page}
 							pages={pages}
 							queryString={queryString}
@@ -64,7 +64,7 @@ const EmployersList = (props: {
 				)}
 
 				{isLoading && <EmployersListLoading />}
-				{!dataLength && !isLoading && <JbNoResultWrapper />}
+				{!dataLength && !isLoading && <KbNoResultWrapper />}
 			</Stack>
 		</>
 	);

@@ -1,4 +1,4 @@
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ITeamFeedStage} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/team-feed-form/models/team-feed';
 
 export const getTeamFeedStage = ({

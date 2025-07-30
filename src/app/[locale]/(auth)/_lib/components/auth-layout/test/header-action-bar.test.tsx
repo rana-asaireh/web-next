@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
 import HeaderActionBar from '../header-action-bar';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {usePathname, useRouter} from 'next/navigation';
 import {useMantineTheme} from '@mantine/core';
 
@@ -31,7 +31,7 @@ jest.mock('@mantine/core', () => {
 	};
 });
 
-jest.mock('@core/utils/links', () => ({
+jest.mock('@bloovo/web-core/utils', () => ({
 	getActiveLinkStyle: ({
 		href,
 		pathname

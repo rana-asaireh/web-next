@@ -1,12 +1,8 @@
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
 import React, {useEffect, useState} from 'react';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {IChecklist} from '@jobs/_lib/models/stages.interface';
 import {usePreOffer} from '../hooks/use-pre-offer';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import {zodResolver} from '@hookform/resolvers/zod';
 import {
 	checkIfMultiSelect,
 	findTargetedCheckList,
@@ -15,9 +11,14 @@ import {
 } from '../utils/pre-offer';
 import PreOfferActions from '@jobs/_lib/components/hiring-process/pre-offer/pre-offer-actions/pre-offer-actions';
 import PreOfferInChargeApproveUsers from '@jobs/_lib/components/hiring-process/pre-offer/pre-offer-in-charge-approve-users/pre-offer-in-charge-approve-users';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import {checkIfFileUploadAndGetUploadedFileId} from '@jobs/_lib/components/hiring-process/pre-offer/utils/file-upload-validations';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {
+	InputSchema,
+	KbInputsRenderer,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 export const PreOfferCheckListInputs = ({
 	inputSchema,
@@ -36,12 +37,8 @@ export const PreOfferCheckListInputs = ({
 	checklist: IChecklist;
 	disabled?: boolean;
 }): React.ReactNode => {
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: [inputSchema]
-			})
-		),
+	const methods = useZodForm({
+		inputSchema: [inputSchema],
 		disabled: disabled
 	});
 	const {
@@ -115,29 +112,29 @@ export const PreOfferCheckListInputs = ({
 			<form onSubmit={methods.handleSubmit(handleSubmit)}>
 				<Grid justify="space-between" align="center">
 					<GridCol span={{xl: isFileUpload ? 12 : 4}}>
-						<JbInputsRenderer
+						<KbInputsRenderer
 							inputSchema={inputSchema}
-						></JbInputsRenderer>
+						></KbInputsRenderer>
 					</GridCol>
 				</Grid>
 
 				{!!saveCheckListValueError?.message && (
 					<Box mt="lg">
-						<JbBlockquoteMessage>
+						<KbBlockquoteMessage>
 							<Text c="danger.5">
 								{saveCheckListValueError?.message}
 							</Text>
-						</JbBlockquoteMessage>
+						</KbBlockquoteMessage>
 					</Box>
 				)}
 
 				{error?.errors.length && (
 					<Box mt="lg">
-						<JbBlockquoteMessage>
+						<KbBlockquoteMessage>
 							<Text c="danger.5">
 								{error.errors?.[0]?.error?.message}
 							</Text>
-						</JbBlockquoteMessage>
+						</KbBlockquoteMessage>
 					</Box>
 				)}
 				<Flex

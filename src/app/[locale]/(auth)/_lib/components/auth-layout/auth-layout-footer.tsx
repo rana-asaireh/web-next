@@ -1,10 +1,10 @@
 import React from 'react';
 import {Container, Group} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import JbCopyRight from '@/core/ui/components/jb-copyright/jb-copyright';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
 import {ROUTES} from '@auth/_lib/constants/constants';
+import {KbCopyRight} from '@bloovo/web-core/ui';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const AuthFooter: React.FC = () => {
 	const t = useTranslations('auth');
@@ -12,17 +12,17 @@ const AuthFooter: React.FC = () => {
 	return (
 		<Container size="xl" pb="xl" pt={{sm: 'lg', lg: 0}}>
 			<Group justify="space-between" align="center">
-				<JbCopyRight />
+				<KbCopyRight />
 				<Group gap="xl">
-					<JbLink
+					<KbLink
 						href={ROUTES.TERMS_AND_CONDITIONS}
 						color={LAYOUT_COLORS.HEADING}
 					>
 						{t('terms_and_conditions')}
-					</JbLink>
-					<JbLink href={ROUTES.PRIVACY} color={LAYOUT_COLORS.HEADING}>
+					</KbLink>
+					<KbLink href={ROUTES.PRIVACY} color={LAYOUT_COLORS.HEADING}>
 						{t('privacy')}
-					</JbLink>
+					</KbLink>
 				</Group>
 			</Group>
 		</Container>

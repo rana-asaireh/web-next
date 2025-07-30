@@ -1,9 +1,9 @@
-import {Errors} from '@core/models/error.class';
 import {IJobSubmitResponse} from '@jobs/_lib/models/job-submit.type';
 import {SetStateAction} from 'react';
 import {FieldValues} from 'react-hook-form';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface IUseEditJobInterface {
 	loading: boolean;

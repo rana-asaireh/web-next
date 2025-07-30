@@ -7,7 +7,7 @@ import UserPicture from '@users/_lib/components/employer/user-info/user-picture'
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
 import {IUserInfo} from '@users/_lib/models/user.interface';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const CandidateListUserInfoWrapper = ({
 	index,
@@ -16,7 +16,7 @@ const CandidateListUserInfoWrapper = ({
 	index: number;
 	queryString?: string;
 }): React.ReactNode => {
-	const {data, isLoading} = useJbFetch<ICandidateSearchList>({
+	const {data, isLoading} = useKbFetch<ICandidateSearchList>({
 		url: `${CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}${queryString}`,
 		shouldHitApi: !!queryString
 	});

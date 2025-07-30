@@ -1,11 +1,8 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import LoginInputs from '../login-inputs';
-import {
-	InputSchema,
-	InputType
-} from '@/core/ui/components/models/input-base.type';
+import {InputSchema, InputType} from '@bloovo/web-core/ui';
 
 jest.mock('next-intl', () => ({
 	useTranslations: () => (key: string) => {
@@ -19,7 +16,7 @@ jest.mock('next-intl', () => ({
 	}
 }));
 
-jest.mock('@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer', () => ({
+jest.mock('@bloovo/web-core/ui', () => ({
 	__esModule: true,
 	default: ({inputSchema}: {inputSchema: InputSchema}) => (
 		<div data-testid={`input-${inputSchema.name}`}>{inputSchema.label}</div>

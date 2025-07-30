@@ -5,9 +5,9 @@ import AddTranslationDictionaryItemForm from '@settings/_lib/components/dictiona
 import DictionaryTable from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table';
 import {useDisclosure} from '@mantine/hooks';
 import {use} from 'react';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
 import {Stack} from '@mantine/core';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 const DictionaryPage = ({
 	searchParams

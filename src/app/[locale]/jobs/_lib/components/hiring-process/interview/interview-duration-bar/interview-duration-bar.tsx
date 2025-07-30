@@ -1,9 +1,9 @@
 import {ButtonGroup, Stack, Title} from '@mantine/core';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {useTranslations} from 'next-intl';
 import {Dispatch, SetStateAction} from 'react';
 import {useViewportSize} from '@mantine/hooks';
 import {getInterviewDurations} from '@jobs/_lib/utils/hiring-process/interview';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewDurationBar = ({
 	interviewDuration = 30,
@@ -27,7 +27,7 @@ const InterviewDurationBar = ({
 				orientation={width > 1320 ? 'horizontal' : 'vertical'}
 			>
 				{durations.map(({duration, label}) => (
-					<JbButton
+					<KbButton
 						key={duration}
 						schema={{
 							label,

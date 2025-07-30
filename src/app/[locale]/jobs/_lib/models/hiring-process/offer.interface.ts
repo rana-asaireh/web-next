@@ -1,8 +1,7 @@
-import {Errors} from '@/core/models/error.class';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
-import {IFileResponseWithInfo} from '@core/models/api-response.interface';
 import {FieldValues, UseFormSetValue, UseFormWatch} from 'react-hook-form';
 import {OfferType} from '@jobs/_lib/components/hiring-process/models/hiring-process.type';
+import {Errors, IFileResponseWithInfo} from '@bloovo/web-core/models';
+import {ITranslations} from '@bloovo/web-core/ui';
 
 export interface IOfferPayload {
 	jobApplication: string;

@@ -8,10 +8,12 @@
 		"view_profile_video": "View Profile Video",
 		"view_documents": "View Documents",
 		"uploaded_by": "Uploaded by:",
+		"resend_activation": "Re-send Account Activation",
+		"resend_activation_message_jobseeker": "Are you sure you want to re-send the account activation email for this jobseeker?",
+		"resend_activation_success": "Resent Successfully!",
+		"resend_activation_success_message": "The activation email has been resent successfully.",
 		"no_profile_video": "Profile Video is not found",
 		"no_profile_video_description": "This candidate does not have a Profile Video.",
-		"select_current_page": "Select Current Page",
-		"select_all_pages": "Select All Pages",
 		"actions": "Actions",
 		"add_new_job": "Add New Job",
 		"job_information": "Job Information",
@@ -471,6 +473,7 @@
 		"no_result_found": "No results found",
 		"Employer": "Employer",
 		"Jobseeker": "Jobseeker",
-		"view_documents": "View Documents"
+		"view_documents": "View Documents",
+		"Employee": "Employee"
 	}
 }

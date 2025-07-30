@@ -2,7 +2,7 @@ import React from 'react';
 import {Center, Flex, Stack, Title, Text, Box} from '@mantine/core';
 import bg from '@public/images/bg/bg-candi-search.webp';
 import CandidateSearchMainBarForm from '@search/_lib/components/candidate-search/candidate-search-main-bar-form';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconSparkles} from '@tabler/icons-react';
 import classes from '@search/_lib/components/candidate-search/styles/candidate-search.module.css';
 

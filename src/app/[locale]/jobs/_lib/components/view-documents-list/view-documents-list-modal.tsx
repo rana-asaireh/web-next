@@ -1,16 +1,15 @@
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import HiringProcessDocument from '../hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hiring-process-document';
-import JbNoResult from '@/core/ui/components/jb-no-result-found/jb-no-result';
 import {useTranslations} from 'next-intl';
 import useDocuments from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hooks/use-documents';
 import {IconDownload} from '@tabler/icons-react';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import useDownloadDocuments from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hooks/use-download-documents';
-import {MODAL_SIZE} from '@core/ui/components/jb-modal/models/modal.type';
-import {Size} from '@core/ui/components/models/input-base.type';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import HiringProcessDocumentsLoading from '../hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hiring-process-documents-loading';
+import {KbModal, MODAL_SIZE, Size, KbNoResult} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 const ViewDocumentsListModal = ({
 	applicationId,
@@ -32,8 +31,11 @@ const ViewDocumentsListModal = ({
 		jobApplicationId: applicationId
 	});
 
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
+
 	return (
-		<JbModal
+		<KbModal
 			modalSchema={{
 				title: t('view_documents'),
 				size: MODAL_SIZE.MD as Size,
@@ -49,11 +51,14 @@ const ViewDocumentsListModal = ({
 			opened={opened}
 			setOpened={closeDocumentsModal}
 			isModalFooterDisabled={isLoading}
+			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			hasPermission={hasPermission}
+			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 		>
 			{isLoadingGetDocuments && <HiringProcessDocumentsLoading />}
 			{noResultsFound && (
 				<Box h={300}>
-					<JbNoResult label={t('no_result_found')} />
+					<KbNoResult label={t('no_result_found')} />
 				</Box>
 			)}
 			<Flex direction="column" gap="md">
@@ -65,7 +70,7 @@ const ViewDocumentsListModal = ({
 					);
 				})}
 			</Flex>
-		</JbModal>
+		</KbModal>
 	);
 };
 export default ViewDocumentsListModal;

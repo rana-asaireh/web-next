@@ -1,15 +1,11 @@
 'use client';
 
-import JbStepperTabs from '@/core/ui/components/jb-stepper-tabs/jb-stepper-tabs';
 import React, {useEffect, useState} from 'react';
 import {useJobs} from '@jobs/_lib/hooks/use-jobs';
 import {useParams, usePathname, useSearchParams} from 'next/navigation';
 import {useRouter} from 'next/navigation';
-import {updateQueryString} from '@/core/utils/general';
 import {formatOuterStagesStepperList} from '@jobs/[jobId]/applications/stepper-wrapper/utils/stepper-wrapper';
-import {LANGUAGES} from '@core/models/core.type';
 import {useLocale, useTranslations} from 'next-intl';
-import JbBack from '@/core/ui/components/jb-back/jb-back';
 import {Stack} from '@mantine/core';
 import {
 	ALL_APPLICATIONS_STAGE_NAME,
@@ -17,9 +13,13 @@ import {
 } from '@jobs/_lib/constants/constants';
 import {getAllApplicationsStage} from '@jobs/_lib/utils/applications';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
-import {useCurrentUser} from '@core/context/current-user-provider';
+import {useCurrentUser} from '@/providers/current-user-provider';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {KbStepperTabs} from '@bloovo/web-core/ui';
+import {updateQueryString} from '@bloovo/web-core/utils';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 
 export const StepperWrapper = (): React.ReactNode => {
 	const t = useTranslations('jobs');
@@ -34,7 +34,7 @@ export const StepperWrapper = (): React.ReactNode => {
 	const {user: userData} = useCurrentUser();
 
 	const [stage, setStage] = useState<string | null>(null);
-	const lang = useLocale().toUpperCase() as LANGUAGES;
+	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const updateOnStepperClick = ({stageId}: {stageId?: string}) => {
 		updateQueryString({
 			data:
@@ -47,7 +47,7 @@ export const StepperWrapper = (): React.ReactNode => {
 			router
 		});
 	};
-	const {data: applicationsDocs} = useJbFetch<IJobApplications>({
+	const {data: applicationsDocs} = useKbFetch<IJobApplications>({
 		url: `${JOBS_API_LINKS.JOB_APPLICATIONS_LIST}?jobPost=${jobPostId}`,
 		shouldHitApi: !!jobPostId
 	});
@@ -61,15 +61,15 @@ export const StepperWrapper = (): React.ReactNode => {
 		<>
 			{jobPostData && (
 				<Stack>
-					<JbBack
+					<KbBack
 						title={jobPostData?.jobInformation?.jobTitle}
 						route={JOBS_ROUTES.JOBS_LIST(userData?.type)}
 					/>
-					<JbStepperTabs
+					<KbStepperTabs
 						tabsList={[
 							{
 								...getAllApplicationsStage({t}),
-								count: applicationsDocs?.docs?.length ?? 0
+								count: applicationsDocs?.total ?? 0
 							},
 							...formatOuterStagesStepperList({
 								stagesClone: jobPostData?.stagesClone,

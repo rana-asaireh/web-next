@@ -19,21 +19,23 @@ import {
 	getApplicationsStatsChartData,
 	getApplicationsStatsLegends
 } from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
-import JbStatisticCard from '@core/ui/components/jb-statistic-card/jb-statistic-card';
-import {infoColorsArray} from '@core/ui/theme/constants';
-import JbBarChart from '@core/ui/components/jb-bar-chart/jb-bar-chart';
-import JbLegend from '@core/ui/components/jb-legend/jb-legend';
 import {useFormContext} from 'react-hook-form';
 import DashboardFilterByTimePeriod from '@dashboard/_lib/components/dashboard-filter-by-time-period/dashboard-filter-by-time-period';
 import {getApplicationsStatsSchema} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications-schema';
 import useDashboardJobsVsApplications from '@dashboard/_lib/components/dashboard-jobs-vs-applications/hooks/use-dashboard-jobs-vs-applications';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
-import {LANGUAGES} from '@/core/models/core.type';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {DashboardFilterByTimePeriodInputKeyType} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
-import {getDirection} from '@/core/utils/general';
-import {DIRECTIONS} from '@/core/constants/general';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {infoColorsArray} from '@bloovo/web-core/theme';
+import {DIRECTIONS} from '@bloovo/web-core/constants';
+import {
+	KbBarChart,
+	KbLegend,
+	KbNoResult,
+	KbStatisticCard
+} from '@bloovo/web-core/ui';
+import {getDirection} from '@bloovo/web-core/utils';
 
 const DashboardJobsVsApplications = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -53,7 +55,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 		getApplicationsStatsChartData({
 			chartsData: applicationsStatsData?.stats
 		}) || [];
-	const locale = useLocale() as LANGUAGES;
+	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const direction = getDirection({locale}) as Direction;
 	const data =
 		direction === DIRECTIONS.LTR ? chartData : chartData?.reverse();
@@ -93,7 +95,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 								(chartData?.length ? (
 									<>
 										<ScrollArea h={329} type="auto">
-											<JbBarChart
+											<KbBarChart
 												barProps={{
 													radius: [4, 4, 0, 0]
 												}}
@@ -123,13 +125,13 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 												dataKey={'applicationsVsJobs'}
 												h={319}
 												withYAxis={false}
-											></JbBarChart>
+											></KbBarChart>
 										</ScrollArea>
 										<Group justify="center">
 											{legends?.map(
 												({label, backgroundColor}) => {
 													return (
-														<JbLegend
+														<KbLegend
 															key={label}
 															label={label}
 															background={
@@ -142,7 +144,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 										</Group>
 									</>
 								) : (
-									<JbNoResult
+									<KbNoResult
 										label={t('no_available_data')}
 									/>
 								))}
@@ -160,12 +162,12 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 								{applicationsStatsSchema?.map(
 									({label, value, isCenter}) => (
 										<GridCol span={{md: 6}} key={label}>
-											<JbStatisticCard
+											<KbStatisticCard
 												value={value}
 												label={label}
 												isCenter={isCenter}
 												isLoading={isLoading}
-											></JbStatisticCard>
+											></KbStatisticCard>
 										</GridCol>
 									)
 								)}

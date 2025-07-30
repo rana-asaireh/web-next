@@ -1,4 +1,4 @@
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
+import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IJobDoc} from './job-doc';
 
 export interface IJobsList extends IElasticResponse {

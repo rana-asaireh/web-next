@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
 import AuthWrapper from '../auth-wrapper';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 jest.mock(
 	'@auth/_lib/components/auth-wrapper-background/auth-wrapper-background',

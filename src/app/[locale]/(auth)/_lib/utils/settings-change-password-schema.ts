@@ -1,10 +1,10 @@
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
 import {
 	PASSWORD_ACCEPTANCE_LIST,
 	PASSWORD_REGEX_PATTERN
 } from '@auth/_lib/constants/constants';
-import {ITranslateFunction} from '@core/models/translation.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getChangePasswordSchema = ({
 	t

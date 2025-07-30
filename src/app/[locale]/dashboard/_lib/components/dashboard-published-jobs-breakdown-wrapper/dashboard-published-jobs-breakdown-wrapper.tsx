@@ -1,12 +1,12 @@
 'use client';
 
 import {CardSection} from '@mantine/core';
-import DashboardPrimarySectionCardWrapper from '@locale/dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import {useTranslations} from 'next-intl';
 import {Text} from '@mantine/core';
-import DashboardJobsBreakdown from '@locale/dashboard/_lib/components/dashboard-jobs-breakdown/dashboard-jobs-breakdown';
-import DashboardActiveJobsAgeing from '@locale/dashboard/_lib/components/dashboard-active-jobs-ageing/dashboard-active-jobs-ageing';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import DashboardJobsBreakdown from '@dashboard/_lib/components/dashboard-jobs-breakdown/dashboard-jobs-breakdown';
+import DashboardActiveJobsAgeing from '@dashboard/_lib/components/dashboard-active-jobs-ageing/dashboard-active-jobs-ageing';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const DashboardPublishedJobsBreakdownWrapper = (): React.ReactNode => {
 	const t = useTranslations('dashboard');

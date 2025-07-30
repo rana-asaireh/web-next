@@ -1,17 +1,12 @@
 'use client';
 
-import useJbFetch from '@/core/hooks/use-jb-fetch';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import JbError from '@/core/ui/components/jb-error/jb-error';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {prepareFormData} from '@/core/utils/other/form';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import {zodResolver} from '@hookform/resolvers/zod';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Anchor, Box, Card, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import React, {useEffect, useState} from 'react';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {JOB_STATUS} from '@jobs/_lib/constants/constants';
 import {IJobSubmitResponse} from '@jobs/_lib/models/job-submit.type';
@@ -19,7 +14,6 @@ import {redirectToJobListPage} from '@jobs/_lib/utils/job-submit';
 import {useEditJob} from './hooks/use-edit-job';
 import classes from './style/submit-job.module.css';
 import {notifications} from '@mantine/notifications';
-import {NOTIFICATION} from '@/core/utils/notifications';
 import {
 	dataValueMapper,
 	getIsUnsavedChanges,
@@ -28,18 +22,11 @@ import {
 } from './utils/submit-job-utils';
 import {useWindowScroll} from '@mantine/hooks';
 import JobsAwaitChangesMessage from '@jobs/_lib/components/jobs-await-changes-message/jobs-await-changes-message';
-import {handleFormErrors} from '@core/error/error';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import useClearChange from '@jobs/_lib/components/submit-job/hooks/use-clear-change';
-import {LOOKUP_TYPES} from '@core/ui/components/jb-inputs/jb-lookup/constants/constants';
-import {LANGUAGES} from '@core/models/core.type';
 import JobSubmitForm from '@jobs/_lib/components/submit-job/job-submit-form/job-submit-form';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {getNameTranslation} from '@/core/utils/general';
 import {UserType} from '@users/_lib/models/user.type';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
 import {
 	getBenefitsSchema,
 	getDescriptionSchema,
@@ -52,6 +39,23 @@ import {
 	getJobAdditionalInformationSchema,
 	getJobInformationSchema
 } from '@jobs/_lib/schemas/job-submit-schema/job-submit-information-schema';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {
+	ITranslatedEntity,
+	KbError,
+	KbButton,
+	KbModal
+} from '@bloovo/web-core/ui';
+import {
+	prepareFormData,
+	getFieldTranslation,
+	NOTIFICATION
+} from '@bloovo/web-core/utils';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 	const t = useTranslations('jobs');
@@ -76,9 +80,15 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 	} = useClearChange();
 	const [, scrollTo] = useWindowScroll();
 	const router = useRouter();
-	const jobInformationSchema = getJobInformationSchema({t});
+	const {lookupType} = useUserLookupType();
+
+	const jobInformationSchema = getJobInformationSchema({
+		t,
+		lookupType
+	});
 	const jobAdditionalInformationSchema = getJobAdditionalInformationSchema({
-		t
+		t,
+		lookupType
 	});
 	const summarySchema = getSummarySchema({t});
 	const descriptionSchema = getDescriptionSchema({t});
@@ -92,9 +102,9 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 		getBenefitsSchema({t})
 	];
 	const zodSchema = getJobSubmitSchemaValidationSchema({schemas: allSchemas});
-	zodSchema.push(getJobSkillsSchema({t}));
+	zodSchema.push(getJobSkillsSchema({t, lookupType}));
 	const [submitType, setSubmitType] = useState<'draft' | 'submit'>('submit');
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 	const canClearChanges =
@@ -102,15 +112,11 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 		isAllowedUserTypeToPerformAction({
 			userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
 		});
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: zodSchema,
-				validateDependencyFields: true,
-				ignoredValidationRules: ignoredValidation,
-				fieldsToPreserveValidation: preserveValidations
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: zodSchema,
+		validateDependencyFields: true,
+		ignoredValidationRules: ignoredValidation,
+		fieldsToPreserveValidation: preserveValidations
 	});
 
 	const [startDate, expiryDate, joiningDate] = methods.watch([
@@ -146,13 +152,13 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 		}
 	}, [selectedDataToView, formData, unsavedChangesData]);
 
-	const {data} = useJbFetch<ITranslatedEntity[]>({
+	const {data} = useKbFetch<ITranslatedEntity[]>({
 		url: JOBS_API_LINKS.JOB_STATUS
 	});
 	// Match business request to disable main action buttons when the job is published and the form data is not changed.
 	const isMainActionButtonsDisabled = getMainActionButtonsStatus({
 		dirtyFields: methods.formState.dirtyFields,
-		jobStatus: getNameTranslation({
+		jobStatus: getFieldTranslation({
 			field: formData?.data?.jobStatus,
 			locale: 'EN'
 		}),
@@ -233,11 +239,11 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 				<JobSubmitForm />
 				<Card className="radius-top-0">
 					{error?.message && (
-						<JbError>
+						<KbError>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbError>
+						</KbError>
 					)}
 					<Grid justify="end" align="center" mt="lg">
 						{isUnsavedChanges && (
@@ -312,7 +318,7 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 							</GridCol>
 						)}
 						<GridCol span={{lg: 3, xl: 2}}>
-							<JbButton
+							<KbButton
 								schema={{
 									label: t('cancel'),
 									fullWidth: true,
@@ -320,10 +326,10 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 									variant: 'default'
 								}}
 								onClick={() => redirectToJobListPage({router})}
-							></JbButton>
+							></KbButton>
 						</GridCol>
 						<GridCol span={{lg: 3, xl: 2}}>
-							<JbButton
+							<KbButton
 								schema={{
 									label: t('save_as_a_draft'),
 									fullWidth: true,
@@ -341,14 +347,14 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 									});
 									setSubmitType('draft');
 								}}
-							></JbButton>
+							></KbButton>
 						</GridCol>
 						<GridCol
 							span={{
 								lg: 3,
 								xl:
 									isMainActionButtonsDisabled ||
-									getNameTranslation({
+									getFieldTranslation({
 										field: formData?.data?.jobStatus,
 										locale: 'EN'
 									}) === JOB_STATUS.DRAFT
@@ -356,11 +362,11 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 										: 3
 							}}
 						>
-							<JbButton
+							<KbButton
 								schema={{
 									label: getPublishJobLabel({
 										isMainActionButtonsDisabled,
-										jobStatus: getNameTranslation({
+										jobStatus: getFieldTranslation({
 											field: formData?.data?.jobStatus,
 											locale: 'EN'
 										}),
@@ -378,12 +384,12 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 									});
 									setSubmitType('submit');
 								}}
-							></JbButton>
+							></KbButton>
 						</GridCol>
 					</Grid>
 				</Card>
 			</form>
-			<JbModal
+			<KbModal
 				modalSchema={modalSchema}
 				opened={openClearChangesModal}
 				setOpened={setOpenClearChangesModal}
@@ -392,11 +398,12 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 					setOpenClearChangesModal(false);
 					toggleSelectedDataToView('Published');
 				}}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<Text>
 					{t('are_you_sure_you_want_to_clear_the_changes_made')}
 				</Text>
-			</JbModal>
+			</KbModal>
 		</FormProvider>
 	);
 };

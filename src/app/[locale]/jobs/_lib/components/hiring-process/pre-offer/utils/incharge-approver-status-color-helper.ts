@@ -1,5 +1,5 @@
 import {PRE_OFFER_STATUS} from '@jobs/_lib/constants/constants';
-import {COLORS, LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {COLORS, LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const getInchargeTextColorBasedOnStatus = ({
 	status

@@ -1,13 +1,12 @@
 import React from 'react';
 import {Box, Title} from '@mantine/core';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
 import {
 	getPreOfferRejectBody,
 	getRejectionParamValue
 } from '@jobs/_lib/components/hiring-process/pre-offer/utils/pre-offer';
 import {useLocale, useTranslations} from 'next-intl';
-import {LANGUAGES} from '@core/models/core.type';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 const PreOfferRejectModal = ({
 	inputSchema,
@@ -18,7 +17,7 @@ const PreOfferRejectModal = ({
 	checkListSchema: InputSchema;
 	checkListValue: string | string[] | undefined;
 }): React.ReactNode => {
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const t = useTranslations('jobs');
 	const value = getRejectionParamValue({checkListValue, t});
 
@@ -35,7 +34,7 @@ const PreOfferRejectModal = ({
 				{getPreOfferRejectBody({checkListSchema, params})}
 			</Title>
 			<Box mt="xs">
-				<JbInputsRenderer inputSchema={inputSchema}></JbInputsRenderer>
+				<KbInputsRenderer inputSchema={inputSchema}></KbInputsRenderer>
 			</Box>
 		</>
 	);

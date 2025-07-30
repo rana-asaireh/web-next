@@ -3,23 +3,24 @@
 import React, {useEffect} from 'react';
 import {Flex, Box, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {FormProvider, useForm, FieldValues} from 'react-hook-form';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import {zodResolver} from '@hookform/resolvers/zod';
+import {FormProvider, FieldValues} from 'react-hook-form';
 import {IconSearch, IconSparkles} from '@tabler/icons-react';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import classes from './styles/candidate-search.module.css';
-import {IconSizeValues} from '@core/ui/theme/constants';
+import {IconSizeValues} from '@bloovo/web-core/theme';
 import useCandidateSearchButton from '@search/_lib/components/candidate-search/hooks/use-candidate-search-main-bar-form';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import CandidateSearchTooltip from './candidate-search-tooltip';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {
+	IKbButton,
+	InputSchema,
+	KbInputsRenderer,
+	KbButton
+} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const CandidateSearchMainBarForm = (): React.ReactElement => {
 	const t = useTranslations('candidate');
-	const candidateSearchButtonSchema: IJbButton = {
+	const candidateSearchButtonSchema: IKbButton = {
 		label: t('search'),
 		fullWidth: true,
 		type: 'submit',
@@ -39,11 +40,7 @@ const CandidateSearchMainBarForm = (): React.ReactElement => {
 		leftSection: <IconSearch stroke={2} size={IconSizeValues.lg} />,
 		rightSection: <CandidateSearchTooltip />
 	};
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({inputSchema: [candidateSearchMainInput]})
-		)
-	});
+	const methods = useZodForm({inputSchema: [candidateSearchMainInput]});
 
 	const {
 		candidateSearchButton,
@@ -77,13 +74,13 @@ const CandidateSearchMainBarForm = (): React.ReactElement => {
 						gap="md"
 					>
 						<Box w="100%">
-							<JbInputsRenderer
+							<KbInputsRenderer
 								key={candidateSearchMainInput.name}
 								inputSchema={candidateSearchMainInput}
 							/>
 						</Box>
 						<Box w={{base: '100%', xs: 'auto'}}>
-							<JbButton schema={candidateSearchButton} />
+							<KbButton schema={candidateSearchButton} />
 						</Box>
 					</Flex>
 				</Card>

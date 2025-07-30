@@ -1,15 +1,13 @@
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {EMPLOYEES_APIS} from '../constants/apis';
 import {IEmployees} from '../models/employee.interface';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
-import {showSuccessToast} from '@/core/utils/notifications';
 import dayjs from 'dayjs';
 import {useRouter} from 'next/navigation';
 import {EMPLOYEES_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 const useEmployees = ({
 	queryString,
@@ -29,7 +27,7 @@ const useEmployees = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 
-	const {data, isLoading} = useJbFetch<IEmployees>({
+	const {data, isLoading} = useKbFetch<IEmployees>({
 		url: `${EMPLOYEES_APIS.GET_EMPLOYEES_LIST}${queryString}`
 	});
 
@@ -42,7 +40,7 @@ const useEmployees = ({
 		const delimiter = queryString ? '&' : '?';
 		const exportUrl = `${EMPLOYEES_APIS.EXPORT_EMPLOYEES_LIST}${queryString}${delimiter}currentDate=${currentDate}`;
 
-		const response = await jbFetch<{message: string}>(exportUrl)
+		const response = await kbFetch<{message: string}>(exportUrl)
 			.catch((error) => {
 				setErrors(error as Errors);
 			})

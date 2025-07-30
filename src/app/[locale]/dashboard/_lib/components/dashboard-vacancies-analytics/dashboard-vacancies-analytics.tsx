@@ -11,30 +11,33 @@ import {
 	Text
 } from '@mantine/core';
 import {useFormContext} from 'react-hook-form';
-import JbButton from '@core/ui/components/jb-button/jb-button';
-import {DASHBOARD_ROUTES} from '@locale/dashboard/_lib/constants/constants';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import JbBarChart from '@core/ui/components/jb-bar-chart/jb-bar-chart';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {useLocale, useTranslations} from 'next-intl';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {useRouter, useSearchParams} from 'next/navigation';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IDashboardVacanciesAnalysis,
 	IDashboardVacanciesAnalysisBucket
-} from '@locale/dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
-import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
-import JbNoResultWrapper from '@core/ui/components/jb-no-result-found/jb-no-result-wrapper';
-import {infoColorsArray, LAYOUT_COLORS} from '@core/ui/theme/constants';
-import JbLegend from '@core/ui/components/jb-legend/jb-legend';
-import {LANGUAGES} from '@core/models/core.type';
-import {DIRECTIONS} from '@core/constants/general';
-import {getDirection} from '@core/utils/general';
+} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {infoColorsArray, LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {DIRECTIONS} from '@bloovo/web-core/constants';
+import {
+	KbButton,
+	KbInputsRenderer,
+	KbBarChart,
+	KbLegend,
+	KbNoResultWrapper
+} from '@bloovo/web-core/ui';
+import {getDirection} from '@bloovo/web-core/utils';
+import {useCurrentUser} from '@/providers/current-user-provider';
 
 const DashboardVacanciesAnalytics = (): ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useLocale() as LANGUAGES;
+	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const {watch, setValue} = useFormContext();
 	const {
 		getVacancyYearSchema,
@@ -49,7 +52,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 
 	const legends = getVacancyAnalysisLegends({t});
 	const router = useRouter();
-	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useJbFetch<
+	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<
 		string[]
 	>({
 		url: API_LINKS.VACANCIES_YEARS,
@@ -64,7 +67,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 		t
 	});
 
-	const {data, isLoading} = useJbFetch<IDashboardVacanciesAnalysis>({
+	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
 		url: `${API_LINKS.VACANCIES_ANALYSIS}?${dashboardVacancyAnalysisQueryString}`,
 		swrOptions: {
 			revalidateOnMount: true
@@ -90,21 +93,23 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 	});
 	const searchParams = useSearchParams();
 	const direction = getDirection({locale}) as Direction;
-	const vacancyAnalysisType = searchParams?.get('vacancyAnalysisType');
-	const vacancyAnalysisYear = searchParams?.get('vacancyAnalysisYear');
+	const vacancyAnalysisType = searchParams?.get(
+		'vacancyAnalysisType'
+	) as string;
+	const vacancyAnalysisYear = searchParams?.get(
+		'vacancyAnalysisYear'
+	) as string;
 
 	useEffect(() => {
-		const vacancyAnalysisValueAsString = vacancyAnalysisType as string;
-		const vacancyAnalysisYearAsString = vacancyAnalysisYear as string;
 		if (
 			checkIfFormValuesAreDifferentFromQueryParams({
-				vacancyAnalysisType: vacancyAnalysisValueAsString,
-				vacancyAnalysisYear: vacancyAnalysisYearAsString,
+				vacancyAnalysisType,
+				vacancyAnalysisYear,
 				watchedFields: watch
 			})
 		) {
-			setValue('vacancyAnalysisType', vacancyAnalysisValueAsString);
-			setValue('vacancyAnalysisYear', vacancyAnalysisYearAsString);
+			setValue('vacancyAnalysisType', vacancyAnalysisType);
+			setValue('vacancyAnalysisYear', vacancyAnalysisYear);
 		}
 	}, [vacancyAnalysisType, vacancyAnalysisYear]);
 
@@ -112,6 +117,10 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 		'vacancyAnalysisType',
 		'vacancyAnalysisYear'
 	]);
+	const {user} = useCurrentUser();
+	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(
+		user?.type
+	);
 
 	return (
 		<Stack mb="sm">
@@ -134,7 +143,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 				<GridCol span={{xs: 6, md: 2.4}} order={{xs: 1, md: 3}}>
 					{isLoading && <Skeleton h={40} w="100%"></Skeleton>}
 					{!!chartData?.length && !isLoading && (
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('details'),
 								variant: 'default',
@@ -142,10 +151,10 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 							}}
 							onClick={() =>
 								router.push(
-									`${DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS}?${new URLSearchParams(
+									`${vacanciesAnalyticsPage}?${new URLSearchParams(
 										{
 											...Object.fromEntries(
-												searchParams.entries()
+												searchParams?.entries()
 											),
 											...{
 												vacancyAnalysisType:
@@ -157,19 +166,19 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 									).toString()}`
 								)
 							}
-						></JbButton>
+						></KbButton>
 					)}
 				</GridCol>
 				<GridCol span={{sm: 6, md: 3}} order={{xs: 3, md: 1}}>
-					<JbInputsRenderer
+					<KbInputsRenderer
 						inputSchema={segmentedSchema}
-					></JbInputsRenderer>
+					></KbInputsRenderer>
 				</GridCol>
 				<GridCol span={{sm: 6, md: 3.3}} order={{xs: 2, md: 2}}>
 					{!isVacancyYearLoading && (
-						<JbInputsRenderer
+						<KbInputsRenderer
 							inputSchema={vacancyYearSchema}
-						></JbInputsRenderer>
+						></KbInputsRenderer>
 					)}
 					{isVacancyYearLoading && <Skeleton w="100%" h={40} />}
 				</GridCol>
@@ -180,7 +189,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 				(chartData?.length ? (
 					<>
 						<ScrollArea h={178} type="auto">
-							<JbBarChart
+							<KbBarChart
 								tooltipProps={{
 									wrapperStyle: {
 										direction,
@@ -210,12 +219,12 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 								dataKey={'countryName'}
 								h={160}
 								withYAxis={false}
-							></JbBarChart>
+							></KbBarChart>
 						</ScrollArea>
 						<Group justify="center">
 							{legends?.map(({label, backgroundColor}) => {
 								return (
-									<JbLegend
+									<KbLegend
 										key={label}
 										label={label}
 										background={backgroundColor}
@@ -225,7 +234,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 						</Group>
 					</>
 				) : (
-					<JbNoResultWrapper />
+					<KbNoResultWrapper />
 				))}
 
 			{isLoading && <DashboardBarChartSkeleton />}

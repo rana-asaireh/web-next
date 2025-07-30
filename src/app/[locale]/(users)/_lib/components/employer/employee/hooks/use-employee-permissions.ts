@@ -1,20 +1,17 @@
 import {useEffect, useState} from 'react';
 import {useFormContext} from 'react-hook-form';
-import {
-	IJbCheckbox,
-	IJbCheckboxOption
-} from '@/core/ui/components/jb-inputs/jb-checkbox/models/jb-checkbox.interface';
 import usePermissions from '../hooks/use-permissions';
 import useEmployeeRoles from '@users/_lib/hooks/use-employee-roles';
 import {
 	IGetPermissionChecked,
 	IUseEmployeePermissions
 } from '@users/_lib/models/roles-permissions.interface';
+import {IKbCheckbox, IKbCheckboxOption} from '@bloovo/web-core/inputs';
 
 const useEmployeePermissions = (): IUseEmployeePermissions => {
 	const [updatedPermissionsData, setUpdatedPermissionsData] = useState<
 		| {
-				optionsSchema: IJbCheckbox;
+				optionsSchema: IKbCheckbox;
 		  }[]
 		| undefined
 	>();
@@ -67,7 +64,7 @@ const useEmployeePermissions = (): IUseEmployeePermissions => {
 		return permissionsFields.flat().filter(Boolean);
 	};
 
-	const getAllPermissionsOptions = (): IJbCheckboxOption[] =>
+	const getAllPermissionsOptions = (): IKbCheckboxOption[] =>
 		updatedPermissionsData?.flatMap(
 			(item) => item.optionsSchema?.options ?? []
 		) ?? [];
@@ -143,7 +140,7 @@ const useEmployeePermissions = (): IUseEmployeePermissions => {
 	const updatePermissionsDataBasedOnSelection = ({
 		permissionsToUpdate = updatedPermissionsData
 	}: {
-		permissionsToUpdate?: {optionsSchema: IJbCheckbox}[];
+		permissionsToUpdate?: {optionsSchema: IKbCheckbox}[];
 	}) => {
 		if (!permissionsToUpdate || rolesLoading) return;
 

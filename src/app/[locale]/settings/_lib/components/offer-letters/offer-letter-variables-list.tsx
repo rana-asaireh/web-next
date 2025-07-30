@@ -1,13 +1,13 @@
 import {Divider, Flex, ScrollArea, Stack, Text} from '@mantine/core';
 import {ReactNode} from 'react';
-import JbCopy from '@/core/ui/components/jb-copy/jb-copy';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
+import {KbCopy} from '@bloovo/web-core/ui';
 
 const OfferLetterVariablesList = (): ReactNode => {
 	const t = useTranslations('offer_letters');
-	const {data} = useJbFetch<{name: string}[]>({
+	const {data} = useKbFetch<{name: string}[]>({
 		url: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTERS_VARIABLES}`
 	});
 
@@ -21,7 +21,7 @@ const OfferLetterVariablesList = (): ReactNode => {
 				{data?.map((offerLetterVariable, index) => {
 					return (
 						<Flex direction="column" key={index}>
-							<JbCopy
+							<KbCopy
 								fullWidth={true}
 								variable={offerLetterVariable?.name}
 							/>

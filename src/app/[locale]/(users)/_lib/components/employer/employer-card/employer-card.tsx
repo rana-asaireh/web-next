@@ -6,11 +6,13 @@ import {
 	getEmployersStatusText
 } from '@users/_lib/utils/employers';
 import EmployerActions from '@users/_lib/components/employer/employer-card/employer-actions';
-import JbLink from '@core/ui/components/jb-link/jb-link';
-import {ADMIN_ROUTES} from '@users/_lib/constants/constants';
-import {getNameTranslation} from '@core/utils/general';
-import JbUserPicture from '@core/ui/components/jb-user-picture/jb-user-picture';
+import {ADMIN_EMPLOYERS_ROUTES} from '@users/_lib/constants/constants';
 import {IEmployer} from '@users/_lib/models/employers.interface';
+import {KbUserPicture} from '@bloovo/web-core/ui';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const EmployerCard = ({
 	employer,
@@ -22,7 +24,7 @@ const EmployerCard = ({
 	const t = useTranslations('employer');
 	const {
 		companyLogo,
-		companyName,
+		translations,
 		country,
 		isActive,
 		email,
@@ -30,20 +32,24 @@ const EmployerCard = ({
 		city,
 		sector
 	} = employer;
-	const locale = useLocale()?.toUpperCase();
-	const countryName = getNameTranslation({
+	const locale = useLocale()?.toUpperCase() as LANGUAGES_ABBREVIATION;
+	const {getTranslatedCompanyName} = useCompanyData();
+	const companyName = getTranslatedCompanyName({
+		companyName: translations
+	});
+	const countryName = getFieldTranslation({
 		field: country,
 		locale: locale
 	});
-	const cityName = getNameTranslation({
+	const cityName = getFieldTranslation({
 		field: city,
 		locale: locale
 	});
-	const sectorName = getNameTranslation({
+	const sectorName = getFieldTranslation({
 		field: sector,
 		locale: locale
 	});
-	const profileUrl = ADMIN_ROUTES.EMPLOYERS_PROFILE.replace(
+	const profileUrl = ADMIN_EMPLOYERS_ROUTES.EMPLOYERS_PROFILE.replace(
 		'[employerId]',
 		_id
 	);
@@ -51,7 +57,7 @@ const EmployerCard = ({
 	return (
 		<Flex justify="space-between">
 			<Box w="100%">
-				<JbLink href={profileUrl}>
+				<KbLink href={profileUrl}>
 					<Group w="100%">
 						<Card
 							p="0"
@@ -61,7 +67,7 @@ const EmployerCard = ({
 							radius="sm"
 							withBorder
 						>
-							<JbUserPicture
+							<KbUserPicture
 								iconSize={80}
 								userPictureData={{
 									srcImage: companyLogo
@@ -78,7 +84,7 @@ const EmployerCard = ({
 							/>
 						</Box>
 					</Group>
-				</JbLink>
+				</KbLink>
 			</Box>
 			<Stack align="flex-end">
 				<Text c={getEmployersStatusColor({isActive})} fw="bold">

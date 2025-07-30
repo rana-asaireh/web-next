@@ -1,4 +1,4 @@
-import {IJobCardActionButton} from '@core/ui/components/jb-list-primary-card-action-buttons/models/jb-list-primary-card-actions-buttons.interface';
+import {IJobCardActionButton} from '@bloovo/web-core/ui';
 import BulkInviteSuggestedCandidate from '@jobs/_lib/components/action-suggested-candidates-list/bulk-invite-suggested-candidate';
 
 export const getSuggestedCandidateListActionSchema = ({

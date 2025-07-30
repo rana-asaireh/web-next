@@ -9,7 +9,7 @@ import {
 } from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import HiringProcess from '../hiring-process';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import classes from './styles/candidate-hiring-process-management-panel-tabs.module.css';
 import {getProcessLogManagementPanelTabs} from '@jobs/_lib/utils/process-logs';
 import JobseekerProfileWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-wrapper';
@@ -17,17 +17,17 @@ import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-
 import TeamFeeds from './team-feed-form/team-feeds';
 import Ratings from './ratings/ratings';
 import HiringProcessDocuments from './hiring-process-documents/hiring-process-documents';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
 import HiringProcessLogsWrapper from './process-log/hiring-process-log-wrapper';
 import JobseekerProfileNotFound from '@users/_lib/components/jobseeker/jobseeker-profile-not-found';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 const CandidateHiringProcessManagementPanel = ({
 	activeTab
 }: {
-	activeTab?: IJbStepperTab;
+	activeTab?: IKbStepperTab;
 }): React.ReactNode => {
 	const {applicationData, applicant, isJobseekerDeleted} =
 		useInternalStages();

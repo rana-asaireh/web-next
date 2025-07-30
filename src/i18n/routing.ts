@@ -1,4 +1,4 @@
-import {getCookie} from '@/core/utils/storage-managment';
+import {getCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {defineRouting} from 'next-intl/routing';
 
 export async function getRouting(): Promise<ReturnType<typeof defineRouting>> {

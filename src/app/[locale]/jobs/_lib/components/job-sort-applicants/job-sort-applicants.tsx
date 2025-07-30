@@ -1,5 +1,4 @@
 import React from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {useFormContext} from 'react-hook-form';
 import {
 	getJobSortApplicantsBySchema,
@@ -8,6 +7,7 @@ import {
 import {useTranslations} from 'next-intl';
 import useJobSortApplicants from '@jobs/_lib/components/job-sort-applicants/hooks/use-job-sort-applicants';
 import {Box, Flex} from '@mantine/core';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const JobSortApplicants = (): React.ReactNode => {
 	const {getValues, setValue} = useFormContext();
@@ -30,12 +30,12 @@ const JobSortApplicants = (): React.ReactNode => {
 			justify={{base: 'space-between', lg: 'flex-end'}}
 			direction={{base: 'column', sm: 'row'}}
 		>
-			<JbInputsRenderer
+			<KbInputsRenderer
 				inputSchema={jobSortApplicantsTypeSchema}
 				onInputChange={updateJobSortApplicantsTypeInUrl}
 			/>
 			<Box miw={265}>
-				<JbInputsRenderer
+				<KbInputsRenderer
 					inputSchema={jobSortApplicantsBySchema}
 					onInputChange={updateJobSortApplicantsInUrl}
 				/>

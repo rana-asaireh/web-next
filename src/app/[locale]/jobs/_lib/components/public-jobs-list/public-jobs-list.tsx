@@ -1,12 +1,10 @@
 'use client';
 
-import JbListPrimaryCard from '@/core/ui/components/jb-list-primary-card/jb-list-primary-card';
 import PublicJobItem from './public-job-item';
 import {IPublicJobs} from '@jobs/_lib/models/landing-job-item.interface';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useLocale} from 'next-intl';
-import {LanguagesAbbreviations} from '@core/models/translation.interface';
 import React from 'react';
 import {useRef} from 'react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -16,13 +14,15 @@ import {Box, Skeleton} from '@mantine/core';
 import {CAROUSEL_AUTOPLAY_DELAY} from '@jobs/_lib/constants/constants';
 import {usePublicJobsList} from '@jobs/_lib/components/public-jobs-list/hooks/use-public-jobs-list';
 import {publicJobItem} from '@jobs/_lib/utils/public-job-item';
-import {SCREEN_BREAK_POINTS} from '@core/ui/theme/constants';
+import {SCREEN_BREAK_POINTS} from '@bloovo/web-core/theme';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
 const PublicJobsList = (): React.ReactNode => {
 	const locale = useLocale();
 	const autoplay = useRef(Autoplay({delay: CAROUSEL_AUTOPLAY_DELAY}));
 	const {slidesToScroll} = usePublicJobsList();
-	const {data, isLoading} = useJbFetch<IPublicJobs>({
+	const {data, isLoading} = useKbFetch<IPublicJobs>({
 		url: `${JOBS_API_LINKS.JOB_POST_PUBLISHED}?limit=12`
 	});
 	const publicJobItems = publicJobItem({
@@ -40,14 +40,16 @@ const PublicJobsList = (): React.ReactNode => {
 					indicator: classes.indicator
 				}}
 				withIndicators
-				loop
+				emblaOptions={{
+					loop: true,
+					slidesToScroll,
+					align: 'start'
+				}}
 				mx="xxl"
+				draggable={false}
 				my="xl"
 				slideGap="md"
 				controlSize={40}
-				slidesToScroll={slidesToScroll}
-				draggable={false}
-				align="start"
 				controlsOffset={0}
 				plugins={[autoplay.current]}
 				onMouseEnter={autoplay.current.stop}
@@ -62,7 +64,7 @@ const PublicJobsList = (): React.ReactNode => {
 					))
 					: publicJobItems?.map((publicJobItem) => (
 						<CarouselSlide key={publicJobItem._id}>
-							<JbListPrimaryCard schema={{shadow: 'null'}}>
+							<KbListPrimaryCard schema={{shadow: 'null'}}>
 								<PublicJobItem
 									publicJobItem={publicJobItem}
 									breakPointLineClampCompanyName={
@@ -70,7 +72,7 @@ const PublicJobsList = (): React.ReactNode => {
 									}
 									withTooltip={false}
 								/>
-							</JbListPrimaryCard>
+							</KbListPrimaryCard>
 						</CarouselSlide>
 					))}
 			</Carousel>

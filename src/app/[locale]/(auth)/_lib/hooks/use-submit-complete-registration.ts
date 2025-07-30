@@ -1,13 +1,12 @@
 import {useState} from 'react';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
-
-import {ROUTES} from '../constants/constants';
+import {ROUTES} from '@auth/_lib/constants/constants';
 import {useRouter} from 'next/navigation';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
 import {FieldValues} from 'react-hook-form';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 export const useSubmitCompleteRegistration = (): {
 	loading: boolean;
@@ -39,7 +38,7 @@ export const useSubmitCompleteRegistration = (): {
 			visualInformation?: FieldValues;
 		};
 	}): Promise<IEmployer> => {
-		return await jbFetch(
+		return await kbFetch(
 			API_LINKS.COMPLETE_REGISTRATION.replace('{step}', payload.step),
 			{
 				method: 'POST',

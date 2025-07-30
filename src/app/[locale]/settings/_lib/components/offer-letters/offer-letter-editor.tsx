@@ -2,7 +2,7 @@ import {Box, Divider, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {getOfferLetterEditorSchema} from '@settings/_lib/utils/offer-letter-schema';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const OfferLetterEditor = ({
 	isFixed = false
@@ -22,7 +22,7 @@ const OfferLetterEditor = ({
 			</Title>
 			<Divider />
 			<Box p="lg" className="custom-editor">
-				<JbInputsRenderer inputSchema={offerLetterEditorSchema} />
+				<KbInputsRenderer inputSchema={offerLetterEditorSchema} />
 			</Box>
 		</Stack>
 	);

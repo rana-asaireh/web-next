@@ -2,16 +2,16 @@ import {useState, useEffect} from 'react';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {useLocale} from 'next-intl';
 import {ILanguages, ISkill} from '@jobs/_lib/models/job-doc';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	IApplicantContactInformation,
 	IApplicantData,
 	IUserProfilePictureData
 } from '../models/applicant-data.interface';
-import {getStreamableFileUrl, getValidVideoUrl} from '@core/utils/files';
 import {mutate} from 'swr';
 import {IJobseeker} from '../models/user.interface';
+import {getStreamableFileUrl, getValidVideoUrl} from '@bloovo/web-core/utils';
 
 export const useApplicantData = ({
 	applicantId,
@@ -22,7 +22,7 @@ export const useApplicantData = ({
 }): IApplicantData => {
 	const locale = useLocale();
 	const {deleted, email, fullName, sequentialId} = jobseeker || {};
-	const {data, isLoading} = useJbFetch<{data: IApplicant} | undefined>({
+	const {data, isLoading} = useKbFetch<{data: IApplicant} | undefined>({
 		url: `${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${applicantId}`,
 		shouldHitApi: !!applicantId && !deleted
 	});

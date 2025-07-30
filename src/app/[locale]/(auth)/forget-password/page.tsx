@@ -7,9 +7,9 @@ import AuthCardHeader from '@auth/_lib/components/auth-card-header/auth-card-hea
 import {useTranslations} from 'next-intl';
 import ForgetPasswordForm from '@auth/_lib/components/forget-password/forget-password-form';
 import React, {ReactElement} from 'react';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-export default function Login(): ReactElement {
+export default function ForgetPasswordPage(): ReactElement {
 	const t = useTranslations('auth');
 	const headerTitle = (
 		<Stack gap="xs">

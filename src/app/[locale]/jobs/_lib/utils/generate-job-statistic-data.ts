@@ -2,16 +2,16 @@ import {
 	dangerColorsArray,
 	infoColorsArray,
 	successColorsArray
-} from '@core/ui/theme/constants';
+} from '@bloovo/web-core/theme';
 import {IconBriefcase, IconUsers} from '@tabler/icons-react';
-import {IJbStatisticCardItem} from '@core/ui/components/models/static-card.interface';
 import {IStaticData} from '@jobs/_lib/models/admin-list.interface';
+import {IKbStatisticCardItem} from '@bloovo/web-core/ui';
 
 export const generateJobStatisticCardData = ({
 	statisticData
 }: {
 	statisticData: IStaticData | undefined;
-}): IJbStatisticCardItem[] => {
+}): IKbStatisticCardItem[] => {
 	return [
 		{
 			label: 'total_no_of_jobs',

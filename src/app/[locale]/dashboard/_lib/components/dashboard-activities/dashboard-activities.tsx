@@ -7,9 +7,8 @@ import DashboardActivitiesHeader from './dashboard-activities-header';
 import {FormProvider} from 'react-hook-form';
 import {useDashboardActivities} from './hooks/use-dashboard-activities';
 import DashboardActivitiesItem from './dashboard-activities-item';
-import JbPaginationNumbers from '@/core/ui/components/jb-pagination/jb-pagination-numbers';
 import DashboardActivitiesLoading from './dashboard-activities-loading';
-import JbNoResult from '@/core/ui/components/jb-no-result-found/jb-no-result';
+import {KbPaginationNumbers, KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardActivities = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -48,8 +47,8 @@ const DashboardActivities = (): React.ReactNode => {
 					)}
 					{!!dashboardActivitiesData?.pages && (
 						<Flex justify="flex-end" mt="md">
-							{/* I used JbPaginationNumbers instead of JbPagination here to avoid setting the page query params */}
-							<JbPaginationNumbers
+							{/* I used KbPaginationNumbers instead of KbPagination here to avoid setting the page query params */}
+							<KbPaginationNumbers
 								value={currentPage}
 								total={dashboardActivitiesData?.pages}
 								onChange={handlePageChange}
@@ -58,7 +57,7 @@ const DashboardActivities = (): React.ReactNode => {
 					)}
 					{!isLoading && !dashboardActivitiesDocList?.length && (
 						<Flex justify="center" align="center" mih={200}>
-							<JbNoResult label={t('no_data_available')} />
+							<KbNoResult label={t('no_data_available')} />
 						</Flex>
 					)}
 				</CardSection>

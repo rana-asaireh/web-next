@@ -1,6 +1,6 @@
 import {Card, Flex, Text} from '@mantine/core';
 import {IconUserX} from '@tabler/icons-react';
-import {IconSizeValues, LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {IconSizeValues, LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
 
 const JobseekerProfileNotFound = (): React.ReactNode => {

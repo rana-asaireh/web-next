@@ -1,4 +1,4 @@
-import {ERROR_EXCEPTION_API_PATHS} from '@/core/constants/api.constant';
+import {ERROR_EXCEPTION_API_PATHS} from '@auth/_lib/constants/constants';
 
 export const isErrorExceptionApiPath = ({
 	pathname

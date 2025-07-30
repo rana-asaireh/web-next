@@ -1,6 +1,6 @@
-import {IElasticResponse} from '@/core/ui/components/models/elastic-search.interface';
+import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IEmployeeRole} from './roles-permissions.interface';
-import {DELETE_MODAL_TYPES} from '@/core/constants/general';
+import {DELETE_MODAL_TYPES} from '@bloovo/web-core/constants';
 
 export interface IEmployees extends IElasticResponse {
 	docs: IEmployee[];

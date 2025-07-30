@@ -1,4 +1,4 @@
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ROLES_PERMISSIONS_APIS} from '@users/_lib/constants/apis';
 import {IEmployeeRole} from '@users/_lib/models/roles-permissions.interface';
 import {ACCOUNT_ADMIN} from '@users/_lib/constants/constants';
@@ -12,7 +12,7 @@ const useEmployeeRoles = (): {
 		isAdmin: boolean;
 	};
 } => {
-	const {data, isLoading} = useJbFetch<IEmployeeRole[]>({
+	const {data, isLoading} = useKbFetch<IEmployeeRole[]>({
 		url: ROLES_PERMISSIONS_APIS.GET_ROLES
 	});
 

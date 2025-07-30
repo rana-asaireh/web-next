@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen, fireEvent} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
 import BroadcastJob from '@jobs/_lib/components/job-card/actions-card/broadcast-job';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 jest.mock('@jobs/_lib/components/job-card/broadcast/broadcast-form', () => ({
 	__esModule: true,

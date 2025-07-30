@@ -1,6 +1,6 @@
 import React from 'react';
 import {Grid, GridCol, Text, Flex, Card} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
 import classes from './styles/employer-active-subscription.module.css';
 

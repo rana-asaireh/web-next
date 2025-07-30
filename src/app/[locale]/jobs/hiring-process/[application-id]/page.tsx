@@ -3,14 +3,14 @@
 import React from 'react';
 import {Grid, GridCol, Stack} from '@mantine/core';
 import ApplicationHiringProcessLoading from './loading';
-import JbStepperTabs from '@/core/ui/components/jb-stepper-tabs/jb-stepper-tabs';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import useHiringProcessStagesStepper from '@jobs/_lib/components/hiring-process/hooks/use-hiring-process-stages-stepper';
 import MiniCvApplicationsCardWrapper from '@users/_lib/components/mini-cv-card/mini-cv-applications-card-wrapper/mini-cv-applications-card-wrapper';
 import CandidateHiringProcessManagementPanel from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/candidate-hiring-process-management-panel';
-import JbBack from '@/core/ui/components/jb-back/jb-back';
 import {useTranslations} from 'next-intl';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {KbStepperTabs} from '@bloovo/web-core/ui';
 
 const ApplicationHiringProcess = (): React.ReactNode => {
 	const {
@@ -38,7 +38,7 @@ const ApplicationHiringProcess = (): React.ReactNode => {
 
 	return (
 		<Stack gap="lg">
-			<JbBack
+			<KbBack
 				title={t('application_details')}
 				route={JOBS_ROUTES.APPLICATIONS(jobPostId || '')}
 			/>
@@ -48,7 +48,7 @@ const ApplicationHiringProcess = (): React.ReactNode => {
 				</GridCol>
 				<GridCol span={{xs: 7, lg: 8.5}}>
 					<Stack h="100%">
-						<JbStepperTabs
+						<KbStepperTabs
 							activeStep={activeStepId}
 							tabsList={getAllowedStagesToView}
 							showCount={false}

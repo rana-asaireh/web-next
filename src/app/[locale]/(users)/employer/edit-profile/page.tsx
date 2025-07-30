@@ -1,3 +1,5 @@
+'use client';
+
 import {ReactNode} from 'react';
 import EditProfile from '@employer/_lib/components/employer/edit-profile/edit-profile';
 import {useTranslations} from 'next-intl';

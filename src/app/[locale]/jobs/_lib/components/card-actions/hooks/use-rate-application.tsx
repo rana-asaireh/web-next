@@ -1,21 +1,21 @@
-import {useEffect, useState} from 'react';
-import useError from '@hooks/use-error';
-import {jbFetch} from '@core/utils/http/jb-fetch';
+import {useState} from 'react';
 import {
 	HIRING_PROCESS_API_LINKS,
 	JOBS_API_LINKS
 } from '@jobs/_lib/constants/apis';
-import {Errors} from '@core/models/error.class';
 import {
 	revalidateJobApplication,
 	revalidateRatings
 } from '@jobs/_lib/utils/hiring-process/hiring-process';
 import {FieldValues, UseFormReset, UseFormSetValue} from 'react-hook-form';
-import {IRatings} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/ratings/models/rating';
-import {showSuccessToast} from '@core/utils/notifications';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {revalidateByBaseApiKeys} from '@core/utils/swr';
 import {IReturnUseRateApplication} from '@jobs/_lib/components/card-actions/models/rate-application.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {
+	kbFetch,
+	showSuccessToast,
+	revalidateByBaseApiKeys
+} from '@bloovo/web-core/utils';
 
 const useRateApplication = ({
 	applicationId,
@@ -29,33 +29,11 @@ const useRateApplication = ({
 	t: ITranslateFunction;
 }): IReturnUseRateApplication => {
 	const [loading, setLoading] = useState(false);
-	const [isEditRating, setIsEditRating] = useState(false);
+	const [isEditRating] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const [openRateApplicationModal, setRateApplicationModal] = useState(false);
 	const [rate, setRate] = useState(0);
 
-	useEffect(() => {
-		if (applicationId && openRateApplicationModal) {
-			fetchAndSetRatings();
-		}
-	}, [applicationId, openRateApplicationModal]);
-
-	const fetchAndSetRatings = (): void => {
-		resetErrors();
-		try {
-			jbFetch<IRatings>(
-				`${HIRING_PROCESS_API_LINKS.GET_RATINGS}?jobApplication=${applicationId}`
-			).then((data) => {
-				if (!data?.ratings?.length) return;
-				const [firstRating] = data.ratings;
-				setValue('comment', firstRating.comment);
-				setRate(firstRating.rating);
-				setIsEditRating(true);
-			});
-		} catch (error) {
-			setErrors(error as Errors);
-		}
-	};
 	const handleSubmitRateApplication = async ({
 		rating,
 		comment
@@ -72,7 +50,7 @@ const useRateApplication = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			jbFetch(`${HIRING_PROCESS_API_LINKS.CREATE_RATING}`, {
+			kbFetch(`${HIRING_PROCESS_API_LINKS.CREATE_RATING}`, {
 				method: 'POST',
 				payload: {
 					comment,
@@ -118,10 +96,10 @@ const useRateApplication = ({
 
 	return {
 		rate,
-		setRate,
 		loading,
 		error,
 		openRateApplicationModal,
+		setRate,
 		setRateApplicationModal: toggleRateApplicationModal,
 		handleSubmitRateApplication
 	};

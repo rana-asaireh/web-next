@@ -1,8 +1,8 @@
 import ViewCvCardAction from '@jobs/_lib/components/card-actions/view-cv-card-action';
-import {IJobCardActionButton} from '@/core/ui/components/jb-list-primary-card-action-buttons/models/jb-list-primary-card-actions-buttons.interface';
 import InviteCandidateToJob from '@jobs/_lib/components/card-actions/invite-candidate-to-job';
 import ViewProfileVideoActionCard from '@jobs/_lib/components/card-actions/view-profile-video-card-action';
 import DownloadProfile from '@jobs/_lib/components/card-actions/download-profile';
+import {IJobCardActionButton} from '@bloovo/web-core/ui';
 
 export const CandidateSearchActionsCardSchema = ({
 	candidateId,

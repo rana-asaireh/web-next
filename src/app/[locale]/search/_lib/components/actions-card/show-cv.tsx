@@ -2,8 +2,8 @@
 
 import React from 'react';
 import {IconFileCv} from '@tabler/icons-react';
-import JbCardActionButton from '@core/ui/components/jb-card-action-button/jb-card-action-button';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
 
 const ShowCv = (): React.ReactNode => {
 	const handleOnClick = () => {
@@ -11,7 +11,7 @@ const ShowCv = (): React.ReactNode => {
 	};
 
 	return (
-		<JbCardActionButton
+		<KbCardActionButton
 			color={LAYOUT_COLORS.HEADING}
 			icon={IconFileCv}
 			onClick={handleOnClick}

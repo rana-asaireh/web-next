@@ -1,12 +1,9 @@
+import {ITranslatedEntity, ITranslations} from '@bloovo/web-core/ui';
 import {
 	InterviewLocationType,
 	InterviewMeetingType,
 	InterviewType
 } from './interview.type';
-import {
-	ITranslations,
-	ITranslatedEntity
-} from '@/core/ui/components/models/translation.interface';
 
 export interface IInterviewHookResponse {
 	interviewType: {type: string};

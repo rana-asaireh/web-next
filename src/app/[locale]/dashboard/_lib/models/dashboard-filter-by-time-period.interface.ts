@@ -1,4 +1,4 @@
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {SetStateAction} from 'react';
 import {FieldValues} from 'react-hook-form';

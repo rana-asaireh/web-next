@@ -1,12 +1,15 @@
 'use client';
 
 import React from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getCandidateCheckboxSchema} from '@search/_lib/components/utils/candidate-list-card';
-import JbListPrimaryCardActionButtons from '@/core/ui/components/jb-list-primary-card-action-buttons/jb-list-primary-card-action-buttons';
 import {CandidateSearchActionsCardSchema} from '@search/_lib/components/utils/candidate-search-actions-card-schema';
-import JbLookingStatusWrapper from '@core/ui/components/jb-looking-status/jb-looking-status-wrapper';
 import {Flex} from '@mantine/core';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {
+	KbInputsRenderer,
+	KbListPrimaryCardActionButtons,
+	KbLookingStatusWrapper
+} from '@bloovo/web-core/ui';
 
 const CandidateListCardHeader = ({
 	candidateId,
@@ -26,18 +29,23 @@ const CandidateListCardHeader = ({
 		videoProfileId
 	});
 
+	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
+
 	return (
 		<Flex align="center" justify="space-between" w="100%" gap="sm">
-			<JbInputsRenderer inputSchema={candidateCheckboxSchema} />
+			<KbInputsRenderer inputSchema={candidateCheckboxSchema} />
 			<Flex
 				direction={{base: 'column', sm: 'row'}}
 				justify="flex-end"
 				gap="sm"
 			>
-				<JbListPrimaryCardActionButtons
+				<KbListPrimaryCardActionButtons
 					actionsCardSchema={candidateSearchActionsCardSchema}
+					isAllowedUserTypeToPerformAction={
+						isAllowedUserTypeToPerformAction
+					}
 				/>
-				<JbLookingStatusWrapper lastLoginDate={lastLoginDate} />
+				<KbLookingStatusWrapper lastLoginDate={lastLoginDate} />
 			</Flex>
 		</Flex>
 	);

@@ -10,11 +10,11 @@ import {
 	Title,
 	Tooltip
 } from '@mantine/core';
-import JbListPrimaryCard from '@/core/ui/components/jb-list-primary-card/jb-list-primary-card';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import JbUserPicture from '@/core/ui/components/jb-user-picture/jb-user-picture';
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IBaseEmployer} from '@users/_lib/models/employer-profile.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {KbListPrimaryCard, KbUserPicture} from '@bloovo/web-core/ui';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
 
 const AllPartnersList = ({
 	data,
@@ -23,12 +23,18 @@ const AllPartnersList = ({
 	data: IBaseEmployer[];
 	t: ITranslateFunction;
 }): React.ReactNode => {
+	const {getTranslatedCompanyName} = useCompanyData();
+
 	return (
 		<Grid gutter="sm">
-			{data?.map(({_id, city, companyLogo, country, companyName}) => {
+			{data?.map(({_id, city, companyLogo, country, translations}) => {
+				const companyName = getTranslatedCompanyName({
+					companyName: translations
+				});
+
 				return (
 					<GridCol key={_id} span={{lg: 6}}>
-						<JbListPrimaryCard schema={{shadow: 'xs'}}>
+						<KbListPrimaryCard schema={{shadow: 'xs'}}>
 							<Group wrap="nowrap">
 								<Card
 									p="0"
@@ -38,7 +44,7 @@ const AllPartnersList = ({
 									shadow="none"
 									radius="sm"
 								>
-									<JbUserPicture
+									<KbUserPicture
 										iconSize={80}
 										userPictureData={{
 											srcImage: companyLogo
@@ -62,7 +68,7 @@ const AllPartnersList = ({
 									</Text>
 								</Stack>
 							</Group>
-						</JbListPrimaryCard>
+						</KbListPrimaryCard>
 					</GridCol>
 				);
 			})}

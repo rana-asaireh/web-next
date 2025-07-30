@@ -1,6 +1,6 @@
 import React from 'react';
 import {IconSquareCheck} from '@tabler/icons-react';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Stack, ThemeIcon} from '@mantine/core';
 import InfoBroadcastBody from '@jobs/_lib/components/job-card/info-broadcast/info-broadcast-body';
 

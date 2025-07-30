@@ -2,12 +2,13 @@ import {Box, Overlay} from '@mantine/core';
 import Image from 'next/image';
 import MiniCvCardImageText from './mini-cv-card-image-text';
 import {useLocale} from 'next-intl';
-
-import {getValidUserPicture, isNullable} from '@core/utils/general';
 import {
 	IProfileImageOverlayData,
 	IUserProfilePictureData
 } from '@users/_lib/models/applicant-data.interface';
+import bgFemale from '@public/images/bg/female.webp';
+import bgMale from '@public/images/bg/male.webp';
+import {isNullable, getValidUserPicture} from '@bloovo/web-core/utils';
 
 const MiniCvCardImage = ({
 	profilePictureData,
@@ -28,12 +29,25 @@ const MiniCvCardImage = ({
 		!isLoadingPictureUrl &&
 		!isLoadingData
 	) {
-		profilePicture = getValidUserPicture({pictureUrl, gender});
+		profilePicture = getValidUserPicture({
+			pictureUrl,
+			gender,
+			bgFemale,
+			bgMale
+		});
 	}
 
 	return (
 		<Box pos="relative">
-			<Box h="310" w="340">
+			<Box
+				pos="relative"
+				w="100%"
+				style={{
+					aspectRatio: '1 / 1',
+					overflow: 'hidden',
+					borderRadius: 8
+				}}
+			>
 				{profilePicture && (
 					<Image
 						className="image-fit-contain"
@@ -48,7 +62,6 @@ const MiniCvCardImage = ({
 					gradient="deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%)"
 					opacity={0.3}
 					zIndex={0}
-					style={{borderRadius: '8px'}}
 				/>
 			</Box>
 

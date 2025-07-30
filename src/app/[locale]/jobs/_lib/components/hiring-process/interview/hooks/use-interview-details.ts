@@ -1,5 +1,4 @@
 import {useLocale, useTranslations} from 'next-intl';
-import {GOOGLE_MAP_ADDRESS_API} from '@/core/constants/general';
 import {
 	getInterviewAddress,
 	getInterviewTimeZone
@@ -11,8 +10,9 @@ import {
 	IInterviewLocation,
 	IUseInterviewDetailsResponse
 } from '@jobs/_lib/models/hiring-process/interview.interface';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
-import {DATE_TIME_FORMAT} from '@/core/utils/time';
+import {GOOGLE_MAP_ADDRESS_API} from '@bloovo/web-core/constants';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {DATE_TIME_FORMAT} from '@bloovo/web-core/utils';
 
 const useInterviewDetails = ({
 	interview

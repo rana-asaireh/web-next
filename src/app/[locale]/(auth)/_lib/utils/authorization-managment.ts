@@ -1,30 +1,32 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
 import {
-	getCurrentUser,
-	isAuthenticatedUser
-} from '@users/_lib/utils/users-management';
+	ERROR_EXCEPTION_API_PATHS,
+	ROUTES
+} from '@auth/_lib/constants/constants';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {excludeLocaleFromPath, redirectToPage} from '@core/utils/general';
 import {
 	getDefaultRoute,
 	getMatchedDynamicRoutesIndex,
 	isDynamicPublicPage
-} from '@core/utils/guards';
+} from '@auth/_lib/guards';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {
-	ALLOWED_ROUTES,
-	EMPLOYER_DEFAULT_ROUTE
-} from '@core/constants/guard-routes';
-import {clearGlobalSwrCache} from '@core/utils/swr';
+import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
-import {ERROR_EXCEPTION_API_PATHS} from '@core/constants/api.constant';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {
 	extractUserPermissionsKeys,
 	getEmployeeDefaultRoute,
 	isValidUserType
 } from '@users/_lib/utils/user-permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {
+	ALLOWED_ROUTES,
+	EMPLOYER_DEFAULT_ROUTE
+} from '@auth/_lib/route-guard-containers';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {
+	excludeLocaleFromPath,
+	redirectToPage
+} from '@core-adapter/_lib/utils/general';
+import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
+import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -32,15 +34,20 @@ import {USER_TYPE} from '@/core/constants/general';
  * @param params - Object containing the Next.js router object for navigation.
  */
 export const redirectToAuthorizedRoute = async ({
-	router
+	router,
+	accessToken,
+	type,
+	completed,
+	permissions
 }: {
 	router: AppRouterInstance;
+	accessToken: string;
+	type: string;
+	completed: boolean;
+	permissions: {key: string}[];
 }): Promise<void> => {
-	const currentUser = await getCurrentUser();
 	const isValidUser =
-		!currentUser ||
-		!currentUser.accessToken ||
-		!(await isAuthenticatedUser(currentUser.accessToken));
+		!accessToken || !(await isAuthenticatedUser(accessToken));
 
 	if (!isValidUser) {
 		// If there's no user, no access token, or the token is expired, redirect to the login page
@@ -50,10 +57,10 @@ export const redirectToAuthorizedRoute = async ({
 	}
 
 	// Redirect based on user type
-	switch (currentUser?.type) {
+	switch (type) {
 		case USER_TYPE.EMPLOYER:
 			handleRouting({
-				targetUrl: currentUser?.completed
+				targetUrl: completed
 					? EMPLOYER_DEFAULT_ROUTE
 					: ROUTES.EMPLOYER_COMPLETE_REGISTRATION,
 				router
@@ -63,7 +70,7 @@ export const redirectToAuthorizedRoute = async ({
 			handleRouting({
 				targetUrl: getEmployeeDefaultRoute({
 					permissions: extractUserPermissionsKeys({
-						permissions: currentUser?.permissions
+						permissions
 					})
 				}),
 				router
@@ -87,18 +94,17 @@ const handleRouting = ({
 };
 
 const removeUserCookie = async () => {
-	await jbFetch(
-		`/next-api/cookie?cookieName=CURRENT_USER`,
-		{
+	await fetchServerApi({
+		url: `/next-api/cookie?cookieName=CURRENT_USER`,
+		options: {
 			method: 'DELETE'
 		},
-		process.env.NEXT_PUBLIC_FRONTEND_ENV
-	);
+		baseApi: process.env.NEXT_PUBLIC_FRONTEND_ENV
+	});
 };
 
 export const logout = async (): Promise<void> => {
 	await removeUserCookie();
-	await clearGlobalSwrCache();
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		locales,
 		pathname: window?.location?.pathname
@@ -107,6 +113,10 @@ export const logout = async (): Promise<void> => {
 		pathnameWithoutLocale == '/' || pathnameWithoutLocale == ''
 			? '/'
 			: ROUTES.LOGIN;
+
+	window.addEventListener('unload', () => {
+		clearGlobalSwrCache();
+	});
 };
 
 /**

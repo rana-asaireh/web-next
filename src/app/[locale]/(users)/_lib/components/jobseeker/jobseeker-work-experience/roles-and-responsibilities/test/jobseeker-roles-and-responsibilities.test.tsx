@@ -1,13 +1,15 @@
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {screen} from '@testing-library/react';
 import JobseekerRolesAndResponsibilities from '@users/_lib/components/jobseeker/jobseeker-work-experience/roles-and-responsibilities/jobseeker-roles-and-responsibilities';
-import {renderWithMantineProvider} from '@core/utils/testing/render';
 
 jest.mock('next-intl', () => ({
 	useTranslations: () => (key: string) => key
 }));
 describe('RolesAndResponsibilities Component', () => {
 	it('renders list of responsibilities', () => {
-		renderWithMantineProvider(<JobseekerRolesAndResponsibilities />);
+		renderWithMantineProvider(
+			<JobseekerRolesAndResponsibilities rolesAndResponsibilites={[]} />
+		);
 
 		expect(
 			screen.getByText(

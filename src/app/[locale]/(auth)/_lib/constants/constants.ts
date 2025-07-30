@@ -1,6 +1,7 @@
-import {IJbPasswordAcceptanceListItem} from '@/core/ui/components/jb-inputs/jb-password/models/jb-password.interface';
+import {API_LINKS} from '@auth/_lib/constants/apis';
+import {IKbPasswordAcceptanceListItem} from '@bloovo/web-core/inputs';
 
-export const PASSWORD_ACCEPTANCE_LIST: IJbPasswordAcceptanceListItem[] = [
+export const PASSWORD_ACCEPTANCE_LIST: IKbPasswordAcceptanceListItem[] = [
 	{regex: /.{8,}/, label: 'at_least_8_length'},
 	{regex: /[0-9]/, label: 'include_number'},
 	{regex: /[a-z]/, label: 'include_lowercase_letter'},
@@ -27,7 +28,7 @@ export const ROUTES = {
 	FORGET_PASSWORD: '/forget-password',
 	TERMS_AND_CONDITIONS: '/public/terms',
 	PRIVACY: '/public/privacy-policy',
-	EMPLOYER_REGISTER: '/signup',
+	EMPLOYER_REGISTER: '/employer-signup',
 	EMPLOYER_PROFILE: '/employer/profile',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST:
 		'/email-checkpoint/password-change-request',
@@ -39,8 +40,14 @@ export const ROUTES = {
 	RESET_PASSWORD: '/reset-password',
 	EMPLOYER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/signup-completed',
 	EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT:
-		'/email-checkpoint/activiation-expired-link'
+		'/email-checkpoint/activiation-expired-link',
+	ACTIVATE_EMPLOYER_ACCOUNT: '/activate-employer',
+	JOBSEEKER_REGISTER: '/jobseeker-signup',
+	DOWNLOAD_APP_LINK: '/download-application',
+	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup'
 };
 
 export const PASSWORD_REGEX_PATTERN: RegExp =
 	/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$&+,:;=?@#|'<>.^*()%!-])[A-Za-z\d@$!%*?&$&+,:;=?@#|'<>.^*()%!\s-]{8,}$/;
+
+export const ERROR_EXCEPTION_API_PATHS = [API_LINKS.CONFIRM_CANDIDATE];

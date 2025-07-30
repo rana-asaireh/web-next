@@ -1,33 +1,33 @@
 import {useState, useEffect} from 'react';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IPermissions} from '@users/_lib/models/roles-permissions.interface';
 import {ROLES_PERMISSIONS_APIS} from '@users/_lib/constants/apis';
 import {useLocale} from 'next-intl';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import JbLabelWithIcon from '@/core/ui/components/jb-label-with-icon/jb-label-with-icon';
-import {IJbCheckbox} from '@/core/ui/components/jb-inputs/jb-checkbox/models/jb-checkbox.interface';
 import {PERMISSIONS_GROUPS_ICONS_MAP} from '@users/_lib/constants/permissions';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {IKbCheckbox} from '@bloovo/web-core/inputs';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {KbLabelWithIcon} from '@bloovo/web-core/ui';
 
 const usePermissions = (): {
 	permissions: {
-		optionsSchema: IJbCheckbox;
+		optionsSchema: IKbCheckbox;
 	}[];
 	isLoading: boolean;
 } => {
 	const locale = useLocale().toUpperCase();
-	const {data, isLoading} = useJbFetch<IPermissions[]>({
+	const {data, isLoading} = useKbFetch<IPermissions[]>({
 		url: ROLES_PERMISSIONS_APIS.GET_GENERAL_PERMISSIONS
 	});
 	const [permissions, setPermissions] = useState<
-		{optionsSchema: IJbCheckbox}[]
+		{optionsSchema: IKbCheckbox}[]
 	>([]);
 
 	const formatPermissionsOptions = ({
 		permissions
 	}: {
 		permissions: IPermissions['permissions'];
-	}): IJbCheckbox['options'] => {
+	}): IKbCheckbox['options'] => {
 		return permissions?.map(
 			({_id, key, translations, shouldSelect, shouldUnselect}) => ({
 				id: _id,
@@ -41,7 +41,7 @@ const usePermissions = (): {
 	};
 
 	const formatPermissions = (): {
-		optionsSchema: IJbCheckbox;
+		optionsSchema: IKbCheckbox;
 	}[] => {
 		return (
 			data?.map((module) => ({
@@ -49,7 +49,7 @@ const usePermissions = (): {
 					inputType: INPUT_TYPE.CHECKBOX,
 					name: module.name,
 					iconLabel: (
-						<JbLabelWithIcon
+						<KbLabelWithIcon
 							icon={PERMISSIONS_GROUPS_ICONS_MAP[module.name]}
 							label={
 								module?.translations[

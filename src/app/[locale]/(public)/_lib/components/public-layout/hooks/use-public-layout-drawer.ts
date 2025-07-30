@@ -3,16 +3,19 @@ import {
 	getCloseButtonSchema,
 	getSystemLanguages
 } from '@users/_lib/components/main-layout/main-layout-header/utils/main-layout-header';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
 import {usePathname} from 'next/navigation';
-import {excludeLocaleFromPath, isPageInList} from '@/core/utils/general';
+import {
+	excludeLocaleFromPath,
+	isPageInList
+} from '@core-adapter/_lib/utils/general';
 import {locales} from '@/i18n/i18n-config';
-import {OUTER_PAGES, PUBLIC_PAGES} from '@/core/constants/guard-routes';
+import {OUTER_PAGES, PUBLIC_PAGES} from '@auth/_lib/route-guard-containers';
+import {IKbButton} from '@bloovo/web-core/ui';
 
 const usePublicLayoutDrawer = (): {
 	languages: {label: string; value: string}[];
 	shouldShowSwitchButton: boolean;
-	closeButtonSchema: IJbButton;
+	closeButtonSchema: IKbButton;
 } => {
 	const t = useTranslations('');
 	const languages = getSystemLanguages({t});

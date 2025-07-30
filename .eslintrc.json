@@ -48,6 +48,6 @@
 			"version": "detect"
 		}
 	},
-	"ignorePatterns": ["node_modules/", ".next/", "public/", "next-env.d.ts", "test/","src/core/ui/components/jb-inputs/jb-editor/languages/"
+	"ignorePatterns": ["node_modules/", ".next/", "public/", "next-env.d.ts", "test/","src/core/ui/components/kb-inputs/kb-editor/languages/","*.stories.tsx"
   ]
 }

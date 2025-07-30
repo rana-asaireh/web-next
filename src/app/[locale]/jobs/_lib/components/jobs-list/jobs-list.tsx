@@ -3,11 +3,11 @@
 import JobCardContainer from '@jobs/_lib/components/job-card/job-card-container';
 import {Flex, Stack} from '@mantine/core';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
 import {IJobsList} from '@jobs/_lib/models/jobs-list';
-import JbPagination from '@/core/ui/components/jb-pagination/jb-pagination';
-import JbNoResultWrapper from '@/core/ui/components/jb-no-result-found/jb-no-result-wrapper';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
 const JobsList = ({
 	searchParams
@@ -15,7 +15,7 @@ const JobsList = ({
 	searchParams: Record<string, string | string[]>;
 }): React.ReactNode => {
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data} = useJbFetch<IJobsList>({
+	const {data} = useKbFetch<IJobsList>({
 		url: `${JOBS_API_LINKS.JOBS_LIST}${queryString}`
 	});
 
@@ -34,7 +34,7 @@ const JobsList = ({
 						);
 					})}
 					<Flex justify="flex-end" mt="lg">
-						<JbPagination
+						<KbPagination
 							page={data?.page}
 							pages={data?.pages}
 							queryString={queryString}
@@ -42,7 +42,7 @@ const JobsList = ({
 					</Flex>
 				</>
 			) : (
-				<JbNoResultWrapper />
+				<KbNoResultWrapper />
 			)}
 		</Stack>
 	);

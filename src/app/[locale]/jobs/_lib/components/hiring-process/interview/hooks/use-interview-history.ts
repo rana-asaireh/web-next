@@ -3,9 +3,9 @@ import {useParams} from 'next/navigation';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IInterviewHistoryDoc} from '@jobs/_lib/models/hiring-process/interview.interface';
 import {IStage} from '@jobs/_lib/models/stages.interface';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {mutate} from 'swr';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 export const useInterviewHistory = ({
 	currentStage,
@@ -13,7 +13,7 @@ export const useInterviewHistory = ({
 	setInterviewCreatedResponse
 }: {
 	currentStage?: IStage;
-	activeTab?: IJbStepperTab;
+	activeTab?: IKbStepperTab;
 	setInterviewCreatedResponse?: Dispatch<
 		SetStateAction<IInterviewHistoryDoc | null>
 	>;
@@ -42,8 +42,8 @@ export const useInterviewHistory = ({
 			? `${HIRING_PROCESS_API_LINKS.INTERVIEW_HISTORY}/${applicationId}?stage=${stageId}`
 			: '';
 
-	// Use useJbFetch to fetch interview history
-	const {data, error} = useJbFetch<IInterviewHistoryDoc[]>({
+	// Use useKbFetch to fetch interview history
+	const {data, error} = useKbFetch<IInterviewHistoryDoc[]>({
 		url: fetchUrl,
 		shouldHitApi: !!currentStage?.stage._id
 	});

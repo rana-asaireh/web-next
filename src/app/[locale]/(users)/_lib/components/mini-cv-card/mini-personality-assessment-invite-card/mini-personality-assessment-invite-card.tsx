@@ -1,8 +1,7 @@
 import React, {ReactNode} from 'react';
-import {infoColorsArray, LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {infoColorsArray, LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Paper, Stack, Text, ThemeIcon} from '@mantine/core';
 import {IconBrain} from '@tabler/icons-react';
-import JbButton from '@core/ui/components/jb-button/jb-button';
 import {useTranslations} from 'next-intl';
 import {
 	getDescriptionText,
@@ -11,18 +10,18 @@ import {
 } from '@users/_lib/utils/personality-assessment';
 import {useApplicantData} from '@users/_lib/hooks/use-applicant-data';
 import {useParams} from 'next/navigation';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobApplication} from '@jobs/_lib/models/job-applications';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {getStatus} from '@users/_lib/utils/assessment-status';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import {useInviteCandidateToAssessmentModal} from '@users/_lib/hooks/use-invite-candidate-to-assessment-modal';
-import JbError from '@core/ui/components/jb-error/jb-error';
+import {KbButton, KbModal, KbError} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '../../../models/user.enum';
 
 const MiniPersonalityAssessmentInviteCard = (): ReactNode => {
 	const params = useParams();
 	const applicationId = params?.['application-id'] as string;
-	const {data} = useJbFetch<IJobApplication>({
+	const {data} = useKbFetch<IJobApplication>({
 		url: `${JOBS_API_LINKS.GET_JOB_APPLICATION_BY_ID}`.replace(
 			'{id}',
 			applicationId
@@ -73,15 +72,15 @@ const MiniPersonalityAssessmentInviteCard = (): ReactNode => {
 						>
 							{t(description)}
 						</Text>
-						<JbButton
+						<KbButton
 							schema={inviteButtonSchema}
 							onClick={() => setOpenInviteAssessmentModal(true)}
-						></JbButton>
+						></KbButton>
 					</Stack>
 				</Paper>
 			)}
-			{isSubmitted && <JbButton schema={downloadReportButtonSchema} />}
-			<JbModal
+			{isSubmitted && <KbButton schema={downloadReportButtonSchema} />}
+			<KbModal
 				modalSchema={{
 					size: 'sm',
 					growSubmitButtons: true,
@@ -99,6 +98,7 @@ const MiniPersonalityAssessmentInviteCard = (): ReactNode => {
 						t
 					})
 				}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<>
 					<Text>
@@ -107,14 +107,14 @@ const MiniPersonalityAssessmentInviteCard = (): ReactNode => {
 						)}
 					</Text>
 					{error && (
-						<JbError hideTryAgainButton={true}>
+						<KbError hideTryAgainButton={true}>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbError>
+						</KbError>
 					)}
 				</>
-			</JbModal>
+			</KbModal>
 		</>
 	);
 };

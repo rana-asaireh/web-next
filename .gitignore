@@ -5,6 +5,7 @@
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+.npmrc
 
 # testing
 /coverage
@@ -43,3 +44,6 @@ package-lock.json
 
 # vscode 
 .vscode/
+
+# files
+/synced-translations-payload.json

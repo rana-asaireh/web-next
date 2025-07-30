@@ -1,17 +1,21 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {LOOKUP_LINKS} from '@/core/ui/components/jb-inputs/jb-lookup/constants/api';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {IconChevronDown} from '@tabler/icons-react';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getInterviewCalendarTypeSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.LOOKUP,
+			SWRConfig,
 			name: 'calendar_time_zone',
 			label: t('time_zone'),
 			options: [],
@@ -21,7 +25,7 @@ export const getInterviewCalendarTypeSchema = ({
 			rightSection: <IconChevronDown />,
 			lookup: {
 				key: LOOKUP_LINKS.TIME_ZONE,
-				type: 'Employer'
+				type: lookupType
 			},
 			validations: [{rule: 'required'}]
 		},

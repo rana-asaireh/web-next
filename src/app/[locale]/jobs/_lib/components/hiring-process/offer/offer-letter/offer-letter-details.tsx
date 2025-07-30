@@ -1,21 +1,24 @@
 import {Stack, Text, Title} from '@mantine/core';
 import {ReactNode} from 'react';
 import OfferLettersDropdown from './offer-letters-dropdown';
-import JbLabelValueMiniCard from '@/core/ui/components/jb-label-value-mini-card/jb-label-value-mini-card';
 import {useLocale, useTranslations} from 'next-intl';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import useOfferLetterDetails from '../hooks/use-offer-letter-details';
 import {useFormContext} from 'react-hook-form';
 import useGenerateOfferLetterActions from '../hooks/use-generate-offer-letter-actions';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getOfferLetterBaseSalarySchema} from '@jobs/_lib/utils/hiring-process/schemas/offer-letter-schema';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
 import {OfferType} from '@jobs/_lib/components/hiring-process/models/hiring-process.type';
 import {getOfferLettersSideCardData} from '@jobs/_lib/utils/hiring-process/offer';
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
 import useBaseOfferSalaryModal from '../hooks/use-base-offer-salary-modal';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {
+	KbLabelValueMiniCard,
+	KbInputsRenderer,
+	KbBlockquoteMessage,
+	KbButton,
+	KbModal
+} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const OfferLetterDetails = ({
 	setIsRegeneratingMode,
@@ -75,7 +78,7 @@ const OfferLetterDetails = ({
 					t
 				})?.map(({label, value}) => {
 					return (
-						<JbLabelValueMiniCard
+						<KbLabelValueMiniCard
 							key={label}
 							label={label}
 							value={value}
@@ -83,20 +86,20 @@ const OfferLetterDetails = ({
 					);
 				})}
 
-				<JbInputsRenderer
+				<KbInputsRenderer
 					inputSchema={getOfferLetterBaseSalarySchema({t})}
 					onInputChange={handleBaseSalaryChange}
 				/>
 				<Stack mt="xl">
 					{error?.message && (
-						<JbBlockquoteMessage>
+						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbBlockquoteMessage>
+						</KbBlockquoteMessage>
 					)}
 					{!isOfferVariableReplaced && (
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('replace_variables_preview'),
 								fullWidth: true,
@@ -116,7 +119,7 @@ const OfferLetterDetails = ({
 						/>
 					)}
 					{isOfferVariableReplaced && (
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('generate_and_share'),
 								fullWidth: true,
@@ -133,7 +136,7 @@ const OfferLetterDetails = ({
 					)}
 				</Stack>
 			</Stack>
-			<JbModal
+			<KbModal
 				modalSchema={{
 					size: 'sm',
 					growSubmitButtons: true,
@@ -150,9 +153,10 @@ const OfferLetterDetails = ({
 					setIsOfferVariableReplaced(false);
 					handleModalClose();
 				}}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<Text>{t('your_changes_lost_message')}</Text>
-			</JbModal>
+			</KbModal>
 		</>
 	);
 };

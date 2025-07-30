@@ -1,17 +1,17 @@
 'use client';
 
 import {Text, CardSection, Stack} from '@mantine/core';
-import DashboardPrimarySectionCardWrapper from '@locale/dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import JbStatisticCard from '@core/ui/components/jb-statistic-card/jb-statistic-card';
-import DashboardIconInfoCard from '@locale/dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconUser, IconUserFilled} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import useJbFetch from '@hooks/use-jb-fetch';
-import {IDashboardJobBreakdown} from '@locale/dashboard/_lib/models/dashboard-jobs-breakdown.interface';
-import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {IDashboardJobBreakdown} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useSearchParams} from 'next/navigation';
-import {formatNumber} from '@/core/utils/general';
+import {formatNumber} from '@bloovo/web-core/utils';
+import {KbStatisticCard} from '@bloovo/web-core/ui';
 
 const DashboardPublishedAndExpiredJobsBreakdownWrapper =
 	(): React.ReactNode => {
@@ -20,7 +20,7 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper =
 		const queryString = new URLSearchParams(
 			Array?.from(searchParams?.entries())
 		)?.toString();
-		const {data, isLoading} = useJbFetch<IDashboardJobBreakdown>({
+		const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
 			url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
 			swrOptions: {
 				revalidateOnMount: true
@@ -38,7 +38,7 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper =
 			>
 				<CardSection withBorder inheritPadding py="md">
 					<Stack>
-						<JbStatisticCard
+						<KbStatisticCard
 							label={t('no_of_vacancies')}
 							value={formatNumber({
 								value: publishedBreakdowns?.totalVacancies
@@ -66,7 +66,7 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper =
 				</CardSection>
 				<CardSection withBorder inheritPadding py="md">
 					<Stack>
-						<JbStatisticCard
+						<KbStatisticCard
 							label={t('no_of_vacancies')}
 							value={formatNumber({
 								value: expiredBreakdowns?.totalVacancies

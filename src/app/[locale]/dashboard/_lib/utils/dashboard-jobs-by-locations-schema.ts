@@ -1,14 +1,14 @@
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbSegmentedControl, InputSchema} from '@bloovo/web-core/ui';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbSegmentedControl} from '@/core/ui/components/jb-segmented-control/models/jb-segmented-control.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getSegmentedCountryCitySchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbSegmentedControl => {
+}): IKbSegmentedControl => {
 	return {
 		name: 'locationType',
 		inputType: INPUT_TYPE.SEGMENTED_CONTROL,
@@ -32,6 +32,7 @@ export const getNumberOfJobStatusSchema = ({
 	return {
 		name: 'jobStatus',
 		inputType: INPUT_TYPE.SELECT,
+		SWRConfig,
 		fetchByApi: `${JOBS_API_LINKS.JOB_STATUS}?name=Published&name=Expired`,
 		options: [],
 		placeholder: t('status'),

@@ -1,18 +1,20 @@
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {mutate} from 'swr';
 import {
 	HIRING_PROCESS_STATUS,
 	INTERVIEW_ADDRESS_TYPES
 } from '@jobs/_lib/constants/hiring-process';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {
 	IInterviewAddress,
 	IInterviewLocation
 } from '@jobs/_lib/models/hiring-process/interview.interface';
 import {InterviewLocationType} from '@jobs/_lib/models/hiring-process/interview.type';
+import {
+	ITranslateFunction,
+	LanguagesAbbreviations
+} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 export const getInterviewDurations = ({
 	t

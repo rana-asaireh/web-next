@@ -2,13 +2,14 @@
 
 import React from 'react';
 import {IconPencilMinus} from '@tabler/icons-react';
-import JbCardActionButton from '@core/ui/components/jb-card-action-button/jb-card-action-button';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useRouter} from 'next/navigation';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
 import {IEditJobProps} from '@jobs/_lib/models/jobs-list';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 
 const EditJob: React.FC<IEditJobProps> = ({id}) => {
 	const router = useRouter();
@@ -18,16 +19,19 @@ const EditJob: React.FC<IEditJobProps> = ({id}) => {
 	};
 
 	return (
-		<JbCardActionButton
-			color={LAYOUT_COLORS.HEADING}
-			icon={IconPencilMinus}
-			permissions={[
+		<KbProtectedButton
+			requiredPermissions={[
 				USER_PERMISSIONS.VIEW_JOBS,
 				USER_PERMISSIONS.EDIT_JOBS
 			]}
 			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
-			onClick={handleOnClick}
-		/>
+		>
+			<KbCardActionButton
+				color={LAYOUT_COLORS.HEADING}
+				icon={IconPencilMinus}
+				onClick={handleOnClick}
+			/>
+		</KbProtectedButton>
 	);
 };
 

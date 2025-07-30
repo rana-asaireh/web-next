@@ -2,29 +2,26 @@
 
 import {Box, Card, Divider, Flex, Stack, Text} from '@mantine/core';
 import EmployeeDetailsForm from './employee-details-form';
-import {FormProvider, useForm} from 'react-hook-form';
-import JbBack from '@/core/ui/components/jb-back/jb-back';
+import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {EMPLOYEES_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import EmployeeRolesForm from './employee-roles-form';
 import {getEmployeeDetailsSchema} from '@users/_lib/utils/submit-employee-schema';
 import {getEmployeeRolesSchema} from '@users/_lib/utils/submit-employee-schema';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import useSubmitEmployee from '@users/_lib/hooks/use-submit-employee';
 import {IEmployeePayload} from '@users/_lib/models/roles-permissions.interface';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
 import PermissionsList from './permissions-list';
-import {handleFormErrors} from '@/core/error/error';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {IKbButton, KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const NewEmployeeForm = (): React.ReactNode => {
 	const t = useTranslations('employee');
 	const {submitEmployee, loading, error} = useSubmitEmployee();
 	const employeeDetailsSchema = getEmployeeDetailsSchema({t});
 	const employeeRolesSchema = getEmployeeRolesSchema({t});
-	const submitButtonSchema: IJbButton = {
+	const submitButtonSchema: IKbButton = {
 		label: t('submit'),
 		variant: 'filled',
 		type: 'submit',
@@ -37,12 +34,8 @@ const NewEmployeeForm = (): React.ReactNode => {
 		...employeeRolesSchema
 	];
 
-	const methods = useForm<IEmployeePayload>({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: submitEmployeeFormSchema
-			})
-		)
+	const methods = useZodForm<IEmployeePayload>({
+		inputSchema: submitEmployeeFormSchema
 	});
 
 	const handleSubmit = async (data: IEmployeePayload) => {
@@ -55,7 +48,7 @@ const NewEmployeeForm = (): React.ReactNode => {
 
 	return (
 		<Stack gap="lg">
-			<JbBack
+			<KbBack
 				title={t('add_new_employee')}
 				route={EMPLOYEES_SETTINGS_ROUTES.EMPLOYEES}
 			/>
@@ -74,15 +67,15 @@ const NewEmployeeForm = (): React.ReactNode => {
 							<PermissionsList />
 							{error?.message && (
 								<Box mt="lg">
-									<JbBlockquoteMessage>
+									<KbBlockquoteMessage>
 										<Text c="danger.5">
 											{error?.message}
 										</Text>
-									</JbBlockquoteMessage>
+									</KbBlockquoteMessage>
 								</Box>
 							)}
 							<Flex justify="flex-end">
-								<JbButton schema={submitButtonSchema} />
+								<KbButton schema={submitButtonSchema} />
 							</Flex>
 						</Stack>
 					</form>

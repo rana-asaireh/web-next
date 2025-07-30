@@ -1,23 +1,23 @@
 import {Flex, Skeleton} from '@mantine/core';
-import JbBack from '@core/ui/components/jb-back/jb-back';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import TopSearchWrapper from '@core/ui/components/jb-top-shared-bar/top-search-wrapper';
-import TopSearchPrimaryInput from '@core/ui/components/jb-top-shared-bar/top-search-primary-input';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {getTopSearchPrimaryInputSchema} from '@dashboard/_lib/utils/top-keywords-search-schema';
 import {ReactNode} from 'react';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {KbInputsRenderer, TopSearchWrapper} from '@bloovo/web-core/ui';
+import {useCurrentUser} from '@providers/current-user-provider';
 
 const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const {getVacancyYearSchema, getSegmentedCountryCitySchema} =
 		useDashboardVacancyAnalyticsDetails();
 	const t = useTranslations('dashboard');
 	const segmentedSchema = getSegmentedCountryCitySchema({t});
-	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useJbFetch<
+	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<
 		string[]
 	>({
 		url: API_LINKS.VACANCIES_YEARS,
@@ -29,35 +29,42 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 		options: yearsOfVacancy,
 		t
 	});
-	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams(
-		Array.from(searchParams?.entries())
-	)?.toString();
+	const searchParams = Object.fromEntries(useSearchParams() ?? []);
+	const {vacancyAnalysisType, vacancyAnalysisYear} = searchParams;
+	const queryString = new URLSearchParams({
+		...(vacancyAnalysisType && {vacancyAnalysisType}),
+		...(vacancyAnalysisYear && {vacancyAnalysisYear})
+	}).toString();
+
+	const {user} = useCurrentUser();
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user?.type);
+
+	const vacanciesAnalyticsDetailsPage =
+		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(user?.type);
 
 	return (
 		<Flex justify="space-between" align="flex-start">
-			<JbBack
+			<KbBack
 				title={t('all_vacancies')}
-				route={`${DASHBOARD_ROUTES.DASHBOARD}?${queryString}`}
+				route={`${dashboardPage}?${queryString}`}
 			/>
-			<Flex align="flex-start" gap="sm" justify="end">
-				<JbInputsRenderer
+			<Flex align="flex-start" gap="sm" justify="end" wrap="wrap">
+				<KbInputsRenderer
 					inputSchema={segmentedSchema}
-				></JbInputsRenderer>
+				></KbInputsRenderer>
 
 				{!isVacancyYearLoading && (
-					<JbInputsRenderer
+					<KbInputsRenderer
 						inputSchema={vacancyYearSchema}
-					></JbInputsRenderer>
+					></KbInputsRenderer>
 				)}
 				{isVacancyYearLoading && <Skeleton w={200} h={40} />}
 				<TopSearchWrapper>
 					<Flex justify={{md: 'flex-end'}} gap="sm">
-						<TopSearchPrimaryInput
+						<KbTopSearchPrimaryInput
 							resetConfig={{
 								canReset: true,
-								redirectionPath:
-									DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS
+								redirectionPath: vacanciesAnalyticsDetailsPage
 							}}
 							schema={getTopSearchPrimaryInputSchema({t: t})}
 						/>

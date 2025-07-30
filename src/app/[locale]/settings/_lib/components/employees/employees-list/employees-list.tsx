@@ -2,10 +2,11 @@
 
 import EmployeeCard from '@users/_lib/components/employer/employee/employee-card';
 import {Flex, Grid, GridCol} from '@mantine/core';
-import JbListPrimaryCard from '@/core/ui/components/jb-list-primary-card/jb-list-primary-card';
 import useEmployees from '@users/_lib/hooks/use-employees';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
-import JbPagination from '@/core/ui/components/jb-pagination/jb-pagination';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {useCurrentUser} from '@/providers/current-user-provider';
 
 const EmployeesList = ({
 	searchParams
@@ -14,6 +15,7 @@ const EmployeesList = ({
 }): React.ReactNode => {
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const {employees} = useEmployees({queryString});
+	const {user} = useCurrentUser();
 
 	return (
 		<>
@@ -22,12 +24,14 @@ const EmployeesList = ({
 					{employees?.docs?.map((employee) => {
 						return (
 							<GridCol key={employee?._id} span={{lg: 6}}>
-								<JbListPrimaryCard schema={{shadow: 'xs'}}>
+								<KbListPrimaryCard schema={{shadow: 'xs'}}>
 									<EmployeeCard
 										employee={employee}
-										queryString={queryString}
+										isCurrentLoggedUser={
+											user?._id === employee?._id
+										}
 									/>
-								</JbListPrimaryCard>
+								</KbListPrimaryCard>
 							</GridCol>
 						);
 					})}
@@ -36,7 +40,7 @@ const EmployeesList = ({
 
 			{!!employees?.pages && (
 				<Flex justify="flex-end" mt="lg">
-					<JbPagination
+					<KbPagination
 						page={employees?.page as number}
 						pages={employees?.pages as number}
 						queryString={queryString}

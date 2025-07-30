@@ -2,10 +2,10 @@
 
 import React from 'react';
 import {CardSection} from '@mantine/core';
-import JbListPrimaryCard from '@core/ui/components/jb-list-primary-card/jb-list-primary-card';
 import JobCardHeader from './job-card-header';
 import JobCardFooter from './job-card-footer';
 import JobCardBody from './job-card-body';
+import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
 const JobCardContainer = ({
 	index,
@@ -17,7 +17,7 @@ const JobCardContainer = ({
 	id: string;
 }): React.ReactNode => {
 	return (
-		<JbListPrimaryCard
+		<KbListPrimaryCard
 			headerChildren={
 				<JobCardHeader
 					queryString={queryString}
@@ -30,7 +30,7 @@ const JobCardContainer = ({
 			<CardSection withBorder inheritPadding py="md">
 				<JobCardFooter queryString={queryString} index={index} />
 			</CardSection>
-		</JbListPrimaryCard>
+		</KbListPrimaryCard>
 	);
 };
 

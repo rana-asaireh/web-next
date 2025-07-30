@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {useMantineTheme} from '@mantine/core';
 import SignupCard from '@auth/_lib/components/signup/signup-card';
 

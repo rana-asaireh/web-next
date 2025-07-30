@@ -1,12 +1,18 @@
 import {IEmployerInputSchema} from '@auth/_lib/models/complete-registration.interface';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {getEditProfileInputSchema} from '@users/_lib/utils/edit-profile-schema';
 
 export const getEmployerCompleteRegistrationInputSchema = ({
-	t
+	t,
+	lookupType
 }: {
-	t: (_key: string) => string;
+	t: ITranslateFunction;
+	lookupType: UserType;
 }): [IEmployerInputSchema, IEmployerInputSchema, IEmployerInputSchema] => {
-	const employerEditProfileSchema = getEditProfileInputSchema({t});
+	const employerEditProfileSchema = getEditProfileInputSchema({
+		t,
+		lookupType
+	});
 	const registrationInputsSchema: IEmployerInputSchema = {
 		title: t('general_information'),
 		fields: [
@@ -17,12 +23,12 @@ export const getEmployerCompleteRegistrationInputSchema = ({
 			},
 			{
 				...employerEditProfileSchema[0].fields[1],
-				columnsSpan: 6,
-				validations: [{rule: 'required'}]
+				columnsSpan: 6
 			},
 			{
 				...employerEditProfileSchema[0].fields[2],
-				columnsSpan: 6
+				columnsSpan: 6,
+				validations: [{rule: 'required'}]
 			},
 			{
 				...employerEditProfileSchema[0].fields[3],
@@ -30,11 +36,15 @@ export const getEmployerCompleteRegistrationInputSchema = ({
 			},
 			{
 				...employerEditProfileSchema[0].fields[4],
-				validations: [{rule: 'required'}],
 				columnsSpan: 6
 			},
 			{
 				...employerEditProfileSchema[0].fields[5],
+				validations: [{rule: 'required'}],
+				columnsSpan: 6
+			},
+			{
+				...employerEditProfileSchema[0].fields[6],
 				columnsSpan: 6,
 				validations: [{rule: 'required'}]
 			},
@@ -43,15 +53,15 @@ export const getEmployerCompleteRegistrationInputSchema = ({
 				columnsSpan: 6
 			},
 			{
-				...employerEditProfileSchema[0].fields[6],
-				columnsSpan: 6
-			},
-			{
 				...employerEditProfileSchema[0].fields[8],
 				columnsSpan: 6
 			},
 			{
 				...employerEditProfileSchema[0].fields[9],
+				columnsSpan: 6
+			},
+			{
+				...employerEditProfileSchema[0].fields[10],
 				columnsSpan: 6,
 				validations: [{rule: 'url'}]
 			}

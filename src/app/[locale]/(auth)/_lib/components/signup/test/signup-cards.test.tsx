@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen, fireEvent} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import SignupCards from '@auth/_lib/components/signup/signup-cards';
 import {getRegisterCards} from '../signup-form-cards';

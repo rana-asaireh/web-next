@@ -1,13 +1,10 @@
 'use server';
 
-import {USER_TYPE} from '@/core/constants/general';
-import {
-	getCookie,
-	isCookieExpired,
-	setCookie
-} from '@/core/utils/storage-managment';
+import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
@@ -23,6 +20,7 @@ import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
  * @param confirmed - User Confirmed email.
  * @param permissions - User permissions.
  * @param fullName - User fullName.
+ * @param translations - User translations for company and about name.
  */
 export async function setCurrentUser({
 	accessToken,
@@ -35,7 +33,8 @@ export async function setCurrentUser({
 	completed,
 	confirmed,
 	permissions,
-	fullName
+	fullName,
+	translations
 }: {
 	accessToken: string;
 	refreshToken: string;
@@ -48,6 +47,7 @@ export async function setCurrentUser({
 	confirmed: boolean;
 	permissions: {key: string}[];
 	fullName: string;
+	translations?: ILocalizedCompanyInfoInterface;
 }): Promise<void> {
 	const userDetails: string = JSON.stringify({
 		accessToken,
@@ -59,7 +59,8 @@ export async function setCurrentUser({
 		completed,
 		confirmed,
 		permissions,
-		fullName
+		fullName,
+		translations
 	});
 	const options = remember
 		? {
@@ -95,7 +96,8 @@ export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
 			completed,
 			confirmed,
 			permissions,
-			fullName
+			fullName,
+			translations
 		} = JSON.parse(userDetails) as IUserLoginData;
 
 		return {
@@ -108,26 +110,10 @@ export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
 			email,
 			_id,
 			permissions,
-			fullName
+			fullName,
+			translations
 		};
 	} catch {
 		return undefined;
 	}
 }
-
-/**
- * Returns if the user is authenticated based on the cookie value.
- *
- * @param cookieValue - The value of the cookie to check for expiration.
- * @returns boolean indicating if the user is authenticated.
- */
-export const isAuthenticatedUser = async (
-	cookieValue: string
-): Promise<boolean> => {
-	try {
-		return !(await isCookieExpired({cookieValue}));
-	} catch {
-		// Handle error
-		return false;
-	}
-};

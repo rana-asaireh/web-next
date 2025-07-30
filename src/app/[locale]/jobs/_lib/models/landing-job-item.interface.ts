@@ -1,5 +1,5 @@
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import {ITranslatedEntity, IElasticResponse} from '@bloovo/web-core/ui';
+import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
 
 export interface ILandingJobItem {
 	_id: string;
@@ -22,7 +22,7 @@ export interface IFormattedLandingJobItem extends IEmployer {
 }
 export interface IEmployer {
 	companyLogo?: string | null;
-	companyName: string;
+	translations?: ILocalizedCompanyInfoInterface;
 }
 export interface IPublicJobs extends IElasticResponse {
 	docs: ILandingJobItem[];

@@ -1,5 +1,5 @@
-import {GOOGLE_APP_LINK, IOS_APP_LINK} from '@/core/constants/general';
-import {isClient, isIOSDevice} from '@/core/utils/general';
+import {GOOGLE_APP_LINK, IOS_APP_LINK} from '@bloovo/web-core/constants';
+import {isClient, isIOSDevice} from '@bloovo/web-core/utils';
 
 const useMobileAppLink = (): {getAppLink: () => void} => {
 	const getAppLink = () => {

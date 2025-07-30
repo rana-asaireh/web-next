@@ -1,14 +1,14 @@
 import React from 'react';
-import JbMainLayout from '@core/ui/components/jb-main-layout/jb-main-layout';
 import {Container} from '@mantine/core';
+import KbMainLayout from '@core-adapter/_lib/components/kb-main-layout/kb-main-layout';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	return (
-		<JbMainLayout>
+		<KbMainLayout>
 			<Container fluid px="xs">
 				{children}
 			</Container>
-		</JbMainLayout>
+		</KbMainLayout>
 	);
 };
 

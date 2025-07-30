@@ -1,9 +1,8 @@
 import React from 'react';
-import {Box, Container, Stack, Title} from '@mantine/core';
+import {Container, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import AuthCardHeader from '@auth/_lib/components/auth-card-header/auth-card-header';
 import SignupCards from './signup-cards';
-import SignupFormContinueButton from './signup-form-continue-button';
 
 const SignupForm = (): React.ReactNode => {
 	const t = useTranslations('auth');
@@ -17,9 +16,6 @@ const SignupForm = (): React.ReactNode => {
 					gap="lg"
 				/>
 				<SignupCards />
-				<Box mt="lg">
-					<SignupFormContinueButton />
-				</Box>
 			</Stack>
 		</Container>
 	);

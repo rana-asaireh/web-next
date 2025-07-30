@@ -1,9 +1,11 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {LOOKUP_LINKS} from '@core/ui/components/jb-inputs/jb-lookup/constants/api';
-import {IJbCheckboxOption} from '@/core/ui/components/jb-inputs/jb-checkbox/models/jb-checkbox.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
+import {fontSizeControlItems, INPUT_TYPE} from '@bloovo/web-core/constants';
+import {IKbCheckboxOption, LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
+import {FunctionComponent} from 'react';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getSummarySchema = ({
 	t
@@ -17,7 +19,9 @@ export const getSummarySchema = ({
 				name: 'summary',
 				validations: [{rule: 'required'}],
 				inputType: INPUT_TYPE.TEXT_EDITOR,
-				columnsSpan: 12
+				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+				columnsSpan: 12,
+				excludedToolbarItems: [fontSizeControlItems]
 			}
 		]
 	};
@@ -35,7 +39,9 @@ export const getDescriptionSchema = ({
 				name: 'jobDescription',
 				validations: [{rule: 'required'}],
 				inputType: INPUT_TYPE.TEXT_EDITOR,
-				columnsSpan: 12
+				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+				columnsSpan: 12,
+				excludedToolbarItems: [fontSizeControlItems]
 			}
 		]
 	};
@@ -53,7 +59,9 @@ export const getJobRequirementsSchema = ({
 				name: 'jobRequirements',
 				validations: [{rule: 'required'}],
 				inputType: INPUT_TYPE.TEXT_EDITOR,
-				columnsSpan: 12
+				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+				columnsSpan: 12,
+				excludedToolbarItems: [fontSizeControlItems]
 			}
 		]
 	};
@@ -64,7 +72,7 @@ export const getBenefitsSchema = ({
 	options
 }: {
 	t: ITranslateFunction;
-	options?: IJbCheckboxOption[];
+	options?: IKbCheckboxOption[];
 }): IJobSubmitSchema => {
 	return {
 		title: t('benefits'),
@@ -83,9 +91,11 @@ export const getBenefitsSchema = ({
 };
 
 export const getJobSkillsSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): InputSchema & {title: string} => {
 	return {
 		title: t('skills'),
@@ -96,9 +106,10 @@ export const getJobSkillsSchema = ({
 				name: 'skill',
 				label: t('skill'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				lookup: {
 					key: LOOKUP_LINKS.SKILLS,
-					type: 'Employer'
+					type: lookupType
 				},
 				validations: [
 					{
@@ -112,6 +123,7 @@ export const getJobSkillsSchema = ({
 				name: 'level',
 				label: t('experience_level'),
 				inputType: INPUT_TYPE.SELECT,
+				SWRConfig,
 				options: [
 					{
 						id: '1',

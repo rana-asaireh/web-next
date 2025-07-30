@@ -1,16 +1,16 @@
 import {Dispatch, SetStateAction, useState} from 'react';
-import {IJbModalSchema} from '@core/ui/components/jb-modal/models/jb-modal.interface';
 import {useTranslations} from 'next-intl';
+import {IKbModalSchema} from '@bloovo/web-core/ui';
 
 const usePreOfferReject = (): {
 	openRejectModal: boolean;
-	modalSchema: IJbModalSchema;
+	modalSchema: IKbModalSchema;
 	setOpenRejectModal: Dispatch<SetStateAction<boolean>>;
 } => {
 	const t = useTranslations('jobs');
 
 	const [openRejectModal, setOpenRejectModal] = useState(false);
-	const modalSchema: IJbModalSchema = {
+	const modalSchema: IKbModalSchema = {
 		submitLabel: t('reject'),
 		size: 'md',
 		growSubmitButtons: true

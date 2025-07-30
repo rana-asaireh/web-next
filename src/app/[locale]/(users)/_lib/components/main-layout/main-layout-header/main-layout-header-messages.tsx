@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react';
 import {ThemeIcon} from '@mantine/core';
 import {IconMessage} from '@tabler/icons-react';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const MainLayoutHeaderMessages = (): ReactNode => {
 	return (

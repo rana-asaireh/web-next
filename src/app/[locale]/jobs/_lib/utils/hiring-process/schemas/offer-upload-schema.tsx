@@ -1,10 +1,10 @@
 import {
+	INPUT_TYPE,
 	FILE_INPUT_TYPE,
-	FILE_UPLOAD_CATEGORY,
-	INPUT_TYPE
-} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+	FILE_UPLOAD_CATEGORY
+} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {MIME_TYPES} from '@mantine/dropzone';
 
 export const getOfferUploadSchema = ({
@@ -22,7 +22,8 @@ export const getOfferUploadSchema = ({
 			dropzoneProps: {
 				maxSize: 5
 			},
-			accept: [MIME_TYPES.pdf]
+			accept: [MIME_TYPES.pdf],
+			multiple: false
 		}
 	];
 };

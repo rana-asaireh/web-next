@@ -2,7 +2,7 @@ import React from 'react';
 import {render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom';
 import {MantineProvider} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import EmployerSideCardContentBody from '../employer-side-card-content-body';
 
 const mockProfileInfo = {

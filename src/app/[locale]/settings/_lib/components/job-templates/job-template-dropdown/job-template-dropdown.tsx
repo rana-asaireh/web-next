@@ -1,5 +1,4 @@
-import JbDropdownByApi from '@/core/ui/components/jb-dropdown-by-api/jb-dropdown-by-api';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import useJobTemplateDropdown from '../hooks/use-job-template-dropdown';
 
 const JobTemplateDropdown = ({
@@ -10,7 +9,7 @@ const JobTemplateDropdown = ({
 	const {getDataByTemplateId} = useJobTemplateDropdown();
 
 	return (
-		<JbDropdownByApi
+		<KbDropdownByApi
 			schema={{...schema}}
 			onInputChange={getDataByTemplateId}
 		/>

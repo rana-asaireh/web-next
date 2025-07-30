@@ -1,15 +1,17 @@
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+'use client';
+
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Text, Stack, Flex, Box, Avatar, Tooltip} from '@mantine/core';
 import {IconBuildingSkyscraper} from '@tabler/icons-react';
 import {useLocale, useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {IFormattedLandingJobItem} from '@jobs/_lib/models/landing-job-item.interface';
-import {formatDate} from '@core/utils/time';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
-import {isMobileDevice} from '@core/utils/general';
 import {JOBS_DETAILS_APP_LINK} from '@public-module/_lib/constants/constant';
-import {useLineClampBasedOnScreenSize} from '@hooks/use-line-clamp-based-on-screen-size';
+import {useLineClampBasedOnScreenSize} from '@bloovo/web-core/hooks';
+import {KbButton} from '@bloovo/web-core/ui';
+import {formatDate, isMobileDevice} from '@bloovo/web-core/utils';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const PublicJobItem = ({
 	publicJobItem,
@@ -22,19 +24,21 @@ const PublicJobItem = ({
 }): ReactNode => {
 	const {
 		city,
-		companyName,
 		country,
 		jobTitle,
 		publishedDate,
 		companyLogo,
-		_id
+		_id,
+		translations
 	} = publicJobItem;
 	const t = useTranslations('jobs');
 	const locale = useLocale();
 	const {isMobile} = isMobileDevice();
+	const {getTranslatedCompanyName} = useCompanyData();
 	const lineClamp = useLineClampBasedOnScreenSize({
 		breakPoint: breakPointLineClampCompanyName
 	});
+	const companyName = getTranslatedCompanyName({companyName: translations});
 
 	return (
 		<>
@@ -85,17 +89,17 @@ const PublicJobItem = ({
 					mt="md"
 					display={{xs: 'block', md: 'none'}}
 				>
-					<JbLink
+					<KbLink
 						href={`${JOBS_DETAILS_APP_LINK}${_id}`}
 						target="_blank"
 					>
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('view_apply'),
 								size: 'md'
 							}}
 						/>
-					</JbLink>
+					</KbLink>
 				</Box>
 			)}
 		</>

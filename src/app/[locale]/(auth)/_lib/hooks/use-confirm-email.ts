@@ -1,9 +1,12 @@
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
 import {API_LINKS} from '../constants/apis';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {showSuccessToast, showWarningToast} from '@core/utils/notifications';
 import {useSearchParams} from 'next/navigation';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	kbFetch,
+	showSuccessToast,
+	showWarningToast
+} from '@bloovo/web-core/utils';
 
 export const useConfirmEmail = (): {
 	loading: boolean;
@@ -49,7 +52,7 @@ export const useConfirmEmail = (): {
 		setLoading(true);
 		try {
 			if (!isFirstTime) {
-				await jbFetch<string>(
+				await kbFetch<string>(
 					`${API_LINKS.CONFIRM_CANDIDATE}?token=${token}`,
 					{method: 'PUT'}
 				);

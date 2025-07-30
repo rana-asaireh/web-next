@@ -1,23 +1,23 @@
 import {SetStateAction, useState} from 'react';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IJobPostCandidateSearchDocs} from '@jobs/_lib/models/job-post-candidate-search.interface';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
-import {jbFetch} from '@core/utils/http/jb-fetch';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
 import {useDebouncedState} from '@mantine/hooks';
 import {useParams, useSearchParams} from 'next/navigation';
-import {
-	appendAdditionalParamsIntoUrlQuery,
-	appendQueryParam
-} from '@core/utils/params';
-
 import {IGetJobPostList} from '@jobs/_lib/models/invite-candidates-to-job.interface';
 import {CandidateSourceToApplyInvite} from '@jobs/_lib/models/candidate-source.type';
 import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
-import {useCurrentUser} from '@/core/context/current-user-provider';
-import {isAdmin} from '@/core/utils/admin';
-import {USER_TYPE} from '@/core/constants/general';
+import {useCurrentUser} from '@providers/current-user-provider';
+import {isAdmin} from '@users/_lib/utils/user-type';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {IKbOption} from '@bloovo/web-core/ui';
+import {
+	appendQueryParam,
+	appendAdditionalParamsIntoUrlQuery,
+	kbFetch
+} from '@bloovo/web-core/utils';
+import {useLocale} from 'next-intl';
 
 const useInviteCandidateToJob = ({
 	candidateSourceToApplyInvite
@@ -26,7 +26,7 @@ const useInviteCandidateToJob = ({
 }): {
 	searchValue: string;
 	setSearchValue: (newValue: SetStateAction<string>) => void;
-	options: IJbOption[];
+	options: IKbOption[];
 	error: Error | null;
 	getDropdownJobPosts: ({
 		candidatesIds,
@@ -75,15 +75,18 @@ const useInviteCandidateToJob = ({
 		return `${baseParams}`;
 	};
 
+	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const generateOptionsFromData = (data: IJobPostCandidateSearchDocs) => {
 		return (
 			data?.docs?.map(
-				({_id, jobInformation: {jobTitle}, companyName}) => ({
+				({_id, jobInformation: {jobTitle}, companyTranslations}) => ({
 					id: _id,
 					value: _id,
 					label: getOptionLabel({
 						jobTitle,
-						companyName: companyName as string,
+						companyName:
+							(companyTranslations?.[lang]
+								?.companyName as string) || '',
 						userType: user?.type as USER_TYPE
 					})
 				})
@@ -147,7 +150,7 @@ const useInviteCandidateToJob = ({
 				isSelectAllPagesSelected
 			});
 
-			jbFetch<IJobPostCandidateSearchDocs>(fetchJobPostsUrl, {
+			kbFetch<IJobPostCandidateSearchDocs>(fetchJobPostsUrl, {
 				method: 'POST',
 				payload: {
 					jobseekers: jobseekersPayload

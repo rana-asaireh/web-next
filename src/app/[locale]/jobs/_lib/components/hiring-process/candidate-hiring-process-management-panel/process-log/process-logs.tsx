@@ -2,8 +2,8 @@ import {Box, Card, Divider, Stack} from '@mantine/core';
 import {IProcessLog} from './models/process-logs.interface';
 import ProcessLogItem from './process-log-item-details';
 import {useProcessLogs} from './hooks/use-process-logs';
-import JbNoResultWrapper from '@/core/ui/components/jb-no-result-found/jb-no-result-wrapper';
 import ProcessLogsLoading from './process-logs-loading';
+import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
 const ProcessLogs = ({
 	applicationId,
@@ -47,7 +47,7 @@ const ProcessLogs = ({
 				</Stack>
 			)}
 			{!processLogs?.length && !loadingProcessLog && (
-				<JbNoResultWrapper />
+				<KbNoResultWrapper />
 			)}
 		</Card>
 	);

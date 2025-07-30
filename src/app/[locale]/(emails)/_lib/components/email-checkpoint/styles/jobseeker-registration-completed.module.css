@@ -1,0 +1,7 @@
+.AppIcon {
+	transition: all 0.5s ease;
+}
+.AppIcon:hover {
+	opacity: 0.6;
+	cursor: pointer;
+}

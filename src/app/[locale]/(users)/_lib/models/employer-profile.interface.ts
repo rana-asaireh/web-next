@@ -1,9 +1,28 @@
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
-import {ITranslations} from '@/core/ui/components/models/translation.interface';
+import {ITranslations, IElasticResponse} from '@bloovo/web-core/ui';
+
+export interface ILocalizedCompanyInfoInterface {
+	AR: {
+		aboutCompany?: string;
+		companyName?: string;
+	};
+	EN: {
+		aboutCompany?: string;
+		companyName?: string;
+	};
+}
+
+export interface ILocalizedCompanyDataInterface {
+	companyData: {
+		companyNameAr?: string;
+		companyNameEn?: string;
+		aboutCompanyAr?: string;
+		aboutCompanyEn?: string;
+	};
+}
 
 export interface IBaseEmployer {
 	_id: string;
-	companyName: string;
+	translations?: ILocalizedCompanyInfoInterface;
 	companyLogo?: string;
 	country: {
 		name: string;
@@ -35,6 +54,7 @@ export interface IEmployer extends IBaseEmployer {
 	isActive: boolean;
 	completed: boolean;
 	aboutCompany?: string;
+	translations?: ILocalizedCompanyInfoInterface;
 	companyEmail: string;
 	[key: string]: unknown;
 }
@@ -50,6 +70,11 @@ export interface ISocialLinks {
 	xUrl?: string;
 	linkedinUrl?: string;
 	instagramUrl?: string;
+	snapchatUrl?: string;
+	tiktokUrl?: string;
+	whatsappUrl?: string;
+	telegramUrl?: string;
+	portfolioUrl?: string;
 }
 
 export interface IProfileInfoSubtitles {

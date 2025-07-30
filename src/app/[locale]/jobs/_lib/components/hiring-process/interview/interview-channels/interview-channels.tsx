@@ -3,10 +3,10 @@
 import {useTranslations} from 'next-intl';
 import {getInterviewChannelsSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-channels-schema';
 import {Flex} from '@mantine/core';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {useFormContext} from 'react-hook-form';
 import {useEffect} from 'react';
 import {InterviewMeetingType} from '@jobs/_lib/models/hiring-process/interview.type';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const InterviewChannels = ({
 	setInterviewChannel
@@ -31,7 +31,7 @@ const InterviewChannels = ({
 		<Flex>
 			{interviewChannelsSchema?.map((input) => {
 				return (
-					<JbInputsRenderer key={input.name} inputSchema={input} />
+					<KbInputsRenderer key={input.name} inputSchema={input} />
 				);
 			})}
 		</Flex>

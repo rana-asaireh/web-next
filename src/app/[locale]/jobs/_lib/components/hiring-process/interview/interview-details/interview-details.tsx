@@ -1,8 +1,4 @@
-import JbLabelValuePreview from '@/core/ui/components/jb-label-value-preview/jb-label-value-preview';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
-import {Flex, Group, Stack, Text} from '@mantine/core';
-import {formatDate} from '@/core/utils/time';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {Direction, Flex, Group, Stack, Text} from '@mantine/core';
 import {HIRING_PROCESS_STATUS} from '@jobs/_lib/constants/hiring-process';
 import {useTranslations} from 'next-intl';
 import {
@@ -16,9 +12,12 @@ import {
 	IInterviewHistoryDoc,
 	IInterviewLocation
 } from '@jobs/_lib/models/hiring-process/interview.interface';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
-import {DIRECTIONS} from '@/core/constants/general';
-import {Direction} from '@/core/ui/components/models/input-base.type';
+import {formatDate} from '@bloovo/web-core/utils';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {DIRECTIONS} from '@bloovo/web-core/constants';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {KbLabelValuePreview} from '@bloovo/web-core/ui';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const InterviewDetails = ({
 	interview
@@ -48,23 +47,23 @@ const InterviewDetails = ({
 	return (
 		<Flex justify="space-between">
 			<Stack gap="md">
-				<JbLabelValuePreview
+				<KbLabelValuePreview
 					label={`${t('creation_date')}:`}
 					value={`${formatDate({
 						dateString: createdAt,
 						locale: locale
 					})}`}
 				/>
-				<JbLabelValuePreview
+				<KbLabelValuePreview
 					label={`${t('date_time')}:`}
 					value={interviewDate}
 				/>
-				<JbLabelValuePreview
+				<KbLabelValuePreview
 					label={`${t('duration')}:`}
 					value={`${details?.duration} ${t('minutes')}`}
 				/>
 				{interviewType && (
-					<JbLabelValuePreview
+					<KbLabelValuePreview
 						label={`${t('interview_channel')}:`}
 						value={
 							isOnlineInterview
@@ -74,38 +73,38 @@ const InterviewDetails = ({
 					/>
 				)}
 				{interviewOnlineMeeting?.meetingType && (
-					<JbLabelValuePreview
+					<KbLabelValuePreview
 						label={`${t('interview_platform')}:`}
 						value={interviewOnlineMeeting?.meetingType}
 					/>
 				)}
 				{interviewOnlineMeeting?.link && (
-					<JbLabelValuePreview label={`${t('interview_link')}:`}>
+					<KbLabelValuePreview label={`${t('interview_link')}:`}>
 						<Group gap="xs">
 							<Text c={LAYOUT_COLORS.SUB_HEADING} fz="sm">
 								{t('click_to_go_to_interview')}
 							</Text>
 							<Text c={LAYOUT_COLORS.SUB_HEADING} fz="sm">
-								<JbLink
+								<KbLink
 									href={interviewOnlineMeeting?.link}
 									target="_blank"
 								>
 									{t('here')}
-								</JbLink>
+								</KbLink>
 							</Text>
 						</Group>
-					</JbLabelValuePreview>
+					</KbLabelValuePreview>
 				)}
 				{interviewOnlineMeeting?.passcode && (
-					<JbLabelValuePreview
+					<KbLabelValuePreview
 						label={`${t('interview_password')}:`}
 						value={interviewOnlineMeeting?.passcode}
 					/>
 				)}
 				{!!interviewLocation && (
-					<JbLabelValuePreview label={`${t('location')}:`}>
+					<KbLabelValuePreview label={`${t('location')}:`}>
 						{(!!mapLocationLink || !!addressLocationLink) && (
-							<JbLink
+							<KbLink
 								href={
 									(addressLocation
 										? addressLocationLink
@@ -126,12 +125,12 @@ const InterviewDetails = ({
 										locale: locale as LanguagesAbbreviations
 									})
 									: mapLocationLink}
-							</JbLink>
+							</KbLink>
 						)}
-					</JbLabelValuePreview>
+					</KbLabelValuePreview>
 				)}
 				{interviewStatus && (
-					<JbLabelValuePreview label={`${t('interview_status')}:`}>
+					<KbLabelValuePreview label={`${t('interview_status')}:`}>
 						<Text
 							fz="sm"
 							fw={500}
@@ -147,7 +146,7 @@ const InterviewDetails = ({
 								{rejectionReason}
 							</Text>
 						)}
-					</JbLabelValuePreview>
+					</KbLabelValuePreview>
 				)}
 			</Stack>
 

@@ -1,9 +1,10 @@
+import {ITranslations} from '@bloovo/web-core/ui';
+import {getUserFullAddress} from '@bloovo/web-core/utils';
 import {
 	IEmployer,
 	IProfileDetails,
 	IProfileInfoSubtitles
 } from '@users/_lib/models/employer-profile.interface';
-import {ITranslations} from '@/core/ui/components/models/translation.interface';
 
 export const getProfileSubtitles = ({
 	profileData,
@@ -31,17 +32,22 @@ export const getEmployerProfileDetails = (
 	const country =
 		profileData?.country?.translations?.[locale]?.Employer ?? '';
 	const city = profileData?.city?.translations?.[locale]?.Employer ?? '';
-	const contactInfo = profileData?.contactInfo;
-
+	const {phoneNumber, addressLine1, addressLine2, poBox} =
+		profileData?.contactInfo || {};
+	const contactAddress = getUserFullAddress({
+		city,
+		country,
+		t
+	});
 	const contactDetails = {
-		phoneNumber: contactInfo?.phoneNumber ?? '-',
+		phoneNumber: phoneNumber ?? '-',
 		email: profileData?.companyEmail ?? '-'
 	};
 	const addressDetails = {
-		addressLine1: contactInfo?.addressLine1,
-		addressLine2: contactInfo?.addressLine2,
-		poBox: contactInfo?.poBox,
-		countryCityAddress: country ? `${country}${t('comma')} ${city}` : city
+		addressLine1: `${addressLine1 ?? ''}`,
+		addressLine2: `${addressLine2 ?? ''}`,
+		poBox: `${poBox ?? ''}`,
+		countryCityAddress: contactAddress
 	};
 
 	return {

@@ -1,6 +1,6 @@
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
 import {IJobseeker} from '@users/_lib/models/user.interface';
 import {IStage} from '@jobs/_lib/models/stages.interface';
+import {IElasticResponse} from '@bloovo/web-core/ui';
 
 export interface IJobApplications extends IElasticResponse {
 	docs: IJobApplication[];
@@ -28,4 +28,6 @@ export interface IApplicationActionsCardSchema {
 	currentStage?: IStage;
 	videoProfileId?: string;
 	deletedJobseeker?: boolean;
+	jobPostId?: string;
+	isPasswordUpdated?: boolean;
 }

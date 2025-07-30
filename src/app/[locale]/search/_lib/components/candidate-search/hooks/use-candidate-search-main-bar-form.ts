@@ -1,18 +1,18 @@
 import {useCallback, useState} from 'react';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import {useRouter} from 'next/navigation';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
+import {IKbButton} from '@bloovo/web-core/ui';
 
 const useCandidateSearchMainBarForm = ({
 	candidateSearchButtonSchema
 }: {
-	candidateSearchButtonSchema: IJbButton;
+	candidateSearchButtonSchema: IKbButton;
 }): {
-	candidateSearchButton: IJbButton;
+	candidateSearchButton: IKbButton;
 	handleButtonDisabledStatus: (inputValue: string | undefined) => void;
 	handleCandidateSearchSubmit: (data: string) => void;
 } => {
-	const [candidateSearchButton, setButtonSchema] = useState<IJbButton>(
+	const [candidateSearchButton, setButtonSchema] = useState<IKbButton>(
 		candidateSearchButtonSchema
 	);
 	const router = useRouter();

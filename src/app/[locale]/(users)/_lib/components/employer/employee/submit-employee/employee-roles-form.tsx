@@ -2,13 +2,13 @@
 
 import {Group} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getEmployeeRolesSchema} from '@users/_lib/utils/submit-employee-schema';
 import {formatRolesData} from '@users/_lib/utils/employee';
 import {IEmployeeRole} from '@users/_lib/models/roles-permissions.interface';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import useEmployeeRoles from '@users/_lib/hooks/use-employee-roles';
 import EmployeeRolesLoading from './employee-roles-loading';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const EmployeeRolesForm = (): React.ReactNode => {
 	const t = useTranslations('employee');
@@ -23,7 +23,7 @@ const EmployeeRolesForm = (): React.ReactNode => {
 				<Group>
 					{employeeRolesSchema.map((inputSchema) => {
 						return (
-							<JbInputsRenderer
+							<KbInputsRenderer
 								key={inputSchema.name}
 								inputSchema={{
 									...inputSchema,

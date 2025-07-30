@@ -1,4 +1,4 @@
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useEffect, useState} from 'react';
 import {ROLES_PERMISSIONS_APIS} from '@users/_lib/constants/apis';
 import {
@@ -9,8 +9,8 @@ import {
 	IUseLoggedInUserPermissionsReturn,
 	IUserRolesPermissions
 } from '@users/_lib/models/roles-permissions.interface';
-import {USER_TYPE} from '@/core/constants/general';
-import {useCurrentUser} from '@core/context/current-user-provider';
+import {useCurrentUser} from '@/providers/current-user-provider';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 	const {user: currentLoggedUser, loading: isLoading} = useCurrentUser();
@@ -28,7 +28,7 @@ const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 	};
 
 	const {data, isLoading: permissionsLoading} =
-		useJbFetch<IUserRolesPermissions>({
+		useKbFetch<IUserRolesPermissions>({
 			url: ROLES_PERMISSIONS_APIS.GET_LOGGED_USER_ROLES_PERMISSIONS,
 			shouldHitApi: isAllowedUserTypeToPerformAction({
 				userTypes: [USER_TYPE.EMPLOYEE]

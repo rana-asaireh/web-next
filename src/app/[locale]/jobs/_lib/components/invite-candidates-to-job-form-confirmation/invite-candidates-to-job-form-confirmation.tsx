@@ -2,9 +2,9 @@
 
 import React from 'react';
 import {Stack, Box, Text} from '@mantine/core';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbModal, KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 interface IInviteCandidatesToJobFormConfirmation {
 	opened: boolean;
@@ -18,7 +18,7 @@ const InviteCandidatesToJobFormConfirmation: React.FC<
 	IInviteCandidatesToJobFormConfirmation
 > = ({opened, setOpened, onSubmit, error, message}) => {
 	return (
-		<JbModal
+		<KbModal
 			modalSchema={{
 				size: 'sm',
 				growSubmitButtons: true
@@ -26,6 +26,7 @@ const InviteCandidatesToJobFormConfirmation: React.FC<
 			opened={opened}
 			onSubmitClick={() => onSubmit()}
 			setOpened={setOpened}
+			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 		>
 			<Stack>
 				<Stack mt="lg">
@@ -35,15 +36,15 @@ const InviteCandidatesToJobFormConfirmation: React.FC<
 				</Stack>
 				{error?.message && (
 					<Box mt="0">
-						<JbBlockquoteMessage>
+						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error.message}
 							</Text>
-						</JbBlockquoteMessage>
+						</KbBlockquoteMessage>
 					</Box>
 				)}
 			</Stack>
-		</JbModal>
+		</KbModal>
 	);
 };
 

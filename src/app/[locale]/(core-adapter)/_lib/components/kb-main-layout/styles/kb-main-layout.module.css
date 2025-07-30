@@ -1,0 +1,36 @@
+.nav {
+	border-radius: var(--mantine-radius-sm);
+}
+
+.icon {
+	color: var(--mantine-color-misc-4);
+}
+
+/* To fix app shell main height issue
+https://discord.com/channels/854810300876062770/1006447791498870784/threads/1205821924257824809
+*/
+.appShellMain {
+	display: flex;
+	flex-direction: column;
+	max-width: var(--mantine-breakpoint-xxl);
+	margin: 0 auto;
+}
+.navLinkChildren {
+	border-left: 1px solid var(--mantine-color-misc-1);
+	padding-left: var(--mantine-spacing-lg);
+	margin-bottom: 0 !important;
+}
+:where([dir='rtl']) .navLinkChildren {
+	border-left: 0;
+	border-right: 1px solid var(--mantine-color-misc-1);
+	padding-right: var(--mantine-spacing-md);
+	padding-left: var(--mantine-spacing-sm);
+}
+
+.rightSection {
+	transition: transform 0.3s ease;
+}
+
+:where([dir='rtl']) .resetRouteIconRtl {
+	transform: rotate(180deg);
+}

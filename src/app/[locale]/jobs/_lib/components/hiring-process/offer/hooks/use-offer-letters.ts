@@ -1,5 +1,5 @@
 import {IOfferLetter} from '@settings/_lib/components/offer-letters/models/offer-letter.interface';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {FieldValues, UseFormSetValue} from 'react-hook-form';
 import {useEffect} from 'react';
@@ -17,7 +17,7 @@ const useOfferLetters = ({
 		offerLetterContent?: string;
 	}) => void;
 } => {
-	const {data} = useJbFetch<IOfferLetter>({
+	const {data} = useKbFetch<IOfferLetter>({
 		url: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTER}`.replace(
 			'{id}',
 			selectedOfferLetterId as string

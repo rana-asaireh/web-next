@@ -1,4 +1,4 @@
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobDoc} from '@jobs/_lib/models/job-doc';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import dayjs from 'dayjs';
@@ -24,7 +24,7 @@ const useInviteSuggestedDisabled = ({
 }): {
 	isDisabled: boolean;
 } => {
-	const {data} = useJbFetch<{data: IJobDoc}>({
+	const {data} = useKbFetch<{data: IJobDoc}>({
 		url: jobPost
 			? `${JOBS_API_LINKS.GET_JOB_BY_ID}`.replace('{id}', jobPost)
 			: ''

@@ -1,13 +1,13 @@
 'use client';
 
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {useTranslations} from 'next-intl';
 import {FormProvider, useForm} from 'react-hook-form';
 import {useEffect} from 'react';
-import useGlobalStateQueryParams from '@/core/hooks/use-global-state-query-params';
 import {useDropdownStatusSearch} from './hooks/use-dropdown-status';
 import {getDropdownDynamicStatusSearchSchema} from '@settings/_lib/utils/settings';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
+import {useGlobalStateQueryParams} from '@bloovo/web-core/hooks';
+import {IKbOption, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {usePathname, useSearchParams} from 'next/navigation';
 
 const DropdownStatusSearch = ({
 	revalidateApiKey,
@@ -17,7 +17,7 @@ const DropdownStatusSearch = ({
 }: {
 	revalidateApiKey: string;
 	name?: string;
-	options?: IJbOption[];
+	options?: IKbOption[];
 	defaultSelectedValue?: string;
 }): React.ReactNode => {
 	const {selectedValue, handleUrlQuery} = useDropdownStatusSearch({
@@ -26,7 +26,10 @@ const DropdownStatusSearch = ({
 		defaultSelectedValue
 	});
 	const t = useTranslations('settings');
-	useGlobalStateQueryParams();
+	useGlobalStateQueryParams({
+		pathname: usePathname(),
+		searchParams: useSearchParams()
+	});
 
 	const methods = useForm({
 		defaultValues: {
@@ -44,7 +47,7 @@ const DropdownStatusSearch = ({
 
 	return (
 		<FormProvider {...methods}>
-			<JbInputsRenderer
+			<KbInputsRenderer
 				inputSchema={inputSchema}
 				onInputChange={() => handleUrlQuery({methods, name})}
 			/>

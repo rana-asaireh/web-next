@@ -1,13 +1,13 @@
 import {useState, useCallback} from 'react';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useParams} from 'next/navigation';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {
 	revalidateJobApplication,
 	revalidateTeamFeeds
 } from '@jobs/_lib/utils/hiring-process/hiring-process';
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 const useFeedback = (): {
 	createFeedback: (feedback: string) => Promise<void>;
@@ -25,7 +25,7 @@ const useFeedback = (): {
 			setIsLoading(true);
 
 			try {
-				await jbFetch(`${HIRING_PROCESS_API_LINKS.CREATE_TEAM_FEED}`, {
+				await kbFetch(`${HIRING_PROCESS_API_LINKS.CREATE_TEAM_FEED}`, {
 					method: 'POST',
 					payload: {
 						feedback,

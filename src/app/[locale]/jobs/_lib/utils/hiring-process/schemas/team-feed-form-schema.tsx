@@ -1,7 +1,6 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {VALIDATION_RULES} from '@/core/constants/validations.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {FEEDBACK_MAX_LENGTH} from '@jobs/_lib/constants/hiring-process';
 
 export const getTeamFeedFormSchema = ({

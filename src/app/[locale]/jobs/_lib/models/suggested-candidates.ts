@@ -1,5 +1,5 @@
+import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IJobseeker} from '@users/_lib/models/user.interface';
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
 
 export interface ISuggestedCandidates extends IElasticResponse {
 	docs: ISuggestedCandidate[];

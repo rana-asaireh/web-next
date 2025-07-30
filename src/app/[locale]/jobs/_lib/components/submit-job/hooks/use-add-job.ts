@@ -1,18 +1,16 @@
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {FieldValues} from 'react-hook-form';
 import {getJobStatusId} from '@jobs/_lib/utils/job-submit';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-
 import {
 	revalidateJobList,
 	submitCreateDraftRequest
 } from '../utils/submit-job-utils';
-import {removeEmptyFields} from '@core/utils/other/form';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {kbFetch, removeEmptyFields} from '@bloovo/web-core/utils';
 
 export const useAddJob = (): {
 	loading: boolean;
@@ -58,7 +56,7 @@ export const useAddJob = (): {
 		setLoading(true);
 		try {
 			const status = getJobStatusId({jobStatus, statusName});
-			await jbFetch(JOBS_API_LINKS.CREATE_PUBLISH_JOB, {
+			await kbFetch(JOBS_API_LINKS.CREATE_PUBLISH_JOB, {
 				method: 'POST',
 				payload: {...data, jobStatus: status}
 			});

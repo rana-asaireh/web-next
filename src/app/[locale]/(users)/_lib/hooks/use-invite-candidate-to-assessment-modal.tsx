@@ -1,10 +1,8 @@
 import {useState} from 'react';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
-import {showSuccessToast} from '@core/utils/notifications';
-import {Errors} from '@core/models/error.class';
 import {IInviteCandidateToAssessmentModal} from '@users/_lib/models/invite-candidate-to-assessment-modal.interface';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 export const useInviteCandidateToAssessmentModal =
 	(): IInviteCandidateToAssessmentModal => {
@@ -29,7 +27,7 @@ export const useInviteCandidateToAssessmentModal =
 			setIsLoading(true);
 			setError(null);
 			try {
-				await jbFetch(
+				await kbFetch(
 					SETTINGS_API_LINKS.ASSESSMENT_INVITATION.replace(
 						'{jobseekerId}',
 						jobSeekerId

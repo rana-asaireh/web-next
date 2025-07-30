@@ -1,6 +1,6 @@
+import {IJobCardActionButton} from '@bloovo/web-core/ui';
 import EditJob from '@jobs/_lib/components/job-card/actions-card/edit-job';
-import {IJobCardActionButton} from '@core/ui/components/jb-list-primary-card-action-buttons/models/jb-list-primary-card-actions-buttons.interface';
-import {USER_TYPE} from '@core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const JobActionsCardSchema = ({
 	id

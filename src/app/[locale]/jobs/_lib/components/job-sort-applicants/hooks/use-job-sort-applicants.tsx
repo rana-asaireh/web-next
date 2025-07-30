@@ -2,9 +2,9 @@ import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {FieldValues, UseFormGetValues, UseFormSetValue} from 'react-hook-form';
 import {SegmentedControlItem} from '@mantine/core';
 import {useEffect} from 'react';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {SORTING_OPTIONS} from '@core/constants/general';
 import {getJobSortApplicantsTypeOptions} from '@jobs/_lib/utils/job-sort-applicants-schema';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {SORTING_OPTIONS} from '@bloovo/web-core/constants';
 
 const useJobSortApplicants = ({
 	getValues,

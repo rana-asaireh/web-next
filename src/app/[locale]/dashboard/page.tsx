@@ -16,9 +16,10 @@ import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {use, useEffect} from 'react';
 import {useRouter} from 'next/navigation';
 import {useConfirmEmail} from '@auth/_lib/hooks/use-confirm-email';
-import JbDrawerFilterWrapper from '@core/ui/components/jb-drawer-filter/jb-drawer-filter-wrapper';
 import {getDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
 const Dashboard = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -47,7 +48,12 @@ const Dashboard = (props: {
 			});
 		}
 	}, []);
-	const dashboardFilterSchema = getDashboardFilterFormSchema({t});
+
+	const {lookupType} = useUserLookupType();
+	const dashboardFilterSchema = getDashboardFilterFormSchema({
+		t,
+		lookupType
+	});
 
 	return (
 		<Stack>
@@ -55,8 +61,8 @@ const Dashboard = (props: {
 				<Flex justify="space-between" align="center">
 					<Title order={3}>{t('dashboard')}</Title>
 					<Flex gap="sm" align="center">
-						<JbDrawerFilterWrapper
-							searchParams={searchParams}
+						<KbDrawerFilterWrapper
+							searchParamsUrl={searchParams}
 							filterSchema={dashboardFilterSchema}
 							apiLink={API_LINKS.DASHBOARD_ACTIVITIES}
 						/>

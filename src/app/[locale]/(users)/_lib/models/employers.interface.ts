@@ -1,5 +1,5 @@
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import {IElasticResponse, ITranslatedEntity} from '@bloovo/web-core/ui';
+import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
 
 export interface IUseEmployersActions {
 	handleActivationModal: () => void;
@@ -26,4 +26,5 @@ export interface IEmployer {
 	country: ITranslatedEntity;
 	isActive: boolean;
 	sector: ITranslatedEntity;
+	translations?: ILocalizedCompanyInfoInterface;
 }

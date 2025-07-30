@@ -1,10 +1,11 @@
 import {IconUserDown} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import JbCardActionButton from '@/core/ui/components/jb-card-action-button/jb-card-action-button';
 import useDownloadProfile from '@jobs/_lib/components/card-actions/hooks/use-download-profile';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 
 const DownloadProfile = ({
 	candidateId = ''
@@ -18,15 +19,18 @@ const DownloadProfile = ({
 		});
 
 	return (
-		<JbCardActionButton
-			color={LAYOUT_COLORS.HEADING}
-			icon={IconUserDown}
-			onClick={() => submitDownloadProfile({candidateId})}
-			tooltipTitle={t('download_profile')}
-			loading={isLoadingDownloadProfile}
-			permissions={[USER_PERMISSIONS.SEARCH_CANDIDATES]}
+		<KbProtectedButton
+			requiredPermissions={[USER_PERMISSIONS.SEARCH_CANDIDATES]}
 			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
-		/>
+		>
+			<KbCardActionButton
+				color={LAYOUT_COLORS.HEADING}
+				icon={IconUserDown}
+				onClick={() => submitDownloadProfile({candidateId})}
+				tooltipTitle={t('download_profile')}
+				loading={isLoadingDownloadProfile}
+			/>
+		</KbProtectedButton>
 	);
 };
 

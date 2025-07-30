@@ -1,4 +1,4 @@
-import {Errors} from '@/core/models/error.class';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface IChangePasswordPayload {
 	token: string;

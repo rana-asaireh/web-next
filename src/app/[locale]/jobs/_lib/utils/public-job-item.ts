@@ -1,10 +1,11 @@
-import {LanguagesAbbreviations} from '@core/models/translation.interface';
-import {getDataTranslation} from '@core/utils/general';
+'use client';
+
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {getDataTranslation, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {
 	IFormattedLandingJobItem,
 	ILandingJobItem
 } from '@jobs/_lib/models/landing-job-item.interface';
-import {getStreamableFileUrl} from '@core/utils/files';
 
 export const publicJobItem = ({
 	publicJobItems,
@@ -37,7 +38,7 @@ export const publicJobItem = ({
 				}),
 				publishedDate: jobInformation?.startDate,
 				jobTitle: jobInformation?.jobTitle,
-				companyName: landingJobItem?.employer?.companyName
+				translations: landingJobItem?.employer.translations
 			};
 		}) || []
 	);

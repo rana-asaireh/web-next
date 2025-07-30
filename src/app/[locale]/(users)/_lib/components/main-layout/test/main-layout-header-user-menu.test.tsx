@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import MainLayoutHeaderUserMenu from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-user-menu';
 
 // Mock Mantine hooks and icons
@@ -24,7 +24,7 @@ jest.mock('next-intl', () => ({
 		key === 'employer.logout' ? 'Logout' : key
 }));
 
-jest.mock('@users/_lib/hooks/use-user-data', () =>
+jest.mock('@users/_lib/hooks/use-company-data', () =>
 	jest.fn().mockReturnValue({
 		companyName: 'Test Company',
 		type: 'Admin'

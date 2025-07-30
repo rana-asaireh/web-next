@@ -1,10 +1,10 @@
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useParams} from 'next/navigation';
 import {useEffect, useState} from 'react';
-import {downloadBlob} from '@/core/utils/files';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {revalidateByExactMatchApiKeys} from '@/core/utils/swr';
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {downloadBlob} from '@bloovo/web-core/utils';
 
 const useDownloadDocuments = ({
 	t,
@@ -23,7 +23,7 @@ const useDownloadDocuments = ({
 
 	const downloadAllDocumentsUrl = `${HIRING_PROCESS_API_LINKS.DOWNLOAD_ALL_DOCUMENTS}?jobApplication=${applicationId}`;
 
-	const {data, error, isLoading} = useJbFetch<Blob>({
+	const {data, error, isLoading} = useKbFetch<Blob>({
 		url: downloadAllDocumentsUrl,
 		shouldHitApi: startDownload
 	});

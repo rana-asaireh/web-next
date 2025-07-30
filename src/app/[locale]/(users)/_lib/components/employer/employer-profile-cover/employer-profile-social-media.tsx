@@ -2,7 +2,7 @@ import React from 'react';
 import {Group, ActionIcon} from '@mantine/core';
 import {getSocialButtons} from '@users/_lib/constants/constants';
 import {IContactInfo} from '@users/_lib/models/employer-profile.interface';
-import {handleLinkWithHttps} from '@/core/utils/links';
+import {handleLinkWithHttps} from '@bloovo/web-core/utils';
 
 const EmployerProfileSocialMedia = ({
 	employerContactData

@@ -1,11 +1,12 @@
 import JobseekerProfileCardWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-card-wrapper';
 import {useTranslations} from 'next-intl';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
 import {IFormattedCertificates} from '@users/_lib/models/jobseeker.interface';
 import {Flex, Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import JobseekerDateFormater from '@users/_lib/components/jobseeker/jobseeker-date-formater/jobseeker-date-formater';
 import JobseekerCertificatePreview from '@users/_lib/components/jobseeker/jobseeker-certificate-preview/jobseeker-certificate-preview';
+import {KbNoResult} from '@bloovo/web-core/ui';
+import {getUserFullAddress} from '@bloovo/web-core/utils';
 
 const JobseekerCertificates = ({
 	certificates
@@ -47,23 +48,16 @@ const JobseekerCertificates = ({
 										startDate={certificate?.startDate}
 									/>
 								</Flex>
-								<Flex>
-									<Text size="sm">
-										<Text component="span" pe="xs">
-											{t('locations')}:
-										</Text>
-										{certificate?.city}
+								<Text size="sm">
+									<Text component="span" pe="xs">
+										{t('locations')}:
 									</Text>
-									{certificate?.city &&
-										certificate?.country && (
-										<Text size="sm" pe="xs">
-											{t('comma')}
-										</Text>
-									)}
-									<Text size="sm">
-										{certificate?.country}
-									</Text>
-								</Flex>
+									{getUserFullAddress({
+										country: certificate?.country,
+										city: certificate?.city,
+										t
+									}) || ' - '}
+								</Text>
 							</Stack>
 							<Flex justify="flex-end">
 								<JobseekerCertificatePreview
@@ -76,7 +70,7 @@ const JobseekerCertificates = ({
 					);
 				})
 			) : (
-				<JbNoResult label={t('no_available_data')} />
+				<KbNoResult label={t('no_available_data')} />
 			)}
 		</JobseekerProfileCardWrapper>
 	);

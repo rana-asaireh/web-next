@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import MainLayoutHeaderNotifications from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-notifications';
 
 // Mock Mantine and Tabler Icons

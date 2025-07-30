@@ -8,7 +8,7 @@ import {CardSection, Flex, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
 import {useDashboardJobsByLocations} from './hooks/use-dashboard-jobs-by-locations';
-import JbNoResult from '@/core/ui/components/jb-no-result-found/jb-no-result';
+import {KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardJobsByLocations = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -42,7 +42,7 @@ const DashboardJobsByLocations = (): React.ReactNode => {
 				)}
 				{!isLoading && !jobsByLocationData?.total && (
 					<Flex justify="center" align="center" mih={200}>
-						<JbNoResult label={t('no_data_available')} />
+						<KbNoResult label={t('no_data_available')} />
 					</Flex>
 				)}
 			</CardSection>

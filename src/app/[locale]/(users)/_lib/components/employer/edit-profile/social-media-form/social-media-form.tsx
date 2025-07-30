@@ -1,10 +1,9 @@
 import {ReactNode} from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
 import {Grid, GridCol, SimpleGrid, ThemeIcon, Text} from '@mantine/core';
 import {Icon, IconProps} from '@tabler/icons-react';
 import * as react from 'react';
 import {useTranslations} from 'next-intl';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
 function SocialMediaForm({
 	socialMediaSchema
@@ -33,9 +32,9 @@ function SocialMediaForm({
 								</ThemeIcon>
 							</GridCol>
 							<GridCol span="auto">
-								<JbInputsRenderer
+								<KbInputsRenderer
 									inputSchema={field}
-								></JbInputsRenderer>
+								></KbInputsRenderer>
 							</GridCol>
 						</Grid>
 					);

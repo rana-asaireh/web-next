@@ -1,9 +1,9 @@
 import JobseekerProfileCardWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-card-wrapper';
 import {useTranslations} from 'next-intl';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Stack, Text} from '@mantine/core';
 import {IFormattedProjects} from '@users/_lib/models/jobseeker.interface';
+import {KbNoResult} from '@bloovo/web-core/ui';
 
 const JobseekerProjects = ({
 	projects
@@ -41,7 +41,7 @@ const JobseekerProjects = ({
 					</Stack>
 				))
 			) : (
-				<JbNoResult label={t('no_available_data')} />
+				<KbNoResult label={t('no_available_data')} />
 			)}
 		</JobseekerProfileCardWrapper>
 	);

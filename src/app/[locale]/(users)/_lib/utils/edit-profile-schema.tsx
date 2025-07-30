@@ -1,12 +1,6 @@
-import {
-	FILE_INPUT_TYPE,
-	FILE_UPLOAD_CATEGORY,
-	INPUT_TYPE
-} from '@core/constants/inputs.constant';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {LOOKUP_LINKS} from '@core/ui/components/jb-inputs/jb-lookup/constants/api';
 import {MIME_TYPES} from '@mantine/dropzone';
 import * as react from 'react';
+import {Text} from '@mantine/core';
 import {
 	Icon,
 	IconBrandFacebook,
@@ -15,16 +9,27 @@ import {
 	IconBrandX,
 	IconProps
 } from '@tabler/icons-react';
-import {SOCIAL_MEDIA_URL_VALIDATION} from '@/core/constants/validations.constant';
+import {
+	INPUT_TYPE,
+	FILE_INPUT_TYPE,
+	FILE_UPLOAD_CATEGORY,
+	SOCIAL_MEDIA_URL_VALIDATION
+} from '@bloovo/web-core/constants';
+import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {UserType} from '@bloovo/web-core/models';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getEditProfileInputSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: (_key: string) => string;
+	lookupType: UserType;
 }): [
 	{title: string; fields: InputSchema[]},
 	{title: string; fields: InputSchema[]},
-	{title: string; fields: InputSchema[]},
+	{title?: string; fields: InputSchema[]},
 	{title: string; fields: InputSchema[]}
 ] => {
 	const profileGeneralInformationSchema: {
@@ -35,11 +40,21 @@ export const getEditProfileInputSchema = ({
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: t('company_name'),
-				name: 'companyName',
+				label: t('company_name_en'),
+				name: 'companyNameEn',
 				placeholder: t('enter'),
 				columnsSpan: {lg: 3},
-				validations: [{rule: 'required'}]
+				validations: [{rule: 'required'}],
+				valuePath: 'translations.EN.companyName'
+			},
+			{
+				inputType: INPUT_TYPE.TEXT,
+				label: t('company_name_ar'),
+				name: 'companyNameAr',
+				placeholder: t('enter'),
+				columnsSpan: {lg: 3},
+				validations: [{rule: 'required'}],
+				valuePath: 'translations.AR.companyName'
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
@@ -52,6 +67,7 @@ export const getEditProfileInputSchema = ({
 			},
 			{
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				label: t('country'),
 				name: 'country',
 				placeholder: t('select'),
@@ -60,12 +76,13 @@ export const getEditProfileInputSchema = ({
 				options: [],
 				lookup: {
 					key: LOOKUP_LINKS.COUNTRIES,
-					type: 'Employer'
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				name: 'city',
 				label: t('city'),
 				valuePath: 'city',
@@ -75,12 +92,13 @@ export const getEditProfileInputSchema = ({
 				lookup: {
 					key: LOOKUP_LINKS.CITIES,
 					dependentKey: 'country',
-					type: 'Employer'
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				name: 'sector',
 				label: t('sector'),
 				valuePath: 'sector',
@@ -89,12 +107,13 @@ export const getEditProfileInputSchema = ({
 				placeholder: t('select'),
 				lookup: {
 					key: LOOKUP_LINKS.SECTORS,
-					type: 'Jobseeker'
+					type: lookupType
 				},
 				options: []
 			},
 			{
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				name: 'companyType',
 				label: t('type'),
 				valuePath: 'companyType',
@@ -103,12 +122,13 @@ export const getEditProfileInputSchema = ({
 				options: [],
 				lookup: {
 					key: LOOKUP_LINKS.COMPANY_TYPES,
-					type: 'Employer'
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				name: 'numberOfEmployees',
 				label: t('number_of_employees'),
 				valuePath: 'numberOfEmployees',
@@ -116,7 +136,7 @@ export const getEditProfileInputSchema = ({
 				validations: [{rule: 'required'}],
 				lookup: {
 					key: LOOKUP_LINKS.COMPANY_SIZES,
-					type: 'Employer'
+					type: lookupType
 				},
 				options: [],
 				columnsSpan: {lg: 3}
@@ -208,20 +228,43 @@ export const getEditProfileInputSchema = ({
 			}
 		]
 	};
-	const summarySchema: {title: string; fields: InputSchema[]} = {
-		title: t('about_our_company'),
+	const aboutCompanySchema: {title?: string; fields: InputSchema[]} = {
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT_AREA,
-				name: 'aboutCompany',
+				name: 'aboutCompanyEn',
 				minRows: 12,
 				placeholder: t('enter'),
 				maxCharacter: 1024,
 				showCounter: true,
-				validations: [{rule: 'max', value: 1024}]
+				validations: [{rule: 'max', value: 1024}],
+				columnsSpan: {lg: 6},
+				valuePath: 'translations.EN.aboutCompany',
+				label: (
+					<Text fw="bold" mb="lg">
+						{t('about_our_company_en')}
+					</Text>
+				)
+			},
+			{
+				inputType: INPUT_TYPE.TEXT_AREA,
+				name: 'aboutCompanyAr',
+				minRows: 12,
+				placeholder: t('enter'),
+				maxCharacter: 1024,
+				showCounter: true,
+				validations: [{rule: 'max', value: 1024}],
+				columnsSpan: {lg: 6},
+				valuePath: 'translations.AR.aboutCompany',
+				label: (
+					<Text fw="bold" mb="lg">
+						{t('about_our_company_ar')}
+					</Text>
+				)
 			}
 		]
 	};
+
 	const profileVisualInformationSchema: {
 		title: string;
 		fields: InputSchema[];
@@ -239,7 +282,8 @@ export const getEditProfileInputSchema = ({
 					maxSize: 5,
 					deleteOnSubmit: true
 				},
-				accept: [MIME_TYPES.jpeg, MIME_TYPES.png]
+				accept: [MIME_TYPES.jpeg, MIME_TYPES.png],
+				multiple: false
 			},
 			{
 				inputType: INPUT_TYPE.FILE_UPLOAD,
@@ -253,7 +297,8 @@ export const getEditProfileInputSchema = ({
 					maxSize: 5,
 					deleteOnSubmit: true
 				},
-				accept: [MIME_TYPES.jpeg, MIME_TYPES.png]
+				accept: [MIME_TYPES.jpeg, MIME_TYPES.png],
+				multiple: false
 			}
 		]
 	};
@@ -261,7 +306,7 @@ export const getEditProfileInputSchema = ({
 	return [
 		profileGeneralInformationSchema,
 		profileContactInformationSchema,
-		summarySchema,
+		aboutCompanySchema,
 		profileVisualInformationSchema
 	];
 };
@@ -352,7 +397,7 @@ export const getAllInputSchema = ({
 	schemas,
 	socialMediaFormSchema
 }: {
-	schemas: {title: string; fields: InputSchema[]}[];
+	schemas: {title?: string; fields: InputSchema[]}[];
 	socialMediaFormSchema: {
 		icon: react.ForwardRefExoticComponent<
 			IconProps & react.RefAttributes<Icon>

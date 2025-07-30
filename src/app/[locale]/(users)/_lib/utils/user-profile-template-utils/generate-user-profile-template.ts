@@ -4,11 +4,7 @@ import logoImage from '@public/images/logos/jobbit-logo.webp';
 
 import jsPDF from 'jspdf';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
-import {convertFontToBase64, convertImageToBase64} from '@core/utils/files';
-import {formatDate} from '@core/utils/time';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {infoColorsArray, miscColorsArray} from '@core/ui/theme/constants';
+import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
 import {
 	addIssueDate,
 	addPageDesign,
@@ -32,6 +28,13 @@ import {
 	marginY,
 	progressBarConfig
 } from '@users/_lib/constants/user-profile-template';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {
+	convertImageToBase64,
+	convertFontToBase64,
+	formatDate
+} from '@bloovo/web-core/utils';
 
 const arabicFontLight = '/fonts/FS-Albert-Arabic-Web-Light.ttf';
 export const generateUserProfileTemplate = async ({
@@ -227,7 +230,8 @@ export const generateUserProfileTemplate = async ({
 			isArabic,
 			currentHeight,
 			doc,
-			align
+			align,
+			t
 		});
 
 		currentHeight += lineHeight;
@@ -360,7 +364,7 @@ export const generateUserProfileTemplate = async ({
 					}) || ''
 			}`;
 			addTitleWithDate({
-				title: `${work?.jobTitle}, ${work?.company} - ${getValueByKey({key: work?.city, locale})}, ${getValueByKey({key: work?.country, locale})}`,
+				title: `${work?.jobTitle}${t('comma')} ${work?.company} - ${getValueByKey({key: work?.city, locale})}${t('comma')} ${getValueByKey({key: work?.country, locale})}`,
 				date: experienceDate
 			});
 			await checkPageSpace({
@@ -479,7 +483,7 @@ export const generateUserProfileTemplate = async ({
 					})
 			}`;
 			addTitleWithDate({
-				title: `${getValueByKey({key: education?.universityOrSchool, locale})} - ${getValueByKey({key: education?.city, locale})}, ${getValueByKey({key: education?.country, locale})}`,
+				title: `${getValueByKey({key: education?.universityOrSchool, locale})} - ${getValueByKey({key: education?.city, locale})}${t('comma')} ${getValueByKey({key: education?.country, locale})}`,
 				date: educationDate
 			});
 			addSubSectionTitle({
@@ -608,7 +612,7 @@ export const generateUserProfileTemplate = async ({
 				locale
 			})}`;
 			addTitleWithDate({
-				title: `${certificate?.courseTitle} - ${getValueByKey({key: certificate?.city, locale})}, ${getValueByKey({key: certificate?.country, locale})}`,
+				title: `${certificate?.courseTitle} - ${getValueByKey({key: certificate?.city, locale})}${t('comma')} ${getValueByKey({key: certificate?.country, locale})}`,
 				date: certificateDate
 			});
 		}
@@ -655,7 +659,7 @@ export const generateUserProfileTemplate = async ({
 				locale
 			})}`;
 			addTitleWithDate({
-				title: `${experience?.title}, ${experience?.instituteName} - ${getValueByKey({key: experience?.city, locale})}, ${getValueByKey({key: experience?.country, locale})}`,
+				title: `${experience?.title}${t('comma')} ${experience?.instituteName} - ${getValueByKey({key: experience?.city, locale})}${t('comma')} ${getValueByKey({key: experience?.country, locale})}`,
 				date: experienceDate
 			});
 		}

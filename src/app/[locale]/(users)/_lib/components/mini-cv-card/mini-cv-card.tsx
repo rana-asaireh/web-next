@@ -14,8 +14,8 @@ import {
 	IUserProfilePictureData
 } from '@users/_lib/models/applicant-data.interface';
 import MiniCvCardLanguages from '@users/_lib/components/mini-cv-card/mini-cv-card-languages';
-import JbVideo from '@core/ui/components/jb-video/jb-video';
 import MiniPersonalityAssessmentInviteCard from '@users/_lib/components/mini-cv-card/mini-personality-assessment-invite-card/mini-personality-assessment-invite-card';
+import {KbVideo} from '@bloovo/web-core/ui';
 
 //TODO::as discussed with Ihab if need more param later pls pass all candidate object instead
 const MiniCvCard = ({
@@ -109,7 +109,7 @@ const MiniCvCard = ({
 					{t('profile_video')}
 				</Title>
 				<Box px="md" maw={{base: '100%', xs: '463px'}}>
-					<JbVideo
+					<KbVideo
 						t={t}
 						label={'applicant profile video'}
 						url={applicantProfileVideo}

@@ -1,19 +1,20 @@
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@core/utils/validations/schema-validations/form-schema.validation';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {Grid, Skeleton} from '@mantine/core';
 import {ReactNode, useEffect} from 'react';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import JbButton from '@core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
-import {formatFormDefaultValues} from '@core/utils/other/form';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
-import {handleFormErrors} from '@core/error/error';
 import {useLocale} from 'next-intl';
-import {LANGUAGES} from '@core/models/core.type';
-import {LOOKUP_TYPES} from '@core/ui/components/jb-inputs/jb-lookup/constants/constants';
 import {UserType} from '@users/_lib/models/user.type';
+import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {
+	InputSchema,
+	IKbButton,
+	KbInputsRenderer,
+	KbButton
+} from '@bloovo/web-core/ui';
+import {formatFormDefaultValues} from '@bloovo/web-core/utils';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const EmployerRegistration = ({
 	inputsSchema,
@@ -29,8 +30,8 @@ const EmployerRegistration = ({
 	onFileUploadEnd
 }: {
 	inputsSchema: InputSchema[];
-	submitButtonSchema: IJbButton;
-	backButtonSchema: IJbButton;
+	submitButtonSchema: IKbButton;
+	backButtonSchema: IKbButton;
 	shouldShowBackButton: boolean;
 	activeStep: number;
 	userData?: IEmployer;
@@ -49,13 +50,10 @@ const EmployerRegistration = ({
 	onFileUploadStart: ({key}: {key: string}) => void;
 	onFileUploadEnd: ({key}: {key: string}) => void;
 }): ReactNode => {
-	const locale = useLocale().toUpperCase() as LANGUAGES;
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: inputsSchema
-			})
-		)
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
+
+	const methods = useZodForm({
+		inputSchema: inputsSchema
 	});
 
 	useEffect(() => {
@@ -109,11 +107,14 @@ const EmployerRegistration = ({
 									</>
 								)}
 								{showRegistrationForm && (
-									<JbInputsRenderer
-										inputSchema={schema}
+									<KbInputsRenderer
+										inputSchema={{
+											...schema,
+											multiple: false
+										}}
 										onFileUploadStart={onFileUploadStart}
 										onFileUploadEnd={onFileUploadEnd}
-									></JbInputsRenderer>
+									></KbInputsRenderer>
 								)}
 							</Grid.Col>
 						);
@@ -122,14 +123,14 @@ const EmployerRegistration = ({
 				<Grid justify="center" align="center" pt="xl">
 					{shouldShowBackButton && (
 						<Grid.Col span={2}>
-							<JbButton
+							<KbButton
 								schema={backButtonSchema}
 								onClick={backButtonClicked}
-							></JbButton>
+							></KbButton>
 						</Grid.Col>
 					)}
 					<Grid.Col span={2}>
-						<JbButton schema={submitButtonSchema}></JbButton>
+						<KbButton schema={submitButtonSchema}></KbButton>
 					</Grid.Col>
 				</Grid>
 			</form>

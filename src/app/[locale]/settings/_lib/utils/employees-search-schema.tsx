@@ -1,11 +1,11 @@
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import {IJbPrimaryFiltersSchema} from '@/core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	InputSchema,
+	IKbButton,
+	IKbPrimaryFiltersSchema
+} from '@bloovo/web-core/ui';
 import {IconFileExcel, IconPlus, IconSearch} from '@tabler/icons-react';
-import {USER_TYPE} from '@/core/constants/general';
 
 export const getEmployeesSearchSchema = ({
 	t
@@ -24,17 +24,12 @@ export const getExportButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('export'),
 		variant: 'default',
 		fullWidth: false,
-		leftSection: <IconFileExcel stroke={2} size={20} />,
-		requiredPermissions: [
-			USER_PERMISSIONS.VIEW_EMPLOYEES,
-			USER_PERMISSIONS.EXPORT_EMPLOYEES_REPORT
-		],
-		allowedUserTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+		leftSection: <IconFileExcel stroke={2} size={20} />
 	};
 };
 
@@ -42,20 +37,15 @@ export const getAddNewEmployeeButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('add_new'),
 		fullWidth: false,
-		leftSection: <IconPlus stroke={2} size={20} />,
-		requiredPermissions: [
-			USER_PERMISSIONS.VIEW_EMPLOYEES,
-			USER_PERMISSIONS.ADD_EMPLOYEES
-		],
-		allowedUserTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+		leftSection: <IconPlus stroke={2} size={20} />
 	};
 };
 
-export const getEmployeesFilterSchema = (): IJbPrimaryFiltersSchema[] => {
+export const getEmployeesFilterSchema = (): IKbPrimaryFiltersSchema[] => {
 	return [
 		{
 			name: 'role',

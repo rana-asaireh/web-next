@@ -3,19 +3,17 @@
 import {Box, Card, Divider, Grid, GridCol} from '@mantine/core';
 import {ReactNode, useEffect} from 'react';
 import OfferLetterVariablesList from '@settings/_lib/components/offer-letters/offer-letter-variables-list';
-import {FormProvider, useForm} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {
 	getOfferLetterEditorSchema,
 	getOfferLetterNameSchema
 } from '@settings/_lib/utils/offer-letter-schema';
 import {useTranslations} from 'next-intl';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import OfferLetterEditor from '../offer-letter-editor';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import useOfferLetter from '../hooks/use-offer-letter';
-import {zodResolver} from '@hookform/resolvers/zod';
 import {IOfferLetterPayload} from '../models/offer-letter.interface';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
+import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const EditOfferLetterForm = (): ReactNode => {
 	const t = useTranslations('offer_letters');
@@ -26,12 +24,8 @@ const EditOfferLetterForm = (): ReactNode => {
 	});
 
 	const allSchemas = [offerLetterNameSchema, getOfferLetterEditorSchema({t})];
-	const methods = useForm<IOfferLetterPayload>({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: allSchemas
-			})
-		)
+	const methods = useZodForm<IOfferLetterPayload>({
+		inputSchema: allSchemas
 	});
 
 	useEffect(() => {
@@ -54,7 +48,7 @@ const EditOfferLetterForm = (): ReactNode => {
 					<GridCol span={{sm: 5, md: 3.5}}>
 						<Card shadow="sm" radius="md" px={0}>
 							<Box px="lg" mb="md">
-								<JbInputsRenderer
+								<KbInputsRenderer
 									inputSchema={offerLetterNameSchema}
 								/>
 							</Box>
@@ -68,7 +62,7 @@ const EditOfferLetterForm = (): ReactNode => {
 							<Divider />
 							<Grid justify="flex-end" align="center" p="lg">
 								<GridCol span={2}>
-									<JbButton
+									<KbButton
 										schema={{
 											fullWidth: true,
 											label: t('save'),

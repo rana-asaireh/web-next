@@ -5,47 +5,63 @@ import RateItemProgressDetails from './rate-item-progress-details';
 import RatingAverageDetails from './rating-average-details';
 import {useRatings} from './hooks/use-rating';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
-import {formatReviwerRateName} from '@jobs/_lib/utils/hiring-process/hiring-process';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {useLocale} from 'next-intl';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {TranslationDetails} from '@bloovo/web-core/ui';
 
 const Ratings = (): React.ReactNode => {
+	const locale = useLocale().toUpperCase() as LanguagesAbbreviations;
 	const {ratings} = useRatings();
 	const {isJobseekerDeleted} = useInternalStages();
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const ratingsList = ratings?.ratings;
+	const ratingsListLength = ratingsList?.length;
 
 	return (
 		<Card shadow="sm" radius="sm" px={0}>
 			<Stack>
 				<RatingAverageDetails />
 				<RateItemProgressDetails />
-				<Divider mt="md" mb="sm" />
+				{!!ratingsListLength && <Divider mt="md" mb="sm" />}
 				<Stack px="md">
 					{ratingsList?.map((rating, index) => {
-						const {contactInfo, companyName, fullName} =
-							rating?.createdBy || {};
-						const ratingEmployerFullName = contactInfo
-							? `${contactInfo?.firstNameOfContactPerson} ${contactInfo?.lastNameOfContactPerson}`
-							: '';
+						const createdBy = rating?.createdBy || {};
+						const {fullName} = createdBy || {};
 
 						return (
 							<Box key={index}>
 								<RateItemDetails
 									key={index}
-									reviewerName={formatReviwerRateName({
-										ratingEmployerFullName,
-										fullName,
-										companyName
+									fullName={fullName}
+									companyName={getFieldTranslation({
+										locale,
+										field: createdBy,
+										translationKey:
+											'companyName' as keyof TranslationDetails
 									})}
 									ratingValue={rating?.rating}
 									review={rating?.comment}
 								/>
-								{index != ratingsList?.length - 1 && (
+								{index !==
+									(ratingsListLength as number) - 1 && (
 									<Divider mt="md" />
 								)}
 							</Box>
 						);
 					})}
 				</Stack>
-				{!isJobseekerDeleted && (
+				{!isJobseekerDeleted &&
+					(hasPermission({
+						requiredPermissions: [USER_PERMISSIONS.ADD_RATING]
+					}) ||
+						isAllowedUserTypeToPerformAction({
+							userTypes: [USER_TYPE.EMPLOYER]
+						})) && (
 					<>
 						<Divider />
 						<RatingForm />

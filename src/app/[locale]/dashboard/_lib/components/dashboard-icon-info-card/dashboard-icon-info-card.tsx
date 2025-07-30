@@ -6,9 +6,9 @@ import {
 	IconSizeValues,
 	infoColorsArray,
 	LAYOUT_COLORS
-} from '@core/ui/theme/constants';
+} from '@bloovo/web-core/theme';
 import {IDashboardIconInfoCard} from '@locale/dashboard/_lib/models/dashboard-icon-info-card.interface';
-import {formatNumber} from '@/core/utils/general';
+import {formatNumber} from '@bloovo/web-core/utils';
 
 const DashboardIconInfoCard = ({
 	title,

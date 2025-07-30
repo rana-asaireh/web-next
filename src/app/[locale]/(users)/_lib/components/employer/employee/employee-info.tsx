@@ -1,5 +1,5 @@
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {Group, Stack, Text, Title} from '@mantine/core';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {Group, Stack, Text, Title, Tooltip} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 
 const EmployeeInfo = ({
@@ -27,9 +27,16 @@ const EmployeeInfo = ({
 				<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING}>
 					{t('email')}:
 				</Text>
-				<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING}>
-					{email}
-				</Text>
+				<Tooltip withArrow label={email}>
+					<Text
+						fz="sm"
+						c={LAYOUT_COLORS.SUB_HEADING}
+						truncate
+						w="70%"
+					>
+						{email}
+					</Text>
+				</Tooltip>
 			</Group>
 			<Group gap="xs">
 				<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING}>

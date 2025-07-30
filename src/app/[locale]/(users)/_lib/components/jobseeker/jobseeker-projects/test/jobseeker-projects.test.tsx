@@ -1,6 +1,6 @@
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {screen} from '@testing-library/react';
 import JobseekerProjects from '@users/_lib/components/jobseeker/jobseeker-projects/jobseeker-projects';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
 import {IFormattedProjects} from '@users/_lib/models/jobseeker.interface';
 
 const sampleProjects: IFormattedProjects[] = [

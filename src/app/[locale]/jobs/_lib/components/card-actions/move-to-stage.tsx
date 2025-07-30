@@ -6,19 +6,23 @@ import {
 	IconChevronsRight,
 	IconSquareRoundedX
 } from '@tabler/icons-react';
-import JbCardActionButton from '@core/ui/components/jb-card-action-button/jb-card-action-button';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import {MoveToStageModalBody} from '@jobs/_lib/components/hiring-process/hiring-process-action-stage/move-to-stage-modal-body/move-to-stage-modal-body';
 import {FormProvider, useForm} from 'react-hook-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
-import {IJbCardActionButton} from '@core/ui/components/jb-card-action-button/models/jb-card-action-button.interface';
 import useMoveApplicantsToStage from '@jobs/_lib/components/card-actions/hooks/use-move-applicants-to-stage';
-import {showDangerToast} from '@core/utils/notifications';
 import {IMoveToApplicantsStage} from '@jobs/_lib/components/card-actions/models/move-applicants-to-stage.interface';
-import {LANGUAGES, USER_TYPE} from '@core/constants/general';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {LANGUAGES} from '@bloovo/web-core/constants';
+import {
+	IKbCardActionButton,
+	KbCardActionButton,
+	KbModal
+} from '@bloovo/web-core/ui';
+import {showDangerToast} from '@bloovo/web-core/utils';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 
 const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 	applicationId,
@@ -30,10 +34,10 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 	const methods = useForm<{notifyCandidate: boolean}>({});
 	const {
 		openMoveApplicantsToStageModal,
-		setMoveApplicantsToStageModal,
 		theStageToMoveInto,
 		loading,
 		error,
+		setMoveApplicantsToStageModal,
 		handleSubmitMoveApplicantsToStage
 	} = useMoveApplicantsToStage({applicationId, currentStage});
 
@@ -74,7 +78,7 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 	const iconCardActionButton = isUnsuccessful
 		? IconSquareRoundedX
 		: IconChevronsDirection;
-	const cardActionButtonProps: IJbCardActionButton = {
+	const cardActionButtonProps: IKbCardActionButton = {
 		tooltipTitle,
 		color: colorCardActionButton,
 		icon: iconCardActionButton,
@@ -86,6 +90,7 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 		allowedUserTypes: [USER_TYPE.EMPLOYER],
 		onClick: handleOpenModal
 	};
+	const {permissions, allowedUserTypes} = cardActionButtonProps;
 
 	const handleModalSubmit = methods.handleSubmit((data) =>
 		handleSubmitMoveApplicantsToStage({
@@ -98,9 +103,14 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 
 	return (
 		<>
-			<JbCardActionButton {...cardActionButtonProps} />
+			<KbProtectedButton
+				requiredPermissions={permissions}
+				allowedUserTypes={allowedUserTypes}
+			>
+				<KbCardActionButton {...cardActionButtonProps} />
+			</KbProtectedButton>
 			<FormProvider {...methods}>
-				<JbModal
+				<KbModal
 					modalSchema={{
 						size: 'sm',
 
@@ -112,12 +122,13 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 					opened={openMoveApplicantsToStageModal}
 					setOpened={setMoveApplicantsToStageModal}
 					onSubmitClick={handleModalSubmit}
+					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 				>
 					<MoveToStageModalBody
 						nextStage={nameOfStage}
 						error={error}
 					/>
-				</JbModal>
+				</KbModal>
 			</FormProvider>
 		</>
 	);

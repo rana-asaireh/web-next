@@ -2,20 +2,18 @@ import React, {memo, ReactNode, useEffect} from 'react';
 import {Box, Flex, Skeleton, Stack} from '@mantine/core';
 import {useFormContext} from 'react-hook-form';
 import DashboardVacancyAnalyticsDetailsHeader from '@dashboard/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details-header/dashboard-vacancy-analytics-details-header';
-import JbTable from '@core/ui/components/jb-table/jb-table';
-import JbNoResultWrapper from '@core/ui/components/jb-no-result-found/jb-no-result-wrapper';
-import JbPagination from '@core/ui/components/jb-pagination/jb-pagination';
 import {useTranslations} from 'next-intl';
-import {useRouter} from 'next/navigation';
-import {
-	convertSearchParamsToQueryString,
-	updateQueryString
-} from '@core/utils/general';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
-import useJbFetch from '@hooks/use-jb-fetch';
+import {usePathname, useRouter} from 'next/navigation';
 import {IDashboardVacanciesAnalysis} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
+import {
+	convertSearchParamsToQueryString,
+	updateQueryString
+} from '@bloovo/web-core/utils';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {KbNoResultWrapper, KbTable} from '@bloovo/web-core/ui';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 
 const DashboardVacancyAnalyticsDetails = ({
 	searchParams
@@ -71,10 +69,12 @@ const DashboardVacancyAnalyticsDetails = ({
 			});
 		}
 	}, [vacancyAnalysisType, vacancyAnalysisYear]);
+
+	const pathname = usePathname();
 	useEffect(() => {
 		updateQueryString({
 			data: apiSearchParams,
-			pathname: DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS,
+			pathname,
 			router,
 			scroll: false
 		});
@@ -88,7 +88,7 @@ const DashboardVacancyAnalyticsDetails = ({
 		...apiSearchParams,
 		limit: apiPageLimit
 	}).toString();
-	const {data, isLoading} = useJbFetch<IDashboardVacanciesAnalysis>({
+	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
 		url: `${API_LINKS.VACANCIES_ANALYSIS}?${queryParams}`,
 		swrOptions: {
 			revalidateOnMount: true
@@ -112,18 +112,18 @@ const DashboardVacancyAnalyticsDetails = ({
 		<Stack>
 			<DashboardVacancyAnalyticsDetailsHeader />
 			{!isLoading && (
-				<JbTable tableRows={body} tableHead={head}></JbTable>
+				<KbTable tableRows={body} tableHead={head}></KbTable>
 			)}
 			{!isLoading && !body?.length && (
 				<Box h={500}>
-					<JbNoResultWrapper />
+					<KbNoResultWrapper />
 				</Box>
 			)}
 			{isLoading && <Skeleton w={'100%'} h={500} />}
 
 			{!!pages && (
 				<Flex justify="flex-end" mt="lg">
-					<JbPagination
+					<KbPagination
 						page={page}
 						pages={pages}
 						queryString={queryString}

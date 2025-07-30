@@ -1,18 +1,17 @@
 import {useEffect, useState} from 'react';
 import {useWatch} from 'react-hook-form';
 import {IBulkInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
+import {useParams, useSearchParams} from 'next/navigation';
+import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {
 	appendAdditionalParamsIntoUrlQuery,
-	appendQueryParam
-} from '@core/utils/params';
-import {useParams, useSearchParams} from 'next/navigation';
-import {showSuccessToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
+	appendQueryParam,
+	kbFetch,
+	showSuccessToast
+} from '@bloovo/web-core/utils';
 
 const useBulkInviteCandidatesSearch = (): {
 	openedBulkInviteCandidatesSearchModal: boolean;
@@ -78,7 +77,7 @@ const useBulkInviteCandidatesSearch = (): {
 		}
 		setIsSubmitted(true);
 		try {
-			await jbFetch(
+			await kbFetch(
 				`${JOBS_API_LINKS.BULK_INVITE_CANDIDATES_TO_JOB}${bulkInviteQuery}`,
 				{
 					method: 'POST',

@@ -8,14 +8,14 @@ import {
 	IProcessLogStage
 } from './models/process-logs.interface';
 import {useLocale, useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {formatDateTime} from '@/core/utils/time';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getProcessLogStage} from '@jobs/_lib/utils/process-logs';
 import {useLogsDetails} from './hooks/use-logs-details';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import {formatDateTime} from '@bloovo/web-core/utils';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);

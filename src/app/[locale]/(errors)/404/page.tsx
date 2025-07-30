@@ -1,11 +1,13 @@
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+'use client';
+
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Container, Text, Title} from '@mantine/core';
 import {IconExclamationCircle} from '@tabler/icons-react';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {useTranslations} from 'next-intl';
 import ErrorsWrapperBackground from '../_lib/components/errors-wrapper-background/errors-wrapper-background';
+import {KbButton} from '@bloovo/web-core/ui';
+import {KbLink} from '../../(core-adapter)/_lib/components/kb-link/kb-link';
 
 export default function Custom404(): React.ReactNode {
 	const t = useTranslations('errors');
@@ -28,15 +30,15 @@ export default function Custom404(): React.ReactNode {
 				<Text c={LAYOUT_COLORS.SUB_HEADING} fz="xl" mt="md" mb="lg">
 					{t('not_found_content')}
 				</Text>
-				<JbLink href={ROUTES.LANDING_PAGE}>
-					<JbButton
+				<KbLink href={ROUTES.LANDING_PAGE}>
+					<KbButton
 						schema={{
 							label: t('back_to_home'),
 							fullWidth: false,
 							size: 'lg'
 						}}
 					/>
-				</JbLink>
+				</KbLink>
 			</Container>
 		</ErrorsWrapperBackground>
 	);

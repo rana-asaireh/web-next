@@ -1,6 +1,6 @@
 import React from 'react';
 import {Text, Title, Stack} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import classes from './styles/employer-side-info-card.module.css';
 
 const EmployerSideCardContentBody: React.FC<{

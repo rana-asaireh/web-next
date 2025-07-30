@@ -1,20 +1,19 @@
 'use client';
 
 import React from 'react';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IPublicJobs} from '@jobs/_lib/models/landing-job-item.interface';
 import {useLocale} from 'next-intl';
 import {Flex, Grid, GridCol} from '@mantine/core';
-import JbListPrimaryCard from '@/core/ui/components/jb-list-primary-card/jb-list-primary-card';
 import PublicJobItem from '@jobs/_lib/components/public-jobs-list/public-job-item';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import PublicJobsTopBar from '@jobs/_lib/components/public-jobs-list/public-jobs-top-bar';
-import JbPagination from '@/core/ui/components/jb-pagination/jb-pagination';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
-import AllJobsPublicListLoading from '@/app/[locale]/(public)/all-jobs/loading';
+import AllJobsPublicListLoading from '@public-module/(public-with-header)/all-jobs/loading';
 import {publicJobItem} from '@jobs/_lib/utils/public-job-item';
-import JbNoResultWrapper from '@/core/ui/components/jb-no-result-found/jb-no-result-wrapper';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {KbListPrimaryCard, KbNoResultWrapper} from '@bloovo/web-core/ui';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 
 const AllJobsPublicList = ({
 	searchParams
@@ -23,7 +22,7 @@ const AllJobsPublicList = ({
 }): React.ReactNode => {
 	const locale = useLocale();
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data, isLoading} = useJbFetch<IPublicJobs>({
+	const {data, isLoading} = useKbFetch<IPublicJobs>({
 		url: `${JOBS_API_LINKS.JOB_POST_PUBLISHED}${queryString}`
 	});
 	const publicJobItems = publicJobItem({
@@ -39,11 +38,11 @@ const AllJobsPublicList = ({
 				<Grid gutter="md" w="100%">
 					{publicJobItems?.map((publicJobItem) => (
 						<GridCol span={{lg: 6}} key={publicJobItem._id} pe="0">
-							<JbListPrimaryCard
+							<KbListPrimaryCard
 								schema={{shadow: 'null', withBorder: false}}
 							>
 								<PublicJobItem publicJobItem={publicJobItem} />
-							</JbListPrimaryCard>
+							</KbListPrimaryCard>
 						</GridCol>
 					))}
 					<Flex
@@ -54,7 +53,7 @@ const AllJobsPublicList = ({
 						gap="sm"
 						w="100%"
 					>
-						<JbPagination
+						<KbPagination
 							page={data.page}
 							pages={data.pages}
 							queryString={queryString}
@@ -64,7 +63,7 @@ const AllJobsPublicList = ({
 			)}
 			{!isLoading && !data?.docs?.length && (
 				<GridCol h="100vh" pe="0">
-					<JbNoResultWrapper />
+					<KbNoResultWrapper />
 				</GridCol>
 			)}
 		</>

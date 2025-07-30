@@ -1,12 +1,11 @@
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {IForgetPasswordPayload} from '@auth/_lib/models/forget-password.interface';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {generateOptionsWithRecaptcha} from '@/core/utils/recaptcha';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
 
 export const useForgetPassword = (): {
 	loading: boolean;
@@ -33,7 +32,7 @@ export const useForgetPassword = (): {
 			payload,
 			recaptchaToken
 		});
-		await jbFetch(API_LINKS.FORGET_PASSWORD, options);
+		await kbFetch(API_LINKS.FORGET_PASSWORD, options);
 	};
 
 	const forgetPassword = async ({

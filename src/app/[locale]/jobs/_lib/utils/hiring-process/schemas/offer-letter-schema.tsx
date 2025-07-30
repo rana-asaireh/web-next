@@ -1,12 +1,14 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {SALARY_LIMIT} from '@/core/constants/validations.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
+import {INPUT_TYPE, SALARY_LIMIT} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {FunctionComponent} from 'react';
 
 export const getOfferLetterEditorSchema = (): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT_EDITOR,
+			component: KbEditor as FunctionComponent<{schema: InputSchema}>,
 			name: 'offer_letter'
 		}
 	];

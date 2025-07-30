@@ -1,16 +1,16 @@
 'use client';
 
 import React from 'react';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
-import JbButton from '@core/ui/components/jb-button/jb-button';
 import {IconUsersPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import useInviteCandidatesToJob from '@jobs/_lib/components/card-actions/hooks/use-invite-candidates-to-job';
 import {IInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
 import InviteCandidatesToJobFormConfirmation from '@jobs/_lib/components/invite-candidates-to-job-form-confirmation/invite-candidates-to-job-form-confirmation';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
 import useInviteSuggestedDisabled from '@jobs/_lib/hooks/use-invite-suggested-disabled';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
 const InviteSuggestedCandidates = ({
 	SuggestedCandidateData
@@ -29,22 +29,27 @@ const InviteSuggestedCandidates = ({
 	});
 	const t = useTranslations('search');
 
-	const actionButtonProps: IJbButton = {
+	const actionButtonProps: IKbButton = {
 		leftSection: <IconUsersPlus size={18} />,
 		variant: 'linkOutline',
 		label: t('invite_to_apply'),
 		fullWidth: false,
-		disabled: isInviteToApplyDisabled,
-		requiredPermissions: [USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY],
-		allowedUserTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+		disabled: isInviteToApplyDisabled
 	};
 
 	return (
 		<>
-			<JbButton
-				schema={{...actionButtonProps}}
-				onClick={() => setOpenedInviteCandidatesModal(true)}
-			/>
+			<KbProtectedButton
+				requiredPermissions={[
+					USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
+				]}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			>
+				<KbButton
+					schema={{...actionButtonProps}}
+					onClick={() => setOpenedInviteCandidatesModal(true)}
+				/>
+			</KbProtectedButton>
 			<InviteCandidatesToJobFormConfirmation
 				message={t('are_you_sure_you_want_to_invite_this_candidate')}
 				opened={openedInviteCandidatesModal}

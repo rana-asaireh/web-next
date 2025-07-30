@@ -7,13 +7,12 @@ import {useHiringProcess} from './hooks/use-hiring-process';
 import {STAGES_ORDER} from '@jobs/_lib/constants/hiring-process';
 import {revalidateJobPost} from '@jobs/_lib/utils/jobs';
 import {revalidateApplication} from '@jobs/_lib/utils/applications';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
-import JbScrollToTopWrapper from '@/core/ui/components/jb-scroll-to-top-wrapper/jb-scroll-to-top-wrapper';
+import {IKbStepperTab, KbScrollToTopWrapper} from '@bloovo/web-core/ui';
 
 const HiringProcess = ({
 	activeTab
 }: {
-	activeTab?: IJbStepperTab;
+	activeTab?: IKbStepperTab;
 }): React.ReactNode => {
 	const {stagesClone, currentStage, jobPost, applicationId} =
 		useInternalStages();
@@ -48,12 +47,12 @@ const HiringProcess = ({
 	return (
 		<Stack h="100%">
 			{displayHiringStage && (
-				<JbScrollToTopWrapper dependencyKeys={[currentStage._id]}>
+				<KbScrollToTopWrapper dependencyKeys={[currentStage._id]}>
 					<HiringStage
 						viewOnlyStage={isStageViewOnly}
 						activeTab={activeTab}
 					/>
-				</JbScrollToTopWrapper>
+				</KbScrollToTopWrapper>
 			)}
 		</Stack>
 	);

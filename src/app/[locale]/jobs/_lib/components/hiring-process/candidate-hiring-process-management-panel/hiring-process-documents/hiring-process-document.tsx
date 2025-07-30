@@ -1,14 +1,20 @@
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
-import JbCardActionButton from '@/core/ui/components/jb-card-action-button/jb-card-action-button';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {formatDateTime} from '@/core/utils/time';
 import {Flex, Group, Stack, Text, Title} from '@mantine/core';
 import {IconDownload} from '@tabler/icons-react';
 import {useLocale, useTranslations} from 'next-intl';
 import {IDocument} from './models/document';
-import {downloadFile, getStreamableFileUrl} from '@/core/utils/files';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import ReviewerNameTitle from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/reviewer-name-title';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {
+	getStreamableFileUrl,
+	downloadFile,
+	getFieldTranslation,
+	formatDateTime
+} from '@bloovo/web-core/utils';
+import {KbCardActionButton, TranslationDetails} from '@bloovo/web-core/ui';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 
 const HiringProcessDocument = ({
 	document
@@ -33,19 +39,24 @@ const HiringProcessDocument = ({
 	return (
 		<Flex>
 			<Stack w="100%" gap="xs">
-				<Title order={6} fz="md">
+				<Title order={6} fz="14">
 					{fileName}
 				</Title>
-				<Group gap={0}>
-					<Text c={LAYOUT_COLORS.SUB_HEADING} fz="sm">
+				<Group gap="xs" align="center">
+					<Text c={LAYOUT_COLORS.SUB_HEADING} fz="sm" mr="xs">
 						{t('uploaded_by')}:
 					</Text>
-					<Text c={LAYOUT_COLORS.HEADING} px="xs" fw="bold" fz="sm">
-						{(documentCreatedBy?.companyName ||
-							documentCreatedBy?.fullName) +
-							' - ' +
-							t(documentCreatedBy?.type)}
-					</Text>
+					<ReviewerNameTitle
+						primaryName={
+							getFieldTranslation({
+								locale,
+								field: documentCreatedBy,
+								translationKey:
+									'companyName' as keyof TranslationDetails
+							}) || documentCreatedBy?.fullName
+						}
+						secondaryInfo={t(documentCreatedBy?.type)}
+					/>
 				</Group>
 				<Group gap={0}>
 					<Text c={LAYOUT_COLORS.SUB_HEADING} fz="sm">
@@ -59,13 +70,16 @@ const HiringProcessDocument = ({
 					</Text>
 				</Group>
 			</Stack>
-			<JbCardActionButton
-				color={LAYOUT_COLORS.HEADING}
-				icon={IconDownload}
-				permissions={[USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]}
+			<KbProtectedButton
+				requiredPermissions={[USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]}
 				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
-				onClick={handleDownloadDocument}
-			/>
+			>
+				<KbCardActionButton
+					color={LAYOUT_COLORS.HEADING}
+					icon={IconDownload}
+					onClick={handleDownloadDocument}
+				/>
+			</KbProtectedButton>
 		</Flex>
 	);
 };

@@ -9,20 +9,19 @@ import {
 	IStage,
 	IStageClone
 } from '@jobs/_lib/models/stages.interface';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {Dispatch, SetStateAction, useState} from 'react';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {mutate} from 'swr';
 import {useTranslations} from 'next-intl';
-import {showSuccessToast} from '@core/utils/notifications';
 import {revalidateJobApplication} from '@jobs/_lib/utils/hiring-process/hiring-process';
 import {revalidateProcessLogs} from '@jobs/_lib/utils/hiring-process/offer';
-import {revalidateByExactMatchApiKeys} from '@/core/utils/swr';
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {convertLookupAndDropDownListValueToArray} from '@jobs/_lib/components/hiring-process/pre-offer/utils/pre-offer';
-import {InputType} from '@core/ui/components/models/input-base.type';
-import {Errors} from '@core/models/error.class';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import {PreOfferStatusType} from '@jobs/_lib/components/hiring-process/models/hiring-process.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {InputType} from '@bloovo/web-core/ui';
 
 export const usePreOffer = (): {
 	data?: IChecklist[];
@@ -85,7 +84,7 @@ export const usePreOffer = (): {
 	const [applicationId, setApplicationId] = useState<string | undefined>();
 	const [stageId, setStageId] = useState<string | undefined>();
 	const [loading, setLoading] = useState<boolean>(false);
-	const {data, error} = useJbFetch<IChecklist[]>({
+	const {data, error} = useKbFetch<IChecklist[]>({
 		url: JOBS_API_LINKS.GET_PRE_OFFER_CHECKLIST_VALUES.replace(
 			'{stage}',
 			stageId ?? ''
@@ -108,7 +107,7 @@ export const usePreOffer = (): {
 		)?.categories;
 	};
 
-	const {data: preOfferChecklist, error: errorOfferChecklist} = useJbFetch<
+	const {data: preOfferChecklist, error: errorOfferChecklist} = useKbFetch<
 		ICategory[]
 	>({
 		url: JOBS_API_LINKS.GET_PRE_OFFER_CHECKLISTS.replace(
@@ -173,7 +172,7 @@ export const usePreOffer = (): {
 				isMultiSelect,
 				value
 			});
-			await jbFetch(
+			await kbFetch(
 				JOBS_API_LINKS.SET_PRE_OFFER_CHECKLIST_VALUES.replace(
 					'{id}',
 					applicationId
@@ -243,7 +242,7 @@ export const usePreOffer = (): {
 			setLoading(true);
 			setSaveCheckListValueError(null);
 			try {
-				await jbFetch(
+				await kbFetch(
 					JOBS_API_LINKS.ACCEPT_REJECT_CHECKLIST.replace('{id}', id),
 					{
 						method: 'PUT',

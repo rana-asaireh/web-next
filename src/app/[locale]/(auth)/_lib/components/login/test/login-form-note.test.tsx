@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
 import LoginFormNote from '../login-form-note';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 jest.mock('next-intl', () => ({
 	useTranslations: () => (key: string) => {

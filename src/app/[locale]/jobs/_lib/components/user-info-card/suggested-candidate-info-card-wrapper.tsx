@@ -7,7 +7,7 @@ import UserPicture from '@users/_lib/components/employer/user-info/user-picture'
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IUserInfo} from '@users/_lib/models/user.interface';
 import {ISuggestedCandidates} from '@jobs/_lib/models/suggested-candidates';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const SuggestedCandidateInfoCardWrapper = ({
 	index,
@@ -16,7 +16,7 @@ const SuggestedCandidateInfoCardWrapper = ({
 	index: number;
 	queryString?: string;
 }): ReactNode => {
-	const {data, isLoading} = useJbFetch<ISuggestedCandidates>({
+	const {data, isLoading} = useKbFetch<ISuggestedCandidates>({
 		url: JOBS_API_LINKS.SUGGESTED_CANDIDATES_LIST + queryString
 	});
 	const {jobseeker} = data?.docs?.[index] || {};

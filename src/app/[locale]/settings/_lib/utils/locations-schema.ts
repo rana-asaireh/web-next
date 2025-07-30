@@ -1,6 +1,6 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getLocationSchemaForm = ({
 	t

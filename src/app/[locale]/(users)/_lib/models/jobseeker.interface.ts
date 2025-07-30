@@ -1,8 +1,8 @@
-import {IFileResponseWithInfo} from '@core/models/api-response.interface';
+import {IFileResponseWithInfo} from '@bloovo/web-core/models';
 
 export interface IFormattedLocation {
-	city: string;
-	country: string;
+	city?: string;
+	country?: string;
 }
 export interface IFormattedDate {
 	startDate: string;

@@ -3,8 +3,8 @@ import {getRouting} from '@/i18n/routing';
 import {
 	getMessagesTranslationFromAPI,
 	getMessagesTranslationFromFilesBasedOnLocale
-} from '@/core/utils/i18n';
-import {getServerBaseUrl} from '@core/utils/metadata';
+} from '@/i18n/utils/i18n';
+import {getServerBaseUrl} from '@core-adapter/_lib/utils/metadata';
 
 export default getRequestConfig(async ({requestLocale}) => {
 	let locale = await requestLocale;

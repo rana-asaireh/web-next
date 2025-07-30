@@ -1,4 +1,4 @@
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Flex, Text} from '@mantine/core';
 import {getEmployerDetails} from '@users/_lib/utils/employers';
 import {useTranslations} from 'next-intl';
@@ -37,11 +37,11 @@ const EmployerInfo = ({
 			>
 				{name || '-'}
 			</Text>
-			{employerDetails.map((value) => (
+			{employerDetails.map((value, index) => (
 				<Text
 					fz="sm"
 					c={LAYOUT_COLORS.SUB_HEADING}
-					key={`${value}${email}`}
+					key={`${value}${email}-${index}`}
 				>
 					{value || '-'}
 				</Text>

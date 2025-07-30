@@ -1,10 +1,12 @@
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {LANGUAGES as LANGUAGESTYPE} from '@core/models/core.type';
-import {ITranslateFunction} from '@core/models/translation.interface';
+import {
+	ITranslateFunction,
+	LANGUAGES_ABBREVIATION
+} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export interface getPreOfferCheckListItemTitleBasedOnCheckListParamsType {
 	inputSchema: InputSchema;
 	value: string | string[] | undefined;
-	locale: LANGUAGESTYPE;
+	locale: LANGUAGES_ABBREVIATION;
 	t: ITranslateFunction;
 }

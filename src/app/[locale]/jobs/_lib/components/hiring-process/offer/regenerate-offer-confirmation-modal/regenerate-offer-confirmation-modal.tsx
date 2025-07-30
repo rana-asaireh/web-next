@@ -1,4 +1,5 @@
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbModal} from '@bloovo/web-core/ui';
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 
@@ -14,7 +15,7 @@ const RegenerateOfferConfirmationModal = ({
 	const t = useTranslations('hiring_process');
 
 	return (
-		<JbModal
+		<KbModal
 			modalSchema={{
 				size: 'sm',
 				growSubmitButtons: true,
@@ -25,9 +26,10 @@ const RegenerateOfferConfirmationModal = ({
 			opened={isModalOpen}
 			setOpened={handleModalClose}
 			onSubmitClick={handleModalSubmit}
+			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 		>
 			<Text>{t('share_offer_confirmation_message')}</Text>
-		</JbModal>
+		</KbModal>
 	);
 };
 

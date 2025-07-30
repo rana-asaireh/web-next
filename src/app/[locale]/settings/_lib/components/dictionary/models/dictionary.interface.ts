@@ -1,8 +1,10 @@
-import {IElasticResponse} from '@/core/ui/components/models/elastic-search.interface';
+import {Errors} from '@bloovo/web-core/models';
+import {
+	IElasticResponse,
+	ITranslatedEntity,
+	IKbTableBodyRow
+} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {IJbTableBodyRow} from '@/core/ui/components/jb-table/models/jb-table.interface';
-import {Errors} from '@/core/models/error.class';
-import {ITranslatedEntity} from '@/core/ui/components/models/translation.interface';
 
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
@@ -52,6 +54,6 @@ export interface IUseDictionary {
 		data
 	}: {
 		data: IDictionary[];
-	}) => IJbTableBodyRow;
+	}) => IKbTableBodyRow;
 	syncTranslation: () => Promise<void>;
 }

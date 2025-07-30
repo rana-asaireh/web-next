@@ -1,24 +1,26 @@
 import {Grid, Flex, GridCol} from '@mantine/core';
-import TopSearchWrapper from '@/core/ui/components/jb-top-shared-bar/top-search-wrapper';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import JbDrawerFilterWrapper from '@core/ui/components/jb-drawer-filter/jb-drawer-filter-wrapper';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
+import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import {getJobsStatusOptions} from '@jobs/_lib/utils/admin-jobs-filter-schema';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@hooks/use-jb-fetch';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {
+	IKbPrimaryFiltersSchema,
+	ITranslatedEntity,
+	TopSearchWrapper
+} from '@bloovo/web-core/ui';
 
 const AdminJobsTopBar = ({
 	filterSchema,
 	searchParams
 }: {
-	filterSchema: IJbPrimaryFiltersSchema[];
+	filterSchema: IKbPrimaryFiltersSchema[];
 	searchParams: Record<string, string | string[]>;
 }): React.ReactElement => {
 	const t = useTranslations('jobs');
-	const {data: jobStatus} = useJbFetch<ITranslatedEntity[]>({
+	const {data: jobStatus} = useKbFetch<ITranslatedEntity[]>({
 		url: `${JOBS_API_LINKS.JOB_STATUS}`
 	});
 	const statusOptions = getJobsStatusOptions({t, jobStatus});
@@ -26,21 +28,24 @@ const AdminJobsTopBar = ({
 	return (
 		<TopSearchWrapper>
 			<Grid>
-				<GridCol span={{base: 'auto', lg: 6}}>
-					<TopSearchPrimaryInput />
+				<GridCol span={{base: 12, sm: 6}}>
+					<KbTopSearchPrimaryInput />
 				</GridCol>
-				<GridCol span={{base: 'auto', lg: 6}}>
-					<Flex justify="flex-end" gap="sm">
+				<GridCol span={{base: 12, sm: 6}}>
+					<Flex
+						justify={{base: 'space-between', sm: 'flex-end'}}
+						gap="sm"
+					>
 						<DropdownStatusSearch
 							revalidateApiKey={JOBS_API_LINKS.JOBS_LIST}
 							options={statusOptions}
 							name="status"
 							defaultSelectedValue="null"
 						/>
-						<JbDrawerFilterWrapper
+						<KbDrawerFilterWrapper
 							filterSchema={filterSchema}
 							apiLink={JOBS_API_LINKS.JOBS_LIST}
-							searchParams={searchParams}
+							searchParamsUrl={searchParams}
 						/>
 					</Flex>
 				</GridCol>

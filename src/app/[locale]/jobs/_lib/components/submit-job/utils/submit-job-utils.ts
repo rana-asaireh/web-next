@@ -1,12 +1,13 @@
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {FieldValues} from 'react-hook-form';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {JOB_STATUS, JOBS_ROUTES} from '@jobs/_lib/constants/constants';
-import {revalidateByBaseApiKeys} from '@core/utils/swr';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {getNameTranslation} from '@/core/utils/general';
-import {getRouteFromQueryParamsGlobalState} from '@/core/utils/query-params-global-state';
+import {JOB_STATUS} from '@jobs/_lib/constants/constants';
+import {
+	getFieldTranslation,
+	kbFetch,
+	revalidateByBaseApiKeys
+} from '@bloovo/web-core/utils';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const submitCreateDraftRequest = async ({
 	data,
@@ -15,7 +16,7 @@ export const submitCreateDraftRequest = async ({
 	data: FieldValues;
 	status?: string;
 }): Promise<unknown> => {
-	return await jbFetch(JOBS_API_LINKS.CREATE_DRAFT_JOB, {
+	return await kbFetch(JOBS_API_LINKS.CREATE_DRAFT_JOB, {
 		method: 'POST',
 		payload: {...data, jobStatus: status}
 	});
@@ -31,12 +32,7 @@ export const revalidateJobList = ({
 	revalidate?: boolean;
 }): void => {
 	revalidateByBaseApiKeys({keysToRevalidate, revalidate}).then(() => {
-		const cachedRouteQueryParams = getRouteFromQueryParamsGlobalState({
-			pagePathname: JOBS_ROUTES.JOBS_LIST()
-		});
-		router?.push(
-			`${JOBS_ROUTES.JOBS_LIST()}?${cachedRouteQueryParams?.queryParams}`
-		);
+		router?.back();
 	});
 };
 
@@ -86,7 +82,7 @@ export const getIsUnsavedChanges = ({
 }: {
 	formData?: FieldValues;
 }): boolean => {
-	const jobStatusEmployer = getNameTranslation({
+	const jobStatusEmployer = getFieldTranslation({
 		field: formData?.data?.jobStatus,
 		locale: 'EN'
 	});

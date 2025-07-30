@@ -3,14 +3,14 @@
 import {useApplicantData} from '@users/_lib/hooks/use-applicant-data';
 import MiniCvCard from '../mini-cv-card';
 import {useParams} from 'next/navigation';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobApplication} from '@jobs/_lib/models/job-applications';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 
 const MiniCvApplicationsCardWrapper = (): React.ReactNode => {
 	const params = useParams();
 	const applicationId = params?.['application-id'] as string;
-	const {data} = useJbFetch<IJobApplication>({
+	const {data} = useKbFetch<IJobApplication>({
 		url: `${JOBS_API_LINKS.GET_JOB_APPLICATION_BY_ID}`.replace(
 			'{id}',
 			applicationId

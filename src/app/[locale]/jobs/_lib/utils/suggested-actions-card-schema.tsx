@@ -1,4 +1,4 @@
-import {IJobCardActionButton} from '@core/ui/components/jb-list-primary-card-action-buttons/models/jb-list-primary-card-actions-buttons.interface';
+import {IJobCardActionButton} from '@bloovo/web-core/ui';
 import InviteSuggestedCandidates from '@jobs/_lib/components/card-actions/invite-suggested-candidates';
 import ViewCvCardAction from '@jobs/_lib/components/card-actions/view-cv-card-action';
 import ViewProfileVideoActionCard from '@jobs/_lib/components/card-actions/view-profile-video-card-action';

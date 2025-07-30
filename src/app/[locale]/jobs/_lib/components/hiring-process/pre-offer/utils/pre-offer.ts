@@ -1,28 +1,30 @@
 import {IChecklist} from '@jobs/_lib/models/stages.interface';
-import {
-	FILE_UPLOAD_CATEGORY,
-	FILE_UPLOAD_PREVIEW_ACTIONS,
-	INPUT_PREFIX,
-	INPUT_TYPE
-} from '@core/constants/inputs.constant';
-import {
-	InputSchema,
-	InputType
-} from '@core/ui/components/models/input-base.type';
-import {LANGUAGES as LANGUAGESTYPE} from '@core/models/core.type';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {IJbSelect} from '@core/ui/components/jb-inputs/jb-select/models/jb-select.interface';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
 import {PRE_OFFER_STATUS} from '@jobs/_lib/constants/constants';
-import {formatDate} from '@core/utils/time';
 import {getPreOfferCheckListItemTitleBasedOnCheckListParamsType} from '@jobs/_lib/components/hiring-process/models/pre-offer-reject-modal.type';
-import {ITranslateFunction} from '@core/models/translation.interface';
 import {checkIfFileUploadAndGetUploadedFileId} from '@jobs/_lib/components/hiring-process/pre-offer/utils/file-upload-validations';
 import {
 	getLookupMultiSelectValuesLabel,
 	getMultipleCheckListValuesLabel,
 	getSingleCheckListValueLabel
 } from '@jobs/_lib/components/hiring-process/pre-offer/utils/checklist-value-label-helper';
+import {
+	INPUT_PREFIX,
+	INPUT_TYPE,
+	FILE_UPLOAD_CATEGORY,
+	FILE_UPLOAD_PREVIEW_ACTIONS
+} from '@bloovo/web-core/constants';
+import {IKbSelect} from '@bloovo/web-core/inputs';
+import {
+	ITranslateFunction,
+	LANGUAGES_ABBREVIATION
+} from '@bloovo/web-core/models';
+import {
+	ITranslatedEntity,
+	IKbOption,
+	InputSchema,
+	InputType
+} from '@bloovo/web-core/ui';
+import {formatDate} from '@bloovo/web-core/utils';
 
 export const findTargetedCheckList = ({
 	checklistData,
@@ -45,7 +47,7 @@ function getChecklistSelectOptionsInfo({
 }: {
 	checkListLatestValue: ITranslatedEntity[];
 }) {
-	return checkListLatestValue?.map(({_id, name}): IJbOption => {
+	return checkListLatestValue?.map(({_id, name}): IKbOption => {
 		return {
 			value: _id,
 			id: _id,
@@ -239,7 +241,7 @@ export const checkIfMultiSelect = ({
 	inputType?: InputType;
 }): boolean =>
 	!!(inputType && CHECKLIST_INPUTS_TO_CONVERT_TO_ARRAY.includes(inputType)
-		? (inputSchema as IJbSelect)?.multiselect
+		? (inputSchema as IKbSelect)?.multiselect
 		: undefined);
 
 export const convertLookupAndDropDownListValueToArray = ({
@@ -269,10 +271,10 @@ export const getRejectModalFieldValue = ({
 }: {
 	checkListSchema: InputSchema;
 	checkListValue: string | string[] | undefined;
-	locale: LANGUAGESTYPE;
+	locale: LANGUAGES_ABBREVIATION;
 }): string | string[] | undefined => {
 	if (checkListSchema.inputType === INPUT_TYPE.LOOKUP) {
-		const isLookupMultiSelect = (checkListSchema as IJbSelect)?.multiselect;
+		const isLookupMultiSelect = (checkListSchema as IKbSelect)?.multiselect;
 		const lookupValues = checkListValue as unknown as ITranslatedEntity[];
 
 		if (isLookupMultiSelect) {
@@ -379,7 +381,8 @@ export const getFileUploadProperties = ({
 				FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD,
 				FILE_UPLOAD_PREVIEW_ACTIONS.VIEW_FILE,
 				FILE_UPLOAD_PREVIEW_ACTIONS.DOWNLOAD
-			]
+			],
+			multiple: false
 		}
 	);
 };

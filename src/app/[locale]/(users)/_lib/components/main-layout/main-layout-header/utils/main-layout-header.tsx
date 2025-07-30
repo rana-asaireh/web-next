@@ -1,14 +1,14 @@
 import {Icon, IconHome, IconLogout, IconProps} from '@tabler/icons-react';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {LANGUAGES} from '@core/constants/general';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {ISwitchUserLandingPageButtonSchema} from '@/app/[locale]/(users)/_lib/models/main-layout-header.interface';
+import {ISwitchUserLandingPageButtonSchema} from '@users/_lib/models/main-layout-header.interface';
 import {Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {ROUTES} from '@auth/_lib/constants/constants';
+import {LANGUAGES} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbButton} from '@bloovo/web-core/ui';
 
 export const getIcons = ({
 	router
@@ -52,7 +52,7 @@ export const getCloseButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		fullWidth: false,
 		radius: 'xl',
@@ -88,7 +88,7 @@ export const getSwitchUserLandingPageButtonSchema = ({
 	}
 };
 
-export const getButtonSchema = ({label}: {label: string}): IJbButton => {
+export const getButtonSchema = ({label}: {label: string}): IKbButton => {
 	return {
 		fullWidth: false,
 		radius: 'xl',

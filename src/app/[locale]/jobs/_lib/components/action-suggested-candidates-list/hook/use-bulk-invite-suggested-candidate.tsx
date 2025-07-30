@@ -1,12 +1,11 @@
 import {useEffect, useState} from 'react';
 import {useWatch} from 'react-hook-form';
 import {IBulkInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {showSuccessToast} from '@/core/utils/notifications';
 import {useTranslations} from 'next-intl';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 const useBulkInviteSuggestedCandidate = (): {
 	openedBulkInviteSuggestedCandidateModal: boolean;
@@ -40,7 +39,7 @@ const useBulkInviteSuggestedCandidate = (): {
 		resetErrors();
 
 		try {
-			await jbFetch(JOBS_API_LINKS.BULK_INVITE_CANDIDATES_TO_JOB, {
+			await kbFetch(JOBS_API_LINKS.BULK_INVITE_CANDIDATES_TO_JOB, {
 				method: 'POST',
 				payload
 			});

@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {
 	IChangePasswordPayload,
@@ -7,11 +6,11 @@ import {
 } from '@auth/_lib/models/change-password-payload.interface';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {useRouter} from 'next/navigation';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {generateOptionsWithRecaptcha} from '@/core/utils/recaptcha';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
 import {redirectToExpiredLinkActiviationCheckpoint} from '@auth/_lib/utils/expired-links';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useChangePassword = ({
 	isFirstTime,
@@ -29,7 +28,7 @@ export const useChangePassword = ({
 	const {
 		data: employeeConfirmationStatus,
 		isLoading: employeeConfirmationStatusLoading
-	} = useJbFetch<{hasPassword: boolean; hasConfirmation: boolean}>({
+	} = useKbFetch<{hasPassword: boolean; hasConfirmation: boolean}>({
 		url: `${API_LINKS.EMPLOYEE_CONFIRMATION_STATUS}?userId=${userId}&confirmationToken=${token}`,
 		shouldHitApi: isFirstTime
 	});
@@ -52,7 +51,7 @@ export const useChangePassword = ({
 			payload,
 			recaptchaToken
 		});
-		await jbFetch(url, options);
+		await kbFetch(url, options);
 	};
 
 	const changePassword = async (

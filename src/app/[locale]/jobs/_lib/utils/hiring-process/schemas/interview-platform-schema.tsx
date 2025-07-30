@@ -1,13 +1,13 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import GoogleSvg from '@public/svg/google-meet.svg';
 import ZoomSvg from '@public/svg/zoom-meet.svg';
 import TeamsSvg from '@public/svg/microsoft-teams.svg';
-import WebexLogo from '@public/images/logos/webex-logo.png';
+import WebexLogo from '@public/images/bg/webex-logo.png';
 import {Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import Image from 'next/image';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getInterviewPlatformsSchema = ({
 	t

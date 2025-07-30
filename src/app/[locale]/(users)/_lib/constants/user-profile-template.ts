@@ -1,10 +1,15 @@
+import {getValueByKey} from '@users/_lib/utils/user-profile-template-utils/user-profile-helpers';
+import {IApplicant} from '@jobs/_lib/models/applicant.interface';
+import {getUserCurrency} from '@users/_lib/utils/applicant';
 import {
 	ITranslateFunction,
 	LanguagesAbbreviations
-} from '@core/models/translation.interface';
-import {getValueByKey} from '@users/_lib/utils/user-profile-template-utils/user-profile-helpers';
-import {IApplicant} from '@jobs/_lib/models/applicant.interface';
-import {getUserAge, getUserCurrency, isNullable} from '@core/utils/general';
+} from '@bloovo/web-core/models';
+import {
+	getUserAge,
+	isNullable,
+	formatFloatNumber
+} from '@bloovo/web-core/utils';
 
 export const marginX = 15;
 export const marginY = 10;
@@ -97,7 +102,7 @@ export const getProfessionalInformationData = ({
 	{
 		key: t('expected_monthly_salary'),
 		value: !isNullable({value: data?.expectedMonthSalary})
-			? data?.expectedMonthSalary?.toString()
+			? formatFloatNumber({value: data.expectedMonthSalary})
 			: ' -',
 		isLastItem: true
 	}

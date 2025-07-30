@@ -1,9 +1,7 @@
-import {ITranslations} from '@/core/ui/components/models/translation.interface';
-import {Override} from '@/core/models/general';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-
 import {IStageClone} from '@jobs/_lib/models/stages.interface';
 import {IJobInformation} from './job-doc';
+import {Override} from '@bloovo/web-core/models';
+import {ITranslations, ITranslatedEntity} from '@bloovo/web-core/ui';
 
 export interface IJobSubmitInformationEntity {
 	_id: string;

@@ -2,9 +2,9 @@
 
 import {Flex, Text} from '@mantine/core';
 import DashboardFilterByTimePeriod from '@dashboard/_lib/components/dashboard-filter-by-time-period/dashboard-filter-by-time-period';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {useDashboardJobsByLocations} from './hooks/use-dashboard-jobs-by-locations';
 import {DashboardFilterByTimePeriodInputKeyType} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 const DashboardJobsByLocationsHeader = ({
 	t,

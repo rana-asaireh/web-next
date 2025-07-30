@@ -1,7 +1,7 @@
 import {useMemo} from 'react';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
 import {HIRING_PROCESS_STAGES} from '@jobs/_lib/constants/hiring-process';
 import {IStage} from '@jobs/_lib/models/stages.interface';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 const isStageTabDisabled = ({
 	index,
@@ -11,7 +11,7 @@ const isStageTabDisabled = ({
 }: {
 	index: number;
 	activeIndex: number;
-	tab: IJbStepperTab;
+	tab: IKbStepperTab;
 	currentStage?: IStage;
 }): boolean => {
 	return (
@@ -27,10 +27,10 @@ const useHiringProcessStagesStepper = ({
 	activeStep,
 	currentStage
 }: {
-	tabsList: IJbStepperTab[];
+	tabsList: IKbStepperTab[];
 	activeStep: string;
 	currentStage?: IStage;
-}): {getAllowedStagesToView: IJbStepperTab[]} => {
+}): {getAllowedStagesToView: IKbStepperTab[]} => {
 	const getAllowedStagesToView = useMemo(() => {
 		const activeIndex = tabsList.findIndex((tab) => tab._id === activeStep);
 

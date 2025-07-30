@@ -1,18 +1,17 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
 import MiniProfileCvPreview from '@users/_lib/components/mini-cv-card/mini-profile-cv-preview/mini-profile-cv-preview';
 
 jest.mock('next-intl', () => ({
 	useTranslations: jest.fn()
 }));
 
-jest.mock('@core/ui/components/jb-button/jb-button', () => ({
+jest.mock('@bloovo/web-core/ui', () => ({
 	__esModule: true,
 	default: jest.fn(({schema}) => (
-		<button data-testid="jb-button">{schema.children}</button>
+		<button data-testid="kb-button">{schema.children}</button>
 	))
 }));
 
@@ -26,7 +25,7 @@ describe('CvPreview', () => {
 	it('renders the CV preview button with the correct text and icon', () => {
 		renderWithMantineProvider(<MiniProfileCvPreview />);
 
-		const buttonElement = screen.getByTestId('jb-button');
+		const buttonElement = screen.getByTestId('kb-button');
 
 		expect(buttonElement).toBeInTheDocument();
 	});

@@ -1,8 +1,7 @@
-import {InputType} from '@core/ui/components/models/input-base.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {IFileResponseWithInfo} from '@core/models/api-response.interface';
-import {IJbValidationRule} from '@core/ui/components/models/validations.type';
-import {isRequiredField} from '@core/utils/validations/schema-validations/form-schema.validation';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {IFileResponseWithInfo} from '@bloovo/web-core/models';
+import {IKbValidationRule, InputType} from '@bloovo/web-core/ui';
+import {isRequiredField} from '@bloovo/web-core/utils';
 
 export const checkIfFileUploadAndGetUploadedFileId = ({
 	inputType,
@@ -28,9 +27,9 @@ export const getCheckListValidations = ({
 	validations,
 	inputType
 }: {
-	validations?: IJbValidationRule[];
+	validations?: IKbValidationRule[];
 	inputType?: InputType;
-}): IJbValidationRule[] | undefined => {
+}): IKbValidationRule[] | undefined => {
 	// To Match business requirement to show Required on any input except file upload
 
 	const isRequired = isRequiredField({validations});

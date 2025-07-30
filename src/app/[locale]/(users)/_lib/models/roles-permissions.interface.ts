@@ -1,7 +1,7 @@
-import {ITranslation} from '@/core/models/api-response.interface';
-import {IJbCheckbox} from '@/core/ui/components/jb-inputs/jb-checkbox/models/jb-checkbox.interface';
 import {Dispatch, SetStateAction} from 'react';
 import {IUserLoginData} from './employer-login-data.interface';
+import {IKbCheckbox} from '@bloovo/web-core/inputs';
+import {ITranslation} from '@bloovo/web-core/models';
 
 export interface IUserRolesPermissions {
 	_id: string;
@@ -44,7 +44,7 @@ export interface IUseEmployeePermissions {
 	isLoading: boolean;
 	updatedPermissionsData:
 		| {
-				optionsSchema: IJbCheckbox;
+				optionsSchema: IKbCheckbox;
 		  }[]
 		| undefined;
 	isSelectAllDisabled: boolean;

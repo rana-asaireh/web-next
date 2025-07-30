@@ -1,10 +1,13 @@
 import {Box, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getDictionaryFormSchema} from '@settings/_lib/utils/dictionary-schema';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {
+	KbModal,
+	KbInputsRenderer,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const DictionaryTranslationForm = ({
 	isOpenedModal,
@@ -27,7 +30,7 @@ const DictionaryTranslationForm = ({
 	const dictionaryFormSchema = getDictionaryFormSchema({t, isEditMode});
 
 	return (
-		<JbModal
+		<KbModal
 			modalSchema={{
 				size: 'sm',
 				growSubmitButtons: true,
@@ -37,6 +40,7 @@ const DictionaryTranslationForm = ({
 			opened={isOpenedModal}
 			setOpened={onClose}
 			onSubmitClick={onSubmit}
+			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 		>
 			<Stack>
 				{dictionaryFormSchema?.map(
@@ -45,20 +49,20 @@ const DictionaryTranslationForm = ({
 							{Component ? (
 								<Component schema={schema}></Component>
 							) : (
-								<JbInputsRenderer inputSchema={schema} />
+								<KbInputsRenderer inputSchema={schema} />
 							)}
 						</Box>
 					)
 				)}
 			</Stack>
 			{errorDictionary?.message && (
-				<JbBlockquoteMessage>
+				<KbBlockquoteMessage>
 					<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 						{errorDictionary?.message}
 					</Text>
-				</JbBlockquoteMessage>
+				</KbBlockquoteMessage>
 			)}
-		</JbModal>
+		</KbModal>
 	);
 };
 

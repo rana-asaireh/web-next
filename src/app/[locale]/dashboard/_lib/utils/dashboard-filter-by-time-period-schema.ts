@@ -1,10 +1,9 @@
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema, IKbSegmentedControl} from '@bloovo/web-core/ui';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {IJbSegmentedControl} from '@core/ui/components/jb-segmented-control/models/jb-segmented-control.interface';
-
 import dayjs from 'dayjs';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 
 export const getDashboardFilterByTimePeriodSchema = ({
 	t,
@@ -27,6 +26,7 @@ export const getDashboardFilterByTimePeriodSchema = ({
 		{
 			name: `yearly${inputKey}`,
 			inputType: INPUT_TYPE.SELECT,
+			SWRConfig,
 			clearable: false,
 			searchable: false,
 			options: yearsDropdown?.map((year) => ({
@@ -67,7 +67,7 @@ export const getDashboardSegmentsDateButtonsSchema = ({
 }: {
 	t: ITranslateFunction;
 	inputKey: string;
-}): IJbSegmentedControl => {
+}): IKbSegmentedControl => {
 	return {
 		name: `timeFrame${inputKey}`,
 		inputType: INPUT_TYPE.SEGMENTED_CONTROL,

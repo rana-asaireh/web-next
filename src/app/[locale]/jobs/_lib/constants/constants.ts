@@ -1,5 +1,5 @@
-import {USER_TYPE} from '@core/constants/general';
 import {UserType} from '@users/_lib/models/user.type';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const JOBS_ROUTES = {
 	JOBS_LIST: (userType?: UserType | undefined): string => {
@@ -16,7 +16,8 @@ export const JOBS_ROUTES = {
 	ADD_JOB: '/jobs/add-job',
 	APPLICATION_HIRING_PROCESS: (jobApplicationId: string): string =>
 		`/jobs/hiring-process/${jobApplicationId}`,
-	EDIT_JOB: '/jobs/edit-job/[jobId]'
+	EDIT_JOB: '/jobs/edit-job/[jobId]',
+	ADMIN_JOBS: '/jobs/admin-list'
 };
 
 export const JOB_STATUS = {
@@ -44,3 +45,5 @@ export const PUBLIC_JOBS_ROUTES = {
 export const CAROUSEL_AUTOPLAY_DELAY = 5000;
 
 export const ALL_APPLICATIONS_STAGE_NAME = 'all_applications';
+
+export const DEFAULT_BENEFIT_ICON = 'IconGift';

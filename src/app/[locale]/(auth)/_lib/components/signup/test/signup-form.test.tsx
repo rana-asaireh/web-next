@@ -1,9 +1,9 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import SignupForm from '@auth/_lib/components/signup/signup-form';
+import {IKbButton} from '@bloovo/web-core/ui';
 
 jest.mock('next/navigation', () => ({
 	useRouter: jest.fn()
@@ -34,9 +34,9 @@ jest.mock('../signup-cards', () => ({
 	default: () => <div data-testid="signup-cards">Register Cards</div>
 }));
 
-jest.mock('@/core/ui/components/jb-button/jb-button', () => ({
+jest.mock('@bloovo/web-core/ui', () => ({
 	__esModule: true,
-	default: ({schema}: {schema: IJbButton}) => <button>{schema.label}</button>
+	default: ({schema}: {schema: IKbButton}) => <button>{schema.label}</button>
 }));
 
 describe('SignupForm Component', () => {

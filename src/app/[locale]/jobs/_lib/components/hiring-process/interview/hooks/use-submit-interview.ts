@@ -7,7 +7,6 @@ import {
 	IInterviewLocation,
 	ISlot
 } from '@jobs/_lib/models/hiring-process/interview.interface';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	INTERVIEW_LOCATIONS_TYPES,
@@ -21,11 +20,11 @@ import {
 	InterviewType
 } from '@jobs/_lib/models/hiring-process/interview.type';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {splitTime} from '@/core/utils/time';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import {getInterviewLocation} from '@jobs/_lib/utils/hiring-process/interview';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {splitTime, kbFetch} from '@bloovo/web-core/utils';
 
 export const useSubmitInterview = (): {
 	loading: boolean;
@@ -185,7 +184,7 @@ export const useSubmitInterview = (): {
 				applicationId: applicationId as string,
 				currentStageId: currentStage?.stage?._id as string
 			});
-			const response = await jbFetch<IInterviewHistoryDoc>(
+			const response = await kbFetch<IInterviewHistoryDoc>(
 				HIRING_PROCESS_API_LINKS.CREATE_INTERVIEW,
 				{
 					method: 'POST',

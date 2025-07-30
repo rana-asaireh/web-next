@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import {getStreamableFileUrl, previewFile} from '@/core/utils/files';
 import {FieldValues, useFieldArray, UseFormReturn} from 'react-hook-form';
 import {IUseCvCertificate} from '@jobs/_lib/models/upload-cv-interface';
+import {getStreamableFileUrl, previewFile} from '@bloovo/web-core/utils';
 
 const useCvCertificate = ({
 	methods

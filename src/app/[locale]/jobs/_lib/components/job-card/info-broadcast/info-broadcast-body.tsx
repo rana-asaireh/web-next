@@ -1,8 +1,7 @@
 import React from 'react';
-import JbButton from '@core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
 import {Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
 interface BroadcastModalProps {
 	onSubmitClick: () => void;
@@ -11,7 +10,7 @@ interface BroadcastModalProps {
 const InfoBroadcastBody: React.FC<BroadcastModalProps> = ({onSubmitClick}) => {
 	const t = useTranslations('jobs');
 
-	const closeButtonProps: IJbButton = {
+	const closeButtonProps: IKbButton = {
 		label: t('view_broadcast_history'),
 		variant: 'filled',
 		fullWidth: false
@@ -27,10 +26,10 @@ const InfoBroadcastBody: React.FC<BroadcastModalProps> = ({onSubmitClick}) => {
 					{t('your_job_with_number_candidates', {number: 5})}
 				</Text>
 			</Stack>
-			<JbButton
+			<KbButton
 				schema={closeButtonProps}
 				onClick={onSubmitClick}
-			></JbButton>
+			></KbButton>
 		</>
 	);
 };

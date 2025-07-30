@@ -10,9 +10,11 @@
 		"view_profile_video": "عرض فيديو الملف الشخصي",
 		"no_profile_video": "لم يتم العثور على فيديو الملف الشخصي",
 		"no_profile_video_description": "لا يوجد لدى هذا المرشح فيديو للملف الشخصي.",
-		"select_current_page": "اختر الصفحة الحالية",
-		"select_all_pages": "اختر جميع الصفحات",
 		"actions": "اجراءات",
+		"resend_activation": "إعادة إرسال تفعيل الحساب",
+		"resend_activation_message_jobseeker": "هل أنت متأكد أنك تريد إعادة إرسال بريد تفعيل الحساب لهذا  الباحث عن العمل؟",
+		"resend_activation_success": "تم إعادة الإرسال بنجاح!",
+		"resend_activation_success_message": "تم إعادة إرسال بريد التفعيل بنجاح.",
 		"add_new_job": "أضف وظيفة جديدة",
 		"job_information": "معلومات الوظيفة",
 		"job_title": "المسمى الوظيفي",
@@ -445,6 +447,7 @@
 		"no_result_found": "لا يوجد نتائج",
 		"Employer": "صاحب عمل",
 		"Jobseeker": "باحث عن عمل",
-		"view_documents": "عرض المستندات"
+		"view_documents": "عرض المستندات",
+		"Employee": "موظف"
 	}
 }

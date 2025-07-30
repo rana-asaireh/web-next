@@ -1,10 +1,10 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
 import {IDashboardChartLegend} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
-import {infoColorsArray} from '@core/ui/theme/constants';
 import {
 	IApplicationsStatsChartData,
 	IStat
 } from '@dashboard/_lib/models/dashboard-jobs-vs-applications.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {infoColorsArray} from '@bloovo/web-core/theme';
 
 export const getApplicationsStatsLegends = ({
 	t

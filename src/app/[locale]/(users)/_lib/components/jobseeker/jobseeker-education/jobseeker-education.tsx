@@ -1,10 +1,11 @@
 import JobseekerProfileCardWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-card-wrapper';
 import {useTranslations} from 'next-intl';
 import {Flex, Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import JobseekerDateFormater from '@users/_lib/components/jobseeker/jobseeker-date-formater/jobseeker-date-formater';
 import {IFormattedEducationInformation} from '@users/_lib/models/jobseeker.interface';
+import {KbNoResult} from '@bloovo/web-core/ui';
+import {getUserFullAddress} from '@bloovo/web-core/utils';
 
 const JobseekerEducation = ({
 	educationInformation
@@ -74,20 +75,16 @@ const JobseekerEducation = ({
 									</Text>
 								</>
 							)}
-							<Flex>
-								<Text size="sm">
-									<Text component="span" pe="xs">
-										{t('locations')}:
-									</Text>
-									{education?.city}
+							<Text size="sm">
+								<Text component="span" pe="xs">
+									{t('locations')}:
 								</Text>
-								{education?.city && education?.country && (
-									<Text size="sm" pe="xs">
-										{t('comma')}
-									</Text>
-								)}
-								<Text size="sm">{education?.country}</Text>
-							</Flex>
+								{getUserFullAddress({
+									country: education?.country,
+									city: education?.city,
+									t
+								}) || ' - '}
+							</Text>
 
 							<Flex>
 								<Text size="sm" component="span" pe="xs">
@@ -106,7 +103,7 @@ const JobseekerEducation = ({
 					);
 				})
 			) : (
-				<JbNoResult label={t('no_available_data')} />
+				<KbNoResult label={t('no_available_data')} />
 			)}
 		</JobseekerProfileCardWrapper>
 	);

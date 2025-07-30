@@ -1,5 +1,3 @@
-import JbCardActionButton from '@/core/ui/components/jb-card-action-button/jb-card-action-button';
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
 import {Flex, Text} from '@mantine/core';
 import {
 	IconPencilMinus,
@@ -7,20 +5,23 @@ import {
 	IconSend2,
 	IconTrash
 } from '@tabler/icons-react';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IEmployee} from '@users/_lib/models/employee.interface';
 import {useTranslations} from 'next-intl';
 import useEmployeeActions from '@users/_lib/hooks/use-employee-actions';
-import {DELETE_MODAL_TYPES, USER_TYPE} from '@/core/constants/general';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import {getEmployeeDeleteModalTitle} from '@users/_lib/utils/employee';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbCardActionButton, KbModal} from '@bloovo/web-core/ui';
+import {DELETE_MODAL_TYPES} from '@bloovo/web-core/constants';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 
 const EmployeeActions = ({
 	employee,
-	queryString
+	isCurrentLoggedUser
 }: {
 	employee: IEmployee;
-	queryString?: string;
+	isCurrentLoggedUser?: boolean;
 }): React.ReactNode => {
 	const t = useTranslations('employee');
 	const {
@@ -36,7 +37,7 @@ const EmployeeActions = ({
 		isModalOpen,
 		modalAction,
 		loading
-	} = useEmployeeActions({employee, queryString, t});
+	} = useEmployeeActions({employee, isCurrentLoggedUser, t});
 	const {deleted, confirmed} = employee;
 	const isDeleteAction = modalAction === DELETE_MODAL_TYPES.DELETE;
 	const deleteModalTitle = getEmployeeDeleteModalTitle({
@@ -46,58 +47,61 @@ const EmployeeActions = ({
 	const isEmployeeDeleted = deleted;
 	const isEmployeeConfirmed = confirmed;
 	const allowedUserTypes = [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN];
+	const VIEW_AND_DELETE_EMPLOYEES = [
+		USER_PERMISSIONS.DELETE_RESTORE_EMPLOYEES
+	];
 
 	return (
 		<Flex gap="sm" justify="flex-end" w={118}>
 			{!isEmployeeConfirmed && !isEmployeeDeleted && (
-				<JbCardActionButton
-					color={LAYOUT_COLORS.HEADING}
-					icon={IconSend2}
-					permissions={[
-						USER_PERMISSIONS.VIEW_EMPLOYEES,
-						USER_PERMISSIONS.DELETE_RESTORE_EMPLOYEES
-					]}
+				<KbProtectedButton
+					requiredPermissions={[USER_PERMISSIONS.ADD_EMPLOYEES]}
 					allowedUserTypes={allowedUserTypes}
-					onClick={handleResendActivationOpen}
-				/>
+				>
+					<KbCardActionButton
+						color={LAYOUT_COLORS.HEADING}
+						icon={IconSend2}
+						onClick={handleResendActivationOpen}
+					/>
+				</KbProtectedButton>
 			)}
 			{!isEmployeeDeleted && (
-				<JbCardActionButton
-					color={LAYOUT_COLORS.HEADING}
-					icon={IconPencilMinus}
-					permissions={[
-						USER_PERMISSIONS.VIEW_EMPLOYEES,
-						USER_PERMISSIONS.EDIT_EMPLOYEES
-					]}
+				<KbProtectedButton
+					requiredPermissions={[USER_PERMISSIONS.EDIT_EMPLOYEES]}
 					allowedUserTypes={allowedUserTypes}
-					onClick={handleEdit}
-				/>
+				>
+					<KbCardActionButton
+						color={LAYOUT_COLORS.HEADING}
+						icon={IconPencilMinus}
+						onClick={handleEdit}
+					/>
+				</KbProtectedButton>
 			)}
 			{!isEmployeeDeleted && (
-				<JbCardActionButton
-					color={LAYOUT_COLORS.DANGER_COLOR}
-					icon={IconTrash}
-					permissions={[
-						USER_PERMISSIONS.VIEW_EMPLOYEES,
-						USER_PERMISSIONS.DELETE_RESTORE_EMPLOYEES
-					]}
+				<KbProtectedButton
+					requiredPermissions={VIEW_AND_DELETE_EMPLOYEES}
 					allowedUserTypes={allowedUserTypes}
-					onClick={handleDelete}
-				/>
+				>
+					<KbCardActionButton
+						color={LAYOUT_COLORS.DANGER_COLOR}
+						icon={IconTrash}
+						onClick={handleDelete}
+					/>
+				</KbProtectedButton>
 			)}
 			{isEmployeeDeleted && (
-				<JbCardActionButton
-					color={LAYOUT_COLORS.HEADING}
-					icon={IconRotateClockwise}
-					permissions={[
-						USER_PERMISSIONS.VIEW_EMPLOYEES,
-						USER_PERMISSIONS.DELETE_RESTORE_EMPLOYEES
-					]}
+				<KbProtectedButton
+					requiredPermissions={VIEW_AND_DELETE_EMPLOYEES}
 					allowedUserTypes={allowedUserTypes}
-					onClick={handleRestore}
-				/>
+				>
+					<KbCardActionButton
+						color={LAYOUT_COLORS.HEADING}
+						icon={IconRotateClockwise}
+						onClick={handleRestore}
+					/>
+				</KbProtectedButton>
 			)}
-			<JbModal
+			<KbModal
 				modalSchema={{
 					size: 'sm',
 					growSubmitButtons: true,
@@ -107,6 +111,7 @@ const EmployeeActions = ({
 				isModalFooterDisabled={loading}
 				opened={isModalOpen}
 				setOpened={handleModalClose}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 				onSubmitClick={handleModalSubmit}
 			>
 				<Text>
@@ -114,8 +119,8 @@ const EmployeeActions = ({
 						? t('delete_employee_confirmation')
 						: t('restore_employee_confirmation')}
 				</Text>
-			</JbModal>
-			<JbModal
+			</KbModal>
+			<KbModal
 				modalSchema={{
 					size: 'sm',
 					growSubmitButtons: true,
@@ -125,9 +130,10 @@ const EmployeeActions = ({
 				opened={isResendActivationModalOpen}
 				setOpened={handleResendActivationClose}
 				onSubmitClick={handleResendEmployeeActivation}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<Text>{t('resend_activation_message')}</Text>
-			</JbModal>
+			</KbModal>
 		</Flex>
 	);
 };

@@ -1,19 +1,19 @@
 import {useMemo, useState} from 'react';
 import {useLocale} from 'next-intl';
-import {LANGUAGES} from '@/core/models/core.type';
 import {IStage, IStageClone} from '@jobs/_lib/models/stages.interface';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useProcessLogs} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/hooks/use-process-logs';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {revalidateProcessLogs} from '@jobs/_lib/utils/hiring-process/offer';
 import {
 	revalidateApplication,
 	revalidateApplicationsListByKey
 } from '@jobs/_lib/utils/applications';
 import {revalidateJobPost} from '@jobs/_lib/utils/jobs';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {ITranslations} from '@bloovo/web-core/ui';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 const useMoveToStage = (): {
 	openMoveToStageModal: boolean;
@@ -35,7 +35,7 @@ const useMoveToStage = (): {
 
 	useProcessLogs({applicationId: applicationId as string});
 
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const currentStageIndex = useMemo(() => {
 		return stagesClone?.findIndex(
 			(stage) => stage._id === currentStage?.stage._id
@@ -95,7 +95,7 @@ const useMoveToStage = (): {
 			setLoading(true);
 			setError(null);
 
-			await jbFetch<IStage>(
+			await kbFetch<IStage>(
 				JOBS_API_LINKS.MOVE_TO_NEXT_STAGE.replace(
 					'{id}',
 					(applicationId as string) ?? ''

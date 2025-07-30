@@ -1,14 +1,16 @@
 import React, {useEffect, useState} from 'react';
 import {Flex, Stack, Text, Title} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {hiringProcessStatusColor} from '@jobs/_lib/utils/hiring-process/hiring-process';
 import {IOffer} from '@jobs/_lib/models/hiring-process/offer.interface';
-import {getStreamableFileUrl, previewFile} from '@/core/utils/files';
 import {HIRING_PROCESS_STATUS} from '@jobs/_lib/constants/hiring-process';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import JbLabelValuePreview from '@/core/ui/components/jb-label-value-preview/jb-label-value-preview';
-import {DATE_TIME_FORMAT} from '@/core/utils/time';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbLabelValuePreview, KbButton} from '@bloovo/web-core/ui';
+import {
+	DATE_TIME_FORMAT,
+	getStreamableFileUrl,
+	previewFile
+} from '@bloovo/web-core/utils';
 
 const OfferStatusListItem = ({
 	offer,
@@ -75,12 +77,12 @@ const OfferStatusListItem = ({
 				justify="space-between"
 			>
 				<Stack gap="sm">
-					<JbLabelValuePreview
+					<KbLabelValuePreview
 						label={`${t('date_time')}:`}
 						value={offerCreationDate}
 					/>
 					{offer?.status && (
-						<JbLabelValuePreview label={`${t('offer_status')}:`}>
+						<KbLabelValuePreview label={`${t('offer_status')}:`}>
 							<Text
 								fz="sm"
 								fw={500}
@@ -95,11 +97,11 @@ const OfferStatusListItem = ({
 									{offer?.reason}
 								</Text>
 							)}
-						</JbLabelValuePreview>
+						</KbLabelValuePreview>
 					)}
 				</Stack>
 				<Flex align="end">
-					<JbButton
+					<KbButton
 						schema={{
 							fullWidth: false,
 							variant: 'linkOutline',

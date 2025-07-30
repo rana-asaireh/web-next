@@ -1,8 +1,8 @@
 import React from 'react';
-import JbMainLayout from '@core/ui/components/jb-main-layout/jb-main-layout';
+import KbMainLayout from '@core-adapter/_lib/components/kb-main-layout/kb-main-layout';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
-	return <JbMainLayout>{children}</JbMainLayout>;
+	return <KbMainLayout>{children}</KbMainLayout>;
 };
 
 export default RootLayout;

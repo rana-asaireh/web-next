@@ -1,11 +1,9 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import {useTranslations} from 'next-intl';
 import React from 'react';
 import {Stack, Text} from '@mantine/core';
-import JbError from '@/core/ui/components/jb-error/jb-error';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {InputSchema, KbInputsRenderer, KbError} from '@bloovo/web-core/ui';
 
 export const MoveToStageModalBody = ({
 	nextStage,
@@ -30,11 +28,11 @@ export const MoveToStageModalBody = ({
 					stageName: nextStage
 				})}
 			</Text>
-			<JbInputsRenderer inputSchema={notifyCandidate}></JbInputsRenderer>
+			<KbInputsRenderer inputSchema={notifyCandidate}></KbInputsRenderer>
 			{error && (
-				<JbError>
+				<KbError>
 					<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
-				</JbError>
+				</KbError>
 			)}
 		</Stack>
 	);

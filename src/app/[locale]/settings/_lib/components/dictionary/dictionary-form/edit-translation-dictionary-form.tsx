@@ -1,12 +1,11 @@
 import DictionaryTranslationForm from '@settings/_lib/components/dictionary/dictionary-form/dictionary-translation-form';
 import {getDictionaryFormSchema} from '@settings/_lib/utils/dictionary-schema';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import {handleFormErrors} from '@/core/error/error';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {IDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {useTranslations} from 'next-intl';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const EditTranslationDictionaryItemForm = ({
 	translationItem,
@@ -25,12 +24,8 @@ const EditTranslationDictionaryItemForm = ({
 		editTranslationDictionaryItem
 	} = useDictionary();
 	const {category, key, translations, _id} = translationItem;
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: dictionarySchemaForm
-			})
-		),
+	const methods = useZodForm({
+		inputSchema: dictionarySchemaForm,
 		defaultValues: {
 			category: category?._id,
 			key,

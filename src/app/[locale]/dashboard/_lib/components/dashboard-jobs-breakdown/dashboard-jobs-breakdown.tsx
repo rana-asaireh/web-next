@@ -1,14 +1,14 @@
 import React, {ReactNode} from 'react';
-import JbStatisticCard from '@core/ui/components/jb-statistic-card/jb-statistic-card';
 import {Box, Grid, GridCol} from '@mantine/core';
 import DashboardIconInfoCard from '@locale/dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconBriefcase} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
 import {IDashboardJobBreakdown} from '@locale/dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 import {useSearchParams} from 'next/navigation';
-import {formatNumber} from '@/core/utils/general';
+import {formatNumber} from '@bloovo/web-core/utils';
+import {KbStatisticCard} from '@bloovo/web-core/ui';
 
 const DashboardJobsBreakdown = (): ReactNode => {
 	const t = useTranslations('dashboard');
@@ -16,7 +16,7 @@ const DashboardJobsBreakdown = (): ReactNode => {
 	const queryString = new URLSearchParams(
 		Array.from(searchParams?.entries())
 	)?.toString();
-	const {data, isLoading} = useJbFetch<IDashboardJobBreakdown>({
+	const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
 		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
 		swrOptions: {
 			revalidateOnMount: true
@@ -28,11 +28,11 @@ const DashboardJobsBreakdown = (): ReactNode => {
 	return (
 		<>
 			<Box>
-				<JbStatisticCard
+				<KbStatisticCard
 					value={formatNumber({value: jobsBreakdown?.allJobs})}
 					label={t('no_of_jobs')}
 					isLoading={isLoading}
-				></JbStatisticCard>
+				></KbStatisticCard>
 			</Box>
 			<Grid
 				py="md"

@@ -1,6 +1,6 @@
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IJobDoc} from '@jobs/_lib/models/job-doc';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOB_STATUS} from '@jobs/_lib/constants/constants';
 
 export const useJobs = ({
@@ -13,7 +13,7 @@ export const useJobs = ({
 	error: string | null;
 	isJobStatusDraft: boolean;
 } => {
-	const {data, error, isLoading} = useJbFetch<{data: IJobDoc}>({
+	const {data, error, isLoading} = useKbFetch<{data: IJobDoc}>({
 		url: jobPostId
 			? `${JOBS_API_LINKS.GET_JOB_BY_ID}`.replace('{id}', jobPostId)
 			: ''

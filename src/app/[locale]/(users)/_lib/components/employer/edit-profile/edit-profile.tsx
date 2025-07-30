@@ -8,48 +8,44 @@ import {
 	getEditProfileInputSchema,
 	getSocialMediaInputSchema
 } from '@employer/_lib/utils/edit-profile-schema';
-import JbButton from '@core/ui/components/jb-button/jb-button';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import useSubmitEditProfile from '@users/_lib/hooks/use-submit-edit-profile';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {formatFormDefaultValues} from '@core/utils/other/form';
-import {createZodSchema} from '@core/utils/validations/schema-validations/form-schema.validation';
-import {zodResolver} from '@hookform/resolvers/zod';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
-import JbLink from '@/core/ui/components/jb-link/jb-link';
 import EmployerMainEditInputsProfileForm from '@users/_lib/components/employer/edit-profile/employer-main-edit-inputs-profile-form/employer-main-edit-inputs-profile-form';
-import {handleFormErrors} from '@core/error/error';
-import {LOOKUP_TYPES} from '@core/ui/components/jb-inputs/jb-lookup/constants/constants';
-import {LANGUAGES} from '@core/models/core.type';
 import {UserType} from '@users/_lib/models/user.type';
-import useFileUpload from '@core/ui/components/jb-inputs/jb-file-input/hooks/use-file-upload';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {LOOKUP_TYPES, useFileUpload} from '@bloovo/web-core/inputs';
+import {KbButton, KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {formatFormDefaultValues} from '@bloovo/web-core/utils';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {KbLink} from '@/app/[locale]/(core-adapter)/_lib/components/kb-link/kb-link';
 
 const EditProfile = (): ReactNode => {
 	const t = useTranslations('employer');
-	const schemas = getEditProfileInputSchema({t});
+	const {lookupType} = useUserLookupType();
+	const schemas = getEditProfileInputSchema({t, lookupType});
 	const socialMediaFormSchema = getSocialMediaInputSchema({t});
 	const inputSchema = getAllInputSchema({schemas, socialMediaFormSchema});
-
+	const {generateTranslatedCompanyData} = useCompanyData();
 	const {
 		submitEditProfile,
 		loading,
 		error: errorSubmitEditProfile
 	} = useSubmitEditProfile();
 
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: inputSchema
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: inputSchema
 	});
-	const {data, error} = useJbFetch<IEmployer>({
+	const {data, error} = useKbFetch<IEmployer>({
 		url: API_LINKS.GET_REGISTRATION_VALUE
 	});
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (data) {
 			const parsedFormData = formatFormDefaultValues({
@@ -63,7 +59,15 @@ const EditProfile = (): ReactNode => {
 	}, [data]);
 
 	const onSubmit = (data: FieldValues) => {
-		submitEditProfile({data, t});
+		submitEditProfile({
+			data: {
+				...data,
+				translations: generateTranslatedCompanyData({
+					companyData: data
+				})
+			},
+			t
+		});
 	};
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 
@@ -81,18 +85,18 @@ const EditProfile = (): ReactNode => {
 					/>
 					<Grid mb="sm" gutter="sm" justify="flex-end" px="md">
 						<GridCol span={{lg: 2}}>
-							<JbLink href={ROUTES.EMPLOYER_PROFILE}>
-								<JbButton
+							<KbLink href={ROUTES.EMPLOYER_PROFILE}>
+								<KbButton
 									schema={{
 										label: t('cancel'),
 										variant: 'default',
 										disabled: loading
 									}}
 								/>
-							</JbLink>
+							</KbLink>
 						</GridCol>
 						<GridCol span={{lg: 2}}>
-							<JbButton
+							<KbButton
 								schema={{
 									label: t('update_now'),
 									type: 'submit',
@@ -106,18 +110,18 @@ const EditProfile = (): ReactNode => {
 			</FormProvider>
 			{error && (
 				<Box mt="lg">
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c="danger.5">{error?.message}</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				</Box>
 			)}
 			{errorSubmitEditProfile?.message && (
 				<Box mt="lg">
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c="danger.5">
 							{errorSubmitEditProfile?.message}
 						</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				</Box>
 			)}
 		</Card>

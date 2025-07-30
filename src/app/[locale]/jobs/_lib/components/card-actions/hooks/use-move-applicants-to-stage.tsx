@@ -1,20 +1,15 @@
 import {useEffect, useState} from 'react';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {IStage, IStageClone} from '@jobs/_lib/models/stages.interface';
 import {
 	HIRING_PROCESS_API_LINKS,
 	JOBS_API_LINKS
 } from '@jobs/_lib/constants/apis';
 import {useParams} from 'next/navigation';
-import useError from '@hooks/use-error';
 import {useJobs} from '@jobs/_lib/hooks/use-jobs';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
 import {IJobDoc} from '@jobs/_lib/models/job-doc';
-import {revalidateByExactMatchApiKeys} from '@core/utils/swr';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
-
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useLocale} from 'next-intl';
-import {LANGUAGES} from '@core/models/core.type';
 import {revalidateJobPost} from '@jobs/_lib/utils/jobs';
 import {revalidateApplicationsList} from '@jobs/_lib/utils/applications';
 import {
@@ -23,6 +18,10 @@ import {
 	ITheStageToMoveInto,
 	IRevalidateMoveToApplicantsStage
 } from '@jobs/_lib/components/card-actions/models/move-applicants-to-stage.interface';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslations} from '@bloovo/web-core/ui';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 const useMoveApplicantsToStage = ({
 	currentStage,
@@ -38,7 +37,7 @@ const useMoveApplicantsToStage = ({
 		stageId
 	}: IHandleSubmitMoveToApplicantsStage) => Promise<void>;
 } => {
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const params = useParams();
 	const jobId = params?.['jobId'] as string;
 	const [loading, setLoading] = useState(false);
@@ -179,7 +178,7 @@ const useMoveApplicantsToStage = ({
 		try {
 			setLoading(true);
 			resetErrors();
-			await jbFetch<IStage>(
+			await kbFetch<IStage>(
 				JOBS_API_LINKS.MOVE_TO_NEXT_STAGE.replace(
 					'{id}',
 					applicationId || ''

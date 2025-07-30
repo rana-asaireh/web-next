@@ -1,6 +1,6 @@
 import React, {ReactNode} from 'react';
 import {Stack, Box, Tooltip, Title, Text, Skeleton} from '@mantine/core';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
 import {IMainLayoutHeaderUserInfo} from '@users/_lib/models/main-layout-header.interface';
 

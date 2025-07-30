@@ -4,17 +4,17 @@ import React, {ReactNode} from 'react';
 import {Group, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
-import JbDrawer from '@core/ui/components/jb-drawer/jb-drawer';
 import {getIcons} from '@users/_lib/components/main-layout/main-layout-header/utils/main-layout-header';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import PublicLayoutDrawer from '@public-module/_lib/components/public-layout/public-layout-drawer';
 import {useRouter} from 'next/navigation';
-import {USER_TYPE} from '@/core/constants/general';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import MainLayoutHeaderUserMenuAvatar from './main-layout-header-user-menu-avatar';
-import {useCurrentUser} from '@/core/context/current-user-provider';
+import {useCurrentUser} from '@/providers/current-user-provider';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbDrawer} from '@bloovo/web-core/ui';
 
 const MainLayoutHeaderUserMenuMobile = (): ReactNode => {
 	const t = useTranslations();
@@ -22,7 +22,7 @@ const MainLayoutHeaderUserMenuMobile = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const router = useRouter();
 	const icons = getIcons({router});
-	const {data, isLoading} = useJbFetch<IEmployer>({
+	const {data, isLoading} = useKbFetch<IEmployer>({
 		url: API_LINKS.EMPLOYER_PROFILE,
 		shouldHitApi: isAllowedUserTypeToPerformAction({
 			userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.EMPLOYEE]
@@ -44,7 +44,7 @@ const MainLayoutHeaderUserMenuMobile = (): ReactNode => {
 					apiLoading={isLoading || !user?.type}
 				/>
 			</Group>
-			<JbDrawer
+			<KbDrawer
 				onClose={close}
 				withHeader={false}
 				size="86%"
@@ -66,7 +66,7 @@ const MainLayoutHeaderUserMenuMobile = (): ReactNode => {
 						})}
 					</Stack>
 				</PublicLayoutDrawer>
-			</JbDrawer>
+			</KbDrawer>
 		</>
 	);
 };

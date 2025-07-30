@@ -14,7 +14,7 @@ Object.defineProperty(window, 'matchMedia', {
 		dispatchEvent: jest.fn()
 	})
 });
-// This is to mock the ResizeObserver for scrollArea Autosize in jb-select
+// This is to mock the ResizeObserver for scrollArea Autosize in kb-select
 class ResizeObserver {
 	// eslint-disable-next-line no-empty-function
 	observe() {}
@@ -30,21 +30,11 @@ const styleMocks = [
 	'@mantine/dates/styles.css',
 	'@mantine/dropzone/styles.css',
 	'react-international-phone/style.css',
-	'@core/ui/components/jb-inputs/jb-phone/styles/jb-phone.module.css',
-	'./src/core/ui/components/jb-inputs/jb-file-input/styles/jb-file.module.css',
+	'./src/core/ui/components/kb-inputs/kb-file-input/styles/kb-file.module.css',
 	'@auth/_lib/components/signup/style/signup-card.module.css',
 	'@users/_lib/components/employer',
-	'@core/ui/components/jb-map/styles/jb-map.module.css',
 	'@users/_lib/components/employer/employer-side-info-card/styles/employer-side-info-card.module.css',
-	'@core/ui/components/jb-list-primary-mini-info-cards-wrapper/style/jb-list-primary-mini-info-card.module.css',
-	'@core/ui/components/jb-inputs/jb-checkbox/styles/jb-checkbox.module.css',
-	'@core/ui/components/jb-primary-filter/styles/jb-primary-filter.module.css',
-	'@core/ui/components/jb-avatar-group/style/jb-avatar-group.module.css',
-	'@jobs/_lib/components/job-card/broadcast/style/broadcast.module.css',
-	'@core/ui/components/jb-modal/style/js-modal-footer.module.css',
-	'@core/ui/components/jb-pulse/style/jb-pulse.module.css',
-	'@core/ui/components/jb-credits-bar/styles/jb-credits-bar.module.css',
-	'@core/ui/components/jb-looking-status/style/jb-looking-status.module.css'
+	'@jobs/_lib/components/job-card/broadcast/style/broadcast.module.css'
 ];
 
 // Mock each style module

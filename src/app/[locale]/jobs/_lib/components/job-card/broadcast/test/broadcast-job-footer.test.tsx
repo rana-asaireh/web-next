@@ -1,6 +1,6 @@
 import React from 'react';
 import {screen, fireEvent} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import BroadcastJobFooter from '@jobs/_lib/components/job-card/broadcast/broadcast-job-footer';
 
 jest.mock('next-intl', () => ({

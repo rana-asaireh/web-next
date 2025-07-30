@@ -1,15 +1,15 @@
 import React, {ReactNode} from 'react';
 import {Box, CardSection, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import JbStatisticCard from '@core/ui/components/jb-statistic-card/jb-statistic-card';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardProgressWithLegend from '@locale/dashboard/_lib/components/dashboard-progress-with-legend/dashboard-progress-with-legend';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IDashboardJobBreakdown} from '@locale/dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
 import {useDashboardActiveJobsAgeing} from '@locale/dashboard/_lib/components/dashboard-progress-with-legend/hooks/use-dashboard-active-jobs-ageing';
 import {useSearchParams} from 'next/navigation';
-import {formatNumber} from '@/core/utils/general';
+import {KbStatisticCard} from '@bloovo/web-core/ui';
+import {formatNumber} from '@bloovo/web-core/utils';
 
 const DashboardActiveJobsAgeing = (): ReactNode => {
 	const t = useTranslations('dashboard');
@@ -17,7 +17,7 @@ const DashboardActiveJobsAgeing = (): ReactNode => {
 	const queryString = new URLSearchParams(
 		Array.from(searchParams?.entries())
 	)?.toString();
-	const {data, isLoading} = useJbFetch<IDashboardJobBreakdown>({
+	const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
 		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
 		swrOptions: {
 			revalidateOnMount: true
@@ -35,13 +35,13 @@ const DashboardActiveJobsAgeing = (): ReactNode => {
 				</Text>
 			</CardSection>
 			<CardSection withBorder inheritPadding py="md">
-				<JbStatisticCard
+				<KbStatisticCard
 					value={formatNumber({
 						value: data?.jobsBreakdown.publishedJobs
 					})}
 					label={t('no_of_published_jobs')}
 					isLoading={isLoading}
-				></JbStatisticCard>
+				></KbStatisticCard>
 
 				<Box py="md">
 					<DashboardProgressWithLegend

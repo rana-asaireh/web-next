@@ -1,3 +1,5 @@
+import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
+
 export interface ISignInPayload {
 	email: string;
 	password: string;
@@ -19,4 +21,5 @@ export interface ISignInResponse {
 
 export interface ISignInEmployerResponse extends ISignInResponse {
 	companyName: string;
+	translations?: ILocalizedCompanyInfoInterface;
 }

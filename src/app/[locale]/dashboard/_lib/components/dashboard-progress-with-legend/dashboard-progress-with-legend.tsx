@@ -1,10 +1,10 @@
 import React, {ReactNode} from 'react';
 import {Grid, GridCol, Progress, Skeleton, Stack} from '@mantine/core';
-import useDashboardProgressWithLegend from '@locale/dashboard/_lib/components/dashboard-progress-with-legend/hooks/use-dashboard-progress-with-legned';
+import useDashboardProgressWithLegend from '@dashboard/_lib/components/dashboard-progress-with-legend/hooks/use-dashboard-progress-with-legned';
 import classes from './styles/dashboard.progress-with-legend.module.css';
 import {useTranslations} from 'next-intl';
-import DashboardProgressLegendSkeleton from '@locale/dashboard/_lib/components/dashboard-progress-with-legend/dashboard-progress-legend-skeleton/dashboard-progress-legend-skeleton';
-import JbLegend from '@core/ui/components/jb-legend/jb-legend';
+import DashboardProgressLegendSkeleton from '@dashboard/_lib/components/dashboard-progress-with-legend/dashboard-progress-legend-skeleton/dashboard-progress-legend-skeleton';
+import {KbLegend} from '@bloovo/web-core/ui';
 
 const DashboardProgressWithLegend = ({
 	values,
@@ -64,10 +64,10 @@ const DashboardProgressWithLegend = ({
 
 						return (
 							<GridCol key={labelItemDays} span={{md: 6, xl: 3}}>
-								<JbLegend
+								<KbLegend
 									label={labelItemDays}
 									background={legendBackgroundColor}
-								></JbLegend>
+								></KbLegend>
 							</GridCol>
 						);
 					})}

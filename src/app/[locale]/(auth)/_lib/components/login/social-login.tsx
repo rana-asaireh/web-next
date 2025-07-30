@@ -2,14 +2,13 @@
 
 import React from 'react';
 import {Group, Divider} from '@mantine/core';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {
 	IconBrandLinkedin,
 	IconBrandFacebook,
 	IconBrandWindows
 } from '@tabler/icons-react';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import {useTranslations} from 'next-intl';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
 const socialButtons = [
 	{icon: <IconBrandLinkedin size={26} />, key: 'linkedin'},
@@ -17,7 +16,7 @@ const socialButtons = [
 	{icon: <IconBrandWindows size={26} />, key: 'microsoft'}
 ];
 
-const socialMediaButtonSchema: IJbButton = {
+const socialMediaButtonSchema: IKbButton = {
 	variant: 'outline',
 	radius: 'md'
 };
@@ -30,7 +29,7 @@ const SocialLogin: React.FC = () => {
 			<Divider label={t('or_continue_with')} labelPosition="center" />
 			<Group justify="space-between" grow>
 				{socialButtons.map((button) => (
-					<JbButton
+					<KbButton
 						key={button.key}
 						schema={{
 							...socialMediaButtonSchema,

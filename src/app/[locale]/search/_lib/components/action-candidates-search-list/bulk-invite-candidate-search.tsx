@@ -1,23 +1,26 @@
 'use client';
 
 import React, {useEffect} from 'react';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
-import JbButton from '@core/ui/components/jb-button/jb-button';
 import {IconUsersPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {IJbModalSchema} from '@core/ui/components/jb-modal/models/jb-modal.interface';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import useBulkInviteCandidatesSearch from '@search/_lib/components/action-candidates-search-list/hook/use-bulk-invite-candidate-search';
 import InviteCandidatesToJobForm from '@jobs/_lib/components/invite-candidates-to-job-form-modal/invite-candidates-to-job-form';
 import {Box, Text} from '@mantine/core';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@core/utils/validations/schema-validations/form-schema.validation';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import useGetSelectAllPagesCheckbox from '@hooks/use-get-select-all-pages-checkbox';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {CandidateSourceToApplyInvite} from '@jobs/_lib/models/candidate-source.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {useGetSelectAllPagesCheckbox} from '@bloovo/web-core/hooks';
+import {
+	IKbButton,
+	IKbModalSchema,
+	KbButton,
+	KbModal,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const BulkInviteCandidateSearch = ({
 	candidateSourceToApplyInvite = 'candidateSearch'
@@ -36,12 +39,12 @@ const BulkInviteCandidateSearch = ({
 
 	const t = useTranslations('search');
 
-	const bulkInviteCandidateButtonProps: IJbButton = {
+	const bulkInviteCandidateButtonProps: IKbButton = {
 		leftSection: <IconUsersPlus size={18} />,
 		variant: 'linkOutline',
 		label: t('invite_selected_candidates')
 	};
-	const modalSchema: IJbModalSchema = {
+	const modalSchema: IKbModalSchema = {
 		title: t('select_job_for_invite_candidates'),
 		size: 'sm',
 		growSubmitButtons: true
@@ -60,21 +63,18 @@ const BulkInviteCandidateSearch = ({
 		});
 	};
 
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: [
-					{
-						inputType: INPUT_TYPE.SELECT,
-						name: 'jobPost',
-						label: t('job'),
-						placeholder: t('select'),
-						validations: [{rule: 'required'}],
-						options: []
-					}
-				]
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: [
+			{
+				inputType: INPUT_TYPE.SELECT,
+				SWRConfig,
+				name: 'jobPost',
+				label: t('job'),
+				placeholder: t('select'),
+				validations: [{rule: 'required'}],
+				options: []
+			}
+		]
 	});
 	useEffect(() => {
 		if (openedBulkInviteCandidatesSearchModal) {
@@ -84,16 +84,17 @@ const BulkInviteCandidateSearch = ({
 
 	return (
 		<>
-			<JbButton
+			<KbButton
 				schema={{...bulkInviteCandidateButtonProps}}
 				onClick={() => setOpenedBulkInviteCandidatesSearchModal(true)}
-			></JbButton>
+			></KbButton>
 			<FormProvider {...methods}>
-				<JbModal
+				<KbModal
 					modalSchema={modalSchema}
 					opened={openedBulkInviteCandidatesSearchModal}
 					onSubmitClick={methods.handleSubmit(handleFormSubmit)}
 					setOpened={setOpenedBulkInviteCandidatesSearchModal}
+					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 				>
 					<InviteCandidatesToJobForm
 						openedInviteCandidatesModal={
@@ -108,14 +109,14 @@ const BulkInviteCandidateSearch = ({
 					/>
 					{error?.message && (
 						<Box mt="lg">
-							<JbBlockquoteMessage>
+							<KbBlockquoteMessage>
 								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 									{error?.message}
 								</Text>
-							</JbBlockquoteMessage>
+							</KbBlockquoteMessage>
 						</Box>
 					)}
-				</JbModal>
+				</KbModal>
 			</FormProvider>
 		</>
 	);

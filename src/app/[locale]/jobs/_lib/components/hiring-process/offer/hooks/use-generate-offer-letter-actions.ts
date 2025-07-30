@@ -1,5 +1,3 @@
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
 import {useEffect, useState} from 'react';
 import {FieldValues, UseFormSetValue} from 'react-hook-form';
 import {useUploadOffer} from './use-upload-offer';
@@ -7,15 +5,16 @@ import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-
 import {OfferType} from '@jobs/_lib/components/hiring-process/models/hiring-process.type';
 import {revalidateOffersList} from '@jobs/_lib/utils/hiring-process/offer';
 import {OFFER_TYPES} from '@jobs/_lib/constants/hiring-process';
-import {revalidateByBaseApiKeys} from '@/core/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	IGenerateOfferLetterActionsParams,
 	IGenerateOfferLetterActionsReturn
 } from '@jobs/_lib/models/hiring-process/offer.interface';
-import {jbFetch} from '@core/utils/http/jb-fetch';
-import {API_LINKS} from '@core/ui/components/jb-inputs/jb-file-input/constants/api';
-import {IFileUploadResponse} from '@/core/ui/components/jb-inputs/jb-file-input/models/use-file-upload.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {IFileUploadResponse, API_LINKS} from '@bloovo/web-core/inputs';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 const useGenerateOfferLetterActions = ({
 	watch,
@@ -43,7 +42,7 @@ const useGenerateOfferLetterActions = ({
 		html: string;
 	}): Promise<string> => {
 		try {
-			const {_id} = await jbFetch<IFileUploadResponse>(
+			const {_id} = await kbFetch<IFileUploadResponse>(
 				API_LINKS.FILE_UPLOAD_WITH_CONVERT_HTML_TO_PDF,
 				{
 					method: 'POST',

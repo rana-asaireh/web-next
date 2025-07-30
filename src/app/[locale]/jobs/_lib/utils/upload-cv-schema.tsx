@@ -1,23 +1,23 @@
 import {
-	FILE_INPUT_TYPE,
-	FILE_UPLOAD_CATEGORY,
-	INPUT_TYPE
-} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {LOOKUP_LINKS} from '@core/ui/components/jb-inputs/jb-lookup/constants/api';
-import {MIME_TYPES} from '@mantine/dropzone';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
-import {
+	INPUT_TYPE,
 	EXPERIENCE_LIMIT,
-	SALARY_LIMIT,
 	MIN_SALARY_LIMIT,
-	VALIDATION_RULES
-} from '@/core/constants/validations.constant';
+	SALARY_LIMIT,
+	FILE_INPUT_TYPE,
+	FILE_UPLOAD_CATEGORY
+} from '@bloovo/web-core/constants';
+import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {MIME_TYPES} from '@mantine/dropzone';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getUploadCvMainInformationSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): InputSchema[] => {
 	return [
 		{
@@ -73,9 +73,10 @@ export const getUploadCvMainInformationSchema = ({
 			options: [],
 			lookup: {
 				key: LOOKUP_LINKS.SECTORS,
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
@@ -97,9 +98,10 @@ export const getUploadCvMainInformationSchema = ({
 			options: [],
 			lookup: {
 				key: LOOKUP_LINKS.GENDERS,
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
@@ -109,9 +111,10 @@ export const getUploadCvMainInformationSchema = ({
 			options: [],
 			lookup: {
 				key: LOOKUP_LINKS.COUNTRIES,
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
@@ -121,9 +124,10 @@ export const getUploadCvMainInformationSchema = ({
 			options: [],
 			lookup: {
 				key: LOOKUP_LINKS.COUNTRIES,
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
@@ -135,9 +139,10 @@ export const getUploadCvMainInformationSchema = ({
 				key: LOOKUP_LINKS.CITIES,
 				dependentKey: 'jobseeker.currentCountryOfResidence',
 				dependentPreferredKey: 'country',
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
@@ -147,9 +152,10 @@ export const getUploadCvMainInformationSchema = ({
 			options: [],
 			lookup: {
 				key: LOOKUP_LINKS.EDUCATIONAL_LEVELS,
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
@@ -177,9 +183,10 @@ export const getUploadCvMainInformationSchema = ({
 			options: [],
 			lookup: {
 				key: LOOKUP_LINKS.VISA_STATUSES,
-				type: 'Jobseeker'
+				type: lookupType
 			},
-			columnsSpan: {md: 6, lg: 4}
+			columnsSpan: {md: 6, lg: 4},
+			SWRConfig
 		},
 		{
 			inputType: INPUT_TYPE.TEXT_AREA,
@@ -205,6 +212,7 @@ export const getUploadCvMediaSchema = ({
 			inputType: INPUT_TYPE.FILE_UPLOAD,
 			name: 'jobseeker.profilePicture',
 			label: t('profile_picture'),
+			uploadFileLabel: t('profile_picture'),
 			placeholder: t('profile_picture'),
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
@@ -212,135 +220,28 @@ export const getUploadCvMediaSchema = ({
 				maxSize: 3
 			},
 			accept: [MIME_TYPES.png, MIME_TYPES.jpeg],
-			columnsSpan: {md: 6}
+			columnsSpan: {md: 6},
+			multiple: false
 		},
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
 			name: 'jobseeker.cv',
 			label: t('cv'),
+			uploadFileLabel: t('cv'),
 			placeholder: t('cv'),
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.CV,
 			dropzoneProps: {
 				maxSize: 3
 			},
+			validations: [
+				{
+					rule: 'required'
+				}
+			],
 			accept: [MIME_TYPES.pdf],
-			columnsSpan: {md: 6}
-		}
-	];
-};
-export const getUploadCvCertificateSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
-	return [
-		{
-			inputType: INPUT_TYPE.TEXT,
-			label: t('course_title'),
-			name: 'courseTitle',
-			placeholder: t('enter'),
-			validations: [
-				{
-					rule: 'required'
-				}
-			],
-			columnsSpan: {md: 6, lg: 4}
-		},
-		{
-			inputType: INPUT_TYPE.LOOKUP,
-			label: t('country'),
-			name: 'country',
-			placeholder: t('select'),
-			options: [],
-			lookup: {
-				key: LOOKUP_LINKS.COUNTRIES,
-				type: 'Jobseeker'
-			},
-			validations: [
-				{
-					rule: 'required'
-				}
-			],
-			columnsSpan: {md: 6, lg: 4}
-		},
-		{
-			inputType: INPUT_TYPE.LOOKUP,
-			name: 'city',
-			label: t('city'),
-			placeholder: t('select'),
-			options: [],
-			lookup: {
-				key: LOOKUP_LINKS.CITIES,
-				dependentKey: 'country',
-				type: 'Jobseeker'
-			},
-			validations: [
-				{
-					rule: 'required'
-				}
-			],
-			columnsSpan: {md: 6, lg: 4}
-		},
-		{
-			inputType: INPUT_TYPE.DATE_PICKER,
-			name: 'startDate',
-			label: t('start_date'),
-			validations: [
-				{rule: 'required'},
-				{
-					rule: 'dateEarlierThan',
-					message: t('field_must_be_less_than', {
-						field: t('start_date'),
-						value: ''
-					}),
-					matchField: 'endDate',
-					isWithValue: true
-				}
-			],
-			maxDate: new Date(),
-			columnsSpan: {md: 6, lg: 4}
-		},
-		{
-			inputType: INPUT_TYPE.DATE_PICKER,
-			name: 'endDate',
-			label: t('end_date'),
-			maxDate: new Date(),
-			validations: [
-				{rule: VALIDATION_RULES.REQUIRED},
-				{
-					rule: 'dateLaterThan',
-					message: t('field_must_be_more_than', {
-						field: t('end_date')
-					}),
-					matchField: 'startDate',
-					isWithValue: true
-				},
-				{
-					rule: 'dateLaterThan',
-					message: t('min_date_diff'),
-					matchField: 'startDate',
-					minValueGap: {
-						value: 6,
-						type: 'days'
-					}
-				}
-			],
-			columnsSpan: {md: 6, lg: 4}
-		},
-		{
-			inputType: INPUT_TYPE.FILE_UPLOAD,
-			name: 'certificate',
-			label: t('certificate'),
-			uploadFileLabel: t('certificate'),
-			fileInputType: FILE_INPUT_TYPE.DROPZONE,
-			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
-			dropzoneProps: {
-				maxSize: 3
-			},
-			accept: [MIME_TYPES.pdf],
-			validations: [{rule: 'required'}],
-			columnsSpan: {md: 6.1, lg: 4.1}
+			columnsSpan: {md: 6},
+			multiple: false
 		}
 	];
 };

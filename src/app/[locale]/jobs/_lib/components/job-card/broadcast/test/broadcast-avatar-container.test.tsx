@@ -1,8 +1,8 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
 import BroadcastAvatarContainer from '@jobs/_lib/components/job-card/broadcast/broadcast-avatar-container';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 jest.mock('next-intl', () => ({
 	useTranslations: () => (key: string) => key

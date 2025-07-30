@@ -1,20 +1,12 @@
 'use client';
 
-import JbError from '@/core/ui/components/jb-error/jb-error';
 import {Box, Divider, Flex, Text} from '@mantine/core';
-
 import {useTranslations} from 'next-intl';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import SubmitJobBenefits from '@jobs/_lib/components/submit-job/submit-job-benefits/submit-job-benefits';
 import SubmitJobFormCard from '@jobs/_lib/components/submit-job/submit-job-form-card/submit-job-form-card';
 import SubmitJobSkills from '@jobs/_lib/components/submit-job/submit-job-skills/submit-job-skills';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {removeEmptyFields} from '@/core/utils/other/form';
 import {useJobTemplates} from './hooks/use-job-templates';
-import {handleFormErrors} from '@core/error/error';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
 import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import {useRouter} from 'next/navigation';
 import {
@@ -29,15 +21,24 @@ import {
 	getJobSubmitSchemaValidationSchema,
 	getSummarySchema
 } from '@jobs/_lib/schemas/job-submit-schema/job-submit-schema';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {KbError, KbButton} from '@bloovo/web-core/ui';
+import {removeEmptyFields} from '@bloovo/web-core/utils';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const JobTemplateForm = (): React.ReactNode => {
 	const t = useTranslations('jobs');
 	const router = useRouter();
+	const {lookupType} = useUserLookupType();
+
 	const jobTemplateInformationSchema = getJobTemplateMainInformationSchema({
-		t
+		t,
+		lookupType
 	});
 	const jobTemplateAdditionalInformationSchema =
-		getJobTemplateAdditionalInformationSchema({t});
+		getJobTemplateAdditionalInformationSchema({t, lookupType});
 	const summarySchema = getSummarySchema({t});
 	const descriptionSchema = getDescriptionSchema({t});
 	const jobRequirementsSchema = getJobRequirementsSchema({t});
@@ -51,17 +52,13 @@ const JobTemplateForm = (): React.ReactNode => {
 	];
 
 	const zodSchema = getJobSubmitSchemaValidationSchema({schemas: allSchemas});
-	zodSchema.push(getJobSkillsSchema({t}));
+	zodSchema.push(getJobSkillsSchema({t, lookupType}));
 
 	const {addJobTemplate, error} = useJobTemplates();
 
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: zodSchema,
-				validateDependencyFields: true
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: zodSchema,
+		validateDependencyFields: true
 	});
 	const handleAddJobTemplateSubmit = async (fieldData: FieldValues) => {
 		removeEmptyFields({data: fieldData});
@@ -124,16 +121,16 @@ const JobTemplateForm = (): React.ReactNode => {
 				</Box>
 				{error?.message && (
 					<Box p="lg">
-						<JbError>
+						<KbError>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbError>
+						</KbError>
 					</Box>
 				)}
 				<Divider mb="lg" />
 				<Flex justify="flex-end" gap="md" px="lg">
-					<JbButton
+					<KbButton
 						schema={{
 							label: t('cancel'),
 							fullWidth: false,
@@ -145,7 +142,7 @@ const JobTemplateForm = (): React.ReactNode => {
 							)
 						}
 					/>
-					<JbButton
+					<KbButton
 						schema={{
 							label: t('save'),
 							fullWidth: false,

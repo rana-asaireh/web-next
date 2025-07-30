@@ -1,10 +1,9 @@
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {IJbSegmentedControl} from '@core/ui/components/jb-segmented-control/models/jb-segmented-control.interface';
+import {INPUT_TYPE, SORTING_OPTIONS} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema, IKbSegmentedControl} from '@bloovo/web-core/ui';
 import {Center, SegmentedControlItem} from '@mantine/core';
 import {IconArrowNarrowDown, IconArrowNarrowUp} from '@tabler/icons-react';
-import {SORTING_OPTIONS} from '@core/constants/general';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getJobSortApplicantsBySchema = ({
 	t
@@ -13,6 +12,7 @@ export const getJobSortApplicantsBySchema = ({
 }): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.SELECT,
+		SWRConfig,
 		name: 'jobSortApplicantsBy',
 		placeholder: t('sort_applicants_by'),
 		searchable: false,
@@ -50,7 +50,7 @@ export const getJobSortApplicantsTypeSchema = ({
 	options
 }: {
 	options: SegmentedControlItem[];
-}): IJbSegmentedControl => ({
+}): IKbSegmentedControl => ({
 	inputType: INPUT_TYPE.SEGMENTED_CONTROL,
 	name: 'jobSortApplicantsType',
 	options

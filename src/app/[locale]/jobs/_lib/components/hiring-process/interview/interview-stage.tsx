@@ -18,7 +18,6 @@ import {useInterviewHistory} from './hooks/use-interview-history';
 import {useSubmitInterview} from './hooks/use-submit-interview';
 import useInterview from './hooks/use-interview';
 import {IInterviewFormData} from '@jobs/_lib/models/hiring-process/interview.interface';
-import {createZodSchemaForVisibleFields} from '@/core/utils/validations/schema-validations/form-schema.validation';
 import {getInterviewChannelsSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-channels-schema';
 import {getInterviewFixedTypeSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-fixed-type-schema';
 import {getInterviewCalendarTypeSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-calendar-type-schema';
@@ -34,22 +33,26 @@ import {
 } from '@jobs/_lib/utils/hiring-process/schemas/interview-face-to-face-channel-schema';
 import {useInterviewBehaviorManagement} from './hooks/use-interview-behavior-management';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
-import {handleFormErrors} from '@core/error/error';
 import {revalidateProcessLogs} from '@jobs/_lib/utils/hiring-process/offer';
 import {revalidateInterviewHistory} from '@jobs/_lib/utils/hiring-process/interview';
 import InterviewPrimaryActions from '@jobs/_lib/components/hiring-process/interview/interview-primary-actions/interview-primary-actions';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {INTERVIEW_LOCATIONS_TYPES} from '@jobs/_lib/constants/hiring-process';
-import JbScrollToTopWrapper from '@/core/ui/components/jb-scroll-to-top-wrapper/jb-scroll-to-top-wrapper';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {
+	IKbStepperTab,
+	KbScrollToTopWrapper,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import {createZodSchemaForVisibleFields} from '@bloovo/web-core/utils';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
 const InterviewStage = ({
 	viewOnlyStage,
 	activeTab
 }: {
 	viewOnlyStage?: boolean;
-	activeTab: IJbStepperTab;
+	activeTab: IKbStepperTab;
 }): React.ReactNode => {
 	const {currentStage, isJobseekerDeleted} = useInternalStages();
 	const t = useTranslations('hiring_process');
@@ -90,12 +93,12 @@ const InterviewStage = ({
 	} = useInterview();
 
 	const interviewCustomDurationSchema = getInterviewCustomDurationSchema({t});
-
+	const {lookupType} = useUserLookupType();
 	const interviewHiringProcessSchema = [
 		...getInterviewChannelsSchema({t}),
 		getLocationEmployerListSchema({t}),
-		...getInterviewFixedTypeSchema({t}),
-		...getInterviewCalendarTypeSchema({t}),
+		...getInterviewFixedTypeSchema({t, lookupType}),
+		...getInterviewCalendarTypeSchema({t, lookupType}),
 		...getInterviewLinkSchema({t}),
 		...getInterviewPlatformsSchema({t}),
 		...interviewCustomDurationSchema,
@@ -183,7 +186,7 @@ const InterviewStage = ({
 		!showHistoryList;
 
 	return (
-		<JbScrollToTopWrapper
+		<KbScrollToTopWrapper
 			dependencyKeys={[showHistoryList, !!rescheduleMode]}
 		>
 			<FormProvider {...methods}>
@@ -276,7 +279,7 @@ const InterviewStage = ({
 									)}
 									{error?.message && (
 										<Box>
-											<JbBlockquoteMessage>
+											<KbBlockquoteMessage>
 												<Text
 													c={
 														LAYOUT_COLORS.DANGER_COLOR
@@ -284,7 +287,7 @@ const InterviewStage = ({
 												>
 													{error?.message}
 												</Text>
-											</JbBlockquoteMessage>
+											</KbBlockquoteMessage>
 										</Box>
 									)}
 									{primaryActionComponent}
@@ -311,7 +314,7 @@ const InterviewStage = ({
 					</Stack>
 				</form>
 			</FormProvider>
-		</JbScrollToTopWrapper>
+		</KbScrollToTopWrapper>
 	);
 };
 

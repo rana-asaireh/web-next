@@ -1,14 +1,14 @@
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 import {IStageClone} from '@jobs/_lib/models/stages.interface';
-import {IJbStepperTab} from '@core/ui/components/jb-stepper/models/stepper-tab.interface';
-import {LANGUAGES} from '@core/models/core.type';
 
 export const formatOuterStagesStepperList = ({
 	stagesClone,
 	lang
 }: {
 	stagesClone?: IStageClone[];
-	lang: LANGUAGES;
-}): IJbStepperTab[] => {
+	lang: LANGUAGES_ABBREVIATION;
+}): IKbStepperTab[] => {
 	return (
 		stagesClone?.map(({_id, translations, name, applicantsCount}) => {
 			return {

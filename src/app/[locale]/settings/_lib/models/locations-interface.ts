@@ -1,16 +1,12 @@
-import {Errors} from '@/core/models/error.class';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
+import {Errors} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
 export interface ILocations extends IElasticResponse {
 	docs: ILocation[];
 }
 
-export interface ILocation {
-	_id: string;
-	deleted: boolean;
-	translations: Record<keyof ITranslations, {name: string}>;
+export interface ILocation extends IKbListCardItem {
 	type: string;
 	mapLocation: string;
 }

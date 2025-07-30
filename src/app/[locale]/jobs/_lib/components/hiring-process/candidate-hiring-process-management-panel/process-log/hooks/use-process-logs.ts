@@ -1,6 +1,6 @@
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IProcessLog} from '../models/process-logs.interface';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useProcessLogs = ({
 	applicationId
@@ -19,12 +19,12 @@ export const useProcessLogs = ({
 		)
 		: '';
 
-	// Use the useJbFetch hook to trigger the fetch
+	// Use the useKbFetch hook to trigger the fetch
 	const {
 		data,
 		error,
 		isLoading: loadingProcessLog
-	} = useJbFetch<IProcessLog[]>({url: fetchUrl});
+	} = useKbFetch<IProcessLog[]>({url: fetchUrl});
 
 	return {
 		processLogs: data || null,

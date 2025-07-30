@@ -1,6 +1,6 @@
 import React from 'react';
 import {Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
 import {IUserInfo} from '@users/_lib/models/user.interface';
 

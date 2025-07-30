@@ -1,5 +1,5 @@
-import {TIME_PERIOD} from '@/core/constants/general';
-import {formatDate} from '@/core/utils/time';
+import {TIME_PERIOD} from '@bloovo/web-core/constants';
+import {formatDate} from '@bloovo/web-core/utils';
 import {Card, Group, Stack, Text, Title} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 

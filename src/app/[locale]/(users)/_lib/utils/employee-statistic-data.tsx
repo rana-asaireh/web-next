@@ -1,17 +1,17 @@
+import {IKbStatisticCardItem} from '@bloovo/web-core/ui';
 import {
 	infoColorsArray,
 	LAYOUT_COLORS,
 	successColorsArray
-} from '@core/ui/theme/constants';
+} from '@bloovo/web-core/theme';
 import {IconUsers} from '@tabler/icons-react';
-import {IJbStatisticCardItem} from '@core/ui/components/models/static-card.interface';
 import {IEmployersStaticData} from '@users/_lib/models/employers.interface';
 
 export const generateEmployersStatisticData = ({
 	statisticData
 }: {
 	statisticData: IEmployersStaticData | undefined;
-}): IJbStatisticCardItem[] => {
+}): IKbStatisticCardItem[] => {
 	return [
 		{
 			label: 'total_no_of_registered',

@@ -1,8 +1,8 @@
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {IconEye} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import useJobseekerCertificatePreview from '@users/_lib/components/jobseeker/jobseeker-certificate-preview/hook/use-jobseeker-certificate-preview';
-import {IconSizeValues} from '@core/ui/theme/constants';
+import {KbButton} from '@bloovo/web-core/ui';
+import {IconSizeValues} from '@bloovo/web-core/theme';
 
 const JobseekerCertificatePreview = ({
 	certificateId
@@ -17,7 +17,7 @@ const JobseekerCertificatePreview = ({
 		});
 
 	return (
-		<JbButton
+		<KbButton
 			schema={{
 				variant: 'linkOutline',
 				leftSection: <IconEye size={IconSizeValues.lg} />,

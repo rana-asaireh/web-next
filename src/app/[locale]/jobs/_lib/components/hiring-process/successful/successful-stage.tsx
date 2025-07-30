@@ -1,4 +1,4 @@
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Card, Stack, Text} from '@mantine/core';
 import {IconCheckbox} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';

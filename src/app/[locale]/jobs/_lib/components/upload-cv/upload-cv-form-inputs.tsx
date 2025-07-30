@@ -1,7 +1,6 @@
 import React, {ReactNode} from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {Grid, GridCol} from '@mantine/core';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const UploadCvFormInputs = ({
 	inputSchema,
@@ -17,12 +16,12 @@ const UploadCvFormInputs = ({
 			{inputSchema?.map((schema) => {
 				return (
 					<GridCol span={schema.columnsSpan} key={schema.name}>
-						<JbInputsRenderer
+						<KbInputsRenderer
 							key={schema.name}
 							inputSchema={schema}
 							onFileUploadStart={onFileUploadStart}
 							onFileUploadEnd={onFileUploadEnd}
-						></JbInputsRenderer>
+						></KbInputsRenderer>
 					</GridCol>
 				);
 			})}

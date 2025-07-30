@@ -18,14 +18,7 @@ export interface IRatingPercentages {
 export interface IRating {
 	rating: number;
 	comment: string;
-	createdBy: IRatingCreatedBy;
-}
-
-export interface IRatingCreatedBy extends IProcessLogCreatedBy {
-	contactInfo?: {
-		firstNameOfContactPerson: string;
-		lastNameOfContactPerson: string;
-	};
+	createdBy: IProcessLogCreatedBy;
 }
 
 export type IRatingPercentageIndexing = 1 | 2 | 3 | 4 | 5;

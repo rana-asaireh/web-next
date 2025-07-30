@@ -3,17 +3,17 @@ import {useParams} from 'next/navigation';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IStage} from '@jobs/_lib/models/stages.interface';
 import {IOffer} from '@jobs/_lib/models/hiring-process/offer.interface';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {mutate} from 'swr';
 import {HIRING_PROCESS_STATUS} from '@jobs/_lib/constants/hiring-process';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 export const useOffersList = ({
 	currentStage,
 	activeTab
 }: {
 	currentStage?: IStage;
-	activeTab?: IJbStepperTab;
+	activeTab?: IKbStepperTab;
 }): {
 	offers: IOffer[] | undefined;
 	loadingOffers: boolean;
@@ -31,7 +31,7 @@ export const useOffersList = ({
 	const applicationId = params?.['application-id']; // get applicationId from url
 	const stageId = activeTab?._id || currentStage?.stage?._id;
 
-	const {data} = useJbFetch<IOffer[]>({
+	const {data} = useKbFetch<IOffer[]>({
 		url: `${HIRING_PROCESS_API_LINKS.OFFERS_LIST}?jobApplication=${applicationId}&stage=${stageId}`,
 		shouldHitApi: !!(applicationId && currentStage?.stage?._id)
 	});

@@ -1,9 +1,9 @@
-import {InputSchema} from '@core/ui/components/models/input-base.type';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {IconProps, Icon} from '@tabler/icons-react';
 import React from 'react';
 
 export interface IEditProfileSection {
-	title: string;
+	title?: string;
 	fields: InputSchema[];
 }
 

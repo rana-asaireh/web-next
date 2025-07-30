@@ -1,5 +1,5 @@
 import {Flex, Paper, Text, Tooltip} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const JobseekerTagCard = ({label}: {label: string}): React.ReactNode => {
 	return (

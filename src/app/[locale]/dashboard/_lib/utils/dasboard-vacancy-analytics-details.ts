@@ -1,14 +1,13 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {IJbSegmentedControl} from '@core/ui/components/jb-segmented-control/models/jb-segmented-control.interface';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbSegmentedControl, InputSchema, IKbOption} from '@bloovo/web-core/ui';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getSegmentedCountryCitySchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbSegmentedControl => {
+}): IKbSegmentedControl => {
 	return {
 		name: 'vacancyAnalysisType',
 		inputType: INPUT_TYPE.SEGMENTED_CONTROL,
@@ -35,6 +34,7 @@ export const getVacancyYearSchema = ({
 		options: formatVacancyYearDropdown({options, t}) ?? [],
 		name: 'vacancyAnalysisYear',
 		inputType: INPUT_TYPE.SELECT,
+		SWRConfig,
 		searchable: false,
 		clearable: false
 	};
@@ -46,8 +46,8 @@ const formatVacancyYearDropdown = ({
 }: {
 	options?: string[];
 	t: ITranslateFunction;
-}): IJbOption[] | undefined => {
-	return options?.map((option): IJbOption => {
+}): IKbOption[] | undefined => {
+	return options?.map((option): IKbOption => {
 		const addTranslationPrefixToNonNumberOptions = isNaN(Number(option))
 			? t(option)
 			: option;

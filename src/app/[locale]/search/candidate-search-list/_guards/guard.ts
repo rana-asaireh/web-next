@@ -4,8 +4,7 @@ import {
 	hasPermissions
 } from '@users/_lib/utils/user-permissions';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isEmployee, isEmployer} from '@users/employer/_guards/guard';
-import {isAdmin} from '@/core/utils/admin';
+import {isEmployer, isAdmin, isEmployee} from '@users/_lib/utils/user-type';
 
 /**
  * Checks if the user is allowed to access candidate search based on path and user details.

@@ -1,9 +1,11 @@
 import {Flex} from '@mantine/core';
-import TopSearchWrapper from '@/core/ui/components/jb-top-shared-bar/top-search-wrapper';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
-import useSelectListItemsCheckbox from '@core/ui/components/jb-select-list-items-checkbox/hooks/use-select-list-items-checkbox';
-import {IResetConfig} from '@core/ui/components/jb-top-shared-bar/models/top-search-primary-input.interface';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
+import {
+	IResetConfig,
+	InputSchema,
+	useSelectListItemsCheckbox,
+	TopSearchWrapper
+} from '@bloovo/web-core/ui';
 
 const SearchTopBar = ({
 	resetConfig,
@@ -17,7 +19,7 @@ const SearchTopBar = ({
 	return (
 		<TopSearchWrapper>
 			<Flex justify={{md: 'flex-end'}} gap="sm">
-				<TopSearchPrimaryInput
+				<KbTopSearchPrimaryInput
 					onChange={resetSelections}
 					resetConfig={resetConfig}
 					schema={schema}

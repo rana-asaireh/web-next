@@ -2,27 +2,19 @@
 
 import {Box, Divider, Text, Flex} from '@mantine/core';
 
-import JbError from '@/core/ui/components/jb-error/jb-error';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useLocale, useTranslations} from 'next-intl';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import SubmitJobBenefits from '@jobs/_lib/components/submit-job/submit-job-benefits/submit-job-benefits';
 import SubmitJobFormCard from '@jobs/_lib/components/submit-job/submit-job-form-card/submit-job-form-card';
 import SubmitJobSkills from '@jobs/_lib/components/submit-job/submit-job-skills/submit-job-skills';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {prepareFormData, removeEmptyFields} from '@/core/utils/other/form';
 import {useJobTemplates} from './hooks/use-job-templates';
-import {handleFormErrors} from '@core/error/error';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {useParams, useRouter} from 'next/navigation';
 import {useEffect, useState} from 'react';
 import {IJobTemplate} from './models/job-templates-interface';
 import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
-import {LANGUAGES} from '@/core/models/core.type';
-import {LOOKUP_TYPES} from '@/core/ui/components/jb-inputs/jb-lookup/constants/constants';
 import {
 	getJobTemplateAdditionalInformationSchema,
 	getJobTemplateMainInformationSchema
@@ -36,19 +28,29 @@ import {
 	getJobSubmitSchemaValidationSchema,
 	getSummarySchema
 } from '@jobs/_lib/schemas/job-submit-schema/job-submit-schema';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {KbError, KbButton} from '@bloovo/web-core/ui';
+import {prepareFormData, removeEmptyFields} from '@bloovo/web-core/utils';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const EditJobTemplateForm = (): React.ReactNode => {
 	const t = useTranslations('jobs');
 	const router = useRouter();
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 
 	const params = useParams<{jobTemplateId: string}>();
 	const [isDataSet, setIsDataSet] = useState(false);
+	const {lookupType} = useUserLookupType();
+
 	const jobTemplateInformationSchema = getJobTemplateMainInformationSchema({
-		t
+		t,
+		lookupType
 	});
 	const jobTemplateAdditionalInformationSchema =
-		getJobTemplateAdditionalInformationSchema({t});
+		getJobTemplateAdditionalInformationSchema({t, lookupType});
 	const summarySchema = getSummarySchema({t});
 	const descriptionSchema = getDescriptionSchema({t});
 	const jobRequirementsSchema = getJobRequirementsSchema({t});
@@ -61,20 +63,16 @@ const EditJobTemplateForm = (): React.ReactNode => {
 		getBenefitsSchema({t})
 	];
 	const zodSchema = getJobSubmitSchemaValidationSchema({schemas: allSchemas});
-	zodSchema.push(getJobSkillsSchema({t}));
+	zodSchema.push(getJobSkillsSchema({t, lookupType}));
 	const {editJobTemplate, error} = useJobTemplates();
 
-	const {data, isLoading} = useJbFetch<IJobTemplate>({
+	const {data, isLoading} = useKbFetch<IJobTemplate>({
 		url: JOB_TEMPLATES_LINKS.GET_JOB_TEMPLATE_DATA(params.jobTemplateId)
 	});
 
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: zodSchema,
-				validateDependencyFields: true
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: zodSchema,
+		validateDependencyFields: true
 	});
 	const handleEditJobTemplate = async (fieldData: FieldValues) => {
 		removeEmptyFields({data: fieldData});
@@ -90,7 +88,7 @@ const EditJobTemplateForm = (): React.ReactNode => {
 			prepareFormData(
 				cloneDataToView,
 				locale,
-				LOOKUP_TYPES.JOB_POST as UserType
+				LOOKUP_TYPES.ADMIN as UserType
 			);
 			methods.reset(cloneDataToView);
 			setIsDataSet(true);
@@ -152,17 +150,17 @@ const EditJobTemplateForm = (): React.ReactNode => {
 				</Box>
 				{error?.message && (
 					<Box p="lg">
-						<JbError>
+						<KbError>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbError>
+						</KbError>
 					</Box>
 				)}
 				<Divider mb="lg" />
 
 				<Flex justify="flex-end" gap="md" px="lg">
-					<JbButton
+					<KbButton
 						schema={{
 							label: t('cancel'),
 							fullWidth: false,
@@ -174,7 +172,7 @@ const EditJobTemplateForm = (): React.ReactNode => {
 							)
 						}
 					/>
-					<JbButton
+					<KbButton
 						schema={{
 							label: t('save'),
 							fullWidth: false,

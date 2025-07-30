@@ -1,32 +1,28 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import {LOOKUP_LINKS} from '@/core/ui/components/jb-inputs/jb-lookup/constants/api';
-import {IJbPrimaryFiltersSchema} from '@/core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {infoColorsArray} from '@/core/ui/theme/constants';
-import {ThemeIcon, Text} from '@mantine/core';
+import {Text, ThemeIcon} from '@mantine/core';
 import {IconAdjustmentsHorizontal, IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
-import JbDropdownByApi from '@/core/ui/components/jb-dropdown-by-api/jb-dropdown-by-api';
 import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {infoColorsArray} from '@bloovo/web-core/theme';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {
+	IKbButton,
+	IKbPrimaryFiltersSchema,
+	KbDropdownByApi
+} from '@bloovo/web-core/ui';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getDashboardReportButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('export'),
 		fullWidth: false,
 		variant: 'linkOutline',
-		leftSection: <IconDownload size={20} />,
-		requiredPermissions: [
-			USER_PERMISSIONS.VIEW_DASHBOARD,
-			USER_PERMISSIONS.EXPORT_DASHBOARD_REPORT
-		],
-		allowedUserTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+		leftSection: <IconDownload size={20} />
 	};
 };
 
@@ -39,7 +35,7 @@ const filterCounterIcon = ({count}: {count: number}): React.ReactElement => {
 			size={20}
 			variant="filled"
 		>
-			<Text size="xs">{count}</Text>
+			<Text fz="sm">{count}</Text>
 		</ThemeIcon>
 	);
 };
@@ -50,7 +46,7 @@ export const getDashboardFilterButtonSchema = ({
 }: {
 	t: ITranslateFunction;
 	count: number;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('filter'),
 		fullWidth: false,
@@ -60,11 +56,13 @@ export const getDashboardFilterButtonSchema = ({
 };
 const todayDate = dayjs(new Date()).utc(true).toDate();
 
-export const getDashboardFilterFormSchema = ({
-	t
+export const getDashboardFilterFormBaseSchema = ({
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => {
+	lookupType: UserType;
+}): IKbPrimaryFiltersSchema[] => {
 	return [
 		{
 			name: 'date',
@@ -79,18 +77,22 @@ export const getDashboardFilterFormSchema = ({
 			accordianLabel: 'country',
 			placeholder: t('country'),
 			inputType: INPUT_TYPE.LOOKUP,
+			SWRConfig,
 			lookup: {
-				key: LOOKUP_LINKS.COUNTRIES
+				key: LOOKUP_LINKS.COUNTRIES,
+				type: lookupType
 			}
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
+			SWRConfig,
 			name: 'city',
 			accordianLabel: 'city',
 			placeholder: t('city'),
 			lookup: {
 				key: LOOKUP_LINKS.CITIES,
-				dependentKey: 'country'
+				dependentKey: 'country',
+				type: lookupType
 			}
 		},
 		{
@@ -98,36 +100,77 @@ export const getDashboardFilterFormSchema = ({
 			accordianLabel: 'sector',
 			placeholder: t('sector'),
 			inputType: INPUT_TYPE.LOOKUP,
+			SWRConfig,
 			lookup: {
-				key: LOOKUP_LINKS.SECTORS
+				key: LOOKUP_LINKS.SECTORS,
+				type: lookupType
 			}
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
+			SWRConfig,
 			name: 'functionalArea',
 			accordianLabel: 'functional_area',
 			placeholder: t('functional_area'),
 			lookup: {
-				key: LOOKUP_LINKS.FUNCTIONAL_AREAS
+				key: LOOKUP_LINKS.FUNCTIONAL_AREAS,
+				type: lookupType
 			}
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
+			SWRConfig,
 			name: 'jobType',
 			accordianLabel: 'job_type',
 			placeholder: t('job_type'),
 			lookup: {
-				key: LOOKUP_LINKS.JOB_TYPES
+				key: LOOKUP_LINKS.JOB_TYPES,
+				type: lookupType
 			}
-		},
+		}
+	];
+};
+export const getDashboardFilterFormSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): IKbPrimaryFiltersSchema[] => {
+	return [
+		...getDashboardFilterFormBaseSchema({t, lookupType}),
 		{
 			inputType: INPUT_TYPE.SELECT,
+			SWRConfig,
 			name: 'byUser',
 			accordianLabel: 'by_users',
 			placeholder: t('by_users'),
 			isDebounced: true,
-			component: JbDropdownByApi,
+			component: KbDropdownByApi,
 			fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER
+		}
+	];
+};
+export const getAdminDashboardFilterFormSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): IKbPrimaryFiltersSchema[] => {
+	return [
+		...getDashboardFilterFormBaseSchema({
+			t,
+			lookupType
+		}),
+		{
+			inputType: INPUT_TYPE.SELECT,
+			name: 'employer',
+			accordianLabel: 'employer_name',
+			placeholder: t('employer_name_placeholder'),
+			isDebounced: true,
+			component: KbDropdownByApi,
+			fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES
 		}
 	];
 };

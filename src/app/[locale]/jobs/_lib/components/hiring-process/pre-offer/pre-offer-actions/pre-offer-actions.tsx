@@ -1,16 +1,15 @@
 import React, {ReactNode} from 'react';
 import {Grid, GridCol} from '@mantine/core';
-import JbButton from '@core/ui/components/jb-button/jb-button';
 import PreOfferReject from '@jobs/_lib/components/hiring-process/pre-offer/pre-offer-incharge-upload/pre-offer-reject/pre-offer-reject';
 import {useTranslations} from 'next-intl';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
 import {usePreOffer} from '@jobs/_lib/components/hiring-process/pre-offer/hooks/use-pre-offer';
 import usePreOfferReject from '@jobs/_lib/components/hiring-process/pre-offer/hooks/use-pre-offer-reject';
 import {IChecklist} from '@jobs/_lib/models/stages.interface';
 import {PRE_OFFER_STATUS} from '@jobs/_lib/constants/constants';
 import {getStatus} from '@jobs/_lib/components/hiring-process/pre-offer/utils/pre-offer';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import {PreOfferStatusType} from '@jobs/_lib/components/hiring-process/models/hiring-process.type';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {InputSchema, KbButton} from '@bloovo/web-core/ui';
 
 const PreOfferActions = ({
 	status,
@@ -62,7 +61,7 @@ const PreOfferActions = ({
 						xl: 2.7
 					}}
 				>
-					<JbButton
+					<KbButton
 						schema={{
 							label: t('save'),
 							fullWidth: true,
@@ -70,13 +69,13 @@ const PreOfferActions = ({
 							type: 'submit',
 							disabled: loading || disabled
 						}}
-					></JbButton>
+					></KbButton>
 				</Grid.Col>
 			)}
 			{isWaiting && (
 				<>
 					<GridCol span={{xl: 2.7}}>
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('reject'),
 								fullWidth: true,
@@ -84,7 +83,7 @@ const PreOfferActions = ({
 								disabled: loading || disabled
 							}}
 							onClick={() => setOpenRejectModal(true)}
-						></JbButton>
+						></KbButton>
 					</GridCol>
 
 					<GridCol
@@ -92,7 +91,7 @@ const PreOfferActions = ({
 							xl: 2.7
 						}}
 					>
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('approve'),
 								fullWidth: true,
@@ -107,7 +106,7 @@ const PreOfferActions = ({
 									checklistName
 								})
 							}
-						></JbButton>
+						></KbButton>
 					</GridCol>
 				</>
 			)}

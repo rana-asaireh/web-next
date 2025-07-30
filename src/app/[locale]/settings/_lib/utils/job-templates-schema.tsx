@@ -1,22 +1,21 @@
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import {IconPlus} from '@tabler/icons-react';
 import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
 import {
 	getJobAdditionalInformationSchema,
 	getJobInformationSchema
 } from '@jobs/_lib/schemas/job-submit-schema/job-submit-information-schema';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {IKbButton} from '@bloovo/web-core/ui';
 
 export const getJobTemplateMainInformationSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): IJobSubmitSchema => {
-	const mainInfoSchema = getJobInformationSchema({t}) || {};
+	const mainInfoSchema = getJobInformationSchema({t, lookupType}) || {};
 
 	return {
 		title: '',
@@ -38,11 +37,16 @@ export const getJobTemplateMainInformationSchema = ({
 };
 
 export const getJobTemplateAdditionalInformationSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): IJobSubmitSchema => {
-	const additionalInfoSchema = getJobAdditionalInformationSchema({t});
+	const additionalInfoSchema = getJobAdditionalInformationSchema({
+		t,
+		lookupType
+	});
 
 	return {
 		title: '',
@@ -56,15 +60,10 @@ export const getAddNewJobTemplateButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('add_new_button'),
 		fullWidth: false,
-		leftSection: <IconPlus size={20} stroke={2} />,
-		requiredPermissions: [
-			USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
-			USER_PERMISSIONS.ADD_JOB_TEMPLATES
-		],
-		allowedUserTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+		leftSection: <IconPlus size={20} stroke={2} />
 	};
 };

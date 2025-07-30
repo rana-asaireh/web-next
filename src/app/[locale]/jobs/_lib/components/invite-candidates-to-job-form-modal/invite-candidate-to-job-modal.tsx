@@ -2,18 +2,21 @@
 
 import React, {useEffect} from 'react';
 import {Box, Text} from '@mantine/core';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
-import {IJbModalSchema} from '@core/ui/components/jb-modal/models/jb-modal.interface';
 import {useTranslations} from 'next-intl';
 import InviteCandidatesToJobForm from './invite-candidates-to-job-form';
 import {IInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@core/utils/validations/schema-validations/form-schema.validation';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {FieldValues, FormProvider} from 'react-hook-form';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {
+	IKbModalSchema,
+	KbModal,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const InviteCandidateToJobModal: React.FC<{
 	opened: boolean;
@@ -31,7 +34,7 @@ const InviteCandidateToJobModal: React.FC<{
 }> = ({opened, setOpened, onSubmit, candidateId, error, isSubmitted}) => {
 	const t = useTranslations('search');
 
-	const modalSchema: IJbModalSchema = {
+	const modalSchema: IKbModalSchema = {
 		title: t('select_job_for_invite_candidate'),
 		size: 'sm',
 		growSubmitButtons: true
@@ -47,21 +50,18 @@ const InviteCandidateToJobModal: React.FC<{
 		});
 	};
 
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: [
-					{
-						inputType: INPUT_TYPE.SELECT,
-						name: 'jobPost',
-						label: t('job'),
-						placeholder: t('select'),
-						validations: [{rule: 'required'}],
-						options: []
-					}
-				]
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: [
+			{
+				inputType: INPUT_TYPE.SELECT,
+				SWRConfig,
+				name: 'jobPost',
+				label: t('job'),
+				placeholder: t('select'),
+				validations: [{rule: 'required'}],
+				options: []
+			}
+		]
 	});
 	useEffect(() => {
 		if (opened) {
@@ -71,11 +71,12 @@ const InviteCandidateToJobModal: React.FC<{
 
 	return (
 		<FormProvider {...methods}>
-			<JbModal
+			<KbModal
 				modalSchema={modalSchema}
 				opened={opened}
 				onSubmitClick={methods.handleSubmit(handleFormSubmit)}
 				setOpened={setOpened}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<InviteCandidatesToJobForm
 					candidatesIds={[candidateId]}
@@ -84,14 +85,14 @@ const InviteCandidateToJobModal: React.FC<{
 				/>
 				{error?.message && (
 					<Box mt="lg">
-						<JbBlockquoteMessage>
+						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbBlockquoteMessage>
+						</KbBlockquoteMessage>
 					</Box>
 				)}
-			</JbModal>
+			</KbModal>
 		</FormProvider>
 	);
 };

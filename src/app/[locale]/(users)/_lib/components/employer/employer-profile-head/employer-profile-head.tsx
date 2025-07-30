@@ -2,20 +2,19 @@
 
 import React, {ReactElement} from 'react';
 import {Flex, Title, Grid, GridCol} from '@mantine/core';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
 import {useTranslations} from 'next-intl';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import JbLink from '@core/ui/components/jb-link/jb-link';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const EmployerProfileHead = (): ReactElement => {
 	const t = useTranslations('employer');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
-	const editProfileButtonSchema: IJbButton = {
+	const editProfileButtonSchema: IKbButton = {
 		label: t('edit_profile'),
 		fullWidth: false
 	};
@@ -33,7 +32,7 @@ const EmployerProfileHead = (): ReactElement => {
 	return (
 		<Grid mb="sm">
 			<GridCol>
-				{/* <JbCreditsBar
+				{/* <KbCreditsBar
 					title={t('active_subscriptions')}
 					description={t(
 						'available_credits_for_candidate_search_feature'
@@ -48,9 +47,9 @@ const EmployerProfileHead = (): ReactElement => {
 			{hasEditProfilePermission && (
 				<GridCol span={3} offset={3}>
 					<Flex justify="flex-end" px="xs">
-						<JbLink href={ROUTES.EMPLOYER_EDIT_PROFILE}>
-							<JbButton schema={editProfileButtonSchema} />
-						</JbLink>
+						<KbLink href={ROUTES.EMPLOYER_EDIT_PROFILE}>
+							<KbButton schema={editProfileButtonSchema} />
+						</KbLink>
 					</Flex>
 				</GridCol>
 			)}

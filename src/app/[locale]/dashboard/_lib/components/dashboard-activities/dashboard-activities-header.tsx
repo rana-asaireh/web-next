@@ -1,9 +1,9 @@
 'use client';
 
 import {Flex, Text} from '@mantine/core';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getDashboardSegmentedActivitiesSchema} from '@dashboard/_lib/utils/dashboard-activities-schema';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const DashboardActivitiesHeader = ({
 	t
@@ -22,7 +22,7 @@ const DashboardActivitiesHeader = ({
 			gap="sm"
 		>
 			<Text fw={500}>{t('activities')}</Text>
-			<JbInputsRenderer
+			<KbInputsRenderer
 				inputSchema={dashboardSegmentedActivitiesSchema}
 			/>
 		</Flex>

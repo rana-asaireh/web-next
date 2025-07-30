@@ -1,19 +1,15 @@
-import {
-	ITranslateFunction,
-	LanguagesAbbreviations
-} from '@/core/models/translation.interface';
-import {IJbOption} from '@/core/ui/components/models/input-base.interface';
-import {
-	IEmployeePermission,
-	IEmployeeRole
-} from '../models/roles-permissions.interface';
+import {IEmployeeRole} from '../models/roles-permissions.interface';
 import {EMPLOYEES_APIS} from '../constants/apis';
 import {
 	revalidateByExactMatchApiKeys,
 	revalidateByBaseApiKeys
-} from '@/core/utils/swr';
-import {mutate} from 'swr';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+} from '@core-adapter/_lib/utils/swr';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {
+	LanguagesAbbreviations,
+	ITranslateFunction
+} from '@bloovo/web-core/models';
+import {IKbOption} from '@bloovo/web-core/ui';
 
 export const formatRolesData = ({
 	roles,
@@ -21,7 +17,7 @@ export const formatRolesData = ({
 }: {
 	roles: IEmployeeRole[];
 	locale: LanguagesAbbreviations;
-}): IJbOption[] => {
+}): IKbOption[] => {
 	return roles?.map((role) => {
 		return {
 			id: role?._id,
@@ -40,55 +36,6 @@ export const getRoleName = ({
 }): string => {
 	return role?.translations?.[locale.toUpperCase() as LanguagesAbbreviations]
 		?.name;
-};
-
-export const getRolePermissions = ({
-	roles,
-	rolesIds,
-	locale
-}: {
-	roles: IEmployeeRole[];
-	rolesIds: string[];
-	locale: LanguagesAbbreviations;
-}): IJbOption[] => {
-	return roles
-		.filter((role) => rolesIds.includes(role._id))
-		.flatMap((role) =>
-			role.permissions.map((permission) => ({
-				id: permission._id,
-				value: permission._id,
-				label: getPermissionName({permission, locale}),
-				disabled: true
-			}))
-		);
-};
-
-export const formatGeneralPermissions = ({
-	permissions,
-	locale
-}: {
-	permissions: IEmployeePermission[];
-	locale: LanguagesAbbreviations;
-}): IJbOption[] => {
-	return permissions?.map((permission) => {
-		return {
-			id: permission?._id,
-			value: permission?._id,
-			label: getPermissionName({permission, locale})
-		};
-	});
-};
-
-export const getPermissionName = ({
-	permission,
-	locale
-}: {
-	permission: IEmployeePermission;
-	locale: LanguagesAbbreviations;
-}): string => {
-	return permission?.translations?.[
-		locale.toUpperCase() as LanguagesAbbreviations
-	]?.name;
 };
 
 export const getEmployeeRoles = ({
@@ -123,12 +70,11 @@ export const revalidateEmployeesList = async ({
 	});
 };
 
-export const revalidateEmployeesListAfterDelete = async ({
-	queryString
-}: {
-	queryString?: string;
-}): Promise<void> => {
-	mutate(`${EMPLOYEES_APIS.GET_EMPLOYEES_LIST}${queryString}`);
+export const revalidateEmployeesListAfterDelete = async (): Promise<void> => {
+	await revalidateByBaseApiKeys({
+		keysToRevalidate: [EMPLOYEES_APIS.GET_EMPLOYEES_LIST],
+		revalidate: true
+	});
 };
 
 export const getEmployeeStatusColor = ({

@@ -1,8 +1,8 @@
 import {Text, Group, Menu, Flex} from '@mantine/core';
 import {IconWorld} from '@tabler/icons-react';
 import React, {ReactNode} from 'react';
-import useLocaleSwitch from '@hooks/use-locale-switch';
 import {useTranslations} from 'next-intl';
+import {useLocaleSwitch} from '@bloovo/web-core/hooks';
 
 const MainLayoutHeaderUserMenuMobileLanguageSelect = ({
 	value,

@@ -1,8 +1,8 @@
 'use client';
 
 import {Flex, Title} from '@mantine/core';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
 import {useTranslations} from 'next-intl';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 
 const AllPartnersHeader = (): React.ReactNode => {
 	const t = useTranslations('landing-page');
@@ -15,7 +15,7 @@ const AllPartnersHeader = (): React.ReactNode => {
 			justify="space-between"
 		>
 			<Title order={6}>{t('all_partner')}</Title>
-			<TopSearchPrimaryInput />
+			<KbTopSearchPrimaryInput />
 		</Flex>
 	);
 };

@@ -1,15 +1,17 @@
 import {ILanguages} from '@jobs/_lib/models/job-doc';
-import JbProgress from '@/core/ui/components/jb-progress/jb-progress';
 import {Stack} from '@mantine/core';
 import {useLocale} from 'next-intl';
-import {Level} from '@/core/ui/components/jb-progress/models/jb-progress.type';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
 import {getApplicantLanguages} from '@users/_lib/utils/applicant';
 import {
 	ITranslateFunction,
 	LanguagesAbbreviations
-} from '@/core/models/translation.interface';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
+} from '@bloovo/web-core/models';
+import {
+	KbProgress,
+	Level,
+	ITranslatedEntity,
+	KbNoResult
+} from '@bloovo/web-core/ui';
 
 const MiniCvCardLanguages = ({
 	applicantLanguages,
@@ -23,7 +25,7 @@ const MiniCvCardLanguages = ({
 	return applicantLanguages?.languages?.length ? (
 		<Stack gap="lg">
 			{applicantLanguages.languages.map(({language, level, _id}) => (
-				<JbProgress
+				<KbProgress
 					key={_id}
 					level={level as Level}
 					label={getApplicantLanguages({
@@ -34,7 +36,7 @@ const MiniCvCardLanguages = ({
 			))}
 		</Stack>
 	) : (
-		<JbNoResult label={t('no_available_data')} />
+		<KbNoResult label={t('no_available_data')} />
 	);
 };
 

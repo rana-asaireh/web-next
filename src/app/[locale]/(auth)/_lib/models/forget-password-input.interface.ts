@@ -1,4 +1,4 @@
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export interface IForgetPasswordInputsProps {
 	forgetPasswordInputSchema: InputSchema[];

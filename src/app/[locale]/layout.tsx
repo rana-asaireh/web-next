@@ -1,21 +1,26 @@
-import '@mantine/core/styles.css';
 import '@mantine/carousel/styles.css';
+import '@mantine/charts/styles.css';
+import '@mantine/dates/styles.css';
+import '@mantine/dropzone/styles.css';
+import '@mantine/notifications/styles.css';
+import 'react-international-phone/style.css';
 import './globals.css';
-import '@core/ui/theme/styles/general.css';
-import {MantineProvider, DirectionProvider} from '@mantine/core';
+import {DirectionProvider, MantineProvider} from '@mantine/core';
 import {getMessages} from 'next-intl/server';
 import {Formats, NextIntlClientProvider} from 'next-intl';
-import {theme} from '@core/ui/theme/mantine-theme';
 import {fsAlbert, roboto} from '@public/fonts/fonts';
-import {getDirection} from '@/core/utils/general';
 import {Notifications} from '@mantine/notifications';
-import '@mantine/notifications/styles.css';
-import '@mantine/charts/styles.css';
 import {JSX} from 'react';
-import JbToastTrigger from '@/core/ui/components/jb-toast-trigger/jb-toast-trigger';
-import {UserProvider} from '@core/context/current-user-provider';
+import KbToastTrigger from '@auth/_lib/utils/toast-trigger/toast-trigger';
+import {UserProvider} from '@/providers/current-user-provider';
+import FetchAdapters from '@core-adapter/_lib/components/fetch-adapters/fetch-adapters';
+import appTheme from '@core-adapter/_lib/utils/mantine-adapter';
+import '@mantine/core/styles.css';
+import '@core-adapter/_lib/styles/general.css';
+import {getDirection} from '@core-adapter/_lib/utils/general';
+import {SocketProvider} from '@providers/socket-provider';
 
-export {generateMetadata} from '@/core/utils/metadata';
+export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
 export default async function RootLayout(
 	props: Readonly<{
@@ -56,15 +61,19 @@ export default async function RootLayout(
 					messages={messages}
 					formats={nextIntlFormats}
 				>
-					<DirectionProvider>
-						<MantineProvider theme={theme} forceColorScheme="light">
-							<UserProvider>
-								{children}
-								<Notifications />
-								<JbToastTrigger />
-							</UserProvider>
-						</MantineProvider>
-					</DirectionProvider>
+					<MantineProvider theme={appTheme} forceColorScheme="light">
+						<FetchAdapters>
+							<DirectionProvider>
+								<UserProvider>
+									<SocketProvider>
+										{children}
+										<Notifications />
+										<KbToastTrigger />
+									</SocketProvider>
+								</UserProvider>
+							</DirectionProvider>
+						</FetchAdapters>
+					</MantineProvider>
 				</NextIntlClientProvider>
 			</body>
 		</html>

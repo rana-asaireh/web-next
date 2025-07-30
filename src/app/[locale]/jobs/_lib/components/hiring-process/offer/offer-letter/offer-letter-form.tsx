@@ -1,5 +1,4 @@
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const OfferLetterForm = ({
 	offerLetterEditorSchema
@@ -10,7 +9,7 @@ const OfferLetterForm = ({
 		<>
 			{offerLetterEditorSchema?.map((input) => {
 				return (
-					<JbInputsRenderer key={input.name} inputSchema={input} />
+					<KbInputsRenderer key={input.name} inputSchema={input} />
 				);
 			})}
 		</>

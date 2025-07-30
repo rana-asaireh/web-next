@@ -9,16 +9,16 @@ import {
 	getEmployeeStatusColor,
 	getEmployeeStatusText
 } from '@users/_lib/utils/employee';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import {IEmployeeRole} from '@users/_lib/models/roles-permissions.interface';
 import {useViewportSize} from '@mantine/hooks';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const EmployeeCard = ({
 	employee,
-	queryString
+	isCurrentLoggedUser
 }: {
 	employee: IEmployee;
-	queryString?: string;
+	isCurrentLoggedUser?: boolean;
 }): React.ReactNode => {
 	const t = useTranslations('employee');
 	const locale = useLocale();
@@ -39,9 +39,12 @@ const EmployeeCard = ({
 
 	return (
 		<Flex justify="space-between">
-			<Group wrap={isInfoWrap ? 'wrap' : 'nowrap'}>
+			<Group
+				wrap={isInfoWrap ? 'wrap' : 'nowrap'}
+				w={{base: '100%', xl: '65%'}}
+			>
 				<EmployeePicture />
-				<Box pt="md">
+				<Box pt="md" w={{base: '100%', xl: '80%'}}>
 					<EmployeeInfo
 						name={employeeFullName}
 						role={getEmployeeRoles({
@@ -69,7 +72,7 @@ const EmployeeCard = ({
 				</Text>
 				<EmployeeActions
 					employee={employee}
-					queryString={queryString}
+					isCurrentLoggedUser={isCurrentLoggedUser}
 				/>
 			</Stack>
 		</Flex>

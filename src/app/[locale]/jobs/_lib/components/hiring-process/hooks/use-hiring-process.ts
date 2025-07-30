@@ -1,6 +1,6 @@
 import {useState} from 'react';
-import {IStage, IStageClone} from '../../../models/stages.interface';
-import {STAGES_ORDER} from '../../../constants/hiring-process';
+import {IStage, IStageClone} from '@jobs/_lib/models/stages.interface';
+import {STAGES_ORDER} from '@jobs/_lib/constants/hiring-process';
 
 export const useHiringProcess = ({
 	currentStage,

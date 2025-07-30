@@ -1,5 +1,5 @@
 import {useSearchParams} from 'next/navigation';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useForm, UseFormReturn} from 'react-hook-form';
 import {IDashboardActivities} from '@dashboard/_lib/models/dashboard-activities.interface';
@@ -29,7 +29,7 @@ export const useDashboardActivities = (): {
 	}).toString();
 
 	const {data: dashboardActivitiesData, isLoading} =
-		useJbFetch<IDashboardActivities>({
+		useKbFetch<IDashboardActivities>({
 			url: `${API_LINKS.DASHBOARD_ACTIVITIES}?${queryString}`,
 			swrOptions: {
 				revalidateOnMount: true

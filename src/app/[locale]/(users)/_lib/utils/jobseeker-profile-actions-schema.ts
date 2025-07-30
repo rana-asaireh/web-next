@@ -1,4 +1,4 @@
-import {IJobCardActionButton} from '@/core/ui/components/jb-list-primary-card-action-buttons/models/jb-list-primary-card-actions-buttons.interface';
+import {IJobCardActionButton} from '@bloovo/web-core/ui';
 import InviteCandidateToJob from '@jobs/_lib/components/card-actions/invite-candidate-to-job';
 
 export const getJobseekerProfileActionsSchema = ({

@@ -1,6 +1,5 @@
-import {Errors} from '@core/models/error.class';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import React from 'react';
-import {ITranslateFunction} from '@core/models/translation.interface';
 
 export interface IInviteCandidateToAssessmentModal {
 	openInviteAssessmentModal: boolean;

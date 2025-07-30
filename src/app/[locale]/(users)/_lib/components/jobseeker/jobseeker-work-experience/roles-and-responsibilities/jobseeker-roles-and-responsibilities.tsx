@@ -30,8 +30,15 @@ const JobseekerRolesAndResponsibilities = ({
 					}
 				}}
 			>
-				{rolesAndResponsibilites?.map((role) => {
-					return <ListItem key={role}>{role}</ListItem>;
+				{rolesAndResponsibilites?.map((role, index) => {
+					return (
+						<ListItem
+							className="break-word"
+							key={`${role}-${index}`}
+						>
+							{role}
+						</ListItem>
+					);
 				})}
 			</List>
 		</JobseekerProfileCardWrapper>

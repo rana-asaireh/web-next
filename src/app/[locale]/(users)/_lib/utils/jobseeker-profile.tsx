@@ -1,14 +1,16 @@
-import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {
 	ITranslateFunction,
 	LanguagesAbbreviations
-} from '@/core/models/translation.interface';
+} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {
-	getDataTranslation,
 	getUserAge,
-	getUserCurrency,
-	isNullable
-} from '@/core/utils/general';
+	isNullable,
+	getDataTranslation,
+	formatFloatNumber
+} from '@bloovo/web-core/utils';
+import {IApplicant} from '@jobs/_lib/models/applicant.interface';
+
 import {
 	IFormattedApplicantProfile,
 	IFormattedCertificates,
@@ -21,7 +23,7 @@ import {
 	IFormattedSkill,
 	IFormattedWorkExperience
 } from '@users/_lib/models/jobseeker.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import {getUserCurrency} from '@users/_lib/utils/applicant';
 
 export const getPersonalInformationSchema = ({
 	personalInformation,
@@ -145,16 +147,20 @@ const formatEducationInformation = ({
 					education?.educationalQualification?.name || ' - ',
 				locale
 			}),
-			country: getDataTranslation({
-				field: education?.country,
-				defaultValue: education?.country?.name || ' - ',
-				locale
-			}),
-			city: getDataTranslation({
-				field: education?.city,
-				defaultValue: education?.city?.name || ' - ',
-				locale
-			}),
+			country:
+				education?.country &&
+				getDataTranslation({
+					field: education?.country,
+					defaultValue: education?.country?.name || '',
+					locale
+				}),
+			city:
+				education?.city &&
+				getDataTranslation({
+					field: education?.city,
+					defaultValue: education?.city?.name || '',
+					locale
+				}),
 			startDate: education?.startDate,
 			endDate: education?.endDate,
 			gradingSystem: education?.gradingSystem || ' - ',
@@ -197,7 +203,7 @@ const formatProfessionalInformation = ({
 		}),
 		preferredCurrency: monthlySalaryCurrency,
 		expectedMonthSalary: applicant?.expectedMonthSalary
-			? `${applicant.expectedMonthSalary} ${monthlySalaryCurrency}`
+			? `${formatFloatNumber({value: applicant.expectedMonthSalary})} ${monthlySalaryCurrency}`
 			: '-',
 		yearsOfExperience: applicant?.yearsOfExperience
 	};
@@ -281,16 +287,20 @@ const formatWorkExperience = ({
 				defaultValue: work?.functionalArea?.name || ' - ',
 				locale
 			}),
-			city: getDataTranslation({
-				field: work?.city,
-				defaultValue: work?.city?.name || ' - ',
-				locale
-			}),
-			country: getDataTranslation({
-				field: work?.country,
-				defaultValue: work?.country?.name || ' - ',
-				locale
-			}),
+			city:
+				work?.city &&
+				getDataTranslation({
+					field: work?.city,
+					defaultValue: work?.city?.name,
+					locale
+				}),
+			country:
+				work?.country &&
+				getDataTranslation({
+					field: work?.country,
+					defaultValue: work?.country?.name,
+					locale
+				}),
 			startDate: work.startDate,
 			endDate: work.endDate,
 			rolesAndResponsibilities: work?.rolesAndResponsibilities,
@@ -350,16 +360,20 @@ const formatCertificates = ({
 		applicant?.certificates?.map((certificate) => ({
 			_id: certificate?._id,
 			courseTitle: certificate?.courseTitle,
-			city: getDataTranslation({
-				field: certificate?.city,
-				defaultValue: certificate?.city?.name || ' - ',
-				locale
-			}),
-			country: getDataTranslation({
-				field: certificate?.country,
-				defaultValue: certificate?.country?.name || ' - ',
-				locale
-			}),
+			city:
+				certificate?.city &&
+				getDataTranslation({
+					field: certificate?.city,
+					defaultValue: certificate?.city?.name,
+					locale
+				}),
+			country:
+				certificate?.country &&
+				getDataTranslation({
+					field: certificate?.country,
+					defaultValue: certificate?.country?.name,
+					locale
+				}),
 			universityOrSchool: getDataTranslation({
 				field: certificate?.universityOrSchool,
 				defaultValue: certificate?.universityOrSchool?.name || ' - ',
@@ -383,16 +397,20 @@ const formatOtherExperiences = ({
 	return (
 		applicant?.otherExperiences?.map((otherExperience) => ({
 			_id: otherExperience?._id,
-			city: getDataTranslation({
-				field: otherExperience?.city,
-				defaultValue: otherExperience?.city?.name || ' - ',
-				locale
-			}),
-			country: getDataTranslation({
-				field: otherExperience?.country,
-				defaultValue: otherExperience?.country?.name || ' - ',
-				locale
-			}),
+			city:
+				otherExperience?.city &&
+				getDataTranslation({
+					field: otherExperience?.city,
+					defaultValue: otherExperience?.city?.name,
+					locale
+				}),
+			country:
+				otherExperience?.country &&
+				getDataTranslation({
+					field: otherExperience?.country,
+					defaultValue: otherExperience?.country?.name,
+					locale
+				}),
 			startDate: otherExperience.startDate,
 			endDate: otherExperience.endDate,
 			instituteName: otherExperience.instituteName,

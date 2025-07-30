@@ -1,19 +1,18 @@
 'use client';
 
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {Box, Flex, Title} from '@mantine/core';
 import {
 	getAddNewDictionaryButtonSchema,
-	getDictionaryFilterButtonSchema,
+	getDictionaryFilterFormSchema,
 	getSyncDictionaryButtonSchema
 } from '@settings/_lib/utils/dictionary-schema';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
-import JbDrawer from '@/core/ui/components/jb-drawer/jb-drawer';
-import {useDisclosure} from '@mantine/hooks';
-import DictionaryFilterForm from '@settings/_lib/components/dictionary/dictionary-form/dictionary-filter-form';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
-import TopSearchWrapper from '@/core/ui/components/jb-top-shared-bar/top-search-wrapper';
 import {useTranslations} from 'next-intl';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
+import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
+import {useSearchParams} from 'next/navigation';
+import {DICTIONARY_LINKS} from '../../../constants/api';
+import {KbButton, TopSearchWrapper} from '@bloovo/web-core/ui';
 
 const DictionaryHeader = ({
 	onClickAddButton
@@ -21,10 +20,6 @@ const DictionaryHeader = ({
 	onClickAddButton: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
-	const [
-		isFilterDictionaryOpened,
-		{open: openDictionaryFilter, close: closeDictionaryFilter}
-	] = useDisclosure(false);
 	const {isLoadingSyncDictionary, syncTranslation} = useDictionary();
 
 	return (
@@ -36,7 +31,7 @@ const DictionaryHeader = ({
 				justify="space-between"
 			>
 				<Title order={6}>{t('title')}</Title>
-				<JbButton
+				<KbButton
 					schema={getAddNewDictionaryButtonSchema({t})}
 					onClick={onClickAddButton}
 				/>
@@ -48,18 +43,23 @@ const DictionaryHeader = ({
 					direction={{base: 'column', sm: 'row'}}
 					justify="space-between"
 				>
-					<TopSearchPrimaryInput />
+					<KbTopSearchPrimaryInput />
 					<Flex gap="sm">
 						<Box w="100%">
-							<JbButton
-								schema={getDictionaryFilterButtonSchema({
+							<KbDrawerFilterWrapper
+								searchParamsUrl={Object.fromEntries(
+									useSearchParams()?.entries()
+								)}
+								filterSchema={getDictionaryFilterFormSchema({
 									t
 								})}
-								onClick={openDictionaryFilter}
+								apiLink={
+									DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+								}
 							/>
 						</Box>
 						<Box w="100%">
-							<JbButton
+							<KbButton
 								schema={{
 									...getSyncDictionaryButtonSchema({t}),
 									loading: isLoadingSyncDictionary
@@ -70,17 +70,6 @@ const DictionaryHeader = ({
 					</Flex>
 				</Flex>
 			</TopSearchWrapper>
-
-			<JbDrawer
-				onClose={closeDictionaryFilter}
-				opened={isFilterDictionaryOpened}
-				withHeader
-				size="md"
-				title={t('filter')}
-				lockScroll={false}
-			>
-				<DictionaryFilterForm t={t} />
-			</JbDrawer>
 		</>
 	);
 };

@@ -2,26 +2,29 @@ import createMiddleware from 'next-intl/middleware';
 import {type NextRequest, NextResponse} from 'next/server';
 import {
 	excludeLocaleFromPath,
-	isPageInList,
-	redirectToPage
-} from '@core/utils/general';
-import {isAuthenticatedUser} from '@users/_lib/utils/users-management';
+	redirectToPage,
+	isPageInList
+} from '@core-adapter/_lib/utils/general';
+import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
 import {
 	handleMiddlewareRouting,
 	isAllowedRoute
 } from '@auth/_lib/utils/authorization-managment';
 import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
-import {isDynamicPublicPage} from '@core/utils/guards';
+import {isDynamicPublicPage} from '@auth/_lib/guards';
+import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
+import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {
 	ALLOWED_ROUTES,
+	EMAILS_PAGES,
 	OUTER_PAGES,
 	PUBLIC_PAGES
-} from '@core/constants/guard-routes';
-import {apiInterceptor} from '@core/utils/interceptor';
-import {FETCH_API_INTERCEPTOR_PREFIX} from '@core/constants/api.constant';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
-import {LANGUAGES} from '@core/constants/general';
+} from '@auth/_lib/route-guard-containers';
+import {
+	LANGUAGES,
+	FETCH_API_INTERCEPTOR_PREFIX
+} from '@core-adapter/_lib/constant/general';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -74,6 +77,10 @@ const middleware = async (
 		pagesList: PUBLIC_PAGES,
 		pathname
 	}) as boolean;
+	const isEmailPages = isPageInList({
+		pagesList: EMAILS_PAGES,
+		pathname
+	}) as boolean;
 	const isLandingPage = pathname === '' || pathname === '/';
 	const isAllowedDynamicPublicPage = isDynamicPublicPage({
 		pathname,
@@ -99,7 +106,10 @@ const middleware = async (
 	} else {
 		// Check if the unauthenticated user is trying to access an inner page
 		if (
-			(!isOuterPage && !isPublicPages && !isAllowedDynamicPublicPage) ||
+			(!isOuterPage &&
+				!isPublicPages &&
+				!isAllowedDynamicPublicPage &&
+				!isEmailPages) ||
 			!isAllowedRoute({pathname, user: null})
 		) {
 			return redirectToPage({

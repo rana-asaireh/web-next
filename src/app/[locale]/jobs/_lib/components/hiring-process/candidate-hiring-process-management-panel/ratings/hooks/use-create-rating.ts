@@ -1,14 +1,14 @@
 import {useState, useCallback} from 'react';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useParams} from 'next/navigation';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
 import {
 	revalidateApplicationsList,
 	revalidateJobApplication,
 	revalidateRatings
-} from '@/app/[locale]/jobs/_lib/utils/hiring-process/hiring-process';
+} from '@jobs/_lib/utils/hiring-process/hiring-process';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 const useCreateRating = (): {
 	createRating: (rating: {rating: number; comment: string}) => Promise<void>;
@@ -26,7 +26,7 @@ const useCreateRating = (): {
 			setIsLoading(true);
 
 			try {
-				await jbFetch(`${HIRING_PROCESS_API_LINKS.CREATE_RATING}`, {
+				await kbFetch(`${HIRING_PROCESS_API_LINKS.CREATE_RATING}`, {
 					method: 'POST',
 					payload: {
 						...rating,

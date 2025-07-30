@@ -2,41 +2,39 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconStar} from '@tabler/icons-react';
-import JbCardActionButton from '@core/ui/components/jb-card-action-button/jb-card-action-button';
-import JbModal from '@core/ui/components/jb-modal/jb-modal';
 import useRateApplication from '@jobs/_lib/components/card-actions/hooks/use-rate-application';
-import {FieldValues, FormProvider, useForm} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {Box, Stack, Text} from '@mantine/core';
-import JbRate from '@core/ui/components/jb-rate/jb-rate';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@core/utils/validations/schema-validations/form-schema.validation';
 import {getRatingFormSchema} from '@jobs/_lib/utils/hiring-process/schemas/rating-form-schema';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {
+	KbCardActionButton,
+	KbModal,
+	KbRate,
+	KbInputsRenderer,
+	KbBlockquoteMessage
+} from '@bloovo/web-core/ui';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const RateApplication: React.FC<{applicationId?: string}> = ({
 	applicationId = ''
 }) => {
 	const t = useTranslations('rating');
 	const ratingFormSchema = getRatingFormSchema({t});
-	const methods = useForm({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: [ratingFormSchema]
-			})
-		)
+	const methods = useZodForm({
+		inputSchema: [ratingFormSchema]
 	});
 
 	const {
 		rate,
-		setRate,
 		loading,
 		error,
 		openRateApplicationModal,
+		setRate,
 		setRateApplicationModal,
 		handleSubmitRateApplication
 	} = useRateApplication({
@@ -55,16 +53,19 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 
 	return (
 		<>
-			<JbCardActionButton
-				color={LAYOUT_COLORS.HEADING}
-				icon={IconStar}
-				permissions={[USER_PERMISSIONS.ADD_RATING]}
+			<KbProtectedButton
+				requiredPermissions={[USER_PERMISSIONS.ADD_RATING]}
 				allowedUserTypes={[USER_TYPE.EMPLOYER]}
-				onClick={() => setRateApplicationModal(true)}
-				tooltipTitle={t('rate_application')}
-			/>
+			>
+				<KbCardActionButton
+					color={LAYOUT_COLORS.HEADING}
+					icon={IconStar}
+					onClick={() => setRateApplicationModal(true)}
+					tooltipTitle={t('rate_application')}
+				/>
+			</KbProtectedButton>
 			<FormProvider {...methods}>
-				<JbModal
+				<KbModal
 					modalSchema={{
 						title: t('rate_application'),
 						size: 'md',
@@ -77,9 +78,10 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 					opened={openRateApplicationModal}
 					setOpened={setRateApplicationModal}
 					onSubmitClick={methods.handleSubmit(handleFormSubmit)}
+					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 				>
 					<Stack gap="sm">
-						<JbRate
+						<KbRate
 							schema={{
 								name: 'rating',
 								label: t('add_new_rate'),
@@ -87,21 +89,21 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 								isRatingRowDirection: true,
 								colorLabel: LAYOUT_COLORS.BLACK
 							}}
-							value={rate}
+							value={0}
 							onChange={(event) => setRate(event?.value)}
 						/>
-						<JbInputsRenderer inputSchema={ratingFormSchema} />
+						<KbInputsRenderer inputSchema={ratingFormSchema} />
 						{error?.message && (
 							<Box mt="lg">
-								<JbBlockquoteMessage>
+								<KbBlockquoteMessage>
 									<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 										{error?.message}
 									</Text>
-								</JbBlockquoteMessage>
+								</KbBlockquoteMessage>
 							</Box>
 						)}
 					</Stack>
-				</JbModal>
+				</KbModal>
 			</FormProvider>
 		</>
 	);

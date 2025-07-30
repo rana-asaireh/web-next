@@ -1,4 +1,5 @@
 import {UserType} from '@users/_lib/models/user.type';
+import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
 
 export interface IUserLoginData {
 	accessToken: string;
@@ -11,4 +12,5 @@ export interface IUserLoginData {
 	completed: boolean;
 	confirmed: boolean;
 	permissions: {key: string}[];
+	translations?: ILocalizedCompanyInfoInterface;
 }

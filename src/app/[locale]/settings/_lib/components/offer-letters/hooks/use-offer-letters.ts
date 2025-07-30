@@ -1,6 +1,6 @@
 import {useRouter} from 'next/navigation';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
-import {IJbListCardItem} from '@/core/ui/components/jb-list-secondary-card/models/jb-list-secondary-card-interface';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 export const useOfferLetters = ({
 	queryString,
@@ -24,7 +24,7 @@ export const useOfferLetters = ({
 		item
 	}: {
 		actionType: string;
-		item: IJbListCardItem;
+		item: IKbListCardItem;
 	}) => Promise<void>;
 } => {
 	const router = useRouter();
@@ -47,7 +47,7 @@ export const useOfferLetters = ({
 		item
 	}: {
 		actionType: string;
-		item: IJbListCardItem;
+		item: IKbListCardItem;
 	}): Promise<void> => {
 		await deleteRestoreOfferLetter({
 			offerLetterId: item?._id,

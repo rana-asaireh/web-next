@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
 import AuthFormsCard from '../auth-forms-card';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 describe('AuthFormsCard Component', () => {
 	const childText = 'Test Child';

@@ -1,25 +1,15 @@
 import JobseekerProfileCardWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-card-wrapper';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Flex, Group, Stack, Text} from '@mantine/core';
 import JobseekerDateFormater from '@users/_lib/components/jobseeker/jobseeker-date-formater/jobseeker-date-formater';
+import {IFormattedWorkExperience} from '@users/_lib/models/jobseeker.interface';
+import {getUserFullAddress} from '@bloovo/web-core/utils';
 
 const JobseekerWorkExperienceDetails = ({
 	workExperience
 }: {
-	workExperience: {
-		id: string;
-		company: string;
-		jobTitle: string;
-		sector: string;
-		functionalArea: string;
-		city: string;
-		country: string;
-		startDate: string;
-		endDate: string;
-		rolesAndResponsibilities: string[];
-		currentlyWorking: boolean;
-	};
+	workExperience: IFormattedWorkExperience;
 }): React.ReactNode => {
 	const t = useTranslations('job_seeker');
 
@@ -54,21 +44,16 @@ const JobseekerWorkExperienceDetails = ({
 							</Text>
 							{workExperience?.sector}
 						</Text>
-						<Flex>
-							<Text size="sm">
-								<Text component="span" pe="xs">
-									{t('locations')}:
-								</Text>
-								{workExperience?.city}
+						<Text size="sm">
+							<Text component="span" pe="xs">
+								{t('locations')}:
 							</Text>
-							{workExperience?.city &&
-								workExperience?.country && (
-								<Text size="sm" pe="xs">
-									{t('comma')}
-								</Text>
-							)}
-							<Text size="sm">{workExperience?.country}</Text>
-						</Flex>
+							{getUserFullAddress({
+								country: workExperience?.country,
+								city: workExperience?.city,
+								t
+							}) || ' - '}
+						</Text>
 					</Stack>
 				</Group>
 			</JobseekerProfileCardWrapper>

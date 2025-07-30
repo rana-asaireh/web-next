@@ -1,10 +1,11 @@
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import HiringProcessActionStage from '@jobs/_lib/components/hiring-process/hiring-process-action-stage/hiring-process-action-stage';
 import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IInterviewPrimaryAction} from '@jobs/_lib/components/hiring-process/models/interview.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewPrimaryActions = ({
 	handleShowHistory,
@@ -37,7 +38,7 @@ const InterviewPrimaryActions = ({
 					>
 						{hasInterviewHistory && !showHistoryList && (
 							<Box>
-								<JbButton
+								<KbButton
 									schema={{
 										variant: 'linkOutline',
 										label: t('interview_history')
@@ -50,25 +51,26 @@ const InterviewPrimaryActions = ({
 						{!disabled && (
 							<>
 								{hasRescheduleCandidate && (
-									<JbButton
-										schema={{
-											variant: 'linkOutline',
-											label: t('reschedule_request'),
-											requiredPermissions: [
-												USER_PERMISSIONS.RE_SCHEDULE_INTERVIEWS
-											],
-											allowedUserTypes: [
-												USER_TYPE.EMPLOYER
-											]
-										}}
-										onClick={
-											handleInterviewRescheduleRequest
-										}
-									/>
+									<KbProtectedButton
+										requiredPermissions={[
+											USER_PERMISSIONS.RE_SCHEDULE_INTERVIEWS
+										]}
+										allowedUserTypes={[USER_TYPE.EMPLOYER]}
+									>
+										<KbButton
+											schema={{
+												variant: 'linkOutline',
+												label: t('reschedule_request')
+											}}
+											onClick={
+												handleInterviewRescheduleRequest
+											}
+										/>
+									</KbProtectedButton>
 								)}
 								{(showHistoryList || rescheduleMode) && (
 									<Box>
-										<JbButton
+										<KbButton
 											schema={{
 												variant: 'linkOutline',
 												label: rescheduleMode
@@ -80,21 +82,22 @@ const InterviewPrimaryActions = ({
 									</Box>
 								)}
 								{canInviteCandidate && (
-									<JbButton
-										schema={{
-											variant: 'linkOutline',
-											label: t('invite_candidate'),
-											type: 'submit',
-											loading: submitLoading,
-											disabled,
-											requiredPermissions: [
-												USER_PERMISSIONS.SCHEDULE_INTERVIEWS
-											],
-											allowedUserTypes: [
-												USER_TYPE.EMPLOYER
-											]
-										}}
-									/>
+									<KbProtectedButton
+										requiredPermissions={[
+											USER_PERMISSIONS.SCHEDULE_INTERVIEWS
+										]}
+										allowedUserTypes={[USER_TYPE.EMPLOYER]}
+									>
+										<KbButton
+											schema={{
+												variant: 'linkOutline',
+												label: t('invite_candidate'),
+												type: 'submit',
+												loading: submitLoading,
+												disabled
+											}}
+										/>
+									</KbProtectedButton>
 								)}
 							</>
 						)}

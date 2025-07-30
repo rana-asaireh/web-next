@@ -1,9 +1,9 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {Group} from '@mantine/core';
 import {getInterviewLinkSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-link-schema';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const InterviewLink = (): React.ReactNode => {
 	const t = useTranslations('hiring_process');
@@ -13,7 +13,7 @@ const InterviewLink = (): React.ReactNode => {
 		<Group grow align="normal">
 			{interviewLinkFormSchema?.map((input) => {
 				return (
-					<JbInputsRenderer key={input.name} inputSchema={input} />
+					<KbInputsRenderer key={input.name} inputSchema={input} />
 				);
 			})}
 		</Group>

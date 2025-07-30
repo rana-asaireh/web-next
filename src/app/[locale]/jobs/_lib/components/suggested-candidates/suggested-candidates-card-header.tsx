@@ -1,10 +1,13 @@
 'use client';
 
 import React from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getSuggestedCandidatesCheckboxSchema} from '@jobs/_lib/utils/suggested-candidates-card';
-import JbListPrimaryCardActionButtons from '@/core/ui/components/jb-list-primary-card-action-buttons/jb-list-primary-card-action-buttons';
 import {SuggestedActionsCardSchema} from '@jobs/_lib/utils/suggested-actions-card-schema';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {
+	KbInputsRenderer,
+	KbListPrimaryCardActionButtons
+} from '@bloovo/web-core/ui';
 
 const SuggestedCandidatesCardHeader = ({
 	candidateId,
@@ -25,12 +28,16 @@ const SuggestedCandidatesCardHeader = ({
 	});
 	const suggestedCandidatesCheckboxSchema =
 		getSuggestedCandidatesCheckboxSchema({candidateId});
+	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
 		<>
-			<JbInputsRenderer inputSchema={suggestedCandidatesCheckboxSchema} />
-			<JbListPrimaryCardActionButtons
+			<KbInputsRenderer inputSchema={suggestedCandidatesCheckboxSchema} />
+			<KbListPrimaryCardActionButtons
 				actionsCardSchema={suggestedActionsCardSchema}
+				isAllowedUserTypeToPerformAction={
+					isAllowedUserTypeToPerformAction
+				}
 			/>
 		</>
 	);

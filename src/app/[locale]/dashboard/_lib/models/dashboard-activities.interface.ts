@@ -1,7 +1,6 @@
 import {IJobseeker} from '@users/_lib/models/user.interface';
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
-import {IProcessLogComment} from '@/app/[locale]/jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/models/process-logs.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import {IProcessLogComment} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/models/process-logs.interface';
+import {IElasticResponse, ITranslatedEntity} from '@bloovo/web-core/ui';
 
 export interface IDashboardActivities extends IElasticResponse {
 	docs: IDashboardActivity[];

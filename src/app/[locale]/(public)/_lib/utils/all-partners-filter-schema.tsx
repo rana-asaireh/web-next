@@ -1,15 +1,15 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
 
 export const getAllPartnersFilterSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => [
+}): IKbPrimaryFiltersSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
-		name: 'companyName',
+		name: 'employerName',
 		accordianLabel: 'partner_name',
 		placeholder: t('enter_partner_name'),
 		isDebounced: true

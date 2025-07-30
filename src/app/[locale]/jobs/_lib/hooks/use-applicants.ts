@@ -1,7 +1,7 @@
 import {Dispatch, SetStateAction, useState} from 'react';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IApplicant} from '../models/applicant.interface';
-import useJbFetch from '@hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useApplicants = (): {
 	applicantData: IApplicant | null;
@@ -12,7 +12,7 @@ export const useApplicants = (): {
 	const [applicantId, setApplicantId] = useState<string | undefined>(
 		undefined
 	);
-	const {data, error} = useJbFetch<{data: IApplicant}>({
+	const {data, error} = useKbFetch<{data: IApplicant}>({
 		url: `${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${applicantId}`,
 		shouldHitApi: !!applicantId
 	});

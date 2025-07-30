@@ -1,19 +1,16 @@
 import React from 'react';
 import {Box, Text} from '@mantine/core';
-import {useForm, SubmitHandler, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import ForgetPasswordInputs from './forget-password-inputs';
-import {IJbButton} from '@/core/ui/components/jb-button/models/jb-button.interface';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {getForgetPasswordInputSchema} from '@auth/_lib/utils/forget-password-inputs-schema';
-import {createZodSchema} from '@/core/utils/validations/schema-validations/form-schema.validation';
-import {zodResolver} from '@hookform/resolvers/zod';
 import {useTranslations} from 'next-intl';
 import {IForgetPasswordPayload} from '@auth/_lib/models/forget-password.interface';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
 import {useForgetPassword} from '@auth/_lib/hooks/use-forget-password';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {RecaptchaActionEnum} from '@/core/models/recaptcha.enum';
-import useRecaptcha from '@/core/hooks/use-recaptcha';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {RecaptchaActionEnum} from '@core-adapter/_lib/constant/recaptcha.enum';
+import useRecaptcha from '@core-adapter/_lib/hooks/use-recaptcha';
+import {IKbButton, KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const ForgetPasswordForm = (): React.ReactElement => {
 	const t = useTranslations('auth');
@@ -22,29 +19,28 @@ const ForgetPasswordForm = (): React.ReactElement => {
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.FORGET_PASSWORD
 	});
-	const forgetPasswordButtonSchema: IJbButton = {
+	const forgetPasswordButtonSchema: IKbButton = {
 		type: 'submit',
 		label: t('submit'),
 		loading: loading,
 		disabled: loading
 	};
 
-	const methods = useForm<IForgetPasswordPayload>({
-		resolver: zodResolver(
-			createZodSchema({
-				inputSchema: forgetPasswordSchema,
-				validateDependencyFields: true
-			})
-		)
+	const methods = useZodForm<IForgetPasswordPayload>({
+		inputSchema: forgetPasswordSchema,
+		validateDependencyFields: true
 	});
 
 	const {
 		formState: {isValid}
 	} = methods;
 
-	const onSubmit: SubmitHandler<IForgetPasswordPayload> = async (data) => {
+	const onSubmit = async (data: IForgetPasswordPayload) => {
 		executeRecaptcha().then(async (recaptchaToken: string) => {
-			await forgetPassword({data, recaptchaToken});
+			await forgetPassword({
+				data,
+				recaptchaToken
+			});
 		});
 	};
 
@@ -56,15 +52,15 @@ const ForgetPasswordForm = (): React.ReactElement => {
 				/>
 				{error?.message && (
 					<Box mt="lg">
-						<JbBlockquoteMessage>
+						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{error?.message}
 							</Text>
-						</JbBlockquoteMessage>
+						</KbBlockquoteMessage>
 					</Box>
 				)}
 				<Box mt="lg">
-					<JbButton
+					<KbButton
 						schema={{
 							...forgetPasswordButtonSchema,
 							disabled: !isValid

@@ -1,18 +1,24 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getInterviewCalendarTypeSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-calendar-type-schema';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
 const InterviewCalendarTypeForm = (): React.ReactNode => {
 	const t = useTranslations('hiring_process');
-	const interviewCalendarTypeForm = getInterviewCalendarTypeSchema({t});
+	const {lookupType} = useUserLookupType();
+
+	const interviewCalendarTypeForm = getInterviewCalendarTypeSchema({
+		t,
+		lookupType
+	});
 
 	return (
 		<>
 			{interviewCalendarTypeForm?.map((input) => {
 				return (
-					<JbInputsRenderer key={input.name} inputSchema={input} />
+					<KbInputsRenderer key={input.name} inputSchema={input} />
 				);
 			})}
 		</>

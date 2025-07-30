@@ -6,15 +6,15 @@ import {useApplicants} from '@jobs/_lib/hooks/use-applicants';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {IJobDoc} from '@jobs/_lib/models/job-doc';
 import {useParams} from 'next/navigation';
-import {IJbStepperTab} from '@core/ui/components/jb-stepper/models/stepper-tab.interface';
 import {useLocale} from 'next-intl';
-import {LANGUAGES} from '@core/models/core.type';
 import {IJobApplication} from '@jobs/_lib/models/job-applications';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 export const useInternalStages = (): {
 	jobPostId: string | null;
 	currentStage: IStage | undefined;
-	activeTab: IJbStepperTab | undefined;
+	activeTab: IKbStepperTab | undefined;
 	stagesClone: IStageClone[] | undefined;
 	jobPost: IJobDoc | null;
 	applicant: IApplicant | null;
@@ -25,15 +25,15 @@ export const useInternalStages = (): {
 	currentActiveStageLabel: string;
 	isJobseekerDeleted: boolean;
 	setCurrentStage: Dispatch<SetStateAction<IStage | undefined>>;
-	setActiveTab: Dispatch<SetStateAction<IJbStepperTab | undefined>>;
+	setActiveTab: Dispatch<SetStateAction<IKbStepperTab | undefined>>;
 	formatInternalStagesStepperList: (args: {
 		stagesClone?: IStageClone[];
-	}) => IJbStepperTab[];
+	}) => IKbStepperTab[];
 } => {
 	const [currentStage, setCurrentStage] = useState<IStage | undefined>(
 		undefined
 	);
-	const [activeTab, setActiveTab] = useState<IJbStepperTab | undefined>(
+	const [activeTab, setActiveTab] = useState<IKbStepperTab | undefined>(
 		undefined
 	);
 	const [stagesClone, setStagesClone] = useState<IStageClone[] | undefined>(
@@ -45,13 +45,13 @@ export const useInternalStages = (): {
 	const [applicant, setApplicant] = useState<IApplicant | null>(null);
 	const params = useParams();
 	const applicationId = params?.['application-id'];
-	const lang = useLocale().toUpperCase() as LANGUAGES;
+	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 
 	const formatInternalStagesStepperList = ({
 		stagesClone
 	}: {
 		stagesClone?: IStageClone[];
-	}): IJbStepperTab[] => {
+	}): IKbStepperTab[] => {
 		return (
 			stagesClone?.map(({_id, translations, name, action}) => ({
 				_id,
@@ -61,7 +61,7 @@ export const useInternalStages = (): {
 		);
 	};
 
-	const getActiveTabToPreview = ({tabsList}: {tabsList: IJbStepperTab[]}) => {
+	const getActiveTabToPreview = ({tabsList}: {tabsList: IKbStepperTab[]}) => {
 		return tabsList.find((tab) => tab._id === currentStage?.stage?._id);
 	};
 
@@ -70,7 +70,7 @@ export const useInternalStages = (): {
 		activeTab
 	}: {
 		currentStage: IStage | undefined;
-		activeTab?: IJbStepperTab;
+		activeTab?: IKbStepperTab;
 	}): string => {
 		const currentStageObject = currentStage?.stage;
 		const currentStageObjectLabel = activeTab?._id

@@ -14,14 +14,14 @@ import {
 } from '@users/_lib/utils/jobseeker-profile';
 import {useLocale, useTranslations} from 'next-intl';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import MiniCvProfileCardWrapper from '../mini-cv-card/mini-cv-profile-card-wrapper/mini-cv-profile-card-wrapper';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useParams} from 'next/navigation';
 import JobseekerCertificates from '@users/_lib/components/jobseeker/jobseeker-certificates/jobseeker-certificates';
 import JobseekerProjects from '@users/_lib/components/jobseeker/jobseeker-projects/jobseeker-projects';
 import JobseekerOtherExperiences from '@users/_lib/components/jobseeker/jobseeker-other-experiences/jobseeker-other-experiences';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const JobseekerProfileWrapper = ({
 	applicantId
@@ -32,7 +32,7 @@ const JobseekerProfileWrapper = ({
 	const locale = useLocale();
 	const params = useParams();
 	const jobseekerId = params?.['jobseekerId'] as string;
-	const {data: applicantData} = useJbFetch<{data: IApplicant} | undefined>({
+	const {data: applicantData} = useKbFetch<{data: IApplicant} | undefined>({
 		url: `${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${jobseekerId || applicantId}`,
 		shouldHitApi: !!(jobseekerId || applicantId)
 	});

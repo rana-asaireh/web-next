@@ -6,16 +6,16 @@ import JobsListLoading from '@jobs/list/loading';
 import JobsList from '@jobs/_lib/components/jobs-list/jobs-list';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import JobsListWrapper from '@jobs/_lib/components/jobs-list/jobs-list-wrapper';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
 import {IJobsList} from '@jobs/_lib/models/jobs-list';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
-import JbNoResultWrapper from '@/core/ui/components/jb-no-result-found/jb-no-result-wrapper';
 import {useTranslations} from 'next-intl';
 import ListCountPreview from '@jobs/_lib/components/list-count-preview/list-count-preview';
 import React from 'react';
-import PrimaryFilterCardWrapper from '@/core/ui/components/jb-primary-filter/primary-filter-card-wrapper';
 import {jobsListPrimaryFilterSchema} from '../_lib/utils/jobs-list-primary-filter-schema';
 import JobsTopBar from '@jobs/_lib/components/jobs-top-bar/jobs-top-bar';
+import {KbPrimaryFilterCardWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-primary-filter-card-wrapper';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {KbNoResultWrapper} from '@bloovo/web-core/ui';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 const Jobs = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -24,16 +24,16 @@ const Jobs = (props: {
 	const t = useTranslations('filter');
 	const jobsTranslation = useTranslations('jobs');
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data, isLoading} = useJbFetch<IJobsList>({
+	const {data, isLoading} = useKbFetch<IJobsList>({
 		url: `${JOBS_API_LINKS.JOBS_LIST}${queryString}`
 	});
 
 	return (
 		<Grid>
 			<GridCol span={{xs: 5, lg: 3}} pe={0}>
-				<PrimaryFilterCardWrapper
+				<KbPrimaryFilterCardWrapper
 					filterSchema={jobsListPrimaryFilterSchema({t})}
-					searchParams={searchParams}
+					searchParamsUrl={searchParams}
 					apiLink={JOBS_API_LINKS.JOBS_LIST}
 				/>
 			</GridCol>
@@ -52,7 +52,7 @@ const Jobs = (props: {
 						</JobsListWrapper>
 					)}
 					{isLoading && <JobsListLoading />}
-					{!data?.docs?.length && !isLoading && <JbNoResultWrapper />}
+					{!data?.docs?.length && !isLoading && <KbNoResultWrapper />}
 				</Stack>
 			</GridCol>
 		</Grid>

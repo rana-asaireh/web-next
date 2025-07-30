@@ -1,7 +1,7 @@
 'use client';
 
-import JbError from '@/core/ui/components/jb-error/jb-error';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbError} from '@bloovo/web-core/ui';
 import {Box, Text} from '@mantine/core';
 
 export default function Error({
@@ -11,9 +11,9 @@ export default function Error({
 }): React.ReactNode {
 	return (
 		<Box>
-			<JbError>
+			<KbError>
 				<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
-			</JbError>
+			</KbError>
 		</Box>
 	);
 }

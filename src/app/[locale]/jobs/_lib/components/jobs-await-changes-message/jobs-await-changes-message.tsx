@@ -1,7 +1,7 @@
 import React from 'react';
 import {Text} from '@mantine/core';
-import {formatDate} from '@core/utils/time';
 import {useLocale, useTranslations} from 'next-intl';
+import {formatDate} from '@bloovo/web-core/utils';
 
 export const JobsAwaitChangesMessage = ({
 	updatedAt,

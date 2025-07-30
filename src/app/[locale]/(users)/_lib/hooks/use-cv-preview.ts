@@ -1,7 +1,10 @@
 import {useState} from 'react';
-import {getStreamableFileUrl, previewFile} from '@/core/utils/files';
-import {showWarningToast} from '@/core/utils/notifications';
 import {useTranslations} from 'next-intl';
+import {
+	getStreamableFileUrl,
+	showWarningToast,
+	previewFile
+} from '@bloovo/web-core/utils';
 
 const useCvPreview = ({
 	cv

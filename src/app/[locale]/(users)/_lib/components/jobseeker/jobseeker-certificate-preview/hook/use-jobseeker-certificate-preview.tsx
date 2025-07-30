@@ -1,7 +1,10 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	getStreamableFileUrl,
+	previewFile,
+	showWarningToast
+} from '@bloovo/web-core/utils';
 import {useState} from 'react';
-import {getStreamableFileUrl, previewFile} from '@/core/utils/files';
-import {showWarningToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 
 const useJobseekerCertificatePreview = ({
 	certificateId,

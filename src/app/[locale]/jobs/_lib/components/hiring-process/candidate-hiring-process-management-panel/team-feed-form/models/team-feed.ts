@@ -1,4 +1,4 @@
-import {ITranslations} from '@core/ui/components/models/translation.interface';
+import {ITranslations} from '@bloovo/web-core/ui';
 import {IProcessLogCreatedBy} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/models/process-logs.interface';
 
 export interface ITeamFeed {

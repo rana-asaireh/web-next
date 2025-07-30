@@ -1,13 +1,16 @@
 import {useState, useEffect} from 'react';
 import {IProcessLogComment} from '../models/process-logs.interface';
-import {ITranslateFunction} from '@/core/models/translation.interface';
 import {PROCESS_LOG_FILE_ACTIONS} from '@jobs/_lib/constants/hiring-process';
 import {useLocale} from 'next-intl';
 import {formatProcessLogValueBasedOnType} from '@jobs/_lib/utils/process-logs';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
-import {API_LINKS} from '@/core/ui/components/jb-inputs/jb-file-input/constants/api';
-import {convertArrayToString, getNameTranslation} from '@/core/utils/general';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {API_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslations} from '@bloovo/web-core/ui';
+import {
+	getFieldTranslation,
+	convertArrayToString
+} from '@bloovo/web-core/utils';
 
 export const useLogsDetails = ({
 	log,
@@ -32,16 +35,16 @@ export const useLogsDetails = ({
 		url: string | undefined;
 	}>({url: undefined});
 	const {action, details, source, destination} = log;
-	const logSource = getNameTranslation({
+	const logSource = getFieldTranslation({
 		field: source,
 		locale
 	});
-	const logDestination = getNameTranslation({
+	const logDestination = getFieldTranslation({
 		field: destination,
 		locale
 	});
 
-	const {data} = useJbFetch<string>({
+	const {data} = useKbFetch<string>({
 		url: `${API_LINKS.FILE_UPLOAD}/${details?.value}`,
 		shouldHitApi: !!(details && PROCESS_LOG_FILE_ACTIONS.includes(action))
 	});

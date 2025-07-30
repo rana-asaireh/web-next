@@ -1,10 +1,13 @@
 import {
-	ITranslateFunction,
-	LanguagesAbbreviations
-} from '@/core/models/translation.interface';
+	LanguagesAbbreviations,
+	ITranslateFunction
+} from '@bloovo/web-core/models';
+import {
+	isValidDateString,
+	convertArrayToString,
+	formatDate
+} from '@bloovo/web-core/utils';
 import {IProcessLogStage} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/models/process-logs.interface';
-import {formatDate, isValidDateString} from '@/core/utils/time';
-import {convertArrayToString} from '@/core/utils/general';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 
 export const getProcessLogStage = ({

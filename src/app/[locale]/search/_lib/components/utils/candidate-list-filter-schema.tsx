@@ -1,13 +1,12 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {PRIMARY_FILTER_ACTIONS} from '@/core/constants/filter';
+import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
 
 export const getCandidateListFilterSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => {
+}): IKbPrimaryFiltersSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.CHECKBOX,

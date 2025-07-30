@@ -1,5 +1,5 @@
-import {infoColorsArray, miscColorsArray} from '@/core/ui/theme/constants';
-import {ISectionAndLabelColor} from '@locale/dashboard/_lib/models/dashboard-progress-with-legend.interface';
+import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
+import {ISectionAndLabelColor} from '@dashboard/_lib/models/dashboard-progress-with-legend.interface';
 
 const useDashboardProgressWithLegend = ({
 	values

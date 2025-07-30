@@ -1,10 +1,10 @@
 import React, {ReactNode} from 'react';
-import JbLink from '@core/ui/components/jb-link/jb-link';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {Text} from '@mantine/core';
-import {getActiveLinkStyle} from '@core/utils/links';
 import {usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
+import {getActiveLinkStyle} from '@bloovo/web-core/utils';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const AuthUnauthorizedLinks = ({
 	size = 'lg',
@@ -27,12 +27,12 @@ const AuthUnauthorizedLinks = ({
 
 	return (
 		<>
-			<JbLink href={ROUTES.LOGIN}>
+			<KbLink href={ROUTES.LOGIN}>
 				<Text fz={size} c={loginLinkStyle} onClick={onClose}>
 					{t('sign_in')}
 				</Text>
-			</JbLink>
-			<JbLink href={ROUTES.SIGN_UP}>
+			</KbLink>
+			<KbLink href={ROUTES.SIGN_UP}>
 				<Text
 					onClick={onClose}
 					fz={size}
@@ -47,7 +47,7 @@ const AuthUnauthorizedLinks = ({
 				>
 					{t('register')}
 				</Text>
-			</JbLink>
+			</KbLink>
 		</>
 	);
 };

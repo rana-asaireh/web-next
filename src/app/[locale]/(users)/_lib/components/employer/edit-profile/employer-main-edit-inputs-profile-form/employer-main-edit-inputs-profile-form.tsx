@@ -1,8 +1,8 @@
 import React, {ReactElement} from 'react';
 import {Box, Divider, Grid, GridCol, Text} from '@mantine/core';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import SocialMediaForm from '@users/_lib/components/employer/edit-profile/social-media-form/social-media-form';
 import {IEmployerMainEditInputsProfileFormProps} from '@users/_lib/models/employer-main-edit-inputs-profile-form.interface';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 function EmployerMainEditInputsProfileForm({
 	sections,
@@ -25,7 +25,7 @@ function EmployerMainEditInputsProfileForm({
 									span={inputSchema.columnsSpan}
 									key={inputSchema.name}
 								>
-									<JbInputsRenderer
+									<KbInputsRenderer
 										inputSchema={inputSchema}
 										onFileUploadStart={onFileUploadStart}
 										onFileUploadEnd={onFileUploadEnd}

@@ -1,12 +1,11 @@
 import {useState} from 'react';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {ISignUpPayload} from '@auth/_lib/models/signup.interface';
 import {useRouter} from 'next/navigation';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {generateOptionsWithRecaptcha} from '@/core/utils/recaptcha';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
 
 export const useEmployerSignUp = (): {
 	loading: boolean;
@@ -35,7 +34,7 @@ export const useEmployerSignUp = (): {
 			recaptchaToken
 		});
 
-		return (await jbFetch(API_LINKS.EMPLOYER_SIGN_UP, options)) as unknown;
+		return (await kbFetch(API_LINKS.EMPLOYER_SIGN_UP, options)) as unknown;
 	};
 
 	const signUp = async ({

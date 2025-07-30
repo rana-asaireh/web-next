@@ -1,18 +1,20 @@
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {useEffect, useState} from 'react';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {FieldValues, useFormContext} from 'react-hook-form';
-import {prepareFormData} from '@/core/utils/other/form';
 import {useLocale} from 'next-intl';
-import {LANGUAGES} from '@/core/models/core.type';
-import {LOOKUP_TYPES} from '@/core/ui/components/jb-inputs/jb-lookup/constants/constants';
-import {deepMergeObjects} from '@/core/utils/general';
 import {UserType} from '@users/_lib/models/user.type';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {
+	deepMergeObjects,
+	kbFetch,
+	prepareFormData
+} from '@bloovo/web-core/utils';
+import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 
 const useJobTemplateDropdown = (): {
 	getDataByTemplateId: ({inputName}: {inputName: string}) => Promise<void>;
 } => {
-	const locale = useLocale().toUpperCase() as LANGUAGES;
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const {watch, reset, getValues} = useFormContext();
 	const [templateData, setTemplateData] = useState<Partial<FieldValues>>({});
 	const jobPostData = getValues();
@@ -20,7 +22,7 @@ const useJobTemplateDropdown = (): {
 	const getDataByTemplateId = async ({inputName}: {inputName: string}) => {
 		const templateId = watch(inputName);
 		if (!templateId) return;
-		const response = await jbFetch(
+		const response = await kbFetch(
 			JOB_TEMPLATES_LINKS.GET_JOB_TEMPLATE_DATA(templateId)
 		);
 		if (response) {
@@ -37,7 +39,7 @@ const useJobTemplateDropdown = (): {
 			prepareFormData(
 				cloneDataToView,
 				locale,
-				LOOKUP_TYPES.JOB_POST as UserType
+				LOOKUP_TYPES.ADMIN as UserType
 			);
 			reset(cloneDataToView, {
 				keepDirty: true

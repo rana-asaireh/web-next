@@ -1,12 +1,10 @@
 import {useState} from 'react';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {IChangePasswordPayload} from '@auth/_lib/models/change-password.interface';
 import {UseFormReturn} from 'react-hook-form';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {showSuccessToast} from '@/core/utils/notifications';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 export const UseChangePasswordForm = ({
 	methods
@@ -36,7 +34,7 @@ export const UseChangePasswordForm = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			await jbFetch(SETTINGS_API_LINKS.SETTINGS_CHANGE_PASSWORD, {
+			await kbFetch(SETTINGS_API_LINKS.SETTINGS_CHANGE_PASSWORD, {
 				method: 'PATCH',
 				payload
 			});

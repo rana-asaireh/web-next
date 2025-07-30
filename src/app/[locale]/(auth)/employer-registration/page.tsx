@@ -1,27 +1,31 @@
 'use client';
 
-import JbStepper from '@core/ui/components/jb-stepper/jb-stepper';
 import {ReactNode, useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {Box, Container, Group, Title, Text} from '@mantine/core';
 import EmployerRegistration from '@auth/_lib/components/complete-registration/employer-registration';
 import {getEmployerCompleteRegistrationInputSchema} from '../_lib/utils/registration-input-schema';
 import {getCompleteRegistrationSteps} from '@auth/_lib/utils/employer-complete-registration';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
 import {useSubmitCompleteRegistration} from '@auth/_lib/hooks/use-submit-complete-registration';
 import {API_LINKS} from '@auth/_lib/constants/apis';
-import useJbFetch from '@hooks/use-jb-fetch';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
 import {FieldValues} from 'react-hook-form';
 import {useSWRConfig} from 'swr';
-import useFileUpload from '@core/ui/components/jb-inputs/jb-file-input/hooks/use-file-upload';
+import {IKbButton, KbBlockquoteMessage, KbStepper} from '@bloovo/web-core/ui';
+import {useFileUpload} from '@bloovo/web-core/inputs';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
 
 export default function RegistrationForm(): ReactNode {
 	const [activeStep, setActiveStep] = useState(0);
 	const t = useTranslations('auth');
+	const {lookupType} = useUserLookupType();
 	const REGISTRATION_STEPS = getCompleteRegistrationSteps({t});
-	const inputsSchema = getEmployerCompleteRegistrationInputSchema({t});
+	const inputsSchema = getEmployerCompleteRegistrationInputSchema({
+		t,
+		lookupType
+	});
 	const {
 		error: SubmitError,
 		clearError,
@@ -29,10 +33,10 @@ export default function RegistrationForm(): ReactNode {
 		submitStep,
 		redirectToCompletedRegistrationCheckPoint
 	} = useSubmitCompleteRegistration();
-
+	const {generateTranslatedCompanyData} = useCompanyData();
 	const {mutate} = useSWRConfig();
 
-	const {data, error} = useJbFetch<IEmployer>({
+	const {data, error} = useKbFetch<IEmployer>({
 		url: API_LINKS.GET_REGISTRATION_VALUE
 	});
 
@@ -61,6 +65,14 @@ export default function RegistrationForm(): ReactNode {
 			visualInformation?: FieldValues;
 		};
 	}) => {
+		if (data.generalInformation) {
+			data.generalInformation = {
+				...data.generalInformation,
+				translations: generateTranslatedCompanyData({
+					companyData: data.generalInformation
+				})
+			};
+		}
 		const submitResponse = await submitStep({data});
 		clearError();
 		if (submitResponse && !SubmitError) {
@@ -79,7 +91,7 @@ export default function RegistrationForm(): ReactNode {
 
 	const {onFileUploadEnd, isUploading, onFileUploadStart} = useFileUpload();
 
-	const submitButtonSchema: IJbButton = {
+	const submitButtonSchema: IKbButton = {
 		label:
 			activeStep === REGISTRATION_STEPS.length - 1
 				? t('finish')
@@ -90,7 +102,7 @@ export default function RegistrationForm(): ReactNode {
 		type: 'submit'
 	};
 
-	const backButtonSchema: IJbButton = {
+	const backButtonSchema: IKbButton = {
 		label: t('back'),
 		fullWidth: true,
 		disabled: loading,
@@ -101,22 +113,22 @@ export default function RegistrationForm(): ReactNode {
 		<Container size="md" mih="100dvh" mt="xl" w="100%">
 			{error && (
 				<Box mb="lg">
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c="danger.5">{error.message}</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				</Box>
 			)}
 			{SubmitError?.message && (
 				<Box mb="lg">
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c="danger.5">{SubmitError.message}</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				</Box>
 			)}
 			{showRegistrationForm && (
 				<Group grow wrap="wrap" align="baseline">
 					<Title order={5}>{inputsSchema[activeStep]?.title}</Title>
-					<JbStepper
+					<KbStepper
 						size="md"
 						steps={REGISTRATION_STEPS}
 						active={activeStep}

@@ -1,10 +1,10 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
-import {InputSchema} from '@core/ui/components/models/input-base.type';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 import BroadcastForm from '@jobs/_lib/components/job-card/broadcast/broadcast-form';
+import {InputSchema} from '@bloovo/web-core/ui';
 
-jest.mock('@core/ui/components/jb-inputs-renderer/jb-inputs-renderer', () => ({
+jest.mock('@bloovo/web-core/ui', () => ({
 	__esModule: true,
 	default: ({inputSchema}: {inputSchema: InputSchema}) => (
 		<input placeholder={inputSchema.label} />

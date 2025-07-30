@@ -1,5 +1,5 @@
 import {Group, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const ListCountPreview = ({
 	number,

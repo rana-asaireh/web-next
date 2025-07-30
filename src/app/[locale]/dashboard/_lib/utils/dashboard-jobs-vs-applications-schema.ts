@@ -1,7 +1,6 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
-
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {formatNumber} from '@bloovo/web-core/utils';
 import {IDashboardJobsVsApplications} from '@dashboard/_lib/models/dashboard-jobs-vs-applications.interface';
-import {formatNumber} from '@/core/utils/general';
 
 const formatValueApplicationsStats = ({
 	value,

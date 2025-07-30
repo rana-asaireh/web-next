@@ -1,6 +1,14 @@
+import {IEntity} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
-import {IEntity} from '@core/models/general';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+
+export interface IProfileFileDetails {
+	_id: string;
+	fileDetails: {
+		name: string;
+		type: string;
+	};
+}
 
 export interface IUserInfo {
 	fullName: string;
@@ -31,4 +39,20 @@ export interface IJobseeker {
 	cv: string;
 	deleted: boolean;
 	email?: string;
+	isPasswordUpdated?: boolean;
+}
+
+export interface IProfileCV {
+	_id: string;
+	file: IProfileFileDetails;
+	cvType: string;
+	type: string;
+}
+
+export interface IProfileVideo {
+	_id: string;
+	file: IProfileFileDetails;
+	sequentialId: number;
+	thumbnail: string;
+	type: string;
 }

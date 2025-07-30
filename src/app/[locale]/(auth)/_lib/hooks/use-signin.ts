@@ -1,6 +1,5 @@
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {
@@ -11,11 +10,10 @@ import {
 	ISignInPayload,
 	ISignInEmployerResponse
 } from '@auth/_lib/models/signin.interface';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {generateOptionsWithRecaptcha} from '@/core/utils/recaptcha';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
 
 export const useSignIn = ({
 	t
@@ -48,7 +46,7 @@ export const useSignIn = ({
 			recaptchaToken
 		});
 
-		return (await jbFetch(
+		return (await kbFetch(
 			API_LINKS.LOGIN,
 			options
 		)) as ISignInEmployerResponse;
@@ -74,7 +72,8 @@ export const useSignIn = ({
 				completed,
 				confirmed,
 				permissions,
-				fullName
+				fullName,
+				translations
 			} = await handleSignIn({payload: data, recaptchaToken});
 
 			const {remember} = data;
@@ -92,9 +91,16 @@ export const useSignIn = ({
 					completed,
 					confirmed,
 					permissions,
-					fullName: fullName as string
+					fullName: fullName as string,
+					translations
 				});
-				redirectToAuthorizedRoute({router});
+				redirectToAuthorizedRoute({
+					router,
+					accessToken,
+					type,
+					completed,
+					permissions
+				});
 			} else if (!isThisValidUserType) {
 				// TODO: will be removed when have jobseeker
 				throw new Errors({errors: t('not_user')});

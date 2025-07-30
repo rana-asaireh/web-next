@@ -1,5 +1,5 @@
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isAdmin} from '@core/utils/admin';
+import {isAdmin} from '@users/_lib/utils/user-type';
 
 /**
  * Determines if the user has admin privileges to access the jobs list.

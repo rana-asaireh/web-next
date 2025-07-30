@@ -20,7 +20,7 @@ describe('EmployerProfileHead', () => {
 		expect(screen.getByText('edit_profile')).toBeInTheDocument();
 	});
 
-	it('should render JbButton with correct props', () => {
+	it('should render KbButton with correct props', () => {
 		renderWithProviders(<EmployerProfileHead />);
 
 		const button = screen.getByText('edit_profile');

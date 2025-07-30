@@ -1,12 +1,15 @@
 'use client';
 
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {Flex, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getAddNewJobTemplateButtonSchema} from '@settings/_lib/utils/job-templates-schema';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useJobTemplateItem} from '@settings/_lib/components/job-templates/hooks/use-job-template-item';
-import TopSearchPrimaryInput from '@/core/ui/components/jb-top-shared-bar/top-search-primary-input';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const JobTemplatesHeader = ({
 	revalidateApiKey
@@ -27,13 +30,21 @@ const JobTemplatesHeader = ({
 				<Title order={3}>{t('title')}</Title>
 				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
-					<JbButton
-						schema={getAddNewJobTemplateButtonSchema({t})}
-						onClick={onClickAddButton}
-					/>
+					<KbProtectedButton
+						requiredPermissions={[
+							USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
+							USER_PERMISSIONS.ADD_JOB_TEMPLATES
+						]}
+						allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+					>
+						<KbButton
+							schema={getAddNewJobTemplateButtonSchema({t})}
+							onClick={onClickAddButton}
+						/>
+					</KbProtectedButton>
 				</Flex>
 			</Flex>
-			<TopSearchPrimaryInput />
+			<KbTopSearchPrimaryInput />
 		</>
 	);
 };

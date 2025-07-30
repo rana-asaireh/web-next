@@ -1,12 +1,13 @@
-import {Badge, Group, Stack, Text, Title} from '@mantine/core';
+import {Badge, Group, Stack, Text} from '@mantine/core';
 import React from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {formatDateTime} from '@/core/utils/time';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IFeed, ITeamFeedStage} from './models/team-feed';
 import {getTeamFeedStage} from '@jobs/_lib/utils/hiring-process/team-feed';
 import classes from './styles/team-feed.module.css';
+import {formatDateTime} from '@bloovo/web-core/utils';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import ReviewerNameTitle from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/reviewer-name-title';
 
 const TeamFeedItemDetails = ({
 	feed,
@@ -27,10 +28,12 @@ const TeamFeedItemDetails = ({
 					locale: locale as LanguagesAbbreviations
 				})}
 			</Text>
-			<Title order={6} fz={15} fw={600} mb="sm">
-				{`${fullName} (${t(type?.toLowerCase())})`}
-			</Title>
+			<ReviewerNameTitle
+				primaryName={fullName}
+				secondaryInfo={t(type?.toLowerCase())}
+			/>
 			<Badge
+				mt="sm"
 				classNames={{label: classes.feedbackLabel}}
 				w="fit-content"
 				h="fit-content"

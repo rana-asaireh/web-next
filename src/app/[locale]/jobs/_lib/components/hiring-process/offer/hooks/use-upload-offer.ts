@@ -1,5 +1,4 @@
 import {useState} from 'react';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {
 	IOffer,
 	IOfferPayload
@@ -7,10 +6,11 @@ import {
 import {useParams} from 'next/navigation';
 import {HIRING_PROCESS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {revalidateProcessLogs} from '@jobs/_lib/utils/hiring-process/offer';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
 import {revalidateJobApplication} from '@jobs/_lib/utils/hiring-process/hiring-process';
-import {revalidateByExactMatchApiKeys} from '@/core/utils/swr';
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {kbFetch} from '@bloovo/web-core/utils';
 
 export const useUploadOffer = (): {
 	loading: boolean;
@@ -37,7 +37,7 @@ export const useUploadOffer = (): {
 	}: {
 		payload: IOfferPayload;
 	}): Promise<IOffer> => {
-		return await jbFetch(HIRING_PROCESS_API_LINKS.UPLOAD_OFFER, {
+		return await kbFetch(HIRING_PROCESS_API_LINKS.UPLOAD_OFFER, {
 			method: 'POST',
 			payload
 		});
@@ -49,7 +49,7 @@ export const useUploadOffer = (): {
 		offerId: string;
 	}): Promise<void> => {
 		setIsSharing(true);
-		await jbFetch(
+		await kbFetch(
 			HIRING_PROCESS_API_LINKS.SHARE_OFFER_WITH_CANDIDATE.replace(
 				'{offerId}',
 				offerId

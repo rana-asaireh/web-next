@@ -2,12 +2,12 @@ import {useDisclosure} from '@mantine/hooks';
 import EditTranslationDictionaryItemForm from '@settings/_lib/components/dictionary/dictionary-form/edit-translation-dictionary-form';
 import {useTranslations} from 'next-intl';
 import {IDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
-import JbCardActionButton from '@/core/ui/components/jb-card-action-button/jb-card-action-button';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
 import {IconPencilMinus, IconTrash} from '@tabler/icons-react';
 import {Flex, Text} from '@mantine/core';
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbCardActionButton, KbModal} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const DictionaryTableActions = ({
 	translationItem
@@ -37,12 +37,12 @@ const DictionaryTableActions = ({
 	return (
 		<>
 			<Flex wrap="nowrap" gap="sm">
-				<JbCardActionButton
+				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}
 					icon={IconPencilMinus}
 					onClick={openEditDictionaryModal}
 				/>
-				<JbCardActionButton
+				<KbCardActionButton
 					color={LAYOUT_COLORS.DANGER_4}
 					icon={IconTrash}
 					onClick={openDeleteDictionaryModal}
@@ -56,7 +56,7 @@ const DictionaryTableActions = ({
 				/>
 			)}
 			{isDeletedDictionaryModalOpen && (
-				<JbModal
+				<KbModal
 					modalSchema={{
 						size: 'sm',
 						growSubmitButtons: true,
@@ -67,9 +67,10 @@ const DictionaryTableActions = ({
 					opened={isDeletedDictionaryModalOpen}
 					setOpened={closeDeleteDictionaryModal}
 					onSubmitClick={deleteTranslationItem}
+					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 				>
 					<Text>{t('delete_dictionary_content')}</Text>
-				</JbModal>
+				</KbModal>
 			)}
 		</>
 	);

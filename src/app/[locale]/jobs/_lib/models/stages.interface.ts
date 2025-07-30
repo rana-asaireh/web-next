@@ -1,6 +1,8 @@
-import {ITranslations} from '@core/ui/components/models/translation.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {
+	InputSchema,
+	ITranslatedEntity,
+	ITranslations
+} from '@bloovo/web-core/ui';
 import {PRE_OFFER_STATUS} from '@jobs/_lib/constants/constants';
 
 export interface IStage {

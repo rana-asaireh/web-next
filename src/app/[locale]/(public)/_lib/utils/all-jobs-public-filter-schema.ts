@@ -1,15 +1,15 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import JbDropdownByApi from '@/core/ui/components/jb-dropdown-by-api/jb-dropdown-by-api';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbPrimaryFiltersSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
-import {LOOKUP_LINKS} from '@core/ui/components/jb-inputs/jb-lookup/constants/api';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const allPublicJobsFilterSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => [
+}): IKbPrimaryFiltersSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'jobTitle',
@@ -18,11 +18,12 @@ export const allPublicJobsFilterSchema = ({
 	},
 	{
 		inputType: INPUT_TYPE.SELECT,
+		SWRConfig,
 		name: 'employer',
 		accordianLabel: 'employer_name',
 		placeholder: t('employer_name_placeholder'),
 		isDebounced: true,
-		component: JbDropdownByApi,
+		component: KbDropdownByApi,
 		fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES,
 		multiselect: true
 	},

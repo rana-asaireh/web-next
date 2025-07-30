@@ -3,9 +3,8 @@ import {
 	extractUserPermissionsKeys,
 	hasPermissions
 } from '@users/_lib/utils/user-permissions';
-import {isEmployee} from '@users/employer/_guards/guard';
+import {isEmployer, isEmployee} from '@users/_lib/utils/user-type';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isEmployer} from '@users/jobseeker/_guards/guard';
 
 /**
  * Checks if the user is allowed to access employer search based on path and user details.

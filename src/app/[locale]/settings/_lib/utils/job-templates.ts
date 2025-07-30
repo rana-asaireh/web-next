@@ -1,4 +1,4 @@
-import {revalidateByBaseApiKeys} from '@/core/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {mutate} from 'swr';
 

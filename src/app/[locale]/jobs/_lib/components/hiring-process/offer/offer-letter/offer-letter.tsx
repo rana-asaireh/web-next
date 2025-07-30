@@ -1,12 +1,12 @@
 import {Box, Flex, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import OfferLetterForm from './offer-letter-form';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import OfferLetterDetails from './offer-letter-details';
 import {useFormContext} from 'react-hook-form';
 import useOfferLetters from '../hooks/use-offer-letters';
 import {OfferType} from '@jobs/_lib/components/hiring-process/models/hiring-process.type';
 import {OFFER_TYPES} from '@jobs/_lib/constants/hiring-process';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 const OfferLetter = ({
 	offerType,

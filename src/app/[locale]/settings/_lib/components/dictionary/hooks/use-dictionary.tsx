@@ -1,4 +1,3 @@
-import {IJbTableBodyRow} from '@/core/ui/components/jb-table/models/jb-table.interface';
 import {
 	IDictionaries,
 	IDictionary,
@@ -6,24 +5,27 @@ import {
 } from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {FieldValues} from 'react-hook-form';
 import {useLocale} from 'next-intl';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import DictionaryTableActions from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table-actions';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
-import useError from '@/core/hooks/use-error';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
-import {Errors} from '@/core/models/error.class';
 import {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {revalidateByBaseApiKeys} from '@/core/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	getCategoriesTranslation,
 	getMessagesTranslationFromFilesBasedOnLocale
-} from '@/core/utils/i18n';
-import {LANGUAGES} from '@/core/constants/general';
-import {showSuccessToast} from '@/core/utils/notifications';
+} from '@/i18n/utils/i18n';
 import {useTranslations} from 'next-intl';
-import {getNameTranslation, getWrappedBidiText} from '@/core/utils/general';
+import {useError} from '@bloovo/web-core/hooks';
+import {LanguagesAbbreviations, Errors} from '@bloovo/web-core/models';
+import {IKbTableBodyRow} from '@bloovo/web-core/ui';
+import {
+	getFieldTranslation,
+	getWrappedBidiText,
+	kbFetch,
+	showSuccessToast
+} from '@bloovo/web-core/utils';
+import {LANGUAGES} from '@bloovo/web-core/constants';
 
 const useDictionary = (): IUseDictionary => {
 	const t = useTranslations('settings_dictionary');
@@ -38,7 +40,7 @@ const useDictionary = (): IUseDictionary => {
 	const dictionaryTranslationApi = `${DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS}?${queryString}`;
 
 	const {data: dictionaryData, isLoading: loadingDictionary} =
-		useJbFetch<IDictionaries>({url: dictionaryTranslationApi});
+		useKbFetch<IDictionaries>({url: dictionaryTranslationApi});
 
 	const addTranslationDictionaryItem = async ({
 		fieldData,
@@ -50,7 +52,7 @@ const useDictionary = (): IUseDictionary => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
-			await jbFetch(DICTIONARY_LINKS.CREATE_DICTIONARY_TRANSLATIONS, {
+			await kbFetch(DICTIONARY_LINKS.CREATE_DICTIONARY_TRANSLATIONS, {
 				method: 'POST',
 				payload: {...fieldData}
 			});
@@ -79,7 +81,7 @@ const useDictionary = (): IUseDictionary => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
-			await jbFetch(DICTIONARY_LINKS.EDIT_DICTIONARY_TRANSLATIONS(id), {
+			await kbFetch(DICTIONARY_LINKS.EDIT_DICTIONARY_TRANSLATIONS(id), {
 				method: 'PUT',
 				payload: {...fieldData}
 			});
@@ -106,7 +108,7 @@ const useDictionary = (): IUseDictionary => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
-			await jbFetch(DICTIONARY_LINKS.DELETE_DICTIONARY_TRANSLATIONS(id), {
+			await kbFetch(DICTIONARY_LINKS.DELETE_DICTIONARY_TRANSLATIONS(id), {
 				method: 'DELETE'
 			});
 			await revalidateTranslationData();
@@ -132,7 +134,7 @@ const useDictionary = (): IUseDictionary => {
 		data
 	}: {
 		data: IDictionary[];
-	}): IJbTableBodyRow =>
+	}): IKbTableBodyRow =>
 		data.length
 			? data.map((item) => getDictionaryTableRowData({item}))
 			: [];
@@ -143,7 +145,7 @@ const useDictionary = (): IUseDictionary => {
 		return [
 			{
 				key: 'category',
-				value: getNameTranslation({
+				value: getFieldTranslation({
 					field: category,
 					locale
 				})
@@ -189,9 +191,12 @@ const useDictionary = (): IUseDictionary => {
 				}
 			};
 
-			await jbFetch(DICTIONARY_LINKS.SYNC_TRANSLATION, {
+			await kbFetch(DICTIONARY_LINKS.SYNC_TRANSLATION, {
 				method: 'PUT',
 				payload: {...body}
+			});
+			showSuccessToast({
+				message: t('synced_successfully_message')
 			});
 			await revalidateTranslationData();
 		} finally {

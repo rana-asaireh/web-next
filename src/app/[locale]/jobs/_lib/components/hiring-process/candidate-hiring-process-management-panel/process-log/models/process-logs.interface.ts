@@ -1,7 +1,4 @@
-import {
-	ITranslatedEntity,
-	ITranslations
-} from '@core/ui/components/models/translation.interface';
+import {ITranslatedEntity, ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 
 export interface IProcessLog {
@@ -35,4 +32,5 @@ export interface IProcessLogCreatedBy {
 	companyName?: string;
 	fullName?: string;
 	type: UserType;
+	translations?: ITranslations;
 }

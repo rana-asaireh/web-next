@@ -4,11 +4,11 @@ import React, {useState, useEffect} from 'react';
 import {Center, ThemeIcon} from '@mantine/core';
 import Image from 'next/image';
 import classes from './styles/employer-profile-cover.module.css';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
 import {IconPhotoFilled} from '@tabler/icons-react';
-import {getStreamableFileUrl} from '@core/utils/files';
 import useFetchEmployerData from '@users/_lib/hooks/use-fetch-employer-data';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 
 const EmployerProfileCoverPicture: React.FC = () => {
 	const {employerData} = useFetchEmployerData();

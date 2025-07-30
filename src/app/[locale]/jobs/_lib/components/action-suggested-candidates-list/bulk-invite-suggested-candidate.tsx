@@ -1,16 +1,16 @@
 'use client';
 
 import React from 'react';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
-import JbButton from '@core/ui/components/jb-button/jb-button';
 import {IconUsersPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import useBulkInviteSuggestedCandidate from '@jobs/_lib/components/action-suggested-candidates-list/hook/use-bulk-invite-suggested-candidate';
 import InviteCandidatesToJobFormConfirmation from '@jobs/_lib/components/invite-candidates-to-job-form-confirmation/invite-candidates-to-job-form-confirmation';
 import useInviteSuggestedDisabled from '@jobs/_lib/hooks/use-invite-suggested-disabled';
-import useGetSelectAllPagesCheckbox from '@hooks/use-get-select-all-pages-checkbox';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useGetSelectAllPagesCheckbox} from '@bloovo/web-core/hooks';
+import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
 const BulkInviteSuggestedCandidate = ({
 	jobPost = ''
@@ -31,16 +31,11 @@ const BulkInviteSuggestedCandidate = ({
 		jobPost
 	});
 
-	const bulkInviteCandidateButtonProps: IJbButton = {
+	const bulkInviteCandidateButtonProps: IKbButton = {
 		leftSection: <IconUsersPlus size={18} />,
 		variant: 'linkOutline',
 		label: t('invite_selected_candidates'),
-		disabled: isInviteToApplyDisabled,
-		requiredPermissions: [
-			USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES,
-			USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
-		],
-		allowedUserTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+		disabled: isInviteToApplyDisabled
 	};
 	const handleFormSubmit = () => {
 		handleSubmitBulkInviteSuggestedCandidateModal({
@@ -54,10 +49,20 @@ const BulkInviteSuggestedCandidate = ({
 
 	return (
 		<>
-			<JbButton
-				schema={{...bulkInviteCandidateButtonProps}}
-				onClick={() => setOpenedBulkInviteSuggestedCandidateModal(true)}
-			></JbButton>
+			<KbProtectedButton
+				requiredPermissions={[
+					USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES,
+					USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
+				]}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			>
+				<KbButton
+					schema={{...bulkInviteCandidateButtonProps}}
+					onClick={() =>
+						setOpenedBulkInviteSuggestedCandidateModal(true)
+					}
+				></KbButton>
+			</KbProtectedButton>
 
 			<InviteCandidatesToJobFormConfirmation
 				message={t(

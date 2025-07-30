@@ -1,14 +1,13 @@
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {IEmployeePayload} from '../models/roles-permissions.interface';
 import {EMPLOYEES_APIS} from '../constants/apis';
 import {useState} from 'react';
 import {IEmployee} from '../models/employee.interface';
-import useError from '@hooks/use-error';
-import {Errors} from '@core/models/error.class';
 import {useRouter} from 'next/navigation';
 import {EMPLOYEES_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import {revalidateEmployeesList} from '../utils/employee';
-import {extractAllKeys} from '@/core/utils/general';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {extractAllKeys, kbFetch} from '@bloovo/web-core/utils';
 
 const useSubmitEmployee = (): {
 	error: Errors | null;
@@ -66,7 +65,7 @@ const useSubmitEmployee = (): {
 		setLoading(true);
 		const roles = payload?.roles;
 		try {
-			const response = await jbFetch<IEmployee>(
+			const response = await kbFetch<IEmployee>(
 				isEditMode
 					? EMPLOYEES_APIS.EDIT_EMPLOYEE.replace(
 						'{id}',

@@ -1,15 +1,17 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {IJbPrimaryFiltersSchema} from '@/core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	IKbPrimaryFiltersSchema,
+	ITranslatedEntity,
+	IKbOption
+} from '@bloovo/web-core/ui';
 import {getJobStatusId} from '@jobs/_lib/utils/job-submit';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
 
 export const getJobsAdminFilterFormSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => {
+}): IKbPrimaryFiltersSchema[] => {
 	return [
 		{
 			name: 'jobTitle',
@@ -78,7 +80,7 @@ export const getJobsStatusOptions = ({
 }: {
 	t: ITranslateFunction;
 	jobStatus?: ITranslatedEntity[];
-}): IJbOption[] => {
+}): IKbOption[] => {
 	return [
 		{id: 'all', value: 'null', label: t('all')},
 		{

@@ -1,16 +1,16 @@
 import React, {ReactNode} from 'react';
 import {Title, Center, Text, Container} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconMailForward} from '@tabler/icons-react';
 import EmailCheckPointUserEmail from '@emails/_lib/components/email-checkpoint/email-checkpoint-user-email';
-import JbPageFeedback from '@/core/ui/components/jb-page-feedback/jb-page-feedback';
+import KbPageFeedback from '@emails/_lib/components/kb-page-feedback/kb-page-feedback';
 
 const EmailCheckpointWrapper = (): ReactNode => {
 	const t = useTranslations('auth');
 
 	return (
-		<JbPageFeedback
+		<KbPageFeedback
 			title={
 				<Title order={3} c={LAYOUT_COLORS.HEADING}>
 					{t('check_your_email')}

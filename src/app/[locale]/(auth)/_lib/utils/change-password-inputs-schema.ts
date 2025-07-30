@@ -1,9 +1,9 @@
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import {
 	PASSWORD_REGEX_PATTERN,
 	PASSWORD_ACCEPTANCE_LIST
 } from '@auth/_lib/constants/constants';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getChangePasswordInputSchema = ({
 	t

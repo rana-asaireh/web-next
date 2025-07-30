@@ -1,4 +1,4 @@
-import {useScreen} from '@hooks/use-screen';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 export const usePublicJobsList = (): {slidesToScroll: number} => {
 	const {isSmallScreen, isMediumScreen} = useScreen();

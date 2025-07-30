@@ -1,8 +1,9 @@
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
-import {INPUT_TYPE} from '@/core/constants/inputs.constant';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import {IconChevronDown} from '@tabler/icons-react';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getOfferLetterTemplateSchema = ({
 	t
@@ -12,6 +13,7 @@ export const getOfferLetterTemplateSchema = ({
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
+			SWRConfig,
 			name: 'offer_letter_template',
 			label: t('offer_letter'),
 			placeholder: t('select'),

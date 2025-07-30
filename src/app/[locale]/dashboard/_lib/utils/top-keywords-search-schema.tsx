@@ -1,7 +1,7 @@
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import {IconSearch} from '@tabler/icons-react';
-import {IconSizeValues} from '@core/ui/theme/constants';
+import {IconSizeValues} from '@bloovo/web-core/theme';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getTopSearchPrimaryInputSchema = ({
 	t

@@ -1,3 +1,5 @@
+'use client';
+
 import AuthWrapper from '@auth/_lib/components/auth-wrapper/auth-wrapper';
 import LoginFormNote from '@auth/_lib/components/login/login-form-note';
 import AuthFormsCard from '@auth/_lib/components/auth-forms-card/auth-forms-card';
@@ -6,7 +8,7 @@ import AuthCardHeader from '@auth/_lib/components/auth-card-header/auth-card-hea
 import {useTranslations} from 'next-intl';
 import LoginForm from '@auth/_lib/components/login/login-form';
 import React from 'react';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const Login: React.FC = () => {
 	const t = useTranslations('auth');

@@ -1,6 +1,4 @@
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
-import {SCREEN_LG_SIZE} from '@/core/ui/theme/constants';
+import {SCREEN_LG_SIZE} from '@bloovo/web-core/theme';
 import {Box, Flex} from '@mantine/core';
 import {useViewportSize} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
@@ -10,7 +8,9 @@ import useMoveToStage from '@jobs/_lib/components/hiring-process/hiring-process-
 import {MoveToStageModalBody} from '@jobs/_lib/components/hiring-process/hiring-process-action-stage/move-to-stage-modal-body/move-to-stage-modal-body';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@/core/constants/general';
+import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbButton, KbModal} from '@bloovo/web-core/ui';
 
 const HiringProcessActionStage = ({
 	children,
@@ -51,28 +51,33 @@ const HiringProcessActionStage = ({
 					{children}
 					{nextStageName && !disabled && (
 						<Box ps={{base: 0, lg: 'xs'}}>
-							<JbButton
-								schema={{
-									fullWidth: isFullWidth,
-									label: t('move_to', {stage: nextStageName}),
-									disabled: loading,
-									requiredPermissions: [
-										USER_PERMISSIONS.MOVE_CANDIDATE_TO_NEXT_STAGE
-									],
-									allowedUserTypes: [USER_TYPE.EMPLOYER]
-								}}
-								onClick={() => {
-									setSelectedStageToBeMovedTo({
-										stageName: nextStageName,
-										isUnsuccessful: false
-									});
-									setOpenMoveToStageModal(true);
-								}}
-							/>
+							<KbProtectedButton
+								requiredPermissions={[
+									USER_PERMISSIONS.MOVE_CANDIDATE_TO_NEXT_STAGE
+								]}
+								allowedUserTypes={[USER_TYPE.EMPLOYER]}
+							>
+								<KbButton
+									schema={{
+										fullWidth: isFullWidth,
+										label: t('move_to', {
+											stage: nextStageName
+										}),
+										disabled: loading
+									}}
+									onClick={() => {
+										setSelectedStageToBeMovedTo({
+											stageName: nextStageName,
+											isUnsuccessful: false
+										});
+										setOpenMoveToStageModal(true);
+									}}
+								/>
+							</KbProtectedButton>
 						</Box>
 					)}
 
-					<JbModal
+					<KbModal
 						modalSchema={{
 							size: 'sm',
 							growSubmitButtons: true,
@@ -89,6 +94,7 @@ const HiringProcessActionStage = ({
 									selectedStageToBeMovedTo.isUnsuccessful
 							})
 						)}
+						allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 					>
 						<FormProvider {...methods}>
 							<form>
@@ -100,27 +106,30 @@ const HiringProcessActionStage = ({
 								></MoveToStageModalBody>
 							</form>
 						</FormProvider>
-					</JbModal>
+					</KbModal>
 
 					{!disabled && (
-						<JbButton
-							schema={{
-								variant: 'transparentDanger',
-								fullWidth: isFullWidth,
-								label: t('move_to_unsuccessful'),
-								requiredPermissions: [
-									USER_PERMISSIONS.MOVE_CANDIDATE_TO_SUCCESSFUL_UNSUCCESSFUL_STAGES
-								],
-								allowedUserTypes: [USER_TYPE.EMPLOYER]
-							}}
-							onClick={() => {
-								setOpenMoveToStageModal(true);
-								setSelectedStageToBeMovedTo({
-									stageName: unsuccessfulStage.name,
-									isUnsuccessful: true
-								});
-							}}
-						/>
+						<KbProtectedButton
+							requiredPermissions={[
+								USER_PERMISSIONS.MOVE_CANDIDATE_TO_SUCCESSFUL_UNSUCCESSFUL_STAGES
+							]}
+							allowedUserTypes={[USER_TYPE.EMPLOYER]}
+						>
+							<KbButton
+								schema={{
+									variant: 'transparentDanger',
+									fullWidth: isFullWidth,
+									label: t('move_to_unsuccessful')
+								}}
+								onClick={() => {
+									setOpenMoveToStageModal(true);
+									setSelectedStageToBeMovedTo({
+										stageName: unsuccessfulStage.name,
+										isUnsuccessful: true
+									});
+								}}
+							/>
+						</KbProtectedButton>
 					)}
 				</Flex>
 			)}

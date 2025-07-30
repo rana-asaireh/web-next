@@ -2,9 +2,15 @@ FROM node:20.15.1 AS build
 
 WORKDIR /application
 
-COPY package*.json ./
+# Read NPM_TOKEN securely from Docker BuildKit secret file
+RUN --mount=type=secret,id=npm_token \
+    mkdir -p ~/.npm && \
+    echo "@bloovo:registry=https://npm.pkg.github.com/" > ~/.npmrc && \
+    echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" >> ~/.npmrc
 
-RUN npm install 
+COPY package*.json ./
+RUN npm install && rm ~/.npmrc
+
 
 COPY . ./
 RUN npm run lint 
@@ -26,3 +32,4 @@ COPY --from=build /application/next.config.mjs ./
 COPY --from=build /application/public ./public
 COPY --from=build /application/.next ./.next
 COPY --from=build /application/node_modules ./node_modules
+COPY --from=build /application/synced-translations-payload.json ./

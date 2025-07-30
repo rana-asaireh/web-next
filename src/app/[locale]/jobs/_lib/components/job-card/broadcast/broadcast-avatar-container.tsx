@@ -1,10 +1,10 @@
 import React from 'react';
 import {Stack, Text, Title} from '@mantine/core';
 import classes from '@jobs/_lib/components/job-card/broadcast/style/broadcast.module.css';
-import JbAvatarGroup from '@core/ui/components/jb-avatar-group/jb-avatar-group';
 import {avatars} from '@jobs/_lib/utils/broadcast-schema';
 import {useTranslations} from 'next-intl';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbAvatarGroup} from '@bloovo/web-core/ui';
 
 const BroadcastAvatarContainer = (): React.ReactNode => {
 	const t = useTranslations('jobs');
@@ -17,7 +17,7 @@ const BroadcastAvatarContainer = (): React.ReactNode => {
 			p="md"
 			className={classes.broadcastAvatarContainer}
 		>
-			<JbAvatarGroup avatars={avatars} numberOfAvatars={15} />
+			<KbAvatarGroup avatars={avatars} numberOfAvatars={15} />
 
 			<Stack align="center" justify="center" gap={0} p="xs">
 				<Title order={5} c="var(--mantine-primary-color-filled)">

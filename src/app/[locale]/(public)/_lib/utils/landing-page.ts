@@ -1,4 +1,4 @@
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const replacePlaceholdersWithTranslations = ({
 	stringData,

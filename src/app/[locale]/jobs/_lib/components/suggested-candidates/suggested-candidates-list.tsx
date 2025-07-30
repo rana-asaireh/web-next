@@ -2,11 +2,7 @@
 
 import React from 'react';
 import {Box, CardSection, Flex, Grid, GridCol, Stack} from '@mantine/core';
-import JbListPrimaryCard from '@core/ui/components/jb-list-primary-card/jb-list-primary-card';
-import JbRing from '@/core/ui/components/jb-ring/jb-ring';
-import {convertSearchParamsToQueryString} from '@/core/utils/general';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import JbPagination from '@/core/ui/components/jb-pagination/jb-pagination';
 import SuggestedCandidatesMiniInfoCard from '@jobs/_lib/components/suggested-candidates/suggested-candidates-mini-info-card';
 import SuggestedCandidatesCardHeader from '@jobs/_lib/components/suggested-candidates/suggested-candidates-card-header';
 import SuggestedCandidatesSkills from '@jobs/_lib/components/suggested-candidates/suggested-candidates-skills';
@@ -16,11 +12,17 @@ import {
 } from '@jobs/_lib/models/suggested-candidates';
 import SuggestedCandidateInfoCardWrapper from '@jobs/_lib/components/user-info-card/suggested-candidate-info-card-wrapper';
 import {useTranslations} from 'next-intl';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
-import JbLink from '@core/ui/components/jb-link/jb-link';
-import JbNumberOfListItems from '@core/ui/components/jb-number-of-list-items/jb-number-of-list-items';
-import JbNoResultWrapper from '@core/ui/components/jb-no-result-found/jb-no-result-wrapper';
+import {
+	KbListPrimaryCard,
+	KbRing,
+	KbNoResultWrapper
+} from '@bloovo/web-core/ui';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbNumberOfListItems} from '@core-adapter/_lib/components/kb-number-of-list-items/kb-number-of-list-items';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const SuggestedCandidatesList = ({
 	searchParams
@@ -29,7 +31,7 @@ const SuggestedCandidatesList = ({
 }): React.ReactNode => {
 	const t = useTranslations('jobs');
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data} = useJbFetch<ISuggestedCandidates>({
+	const {data} = useKbFetch<ISuggestedCandidates>({
 		url: JOBS_API_LINKS.SUGGESTED_CANDIDATES_LIST + queryString
 	});
 	const suggestedCandidatesDocs = data?.docs || [];
@@ -53,7 +55,7 @@ const SuggestedCandidatesList = ({
 							} = candidate;
 
 							return (
-								<JbListPrimaryCard
+								<KbListPrimaryCard
 									key={`${_id}-${index}`}
 									headerChildren={
 										<SuggestedCandidatesCardHeader
@@ -64,7 +66,7 @@ const SuggestedCandidatesList = ({
 										/>
 									}
 								>
-									<JbLink
+									<KbLink
 										href={JOBSEEKER_ROUTES.JOBSEEKER_PROFILE.replace(
 											'[jobseekerId]',
 											candidateId
@@ -83,7 +85,7 @@ const SuggestedCandidatesList = ({
 													gap="sm"
 													my="sm"
 												>
-													<JbRing
+													<KbRing
 														label={t(
 															'ai_matching_percentage'
 														)}
@@ -93,7 +95,7 @@ const SuggestedCandidatesList = ({
 												</Flex>
 											</GridCol>
 										</Grid>
-									</JbLink>
+									</KbLink>
 									<CardSection
 										withBorder
 										inheritPadding
@@ -116,7 +118,7 @@ const SuggestedCandidatesList = ({
 											/>
 										</CardSection>
 									)}
-								</JbListPrimaryCard>
+								</KbListPrimaryCard>
 							);
 						}
 					)}
@@ -127,11 +129,11 @@ const SuggestedCandidatesList = ({
 						align="center"
 						gap="sm"
 					>
-						<JbNumberOfListItems
+						<KbNumberOfListItems
 							label={t('number_of_candidates')}
 							total={data?.total || 10}
 						/>
-						<JbPagination
+						<KbPagination
 							page={data?.page || 1}
 							pages={data?.pages || 1}
 							queryString={queryString}
@@ -139,7 +141,7 @@ const SuggestedCandidatesList = ({
 					</Flex>
 				</Stack>
 			) : (
-				<JbNoResultWrapper label={t('no_result_found')} />
+				<KbNoResultWrapper label={t('no_result_found')} />
 			)}
 		</Box>
 	);

@@ -1,11 +1,11 @@
-import {isEmployee, isEmployer} from '@users/employer/_guards/guard';
+import {isEmployer, isEmployee} from '@users/_lib/utils/user-type';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {
 	extractUserPermissionsKeys,
 	hasPermissions
 } from '@users/_lib/utils/user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {isAdmin} from '@core/utils/admin';
+import {isAdmin} from '@users/_lib/utils/user-type';
 
 /**
  * Checks if the user is allowed to access employer search based on path and user details.

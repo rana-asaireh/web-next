@@ -1,5 +1,5 @@
-import {Errors} from '@/core/models/error.class';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
+import {Errors} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 
 export interface IUseCvCertificate {
@@ -39,13 +39,6 @@ export interface IUseUploadCv {
 		deleteFileFromServer: ({ids}: {ids: string[]}) => Promise<void>;
 		methods: UseFormReturn;
 	}) => void;
-	changeVisibleField: ({
-		isOpenCertificateForm
-	}: {
-		isOpenCertificateForm: boolean;
-	}) => void;
-	visibleFields: string[];
 	uploadCvMainInformationSchema: InputSchema[];
 	uploadCvMediaSchema: InputSchema[];
-	uploadCvCertificateSchema: InputSchema[];
 }

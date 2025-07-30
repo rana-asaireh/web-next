@@ -1,7 +1,7 @@
 import React from 'react';
-import {renderWithMantineProvider} from '@core/utils/testing/render';
 import {screen} from '@testing-library/react';
 import JobseekerPersonalInformation from '@users/_lib/components/jobseeker/jobseeker-personal-information/jobseeker-personal-information';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 jest.mock('next-intl', () => ({
 	useTranslations: () => (key: string) => {

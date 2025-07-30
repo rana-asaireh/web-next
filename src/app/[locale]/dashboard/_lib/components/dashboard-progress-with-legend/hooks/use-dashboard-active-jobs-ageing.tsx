@@ -1,5 +1,5 @@
-import {IJobsAgeing} from '@locale/dashboard/_lib/models/dashboard-jobs-breakdown.interface';
-import {ACTIVE_JOBS_AGEING} from '@locale/dashboard/_lib/constants/constants';
+import {IJobsAgeing} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {ACTIVE_JOBS_AGEING} from '@dashboard/_lib/constants/constants';
 
 export const useDashboardActiveJobsAgeing = (): {
 	legendLabels: string[];

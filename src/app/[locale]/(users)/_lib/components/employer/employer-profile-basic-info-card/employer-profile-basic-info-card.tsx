@@ -9,12 +9,13 @@ import {
 	IconNumber,
 	IconAppWindow
 } from '@tabler/icons-react';
-import JbBasicInfoCard from '@/core/ui/components/jb-basic-info-card/jb-basic-info-card';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
 import {getProfileSubtitles} from '@users/_lib/utils/employer-profile';
 import {useLocale, useTranslations} from 'next-intl';
-import {ITranslations} from '@core/ui/components/models/translation.interface';
 import useFetchEmployerData from '@users/_lib/hooks/use-fetch-employer-data';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {ITranslations, KbBasicInfoCard} from '@bloovo/web-core/ui';
+import Link from 'next/link';
 
 const EmployerProfileBasicInfoCard = (): React.ReactNode => {
 	const t = useTranslations('employer');
@@ -24,6 +25,8 @@ const EmployerProfileBasicInfoCard = (): React.ReactNode => {
 	const {sector, type, numberOfEmployees, crNumber, website} =
 		getProfileSubtitles({profileData: employerData as IEmployer, locale});
 
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const profileSection = [
 		{
 			title: t('sector'),
@@ -89,12 +92,17 @@ const EmployerProfileBasicInfoCard = (): React.ReactNode => {
 			<Grid p="md">
 				{profileSection.map(({title, subtitle, icon, link}) => (
 					<GridCol span={{base: 6, xl: 4}} p="xs" key={title}>
-						<JbBasicInfoCard
+						<KbBasicInfoCard
 							title={title}
 							subtitle={subtitle}
 							link={link}
 							icon={icon}
 							gap="sm"
+							hasPermission={hasPermission}
+							isAllowedUserTypeToPerformAction={
+								isAllowedUserTypeToPerformAction
+							}
+							component={Link}
 						/>
 					</GridCol>
 				))}

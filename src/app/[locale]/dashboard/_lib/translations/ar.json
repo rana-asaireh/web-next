@@ -1,5 +1,6 @@
 {
   "dashboard": {
+    "employer_name_placeholder": "ادخل اسم صاحب العمل",
     "dashboard": "لوحة التحكم",
     "export":"تصدير",
     "generate_report":"إعداد التقرير",

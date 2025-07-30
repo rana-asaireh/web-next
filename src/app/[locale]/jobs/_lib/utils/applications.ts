@@ -1,14 +1,14 @@
 import {mutate} from 'swr';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {revalidateByExactMatchApiKeys} from '@core/utils/swr';
+import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {IJobApplication} from '@jobs/_lib/models/job-applications';
 import {IStage} from '../models/stages.interface';
-import {
-	ITranslateFunction,
-	LanguagesAbbreviations
-} from '@/core/models/translation.interface';
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
 import {ALL_APPLICATIONS_STAGE_NAME} from '../constants/constants';
+import {
+	LanguagesAbbreviations,
+	ITranslateFunction
+} from '@bloovo/web-core/models';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 export const revalidateApplication = ({
 	applicationId
@@ -80,7 +80,7 @@ export const getAllApplicationsStage = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbStepperTab => {
+}): IKbStepperTab => {
 	return {
 		_id: ALL_APPLICATIONS_STAGE_NAME,
 		label: t('all_applications'),

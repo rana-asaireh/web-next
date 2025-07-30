@@ -1,15 +1,17 @@
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {IJbPrimaryFiltersSchema} from '@core/ui/components/jb-primary-filter/models/jb-primary-filter.interface';
-import {IJbButton} from '@core/ui/components/jb-button/models/jb-button.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	IKbButton,
+	IKbPrimaryFiltersSchema,
+	IKbOption
+} from '@bloovo/web-core/ui';
 import {IconCircleCheck} from '@tabler/icons-react';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
 
 export const getActivationButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbButton => {
+}): IKbButton => {
 	return {
 		label: t('activate'),
 		variant: 'linkOutline',
@@ -21,7 +23,7 @@ export const getEmployersFilterFormSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbPrimaryFiltersSchema[] => {
+}): IKbPrimaryFiltersSchema[] => {
 	return [
 		{
 			name: 'employerName',
@@ -44,7 +46,7 @@ export const getEmployersStatusOptions = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbOption[] => {
+}): IKbOption[] => {
 	return [
 		{id: 'all', value: 'null', label: t('all')},
 		{id: 'active', value: 'true', label: t('active')},

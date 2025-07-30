@@ -1,35 +1,16 @@
-import useJbFetch from '@/core/hooks/use-jb-fetch';
-import {LOOKUP_LINKS} from '@/core/ui/components/jb-inputs/jb-lookup/constants/api';
-import {ReactNode, useEffect, useState} from 'react';
-import {PaginatedResponse} from '@/core/models/api-response.interface';
-import {IJbOption} from '@/core/ui/components/models/input-base.interface';
+import {ReactNode} from 'react';
 import SubmitJobFormCard from '../submit-job-form-card/submit-job-form-card';
-import {useLocale, useTranslations} from 'next-intl';
-import JbBlockquoteMessage from '@/core/ui/components/jb-blockquote-message/jb-blockquote-message';
+import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import {LANGUAGES} from '@/core/models/core.type';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getBenefitsSchema} from '@jobs/_lib/schemas/job-submit-schema/job-submit-schema';
+import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {useBenefitOptions} from '@jobs/_lib/components/submit-job/hooks/use-benefit-options';
 
 const SubmitJobBenefits = (): ReactNode => {
 	const t = useTranslations('jobs');
-	const {data, error} = useJbFetch<{docs: PaginatedResponse[]}>({
-		url: `${LOOKUP_LINKS.BENEFITS}?type=Employer&limit=1000`
-	});
-	const [options, setOptions] = useState<IJbOption[]>([]);
+	const {options, error} = useBenefitOptions();
 	const benefitsSchema = getBenefitsSchema({t, options});
-	const lang = useLocale().toUpperCase() as LANGUAGES;
-
-	useEffect(() => {
-		if (data?.docs?.length) {
-			const options = data.docs.map(({_id, translations, name}) => ({
-				id: _id,
-				label: translations?.[lang]?.Employer || name,
-				value: _id
-			}));
-			setOptions(options);
-		}
-	}, [data, lang]);
 
 	return (
 		<>
@@ -40,11 +21,11 @@ const SubmitJobBenefits = (): ReactNode => {
 
 			{error && (
 				<Box mt="lg">
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 							{error?.message}
 						</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				</Box>
 			)}
 		</>

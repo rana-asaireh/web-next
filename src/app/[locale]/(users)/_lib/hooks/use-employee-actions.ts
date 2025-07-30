@@ -4,22 +4,26 @@ import {EMPLOYEES_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import {
 	IEmployee,
 	IUseEmployeeActions
-} from '@/app/[locale]/(users)/_lib/models/employee.interface';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
+} from '@users/_lib/models/employee.interface';
 import {EMPLOYEES_APIS} from '../constants/apis';
 import {revalidateEmployeesListAfterDelete} from '../utils/employee';
-import {showSuccessToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import {DELETE_MODAL_TYPES} from '@/core/constants/general';
 import {useDisclosure} from '@mantine/hooks';
+import {DELETE_MODAL_TYPES} from '@bloovo/web-core/constants';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	kbFetch,
+	showDangerToast,
+	showSuccessToast
+} from '@bloovo/web-core/utils';
+import {logout} from '@auth/_lib/utils/authorization-managment';
 
 const useEmployeeActions = ({
 	employee,
-	queryString,
+	isCurrentLoggedUser,
 	t
 }: {
 	employee: IEmployee;
-	queryString?: string;
+	isCurrentLoggedUser?: boolean;
 	t: ITranslateFunction;
 }): IUseEmployeeActions => {
 	const router = useRouter();
@@ -57,14 +61,17 @@ const useEmployeeActions = ({
 		async ({isRestore = false}: {isRestore?: boolean}) => {
 			setLoading(true);
 			try {
-				await jbFetch<IEmployee>(
+				await kbFetch<IEmployee>(
 					`${EMPLOYEES_APIS.DELETE_RESTORE_EMPLOYEE.replace(
 						'{id}',
 						employee?._id as string
 					)}?restore=${isRestore}`,
 					{method: 'DELETE'}
 				);
-				await revalidateEmployeesListAfterDelete({queryString});
+				if (isCurrentLoggedUser) {
+					return logout();
+				}
+				await revalidateEmployeesListAfterDelete();
 				showSuccessToast({
 					message: isRestore
 						? t('employee_restored')
@@ -89,19 +96,24 @@ const useEmployeeActions = ({
 	const handleResendEmployeeActivation = async () => {
 		setLoading(true);
 		try {
-			await jbFetch(
+			await kbFetch(
 				`${EMPLOYEES_APIS.RESEND_EMPLOYEE_ACTIVATION.replace(
 					'{id}',
 					employee?._id as string
 				)}`,
 				{method: 'POST'}
 			);
-			await revalidateEmployeesListAfterDelete({queryString});
+			await revalidateEmployeesListAfterDelete();
 			showSuccessToast({
 				title: t('resend_activation_success'),
 				message: t('resend_activation_success_message')
 			});
 			close();
+		} catch (error) {
+			showDangerToast({
+				title: (error as Errors)?.message,
+				message: ''
+			});
 		} finally {
 			setLoading(false);
 		}

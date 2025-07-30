@@ -1,6 +1,5 @@
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import {Grid, Group} from '@mantine/core';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const LoginInputs: React.FC<{
 	loginInputsSchema: InputSchema[];
@@ -10,7 +9,7 @@ const LoginInputs: React.FC<{
 		<Grid gutter="lg">
 			{loginInputsSchema.map((inputSchema) => (
 				<Grid.Col key={inputSchema.name} span={inputSchema.columnsSpan}>
-					<JbInputsRenderer inputSchema={inputSchema} />
+					<KbInputsRenderer inputSchema={inputSchema} />
 				</Grid.Col>
 			))}
 			<Grid.Col span={6}>

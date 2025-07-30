@@ -1,10 +1,11 @@
 import JobseekerProfileCardWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-card-wrapper';
 import {useTranslations} from 'next-intl';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
 import {IFormattedOtherExperience} from '@users/_lib/models/jobseeker.interface';
 import {Flex, Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import JobseekerDateFormater from '@users/_lib/components/jobseeker/jobseeker-date-formater/jobseeker-date-formater';
+import {KbNoResult} from '@bloovo/web-core/ui';
+import {getUserFullAddress} from '@bloovo/web-core/utils';
 
 const JobseekerOtherExperiences = ({
 	otherExperiences
@@ -55,29 +56,22 @@ const JobseekerOtherExperiences = ({
 									</Text>
 									{otherExperience?.instituteName}
 								</Text>
-								<Flex>
-									<Text size="sm">
-										<Text component="span" pe="xs">
-											{t('locations')}:
-										</Text>
-										{otherExperience?.city}
+								<Text size="sm">
+									<Text component="span" pe="xs">
+										{t('locations')}:
 									</Text>
-									{otherExperience?.city &&
-										otherExperience?.country && (
-										<Text size="sm" pe="xs">
-											{t('comma')}
-										</Text>
-									)}
-									<Text size="sm">
-										{otherExperience?.country}
-									</Text>
-								</Flex>
+									{getUserFullAddress({
+										country: otherExperience?.country,
+										city: otherExperience?.city,
+										t
+									}) || ' - '}
+								</Text>
 							</Stack>
 						</Flex>
 					);
 				})
 			) : (
-				<JbNoResult label={t('no_available_data')} />
+				<KbNoResult label={t('no_available_data')} />
 			)}
 		</JobseekerProfileCardWrapper>
 	);

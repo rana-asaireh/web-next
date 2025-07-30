@@ -1,14 +1,12 @@
-import useError from '@/core/hooks/use-error';
-import {Errors} from '@/core/models/error.class';
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {useSearchParams} from 'next/navigation';
 import {IUseLocationItemForm} from '@settings/_lib/models/locations-interface';
 import {LOCATIONS_LINKS} from '@settings/_lib/constants/api';
 import {revalidateLocationList} from '@settings/_lib/utils/locations';
-import {showSuccessToast} from '@/core/utils/notifications';
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 export const useLocationItemForm = ({
 	t
@@ -35,7 +33,7 @@ export const useLocationItemForm = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			await jbFetch(LOCATIONS_LINKS.CREATE_LOCATION, {
+			await kbFetch(LOCATIONS_LINKS.CREATE_LOCATION, {
 				method: 'POST',
 				payload: {...fieldData}
 			});
@@ -60,7 +58,7 @@ export const useLocationItemForm = ({
 		restore?: boolean;
 	}): Promise<void> => {
 		try {
-			await jbFetch(
+			await kbFetch(
 				`${LOCATIONS_LINKS.DELETE_LOCATION(locationId)}?restore=${restore}`,
 				{
 					method: 'DELETE'
@@ -102,7 +100,7 @@ export const useLocationItemForm = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			await jbFetch(LOCATIONS_LINKS.UPDATE_LOCATION(locationId), {
+			await kbFetch(LOCATIONS_LINKS.UPDATE_LOCATION(locationId), {
 				method: 'PUT',
 				payload: {...fieldData}
 			});

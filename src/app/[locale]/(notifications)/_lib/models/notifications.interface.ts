@@ -1,0 +1,56 @@
+import {IElasticResponse, IInfiniteDataResponse} from '@bloovo/web-core/ui';
+
+export interface INotifications extends IElasticResponse {
+	docs: INotification[];
+}
+
+export interface INotification {
+	_id: string;
+	userId: string;
+	isRead: boolean;
+	link?: string;
+	template: ITemplateTranslations;
+	senderName: string;
+	image?: string;
+	createdAt: string;
+}
+export interface ITemplateTranslations {
+	EN: ITemplateTranslationsEntity;
+	AR: ITemplateTranslationsEntity;
+}
+
+export interface ITemplateTranslationsEntity {
+	name: string;
+	subject: string;
+	content?: string;
+}
+
+export interface IUseNotificationsItemResponse {
+	isNotificationModalContentOpened: boolean;
+	content?: string;
+	subject: string;
+	openNotificationItem: ({
+		itemIndex,
+		parentIndex
+	}: {
+		itemIndex: number;
+		parentIndex: number;
+	}) => Promise<void>;
+	closeNotificationModalContent: () => void;
+}
+export interface IUseNotificationsListResponse {
+	notificationsDocs?: IInfiniteDataResponse<INotification>[];
+	isLoadingNotification: boolean;
+	isLoadingPaginatedData: boolean;
+	readNotification: ({
+		notificationId,
+		itemIndex,
+		parentIndex
+	}: {
+		notificationId: string;
+		itemIndex: number;
+		parentIndex: number;
+	}) => Promise<void>;
+	markAllNotificationsAsRead: () => Promise<void>;
+	loadMoreData: () => void;
+}

@@ -6,14 +6,12 @@ import {
 	getInterviewLocationTypeSchema,
 	getLocationEmployerListSchema
 } from '@jobs/_lib/utils/hiring-process/schemas/interview-face-to-face-channel-schema';
-import JbDropdownByApi from '@/core/ui/components/jb-dropdown-by-api/jb-dropdown-by-api';
 import {LOCATIONS_LINKS} from '@settings/_lib/constants/api';
 import {Stack} from '@mantine/core';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {INTERVIEW_LOCATIONS_TYPES} from '@jobs/_lib/constants/hiring-process';
 import {Dispatch, SetStateAction, useEffect} from 'react';
 import {InterviewLocationType} from '@jobs/_lib/models/hiring-process/interview.type';
-import JbMap from '@/core/ui/components/jb-map/jb-map';
+import {KbInputsRenderer, KbMap, KbDropdownByApi} from '@bloovo/web-core/ui';
 
 const InterviewFaceToFaceForm = ({
 	addressType = INTERVIEW_LOCATIONS_TYPES.DROPDOWN,
@@ -39,17 +37,17 @@ const InterviewFaceToFaceForm = ({
 
 	return (
 		<Stack>
-			<JbInputsRenderer inputSchema={interviewLocationTypeSchema} />
+			<KbInputsRenderer inputSchema={interviewLocationTypeSchema} />
 			{addressType === INTERVIEW_LOCATIONS_TYPES.MAP && (
 				<>
-					<JbInputsRenderer
+					<KbInputsRenderer
 						inputSchema={interviewLocationMapValueSchema}
 					/>
-					<JbMap address={mapLocationAddress || ''} />
+					<KbMap address={mapLocationAddress || ''} />
 				</>
 			)}
 			{addressType === INTERVIEW_LOCATIONS_TYPES.DROPDOWN && (
-				<JbDropdownByApi
+				<KbDropdownByApi
 					schema={{
 						...locationEmployerListSchema,
 						fetchByApi: `${LOCATIONS_LINKS.LOCATIONS_LIST}?recordStatus=active`

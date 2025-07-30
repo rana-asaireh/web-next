@@ -1,4 +1,4 @@
-import {ITranslateFunction} from '@/core/models/translation.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IInterviewHistoryDoc} from '@jobs/_lib/models/hiring-process/interview.interface';
 import {MouseEventHandler} from 'react';
 

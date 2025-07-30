@@ -1,8 +1,8 @@
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {EMPLOYERS_API_LINKS} from '@users/_lib/constants/apis';
-import {revalidateByBaseApiKeys} from '@core/utils/swr';
-import {getUserFullAddress} from '@core/utils/general';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getUserFullAddress} from '@bloovo/web-core/utils';
+import {EMPLOYERS_APIS} from '../constants/apis';
 
 export const getEmployersStatusColor = ({
 	isActive
@@ -24,9 +24,7 @@ export const revalidateEmployersListAfterActivation = async ({
 	queryString?: string;
 }): Promise<void> => {
 	await revalidateByBaseApiKeys({
-		keysToRevalidate: [
-			`${EMPLOYERS_API_LINKS.EMPLOYERS_LIST}${queryString}`
-		],
+		keysToRevalidate: [`${EMPLOYERS_APIS.EMPLOYERS_LIST}${queryString}`],
 		revalidate: true
 	});
 };

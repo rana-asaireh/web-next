@@ -1,20 +1,19 @@
-import {IJbModalSchema} from '@core/ui/components/jb-modal/models/jb-modal.interface';
 import {useTranslations} from 'next-intl';
 import {Dispatch, SetStateAction, useState} from 'react';
-import {jbFetch} from '@core/utils/http/jb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {showSuccessToast} from '@core/utils/notifications';
 import {revalidateJobList} from '@jobs/_lib/components/submit-job/utils/submit-job-utils';
+import {IKbModalSchema} from '@bloovo/web-core/ui';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 
 const useClearChange = (): {
 	openClearChangesModal: boolean;
-	modalSchema: IJbModalSchema;
+	modalSchema: IKbModalSchema;
 	setOpenClearChangesModal: Dispatch<SetStateAction<boolean>>;
 	submitClearChanges: ({jobPostId}: {jobPostId: string}) => Promise<void>;
 } => {
 	const t = useTranslations('jobs');
 	const [openClearChangesModal, setOpenClearChangesModal] = useState(false);
-	const modalSchema: IJbModalSchema = {
+	const modalSchema: IKbModalSchema = {
 		title: t('your_changes_will_be_lost'),
 		growSubmitButtons: true,
 		size: 'sm',
@@ -23,7 +22,7 @@ const useClearChange = (): {
 	};
 
 	const submitClearChanges = async ({jobPostId}: {jobPostId: string}) => {
-		await jbFetch(JOBS_API_LINKS.CLEAR_CHANGES.replace('{id}', jobPostId), {
+		await kbFetch(JOBS_API_LINKS.CLEAR_CHANGES.replace('{id}', jobPostId), {
 			method: 'DELETE'
 		});
 		showSuccessToast({

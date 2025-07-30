@@ -1,12 +1,12 @@
 'use client';
 
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {Divider, Group, InputError, InputLabel, Stack} from '@mantine/core';
 import {getEmployeePermissionsSelectAllSchema} from '@users/_lib/utils/submit-employee-schema';
 import {useTranslations} from 'next-intl';
 import useEmployeePermissions from '../hooks/use-employee-permissions';
 import EmployeePermissionsLoading from '../employee-permissions-loading';
 import {ReactNode} from 'react';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const PermissionsList = (): ReactNode => {
 	const t = useTranslations('employee');
@@ -23,7 +23,7 @@ const PermissionsList = (): ReactNode => {
 			<Stack gap="xs">
 				<Group>
 					<InputLabel required>{t('permissions')}</InputLabel>
-					<JbInputsRenderer
+					<KbInputsRenderer
 						inputSchema={{
 							...getEmployeePermissionsSelectAllSchema({
 								t,
@@ -43,7 +43,7 @@ const PermissionsList = (): ReactNode => {
 			{!isLoading &&
 				updatedPermissionsData?.map(({optionsSchema}) => (
 					<Stack key={optionsSchema.name}>
-						<JbInputsRenderer inputSchema={optionsSchema} />
+						<KbInputsRenderer inputSchema={optionsSchema} />
 						<Divider />
 					</Stack>
 				))}

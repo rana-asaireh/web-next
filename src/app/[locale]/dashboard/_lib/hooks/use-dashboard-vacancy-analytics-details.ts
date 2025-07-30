@@ -1,23 +1,19 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
 import {
 	AllCitiesOrCountries,
 	IDashboardVacanciesAnalysisBucket,
 	IDashboardChartLegend,
 	IDashboardVacancyDetails,
 	IFormatVacancyChartData
-} from '@locale/dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
+} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
 import {FieldValues, useFormContext} from 'react-hook-form';
 import {
 	getSegmentedCountryCitySchema,
 	getVacancyYearSchema
 } from '@dashboard/_lib/utils/dasboard-vacancy-analytics-details';
-import {infoColorsArray} from '@core/ui/theme/constants';
+import {infoColorsArray} from '@bloovo/web-core/theme';
 import {useSearchParams} from 'next/navigation';
-import {
-	IJbTableBodyRow,
-	IJbTableHead,
-	IJbTableRow
-} from '@/core/ui/components/jb-table/models/jb-table.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
 
 const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	const {watch} = useFormContext() || {};
@@ -52,7 +48,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 		t
 	}: {
 		t: ITranslateFunction;
-	}): IJbTableHead {
+	}): IKbTableHead {
 		const isSegmentedControlValueEqualCountry =
 			vacancyAnalysisType === 'country';
 
@@ -102,12 +98,12 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	}: {
 		t: ITranslateFunction;
 		allCitiesOrCountries?: AllCitiesOrCountries;
-	}): IJbTableRow | undefined => {
+	}): IKbTableRow | undefined => {
 		const allCountriesAndCitiesName = getAllCountriesAndCitiesName({
 			t
 		});
 		const shouldAddAllCountriesOrCities =
-			!!allCitiesOrCountries?.total.value;
+			!!allCitiesOrCountries?.total?.value;
 
 		return shouldAddAllCountriesOrCities
 			? [
@@ -128,7 +124,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 		buckets
 	}: {
 		buckets?: IDashboardVacanciesAnalysisBucket[];
-	}): IJbTableBodyRow | undefined => {
+	}): IKbTableBodyRow | undefined => {
 		return buckets?.map(({name, filledVacancies, unfilledVacancies}) => {
 			return [
 				{key: 'name', value: name},
@@ -139,7 +135,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	};
 
 	const getFormattedAllCountriesOrCities = (
-		allCitiesOrCountriesInfo: IJbTableRow | undefined
+		allCitiesOrCountriesInfo: IKbTableRow | undefined
 	): IDashboardVacanciesAnalysisBucket => {
 		const allCountryOrCityName = allCitiesOrCountriesInfo?.[0]
 			?.value as string;

@@ -1,11 +1,11 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
-import {IJbOption} from '@core/ui/components/models/input-base.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbOption} from '@bloovo/web-core/ui';
 
 export const getEmployeesStatusOptions = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IJbOption[] => {
+}): IKbOption[] => {
 	return [
 		{id: 'all', value: 'all', label: t('all')},
 		{id: 'active', value: 'active', label: t('active')},

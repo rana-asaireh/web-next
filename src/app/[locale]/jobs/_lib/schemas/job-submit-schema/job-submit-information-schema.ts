@@ -1,25 +1,29 @@
-import {ITranslateFunction} from '@core/models/translation.interface';
+/* eslint-disable max-lines */
+import {
+	INPUT_TYPE,
+	MAXIMUM_VACANCY,
+	EXPERIENCE_LIMIT,
+	VALIDATION_RULES,
+	MIN_SALARY_LIMIT,
+	SALARY_LIMIT
+} from '@bloovo/web-core/constants';
+import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {KbFieldWithCheckbox} from '@bloovo/web-core/ui';
 import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import JobTemplateDropdown from '@settings/_lib/components/job-templates/job-template-dropdown/job-template-dropdown';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
-import {LOOKUP_LINKS} from '@core/ui/components/jb-inputs/jb-lookup/constants/api';
 import dayjs from 'dayjs';
-import {
-	EXPERIENCE_LIMIT,
-	MAXIMUM_VACANCY,
-	MIN_SALARY_LIMIT,
-	SALARY_LIMIT,
-	VALIDATION_RULES
-} from '@core/constants/validations.constant';
-import JbFieldWithCheckbox from '@core/ui/components/jb-field-with-checkbox-beside-label/jb-field-with-checkbox-beside-label';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 const todayDate = dayjs(new Date()).toDate();
 const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
 export const getJobInformationSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): IJobSubmitSchema => {
 	return {
 		title: t('job_information'),
@@ -28,6 +32,7 @@ export const getJobInformationSchema = ({
 				name: 'jobTemplate',
 				label: t('job_template_name'),
 				inputType: INPUT_TYPE.SELECT,
+				SWRConfig,
 				columnsSpan: {lg: 6},
 				component: JobTemplateDropdown,
 				fetchByApi: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
@@ -44,10 +49,12 @@ export const getJobInformationSchema = ({
 				name: 'jobInformation.country',
 				label: t('country'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.country',
 				options: [],
 				lookup: {
-					key: LOOKUP_LINKS.COUNTRIES
+					key: LOOKUP_LINKS.COUNTRIES,
+					type: lookupType
 				},
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}]
@@ -56,11 +63,13 @@ export const getJobInformationSchema = ({
 				name: 'jobInformation.city',
 				label: t('city'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.city',
 				options: [],
 				lookup: {
 					key: LOOKUP_LINKS.CITIES,
-					dependentKey: 'jobInformation.country'
+					dependentKey: 'jobInformation.country',
+					type: lookupType
 				},
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}]
@@ -69,10 +78,12 @@ export const getJobInformationSchema = ({
 				name: 'jobInformation.jobType',
 				label: t('job_type'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.jobType',
 				columnsSpan: {lg: 6},
 				lookup: {
-					key: LOOKUP_LINKS.JOB_TYPES
+					key: LOOKUP_LINKS.JOB_TYPES,
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
@@ -83,8 +94,10 @@ export const getJobInformationSchema = ({
 				options: [],
 				columnsSpan: {lg: 6},
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				lookup: {
-					key: LOOKUP_LINKS.SECTORS
+					key: LOOKUP_LINKS.SECTORS,
+					type: lookupType
 				}
 			},
 			{
@@ -94,17 +107,21 @@ export const getJobInformationSchema = ({
 				options: [],
 				columnsSpan: {lg: 6},
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				lookup: {
-					key: LOOKUP_LINKS.FUNCTIONAL_AREAS
+					key: LOOKUP_LINKS.FUNCTIONAL_AREAS,
+					type: lookupType
 				}
 			}
 		]
 	};
 };
 export const getJobAdditionalInformationSchema = ({
-	t
+	t,
+	lookupType
 }: {
 	t: ITranslateFunction;
+	lookupType: UserType;
 }): IJobSubmitSchema => {
 	return {
 		title: '',
@@ -129,8 +146,10 @@ export const getJobAdditionalInformationSchema = ({
 				options: [],
 				columnsSpan: {lg: 6},
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				lookup: {
-					key: LOOKUP_LINKS.EDUCATIONAL_LEVELS
+					key: LOOKUP_LINKS.EDUCATIONAL_LEVELS,
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
@@ -207,8 +226,10 @@ export const getJobAdditionalInformationSchema = ({
 				valuePath: 'jobInformation.experienceLevel',
 
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				lookup: {
-					key: LOOKUP_LINKS.EXPERIENCE_LEVELS
+					key: LOOKUP_LINKS.EXPERIENCE_LEVELS,
+					type: lookupType
 				}
 			},
 			{
@@ -293,8 +314,10 @@ export const getJobAdditionalInformationSchema = ({
 				valuePath: 'jobInformation.expectedMonthlySalary.currency',
 				columnsSpan: {lg: 6},
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				lookup: {
-					key: LOOKUP_LINKS.CURRENCIES
+					key: LOOKUP_LINKS.CURRENCIES,
+					type: lookupType
 				},
 				validations: [
 					{
@@ -421,31 +444,35 @@ export const getJobAdditionalInformationSchema = ({
 						valuePath: 'jobInformation.immediatelyHiring'
 					}
 				],
-				component: JbFieldWithCheckbox,
+				component: KbFieldWithCheckbox,
 				inputType: INPUT_TYPE.COMPOSITE
 			},
 			{
 				name: 'jobInformation.certificates',
 				label: t('certificates'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.certificates',
 				multiselect: true,
 				options: [],
 				columnsSpan: {lg: 6},
 				lookup: {
-					key: LOOKUP_LINKS.CERTIFICATES
+					key: LOOKUP_LINKS.CERTIFICATES,
+					type: lookupType
 				}
 			},
 			{
 				name: 'jobInformation.languages',
 				label: t('languages'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.languages',
 				multiselect: true,
 				options: [],
 				columnsSpan: {lg: 6},
 				lookup: {
-					key: LOOKUP_LINKS.LANGUAGES
+					key: LOOKUP_LINKS.LANGUAGES,
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
@@ -453,11 +480,13 @@ export const getJobAdditionalInformationSchema = ({
 				name: 'jobInformation.gender',
 				label: t('gender'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.gender',
 				options: [],
 				columnsSpan: {lg: 6},
 				lookup: {
-					key: LOOKUP_LINKS.GENDERS
+					key: LOOKUP_LINKS.GENDERS,
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			},
@@ -465,11 +494,13 @@ export const getJobAdditionalInformationSchema = ({
 				name: 'jobInformation.maritalStatus',
 				label: t('marital_status'),
 				inputType: INPUT_TYPE.LOOKUP,
+				SWRConfig,
 				valuePath: 'jobInformation.maritalStatus',
 				options: [],
 				columnsSpan: {lg: 6},
 				lookup: {
-					key: LOOKUP_LINKS.MARITAL_STATUS
+					key: LOOKUP_LINKS.MARITAL_STATUS,
+					type: lookupType
 				},
 				validations: [{rule: 'required'}]
 			}

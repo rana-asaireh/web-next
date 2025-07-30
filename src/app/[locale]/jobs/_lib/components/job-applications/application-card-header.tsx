@@ -1,16 +1,19 @@
 'use client';
 
 import React from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {getApplicationCheckboxSchema} from '@jobs/_lib/utils/application-card';
-import JbListPrimaryCardActionButtons from '@core/ui/components/jb-list-primary-card-action-buttons/jb-list-primary-card-action-buttons';
 import {getApplicationActionsCardSchema} from '@jobs/_lib/utils/application-actions-card-schema';
 import {IApplicationActionsCardSchema} from '@jobs/_lib/models/job-applications';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
 import {Group, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {getStageName} from '../../utils/applications';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {
+	KbInputsRenderer,
+	KbListPrimaryCardActionButtons
+} from '@bloovo/web-core/ui';
 
 const ApplicationCardHeader = ({
 	candidateId,
@@ -18,7 +21,9 @@ const ApplicationCardHeader = ({
 	applicationId,
 	currentStage,
 	videoProfileId,
-	deletedJobseeker
+	deletedJobseeker,
+	jobPostId,
+	isPasswordUpdated
 }: IApplicationActionsCardSchema): React.ReactElement => {
 	const t = useTranslations('jobs');
 	const locale = useLocale().toUpperCase();
@@ -32,12 +37,16 @@ const ApplicationCardHeader = ({
 		applicationId,
 		currentStage,
 		videoProfileId,
-		deletedJobseeker
+		deletedJobseeker,
+		jobPostId,
+		isPasswordUpdated
 	});
+
+	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
 		<>
-			<JbInputsRenderer inputSchema={applicationsCheckboxSchema} />
+			<KbInputsRenderer inputSchema={applicationsCheckboxSchema} />
 			<Group>
 				<Group gap="xs">
 					<Text c={LAYOUT_COLORS.SUB_HEADING} pe="sm">
@@ -50,8 +59,11 @@ const ApplicationCardHeader = ({
 						})}
 					</Text>
 				</Group>
-				<JbListPrimaryCardActionButtons
+				<KbListPrimaryCardActionButtons
 					actionsCardSchema={applicationActionsCardSchema}
+					isAllowedUserTypeToPerformAction={
+						isAllowedUserTypeToPerformAction
+					}
 				/>
 			</Group>
 		</>

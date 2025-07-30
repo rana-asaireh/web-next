@@ -1,17 +1,16 @@
 'use client';
 
-import JbButton from '@/core/ui/components/jb-button/jb-button';
-import {formatDate} from '@/core/utils/time';
-import {LanguagesAbbreviations} from '@/core/models/translation.interface';
 import {IDashboardActivity} from '@dashboard/_lib/models/dashboard-activities.interface';
 import {Card, Flex, Group, Stack, Text} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {useLocale, useTranslations} from 'next-intl';
-import {getNameTranslation} from '@/core/utils/general';
 import {useDashboardActivitiesItem} from './hooks/use-dashboard-activities-item';
-import JbModal from '@/core/ui/components/jb-modal/jb-modal';
 import ProcessLogs from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/process-logs';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {KbButton, KbModal} from '@bloovo/web-core/ui';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const DashboardActivitiesItem = ({
 	activity
@@ -31,49 +30,45 @@ const DashboardActivitiesItem = ({
 			<Card bg={LAYOUT_COLORS.LIGHT_COLOR_INFO_BG} p="md" radius="sm">
 				<Stack gap="xs">
 					<Flex justify="space-between" align="center">
-						<Text fw="bold" fz="md" c={LAYOUT_COLORS.HEADING}>
+						<Text fw="bold" c={LAYOUT_COLORS.HEADING}>
 							{jobTitle}
 						</Text>
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('view_details'),
 								variant: 'default',
 								fullWidth: false
 							}}
 							onClick={open}
-						></JbButton>
+						></KbButton>
 					</Flex>
 					<Group gap="xs">
-						<Text c={LAYOUT_COLORS.SUB_HEADING} fz="md">
+						<Text c={LAYOUT_COLORS.SUB_HEADING}>
 							{t('published_on')}
 						</Text>
-						<Text fw="bold" c={LAYOUT_COLORS.SUB_HEADING} fz="md">
+						<Text fw="bold" c={LAYOUT_COLORS.SUB_HEADING}>
 							{formatDate({
 								dateString: activity?.jobPost?.publishedDate,
 								locale: locale as LanguagesAbbreviations
 							})}
 						</Text>
 					</Group>
-					<Text c={LAYOUT_COLORS.SUB_HEADING} fz="md">
-						{fullName}
-					</Text>
+					<Text c={LAYOUT_COLORS.SUB_HEADING}>{fullName}</Text>
 					<Group gap="xs">
-						<Text c={LAYOUT_COLORS.SUB_HEADING} fw="bold" fz="md">
+						<Text c={LAYOUT_COLORS.SUB_HEADING} fw="bold">
 							{t('stage')}
 						</Text>
-						<Text c={LAYOUT_COLORS.SUB_HEADING} fz="md">
-							{getNameTranslation({
+						<Text c={LAYOUT_COLORS.SUB_HEADING}>
+							{getFieldTranslation({
 								field: activity.stage,
 								locale: locale.toUpperCase()
 							})}
 						</Text>
 					</Group>
-					<Text c={LAYOUT_COLORS.SUB_HEADING} fz="md">
-						{logSentence}
-					</Text>
+					<Text c={LAYOUT_COLORS.SUB_HEADING}>{logSentence}</Text>
 				</Stack>
 			</Card>
-			<JbModal
+			<KbModal
 				modalSchema={{
 					size: 'md',
 					closeIcon: true,
@@ -82,13 +77,14 @@ const DashboardActivitiesItem = ({
 				}}
 				opened={opened}
 				setOpened={close}
+				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
 			>
 				<ProcessLogs
 					applicationId={activity?.jobApplication?._id}
 					jobTitle={jobTitle}
 					fullName={fullName}
 				/>
-			</JbModal>
+			</KbModal>
 		</>
 	);
 };

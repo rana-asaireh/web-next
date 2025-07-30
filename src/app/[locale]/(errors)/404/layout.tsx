@@ -2,9 +2,9 @@
 
 import {AppShell, AppShellMain, Container, Flex} from '@mantine/core';
 import React from 'react';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import AuthFooter from '@auth/_lib/components/auth-layout/auth-layout-footer';
-import Error404Header from '@errors/_lib/components/404/error-404-header/error-404-header';
+import PublicLayoutHeaderContainer from '@public-module/_lib/components/public-layout/public-layout-header-container';
 
 const ErrorsLayout = ({
 	children
@@ -13,7 +13,9 @@ const ErrorsLayout = ({
 }): React.ReactNode => {
 	return (
 		<AppShell bg={LAYOUT_COLORS.BODY_BG} header={{height: 85}}>
-			<Error404Header />
+			<Container size="xl" p="lg">
+				<PublicLayoutHeaderContainer />
+			</Container>
 			<AppShellMain bg="body">
 				<Container fluid m="0">
 					<Flex direction="column">{children}</Flex>

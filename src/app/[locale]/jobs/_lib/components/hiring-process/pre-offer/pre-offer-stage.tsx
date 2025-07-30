@@ -11,16 +11,17 @@ import {
 	getFileUploadProperties,
 	getStatus
 } from '@jobs/_lib/components/hiring-process/pre-offer/utils/pre-offer';
-import {isRequiredField} from '@core/utils/validations/schema-validations/form-schema.validation';
-import {IJbStepperTab} from '@core/ui/components/jb-stepper/models/stepper-tab.interface';
 import {getCheckListValidations} from '@jobs/_lib/components/hiring-process/pre-offer/utils/file-upload-validations';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
+import {isRequiredField} from '@bloovo/web-core/utils';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 const PreOfferStage = ({
 	viewOnlyStage,
 	activeTab
 }: {
 	viewOnlyStage?: boolean;
-	activeTab: IJbStepperTab;
+	activeTab: IKbStepperTab;
 }): React.ReactNode => {
 	const {data, setStageId, setApplicationId, preOfferChecklist} =
 		usePreOffer();
@@ -95,7 +96,8 @@ const PreOfferStage = ({
 												.validations,
 										inputType:
 											checklist.inputDefinition.inputType
-									})
+									}),
+									SWRConfig
 								}}
 							/>
 

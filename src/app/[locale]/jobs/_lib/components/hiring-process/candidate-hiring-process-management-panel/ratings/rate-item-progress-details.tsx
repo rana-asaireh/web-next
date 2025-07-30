@@ -1,9 +1,9 @@
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Flex, Grid, GridCol, Progress, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useRatings} from './hooks/use-rating';
 import {IRatingPercentageIndexing} from './models/rating';
-
+import classes from './styles/rating.module.css';
 import type {JSX} from 'react';
 
 const RateItemProgressDetails = (): JSX.Element => {
@@ -34,6 +34,7 @@ const RateItemProgressDetails = (): JSX.Element => {
 										percentageIndex
 									] || 0
 								}
+								classNames={{section: classes.progressSection}}
 							/>
 						</Stack>
 					</GridCol>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
 import LoginForm from '../login-form';
-import {renderWithMantineProvider} from '@/core/utils/testing/render';
+import {renderWithMantineProvider} from '@bloovo/web-core/utils';
 
 jest.mock('next/navigation', () => ({
 	useRouter: jest.fn(),
@@ -64,22 +64,19 @@ jest.mock('@auth/_lib/utils/login-inputs-schema', () => ({
 	]
 }));
 
-jest.mock(
-	'@/core/utils/validations/schema-validations/form-schema.validation',
-	() => ({
-		createZodSchema: jest.fn().mockReturnValue({
-			email: (value: string) =>
-				value.includes('@') ? undefined : 'Invalid email',
-			password: (value: string) =>
-				value.length >= 6 ? undefined : 'Password too short'
-		}),
-		isRequiredField: jest.fn(({validations}) => {
-			return !!validations?.some(
-				(validation: {rule: string}) => validation.rule === 'required'
-			);
-		})
+jest.mock('@bloovo/web-core/utils', () => ({
+	useZodForm: jest.fn().mockReturnValue({
+		email: (value: string) =>
+			value.includes('@') ? undefined : 'Invalid email',
+		password: (value: string) =>
+			value.length >= 6 ? undefined : 'Password too short'
+	}),
+	isRequiredField: jest.fn(({validations}) => {
+		return !!validations?.some(
+			(validation: {rule: string}) => validation.rule === 'required'
+		);
 	})
-);
+}));
 
 describe('LoginForm Component', () => {
 	afterEach(() => {

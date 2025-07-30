@@ -12,8 +12,8 @@ import {
 } from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import dayjs from 'dayjs';
-import {excludeKeysFormSearchParams} from '@/core/utils/params';
 import {ReadonlyURLSearchParams} from 'next/navigation';
+import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
 
 const useDashboardFilterByTimePeriod = ({
 	defaultInputData = {},

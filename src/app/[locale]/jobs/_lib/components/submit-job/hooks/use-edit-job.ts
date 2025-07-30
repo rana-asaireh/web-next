@@ -1,4 +1,3 @@
-import {jbFetch} from '@/core/utils/http/jb-fetch';
 import {useState} from 'react';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {FieldValues} from 'react-hook-form';
@@ -6,14 +5,14 @@ import {IJobSubmitResponse} from '@jobs/_lib/models/job-submit.type';
 import {getJobStatusId} from '@jobs/_lib/utils/job-submit';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {revalidateJobList} from '../utils/submit-job-utils';
-import useJbFetch from '@hooks/use-jb-fetch';
-import {removeEmptyFields} from '@/core/utils/other/form';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useToggle} from '@mantine/hooks';
 import {JOB_STATUS} from '@jobs/_lib/constants/constants';
-import {Errors} from '@core/models/error.class';
-import useError from '@hooks/use-error';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
 import {IUseEditJobInterface} from '../models/use-edit-job.interface';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {removeEmptyFields, kbFetch} from '@bloovo/web-core/utils';
 
 export const useEditJob = ({
 	params
@@ -29,7 +28,7 @@ export const useEditJob = ({
 		'Draft'
 	] as const);
 
-	const {data, error: getFormValueError} = useJbFetch<{
+	const {data, error: getFormValueError} = useKbFetch<{
 		data: IJobSubmitResponse;
 	}>({url: JOBS_API_LINKS.EDIT_JOB.replace('{id}', params?.jobId)});
 
@@ -37,7 +36,7 @@ export const useEditJob = ({
 		data: unsavedChangesData,
 		error: getUnsavedChangesError,
 		isLoading
-	} = useJbFetch<IJobSubmitResponse>({
+	} = useKbFetch<IJobSubmitResponse>({
 		url: JOBS_API_LINKS.GET_UNSAVED_CHANGES_DATA.replace(
 			'{id}',
 			params?.jobId
@@ -65,7 +64,7 @@ export const useEditJob = ({
 		try {
 			removeEmptyFields({data: data});
 			const status = getJobStatusId({jobStatus, statusName});
-			await jbFetch(
+			await kbFetch(
 				JOBS_API_LINKS.EDIT_PUBLISH_JOB.replace(
 					'{jobPostId}',
 					jobPostId
@@ -107,7 +106,7 @@ export const useEditJob = ({
 			removeEmptyFields({data});
 
 			const status = getJobStatusId({jobStatus, statusName});
-			await jbFetch(
+			await kbFetch(
 				JOBS_API_LINKS.EDIT_DRAFT_JOB.replace('{jobPostId}', jobPostId),
 				{
 					method: 'PATCH',

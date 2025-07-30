@@ -1,7 +1,5 @@
-import {IElasticResponse} from '@core/ui/components/models/elastic-search.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {Level} from '@core/ui/components/jb-progress/models/jb-progress.type';
-import {IEntity} from '@core/models/general';
+import {IEntity} from '@bloovo/web-core/models';
+import {IElasticResponse, ITranslatedEntity, Level} from '@bloovo/web-core/ui';
 
 export interface ICandidateSearchList extends IElasticResponse {
 	docs: ICandidateSearchListDoc[];

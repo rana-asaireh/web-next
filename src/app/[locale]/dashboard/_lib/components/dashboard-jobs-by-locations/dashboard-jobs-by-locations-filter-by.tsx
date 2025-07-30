@@ -1,15 +1,17 @@
 'use client';
 
 import {Flex, Grid, GridCol} from '@mantine/core';
-import JbStatisticCard from '@core/ui/components/jb-statistic-card/jb-statistic-card';
-import {formatNumber} from '@/core/utils/general';
-import {ITranslateFunction} from '@/core/models/translation.interface';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import JbDropdownByApi from '@/core/ui/components/jb-dropdown-by-api/jb-dropdown-by-api';
 import {
 	getNumberOfJobStatusSchema,
 	getSegmentedCountryCitySchema
 } from '@dashboard/_lib/utils/dashboard-jobs-by-locations-schema';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {formatNumber} from '@bloovo/web-core/utils';
+import {
+	KbStatisticCard,
+	KbInputsRenderer,
+	KbDropdownByApi
+} from '@bloovo/web-core/ui';
 
 const DashboardJobsByLocationsFilterBy = ({
 	t,
@@ -35,21 +37,21 @@ const DashboardJobsByLocationsFilterBy = ({
 			direction={{base: 'column', sm: 'row'}}
 			gap="sm"
 		>
-			<JbStatisticCard
+			<KbStatisticCard
 				value={formatNumber({value: total})}
 				label={locationType}
 				isLoading={isLoading}
-			></JbStatisticCard>
+			></KbStatisticCard>
 			<Grid justify="flex-end" gutter="sm">
 				<GridCol span={{xs: 3, sm: 6}}>
-					<JbInputsRenderer
+					<KbInputsRenderer
 						inputSchema={segmentedCountryCitySchema}
-					></JbInputsRenderer>
+					></KbInputsRenderer>
 				</GridCol>
 				<GridCol span={{xs: 3, sm: 5}}>
-					<JbDropdownByApi
+					<KbDropdownByApi
 						schema={numberOfJobStatusSchema}
-					></JbDropdownByApi>
+					></KbDropdownByApi>
 				</GridCol>
 			</Grid>
 		</Flex>

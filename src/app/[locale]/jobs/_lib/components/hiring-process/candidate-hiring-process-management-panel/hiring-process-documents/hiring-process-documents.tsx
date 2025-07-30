@@ -1,15 +1,14 @@
 import {Box, Card, Divider, Flex, Stack, Title} from '@mantine/core';
-import JbButton from '@/core/ui/components/jb-button/jb-button';
 import {useTranslations} from 'next-intl';
 import {IconDownload} from '@tabler/icons-react';
 import useDocuments from './hooks/use-documents';
 import useDownloadDocuments from './hooks/use-download-documents';
-import JbNoResult from '@/core/ui/components/jb-no-result-found/jb-no-result';
 import HiringProcessDocument from './hiring-process-document';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import HiringProcessDocumentsLoading from './hiring-process-documents-loading';
-import {USER_TYPE} from '@/core/constants/general';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbNoResult, KbButton} from '@bloovo/web-core/ui';
 
 const HiringProcessDocuments = (): React.ReactNode => {
 	const t = useTranslations('documents');
@@ -30,7 +29,7 @@ const HiringProcessDocuments = (): React.ReactNode => {
 				{documentsListLoading && <HiringProcessDocumentsLoading />}
 				{!data?.length && (
 					<Box h={300}>
-						<JbNoResult label={t('no_result_found')} />
+						<KbNoResult label={t('no_result_found')} />
 					</Box>
 				)}
 				{data?.map((document, index) => {
@@ -51,7 +50,7 @@ const HiringProcessDocuments = (): React.ReactNode => {
 				<>
 					<Divider my="md" />
 					<Flex justify="flex-end" px="md" pb="md">
-						<JbButton
+						<KbButton
 							schema={{
 								label: t('download_all'),
 								variant: 'filled',

@@ -3,24 +3,13 @@ import {useTranslations} from 'next-intl';
 import {Stack} from '@mantine/core';
 import RolesAndResponsibilities from '@users/_lib/components/jobseeker/jobseeker-work-experience/roles-and-responsibilities/jobseeker-roles-and-responsibilities';
 import JobseekerWorkExperienceDetails from '@users/_lib/components/jobseeker/jobseeker-work-experience/work-experience-details/jobseeker-work-experience-details';
-import JbNoResult from '@core/ui/components/jb-no-result-found/jb-no-result';
+import {KbNoResult} from '@bloovo/web-core/ui';
+import {IFormattedWorkExperience} from '@users/_lib/models/jobseeker.interface';
 
 const JobseekerWorkExperience = ({
 	workExperience
 }: {
-	workExperience: {
-		id: string;
-		company: string;
-		jobTitle: string;
-		sector: string;
-		functionalArea: string;
-		city: string;
-		country: string;
-		startDate: string;
-		endDate: string;
-		rolesAndResponsibilities: string[];
-		currentlyWorking: boolean;
-	}[];
+	workExperience: IFormattedWorkExperience[];
 }): React.ReactNode => {
 	const t = useTranslations('job_seeker');
 
@@ -46,7 +35,7 @@ const JobseekerWorkExperience = ({
 					})}
 				</Stack>
 			) : (
-				<JbNoResult label={t('no_available_data')} />
+				<KbNoResult label={t('no_available_data')} />
 			)}
 		</JobseekerProfileCardWrapper>
 	);

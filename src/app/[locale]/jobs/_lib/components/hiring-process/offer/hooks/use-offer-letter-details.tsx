@@ -1,14 +1,18 @@
-import {DEFAULT_LOGO, LANGUAGES} from '@/core/constants/general';
-import useJbFetch from '@/core/hooks/use-jb-fetch';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {getDataTranslation} from '@/core/utils/general';
-import {formatDate} from '@/core/utils/time';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import {useLocale} from 'next-intl';
 import {ReactNode, useEffect, useState} from 'react';
 import {FieldValues, UseFormWatch} from 'react-hook-form';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {IEmployer} from '@users/_lib/models/employer-profile.interface';
+import {LANGUAGES, DEFAULT_LOGO} from '@bloovo/web-core/constants';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {
+	formatDate,
+	getDataTranslation,
+	formatFloatNumber
+} from '@bloovo/web-core/utils';
+import useCompanyData from '@users/_lib/hooks/use-company-data';
 
 const useOfferLetterDetails = ({
 	watch
@@ -26,6 +30,7 @@ const useOfferLetterDetails = ({
 	isReplaceButtonDisabled: boolean;
 } => {
 	const locale = useLocale();
+	const {getTranslatedCompanyName} = useCompanyData();
 	const {jobPost, applicant} = useInternalStages();
 	const {
 		_id,
@@ -57,7 +62,7 @@ const useOfferLetterDetails = ({
 	const isReplaceButtonDisabled =
 		!selectedOfferLetterContent || isSelectedOfferLetterContentLengthValid;
 	const jobPostJoiningDate = jobPost?.jobInformation?.joiningDate;
-	const {data: employer} = useJbFetch<IEmployer>({
+	const {data: employer} = useKbFetch<IEmployer>({
 		url: API_LINKS.GET_REGISTRATION_VALUE
 	});
 
@@ -129,11 +134,13 @@ const useOfferLetterDetails = ({
 			'{{Candidate_Total_Experience}}': yearsOfExperience
 				? yearsOfExperience
 				: ' - ',
-			'{{Company_Name}}': employer?.companyName,
+			'{{Company_Name}}': getTranslatedCompanyName({
+				companyName: employer?.translations
+			}),
 			'{{Date}}': formatDate({dateString: new Date(), locale}),
 			'{{Job_Title}}': jobPost?.jobInformation?.jobTitle,
 			'{{Expected_Monthly_Salary}}': expectedMonthSalary
-				? expectedMonthSalary
+				? formatFloatNumber({value: expectedMonthSalary})
 				: ' - ',
 			'{{Latest_Job_Title}}': workExperiences?.[0]?.jobTitle || ' - ',
 			'{{Logo}}': DEFAULT_LOGO,

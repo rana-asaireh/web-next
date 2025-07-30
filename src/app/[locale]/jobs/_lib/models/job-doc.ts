@@ -1,5 +1,6 @@
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {IStageClone} from './stages.interface';
+import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
 
 export interface IJobDoc {
 	_id: string;
@@ -22,6 +23,7 @@ export interface IJobDoc {
 	unsavedChanges: boolean;
 	companyName?: string;
 	companyLogo?: string;
+	companyTranslations?: ILocalizedCompanyInfoInterface;
 }
 
 export interface IJobInformation {

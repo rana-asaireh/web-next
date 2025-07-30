@@ -1,14 +1,13 @@
 'use clint';
 
 import React, {useEffect} from 'react';
-import JbInputsRenderer from '@core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
 import {Box, Grid, GridCol, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {InviteCandidatesFormSchema} from '@jobs/_lib/utils/invite-candidates-form-schema';
 import useInviteCandidateToJob from '@jobs/_lib/components/invite-candidates-to-job-form-modal/hook/use-invite-candidate-to-job';
-import JbBlockquoteMessage from '@core/ui/components/jb-blockquote-message/jb-blockquote-message';
-import {LAYOUT_COLORS} from '@core/ui/theme/constants';
 import {CandidateSourceToApplyInvite} from '@jobs/_lib/models/candidate-source.type';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbInputsRenderer, KbBlockquoteMessage} from '@bloovo/web-core/ui';
 
 const InviteCandidatesToJobForm = ({
 	openedInviteCandidatesModal,
@@ -49,7 +48,7 @@ const InviteCandidatesToJobForm = ({
 	return (
 		<Grid>
 			<GridCol key={inviteCandidatesSchema?.name}>
-				<JbInputsRenderer
+				<KbInputsRenderer
 					inputSchema={{...inviteCandidatesSchema, options}}
 					onSearch={(searchValue) =>
 						handleOnSearch(searchValue as string)
@@ -58,11 +57,11 @@ const InviteCandidatesToJobForm = ({
 			</GridCol>
 			{error?.message && (
 				<Box mt="lg">
-					<JbBlockquoteMessage>
+					<KbBlockquoteMessage>
 						<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 							{error?.message}
 						</Text>
-					</JbBlockquoteMessage>
+					</KbBlockquoteMessage>
 				</Box>
 			)}
 		</Grid>

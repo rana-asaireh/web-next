@@ -1,0 +1,345 @@
+{
+    "categories": [
+        {
+            "key": "auth",
+            "translations": {
+                "AR": {
+                    "name": "المصادقة"
+                },
+                "EN": {
+                    "name": "Authentication"
+                }
+            }
+        },
+        {
+            "key": "candidate",
+            "translations": {
+                "AR": {
+                    "name": "المرشح"
+                },
+                "EN": {
+                    "name": "Candidate"
+                }
+            }
+        },
+        {
+            "key": "core",
+            "translations": {
+                "AR": {
+                    "name": "النظام الأساسي"
+                },
+                "EN": {
+                    "name": "Core"
+                }
+            }
+        },
+        {
+            "key": "dashboard",
+            "translations": {
+                "AR": {
+                    "name": "لوحة التحكم"
+                },
+                "EN": {
+                    "name": "Dashboard"
+                }
+            }
+        },
+        {
+            "key": "documents",
+            "translations": {
+                "AR": {
+                    "name": "المستندات"
+                },
+                "EN": {
+                    "name": "Documents"
+                }
+            }
+        },
+        {
+            "key": "employee",
+            "translations": {
+                "AR": {
+                    "name": "الموظف"
+                },
+                "EN": {
+                    "name": "Employee"
+                }
+            }
+        },
+        {
+            "key": "employees",
+            "translations": {
+                "AR": {
+                    "name": "الموظفون"
+                },
+                "EN": {
+                    "name": "Employees"
+                }
+            }
+        },
+        {
+            "key": "employer",
+            "translations": {
+                "AR": {
+                    "name": "صاحب العمل"
+                },
+                "EN": {
+                    "name": "Employer"
+                }
+            }
+        },
+        {
+            "key": "errors",
+            "translations": {
+                "AR": {
+                    "name": "الأخطاء"
+                },
+                "EN": {
+                    "name": "Errors"
+                }
+            }
+        },
+        {
+            "key": "filter",
+            "translations": {
+                "AR": {
+                    "name": "التصفية"
+                },
+                "EN": {
+                    "name": "Filter"
+                }
+            }
+        },
+        {
+            "key": "hiring_process",
+            "translations": {
+                "AR": {
+                    "name": "عملية التوظيف"
+                },
+                "EN": {
+                    "name": "Hiring Process"
+                }
+            }
+        },
+        {
+            "key": "job_templates",
+            "translations": {
+                "AR": {
+                    "name": "نماذج التوظيف"
+                },
+                "EN": {
+                    "name": "Job Templates"
+                }
+            }
+        },
+        {
+            "key": "jobs",
+            "translations": {
+                "AR": {
+                    "name": "الوظائف"
+                },
+                "EN": {
+                    "name": "Jobs"
+                }
+            }
+        },
+        {
+            "key": "jobseeker",
+            "translations": {
+                "AR": {
+                    "name": "صفحة الباحث عن العمل"
+                },
+                "EN": {
+                    "name": "Job Seeker Page"
+                }
+            }
+        },
+        {
+            "key": "job_seeker",
+            "translations": {
+                "AR": {
+                    "name": "باحث عن عمل"
+                },
+                "EN": {
+                    "name": "Job Seeker User"
+                }
+            }
+        },
+        {
+            "key": "landing-page",
+            "translations": {
+                "AR": {
+                    "name": "الصفحة الرئيسية"
+                },
+                "EN": {
+                    "name": "Landing Page"
+                }
+            }
+        },
+        {
+            "key": "locations",
+            "translations": {
+                "AR": {
+                    "name": "المواقع"
+                },
+                "EN": {
+                    "name": "Locations"
+                }
+            }
+        },
+        {
+            "key": "notificationSettings",
+            "translations": {
+                "AR": {
+                    "name": "إعدادات الإشعارات"
+                },
+                "EN": {
+                    "name": "Notification Settings"
+                }
+            }
+        },
+        {
+            "key": "offer_letters",
+            "translations": {
+                "AR": {
+                    "name": "العرض الوظيفي"
+                },
+                "EN": {
+                    "name": "Offer Letters"
+                }
+            }
+        },
+        {
+            "key": "process_log",
+            "translations": {
+                "AR": {
+                    "name": "سجل العمليات"
+                },
+                "EN": {
+                    "name": "Process Log"
+                }
+            }
+        },
+        {
+            "key": "rating",
+            "translations": {
+                "AR": {
+                    "name": "التقييم"
+                },
+                "EN": {
+                    "name": "Rating"
+                }
+            }
+        },
+        {
+            "key": "search",
+            "translations": {
+                "AR": {
+                    "name": "البحث"
+                },
+                "EN": {
+                    "name": "Search"
+                }
+            }
+        },
+        {
+            "key": "settings",
+            "translations": {
+                "AR": {
+                    "name": "الإعدادات"
+                },
+                "EN": {
+                    "name": "Settings"
+                }
+            }
+        },
+        {
+            "key": "settings_dictionary",
+            "translations": {
+                "AR": {
+                    "name": "قاموس الإعدادات"
+                },
+                "EN": {
+                    "name": "Settings Dictionary"
+                }
+            }
+        },
+        {
+            "key": "side_navigation",
+            "translations": {
+                "AR": {
+                    "name": "القائمة الجانبية"
+                },
+                "EN": {
+                    "name": "Side Navigation"
+                }
+            }
+        },
+        {
+            "key": "team_feed",
+            "translations": {
+                "AR": {
+                    "name": "ملاحظات الفريق"
+                },
+                "EN": {
+                    "name": "Team Feed"
+                }
+            }
+        },
+        {
+            "key": "upload_cv",
+            "translations": {
+                "AR": {
+                    "name": "تحميل السيرة الذاتية"
+                },
+                "EN": {
+                    "name": "Upload CV"
+                }
+            }
+        },
+        {
+            "key": "notifications",
+            "translations": {
+                "AR": {
+                    "name": "الإشعارات"
+                },
+                "EN": {
+                    "name": "Notification"
+                }
+            }
+        },
+         {
+            "key": "privacy-policy",
+            "translations": {
+                "AR": {
+                    "name": "سياسة الخصوصية"
+                },
+                "EN": {
+                    "name": "Privacy Policy"
+                }
+            }
+        },
+        {
+            "key": "terms",
+            "translations": {
+                "AR": {
+                    "name": "شروط الخدمة"
+                },  
+                "EN": {
+                    "name": "Terms of Service"
+                }
+            }
+        },
+        {
+            "key": "shared_profile",
+            "translations": {
+                "AR": {
+                    "name": "الملف الشخصي المشترك"
+                },
+                "EN": {
+                    "name": "Shared Profile"
+                }
+            }
+        }
+    ]
+}

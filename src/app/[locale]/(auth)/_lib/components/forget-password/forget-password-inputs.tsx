@@ -1,8 +1,7 @@
 import React from 'react';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 import {IForgetPasswordInputsProps} from '@auth/_lib/models/forget-password-input.interface';
 import {Grid} from '@mantine/core';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
 const ForgetPasswordInputs: React.FC<IForgetPasswordInputsProps> = ({
 	forgetPasswordInputSchema
@@ -11,7 +10,7 @@ const ForgetPasswordInputs: React.FC<IForgetPasswordInputsProps> = ({
 		<Grid gutter="lg">
 			{forgetPasswordInputSchema.map((inputSchema: InputSchema) => (
 				<Grid.Col key={inputSchema.name}>
-					<JbInputsRenderer inputSchema={inputSchema} />
+					<KbInputsRenderer inputSchema={inputSchema} />
 				</Grid.Col>
 			))}
 		</Grid>

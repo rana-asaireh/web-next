@@ -1,6 +1,6 @@
-import {IJbStepperTab} from '@/core/ui/components/jb-stepper/models/stepper-tab.interface';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 export interface IHiringProcessStagePayload {
 	viewOnlyStage?: boolean;
-	activeTab?: IJbStepperTab;
+	activeTab?: IKbStepperTab;
 }

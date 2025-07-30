@@ -1,14 +1,14 @@
 import {Grid, Flex, GridCol} from '@mantine/core';
-import TopSearchWrapper from '@core/ui/components/jb-top-shared-bar/top-search-wrapper';
-import TopSearchPrimaryInput from '@core/ui/components/jb-top-shared-bar/top-search-primary-input';
-import JbDrawerFilterWrapper from '@core/ui/components/jb-drawer-filter/jb-drawer-filter-wrapper';
 import {
 	getEmployersStatusOptions,
 	getEmployersFilterFormSchema
 } from '@users/_lib/utils/employers-filter-schema';
 import {useTranslations} from 'next-intl';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
-import {EMPLOYERS_API_LINKS} from '@users/_lib/constants/apis';
+import {EMPLOYERS_APIS} from '@users/_lib/constants/apis';
+import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
+import {TopSearchWrapper} from '@bloovo/web-core/ui';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 
 const EmployersTopBar = ({
 	searchParams
@@ -22,23 +22,24 @@ const EmployersTopBar = ({
 	return (
 		<TopSearchWrapper>
 			<Grid>
-				<GridCol span={{base: 'auto', lg: 6}}>
-					<TopSearchPrimaryInput />
+				<GridCol span={{base: 12, sm: 6}}>
+					<KbTopSearchPrimaryInput />
 				</GridCol>
-				<GridCol span={{base: 'auto', lg: 6}}>
-					<Flex justify="flex-end" gap="sm">
+				<GridCol span={{base: 12, sm: 6}}>
+					<Flex
+						justify={{base: 'space-between', sm: 'flex-end'}}
+						gap="sm"
+					>
 						<DropdownStatusSearch
-							revalidateApiKey={
-								EMPLOYERS_API_LINKS.EMPLOYERS_LIST
-							}
+							revalidateApiKey={EMPLOYERS_APIS.EMPLOYERS_LIST}
 							options={dropdownStatusOptions}
 							name="isActive"
 							defaultSelectedValue="null"
 						/>
-						<JbDrawerFilterWrapper
-							searchParams={searchParams}
+						<KbDrawerFilterWrapper
+							searchParamsUrl={searchParams}
 							filterSchema={employersFilterSchema}
-							apiLink={EMPLOYERS_API_LINKS.EMPLOYERS_LIST}
+							apiLink={EMPLOYERS_APIS.EMPLOYERS_LIST}
 						/>
 					</Flex>
 				</GridCol>

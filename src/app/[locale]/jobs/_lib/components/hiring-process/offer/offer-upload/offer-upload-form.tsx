@@ -1,6 +1,5 @@
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
-import JbInputsRenderer from '@/core/ui/components/jb-inputs-renderer/jb-inputs-renderer';
-import {InputSchema} from '@/core/ui/components/models/input-base.type';
 
 const OfferUploadForm = ({
 	offerUploadSchema
@@ -11,7 +10,7 @@ const OfferUploadForm = ({
 		<Stack px={0}>
 			{offerUploadSchema?.map((input) => {
 				return (
-					<JbInputsRenderer key={input.name} inputSchema={input} />
+					<KbInputsRenderer key={input.name} inputSchema={input} />
 				);
 			})}
 		</Stack>

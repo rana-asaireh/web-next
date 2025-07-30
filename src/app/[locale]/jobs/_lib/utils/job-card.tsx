@@ -1,17 +1,19 @@
-import {InputSchema} from '@core/ui/components/models/input-base.type';
-import {INPUT_TYPE} from '@core/constants/inputs.constant';
 import classes from '@jobs/_lib/components/job-card/style/job-card.module.css';
 import {Text} from '@mantine/core';
-import {IMiniInfoCard} from '@/core/ui/components/jb-list-primary-mini-info-cards-wrapper/models/jb-list-primary-mini-info-card.interface';
+import {JOB_STATUS, JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import dayjs from 'dayjs';
+import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {
 	ITranslateFunction,
 	LanguagesAbbreviations
-} from '@/core/models/translation.interface';
-import {ITranslatedEntity} from '@core/ui/components/models/translation.interface';
-import {JOB_STATUS, JOBS_ROUTES} from '@jobs/_lib/constants/constants';
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
-import dayjs from 'dayjs';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+} from '@bloovo/web-core/models';
+import {
+	InputSchema,
+	IMiniInfoCard,
+	ITranslatedEntity
+} from '@bloovo/web-core/ui';
 
 export const getCheckboxSchema = ({
 	id,

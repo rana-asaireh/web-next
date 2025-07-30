@@ -125,7 +125,7 @@
 		"updated_successfully":"تم التعديل بنجاح!",
 		"updated_successfully_message":"تم تعديل العبارة بنجاح.",
 		"deleted_successfully":"تم الحذف بنجاح!",
-		"deleted_successfully_message":"تم حذف العبارة بنجاح."
-
+		"deleted_successfully_message":"تم حذف العبارة بنجاح.",
+		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
 	}
 }

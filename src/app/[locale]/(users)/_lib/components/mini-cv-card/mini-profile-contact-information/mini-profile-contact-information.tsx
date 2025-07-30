@@ -1,4 +1,4 @@
-import {LAYOUT_COLORS} from '@/core/ui/theme/constants';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Flex, Group, Stack, Text, Title} from '@mantine/core';
 import {IconDeviceMobile, IconMail} from '@tabler/icons-react';
 import EmployerProfileSocialMedia from '@users/_lib/components/employer/employer-profile-cover/employer-profile-social-media';
