@@ -2,12 +2,14 @@
 
 import {useTranslations} from 'next-intl';
 import {getJobInformationSchema} from '@jobs/_lib/schemas/job-submit-schema/job-submit-information-schema';
+import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
 export const WithPluginModifyValidation = <P,>(
 	Component: React.ComponentType<P>
 ): React.FC<P> => {
 	const t = useTranslations('mz');
-	const jobInformationSchema = getJobInformationSchema({t});
+	const {lookupType} = useUserLookupType();
+	const jobInformationSchema = getJobInformationSchema({t, lookupType});
 	if (jobInformationSchema?.fields?.[0]) {
 		jobInformationSchema.fields[0].validations = [{rule: 'required'}];
 	}
