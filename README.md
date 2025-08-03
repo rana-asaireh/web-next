@@ -2,7 +2,7 @@
   <img src="https://kabi.ai/wp-content/themes/vesta-child/img/logo.svg" alt="Project Logo" />
 </div>
 
-# 🚀 web-base
+# 🚀 master-web-v2
 
 A modern, multilingual web application foundation built with TypeScript, React, and Next.js.
 
@@ -29,7 +29,7 @@ A modern, multilingual web application foundation built with TypeScript, React, 
 
 ## 🔍 Overview
 
-`web-base` provides a robust foundation for building scalable, multilingual web applications. It incorporates industry best practices and modern development patterns to accelerate your project's development while maintaining high code quality standards.
+`master-web-v2` provides a robust foundation for building scalable, multilingual web applications. It incorporates industry best practices and modern development patterns to accelerate your project's development while maintaining high code quality standards.
 
 ## ✨ Key Features
 
@@ -104,8 +104,8 @@ src/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/BLOOVO/web-base.git
-   cd web-base
+   git clone https://github.com/BLOOVO/master-web-v2.git
+   cd master-web-v2
    ```
 
 2. **Install dependencies**
@@ -122,6 +122,7 @@ src/
    NEXT_PUBLIC_FRONTEND_ENV=http://{FE_PORT ex: localhost:3000}
    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=__GOOGLEMAPSKEY__
    NEXT_PUBLIC_RECAPTCHA_API_KEY=__RECAPTCHA_API_KEY__
+   NEXT_PUBLIC_ENABLE_PLUGIN_LOGS=__ENABLE_PLUGIN_LOGS__
    ```
 
 4. **Start the development server**
@@ -165,148 +166,6 @@ Look for `SETUP::` comments in the codebase to find incomplete sections that nee
 - Placeholder API calls
 - Missing environment variables
 - Route guard integrations
-
-## 🔌 Advanced Plugins System
-
-### Plugin Configuration
-
-```typescript
-// @jobs/_lib/use-cases/config.ts
-import {Plugin} from '@core/models/plugin-manager.type';
-import React from 'react';
-import AddJob from '@jobs/_lib/components/submit-job/add-job';
-import {WithPluginA} from '@jobs/_lib/use-cases/with-plugin-a/with-plugin-a';
-import {WithPluginB} from '@jobs/_lib/use-cases/with-plugin-b/with-plugin-b';
-import {WithPluginC} from '@jobs/_lib/use-cases/with-plugin-c/with-plugin-c';
-import {
-    WithPluginModifyValidation
-} from '@jobs/_lib/use-cases/with-plugin-modify-validation/with-plugin-modify-validation';
-import {WithPluginHideField} from '@jobs/_lib/use-cases/with-plugin-hide-field/with-plugin-hide-field';
-import {WithPluginAddLabel} from '@jobs/_lib/use-cases/with-plugin-add-label/with-plugin-add-label';
-
-// Feature flags control plugin activation
-export const featureFlags = {
-    pluginA: false,     // Dependency-driven activation
-    pluginB: true,      // Explicitly enabled
-    pluginC: false,     // Disabled
-    WithPluginModifyValidation: true,
-    WithPluginHideField: true,
-    WithPluginAddLabel: true
-};
-
-// Plugin configuration with advanced options
-export const ADD_JOB_PLUGINS: Plugin<React.ComponentProps<typeof BaseComponentExample>>[] = [
-    {
-        key: 'pluginA', 
-        hoc: WithPluginA, 
-        priority: 2,
-        dependsOn: ['pluginC'],
-        description: 'Add plugin A'
-    },
-    {
-        key: 'pluginB', 
-        hoc: WithPluginB, 
-        priority: 1, 
-        dependsOn: ['pluginA'],
-        description: 'Add plugin B'
-    },
-    {
-        key: 'pluginC', 
-        hoc: WithPluginC, 
-        priority: 3, 
-        dependsOn: ['pluginB'],
-        description: 'Add plugin C'
-    },
-    {
-        key: 'WithPluginModifyValidation', 
-        hoc: WithPluginModifyValidation, 
-        priority: 4,
-        description: 'Modify validation logic'
-    },
-    {
-        key: 'WithPluginHideField', 
-        hoc: WithPluginHideField, 
-        priority: 4,
-        description: 'Hide specific form fields'
-    },
-    {
-        key: 'WithPluginAddLabel', 
-        hoc: WithPluginAddLabel, 
-        priority: 4,
-        description: 'Add custom labels to components'
-    }
-];
-```
-
-### Plugin Implementation Example
-
-```typescript
-// @jobs/_lib/use-cases/with-plugin-add-label/with-plugin-add-label.ts
-export const WithPluginAddLabel = <P,>(Component: React.ComponentType<P>): React.FC<P> => {
-    const WrappedComponent = (props: P) => (
-       <div style={{ border: '2px solid blue' }}>
-          <h3>addLabel plugin</h3>
-          <Component {...props}>
-             <p>test</p>
-          </Component>
-       </div>
-    );
-
-    // Maintain component debugging information
-    WrappedComponent.displayName = `WithPluginAddLabel(${
-        Component.displayName || Component.name || 'Component'
-    })`;
-
-    return WrappedComponent;
-};
-```
-
-### Page Component with Plugin Application
-
-```typescript
-// @jobs/add/page.tsx
-'use client';
-
-import React, {ReactNode} from 'react';
-import {Container, Title} from '@mantine/core';
-import {useTranslations} from 'next-intl';
-import AddJob from '../_lib/components/submit-job/add-job';
-import {applyPlugins} from '@core/utils/pluginManager/pluginManager';
-import {ADD_JOB_PLUGINS, featureFlags} from '@jobs/_lib/use-cases/config';
-
-const Page = (): ReactNode => {
-    const t = useTranslations('jobs');
-
-    // Apply plugins to BaseComponentExample
-    const BaseComponentWithPlugins = applyPlugins(
-		BaseComponentExample, 
-        ADD_JOB_PLUGINS, 
-        featureFlags
-    );
-
-    return (
-       <Container fluid>
-          <Title mb="md" order={3}>
-             {t('add_a_new_job')}
-          </Title>
-          <AddJobWithPlugins />
-       </Container>
-    );
-};
-
-export default Page;
-```
-
-
-
-### Plugin System Highlights
-
-- **Flexible Configuration**: Easy to enable/disable plugins
--  **Dependency Management**:  plugin can enable another plugin by add dependsOn: [] in attributes
-- **Priority-based Application**: Control plugin order
-- **Feature Flag Integration**: Dynamic plugin activation
-- **Debugging Support**: Maintained component display names
-
 
 
 # 🧭 Route Constants
@@ -376,12 +235,12 @@ By following these standards, we ensure our routing remains consistent and maint
 
 ### Overview
 
-The `ProtectedButton` component allows you to restrict UI elements based on user permissions and types. This ensures that only authorized users can access specific functionality.
+The `KbProtectedButton` component allows you to restrict UI elements based on user permissions and types. This ensures that only authorized users can access specific functionality.
 
 ### Usage Example
 
 ```tsx
-import { ProtectedButton } from 'components/common/ProtectedButton';
+import {KbProtectedButton} from '@bloovo/web-core/ui';
 import { USER_PERMISSIONS, USER_TYPE } from 'core/constants';
 import { KbButton } from 'components/common/KbButton';
 
@@ -396,23 +255,25 @@ function DashboardControls() {
   };
   
   return (
-    <ProtectedButton
-      requiredPermissions={[
-        USER_PERMISSIONS.VIEW_DASHBOARD,
-        USER_PERMISSIONS.EXPORT_DASHBOARD_REPORT
-      ]}
-      allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
-    >
-      <KbButton
+   <KbProtectedButton
+		requiredPermissions={[ 
+         USER_PERMISSIONS.VIEW_DASHBOARD,USER_PERMISSIONS, 
+         EXPORT_DASHBOARD_REPORT]}
+		allowedUserTypes={[ USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+		hasPermission={hasPermission}
+		isAllowedUserTypeToPerformAction={
+          isAllowedUserTypeToPerformAction }
+	>
+		<KbButton
         schema={{
           ...getDashboardReportButtonSchema({
             t
-          }),
-          loading
+         }),
+         loading
         }}
         onClick={exportData}
       />
-    </ProtectedButton>
+	</KbProtectedButton>
   );
 }
 ```
@@ -423,6 +284,8 @@ function DashboardControls() {
 |------|------|-------------|
 | `requiredPermissions` | `string[]` | Array of permission keys required to access the component |
 | `allowedUserTypes` | `string[]` | Array of user types allowed to access the component |
+| `hasPermission` | `function` | A function that checks if the user has the required permissions. |
+| `isAllowedUserTypeToPerformAction` | `function` | A function that checks if the user type is allowed to perform the action |
 | `children` | `ReactNode` | The UI element(s) to render when permissions are satisfied |
 
 ## 🌐 Internationalization (i18n)
