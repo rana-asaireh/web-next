@@ -1,4 +1,4 @@
-name: jobbit-release-gcp-ci
+name: master-web-v2-release-gcp-ci
 
 # Run this workflow every time a new release is published
 on:
@@ -7,7 +7,7 @@ on:
     
 jobs:
   jobbit-release-gcp-ci:
-    name: jobbit release gcp ci
+    name: master web v2 release gcp ci
     runs-on: ubuntu-latest
     permissions:
           id-token: write
@@ -40,7 +40,7 @@ jobs:
       uses: docker/build-push-action@v6
       env:
         GCP_REGISTRY: me-central2-docker.pkg.dev
-        GCP_REPOSITORY: kabi-production/jobbit/web
+        GCP_REPOSITORY: kabi-production/hyrdd/web-core
         IMAGE_TAG: ${{ github.event.release.tag_name }}  
       with:
         platforms: linux/amd64
