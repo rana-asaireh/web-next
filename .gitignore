@@ -47,3 +47,6 @@ package-lock.json
 
 # files
 /synced-translations-payload.json
+
+
+/.github
