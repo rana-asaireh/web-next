@@ -1,4 +1,4 @@
-import {Plugin} from '@core-adapter/_lib/model/plugin-manager.type';
+import {Plugin} from '@bloovo/web-core/models';
 import React from 'react';
 import AddJob from '@jobs/_lib/components/submit-job/add-job';
 import {WithPluginA} from '@jobs/_lib/use-cases/with-plugin-a/with-plugin-a';
