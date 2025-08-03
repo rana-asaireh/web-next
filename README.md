@@ -2,7 +2,7 @@
   <img src="https://kabi.ai/wp-content/themes/vesta-child/img/logo.svg" alt="Project Logo" />
 </div>
 
-# 🚀 web-base
+# 🚀 master-web-v2
 
 A modern, multilingual web application foundation built with TypeScript, React, and Next.js.
 
@@ -29,7 +29,7 @@ A modern, multilingual web application foundation built with TypeScript, React, 
 
 ## 🔍 Overview
 
-`web-base` provides a robust foundation for building scalable, multilingual web applications. It incorporates industry best practices and modern development patterns to accelerate your project's development while maintaining high code quality standards.
+`master-web-v2` provides a robust foundation for building scalable, multilingual web applications. It incorporates industry best practices and modern development patterns to accelerate your project's development while maintaining high code quality standards.
 
 ## ✨ Key Features
 
@@ -104,8 +104,8 @@ src/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/BLOOVO/web-base.git
-   cd web-base
+   git clone https://github.com/BLOOVO/master-web-v2.git
+   cd master-web-v2
    ```
 
 2. **Install dependencies**
