@@ -68,4 +68,3 @@ jobs:
         channel: eventafier
         status: FAILED
         color: danger 
-	
