@@ -47,7 +47,8 @@ jobs:
         push: true
         tags: |
           ${{env.GCP_REGISTRY}}/${{env.GCP_REPOSITORY}}:${{env.IMAGE_TAG}}
-   
+        secrets: |
+          npm_token=${{ secrets.NPM_TOKEN }}
     - name: Notify slack success
       if: success()
       env:
