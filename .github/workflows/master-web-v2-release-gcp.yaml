@@ -6,7 +6,7 @@ on:
     types: [published]
 
 jobs:
-  jobbit-release-gcp-ci:
+  master-web-v2-gcp-ci:
     name: master web v2 release gcp ci
     runs-on: ubuntu-latest
     permissions:
