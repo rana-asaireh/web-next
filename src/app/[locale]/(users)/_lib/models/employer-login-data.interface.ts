@@ -1,16 +1,37 @@
 import {UserType} from '@users/_lib/models/user.type';
-import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
 
 export interface IUserLoginData {
+	_id: string;
+	complete_step: number;
+	completed: boolean;
+	login_count: number;
+	confirmed: boolean;
+	multi_factor_authentication_enabled: boolean;
+	type: UserType;
+	first_name: string;
+	last_name: string;
+	full_name?: string;
+	email: string;
+	national_id: string;
+	original_registration_form: string;
+	registration_form: IRegistrationForm;
+	date_of_birth: string;
+	driving_license: boolean;
+	middle_name: string;
+	profile_picture: string;
+	confirmation_date: string;
+	is_user_switched: boolean;
+	reset_password_token: string;
+	country: string;
+	multi_employer_enabled: boolean;
+	is_internal: boolean;
 	accessToken: string;
 	refreshToken: string;
-	type: UserType;
-	companyName: string;
-	fullName?: string;
-	email: string;
+	remember?: boolean;
+}
+
+export interface IRegistrationForm {
 	_id: string;
-	completed: boolean;
-	confirmed: boolean;
-	permissions: {key: string}[];
-	translations?: ILocalizedCompanyInfoInterface;
+	name: string;
+	dynamic_registration_form: boolean;
 }

@@ -87,7 +87,9 @@
 		"employer_activated": "Employer Activated!",
 		"employer_activated_message": "{name} account has been activated successfully.",
 		"no_available_data": "No Data Available",
-		"date": "Date"
+		"date": "Date",
+		"jobseeker":"Jobseeker"
+
 	},
 	"job_seeker": {
 		"invite_to_apply": "Invite To Apply",

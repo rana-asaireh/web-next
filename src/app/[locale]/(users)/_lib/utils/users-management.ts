@@ -2,9 +2,9 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
+import {ICurrentUser} from '@users/_lib/models/user.interface';
+import {IUserLoginData} from '@auth/_lib/models/signin.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
@@ -27,40 +27,21 @@ export async function setCurrentUser({
 	refreshToken,
 	remember = false,
 	type,
-	companyName,
 	email,
 	_id,
 	completed,
 	confirmed,
-	permissions,
-	fullName,
-	translations
-}: {
-	accessToken: string;
-	refreshToken: string;
-	remember?: boolean;
-	type: string;
-	companyName?: string;
-	email: string;
-	_id: string;
-	completed: boolean;
-	confirmed: boolean;
-	permissions: {key: string}[];
-	fullName: string;
-	translations?: ILocalizedCompanyInfoInterface;
-}): Promise<void> {
+	full_name
+}: Partial<IUserLoginData>): Promise<void> {
 	const userDetails: string = JSON.stringify({
 		accessToken,
 		refreshToken,
 		type: type || USER_TYPE.EMPLOYER,
-		companyName,
 		email,
 		_id,
 		completed,
 		confirmed,
-		permissions,
-		fullName,
-		translations
+		fullName: full_name
 	});
 	const options = remember
 		? {
@@ -79,7 +60,9 @@ export async function setCurrentUser({
  *
  * @returns An object containing the user details.
  */
-export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
+export async function getCurrentUser(): Promise<
+	Partial<ICurrentUser> | undefined
+	> {
 	const userDetails = await getCookie({name: 'CURRENT_USER'});
 	if (!userDetails) {
 		return undefined;
@@ -90,15 +73,12 @@ export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
 			accessToken,
 			refreshToken,
 			type,
-			companyName,
 			email,
 			_id,
 			completed,
 			confirmed,
-			permissions,
-			fullName,
-			translations
-		} = JSON.parse(userDetails) as IUserLoginData;
+			fullName
+		} = JSON.parse(userDetails) as ICurrentUser;
 
 		return {
 			completed,
@@ -106,12 +86,9 @@ export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
 			accessToken,
 			refreshToken,
 			type,
-			companyName,
 			email,
 			_id,
-			permissions,
-			fullName,
-			translations
+			fullName
 		};
 	} catch {
 		return undefined;

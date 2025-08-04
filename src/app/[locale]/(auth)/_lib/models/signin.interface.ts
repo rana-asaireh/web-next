@@ -7,16 +7,9 @@ export interface ISignInPayload {
 }
 
 export interface ISignInResponse {
-	_id: string;
-	accessToken: string;
-	refreshToken: string;
-	remember?: boolean;
-	type: string;
-	email: string;
-	completed: boolean;
-	confirmed: boolean;
-	permissions: {key: string}[];
-	fullName?: string;
+	user: string;
+	token: string;
+	refresh_token: string;
 }
 
 export interface ISignInEmployerResponse extends ISignInResponse {

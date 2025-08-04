@@ -8,13 +8,16 @@ import {
 } from '@auth/_lib/utils/authorization-managment';
 import {
 	ISignInPayload,
-	ISignInEmployerResponse
+	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {encryptPassword} from '@auth/_lib/utils/password-encryption';
+import {
+	decryptUserData,
+	encryptPassword
+} from '@auth/_lib/utils/user-encryption';
 
 export const useSignIn = ({
 	t
@@ -41,7 +44,7 @@ export const useSignIn = ({
 	}: {
 		payload: ISignInPayload;
 		recaptchaToken: string;
-	}): Promise<ISignInEmployerResponse> => {
+	}): Promise<ISignInResponse> => {
 		const password = await encryptPassword({password: payload.password});
 		const body = {
 			...payload,
@@ -52,7 +55,7 @@ export const useSignIn = ({
 		return (await kbFetch(API_LINKS.LOGIN, {
 			method: 'POST',
 			payload: body
-		})) as ISignInEmployerResponse;
+		})) as ISignInResponse;
 	};
 
 	const signIn = async ({
@@ -66,43 +69,42 @@ export const useSignIn = ({
 		setLoading(true);
 		try {
 			const {
-				accessToken,
-				refreshToken,
-				type,
-				companyName,
-				email,
-				_id,
-				completed,
-				confirmed,
-				permissions,
-				fullName,
-				translations
-			} = await handleSignIn({payload: data, recaptchaToken});
-
+				user,
+				token: accessToken,
+				refresh_token: refreshToken
+			} = await handleSignIn({
+				payload: data,
+				recaptchaToken
+			});
+			const userData = decryptUserData({user});
 			const {remember} = data;
+			const {type, email, _id, completed, confirmed, full_name} =
+				userData;
 			const isThisValidUserType = isValidUserType({type});
-
-			if (isValidUser({type, accessToken, refreshToken})) {
+			if (
+				isValidUser({
+					type,
+					accessToken,
+					refreshToken
+				})
+			) {
 				await setCurrentUser({
 					accessToken,
 					refreshToken,
-					remember,
 					type,
-					companyName,
 					email,
 					_id,
 					completed,
 					confirmed,
-					permissions,
-					fullName: fullName as string,
-					translations
+					full_name,
+					remember
 				});
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
 					type,
-					completed,
-					permissions
+					completed
+					// permissions
 				});
 			} else if (!isThisValidUserType) {
 				// TODO: will be removed when have jobseeker

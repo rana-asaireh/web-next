@@ -11,11 +11,7 @@ import {
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
-import {
-	extractUserPermissionsKeys,
-	getEmployeeDefaultRoute,
-	isValidUserType
-} from '@users/_lib/utils/user-permissions';
+import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {
 	ALLOWED_ROUTES,
 	EMPLOYER_DEFAULT_ROUTE
@@ -27,6 +23,7 @@ import {
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -37,14 +34,14 @@ export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
 	type,
-	completed,
-	permissions
+	completed
+	// permissions
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
 	completed: boolean;
-	permissions: {key: string}[];
+	// permissions: {key: string}[];
 }): Promise<void> => {
 	const isValidUser =
 		!accessToken || !(await isAuthenticatedUser(accessToken));
@@ -67,12 +64,18 @@ export const redirectToAuthorizedRoute = async ({
 			});
 			break;
 		case USER_TYPE.EMPLOYEE:
+			// handleRouting({
+			// 	targetUrl: getEmployeeDefaultRoute({
+			// 		permissions: extractUserPermissionsKeys({
+			// 			permissions
+			// 		})
+			// 	}),
+			// 	router
+			// });
+			break;
+		case USER_TYPE.JOBSEEKER:
 			handleRouting({
-				targetUrl: getEmployeeDefaultRoute({
-					permissions: extractUserPermissionsKeys({
-						permissions
-					})
-				}),
+				targetUrl: SETTINGS_ROUTES?.SECURITY,
 				router
 			});
 			break;
@@ -179,14 +182,14 @@ export const handleMiddlewareRouting = ({
 	isOuterPage: boolean;
 	pathname: string;
 }): Response | undefined => {
-	const {type, completed, permissions} = user;
+	const {type, completed} = user;
 	const isRegistrationPage =
 		`${ROUTES.EMPLOYER_COMPLETE_REGISTRATION}`.includes(pathname);
 	const isRegistrationPageCompleteCheckPoint =
 		`${ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT}`.includes(
 			pathname
 		);
-	const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
+	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
 		USER_TYPE.EMPLOYEE,
 		USER_TYPE.ADMIN
@@ -210,8 +213,8 @@ export const handleMiddlewareRouting = ({
 			url,
 			locale,
 			target: getDefaultRoute({
-				type,
-				permissions: extractedPermissionsKeys
+				type
+				// permissions: extractedPermissionsKeys
 			})
 		});
 	}
@@ -222,8 +225,8 @@ export const handleMiddlewareRouting = ({
 			url,
 			locale,
 			target: getDefaultRoute({
-				type,
-				permissions: extractedPermissionsKeys
+				type
+				// permissions: extractedPermissionsKeys
 			})
 		});
 	}
