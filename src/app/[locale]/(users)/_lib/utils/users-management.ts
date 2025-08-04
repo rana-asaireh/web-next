@@ -56,7 +56,16 @@ export async function getCurrentUser(): Promise<ICurrentUser | undefined> {
 	}
 
 	try {
-		return JSON.parse(userDetails) as ICurrentUser;
+		const userData = JSON.parse(userDetails) as ICurrentUser;
+
+		return {
+			...userData,
+			//TODO:: FOR Ignore type error, to do later
+			translations: {
+				AR: {},
+				EN: {}
+			}
+		};
 	} catch {
 		return undefined;
 	}
