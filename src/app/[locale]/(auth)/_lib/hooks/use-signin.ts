@@ -88,7 +88,7 @@ export const useSignIn = ({
 				})
 			) {
 				await setCurrentUser({
-					userData: userData,
+					userData: {...userData, accessToken, refreshToken},
 					remember
 				});
 				redirectToAuthorizedRoute({
