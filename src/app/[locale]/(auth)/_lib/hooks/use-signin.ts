@@ -77,9 +77,8 @@ export const useSignIn = ({
 				recaptchaToken
 			});
 			const userData = decryptUserData({user});
-			const {remember} = data;
-			const {type, email, _id, completed, confirmed, full_name} =
-				userData;
+			const {remember = false} = data;
+			const {type, completed} = userData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -89,14 +88,7 @@ export const useSignIn = ({
 				})
 			) {
 				await setCurrentUser({
-					accessToken,
-					refreshToken,
-					type,
-					email,
-					_id,
-					completed,
-					confirmed,
-					full_name,
+					userData: userData,
 					remember
 				});
 				redirectToAuthorizedRoute({

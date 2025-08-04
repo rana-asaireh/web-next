@@ -27,7 +27,6 @@ export interface IUserLoginData {
 	is_internal: boolean;
 	accessToken: string;
 	refreshToken: string;
-	remember?: boolean;
 }
 
 export interface IRegistrationForm {

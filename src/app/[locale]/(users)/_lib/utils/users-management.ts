@@ -2,9 +2,8 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ICurrentUser} from '@users/_lib/models/user.interface';
-import {IUserLoginData} from '@auth/_lib/models/signin.interface';
+import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
@@ -23,25 +22,15 @@ import {IUserLoginData} from '@auth/_lib/models/signin.interface';
  * @param translations - User translations for company and about name.
  */
 export async function setCurrentUser({
-	accessToken,
-	refreshToken,
-	remember = false,
-	type,
-	email,
-	_id,
-	completed,
-	confirmed,
-	full_name
-}: Partial<IUserLoginData>): Promise<void> {
+	userData,
+	remember = false
+}: {
+	userData: Partial<IUserLoginData>;
+	remember: boolean;
+}): Promise<void> {
 	const userDetails: string = JSON.stringify({
-		accessToken,
-		refreshToken,
-		type: type || USER_TYPE.EMPLOYER,
-		email,
-		_id,
-		completed,
-		confirmed,
-		fullName: full_name
+		...userData,
+		fullName: userData.full_name
 	});
 	const options = remember
 		? {
@@ -69,27 +58,7 @@ export async function getCurrentUser(): Promise<
 	}
 
 	try {
-		const {
-			accessToken,
-			refreshToken,
-			type,
-			email,
-			_id,
-			completed,
-			confirmed,
-			fullName
-		} = JSON.parse(userDetails) as ICurrentUser;
-
-		return {
-			completed,
-			confirmed,
-			accessToken,
-			refreshToken,
-			type,
-			email,
-			_id,
-			fullName
-		};
+		return JSON.parse(userDetails) as ICurrentUser;
 	} catch {
 		return undefined;
 	}
