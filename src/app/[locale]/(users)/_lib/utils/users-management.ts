@@ -49,9 +49,7 @@ export async function setCurrentUser({
  *
  * @returns An object containing the user details.
  */
-export async function getCurrentUser(): Promise<
-	Partial<ICurrentUser> | undefined
-	> {
+export async function getCurrentUser(): Promise<ICurrentUser | undefined> {
 	const userDetails = await getCookie({name: 'CURRENT_USER'});
 	if (!userDetails) {
 		return undefined;

@@ -1,7 +1,7 @@
+import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {IEntity} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
-import {UserType} from '@users/_lib/models/user.type';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -58,13 +58,6 @@ export interface IProfileVideo {
 	type: string;
 }
 
-export interface ICurrentUser {
-	accessToken: string;
-	refreshToken: string;
-	email: string;
-	_id: string;
+export interface ICurrentUser extends IUserLoginData {
 	fullName: string;
-	completed: boolean;
-	confirmed: boolean;
-	type: UserType;
 }

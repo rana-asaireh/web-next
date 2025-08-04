@@ -28,7 +28,7 @@ export async function refreshAccessToken({
 }
 
 export const handleRefreshToken = async (): Promise<
-	Partial<IUserLoginData> | undefined
+	IUserLoginData | undefined
 > => {
 	const currentUser = await getCurrentUser();
 	if (currentUser && currentUser.accessToken) {
