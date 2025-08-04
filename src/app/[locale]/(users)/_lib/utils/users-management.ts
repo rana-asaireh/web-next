@@ -64,7 +64,8 @@ export async function getCurrentUser(): Promise<ICurrentUser | undefined> {
 			translations: {
 				AR: {},
 				EN: {}
-			}
+			},
+			permissions: []
 		};
 	} catch {
 		return undefined;
