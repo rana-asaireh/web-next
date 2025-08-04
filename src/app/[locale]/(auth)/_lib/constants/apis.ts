@@ -1,5 +1,6 @@
 export const API_LINKS = {
 	LOGIN: '/auth/login',
+	PUBLIC_KEY: '/auth/public-key',
 	EMPLOYER_SIGN_UP: '/auth/employer/signup',
 	COMPLETE_REGISTRATION: '/settings/employers/complete-register?step={step}',
 	EDIT_PROFILE: '/settings/employers/update',

@@ -13,7 +13,8 @@ import {
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
+import {encryptPassword} from '@auth/_lib/utils/password-encryption';
 
 export const useSignIn = ({
 	t
@@ -41,15 +42,17 @@ export const useSignIn = ({
 		payload: ISignInPayload;
 		recaptchaToken: string;
 	}): Promise<ISignInEmployerResponse> => {
-		const {options} = generateOptionsWithRecaptcha({
-			payload,
-			recaptchaToken
-		});
+		const password = await encryptPassword({password: payload.password});
+		const body = {
+			...payload,
+			password,
+			token: recaptchaToken
+		};
 
-		return (await kbFetch(
-			API_LINKS.LOGIN,
-			options
-		)) as ISignInEmployerResponse;
+		return (await kbFetch(API_LINKS.LOGIN, {
+			method: 'POST',
+			payload: body
+		})) as ISignInEmployerResponse;
 	};
 
 	const signIn = async ({
