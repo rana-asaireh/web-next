@@ -66,7 +66,5 @@ export const decryptUserData = ({user}: {user: string}): IUserLoginData => {
 		decipher.final() as Uint8Array<ArrayBufferLike>
 	]);
 
-	const userdata = JSON.parse(decrypted?.toString());
-
-	return userdata;
+	return JSON.parse(decrypted?.toString());
 };
