@@ -1,5 +1,4 @@
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isEmployer} from '@users/_lib/utils/user-type';
 
 /**
  * Checks if the user is allowed to access employer search based on path and user details.
@@ -7,16 +6,16 @@ import {isEmployer} from '@users/_lib/utils/user-type';
  * @returns {boolean} - Returns true if the user is allowed to access employer search.
  */
 
+//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessEmployerRegistration = ({
-	user
+	_user
 }: {
-	user: IUserLoginData;
+	_user: IUserLoginData;
 }): boolean => {
-	if (user) {
-		const {type} = user;
+	// if (user) {
+	// 	const {type} = user;
 
-		return isEmployer({userType: type});
-	}
+	// }
 
 	return false;
 };
