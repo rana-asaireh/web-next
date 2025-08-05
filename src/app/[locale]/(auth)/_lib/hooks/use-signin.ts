@@ -19,6 +19,7 @@ import {
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {useLocale} from 'next-intl';
+import {setLocalStorage} from '@core-adapter/_lib/utils/client-storage-management';
 
 export const useSignIn = ({
 	t
@@ -91,6 +92,14 @@ export const useSignIn = ({
 				await setCurrentUser({
 					userData: {...userData, accessToken, refreshToken},
 					remember
+				});
+				setLocalStorage({
+					name: 'user',
+					value: {
+						user: userData,
+						token: accessToken,
+						refresh_token: refreshToken
+					}
 				});
 				redirectToAuthorizedRoute({
 					router,

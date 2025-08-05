@@ -35,3 +35,9 @@ export interface IRegistrationForm {
 	name: string;
 	dynamic_registration_form: boolean;
 }
+
+export interface ILoginReturnedData {
+	refresh_token: string;
+	token: string;
+	user: IUserLoginData;
+}

@@ -8,6 +8,7 @@ import {
 	ALLOWED_ROUTES,
 	EMPLOYER_DEFAULT_ROUTE,
 	EMPLOYER_DYNAMIC_ROUTES,
+	JOBSEEKER_DEFAULT_ROUTE,
 	PUBLIC_DYNAMIC_ROUTES
 } from '@auth/_lib/route-guard-containers';
 
@@ -21,7 +22,8 @@ export const getDefaultRoute = ({
 	const routes: {[key in UserType]?: () => string} = {
 		Employer: () => EMPLOYER_DEFAULT_ROUTE,
 		Employee: () => getEmployeeDefaultRoute({permissions}),
-		Admin: () => ADMIN_DEFAULT_ROUTE
+		Admin: () => ADMIN_DEFAULT_ROUTE,
+		Jobseeker: () => JOBSEEKER_DEFAULT_ROUTE
 	};
 
 	const route = routes[type];

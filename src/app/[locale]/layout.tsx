@@ -19,6 +19,7 @@ import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
 import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
+import RouteGuard from '@auth/_lib/components/route-guard/route-guard';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
@@ -66,7 +67,7 @@ export default async function RootLayout(
 							<DirectionProvider>
 								<UserProvider>
 									<SocketProvider>
-										{children}
+										<RouteGuard>{children}</RouteGuard>
 										<Notifications />
 										<KbToastTrigger />
 									</SocketProvider>

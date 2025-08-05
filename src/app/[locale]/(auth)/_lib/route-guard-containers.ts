@@ -13,6 +13,7 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {ROUTES} from './constants/constants';
 import {IGuards} from './models/guard.interface';
 import {AUTH_GUARD} from './route-guards';
+import {SETTINGS_ROUTES} from '../../settings/_lib/constants/constants';
 
 // outer pages
 export const OUTER_PAGES = [
@@ -29,6 +30,7 @@ export const OUTER_PAGES = [
 ];
 export const EMPLOYER_DEFAULT_ROUTE = DASHBOARD_ROUTES.DASHBOARD();
 export const ADMIN_DEFAULT_ROUTE = ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD;
+export const JOBSEEKER_DEFAULT_ROUTE = SETTINGS_ROUTES.SECURITY;
 
 export const PUBLIC_PAGES = [
 	PUBLIC_JOBS_ROUTES.ALL_PUBLIC_JOBS,
