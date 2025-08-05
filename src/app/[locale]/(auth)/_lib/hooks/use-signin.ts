@@ -18,6 +18,7 @@ import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
+import {useLocale} from 'next-intl';
 
 export const useSignIn = ({
 	t
@@ -37,7 +38,7 @@ export const useSignIn = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
-
+	const locale = useLocale();
 	const handleSignIn = async ({
 		payload,
 		recaptchaToken
@@ -95,7 +96,8 @@ export const useSignIn = ({
 					router,
 					accessToken,
 					type,
-					completed
+					completed,
+					locale
 					// permissions
 				});
 			} else if (!isThisValidUserType) {

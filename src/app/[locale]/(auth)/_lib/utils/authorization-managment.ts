@@ -34,13 +34,15 @@ export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
 	type,
-	completed
+	completed,
+	locale
 	// permissions
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
 	completed: boolean;
+	locale: string;
 	// permissions: {key: string}[];
 }): Promise<void> => {
 	const isValidUser =
@@ -48,7 +50,7 @@ export const redirectToAuthorizedRoute = async ({
 
 	if (!isValidUser) {
 		// If there's no user, no access token, or the token is expired, redirect to the login page
-		handleRouting({targetUrl: ROUTES.LOGIN, router});
+		handleRouting({targetUrl: ROUTES.LOGIN, router, locale});
 
 		return;
 	}
@@ -60,7 +62,8 @@ export const redirectToAuthorizedRoute = async ({
 				targetUrl: completed
 					? EMPLOYER_DEFAULT_ROUTE
 					: ROUTES.EMPLOYER_COMPLETE_REGISTRATION,
-				router
+				router,
+				locale
 			});
 			break;
 		case USER_TYPE.EMPLOYEE:
@@ -70,30 +73,33 @@ export const redirectToAuthorizedRoute = async ({
 			// 			permissions
 			// 		})
 			// 	}),
-			// 	router
+			// 	router,locale
 			// });
 			break;
 		case USER_TYPE.JOBSEEKER:
 			handleRouting({
 				targetUrl: SETTINGS_ROUTES?.SECURITY,
-				router
+				router,
+				locale
 			});
 			break;
 		default:
 			// If user type is not recognized, redirect to login page
-			handleRouting({targetUrl: ROUTES.LOGIN, router});
+			handleRouting({targetUrl: ROUTES.LOGIN, router, locale});
 			break;
 	}
 };
 
 const handleRouting = ({
 	targetUrl,
-	router
+	router,
+	locale
 }: {
 	targetUrl: string;
 	router: AppRouterInstance;
+	locale: string;
 }): void => {
-	router.push(targetUrl);
+	router.push(`/${locale}/${targetUrl}`);
 };
 
 const removeUserCookie = async () => {
