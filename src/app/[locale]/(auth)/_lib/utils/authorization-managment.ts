@@ -236,10 +236,6 @@ export const handleMiddlewareRouting = ({
 			})
 		});
 	}
-	// Check if the authenticated user is allowed to access the route
-	if (!isAllowedRoute({pathname, user})) {
-		return redirectToPage({url, locale, target: '404'});
-	}
 };
 
 export const isErrorExceptionApiPath = ({

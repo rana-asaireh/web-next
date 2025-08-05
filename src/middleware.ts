@@ -6,10 +6,7 @@ import {
 	isPageInList
 } from '@core-adapter/_lib/utils/general';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
-import {
-	handleMiddlewareRouting,
-	isAllowedRoute
-} from '@auth/_lib/utils/authorization-managment';
+import {handleMiddlewareRouting} from '@auth/_lib/utils/authorization-managment';
 import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
 import {isDynamicPublicPage} from '@auth/_lib/guards';
@@ -106,11 +103,10 @@ const middleware = async (
 	} else {
 		// Check if the unauthenticated user is trying to access an inner page
 		if (
-			(!isOuterPage &&
-				!isPublicPages &&
-				!isAllowedDynamicPublicPage &&
-				!isEmailPages) ||
-			!isAllowedRoute({pathname, user: null})
+			!isOuterPage &&
+			!isPublicPages &&
+			!isAllowedDynamicPublicPage &&
+			!isEmailPages
 		) {
 			return redirectToPage({
 				url,
