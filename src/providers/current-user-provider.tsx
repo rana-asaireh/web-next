@@ -27,7 +27,7 @@ export const UserProvider = ({
 		const {data: currentUser} = await kbFetch<{data: ICurrentUser}>(
 			`/next-api/cookie?cookieName=CURRENT_USER`,
 			{},
-			process.env.NEXT_PUBLIC_FRONTEND_ENV
+			process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
 		);
 		setUser(currentUser);
 		setLoading(false);
