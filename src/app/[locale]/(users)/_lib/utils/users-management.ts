@@ -4,6 +4,7 @@ import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
 import {ICurrentUser} from '@users/_lib/models/user.interface';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {FieldValues} from 'react-hook-form';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
@@ -28,10 +29,9 @@ export async function setCurrentUser({
 	userData: Partial<IUserLoginData>;
 	remember: boolean;
 }): Promise<void> {
-	const userDetails: string = JSON.stringify({
-		...userData,
-		fullName: userData.full_name
-	});
+	const userDetails: string = JSON.stringify(
+		await prepareUserData({user: userData})
+	);
 	const options = remember
 		? {
 			path: '/',
@@ -43,6 +43,43 @@ export async function setCurrentUser({
 		: {path: '/', httpOnly: true};
 	await setCookie({name: 'CURRENT_USER', value: userDetails, options});
 }
+
+export const prepareUserData = async ({
+	user
+}: {
+	user: Partial<IUserLoginData>;
+}): Promise<FieldValues> => {
+	const clonedUser = {...user};
+	delete clonedUser.roles;
+	const {
+		first_name,
+		last_name,
+		middle_name,
+		full_name,
+		complete_step,
+		profile_picture,
+		country,
+		...rest
+	} = clonedUser;
+
+	return {
+		firstName: first_name,
+		lastName: last_name,
+		middleName: middle_name,
+		fullName: full_name,
+		currentStep: complete_step,
+		profilePicture: profile_picture,
+		issuingCountry: country,
+		//TODO:: FOR Ignore type error, to do later
+		translations: {
+			AR: {},
+			EN: {}
+		},
+		permissions: [],
+
+		...rest
+	};
+};
 
 /**
  * Gets the user details from the cookie.
@@ -58,15 +95,7 @@ export async function getCurrentUser(): Promise<ICurrentUser | undefined> {
 	try {
 		const userData = JSON.parse(userDetails) as ICurrentUser;
 
-		return {
-			...userData,
-			//TODO:: FOR Ignore type error, to do later
-			translations: {
-				AR: {},
-				EN: {}
-			},
-			permissions: []
-		};
+		return userData;
 	} catch {
 		return undefined;
 	}

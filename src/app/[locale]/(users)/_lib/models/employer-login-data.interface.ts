@@ -1,3 +1,4 @@
+import {ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 
 export interface IUserLoginData {
@@ -28,10 +29,18 @@ export interface IUserLoginData {
 	accessToken: string;
 	refreshToken: string;
 	permissions: {key: string}[];
+	roles: Role[];
 }
-
 export interface IRegistrationForm {
 	_id: string;
 	name: string;
 	dynamic_registration_form: boolean;
+}
+export interface Role {
+	_id: string;
+	permissions: {_id: string; name: string}[];
+	fixed: boolean;
+	name: string;
+	key?: string;
+	translations?: ITranslations;
 }
