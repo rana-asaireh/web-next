@@ -8,9 +8,9 @@ import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 
 //TODO:: to implement guard depending on the user later
 export const isAllowedToAccessEmployerRegistration = ({
-	_user
+	user: _user
 }: {
-	_user: IUserLoginData;
+	user: IUserLoginData;
 }): boolean => {
 	// if (user) {
 	// 	const {type} = user;
