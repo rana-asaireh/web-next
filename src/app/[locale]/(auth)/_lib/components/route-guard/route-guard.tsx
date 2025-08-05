@@ -1,38 +1,45 @@
 'use client';
 
 import {usePathname, useRouter} from 'next/navigation';
-import {ReactNode, useEffect, useState} from 'react';
-import {isAllowedRoute} from '../../utils/authorization-managment';
-import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
-import {locales} from '@/i18n/i18n-config';
+import {useEffect, useState} from 'react';
 import {getLocalStorage} from '@core-adapter/_lib/utils/client-storage-management';
 import {ILoginReturnedData} from '@users/_lib/models/employer-login-data.interface';
+import {isAllowedRoute} from '../../utils/authorization-managment';
+import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 
-const RouteGuard = ({children}: {children: React.ReactNode}): ReactNode => {
-	const user = (getLocalStorage({name: 'user'}) as ILoginReturnedData) || {
-		user: null
-	};
+export const RouteGuard = ({
+	children
+}: {
+	children: React.ReactNode;
+}): React.ReactNode => {
 	const pathname = usePathname();
 	const router = useRouter();
-	const [allowed, setAllowed] = useState<boolean>(true);
+	const [allowed, setAllowed] = useState(false);
+	const [checked, setChecked] = useState(false); // ensures check is completed
 
 	useEffect(() => {
-		if (user) {
-			const access = isAllowedRoute({
-				pathname: excludeLocaleFromPath({pathname, locales}),
-				user: user?.user
-			});
-			if (!access) {
-				setAllowed(false);
-				router.replace('/404');
-			}
-		}
-	}, [pathname, user]);
+		const user = (getLocalStorage({
+			name: 'user'
+		}) as ILoginReturnedData) || {
+			user: null
+		};
 
-	if (!user) return null;
-	if (!allowed) return null;
+		const access = isAllowedRoute({
+			pathname,
+			user: user.user
+		});
+
+		if (!access) {
+			router.replace(PUBLIC_ROUTES.NOT_FOUND);
+		} else {
+			setAllowed(true);
+		}
+
+		setChecked(true); // mark as checked, regardless of allowed or not
+	}, [pathname]);
+
+	// Don't render until check is complete and access is allowed
+	if (!checked || !allowed) return null;
 
 	return <>{children}</>;
 };
-
-export default RouteGuard;

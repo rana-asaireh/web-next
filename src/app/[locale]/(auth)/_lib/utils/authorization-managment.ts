@@ -22,7 +22,7 @@ import {
 	redirectToPage
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
+import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
 /**
@@ -141,14 +141,15 @@ export const isAllowedRoute = ({
 	pathname: string;
 	user: IUserLoginData | null;
 }): boolean => {
+	const pathnameWithoutLocale = excludeLocaleFromPath({pathname, locales});
 	// Check for static routes
-	let routeCheck = ALLOWED_ROUTES[pathname];
+	let routeCheck = ALLOWED_ROUTES[pathnameWithoutLocale];
 	const userType = user?.type;
 	const isThisValidUserType = isValidUserType({type: userType as string});
 	// Check dynamic routes if no static match is found
 	if (routeCheck === undefined && isThisValidUserType) {
 		const matchedRoute = getMatchedDynamicRoutesIndex({
-			currentPath: pathname
+			currentPath: pathnameWithoutLocale
 		});
 
 		if (matchedRoute) {
@@ -156,7 +157,10 @@ export const isAllowedRoute = ({
 		}
 	}
 	if (routeCheck === undefined) {
-		routeCheck = isDynamicPublicPage({pathname, routeCheck});
+		routeCheck = isDynamicPublicPage({
+			pathname: pathnameWithoutLocale,
+			routeCheck
+		});
 	}
 	// If routeCheck is a function, execute it with the user data
 	if (typeof routeCheck === 'function') {

@@ -5,7 +5,7 @@ import {
 	redirectToPage,
 	isPageInList
 } from '@core-adapter/_lib/utils/general';
-import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
+import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
 import {handleMiddlewareRouting} from '@auth/_lib/utils/authorization-managment';
 import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
