@@ -7,7 +7,6 @@ import {useRatings} from './hooks/use-rating';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
@@ -60,7 +59,7 @@ const Ratings = (): React.ReactNode => {
 						requiredPermissions: [USER_PERMISSIONS.ADD_RATING]
 					}) ||
 						isAllowedUserTypeToPerformAction({
-							userTypes: [USER_TYPE.EMPLOYER]
+							userTypes: []
 						})) && (
 					<>
 						<Divider />

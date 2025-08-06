@@ -108,9 +108,7 @@ const Applications = (props: {
 											requiredPermissions={[
 												USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES
 											]}
-											allowedUserTypes={[
-												USER_TYPE.EMPLOYER
-											]}
+											allowedUserTypes={[]}
 											styleProps={{w: '100%'}}
 										>
 											<KbProtectedButton
@@ -119,7 +117,6 @@ const Applications = (props: {
 													USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES
 												]}
 												allowedUserTypes={[
-													USER_TYPE.EMPLOYER,
 													USER_TYPE.ADMIN
 												]}
 											>

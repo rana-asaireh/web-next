@@ -2,10 +2,9 @@ import {
 	ADMIN_DASHBOARD_ROUTES,
 	DASHBOARD_ROUTES
 } from '@dashboard/_lib/constants/constants';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessDashboard} from '@dashboard/_guards/guards';
 import {isAllowedToAccessTopKeywordsSearch} from '@dashboard/top-keywords-search/guards/guard';
-import {isAllowedToAccessEditEmployee} from '@settings/employees/edit-employee/[employeeId]/_guards/guard';
 import {isAllowedToAccessDashboardVacanciesDetails} from '@dashboard/dashboard-vacancy-analytics-details/guards/guards';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedAccessToAdminDashboard} from '@users/admin/dashboard/_guards/guards';
@@ -17,8 +16,6 @@ export const DASHBOARD_GUARDS: IGuards = {
 		isAllowedToAccessDashboard({user}),
 	[DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH()]: (user: IUserLoginData) =>
 		isAllowedToAccessTopKeywordsSearch({user}),
-	'/settings/employees/edit-employee/[employeeId]': (user: IUserLoginData) =>
-		isAllowedToAccessEditEmployee({user}),
 	[DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS()]: (user: IUserLoginData) =>
 		isAllowedToAccessDashboardVacanciesDetails({user}),
 	[ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD]: (user: IUserLoginData) =>

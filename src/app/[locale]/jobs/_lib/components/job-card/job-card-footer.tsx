@@ -49,7 +49,7 @@ const JobCardFooter = ({
 				isAllowedUserTypeToPerformAction={
 					isAllowedUserTypeToPerformAction
 				}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 				component={Link}
 			/>
 		</SimpleGrid>

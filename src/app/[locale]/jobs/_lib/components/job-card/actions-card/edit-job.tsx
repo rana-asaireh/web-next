@@ -24,7 +24,7 @@ const EditJob: React.FC<IEditJobProps> = ({id}) => {
 				USER_PERMISSIONS.VIEW_JOBS,
 				USER_PERMISSIONS.EDIT_JOBS
 			]}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<KbCardActionButton
 				color={LAYOUT_COLORS.HEADING}

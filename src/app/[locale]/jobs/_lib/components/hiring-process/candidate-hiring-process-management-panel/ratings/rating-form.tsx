@@ -12,7 +12,6 @@ import {
 	KbRate
 } from '@bloovo/web-core/ui';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const RatingForm = (): React.ReactNode => {
@@ -66,7 +65,7 @@ const RatingForm = (): React.ReactNode => {
 					requiredPermissions: [USER_PERMISSIONS.ADD_RATING]
 				}) ||
 					(isAllowedUserTypeToPerformAction({
-						userTypes: [USER_TYPE.EMPLOYER]
+						userTypes: []
 					}) && (
 						<>
 							<Divider my="md" />

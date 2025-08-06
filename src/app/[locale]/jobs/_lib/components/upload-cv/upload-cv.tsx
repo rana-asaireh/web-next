@@ -7,7 +7,6 @@ import UploadCvFormWrapper from '@jobs/_lib/components/upload-cv/upload-cv-form-
 import {useDisclosure} from '@mantine/hooks';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbButton} from '@bloovo/web-core/ui';
 import {Box} from '@mantine/core';
 
@@ -20,7 +19,7 @@ const UploadCV = ({jobId}: {jobId: string}): ReactNode => {
 		<Box>
 			<KbProtectedButton
 				requiredPermissions={[USER_PERMISSIONS.UPLOAD_CV]}
-				allowedUserTypes={[USER_TYPE.EMPLOYER]}
+				allowedUserTypes={[]}
 			>
 				<KbButton
 					schema={{

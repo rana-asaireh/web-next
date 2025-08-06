@@ -38,7 +38,7 @@ const InviteCandidateToJob = ({
 				requiredPermissions={[
 					USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
 				]}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbButton
 					schema={{...actionButtonProps}}

@@ -1,9 +1,8 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
-
 export const canShowLoginAndRegisterButtons = ({
 	pathname
 }: {
 	pathname: string;
 }): boolean => {
-	return !pathname?.includes(ROUTES.EMPLOYER_COMPLETE_REGISTRATION);
+	// TODO:: if there is an complete register page, add it here, replace 'register-completed' with the correct path name
+	return !pathname?.includes('register-completed');
 };

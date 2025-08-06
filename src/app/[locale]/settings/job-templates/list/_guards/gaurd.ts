@@ -1,10 +1,4 @@
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {
-	extractUserPermissionsKeys,
-	hasPermissions
-} from '@users/_lib/utils/user-permissions';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isEmployer, isEmployee} from '@users/_lib/utils/user-type';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access JobTemplates page based on path and user details.
@@ -12,23 +6,16 @@ import {isEmployer, isEmployee} from '@users/_lib/utils/user-type';
  * @returns {boolean} - Returns true if the user is allowed to access JobTemplates.
  */
 
+//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessJobTemplatesSettings = ({
-	user
+	user: _user
 }: {
 	user: IUserLoginData;
 }): boolean => {
-	if (user) {
-		const {type, permissions} = user;
+	// if (user) {
+	// 	const {type, permissions} = user;
 
-		return (
-			isEmployer({userType: type}) ||
-			(isEmployee({userType: type}) &&
-				hasPermissions({
-					userPermissions: extractUserPermissionsKeys({permissions}),
-					requiredPermissions: [USER_PERMISSIONS.VIEW_JOB_TEMPLATES]
-				}))
-		);
-	}
+	// }
 
 	return false;
 };

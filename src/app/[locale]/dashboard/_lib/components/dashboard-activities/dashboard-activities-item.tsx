@@ -77,7 +77,7 @@ const DashboardActivitiesItem = ({
 				}}
 				opened={opened}
 				setOpened={close}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<ProcessLogs
 					applicationId={activity?.jobApplication?._id}

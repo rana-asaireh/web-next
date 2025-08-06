@@ -3,11 +3,11 @@
 import {createContext, JSX, useContext, useEffect, useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {ICurrentUser} from '@users/_lib/models/user.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 const UserContext = createContext<
 	| {
-			user: ICurrentUser | undefined;
+			user: IUserLoginData | undefined;
 			loading: boolean;
 			fetchUser: () => Promise<void>;
 	  }
@@ -20,11 +20,11 @@ export const UserProvider = ({
 	children: React.ReactNode;
 }): JSX.Element => {
 	const pathname = usePathname();
-	const [user, setUser] = useState<ICurrentUser | undefined>(undefined);
+	const [user, setUser] = useState<IUserLoginData | undefined>(undefined);
 	const [loading, setLoading] = useState<boolean>(true);
 
 	const fetchUser = async () => {
-		const {data: currentUser} = await kbFetch<{data: ICurrentUser}>(
+		const {data: currentUser} = await kbFetch<{data: IUserLoginData}>(
 			`/next-api/cookie?cookieName=CURRENT_USER`,
 			{},
 			process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
@@ -47,7 +47,7 @@ export const UserProvider = ({
 };
 
 export const useCurrentUser = (): {
-	user: ICurrentUser | undefined;
+	user: IUserLoginData | undefined;
 	loading: boolean;
 	fetchUser: () => Promise<void>;
 } => {

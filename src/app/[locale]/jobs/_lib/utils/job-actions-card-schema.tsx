@@ -7,7 +7,7 @@ export const JobActionsCardSchema = ({
 }: {
 	id: string;
 }): IJobCardActionButton[] => {
-	const allowedUserTypes = [USER_TYPE.EMPLOYER, USER_TYPE.EMPLOYEE];
+	const allowedUserTypes = [USER_TYPE.EMPLOYEE];
 
 	return [
 		// {

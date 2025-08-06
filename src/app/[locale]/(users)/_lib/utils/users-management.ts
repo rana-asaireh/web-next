@@ -2,24 +2,14 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {ICurrentUser} from '@users/_lib/models/user.interface';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {FieldValues} from 'react-hook-form';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
  *
- * @param accessToken - The access token to be set.
- * @param refreshToken - The refresh token to be set.
+ * @param userData - IUserLoginData.
  * @param remember - Flag to set long-term cookie.
- * @param type - The type of user.
- * @param companyName - The name of the user's company.
- * @param email - The email of the user.
- * @param _id - The user ID.
- * @param completed - User completed Registration form.
- * @param confirmed - User Confirmed email.
- * @param permissions - User permissions.
- * @param fullName - User fullName.
- * @param translations - User translations for company and about name.
  */
 export async function setCurrentUser({
 	userData,
@@ -28,10 +18,9 @@ export async function setCurrentUser({
 	userData: Partial<IUserLoginData>;
 	remember: boolean;
 }): Promise<void> {
-	const userDetails: string = JSON.stringify({
-		...userData,
-		fullName: userData.full_name
-	});
+	const userDetails: string = JSON.stringify(
+		await generateUserDataWithoutPermissions({user: userData})
+	);
 	const options = remember
 		? {
 			path: '/',
@@ -44,29 +33,33 @@ export async function setCurrentUser({
 	await setCookie({name: 'CURRENT_USER', value: userDetails, options});
 }
 
+export const generateUserDataWithoutPermissions = async ({
+	user
+}: {
+	user: Partial<IUserLoginData>;
+}): Promise<FieldValues> => {
+	//removed permission from user data
+	const clonedUser = {...user};
+	delete clonedUser.roles;
+
+	return clonedUser;
+};
+
 /**
  * Gets the user details from the cookie.
  *
  * @returns An object containing the user details.
  */
-export async function getCurrentUser(): Promise<ICurrentUser | undefined> {
+export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
 	const userDetails = await getCookie({name: 'CURRENT_USER'});
 	if (!userDetails) {
 		return undefined;
 	}
 
 	try {
-		const userData = JSON.parse(userDetails) as ICurrentUser;
+		const userData = JSON.parse(userDetails) as IUserLoginData;
 
-		return {
-			...userData,
-			//TODO:: FOR Ignore type error, to do later
-			translations: {
-				AR: {},
-				EN: {}
-			},
-			permissions: []
-		};
+		return userData;
 	} catch {
 		return undefined;
 	}

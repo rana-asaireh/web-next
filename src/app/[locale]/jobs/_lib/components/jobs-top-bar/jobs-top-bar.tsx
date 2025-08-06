@@ -37,7 +37,7 @@ const JobsTopBar = (): React.ReactElement => {
 					]
 				}) ||
 					isAllowedUserTypeToPerformAction({
-						userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+						userTypes: [USER_TYPE.ADMIN]
 					})) && (
 					<GridCol span={{base: 'auto', lg: 6}}>
 						<Flex justify="flex-end" gap="sm">

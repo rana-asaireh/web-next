@@ -78,17 +78,6 @@
             }
         },
         {
-            "key": "employer",
-            "translations": {
-                "AR": {
-                    "name": "صاحب العمل"
-                },
-                "EN": {
-                    "name": "Employer"
-                }
-            }
-        },
-        {
             "key": "errors",
             "translations": {
                 "AR": {

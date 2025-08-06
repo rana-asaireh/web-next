@@ -153,7 +153,7 @@ const OfferLetterDetails = ({
 					setIsOfferVariableReplaced(false);
 					handleModalClose();
 				}}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<Text>{t('your_changes_lost_message')}</Text>
 			</KbModal>

@@ -18,8 +18,8 @@ import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
-import {useLocale} from 'next-intl';
 import {setLocalStorage} from '@core-adapter/_lib/utils/client-storage-management';
+import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = ({
 	t
@@ -39,7 +39,6 @@ export const useSignIn = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
-	const locale = useLocale();
 	const handleSignIn = async ({
 		payload,
 		recaptchaToken
@@ -80,7 +79,7 @@ export const useSignIn = ({
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {type, completed} = userData;
+			const {type, completed} = userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -105,8 +104,8 @@ export const useSignIn = ({
 					router,
 					accessToken,
 					type,
-					completed,
-					locale
+					completed
+					// TODO:: will back and will return later when added permission
 					// permissions
 				});
 			} else if (!isThisValidUserType) {

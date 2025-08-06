@@ -20,8 +20,7 @@ jest.mock('@tabler/icons-react', () => ({
 }));
 
 jest.mock('next-intl', () => ({
-	useTranslations: () => (key: string) =>
-		key === 'employer.logout' ? 'Logout' : key
+	useTranslations: () => (key: string) => (key === 'logout' ? 'Logout' : key)
 }));
 
 jest.mock('@users/_lib/hooks/use-company-data', () =>

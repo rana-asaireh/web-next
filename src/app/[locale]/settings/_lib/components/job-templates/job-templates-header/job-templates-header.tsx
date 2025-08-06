@@ -35,7 +35,7 @@ const JobTemplatesHeader = ({
 							USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
 							USER_PERMISSIONS.ADD_JOB_TEMPLATES
 						]}
-						allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+						allowedUserTypes={[USER_TYPE.ADMIN]}
 					>
 						<KbButton
 							schema={getAddNewJobTemplateButtonSchema({t})}

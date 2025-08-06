@@ -1,7 +1,6 @@
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Flex, Group, Stack, Text, Title} from '@mantine/core';
 import {IconDeviceMobile, IconMail} from '@tabler/icons-react';
-import EmployerProfileSocialMedia from '@users/_lib/components/employer/employer-profile-cover/employer-profile-social-media';
 import {IApplicantContactInformation} from '@users/_lib/models/applicant-data.interface';
 import {useTranslations} from 'next-intl';
 
@@ -34,13 +33,6 @@ const MiniProfileContactInformation = ({
 					{applicantContactInformation?.mobileNumber || '-'}
 				</Text>
 			</Group>
-			<Flex>
-				<EmployerProfileSocialMedia
-					employerContactData={
-						applicantContactInformation?.socialLinks
-					}
-				/>
-			</Flex>
 		</Stack>
 	);
 };

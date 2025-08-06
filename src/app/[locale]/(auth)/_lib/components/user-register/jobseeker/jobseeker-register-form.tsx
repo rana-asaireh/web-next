@@ -18,7 +18,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const JobseekerRegisterForm: React.FC = () => {
 	const t = useTranslations('auth');
-	const employerRegisterSchema = getJobseekerRegisterInputsSchema({t});
+	const jobseekerRegisterSchema = getJobseekerRegisterInputsSchema({t});
 	const {loading, error, signUp} = useJobseekerSignup();
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.SIGNUP
@@ -27,7 +27,7 @@ const JobseekerRegisterForm: React.FC = () => {
 	const signupButtonSchema: IKbButton = getSignupButtonSchema({loading, t});
 
 	const methods = useZodForm<ISignUpPayload>({
-		inputSchema: employerRegisterSchema,
+		inputSchema: jobseekerRegisterSchema,
 		validateDependencyFields: true
 	});
 
@@ -42,7 +42,7 @@ const JobseekerRegisterForm: React.FC = () => {
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="lg">
 					<RegisterInputs
-						registerInputsSchema={employerRegisterSchema}
+						registerInputsSchema={jobseekerRegisterSchema}
 					/>
 					{error?.message && (
 						<KbBlockquoteMessage>

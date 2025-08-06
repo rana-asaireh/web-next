@@ -21,7 +21,6 @@ import HiringProcessLogsWrapper from './process-log/hiring-process-log-wrapper';
 import JobseekerProfileNotFound from '@users/_lib/components/jobseeker/jobseeker-profile-not-found';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 const CandidateHiringProcessManagementPanel = ({
@@ -53,7 +52,7 @@ const CandidateHiringProcessManagementPanel = ({
 				requiredPermissions: requiredPermissions as string[]
 			}) ||
 			isAllowedUserTypeToPerformAction({
-				userTypes: [USER_TYPE.EMPLOYER]
+				userTypes: []
 			})
 	);
 
@@ -101,7 +100,7 @@ const CandidateHiringProcessManagementPanel = ({
 					<HiringProcessLogsWrapper />
 				</TabsPanel>
 				{(isAllowedUserTypeToPerformAction({
-					userTypes: [USER_TYPE.EMPLOYER]
+					userTypes: []
 				}) ||
 					hasPermission({
 						requiredPermissions: [USER_PERMISSIONS.VIEW_TEAM_FEEDS]
@@ -111,7 +110,7 @@ const CandidateHiringProcessManagementPanel = ({
 					</TabsPanel>
 				)}
 				{(isAllowedUserTypeToPerformAction({
-					userTypes: [USER_TYPE.EMPLOYER]
+					userTypes: []
 				}) ||
 					hasPermission({
 						requiredPermissions: [USER_PERMISSIONS.VIEW_RATINGS]
