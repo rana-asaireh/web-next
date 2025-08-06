@@ -32,8 +32,6 @@ const styleMocks = [
 	'react-international-phone/style.css',
 	'./src/core/ui/components/kb-inputs/kb-file-input/styles/kb-file.module.css',
 	'@auth/_lib/components/signup/style/signup-card.module.css',
-	'@users/_lib/components/employer',
-	'@users/_lib/components/employer/employer-side-info-card/styles/employer-side-info-card.module.css',
 	'@jobs/_lib/components/job-card/broadcast/style/broadcast.module.css'
 ];
 

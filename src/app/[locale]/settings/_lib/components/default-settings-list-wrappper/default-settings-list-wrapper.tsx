@@ -57,10 +57,7 @@ const DefaultSettingsListWrapper = ({
 								t={t}
 								onClickEditButton={onClickEditButton}
 								onClickDeleteButton={onClickDeleteButton}
-								allowedUserTypes={[
-									USER_TYPE.EMPLOYER,
-									USER_TYPE.ADMIN
-								]}
+								allowedUserTypes={[USER_TYPE.ADMIN]}
 								hasPermission={hasPermission}
 								isAllowedUserTypeToPerformAction={
 									isAllowedUserTypeToPerformAction

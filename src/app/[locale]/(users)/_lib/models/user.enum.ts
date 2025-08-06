@@ -1,5 +1,5 @@
 export enum USER_TYPE {
-	EMPLOYER = 'Employer',
 	EMPLOYEE = 'Employee',
-	ADMIN = 'Admin'
+	ADMIN = 'Admin',
+	JOBSEEKER = 'Jobseeker'
 }

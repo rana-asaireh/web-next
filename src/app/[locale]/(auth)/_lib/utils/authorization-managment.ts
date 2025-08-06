@@ -8,25 +8,23 @@ import {
 	getMatchedDynamicRoutesIndex,
 	isDynamicPublicPage
 } from '@auth/_lib/guards';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {
+	IJobseekerUserData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
-import {
-	extractUserPermissionsKeys,
-	getEmployeeDefaultRoute,
-	isValidUserType
-} from '@users/_lib/utils/user-permissions';
-import {
-	ALLOWED_ROUTES,
-	EMPLOYER_DEFAULT_ROUTE
-} from '@auth/_lib/route-guard-containers';
+import {isValidUserType} from '@users/_lib/utils/user-permissions';
+import {ALLOWED_ROUTES} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	excludeLocaleFromPath,
+	getRouteWithLocale,
 	redirectToPage
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -36,15 +34,14 @@ import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-manag
 export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
-	type,
-	completed,
-	permissions
+	type
+	// permissions
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
-	completed: boolean;
-	permissions: {key: string}[];
+	completed?: boolean;
+	// permissions: {key: string}[];
 }): Promise<void> => {
 	const isValidUser =
 		!accessToken || !(await isAuthenticatedUser(accessToken));
@@ -58,21 +55,12 @@ export const redirectToAuthorizedRoute = async ({
 
 	// Redirect based on user type
 	switch (type) {
-		case USER_TYPE.EMPLOYER:
-			handleRouting({
-				targetUrl: completed
-					? EMPLOYER_DEFAULT_ROUTE
-					: ROUTES.EMPLOYER_COMPLETE_REGISTRATION,
-				router
-			});
+		case USER_TYPE.ADMIN:
 			break;
-		case USER_TYPE.EMPLOYEE:
+		case USER_TYPE.JOBSEEKER:
 			handleRouting({
-				targetUrl: getEmployeeDefaultRoute({
-					permissions: extractUserPermissionsKeys({
-						permissions
-					})
-				}),
+				// TODO:: will replace it with the default jobseeker page
+				targetUrl: SETTINGS_ROUTES?.SECURITY,
 				router
 			});
 			break;
@@ -90,7 +78,8 @@ const handleRouting = ({
 	targetUrl: string;
 	router: AppRouterInstance;
 }): void => {
-	router.push(targetUrl);
+	const route = getRouteWithLocale({route: targetUrl});
+	router.push(route);
 };
 
 const removeUserCookie = async () => {
@@ -99,7 +88,7 @@ const removeUserCookie = async () => {
 		options: {
 			method: 'DELETE'
 		},
-		baseApi: process.env.NEXT_PUBLIC_FRONTEND_ENV
+		baseApi: process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
 	});
 };
 
@@ -174,19 +163,14 @@ export const handleMiddlewareRouting = ({
 	pathname
 }: {
 	url: URL;
-	user: IUserLoginData;
+	user: IJobseekerUserData;
 	locale: string;
 	isOuterPage: boolean;
 	pathname: string;
 }): Response | undefined => {
-	const {type, completed, permissions} = user;
-	const isRegistrationPage =
-		`${ROUTES.EMPLOYER_COMPLETE_REGISTRATION}`.includes(pathname);
-	const isRegistrationPageCompleteCheckPoint =
-		`${ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT}`.includes(
-			pathname
-		);
-	const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
+	const {type, completed} = user;
+	// TODO:: will back after set permissions in the system
+	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
 		USER_TYPE.EMPLOYEE,
 		USER_TYPE.ADMIN
@@ -196,24 +180,6 @@ export const handleMiddlewareRouting = ({
 	if (!completed && !isThisUserTypeHasCompleteRegistration) {
 		//  If the user is authenticated and didn't complete registration form
 		//  keep redirecting him to the registration form.
-		if (!isRegistrationPage && !isRegistrationPageCompleteCheckPoint) {
-			return redirectToPage({
-				url,
-				locale,
-				target: 'employer-registration'
-			});
-		}
-	} else if (isRegistrationPage || isRegistrationPageCompleteCheckPoint) {
-		//  If the user is authenticated and completed the registration form
-		// this user shouldn't access registration form again and should be directed to his default page
-		return redirectToPage({
-			url,
-			locale,
-			target: getDefaultRoute({
-				type,
-				permissions: extractedPermissionsKeys
-			})
-		});
 	}
 
 	// If the user is authenticated and trying to access an outer page, redirect them to the default route
@@ -222,8 +188,8 @@ export const handleMiddlewareRouting = ({
 			url,
 			locale,
 			target: getDefaultRoute({
-				type,
-				permissions: extractedPermissionsKeys
+				type
+				// permissions: extractedPermissionsKeys
 			})
 		});
 	}

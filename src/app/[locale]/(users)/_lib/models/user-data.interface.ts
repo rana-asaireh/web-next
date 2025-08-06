@@ -1,0 +1,77 @@
+import {ITranslations} from '@bloovo/web-core/ui';
+import {UserType} from '@users/_lib/models/user.type';
+
+export interface IUserData {
+	_id: string;
+	confirmed: boolean;
+	login_count: number;
+	multi_factor_authentication_enabled: boolean;
+	type: UserType;
+	first_name: string;
+	last_name: string;
+	full_name?: string;
+	email: string;
+	middle_name: string;
+	profile_picture: string;
+	reset_password_token: string;
+	country: string;
+	is_internal: boolean;
+	accessToken: string;
+	refreshToken: string;
+	permissions: {key: string}[];
+	roles: Role[];
+}
+export interface IJobseekerUserData extends IUserData {
+	complete_step: number;
+	completed: boolean;
+	national_id: string;
+	original_registration_form: string;
+	registration_form: IRegistrationForm;
+	date_of_birth: string;
+	driving_license: boolean;
+	confirmation_date: string;
+	is_user_switched: boolean;
+}
+export interface IAdminUserData extends IUserData {
+	phone_number: string;
+	full_name: string;
+	admin_org_structures: string[];
+	multi_factor_authentication_enabled: boolean;
+	job_title: string;
+	is_site_manager: boolean;
+	fixed_user: boolean;
+	is_delegated: boolean;
+	can_receive_applicant: boolean;
+	can_request_job: boolean;
+	multi_employer_enabled: boolean;
+	delegated_users: IDelegatedUsers[];
+}
+
+export interface IDelegatedUsers {
+	_id: string;
+	user: IDelegatedUser;
+	delegation_from: string;
+	not_specified: boolean;
+}
+
+export interface IDelegatedUser {
+	_id: string;
+	type: string;
+	full_name: string;
+}
+
+export interface IRegistrationForm {
+	_id: string;
+	name: string;
+	dynamic_registration_form: boolean;
+}
+export interface Role {
+	_id: string;
+	permissions: {_id: string; name: string}[];
+	fixed: boolean;
+	name: string;
+	key?: string;
+	translations?: ITranslations;
+}
+
+export type IUserLoginData = IJobseekerUserData | IAdminUserData;

@@ -1,5 +1,5 @@
 import {Dispatch, SetStateAction} from 'react';
-import {IUserLoginData} from './employer-login-data.interface';
+import {IUserLoginData} from './user-data.interface';
 import {IKbCheckbox} from '@bloovo/web-core/inputs';
 import {ITranslation} from '@bloovo/web-core/models';
 

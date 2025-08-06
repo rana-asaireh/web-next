@@ -1,10 +1,7 @@
 import {EMAIL_GUARD} from '@emails/_lib/route-guards';
 import {PUBLIC_ROUTES} from '../../(public)/_lib/constants/constant';
 import {USERS_GUARD} from '@users/_lib/route-guards';
-import {
-	ADMIN_DASHBOARD_ROUTES,
-	DASHBOARD_ROUTES
-} from '@dashboard/_lib/constants/constants';
+import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {DASHBOARD_GUARDS} from '@dashboard/_lib/route-guards';
 import {PUBLIC_JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {JOBS_GUARD} from '@jobs/_lib/route-guards';
@@ -21,13 +18,10 @@ export const OUTER_PAGES = [
 	ROUTES.FORGET_PASSWORD,
 	ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGED,
 	ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST,
-	ROUTES.EMPLOYER_REGISTER,
 	ROUTES.JOBSEEKER_REGISTER,
-	ROUTES.EMPLOYER_SIGNUP_COMPLETED_CHECKPOINT,
 	ROUTES.EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT,
 	ROUTES.RESET_PASSWORD
 ];
-export const EMPLOYER_DEFAULT_ROUTE = DASHBOARD_ROUTES.DASHBOARD();
 export const ADMIN_DEFAULT_ROUTE = ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD;
 
 export const PUBLIC_PAGES = [
@@ -37,10 +31,8 @@ export const PUBLIC_PAGES = [
 	PUBLIC_ROUTES.JOBSEEKER,
 	PUBLIC_ROUTES.SHARED_PROFILE
 ];
-export const EMAILS_PAGES = [
-	ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT,
-	ROUTES.ACTIVATE_EMPLOYER_ACCOUNT
-];
+// set email pages
+export const EMAILS_PAGES = [];
 export const ALLOWED_PUBLIC_PAGES_PAGES_ROUTES = {
 	[PUBLIC_JOBS_ROUTES.ALL_PUBLIC_JOBS]: true,
 	[PUBLIC_ROUTES.ALL_PARTNERS]: true,
@@ -54,10 +46,8 @@ export const ALLOWED_OUTER_PAGES_ROUTES = {
 	[ROUTES.FORGET_PASSWORD]: true,
 	[ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGED]: true,
 	[ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST]: true,
-	[ROUTES.EMPLOYER_REGISTER]: true,
 	[ROUTES.JOBSEEKER_REGISTER]: true,
 	[ROUTES.RESET_PASSWORD]: true,
-	[ROUTES.EMPLOYER_SIGNUP_COMPLETED_CHECKPOINT]: true,
 	[ROUTES.EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT]: true,
 	[ROUTES.JOBSEEKER_REGISTER]: true,
 	[ROUTES.JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT]: true,
@@ -68,17 +58,17 @@ export const ALLOWED_ERRORS_ROUTES = {
 	'/404': true
 };
 
-export const EMPLOYER_DYNAMIC_ROUTES = [
+export const JOBS_DYNAMIC_ROUTES = [
 	'/jobs/[jobId]/applications',
 	'/jobs/[jobId]/suggested-candidates',
 	'/jobs/edit-job/[jobId]',
-	'/jobseeker/profile/[jobseekerId]',
-	'/jobs/hiring-process/[jobApplicationId]',
-	'/settings/employees/edit-employee/[employeeId]',
-	'/settings/job-templates/edit-job-template/[jobTemplateId]',
-	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
-	'/employer/[employerId]'
+	'/jobs/hiring-process/[jobApplicationId]'
 ];
+export const SETTINGS_DYNAMIC_ROUTES = [
+	'/settings/job-templates/edit-job-template/[jobTemplateId]',
+	'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+];
+export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
 export const PUBLIC_DYNAMIC_ROUTES = [
 	`${PUBLIC_ROUTES.PUBLIC}/[page_slug]`,

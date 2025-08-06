@@ -54,7 +54,7 @@ const BulkInviteSuggestedCandidate = ({
 					USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES,
 					USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
 				]}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbButton
 					schema={{...bulkInviteCandidateButtonProps}}

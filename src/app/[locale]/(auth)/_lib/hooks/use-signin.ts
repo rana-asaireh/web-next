@@ -8,12 +8,17 @@ import {
 } from '@auth/_lib/utils/authorization-managment';
 import {
 	ISignInPayload,
-	ISignInEmployerResponse
+	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
+import {
+	decryptUserData,
+	encryptPassword
+} from '@auth/_lib/utils/user-encryption';
+import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = ({
 	t
@@ -33,23 +38,24 @@ export const useSignIn = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
-
 	const handleSignIn = async ({
 		payload,
 		recaptchaToken
 	}: {
 		payload: ISignInPayload;
 		recaptchaToken: string;
-	}): Promise<ISignInEmployerResponse> => {
-		const {options} = generateOptionsWithRecaptcha({
-			payload,
-			recaptchaToken
-		});
+	}): Promise<ISignInResponse> => {
+		const password = await encryptPassword({password: payload.password});
+		const body = {
+			...payload,
+			password,
+			token: recaptchaToken
+		};
 
-		return (await kbFetch(
-			API_LINKS.LOGIN,
-			options
-		)) as ISignInEmployerResponse;
+		return (await kbFetch(API_LINKS.LOGIN, {
+			method: 'POST',
+			payload: body
+		})) as ISignInResponse;
 	};
 
 	const signIn = async ({
@@ -63,43 +69,35 @@ export const useSignIn = ({
 		setLoading(true);
 		try {
 			const {
-				accessToken,
-				refreshToken,
-				type,
-				companyName,
-				email,
-				_id,
-				completed,
-				confirmed,
-				permissions,
-				fullName,
-				translations
-			} = await handleSignIn({payload: data, recaptchaToken});
-
-			const {remember} = data;
+				user,
+				token: accessToken,
+				refresh_token: refreshToken
+			} = await handleSignIn({
+				payload: data,
+				recaptchaToken
+			});
+			const userData = decryptUserData({user});
+			const {remember = false} = data;
+			const {type, completed} = userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
-
-			if (isValidUser({type, accessToken, refreshToken})) {
-				await setCurrentUser({
-					accessToken,
-					refreshToken,
-					remember,
+			if (
+				isValidUser({
 					type,
-					companyName,
-					email,
-					_id,
-					completed,
-					confirmed,
-					permissions,
-					fullName: fullName as string,
-					translations
+					accessToken,
+					refreshToken
+				})
+			) {
+				await setCurrentUser({
+					userData: {...userData, accessToken, refreshToken},
+					remember
 				});
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
 					type,
-					completed,
-					permissions
+					completed
+					// TODO:: will back and will return later when added permission
+					// permissions
 				});
 			} else if (!isThisValidUserType) {
 				// TODO: will be removed when have jobseeker

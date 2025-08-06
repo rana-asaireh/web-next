@@ -2,66 +2,25 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {ILocalizedCompanyInfoInterface} from '@users/_lib/models/employer-profile.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {FieldValues} from 'react-hook-form';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
  *
- * @param accessToken - The access token to be set.
- * @param refreshToken - The refresh token to be set.
+ * @param userData - IUserLoginData.
  * @param remember - Flag to set long-term cookie.
- * @param type - The type of user.
- * @param companyName - The name of the user's company.
- * @param email - The email of the user.
- * @param _id - The user ID.
- * @param completed - User completed Registration form.
- * @param confirmed - User Confirmed email.
- * @param permissions - User permissions.
- * @param fullName - User fullName.
- * @param translations - User translations for company and about name.
  */
 export async function setCurrentUser({
-	accessToken,
-	refreshToken,
-	remember = false,
-	type,
-	companyName,
-	email,
-	_id,
-	completed,
-	confirmed,
-	permissions,
-	fullName,
-	translations
+	userData,
+	remember = false
 }: {
-	accessToken: string;
-	refreshToken: string;
-	remember?: boolean;
-	type: string;
-	companyName?: string;
-	email: string;
-	_id: string;
-	completed: boolean;
-	confirmed: boolean;
-	permissions: {key: string}[];
-	fullName: string;
-	translations?: ILocalizedCompanyInfoInterface;
+	userData: Partial<IUserLoginData>;
+	remember: boolean;
 }): Promise<void> {
-	const userDetails: string = JSON.stringify({
-		accessToken,
-		refreshToken,
-		type: type || USER_TYPE.EMPLOYER,
-		companyName,
-		email,
-		_id,
-		completed,
-		confirmed,
-		permissions,
-		fullName,
-		translations
-	});
+	const userDetails: string = JSON.stringify(
+		await generateUserDataWithoutPermissions({user: userData})
+	);
 	const options = remember
 		? {
 			path: '/',
@@ -73,6 +32,18 @@ export async function setCurrentUser({
 		: {path: '/', httpOnly: true};
 	await setCookie({name: 'CURRENT_USER', value: userDetails, options});
 }
+
+export const generateUserDataWithoutPermissions = async ({
+	user
+}: {
+	user: Partial<IUserLoginData>;
+}): Promise<FieldValues> => {
+	//removed permission from user data
+	const clonedUser = {...user};
+	delete clonedUser.roles;
+
+	return clonedUser;
+};
 
 /**
  * Gets the user details from the cookie.
@@ -86,33 +57,9 @@ export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
 	}
 
 	try {
-		const {
-			accessToken,
-			refreshToken,
-			type,
-			companyName,
-			email,
-			_id,
-			completed,
-			confirmed,
-			permissions,
-			fullName,
-			translations
-		} = JSON.parse(userDetails) as IUserLoginData;
+		const userData = JSON.parse(userDetails) as IUserLoginData;
 
-		return {
-			completed,
-			confirmed,
-			accessToken,
-			refreshToken,
-			type,
-			companyName,
-			email,
-			_id,
-			permissions,
-			fullName,
-			translations
-		};
+		return userData;
 	} catch {
 		return undefined;
 	}

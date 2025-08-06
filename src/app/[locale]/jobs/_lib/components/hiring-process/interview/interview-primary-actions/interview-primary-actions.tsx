@@ -4,7 +4,6 @@ import {useTranslations} from 'next-intl';
 import {IInterviewPrimaryAction} from '@jobs/_lib/components/hiring-process/models/interview.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewPrimaryActions = ({
@@ -55,7 +54,7 @@ const InterviewPrimaryActions = ({
 										requiredPermissions={[
 											USER_PERMISSIONS.RE_SCHEDULE_INTERVIEWS
 										]}
-										allowedUserTypes={[USER_TYPE.EMPLOYER]}
+										allowedUserTypes={[]}
 									>
 										<KbButton
 											schema={{
@@ -86,7 +85,7 @@ const InterviewPrimaryActions = ({
 										requiredPermissions={[
 											USER_PERMISSIONS.SCHEDULE_INTERVIEWS
 										]}
-										allowedUserTypes={[USER_TYPE.EMPLOYER]}
+										allowedUserTypes={[]}
 									>
 										<KbButton
 											schema={{

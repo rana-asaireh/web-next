@@ -22,21 +22,3 @@ export const isAdmin = ({
 }): boolean => {
 	return userType === USER_TYPE.ADMIN;
 };
-
-/**
- * Checks if the user is an employee.
- * @param userType - The type of the user.
- * @returns boolean if the user is an employee
- */
-export const isEmployee = ({userType}: {userType: string}): boolean => {
-	return userType === USER_TYPE.EMPLOYEE;
-};
-
-/**
- * Checks if the user is an employer.
- * @param userType - The type of the user.
- * @returns boolean if the user is an employer
- */
-export const isEmployer = ({userType}: {userType: string}): boolean => {
-	return userType === USER_TYPE.EMPLOYER;
-};

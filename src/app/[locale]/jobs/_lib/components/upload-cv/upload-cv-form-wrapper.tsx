@@ -84,7 +84,7 @@ const UploadCvFormWrapper = ({
 			}}
 			onSubmitClick={methods.handleSubmit(onSubmitForm, handleFormErrors)}
 			setOpened={closeCertificateModal}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<FormProvider {...methods}>
 				<UploadCvFormInputs

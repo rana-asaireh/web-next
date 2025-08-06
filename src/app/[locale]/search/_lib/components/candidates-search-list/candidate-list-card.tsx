@@ -39,7 +39,7 @@ const CandidateSearchListCards = ({
 			requiredPermissions: [USER_PERMISSIONS.SEARCH_CANDIDATES]
 		}) ||
 		isAllowedUserTypeToPerformAction({
-			userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+			userTypes: [USER_TYPE.ADMIN]
 		});
 
 	return (

@@ -1,9 +1,9 @@
 'use client';
 
 import {createContext, JSX, useContext, useEffect, useState} from 'react';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {usePathname} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 const UserContext = createContext<
 	| {
@@ -27,7 +27,7 @@ export const UserProvider = ({
 		const {data: currentUser} = await kbFetch<{data: IUserLoginData}>(
 			`/next-api/cookie?cookieName=CURRENT_USER`,
 			{},
-			process.env.NEXT_PUBLIC_FRONTEND_ENV
+			process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
 		);
 		setUser(currentUser);
 		setLoading(false);

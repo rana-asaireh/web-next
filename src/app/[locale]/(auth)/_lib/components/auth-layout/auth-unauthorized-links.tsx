@@ -5,6 +5,7 @@ import {usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {getActiveLinkStyle} from '@bloovo/web-core/utils';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const AuthUnauthorizedLinks = ({
 	size = 'lg',
@@ -20,28 +21,26 @@ const AuthUnauthorizedLinks = ({
 		href: ROUTES.SIGN_UP,
 		pathname
 	});
-	const employerSignupLinkStyle = getActiveLinkStyle({
-		href: ROUTES.EMPLOYER_REGISTER,
+	const registerLinkStyle = getActiveLinkStyle({
+		href: ROUTES.SIGN_UP,
 		pathname
 	});
 
 	return (
 		<>
-			<KbLink href={ROUTES.LOGIN}>
+			<KbLink href={getRouteWithLocale({route: ROUTES.LOGIN})}>
 				<Text fz={size} c={loginLinkStyle} onClick={onClose}>
 					{t('sign_in')}
 				</Text>
 			</KbLink>
-			<KbLink href={ROUTES.SIGN_UP}>
+			<KbLink href={getRouteWithLocale({route: ROUTES.SIGN_UP})}>
 				<Text
 					onClick={onClose}
 					fz={size}
 					c={
 						global?.window &&
-						window?.location?.href?.includes(
-							ROUTES.EMPLOYER_REGISTER
-						)
-							? employerSignupLinkStyle
+						window?.location?.href?.includes(ROUTES.SIGN_UP)
+							? registerLinkStyle
 							: signupLinkStyle
 					}
 				>

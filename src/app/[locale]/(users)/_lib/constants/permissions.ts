@@ -6,7 +6,6 @@ import {
 	IconBriefcase
 } from '@tabler/icons-react';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
-import {ROUTES} from '@auth/_lib/constants/constants';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
 
@@ -70,7 +69,6 @@ export const PERMISSIONS_GROUPS_ICONS_MAP: Record<string, ElementType> = {
 
 export const EMPLOYEE_PERMISSIONS_ROUTE_MAP: Record<string, string> = {
 	[USER_PERMISSIONS.VIEW_DASHBOARD]: DASHBOARD_ROUTES.DASHBOARD(),
-	[USER_PERMISSIONS.VIEW_COMPANY_PROFILE]: ROUTES.EMPLOYER_PROFILE,
 	[USER_PERMISSIONS.VIEW_JOBS]: JOBS_ROUTES.JOBS_LIST(),
 	[USER_PERMISSIONS.SEARCH_CANDIDATES]: CANDIDATE_ROUTES.CANDIDATE_SEARCH
 };

@@ -2,8 +2,8 @@
 
 import React, {ReactNode} from 'react';
 import {Group} from '@mantine/core';
-import UserInfo from '@users/_lib/components/employer/user-info/user-info';
-import UserPicture from '@users/_lib/components/employer/user-info/user-picture';
+import UserInfo from '@users/_lib/components/user-info/user-info';
+import UserPicture from '@users/_lib/components/user-info/user-picture';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
 import {IJobseeker, IUserInfo} from '@users/_lib/models/user.interface';

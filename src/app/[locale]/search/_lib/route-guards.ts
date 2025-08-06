@@ -1,5 +1,5 @@
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessCandidateSearch} from '@search/candidate/_guards/guard';
 import {isAllowedToAccessCandidateSearchList} from '@search/candidate-search-list/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';

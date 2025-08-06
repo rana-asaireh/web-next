@@ -68,3 +68,26 @@ export const getStreamableFileUrl = ({
 
 	return `${apiBaseUrl}/settings/file/${id}/stream${queryParams}`;
 };
+
+/**
+ * Constructs a full localized route using the current locale from the browser's URL path.
+ *
+ * @param route - The target internal route (e.g., "/dashboard" or "/settings").
+ * @returns A new route string that includes the current locale (e.g., "/en/dashboard").
+ *
+ * @example
+ * // If the current path is "/en/profile"
+ * getRouteWithLocale({ route: "/settings" }); // returns "/en/settings"
+ */
+export const getRouteWithLocale = ({route}: {route: string}): string => {
+	// Get the current pathname from the browser's address bar
+	const path = window.location.pathname;
+
+	// Split the path into segments, e.g., ['', 'en', 'dashboard']
+	const segments = path.split('/'); // ['', 'en', 'dashboard']
+
+	// Extract the locale from the first segment (after the initial '/')
+	const locale = segments[1] || null;
+
+	return `/${locale}${route}`;
+};

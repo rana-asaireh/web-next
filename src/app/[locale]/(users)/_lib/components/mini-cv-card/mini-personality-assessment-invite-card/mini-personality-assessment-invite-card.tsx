@@ -98,7 +98,7 @@ const MiniPersonalityAssessmentInviteCard = (): ReactNode => {
 						t
 					})
 				}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<>
 					<Text>
