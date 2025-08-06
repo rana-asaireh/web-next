@@ -1,4 +1,4 @@
-import {IconBriefcase, IconUser} from '@tabler/icons-react';
+import {IconBriefcase} from '@tabler/icons-react';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
 
@@ -11,11 +11,6 @@ export const getRegisterCards = ({
 	const iconStrokeWidth = '0.08rem';
 
 	return [
-		{
-			icon: <IconUser size={56} strokeWidth={iconStrokeWidth} />,
-			title: t('employer'),
-			route: ROUTES.EMPLOYER_REGISTER
-		},
 		{
 			icon: <IconBriefcase size={56} strokeWidth={iconStrokeWidth} />,
 			title: t('jobseeker'),

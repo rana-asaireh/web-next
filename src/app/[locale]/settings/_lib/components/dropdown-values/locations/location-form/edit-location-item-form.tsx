@@ -68,7 +68,7 @@ const EditLocationItemForm = ({
 					handleEdit,
 					handleFormErrors
 				)}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<Stack>
 					{schemaForm.map((schema) => (

@@ -67,7 +67,7 @@ const DictionaryTableActions = ({
 					opened={isDeletedDictionaryModalOpen}
 					setOpened={closeDeleteDictionaryModal}
 					onSubmitClick={deleteTranslationItem}
-					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+					allowedUserTypes={[USER_TYPE.ADMIN]}
 				>
 					<Text>{t('delete_dictionary_content')}</Text>
 				</KbModal>

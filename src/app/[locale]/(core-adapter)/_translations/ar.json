@@ -131,8 +131,6 @@
 		"date": "التاريخ",
 		"job_title": "المسمى الوظيفي",
 		"job_title_placeholder": "ادخل المسمى الوظيفي",
-		"employer_name": "اسم صاحب العمل",
-		"employer_name_placeholder": "ادخل اسم صاحب العمل",
 		"date_placeholder": "ادخل التاريخ",
 		"category": "الفئة",
 		"grading_system_range": "نطاق نظام الدرجات",
@@ -142,7 +140,6 @@
 		"total_no_of_jobs": "إجمالي عدد الوظائف",
 		"total_no_of_published_jobs": "إجمالي عدد الوظائف المنشورة",
 		"total_no_of_expired_jobs": "إجمالي عدد الوظائف المنتهية",
-		"employer_creation_date": "تاريخ إنشاء صاحب العمل",
 		"total_no_of_applications": "إجمالي عدد الطلبات الوظيفية"
 	},
 	"side_navigation": {
@@ -163,7 +160,6 @@
 		"offer_settings": "إعدادات العرض الوظيفي",
 		"offer_letters": "خطابات العروض الوظيفية",
 		"companies": "الشركات",
-		"dictionary": "القاموس",
-		"employers": "أصحاب العمل"
+		"dictionary": "القاموس"
 	}
 }

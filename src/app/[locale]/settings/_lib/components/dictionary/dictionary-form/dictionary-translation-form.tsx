@@ -40,7 +40,7 @@ const DictionaryTranslationForm = ({
 			opened={isOpenedModal}
 			setOpened={onClose}
 			onSubmitClick={onSubmit}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<Stack>
 				{dictionaryFormSchema?.map(

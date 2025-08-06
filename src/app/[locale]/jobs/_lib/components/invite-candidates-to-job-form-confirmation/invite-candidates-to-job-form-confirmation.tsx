@@ -26,7 +26,7 @@ const InviteCandidatesToJobFormConfirmation: React.FC<
 			opened={opened}
 			onSubmitClick={() => onSubmit()}
 			setOpened={setOpened}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<Stack>
 				<Stack mt="lg">

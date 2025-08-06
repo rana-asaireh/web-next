@@ -21,8 +21,8 @@ const AuthUnauthorizedLinks = ({
 		href: ROUTES.SIGN_UP,
 		pathname
 	});
-	const employerSignupLinkStyle = getActiveLinkStyle({
-		href: ROUTES.EMPLOYER_REGISTER,
+	const registerLinkStyle = getActiveLinkStyle({
+		href: ROUTES.SIGN_UP,
 		pathname
 	});
 
@@ -39,10 +39,8 @@ const AuthUnauthorizedLinks = ({
 					fz={size}
 					c={
 						global?.window &&
-						window?.location?.href?.includes(
-							ROUTES.EMPLOYER_REGISTER
-						)
-							? employerSignupLinkStyle
+						window?.location?.href?.includes(ROUTES.SIGN_UP)
+							? registerLinkStyle
 							: signupLinkStyle
 					}
 				>

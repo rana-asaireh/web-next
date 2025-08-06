@@ -14,15 +14,6 @@ export const EMPLOYEES_APIS = {
 	RESEND_EMPLOYEE_ACTIVATION: '/settings/employees/resend-invitation/{id}'
 };
 
-export const EMPLOYERS_APIS = {
-	EMPLOYERS_LIST: '/settings/employers',
-	EMPLOYERS_BREAKDOWN: '/settings/employers/admin-breakdown',
-	EMPLOYER_ACTIVATION: (id: string): string =>
-		`/auth/employer/activate?id=${id}`,
-	EMPLOYER_PROFILE_BY_ID: (id: string): string =>
-		`/settings/employers/profile?id=${id}`
-};
-
 export const PUBLIC_API_LINKS = {
 	SHARED_PROFILE_SETTINGS: '/settings/jobseeker/share-profile-settings'
 };

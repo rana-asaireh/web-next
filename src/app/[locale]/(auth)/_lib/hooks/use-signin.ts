@@ -19,6 +19,7 @@ import {
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {useLocale} from 'next-intl';
+import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = ({
 	t
@@ -79,7 +80,7 @@ export const useSignIn = ({
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {type, completed} = userData;
+			const {type, completed} = userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({

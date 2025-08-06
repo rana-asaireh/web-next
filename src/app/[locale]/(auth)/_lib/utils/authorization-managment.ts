@@ -8,14 +8,14 @@ import {
 	getMatchedDynamicRoutesIndex,
 	isDynamicPublicPage
 } from '@auth/_lib/guards';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {
+	IJobseekerUserData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
-import {
-	ALLOWED_ROUTES,
-	EMPLOYER_DEFAULT_ROUTE
-} from '@auth/_lib/route-guard-containers';
+import {ALLOWED_ROUTES} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	excludeLocaleFromPath,
@@ -34,14 +34,13 @@ export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
 	type,
-	completed,
 	locale
 	// permissions
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
-	completed: boolean;
+	completed?: boolean;
 	locale: string;
 	// permissions: {key: string}[];
 }): Promise<void> => {
@@ -57,15 +56,6 @@ export const redirectToAuthorizedRoute = async ({
 
 	// Redirect based on user type
 	switch (type) {
-		case USER_TYPE.EMPLOYER:
-			handleRouting({
-				targetUrl: completed
-					? EMPLOYER_DEFAULT_ROUTE
-					: ROUTES.EMPLOYER_COMPLETE_REGISTRATION,
-				router,
-				locale
-			});
-			break;
 		case USER_TYPE.EMPLOYEE:
 			// handleRouting({
 			// 	targetUrl: getEmployeeDefaultRoute({
@@ -183,18 +173,12 @@ export const handleMiddlewareRouting = ({
 	pathname
 }: {
 	url: URL;
-	user: IUserLoginData;
+	user: IJobseekerUserData;
 	locale: string;
 	isOuterPage: boolean;
 	pathname: string;
 }): Response | undefined => {
 	const {type, completed} = user;
-	const isRegistrationPage =
-		`${ROUTES.EMPLOYER_COMPLETE_REGISTRATION}`.includes(pathname);
-	const isRegistrationPageCompleteCheckPoint =
-		`${ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT}`.includes(
-			pathname
-		);
 	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
 		USER_TYPE.EMPLOYEE,
@@ -205,24 +189,6 @@ export const handleMiddlewareRouting = ({
 	if (!completed && !isThisUserTypeHasCompleteRegistration) {
 		//  If the user is authenticated and didn't complete registration form
 		//  keep redirecting him to the registration form.
-		if (!isRegistrationPage && !isRegistrationPageCompleteCheckPoint) {
-			return redirectToPage({
-				url,
-				locale,
-				target: 'employer-registration'
-			});
-		}
-	} else if (isRegistrationPage || isRegistrationPageCompleteCheckPoint) {
-		//  If the user is authenticated and completed the registration form
-		// this user shouldn't access registration form again and should be directed to his default page
-		return redirectToPage({
-			url,
-			locale,
-			target: getDefaultRoute({
-				type
-				// permissions: extractedPermissionsKeys
-			})
-		});
 	}
 
 	// If the user is authenticated and trying to access an outer page, redirect them to the default route

@@ -30,7 +30,6 @@ import useRegenerateModal from './hooks/use-regenerate-modal';
 import {IOffer} from '@jobs/_lib/models/hiring-process/offer.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	IKbStepperTab,
 	KbBlockquoteMessage,
@@ -201,9 +200,7 @@ const OfferStage = ({
 											requiredPermissions={[
 												USER_PERMISSIONS.SHARE_OFFER
 											]}
-											allowedUserTypes={[
-												USER_TYPE.EMPLOYER
-											]}
+											allowedUserTypes={[]}
 										>
 											<KbButton
 												schema={{
@@ -228,9 +225,7 @@ const OfferStage = ({
 												USER_PERMISSIONS.SHARE_OFFER,
 												USER_PERMISSIONS.RE_SHARE_OFFER
 											]}
-											allowedUserTypes={[
-												USER_TYPE.EMPLOYER
-											]}
+											allowedUserTypes={[]}
 										>
 											<KbButton
 												schema={{

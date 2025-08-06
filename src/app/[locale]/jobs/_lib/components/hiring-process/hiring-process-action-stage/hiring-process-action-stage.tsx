@@ -55,7 +55,7 @@ const HiringProcessActionStage = ({
 								requiredPermissions={[
 									USER_PERMISSIONS.MOVE_CANDIDATE_TO_NEXT_STAGE
 								]}
-								allowedUserTypes={[USER_TYPE.EMPLOYER]}
+								allowedUserTypes={[]}
 							>
 								<KbButton
 									schema={{
@@ -94,7 +94,7 @@ const HiringProcessActionStage = ({
 									selectedStageToBeMovedTo.isUnsuccessful
 							})
 						)}
-						allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+						allowedUserTypes={[USER_TYPE.ADMIN]}
 					>
 						<FormProvider {...methods}>
 							<form>
@@ -113,7 +113,7 @@ const HiringProcessActionStage = ({
 							requiredPermissions={[
 								USER_PERMISSIONS.MOVE_CANDIDATE_TO_SUCCESSFUL_UNSUCCESSFUL_STAGES
 							]}
-							allowedUserTypes={[USER_TYPE.EMPLOYER]}
+							allowedUserTypes={[]}
 						>
 							<KbButton
 								schema={{

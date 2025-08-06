@@ -19,8 +19,6 @@ const config: Config = {
 			'<rootDir>/src/app/[locale]/(users)/_lib/constants/constants.ts',
 		'^@users/_lib/utils/users-management$':
 			'<rootDir>/src/app/[locale]/(users)/_lib/utils/users-management.ts',
-		'^@users/_lib/components/employer$':
-			'<rootDir>/src/app/[locale]/(users)/_lib/components/employer/employer-active-subscription/styles/employer-active-subscription.module.css',
 		'^@users/_lib/components/(.*)$':
 			'<rootDir>/src/app/[locale]/(users)/_lib/components/$1',
 		'^@users/_lib/(.*)$': '<rootDir>/src/app/[locale]/(users)/_lib/$1',

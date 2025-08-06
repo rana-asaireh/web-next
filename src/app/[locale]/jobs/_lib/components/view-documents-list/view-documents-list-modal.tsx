@@ -51,7 +51,7 @@ const ViewDocumentsListModal = ({
 			opened={opened}
 			setOpened={closeDocumentsModal}
 			isModalFooterDisabled={isLoading}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 		>

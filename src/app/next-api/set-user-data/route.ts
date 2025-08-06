@@ -1,5 +1,5 @@
 import {NextRequest, NextResponse} from 'next/server';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {cookies} from 'next/headers';
 
 export async function POST(request: NextRequest): Promise<NextResponse> {

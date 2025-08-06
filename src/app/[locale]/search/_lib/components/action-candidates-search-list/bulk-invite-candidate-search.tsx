@@ -94,7 +94,7 @@ const BulkInviteCandidateSearch = ({
 					opened={openedBulkInviteCandidatesSearchModal}
 					onSubmitClick={methods.handleSubmit(handleFormSubmit)}
 					setOpened={setOpenedBulkInviteCandidatesSearchModal}
-					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+					allowedUserTypes={[USER_TYPE.ADMIN]}
 				>
 					<InviteCandidatesToJobForm
 						openedInviteCandidatesModal={

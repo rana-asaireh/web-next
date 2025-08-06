@@ -1,26 +1,22 @@
-import {getEmployeeDefaultRoute} from '@users/_lib/utils/user-permissions';
 import {ROUTES} from '@auth/_lib/constants/constants';
 
 import {UserType} from '@users/_lib/models/user.type';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {
 	ADMIN_DEFAULT_ROUTE,
 	ALLOWED_ROUTES,
-	EMPLOYER_DEFAULT_ROUTE,
-	EMPLOYER_DYNAMIC_ROUTES,
-	PUBLIC_DYNAMIC_ROUTES
+	PUBLIC_DYNAMIC_ROUTES,
+	JOBS_DYNAMIC_ROUTES
 } from '@auth/_lib/route-guard-containers';
 
 export const getDefaultRoute = ({
 	type,
-	permissions
+	permissions: _permissions
 }: {
 	type: UserType;
 	permissions?: string[];
 }): string => {
 	const routes: {[key in UserType]?: () => string} = {
-		Employer: () => EMPLOYER_DEFAULT_ROUTE,
-		Employee: () => getEmployeeDefaultRoute({permissions}),
 		Admin: () => ADMIN_DEFAULT_ROUTE
 	};
 
@@ -32,7 +28,7 @@ export const getDefaultRoute = ({
 	return ROUTES.LOGIN;
 };
 
-//will return if currentPath match a dynamic route from EMPLOYER_DYNAMIC_ROUTES, ..etc
+//will return if currentPath match a dynamic route from JOBS_DYNAMIC_ROUTES, ..etc
 export const findMatchedDynamicRoute = ({
 	route,
 	path
@@ -53,7 +49,7 @@ export const getMatchedDynamicRoutesIndex = ({
 }: {
 	currentPath: string;
 }): string | undefined => {
-	return EMPLOYER_DYNAMIC_ROUTES.find((route) =>
+	return JOBS_DYNAMIC_ROUTES.find((route) =>
 		findMatchedDynamicRoute({route, path: currentPath})
 	);
 };

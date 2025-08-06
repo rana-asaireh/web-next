@@ -1,5 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
-import {isAdmin} from '@users/_lib/utils/user-type';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access dictionary based on path and user type and permission.
@@ -7,16 +6,16 @@ import {isAdmin} from '@users/_lib/utils/user-type';
  * @returns {boolean} - Returns true if the user is allowed to access dictionary.
  */
 
+//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessAdminDictionary = ({
-	user
+	user: _user
 }: {
 	user: IUserLoginData;
 }): boolean => {
-	if (user) {
-		const {type} = user;
+	// if (user) {
+	// 	const {type} = user;
 
-		return isAdmin({userType: type});
-	}
+	// }
 
 	return false;
 };

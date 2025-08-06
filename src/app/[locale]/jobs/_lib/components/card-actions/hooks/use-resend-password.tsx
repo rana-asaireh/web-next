@@ -5,7 +5,6 @@ import {
 } from '@jobs/_lib/components/card-actions/models/resend-password';
 import {IconSend2} from '@tabler/icons-react';
 import {resendPassword} from '@auth/_lib/utils/resend-password';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -25,7 +24,7 @@ const useResendPassword = ({
 	const resendActivationCardActionButtonProps: IKbCardActionButton = {
 		color: LAYOUT_COLORS.HEADING,
 		icon: IconSend2,
-		allowedUserTypes: [USER_TYPE.EMPLOYER],
+		allowedUserTypes: [],
 		tooltipTitle: t('resend_activation'),
 		onClick: () => setResendPasswordModal(true)
 	};

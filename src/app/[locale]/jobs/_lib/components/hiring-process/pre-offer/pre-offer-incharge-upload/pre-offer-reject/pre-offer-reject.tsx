@@ -59,7 +59,7 @@ const PreOfferReject = ({
 				setOpened={setOpenRejectModal}
 				onCloseModal={() => setOpenRejectModal(false)}
 				onSubmitClick={methods.handleSubmit((data) => reject(data))}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<PreOfferRejectModal
 					inputSchema={inputSchema}

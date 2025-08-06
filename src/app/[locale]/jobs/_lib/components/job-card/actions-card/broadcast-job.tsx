@@ -58,7 +58,7 @@ const BroadcastJob = (): React.ReactNode => {
 				modalSchema={modalSchema}
 				opened={openedBroadcastModal}
 				setOpened={setOpenedBroadcastModal}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<Stack>
 					<BroadcastForm />
@@ -72,7 +72,7 @@ const BroadcastJob = (): React.ReactNode => {
 				}}
 				opened={openedInfoBroadcastModal}
 				setOpened={setOpenedInfoBroadcastModal}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<InfoBroadcast
 					onSubmitClick={() => setOpenedInfoBroadcastModal(false)}

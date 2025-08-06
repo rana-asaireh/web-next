@@ -4,7 +4,6 @@
 		"not_found_content": "We can't seem to find the page you're looking for. It might have been moved or deleted.",
 		"back_to_home": "Back to Home",
 		"activation_link_expired": "Activation Link Has Expired!",
-		"activation_link_expired_message": "Your account activation link has expired. If you still haven’t set your password yet, please reach out to your employer. If you set your password already, click on ‘Go to Sign In’ button below.",
 		"go_to_signin": "Go to Sign In",
 		"go_to_home_page": "Go to Home Page",
 		"activation_failed": "Activation Failed!",

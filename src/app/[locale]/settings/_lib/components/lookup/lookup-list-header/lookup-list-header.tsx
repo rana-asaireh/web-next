@@ -33,7 +33,7 @@ const LookupListHeader = ({
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
 					<KbProtectedButton
 						requiredPermissions={requiredPermissions}
-						allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+						allowedUserTypes={[USER_TYPE.ADMIN]}
 					>
 						<KbButton
 							schema={{

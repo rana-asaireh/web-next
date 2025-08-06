@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import * as crypto from 'crypto';
