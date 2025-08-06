@@ -62,12 +62,13 @@ export const JOBS_DYNAMIC_ROUTES = [
 	'/jobs/[jobId]/applications',
 	'/jobs/[jobId]/suggested-candidates',
 	'/jobs/edit-job/[jobId]',
-	'/jobseeker/profile/[jobseekerId]',
-	'/jobs/hiring-process/[jobApplicationId]',
-	'/settings/employees/edit-employee/[employeeId]',
+	'/jobs/hiring-process/[jobApplicationId]'
+];
+export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
 ];
+export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
 export const PUBLIC_DYNAMIC_ROUTES = [
 	`${PUBLIC_ROUTES.PUBLIC}/[page_slug]`,

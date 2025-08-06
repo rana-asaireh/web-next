@@ -6,7 +6,9 @@ import {
 	ADMIN_DEFAULT_ROUTE,
 	ALLOWED_ROUTES,
 	PUBLIC_DYNAMIC_ROUTES,
-	JOBS_DYNAMIC_ROUTES
+	JOBS_DYNAMIC_ROUTES,
+	SETTINGS_DYNAMIC_ROUTES,
+	USERS_DYNAMIC_ROUTES
 } from '@auth/_lib/route-guard-containers';
 
 export const getDefaultRoute = ({
@@ -28,7 +30,7 @@ export const getDefaultRoute = ({
 	return ROUTES.LOGIN;
 };
 
-//will return if currentPath match a dynamic route from JOBS_DYNAMIC_ROUTES, ..etc
+//will return if currentPath match a dynamic route from SETTINGS_DYNAMIC_ROUTES,USERS_DYNAMIC_ROUTES,JOBS_DYNAMIC_ROUTES, ..etc
 export const findMatchedDynamicRoute = ({
 	route,
 	path
@@ -49,9 +51,11 @@ export const getMatchedDynamicRoutesIndex = ({
 }: {
 	currentPath: string;
 }): string | undefined => {
-	return JOBS_DYNAMIC_ROUTES.find((route) =>
-		findMatchedDynamicRoute({route, path: currentPath})
-	);
+	return [
+		...SETTINGS_DYNAMIC_ROUTES,
+		...USERS_DYNAMIC_ROUTES,
+		...JOBS_DYNAMIC_ROUTES
+	].find((route) => findMatchedDynamicRoute({route, path: currentPath}));
 };
 
 // Find the first route pattern that matches the current path

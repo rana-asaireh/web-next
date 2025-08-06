@@ -19,6 +19,7 @@ import {ALLOWED_ROUTES} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	excludeLocaleFromPath,
+	getRouteWithLocale,
 	redirectToPage
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
@@ -33,15 +34,13 @@ import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
-	type,
-	locale
+	type
 	// permissions
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
 	completed?: boolean;
-	locale: string;
 	// permissions: {key: string}[];
 }): Promise<void> => {
 	const isValidUser =
@@ -49,48 +48,38 @@ export const redirectToAuthorizedRoute = async ({
 
 	if (!isValidUser) {
 		// If there's no user, no access token, or the token is expired, redirect to the login page
-		handleRouting({targetUrl: ROUTES.LOGIN, router, locale});
+		handleRouting({targetUrl: ROUTES.LOGIN, router});
 
 		return;
 	}
 
 	// Redirect based on user type
 	switch (type) {
-		case USER_TYPE.EMPLOYEE:
-			// TODO:: will back and replace it when handle redirect function
-			// handleRouting({
-			// 	targetUrl: getEmployeeDefaultRoute({
-			// 		permissions: extractUserPermissionsKeys({
-			// 			permissions
-			// 		})
-			// 	}),
-			// 	router,locale
-			// });
+		case USER_TYPE.ADMIN:
 			break;
 		case USER_TYPE.JOBSEEKER:
 			handleRouting({
+				// TODO:: will replace it with the default jobseeker page
 				targetUrl: SETTINGS_ROUTES?.SECURITY,
-				router,
-				locale
+				router
 			});
 			break;
 		default:
 			// If user type is not recognized, redirect to login page
-			handleRouting({targetUrl: ROUTES.LOGIN, router, locale});
+			handleRouting({targetUrl: ROUTES.LOGIN, router});
 			break;
 	}
 };
 
 const handleRouting = ({
 	targetUrl,
-	router,
-	locale
+	router
 }: {
 	targetUrl: string;
 	router: AppRouterInstance;
-	locale: string;
 }): void => {
-	router.push(`/${locale}/${targetUrl}`);
+	const route = getRouteWithLocale({route: targetUrl});
+	router.push(route);
 };
 
 const removeUserCookie = async () => {

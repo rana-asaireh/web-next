@@ -10,6 +10,7 @@ import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {IKbCardActionButton} from '@bloovo/web-core/ui';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const useResendPassword = ({
 	t
@@ -24,7 +25,7 @@ const useResendPassword = ({
 	const resendActivationCardActionButtonProps: IKbCardActionButton = {
 		color: LAYOUT_COLORS.HEADING,
 		icon: IconSend2,
-		allowedUserTypes: [],
+		allowedUserTypes: [USER_TYPE?.JOBSEEKER],
 		tooltipTitle: t('resend_activation'),
 		onClick: () => setResendPasswordModal(true)
 	};

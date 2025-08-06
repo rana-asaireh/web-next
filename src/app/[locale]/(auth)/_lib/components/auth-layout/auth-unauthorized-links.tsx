@@ -5,7 +5,7 @@ import {usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {getActiveLinkStyle} from '@bloovo/web-core/utils';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
-import {useRouteWithLocale} from '@core-adapter/_lib/hooks/use-route-with-locale';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const AuthUnauthorizedLinks = ({
 	size = 'lg',
@@ -28,12 +28,12 @@ const AuthUnauthorizedLinks = ({
 
 	return (
 		<>
-			<KbLink href={useRouteWithLocale({route: ROUTES.LOGIN})}>
+			<KbLink href={getRouteWithLocale({route: ROUTES.LOGIN})}>
 				<Text fz={size} c={loginLinkStyle} onClick={onClose}>
 					{t('sign_in')}
 				</Text>
 			</KbLink>
-			<KbLink href={useRouteWithLocale({route: ROUTES.SIGN_UP})}>
+			<KbLink href={getRouteWithLocale({route: ROUTES.SIGN_UP})}>
 				<Text
 					onClick={onClose}
 					fz={size}

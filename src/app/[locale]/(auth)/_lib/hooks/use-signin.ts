@@ -18,7 +18,6 @@ import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
-import {useLocale} from 'next-intl';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = ({
@@ -39,7 +38,6 @@ export const useSignIn = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
-	const locale = useLocale();
 	const handleSignIn = async ({
 		payload,
 		recaptchaToken
@@ -97,8 +95,7 @@ export const useSignIn = ({
 					router,
 					accessToken,
 					type,
-					completed,
-					locale
+					completed
 					// TODO:: will back and will return later when added permission
 					// permissions
 				});
