@@ -1,6 +1,6 @@
 export const API_LINKS = {
-	LOGIN: '',
-	PUBLIC_KEY: '',
+	LOGIN: '/auth/login',
+	PUBLIC_KEY: '/auth/public-key',
 	FORGET_PASSWORD: '',
 	CHANGE_PASSWORD: '',
 	SET_PASSWORD: '',
