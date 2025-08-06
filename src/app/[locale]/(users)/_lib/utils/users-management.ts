@@ -19,7 +19,7 @@ export async function setCurrentUser({
 	remember: boolean;
 }): Promise<void> {
 	const userDetails: string = JSON.stringify(
-		await prepareUserData({user: userData})
+		await generateUserDataWithoutPermissions({user: userData})
 	);
 	const options = remember
 		? {
@@ -33,11 +33,12 @@ export async function setCurrentUser({
 	await setCookie({name: 'CURRENT_USER', value: userDetails, options});
 }
 
-export const prepareUserData = async ({
+export const generateUserDataWithoutPermissions = async ({
 	user
 }: {
 	user: Partial<IUserLoginData>;
 }): Promise<FieldValues> => {
+	//removed permission from user data
 	const clonedUser = {...user};
 	delete clonedUser.roles;
 

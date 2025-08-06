@@ -17,6 +17,7 @@ const nextConfig = {
     serverSourceMaps: false
   },
   async headers() {
+    // TODO:: added for nginx and will be remove later all headers method
     return [
       {
         // Apply CORS headers to all routes

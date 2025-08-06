@@ -57,6 +57,7 @@ export const redirectToAuthorizedRoute = async ({
 	// Redirect based on user type
 	switch (type) {
 		case USER_TYPE.EMPLOYEE:
+			// TODO:: will back and replace it when handle redirect function
 			// handleRouting({
 			// 	targetUrl: getEmployeeDefaultRoute({
 			// 		permissions: extractUserPermissionsKeys({
@@ -179,6 +180,7 @@ export const handleMiddlewareRouting = ({
 	pathname: string;
 }): Response | undefined => {
 	const {type, completed} = user;
+	// TODO:: will back after set permissions in the system
 	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
 		USER_TYPE.EMPLOYEE,
