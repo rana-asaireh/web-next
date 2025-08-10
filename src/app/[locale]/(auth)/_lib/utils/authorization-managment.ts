@@ -14,7 +14,7 @@ import {locales} from '@/i18n/i18n-config';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {
 	ALLOWED_ROUTES,
-	EMPLOYER_DEFAULT_ROUTE
+	DEFAULT_ROUTES
 } from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
@@ -60,7 +60,7 @@ export const redirectToAuthorizedRoute = async ({
 		case USER_TYPE.EMPLOYER:
 			handleRouting({
 				targetUrl: completed
-					? EMPLOYER_DEFAULT_ROUTE
+					? DEFAULT_ROUTES.EMPLOYER
 					: ROUTES.EMPLOYER_COMPLETE_REGISTRATION,
 				router,
 				locale

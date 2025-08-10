@@ -13,13 +13,12 @@ import {
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {useLocale} from 'next-intl';
-import {setLocalStorage} from '@core-adapter/_lib/utils/client-storage-management';
 
 export const useSignIn = ({
 	t

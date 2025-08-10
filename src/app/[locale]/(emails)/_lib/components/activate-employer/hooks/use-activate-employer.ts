@@ -7,7 +7,7 @@ import {
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {ADMIN_DEFAULT_ROUTE} from '@auth/_lib/route-guard-containers';
+import {DEFAULT_ROUTES} from '@auth/_lib/route-guard-containers';
 
 const useActivateEmployer = ({
 	employerId
@@ -43,7 +43,7 @@ const useActivateEmployer = ({
 			color: isActivateEmployerSuccessfully
 				? LAYOUT_COLORS.SUCCESS_COLOR
 				: LAYOUT_COLORS.DANGER_COLOR,
-			link: ADMIN_DEFAULT_ROUTE,
+			link: DEFAULT_ROUTES.ADMIN,
 			IconComponent: isActivateEmployerSuccessfully
 				? IconCheckbox
 				: IconAlertCircle

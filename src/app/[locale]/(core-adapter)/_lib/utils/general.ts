@@ -68,5 +68,3 @@ export const getStreamableFileUrl = ({
 
 	return `${apiBaseUrl}/settings/file/${id}/stream${queryParams}`;
 };
-
-export const isClient = typeof window !== 'undefined';

@@ -1,14 +1,11 @@
 import {getEmployeeDefaultRoute} from '@users/_lib/utils/user-permissions';
 import {ROUTES} from '@auth/_lib/constants/constants';
-
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {
-	ADMIN_DEFAULT_ROUTE,
 	ALLOWED_ROUTES,
-	EMPLOYER_DEFAULT_ROUTE,
+	DEFAULT_ROUTES,
 	EMPLOYER_DYNAMIC_ROUTES,
-	JOBSEEKER_DEFAULT_ROUTE,
 	PUBLIC_DYNAMIC_ROUTES
 } from '@auth/_lib/route-guard-containers';
 
@@ -20,10 +17,10 @@ export const getDefaultRoute = ({
 	permissions?: string[];
 }): string => {
 	const routes: {[key in UserType]?: () => string} = {
-		Employer: () => EMPLOYER_DEFAULT_ROUTE,
+		Employer: () => DEFAULT_ROUTES.EMPLOYER,
 		Employee: () => getEmployeeDefaultRoute({permissions}),
-		Admin: () => ADMIN_DEFAULT_ROUTE,
-		Jobseeker: () => JOBSEEKER_DEFAULT_ROUTE
+		Admin: () => DEFAULT_ROUTES.ADMIN,
+		Jobseeker: () => DEFAULT_ROUTES.JOBSEEKER
 	};
 
 	const route = routes[type];
