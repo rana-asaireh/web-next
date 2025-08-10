@@ -45,7 +45,7 @@ const HiringProcessDocuments = (): React.ReactNode => {
 				requiredPermissions: [USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]
 			}) ||
 				isAllowedUserTypeToPerformAction({
-					userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+					userTypes: [USER_TYPE.ADMIN]
 				})) && (
 				<>
 					<Divider my="md" />

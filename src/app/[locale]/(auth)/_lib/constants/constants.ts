@@ -28,20 +28,12 @@ export const ROUTES = {
 	FORGET_PASSWORD: '/forget-password',
 	TERMS_AND_CONDITIONS: '/public/terms',
 	PRIVACY: '/public/privacy-policy',
-	EMPLOYER_REGISTER: '/employer-signup',
-	EMPLOYER_PROFILE: '/employer/profile',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST:
 		'/email-checkpoint/password-change-request',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGED: '/email-checkpoint/password-changed',
-	EMPLOYER_COMPLETE_REGISTRATION: '/employer-registration',
-	EMPLOYER_EDIT_PROFILE: '/employer/edit-profile',
-	EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT:
-		'/email-checkpoint/employer-registration-completed',
 	RESET_PASSWORD: '/reset-password',
-	EMPLOYER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/signup-completed',
 	EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT:
 		'/email-checkpoint/activiation-expired-link',
-	ACTIVATE_EMPLOYER_ACCOUNT: '/activate-employer',
 	JOBSEEKER_REGISTER: '/jobseeker-signup',
 	DOWNLOAD_APP_LINK: '/download-application',
 	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup'

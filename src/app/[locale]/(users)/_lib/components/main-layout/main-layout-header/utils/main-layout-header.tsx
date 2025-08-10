@@ -1,8 +1,6 @@
 import {Icon, IconHome, IconLogout, IconProps} from '@tabler/icons-react';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {ISwitchUserLandingPageButtonSchema} from '@users/_lib/models/main-layout-header.interface';
 import {Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {ROUTES} from '@auth/_lib/constants/constants';
@@ -61,31 +59,6 @@ export const getCloseButtonSchema = ({
 		color: LAYOUT_COLORS.MENU,
 		children: <Text c="black">{t('auth.close')}</Text>
 	};
-};
-
-export const getSwitchUserLandingPageButtonSchema = ({
-	t,
-	router,
-	pathname
-}: {
-	t: ITranslateFunction;
-	router: AppRouterInstance;
-	pathname: string;
-}): ISwitchUserLandingPageButtonSchema => {
-	switch (pathname) {
-		case PUBLIC_ROUTES.JOBSEEKER: {
-			return {
-				label: t('auth.for_employers'),
-				onClick: () => router.push('/')
-			};
-		}
-		default: {
-			return {
-				label: t('auth.for_jobseeker'),
-				onClick: () => router.push(PUBLIC_ROUTES.JOBSEEKER)
-			};
-		}
-	}
 };
 
 export const getButtonSchema = ({label}: {label: string}): IKbButton => {

@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessApplications} from '@jobs/[jobId]/applications/_guards/guard';
 import {isAllowedToAccessJobApplicationHiringProcess} from '@jobs/hiring-process/[application-id]/_guards/guard';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';

@@ -110,7 +110,7 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 	const canClearChanges =
 		hasPermission({requiredPermissions: [USER_PERMISSIONS.EDIT_JOBS]}) ||
 		isAllowedUserTypeToPerformAction({
-			userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+			userTypes: [USER_TYPE.ADMIN]
 		});
 	const methods = useZodForm({
 		inputSchema: zodSchema,
@@ -398,7 +398,7 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 					setOpenClearChangesModal(false);
 					toggleSelectedDataToView('Published');
 				}}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<Text>
 					{t('are_you_sure_you_want_to_clear_the_changes_made')}

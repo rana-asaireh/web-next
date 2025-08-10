@@ -259,7 +259,7 @@ function DashboardControls() {
 		requiredPermissions={[ 
          USER_PERMISSIONS.VIEW_DASHBOARD,USER_PERMISSIONS, 
          EXPORT_DASHBOARD_REPORT]}
-		allowedUserTypes={[ USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+		allowedUserTypes={[USER_TYPE.ADMIN]}
 		hasPermission={hasPermission}
 		isAllowedUserTypeToPerformAction={
           isAllowedUserTypeToPerformAction }

@@ -26,7 +26,7 @@ const RegenerateOfferConfirmationModal = ({
 			opened={isModalOpen}
 			setOpened={handleModalClose}
 			onSubmitClick={handleModalSubmit}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<Text>{t('share_offer_confirmation_message')}</Text>
 		</KbModal>

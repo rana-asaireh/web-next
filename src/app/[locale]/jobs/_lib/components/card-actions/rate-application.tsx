@@ -55,7 +55,7 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 		<>
 			<KbProtectedButton
 				requiredPermissions={[USER_PERMISSIONS.ADD_RATING]}
-				allowedUserTypes={[USER_TYPE.EMPLOYER]}
+				allowedUserTypes={[]}
 			>
 				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}
@@ -78,7 +78,7 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 					opened={openRateApplicationModal}
 					setOpened={setRateApplicationModal}
 					onSubmitClick={methods.handleSubmit(handleFormSubmit)}
-					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+					allowedUserTypes={[USER_TYPE.ADMIN]}
 				>
 					<Stack gap="sm">
 						<KbRate

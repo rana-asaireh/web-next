@@ -1,6 +1,5 @@
 import React from 'react';
 import {Card, Grid, GridCol, Flex, Title, Text} from '@mantine/core';
-import EmployerActiveSubscriptionCard from '@users/_lib/components/employer/employer-active-subscription/employer-active-subscription-card';
 import classes from './styles/kb-credits-bar.module.css';
 import {useTranslations} from 'next-intl';
 import {IconCoin} from '@tabler/icons-react';
@@ -47,9 +46,6 @@ const CreditsBar = ({
 							{t('view_all')}
 						</KbLink>
 					</Text>
-				</GridCol>
-				<GridCol span="auto" mt="sm">
-					<EmployerActiveSubscriptionCard />
 				</GridCol>
 				<GridCol span="content" mt="sm">
 					<Flex justify="flex-end">

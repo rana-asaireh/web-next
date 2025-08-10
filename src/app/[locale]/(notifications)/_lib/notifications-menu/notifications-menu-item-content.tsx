@@ -37,7 +37,7 @@ const NotificationsMenuItemContent = ({
 			}}
 			opened={isNotificationModalContentOpened}
 			setOpened={closeNotificationModalContent}
-			allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<Box dangerouslySetInnerHTML={{__html: content}}></Box>
 		</KbModal>

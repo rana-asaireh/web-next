@@ -72,7 +72,7 @@ const HiringProcessDocument = ({
 			</Stack>
 			<KbProtectedButton
 				requiredPermissions={[USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}

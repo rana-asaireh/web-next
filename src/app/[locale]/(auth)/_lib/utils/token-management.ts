@@ -1,5 +1,5 @@
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 
 export const setUserDataToken = async ({
@@ -16,7 +16,7 @@ export const setUserDataToken = async ({
 			},
 			body: JSON.stringify({currentUser})
 		},
-		baseApi: process.env.NEXT_PUBLIC_FRONTEND_ENV
+		baseApi: process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
 	});
 };
 

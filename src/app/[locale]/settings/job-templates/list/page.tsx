@@ -77,10 +77,7 @@ const JobTemplates = (props: {
 										templateId: item._id
 									})
 								}
-								allowedUserTypes={[
-									USER_TYPE.EMPLOYER,
-									USER_TYPE.ADMIN
-								]}
+								allowedUserTypes={[USER_TYPE.ADMIN]}
 								hasPermission={hasPermission}
 								isAllowedUserTypeToPerformAction={
 									isAllowedUserTypeToPerformAction

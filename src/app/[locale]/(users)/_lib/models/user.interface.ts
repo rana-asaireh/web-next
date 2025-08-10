@@ -1,8 +1,6 @@
-import {IUserLoginData} from '@users/_lib/models/employer-login-data.interface';
 import {IEntity} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
-import {ILocalizedCompanyInfoInterface} from './employer-profile.interface';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -57,9 +55,4 @@ export interface IProfileVideo {
 	sequentialId: number;
 	thumbnail: string;
 	type: string;
-}
-
-export interface ICurrentUser extends IUserLoginData {
-	fullName: string;
-	translations: ILocalizedCompanyInfoInterface;
 }

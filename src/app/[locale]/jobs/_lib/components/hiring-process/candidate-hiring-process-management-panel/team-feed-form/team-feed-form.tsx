@@ -45,7 +45,7 @@ const TeamFeedForm = (): React.ReactNode => {
 				requiredPermissions: [USER_PERMISSIONS.ADD_TEAM_FEEDS]
 			}) ||
 				isAllowedUserTypeToPerformAction({
-					userTypes: [USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]
+					userTypes: [USER_TYPE.ADMIN]
 				})) && (
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(postFeedback)}>

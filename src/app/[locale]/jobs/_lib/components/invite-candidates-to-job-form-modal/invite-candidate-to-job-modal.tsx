@@ -76,7 +76,7 @@ const InviteCandidateToJobModal: React.FC<{
 				opened={opened}
 				onSubmitClick={methods.handleSubmit(handleFormSubmit)}
 				setOpened={setOpened}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<InviteCandidatesToJobForm
 					candidatesIds={[candidateId]}

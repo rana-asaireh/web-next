@@ -2,10 +2,10 @@
 
 import {usePathname, useRouter} from 'next/navigation';
 import {useLayoutEffect, useState} from 'react';
-import {ILoginReturnedData} from '@users/_lib/models/employer-login-data.interface';
 import {isAllowedRoute} from '../../utils/authorization-managment';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {getLocalStorage} from '@bloovo/web-core/utils';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 /**
  * RouteGuard component ensures that only authorized users can access specific routes.
@@ -36,15 +36,15 @@ export const RouteGuard = ({
 	const [isAllowedToAccessRoute, setIsAllowedToAccessRoute] = useState(false);
 
 	useLayoutEffect(() => {
-		const user = (getLocalStorage({
+		const user = getLocalStorage({
 			name: 'user'
-		}) as ILoginReturnedData) || {
+		}) || {
 			user: null
 		};
 
 		const isAllowedToAccessCurrentRoute = isAllowedRoute({
 			pathname,
-			user: user.user
+			user: (user as {user: IUserLoginData}).user
 		});
 
 		if (!isAllowedToAccessCurrentRoute) {

@@ -87,7 +87,7 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 				? USER_PERMISSIONS.MOVE_CANDIDATE_TO_SUCCESSFUL_UNSUCCESSFUL_STAGES
 				: USER_PERMISSIONS.MOVE_CANDIDATE_TO_NEXT_STAGE
 		],
-		allowedUserTypes: [USER_TYPE.EMPLOYER],
+		allowedUserTypes: [],
 		onClick: handleOpenModal
 	};
 	const {permissions, allowedUserTypes} = cardActionButtonProps;
@@ -122,7 +122,7 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 					opened={openMoveApplicantsToStageModal}
 					setOpened={setMoveApplicantsToStageModal}
 					onSubmitClick={handleModalSubmit}
-					allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+					allowedUserTypes={[USER_TYPE.ADMIN]}
 				>
 					<MoveToStageModalBody
 						nextStage={nameOfStage}

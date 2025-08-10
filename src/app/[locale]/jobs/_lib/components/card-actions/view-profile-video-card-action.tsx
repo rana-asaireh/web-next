@@ -23,7 +23,7 @@ const ViewProfileVideoActionCard = ({
 		<>
 			<KbProtectedButton
 				requiredPermissions={[USER_PERMISSIONS.SEARCH_CANDIDATES]}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}
@@ -42,7 +42,7 @@ const ViewProfileVideoActionCard = ({
 				}}
 				opened={opened}
 				setOpened={closeVideoModal}
-				allowedUserTypes={[USER_TYPE.EMPLOYER, USER_TYPE.ADMIN]}
+				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbVideo
 					t={t}

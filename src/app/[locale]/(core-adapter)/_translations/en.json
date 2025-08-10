@@ -78,9 +78,6 @@
 		"total_no_of_published_jobs": "Total No. of Published Jobs",
 		"total_no_of_expired_jobs": "Total No. of Expired Jobs",
 		"total_no_of_applications": "Total No. of Applications",
-		"total_no_of_registered": "Total No. of Registered Employers",
-		"total_no_of_active": "Total No. of Active Employers",
-		"total_no_of_pending": "Total No. of Pending Employers",
 		"available_credits": "Available Credits",
 		"used_credits": "Used Credits",
 		"category": "Category",
@@ -131,8 +128,6 @@
 		"date": "Date",
 		"job_title": "Job Title",
 		"job_title_placeholder": "Enter Job Title",
-		"employer_name": "Employer Name",
-		"employer_name_placeholder": "Enter Employer Name",
 		"date_placeholder": "Enter Date",
 		"category": "Category",
 		"grading_system_range": "Grading System Range",
@@ -142,8 +137,7 @@
 		"total_no_of_jobs": "Total No. of Jobs",
 		"total_no_of_published_jobs": "Total No. of Published Jobs",
 		"total_no_of_expired_jobs": "Total No. of Expired Jobs",
-		"total_no_of_applications": "Total No. of Applications",
-		"employer_creation_date": "Employer Creation Date"
+		"total_no_of_applications": "Total No. of Applications"
 	},
 	"side_navigation": {
 		"profile": "Profile",
@@ -163,7 +157,6 @@
 		"offer_settings": "Offer Settings",
 		"offer_letters": "Offer Letters",
 		"companies": "Companies",
-		"dictionary": "Dictionary",
-		"employers": "Employers"
+		"dictionary": "Dictionary"
 	}
 }

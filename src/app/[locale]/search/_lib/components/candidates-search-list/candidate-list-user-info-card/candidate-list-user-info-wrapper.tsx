@@ -2,8 +2,8 @@
 
 import React from 'react';
 import {Group} from '@mantine/core';
-import UserInfo from '@users/_lib/components/employer/user-info/user-info';
-import UserPicture from '@users/_lib/components/employer/user-info/user-picture';
+import UserInfo from '@users/_lib/components/user-info/user-info';
+import UserPicture from '@users/_lib/components/user-info/user-picture';
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
 import {IUserInfo} from '@users/_lib/models/user.interface';
