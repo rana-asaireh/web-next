@@ -59,7 +59,6 @@ export const redirectToAuthorizedRoute = async ({
 	switch (type) {
 		case USER_TYPE.ADMIN:
 			handleRouting({
-				// TODO:: will replace it with the default jobseeker page
 				targetUrl: DEFAULT_ROUTES?.ADMIN,
 				router
 			});
