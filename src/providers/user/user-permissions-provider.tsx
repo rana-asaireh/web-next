@@ -45,7 +45,7 @@ export const UserPermissionsProvider = ({
 	children: React.ReactNode;
 }): JSX.Element => {
 	const [permissions, setPermissions] = useState<{key: string}[]>([]);
-	const [isAllowed, setIsAllowed] = useState<boolean>(false);
+	const [isAllowedToAccessRoute, setIsAllowedToAccessRoute] = useState(false);
 
 	const pathname = usePathname();
 	const router = useRouter();
@@ -77,7 +77,7 @@ export const UserPermissionsProvider = ({
 			user: {...user, permissions} as IUserLoginData
 		});
 
-		setIsAllowed(isAllowed);
+		setIsAllowedToAccessRoute(isAllowed);
 
 		if (!isAllowed) {
 			router.replace(
@@ -91,7 +91,7 @@ export const UserPermissionsProvider = ({
 			value={{permissions, fetchPermissions}}
 		>
 			{/* Only render children if route is authorized */}
-			{isAllowed && children}
+			{isAllowedToAccessRoute && children}
 		</UserPermissionsContext.Provider>
 	);
 };
