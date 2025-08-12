@@ -15,7 +15,10 @@ import {
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
-import {ALLOWED_ROUTES} from '@auth/_lib/route-guard-containers';
+import {
+	ALLOWED_ROUTES,
+	DEFAULT_ROUTES
+} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	excludeLocaleFromPath,
@@ -24,7 +27,6 @@ import {
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -58,14 +60,14 @@ export const redirectToAuthorizedRoute = async ({
 		case USER_TYPE.ADMIN:
 			handleRouting({
 				// TODO:: will replace it with the default jobseeker page
-				targetUrl: SETTINGS_ROUTES?.SECURITY,
+				targetUrl: DEFAULT_ROUTES?.ADMIN,
 				router
 			});
 			break;
 		case USER_TYPE.JOBSEEKER:
 			handleRouting({
 				// TODO:: will replace it with the default jobseeker page
-				targetUrl: SETTINGS_ROUTES?.SECURITY,
+				targetUrl: DEFAULT_ROUTES?.JOBSEEKER,
 				router
 			});
 			break;
