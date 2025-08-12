@@ -108,12 +108,24 @@ src/
    cd master-web-v2
    ```
 
-2. **Install dependencies**
+2. **Install Core Package**
+
+      Generate a GitHub Personal Access Token with scopes:   [Generate Token](https://github.com/settings/tokens)  
+      - `write:packages`  
+      - `read:user`  
+
+      Create `.npmrc` in your project root:  
+
+      ```bash
+      @bloovo:registry=https://npm.pkg.github.com/
+      //npm.pkg.github.com/:_authToken=<your_token_here>
+      ```
+3. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Configure environment variables**
+4. **Configure environment variables**
 
    Create a `.env.development` file in the root directory:
    ```
@@ -125,12 +137,12 @@ src/
    NEXT_PUBLIC_ENABLE_PLUGIN_LOGS=__ENABLE_PLUGIN_LOGS__
    ```
 
-4. **Start the development server**
+5. **Start the development server**
    ```bash
    npm run dev
    ```
 
-5. **Access the application**
+6. **Access the application**
 
    Open your browser and navigate to `http://localhost:3000`
 

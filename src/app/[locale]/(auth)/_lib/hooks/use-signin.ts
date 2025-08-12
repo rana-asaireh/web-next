@@ -91,6 +91,7 @@ export const useSignIn = ({
 					userData: {...userData, accessToken, refreshToken},
 					remember
 				});
+				// Set user data in local storage to sync with angular project
 				setLocalStorage({
 					name: 'user',
 					value: {
@@ -98,6 +99,11 @@ export const useSignIn = ({
 						token: accessToken,
 						refresh_token: refreshToken
 					}
+				});
+				// Set user permissions in local storage
+				setLocalStorage({
+					name: 'permissions',
+					value: userData?.roles
 				});
 				redirectToAuthorizedRoute({
 					router,

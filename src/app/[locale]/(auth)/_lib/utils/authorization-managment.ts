@@ -56,6 +56,11 @@ export const redirectToAuthorizedRoute = async ({
 	// Redirect based on user type
 	switch (type) {
 		case USER_TYPE.ADMIN:
+			handleRouting({
+				// TODO:: will replace it with the default jobseeker page
+				targetUrl: SETTINGS_ROUTES?.SECURITY,
+				router
+			});
 			break;
 		case USER_TYPE.JOBSEEKER:
 			handleRouting({
@@ -110,7 +115,7 @@ export const logout = async (): Promise<void> => {
 
 /**
  * Determines if the current route is allowed for the user.
- * @param {string} pathname - The current pathname without locale.
+ * @param {string} pathname - The current pathname.
  * @param {IUserLoginData | null} user - The current user object.
  * @returns {boolean} - Returns true if the route is allowed.
  */
@@ -174,6 +179,12 @@ export const handleMiddlewareRouting = ({
 }): Response | undefined => {
 	const {type, completed} = user;
 	// TODO:: will back after set permissions in the system
+	// 	const isRegistrationPage =
+	// ${ROUTES.EMPLOYER_COMPLETE_REGISTRATION}.includes(pathname);
+	// const isRegistrationPageCompleteCheckPoint =
+	// ${ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT}.includes(
+	// pathname
+	// );
 	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
 		USER_TYPE.EMPLOYEE,
