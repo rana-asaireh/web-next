@@ -80,7 +80,6 @@ export const UserPermissionsProvider = ({
 		setIsAllowed(isAllowed);
 
 		if (!isAllowed) {
-			// Redirect to 404 page if user lacks permission for current route
 			router.replace(
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
 			);
@@ -92,7 +91,6 @@ export const UserPermissionsProvider = ({
 			value={{permissions, fetchPermissions}}
 		>
 			{/* Only render children if route is authorized */}
-
 			{isAllowed && children}
 		</UserPermissionsContext.Provider>
 	);
