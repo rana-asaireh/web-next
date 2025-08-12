@@ -11,19 +11,19 @@ import {
 import {usePathname, useRouter} from 'next/navigation';
 import {getLocalStorage} from '@bloovo/web-core/utils';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {
+	IUserLoginData,
+	IUserPermissionsContext
+} from '@users/_lib/models/user-data.interface';
 import {isAllowedRoute} from '@auth/_lib/utils/authorization-managment';
-import {useCurrentUser} from './current-user-provider';
+import {useCurrentUser} from '../current-user-provider';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * Context value type for user permissions
  * Provides permissions array
  */
-interface IUserPermissionsContext {
-	permissions: {key: string}[] | undefined;
-	fetchPermissions: () => void;
-}
+
 const UserPermissionsContext = createContext<
 	IUserPermissionsContext | undefined
 >(undefined);

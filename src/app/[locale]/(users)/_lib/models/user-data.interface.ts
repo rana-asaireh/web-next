@@ -75,3 +75,8 @@ export interface Role {
 }
 
 export type IUserLoginData = IJobseekerUserData | IAdminUserData;
+
+export interface IUserPermissionsContext {
+	permissions: {key: string}[] | undefined;
+	fetchPermissions: () => void;
+}
