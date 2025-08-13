@@ -4,6 +4,7 @@ import {FieldValues} from 'react-hook-form';
 
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
+	totalPages: number;
 }
 export interface IDictionary {
 	key: string;

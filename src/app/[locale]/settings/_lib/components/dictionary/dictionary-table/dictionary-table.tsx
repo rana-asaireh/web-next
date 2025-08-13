@@ -20,7 +20,11 @@ const DictionaryTable = ({
 	const t = useTranslations('settings_dictionary');
 	const {errorDictionary, getDictionaryTableBodyData, dictionaryData} =
 		useDictionary();
-	const {pages, page, docs} = dictionaryData || {};
+	const {totalPages, page, docs} = dictionaryData || {
+		docs: [],
+		page: 0,
+		totalPages: 0
+	};
 	const tableHead = getDictionaryTableHeadSchema({t});
 	const tableBody = getDictionaryTableBodyData({
 		data: docs || []
@@ -38,11 +42,11 @@ const DictionaryTable = ({
 					<KbNoResultWrapper />
 				</Box>
 			)}
-			{!!pages && !!page && (
+			{!!totalPages && !!page && (
 				<Flex justify="flex-end" mt="lg">
 					<KbPagination
 						page={page}
-						pages={pages}
+						pages={totalPages}
 						queryString={queryString}
 					/>
 				</Flex>
