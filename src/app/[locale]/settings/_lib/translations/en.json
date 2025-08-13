@@ -125,6 +125,19 @@
 		"updated_successfully_message":"Phrase has been edited successfully.",
 		"deleted_successfully":"Deleted Successfully!",
 		"deleted_successfully_message":"Phrase has been deleted successfully.",
-		"synced_successfully_message":"Translations have been synced successfully."
-	}
+		"synced_successfully_message":"Translations have been synced successfully.",
+		"sync_translations": "Sync Translations",
+		"create_New": "Create New",
+		"actions_new": "Actions",
+		"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary item?",
+		"dictionary_entry_created_successfully": "Dictionary entry created successfully",
+		"dictionary_entry_updated_successfully": "Dictionary entry updated successfully",
+		"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
+		"dictionary_synced_successfully": "Dictionary synced successfully",
+		"dictionary": "Dictionary",
+		"common": "Common",
+		"job_alerts": "Job Alerts"
+	},
+	"users": "Users",
+	"user": "User"
 }

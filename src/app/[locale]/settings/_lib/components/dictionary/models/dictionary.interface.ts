@@ -1,25 +1,29 @@
 import {Errors} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	ITranslatedEntity,
-	IKbTableBodyRow
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
 }
 export interface IDictionary {
-	_id: string;
 	key: string;
-	translations: IDictionaryTranslation;
-	category: ITranslatedEntity & {
-		key: string;
+	category: string;
+	value: IDictionaryValue[];
+	translations?: IDictionaryTranslation;
+}
+export interface IDictionaryValue {
+	_id: string;
+	value: string;
+	category: string;
+	lang: {
+		_id: string;
+		name: string;
+		abbreviation: 'AR' | 'EN';
 	};
 }
 export interface IDictionaryTranslation {
-	AR: {value: string};
-	EN: {value: string};
+	AR: {value: string; _id?: string};
+	EN: {value: string; _id?: string};
 }
 export interface IUseDictionary {
 	isLoadingFormDictionary: boolean;

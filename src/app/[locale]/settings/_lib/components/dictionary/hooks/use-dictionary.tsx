@@ -4,7 +4,6 @@ import {
 	IUseDictionary
 } from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {FieldValues} from 'react-hook-form';
-import {useLocale} from 'next-intl';
 import DictionaryTableActions from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table-actions';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
@@ -17,19 +16,18 @@ import {
 } from '@/i18n/utils/i18n';
 import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
-import {LanguagesAbbreviations, Errors} from '@bloovo/web-core/models';
+import {Errors} from '@bloovo/web-core/models';
 import {IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {
-	getFieldTranslation,
 	getWrappedBidiText,
 	kbFetch,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
+import {IDictionaryTranslation} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 
 const useDictionary = (): IUseDictionary => {
 	const t = useTranslations('settings_dictionary');
-	const locale = useLocale().toUpperCase() as LanguagesAbbreviations;
 	const [isLoadingFormDictionary, setLoadingFormDictionary] =
 		useState<boolean>(false);
 	const [isLoadingSyncDictionary, setLoadingSyncDictionary] =
@@ -136,31 +134,46 @@ const useDictionary = (): IUseDictionary => {
 		data: IDictionary[];
 	}): IKbTableBodyRow =>
 		data.length
-			? data.map((item) => getDictionaryTableRowData({item}))
+			? data.map((item) => {
+				const translations: IDictionaryTranslation = {
+					AR: {value: ''},
+					EN: {value: ''}
+				};
+				item.value.forEach((translation) => {
+					translations[translation.lang.abbreviation] = {
+						value: translation.value,
+						_id: translation._id
+					};
+				});
+
+				item.translations = translations;
+
+				return getDictionaryTableRowData({item});
+			})
 			: [];
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
-		const {category, key, translations} = item;
+		const translatedCategory = t(item.category);
 
 		return [
 			{
 				key: 'category',
-				value: getFieldTranslation({
-					field: category,
-					locale
-				})
+				value:
+					translatedCategory === item.category
+						? item.category
+						: translatedCategory
 			},
-			{key: 'key', value: key},
+			{key: 'key', value: item.key},
 			{
 				key: 'arabic',
 				value: getWrappedBidiText({
-					value: translations?.AR?.value || '-'
+					value: item.translations?.AR?.value || '-'
 				})
 			},
 			{
 				key: 'english',
 				value: getWrappedBidiText({
-					value: translations?.EN?.value || '-'
+					value: item.translations?.EN?.value || '-'
 				})
 			},
 			{
