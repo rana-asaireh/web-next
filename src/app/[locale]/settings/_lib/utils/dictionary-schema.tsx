@@ -63,7 +63,7 @@ export const getDictionaryFormSchema = ({
 		disabled: isEditMode
 	},
 	{
-		inputType: INPUT_TYPE.TEXT,
+		inputType: INPUT_TYPE.TEXT_AREA,
 		name: 'translations.AR.value',
 		valuePath: 'translations.AR.value',
 		label: t('name_ar'),
@@ -71,7 +71,7 @@ export const getDictionaryFormSchema = ({
 		validations: [{rule: 'required'}]
 	},
 	{
-		inputType: INPUT_TYPE.TEXT,
+		inputType: INPUT_TYPE.TEXT_AREA,
 		name: 'translations.EN.value',
 		valuePath: 'translations.EN.value',
 		label: t('name_en'),

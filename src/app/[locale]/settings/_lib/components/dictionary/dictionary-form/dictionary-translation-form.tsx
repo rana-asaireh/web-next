@@ -32,7 +32,7 @@ const DictionaryTranslationForm = ({
 	return (
 		<KbModal
 			modalSchema={{
-				size: 'sm',
+				size: 'xl',
 				growSubmitButtons: true,
 				title
 			}}
