@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Flex, Title} from '@mantine/core';
+import {Box, Flex} from '@mantine/core';
 import {
 	getAddNewDictionaryButtonSchema,
 	getDictionaryFilterFormSchema,
@@ -24,28 +24,16 @@ const DictionaryHeader = ({
 
 	return (
 		<>
-			<Flex
-				gap={{base: 'md', sm: 'none'}}
-				align={{sm: 'center'}}
-				direction={{base: 'column', sm: 'row'}}
-				justify="space-between"
-			>
-				<Title order={6}>{t('title')}</Title>
-				<KbButton
-					schema={getAddNewDictionaryButtonSchema({t})}
-					onClick={onClickAddButton}
-				/>
-			</Flex>
 			<TopSearchWrapper>
 				<Flex
-					gap={{base: 'md', sm: 'none'}}
-					align={{sm: 'center'}}
+					gap={{base: 'md', sm: 'sm'}}
+					align="center"
 					direction={{base: 'column', sm: 'row'}}
 					justify="space-between"
 				>
-					<KbTopSearchPrimaryInput />
-					<Flex gap="sm">
-						<Box w="100%">
+					<Flex gap="xs" align="center" w="100%">
+						<KbTopSearchPrimaryInput />
+						<Box mb="sm">
 							<KbDrawerFilterWrapper
 								searchParamsUrl={Object.fromEntries(
 									useSearchParams()?.entries()
@@ -58,15 +46,26 @@ const DictionaryHeader = ({
 								}
 							/>
 						</Box>
-						<Box w="100%">
-							<KbButton
-								schema={{
-									...getSyncDictionaryButtonSchema({t}),
-									loading: isLoadingSyncDictionary
-								}}
-								onClick={syncTranslation}
-							/>
-						</Box>
+					</Flex>
+
+					<Flex
+						gap="sm"
+						w={{base: '100%', sm: 'auto'}}
+						direction={{base: 'column', sm: 'row'}}
+						mb="sm"
+					>
+						<KbButton
+							schema={{
+								...getSyncDictionaryButtonSchema({t}),
+								loading: isLoadingSyncDictionary
+							}}
+							onClick={syncTranslation}
+						/>
+
+						<KbButton
+							schema={getAddNewDictionaryButtonSchema({t})}
+							onClick={onClickAddButton}
+						/>
 					</Flex>
 				</Flex>
 			</TopSearchWrapper>
