@@ -1,5 +1,5 @@
 import {EMAIL_GUARD} from '@emails/_lib/route-guards';
-import {PUBLIC_ROUTES} from '../../(public)/_lib/constants/constant';
+import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {USERS_GUARD} from '@users/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {DASHBOARD_GUARDS} from '@dashboard/_lib/route-guards';
@@ -10,6 +10,7 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {ROUTES} from './constants/constants';
 import {IGuards} from './models/guard.interface';
 import {AUTH_GUARD} from './route-guards';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
 // outer pages
 export const OUTER_PAGES = [
@@ -22,7 +23,11 @@ export const OUTER_PAGES = [
 	ROUTES.EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT,
 	ROUTES.RESET_PASSWORD
 ];
-export const ADMIN_DEFAULT_ROUTE = ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD;
+
+export const DEFAULT_ROUTES = {
+	ADMIN: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD,
+	JOBSEEKER: SETTINGS_ROUTES.SECURITY
+};
 
 export const PUBLIC_PAGES = [
 	PUBLIC_JOBS_ROUTES.ALL_PUBLIC_JOBS,

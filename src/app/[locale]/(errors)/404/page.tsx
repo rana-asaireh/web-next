@@ -7,7 +7,7 @@ import {ROUTES} from '@auth/_lib/constants/constants';
 import {useTranslations} from 'next-intl';
 import ErrorsWrapperBackground from '../_lib/components/errors-wrapper-background/errors-wrapper-background';
 import {KbButton} from '@bloovo/web-core/ui';
-import {KbLink} from '../../(core-adapter)/_lib/components/kb-link/kb-link';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 export default function Custom404(): React.ReactNode {
 	const t = useTranslations('errors');

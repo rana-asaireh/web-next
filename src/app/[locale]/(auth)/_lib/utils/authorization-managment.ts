@@ -15,7 +15,10 @@ import {
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
-import {ALLOWED_ROUTES} from '@auth/_lib/route-guard-containers';
+import {
+	ALLOWED_ROUTES,
+	DEFAULT_ROUTES
+} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	excludeLocaleFromPath,
@@ -23,8 +26,7 @@ import {
 	redirectToPage
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-managment';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -56,11 +58,15 @@ export const redirectToAuthorizedRoute = async ({
 	// Redirect based on user type
 	switch (type) {
 		case USER_TYPE.ADMIN:
+			handleRouting({
+				targetUrl: DEFAULT_ROUTES?.ADMIN,
+				router
+			});
 			break;
 		case USER_TYPE.JOBSEEKER:
 			handleRouting({
 				// TODO:: will replace it with the default jobseeker page
-				targetUrl: SETTINGS_ROUTES?.SECURITY,
+				targetUrl: DEFAULT_ROUTES?.JOBSEEKER,
 				router
 			});
 			break;
@@ -110,7 +116,7 @@ export const logout = async (): Promise<void> => {
 
 /**
  * Determines if the current route is allowed for the user.
- * @param {string} pathname - The current pathname without locale.
+ * @param {string} pathname - The current pathname.
  * @param {IUserLoginData | null} user - The current user object.
  * @returns {boolean} - Returns true if the route is allowed.
  */
@@ -121,14 +127,15 @@ export const isAllowedRoute = ({
 	pathname: string;
 	user: IUserLoginData | null;
 }): boolean => {
+	const pathnameWithoutLocale = excludeLocaleFromPath({pathname, locales});
 	// Check for static routes
-	let routeCheck = ALLOWED_ROUTES[pathname];
+	let routeCheck = ALLOWED_ROUTES[pathnameWithoutLocale];
 	const userType = user?.type;
 	const isThisValidUserType = isValidUserType({type: userType as string});
 	// Check dynamic routes if no static match is found
 	if (routeCheck === undefined && isThisValidUserType) {
 		const matchedRoute = getMatchedDynamicRoutesIndex({
-			currentPath: pathname
+			currentPath: pathnameWithoutLocale
 		});
 
 		if (matchedRoute) {
@@ -136,7 +143,10 @@ export const isAllowedRoute = ({
 		}
 	}
 	if (routeCheck === undefined) {
-		routeCheck = isDynamicPublicPage({pathname, routeCheck});
+		routeCheck = isDynamicPublicPage({
+			pathname: pathnameWithoutLocale,
+			routeCheck
+		});
 	}
 	// If routeCheck is a function, execute it with the user data
 	if (typeof routeCheck === 'function') {
@@ -160,7 +170,7 @@ export const handleMiddlewareRouting = ({
 	user,
 	locale,
 	isOuterPage,
-	pathname
+	pathname: _pathname
 }: {
 	url: URL;
 	user: IJobseekerUserData;
@@ -170,6 +180,12 @@ export const handleMiddlewareRouting = ({
 }): Response | undefined => {
 	const {type, completed} = user;
 	// TODO:: will back after set permissions in the system
+	// 	const isRegistrationPage =
+	// ${ROUTES.EMPLOYER_COMPLETE_REGISTRATION}.includes(pathname);
+	// const isRegistrationPageCompleteCheckPoint =
+	// ${ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT}.includes(
+	// pathname
+	// );
 	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
 		USER_TYPE.EMPLOYEE,
@@ -192,10 +208,6 @@ export const handleMiddlewareRouting = ({
 				// permissions: extractedPermissionsKeys
 			})
 		});
-	}
-	// Check if the authenticated user is allowed to access the route
-	if (!isAllowedRoute({pathname, user})) {
-		return redirectToPage({url, locale, target: '404'});
 	}
 };
 
