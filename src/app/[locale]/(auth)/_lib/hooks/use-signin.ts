@@ -10,7 +10,10 @@ import {
 	ISignInPayload,
 	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
-import {isValidUserType} from '@users/_lib/utils/user-permissions';
+import {
+	getAllUserPermissionNames,
+	isValidUserType
+} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
@@ -78,7 +81,7 @@ export const useSignIn = ({
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {type, completed} = userData as IJobseekerUserData;
+			const {type, completed, roles} = userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -87,6 +90,7 @@ export const useSignIn = ({
 					refreshToken
 				})
 			) {
+				const userPermissions = getAllUserPermissionNames({roles});
 				await setCurrentUser({
 					userData: {...userData, accessToken, refreshToken},
 					remember
@@ -103,7 +107,7 @@ export const useSignIn = ({
 				// Set user permissions in local storage
 				setLocalStorage({
 					name: 'permissions',
-					value: userData?.roles
+					value: JSON.stringify(userPermissions)
 				});
 				redirectToAuthorizedRoute({
 					router,
