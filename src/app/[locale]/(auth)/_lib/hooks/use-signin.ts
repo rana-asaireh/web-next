@@ -107,7 +107,7 @@ export const useSignIn = ({
 				// Set user permissions in local storage
 				setLocalStorage({
 					name: 'permissions',
-					value: JSON.stringify(userPermissions)
+					value: userPermissions
 				});
 				redirectToAuthorizedRoute({
 					router,
