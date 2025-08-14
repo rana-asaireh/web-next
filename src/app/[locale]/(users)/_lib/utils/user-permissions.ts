@@ -48,9 +48,9 @@ export const isValidUserType = ({type}: {type: string}): boolean => {
 export function getAllUserPermissionNames({roles}: {roles: Role[]}): string[] {
 	if (!Array.isArray(roles)) return [];
 
-	const allPermissions = roles.flatMap((role) =>
-		Array.isArray(role.permissions)
-			? role.permissions.map((permission) => permission.name)
+	const allPermissions = roles.flatMap(({permissions}) =>
+		Array.isArray(permissions)
+			? permissions.map((permission) => permission.name)
 			: []
 	);
 
