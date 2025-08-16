@@ -62,3 +62,10 @@ export interface IUseDictionary {
 	}) => IKbTableBodyRow;
 	syncTranslation: () => Promise<void>;
 }
+
+export interface DictionaryModalFooterProps {
+	onClose: () => void;
+	onSubmit: () => void;
+	submitDisabled?: boolean;
+	submitLoading?: boolean;
+}

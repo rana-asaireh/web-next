@@ -8,6 +8,7 @@ import {
 	KbBlockquoteMessage
 } from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import DictionaryModalFooter from './dictionary-modal-footer';
 
 const DictionaryTranslationForm = ({
 	isOpenedModal,
@@ -32,9 +33,17 @@ const DictionaryTranslationForm = ({
 	return (
 		<KbModal
 			modalSchema={{
-				size: 'xl',
-				growSubmitButtons: true,
-				title
+				size: 'lg',
+				title,
+				closeIcon: true,
+				footer: (
+					<DictionaryModalFooter
+						onClose={onClose}
+						onSubmit={onSubmit}
+						submitDisabled={isLoadingDictionary}
+						submitLoading={isLoadingDictionary}
+					/>
+				)
 			}}
 			isModalFooterDisabled={isLoadingDictionary}
 			opened={isOpenedModal}
