@@ -1,10 +1,11 @@
 import React, {ReactNode} from 'react';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {Text} from '@mantine/core';
+import {Box, Text} from '@mantine/core';
 import {usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const HeaderUnauthorizedLinks = ({
 	size = 'md',
@@ -24,20 +25,24 @@ const HeaderUnauthorizedLinks = ({
 	];
 
 	return (
-		<>
+		<Box className="auth-buttons-container">
 			{authLinks?.map(({path, label}) => {
 				const href = getRouteWithLocale({route: path});
 				if (isActivePath({path})) return null;
 
 				return (
 					<KbLink key={path} underline="hover" href={href}>
-						<Text fz={size} c="dark" onClick={onClose}>
+						<Text
+							fz={size}
+							c={LAYOUT_COLORS.HEADING}
+							onClick={onClose}
+						>
 							{label}
 						</Text>
 					</KbLink>
 				);
 			})}
-		</>
+		</Box>
 	);
 };
 

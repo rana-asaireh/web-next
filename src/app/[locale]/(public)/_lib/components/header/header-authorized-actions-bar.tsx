@@ -6,6 +6,7 @@ import {useCurrentUser} from '@/providers/current-user-provider';
 import {canShowNotificationComponent} from '@notifications/_lib/utils/notifications';
 import NotificationsMenu from '@notifications/_lib/notifications-menu/notifications-menu';
 import {HeaderLanguageSelector} from './header-language-selector';
+import HeaderHelpMessage from './header-help-message';
 
 const HeaderAuthorizedActionsBar = (): ReactNode => {
 	const {type: userType} = useCurrentUser()?.user || {};
@@ -14,6 +15,7 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 		<Group>
 			<HeaderLanguageSelector />
 			{canShowNotificationComponent({userType}) && <NotificationsMenu />}
+			<HeaderHelpMessage />
 			<Box ps={{lg: 'md'}} visibleFrom="sm">
 				<MainLayoutHeaderUserMenu />
 			</Box>

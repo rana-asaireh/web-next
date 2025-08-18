@@ -1,19 +1,21 @@
 'use client';
 
 import {Button, createTheme, mergeThemeOverrides} from '@mantine/core';
-import {BREAK_POINTS, theme} from '@bloovo/web-core/theme';
+import {BREAK_POINTS, infoColorsArray, theme} from '@bloovo/web-core/theme';
 import {buttonVariables, miscColors} from './theme.constant';
 
 //SETUP:: Customize your theme
 const customTheme = createTheme({
 	cursorType: 'pointer',
 	colors: {
+		primary: infoColorsArray, // TODO:: get the data from api
 		misc: miscColors
 	},
 	components: {
 		Button: Button.extend({
 			defaultProps: {
-				size: BREAK_POINTS.MD
+				size: BREAK_POINTS.MD,
+				radius: 'xs'
 			},
 			vars: (_, props) => {
 				if (

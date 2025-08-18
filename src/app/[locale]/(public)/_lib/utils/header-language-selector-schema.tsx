@@ -16,13 +16,13 @@ export const getHeaderLanguageSelectorSchema = ({
 	return {
 		variant: openedMenu ? 'filled' : 'outline',
 		size: 'sm',
-		color: openedMenu ? 'info.5' : 'misc.1',
+		color: openedMenu ? 'primary' : 'misc.1',
 		radius: 'xs',
 		rightSection: (
 			<IconCaretDown
 				size="8"
 				fill={openedMenu ? 'white' : LAYOUT_COLORS.HEADING}
-				color={openedMenu ? 'white' : 'black'}
+				color={openedMenu ? 'white' : LAYOUT_COLORS.HEADING}
 			/>
 		),
 		children: (

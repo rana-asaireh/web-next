@@ -1,18 +1,18 @@
 html  {
-    font-size: 85%;
+    /* font-size: 85%; */
 }
 :root{
-    --mantine-scale:1.2
+    /* --mantine-scale:1.2 */
 }
 
 
 @media(min-width:1700px){
     html{
-        font-size: 89%;
+        /* font-size: 89%; */
 
     }
     :root{
-        --mantine-scale:1.16
+        /* --mantine-scale:1.16 */
     }
 }
 

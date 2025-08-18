@@ -21,5 +21,7 @@ export const buttonVariables: IVars = {
 
 export const miscColors = [
 	'#fcfbfd',
-	...miscColorsArray.slice(1, 10)
+	...miscColorsArray.slice(1, 5),
+	'#212529',
+	...miscColorsArray.slice(6)
 ] as unknown as MantineColorsTuple;

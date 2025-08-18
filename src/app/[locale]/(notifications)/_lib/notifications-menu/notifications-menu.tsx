@@ -7,7 +7,7 @@ import {
 	ThemeIcon
 } from '@mantine/core';
 import {IconBell} from '@tabler/icons-react';
-import {COLORS} from '@bloovo/web-core/theme';
+import {COLORS, LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import NotificationsMenuListWrapper from './notifications-menu-list-wrapper';
 import useNotifications from '@notifications/_lib/notifications-menu/hooks/use-notifications';
 
@@ -28,8 +28,9 @@ const NotificationsMenu = (): ReactNode => {
 			<MenuTarget>
 				<ThemeIcon
 					radius="xl"
-					bg={'misc.0'}
-					c={'black'}
+					size="md"
+					bg="misc.0"
+					c={LAYOUT_COLORS.HEADING}
 					className="cursor-pointer"
 				>
 					<Indicator
