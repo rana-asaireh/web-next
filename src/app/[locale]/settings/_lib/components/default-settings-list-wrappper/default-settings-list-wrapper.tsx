@@ -1,31 +1,25 @@
 'use client';
 
-import {Box, Flex, Grid, GridCol, Stack} from '@mantine/core';
+import {Box, Flex, Stack} from '@mantine/core';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IDropdownLookups,
 	IDropdownLookupListWrapper
-} from '@/app/[locale]/settings/_lib/models/lookups.interface';
+} from '@settings/_lib/models/lookups.interface';
 import DefaultSettingsListHeader from './default-settings-list-header';
 import {
 	KbListSecondaryCardLoading,
-	KbListSecondaryCard,
 	KbNoResultWrapper
 } from '@bloovo/web-core/ui';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 const DefaultSettingsListWrapper = ({
 	searchParams,
 	apiLink,
-	icon,
 	requiredPermissions,
 	t,
-	onClickAddButton,
-	onClickEditButton,
-	onClickDeleteButton
+	onClickAddButton
 }: IDropdownLookupListWrapper): React.ReactNode => {
 	const queryString = convertSearchParamsToQueryString({
 		searchParams
@@ -34,19 +28,18 @@ const DefaultSettingsListWrapper = ({
 		url: `${apiLink}${queryString}`
 	});
 	const dataList = data?.docs;
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 
 	return (
 		<Stack>
 			<DefaultSettingsListHeader
 				t={t}
 				onClickAddButton={onClickAddButton}
-				revalidateApiKey={apiLink}
+				revalidateApiKey={apiLink as string}
 				requiredPermissions={requiredPermissions?.add}
 			/>
 			{isLoading && <KbListSecondaryCardLoading />}
-			{dataList && dataList?.length > 0 && (
+			{/* //TODO: to be remived or updated later */}
+			{/* {dataList && dataList?.length > 0 && (
 				<Grid gutter="sm">
 					{dataList?.map((item) => (
 						<GridCol span={{sm: 6, lg: 4}} key={item._id}>
@@ -66,7 +59,7 @@ const DefaultSettingsListWrapper = ({
 						</GridCol>
 					))}
 				</Grid>
-			)}
+			)} */}
 			{!isLoading && !dataList?.length && (
 				<Box h={{xs: '70vh'}}>
 					<KbNoResultWrapper />
