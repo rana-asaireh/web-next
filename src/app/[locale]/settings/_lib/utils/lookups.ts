@@ -22,6 +22,7 @@ export const formatElasticHits = ({
 		? hits.hits.map((item) => ({
 			_id: item._id,
 			type: item.type,
+			name: item.name,
 			translations: item.translations,
 			_source: item._source
 		}))
