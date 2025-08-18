@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Title} from '@mantine/core';
+import {Flex} from '@mantine/core';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
@@ -28,7 +28,7 @@ const LookupListHeader = ({
 				direction={{base: 'column', sm: 'row'}}
 				justify="space-between"
 			>
-				<Title order={3}>{t('title')}</Title>
+				<KbTopSearchPrimaryInput />
 				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
 					<KbProtectedButton
@@ -46,7 +46,6 @@ const LookupListHeader = ({
 					</KbProtectedButton>
 				</Flex>
 			</Flex>
-			<KbTopSearchPrimaryInput />
 		</>
 	);
 };

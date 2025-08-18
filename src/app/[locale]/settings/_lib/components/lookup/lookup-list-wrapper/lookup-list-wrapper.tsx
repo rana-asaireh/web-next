@@ -1,77 +1,131 @@
 'use client';
 
 import {Box, Flex, Grid, GridCol, Stack} from '@mantine/core';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import LookupListHeader from '../lookup-list-header/lookup-list-header';
 import {
-	IDropdownLookups,
-	IDropdownLookupListWrapper
-} from '@settings/_lib/models/lookup-interface';
+	IDropdownLookupListWrapper,
+	IHit
+} from '@/app/[locale]/settings/_lib/models/lookups.interface';
 import {
 	KbListSecondaryCardLoading,
 	KbListSecondaryCard,
-	KbNoResultWrapper
+	KbNoResultWrapper,
+	IKbListCardItem
 } from '@bloovo/web-core/ui';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
 
 const LookupListWrapper = ({
 	searchParams,
-	apiLink,
 	icon,
 	requiredPermissions,
 	t,
 	onClickAddButton,
 	onClickEditButton,
-	onClickDeleteButton
+	onClickDeleteButton,
+	AddFormComponent,
+	EditFormComponent
 }: IDropdownLookupListWrapper): React.ReactNode => {
-	const queryString = convertSearchParamsToQueryString({
-		searchParams
-	});
-	const {data, isLoading} = useKbFetch<IDropdownLookups>({
-		url: `${apiLink}${queryString}`
-	});
+	const queryString = convertSearchParamsToQueryString({searchParams});
+	const {
+		data,
+		isLoading,
+		url,
+		dropdownType,
+		actionLoading,
+		openAdd,
+		openEdit,
+		selectedItem,
+		deleteItem,
+		setOpenAdd,
+		setOpenEdit,
+		setSelectedItem
+	} = useDropdownValues({apiLink: '', searchParams});
+
 	const lookupDocsList = data?.docs;
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
+
+	const handleDelete = async ({
+		actionType,
+		item
+	}: {
+		actionType: string;
+		item: IKbListCardItem;
+	}) => {
+		await deleteItem({id: item?._id, restore: actionType !== 'delete'});
+	};
+
+	const handleAddClick = () => {
+		if (onClickAddButton) return onClickAddButton();
+		if (AddFormComponent) setOpenAdd(true);
+	};
+
+	const handleEditClick = ({item}: {item: IKbListCardItem}) => {
+		if (onClickEditButton) return onClickEditButton({item});
+		if (EditFormComponent) {
+			setSelectedItem(item);
+			setOpenEdit(true);
+		}
+	};
 
 	return (
 		<Stack>
 			<LookupListHeader
 				t={t}
-				onClickAddButton={onClickAddButton}
-				revalidateApiKey={apiLink}
+				onClickAddButton={handleAddClick}
+				revalidateApiKey={url}
 				requiredPermissions={requiredPermissions?.add}
 			/>
-			{isLoading && <KbListSecondaryCardLoading />}
-			{lookupDocsList && lookupDocsList?.length > 0 && (
+
+			{(isLoading || actionLoading) && <KbListSecondaryCardLoading />}
+
+			{lookupDocsList && !!lookupDocsList?.length && (
 				<Grid gutter="sm">
-					{lookupDocsList?.map((item) => (
-						<GridCol span={{sm: 6, lg: 4}} key={item._id}>
-							<KbListSecondaryCard
-								item={item}
-								icon={icon}
-								requiredPermissions={requiredPermissions}
-								t={t}
-								onClickEditButton={onClickEditButton}
-								onClickDeleteButton={onClickDeleteButton}
-								allowedUserTypes={[USER_TYPE.ADMIN]}
-								hasPermission={hasPermission}
-								isAllowedUserTypeToPerformAction={
-									isAllowedUserTypeToPerformAction
-								}
-							/>
-						</GridCol>
-					))}
+					{lookupDocsList?.map((item: IHit) => {
+						const source = item?._source;
+
+						return (
+							<GridCol span={{sm: 6, lg: 4}} key={item._id}>
+								<KbListSecondaryCard
+									item={item}
+									icon={icon}
+									title={
+										source?.name ||
+										(source?.[dropdownType] as string)
+									}
+									requiredPermissions={{
+										edit: requiredPermissions?.edit as string[],
+										deleteRestore:
+											requiredPermissions?.deleteRestore as string[],
+										add: requiredPermissions?.add as string[]
+									}}
+									t={t}
+									onClickEditButton={handleEditClick}
+									onClickDeleteButton={
+										onClickDeleteButton || handleDelete
+									}
+									allowedUserTypes={[USER_TYPE.ADMIN]}
+									hasPermission={hasPermission}
+									isAllowedUserTypeToPerformAction={
+										isAllowedUserTypeToPerformAction
+									}
+								/>
+							</GridCol>
+						);
+					})}
 				</Grid>
 			)}
+
 			{!isLoading && !lookupDocsList?.length && (
 				<Box h={{xs: '70vh'}}>
 					<KbNoResultWrapper />
 				</Box>
 			)}
+
 			{!!data?.pages && (
 				<Flex justify="flex-end" mt="lg">
 					<KbPagination
@@ -80,6 +134,23 @@ const LookupListWrapper = ({
 						queryString={queryString}
 					/>
 				</Flex>
+			)}
+
+			{AddFormComponent && openAdd && (
+				<AddFormComponent
+					t={t}
+					opened={openAdd}
+					close={() => setOpenAdd(false)}
+				/>
+			)}
+
+			{EditFormComponent && openEdit && (
+				<EditFormComponent
+					t={t}
+					opened={openEdit}
+					close={() => setOpenEdit(false)}
+					item={selectedItem as IKbListCardItem}
+				/>
 			)}
 		</Stack>
 	);

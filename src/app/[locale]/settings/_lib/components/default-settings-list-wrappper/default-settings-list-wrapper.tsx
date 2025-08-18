@@ -5,7 +5,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IDropdownLookups,
 	IDropdownLookupListWrapper
-} from '@settings/_lib/models/lookup-interface';
+} from '@/app/[locale]/settings/_lib/models/lookups.interface';
 import DefaultSettingsListHeader from './default-settings-list-header';
 import {
 	KbListSecondaryCardLoading,

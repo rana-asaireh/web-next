@@ -15,6 +15,7 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {isAllowedToAccessDropdownValuesSettings} from '../dropdown-values/_guards/gaurd';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserLoginData) =>
@@ -35,7 +36,10 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserLoginData) =>
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserLoginData) =>
-		isAllowedToAccessPasswordAndSecurity({user})
+		isAllowedToAccessPasswordAndSecurity({user}),
+	'/settings/dropdown-values/[dropdownType]/[dropdownValue]': (
+		user: IUserLoginData
+	) => isAllowedToAccessDropdownValuesSettings({user})
 	// [SETTINGS_ROUTES.NOTIFICATION_SETTINGS]: (user: IUserLoginData) =>
 	// 	isAllowedToAccessNotificationSettings({user}),
 };

@@ -91,3 +91,20 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 
 	return `/${locale}${route}`;
 };
+
+/**
+ * Generic normalizer for params
+ * Example: replaces `-` with `_`
+ */
+export const normalizeParam = ({
+	param,
+	replacer = ['-', '_']
+}: {
+	param?: string;
+	replacer?: [string, string];
+}): string => {
+	if (!param) return '';
+	const [searchValue, replaceValue] = replacer;
+
+	return param.replaceAll(searchValue, replaceValue);
+};
