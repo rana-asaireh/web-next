@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {headers} from 'next/headers';
 import {StaticImageData} from 'next/image';
-import {getStreamableFileUrl} from './general';
+import {getStreamFileUrl} from './general';
 import {fetchServerApi} from './fetch';
 import {IMetadataResponse} from '../model/general';
 
@@ -52,11 +52,11 @@ export const generateMetadata = async ({
 			metaDataResponse;
 
 		const logoUrl = logo
-			? getStreamableFileUrl({id: logo})
+			? getStreamFileUrl({id: logo})
 			: new URL(defaultLogo.src, baseUrl).toString();
 
 		const openGraphUrl = openGraphImage
-			? getStreamableFileUrl({id: openGraphImage})
+			? getStreamFileUrl({id: openGraphImage})
 			: logoUrl; // Use logo as fallback for OG image
 
 		const title = mainTitle || defaultTitle;

@@ -23,7 +23,7 @@ const HeaderHelpMessage = (): ReactNode => {
 				className="cursor-pointer"
 				mb="xs"
 			>
-				<IconHelp />
+				<IconHelp size={20} />
 			</ThemeIcon>
 
 			<KbDrawer

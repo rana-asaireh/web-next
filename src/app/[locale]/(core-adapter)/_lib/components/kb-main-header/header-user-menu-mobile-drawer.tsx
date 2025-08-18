@@ -7,11 +7,11 @@ import {useDisclosure} from '@mantine/hooks';
 import {getIcons} from '@users/_lib/components/main-layout/main-layout-header/utils/main-layout-header';
 import PublicLayoutDrawer from '@public-module/_lib/components/public-layout/public-layout-drawer';
 import {useRouter} from 'next/navigation';
-import MainLayoutHeaderUserMenuAvatar from './main-layout-header-user-menu-avatar';
+import MainLayoutHeaderUserMenuAvatar from './header-user-menu-avatar';
 import {useCurrentUser} from '@/providers/current-user-provider';
 import {KbDrawer} from '@bloovo/web-core/ui';
 
-const MainLayoutHeaderUserMenuMobile = (): ReactNode => {
+const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const t = useTranslations();
 	// const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const [opened, {open, close}] = useDisclosure(false);
@@ -66,4 +66,4 @@ const MainLayoutHeaderUserMenuMobile = (): ReactNode => {
 	);
 };
 
-export default MainLayoutHeaderUserMenuMobile;
+export default HeaderUserMenuMobileDrawer;

@@ -1,7 +1,7 @@
 import React from 'react';
 import {screen} from '@testing-library/react';
 import {renderWithMantineProvider} from '@bloovo/web-core/utils';
-import MainLayoutHeaderUserMenu from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-user-menu';
+import HeaderUserMenuAvatar from '@core-adapter/_lib/components/kb-main-header/header-user-menu';
 
 // Mock Mantine hooks and icons
 jest.mock('@mantine/core', () => ({
@@ -40,9 +40,9 @@ jest.mock('next/navigation', () => ({
 	})
 }));
 
-describe('MainLayoutHeaderUserMenu Component', () => {
+describe('HeaderUserMenuAvatar Component', () => {
 	test('renders user data and handles logout', () => {
-		renderWithMantineProvider(<MainLayoutHeaderUserMenu />);
+		renderWithMantineProvider(<HeaderUserMenuAvatar />);
 
 		const menuTargetElement = screen.getByText('Test Company');
 		const titleElement = screen.getByText('Test Company');

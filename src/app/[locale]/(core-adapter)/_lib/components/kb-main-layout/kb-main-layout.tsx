@@ -5,7 +5,8 @@ import {AppShell, Container, ScrollArea} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import classes from './styles/kb-main-layout.module.css';
 import {useTranslations} from 'next-intl';
-import PublicLayoutHeader from '@public-module/_lib/components/public-layout/public-layout-header';
+import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
+
 import {useCurrentUser} from '@providers/current-user-provider';
 import {getNavLinks} from './utils/nav-links';
 import KbMainNavigationLinks from './kb-main-navigation-links';
@@ -46,7 +47,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children}) => {
 		>
 			<AppShell.Header>
 				<Container size={SCREEN_BREAK_POINTS_NUMBERS.xxl}>
-					<PublicLayoutHeader opened={opened} toggle={toggle} />
+					<KbMainHeader opened={opened} toggle={toggle} />
 				</Container>
 			</AppShell.Header>
 			<AppShell.Navbar

@@ -19,7 +19,7 @@ export interface IUserData {
 	accessToken: string;
 	refreshToken: string;
 	permissions: {key: string}[];
-	roles: Role[];
+	roles: Role[] | {name: string; translations: ITranslations}[];
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;

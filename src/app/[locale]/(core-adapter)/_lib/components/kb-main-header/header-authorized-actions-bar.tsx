@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react';
 import {Box, Group} from '@mantine/core';
-import MainLayoutHeaderUserMenu from '../../../../(users)/_lib/components/main-layout/main-layout-header/main-layout-header-user-menu';
-import MainLayoutHeaderUserMenuMobile from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-user-menu-mobile';
+import HeaderUserMenu from './header-user-menu';
+import HeaderUserMenuMobileDrawer from '@core-adapter/_lib/components/kb-main-header/header-user-menu-mobile-drawer';
 import {useCurrentUser} from '@/providers/current-user-provider';
 import {canShowNotificationComponent} from '@notifications/_lib/utils/notifications';
 import NotificationsMenu from '@notifications/_lib/notifications-menu/notifications-menu';
@@ -12,15 +12,17 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 	const {type: userType} = useCurrentUser()?.user || {};
 
 	return (
-		<Group>
-			<HeaderLanguageSelector />
+		<Group gap="xs">
+			<Box visibleFrom="md" pe="md">
+				<HeaderLanguageSelector />
+			</Box>
 			{canShowNotificationComponent({userType}) && <NotificationsMenu />}
 			<HeaderHelpMessage />
-			<Box ps={{lg: 'md'}} visibleFrom="sm">
-				<MainLayoutHeaderUserMenu />
+			<Box ps="md" visibleFrom="md">
+				<HeaderUserMenu />
 			</Box>
-			<Box ps={{lg: 'xl'}} hiddenFrom="sm">
-				<MainLayoutHeaderUserMenuMobile />
+			<Box ps={{lg: 'xl'}} hiddenFrom="md">
+				<HeaderUserMenuMobileDrawer />
 			</Box>
 		</Group>
 	);

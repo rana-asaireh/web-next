@@ -20,13 +20,17 @@ const HeaderUnauthorizedLinks = ({
 		pathname === getRouteWithLocale({route: path});
 
 	const authLinks = [
-		{path: ROUTES.LOGIN, label: t('sign_in')},
-		{path: ROUTES.SIGN_UP, label: t('register')}
+		{path: ROUTES.LOGIN, label: t('sign_in'), className: 'btn login-btn'},
+		{
+			path: ROUTES.SIGN_UP,
+			label: t('register'),
+			className: 'btn signup-btn'
+		}
 	];
 
 	return (
 		<Box className="auth-buttons-container">
-			{authLinks?.map(({path, label}) => {
+			{authLinks?.map(({path, label, className}) => {
 				const href = getRouteWithLocale({route: path});
 				if (isActivePath({path})) return null;
 
@@ -36,6 +40,7 @@ const HeaderUnauthorizedLinks = ({
 							fz={size}
 							c={LAYOUT_COLORS.HEADING}
 							onClick={onClose}
+							className={className}
 						>
 							{label}
 						</Text>

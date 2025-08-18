@@ -4,9 +4,9 @@ import {IconMenu3} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
 import PublicLayoutDrawer from '@public-module/_lib/components/public-layout/public-layout-drawer';
 import {KbDrawer} from '@bloovo/web-core/ui';
-import HeaderUnauthorizedLinks from '@public-module/_lib/components/header/header-unauthorized-links';
+import HeaderUnauthorizedLinks from '@core-adapter/_lib/components/kb-main-header/header-unauthorized-links';
 
-const MainLayoutHeaderUnauthorizedUserMenuMobile = (): ReactNode => {
+const HeaderUnauthorizedMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
 
 	return (
@@ -36,4 +36,4 @@ const MainLayoutHeaderUnauthorizedUserMenuMobile = (): ReactNode => {
 	);
 };
 
-export default MainLayoutHeaderUnauthorizedUserMenuMobile;
+export default HeaderUnauthorizedMobileDrawer;

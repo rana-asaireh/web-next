@@ -3,7 +3,8 @@
 import {Box, Container} from '@mantine/core';
 import {useHeadroom} from '@mantine/hooks';
 import {useState} from 'react';
-import PublicLayoutHeader from '@public-module/_lib/components/public-layout/public-layout-header';
+import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
+
 import classes from './style/landing-page-fixed-header.module.css';
 
 export const LandingPageFixedHeader: React.FC = () => {
@@ -25,7 +26,7 @@ export const LandingPageFixedHeader: React.FC = () => {
 				px={{base: 'lg', lg: 0}}
 				className={`site-container ${classes.landingPageFixedHeaderAnimation}`}
 			>
-				<PublicLayoutHeader />
+				<KbMainHeader />
 			</Container>
 		</Box>
 	);

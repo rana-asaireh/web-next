@@ -8,10 +8,10 @@ import {IKbLogo} from '@bloovo/web-core/ui';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import logo from '@public/images/logos/logo.ico';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
-import HeaderUnauthorizedActionBar from '../header/header-unauthorized-action-bar';
-import HeaderAuthorizedActionsBar from '@public-module/_lib/components/header/header-authorized-actions-bar';
+import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
+import HeaderAuthorizedActionsBar from '@core-adapter/_lib/components/kb-main-header/header-authorized-actions-bar';
 
-const PublicLayoutHeader = ({
+const KbMainHeader = ({
 	logoSchema,
 	opened,
 	toggle
@@ -66,4 +66,4 @@ const PublicLayoutHeader = ({
 	);
 };
 
-export default PublicLayoutHeader;
+export default KbMainHeader;

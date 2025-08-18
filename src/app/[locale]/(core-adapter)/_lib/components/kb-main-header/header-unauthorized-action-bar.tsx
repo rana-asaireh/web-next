@@ -1,7 +1,7 @@
 'use client';
 
 import {Box, Flex, Group} from '@mantine/core';
-import MainLayoutHeaderUnauthorizedUserMenuMobile from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-unauthorized-user-menu-mobile';
+import HeaderUnauthorizedMobileDrawer from '@core-adapter/_lib/components/kb-main-header/header-unauthorized-mobile-drawer';
 import {HeaderLanguageSelector} from './header-language-selector';
 import HeaderUnauthorizedLinks from './header-unauthorized-links';
 
@@ -12,7 +12,7 @@ const HeaderUnauthorizedActionBar: React.FC = () => {
 				<HeaderUnauthorizedLinks />
 			</Group>
 			<Box hiddenFrom="sm">
-				<MainLayoutHeaderUnauthorizedUserMenuMobile />
+				<HeaderUnauthorizedMobileDrawer />
 			</Box>
 			<Box visibleFrom="sm">
 				<HeaderLanguageSelector />
