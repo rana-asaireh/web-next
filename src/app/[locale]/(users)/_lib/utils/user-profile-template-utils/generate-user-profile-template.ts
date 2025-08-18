@@ -1,6 +1,6 @@
 /* eslint-disable max-lines */
 import backgroundImage from '@public/images/bg/background.webp';
-import logoImage from '@public/images/logos/jobbit-logo.webp';
+import logoImage from '@public/images/logos/logo.ico';
 
 import jsPDF from 'jspdf';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';

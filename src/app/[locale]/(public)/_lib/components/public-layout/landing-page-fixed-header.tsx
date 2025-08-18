@@ -3,9 +3,8 @@
 import {Box, Container} from '@mantine/core';
 import {useHeadroom} from '@mantine/hooks';
 import {useState} from 'react';
-import PublicLayoutHeaderContainer from './public-layout-header-container';
+import PublicLayoutHeader from '@public-module/_lib/components/public-layout/public-layout-header';
 import classes from './style/landing-page-fixed-header.module.css';
-import logo from '@public/images/logos/jobbit-logo.webp';
 
 export const LandingPageFixedHeader: React.FC = () => {
 	const [isHeaderTop, setHeaderTop] = useState(true);
@@ -26,9 +25,7 @@ export const LandingPageFixedHeader: React.FC = () => {
 				px={{base: 'lg', lg: 0}}
 				className={`site-container ${classes.landingPageFixedHeaderAnimation}`}
 			>
-				<PublicLayoutHeaderContainer
-					logoSchema={{height: 42, width: 144, src: logo}}
-				/>
+				<PublicLayoutHeader />
 			</Container>
 		</Box>
 	);
