@@ -76,7 +76,7 @@ export interface IUseDropdownValuesReturn {
 	actionLoading: boolean;
 	openAdd: boolean;
 	openEdit: boolean;
-	selectedItem: IHit | null;
+	selectedItem: IHit | IKbListCardItem | null;
 	deleteItem: (args: {id: string; restore?: boolean}) => Promise<void>;
 	setOpenAdd: (val: boolean) => void;
 	setOpenEdit: (val: boolean) => void;

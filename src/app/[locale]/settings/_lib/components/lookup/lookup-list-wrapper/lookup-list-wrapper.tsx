@@ -67,7 +67,7 @@ const LookupListWrapper = ({
 	const handleEditClick = ({item}: {item: IKbListCardItem}) => {
 		if (onClickEditButton) return onClickEditButton({item});
 		if (EditFormComponent) {
-			setSelectedItem(item);
+			setSelectedItem(item as IHit);
 			setOpenEdit(true);
 		}
 	};
@@ -95,7 +95,9 @@ const LookupListWrapper = ({
 									icon={icon}
 									title={
 										source?.name ||
-										(source?.[dropdownType] as string)
+										(source?.[
+											dropdownType as string
+										] as string)
 									}
 									requiredPermissions={{
 										edit: requiredPermissions?.edit as string[],

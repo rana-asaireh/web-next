@@ -16,6 +16,7 @@ import {
 } from '../models/lookups.interface';
 import {formatElasticHits} from '../utils/lookups';
 import {normalizeParam} from '@core-adapter/_lib/utils/general';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 /**
  * Builds the API url with type, value and query string
@@ -86,7 +87,9 @@ const useDropdownValues = ({
 	const [actionLoading, setActionLoading] = useState(false);
 	const [openAdd, setOpenAdd] = useState(false);
 	const [openEdit, setOpenEdit] = useState(false);
-	const [selectedItem, setSelectedItem] = useState<IHit | null>(null);
+	const [selectedItem, setSelectedItem] = useState<
+		IHit | IKbListCardItem | null
+	>(null);
 
 	const queryString = useMemo(
 		() => convertSearchParamsToQueryString({searchParams}),
