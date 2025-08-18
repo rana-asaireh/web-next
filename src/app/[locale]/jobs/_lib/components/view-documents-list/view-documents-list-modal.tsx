@@ -46,7 +46,9 @@ const ViewDocumentsListModal = ({
 				leftIconSubmitButton: <IconDownload size={20} />,
 				withoutFooter: !data?.length
 			}}
-			requiredPermissions={[USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]}
+			requiredPermissions={[
+				USER_PERMISSIONS.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS
+			]}
 			onSubmitClick={() => setStartDownload(true)}
 			opened={opened}
 			setOpened={closeDocumentsModal}

@@ -53,7 +53,7 @@ const HiringProcessActionStage = ({
 						<Box ps={{base: 0, lg: 'xs'}}>
 							<KbProtectedButton
 								requiredPermissions={[
-									USER_PERMISSIONS.MOVE_CANDIDATE_TO_NEXT_STAGE
+									USER_PERMISSIONS.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE
 								]}
 								allowedUserTypes={[]}
 							>
@@ -111,7 +111,7 @@ const HiringProcessActionStage = ({
 					{!disabled && (
 						<KbProtectedButton
 							requiredPermissions={[
-								USER_PERMISSIONS.MOVE_CANDIDATE_TO_SUCCESSFUL_UNSUCCESSFUL_STAGES
+								USER_PERMISSIONS.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE
 							]}
 							allowedUserTypes={[]}
 						>

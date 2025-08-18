@@ -36,7 +36,7 @@ const CandidateSearchListCards = ({
 		useLoggedInUserPermissions();
 	const isHasPermission =
 		hasPermission({
-			requiredPermissions: [USER_PERMISSIONS.SEARCH_CANDIDATES]
+			requiredPermissions: [USER_PERMISSIONS.CANDIDATE_SEARCH_LIST]
 		}) ||
 		isAllowedUserTypeToPerformAction({
 			userTypes: [USER_TYPE.ADMIN]

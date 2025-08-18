@@ -42,7 +42,9 @@ const HiringProcessDocuments = (): React.ReactNode => {
 				})}
 			</Stack>
 			{(hasPermission({
-				requiredPermissions: [USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]
+				requiredPermissions: [
+					USER_PERMISSIONS.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS
+				]
 			}) ||
 				isAllowedUserTypeToPerformAction({
 					userTypes: [USER_TYPE.ADMIN]

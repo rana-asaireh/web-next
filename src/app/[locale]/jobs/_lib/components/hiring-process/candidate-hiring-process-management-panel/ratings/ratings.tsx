@@ -56,7 +56,9 @@ const Ratings = (): React.ReactNode => {
 				</Stack>
 				{!isJobseekerDeleted &&
 					(hasPermission({
-						requiredPermissions: [USER_PERMISSIONS.ADD_RATING]
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+						]
 					}) ||
 						isAllowedUserTypeToPerformAction({
 							userTypes: []

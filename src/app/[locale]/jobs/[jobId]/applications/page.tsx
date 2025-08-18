@@ -106,15 +106,15 @@ const Applications = (props: {
 												jobId
 											)}
 											requiredPermissions={[
-												USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES
+												USER_PERMISSIONS.JOB_POST_SUGGESTED_CANDIDATES
 											]}
 											allowedUserTypes={[]}
 											styleProps={{w: '100%'}}
 										>
 											<KbProtectedButton
 												requiredPermissions={[
-													USER_PERMISSIONS.VIEW_JOB_APPLICATIONS,
-													USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES
+													USER_PERMISSIONS.JOB_APPLICATION_LIST,
+													USER_PERMISSIONS.JOB_POST_SUGGESTED_CANDIDATES
 												]}
 												allowedUserTypes={[
 													USER_TYPE.ADMIN

@@ -54,16 +54,16 @@ const JobTemplates = (props: {
 								t={t}
 								requiredPermissions={{
 									add: [
-										USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
-										USER_PERMISSIONS.ADD_JOB_TEMPLATES
+										USER_PERMISSIONS.JOB_TEMPLATES_LIST,
+										USER_PERMISSIONS.JOB_TEMPLATES_CREATE
 									],
 									edit: [
-										USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
-										USER_PERMISSIONS.EDIT_JOB_TEMPLATES
+										USER_PERMISSIONS.JOB_TEMPLATES_LIST,
+										USER_PERMISSIONS.JOB_TEMPLATES_UPDATE
 									],
 									deleteRestore: [
-										USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
-										USER_PERMISSIONS.DELETE_RESTORE_JOB_TEMPLATES
+										USER_PERMISSIONS.JOB_TEMPLATES_LIST,
+										USER_PERMISSIONS.JOB_TEMPLATES_DELETE
 									]
 								}}
 								onClickDeleteButton={({actionType, item}) =>

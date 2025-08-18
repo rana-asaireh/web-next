@@ -42,7 +42,9 @@ const TeamFeedForm = (): React.ReactNode => {
 	return (
 		<>
 			{(hasPermission({
-				requiredPermissions: [USER_PERMISSIONS.ADD_TEAM_FEEDS]
+				requiredPermissions: [
+					USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS
+				]
 			}) ||
 				isAllowedUserTypeToPerformAction({
 					userTypes: [USER_TYPE.ADMIN]

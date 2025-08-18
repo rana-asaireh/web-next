@@ -51,8 +51,8 @@ const BulkInviteSuggestedCandidate = ({
 		<>
 			<KbProtectedButton
 				requiredPermissions={[
-					USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES,
-					USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
+					USER_PERMISSIONS.JOB_POST_SUGGESTED_CANDIDATES,
+					USER_PERMISSIONS.JOB_APPLICATION_APPLY_APPLICANT
 				]}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>

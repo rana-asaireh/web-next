@@ -18,7 +18,9 @@ const UploadCV = ({jobId}: {jobId: string}): ReactNode => {
 	return (
 		<Box>
 			<KbProtectedButton
-				requiredPermissions={[USER_PERMISSIONS.UPLOAD_CV]}
+				requiredPermissions={[
+					USER_PERMISSIONS.JOB_APPLICATION_UPLOAD_CV
+				]}
 				allowedUserTypes={[]}
 			>
 				<KbButton

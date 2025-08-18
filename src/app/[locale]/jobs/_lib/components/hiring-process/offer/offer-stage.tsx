@@ -198,7 +198,7 @@ const OfferStage = ({
 										isRegeneratingMode) && (
 										<KbProtectedButton
 											requiredPermissions={[
-												USER_PERMISSIONS.SHARE_OFFER
+												USER_PERMISSIONS.OFFER_LETTER_CREATE
 											]}
 											allowedUserTypes={[]}
 										>
@@ -222,8 +222,7 @@ const OfferStage = ({
 										!!offers?.length && (
 										<KbProtectedButton
 											requiredPermissions={[
-												USER_PERMISSIONS.SHARE_OFFER,
-												USER_PERMISSIONS.RE_SHARE_OFFER
+												USER_PERMISSIONS.OFFER_LETTER_CREATE
 											]}
 											allowedUserTypes={[]}
 										>

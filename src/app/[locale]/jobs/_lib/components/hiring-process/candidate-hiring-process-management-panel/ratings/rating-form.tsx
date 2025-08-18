@@ -62,7 +62,9 @@ const RatingForm = (): React.ReactNode => {
 					<KbInputsRenderer inputSchema={ratingFormSchema} />
 				</Stack>
 				{hasPermission({
-					requiredPermissions: [USER_PERMISSIONS.ADD_RATING]
+					requiredPermissions: [
+						USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+					]
 				}) ||
 					(isAllowedUserTypeToPerformAction({
 						userTypes: []

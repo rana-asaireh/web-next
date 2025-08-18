@@ -20,7 +20,9 @@ const ViewDocumentsList = ({
 	return (
 		<>
 			<KbProtectedButton
-				requiredPermissions={[USER_PERMISSIONS.VIEW_DOCUMENTS]}
+				requiredPermissions={[
+					USER_PERMISSIONS.JOB_APPLICATION_VIEW_DOCUMENTS
+				]}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbCardActionButton

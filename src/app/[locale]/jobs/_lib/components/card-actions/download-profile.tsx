@@ -20,7 +20,7 @@ const DownloadProfile = ({
 
 	return (
 		<KbProtectedButton
-			requiredPermissions={[USER_PERMISSIONS.SEARCH_CANDIDATES]}
+			requiredPermissions={[USER_PERMISSIONS.CANDIDATE_SEARCH_LIST]}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<KbCardActionButton

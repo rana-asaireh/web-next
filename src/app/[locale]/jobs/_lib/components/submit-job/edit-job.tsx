@@ -108,7 +108,9 @@ const EditJob: React.FC<{params: {[key: string]: string}}> = ({params}) => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 	const canClearChanges =
-		hasPermission({requiredPermissions: [USER_PERMISSIONS.EDIT_JOBS]}) ||
+		hasPermission({
+			requiredPermissions: [USER_PERMISSIONS.JOB_POST_UPDATE]
+		}) ||
 		isAllowedUserTypeToPerformAction({
 			userTypes: [USER_TYPE.ADMIN]
 		});

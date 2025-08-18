@@ -54,7 +54,9 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 	return (
 		<>
 			<KbProtectedButton
-				requiredPermissions={[USER_PERMISSIONS.ADD_RATING]}
+				requiredPermissions={[
+					USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+				]}
 				allowedUserTypes={[]}
 			>
 				<KbCardActionButton

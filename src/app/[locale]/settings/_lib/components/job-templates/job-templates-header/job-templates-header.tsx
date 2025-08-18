@@ -32,8 +32,8 @@ const JobTemplatesHeader = ({
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
 					<KbProtectedButton
 						requiredPermissions={[
-							USER_PERMISSIONS.VIEW_JOB_TEMPLATES,
-							USER_PERMISSIONS.ADD_JOB_TEMPLATES
+							USER_PERMISSIONS.JOB_TEMPLATES_LIST,
+							USER_PERMISSIONS.JOB_TEMPLATES_CREATE
 						]}
 						allowedUserTypes={[USER_TYPE.ADMIN]}
 					>

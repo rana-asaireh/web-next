@@ -32,8 +32,8 @@ const JobsTopBar = (): React.ReactElement => {
 				</GridCol>
 				{(hasPermission({
 					requiredPermissions: [
-						USER_PERMISSIONS.VIEW_JOBS,
-						USER_PERMISSIONS.ADD_JOBS
+						USER_PERMISSIONS.JOB_POST_LIST,
+						USER_PERMISSIONS.JOB_POST_CREATE
 					]
 				}) ||
 					isAllowedUserTypeToPerformAction({

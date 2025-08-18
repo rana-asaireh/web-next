@@ -64,7 +64,7 @@ export const getJobMiniInfoCards = ({
 			label: t('number_of_applications'),
 			clickable: true,
 			link: JOBS_ROUTES.APPLICATIONS(jobId),
-			requiredPermissions: [USER_PERMISSIONS.VIEW_JOB_APPLICATIONS]
+			requiredPermissions: [USER_PERMISSIONS.JOB_APPLICATION_LIST]
 		},
 		{
 			value: views,

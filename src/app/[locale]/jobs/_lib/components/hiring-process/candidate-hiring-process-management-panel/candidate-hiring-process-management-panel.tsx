@@ -103,7 +103,9 @@ const CandidateHiringProcessManagementPanel = ({
 					userTypes: []
 				}) ||
 					hasPermission({
-						requiredPermissions: [USER_PERMISSIONS.VIEW_TEAM_FEEDS]
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS
+						]
 					})) && (
 					<TabsPanel value="team_feeds">
 						<TeamFeeds />
@@ -113,7 +115,9 @@ const CandidateHiringProcessManagementPanel = ({
 					userTypes: []
 				}) ||
 					hasPermission({
-						requiredPermissions: [USER_PERMISSIONS.VIEW_RATINGS]
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+						]
 					})) && (
 					<TabsPanel value="rating">
 						<Ratings />

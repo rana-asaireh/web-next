@@ -52,7 +52,7 @@ const InterviewPrimaryActions = ({
 								{hasRescheduleCandidate && (
 									<KbProtectedButton
 										requiredPermissions={[
-											USER_PERMISSIONS.RE_SCHEDULE_INTERVIEWS
+											USER_PERMISSIONS.INTERVIEW_SCHEDULE
 										]}
 										allowedUserTypes={[]}
 									>
@@ -83,7 +83,7 @@ const InterviewPrimaryActions = ({
 								{canInviteCandidate && (
 									<KbProtectedButton
 										requiredPermissions={[
-											USER_PERMISSIONS.SCHEDULE_INTERVIEWS
+											USER_PERMISSIONS.INTERVIEW_SCHEDULE
 										]}
 										allowedUserTypes={[]}
 									>

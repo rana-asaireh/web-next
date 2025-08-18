@@ -71,7 +71,9 @@ const HiringProcessDocument = ({
 				</Group>
 			</Stack>
 			<KbProtectedButton
-				requiredPermissions={[USER_PERMISSIONS.DOWNLOAD_DOCUMENTS]}
+				requiredPermissions={[
+					USER_PERMISSIONS.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS
+				]}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<KbCardActionButton

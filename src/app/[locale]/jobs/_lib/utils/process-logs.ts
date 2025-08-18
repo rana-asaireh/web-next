@@ -54,17 +54,21 @@ export const getProcessLogManagementPanelTabs = ({
 		{
 			value: 'team_feeds',
 			label: `${t('team_feeds')} (${feedsCount})`,
-			requiredPermissions: [USER_PERMISSIONS.VIEW_TEAM_FEEDS]
+			requiredPermissions: [USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS]
 		},
 		{
 			value: 'rating',
 			label: `${t('rating')} (${ratingsCount})`,
-			requiredPermissions: [USER_PERMISSIONS.VIEW_RATINGS]
+			requiredPermissions: [
+				USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+			]
 		},
 		{
 			value: 'documents',
 			label: `${t('documents')} (${documentsCount})`,
-			requiredPermissions: [USER_PERMISSIONS.VIEW_DOCUMENTS]
+			requiredPermissions: [
+				USER_PERMISSIONS.JOB_APPLICATION_VIEW_DOCUMENTS
+			]
 		}
 	];
 };

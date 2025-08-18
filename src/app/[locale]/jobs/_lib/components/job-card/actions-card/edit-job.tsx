@@ -21,8 +21,8 @@ const EditJob: React.FC<IEditJobProps> = ({id}) => {
 	return (
 		<KbProtectedButton
 			requiredPermissions={[
-				USER_PERMISSIONS.VIEW_JOBS,
-				USER_PERMISSIONS.EDIT_JOBS
+				USER_PERMISSIONS.JOB_POST_LIST,
+				USER_PERMISSIONS.JOB_POST_UPDATE
 			]}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>

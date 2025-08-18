@@ -15,8 +15,8 @@ const DashboardReportButton = (): React.ReactNode => {
 	return (
 		<KbProtectedButton
 			requiredPermissions={[
-				USER_PERMISSIONS.VIEW_DASHBOARD,
-				USER_PERMISSIONS.EXPORT_DASHBOARD_REPORT
+				USER_PERMISSIONS.DASHBOARD_VIEW,
+				USER_PERMISSIONS.DASHBOARD_VIEW_EXPORT_TO_EXCEL
 			]}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>

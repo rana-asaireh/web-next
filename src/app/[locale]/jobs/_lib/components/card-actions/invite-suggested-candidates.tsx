@@ -41,7 +41,7 @@ const InviteSuggestedCandidates = ({
 		<>
 			<KbProtectedButton
 				requiredPermissions={[
-					USER_PERMISSIONS.INVITE_CANDIDATE_TO_APPLY
+					USER_PERMISSIONS.JOB_APPLICATION_APPLY_APPLICANT
 				]}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
