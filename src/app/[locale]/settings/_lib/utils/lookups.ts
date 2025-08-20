@@ -45,14 +45,11 @@ export const getDropdownItemConfig = ({
 }: {
 	dropdownType: string;
 	dropdownValue: string;
-}): IDropdownItemProps | undefined => {
-	if (!dropdownType || !dropdownValue) return undefined;
-
+}): IDropdownItemProps => {
 	const typeGroup =
 		DROPDOWN_VALUES_CONFIG[
 			dropdownType as keyof typeof DROPDOWN_VALUES_CONFIG
 		];
-	if (!typeGroup) return undefined;
 
 	return typeGroup[dropdownValue as keyof typeof typeGroup];
 };

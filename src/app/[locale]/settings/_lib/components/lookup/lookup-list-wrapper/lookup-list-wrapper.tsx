@@ -32,7 +32,9 @@ const LookupListWrapper = ({
 	onClickDeleteButton,
 	AddFormComponent,
 	EditFormComponent,
-	ListComponent
+	ListComponent,
+	SubmitForm,
+	formInputsSchema
 }: IDropdownLookupListWrapper): React.ReactNode => {
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
@@ -151,6 +153,8 @@ const LookupListWrapper = ({
 					t={t}
 					opened={openAdd}
 					close={() => setOpenAdd(false)}
+					formInputsSchema={formInputsSchema}
+					SubmitFormComponent={SubmitForm}
 				/>
 			)}
 
@@ -160,6 +164,8 @@ const LookupListWrapper = ({
 					opened={openEdit}
 					close={() => setOpenEdit(false)}
 					item={selectedItem as IKbListCardItem}
+					formInputsSchema={formInputsSchema}
+					SubmitFormComponent={SubmitForm}
 				/>
 			)}
 		</Stack>

@@ -32,6 +32,8 @@ export interface IDropdownLookupListWrapper {
 	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
 	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
+	SubmitForm: React.ComponentType<{schemaForm: InputSchema[]}>;
+	formInputsSchema: ({t}: {t: ITranslateFunction}) => InputSchema[];
 }
 
 export interface ILookupsDropdownsData {
@@ -100,12 +102,14 @@ export interface IDropdownItemProps {
 	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
 	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
-	SubmitForm?: React.ComponentType<{schemaForm: InputSchema[]}>;
-	formInputsSchema?: ({t}: {t: ITranslateFunction}) => InputSchema[];
+	SubmitForm: React.ComponentType<{schemaForm: InputSchema[]}>;
+	formInputsSchema: ({t}: {t: ITranslateFunction}) => InputSchema[];
 }
 
 export interface ILookupModalDefaultProps {
 	close: () => void;
 	t: ITranslateFunction;
+	formInputsSchema: ({t}: {t: ITranslateFunction}) => InputSchema[];
+	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	opened: boolean;
 }

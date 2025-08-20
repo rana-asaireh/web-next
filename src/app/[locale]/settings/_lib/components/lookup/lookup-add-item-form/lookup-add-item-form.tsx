@@ -6,16 +6,16 @@ import {KbModal} from '@bloovo/web-core/ui';
 import {removeEmptyFields} from '@bloovo/web-core/utils';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getLookupSchemaForm} from '@settings/_lib/utils/lookups-schema';
-import LookupSubmitForm from '../lookup-submit-form/lookup-submit-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
 
 const AddLookupItemForm = ({
 	close,
 	t,
+	formInputsSchema,
+	SubmitFormComponent,
 	opened
 }: ILookupModalDefaultProps): React.ReactNode => {
-	const schemaForm = getLookupSchemaForm({t}); //TODO: to be replaced in next pr by config schema
+	const schemaForm = formInputsSchema({t});
 	const handleAddLocation = async (fieldData: FieldValues): Promise<void> => {
 		removeEmptyFields({data: fieldData});
 	};
@@ -41,8 +41,7 @@ const AddLookupItemForm = ({
 				)}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
-				{/* TODO: to be replaced in next pr by config form */}
-				<LookupSubmitForm schemaForm={schemaForm} />
+				<SubmitFormComponent schemaForm={schemaForm} />
 			</KbModal>
 		</FormProvider>
 	);
