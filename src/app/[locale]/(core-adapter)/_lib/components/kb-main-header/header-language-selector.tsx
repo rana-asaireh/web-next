@@ -3,7 +3,7 @@ import {useTranslations} from 'next-intl';
 import {Box, Menu} from '@mantine/core';
 import {useLanguageSelector} from './hooks/use-language-selector';
 import {useState} from 'react';
-import {getHeaderLanguageSelectorSchema} from '@public-module/_lib/utils/header-language-selector-schema';
+import {getHeaderLanguageSelectorSchema} from '@core-adapter/_lib/utils/header-language-selector-schema';
 
 /**
  * Language selector component for authentication layout.

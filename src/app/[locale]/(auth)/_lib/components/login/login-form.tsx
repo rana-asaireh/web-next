@@ -27,7 +27,8 @@ const LoginForm: React.FC = () => {
 		type: 'submit',
 		label: t('sign_in'),
 		loading: loading,
-		disabled: loading
+		disabled: loading,
+		color: 'primary'
 	};
 
 	const methods = useZodForm<ISignInPayload>({

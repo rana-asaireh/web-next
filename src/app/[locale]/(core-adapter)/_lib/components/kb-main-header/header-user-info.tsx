@@ -1,6 +1,5 @@
 import React, {ReactNode} from 'react';
 import {Box, Tooltip, Text, Skeleton} from '@mantine/core';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useLocale, useTranslations} from 'next-intl';
 import {IHeaderUserInfo} from '@users/_lib/models/main-layout-header.interface';
 import {Role} from '@users/_lib/models/user-data.interface';
@@ -41,11 +40,7 @@ const HeaderUserInfo: React.FC<IHeaderUserInfo> = ({
 							w={128}
 							multiline
 						>
-							<Text
-								fz="sm"
-								truncate
-								c={LAYOUT_COLORS.SUB_HEADING}
-							>
+							<Text fz="sm" c="misc.9" truncate>
 								{type}
 							</Text>
 						</Tooltip>
