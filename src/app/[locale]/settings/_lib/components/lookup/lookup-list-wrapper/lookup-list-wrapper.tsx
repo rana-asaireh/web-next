@@ -30,27 +30,13 @@ const LookupListWrapper = ({
 	onClickAddButton,
 	onClickEditButton,
 	onClickDeleteButton,
-	AddFormComponent,
-	EditFormComponent,
-	ListComponent,
-	SubmitForm,
-	formInputsSchema
+	ListComponent
 }: IDropdownLookupListWrapper): React.ReactNode => {
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {
-		data,
-		isLoading,
-		url,
-		dropdownType,
-		openAdd,
-		openEdit,
-		selectedItem,
-		deleteItem,
-		setOpenAdd,
-		setOpenEdit,
-		setSelectedItem
-	} = useDropdownValues({searchParams});
+	const {data, isLoading, url, dropdownType, deleteItem} = useDropdownValues({
+		searchParams
+	});
 
 	const lookupDocsList = data?.docs;
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
@@ -66,24 +52,11 @@ const LookupListWrapper = ({
 		await deleteItem({id: item?._id, restore: actionType !== 'delete'});
 	};
 
-	const handleAddClick = () => {
-		if (onClickAddButton) return onClickAddButton();
-		if (AddFormComponent) setOpenAdd(true);
-	};
-
-	const handleEditClick = ({item}: {item: IKbListCardItem}) => {
-		if (onClickEditButton) return onClickEditButton({item});
-		if (EditFormComponent) {
-			setSelectedItem(item as IElasticHit);
-			setOpenEdit(true);
-		}
-	};
-
 	return (
 		<Stack>
 			<LookupListHeader
 				t={t}
-				onClickAddButton={handleAddClick}
+				onClickAddButton={onClickAddButton}
 				revalidateApiKey={url}
 				requiredPermissions={requiredPermissions?.add}
 			/>
@@ -116,7 +89,11 @@ const LookupListWrapper = ({
 										add: requiredPermissions?.add as string[]
 									}}
 									t={t}
-									onClickEditButton={handleEditClick}
+									onClickEditButton={() =>
+										onClickEditButton?.({
+											item: item as IKbListCardItem
+										})
+									}
 									onClickDeleteButton={
 										onClickDeleteButton || handleDelete
 									}
@@ -146,27 +123,6 @@ const LookupListWrapper = ({
 						queryString={queryString}
 					/>
 				</Flex>
-			)}
-
-			{AddFormComponent && openAdd && (
-				<AddFormComponent
-					t={t}
-					opened={openAdd}
-					close={() => setOpenAdd(false)}
-					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitForm}
-				/>
-			)}
-
-			{EditFormComponent && openEdit && (
-				<EditFormComponent
-					t={t}
-					opened={openEdit}
-					close={() => setOpenEdit(false)}
-					item={selectedItem as IKbListCardItem}
-					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitForm}
-				/>
 			)}
 		</Stack>
 	);

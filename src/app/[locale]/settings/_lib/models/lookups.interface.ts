@@ -29,11 +29,7 @@ export interface IDropdownLookupListWrapper {
 		item: IKbListCardItem;
 	}) => Promise<void>;
 	onClickEditButton?: ({item}: {item: IKbListCardItem}) => void;
-	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
-	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
-	SubmitForm: React.ComponentType<{schemaForm: InputSchema[]}>;
-	formInputsSchema: ({t}: {t: ITranslateFunction}) => InputSchema[];
 }
 
 export interface ILookupsDropdownsData {
