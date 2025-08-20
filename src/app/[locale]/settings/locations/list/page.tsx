@@ -11,7 +11,7 @@ import AddLocationItemForm from '@settings/_lib/components/dropdown-values/locat
 import EditLocationItemForm from '@settings/_lib/components/dropdown-values/locations/location-form/edit-location-item-form';
 import {ILocation} from '@settings/_lib/models/locations-interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IKbListCardItem, KbListSecondaryCard} from '@bloovo/web-core/ui';
 
 const LocationsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -68,6 +68,7 @@ const LocationsPage = (props: {
 				onClickAddButton={() => setOpenAddLocation(true)}
 				onClickDeleteButton={onClickDeleteButton}
 				onClickEditButton={onClickEditButton}
+				ListComponent={KbListSecondaryCard}
 			/>
 			{openAddLocation && (
 				<AddLocationItemForm
