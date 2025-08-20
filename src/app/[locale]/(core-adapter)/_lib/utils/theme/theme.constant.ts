@@ -1,23 +1,120 @@
 import {
 	BREAK_POINTS,
 	IItemVars,
-	buttonVars,
-	IVars
+	IVars,
+	IInputVars
 } from '@bloovo/web-core/theme';
 import {MantineColorsTuple} from '@mantine/core';
 
+// represents components radius values.
+export const radiusValues = {
+	[BREAK_POINTS.XS]: '0.15rem',
+	[BREAK_POINTS.SM]: '0.25rem',
+	[BREAK_POINTS.MD]: '0.375rem',
+	[BREAK_POINTS.LG]: '0.5rem',
+	[BREAK_POINTS.XL]: '1rem'
+};
+// represents components font sizes.
+export const fontSizes = {
+	[BREAK_POINTS.XS]: '0.75rem',
+	[BREAK_POINTS.SM]: '0.875rem',
+	[BREAK_POINTS.MD]: '1rem',
+	[BREAK_POINTS.LG]: '1.25rem',
+	[BREAK_POINTS.XL]: '1.375rem',
+	[BREAK_POINTS.XXL]: '1.75rem'
+};
+
+// represents h1-h6 font sizes.
+export const headingsSizes = {
+	h1: {fontSize: '2.5rem'},
+	h2: {fontSize: '2rem'},
+	h3: {fontSize: '1.75rem'},
+	h4: {fontSize: '1.5rem'},
+	h5: {fontSize: '1.25rem'},
+	h6: {fontSize: '1rem'}
+};
+
+// represents button variables.
 export const buttonVariables: IVars = {
-	...buttonVars,
 	[BREAK_POINTS.SM]: (): IItemVars => {
 		return {
 			root: {
-				'--button-height': '2.08rem',
+				'--button-height': '1.7rem',
+				'--button-padding-x': '0.75rem'
+			}
+		};
+	},
+	[BREAK_POINTS.MD]: (): IItemVars => {
+		return {
+			root: {
+				'--button-height': '2.2rem',
+				'--button-padding-x': '0.75rem'
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--button-height': '2.7rem',
+				'--button-padding-x': '0.75rem'
+			}
+		};
+	},
+	[BREAK_POINTS.XL]: (): IItemVars => {
+		return {
+			root: {
+				'--button-height': '3rem',
 				'--button-padding-x': '0.75rem'
 			}
 		};
 	}
 };
 
+// represents input variables.
+export const inputVariables: {
+	[key: string]: () => IInputVars;
+} = {
+	[BREAK_POINTS.XS]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '1.63rem',
+				'--input-fz': fontSizes[BREAK_POINTS.XS]
+			}
+		};
+	},
+	[BREAK_POINTS.SM]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '1.7rem',
+				'--input-fz': fontSizes[BREAK_POINTS.SM]
+			}
+		};
+	},
+	[BREAK_POINTS.MD]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '2.2rem',
+				'--input-fz': fontSizes[BREAK_POINTS.MD]
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '2.7rem',
+				'--input-fz': fontSizes[BREAK_POINTS.MD]
+			}
+		};
+	},
+	[BREAK_POINTS.XL]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '3rem',
+				'--input-fz': fontSizes[BREAK_POINTS.XL]
+			}
+		};
+	}
+};
 // Misc colors matching with legacy gray colors
 export const miscColors = [
 	'#fcfbfd', //$gray-100

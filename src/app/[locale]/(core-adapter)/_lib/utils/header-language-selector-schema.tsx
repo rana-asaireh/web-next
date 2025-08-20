@@ -14,9 +14,8 @@ export const getHeaderLanguageSelectorSchema = ({
 }): IKbButton => {
 	return {
 		variant: openedMenu ? 'filled' : 'outline',
-		size: 'sm',
+		size: 'md',
 		color: openedMenu ? 'primary' : 'misc.2',
-		radius: 'xs',
 		rightSection: (
 			<IconCaretDown
 				size="8"
