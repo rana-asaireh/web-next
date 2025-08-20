@@ -114,57 +114,6 @@ export const getNavLinks = ({
 					route: SETTINGS_ROUTES.SECURITY,
 					routesToActivate: []
 				}
-				// {
-				// 	label: t('notification_settings'),
-				// 	route: SETTINGS_ROUTES.NOTIFICATION_SETTINGS
-				// },
-				// {
-				// 	label: t('employees'),
-				// 	route: EMPLOYEES_SETTINGS_ROUTES.EMPLOYEES,
-				// 	requiredPermissions: [USER_PERMISSIONS.VIEW_EMPLOYEES],
-				// 	allowedUserTypes: [],
-				// 	routesToActivate: [
-				// 		EMPLOYEES_SETTINGS_ROUTES.NEW_EMPLOYEE,
-				// 		EMPLOYEES_SETTINGS_ROUTES.EDIT_EMPLOYEE
-				// 	]
-				// },
-				// {
-				// 	label: t('job_templates'),
-				// 	route: JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES,
-				// 	requiredPermissions: [USER_PERMISSIONS.VIEW_JOB_TEMPLATES],
-				// 	allowedUserTypes: [],
-				// 	routesToActivate: [
-				// 		JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE,
-				// 		JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE
-				// 	]
-				// },
-				// {
-				// 	label: t('locations'),
-				// 	route: LOOKUPS.LOCATIONS,
-				// 	routesToActivate: [],
-				// 	requiredPermissions: [USER_PERMISSIONS.VIEW_LOCATIONS],
-				// 	allowedUserTypes: []
-				// },
-				// {
-				// 	label: t('offer_settings'),
-				// 	routesToActivate: [OFFER_SETTINGS_ROUTES.OFFER_LETTERS],
-				// 	requiredPermissions: [USER_PERMISSIONS.VIEW_OFFER_LETTERS],
-				// 	allowedUserTypes: [],
-				// 	subItems: [
-				// 		{
-				// 			label: t('offer_letters'),
-				// 			route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS,
-				// 			allowedUserTypes: [],
-				// 			requiredPermissions: [
-				// 				USER_PERMISSIONS.VIEW_OFFER_LETTERS
-				// 			],
-				// 			routesToActivate: [
-				// 				OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER,
-				// 				OFFER_SETTINGS_ROUTES.EDIT_OFFER_LETTER
-				// 			]
-				// 		}
-				// 	]
-				// }
 			]
 		}
 	];
