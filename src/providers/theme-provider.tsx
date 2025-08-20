@@ -10,6 +10,9 @@ import {useRouter} from 'next/navigation';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {getThemeColor} from '@core-adapter/_lib/utils/theme/theme';
 
+/**
+ * ThemeProvider component that wraps the application and provides Mantine theme
+ */
 export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
 	const router = useRouter();
 	const {settings, isLoadingSettings, settingsError} = useWebsiteSettings();
@@ -24,20 +27,18 @@ export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
 	}, [settings, settingsError, router]);
 
 	const mergedTheme = useMemo(() => {
-		if (!settings) {
-			return theme;
+		if (settings) {
+			const customTheme = createTheme({
+				...mantineCustomTheme,
+				colors: {
+					...getThemeColor({settings})
+				},
+				primaryColor: 'primary'
+			});
+
+			// merge the custom theme with the color theme based on settings website
+			return mergeThemeOverrides(theme, customTheme);
 		}
-
-		const customTheme = createTheme({
-			...mantineCustomTheme,
-			colors: {
-				...getThemeColor({settings})
-			},
-			primaryColor: 'primary'
-		});
-
-		// merge the custom theme with the color theme based on settings website
-		return mergeThemeOverrides(theme, customTheme);
 	}, [settings]);
 
 	return (
