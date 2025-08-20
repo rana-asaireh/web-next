@@ -57,8 +57,16 @@ export const getDirection = ({locale}: {locale: string}): string => {
 	return language ? language.direction : DIRECTIONS.LTR;
 };
 
-export const getStreamFileUrl = ({id}: {id?: string}): string => {
-	return `${apiBaseUrl}/files?fileKey=${id}`;
+export const getStreamableFileUrl = ({
+	id,
+	isThumbnail
+}: {
+	id?: string;
+	isThumbnail?: boolean;
+}): string => {
+	const queryParams = isThumbnail ? `?thumbnail=${isThumbnail}` : '';
+
+	return `${apiBaseUrl}/settings/file/${id}/stream${queryParams}`;
 };
 
 /**
