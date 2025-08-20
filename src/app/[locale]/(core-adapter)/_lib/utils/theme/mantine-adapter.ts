@@ -24,7 +24,6 @@ export const mantineCustomTheme: MantineThemeOverride = {
 		sizes: headingsSizes
 	},
 	defaultRadius: BREAK_POINTS.MD,
-
 	components: {
 		Button: Button.extend({
 			defaultProps: {
