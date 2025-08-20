@@ -5,7 +5,7 @@ import {Avatar, Group, Skeleton} from '@mantine/core';
 import {IconCaretDown, IconPhotoFilled} from '@tabler/icons-react';
 import {miscColorsArray} from '@bloovo/web-core/theme';
 import {isNullable} from '@bloovo/web-core/utils';
-import {getStreamFileUrl} from '../../utils/general';
+import {getStreamableFileUrl} from '../../utils/general';
 
 const HeaderUserMenuAvatar = ({
 	companyLogo,
@@ -17,7 +17,7 @@ const HeaderUserMenuAvatar = ({
 	const hasCompanyLogo =
 		!apiLoading && !!companyLogo && !isNullable({value: companyLogo});
 	const avatarImageSrc = hasCompanyLogo
-		? getStreamFileUrl({id: companyLogo})
+		? getStreamableFileUrl({id: companyLogo})
 		: null;
 	const [isLoadingImage, setIsLoadingImage] = useState(true);
 	const avatarProps = hasCompanyLogo
