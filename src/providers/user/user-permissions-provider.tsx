@@ -9,7 +9,7 @@ import {
 	useState
 } from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {getLocalStorage} from '@bloovo/web-core/utils';
+import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {
 	IUserLoginData,
@@ -57,9 +57,12 @@ export const UserPermissionsProvider = ({
 	 * Memoized to prevent recreation on every render
 	 */
 	const fetchPermissions = useCallback(() => {
-		const permissionsList = getLocalStorage({
+		const permissionsList = (getLocalStorage({
 			name: 'permissions'
-		}) as string[];
+		}) ||
+			getSessionStorage({
+				name: 'permissions'
+			})) as string[];
 		setPermissions(permissionsList || []);
 	}, []);
 
