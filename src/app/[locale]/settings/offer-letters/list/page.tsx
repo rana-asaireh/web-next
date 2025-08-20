@@ -9,6 +9,7 @@ import DefaultSettingsListWrapper from '@settings/_lib/components/default-settin
 import useOfferLetter from '@settings/_lib/components/offer-letters/hooks/use-offer-letter';
 import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 
 const OfferLettersList = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -49,6 +50,7 @@ const OfferLettersList = (props: {
 			onClickDeleteButton={({actionType, item}) =>
 				handleDelete({actionType, item})
 			}
+			ListComponent={KbListSecondaryCard}
 		/>
 	);
 };
