@@ -1,16 +1,16 @@
-import {DROPDOWN_VALUES} from '@settings/_lib/constants/constants';
 import {
 	IDropdownItemProps,
-	IHit,
-	IHits
+	IElasticHit,
+	IElasticHits
 } from '@settings/_lib/models/lookups.interface';
+import {DROPDOWN_VALUES_CONFIG} from '@settings/_lib/constants/lookups.constant';
 
 export const formatElasticHits = ({
 	hits
 }: {
-	hits?: IHits;
+	hits?: IElasticHits;
 }): {
-	docs: IHit[];
+	docs: IElasticHit[];
 	page: number;
 	limit: number;
 	pages: number;
@@ -23,6 +23,7 @@ export const formatElasticHits = ({
 			_id: item._id,
 			type: item.type,
 			name: item.name,
+			deleted: item.deleted,
 			translations: item.translations,
 			_source: item._source
 		}))
@@ -42,13 +43,15 @@ export const getDropdownItemConfig = ({
 	dropdownType,
 	dropdownValue
 }: {
-	dropdownType?: string;
-	dropdownValue?: string;
+	dropdownType: string;
+	dropdownValue: string;
 }): IDropdownItemProps | undefined => {
 	if (!dropdownType || !dropdownValue) return undefined;
 
 	const typeGroup =
-		DROPDOWN_VALUES[dropdownType as keyof typeof DROPDOWN_VALUES];
+		DROPDOWN_VALUES_CONFIG[
+			dropdownType as keyof typeof DROPDOWN_VALUES_CONFIG
+		];
 	if (!typeGroup) return undefined;
 
 	return typeGroup[dropdownValue as keyof typeof typeGroup];

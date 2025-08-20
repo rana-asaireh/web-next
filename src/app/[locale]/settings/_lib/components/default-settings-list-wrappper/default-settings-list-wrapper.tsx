@@ -38,7 +38,7 @@ const DefaultSettingsListWrapper = ({
 				requiredPermissions={requiredPermissions?.add}
 			/>
 			{isLoading && <KbListSecondaryCardLoading />}
-			{/* //TODO: to be remived or updated later */}
+			{/* //TODO: to be removed or updated later */}
 			{/* {dataList && dataList?.length > 0 && (
 				<Grid gutter="sm">
 					{dataList?.map((item) => (

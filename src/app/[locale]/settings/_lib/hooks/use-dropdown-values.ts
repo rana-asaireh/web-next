@@ -10,39 +10,33 @@ import {
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {
-	IHit,
+	IElasticHit,
 	ILookupsDropdownsData,
 	IUseDropdownValuesReturn
 } from '../models/lookups.interface';
 import {formatElasticHits} from '../utils/lookups';
-import {normalizeParam} from '@core-adapter/_lib/utils/general';
+import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 /**
  * Builds the API url with type, value and query string
  */
 const buildUrl = ({
-	apiLink,
 	dropdownType,
 	dropdownValue,
 	queryString
 }: {
-	apiLink: string;
 	dropdownType?: string;
 	dropdownValue?: string;
 	queryString: string;
 }) => {
-	const normalizedType = normalizeParam({param: dropdownType});
+	const normalizedType = normalizeString({text: dropdownType});
 	const typeParam = normalizedType ? `type=${normalizedType}` : '';
-
-	const hasQuery = apiLink.includes('?');
-	const base = typeParam
-		? `${apiLink}/${dropdownValue}${hasQuery ? '&' : '?'}${typeParam}`
-		: apiLink;
+	const baseUrl = `/${dropdownValue}?${typeParam}`;
 
 	return queryString
-		? `${base}${base.includes('?') ? '&' : '?'}${queryString.slice(1)}`
-		: base;
+		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
+		: baseUrl;
 };
 
 /**
@@ -77,10 +71,8 @@ const handleDelete = async ({
 };
 
 const useDropdownValues = ({
-	apiLink,
 	searchParams
 }: {
-	apiLink: string;
 	searchParams: Record<string, string | string[]>;
 }): IUseDropdownValuesReturn => {
 	const {dropdownType, dropdownValue} = useParams() ?? {};
@@ -88,23 +80,19 @@ const useDropdownValues = ({
 	const [openAdd, setOpenAdd] = useState(false);
 	const [openEdit, setOpenEdit] = useState(false);
 	const [selectedItem, setSelectedItem] = useState<
-		IHit | IKbListCardItem | null
+		IElasticHit | IKbListCardItem | null
 	>(null);
 
-	const queryString = useMemo(
-		() => convertSearchParamsToQueryString({searchParams}),
-		[searchParams]
-	);
+	const queryString = convertSearchParamsToQueryString({searchParams});
 
 	const url = useMemo(
 		() =>
 			buildUrl({
-				apiLink,
 				dropdownType: dropdownType as string,
 				dropdownValue: dropdownValue as string,
 				queryString
 			}),
-		[apiLink, dropdownType, dropdownValue, queryString]
+		[dropdownType, dropdownValue, queryString]
 	);
 
 	const {data, isLoading, error} = useKbFetch<ILookupsDropdownsData>({url});
@@ -117,7 +105,7 @@ const useDropdownValues = ({
 		isLoading,
 		error,
 		queryString,
-		dropdownType: normalizeParam({param: dropdownType as string}),
+		dropdownType: normalizeString({text: dropdownType as string}),
 		dropdownValue: dropdownValue as string,
 		url,
 		actionLoading,

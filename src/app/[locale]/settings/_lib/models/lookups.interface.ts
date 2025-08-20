@@ -1,5 +1,10 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {ITranslateFunction, ITranslation} from '@bloovo/web-core/models';
+import {
+	IElasticResponse,
+	IKbListCardItem,
+	IKbListSecondaryCardActions,
+	InputSchema
+} from '@bloovo/web-core/ui';
 import {AddLookupFormProps, EditLookupFormProps} from './lookups.type';
 
 export interface IDropdownLookups extends IElasticResponse {
@@ -26,18 +31,19 @@ export interface IDropdownLookupListWrapper {
 	onClickEditButton?: ({item}: {item: IKbListCardItem}) => void;
 	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
 	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
+	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
 }
 
 export interface ILookupsDropdownsData {
-	hits: IHits;
+	hits: IElasticHits;
 }
 
-export interface IHits {
-	hits: IHit[];
+export interface IElasticHits {
+	hits: IElasticHit[];
 	total: ITotal;
 }
 
-export interface IHit extends IKbListCardItem {
+export interface IElasticHit extends IKbListCardItem {
 	type: string;
 	_source: ISource;
 }
@@ -51,7 +57,8 @@ export interface ISource {
 	job_post_enabled?: boolean;
 	job_seeker?: string;
 	job_seeker_enabled?: boolean;
-	[key: string]: string | boolean | undefined;
+	translations?: ITranslation;
+	[key: string]: string | boolean | ITranslation | undefined;
 }
 
 export interface ITotal {
@@ -61,7 +68,7 @@ export interface ITotal {
 
 export interface IUseDropdownValuesReturn {
 	data: {
-		docs: IHit[];
+		docs: IElasticHit[];
 		page: number;
 		limit: number;
 		pages: number;
@@ -76,11 +83,11 @@ export interface IUseDropdownValuesReturn {
 	actionLoading: boolean;
 	openAdd: boolean;
 	openEdit: boolean;
-	selectedItem: IHit | IKbListCardItem | null;
+	selectedItem: IElasticHit | IKbListCardItem | null;
 	deleteItem: (args: {id: string; restore?: boolean}) => Promise<void>;
 	setOpenAdd: (val: boolean) => void;
 	setOpenEdit: (val: boolean) => void;
-	setSelectedItem: (item: IHit | null) => void;
+	setSelectedItem: (item: IElasticHit | null) => void;
 }
 
 export interface IDropdownItemProps {
@@ -92,4 +99,13 @@ export interface IDropdownItemProps {
 	};
 	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
 	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
+	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
+	SubmitForm?: React.ComponentType<{schemaForm: InputSchema[]}>;
+	formInputsSchema?: ({t}: {t: ITranslateFunction}) => InputSchema[];
+}
+
+export interface ILookupModalDefaultProps {
+	close: () => void;
+	t: ITranslateFunction;
+	opened: boolean;
 }

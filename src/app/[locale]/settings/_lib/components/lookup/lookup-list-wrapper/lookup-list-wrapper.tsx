@@ -4,19 +4,23 @@ import {Box, Flex, Grid, GridCol, Stack} from '@mantine/core';
 import LookupListHeader from '../lookup-list-header/lookup-list-header';
 import {
 	IDropdownLookupListWrapper,
-	IHit
-} from '@/app/[locale]/settings/_lib/models/lookups.interface';
+	IElasticHit
+} from '@settings/_lib/models/lookups.interface';
 import {
 	KbListSecondaryCardLoading,
-	KbListSecondaryCard,
 	KbNoResultWrapper,
-	IKbListCardItem
+	IKbListCardItem,
+	TranslationDetails
 } from '@bloovo/web-core/ui';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {
+	convertSearchParamsToQueryString,
+	getFieldTranslation
+} from '@bloovo/web-core/utils';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
+import {useLocale} from 'next-intl';
 
 const LookupListWrapper = ({
 	searchParams,
@@ -27,15 +31,16 @@ const LookupListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton,
 	AddFormComponent,
-	EditFormComponent
+	EditFormComponent,
+	ListComponent
 }: IDropdownLookupListWrapper): React.ReactNode => {
+	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const {
 		data,
 		isLoading,
 		url,
 		dropdownType,
-		actionLoading,
 		openAdd,
 		openEdit,
 		selectedItem,
@@ -43,7 +48,7 @@ const LookupListWrapper = ({
 		setOpenAdd,
 		setOpenEdit,
 		setSelectedItem
-	} = useDropdownValues({apiLink: '', searchParams});
+	} = useDropdownValues({searchParams});
 
 	const lookupDocsList = data?.docs;
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
@@ -67,7 +72,7 @@ const LookupListWrapper = ({
 	const handleEditClick = ({item}: {item: IKbListCardItem}) => {
 		if (onClickEditButton) return onClickEditButton({item});
 		if (EditFormComponent) {
-			setSelectedItem(item as IHit);
+			setSelectedItem(item as IElasticHit);
 			setOpenEdit(true);
 		}
 	};
@@ -81,23 +86,26 @@ const LookupListWrapper = ({
 				requiredPermissions={requiredPermissions?.add}
 			/>
 
-			{(isLoading || actionLoading) && <KbListSecondaryCardLoading />}
+			{isLoading && <KbListSecondaryCardLoading />}
 
 			{lookupDocsList && !!lookupDocsList?.length && (
 				<Grid gutter="sm">
-					{lookupDocsList?.map((item: IHit) => {
+					{lookupDocsList?.map((item: IElasticHit) => {
 						const source = item?._source;
 
 						return (
 							<GridCol span={{sm: 6, lg: 4}} key={item._id}>
-								<KbListSecondaryCard
+								<ListComponent
 									item={item}
 									icon={icon}
 									title={
 										source?.name ||
-										(source?.[
-											dropdownType as string
-										] as string)
+										getFieldTranslation({
+											field: source,
+											translationKey:
+												dropdownType as keyof TranslationDetails,
+											locale
+										})
 									}
 									requiredPermissions={{
 										edit: requiredPermissions?.edit as string[],

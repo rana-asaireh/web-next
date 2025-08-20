@@ -1,25 +1,21 @@
 'use client';
 
-import {Stack} from '@mantine/core';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {KbModal, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbModal} from '@bloovo/web-core/ui';
 import {removeEmptyFields} from '@bloovo/web-core/utils';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {getLookupSchemaForm} from '@settings/_lib/utils/lookups-schema';
+import LookupSubmitForm from '../lookup-submit-form/lookup-submit-form';
+import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
 
 const AddLookupItemForm = ({
 	close,
 	t,
 	opened
-}: {
-	close: () => void;
-	t: ITranslateFunction;
-	opened: boolean;
-}): React.ReactNode => {
-	const schemaForm = getLookupSchemaForm({t});
+}: ILookupModalDefaultProps): React.ReactNode => {
+	const schemaForm = getLookupSchemaForm({t}); //TODO: to be replaced in next pr by config schema
 	const handleAddLocation = async (fieldData: FieldValues): Promise<void> => {
 		removeEmptyFields({data: fieldData});
 	};
@@ -45,14 +41,8 @@ const AddLookupItemForm = ({
 				)}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
-				<Stack>
-					{schemaForm.map((schema) => (
-						<KbInputsRenderer
-							inputSchema={schema}
-							key={schema.name}
-						/>
-					))}
-				</Stack>
+				{/* TODO: to be replaced in next pr by config form */}
+				<LookupSubmitForm schemaForm={schemaForm} />
 			</KbModal>
 		</FormProvider>
 	);
