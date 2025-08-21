@@ -1,31 +1,17 @@
 import React, {ReactNode} from 'react';
-import {Box, Tooltip, Text, Skeleton} from '@mantine/core';
-import {useLocale, useTranslations} from 'next-intl';
+import {Box, Tooltip, Text} from '@mantine/core';
 import {IHeaderUserInfo} from '@users/_lib/models/main-layout-header.interface';
-import {Role} from '@users/_lib/models/user-data.interface';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import HeaderUserInfoLoading from './header-user-info-loading';
 
 const HeaderUserInfo: React.FC<IHeaderUserInfo> = ({
 	userName,
 	userType,
-	roles,
 	isLoading
 }): ReactNode => {
-	const t = useTranslations('employer');
-	const locale = useLocale();
-	const type = roles?.length
-		? (roles as Role[])
-			.map((role: Role) => getFieldTranslation({locale, field: role}))
-			.join(', ')
-		: t(userType?.toLowerCase());
-
 	return (
 		<>
 			{isLoading ? (
-				<>
-					<Skeleton width={90} height={10} mb="sm" />
-					<Skeleton width={90} height={10} />
-				</>
+				<HeaderUserInfoLoading />
 			) : (
 				<Box maw={128} className="ltr word-break-all">
 					<Tooltip label={userName}>
@@ -35,13 +21,13 @@ const HeaderUserInfo: React.FC<IHeaderUserInfo> = ({
 					</Tooltip>
 					{userType && (
 						<Tooltip
-							label={type}
+							label={userType}
 							position="bottom"
 							w={128}
 							multiline
 						>
 							<Text fz="sm" c="misc.9" truncate>
-								{type}
+								{userType}
 							</Text>
 						</Tooltip>
 					)}

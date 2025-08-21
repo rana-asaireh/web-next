@@ -15,7 +15,7 @@ export const useWebsiteSettings = (): IUseWebsiteSettings => {
 		error: settingsError
 	} = useKbFetch<IWebsiteSettings>({url: settingsApi});
 
-	const revalidateSettings = useCallback(() => {
+	const reValidateWebsiteSettings = useCallback(() => {
 		revalidateByExactMatchApiKeys({
 			keysToRevalidate: [settingsApi]
 		});
@@ -25,6 +25,6 @@ export const useWebsiteSettings = (): IUseWebsiteSettings => {
 		settings,
 		isLoadingSettings,
 		settingsError,
-		revalidateSettings
+		reValidateWebsiteSettings
 	};
 };

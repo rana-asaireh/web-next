@@ -24,7 +24,7 @@ export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
 			);
 		}
-	}, [settings, settingsError, router]);
+	}, [settings, settingsError]);
 
 	const mergedTheme = useMemo(() => {
 		if (settings) {

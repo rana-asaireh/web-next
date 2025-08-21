@@ -1,10 +1,10 @@
 import React, {ReactNode} from 'react';
-import {ROUTES} from '@auth/_lib/constants/constants';
 import {Group, Text} from '@mantine/core';
 import {usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {getAuthLinks} from '@core-adapter/_lib/utils/header';
 
 const HeaderUnauthorizedLinks = ({
 	size = 'md',
@@ -18,23 +18,15 @@ const HeaderUnauthorizedLinks = ({
 	const isActivePath = ({path}: {path: string}) =>
 		pathname === getRouteWithLocale({route: path});
 
-	const authLinks = [
-		{path: ROUTES.LOGIN, label: t('sign_in'), className: 'btn login-btn'},
-		{
-			path: ROUTES.SIGN_UP,
-			label: t('register'),
-			className: 'btn signup-btn'
-		}
-	];
+	const authLinks = getAuthLinks({t});
 
 	return (
 		<Group className="auth-buttons-container">
-			{authLinks?.map(({path, label, className}) => {
-				const href = getRouteWithLocale({route: path});
-				if (isActivePath({path})) return null;
+			{authLinks?.map(({href, label, className}) => {
+				if (isActivePath({path: href})) return null;
 
 				return (
-					<KbLink key={path} underline="hover" href={href}>
+					<KbLink key={href} underline="hover" href={href}>
 						<Text
 							fz={size}
 							c="misc.6"

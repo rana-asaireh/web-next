@@ -4,8 +4,7 @@ import React, {ReactNode, useEffect, useState} from 'react';
 import {Avatar, Group, Skeleton} from '@mantine/core';
 import {IconCaretDown, IconPhotoFilled} from '@tabler/icons-react';
 import {miscColorsArray} from '@bloovo/web-core/theme';
-import {isNullable} from '@bloovo/web-core/utils';
-import {getStreamableFileUrl} from '../../utils/general';
+import {isNullable, getStreamableFileUrl} from '@bloovo/web-core/utils';
 
 const HeaderUserMenuAvatar = ({
 	companyLogo,

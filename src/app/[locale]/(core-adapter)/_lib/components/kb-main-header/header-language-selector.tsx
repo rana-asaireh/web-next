@@ -1,10 +1,9 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
-import {Box, Menu} from '@mantine/core';
+import {Box, Menu, MenuDropdown, MenuItem, MenuTarget} from '@mantine/core';
 import {useLanguageSelector} from './hooks/use-language-selector';
 import {useState} from 'react';
-import {getHeaderLanguageSelectorSchema} from '@core-adapter/_lib/utils/header-language-selector-schema';
-
+import {getHeaderLanguageSelectorSchema} from '@core-adapter/_lib/utils/header';
 /**
  * Language selector component for authentication layout.
  * @returns JSX.Element
@@ -17,7 +16,7 @@ export const HeaderLanguageSelector: React.FC = () => {
 
 	return (
 		<Menu width="target" opened={openedMenu} onChange={setOpenedMenu}>
-			<Menu.Target>
+			<MenuTarget>
 				<Box>
 					<KbButton
 						schema={getHeaderLanguageSelectorSchema({
@@ -27,19 +26,19 @@ export const HeaderLanguageSelector: React.FC = () => {
 						})}
 					/>
 				</Box>
-			</Menu.Target>
-			<Menu.Dropdown>
+			</MenuTarget>
+			<MenuDropdown>
 				{languageList.map((item, index) => (
-					<Menu.Item
+					<MenuItem
 						w="100%"
 						ta="center"
 						key={index}
 						onClick={item.onClick}
 					>
 						{item.label}
-					</Menu.Item>
+					</MenuItem>
 				))}
-			</Menu.Dropdown>
+			</MenuDropdown>
 		</Menu>
 	);
 };

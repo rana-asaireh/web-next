@@ -1,4 +1,12 @@
-import {Text, Group, Menu, Flex} from '@mantine/core';
+import {
+	Text,
+	Group,
+	Menu,
+	Flex,
+	MenuItem,
+	MenuTarget,
+	MenuDropdown
+} from '@mantine/core';
 import {IconWorld} from '@tabler/icons-react';
 import React, {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
@@ -17,16 +25,16 @@ const MainLayoutHeaderUserMenuMobileLanguageSelect = ({
 	return (
 		<Group>
 			<Menu withArrow>
-				<Menu.Target>
+				<MenuTarget>
 					<Flex align="center" gap="sm" className="cursor-pointer">
 						<IconWorld stroke={1} />
 						<Text>{t(`${value}`)}</Text>
 					</Flex>
-				</Menu.Target>
-				<Menu.Dropdown>
+				</MenuTarget>
+				<MenuDropdown>
 					{data?.map(({label, value}) => {
 						return (
-							<Menu.Item
+							<MenuItem
 								key={value}
 								onClick={() =>
 									switchLocale({
@@ -35,10 +43,10 @@ const MainLayoutHeaderUserMenuMobileLanguageSelect = ({
 								}
 							>
 								{label}
-							</Menu.Item>
+							</MenuItem>
 						);
 					})}
-				</Menu.Dropdown>
+				</MenuDropdown>
 			</Menu>
 		</Group>
 	);

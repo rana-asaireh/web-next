@@ -268,5 +268,5 @@ export interface IUseWebsiteSettings {
 	settings: IWebsiteSettings | undefined;
 	isLoadingSettings: boolean;
 	settingsError: Error | null;
-	revalidateSettings: () => void;
+	reValidateWebsiteSettings: () => void;
 }
