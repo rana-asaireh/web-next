@@ -16,7 +16,11 @@ import {
 } from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
+import {
+	kbFetch,
+	setLocalStorage,
+	setSessionStorage
+} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
@@ -105,10 +109,17 @@ export const useSignIn = ({
 					}
 				});
 				// Set user permissions in local storage
-				setLocalStorage({
-					name: 'permissions',
-					value: userPermissions
-				});
+				if (remember) {
+					setLocalStorage({
+						name: 'permissions',
+						value: userPermissions
+					});
+				} else {
+					setSessionStorage({
+						name: 'permissions',
+						value: userPermissions
+					});
+				}
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
