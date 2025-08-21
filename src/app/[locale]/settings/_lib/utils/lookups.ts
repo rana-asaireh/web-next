@@ -3,7 +3,7 @@ import {
 	IElasticHit,
 	IElasticHits
 } from '@settings/_lib/models/lookups.interface';
-import {DROPDOWN_VALUES_CONFIG} from '@settings/_lib/constants/lookups.constant';
+import {LOOKUPS_VALUES_CONFIG} from '@settings/_lib/constants/lookups.constant';
 
 export const formatElasticHits = ({
 	hits
@@ -40,16 +40,14 @@ export const formatElasticHits = ({
 };
 
 export const getDropdownItemConfig = ({
-	dropdownType,
-	dropdownValue
+	lookupType,
+	lookupValue
 }: {
-	dropdownType: string;
-	dropdownValue: string;
+	lookupType: string;
+	lookupValue: string;
 }): IDropdownItemProps => {
 	const typeGroup =
-		DROPDOWN_VALUES_CONFIG[
-			dropdownType as keyof typeof DROPDOWN_VALUES_CONFIG
-		];
+		LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
-	return typeGroup[dropdownValue as keyof typeof typeGroup];
+	return typeGroup[lookupValue as keyof typeof typeGroup];
 };

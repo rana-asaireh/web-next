@@ -75,8 +75,8 @@ export interface IUseDropdownValuesReturn {
 	isLoading: boolean;
 	error: unknown;
 	queryString: string;
-	dropdownType?: string;
-	dropdownValue?: string;
+	lookupType?: string;
+	lookupValue?: string;
 	url: string;
 	actionLoading: boolean;
 	openAdd: boolean;

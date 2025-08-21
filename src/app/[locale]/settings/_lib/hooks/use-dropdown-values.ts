@@ -22,17 +22,17 @@ import {IKbListCardItem} from '@bloovo/web-core/ui';
  * Builds the API url with type, value and query string
  */
 const buildUrl = ({
-	dropdownType,
-	dropdownValue,
+	lookupType,
+	lookupValue,
 	queryString
 }: {
-	dropdownType?: string;
-	dropdownValue?: string;
+	lookupType?: string;
+	lookupValue?: string;
 	queryString: string;
 }) => {
-	const normalizedType = normalizeString({text: dropdownType});
+	const normalizedType = normalizeString({text: lookupType});
 	const typeParam = normalizedType ? `type=${normalizedType}` : '';
-	const baseUrl = `/${dropdownValue}?${typeParam}`;
+	const baseUrl = `/${lookupValue}?${typeParam}`;
 
 	return queryString
 		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
@@ -75,7 +75,7 @@ const useDropdownValues = ({
 }: {
 	searchParams: Record<string, string | string[]>;
 }): IUseDropdownValuesReturn => {
-	const {dropdownType, dropdownValue} = useParams() ?? {};
+	const {lookupType, lookupValue} = useParams() ?? {};
 	const [actionLoading, setActionLoading] = useState(false);
 	const [openAdd, setOpenAdd] = useState(false);
 	const [openEdit, setOpenEdit] = useState(false);
@@ -88,11 +88,11 @@ const useDropdownValues = ({
 	const url = useMemo(
 		() =>
 			buildUrl({
-				dropdownType: dropdownType as string,
-				dropdownValue: dropdownValue as string,
+				lookupType: lookupType as string,
+				lookupValue: lookupValue as string,
 				queryString
 			}),
-		[dropdownType, dropdownValue, queryString]
+		[lookupType, lookupValue, queryString]
 	);
 
 	const {data, isLoading, error} = useKbFetch<ILookupsDropdownsData>({url});
@@ -105,8 +105,8 @@ const useDropdownValues = ({
 		isLoading,
 		error,
 		queryString,
-		dropdownType: normalizeString({text: dropdownType as string}),
-		dropdownValue: dropdownValue as string,
+		lookupType: normalizeString({text: lookupType as string}),
+		lookupValue: lookupValue as string,
 		url,
 		actionLoading,
 		openAdd,

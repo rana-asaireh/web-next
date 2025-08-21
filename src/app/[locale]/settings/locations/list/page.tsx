@@ -1,7 +1,7 @@
 'use client';
 
 import {IconMapPin} from '@tabler/icons-react';
-import LookupListWrapper from '@settings/_lib/components/lookup/lookup-list-wrapper/lookup-list-wrapper';
+import LookupsListWrapper from '@settings/_lib/components/lookups/lookups-list-wrapper/lookups-list-wrapper';
 import {LOCATIONS_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
 import {useLocationItemForm} from '@settings/_lib/components/dropdown-values/locations/location-form/hooks/use-location-item-form';
@@ -46,7 +46,7 @@ const LocationsPage = (props: {
 
 	return (
 		<>
-			<LookupListWrapper
+			<LookupsListWrapper
 				apiLink={LOCATIONS_LINKS.LOCATIONS_LIST}
 				searchParams={searchParams}
 				icon={<IconMapPin />}

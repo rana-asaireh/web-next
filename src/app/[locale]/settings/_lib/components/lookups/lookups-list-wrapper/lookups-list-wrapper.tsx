@@ -1,7 +1,7 @@
 'use client';
 
 import {Box, Flex, Grid, GridCol, Stack} from '@mantine/core';
-import LookupListHeader from '../lookup-list-header/lookup-list-header';
+import LookupsListHeader from '../lookups-list-header/lookups-list-header';
 import {
 	IDropdownLookupListWrapper,
 	IElasticHit
@@ -34,7 +34,7 @@ const LookupListWrapper = ({
 }: IDropdownLookupListWrapper): React.ReactNode => {
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data, isLoading, url, dropdownType, deleteItem} = useDropdownValues({
+	const {data, isLoading, url, lookupType, deleteItem} = useDropdownValues({
 		searchParams
 	});
 
@@ -54,7 +54,7 @@ const LookupListWrapper = ({
 
 	return (
 		<Stack>
-			<LookupListHeader
+			<LookupsListHeader
 				t={t}
 				onClickAddButton={onClickAddButton}
 				revalidateApiKey={url}
@@ -78,7 +78,7 @@ const LookupListWrapper = ({
 										getFieldTranslation({
 											field: source,
 											translationKey:
-												dropdownType as keyof TranslationDetails,
+												lookupType as keyof TranslationDetails,
 											locale
 										})
 									}

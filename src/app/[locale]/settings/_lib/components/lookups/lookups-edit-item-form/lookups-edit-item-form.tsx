@@ -8,7 +8,7 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
 
-const AddLookupItemForm = ({
+const EditLookupsItemForm = ({
 	close,
 	t,
 	formInputsSchema,
@@ -16,7 +16,7 @@ const AddLookupItemForm = ({
 	opened
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({t});
-	const handleAddLocation = async (fieldData: FieldValues): Promise<void> => {
+	const handleAdd = async (fieldData: FieldValues): Promise<void> => {
 		removeEmptyFields({data: fieldData});
 	};
 	const methods = useZodForm({
@@ -31,12 +31,12 @@ const AddLookupItemForm = ({
 					growSubmitButtons: true,
 					submitLabel: t('submit'),
 					closeLabel: t('cancel'),
-					title: t('add_new_location')
+					title: t('add_new')
 				}}
 				opened={opened}
 				setOpened={close}
 				onSubmitClick={methods.handleSubmit(
-					handleAddLocation,
+					handleAdd,
 					handleFormErrors
 				)}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
@@ -47,4 +47,4 @@ const AddLookupItemForm = ({
 	);
 };
 
-export default AddLookupItemForm;
+export default EditLookupsItemForm;

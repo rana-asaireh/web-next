@@ -1,6 +1,6 @@
-import AddLookupItemForm from '@settings/_lib/components/lookup/lookup-add-item-form/lookup-add-item-form';
-import EditLookupItemForm from '@settings/_lib/components/lookup/lookup-edit-item-form/lookup-edit-item-form';
-import LookupSubmitForm from '@settings/_lib/components/lookup/lookup-submit-form/lookup-submit-form';
+import AddLookupsItemForm from '@settings/_lib/components/lookups/lookups-add-item-form/lookups-add-item-form';
+import EditLookupsItemForm from '@settings/_lib/components/lookups/lookups-edit-item-form/lookups-edit-item-form';
+import LookupsSubmitForm from '@settings/_lib/components/lookups/lookups-submit-form/lookups-submit-form';
 import {getLookupSchemaForm} from '../utils/lookups-schema';
 import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 
@@ -11,9 +11,9 @@ const PERMISSIONS = {
 }; //TODO: to be auto filled after permissions ready
 
 const SHARED_LOOKUP_CONFIG = {
-	AddFormComponent: AddLookupItemForm,
-	EditFormComponent: EditLookupItemForm,
-	SubmitForm: LookupSubmitForm,
+	AddFormComponent: AddLookupsItemForm,
+	EditFormComponent: EditLookupsItemForm,
+	SubmitForm: LookupsSubmitForm,
 	ListComponent: KbListSecondaryCard,
 	formInputsSchema: getLookupSchemaForm
 };
@@ -76,7 +76,7 @@ const SHARED_LOOKUPS_ITEMS = {
 	}
 };
 
-export const DROPDOWN_VALUES_CONFIG = {
+export const LOOKUPS_VALUES_CONFIG = {
 	job_post: {
 		companies: {
 			name: 'companies',
@@ -134,6 +134,11 @@ export const DROPDOWN_VALUES_CONFIG = {
 		},
 		'expected-salary-percentage-ranges': {
 			name: 'expected-salary-percentage-ranges',
+			requiredPermissions: PERMISSIONS,
+			...SHARED_LOOKUP_CONFIG
+		},
+		locations: {
+			name: 'locations',
 			requiredPermissions: PERMISSIONS,
 			...SHARED_LOOKUP_CONFIG
 		},

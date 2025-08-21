@@ -7,7 +7,7 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
  */
 
 //TODO:: to implement guard depending on the user later
-export const isAllowedToAccessDropdownValuesSettings = ({
+export const isAllowedToAccessLookupsSettings = ({
 	user: _user
 }: {
 	user: IUserLoginData;

@@ -9,7 +9,7 @@ import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-sear
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbButton} from '@bloovo/web-core/ui';
 
-const LookupListHeader = ({
+const LookupsListHeader = ({
 	revalidateApiKey,
 	requiredPermissions,
 	onClickAddButton,
@@ -50,4 +50,4 @@ const LookupListHeader = ({
 	);
 };
 
-export default LookupListHeader;
+export default LookupsListHeader;

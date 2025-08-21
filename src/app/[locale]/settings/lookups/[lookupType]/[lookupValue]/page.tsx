@@ -2,13 +2,13 @@
 
 import {ReactNode, use, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import LookupListWrapper from '@settings/_lib/components/lookup/lookup-list-wrapper/lookup-list-wrapper';
+import LookupsListWrapper from '@settings/_lib/components/lookups/lookups-list-wrapper/lookups-list-wrapper';
 import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 
-const DropdownValuePage = (props: {
+const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
 }): ReactNode => {
 	const t = useTranslations('lookups');
@@ -17,7 +17,7 @@ const DropdownValuePage = (props: {
 	const [selectedItem, setSelectedItem] = useState<IKbListCardItem | null>(
 		null
 	);
-	const {dropdownType, dropdownValue} = useParams() ?? {};
+	const {lookupType, lookupValue} = useParams() ?? {};
 	const {
 		requiredPermissions,
 		AddFormComponent,
@@ -27,13 +27,13 @@ const DropdownValuePage = (props: {
 		formInputsSchema
 	} =
 		getDropdownItemConfig({
-			dropdownType: normalizeString({text: dropdownType as string}),
-			dropdownValue: normalizeString({text: dropdownValue as string})
+			lookupType: normalizeString({text: lookupType as string}),
+			lookupValue: normalizeString({text: lookupValue as string})
 		}) || {};
 
 	return (
 		<>
-			<LookupListWrapper
+			<LookupsListWrapper
 				searchParams={use(props.searchParams)}
 				requiredPermissions={requiredPermissions}
 				t={t}
@@ -69,4 +69,4 @@ const DropdownValuePage = (props: {
 	);
 };
 
-export default DropdownValuePage;
+export default LookupsPage;
