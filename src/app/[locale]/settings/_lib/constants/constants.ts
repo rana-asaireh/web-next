@@ -28,3 +28,8 @@ export const EMPLOYEES_SETTINGS_ROUTES = {
 	NEW_EMPLOYEE: '/settings/employees/add-employee',
 	EDIT_EMPLOYEE: '/settings/employees/edit-employee/[employeeId]'
 };
+
+export const THEME_SETTINGS_ROUTES = {
+	LOGO_AND_THEME: '/settings/theme/logo-and-theme',
+	WEBSITE_SOCIAL_MEDIA: '/settings/theme/website-social-media'
+};
