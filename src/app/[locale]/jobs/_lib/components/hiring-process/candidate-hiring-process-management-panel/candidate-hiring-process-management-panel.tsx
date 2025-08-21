@@ -20,7 +20,7 @@ import HiringProcessDocuments from './hiring-process-documents/hiring-process-do
 import HiringProcessLogsWrapper from './process-log/hiring-process-log-wrapper';
 import JobseekerProfileNotFound from '@users/_lib/components/jobseeker/jobseeker-profile-not-found';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 const CandidateHiringProcessManagementPanel = ({

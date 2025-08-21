@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbButton, TopSearchWrapper, KbButton} from '@bloovo/web-core/ui';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';

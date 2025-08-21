@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {getDashboardReportButtonSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {useDashboardReport} from './hooks/use-dashboard-report';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbButton} from '@bloovo/web-core/ui';
 

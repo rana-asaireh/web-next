@@ -18,7 +18,7 @@ import {
 	ADMIN_DASHBOARD_ROUTES
 } from '@dashboard/_lib/constants/constants';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {INavItem} from '@core-adapter/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ITranslateFunction} from '@bloovo/web-core/models';

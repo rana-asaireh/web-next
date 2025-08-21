@@ -4,7 +4,7 @@ import {IconDownload} from '@tabler/icons-react';
 import useDocuments from './hooks/use-documents';
 import useDownloadDocuments from './hooks/use-download-documents';
 import HiringProcessDocument from './hiring-process-document';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import HiringProcessDocumentsLoading from './hiring-process-documents-loading';
 import {USER_TYPE} from '@users/_lib/models/user.enum';

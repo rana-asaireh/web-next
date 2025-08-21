@@ -26,7 +26,7 @@ import useClearChange from '@jobs/_lib/components/submit-job/hooks/use-clear-cha
 import JobSubmitForm from '@jobs/_lib/components/submit-job/job-submit-form/job-submit-form';
 import {UserType} from '@users/_lib/models/user.type';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {
 	getBenefitsSchema,
 	getDescriptionSchema,

@@ -4,7 +4,7 @@ import {FormProvider} from 'react-hook-form';
 import useCreateRating from './hooks/use-create-rating';
 import {useState} from 'react';
 import {getRatingFormSchema} from '@jobs/_lib/utils/hiring-process/schemas/rating-form-schema';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {
 	IKbButton,
 	KbButton,

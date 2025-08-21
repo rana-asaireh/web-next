@@ -9,7 +9,7 @@ import CandidateListUserInfoWrapper from '@search/_lib/components/candidates-sea
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useTranslations} from 'next-intl';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';

@@ -8,7 +8,7 @@ import {
 	formatDate
 } from '@bloovo/web-core/utils';
 import {IProcessLogStage} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/models/process-logs.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const getProcessLogStage = ({
 	stage,

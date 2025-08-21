@@ -6,7 +6,7 @@ import {getAddNewJobTemplateButtonSchema} from '@settings/_lib/utils/job-templat
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useJobTemplateItem} from '@settings/_lib/components/job-templates/hooks/use-job-template-item';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {KbButton} from '@bloovo/web-core/ui';

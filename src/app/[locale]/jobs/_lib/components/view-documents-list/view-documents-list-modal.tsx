@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import useDocuments from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hooks/use-documents';
 import {IconDownload} from '@tabler/icons-react';
 import useDownloadDocuments from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hooks/use-download-documents';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import HiringProcessDocumentsLoading from '../hiring-process/candidate-hiring-process-management-panel/hiring-process-documents/hiring-process-documents-loading';
 import {KbModal, MODAL_SIZE, Size, KbNoResult} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';

@@ -4,7 +4,7 @@ import {FormProvider} from 'react-hook-form';
 import useFeedback from './hooks/use-feedback';
 import {getTeamFeedFormSchema} from '@jobs/_lib/utils/hiring-process/schemas/team-feed-form-schema';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbButton, KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';

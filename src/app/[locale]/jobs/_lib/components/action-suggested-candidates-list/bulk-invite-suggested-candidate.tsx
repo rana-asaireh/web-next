@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import useBulkInviteSuggestedCandidate from '@jobs/_lib/components/action-suggested-candidates-list/hook/use-bulk-invite-suggested-candidate';
 import InviteCandidatesToJobFormConfirmation from '@jobs/_lib/components/invite-candidates-to-job-form-confirmation/invite-candidates-to-job-form-confirmation';
 import useInviteSuggestedDisabled from '@jobs/_lib/hooks/use-invite-suggested-disabled';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useGetSelectAllPagesCheckbox} from '@bloovo/web-core/hooks';

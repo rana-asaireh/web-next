@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {IconFileUpload} from '@tabler/icons-react';
 import UploadCvFormWrapper from '@jobs/_lib/components/upload-cv/upload-cv-form-wrapper';
 import {useDisclosure} from '@mantine/hooks';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 import {KbButton} from '@bloovo/web-core/ui';
 import {Box} from '@mantine/core';

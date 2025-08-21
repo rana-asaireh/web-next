@@ -3,7 +3,7 @@ import {Text} from '@mantine/core';
 import {JOB_STATUS, JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import dayjs from 'dayjs';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {
 	ITranslateFunction,

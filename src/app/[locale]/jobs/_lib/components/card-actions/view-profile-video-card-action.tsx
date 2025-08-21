@@ -1,7 +1,7 @@
 import {IconVideo} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import useJobseekerProfileVideo from '@users/_lib/hooks/use-jobseeker-profile-video';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbCardActionButton, KbModal, KbVideo} from '@bloovo/web-core/ui';

@@ -7,7 +7,7 @@ import {FormProvider, useForm} from 'react-hook-form';
 import useMoveToStage from '@jobs/_lib/components/hiring-process/hiring-process-action-stage/hooks/use-move-to-stage';
 import {MoveToStageModalBody} from '@jobs/_lib/components/hiring-process/hiring-process-action-stage/move-to-stage-modal-body/move-to-stage-modal-body';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbButton, KbModal} from '@bloovo/web-core/ui';
