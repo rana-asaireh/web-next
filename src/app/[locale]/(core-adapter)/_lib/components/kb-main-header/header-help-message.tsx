@@ -26,7 +26,7 @@ const HeaderHelpMessages = (): ReactNode => {
 				size="md"
 				bg="misc.0"
 				onClick={open}
-				c={LAYOUT_COLORS.HEADING}
+				c="black"
 				className="cursor-pointer"
 				mb="xs"
 			>

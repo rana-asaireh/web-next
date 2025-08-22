@@ -4,25 +4,20 @@ import {Box, Burger, Flex, Group} from '@mantine/core';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
 import {useCurrentUser} from '@providers/current-user-provider';
-import {IKbLogo} from '@bloovo/web-core/ui';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
-import logo from '@public/images/logos/logo.ico';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
 import HeaderAuthorizedActionsBar from '@core-adapter/_lib/components/kb-main-header/header-authorized-actions-bar';
 
 const KbMainHeader = ({
-	logoSchema,
 	opened,
 	toggle
 }: {
-	logoSchema?: IKbLogo;
 	opened?: boolean;
 	toggle?: () => void;
 }): ReactNode => {
 	const {user, loading} = useCurrentUser();
 	const accessToken = !!user?.accessToken;
-	const schema = logoSchema || {height: 60, width: 60, src: logo};
 
 	return (
 		<Box mah="95px" mx="0" py="sm">
@@ -38,10 +33,9 @@ const KbMainHeader = ({
 						/>
 					)}
 					<KbLink href={ROUTES.LOGIN}>
-						<KbLogo schema={schema} />
+						<KbLogo />
 					</KbLink>
 				</Group>
-
 				{!loading && (
 					<Box>
 						{accessToken ? (
