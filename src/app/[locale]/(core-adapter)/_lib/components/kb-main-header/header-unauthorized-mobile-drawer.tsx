@@ -1,36 +1,65 @@
 import React, {ReactNode} from 'react';
-import {Stack, ThemeIcon} from '@mantine/core';
-import {IconMenu3} from '@tabler/icons-react';
+import {Divider, Flex, Stack, ThemeIcon, NavLink, Box} from '@mantine/core';
+import {IconMenu2, IconX} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
-import PublicLayoutDrawer from '@public-module/_lib/components/public-layout/public-layout-drawer';
 import {KbDrawer} from '@bloovo/web-core/ui';
-import HeaderUnauthorizedLinks from '@core-adapter/_lib/components/kb-main-header/header-unauthorized-links';
+import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
+import {getAuthLinks} from '@core-adapter/_lib/utils/header';
+import {useTranslations} from 'next-intl';
+import {HeaderLanguageSelector} from './header-language-selector';
 
 const HeaderUnauthorizedMobileDrawer = (): ReactNode => {
+	const t = useTranslations('auth');
 	const [opened, {open, close}] = useDisclosure(false);
+	const authLinks = getAuthLinks({t});
 
 	return (
 		<>
 			<ThemeIcon
-				size="lg"
+				size="md"
 				className="cursor-pointer"
 				onClick={open}
-				radius="xl"
+				radius="sm"
 			>
-				<IconMenu3 />
+				<IconMenu2 />
 			</ThemeIcon>
 
 			<KbDrawer
 				onClose={close}
 				opened={opened}
 				withHeader={false}
-				size={'86%'}
+				size="sm"
 			>
-				<PublicLayoutDrawer onClose={close}>
-					<Stack gap="xl">
-						<HeaderUnauthorizedLinks size="24" onClose={close} />
-					</Stack>
-				</PublicLayoutDrawer>
+				<Flex p="sm" justify="space-between" align="center">
+					<KbLogo />
+					<ThemeIcon
+						size="sm"
+						radius="xl"
+						bg="misc.2"
+						c="white"
+						className="cursor-pointer"
+						onClick={close}
+					>
+						<IconX size={20} />
+					</ThemeIcon>
+				</Flex>
+
+				<Divider />
+				<Stack p="sm" gap="md">
+					{authLinks?.map(({href, label}) => {
+						return (
+							<NavLink
+								key={href}
+								onClick={close}
+								href={href}
+								label={label}
+							></NavLink>
+						);
+					})}
+					<Box mt="lg">
+						<HeaderLanguageSelector />
+					</Box>
+				</Stack>
 			</KbDrawer>
 		</>
 	);

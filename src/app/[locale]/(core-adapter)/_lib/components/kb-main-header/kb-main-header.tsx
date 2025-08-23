@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Burger, Flex, Group} from '@mantine/core';
+import {ActionIcon, Box, Burger, Flex, Group} from '@mantine/core';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
 import {useCurrentUser} from '@providers/current-user-provider';
@@ -24,13 +24,20 @@ const KbMainHeader = ({
 			<Group justify="space-between" align="center">
 				<Group>
 					{toggle && (
-						<Burger
-							opened={opened}
-							onClick={toggle}
+						<ActionIcon
 							hiddenFrom="lg"
+							color="misc.2"
+							radius="md"
 							size="sm"
-							w="content"
-						/>
+							variant="outline"
+							component={Box}
+						>
+							<Burger
+								opened={opened}
+								onClick={toggle}
+								size="xs"
+							/>
+						</ActionIcon>
 					)}
 					<KbLink href={ROUTES.LOGIN}>
 						<KbLogo />

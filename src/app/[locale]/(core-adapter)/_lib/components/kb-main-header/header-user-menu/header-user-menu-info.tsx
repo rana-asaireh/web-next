@@ -1,19 +1,20 @@
 import React, {ReactNode} from 'react';
 import {Box, Tooltip, Text} from '@mantine/core';
-import {IHeaderUserInfo} from '@users/_lib/models/main-layout-header.interface';
-import HeaderUserInfoLoading from './header-user-info-loading';
+import HeaderUserInfoMenuLoading from './header-user-menu-info-loading';
+import {IHeaderUserInfo} from '@core-adapter/_lib/model/header.interface';
 
-const HeaderUserInfo: React.FC<IHeaderUserInfo> = ({
+const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 	userName,
 	userType,
+	maxWidth = '128',
 	isLoading
 }): ReactNode => {
 	return (
 		<>
 			{isLoading ? (
-				<HeaderUserInfoLoading />
+				<HeaderUserInfoMenuLoading />
 			) : (
-				<Box maw={128} className="ltr word-break-all">
+				<Box maw={maxWidth} className="ltr word-break-all">
 					<Tooltip label={userName}>
 						<Text fz="sm" mb="-xs" fw={500} lineClamp={1}>
 							{userName}
@@ -37,4 +38,4 @@ const HeaderUserInfo: React.FC<IHeaderUserInfo> = ({
 	);
 };
 
-export default HeaderUserInfo;
+export default HeaderUserMenuInfo;

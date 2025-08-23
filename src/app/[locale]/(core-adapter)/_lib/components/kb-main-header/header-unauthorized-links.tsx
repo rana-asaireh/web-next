@@ -6,10 +6,8 @@ import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {getAuthLinks} from '@core-adapter/_lib/utils/header';
 
 const HeaderUnauthorizedLinks = ({
-	size = 'md',
 	onClose
 }: {
-	size?: string;
 	onClose?: () => void;
 }): ReactNode => {
 	const t = useTranslations('auth');
@@ -28,7 +26,7 @@ const HeaderUnauthorizedLinks = ({
 				return (
 					<KbLink key={href} underline="hover" href={href}>
 						<Text
-							fz={size}
+							fz="md"
 							c="misc.6"
 							onClick={onClose}
 							className={className}

@@ -1,0 +1,34 @@
+import {ReactNode} from 'react';
+import {IDelegatedUsers} from '@users/_lib/models/user-data.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+
+export interface IUserMenuSubItem {
+	key: string;
+	label: string;
+	onClick: () => void;
+}
+
+export interface IUserMenuItem {
+	key: string;
+	label: string;
+	icon?: ReactNode;
+	show: boolean;
+	onClick?: () => void;
+	subItems?: IUserMenuSubItem[];
+}
+
+export interface IGetUserMenuItems {
+	isJobseekerViewShown: boolean;
+	userDelegations?: IDelegatedUsers[];
+	delegationFeature?: boolean;
+	isProfileCompleted?: boolean;
+	userType?: string;
+	t: ITranslateFunction;
+}
+
+export interface IHeaderUserInfo {
+	userName: string;
+	userType?: string;
+	maxWidth?: string;
+	isLoading: boolean;
+}

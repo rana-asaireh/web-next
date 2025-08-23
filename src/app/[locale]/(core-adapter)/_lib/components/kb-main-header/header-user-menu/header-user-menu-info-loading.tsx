@@ -1,6 +1,6 @@
 import {Skeleton} from '@mantine/core';
 
-const HeaderUserInfoLoading = (): React.ReactNode => {
+const HeaderUserInfoMenuLoading = (): React.ReactNode => {
 	return (
 		<>
 			<Skeleton width={90} height={10} mb="sm" />
@@ -9,4 +9,4 @@ const HeaderUserInfoLoading = (): React.ReactNode => {
 	);
 };
 
-export default HeaderUserInfoLoading;
+export default HeaderUserInfoMenuLoading;
