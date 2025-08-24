@@ -22,7 +22,7 @@ import {
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
-import {setUserPermissionsStorage} from '../utils/permission';
+import {setUserPermissionsStorage} from '../utils/user-permissions';
 
 export const useSignIn = ({
 	t
