@@ -67,7 +67,7 @@ export interface IWebsiteSettings {
 	main_site_title?: string;
 	site_description?: string;
 	site_keywords?: string[];
-	logo: {logo: string; translations: ITranslationDropdownValue};
+	logo: ILogoTheme;
 	primary_color: string;
 	secondary_color: string;
 	heading_color: string;

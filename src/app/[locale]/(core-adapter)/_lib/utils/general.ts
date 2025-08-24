@@ -1,4 +1,5 @@
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
+import {ILogoTheme} from '../model/website-settings.interface';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 
@@ -90,4 +91,17 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 	const locale = segments[1] || null;
 
 	return `/${locale}${route}`;
+};
+
+// Get the logo URL for a specific locale
+export const getLogoUrl = ({
+	logo,
+	locale
+}: {
+	logo?: ILogoTheme;
+	locale: string;
+}): string | null => {
+	const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
+
+	return logoId ? getStreamableFileUrl({id: logoId}) : null;
 };

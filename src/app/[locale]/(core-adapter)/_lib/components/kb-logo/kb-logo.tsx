@@ -6,9 +6,9 @@ import {useRouter} from 'next/navigation';
 import {useWebsiteSettings} from '../../hooks/use-website-settings';
 import {useLocale} from 'next-intl';
 import {IconBuilding} from '@tabler/icons-react';
-import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {Box} from '@mantine/core';
 import classes from './styles/kb-logo.module.css';
+import {getLogoUrl} from '@core-adapter/_lib/utils/general';
 
 /**
  * Renders the application logo from the website settings or a specified schema.
@@ -31,9 +31,8 @@ export const KbLogo = ({schema}: {schema?: IKbLogo}): React.ReactElement => {
 	// Get the logo URL from the settings and memoize it
 	const logoUrl = useMemo(() => {
 		const {logo} = settings || {};
-		const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
 
-		return logoId ? getStreamableFileUrl({id: logoId}) : null;
+		return getLogoUrl({locale, logo});
 	}, [settings]);
 
 	// Define the default schema for the logo

@@ -1,7 +1,5 @@
 /* eslint-disable max-lines */
 import backgroundImage from '@public/images/bg/background.webp';
-import logoImage from '@public/images/logos/logo.ico';
-
 import jsPDF from 'jspdf';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
@@ -40,10 +38,12 @@ const arabicFontLight = '/fonts/FS-Albert-Arabic-Web-Light.ttf';
 export const generateUserProfileTemplate = async ({
 	data,
 	locale,
+	logoImageUrl,
 	t
 }: {
 	data: IApplicant;
 	locale: string;
+	logoImageUrl: string;
 	t: ITranslateFunction;
 }): Promise<Blob | undefined> => {
 	const personalInformation = getPersonalInformationData({t, data, locale});
@@ -60,7 +60,7 @@ export const generateUserProfileTemplate = async ({
 	const isArabic = locale === 'AR';
 	const align = isArabic ? 'right' : 'left';
 	/*Resource Data*/
-	const logoUrl = await convertImageToBase64({src: logoImage.src});
+	const logoUrl = await convertImageToBase64({src: logoImageUrl});
 	const backgroundUrl = await convertImageToBase64({
 		src: backgroundImage.src
 	});
