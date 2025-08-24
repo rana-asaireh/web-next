@@ -10,7 +10,7 @@ import {
 } from '@settings/_lib/models/theme';
 import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
 import ThemeColorBox from '@settings/_lib/components/theme-settings/theme-color-box';
-import {COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
+import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	websiteSettings,
@@ -67,7 +67,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 					{isDefaultLanguage && (
 						<GridCol span={12}>
 							<SimpleGrid cols={{lg: 2}} mt="md">
-								{COLOR_SETTINGS.map(
+								{THEME_COLOR_SETTINGS.map(
 									({name, titleKey, descriptionKey}) => (
 										<ThemeColorBox
 											key={name}
