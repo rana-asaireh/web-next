@@ -1,8 +1,4 @@
-export const API_URLS = {
-	UPDATE_THEME: '/theme-settings'
-};
-
-export const COLOR_SETTINGS = [
+export const THEME_COLOR_SETTINGS = [
 	{
 		name: 'primary_color',
 		titleKey: 'theme_settings.primary_color',

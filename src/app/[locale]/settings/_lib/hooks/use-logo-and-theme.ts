@@ -9,7 +9,7 @@ import {
 	IUseLogoAndTheme
 } from '@settings/_lib/models/theme';
 import {useWebsiteSettings} from '@core-adapter/_lib/hooks/use-website-settings';
-import {API_URLS} from '@settings/_lib/constants/theme-settings';
+import {THEME_API_URLS} from '../constants/api';
 
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const t = useTranslations();
@@ -25,7 +25,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 		setIsSubmitting(true);
 		resetErrors();
 		try {
-			await kbFetch(API_URLS.UPDATE_THEME, {
+			await kbFetch(THEME_API_URLS.UPDATE_THEME, {
 				method: 'PUT',
 				payload: data
 			});

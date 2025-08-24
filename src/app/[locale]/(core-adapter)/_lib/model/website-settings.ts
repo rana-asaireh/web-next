@@ -10,6 +10,7 @@ export interface ITranslationDropdownValue {
 	[key: string]: string;
 }
 
+//TODO: Additional website settings can be added here when we start refactoring its features..
 export interface IWebsiteSettings {
 	_id: string;
 	logo: ILogoTheme;
@@ -18,7 +19,6 @@ export interface IWebsiteSettings {
 	heading_color: string;
 	text_color: string;
 	favicon: string;
-	// Additional website settings can be added here when we start refactoring its features..
 }
 
 export interface ILogoTheme {
