@@ -16,16 +16,13 @@ import {
 } from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {
-	kbFetch,
-	setLocalStorage,
-	setSessionStorage
-} from '@bloovo/web-core/utils';
+import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import {setUserPermissionsStorage} from '../utils/permission';
 
 export const useSignIn = ({
 	t
@@ -108,18 +105,11 @@ export const useSignIn = ({
 						refresh_token: refreshToken
 					}
 				});
-				// Set user permissions in local storage
-				if (remember) {
-					setLocalStorage({
-						name: 'permissions',
-						value: userPermissions
-					});
-				} else {
-					setSessionStorage({
-						name: 'permissions',
-						value: userPermissions
-					});
-				}
+				// Set user permissions in local/session storage
+				setUserPermissionsStorage({
+					permissions: userPermissions,
+					remember
+				});
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
