@@ -1,4 +1,4 @@
-import {UserType} from '@users/_lib/models/user.type';
+import {UserType} from '@bloovo/web-core/models';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 //SETUP:: Implement your own user types
