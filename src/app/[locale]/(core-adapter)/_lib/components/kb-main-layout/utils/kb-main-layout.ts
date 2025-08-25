@@ -1,5 +1,3 @@
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-
 export const getActiveSideMenuLink = ({
 	isActive = false,
 	isOpenNav = false,
@@ -14,14 +12,9 @@ export const getActiveSideMenuLink = ({
 	activeBackground: string;
 } => {
 	const isActiveOrOpen = isOpenNav || isActive;
-	const activeColor = isActiveOrOpen
-		? LAYOUT_COLORS.HEADING
-		: LAYOUT_COLORS.SUB_HEADING;
+	const activeColor = isActiveOrOpen ? 'primary' : 'misc.9';
 	const activeFontWeight = isActiveOrOpen ? 'bold' : 'normal';
-	const activeBackground =
-		isActiveOrOpen && !isSubMenu
-			? LAYOUT_COLORS.MENU
-			: 'var(--mantine-color-white)';
+	const activeBackground = isActiveOrOpen && !isSubMenu ? 'primary.1' : '';
 
 	return {
 		activeColor,
