@@ -8,14 +8,14 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 //TODO:: to implement guard depending on the user later
 export const isAllowedToAccessDashboardCandidateAnalytics = ({
-	user
+	user: _user
 }: {
-	user: IUserLoginData;
+	user?: IUserLoginData;
 }): boolean => {
-	if (user) {
-		// const { permissions} = user;
-		// console.log('permissions', permissions);
-	}
+	// if (_user) {
+	// const { permissions} = user;
+	// console.log('permissions', permissions);
+	// }
 
 	return false;
 };

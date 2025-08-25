@@ -10,7 +10,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search'
 };
 export const DASHBOARD_ROUTES = {
-	DASHBOARD: (user: IUserLoginData): string => {
+	DASHBOARD: (user?: IUserLoginData): string => {
 		if (isAllowedToAccessDashboardCandidateAnalytics({user})) {
 			return '/admin/dashboard/candidate-analytics';
 		}
