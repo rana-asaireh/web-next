@@ -31,22 +31,37 @@ const NotificationsMenuListWrapper = ({
 		isLoading: isLoadingPaginatedData
 	});
 
+	const hasNotifications =
+		notificationsDocs &&
+		notificationsDocs[0] &&
+		notificationsDocs[0].totalDocs > 0;
+	const noNotificationsFound =
+		notificationsDocs &&
+		notificationsDocs[0] &&
+		notificationsDocs[0].totalDocs === 0;
+
 	return (
-		<Box w={{base: 300, xs: 375}}>
+		<Box
+			style={{
+				height: '100vh',
+				display: 'flex',
+				flexDirection: 'column'
+			}}
+		>
 			<NotificationsMenuListHeader
 				notificationCounter={notificationCounter}
 				isMarkAsReadShown={!!notificationsDocs?.length}
 			/>
 			<ScrollArea
-				h={{base: 300, sm: 400}}
-				mah={{base: 300, sm: 400}}
+				style={{flex: 1}}
 				type="auto"
 				scrollbars="y"
 				scrollbarSize={8}
 				viewportRef={notificationScrollRef}
 				onScrollPositionChange={onBottomScroll}
 			>
-				{!isLoadingNotification && !!notificationsDocs?.length && (
+				{isLoadingNotification && <NotificationsMenuLoading />}
+				{!isLoadingNotification && hasNotifications && (
 					<NotificationsMenuList
 						notificationsDocs={notificationsDocs}
 						isLoadingPaginatedData={isLoadingPaginatedData}
@@ -55,16 +70,13 @@ const NotificationsMenuListWrapper = ({
 						}
 					/>
 				)}
-				{!isLoadingNotification &&
-					notificationsDocs &&
-					!notificationsDocs?.[0]?.total && (
+				{!isLoadingNotification && noNotificationsFound && (
 					<Box h={400}>
 						<KbNoResultWrapper
 							label={t('no_notifications_found')}
 						/>
 					</Box>
 				)}
-				{isLoadingNotification && <NotificationsMenuLoading />}
 			</ScrollArea>
 		</Box>
 	);

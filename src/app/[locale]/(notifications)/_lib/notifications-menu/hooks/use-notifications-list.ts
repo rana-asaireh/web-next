@@ -6,8 +6,11 @@ import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {kbFetch} from '@bloovo/web-core/utils';
 import useInfiniteScrollData from '@core-adapter/_lib/hooks/use-infinite-scroll-data';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {useLocale} from 'next-intl';
 
 const useNotificationsList = (): IUseNotificationsListResponse => {
+	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
 	const {
 		collectionDataPages,
 		isLoadingPaginatedData,
@@ -15,8 +18,8 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 		loadMoreData,
 		mutateCache
 	} = useInfiniteScrollData<INotification>({
-		api: NOTIFICATIONS_APIS.USER_NOTIFICATIONS,
-		httpOptions: {method: 'POST'},
+		api: `${NOTIFICATIONS_APIS.USER_NOTIFICATIONS}?limit=20&lang=${locale}`,
+		httpOptions: {method: 'GET'},
 		swrOptions: {
 			revalidateOnMount: true
 		},
@@ -36,7 +39,7 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 			await kbFetch(
 				`${NOTIFICATIONS_APIS.READ_NOTIFICATIONS(notificationId)}`,
 				{
-					method: 'PATCH'
+					method: 'PUT'
 				}
 			);
 			await revalidateCountNotificationApi();

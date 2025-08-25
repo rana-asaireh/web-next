@@ -21,16 +21,16 @@ const NotificationsMenuItem = ({
 	setNotificationModalContentOpened: (opened: boolean) => void;
 }): ReactNode => {
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
-
 	const {
 		openNotificationItem,
 		isNotificationModalContentOpened,
 		closeNotificationModalContent,
 		content,
-		subject
+		subject,
+		isRead,
+		createdAt
 	} = useNotificationsItem({
 		notification,
-		locale,
 		setNotificationModalContentOpened
 	});
 
@@ -47,11 +47,7 @@ const NotificationsMenuItem = ({
 			<Box
 				className="cursor-pointer"
 				p="md"
-				bg={
-					notification.isRead
-						? ''
-						: LAYOUT_COLORS?.LIGHT_COLOR_INFO_BG
-				}
+				bg={isRead ? '' : LAYOUT_COLORS?.LIGHT_COLOR_INFO_BG}
 				onClick={openNotificationHandler}
 			>
 				<Flex gap="sm">
@@ -69,7 +65,7 @@ const NotificationsMenuItem = ({
 						<Text c={LAYOUT_COLORS.HEADING}>{subject}</Text>
 						<Text mt="xs" c={LAYOUT_COLORS.HEADING} opacity={0.4}>
 							{getTimeFromNow({
-								date: notification?.createdAt,
+								date: createdAt,
 								locale
 							})}
 						</Text>

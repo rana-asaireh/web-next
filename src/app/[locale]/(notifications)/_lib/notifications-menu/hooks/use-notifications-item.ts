@@ -5,15 +5,12 @@ import {
 import {useDisclosure} from '@mantine/hooks';
 import {useRouter} from 'next/navigation';
 import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
-import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const useNotificationsItem = ({
 	notification,
-	locale,
 	setNotificationModalContentOpened
 }: {
 	notification: INotification;
-	locale: LanguagesAbbreviations;
 	setNotificationModalContentOpened: (opened: boolean) => void;
 }): IUseNotificationsItemResponse => {
 	const router = useRouter();
@@ -26,8 +23,15 @@ const useNotificationsItem = ({
 		}
 	] = useDisclosure(false);
 
-	const {isRead, _id, link, template} = notification || {};
-	const {subject, content} = template?.[locale] || {};
+	const {
+		seen: isRead,
+		_id,
+		link,
+		notification_content: content,
+		notification_title: subject,
+		created_at: createdAt
+	} = notification || {};
+
 	const {readNotification} = useNotificationsList();
 
 	const openNotificationItem = async ({
@@ -56,7 +60,9 @@ const useNotificationsItem = ({
 		content,
 		subject,
 		openNotificationItem,
-		closeNotificationModalContent
+		closeNotificationModalContent,
+		isRead,
+		createdAt
 	};
 };
 

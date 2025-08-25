@@ -12,7 +12,10 @@ export interface INotification {
 	template: ITemplateTranslations;
 	senderName: string;
 	image?: string;
-	createdAt: string;
+	created_at: string;
+	notification_title: string;
+	notification_content: string;
+	seen: boolean;
 }
 export interface ITemplateTranslations {
 	EN: ITemplateTranslationsEntity;
@@ -37,6 +40,8 @@ export interface IUseNotificationsItemResponse {
 		parentIndex: number;
 	}) => Promise<void>;
 	closeNotificationModalContent: () => void;
+	isRead: boolean;
+	createdAt: string;
 }
 export interface IUseNotificationsListResponse {
 	notificationsDocs?: IInfiniteDataResponse<INotification>[];
