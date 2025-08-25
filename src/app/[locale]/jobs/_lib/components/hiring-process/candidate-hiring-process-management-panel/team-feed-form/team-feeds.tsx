@@ -3,7 +3,7 @@ import {useTeamFeeds} from './hooks/use-team-feeds';
 import TeamFeedItemDetails from './team-feed-item-details';
 import TeamFeedForm from './team-feed-form';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
@@ -35,7 +35,9 @@ const TeamFeeds = (): React.ReactNode => {
 			{!isJobseekerDeleted && (
 				<>
 					{(hasPermission({
-						requiredPermissions: [USER_PERMISSIONS.ADD_TEAM_FEEDS]
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS
+						]
 					}) ||
 						isAllowedUserTypeToPerformAction({
 							userTypes: [USER_TYPE.ADMIN]

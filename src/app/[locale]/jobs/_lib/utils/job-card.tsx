@@ -3,7 +3,7 @@ import {Text} from '@mantine/core';
 import {JOB_STATUS, JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import dayjs from 'dayjs';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {
 	ITranslateFunction,
@@ -64,7 +64,7 @@ export const getJobMiniInfoCards = ({
 			label: t('number_of_applications'),
 			clickable: true,
 			link: JOBS_ROUTES.APPLICATIONS(jobId),
-			requiredPermissions: [USER_PERMISSIONS.VIEW_JOB_APPLICATIONS]
+			requiredPermissions: [USER_PERMISSIONS.JOB_APPLICATION_LIST]
 		},
 		{
 			value: views,

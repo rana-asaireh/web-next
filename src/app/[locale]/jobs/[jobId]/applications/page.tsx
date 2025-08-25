@@ -21,7 +21,7 @@ import ApplicantsFormWrapper from '@jobs/_lib/components/job-applications/applic
 import {getApplicationListActionSchema} from '@jobs/_lib/utils/application-list-action-schema';
 import {getJobseekerIds} from '@jobs/_lib/utils/applications';
 import {useJobs} from '@jobs/_lib/hooks/use-jobs';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -106,15 +106,15 @@ const Applications = (props: {
 												jobId
 											)}
 											requiredPermissions={[
-												USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES
+												USER_PERMISSIONS.JOB_POST_SUGGESTED_CANDIDATES
 											]}
 											allowedUserTypes={[]}
 											styleProps={{w: '100%'}}
 										>
 											<KbProtectedButton
 												requiredPermissions={[
-													USER_PERMISSIONS.VIEW_JOB_APPLICATIONS,
-													USER_PERMISSIONS.VIEW_SUGGESTED_CANDIDATES
+													USER_PERMISSIONS.JOB_APPLICATION_LIST,
+													USER_PERMISSIONS.JOB_POST_SUGGESTED_CANDIDATES
 												]}
 												allowedUserTypes={[
 													USER_TYPE.ADMIN

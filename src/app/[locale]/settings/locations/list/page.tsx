@@ -10,7 +10,7 @@ import AddLocationItemForm from '@settings/_lib/components/dropdown-values/locat
 
 import EditLocationItemForm from '@settings/_lib/components/dropdown-values/locations/location-form/edit-location-item-form';
 import {ILocation} from '@settings/_lib/models/locations-interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 const LocationsPage = (props: {
@@ -52,17 +52,14 @@ const LocationsPage = (props: {
 				icon={<IconMapPin />}
 				t={t}
 				requiredPermissions={{
-					add: [
-						USER_PERMISSIONS.VIEW_LOCATIONS,
-						USER_PERMISSIONS.ADD_LOCATIONS
-					],
+					add: [USER_PERMISSIONS.LOCATIONS_CREATE],
 					edit: [
-						USER_PERMISSIONS.VIEW_LOCATIONS,
-						USER_PERMISSIONS.EDIT_LOCATIONS
+						USER_PERMISSIONS.LOCATIONS_CREATE,
+						USER_PERMISSIONS.LOCATIONS_UPDATE
 					],
 					deleteRestore: [
-						USER_PERMISSIONS.VIEW_LOCATIONS,
-						USER_PERMISSIONS.DELETE_RESTORE_LOCATIONS
+						USER_PERMISSIONS.LOCATIONS_CREATE,
+						USER_PERMISSIONS.LOCATIONS_DELETE
 					]
 				}}
 				onClickAddButton={() => setOpenAddLocation(true)}

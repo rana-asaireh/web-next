@@ -8,7 +8,7 @@ import {
 	formatDate
 } from '@bloovo/web-core/utils';
 import {IProcessLogStage} from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/models/process-logs.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const getProcessLogStage = ({
 	stage,
@@ -54,17 +54,21 @@ export const getProcessLogManagementPanelTabs = ({
 		{
 			value: 'team_feeds',
 			label: `${t('team_feeds')} (${feedsCount})`,
-			requiredPermissions: [USER_PERMISSIONS.VIEW_TEAM_FEEDS]
+			requiredPermissions: [USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS]
 		},
 		{
 			value: 'rating',
 			label: `${t('rating')} (${ratingsCount})`,
-			requiredPermissions: [USER_PERMISSIONS.VIEW_RATINGS]
+			requiredPermissions: [
+				USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+			]
 		},
 		{
 			value: 'documents',
 			label: `${t('documents')} (${documentsCount})`,
-			requiredPermissions: [USER_PERMISSIONS.VIEW_DOCUMENTS]
+			requiredPermissions: [
+				USER_PERMISSIONS.JOB_APPLICATION_VIEW_DOCUMENTS
+			]
 		}
 	];
 };
