@@ -3,7 +3,6 @@ import {
 	IUseNotificationsListResponse
 } from '@notifications/_lib/models/notifications.interface';
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {kbFetch} from '@bloovo/web-core/utils';
 import useInfiniteScrollData from '@core-adapter/_lib/hooks/use-infinite-scroll-data';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
@@ -42,7 +41,6 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 					method: 'PUT'
 				}
 			);
-			await revalidateCountNotificationApi();
 		} finally {
 			revalidateIsReadData({itemIndex, parentIndex});
 		}
@@ -56,26 +54,23 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 		parentIndex: number;
 	}) => {
 		if (!collectionDataPages || !collectionDataPages[parentIndex]) return;
-
-		// Create a new copy of the entire collectionDataPages array
 		const updatedPaginatedData = [...collectionDataPages];
+		const pageToUpdate = updatedPaginatedData[parentIndex];
 
-		// Update the specific notification in the specific page
-		const updatedPage = {
-			...updatedPaginatedData[parentIndex],
-			docs: [...updatedPaginatedData[parentIndex].docs]
+		if (!pageToUpdate.docs[itemIndex]) return;
+
+		const updatedDocs = [...pageToUpdate.docs];
+		updatedDocs[itemIndex] = {
+			...updatedDocs[itemIndex],
+			isRead: true,
+			seen: true
 		};
 
-		// Update the specific notification
-		updatedPage.docs[itemIndex] = {
-			...updatedPage.docs[itemIndex],
-			isRead: true
+		updatedPaginatedData[parentIndex] = {
+			...pageToUpdate,
+			docs: updatedDocs,
+			unseen_notifications: pageToUpdate.unseen_notifications - 1
 		};
-
-		// Replace the page in the array
-		updatedPaginatedData[parentIndex] = updatedPage;
-
-		// Update the SWR cache for infinite loading
 		mutateCache({newData: updatedPaginatedData});
 	};
 	const revalidateAllAsRead = () => {
@@ -87,8 +82,10 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 				...page,
 				docs: page.docs.map((item) => ({
 					...item,
-					isRead: true
-				}))
+					isRead: true,
+					seen: true
+				})),
+				unseen_notifications: page.unseen_notifications - 1
 			};
 		});
 		// Update the SWR cache
@@ -98,18 +95,11 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 	const markAllNotificationsAsRead = async () => {
 		try {
 			await kbFetch(`${NOTIFICATIONS_APIS.READ_ALL_NOTIFICATIONS}`, {
-				method: 'PATCH'
+				method: 'PUT'
 			});
-			await revalidateCountNotificationApi();
 		} finally {
 			revalidateAllAsRead();
 		}
-	};
-	const revalidateCountNotificationApi = async () => {
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS],
-			revalidate: true
-		});
 	};
 
 	return {

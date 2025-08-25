@@ -12,13 +12,13 @@ import useNotificationsItem from './hooks/use-notifications-item';
 const NotificationsMenuItem = ({
 	notification,
 	itemIndex,
-	parentIndex,
-	setNotificationModalContentOpened
+	parentIndex
+	// setNotificationModalContentOpened
 }: {
 	notification: INotification;
 	itemIndex: number;
 	parentIndex: number;
-	setNotificationModalContentOpened: (opened: boolean) => void;
+	// setNotificationModalContentOpened: (opened: boolean) => void;
 }): ReactNode => {
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
 	const {
@@ -30,8 +30,8 @@ const NotificationsMenuItem = ({
 		isRead,
 		createdAt
 	} = useNotificationsItem({
-		notification,
-		setNotificationModalContentOpened
+		notification
+		// setNotificationModalContentOpened
 	});
 
 	const openNotificationHandler = async () => {
@@ -39,7 +39,7 @@ const NotificationsMenuItem = ({
 	};
 	const closeNotificationHandler = async () => {
 		closeNotificationModalContent();
-		setNotificationModalContentOpened(false);
+		// setNotificationModalContentOpened(false);
 	};
 
 	return (

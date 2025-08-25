@@ -7,11 +7,11 @@ import {useRouter} from 'next/navigation';
 import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
 
 const useNotificationsItem = ({
-	notification,
-	setNotificationModalContentOpened
+	notification
+	// setNotificationModalContentOpened
 }: {
 	notification: INotification;
-	setNotificationModalContentOpened: (opened: boolean) => void;
+	// setNotificationModalContentOpened: (opened: boolean) => void;
 }): IUseNotificationsItemResponse => {
 	const router = useRouter();
 
@@ -42,7 +42,7 @@ const useNotificationsItem = ({
 		parentIndex: number;
 	}) => {
 		if (content) {
-			setNotificationModalContentOpened(true);
+			// setNotificationModalContentOpened(true);
 			openNotificationModalContent();
 			if (!isRead)
 				await readNotification({

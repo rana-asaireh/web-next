@@ -6,12 +6,12 @@ import {IInfiniteDataResponse} from '@bloovo/web-core/ui';
 
 const NotificationsMenuList = ({
 	notificationsDocs,
-	isLoadingPaginatedData,
-	setNotificationModalContentOpened
+	isLoadingPaginatedData
+	// setNotificationModalContentOpened
 }: {
 	notificationsDocs: IInfiniteDataResponse<INotification>[];
 	isLoadingPaginatedData: boolean;
-	setNotificationModalContentOpened: (opened: boolean) => void;
+	// setNotificationModalContentOpened: (opened: boolean) => void;
 }): ReactNode => {
 	return (
 		<>
@@ -22,9 +22,9 @@ const NotificationsMenuList = ({
 						parentIndex={parentIndex}
 						itemIndex={itemIndex}
 						notification={item}
-						setNotificationModalContentOpened={
-							setNotificationModalContentOpened
-						}
+						// setNotificationModalContentOpened={
+						// 	setNotificationModalContentOpened
+						// }
 					/>
 				))
 			)}

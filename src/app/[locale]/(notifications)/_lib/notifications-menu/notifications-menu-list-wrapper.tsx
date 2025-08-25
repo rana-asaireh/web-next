@@ -9,11 +9,11 @@ import {useScroll} from '@bloovo/web-core/hooks';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
 const NotificationsMenuListWrapper = ({
-	notificationCounter,
-	setNotificationModalContentOpened
+	notificationCounter
+	// setNotificationModalContentOpened
 }: {
 	notificationCounter: number;
-	setNotificationModalContentOpened: (opened: boolean) => void;
+	// setNotificationModalContentOpened: (opened: boolean) => void;
 }): ReactNode => {
 	const t = useTranslations('notifications');
 
@@ -65,9 +65,9 @@ const NotificationsMenuListWrapper = ({
 					<NotificationsMenuList
 						notificationsDocs={notificationsDocs}
 						isLoadingPaginatedData={isLoadingPaginatedData}
-						setNotificationModalContentOpened={
-							setNotificationModalContentOpened
-						}
+						// setNotificationModalContentOpened={
+						// 	setNotificationModalContentOpened
+						// }
 					/>
 				)}
 				{!isLoadingNotification && noNotificationsFound && (

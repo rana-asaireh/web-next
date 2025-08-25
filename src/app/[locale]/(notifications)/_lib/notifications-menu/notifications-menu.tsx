@@ -9,7 +9,7 @@ import {KbDrawer} from '@bloovo/web-core/ui';
 const NotificationsMenu = (): ReactNode => {
 	const {notificationCounter, isReceivingNotification} = useNotifications();
 	const [drawerOpened, setDrawerOpened] = useState(false);
-	const [setNotificationModalContentOpened] = useState(false);
+	// const [setNotificationModalContentOpened] = useState(false);
 
 	return (
 		<>
@@ -41,9 +41,9 @@ const NotificationsMenu = (): ReactNode => {
 			>
 				<NotificationsMenuListWrapper
 					notificationCounter={notificationCounter}
-					setNotificationModalContentOpened={
-						setNotificationModalContentOpened
-					}
+					// setNotificationModalContentOpened={
+					// 	setNotificationModalContentOpened
+					// }
 				/>
 			</KbDrawer>
 		</>
