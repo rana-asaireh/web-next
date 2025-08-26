@@ -21,7 +21,6 @@ const NotificationsMenu = (): ReactNode => {
 				onClick={() => setDrawerOpened(true)}
 			>
 				<Indicator
-					label={notificationCounter}
 					offset={4}
 					size={12}
 					disabled={!notificationCounter}
