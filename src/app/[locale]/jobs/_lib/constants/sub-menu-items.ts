@@ -1,6 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
-import {INavItem} from '@core-adapter/_lib/components/kb-main-layout/models/kb-main-layout.interface';
+import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ADMIN_JOBS_ROUTES} from './constants';
 
 export const getJobsSideMenuLinks = ({

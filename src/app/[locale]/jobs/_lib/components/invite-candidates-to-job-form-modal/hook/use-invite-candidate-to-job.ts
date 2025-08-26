@@ -21,6 +21,7 @@ import {
 	kbFetch
 } from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
+import {UserType} from '@users/_lib/models/user.type';
 
 const useInviteCandidateToJob = ({
 	candidateSourceToApplyInvite

@@ -1,5 +1,5 @@
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
-import {ILogoTheme} from '../model/website-settings.interface';
+import {ILogoTheme} from '../../../settings/_lib/models/website-settings.interface';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 
@@ -103,5 +103,7 @@ export const getLogoUrl = ({
 }): string | null => {
 	const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
 
-	return logoId ? getStreamableFileUrl({id: logoId}) : null;
+	return typeof logoId === 'string' && logoId?.trim()?.length > 0
+		? getStreamableFileUrl({id: logoId})
+		: null;
 };
