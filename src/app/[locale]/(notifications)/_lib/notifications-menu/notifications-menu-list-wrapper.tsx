@@ -32,11 +32,11 @@ const NotificationsMenuListWrapper = ({
 	const hasNotifications =
 		notificationsDocs &&
 		notificationsDocs[0] &&
-		notificationsDocs[0].totalDocs > 0;
+		notificationsDocs[0].docs?.length > 0;
 	const noNotificationsFound =
 		notificationsDocs &&
 		notificationsDocs[0] &&
-		notificationsDocs[0].totalDocs === 0;
+		notificationsDocs[0].docs?.length === 0;
 
 	return (
 		<Box
