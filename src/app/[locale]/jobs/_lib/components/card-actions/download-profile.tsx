@@ -1,7 +1,7 @@
 import {IconUserDown} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import useDownloadProfile from '@jobs/_lib/components/card-actions/hooks/use-download-profile';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
@@ -20,7 +20,7 @@ const DownloadProfile = ({
 
 	return (
 		<KbProtectedButton
-			requiredPermissions={[USER_PERMISSIONS.SEARCH_CANDIDATES]}
+			requiredPermissions={[USER_PERMISSIONS.CANDIDATE_SEARCH_LIST]}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<KbCardActionButton

@@ -10,7 +10,10 @@ import {
 	ISignInPayload,
 	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
-import {isValidUserType} from '@users/_lib/utils/user-permissions';
+import {
+	getAllUserPermissionNames,
+	isValidUserType
+} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
@@ -19,6 +22,7 @@ import {
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import {setUserPermissionsStorage} from '../utils/user-permissions';
 
 export const useSignIn = ({
 	t
@@ -78,7 +82,7 @@ export const useSignIn = ({
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {type, completed} = userData as IJobseekerUserData;
+			const {type, completed, roles} = userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -87,6 +91,7 @@ export const useSignIn = ({
 					refreshToken
 				})
 			) {
+				const userPermissions = getAllUserPermissionNames({roles});
 				await setCurrentUser({
 					userData: {...userData, accessToken, refreshToken},
 					remember
@@ -100,10 +105,10 @@ export const useSignIn = ({
 						refresh_token: refreshToken
 					}
 				});
-				// Set user permissions in local storage
-				setLocalStorage({
-					name: 'permissions',
-					value: userData?.roles
+				// Set user permissions in local/session storage
+				setUserPermissionsStorage({
+					permissions: userPermissions,
+					remember
 				});
 				redirectToAuthorizedRoute({
 					router,

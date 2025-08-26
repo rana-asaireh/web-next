@@ -9,7 +9,7 @@ import {
 	useState
 } from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {getLocalStorage} from '@bloovo/web-core/utils';
+import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {
 	IUserLoginData,
@@ -44,7 +44,7 @@ export const UserPermissionsProvider = ({
 }: {
 	children: React.ReactNode;
 }): JSX.Element => {
-	const [permissions, setPermissions] = useState<{key: string}[]>([]);
+	const [permissions, setPermissions] = useState<string[]>([]);
 	const [isAllowedToAccessRoute, setIsAllowedToAccessRoute] = useState(false);
 
 	const pathname = usePathname();
@@ -57,9 +57,12 @@ export const UserPermissionsProvider = ({
 	 * Memoized to prevent recreation on every render
 	 */
 	const fetchPermissions = useCallback(() => {
-		const permissionsList = getLocalStorage({name: 'permissions'}) as {
-			key: string;
-		}[];
+		const permissionsList = (getLocalStorage({
+			name: 'permissions'
+		}) ||
+			getSessionStorage({
+				name: 'permissions'
+			})) as string[];
 		setPermissions(permissionsList || []);
 	}, []);
 
@@ -102,7 +105,7 @@ export const UserPermissionsProvider = ({
  * @returns An object containing user permissions and a function to fetch them
  */
 export const useUserPermissions = (): {
-	permissions: {key: string}[] | undefined;
+	permissions: string[] | undefined;
 	fetchPermissions: () => void;
 } => {
 	const context = useContext(UserPermissionsContext);
