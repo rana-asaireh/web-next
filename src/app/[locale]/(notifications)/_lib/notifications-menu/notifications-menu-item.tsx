@@ -58,7 +58,7 @@ const NotificationsMenuItem = ({
 							<ThemeIcon
 								size={8}
 								color={
-									isRead
+									!isRead
 										? LAYOUT_COLORS.SUCCESS_COLOR
 										: 'misc.2'
 								}
@@ -66,8 +66,8 @@ const NotificationsMenuItem = ({
 						</Box>
 						<Flex direction="column">
 							<Text
-								c={isRead ? 'misc.6' : 'misc.3'}
-								fw={isRead ? 'bold' : 'normal'}
+								c={!isRead ? 'misc.6' : 'misc.3'}
+								fw={!isRead ? 'bold' : 'normal'}
 								size="sm"
 							>
 								{subject}
@@ -75,7 +75,7 @@ const NotificationsMenuItem = ({
 							<Title>
 								<Text
 									mt="xs"
-									c={isRead ? 'misc.6' : 'misc.3'}
+									c={!isRead ? 'misc.6' : 'misc.3'}
 									fw="normal"
 									size="sm"
 								>

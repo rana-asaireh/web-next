@@ -7,6 +7,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import useInfiniteScrollData from '@core-adapter/_lib/hooks/use-infinite-scroll-data';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {useLocale} from 'next-intl';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 const useNotificationsList = (): IUseNotificationsListResponse => {
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
@@ -41,6 +42,7 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 					method: 'PUT'
 				}
 			);
+			await revalidateCountNotificationApi();
 		} finally {
 			revalidateIsReadData({itemIndex, parentIndex});
 		}
@@ -68,8 +70,8 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 
 		updatedPaginatedData[parentIndex] = {
 			...pageToUpdate,
-			docs: updatedDocs,
-			unseen_notifications: pageToUpdate.unseen_notifications - 1
+			docs: updatedDocs
+			// unseen_notifications: pageToUpdate.unseen_notifications - 1
 		};
 		mutateCache({newData: updatedPaginatedData});
 	};
@@ -84,8 +86,8 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 					...item,
 					isRead: true,
 					seen: true
-				})),
-				unseen_notifications: 0
+				}))
+				// unseen_notifications: 0
 			};
 		});
 		// Update the SWR cache
@@ -97,9 +99,17 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 			await kbFetch(`${NOTIFICATIONS_APIS.READ_ALL_NOTIFICATIONS}`, {
 				method: 'PUT'
 			});
+			revalidateCountNotificationApi();
 		} finally {
 			revalidateAllAsRead();
 		}
+	};
+
+	const revalidateCountNotificationApi = async () => {
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS],
+			revalidate: true
+		});
 	};
 
 	return {
