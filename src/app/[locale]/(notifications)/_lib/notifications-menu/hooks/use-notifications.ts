@@ -1,31 +1,21 @@
 import {useSocket} from '@providers/socket-provider';
 import {useEffect, useState} from 'react';
+import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import {useCurrentUser} from '@providers/current-user-provider';
-import useNotificationsList from './use-notifications-list';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const useNotifications = (): {
 	isReceivingNotification: boolean;
 	notificationCounter: number;
 } => {
-	const {notificationsDocs} = useNotificationsList();
-	const initialNotificationCounter =
-		notificationsDocs[0]?.unseen_notifications || 0;
 	const {socket} = useSocket();
 	const {user} = useCurrentUser();
-	const [notificationCounter, setNotificationCounter] = useState<number>(
-		initialNotificationCounter
-	);
+	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
-
-	useEffect(() => {
-		if (notificationsDocs) {
-			setNotificationCounter(
-				notificationsDocs[0]?.unseen_notifications || 0
-			);
-		}
-	}, [notificationsDocs]);
-
+	const {data} = useKbFetch<number>({
+		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
+	});
 	const streamCounterNotification = () => {
 		setNotificationCounter((prev: number) => +prev + 1);
 		processingReceiveNotification();
@@ -40,6 +30,13 @@ const useNotifications = (): {
 			socket?.off(userId, streamCounterNotification);
 		};
 	}, [socket]);
+
+	useEffect(() => {
+		if (data) {
+			setNotificationCounter(+data);
+			processingReceiveNotification();
+		}
+	}, [data]);
 
 	// This adds a blurring animation when a new notification is received
 	const processingReceiveNotification = () => {
