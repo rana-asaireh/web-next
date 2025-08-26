@@ -13,7 +13,7 @@ const useNotifications = (): {
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
-	const {data} = useKbFetch<number>({
+	const {data} = useKbFetch<{unseen_count: number}>({
 		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
 	});
 	const streamCounterNotification = () => {
@@ -33,7 +33,7 @@ const useNotifications = (): {
 
 	useEffect(() => {
 		if (data) {
-			setNotificationCounter(+data);
+			setNotificationCounter(data?.unseen_count);
 			processingReceiveNotification();
 		}
 	}, [data]);
