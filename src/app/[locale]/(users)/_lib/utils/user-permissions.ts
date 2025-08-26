@@ -1,7 +1,8 @@
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import {EMPLOYEE_PERMISSIONS_ROUTE_MAP} from '@users/_lib/constants/permissions';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {permission} from '@auth/_lib/utils/permission';
+import {permission} from '@/app/[locale]/(auth)/_lib/utils/permission';
+import {IRole} from '@users/_lib/models/user-data.interface';
 
 // Method to check if the user has at least one of the required permissions
 export const hasPermissions = ({
@@ -44,7 +45,7 @@ export const isValidUserType = ({type}: {type: string}): boolean => {
 	return Object.values(USER_TYPE).includes(type as USER_TYPE);
 };
 
-export function getAllUserPermissionNames({roles}: {roles: Role[]}): string[] {
+export function getAllUserPermissionNames({roles}: {roles: IRole[]}): string[] {
 	if (!Array.isArray(roles)) return [];
 
 	const allPermissions = roles.flatMap(({permissions}) =>

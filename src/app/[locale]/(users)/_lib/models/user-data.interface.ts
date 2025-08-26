@@ -65,7 +65,7 @@ export interface IRegistrationForm {
 	name: string;
 	dynamic_registration_form: boolean;
 }
-export interface Role {
+export interface IRole {
 	_id: string;
 	permissions: {_id: string; name: string}[];
 	fixed: boolean;
