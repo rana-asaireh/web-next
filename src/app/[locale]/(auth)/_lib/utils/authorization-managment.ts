@@ -27,6 +27,9 @@ import {
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
+import {USER_APIS} from '@/app/[locale]/(users)/_lib/constants/apis';
+import {redirectToAngularPage} from '@/app/[locale]/(users)/_lib/utils/user';
+import {removeStorages} from '@users/_lib/utils/user-client-storage-management';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -98,16 +101,34 @@ const removeUserCookie = async () => {
 	});
 };
 
-export const logout = async (): Promise<void> => {
-	await removeUserCookie();
-	const pathnameWithoutLocale = excludeLocaleFromPath({
-		locales,
-		pathname: window?.location?.pathname
+const signOutApi = async ({
+	userId,
+	refreshToken
+}: {
+	userId: string;
+	refreshToken: string;
+}) => {
+	await fetchServerApi({
+		url: USER_APIS.LOGOUT_USER_SESSION.replace('${userId}', userId),
+		options: {
+			method: 'PUT',
+			body: JSON.stringify({refresh_token: refreshToken})
+		}
 	});
-	window.location.href =
-		pathnameWithoutLocale == '/' || pathnameWithoutLocale == ''
-			? '/'
-			: ROUTES.LOGIN;
+};
+
+export const logout = async ({
+	userId,
+	refreshToken
+}: {
+	userId: string;
+	refreshToken: string;
+}): Promise<void> => {
+	await signOutApi({userId, refreshToken});
+	await removeUserCookie();
+	removeStorages();
+	//TODO: edit route of login when implement its page
+	redirectToAngularPage({link: '/auth'});
 
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();

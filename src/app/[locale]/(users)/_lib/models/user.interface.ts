@@ -56,3 +56,9 @@ export interface IProfileVideo {
 	thumbnail: string;
 	type: string;
 }
+
+export interface IUserSwitchApiResponse {
+	refresh_token: string;
+	token: string;
+	user: string;
+}

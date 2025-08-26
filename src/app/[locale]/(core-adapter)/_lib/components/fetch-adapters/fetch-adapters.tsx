@@ -13,8 +13,14 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
+import {getUserFromStorage} from '@/app/[locale]/(users)/_lib/utils/user-client-storage-management';
+import {IUserStorageData} from '@/app/[locale]/(users)/_lib/models/user-data.interface';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
+	// Avoid destructuring `userData` directly — `getUserFromStorage()` may return undefined,
+	// which causes a compile error
+	const userData = getUserFromStorage() as IUserStorageData | undefined;
+
 	useEffect(() => {
 		setGlobalErrorHandler(
 			async ({fetchUrl, fetchOptions, errorData, apiPrefix, url}) => {
@@ -40,8 +46,11 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						title,
 						message
 					});
-					if (inactiveUser) {
-						logout();
+					if (inactiveUser && userData && userData?.user) {
+						logout({
+							refreshToken: userData?.refresh_token,
+							userId: userData?.user._id
+						});
 					}
 					throw '';
 				} else if (Array.isArray(message)) {

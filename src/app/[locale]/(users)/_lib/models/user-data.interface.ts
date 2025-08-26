@@ -1,5 +1,6 @@
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
+import {IPermission} from './permissions.interface';
 
 export interface IUserData {
 	_id: string;
@@ -19,7 +20,7 @@ export interface IUserData {
 	accessToken: string;
 	refreshToken: string;
 	permissions: string[];
-	roles: Role[] | {name: string; translations: ITranslations}[];
+	roles: IRole[] | {name: string; translations: ITranslations}[];
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -45,6 +46,7 @@ export interface IAdminUserData extends IUserData {
 	can_request_job: boolean;
 	multi_employer_enabled: boolean;
 	delegated_users: IDelegatedUsers[];
+	delegatee: IDelegatedUser | null;
 }
 
 export interface IDelegatedUsers {
@@ -65,13 +67,17 @@ export interface IRegistrationForm {
 	name: string;
 	dynamic_registration_form: boolean;
 }
-export interface Role {
+export interface IRole {
 	_id: string;
-	permissions: {_id: string; name: string}[];
-	fixed: boolean;
 	name: string;
+	icon?: string;
+	permissions: IPermission[];
+	deleted: boolean;
+	fixed: boolean;
 	key?: string;
-	translations?: ITranslations;
+	translations: ITranslations;
+	is_super?: boolean;
+	hidden: boolean;
 }
 
 export type IUserLoginData = IJobseekerUserData | IAdminUserData;
@@ -80,3 +86,9 @@ export interface IUserPermissionsContext {
 	permissions: string[] | undefined;
 	fetchPermissions: () => void;
 }
+
+export type IUserStorageData = {
+	refresh_token: string;
+	token: string;
+	user: IUserLoginData | null;
+};

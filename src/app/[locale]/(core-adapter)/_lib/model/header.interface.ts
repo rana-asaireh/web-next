@@ -23,7 +23,14 @@ export interface IGetUserMenuItems {
 	delegationFeature?: boolean;
 	isProfileCompleted?: boolean;
 	userType?: string;
+	isDelegated?: boolean;
+	refreshToken: string;
+	userId: string;
+	isAdminPath: boolean;
 	t: ITranslateFunction;
+	switchUser: () => Promise<void>;
+	redirectToDefaultPage: ({userType}: {userType: string}) => void;
+	delegateUser: ({userId}: {userId: string}) => Promise<void>;
 }
 
 export interface IHeaderUserInfo {
@@ -31,4 +38,14 @@ export interface IHeaderUserInfo {
 	userType?: string;
 	maxWidth?: string;
 	isLoading: boolean;
+}
+
+export interface IUseHeaderLgMenuReturn {
+	expandedKey: string | null;
+	handleMenuItemClick: (itemKey: string) => void;
+	getArrowDirection: (
+		itemKey: string,
+		hasSubItems: boolean
+	) => string | undefined;
+	resetExpandedKey: () => void;
 }

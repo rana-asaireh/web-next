@@ -5,3 +5,8 @@ export const JOBSEEKER_ROUTES = {
 };
 
 export const ACCOUNT_ADMIN = 'account-admin';
+
+export const STORAGE_KEYS = {
+	PERMISSIONS: 'permissions',
+	USER: 'user'
+};

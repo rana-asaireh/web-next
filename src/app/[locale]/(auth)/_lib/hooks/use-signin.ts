@@ -16,13 +16,17 @@ import {
 } from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
-import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import {
+	IJobseekerUserData,
+	IRole
+} from '@users/_lib/models/user-data.interface';
 import {setUserPermissionsStorage} from '../utils/user-permissions';
+import {setCurrentUserInStorage} from '@/app/[locale]/(users)/_lib/utils/user-client-storage-management';
 
 export const useSignIn = ({
 	t
@@ -91,24 +95,25 @@ export const useSignIn = ({
 					refreshToken
 				})
 			) {
-				const userPermissions = getAllUserPermissionNames({roles});
+				const userPermissions = getAllUserPermissionNames({
+					roles: roles as IRole[]
+				});
 				await setCurrentUser({
 					userData: {...userData, accessToken, refreshToken},
 					remember
 				});
 				// Set user data in local storage to sync with angular project
-				setLocalStorage({
-					name: 'user',
-					value: {
+				setCurrentUserInStorage({
+					userStorageData: {
 						user: userData,
 						token: accessToken,
 						refresh_token: refreshToken
-					}
+					},
+					rememberMe: remember
 				});
 				// Set user permissions in local/session storage
 				setUserPermissionsStorage({
-					permissions: userPermissions,
-					remember
+					permissions: userPermissions
 				});
 				redirectToAuthorizedRoute({
 					router,

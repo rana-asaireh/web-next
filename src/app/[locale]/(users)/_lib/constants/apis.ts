@@ -17,3 +17,9 @@ export const EMPLOYEES_APIS = {
 export const PUBLIC_API_LINKS = {
 	SHARED_PROFILE_SETTINGS: ''
 };
+
+export const USER_APIS = {
+	SWITCH_USER: '/users/switch',
+	DELEGATE_USER: '/admins/switch',
+	LOGOUT_USER_SESSION: '/users/${userId}/logout-user-session'
+};

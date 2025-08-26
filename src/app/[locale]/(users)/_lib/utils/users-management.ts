@@ -3,7 +3,7 @@
 import {ITranslations} from '@bloovo/web-core/ui';
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData, Role} from '@users/_lib/models/user-data.interface';
+import {IRole, IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {FieldValues} from 'react-hook-form';
 
 /**
@@ -42,7 +42,7 @@ export const generateUserDataWithoutPermissions = async ({
 	//removed permission from user data
 	const clonedUser = {...user};
 	if (clonedUser?.roles?.length) {
-		clonedUser.roles = (clonedUser?.roles as Role[]).map((role: Role) => {
+		clonedUser.roles = (clonedUser?.roles as IRole[]).map((role: IRole) => {
 			return {
 				name: role?.name,
 				translations: role?.translations ?? {}

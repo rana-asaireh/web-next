@@ -1,3 +1,4 @@
+import {isRememberMeActive} from '@/app/[locale]/(users)/_lib/utils/user-client-storage-management';
 import {setLocalStorage, setSessionStorage} from '@bloovo/web-core/utils';
 
 /**
@@ -9,9 +10,11 @@ export const setUserPermissionsStorage = ({
 	remember
 }: {
 	permissions: string[];
-	remember: boolean;
+	// TODO: Remove `remember` param once all references in shared code are updated.
+	// Currently kept for backward compatibility with other developers' work.
+	remember?: boolean;
 }): void => {
-	if (remember) {
+	if (isRememberMeActive() || remember) {
 		setLocalStorage({
 			name: 'permissions',
 			value: permissions

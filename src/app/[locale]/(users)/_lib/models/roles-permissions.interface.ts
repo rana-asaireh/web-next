@@ -71,4 +71,5 @@ export interface IUseLoggedInUserPermissionsReturn {
 	}: {
 		userTypes: string[];
 	}) => boolean;
+	reValidateUserPermissions: () => Promise<void>;
 }
