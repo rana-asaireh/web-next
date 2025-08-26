@@ -42,12 +42,14 @@ export const generateUserDataWithoutPermissions = async ({
 	//removed permission from user data
 	const clonedUser = {...user};
 	if (clonedUser?.roles?.length) {
-		clonedUser.roles = (clonedUser?.roles as Role[]).map((role: Role) => {
-			return {
-				name: role?.name,
-				translations: role?.translations ?? {}
-			};
-		}) as {name: string; translations: ITranslations}[];
+		clonedUser.roles = (clonedUser?.roles as Role[]).map(
+			({name, translations}: Role) => {
+				return {
+					name,
+					translations
+				};
+			}
+		) as {name: string; translations: ITranslations}[];
 	}
 
 	return clonedUser;

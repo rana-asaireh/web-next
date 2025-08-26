@@ -1,9 +1,14 @@
 import {MantineColorsTuple, MantineThemeColors} from '@mantine/core';
-import {IWebsiteSettings} from '../../model/website-settings.interface';
+import {IWebsiteSettings} from '../../../../settings/_lib/models/website-settings.interface';
 import {miscColors} from '@core-adapter/_lib/utils/theme/theme.constant';
 import {createColorShade} from '@bloovo/web-core/theme';
 
-export const getThemeColor = ({
+/**
+ * Get the system theme colors based on website settings.
+ * @param {IWebsiteSettings} settings - The website settings.
+ * @returns {Partial<MantineThemeColors>} - The system theme colors.
+ */
+export const getSystemThemeColor = ({
 	settings
 }: {
 	settings: IWebsiteSettings;

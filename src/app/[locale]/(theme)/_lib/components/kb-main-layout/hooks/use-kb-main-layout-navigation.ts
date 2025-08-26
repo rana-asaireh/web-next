@@ -1,0 +1,95 @@
+import {usePathname, useRouter} from 'next/navigation';
+import {locales} from '@/i18n/i18n-config';
+
+import {useToggle} from '@mantine/hooks';
+import {useCallback, useEffect} from 'react';
+import {findMatchedDynamicRoute} from '@auth/_lib/guards';
+import {
+	INavItem,
+	IUseKbMainLayoutNavigation
+} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
+import {excludeLocaleFromPath, isClient} from '@bloovo/web-core/utils';
+
+const useKbMainLayoutNavigation = ({
+	subItems,
+	routesToActivate,
+	route
+}: {
+	subItems?: INavItem[];
+	routesToActivate: string[];
+	route?: string;
+}): IUseKbMainLayoutNavigation => {
+	const pathname = usePathname();
+	const [isDropdownOpen, toggleDropdownMenu] = useToggle();
+	const router = useRouter();
+
+	const getIsActiveRouteDependentOnSubRoute = ({
+		subItems,
+		routesToActivate,
+		route
+	}: {
+		subItems?: INavItem[];
+		routesToActivate: string[];
+		route?: string;
+	}): boolean => {
+		const pathWithoutLocale = excludeLocaleFromPath({
+			locales,
+			pathname
+		});
+
+		if (
+			(route &&
+				findMatchedDynamicRoute({route, path: pathWithoutLocale})) ||
+			routesToActivate?.some((route) =>
+				findMatchedDynamicRoute({route, path: pathWithoutLocale})
+			)
+		)
+			return true;
+
+		return (
+			!!subItems?.length &&
+			checkIfAtLeastOneChildIsActive({subItemsList: subItems})
+		);
+	};
+
+	const checkIfAtLeastOneChildIsActive = ({
+		subItemsList
+	}: {
+		subItemsList: INavItem[];
+	}) => {
+		return (
+			subItemsList?.some((subItem) =>
+				getIsActiveRouteDependentOnSubRoute({
+					subItems: subItem.subItems,
+					routesToActivate: subItem.routesToActivate || []
+				})
+			) ?? false
+		);
+	};
+
+	const isActive = getIsActiveRouteDependentOnSubRoute({
+		route,
+		subItems,
+		routesToActivate
+	});
+
+	useEffect(() => {
+		if (isClient) toggleDropdownMenu(isActive);
+	}, [isActive, pathname]);
+
+	const handleNavLinksRouting = useCallback(() => {
+		if (subItems) {
+			toggleDropdownMenu();
+		} else if (route && route !== pathname) {
+			router.push(route);
+		}
+	}, [subItems, route, pathname]);
+
+	return {
+		isDropdownOpen,
+		isActive,
+		handleNavLinksRouting
+	};
+};
+
+export default useKbMainLayoutNavigation;
