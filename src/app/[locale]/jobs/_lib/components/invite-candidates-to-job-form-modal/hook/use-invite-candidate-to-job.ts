@@ -8,7 +8,6 @@ import {CandidateSourceToApplyInvite} from '@jobs/_lib/models/candidate-source.t
 import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
 import {useCurrentUser} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {IKbOption} from '@bloovo/web-core/ui';
@@ -18,6 +17,7 @@ import {
 	kbFetch
 } from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
+import {UserType} from '@users/_lib/models/user.type';
 
 const useInviteCandidateToJob = ({
 	candidateSourceToApplyInvite
@@ -87,7 +87,7 @@ const useInviteCandidateToJob = ({
 						companyName:
 							(companyTranslations?.[lang]
 								?.companyName as string) || '',
-						userType: user?.type as USER_TYPE
+						userType: user?.type as UserType
 					})
 				})
 			) || []
@@ -101,7 +101,7 @@ const useInviteCandidateToJob = ({
 	}: {
 		jobTitle: string;
 		companyName: string;
-		userType: USER_TYPE;
+		userType: UserType;
 	}) => {
 		return isAdmin({userType}) ? `${jobTitle} - ${companyName}` : jobTitle;
 	};
