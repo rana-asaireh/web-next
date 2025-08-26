@@ -42,11 +42,6 @@ const NotificationsMenuItem = ({
 		// setNotificationModalContentOpened(false);
 	};
 
-	// let backgroundColor = isRead ? '' : LAYOUT_COLORS?.LIGHT_COLOR_INFO_BG;
-	// if (isHovered) {
-	// 	backgroundColor = LAYOUT_COLORS.GRAY_1;
-	// }
-
 	return (
 		<>
 			<Box
@@ -65,29 +60,24 @@ const NotificationsMenuItem = ({
 								color={
 									isRead
 										? LAYOUT_COLORS.SUCCESS_COLOR
-										: LAYOUT_COLORS.GRAY_1
+										: 'misc.2'
 								}
 							/>
 						</Box>
 						<Flex direction="column">
 							<Text
-								c={
-									isRead
-										? LAYOUT_COLORS.HEADING
-										: LAYOUT_COLORS.GRAY_1
-								}
-								fw={isRead ? 700 : 400}
+								c={isRead ? 'misc.6' : 'misc.3'}
+								fw={isRead ? 'bold' : 'normal'}
+								size="sm"
 							>
 								{subject}
 							</Text>
 							<Title>
 								<Text
 									mt="xs"
-									c={
-										isRead
-											? LAYOUT_COLORS.HEADING
-											: LAYOUT_COLORS.GRAY_1
-									}
+									c={isRead ? 'misc.6' : 'misc.3'}
+									fw="normal"
+									size="sm"
 								>
 									{getTimeFromNow({
 										date: createdAt,
