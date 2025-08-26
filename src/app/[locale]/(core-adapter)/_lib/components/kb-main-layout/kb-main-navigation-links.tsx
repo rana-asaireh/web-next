@@ -6,6 +6,7 @@ import {
 import KbNavLink from './kb-nav-link';
 import KbNavLinksLoading from './kb-nav-links-loading';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {ScrollArea} from '@mantine/core';
 
 const KbMainNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	navList
@@ -13,7 +14,7 @@ const KbMainNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	const {isLoading} = useLoggedInUserPermissions();
 
 	return (
-		<>
+		<ScrollArea scrollbarSize={5} px="md" py="xs" w="84">
 			{isLoading && <KbNavLinksLoading />}
 			{!isLoading &&
 				navList?.map(
@@ -48,7 +49,7 @@ const KbMainNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 						);
 					}
 				)}
-		</>
+		</ScrollArea>
 	);
 };
 

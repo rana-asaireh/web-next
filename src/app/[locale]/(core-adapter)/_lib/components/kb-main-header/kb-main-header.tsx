@@ -25,7 +25,7 @@ const KbMainHeader = ({
 				<Group>
 					{toggle && (
 						<ActionIcon
-							hiddenFrom="lg"
+							hiddenFrom="md"
 							color="misc.2"
 							radius="md"
 							size="sm"

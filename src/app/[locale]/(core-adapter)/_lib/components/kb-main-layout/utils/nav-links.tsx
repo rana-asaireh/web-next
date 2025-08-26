@@ -1,120 +1,82 @@
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {
-	IconBriefcase,
-	IconDashboard,
-	IconSettings,
+	IconBriefcaseFilled,
+	IconBuildingSkyscraper,
+	IconDashboardFilled,
+	IconFolderFilled,
+	IconSchool,
+	IconSettings2,
 	IconUserSearch
 } from '@tabler/icons-react';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
-import {
-	EMPLOYEES_SETTINGS_ROUTES,
-	JOB_TEMPLATE_SETTINGS_ROUTES,
-	LOOKUPS,
-	OFFER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
-} from '@settings/_lib/constants/constants';
-import {
-	DASHBOARD_ROUTES,
-	ADMIN_DASHBOARD_ROUTES
-} from '@dashboard/_lib/constants/constants';
-import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@core-adapter/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
-export const getNavLinks = ({
+export const getMainNavLinks = ({
 	t,
 	user
 }: {
 	t: ITranslateFunction;
-	user?: IUserLoginData;
+	user: IUserLoginData;
 }): INavItem[] => {
 	const allowedUserTypes = [USER_TYPE.ADMIN];
 
 	return [
 		{
 			label: t('dashboard'),
-			icon: IconDashboard,
-			route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD,
-			allowedUserTypes: [USER_TYPE.ADMIN],
-			requiredPermissions: [],
-			routesToActivate: [
-				DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(user?.type),
-				DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(user?.type)
-			]
-		},
-		{
-			label: t('dashboard'),
-			icon: IconDashboard,
-			route: DASHBOARD_ROUTES.DASHBOARD(user?.type),
-			requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW],
+			icon: IconDashboardFilled,
+			route: DASHBOARD_ROUTES.DASHBOARD(user),
 			allowedUserTypes: [],
-			routesToActivate: [
-				DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(user?.type),
-				DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(user?.type)
-			]
+			requiredPermissions: [],
+			routesToActivate: []
 		},
 		{
 			label: t('jobs'),
-			icon: IconBriefcase,
+			icon: IconBriefcaseFilled,
 			route: JOBS_ROUTES.JOBS_LIST(),
-			requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST],
+			requiredPermissions: [],
 			allowedUserTypes: [],
-			routesToActivate: [
-				JOBS_ROUTES.SUGGESTED_CANDIDATE('[jobId]'),
-				JOBS_ROUTES.APPLICATIONS('[jobId]'),
-				JOBS_ROUTES.ADD_JOB,
-				JOBS_ROUTES.EDIT_JOB,
-				JOBS_ROUTES.APPLICATION_HIRING_PROCESS('[jobApplicationId]')
-			]
+			routesToActivate: []
+		},
+		{
+			label: 'folders',
+			icon: IconFolderFilled,
+			route: JOBS_ROUTES.JOBS_LIST(),
+			requiredPermissions: [],
+			allowedUserTypes: [],
+			routesToActivate: []
+		},
+		{
+			label: 'agencies',
+			icon: IconBuildingSkyscraper,
+			route: JOBS_ROUTES.JOBS_LIST(),
+			requiredPermissions: [],
+			allowedUserTypes: [],
+			routesToActivate: []
 		},
 		{
 			label: t('candidate_search'),
 			icon: IconUserSearch,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			requiredPermissions: [USER_PERMISSIONS.CANDIDATE_SEARCH_LIST],
-			allowedUserTypes: allowedUserTypes,
-			routesToActivate: [
-				CANDIDATE_ROUTES.CANDIDATE_SEARCH_LIST,
-				JOBSEEKER_ROUTES.JOBSEEKER_PROFILE
-			]
-		},
-		{
-			label: t('jobs'),
-			icon: IconBriefcase,
-			route: JOBS_ROUTES.ADMIN_JOBS,
-			allowedUserTypes: [USER_TYPE.ADMIN],
 			requiredPermissions: [],
+			allowedUserTypes: allowedUserTypes,
 			routesToActivate: []
 		},
 		{
+			label: 'Career fair events',
+			icon: IconSchool,
+			routesToActivate: [],
+			requiredPermissions: []
+		},
+		{
 			label: t('settings'),
-			icon: IconSettings,
-			routesToActivate: [
-				SETTINGS_ROUTES.SECURITY,
-				JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES,
-				LOOKUPS.LOCATIONS,
-				OFFER_SETTINGS_ROUTES.OFFER_LETTERS,
-				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
-				EMPLOYEES_SETTINGS_ROUTES.EMPLOYEES
-			],
-			requiredPermissions: [],
-			subItems: [
-				{
-					label: t('dictionary'),
-					route: SETTINGS_ROUTES.DICTIONARY_SETTINGS,
-					allowedUserTypes: [USER_TYPE.ADMIN],
-					requiredPermissions: [],
-					routesToActivate: []
-				},
-				{
-					label: t('password_and_security'),
-					route: SETTINGS_ROUTES.SECURITY,
-					routesToActivate: []
-				}
-			]
+			icon: IconSettings2,
+			routesToActivate: [SETTINGS_ROUTES.SECURITY],
+			requiredPermissions: []
 		}
 	];
 };

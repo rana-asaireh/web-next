@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Card, Container, Grid, GridCol, ScrollArea} from '@mantine/core';
+import {Card, Container, Grid, GridCol} from '@mantine/core';
 import KbMainNavigationLinks from './kb-main-navigation-links';
 import {IKbMainLayoutContentProps} from './models/kb-main-layout.interface';
 
@@ -11,7 +11,7 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
 	isMoreThanXXLScreen
 }) => {
 	return (
-		<Container fluid m="0" p="lg">
+		<Container fluid m="0" p="md">
 			{!isMoreThanXXLScreen ? (
 				children
 			) : (
@@ -19,9 +19,7 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
 				<Grid gutter="lg">
 					<GridCol span={2.5}>
 						<Card bg="white" p="md" h="100%">
-							<ScrollArea scrollbarSize={5}>
-								<KbMainNavigationLinks navList={navList} />
-							</ScrollArea>
+							<KbMainNavigationLinks navList={navList} />
 						</Card>
 					</GridCol>
 					<GridCol span={9.5}>{children}</GridCol>
