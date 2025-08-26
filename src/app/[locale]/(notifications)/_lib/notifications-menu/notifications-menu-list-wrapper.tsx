@@ -1,5 +1,5 @@
 import React, {ReactNode, useRef} from 'react';
-import {Box, ScrollArea} from '@mantine/core';
+import {Box, Divider, ScrollArea} from '@mantine/core';
 import NotificationsMenuLoading from './notifications-menu-loading';
 import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
 import NotificationsMenuListHeader from './notifications-menu-list-header';
@@ -50,13 +50,22 @@ const NotificationsMenuListWrapper = ({
 				notificationCounter={notificationCounter}
 				isMarkAsReadShown={!!notificationsDocs?.length}
 			/>
+			<Divider color="misc.1" />
 			<ScrollArea
 				style={{flex: 1}}
 				type="auto"
 				scrollbars="y"
-				scrollbarSize={8}
+				scrollbarSize={12}
 				viewportRef={notificationScrollRef}
 				onScrollPositionChange={onBottomScroll}
+				styles={{
+					thumb: {
+						backgroundColor: 'misc.2',
+						'&:hover': {
+							backgroundColor: 'misc.8'
+						}
+					}
+				}}
 			>
 				{isLoadingNotification && <NotificationsMenuLoading />}
 				{!isLoadingNotification && hasNotifications && (
