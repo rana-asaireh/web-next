@@ -1,6 +1,7 @@
 import {ReactNode} from 'react';
 import {IDelegatedUsers} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {UserType} from '@users/_lib/models/user.type';
 
 export interface IUserMenuSubItem {
 	key: string;
@@ -22,7 +23,7 @@ export interface IGetUserMenuItems {
 	delegationUsers?: IDelegatedUsers[];
 	delegationFeature?: boolean;
 	isProfileCompleted: boolean;
-	userType?: string;
+	userType?: UserType;
 	t: ITranslateFunction;
 }
 
