@@ -94,7 +94,7 @@ const removeUserCookie = async () => {
 		options: {
 			method: 'DELETE'
 		},
-		baseApi: process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
+		baseApi: process.env.NEXT_PUBLIC_FRONTEND_ENV
 	});
 };
 

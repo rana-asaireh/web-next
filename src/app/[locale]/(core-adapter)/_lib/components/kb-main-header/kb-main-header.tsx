@@ -1,22 +1,18 @@
 'use client';
 
-import {Box, Burger, Flex, Group} from '@mantine/core';
-import HeaderActionBar from '@auth/_lib/components/auth-layout/header-action-bar';
+import {ActionIcon, Box, Burger, Flex, Group} from '@mantine/core';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
 import {useCurrentUser} from '@providers/current-user-provider';
-import MainLayoutHeaderActionsBar from '@users/_lib/components/main-layout/main-layout-header/main-layout-header-actions-bar';
-import {IKbLogo} from '@bloovo/web-core/ui';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
-import logo from '@public/images/logos/jobbit-logo.webp';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
+import HeaderAuthorizedActionsBar from '@core-adapter/_lib/components/kb-main-header/header-authorized-actions-bar';
 
-const PublicLayoutHeaderContainer = ({
-	logoSchema = {src: logo},
+const KbMainHeader = ({
 	opened,
 	toggle
 }: {
-	logoSchema?: IKbLogo;
 	opened?: boolean;
 	toggle?: () => void;
 }): ReactNode => {
@@ -24,23 +20,29 @@ const PublicLayoutHeaderContainer = ({
 	const accessToken = !!user?.accessToken;
 
 	return (
-		<>
+		<Box mah="95px" mx="0" py="sm">
 			<Group justify="space-between" align="center">
 				<Group>
 					{toggle && (
-						<Burger
-							opened={opened}
-							onClick={toggle}
+						<ActionIcon
 							hiddenFrom="lg"
+							color="misc.2"
+							radius="md"
 							size="sm"
-							w="content"
-						/>
+							variant="outline"
+							component={Box}
+						>
+							<Burger
+								opened={opened}
+								onClick={toggle}
+								size="xs"
+							/>
+						</ActionIcon>
 					)}
 					<KbLink href={ROUTES.LOGIN}>
-						<KbLogo schema={logoSchema} />
+						<KbLogo />
 					</KbLink>
 				</Group>
-
 				{!loading && (
 					<Box>
 						{accessToken ? (
@@ -50,19 +52,19 @@ const PublicLayoutHeaderContainer = ({
 									justify="space-between"
 									align="center"
 								>
-									<MainLayoutHeaderActionsBar />
+									<HeaderAuthorizedActionsBar />
 								</Flex>
 							</Flex>
 						) : (
 							<Group>
-								<HeaderActionBar />
+								<HeaderUnauthorizedActionBar />
 							</Group>
 						)}
 					</Box>
 				)}
 			</Group>
-		</>
+		</Box>
 	);
 };
 
-export default PublicLayoutHeaderContainer;
+export default KbMainHeader;

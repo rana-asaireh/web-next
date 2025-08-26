@@ -3,4 +3,7 @@ export type UserType =
 	| 'Admin'
 	| 'Employee'
 	| 'job_seeker'
-	| 'job_post';
+	| 'job_post'
+	| 'SystemUser'
+	| 'Agency'
+	| string;

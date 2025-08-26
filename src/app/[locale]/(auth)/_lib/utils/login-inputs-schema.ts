@@ -13,8 +13,6 @@ export const getLoginInputSchema = ({
 			label: t('email_login'),
 			name: 'email',
 			placeholder: t('enter_your_email'),
-			radius: 'sm',
-			size: 'md',
 			validations: [
 				{
 					rule: 'required'
@@ -27,8 +25,6 @@ export const getLoginInputSchema = ({
 			label: t('password'),
 			name: 'password',
 			placeholder: t('enter_your_password'),
-			radius: 'sm',
-			size: 'md',
 			validations: [
 				{
 					rule: 'required'

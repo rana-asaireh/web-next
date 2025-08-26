@@ -18,8 +18,8 @@ export interface IUserData {
 	is_internal: boolean;
 	accessToken: string;
 	refreshToken: string;
-	permissions: string[];
-	roles: Role[];
+	permissions: {key: string}[];
+	roles: Role[] | {name: string; translations: ITranslations}[];
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
