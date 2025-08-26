@@ -4,9 +4,16 @@
 }
 
 .link {
-  border-radius: var(--mantine-radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 14px;
+	border-radius: var(--mantine-radius-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 14px;
+}
+
+.subLink:hover {
+	background-color: var(--mantine-color-primary-1);
+}
+.subLink:hover span {
+	color: var(--mantine-color-primary-filled);
 }

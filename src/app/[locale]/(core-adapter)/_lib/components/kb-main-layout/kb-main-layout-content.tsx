@@ -1,29 +1,37 @@
 'use client';
 
 import React from 'react';
-import {Card, Container, Grid, GridCol} from '@mantine/core';
-import KbMainNavigationLinks from './kb-main-navigation-links';
+import {Box, Card, Container, Flex} from '@mantine/core';
 import {IKbMainLayoutContentProps} from './models/kb-main-layout.interface';
+import KbSubNavigationLinks from './kb-sub-navigation-links/kb-sub-navigation-links';
+import KbMainNavigationLinks from './kb-main-navigation-links/kb-main-navigation-links';
 
 const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
 	children,
+	subItems,
 	navList,
 	isMoreThanXXLScreen
 }) => {
 	return (
 		<Container fluid m="0" p="md">
-			{!isMoreThanXXLScreen ? (
-				children
+			{subItems?.length ? (
+				<Flex gap="md">
+					{isMoreThanXXLScreen && (
+						<Box bg="white" p="0" m="0">
+							<KbMainNavigationLinks
+								isNavbarOpened={false}
+								navList={navList}
+								subItems={subItems}
+							/>
+						</Box>
+					)}
+					<Card visibleFrom="md" p="0" w="100%" maw={276}>
+						<KbSubNavigationLinks navList={subItems} />
+					</Card>
+					<Box w="100%">{children}</Box>
+				</Flex>
 			) : (
-				// Display the navigation links as a side section inside the container for screens larger than XXL
-				<Grid gutter="lg">
-					<GridCol span={2.5}>
-						<Card bg="white" p="md" h="100%">
-							<KbMainNavigationLinks navList={navList} />
-						</Card>
-					</GridCol>
-					<GridCol span={9.5}>{children}</GridCol>
-				</Grid>
+				children
 			)}
 		</Container>
 	);

@@ -28,7 +28,7 @@ const NotificationsMenu = (): ReactNode => {
 			<MenuTarget>
 				<ThemeIcon
 					radius="xl"
-					size="md"
+					size={35}
 					bg="misc.0"
 					c="black"
 					className="cursor-pointer"

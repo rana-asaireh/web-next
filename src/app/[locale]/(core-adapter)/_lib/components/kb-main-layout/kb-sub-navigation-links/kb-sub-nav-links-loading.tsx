@@ -1,7 +1,7 @@
 import {Skeleton, Stack} from '@mantine/core';
 import {ReactNode} from 'react';
 
-const KbNavLinksLoading = (): ReactNode => {
+const KbSubNavLinksLoading = (): ReactNode => {
 	return (
 		<Stack mt="md" px="md">
 			{Array.from({length: 10}).map((_, index) => (
@@ -11,4 +11,4 @@ const KbNavLinksLoading = (): ReactNode => {
 	);
 };
 
-export default KbNavLinksLoading;
+export default KbSubNavLinksLoading;

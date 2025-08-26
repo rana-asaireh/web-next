@@ -1,6 +1,6 @@
 import {usePathname, useRouter} from 'next/navigation';
 import {locales} from '@/i18n/i18n-config';
-
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {useToggle} from '@mantine/hooks';
 import {useCallback, useEffect} from 'react';
 import {findMatchedDynamicRoute} from '@auth/_lib/guards';
@@ -13,15 +13,21 @@ import {excludeLocaleFromPath, isClient} from '@bloovo/web-core/utils';
 const useKbMainLayoutNavigation = ({
 	subItems,
 	routesToActivate,
+	requiredPermissions,
+	allowedUserTypes,
 	route
 }: {
 	subItems?: INavItem[];
 	routesToActivate: string[];
+	requiredPermissions?: string[];
+	allowedUserTypes?: string[];
 	route?: string;
 }): IUseKbMainLayoutNavigation => {
 	const pathname = usePathname();
 	const [isDropdownOpen, toggleDropdownMenu] = useToggle();
 	const router = useRouter();
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 
 	const getIsActiveRouteDependentOnSubRoute = ({
 		subItems,
@@ -37,13 +43,14 @@ const useKbMainLayoutNavigation = ({
 			pathname
 		});
 
-		if (
-			(route &&
-				findMatchedDynamicRoute({route, path: pathWithoutLocale})) ||
-			routesToActivate?.some((route) =>
-				findMatchedDynamicRoute({route, path: pathWithoutLocale})
-			)
-		)
+		const isCurrentRouteActive =
+			route && findMatchedDynamicRoute({route, path: pathWithoutLocale});
+
+		const isActiveDependOnRouteToActivate = routesToActivate?.some(
+			(route) => findMatchedDynamicRoute({route, path: pathWithoutLocale})
+		);
+
+		if (isCurrentRouteActive || isActiveDependOnRouteToActivate)
 			return true;
 
 		return (
@@ -85,9 +92,28 @@ const useKbMainLayoutNavigation = ({
 		}
 	}, [subItems, route, pathname]);
 
+	const noChecksRequired =
+		!requiredPermissions?.length && !allowedUserTypes?.length;
+
+	const userHasRequiredPermissions =
+		!!requiredPermissions?.length &&
+		hasPermission({
+			requiredPermissions: requiredPermissions as string[]
+		});
+
+	const userIsFromAllowedType =
+		!!allowedUserTypes?.length &&
+		isAllowedUserTypeToPerformAction({
+			userTypes: allowedUserTypes as string[]
+		});
+
+	const shouldShowNavLink =
+		noChecksRequired || userHasRequiredPermissions || userIsFromAllowedType;
+
 	return {
 		isDropdownOpen,
 		isActive,
+		shouldShowNavLink,
 		handleNavLinksRouting
 	};
 };

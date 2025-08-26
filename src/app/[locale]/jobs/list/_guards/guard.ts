@@ -16,5 +16,5 @@ export const isAllowedToAccessEmployerJobsList = ({
 	// 	const {type, permissions} = user;
 	// }
 
-	return false;
+	return true;
 };

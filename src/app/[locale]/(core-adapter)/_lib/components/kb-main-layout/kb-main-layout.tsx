@@ -8,7 +8,7 @@ import {useTranslations} from 'next-intl';
 import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
 import {useCurrentUser} from '@providers/current-user-provider';
 import {getMainNavLinks} from './utils/nav-links';
-import KbMainNavigationLinks from './kb-main-navigation-links';
+import KbMainNavigationLinks from './kb-main-navigation-links/kb-main-navigation-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import KbMainLayoutContent from './kb-main-layout-content';
 import {useScreen} from '@bloovo/web-core/hooks';
@@ -20,22 +20,21 @@ import {
 import {useUserPermissions} from '@/providers/user/user-permissions-provider';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
-const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children}) => {
+const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
 	const {user} = useCurrentUser();
 	const {permissions} = useUserPermissions();
 	const {isXXLScreen} = useScreen();
-
 	const userData = {...user, permissions} as IUserLoginData;
 	const navList = getMainNavLinks({t, user: userData});
-	const [opened, {toggle}] = useDisclosure();
+	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const isMoreThanXXLScreen =
 		!isNullable({value: isXXLScreen}) && !isXXLScreen;
 
 	const navbarConfiguration = {
 		width: 84,
-		breakpoint: 'md',
-		collapsed: {mobile: !opened}
+		breakpoint: isNavbarOpened ? '' : 'md',
+		collapsed: {mobile: !isNavbarOpened}
 	};
 
 	return (
@@ -49,15 +48,24 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children}) => {
 		>
 			<AppShell.Header>
 				<Container size={SCREEN_BREAK_POINTS_NUMBERS.xxl}>
-					<KbMainHeader opened={opened} toggle={toggle} />
+					<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 				</Container>
 			</AppShell.Header>
-			<AppShell.Navbar display={!isMoreThanXXLScreen ? 'flex' : 'none'}>
-				<KbMainNavigationLinks navList={navList} />
+			<AppShell.Navbar
+				display={!isMoreThanXXLScreen ? 'flex' : 'none'}
+				w="84"
+			>
+				<KbMainNavigationLinks
+					isNavbarOpened={isNavbarOpened}
+					navList={navList}
+					subItems={subItems}
+				/>
 			</AppShell.Navbar>
+
 			<AppShell.Main bg="body">
 				<KbMainLayoutContent
 					isMoreThanXXLScreen={isMoreThanXXLScreen}
+					subItems={subItems}
 					navList={navList}
 				>
 					{children}
