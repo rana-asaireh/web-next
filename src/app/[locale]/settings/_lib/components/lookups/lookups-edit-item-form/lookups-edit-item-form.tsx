@@ -2,26 +2,51 @@
 
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {KbModal} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbModal} from '@bloovo/web-core/ui';
 import {removeEmptyFields} from '@bloovo/web-core/utils';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
+import useDropdownItemActions from '@settings/_lib/hooks/use-dropdown-item-actions';
+import {Stack, Text} from '@mantine/core';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 
 const EditLookupsItemForm = ({
 	close,
 	t,
 	formInputsSchema,
 	SubmitFormComponent,
-	opened
+	opened,
+	item,
+	lookupType
 }: ILookupModalDefaultProps): React.ReactNode => {
-	const schemaForm = formInputsSchema({t});
-	const handleAdd = async (fieldData: FieldValues): Promise<void> => {
-		removeEmptyFields({data: fieldData});
-	};
-	const methods = useZodForm({
-		inputSchema: schemaForm
+	const schemaForm = formInputsSchema({
+		t,
+		lookupType: lookupType as string
 	});
+	const {editItem, loading, error} = useDropdownItemActions({
+		item,
+		schema: schemaForm,
+		t,
+		close
+	});
+
+	const methods = useZodForm({
+		inputSchema: schemaForm,
+		defaultValues: {
+			...item?._source,
+			_id: item?._id,
+			show_on_map: item?._source?.show_on_map ? [SHOW_ON_MAP_KEY] : []
+		}
+	});
+
+	const handleEditLookupItem = async (
+		fieldData: FieldValues
+	): Promise<void> => {
+		removeEmptyFields({data: fieldData});
+		await editItem({id: fieldData._id, fieldData});
+	};
 
 	return (
 		<FormProvider {...methods}>
@@ -31,17 +56,27 @@ const EditLookupsItemForm = ({
 					growSubmitButtons: true,
 					submitLabel: t('submit'),
 					closeLabel: t('cancel'),
-					title: t('add_new')
+					title: t('update')
 				}}
+				isModalFooterDisabled={loading}
 				opened={opened}
 				setOpened={close}
 				onSubmitClick={methods.handleSubmit(
-					handleAdd,
+					handleEditLookupItem,
 					handleFormErrors
 				)}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
-				<SubmitFormComponent schemaForm={schemaForm} />
+				<Stack>
+					<SubmitFormComponent schemaForm={schemaForm} />
+					{error?.message && (
+						<KbBlockquoteMessage>
+							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+								{error.message}
+							</Text>
+						</KbBlockquoteMessage>
+					)}
+				</Stack>
 			</KbModal>
 		</FormProvider>
 	);

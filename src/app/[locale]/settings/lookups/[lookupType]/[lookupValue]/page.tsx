@@ -1,24 +1,23 @@
 'use client';
 
-import {ReactNode, use, useState} from 'react';
+import {ReactNode, use} from 'react';
 import {useTranslations} from 'next-intl';
 import LookupsListWrapper from '@settings/_lib/components/lookups/lookups-list-wrapper/lookups-list-wrapper';
 import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticHit} from '@settings/_lib/models/lookups.interface';
+import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
 
 const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
 }): ReactNode => {
 	const t = useTranslations('lookups');
-	const [openAdd, setOpenAdd] = useState(false);
-	const [openEdit, setOpenEdit] = useState(false);
-	const [selectedItem, setSelectedItem] = useState<IKbListCardItem | null>(
-		null
-	);
 	const {lookupType, lookupValue} = useParams() ?? {};
+	const normalizeType = normalizeString({text: lookupType as string});
+
 	const {
+		isDragList,
 		requiredPermissions,
 		AddFormComponent,
 		EditFormComponent,
@@ -27,13 +26,29 @@ const LookupsPage = (props: {
 		formInputsSchema
 	} =
 		getDropdownItemConfig({
-			lookupType: normalizeString({text: lookupType as string}),
-			lookupValue: normalizeString({text: lookupValue as string})
+			lookupType: normalizeType,
+			lookupValue: lookupValue as string
 		}) || {};
+
+	const {
+		openAdd,
+		openEdit,
+		selectedItem,
+		setOpenAdd,
+		setOpenEdit,
+		setSelectedItem,
+		handleDelete,
+		handleReorder
+	} = useDropdownValues({
+		searchParams: use(props.searchParams),
+		t,
+		isDragList
+	});
 
 	return (
 		<>
 			<LookupsListWrapper
+				isDragList={isDragList}
 				searchParams={use(props.searchParams)}
 				requiredPermissions={requiredPermissions}
 				t={t}
@@ -43,12 +58,15 @@ const LookupsPage = (props: {
 					setSelectedItem(item);
 					setOpenEdit(true);
 				}}
+				onClickDeleteButton={handleDelete}
+				onReorder={handleReorder}
 			/>
 
 			{AddFormComponent && openAdd && (
 				<AddFormComponent
 					t={t}
 					opened={openAdd}
+					lookupType={normalizeType}
 					close={() => setOpenAdd(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitForm}
@@ -60,7 +78,8 @@ const LookupsPage = (props: {
 					t={t}
 					opened={openEdit}
 					close={() => setOpenEdit(false)}
-					item={selectedItem as IKbListCardItem}
+					item={selectedItem as IElasticHit}
+					lookupType={normalizeType}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitForm}
 				/>

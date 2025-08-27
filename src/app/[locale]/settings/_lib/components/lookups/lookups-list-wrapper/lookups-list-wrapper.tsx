@@ -1,125 +1,129 @@
 'use client';
 
-import {Box, Flex, Grid, GridCol, Stack} from '@mantine/core';
+import {Box, Divider, Flex, Grid, GridCol, Stack, Text} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
+import {
+	KbListSecondaryCardLoading,
+	KbNoResultWrapper,
+	KbDraggableList
+} from '@bloovo/web-core/ui';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {IconArrowsMove} from '@tabler/icons-react';
+import LookupsCustomItemCard from '../lookups-custom-item-card/lookups-custom-item-card';
 import {
 	IDropdownLookupListWrapper,
 	IElasticHit
 } from '@settings/_lib/models/lookups.interface';
-import {
-	KbListSecondaryCardLoading,
-	KbNoResultWrapper,
-	IKbListCardItem,
-	TranslationDetails
-} from '@bloovo/web-core/ui';
-import {
-	convertSearchParamsToQueryString,
-	getFieldTranslation
-} from '@bloovo/web-core/utils';
-import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
-import {useLocale} from 'next-intl';
+import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 
 const LookupListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
+	isDragList = false,
 	t,
 	onClickAddButton,
 	onClickEditButton,
 	onClickDeleteButton,
+	onReorder,
 	ListComponent
 }: IDropdownLookupListWrapper): React.ReactNode => {
-	const locale = useLocale().toUpperCase();
-	const queryString = convertSearchParamsToQueryString({searchParams});
-	const {data, isLoading, url, lookupType, deleteItem} = useDropdownValues({
-		searchParams
+	const {
+		queryString,
+		data,
+		url,
+		isLoading,
+		lookupDocsList,
+		items,
+		setItems,
+		buildSharedProps
+	} = useLookupListWrapper({
+		searchParams,
+		icon,
+		requiredPermissions,
+		isDragList,
+		t,
+		onClickEditButton,
+		onClickDeleteButton
 	});
 
-	const lookupDocsList = data?.docs;
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
-
-	const handleDelete = async ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => {
-		await deleteItem({id: item?._id, restore: actionType !== 'delete'});
-	};
-
 	return (
-		<Stack>
+		<Stack gap="xs">
 			<LookupsListHeader
 				t={t}
 				onClickAddButton={onClickAddButton}
-				revalidateApiKey={url}
+				revalidateApiKey={url as string}
 				requiredPermissions={requiredPermissions?.add}
 			/>
 
 			{isLoading && <KbListSecondaryCardLoading />}
 
-			{lookupDocsList && !!lookupDocsList?.length && (
-				<Grid gutter="sm">
-					{lookupDocsList?.map((item: IElasticHit) => {
-						const source = item?._source;
-
-						return (
+			{isDragList
+				? !!items.length && (
+					<KbDraggableList<IElasticHit>
+						items={items}
+						onReorder={(newItems) => {
+							setItems(newItems);
+							if (onReorder)
+								onReorder({
+									newItems,
+									originalItems: lookupDocsList
+								});
+						}}
+						getId={(item) => item._id}
+						dragOnWholeItem={true}
+						renderDragItem={(listeners, attributes) => (
+							<Flex
+								{...listeners}
+								{...attributes}
+								align="center"
+								p="xs"
+								style={{cursor: 'move'}}
+							>
+								<IconArrowsMove size={16} />
+							</Flex>
+						)}
+						renderItem={(item, index, handle) => (
+							<LookupsCustomItemCard key={item._id}>
+								<Flex align="center" gap="md">
+									<Flex gap={3}>
+										{handle}
+										<Text fz="xl">{index + 1}</Text>
+									</Flex>
+									<Divider orientation="vertical" />
+									<ListComponent
+										{...buildSharedProps({item})}
+									/>
+								</Flex>
+							</LookupsCustomItemCard>
+						)}
+					/>
+				)
+				: !!lookupDocsList.length && (
+					<Grid gutter="sm">
+						{lookupDocsList.map((item: IElasticHit) => (
 							<GridCol span={{sm: 6, lg: 4}} key={item._id}>
 								<ListComponent
-									item={item}
-									icon={icon}
-									title={
-										source?.name ||
-										getFieldTranslation({
-											field: source,
-											translationKey:
-												lookupType as keyof TranslationDetails,
-											locale
-										})
-									}
-									requiredPermissions={{
-										edit: requiredPermissions?.edit as string[],
-										deleteRestore:
-											requiredPermissions?.deleteRestore as string[],
-										add: requiredPermissions?.add as string[]
-									}}
-									t={t}
-									onClickEditButton={() =>
-										onClickEditButton?.({
-											item: item as IKbListCardItem
-										})
-									}
-									onClickDeleteButton={
-										onClickDeleteButton || handleDelete
-									}
-									allowedUserTypes={[USER_TYPE.ADMIN]}
-									hasPermission={hasPermission}
-									isAllowedUserTypeToPerformAction={
-										isAllowedUserTypeToPerformAction
-									}
+									{...buildSharedProps({item})}
 								/>
 							</GridCol>
-						);
-					})}
-				</Grid>
-			)}
+						))}
+					</Grid>
+				)}
 
-			{!isLoading && !lookupDocsList?.length && (
+			{!isLoading && !lookupDocsList.length && (
 				<Box h={{xs: '70vh'}}>
 					<KbNoResultWrapper />
 				</Box>
 			)}
 
-			{!!data?.pages && (
+			{!isLoading &&
+				!!data?.pages &&
+				lookupDocsList?.length < data?.totalDocs && (
 				<Flex justify="flex-end" mt="lg">
 					<KbPagination
-						page={data?.page}
 						pages={data?.pages}
+						page={data?.page}
 						queryString={queryString}
 					/>
 				</Flex>

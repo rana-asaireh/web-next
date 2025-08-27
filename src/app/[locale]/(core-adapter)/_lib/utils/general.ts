@@ -108,3 +108,16 @@ export const normalizeString = ({
 
 	return text.replaceAll(searchValue, replaceValue);
 };
+
+/**
+ * Capitalizes the first letter of a given string.
+ *
+ * @param param0 - An object containing the string to capitalize.
+ * @param param0.str - The string whose first letter will be capitalized.
+ * @returns The input string with its first letter capitalized. If the input is empty or falsy, returns it as is.
+ */
+export const capitalizeFirstLetter = ({str}: {str: string}): string => {
+	if (!str) return str;
+
+	return str.charAt(0).toUpperCase() + str.slice(1);
+};
