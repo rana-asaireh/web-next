@@ -9,7 +9,11 @@ import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extende
 import {useCurrentUser} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {useError} from '@bloovo/web-core/hooks';
-import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {
+	Errors,
+	LANGUAGES_ABBREVIATION,
+	UserType
+} from '@bloovo/web-core/models';
 import {IKbOption} from '@bloovo/web-core/ui';
 import {
 	appendQueryParam,
@@ -17,7 +21,6 @@ import {
 	kbFetch
 } from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
-import {UserType} from '@users/_lib/models/user.type';
 
 const useInviteCandidateToJob = ({
 	candidateSourceToApplyInvite

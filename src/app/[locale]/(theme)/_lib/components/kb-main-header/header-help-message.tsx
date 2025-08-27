@@ -16,7 +16,7 @@ const HeaderHelpMessages = (): ReactNode => {
 		<>
 			<ThemeIcon
 				radius="xl"
-				size="md"
+				size={35}
 				bg="misc.0"
 				onClick={open}
 				c="black"

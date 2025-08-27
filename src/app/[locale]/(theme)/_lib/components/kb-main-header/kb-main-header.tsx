@@ -20,12 +20,12 @@ const KbMainHeader = ({
 	const accessToken = !!user?.accessToken;
 
 	return (
-		<Box mah="95px" mx="0" py="sm">
-			<Group justify="space-between" align="center">
+		<Flex align="center" mx="0">
+			<Flex justify="space-between" h="77" align="center" w="100%">
 				<Group>
 					{toggle && (
 						<ActionIcon
-							hiddenFrom="lg"
+							hiddenFrom="md"
 							color="misc.2"
 							radius="md"
 							size="sm"
@@ -62,8 +62,8 @@ const KbMainHeader = ({
 						)}
 					</Box>
 				)}
-			</Group>
-		</Box>
+			</Flex>
+		</Flex>
 	);
 };
 

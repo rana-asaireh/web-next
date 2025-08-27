@@ -4,7 +4,7 @@ import React, {ReactNode} from 'react';
 import {Box, Flex, ThemeIcon} from '@mantine/core';
 import {IconX} from '@tabler/icons-react';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
-import HeaderUserInfo from './header-user-menu-info';
+import HeaderUserMenuInfo from './header-user-menu-info';
 import {useCurrentUser} from '@providers/current-user-provider';
 
 const HeaderUserMenuMobileHeaderDrawer = ({
@@ -37,11 +37,12 @@ const HeaderUserMenuMobileHeaderDrawer = ({
 					<IconX size={20} />
 				</ThemeIcon>
 			</Flex>
-			<HeaderUserInfo
+			<HeaderUserMenuInfo
 				userName={full_name || ''}
 				userType={userType}
 				isLoading={loading}
 				maxWidth={'100%'}
+				roleColor={'misc.1'}
 			/>
 		</Box>
 	);

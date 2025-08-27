@@ -13,14 +13,17 @@ export interface INavItem {
 
 export interface IKbMainLayoutProps {
 	children: React.ReactNode;
+	subItems?: INavItem[];
 }
 
 export interface IKbMainLayoutChildProps {
 	navList: INavItem[];
+	isNavbarOpened?: boolean;
+	subItems?: INavItem[];
 }
 export interface IKbMainLayoutContentProps extends IKbMainLayoutProps {
-	navList: INavItem[];
 	isMoreThanXXLScreen: boolean;
+	navList: INavItem[];
 }
 
 export interface NavLinkItemProps {
@@ -38,5 +41,6 @@ export interface NavLinkItemProps {
 export interface IUseKbMainLayoutNavigation {
 	isDropdownOpen: boolean;
 	isActive: boolean;
+	shouldShowNavLink: boolean;
 	handleNavLinksRouting: () => void;
 }

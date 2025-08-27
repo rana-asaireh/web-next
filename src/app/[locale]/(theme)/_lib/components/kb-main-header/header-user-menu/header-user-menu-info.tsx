@@ -7,7 +7,8 @@ const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 	userName,
 	userType,
 	maxWidth = '128',
-	isLoading
+	isLoading,
+	roleColor = 'misc.9'
 }): ReactNode => {
 	return (
 		<>
@@ -27,7 +28,7 @@ const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 							w={128}
 							multiline
 						>
-							<Text fz="sm" c="misc.9" truncate>
+							<Text fz="sm" c={roleColor} truncate>
 								{userType}
 							</Text>
 						</Tooltip>

@@ -35,7 +35,11 @@
 			"@core-adapter/*": ["./src/app/[locale]/(core-adapter)/*"],
 			"@notifications/*": ["./src/app/[locale]/(notifications)/*"],
 			"@providers/*": ["./src/providers/*"],
-			"@theme/*": ["./src/app/[locale]/(theme)/*"]
+			"@folders/*": ["./src/app/[locale]/folders/*"],
+			"@theme/*": ["./src/app/[locale]/(theme)/*"],
+			"@agency/*": ["./src/app/[locale]/agency/*"],
+			"@career/*": ["./src/app/[locale]/career-fair-events/*"],
+
 		},
 		"types": ["jest", "@testing-library/jest-dom"],
 		"target": "ES2017"

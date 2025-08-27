@@ -12,7 +12,7 @@ import {
 	Text
 } from '@mantine/core';
 import {useCurrentUser} from '@providers/current-user-provider';
-import HeaderUserInfo from './header-user-menu-info';
+import HeaderUserMenuInfo from './header-user-menu-info';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import {
 	IAdminUserData,
@@ -80,7 +80,7 @@ const HeaderUserMenu = (): ReactNode => {
 		<Menu width="target" offset={20} onClose={resetExpandedKey}>
 			<MenuTarget>
 				<Group gap="md" className="cursor-pointer">
-					<HeaderUserInfo
+					<HeaderUserMenuInfo
 						userName={name || ''}
 						userType={userType}
 						isLoading={loading}

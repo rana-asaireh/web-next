@@ -1,31 +1,37 @@
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-
+// Utility function to determine styles for active side menu links
 export const getActiveSideMenuLink = ({
 	isActive = false,
-	isOpenNav = false,
-	isSubMenu = false
+	isOpenNav = false
 }: {
 	isActive: boolean;
 	isOpenNav?: boolean;
-	isSubMenu?: boolean;
 }): {
 	activeColor: string;
-	activeFontWeight: 'bold' | 'normal';
+	activeFontWeight: string;
 	activeBackground: string;
+	subMenuActiveColor: string;
+	subMenuActiveBackground: string;
+	subMenuItemsActiveBackground: string;
 } => {
-	const isActiveOrOpen = isOpenNav || isActive;
-	const activeColor = isActiveOrOpen
-		? LAYOUT_COLORS.HEADING
-		: LAYOUT_COLORS.SUB_HEADING;
-	const activeFontWeight = isActiveOrOpen ? 'bold' : 'normal';
-	const activeBackground =
-		isActiveOrOpen && !isSubMenu
-			? LAYOUT_COLORS.MENU
-			: 'var(--mantine-color-white)';
+	const isActiveOrOpen = isActive || isOpenNav;
 
-	return {
-		activeColor,
-		activeFontWeight,
-		activeBackground
+	const activeStyles = {
+		activeColor: 'primary',
+		activeFontWeight: 'bolder',
+		activeBackground: 'primary.1',
+		subMenuActiveColor: 'white',
+		subMenuActiveBackground: 'primary',
+		subMenuItemsActiveBackground: 'primary.3'
 	};
+
+	const inactiveStyles = {
+		activeColor: 'misc.9',
+		activeFontWeight: 'normal',
+		activeBackground: '',
+		subMenuActiveColor: 'misc.9',
+		subMenuActiveBackground: '',
+		subMenuItemsActiveBackground: ''
+	};
+
+	return isActiveOrOpen ? activeStyles : inactiveStyles;
 };

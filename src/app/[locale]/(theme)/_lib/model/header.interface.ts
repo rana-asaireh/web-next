@@ -38,6 +38,7 @@ export interface IHeaderUserInfo {
 	userName: string;
 	userType?: string;
 	maxWidth?: string;
+	roleColor?: string;
 	isLoading: boolean;
 }
 

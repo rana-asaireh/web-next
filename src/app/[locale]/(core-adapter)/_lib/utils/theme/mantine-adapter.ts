@@ -16,7 +16,6 @@ import {
 	radiusValues
 } from './theme.constant';
 
-//SETUP:: Customize your theme
 export const mantineCustomTheme: MantineThemeOverride = {
 	fontSizes,
 	radius: radiusValues,

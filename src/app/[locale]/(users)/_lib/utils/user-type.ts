@@ -1,4 +1,4 @@
-import {UserType} from '@users/_lib/models/user.type';
+import {UserType} from '@bloovo/web-core/models';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IRole} from '@users/_lib/models/user-data.interface';
