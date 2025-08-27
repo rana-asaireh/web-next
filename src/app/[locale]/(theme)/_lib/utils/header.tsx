@@ -10,10 +10,11 @@ import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
+import {redirectToAngularPage} from '@users/_lib/utils/user';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {isJobSeeker} from '@users/_lib/utils/user-type';
 
 export const getHeaderLanguageSelectorSchema = ({
@@ -71,7 +72,14 @@ export const getUserMenuItems = ({
 	delegationFeature,
 	isProfileCompleted,
 	userType,
-	t
+	isDelegated,
+	refreshToken,
+	isAdminPath,
+	userId,
+	t,
+	switchUser,
+	delegateUser,
+	redirectToDefaultPage
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const isJobseeker = isJobSeeker({userType});
 
@@ -83,9 +91,7 @@ export const getUserMenuItems = ({
 				: t('switch_to_jobseeker'),
 			icon: <IconEyeFilled size={18} />,
 			show: isJobseekerViewShown,
-			onClick: () => {
-				alert('Switch User Clicked');
-			}
+			onClick: switchUser
 		},
 		{
 			key: 'delegations',
@@ -96,22 +102,30 @@ export const getUserMenuItems = ({
 				!!delegationUsers?.length &&
 				delegationFeature
 			),
-			subItems: delegationUsers?.map((delegation) => ({
-				key: delegation.user._id,
-				label: delegation.user?.full_name,
-				onClick: () => {
-					alert('Delegation Clicked');
-				}
-			}))
+			subItems: [
+				...(isDelegated
+					? [
+						{
+							key: 'mainAccount',
+							label: t('back_to_my_account'),
+							onClick: () =>
+								delegateUser({userId: 'mainAccount'})
+						}
+					]
+					: []),
+				...(delegationUsers?.map(({user: {_id, full_name}}) => ({
+					key: _id,
+					label: full_name,
+					onClick: () => delegateUser({userId: _id})
+				})) ?? [])
+			]
 		},
 		{
 			key: 'toSystem',
 			label: t('to_the_system'),
 			icon: <IconHome2 size={18} />,
-			show: !isJobseeker && userType !== USER_TYPE?.ADMIN,
-			onClick: () => {
-				alert('To System Clicked');
-			}
+			show: !isJobseeker && !isAdminPath && userType === USER_TYPE.ADMIN,
+			onClick: () => redirectToDefaultPage({userType: USER_TYPE.ADMIN})
 		},
 		{
 			key: 'profile',
@@ -119,7 +133,7 @@ export const getUserMenuItems = ({
 			icon: <IconUserFilled size={18} />,
 			show: isJobseeker,
 			onClick: () => {
-				alert('Profile Clicked');
+				redirectToDefaultPage({userType: USER_TYPE.JOBSEEKER});
 			}
 		},
 		{
@@ -128,7 +142,7 @@ export const getUserMenuItems = ({
 			icon: <IconSettings size={18} />,
 			show: !isJobseeker || !!isProfileCompleted,
 			onClick() {
-				alert('Settings Clicked');
+				redirectToAngularPage({link: '/user-settings/change-password'});
 			}
 		},
 		{
@@ -136,7 +150,7 @@ export const getUserMenuItems = ({
 			label: t('sign_out'),
 			icon: <IconLogout2 size={18} />,
 			show: true,
-			onClick: logout
+			onClick: () => logout({userId: userId, refreshToken: refreshToken})
 		}
 	];
 };

@@ -1,7 +1,7 @@
 import {UserType} from '@users/_lib/models/user.type';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {Role} from '@users/_lib/models/user-data.interface';
+import {IRole} from '@users/_lib/models/user-data.interface';
 import {ITranslations} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
@@ -41,14 +41,16 @@ export const getUserRoleType = ({
 	locale,
 	t
 }: {
-	roles?: {name: string; translations: ITranslations}[] | Role[];
+	roles?: {name: string; translations: ITranslations}[] | IRole[];
 	userType?: string;
 	locale: string;
 	t: ITranslateFunction;
 }): string => {
 	return roles?.length
-		? (roles as Role[])
-			.map((role: Role) => getFieldTranslation({locale, field: role}))
+		? (roles as IRole[])
+			.map((role: IRole) =>
+				getFieldTranslation({locale, field: role})
+			)
 			.join(', ')
 		: t(userType?.toLowerCase() || '');
 };

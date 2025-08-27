@@ -22,9 +22,16 @@ export interface IGetUserMenuItems {
 	isJobseekerViewShown: boolean;
 	delegationUsers?: IDelegatedUsers[];
 	delegationFeature?: boolean;
-	isProfileCompleted: boolean;
-	userType?: UserType;
+	isProfileCompleted?: boolean;
+	userType: UserType;
+	isDelegated?: boolean;
+	refreshToken: string;
+	userId: string;
+	isAdminPath: boolean;
 	t: ITranslateFunction;
+	switchUser: () => Promise<void>;
+	redirectToDefaultPage: ({userType}: {userType: UserType}) => void;
+	delegateUser: ({userId}: {userId: string}) => Promise<void>;
 }
 
 export interface IHeaderUserInfo {
@@ -34,10 +41,12 @@ export interface IHeaderUserInfo {
 	isLoading: boolean;
 }
 
-export interface IHeaderHelpMessages {
-	id: string;
-	titleKey: string;
-	descriptionKey: string;
-	listItems?: string[];
-	showOnlyWhenDefaultAuth?: boolean;
+export interface IUseHeaderLgMenuReturn {
+	expandedKey: string | null;
+	handleMenuItemClick: (itemKey: string) => void;
+	getArrowDirection: (
+		itemKey: string,
+		hasSubItems: boolean
+	) => string | undefined;
+	resetExpandedKey: () => void;
 }
