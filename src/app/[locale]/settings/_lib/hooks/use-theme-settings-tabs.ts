@@ -2,7 +2,7 @@
 
 import {useTranslations} from 'next-intl';
 import {usePathname} from 'next/navigation';
-import {getThemeTabs} from '../utils/logo-and-theme-schema';
+import {getThemeTabs} from '../utils/logo-and-theme';
 import {IUseThemeSettingsTabs} from '../models/theme';
 
 export const useThemeSettingsTabs = (): IUseThemeSettingsTabs => {

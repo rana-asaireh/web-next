@@ -4,10 +4,7 @@ import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {Flex, Grid, GridCol, SimpleGrid} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {
-	ILogoAndThemeFormProps,
-	ILogoAndThemeFormValues
-} from '@settings/_lib/models/theme';
+import {ILogoAndThemeFormProps} from '@settings/_lib/models/theme';
 import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
 import ThemeColorBox from '@settings/_lib/components/theme-settings/theme-color-box';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
@@ -19,24 +16,8 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	selectedLanguage,
 	onSubmit
 }) => {
-	const {
-		methods,
-		inputSchema,
-		isDefaultLanguage,
-		t,
-		prepareLogoData,
-		setDefaultLanguageLogoError
-	} = useLogoAndThemeForm({websiteSettings, selectedLanguage});
-
-	const handleFormSubmit = ({data}: {data: ILogoAndThemeFormValues}) => {
-		const logo = prepareLogoData();
-		const hasError = setDefaultLanguageLogoError();
-		if (hasError) {
-			return;
-		}
-		const payload = {...data, logo};
-		onSubmit({data: payload});
-	};
+	const {methods, inputSchema, isDefaultLanguage, t, handleFormSubmit} =
+		useLogoAndThemeForm({websiteSettings, selectedLanguage, onSubmit});
 
 	return (
 		<FormProvider {...methods}>

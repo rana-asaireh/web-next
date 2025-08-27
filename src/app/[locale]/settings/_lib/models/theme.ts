@@ -32,15 +32,15 @@ export interface IUpdateThemePayload
 export interface IUseLogoAndThemeFormProps {
 	websiteSettings?: IWebsiteSettings;
 	selectedLanguage?: string;
+	onSubmit: ({data}: {data: IUpdateThemePayload}) => void;
 }
 export interface IUseLogoAndThemeForm {
 	methods: UseFormReturn<ILogoAndThemeFormValues>;
 	inputSchema: InputSchema[];
 	isDefaultLanguage: boolean;
-	t: ITranslateFunction;
-	prepareLogoData: () => ILogoTheme | undefined;
-	setDefaultLanguageLogoError: () => boolean;
 	defaultLanguage?: {abbreviation: string};
+	t: ITranslateFunction;
+	handleFormSubmit: ({data}: {data: ILogoAndThemeFormValues}) => void;
 }
 
 export interface ILogoAndThemeFormProps {

@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getLogoAndThemeInputSchema} from '@settings/_lib/utils/logo-and-theme-schema';
+import {getLogoAndThemeInputSchema} from '@/app/[locale]/settings/_lib/utils/logo-and-theme';
 import {
 	ILogoAndThemeFormValues,
 	IUseLogoAndThemeFormProps,
@@ -12,7 +12,8 @@ import {ILogoTheme} from '@/app/[locale]/(core-adapter)/_lib/model/website-setti
 
 export const useLogoAndThemeForm = ({
 	websiteSettings,
-	selectedLanguage
+	selectedLanguage,
+	onSubmit
 }: IUseLogoAndThemeFormProps): IUseLogoAndThemeForm => {
 	const t = useTranslations();
 	const {defaultLanguage} = useLanguages();
@@ -128,13 +129,22 @@ export const useLogoAndThemeForm = ({
 		return false;
 	};
 
+	const handleFormSubmit = ({data}: {data: ILogoAndThemeFormValues}) => {
+		const logo = prepareLogoData();
+		const hasError = setDefaultLanguageLogoError();
+		if (hasError) {
+			return;
+		}
+		const payload = {...data, logo};
+		onSubmit({data: payload});
+	};
+
 	return {
 		methods,
 		inputSchema,
 		isDefaultLanguage,
+		defaultLanguage,
 		t,
-		prepareLogoData,
-		setDefaultLanguageLogoError,
-		defaultLanguage
+		handleFormSubmit
 	};
 };
