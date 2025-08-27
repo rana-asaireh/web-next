@@ -1,19 +1,13 @@
 'use client';
 
-import {KbTabs} from '@bloovo/web-core/ui';
+import KbTabs from '@/app/[locale]/(core-adapter)/_lib/components/kb-tabs/kb-tabs';
 import {useThemeSettingsTabs} from '@settings/_lib/hooks/use-theme-settings-tabs';
 import {ReactNode} from 'react';
 
 const ThemeSettingsTabs = (): ReactNode => {
-	const {themeTabs, activeTab, handleTabChange} = useThemeSettingsTabs();
+	const {themeTabs, pathname} = useThemeSettingsTabs();
 
-	return (
-		<KbTabs
-			items={themeTabs}
-			value={activeTab}
-			onChange={handleTabChange}
-		/>
-	);
+	return <KbTabs tabs={themeTabs} pathname={pathname} />;
 };
 
 export default ThemeSettingsTabs;

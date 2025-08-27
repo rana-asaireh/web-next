@@ -55,12 +55,12 @@ export const getThemeTabs = ({
 		{
 			value: 'logo-and-theme',
 			label: t('theme_settings.logo_and_theme'),
-			href: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
+			path: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
 		},
 		{
 			value: 'website-social-media',
 			label: t('theme_settings.website_social_media'),
-			href: THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
+			path: THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
 		}
 	];
 };

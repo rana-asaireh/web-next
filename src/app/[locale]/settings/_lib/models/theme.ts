@@ -78,11 +78,10 @@ export interface IUseThemeColorBox {
 export interface IThemeTabsProps {
 	value: string;
 	label: string;
-	href: string;
+	path: string;
 }
 
 export interface IUseThemeSettingsTabs {
 	themeTabs: IThemeTabsProps[];
-	activeTab: string;
-	handleTabChange: ({value}: {value: string}) => void;
+	pathname: string;
 }

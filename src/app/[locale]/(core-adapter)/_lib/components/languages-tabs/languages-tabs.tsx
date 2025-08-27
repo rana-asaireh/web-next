@@ -1,9 +1,9 @@
 'use client';
 
-import {KbTabs} from '@bloovo/web-core/ui';
 import {useLanguageTabs} from '@core-adapter/_lib/hooks/use-language-tabs';
 import LanguagesTabsLoading from './language-tabs-loading';
 import {ReactNode} from 'react';
+import KbTabs from '../kb-tabs/kb-tabs';
 
 const LanguagesTabs = ({
 	onLanguageChange
@@ -23,9 +23,9 @@ const LanguagesTabs = ({
 
 	return (
 		<KbTabs
-			items={languagesTabs}
-			value={selectedLanguage || ''}
-			onChange={({value}) => handleLanguageChange({languageAbbr: value})}
+			tabs={languagesTabs}
+			activeTab={selectedLanguage || ''}
+			onTabChange={(value) => handleLanguageChange({languageAbbr: value})}
 		/>
 	);
 };
