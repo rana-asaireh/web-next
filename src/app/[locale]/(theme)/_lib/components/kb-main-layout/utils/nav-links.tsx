@@ -18,11 +18,11 @@ import {
 	ADMIN_DASHBOARD_ROUTES
 } from '@dashboard/_lib/constants/constants';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import {INavItem} from '@core-adapter/_lib/components/kb-main-layout/models/kb-main-layout.interface';
+import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {INavItem} from '../models/kb-main-layout.interface';
 
 export const getNavLinks = ({
 	t,
@@ -49,7 +49,7 @@ export const getNavLinks = ({
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user?.type),
-			requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW],
+			requiredPermissions: [USER_PERMISSIONS.VIEW_DASHBOARD],
 			allowedUserTypes: [],
 			routesToActivate: [
 				DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(user?.type),
@@ -60,7 +60,7 @@ export const getNavLinks = ({
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS_LIST(),
-			requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST],
+			requiredPermissions: [USER_PERMISSIONS.VIEW_JOBS],
 			allowedUserTypes: [],
 			routesToActivate: [
 				JOBS_ROUTES.SUGGESTED_CANDIDATE('[jobId]'),
@@ -74,7 +74,7 @@ export const getNavLinks = ({
 			label: t('candidate_search'),
 			icon: IconUserSearch,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			requiredPermissions: [USER_PERMISSIONS.CANDIDATE_SEARCH_LIST],
+			requiredPermissions: [USER_PERMISSIONS.SEARCH_CANDIDATES],
 			allowedUserTypes: allowedUserTypes,
 			routesToActivate: [
 				CANDIDATE_ROUTES.CANDIDATE_SEARCH_LIST,
@@ -113,6 +113,57 @@ export const getNavLinks = ({
 					label: t('password_and_security'),
 					route: SETTINGS_ROUTES.SECURITY,
 					routesToActivate: []
+				},
+				// {
+				// 	label: t('notification_settings'),
+				// 	route: SETTINGS_ROUTES.NOTIFICATION_SETTINGS
+				// },
+				{
+					label: t('employees'),
+					route: EMPLOYEES_SETTINGS_ROUTES.EMPLOYEES,
+					requiredPermissions: [USER_PERMISSIONS.VIEW_EMPLOYEES],
+					allowedUserTypes: [],
+					routesToActivate: [
+						EMPLOYEES_SETTINGS_ROUTES.NEW_EMPLOYEE,
+						EMPLOYEES_SETTINGS_ROUTES.EDIT_EMPLOYEE
+					]
+				},
+				{
+					label: t('job_templates'),
+					route: JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES,
+					requiredPermissions: [USER_PERMISSIONS.VIEW_JOB_TEMPLATES],
+					allowedUserTypes: [],
+					routesToActivate: [
+						JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE,
+						JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE
+					]
+				},
+				{
+					label: t('locations'),
+					route: LOOKUPS.LOCATIONS,
+					routesToActivate: [],
+					requiredPermissions: [USER_PERMISSIONS.VIEW_LOCATIONS],
+					allowedUserTypes: []
+				},
+				{
+					label: t('offer_settings'),
+					routesToActivate: [OFFER_SETTINGS_ROUTES.OFFER_LETTERS],
+					requiredPermissions: [USER_PERMISSIONS.VIEW_OFFER_LETTERS],
+					allowedUserTypes: [],
+					subItems: [
+						{
+							label: t('offer_letters'),
+							route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS,
+							allowedUserTypes: [],
+							requiredPermissions: [
+								USER_PERMISSIONS.VIEW_OFFER_LETTERS
+							],
+							routesToActivate: [
+								OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER,
+								OFFER_SETTINGS_ROUTES.EDIT_OFFER_LETTER
+							]
+						}
+					]
 				}
 			]
 		}

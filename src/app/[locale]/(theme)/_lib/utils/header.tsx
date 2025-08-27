@@ -10,13 +10,11 @@ import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {getRouteWithLocale} from './general';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {IRole} from '@users/_lib/models/user-data.interface';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {redirectToAngularPage} from '@/app/[locale]/(users)/_lib/utils/user';
+import {isJobSeeker} from '@users/_lib/utils/user-type';
 
 export const getHeaderLanguageSelectorSchema = ({
 	t,
@@ -27,19 +25,19 @@ export const getHeaderLanguageSelectorSchema = ({
 	openedMenu: boolean;
 	currentLang: {name: string};
 }): IKbButton => {
+	const color = openedMenu ? 'primary' : 'misc.2';
+	const variant = openedMenu ? 'filled' : 'outline';
+	const iconColor = openedMenu ? 'white' : 'misc.6';
+
 	return {
-		variant: openedMenu ? 'filled' : 'outline',
+		variant,
+		color,
 		size: 'md',
-		color: openedMenu ? 'primary' : 'misc.2',
 		rightSection: (
-			<IconCaretDown
-				size="8"
-				fill={openedMenu ? 'white' : 'misc.6'}
-				color={openedMenu ? 'white' : 'misc.6'}
-			/>
+			<IconCaretDown size="8" fill={iconColor} color={iconColor} />
 		),
 		children: (
-			<Text pe="xs" c={openedMenu ? 'white' : 'misc.6'}>
+			<Text pe="xs" c={iconColor}>
 				{t(currentLang?.name)}
 			</Text>
 		)
@@ -67,42 +65,15 @@ export const getAuthLinks = ({
 	}
 ];
 
-export const getUserRoleType = ({
-	roles,
-	userType,
-	locale,
-	t
-}: {
-	roles?: IRole[];
-	userType?: string;
-	locale: string;
-	t: ITranslateFunction;
-}): string => {
-	return roles?.length
-		? (roles as IRole[])
-			.map((role: IRole) =>
-				getFieldTranslation({locale, field: role})
-			)
-			.join(', ')
-		: t(userType?.toLowerCase() || '');
-};
-
 export const getUserMenuItems = ({
 	isJobseekerViewShown,
-	userDelegations,
+	delegationUsers,
 	delegationFeature,
 	isProfileCompleted,
 	userType,
-	isDelegated,
-	refreshToken,
-	isAdminPath,
-	userId,
-	t,
-	switchUser,
-	delegateUser,
-	redirectToDefaultPage
+	t
 }: IGetUserMenuItems): IUserMenuItem[] => {
-	const isJobseeker = userType === USER_TYPE?.JOBSEEKER;
+	const isJobseeker = isJobSeeker({userType});
 
 	return [
 		{
@@ -112,7 +83,9 @@ export const getUserMenuItems = ({
 				: t('switch_to_jobseeker'),
 			icon: <IconEyeFilled size={18} />,
 			show: isJobseekerViewShown,
-			onClick: switchUser
+			onClick: () => {
+				alert('Switch User Clicked');
+			}
 		},
 		{
 			key: 'delegations',
@@ -120,33 +93,25 @@ export const getUserMenuItems = ({
 			icon: <IconUserFilled size={18} />,
 			show: !!(
 				!isJobseeker &&
-				!!userDelegations?.length &&
+				!!delegationUsers?.length &&
 				delegationFeature
 			),
-			subItems: [
-				...(isDelegated
-					? [
-						{
-							key: 'mainAccount',
-							label: t('back_to_my_account'),
-							onClick: () =>
-								delegateUser({userId: 'mainAccount'})
-						}
-					]
-					: []),
-				...(userDelegations?.map(({user: {_id, full_name}}) => ({
-					key: _id,
-					label: full_name,
-					onClick: () => delegateUser({userId: _id})
-				})) ?? [])
-			]
+			subItems: delegationUsers?.map((delegation) => ({
+				key: delegation.user._id,
+				label: delegation.user?.full_name,
+				onClick: () => {
+					alert('Delegation Clicked');
+				}
+			}))
 		},
 		{
 			key: 'toSystem',
 			label: t('to_the_system'),
 			icon: <IconHome2 size={18} />,
-			show: !isJobseeker && !isAdminPath && userType === USER_TYPE.ADMIN,
-			onClick: () => redirectToDefaultPage({userType: USER_TYPE.ADMIN})
+			show: !isJobseeker && userType !== USER_TYPE?.ADMIN,
+			onClick: () => {
+				alert('To System Clicked');
+			}
 		},
 		{
 			key: 'profile',
@@ -154,7 +119,7 @@ export const getUserMenuItems = ({
 			icon: <IconUserFilled size={18} />,
 			show: isJobseeker,
 			onClick: () => {
-				redirectToDefaultPage({userType: USER_TYPE.JOBSEEKER});
+				alert('Profile Clicked');
 			}
 		},
 		{
@@ -163,7 +128,7 @@ export const getUserMenuItems = ({
 			icon: <IconSettings size={18} />,
 			show: !isJobseeker || !!isProfileCompleted,
 			onClick() {
-				redirectToAngularPage({link: '/user-settings/change-password'});
+				alert('Settings Clicked');
 			}
 		},
 		{
@@ -171,7 +136,7 @@ export const getUserMenuItems = ({
 			label: t('sign_out'),
 			icon: <IconLogout2 size={18} />,
 			show: true,
-			onClick: () => logout({userId: userId, refreshToken: refreshToken})
+			onClick: logout
 		}
 	];
 };

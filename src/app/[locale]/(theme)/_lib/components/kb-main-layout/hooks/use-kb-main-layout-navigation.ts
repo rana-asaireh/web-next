@@ -7,7 +7,7 @@ import {findMatchedDynamicRoute} from '@auth/_lib/guards';
 import {
 	INavItem,
 	IUseKbMainLayoutNavigation
-} from '@core-adapter/_lib/components/kb-main-layout/models/kb-main-layout.interface';
+} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {excludeLocaleFromPath, isClient} from '@bloovo/web-core/utils';
 
 const useKbMainLayoutNavigation = ({

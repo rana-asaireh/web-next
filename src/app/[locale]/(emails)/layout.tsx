@@ -1,7 +1,7 @@
 'use client';
 
 import {AppShell} from '@mantine/core';
-import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 
 import AuthFooter from '@auth/_lib/components/auth-layout/auth-layout-footer';
 import {ReactNode} from 'react';

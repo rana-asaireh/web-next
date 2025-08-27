@@ -3,7 +3,7 @@
 import React, {useMemo} from 'react';
 import {KbLogo as KbLogoCore, IKbLogo} from '@bloovo/web-core/ui';
 import {useRouter} from 'next/navigation';
-import {useWebsiteSettings} from '../../hooks/use-website-settings';
+import {useWebsiteSettings} from '../../../../settings/_lib/hooks/use-website-settings';
 import {useLocale} from 'next-intl';
 import {IconBuilding} from '@tabler/icons-react';
 import {Box} from '@mantine/core';

@@ -1,4 +1,6 @@
-export const HeaderHelpMessageList = [
+import {IHeaderHelpMessages} from '../model/header.interface';
+
+export const HeaderHelpMessageList: IHeaderHelpMessages[] = [
 	{
 		id: 'strong_password',
 		titleKey: 'create_strong_password',

@@ -4,7 +4,7 @@ import {AppShell, Container} from '@mantine/core';
 import AuthFooter from '@auth/_lib/components/auth-layout/auth-layout-footer';
 import React from 'react';
 import classes from '@auth/_lib/styles/auth-layout.module.css';
-import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 
 import {useScreen} from '@bloovo/web-core/hooks';
 

@@ -4,8 +4,8 @@ import {NavLinkItemProps} from './models/kb-main-layout.interface';
 import {IconChevronRight} from '@tabler/icons-react';
 import {IconSizeValues} from '@bloovo/web-core/theme';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {getActiveSideMenuLink} from '@core-adapter/_lib/components/kb-main-layout/utils/kb-main-layout';
-import useKbMainLayoutNavigation from '@core-adapter/_lib/components/kb-main-layout/hooks/use-kb-main-layout-navigation';
+import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-main-layout';
+import useKbMainLayoutNavigation from '@theme/_lib/components/kb-main-layout/hooks/use-kb-main-layout-navigation';
 
 const KbNavLink: React.FC<NavLinkItemProps> = ({
 	label,

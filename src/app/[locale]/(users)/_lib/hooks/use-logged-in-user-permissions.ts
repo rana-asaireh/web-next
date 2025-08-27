@@ -31,6 +31,7 @@ const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 		useKbFetch<IUserRolesPermissions>({
 			url: ROLES_PERMISSIONS_APIS.GET_LOGGED_USER_ROLES_PERMISSIONS,
 			shouldHitApi: isAllowedUserTypeToPerformAction({
+				// TODO:: Will removed later
 				userTypes: [USER_TYPE.EMPLOYEE]
 			})
 		});
