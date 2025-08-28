@@ -1,5 +1,8 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
+import {isAllowedToAccessDashboardCandidateAnalytics} from '@dashboard/candidate-analytics/_guards/guards';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {isAllowedToAccessDashboardJobAnalytics} from '../../job-analytics/_guards/guards';
 
 export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
@@ -8,13 +11,14 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search'
 };
 export const DASHBOARD_ROUTES = {
-	DASHBOARD: (userType?: UserType | undefined): string => {
-		switch (userType) {
-			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD;
-			default:
-				return '/dashboard';
+	DASHBOARD: (user?: IUserLoginData): string => {
+		if (isAllowedToAccessDashboardJobAnalytics({user})) {
+			return '/admin/dashboard/job-analytics';
+		} else if (isAllowedToAccessDashboardCandidateAnalytics({user})) {
+			return '/admin/dashboard/candidate-analytics';
 		}
+
+		return '/admin/dashboard/job-requisitions';
 	},
 	TOP_KEYWORDS_SEARCH: (userType?: UserType | undefined): string => {
 		switch (userType) {

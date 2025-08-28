@@ -2,14 +2,14 @@
 
 import React from 'react';
 import {AppShell, Container} from '@mantine/core';
-import PublicLayoutHeader from '@public-module/_lib/components/public-layout/public-layout-header';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 
 const PublicWithHeaderLayout: React.FC<{
 	children: React.ReactNode;
 }> = ({children}) => {
 	return (
 		<AppShell>
-			<PublicLayoutHeader />
+			<KbMainHeader />
 			<AppShell.Main bg="body" p="lg">
 				<Container size="xl">{children}</Container>
 			</AppShell.Main>

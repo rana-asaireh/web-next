@@ -9,8 +9,6 @@ const config: Config = {
 	moduleNameMapper: {
 		'^@/(.*)$': '<rootDir>/src/$1',
 		'^@app/(.*)$': '<rootDir>/src/app/$1',
-		'^@public/images/logos/jobbit-logo.webp$':
-			'<rootDir>/__mocks__/fileMock.js',
 		'^@public/(.*)$': '<rootDir>/public/$1',
 		'^next/font/local$': '<rootDir>/__mocks__/next/font/local.js',
 		'^next/font/google$': '<rootDir>/__mocks__/next/font/google.js',

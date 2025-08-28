@@ -5,7 +5,7 @@ import '@mantine/dropzone/styles.css';
 import '@mantine/notifications/styles.css';
 import 'react-international-phone/style.css';
 import './globals.css';
-import {DirectionProvider, MantineProvider} from '@mantine/core';
+import {DirectionProvider} from '@mantine/core';
 import {getMessages} from 'next-intl/server';
 import {Formats, NextIntlClientProvider} from 'next-intl';
 import {fsAlbert, roboto} from '@public/fonts/fonts';
@@ -14,12 +14,12 @@ import {JSX} from 'react';
 import KbToastTrigger from '@auth/_lib/utils/toast-trigger/toast-trigger';
 import {UserProvider} from '@/providers/current-user-provider';
 import FetchAdapters from '@core-adapter/_lib/components/fetch-adapters/fetch-adapters';
-import appTheme from '@core-adapter/_lib/utils/mantine-adapter';
 import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
 import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
 import {UserPermissionsProvider} from '@providers/user/user-permissions-provider';
+import {ThemeProvider} from '@/providers/theme-provider';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
@@ -62,7 +62,7 @@ export default async function RootLayout(
 					messages={messages}
 					formats={nextIntlFormats}
 				>
-					<MantineProvider theme={appTheme} forceColorScheme="light">
+					<ThemeProvider>
 						<FetchAdapters>
 							<DirectionProvider>
 								<UserProvider>
@@ -76,7 +76,7 @@ export default async function RootLayout(
 								</UserProvider>
 							</DirectionProvider>
 						</FetchAdapters>
-					</MantineProvider>
+					</ThemeProvider>
 				</NextIntlClientProvider>
 			</body>
 		</html>
