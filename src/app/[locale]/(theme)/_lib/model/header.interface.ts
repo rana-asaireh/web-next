@@ -23,7 +23,7 @@ export interface IGetUserMenuItems {
 	delegationUsersList?: IDelegatedUsers[];
 	isDelegationFeatureEnabled?: boolean;
 	isProfileCompleted: boolean;
-	userType?: UserType;
+	userType: UserType;
 	t: ITranslateFunction;
 }
 
