@@ -17,136 +17,136 @@ import {
 } from '../utils/lookups-schema';
 import LookupsSubmitFormWithMap from '../components/lookups/lookups-submit-form/lookups-submit-form-with-map';
 
-const PERMISSIONS = {
-	add: [],
-	edit: [],
-	deleteRestore: []
-}; //TODO:: permissions | implement later the correct permissions
+const PERMISSIONS = {add: [], edit: [], deleteRestore: []}; //TODO:: permissions | implement later the correct permissions
 
-// Shared config for all lookups
+// Reusable base config for any lookup entry
 const SHARED_LOOKUP_CONFIG = {
 	AddFormComponent: AddLookupsItemForm,
 	EditFormComponent: EditLookupsItemForm,
-	SubmitForm: LookupsSubmitForm,
+	SubmitFormComponent: LookupsSubmitForm,
 	ListComponent: KbListSecondaryCard,
 	formInputsSchema: getLookupSchemaForm,
 	requiredPermissions: PERMISSIONS,
 	isDragList: false
 };
 
-// All lookups that don’t need customization
-const SHARED_LOOKUPS_ITEMS = {
-	sectors: {name: 'sectors', ...SHARED_LOOKUP_CONFIG},
-	benefits: {name: 'benefits', ...SHARED_LOOKUP_CONFIG},
-	certificates: {name: 'certificates', ...SHARED_LOOKUP_CONFIG},
-	hospitals: {name: 'hospitals', ...SHARED_LOOKUP_CONFIG},
-	departments: {name: 'departments', ...SHARED_LOOKUP_CONFIG},
-	universities: {name: 'universities', ...SHARED_LOOKUP_CONFIG},
-	genders: {name: 'genders', ...SHARED_LOOKUP_CONFIG},
-	skills: {name: 'skills', ...SHARED_LOOKUP_CONFIG},
-	languages: {name: 'languages', ...SHARED_LOOKUP_CONFIG},
-	locations: {name: 'locations', ...SHARED_LOOKUP_CONFIG},
-	'age-groups': {name: 'age-groups', ...SHARED_LOOKUP_CONFIG},
-	'job-types': {name: 'job-types', ...SHARED_LOOKUP_CONFIG},
-	'rejection-reasons': {name: 'rejection-reasons', ...SHARED_LOOKUP_CONFIG},
-	'contract-types': {name: 'contract-types', ...SHARED_LOOKUP_CONFIG},
-	'study-majors': {name: 'study-majors', ...SHARED_LOOKUP_CONFIG},
+// SHARED (appear in BOTH Job Post & Job Seeker)
+const SHARED_LOOKUPS = {
+	sectors: {
+		name: 'sectors',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getSectorsSchema
+	},
+	'functional-area': {name: 'functional-area', ...SHARED_LOOKUP_CONFIG},
+	'countries-cities': {name: 'countries-cities', ...SHARED_LOOKUP_CONFIG},
 	'educational-levels': {
-		name: 'educational-levels',
+		name: 'education-levels',
 		...SHARED_LOOKUP_CONFIG,
 		isDragList: true
 	},
 	'experience-level': {
 		name: 'experience-level',
 		...SHARED_LOOKUP_CONFIG,
-		isDragList: true
+		isDragList: true,
+		formInputsSchema: getExperienceLevelSchema
 	},
-	'marital-status': {name: 'marital-status', ...SHARED_LOOKUP_CONFIG},
-	'visa-status': {name: 'visa-status', ...SHARED_LOOKUP_CONFIG},
-	'hiring-sources': {name: 'hiring-sources', ...SHARED_LOOKUP_CONFIG},
-	'hiring-types': {name: 'hiring-types', ...SHARED_LOOKUP_CONFIG},
+	genders: {
+		name: 'genders',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getWithNoteSchema
+	},
+	'marital-status': {
+		name: 'marital-status',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getWithNoteSchema
+	},
+	'visa-status': {
+		name: 'visa-status',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getWithNoteSchema
+	},
+	skills: {
+		name: 'skills',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getSkillsSchema
+	},
+	languages: {
+		name: 'languages',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getWithNoteSchema
+	},
+	'notice-periods': {name: 'notice-periods', ...SHARED_LOOKUP_CONFIG}
+};
+
+// JOB-POST SPECIAL ONLY (visible in Job Post sidebar)
+const JOB_POST_SPECIAL = {
+	departments: {name: 'departments', ...SHARED_LOOKUP_CONFIG},
+	benefits: {
+		name: 'benefits',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getBenefitsSchema
+	},
+	certificates: {
+		name: 'certificates',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getCertificatesSchema
+	},
+	'age-groups': {
+		name: 'age-groups',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getAgeGroupSchema
+	},
+	'rejection-reasons': {name: 'rejection-reasons', ...SHARED_LOOKUP_CONFIG},
+	hospitals: {
+		name: 'hospitals',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getHospitalsSchema,
+		SubmitFormComponent: LookupsSubmitFormWithMap
+	},
+	'contract-types': {name: 'contract-types', ...SHARED_LOOKUP_CONFIG},
+	'contract-periods': {name: 'contract-periods', ...SHARED_LOOKUP_CONFIG},
+	'job-types': {name: 'job-types', ...SHARED_LOOKUP_CONFIG}
+};
+
+// JOB-SEEKER SPECIAL ONLY (visible in Job Seeker sidebar)
+const JOB_SEEKER_SPECIAL = {
+	universities: {name: 'universities', ...SHARED_LOOKUP_CONFIG},
+	'study-majors': {
+		name: 'study-majors',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getStudyMajorsSchema
+	},
+	'hiring-sources': {
+		name: 'hiring-sources',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getWithNoteSchema
+	},
+	'hiring-types': {
+		name: 'hiring-types',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getWithNoteSchema
+	},
+	locations: {
+		name: 'locations',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getLocationsSchema,
+		SubmitFormComponent: LookupsSubmitFormWithMap
+	},
 	'expected-monthly-salary-percentage-ranges': {
 		name: 'expected-monthly-salary-percentage-ranges',
-		...SHARED_LOOKUP_CONFIG
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getAgeGroupSchema
 	}
 };
 
-// Final config with overrides for special cases
 export const LOOKUPS_VALUES_CONFIG = {
 	job_post: {
-		...SHARED_LOOKUPS_ITEMS,
-		sectors: {
-			...SHARED_LOOKUPS_ITEMS.sectors,
-			formInputsSchema: getSectorsSchema
-		},
-		benefits: {
-			...SHARED_LOOKUPS_ITEMS.benefits,
-			formInputsSchema: getBenefitsSchema
-		},
-		certificates: {
-			...SHARED_LOOKUPS_ITEMS.certificates,
-			formInputsSchema: getCertificatesSchema
-		},
-		'age-groups': {
-			...SHARED_LOOKUPS_ITEMS['age-groups'],
-			formInputsSchema: getAgeGroupSchema
-		},
-		hospitals: {
-			...SHARED_LOOKUPS_ITEMS.hospitals,
-			formInputsSchema: getHospitalsSchema,
-			SubmitForm: LookupsSubmitFormWithMap
-		}
+		...SHARED_LOOKUPS,
+		...JOB_POST_SPECIAL
 	},
-
 	job_seeker: {
-		...SHARED_LOOKUPS_ITEMS,
-		'study-majors': {
-			...SHARED_LOOKUPS_ITEMS['study-majors'],
-			formInputsSchema: getStudyMajorsSchema
-		},
-		'experience-level': {
-			...SHARED_LOOKUPS_ITEMS['experience-level'],
-			formInputsSchema: getExperienceLevelSchema
-		},
-		genders: {
-			...SHARED_LOOKUPS_ITEMS.genders,
-			formInputsSchema: getWithNoteSchema
-		},
-		'marital-status': {
-			...SHARED_LOOKUPS_ITEMS['marital-status'],
-			formInputsSchema: getWithNoteSchema
-		},
-		'visa-status': {
-			...SHARED_LOOKUPS_ITEMS['visa-status'],
-			formInputsSchema: getWithNoteSchema
-		},
-		skills: {
-			...SHARED_LOOKUPS_ITEMS.skills,
-			formInputsSchema: getSkillsSchema
-		},
-		languages: {
-			...SHARED_LOOKUPS_ITEMS.languages,
-			formInputsSchema: getWithNoteSchema
-		},
-		locations: {
-			...SHARED_LOOKUPS_ITEMS.locations,
-			formInputsSchema: getLocationsSchema,
-			SubmitForm: LookupsSubmitFormWithMap
-		},
-		'hiring-sources': {
-			...SHARED_LOOKUPS_ITEMS['hiring-sources'],
-			formInputsSchema: getWithNoteSchema
-		},
-		'hiring-types': {
-			...SHARED_LOOKUPS_ITEMS['hiring-types'],
-			formInputsSchema: getWithNoteSchema
-		},
-		'expected-monthly-salary-percentage-ranges': {
-			...SHARED_LOOKUPS_ITEMS[
-				'expected-monthly-salary-percentage-ranges'
-			],
-			formInputsSchema: getAgeGroupSchema
-		}
+		...SHARED_LOOKUPS,
+		...JOB_SEEKER_SPECIAL
 	}
 };
 

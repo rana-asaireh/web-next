@@ -8,17 +8,16 @@ import {
 	showDangerToast
 } from '@bloovo/web-core/utils';
 import {
+	IDropdownLookups,
 	IElasticHit,
-	ILookupsDropdownsData,
 	IUseDropdownValuesReturn
 } from '../models/lookups.interface';
-import {formatElasticHits} from '../utils/lookups';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import useDropdownItemActions from './use-dropdown-item-actions';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 
 /**
  * Builds the API url with type, value and query string
@@ -36,7 +35,7 @@ const buildUrl = ({
 }) => {
 	const normalizedType = normalizeString({text: lookupType});
 	const typeParam = normalizedType ? `type=${normalizedType}` : '';
-	const baseUrl = `/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
+	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
 
 	return queryString
 		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
@@ -75,7 +74,7 @@ const useDropdownValues = ({
 		[lookupType, lookupValue, queryString, isDragList]
 	);
 
-	const {data, isLoading, error} = useKbFetch<ILookupsDropdownsData>({
+	const {data, isLoading, error} = useKbFetch<IDropdownLookups>({
 		url,
 		shouldHitApi: shouldHitLookupsListApi
 	});
@@ -99,11 +98,9 @@ const useDropdownValues = ({
 		originalItems: IElasticHit[];
 	}) => {
 		setItems(newItems);
-
 		const movedItem = newItems.find(
 			(item, index) => item._id !== originalItems[index]?._id
 		);
-
 		if (!movedItem) return;
 
 		const newIndex = newItems.findIndex(
@@ -125,11 +122,6 @@ const useDropdownValues = ({
 					})
 				}
 			);
-
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`/${lookupValue}`],
-				revalidate: true
-			});
 		} catch (error) {
 			showDangerToast({message: (error as Error).message});
 			setItems(originalItems);
@@ -137,7 +129,7 @@ const useDropdownValues = ({
 	};
 
 	return {
-		data: formatElasticHits({hits: data?.hits}),
+		data,
 		isLoading,
 		error,
 		queryString,

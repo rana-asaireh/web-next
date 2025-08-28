@@ -11,7 +11,7 @@ import {usePathname, useSearchParams} from 'next/navigation';
 
 const DropdownStatusSearch = ({
 	revalidateApiKey,
-	name = 'recordStatus',
+	name = 'record_status',
 	options,
 	defaultSelectedValue
 }: {

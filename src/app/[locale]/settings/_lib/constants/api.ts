@@ -48,3 +48,7 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const SETTINGS_LOOKUPS_API_LINKS = {
+	GET_LOOKUPS: '/settings/lookups'
+};

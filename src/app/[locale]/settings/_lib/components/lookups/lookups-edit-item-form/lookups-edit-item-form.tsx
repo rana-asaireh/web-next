@@ -35,9 +35,9 @@ const EditLookupsItemForm = ({
 	const methods = useZodForm({
 		inputSchema: schemaForm,
 		defaultValues: {
-			...item?._source,
+			...item,
 			_id: item?._id,
-			show_on_map: item?._source?.show_on_map ? [SHOW_ON_MAP_KEY] : []
+			show_on_map: item?.show_on_map ? [SHOW_ON_MAP_KEY] : []
 		}
 	});
 

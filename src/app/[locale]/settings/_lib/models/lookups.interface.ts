@@ -10,51 +10,57 @@ import {AddLookupFormProps, EditLookupFormProps} from './lookups.type';
 import {FieldValues} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
 
-export interface IDropdownLookups extends IElasticResponse {
-	docs: IKbListCardItem[];
+// Shared Interfaces
+export interface ILookupPermissions {
+	add?: string[];
+	edit?: string[];
+	deleteRestore?: string[];
 }
-export interface IDropdownLookupListWrapper {
-	searchParams: Record<string, string | string[]>;
-	apiLink?: string;
-	icon?: React.ReactNode;
-	requiredPermissions?: {
-		add?: string[];
-		edit?: string[];
-		deleteRestore?: string[];
-	};
-	isDragList?: boolean;
-	t: ITranslateFunction;
-	onClickAddButton: () => void;
-	onClickDeleteButton: ({
-		actionType,
-		item
-	}: {
+
+export interface ILookupListActions {
+	onClickDeleteButton: (args: {
 		actionType: string;
 		item: IKbListCardItem;
 	}) => Promise<void>;
-	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onReorder?: ({
-		newItems,
-		originalItems
-	}: {
+	onClickEditButton: (args: {item: IKbListCardItem}) => void;
+}
+
+export interface ILookupListWrapperBase {
+	searchParams: Record<string, string | string[]>;
+	icon?: ReactNode;
+	requiredPermissions?: ILookupPermissions;
+	isDragList?: boolean;
+	t: ITranslateFunction;
+}
+
+// Main Interfaces
+export interface IDropdownLookups extends IElasticResponse {
+	docs: IKbListCardItem[] | IElasticHit[];
+}
+
+export interface IDropdownLookupListWrapper
+	extends ILookupListWrapperBase,
+		ILookupListActions {
+	apiLink?: string;
+	onClickAddButton: () => void;
+	onReorder?: (args: {
 		newItems: IElasticHit[];
 		originalItems: IElasticHit[];
 	}) => void;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
 }
 
-export interface ILookupsDropdownsData {
-	hits: IElasticHits;
-}
-
-export interface IElasticHits {
-	hits: IElasticHit[];
-	total: ITotal;
-}
-
 export interface IElasticHit extends IKbListCardItem {
 	type: string;
-	_source: ISource;
+	address?: string;
+	show_on_map?: boolean;
+	job_post_enabled?: boolean;
+	job_seeker_enabled?: boolean;
+	order?: number;
+	email?: string;
+	coordinator_phone_number?: string;
+	coordinator_name?: string;
+	cc_stakeholders?: string[];
 }
 
 export interface ILookupBase {
@@ -64,39 +70,14 @@ export interface ILookupBase {
 	job_seeker?: string;
 }
 
-export interface ISource extends ILookupBase {
-	address?: string;
-	show_on_map?: boolean;
-	deleted?: boolean;
-	job_post_enabled?: boolean;
-	job_seeker_enabled?: boolean;
-	[key: string]: string | boolean | ITranslations | undefined;
-}
-
 export interface IFormattedLookupsFormPayload extends ILookupBase {
 	[key: string]: unknown;
 	name: string;
-	translations: ITranslations;
-	job_post: string;
-	job_seeker: string;
 	employer: string;
 }
 
-export interface ITotal {
-	value: number;
-	relation: string;
-}
-
-export interface IFormattedElastic {
-	docs: IElasticHit[];
-	page: number;
-	limit: number;
-	pages: number;
-	totalDocs: number;
-}
-
 export interface IUseDropdownValuesReturn {
-	data: IFormattedElastic;
+	data?: IDropdownLookups;
 	isLoading: boolean;
 	error: unknown;
 	queryString: string;
@@ -111,10 +92,7 @@ export interface IUseDropdownValuesReturn {
 	setOpenEdit: (val: boolean) => void;
 	setSelectedItem: (item: IElasticHit | IKbListCardItem | null) => void;
 	setItems: (items: IElasticHit[]) => void;
-	handleReorder: ({
-		newItems,
-		originalItems
-	}: {
+	handleReorder: (args: {
 		newItems: IElasticHit[];
 		originalItems: IElasticHit[];
 	}) => Promise<void>;
@@ -126,30 +104,23 @@ export interface IUseDropdownValuesReturn {
 
 export interface IDropdownItemProps {
 	name?: string;
-	requiredPermissions?: {
-		add: string[];
-		edit: string[];
-		deleteRestore: string[];
-	};
+	requiredPermissions?: ILookupPermissions;
 	isDragList?: boolean;
 	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
 	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
-	SubmitForm: React.ComponentType<{schemaForm: InputSchema[]}>;
-	formInputsSchema: ({t}: {t: ITranslateFunction}) => InputSchema[];
+	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
+	formInputsSchema: (args: {t: ITranslateFunction}) => InputSchema[];
 }
 
 export interface ILookupModalDefaultProps {
+	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	close: () => void;
 	t: ITranslateFunction;
-	formInputsSchema: ({
-		t,
-		lookupType
-	}: {
+	formInputsSchema: (args: {
 		t: ITranslateFunction;
 		lookupType: string;
 	}) => InputSchema[];
-	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	opened: boolean;
 	item?: IElasticHit;
 	lookupType?: string;
@@ -164,36 +135,21 @@ export interface IUseDropdownItemActionsReturn {
 	url: string;
 }
 
-export interface IUseLookupListWrapperProps {
-	searchParams: Record<string, string | string[]>;
-	icon?: ReactNode;
-	requiredPermissions?: {
-		add?: string[];
-		edit?: string[];
-		deleteRestore?: string[];
-	};
-	isDragList?: boolean;
-	t: ITranslateFunction;
-	onClickEditButton: (args: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: (args: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
-}
+export interface IUseLookupListWrapperProps
+	extends ILookupListWrapperBase,
+		ILookupListActions {}
 
 export interface IUseLookupListWrapperReturn {
 	locale: string;
 	queryString: string;
-	data: IFormattedElastic;
+	data?: IDropdownLookups;
 	url?: string;
 	lookupType?: string;
 	isLoading: boolean;
-	lookupDocsList: IElasticHit[];
-	items: IElasticHit[];
+	lookupDocsList: IElasticHit[] | IKbListCardItem[];
+	items: IElasticHit[] | IKbListCardItem[];
 	setItems: Dispatch<SetStateAction<IElasticHit[]>>;
-	buildSharedProps: ({
-		item
-	}: {
-		item: IElasticHit;
+	buildSharedProps: (args: {
+		item: IElasticHit | IKbListCardItem;
 	}) => IKbListSecondaryCardActions;
 }

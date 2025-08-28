@@ -8,7 +8,7 @@ import {
 	convertSearchParamsToQueryString,
 	getFieldTranslation
 } from '@bloovo/web-core/utils';
-import {TranslationDetails} from '@bloovo/web-core/ui';
+import {IKbListCardItem, TranslationDetails} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	IElasticHit,
@@ -39,26 +39,28 @@ export const useLookupListWrapper = ({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
-	const [items, setItems] = useState<IElasticHit[]>(lookupDocsList);
-	useEffect(() => setItems(lookupDocsList), [data?.totalDocs]);
+	const [items, setItems] = useState<IElasticHit[] | IKbListCardItem[]>(
+		lookupDocsList
+	);
+	useEffect(() => setItems(lookupDocsList), [data?.pages]);
 
 	const buildSharedProps = ({item}: {item: IElasticHit}) => {
-		const source = item?._source;
-
 		return {
 			item: {
 				...item,
 				deleted:
 					lookupType === 'employer'
 						? !!item.deleted
-						: (source?.deleted ??
-							!source?.[`${lookupType}_enabled`])
+						: (item?.deleted ??
+							!item?.[
+								`${lookupType}_enabled` as keyof IElasticHit
+							])
 			},
 			icon,
 			title:
-				source?.name ||
+				item?.name ||
 				getFieldTranslation({
-					field: source,
+					field: item,
 					translationKey: lookupType as keyof TranslationDetails,
 					locale
 				}),

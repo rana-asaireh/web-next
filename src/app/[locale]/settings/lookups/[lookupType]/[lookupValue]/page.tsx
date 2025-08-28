@@ -22,7 +22,7 @@ const LookupsPage = (props: {
 		AddFormComponent,
 		EditFormComponent,
 		ListComponent,
-		SubmitForm,
+		SubmitFormComponent,
 		formInputsSchema
 	} =
 		getDropdownItemConfig({
@@ -69,7 +69,7 @@ const LookupsPage = (props: {
 					lookupType={normalizeType}
 					close={() => setOpenAdd(false)}
 					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitForm}
+					SubmitFormComponent={SubmitFormComponent}
 				/>
 			)}
 
@@ -81,7 +81,7 @@ const LookupsPage = (props: {
 					item={selectedItem as IElasticHit}
 					lookupType={normalizeType}
 					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitForm}
+					SubmitFormComponent={SubmitFormComponent}
 				/>
 			)}
 		</>

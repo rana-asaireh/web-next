@@ -273,7 +273,13 @@ export const getLocationsSchema = ({
 	},
 	{
 		name: SHOW_ON_MAP_KEY,
-		label: t(SHOW_ON_MAP_KEY),
-		inputType: INPUT_TYPE.CHECKBOX
+		inputType: INPUT_TYPE.CHECKBOX,
+		options: [
+			{
+				id: SHOW_ON_MAP_KEY,
+				value: SHOW_ON_MAP_KEY,
+				label: t(SHOW_ON_MAP_KEY)
+			}
+		]
 	}
 ];

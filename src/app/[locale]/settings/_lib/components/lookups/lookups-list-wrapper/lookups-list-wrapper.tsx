@@ -15,6 +15,7 @@ import {
 	IElasticHit
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
+import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
 
 const LookupListWrapper = ({
 	searchParams,
@@ -56,7 +57,8 @@ const LookupListWrapper = ({
 				requiredPermissions={requiredPermissions?.add}
 			/>
 
-			{isLoading && <KbListSecondaryCardLoading />}
+			{isLoading && !isDragList && <KbListSecondaryCardLoading />}
+			{isLoading && isDragList && <LookupsCustomItemCardLoading />}
 
 			{isDragList
 				? !!items.length && (
@@ -72,7 +74,7 @@ const LookupListWrapper = ({
 						}}
 						getId={(item) => item._id}
 						dragOnWholeItem={true}
-						renderDragItem={(listeners, attributes) => (
+						renderDragItem={({listeners, attributes}) => (
 							<Flex
 								{...listeners}
 								{...attributes}
@@ -117,9 +119,7 @@ const LookupListWrapper = ({
 				</Box>
 			)}
 
-			{!isLoading &&
-				!!data?.pages &&
-				lookupDocsList?.length < data?.totalDocs && (
+			{!isLoading && !!data?.pages && (
 				<Flex justify="flex-end" mt="lg">
 					<KbPagination
 						pages={data?.pages}

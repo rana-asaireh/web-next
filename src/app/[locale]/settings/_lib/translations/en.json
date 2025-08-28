@@ -164,6 +164,7 @@
 		"coordinator_name": "Coordinator Name",
 		"coordinator_phone": "Coordinator Phone",
 		"address": "Address",
-		"show_on_map": "Show on Map"
+		"show_on_map": "Show on Map",
+		"name": "Name"
 	}
 }

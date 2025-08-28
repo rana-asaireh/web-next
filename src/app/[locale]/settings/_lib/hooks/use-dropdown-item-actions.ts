@@ -18,6 +18,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {InputSchema} from '@bloovo/web-core/ui';
+import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 
 const useDropdownItemActions = ({
 	item,
@@ -59,7 +60,9 @@ const useDropdownItemActions = ({
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`/${lookupValue}`],
+				keysToRevalidate: [
+					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}`
+				],
 				revalidate: true
 			});
 			showSuccessToast({message: t('added_successfully')});
@@ -92,11 +95,13 @@ const useDropdownItemActions = ({
 
 			await kbFetch(`${url}/${id}?type=${normalizedType}`, {
 				method: 'PUT',
-				body: JSON.stringify({...payload, order: item?._source?.order})
+				body: JSON.stringify({...payload, order: item?.order})
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`/${lookupValue}`],
+				keysToRevalidate: [
+					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}`
+				],
 				revalidate: true
 			});
 
@@ -127,7 +132,9 @@ const useDropdownItemActions = ({
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`/${lookupValue}`],
+				keysToRevalidate: [
+					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}`
+				],
 				revalidate: true
 			});
 			showSuccessToast({

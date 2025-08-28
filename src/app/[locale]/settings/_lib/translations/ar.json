@@ -164,6 +164,7 @@
 		"coordinator_name": "اسم المنسق",
 		"coordinator_phone": "هاتف المنسق",
 		"address": "العنوان",
-		"show_on_map": "عرض على الخريطة"
+		"show_on_map": "عرض على الخريطة",
+		"name": "الاسم"
 	}
 }

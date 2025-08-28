@@ -1,8 +1,6 @@
 import {
 	IDropdownItemProps,
 	IElasticHit,
-	IElasticHits,
-	IFormattedElastic,
 	IFormattedLookupsFormPayload
 } from '@settings/_lib/models/lookups.interface';
 import {
@@ -11,34 +9,6 @@ import {
 } from '@settings/_lib/constants/lookups.constant';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {isNullable} from '@bloovo/web-core/utils';
-
-export const formatElasticHits = ({
-	hits
-}: {
-	hits?: IElasticHits;
-}): IFormattedElastic => {
-	const PAGE = 1;
-	const PAGE_LIMIT = 10;
-	const totalValue = hits?.total?.value;
-	const dataList = Array.isArray(hits?.hits)
-		? hits.hits.map((item) => ({
-			_id: item._id,
-			type: item.type,
-			name: item.name,
-			deleted: item.deleted,
-			translations: item.translations,
-			_source: item._source
-		}))
-		: [];
-
-	return {
-		docs: dataList?.length ? dataList : [],
-		page: PAGE,
-		limit: PAGE_LIMIT,
-		pages: Math.ceil((totalValue || 10) / PAGE_LIMIT),
-		totalDocs: totalValue as number
-	};
-};
 
 export const getDropdownItemConfig = ({
 	lookupType,
