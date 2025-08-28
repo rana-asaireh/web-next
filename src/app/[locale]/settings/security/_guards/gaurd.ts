@@ -17,5 +17,5 @@ export const isAllowedToAccessPasswordAndSecurity = ({
 
 	// }
 
-	return false;
+	return true;
 };

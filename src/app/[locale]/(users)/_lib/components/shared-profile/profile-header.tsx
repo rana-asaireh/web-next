@@ -2,7 +2,6 @@ import React from 'react';
 import {Box, Card, Stack, Avatar, CardSection} from '@mantine/core';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {KbImage} from '@bloovo/web-core/ui';
-import ProfileHeaderLanguageSwitcher from '@users/_lib/components/shared-profile/profile-header-language-switcher';
 import ProfileInfo from '@users/_lib/components/shared-profile/profile-info';
 import {
 	SHARED_PROFILE_ICONS,
@@ -11,6 +10,7 @@ import {
 import {JOBBIT_LOGO_ALT} from '@core-adapter/_lib/constant/general';
 import useSharedProfile from '@users/_lib/hooks/use-shared-profile';
 import classes from '@users/_lib/styles/profile-header.module.css';
+import {HeaderLanguageSelector} from '@theme/_lib/components/kb-main-header/header-language-selector';
 
 export const ProfileHeader: React.FC = () => {
 	const {isSmallScreen} = useScreen();
@@ -50,7 +50,7 @@ export const ProfileHeader: React.FC = () => {
 							top={{base: 40, md: '35%'}}
 							style={{insetInlineEnd: 40}}
 						>
-							<ProfileHeaderLanguageSwitcher />
+							<HeaderLanguageSelector />
 						</CardSection>
 					</Stack>
 				</CardSection>
