@@ -103,7 +103,6 @@ export interface ISeoSettings {
 export interface ICommunicationSettings {
 	sms_api_sid: string;
 	sms_api_username: string;
-	sms_settings: IActiveService;
 	custom_email_enabled: boolean;
 	on_hold_email_enabled: boolean;
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
@@ -172,7 +171,6 @@ export interface IRecruitmentProcessSettings {
 	enable_onsite_offer_invitation: boolean;
 	prevent_adding_job_without_recruiter: boolean;
 	hide_evaluation_question_weight: boolean;
-	evaluation_form_general_comments_required: boolean;
 	form_builder_email_trigger: boolean;
 	hide_job_request_action: boolean;
 	approver_cycle_for_offer_requisition: boolean;
@@ -187,7 +185,6 @@ export interface IRecruitmentProcessSettings {
 }
 
 export interface IJobSeekerSettings {
-	employer_registration: boolean;
 	show_national_id?: boolean;
 	job_seeker_can_see_stages: boolean;
 	job_seeker_can_see_current_process_stage: boolean;
@@ -254,6 +251,9 @@ export interface IGeneralSettings {
 	_id: string;
 	default_currency: string;
 	default_currency_obj: ICurrency;
+	evaluation_form_general_comments_required: boolean;
+	inviews_settings: IActiveService;
+	sms_settings: IActiveService;
 	default_values?: IWebsiteSettingsDefaultValues;
 	internal_database?: boolean;
 	dynamic_registration_form?: boolean;
