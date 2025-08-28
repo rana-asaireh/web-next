@@ -1,0 +1,43 @@
+import React, {ReactNode} from 'react';
+import {Group, Text} from '@mantine/core';
+import {usePathname} from 'next/navigation';
+import {useTranslations} from 'next-intl';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {getAuthLinks} from '@theme/_lib/utils/header';
+
+const HeaderUnauthorizedLinks = ({
+	onClose
+}: {
+	onClose?: () => void;
+}): ReactNode => {
+	const t = useTranslations('auth');
+	const pathname = usePathname();
+	const isActivePath = ({path}: {path: string}) => {
+		return pathname === path;
+	};
+
+	const authLinks = getAuthLinks({t});
+
+	return (
+		<Group className="auth-buttons-container">
+			{authLinks?.map(({href, label, className}) => {
+				if (isActivePath({path: href})) return null;
+
+				return (
+					<KbLink key={href} underline="hover" href={href}>
+						<Text
+							fz="md"
+							c="misc.6"
+							onClick={onClose}
+							className={className}
+						>
+							{label}
+						</Text>
+					</KbLink>
+				);
+			})}
+		</Group>
+	);
+};
+
+export default HeaderUnauthorizedLinks;

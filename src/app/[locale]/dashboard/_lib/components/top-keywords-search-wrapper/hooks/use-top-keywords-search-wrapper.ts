@@ -30,7 +30,7 @@ const useTopKeywordsSearchWrapper = ({
 	const pages = Math.ceil((topKeywordsData?.totalDocs?.value || 0) / 12);
 
 	const {user} = useCurrentUser();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user?.type);
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user);
 	const topKeywordsPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(user?.type);
 
 	return {

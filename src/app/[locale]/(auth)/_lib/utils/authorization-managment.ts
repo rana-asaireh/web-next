@@ -94,7 +94,7 @@ const removeUserCookie = async () => {
 		options: {
 			method: 'DELETE'
 		},
-		baseApi: process.env.NEXT_PUBLIC_FRONTEND_NEXT_API_ENV
+		baseApi: process.env.NEXT_PUBLIC_FRONTEND_ENV
 	});
 };
 
@@ -188,8 +188,7 @@ export const handleMiddlewareRouting = ({
 	// );
 	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
 	const isThisUserTypeHasCompleteRegistration = [
-		USER_TYPE.EMPLOYEE,
-		USER_TYPE.ADMIN
+		USER_TYPE.JOBSEEKER
 	].includes(type as USER_TYPE);
 
 	// handle user redirection based on completed status

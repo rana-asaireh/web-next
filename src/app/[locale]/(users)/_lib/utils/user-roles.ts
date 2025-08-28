@@ -1,0 +1,21 @@
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {Role} from '../models/user-data.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+
+export const getUserRoles = ({
+	roles,
+	userType,
+	locale,
+	t
+}: {
+	roles: Role[];
+	userType?: string;
+	locale: string;
+	t: ITranslateFunction;
+}): string => {
+	return roles?.length
+		? (roles as Role[])
+			.map((role: Role) => getFieldTranslation({locale, field: role}))
+			.join(', ')
+		: t(userType?.toLowerCase() || '');
+};
