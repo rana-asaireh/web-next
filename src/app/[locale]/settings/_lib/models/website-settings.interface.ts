@@ -101,8 +101,6 @@ export interface ISeoSettings {
 }
 
 export interface ICommunicationSettings {
-	email_sender_name: string;
-	email_sender_password: string; // Consider moving to a secure location
 	sms_api_sid: string;
 	sms_api_username: string;
 	sms_settings: IActiveService;

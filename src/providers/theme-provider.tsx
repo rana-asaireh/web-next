@@ -1,7 +1,7 @@
 'use client';
 
 import {MantineProvider, createTheme, mergeThemeOverrides} from '@mantine/core';
-import {useWebsiteSettings} from '@/app/[locale]/settings/_lib/hooks/use-website-settings';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {theme} from '@bloovo/web-core/theme';
 import {mantineCustomTheme} from '@theme/_lib/utils/mantine-adapter';
 import {ReactNode, useEffect, useMemo} from 'react';

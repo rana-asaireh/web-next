@@ -34,7 +34,7 @@ export const useHeaderUserMenu = ({
 	const {settings} = useWebsiteSettings();
 	const {
 		delegation_feature: isDelegationFeatureEnabled = false,
-		jobseeker_view_enabled: jobseekerViewEnabled = true
+		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
 	const {
@@ -49,7 +49,7 @@ export const useHeaderUserMenu = ({
 	const isAdminUser = isAdmin({userType});
 	const canSwitchUserAccountType =
 		jobseekerViewEnabled &&
-		(isAdminUser || (isJobSeeker({userType}) && !is_user_switched));
+		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
 
 	const userMenuItems = getMainHeaderUserMenuItems({
