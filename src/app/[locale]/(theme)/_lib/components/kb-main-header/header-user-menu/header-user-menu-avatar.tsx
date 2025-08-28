@@ -8,17 +8,17 @@ import {useHeaderMenuAvatar} from './hooks/use-header-user-menu-avatar';
 
 const HeaderUserMenuAvatar = ({
 	profilePicture,
-	apiLoading,
+	isApiLoading,
 	withArrow = true,
 	size = 35
 }: {
 	profilePicture?: string;
-	apiLoading: boolean;
+	isApiLoading: boolean;
 	withArrow?: boolean;
 	size?: number;
 }): ReactNode => {
 	const {avatarProps, avatarImageSrc, isLoading, setImageLoading} =
-		useHeaderMenuAvatar({profilePicture, apiLoading, size});
+		useHeaderMenuAvatar({profilePicture, isApiLoading, size});
 
 	return (
 		<Group gap={0}>

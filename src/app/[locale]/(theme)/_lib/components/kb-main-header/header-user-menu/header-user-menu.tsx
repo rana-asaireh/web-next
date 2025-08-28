@@ -19,7 +19,7 @@ import {IUserMenuItem} from '@/app/[locale]/(theme)/_lib/model/header.interface'
 const HeaderUserMenu = (): ReactNode => {
 	const {user, loading} = useCurrentUser();
 	const {full_name, profile_picture} = user || {};
-	const {userMenuItems, userType} = useHeaderUserMenu({user});
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
 
 	const menuItemProps = {
 		p: 'md',
@@ -56,12 +56,12 @@ const HeaderUserMenu = (): ReactNode => {
 				<Group gap="md" className="cursor-pointer">
 					<HeaderUserMenuInfo
 						userName={full_name || ''}
-						userType={userType}
+						userRoles={userRoles}
 						isLoading={loading}
 					/>
 					<HeaderUserMenuAvatar
 						profilePicture={profile_picture}
-						apiLoading={loading}
+						isApiLoading={loading}
 					/>
 				</Group>
 			</MenuTarget>

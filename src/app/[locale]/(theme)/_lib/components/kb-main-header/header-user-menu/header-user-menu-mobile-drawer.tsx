@@ -15,13 +15,39 @@ const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const {user, loading} = useCurrentUser();
 	const {profile_picture} = user || {};
-	const {userMenuItems, userType} = useHeaderUserMenu({user});
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
 
-	const handleDrawerAction = ({action}: {action?: () => void}): void => {
+	const handleClickDrawerItemAction = ({
+		action
+	}: {
+		action?: () => void;
+	}): void => {
 		if (action) {
 			action();
 		}
 		close();
+	};
+
+	const getUserItemsSubMenuItems = ({
+		subItems
+	}: {
+		subItems?: {key: string; label: string; onClick?: () => void}[];
+	}) => {
+		if (!subItems?.length) return null;
+
+		return subItems.map(({key, label, onClick}) => (
+			<NavLink
+				py="md"
+				c={LAYOUT_COLORS.SUB_HEADING}
+				key={key}
+				label={label}
+				onClick={() =>
+					handleClickDrawerItemAction({
+						action: onClick
+					})
+				}
+			/>
+		));
 	};
 
 	return (
@@ -29,7 +55,8 @@ const HeaderUserMenuMobileDrawer = (): ReactNode => {
 			<Group gap="sm" onClick={open} className="cursor-pointer">
 				<HeaderUserMenuAvatar
 					profilePicture={profile_picture}
-					apiLoading={loading}
+					isApiLoading={loading}
+					withArrow={false}
 				/>
 			</Group>
 			<KbDrawer
@@ -40,45 +67,35 @@ const HeaderUserMenuMobileDrawer = (): ReactNode => {
 			>
 				<HeaderUserMenuMobileHeaderDrawer
 					close={close}
-					userType={userType}
+					userRoles={userRoles}
 				/>
 				<Box p="md">
-					{userMenuItems.map((item) =>
-						item?.show ? (
-							<Box key={item.key}>
-								<NavLink
-									py="lg"
-									key={item.key}
-									leftSection={item.icon}
-									label={<Text fw={500}>{item.label}</Text>}
-									onClick={
-										!item?.subItems?.length
-											? () =>
-												handleDrawerAction({
-													action: item.onClick
-												})
-											: undefined
-									}
-									childrenOffset="lg"
-								>
-									{!!item?.subItems?.length &&
-										item.subItems.map((subItem) => (
-											<NavLink
-												py="md"
-												c={LAYOUT_COLORS.SUB_HEADING}
-												key={subItem.key}
-												label={subItem.label}
-												onClick={() =>
-													handleDrawerAction({
-														action: subItem.onClick
-													})
-												}
-											/>
-										))}
-								</NavLink>
-								<Divider />
-							</Box>
-						) : null
+					{userMenuItems.map(
+						({show, key, icon, label, subItems, onClick}) =>
+							show ? (
+								<Box key={key}>
+									<NavLink
+										py="lg"
+										key={key}
+										leftSection={icon}
+										label={<Text fw={500}>{label}</Text>}
+										onClick={
+											!subItems?.length
+												? () =>
+													handleClickDrawerItemAction(
+														{
+															action: onClick
+														}
+													)
+												: undefined
+										}
+										childrenOffset="lg"
+									>
+										{getUserItemsSubMenuItems({subItems})}
+									</NavLink>
+									<Divider />
+								</Box>
+							) : null
 					)}
 					<Box mt="lg">
 						<HeaderLanguageSelector />

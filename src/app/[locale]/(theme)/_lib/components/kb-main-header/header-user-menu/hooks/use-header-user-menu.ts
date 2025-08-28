@@ -1,68 +1,77 @@
 import {useLocale, useTranslations} from 'next-intl';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {useWebsiteSettings} from '@/app/[locale]/settings/_lib/hooks/use-website-settings';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
 	IJobseekerUserData,
 	IUserLoginData
 } from '@users/_lib/models/user-data.interface';
-import {getUserMenuItems} from '@theme/_lib/utils/header';
+import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
-import {getUserRoleType} from '@users/_lib/utils/user-type';
+import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {getUserRoles} from '@/app/[locale]/(users)/_lib/utils/user-roles';
 
+/**
+ * Custom hook to manage the user menu in the main header.
+ *
+ * This hook processes user data and application settings to generate a dynamic
+ * user menu. It determines which menu items to display based on the user's role,
+ * profile completion status, and system-wide feature flags. It also formats
+ * the display of user roles for admin users.
+ *
+ * @param {IUserLoginData} [props.user] - The logged-in user's data.
+ * @returns {{ userMenuItems: IUserMenuItem[]; userRoles: string; }} An object containing the user menu items and formatted user roles.
+ */
 export const useHeaderUserMenu = ({
 	user
 }: {
 	user?: IUserLoginData;
 }): {
-	userType: string;
+	userRoles: string;
 	userMenuItems: IUserMenuItem[];
 } => {
 	const t = useTranslations('auth');
 	const locale = useLocale();
 	const {settings} = useWebsiteSettings();
 	const {
-		delegation_feature: delegationFeature = true,
+		delegation_feature: isDelegationFeatureEnabled = false,
 		jobseeker_view_enabled: jobseekerViewEnabled = true
 	} = settings || {};
 
 	const {
 		roles,
-		type,
-		delegated_users: delegationUsers,
+		type: userType,
+		delegated_users: delegationUsersList,
 		is_user_switched,
 		completed,
 		confirmation_date
 	} = (user as IAdminUserData & IJobseekerUserData) || {};
 
-	const isJobseekerViewShown = !!(
+	const isAdminUser = isAdmin({userType});
+	const canSwitchUserAccountType =
 		jobseekerViewEnabled &&
-		!(
-			type === USER_TYPE?.SYSTEM ||
-			type === USER_TYPE?.AGENCY ||
-			(type == USER_TYPE?.JOBSEEKER && !is_user_switched)
-		)
-	);
+		(isAdminUser || (isJobSeeker({userType}) && !is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
 
-	const userMenuItems = getUserMenuItems({
-		isJobseekerViewShown,
-		delegationUsers,
-		delegationFeature,
+	const userMenuItems = getMainHeaderUserMenuItems({
+		canSwitchUserAccountType,
+		delegationUsersList,
+		isDelegationFeatureEnabled,
 		isProfileCompleted,
-		userType: type,
+		userType,
 		t
 	});
 
-	const userType = getUserRoleType({
-		roles,
-		userType: type,
-		t,
-		locale
-	});
+	const userRoles = isAdminUser
+		? getUserRoles({
+			roles,
+			userType,
+			locale,
+			t
+		})
+		: '';
 
 	return {
 		userMenuItems,
-		userType
+		userRoles
 	};
 };

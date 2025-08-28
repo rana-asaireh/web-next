@@ -22,7 +22,7 @@ import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/constant';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/constant';
 
-export const getMainNavLinks = ({
+export const getMainSideNavLinks = ({
 	t,
 	user
 }: {

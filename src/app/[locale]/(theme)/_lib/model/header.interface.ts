@@ -19,9 +19,9 @@ export interface IUserMenuItem {
 }
 
 export interface IGetUserMenuItems {
-	isJobseekerViewShown: boolean;
-	delegationUsers?: IDelegatedUsers[];
-	delegationFeature?: boolean;
+	canSwitchUserAccountType: boolean;
+	delegationUsersList?: IDelegatedUsers[];
+	isDelegationFeatureEnabled?: boolean;
 	isProfileCompleted: boolean;
 	userType?: UserType;
 	t: ITranslateFunction;
@@ -29,7 +29,7 @@ export interface IGetUserMenuItems {
 
 export interface IHeaderUserInfo {
 	userName: string;
-	userType?: string;
+	userRoles?: string;
 	maxWidth?: string;
 	roleColor?: string;
 	isLoading: boolean;

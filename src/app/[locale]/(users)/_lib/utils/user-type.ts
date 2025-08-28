@@ -1,9 +1,5 @@
 import {UserType} from '@bloovo/web-core/models';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {Role} from '@users/_lib/models/user-data.interface';
-import {ITranslations} from '@bloovo/web-core/ui';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 
 //SETUP:: Implement your own user types
 
@@ -33,22 +29,4 @@ export const isJobSeeker = ({
 	userType: UserType | undefined;
 }): boolean => {
 	return userType === USER_TYPE.JOBSEEKER;
-};
-
-export const getUserRoleType = ({
-	roles,
-	userType,
-	locale,
-	t
-}: {
-	roles?: {name: string; translations: ITranslations}[] | Role[];
-	userType?: string;
-	locale: string;
-	t: ITranslateFunction;
-}): string => {
-	return roles?.length
-		? (roles as Role[])
-			.map((role: Role) => getFieldTranslation({locale, field: role}))
-			.join(', ')
-		: t(userType?.toLowerCase() || '');
 };

@@ -92,10 +92,10 @@ const useKbMainLayoutNavigation = ({
 		}
 	}, [subItems, route, pathname]);
 
-	const noChecksRequired =
+	const skipAccessChecks =
 		!requiredPermissions?.length && !allowedUserTypes?.length;
 
-	const userHasRequiredPermissions =
+	const hasRequiredPermissions =
 		!!requiredPermissions?.length &&
 		hasPermission({
 			requiredPermissions: requiredPermissions as string[]
@@ -108,7 +108,7 @@ const useKbMainLayoutNavigation = ({
 		});
 
 	const shouldShowNavLink =
-		noChecksRequired || userHasRequiredPermissions || userIsFromAllowedType;
+		skipAccessChecks || hasRequiredPermissions || userIsFromAllowedType;
 
 	return {
 		isDropdownOpen,

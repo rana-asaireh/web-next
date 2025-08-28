@@ -8,7 +8,7 @@ import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 
 import {useCurrentUser} from '@providers/current-user-provider';
-import {getMainNavLinks} from './utils/nav-links';
+import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import KbMainLayoutContent from './kb-main-layout-content';
 import {useScreen} from '@bloovo/web-core/hooks';
@@ -19,7 +19,7 @@ import {
 } from '@bloovo/web-core/theme';
 import {useUserPermissions} from '@/providers/user/user-permissions-provider';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
-import KbMainNavigationLinks from '@theme/_lib/components/kb-main-layout/kb-main-navigation-links/kb-main-navigation-links';
+import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
@@ -27,7 +27,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const {permissions} = useUserPermissions();
 	const {isXXLScreen} = useScreen();
 	const userData = {...user, permissions} as IUserLoginData;
-	const navList = getMainNavLinks({t, user: userData});
+	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const isMoreThanXXLScreen =
 		!isNullable({value: isXXLScreen}) && !isXXLScreen;
@@ -56,9 +56,9 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 				display={!isMoreThanXXLScreen ? 'flex' : 'none'}
 				w="84"
 			>
-				<KbMainNavigationLinks
+				<KbMainSideNavigationLinks
 					isNavbarOpened={isNavbarOpened}
-					navList={navList}
+					navList={sideNavList}
 					subItems={subItems}
 				/>
 			</AppShell.Navbar>
@@ -67,7 +67,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 				<KbMainLayoutContent
 					isMoreThanXXLScreen={isMoreThanXXLScreen}
 					subItems={subItems}
-					navList={navList}
+					navList={sideNavList}
 				>
 					{children}
 				</KbMainLayoutContent>

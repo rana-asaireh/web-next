@@ -1,7 +1,7 @@
 import {Box, Skeleton} from '@mantine/core';
 import {ReactNode} from 'react';
 
-const KbMainNavigationLinksLoading = (): ReactNode => {
+const KbMainSideNavigationLinksLoading = (): ReactNode => {
 	return (
 		<Box px="md" py="xs">
 			{Array.from({length: 7}).map((_, index) => (
@@ -17,4 +17,4 @@ const KbMainNavigationLinksLoading = (): ReactNode => {
 	);
 };
 
-export default KbMainNavigationLinksLoading;
+export default KbMainSideNavigationLinksLoading;

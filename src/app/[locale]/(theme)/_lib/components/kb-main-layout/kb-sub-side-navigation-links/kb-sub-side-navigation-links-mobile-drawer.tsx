@@ -8,9 +8,9 @@ import {IconChevronLeft, IconChevronRight} from '@tabler/icons-react';
 import {useLocale} from 'next-intl';
 import {LANGUAGES} from '@bloovo/web-core/constants';
 import {INavItem} from '../models/kb-main-layout.interface';
-import KbSubNavigationLinks from './kb-sub-navigation-links';
+import KbSubSideNavigationLinks from './kb-sub-side-navigation-links';
 
-const KbSubNavigationLinksMobileDrawer = ({
+const KbSubSideNavigationLinksMobileDrawer = ({
 	subItems
 }: {
 	subItems: INavItem[];
@@ -47,10 +47,10 @@ const KbSubNavigationLinksMobileDrawer = ({
 				opened={opened}
 				position="left"
 			>
-				<KbSubNavigationLinks navList={subItems} />
+				<KbSubSideNavigationLinks navList={subItems} />
 			</KbDrawer>
 		</>
 	);
 };
 
-export default KbSubNavigationLinksMobileDrawer;
+export default KbSubSideNavigationLinksMobileDrawer;
