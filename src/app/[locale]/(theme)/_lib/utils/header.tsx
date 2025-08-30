@@ -66,10 +66,10 @@ export const getAuthLinks = ({
 	}
 ];
 
-export const getUserMenuItems = ({
-	isJobseekerViewShown,
-	delegationUsers,
-	delegationFeature,
+export const getMainHeaderUserMenuItems = ({
+	canSwitchUserAccountType,
+	delegationUsersList,
+	isDelegationFeatureEnabled,
 	isProfileCompleted,
 	userType,
 	isDelegated,
@@ -90,7 +90,7 @@ export const getUserMenuItems = ({
 				? t('switch_to_admin')
 				: t('switch_to_jobseeker'),
 			icon: <IconEyeFilled size={18} />,
-			show: isJobseekerViewShown,
+			show: canSwitchUserAccountType,
 			onClick: switchUser
 		},
 		{
@@ -99,8 +99,8 @@ export const getUserMenuItems = ({
 			icon: <IconUserFilled size={18} />,
 			show: !!(
 				!isJobseeker &&
-				!!delegationUsers?.length &&
-				delegationFeature
+				!!delegationUsersList?.length &&
+				isDelegationFeatureEnabled
 			),
 			subItems: [
 				...(isDelegated
@@ -113,7 +113,7 @@ export const getUserMenuItems = ({
 						}
 					]
 					: []),
-				...(delegationUsers?.map(({user: {_id, full_name}}) => ({
+				...(delegationUsersList?.map(({user: {_id, full_name}}) => ({
 					key: _id,
 					label: full_name,
 					onClick: () => delegateUser({userId: _id})

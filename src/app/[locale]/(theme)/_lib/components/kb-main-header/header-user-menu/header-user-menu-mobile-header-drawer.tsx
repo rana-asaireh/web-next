@@ -8,10 +8,10 @@ import HeaderUserMenuInfo from './header-user-menu-info';
 import {useCurrentUser} from '@providers/current-user-provider';
 
 const HeaderUserMenuMobileHeaderDrawer = ({
-	userType,
+	userRoles,
 	close
 }: {
-	userType: string;
+	userRoles: string;
 	close: () => void;
 }): ReactNode => {
 	const {user, loading} = useCurrentUser();
@@ -22,7 +22,7 @@ const HeaderUserMenuMobileHeaderDrawer = ({
 			<Flex justify="space-between" align="start" mb="md">
 				<HeaderUserMenuAvatar
 					profilePicture={profile_picture}
-					apiLoading={loading}
+					isApiLoading={loading}
 					size={60}
 					withArrow={false}
 				/>
@@ -39,7 +39,7 @@ const HeaderUserMenuMobileHeaderDrawer = ({
 			</Flex>
 			<HeaderUserMenuInfo
 				userName={full_name || ''}
-				userType={userType}
+				userRoles={userRoles}
 				isLoading={loading}
 				maxWidth={'100%'}
 				roleColor={'misc.1'}

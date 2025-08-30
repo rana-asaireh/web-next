@@ -3,16 +3,25 @@ import {AvatarProps} from '@mantine/core';
 import {useEffect, useState} from 'react';
 
 /**
- * Custom hook to manage header help messages.
- * @returns {headerHelpMessageListItems[]} - Array of header help message items.
+ * Custom hook to manage the state and properties of the user avatar in the main header.
+ *
+ * @param {string} [params.profilePicture] - The ID of the user's profile picture.
+ * @param {boolean} params.isApiLoading - Flag indicating if the API request for user data is in progress.
+ * @param {number} params.size - The size of the avatar.
+ * @returns {{
+ * 	avatarProps: AvatarProps;
+ * 	avatarImageSrc: string | null;
+ * 	isLoading: boolean;
+ * 	setImageLoading: (loading: boolean) => void;
+ * }} The state and props for the avatar component.
  */
 export const useHeaderMenuAvatar = ({
 	profilePicture,
-	apiLoading,
+	isApiLoading,
 	size
 }: {
 	profilePicture?: string;
-	apiLoading: boolean;
+	isApiLoading: boolean;
 	size: number;
 }): {
 	avatarProps: AvatarProps;
@@ -21,8 +30,7 @@ export const useHeaderMenuAvatar = ({
 	setImageLoading: (loading: boolean) => void;
 } => {
 	const [imageLoading, setImageLoading] = useState(false);
-
-	const hasUserAvatar = !apiLoading && !isNullable({value: profilePicture});
+	const hasUserAvatar = !isApiLoading && !isNullable({value: profilePicture});
 	const avatarImageSrc = hasUserAvatar
 		? getStreamableFileUrl({id: profilePicture})
 		: null;
@@ -32,9 +40,9 @@ export const useHeaderMenuAvatar = ({
 		if (hasUserAvatar) {
 			setImageLoading(true);
 		}
-	}, [profilePicture]);
+	}, [hasUserAvatar, profilePicture]);
 
-	const isLoading = apiLoading || imageLoading;
+	const isLoading = isApiLoading || imageLoading;
 
 	const avatarProps = hasUserAvatar
 		? {

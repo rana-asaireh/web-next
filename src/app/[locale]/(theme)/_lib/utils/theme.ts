@@ -1,6 +1,6 @@
 import {MantineColorsTuple, MantineThemeColors} from '@mantine/core';
-import {IWebsiteSettings} from '../../../../settings/_lib/models/website-settings.interface';
-import {miscColors} from '@core-adapter/_lib/utils/theme/theme.constant';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {miscColors} from '@theme/_lib/utils/theme.constant';
 import {createColorShade} from '@bloovo/web-core/theme';
 
 /**

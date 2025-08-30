@@ -1,4 +1,4 @@
-import {useWebsiteSettings} from '@/app/[locale]/settings/_lib/hooks/use-website-settings';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {HeaderHelpMessageList} from '@theme/_lib/constants/header-help-message.constant';
 import {IHeaderHelpMessages} from '@theme/_lib/model/header.interface';
 

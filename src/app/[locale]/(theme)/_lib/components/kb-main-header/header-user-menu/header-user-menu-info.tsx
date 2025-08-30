@@ -5,7 +5,7 @@ import {IHeaderUserInfo} from '@theme/_lib/model/header.interface';
 
 const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 	userName,
-	userType,
+	userRoles,
 	maxWidth = '128',
 	isLoading,
 	roleColor = 'misc.9'
@@ -21,15 +21,15 @@ const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 							{userName}
 						</Text>
 					</Tooltip>
-					{userType && (
+					{userRoles && (
 						<Tooltip
-							label={userType}
+							label={userRoles}
 							position="bottom"
-							w={128}
+							w={200}
 							multiline
 						>
 							<Text fz="sm" c={roleColor} truncate>
-								{userType}
+								{userRoles}
 							</Text>
 						</Tooltip>
 					)}

@@ -28,14 +28,14 @@ export const HeaderLanguageSelector: React.FC = () => {
 				</Box>
 			</MenuTarget>
 			<MenuDropdown>
-				{languageList.map((item, index) => (
+				{languageList.map(({label, onClick}, index) => (
 					<MenuItem
 						w="100%"
 						ta="center"
 						key={index}
-						onClick={item.onClick}
+						onClick={onClick}
 					>
-						{item.label}
+						{label}
 					</MenuItem>
 				))}
 			</MenuDropdown>

@@ -208,9 +208,9 @@ export const handleMiddlewareRouting = ({
 	// pathname
 	// );
 	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
-	const isThisUserTypeHasCompleteRegistration = [USER_TYPE.ADMIN].includes(
-		type as USER_TYPE
-	);
+	const isThisUserTypeHasCompleteRegistration = [
+		USER_TYPE.JOBSEEKER
+	].includes(type as USER_TYPE);
 
 	// handle user redirection based on completed status
 	if (!completed && !isThisUserTypeHasCompleteRegistration) {

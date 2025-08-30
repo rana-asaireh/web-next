@@ -8,7 +8,7 @@ import HeaderUnauthorizedLinks from './header-unauthorized-links';
 const HeaderUnauthorizedActionBar: React.FC = () => {
 	return (
 		<Flex columnGap="md" gap="lg" wrap="nowrap" align="center">
-			<Group gap="lg" visibleFrom="sm" w="100%">
+			<Group visibleFrom="sm" gap="lg" w="100%">
 				<HeaderUnauthorizedLinks />
 			</Group>
 			<Box hiddenFrom="sm">

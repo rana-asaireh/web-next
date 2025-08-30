@@ -27,7 +27,7 @@ const HeaderUserMenu = (): ReactNode => {
 	const {user, loading} = useCurrentUser();
 	const {full_name, profile_picture, delegatee} = (user ||
 		{}) as IAdminUserData & IJobseekerUserData;
-	const {userMenuItems, userType} = useHeaderUserMenu({user});
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
 	const {
 		expandedKey,
 		handleMenuItemClick,
@@ -47,20 +47,23 @@ const HeaderUserMenu = (): ReactNode => {
 		({
 			item,
 			isDivider,
-			onClick,
-			rightSection
+			rightSection,
+			isSubMenuItem,
+			onClick
 		}: {
 			item: Partial<IUserMenuItem>;
 			isDivider: boolean;
-			onClick?: () => void;
 			rightSection?: React.ReactNode;
+			isSubMenuItem?: boolean;
+			onClick?: () => void;
 		}) => (
 			<>
 				<MenuItem
 					{...menuItemProps}
 					leftSection={item.icon}
-					onClick={onClick ?? item.onClick}
 					rightSection={rightSection}
+					onClick={onClick ?? item.onClick}
+					{...(isSubMenuItem && {p: 'none'})}
 					style={
 						onClick
 							? {cursor: 'pointer', userSelect: 'none'}
@@ -68,7 +71,16 @@ const HeaderUserMenu = (): ReactNode => {
 					}
 					closeMenuOnClick={!onClick ? undefined : false}
 				>
-					<Text ps="sm">{item.label}</Text>
+					<Text
+						ps="sm"
+						{...(isSubMenuItem && {fz: 'sm'})}
+						{...(item.key === 'mainAccount' && {
+							fw: 'bold',
+							fz: 'md'
+						})}
+					>
+						{item.label}
+					</Text>
 				</MenuItem>
 				{isDivider && <MenuDivider m="0" />}
 			</>
@@ -82,12 +94,12 @@ const HeaderUserMenu = (): ReactNode => {
 				<Group gap="md" className="cursor-pointer">
 					<HeaderUserMenuInfo
 						userName={name || ''}
-						userType={userType}
+						userRoles={userRoles}
 						isLoading={loading}
 					/>
 					<HeaderUserMenuAvatar
 						profilePicture={profile_picture}
-						apiLoading={loading}
+						isApiLoading={loading}
 					/>
 				</Group>
 			</MenuTarget>
@@ -130,6 +142,7 @@ const HeaderUserMenu = (): ReactNode => {
 										<Box key={subItem.key}>
 											<RegularMenuItem
 												item={subItem}
+												isSubMenuItem={true}
 												isDivider={
 													subItemIndex <
 													(item.subItems?.length ??
@@ -142,7 +155,7 @@ const HeaderUserMenu = (): ReactNode => {
 										</Box>
 									)
 								)}
-							{!hasSubItems && !isLast && <MenuDivider m="0" />}
+							{!isLast && <MenuDivider m="0" />}
 						</React.Fragment>
 					);
 				})}

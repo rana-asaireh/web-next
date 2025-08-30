@@ -41,7 +41,7 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 			</Flex>
 			<NotificationsMenu />
 			<HeaderHelpMessages />
-			<Box ps="md" visibleFrom="md">
+			<Box visibleFrom="md" ps="md">
 				<HeaderUserMenu />
 			</Box>
 			<Box hiddenFrom="md">

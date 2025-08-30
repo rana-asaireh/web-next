@@ -3,8 +3,8 @@
 import React from 'react';
 import {Box, Card, Container, Flex} from '@mantine/core';
 import {IKbMainLayoutContentProps} from './models/kb-main-layout.interface';
-import KbSubNavigationLinks from './kb-sub-navigation-links/kb-sub-navigation-links';
-import KbMainNavigationLinks from './kb-main-navigation-links/kb-main-navigation-links';
+import KbSubSideNavigationLinks from './kb-sub-side-navigation-links/kb-sub-side-navigation-links';
+import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 
 const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
 	children,
@@ -18,7 +18,7 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
 				<Flex gap="md">
 					{isMoreThanXXLScreen && (
 						<Box bg="white" p="0" m="0">
-							<KbMainNavigationLinks
+							<KbMainSideNavigationLinks
 								isNavbarOpened={false}
 								navList={navList}
 								subItems={subItems}
@@ -26,7 +26,7 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
 						</Box>
 					)}
 					<Card visibleFrom="md" p="0" w="100%" maw={276}>
-						<KbSubNavigationLinks navList={subItems} />
+						<KbSubSideNavigationLinks navList={subItems} />
 					</Card>
 					<Box w="100%">{children}</Box>
 				</Flex>

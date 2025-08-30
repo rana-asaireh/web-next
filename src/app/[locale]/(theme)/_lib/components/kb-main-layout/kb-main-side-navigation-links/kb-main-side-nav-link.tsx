@@ -2,7 +2,7 @@ import React from 'react';
 import {NavLink, Tooltip} from '@mantine/core';
 import classes from '@theme/_lib/components/kb-main-layout/styles/kb-main-layout.module.css';
 import {NavLinkItemProps} from '../models/kb-main-layout.interface';
-import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-main-layout';
+import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-side-nav-layout';
 import useKbMainLayoutNavigation from '@theme/_lib/components/kb-main-layout/hooks/use-kb-main-layout-navigation';
 
 const KbMainNavLink: React.FC<NavLinkItemProps> = ({

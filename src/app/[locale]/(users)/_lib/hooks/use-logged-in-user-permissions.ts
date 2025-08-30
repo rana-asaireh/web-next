@@ -32,7 +32,7 @@ const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 			url: ROLES_PERMISSIONS_APIS.GET_LOGGED_USER_ROLES_PERMISSIONS,
 			shouldHitApi: isAllowedUserTypeToPerformAction({
 				// TODO:: Will removed later
-				userTypes: [USER_TYPE.EMPLOYEE]
+				userTypes: [USER_TYPE.ADMIN]
 			})
 		});
 

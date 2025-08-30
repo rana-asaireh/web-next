@@ -1,5 +1,6 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
 	IJobseekerUserData,
@@ -20,17 +21,28 @@ import {
 } from '@users/_lib/utils/user-client-storage-management';
 import {getAllUserPermissionNames} from '@users/_lib/utils/user-permissions';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
+import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {getUserMenuItems} from '@theme/_lib/utils/header';
-import {getUserRoleType} from '@users/_lib/utils/user-type';
+import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {getUserRoles} from '@/app/[locale]/(users)/_lib/utils/user-roles';
 
+/**
+ * Custom hook to manage the user menu in the main header.
+ *
+ * This hook processes user data and application settings to generate a dynamic
+ * user menu. It determines which menu items to display based on the user's role,
+ * profile completion status, and system-wide feature flags. It also formats
+ * the display of user roles for admin users.
+ *
+ * @param {IUserLoginData} [props.user] - The logged-in user's data.
+ * @returns {{ userMenuItems: IUserMenuItem[]; userRoles: string; }} An object containing the user menu items and formatted user roles.
+ */
 export const useHeaderUserMenu = ({
 	user
 }: {
 	user?: IUserLoginData;
 }): {
-	userType: string;
+	userRoles: string;
 	userMenuItems: IUserMenuItem[];
 } => {
 	const t = useTranslations('auth');
@@ -40,12 +52,13 @@ export const useHeaderUserMenu = ({
 	const pathname = usePathname();
 	const isAdminPath = pathname.includes('/admin');
 	const {
-		delegation_feature: delegationFeature = true,
-		jobseeker_view_enabled: jobseekerViewEnabled = true
+		delegation_feature: isDelegationFeatureEnabled = false,
+		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
 	const {
-		type,
+		type: userType,
+		delegated_users: delegationUsersList,
 		is_user_switched,
 		completed,
 		confirmation_date,
@@ -54,19 +67,10 @@ export const useHeaderUserMenu = ({
 		_id: userId
 	} = (user as IAdminUserData & IJobseekerUserData) || {};
 
-	const {delegated_users: delegationUsers} = getUserFromStorage()
-		?.user as IAdminUserData;
-
-	const isAdminType = type === USER_TYPE.ADMIN;
-
-	const isJobseekerViewShown = !!(
+	const isAdminUser = isAdmin({userType});
+	const canSwitchUserAccountType =
 		jobseekerViewEnabled &&
-		!(
-			type === USER_TYPE?.SYSTEM ||
-			type === USER_TYPE?.AGENCY ||
-			(type == USER_TYPE?.JOBSEEKER && !is_user_switched)
-		)
-	);
+		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
 
 	/**
@@ -119,7 +123,8 @@ export const useHeaderUserMenu = ({
 				refreshToken: refresh_token,
 				is_user_switched,
 				is_delegated,
-				delegatee
+				delegatee,
+				delegated_users: delegationUsersList // delegate_users not return when do delegation, so we take the main one!
 			} as IAdminUserData & IJobseekerUserData
 		});
 
@@ -169,34 +174,33 @@ export const useHeaderUserMenu = ({
 		});
 	};
 
-	const userMenuItems = getUserMenuItems({
-		isJobseekerViewShown,
-		delegationUsers,
-		delegationFeature,
+	const userMenuItems = getMainHeaderUserMenuItems({
+		canSwitchUserAccountType,
+		delegationUsersList,
+		isDelegationFeatureEnabled,
 		isProfileCompleted,
 		isAdminPath,
-		userType: type,
 		isDelegated: !!delegatee,
-		refreshToken,
+		userType,
 		userId,
-		t,
+		refreshToken,
+		redirectToDefaultPage,
 		switchUser,
 		delegateUser,
-		redirectToDefaultPage
+		t
 	});
 
-	// sublabel not shown in jobseeker view
-	const userType = isAdminType
-		? getUserRoleType({
-			roles: getUserFromStorage()?.user?.roles as IRole[],
-			userType: type,
-			t,
-			locale
+	const userRoles = isAdminUser
+		? getUserRoles({
+			roles: getUserFromStorage()?.user?.roles || [], // TODO: for now we take from storage, because MASTER project dosent store roles in cookies..
+			userType,
+			locale,
+			t
 		})
 		: '';
 
 	return {
 		userMenuItems,
-		userType
+		userRoles
 	};
 };

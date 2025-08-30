@@ -1,5 +1,5 @@
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
-import {ILogoTheme} from '../../../settings/_lib/models/website-settings.interface';
+import {ILogoTheme} from '@settings/_lib/models/website-settings.interface';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 

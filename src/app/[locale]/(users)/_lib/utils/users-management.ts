@@ -1,6 +1,5 @@
 'use server';
 
-import {ITranslations} from '@bloovo/web-core/ui';
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
 import {IUserLoginData, Role} from '@users/_lib/models/user-data.interface';
@@ -39,20 +38,19 @@ export const generateUserDataWithoutPermissions = async ({
 }: {
 	user: Partial<IUserLoginData>;
 }): Promise<FieldValues> => {
-	//removed permission from user data
-	const clonedUser = {...user};
-	if (clonedUser?.roles?.length) {
-		clonedUser.roles = (clonedUser?.roles as Role[]).map(
-			({name, translations}: Role) => {
-				return {
-					name,
-					translations
-				};
-			}
-		) as {name: string; translations: ITranslations}[];
-	}
+	if (!user) return {};
+	// clone while preserving immutability
+	const {roles, ...rest} = user;
+	const sanitizedRoles =
+		roles?.map(({name, translations}: Role) => ({
+			name,
+			translations
+		})) ?? [];
 
-	return clonedUser;
+	return {
+		...rest,
+		...(sanitizedRoles.length ? {roles: sanitizedRoles} : {})
+	};
 };
 
 /**
