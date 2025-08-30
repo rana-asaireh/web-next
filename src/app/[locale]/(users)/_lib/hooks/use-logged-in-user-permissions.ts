@@ -11,6 +11,7 @@ import {
 } from '@users/_lib/models/roles-permissions.interface';
 import {useCurrentUser} from '@/providers/current-user-provider';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {IPermission} from '../models/permissions.interface';
 
 const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 	const {user: currentLoggedUser, loading: isLoading} = useCurrentUser();
@@ -40,7 +41,10 @@ const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 		if (data) {
 			setPermissions(
 				extractUserPermissionsKeys({
-					permissions: data?.permissions as {key: string}[]
+					// TODO: Temporary fix to bypass lint error.
+					// We should use IPermission[] instead of unknown, but this hook is currently unused.
+					// Needs refactoring when reintroduced.
+					permissions: data?.permissions as unknown as IPermission[]
 				})
 			);
 		}

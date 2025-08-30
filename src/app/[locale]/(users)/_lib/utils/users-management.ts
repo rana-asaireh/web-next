@@ -2,7 +2,7 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData, Role} from '@users/_lib/models/user-data.interface';
+import {IUserLoginData, IRole} from '@users/_lib/models/user-data.interface';
 import {FieldValues} from 'react-hook-form';
 
 /**
@@ -42,7 +42,7 @@ export const generateUserDataWithoutPermissions = async ({
 	// clone while preserving immutability
 	const {roles, ...rest} = user;
 	const sanitizedRoles =
-		roles?.map(({name, translations}: Role) => ({
+		roles?.map(({name, translations}: IRole) => ({
 			name,
 			translations
 		})) ?? [];
