@@ -1,78 +1,113 @@
 'use client';
 
-import React from 'react';
-import {AppShell, Container} from '@mantine/core';
+import React, {useMemo} from 'react';
+import {
+	AppShell,
+	AppShellFooter,
+	AppShellHeader,
+	AppShellMain,
+	AppShellNavbar,
+	AppShellNavbarConfiguration,
+	Card,
+	Container,
+	Flex,
+	rem,
+	useMatches
+} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
-import classes from './styles/kb-main-layout.module.css';
 import {useTranslations} from 'next-intl';
-import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
-
 import {useCurrentUser} from '@providers/current-user-provider';
+import {useUserPermissions} from '@/providers/user/user-permissions-provider';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {useKbMainLayout} from './hooks/use-kb-main-layout';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
-import KbMainLayoutContent from './kb-main-layout-content';
-import {useScreen} from '@bloovo/web-core/hooks';
-import {isNullable} from '@bloovo/web-core/utils';
-import {
-	LAYOUT_COLORS,
-	SCREEN_BREAK_POINTS_NUMBERS
-} from '@bloovo/web-core/theme';
-import {useUserPermissions} from '@/providers/user/user-permissions-provider';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
+import KbSubSideNavigationLinks from './kb-sub-side-navigation-links/kb-sub-side-navigation-links';
+import AuthFooter from '@auth/_lib/components/auth-layout/auth-layout-footer';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
 	const {user} = useCurrentUser();
 	const {permissions} = useUserPermissions();
-	const {isXXLScreen} = useScreen();
-	const userData = {...user, permissions} as IUserLoginData;
-	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
-	const isMoreThanXXLScreen =
-		!isNullable({value: isXXLScreen}) && !isXXLScreen;
+	const {cardRef: subNavCardRef, footerRef} = useKbMainLayout();
+	const width = {base: 84, md: 380};
 
-	const navbarConfiguration = {
-		width: 84,
-		breakpoint: isNavbarOpened ? '' : 'md',
-		collapsed: {mobile: !isNavbarOpened}
-	};
+	const userData = useMemo(
+		() => ({...user, permissions}) as IUserLoginData,
+		[user, permissions]
+	);
+
+	const sideNavList = useMemo(
+		() => getMainSideNavLinks({t, user: userData}),
+		[t, userData]
+	);
+
+	const navbarConfiguration: AppShellNavbarConfiguration = useMemo(
+		() => ({
+			width,
+			breakpoint: isNavbarOpened ? 'base' : 'md',
+			collapsed: {mobile: !isNavbarOpened}
+		}),
+		[isNavbarOpened]
+	);
+
+	const navbarOffset = useMatches({
+		base: isNavbarOpened ? rem(width.base) : '0',
+		md: rem(width.md)
+	});
 
 	return (
-		<AppShell
-			bg={LAYOUT_COLORS.BODY_BG}
-			header={{height: 80}}
-			navbar={navbarConfiguration}
-			classNames={{
-				main: classes.appShellMain
-			}}
-		>
-			<AppShell.Header>
-				<Container size={SCREEN_BREAK_POINTS_NUMBERS.xxl}>
-					<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
-				</Container>
-			</AppShell.Header>
-			<AppShell.Navbar
-				display={!isMoreThanXXLScreen ? 'flex' : 'none'}
-				w="84"
+		<>
+			<AppShell
+				bg={LAYOUT_COLORS.BODY_BG}
+				header={{height: 80}}
+				footer={{height: 98}}
+				navbar={navbarConfiguration}
+				transitionDuration={500}
+				transitionTimingFunction="ease-in-out"
+				style={{'--app-shell-navbar-offset': navbarOffset}}
 			>
-				<KbMainSideNavigationLinks
-					isNavbarOpened={isNavbarOpened}
-					navList={sideNavList}
-					subItems={subItems}
-				/>
-			</AppShell.Navbar>
-
-			<AppShell.Main bg="body">
-				<KbMainLayoutContent
-					isMoreThanXXLScreen={isMoreThanXXLScreen}
-					subItems={subItems}
-					navList={sideNavList}
-				>
-					{children}
-				</KbMainLayoutContent>
-			</AppShell.Main>
-		</AppShell>
+				<AppShellHeader>
+					<Container fluid>
+						<KbMainHeader toggle={toggle} />
+					</Container>
+				</AppShellHeader>
+				<AppShellNavbar bg="none" bd="none" zIndex={0} h="100%">
+					<Flex gap="md" direction="row" h="100%">
+						<KbMainSideNavigationLinks
+							isNavbarOpened={isNavbarOpened}
+							navList={sideNavList}
+							subItems={subItems}
+						/>
+						{subItems && (
+							<Card
+								ref={subNavCardRef}
+								visibleFrom="md"
+								mt="sm"
+								mb="xl"
+								p="0"
+								w="100%"
+								maw={276}
+							>
+								<KbSubSideNavigationLinks navList={subItems} />
+							</Card>
+						)}
+					</Flex>
+				</AppShellNavbar>
+				<AppShellMain bg="body">
+					<Container fluid mt="md">
+						{children}
+					</Container>
+				</AppShellMain>
+				<AppShellFooter pos="relative" ref={footerRef} bd="none">
+					<AuthFooter />
+				</AppShellFooter>
+			</AppShell>
+		</>
 	);
 };
 

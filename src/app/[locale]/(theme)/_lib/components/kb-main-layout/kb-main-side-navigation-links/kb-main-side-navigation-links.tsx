@@ -14,20 +14,33 @@ const KbMainSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 }) => {
 	const {isLoading} = useLoggedInUserPermissions();
 
+	if (isLoading) {
+		return (
+			<KbMainSideNavigationLinksLoading
+				navListLength={navList?.length || 0}
+			/>
+		);
+	}
+
 	return (
 		<>
-			{isLoading && <KbMainSideNavigationLinksLoading />}
-			<ScrollArea scrollbarSize={5} px="md" py="xs" w="84">
-				{!isLoading &&
-					navList?.map((navItem, index) => {
-						return (
-							<KbMainNavLink
-								key={`${navItem.label}-${index}`}
-								{...navItem}
-								index={index}
-							/>
-						);
-					})}
+			<ScrollArea
+				style={{borderRight: '1px solid #e5e5e5 '}} // same as hyrdd
+				bg="white"
+				scrollbarSize={5}
+				px="md"
+				py="xs"
+				w="84"
+			>
+				{navList?.map((navItem, index) => {
+					return (
+						<KbMainNavLink
+							key={`${navItem.label}-${index}`}
+							{...navItem}
+							index={index}
+						/>
+					);
+				})}
 			</ScrollArea>
 			{isNavbarOpened && !!subItems?.length && (
 				<KbSubSideNavigationLinksMobileDrawer subItems={subItems} />

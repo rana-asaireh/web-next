@@ -1,10 +1,14 @@
 import {Box, Skeleton} from '@mantine/core';
 import {ReactNode} from 'react';
 
-const KbMainSideNavigationLinksLoading = (): ReactNode => {
+const KbMainSideNavigationLinksLoading = ({
+	navListLength
+}: {
+	navListLength: number;
+}): ReactNode => {
 	return (
-		<Box px="md" py="xs">
-			{Array.from({length: 7}).map((_, index) => (
+		<Box px="md" py="xs" bg="white">
+			{Array.from({length: navListLength}).map((_, index) => (
 				<Skeleton
 					mt="md"
 					key={index}

@@ -11,13 +11,10 @@ const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	const {isLoading} = useLoggedInUserPermissions();
 
 	return (
-		<ScrollArea
-			scrollbarSize={6}
-			type="auto"
-			overscrollBehavior="none"
-			h="calc(100vh - 112px)"
-		>
-			{isLoading && <KbSubSideNavLinksLoading />}
+		<ScrollArea scrollbarSize={6} type="auto" overscrollBehavior="none">
+			{isLoading && (
+				<KbSubSideNavLinksLoading navListLength={navList.length || 0} />
+			)}
 			{!isLoading &&
 				navList?.map((navItem, index) => {
 					return (
