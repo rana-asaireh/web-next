@@ -35,41 +35,43 @@ const HeaderHelpMessages = (): ReactNode => {
 			>
 				<Divider />
 				<Box mx="lg" px="sm" my="lg" c={LAYOUT_COLORS.HEADING}>
-					{headerHelpMessageListItems?.map((list) => {
-						return (
-							<Box key={list?.id}>
-								<Text size="sm" my="md" fw="500">
-									{t(list?.titleKey)}
-								</Text>
-								<Text
-									size="sm"
-									{...(list?.listItems && {pb: 'md'})}
-								>
-									{t(list?.descriptionKey)}
-								</Text>
-								{list?.listItems && (
-									<List
-										withPadding
-										spacing={0}
-										py="md"
-										listStyleType="disc"
+					{headerHelpMessageListItems?.map(
+						({id, titleKey, descriptionKey, listItems}) => {
+							return (
+								<Box key={id}>
+									<Text size="sm" my="md" fw="500">
+										{t(titleKey)}
+									</Text>
+									<Text
 										size="sm"
+										{...(listItems && {pb: 'md'})}
 									>
-										{list?.listItems?.map(
-											(itemKey, index) => (
-												<ListItem
-													key={`help-item-${index}`}
-												>
-													{t(itemKey)}
-												</ListItem>
-											)
-										)}
-									</List>
-								)}
-								<Divider />
-							</Box>
-						);
-					})}
+										{t(descriptionKey)}
+									</Text>
+									{listItems && (
+										<List
+											withPadding
+											spacing={0}
+											py="md"
+											listStyleType="disc"
+											size="sm"
+										>
+											{listItems?.map(
+												(itemKey, index) => (
+													<ListItem
+														key={`help-item-${index}`}
+													>
+														{t(itemKey)}
+													</ListItem>
+												)
+											)}
+										</List>
+									)}
+									<Divider />
+								</Box>
+							);
+						}
+					)}
 				</Box>
 			</KbDrawer>
 		</>

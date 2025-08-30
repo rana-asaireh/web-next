@@ -51,3 +51,10 @@ export interface IUseHeaderLgMenuReturn {
 	) => string | undefined;
 	resetExpandedKey: () => void;
 }
+export interface IHeaderHelpMessages {
+	id: string;
+	titleKey: string;
+	descriptionKey: string;
+	listItems?: string[];
+	showOnlyWhenDefaultAuth?: boolean;
+}
