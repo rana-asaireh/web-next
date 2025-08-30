@@ -4,6 +4,7 @@ import {
 	IVars,
 	IInputVars
 } from '@bloovo/web-core/theme';
+import {MODAL_SIZE} from '@bloovo/web-core/ui';
 import {MantineColorsTuple} from '@mantine/core';
 
 // represents components radius values.
@@ -65,6 +66,77 @@ export const buttonVariables: IVars = {
 			root: {
 				'--button-height': '3rem',
 				'--button-padding-x': '0.75rem'
+			}
+		};
+	}
+};
+
+// represents action icon button variables.
+export const actionIconVariables: IVars = {
+	[BREAK_POINTS.SM]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '1.7rem'
+			}
+		};
+	},
+	[BREAK_POINTS.MD]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '2.2rem'
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '2.7rem'
+			}
+		};
+	},
+	[BREAK_POINTS.XL]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '3rem'
+			}
+		};
+	}
+};
+
+// represents nodal variables.
+export const ModalVars = {
+	[MODAL_SIZE.XS]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '300px'
+			}
+		};
+	},
+	[MODAL_SIZE.SM]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '400px'
+			}
+		};
+	},
+	[MODAL_SIZE.MD]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '500px'
+			}
+		};
+	},
+	[MODAL_SIZE.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '650px'
+			}
+		};
+	},
+	[MODAL_SIZE.XL]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '70%'
 			}
 		};
 	}

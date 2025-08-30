@@ -16,12 +16,16 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
+import NoResultIcon from '@public/svg/no-result-icon-with-background.svg';
+import Image from 'next/image';
 
 const LookupListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
 	isDragList = false,
+	withAlphabetFilter,
+	HintComponent,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -49,73 +53,93 @@ const LookupListWrapper = ({
 	});
 
 	return (
-		<Stack gap="xs">
+		<Stack>
 			<LookupsListHeader
 				t={t}
 				onClickAddButton={onClickAddButton}
 				revalidateApiKey={url as string}
 				requiredPermissions={requiredPermissions?.add}
+				withAlphabetFilter={withAlphabetFilter}
+				HintComponent={HintComponent}
 			/>
 
 			{isLoading && !isDragList && <KbListSecondaryCardLoading />}
 			{isLoading && isDragList && <LookupsCustomItemCardLoading />}
 
-			{isDragList
-				? !!items.length && (
-					<KbDraggableList<IElasticHit>
-						items={items}
-						onReorder={(newItems) => {
-							setItems(newItems);
-							if (onReorder)
-								onReorder({
-									newItems,
-									originalItems: lookupDocsList
-								});
-						}}
-						getId={(item) => item._id}
-						dragOnWholeItem={true}
-						renderDragItem={({listeners, attributes}) => (
-							<Flex
-								{...listeners}
-								{...attributes}
-								align="center"
-								p="xs"
-								style={{cursor: 'move'}}
-							>
-								<IconArrowsMove size={16} />
-							</Flex>
-						)}
-						renderItem={(item, index, handle) => (
-							<LookupsCustomItemCard key={item._id}>
-								<Flex align="center" gap="md">
-									<Flex gap={3}>
-										{handle}
-										<Text fz="xl">{index + 1}</Text>
+			<Stack gap="0">
+				{isDragList
+					? !!items.length && (
+						<KbDraggableList<IElasticHit>
+							items={items}
+							onReorder={(newItems) => {
+								setItems(newItems);
+								if (onReorder)
+									onReorder({
+										newItems,
+										originalItems: lookupDocsList
+									});
+							}}
+							getId={(item) => item._id}
+							dragOnWholeItem={true}
+							renderDragItem={({listeners, attributes}) => (
+								<Flex
+									{...listeners}
+									{...attributes}
+									align="center"
+									p="xs"
+									style={{cursor: 'move'}}
+								>
+									<IconArrowsMove size={16} />
+								</Flex>
+							)}
+							renderItem={(item, index, handle) => (
+								<LookupsCustomItemCard key={item._id}>
+									<Flex align="center" gap="30px">
+										<Flex gap={2}>
+											{handle}
+											<Text size="md">
+												{index + 1}
+											</Text>
+										</Flex>
+										<Divider orientation="vertical" />
+										<ListComponent
+											{...buildSharedProps({item})}
+										/>
 									</Flex>
-									<Divider orientation="vertical" />
+								</LookupsCustomItemCard>
+							)}
+						/>
+					)
+					: !!lookupDocsList.length && (
+						<Grid gutter="sm">
+							{lookupDocsList.map((item: IElasticHit) => (
+								<GridCol
+									span={{sm: 6, lg: 4}}
+									key={item._id}
+								>
 									<ListComponent
 										{...buildSharedProps({item})}
 									/>
-								</Flex>
-							</LookupsCustomItemCard>
-						)}
-					/>
-				)
-				: !!lookupDocsList.length && (
-					<Grid gutter="sm">
-						{lookupDocsList.map((item: IElasticHit) => (
-							<GridCol span={{sm: 6, lg: 4}} key={item._id}>
-								<ListComponent
-									{...buildSharedProps({item})}
-								/>
-							</GridCol>
-						))}
-					</Grid>
-				)}
-
+								</GridCol>
+							))}
+						</Grid>
+					)}
+			</Stack>
 			{!isLoading && !lookupDocsList.length && (
 				<Box h={{xs: '70vh'}}>
-					<KbNoResultWrapper />
+					<KbNoResultWrapper
+						icon={
+							<Image
+								src={NoResultIcon}
+								alt="No results"
+								width={145}
+								height={145}
+								priority
+							/>
+						}
+						background="transparent"
+						bold={true}
+					/>
 				</Box>
 			)}
 

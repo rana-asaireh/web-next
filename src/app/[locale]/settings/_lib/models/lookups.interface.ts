@@ -10,7 +10,6 @@ import {AddLookupFormProps, EditLookupFormProps} from './lookups.type';
 import {FieldValues} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
 
-// Shared Interfaces
 export interface ILookupPermissions {
 	add?: string[];
 	edit?: string[];
@@ -33,7 +32,6 @@ export interface ILookupListWrapperBase {
 	t: ITranslateFunction;
 }
 
-// Main Interfaces
 export interface IDropdownLookups extends IElasticResponse {
 	docs: IKbListCardItem[] | IElasticHit[];
 }
@@ -42,12 +40,14 @@ export interface IDropdownLookupListWrapper
 	extends ILookupListWrapperBase,
 		ILookupListActions {
 	apiLink?: string;
+	withAlphabetFilter?: boolean;
 	onClickAddButton: () => void;
 	onReorder?: (args: {
 		newItems: IElasticHit[];
 		originalItems: IElasticHit[];
 	}) => void;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
+	HintComponent?: React.ComponentType;
 }
 
 export interface IElasticHit extends IKbListCardItem {
@@ -106,6 +106,8 @@ export interface IDropdownItemProps {
 	name?: string;
 	requiredPermissions?: ILookupPermissions;
 	isDragList?: boolean;
+	withAlphabetFilter?: boolean;
+	HintComponent?: React.ComponentType;
 	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
 	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;

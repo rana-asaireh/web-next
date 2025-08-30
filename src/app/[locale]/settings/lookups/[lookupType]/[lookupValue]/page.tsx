@@ -17,8 +17,10 @@ const LookupsPage = (props: {
 	const normalizeType = normalizeString({text: lookupType as string});
 
 	const {
+		withAlphabetFilter,
 		isDragList,
 		requiredPermissions,
+		HintComponent,
 		AddFormComponent,
 		EditFormComponent,
 		ListComponent,
@@ -48,11 +50,13 @@ const LookupsPage = (props: {
 	return (
 		<>
 			<LookupsListWrapper
+				withAlphabetFilter={withAlphabetFilter}
 				isDragList={isDragList}
 				searchParams={use(props.searchParams)}
 				requiredPermissions={requiredPermissions}
 				t={t}
 				ListComponent={ListComponent}
+				HintComponent={HintComponent}
 				onClickAddButton={() => setOpenAdd(true)}
 				onClickEditButton={({item}) => {
 					setSelectedItem(item);

@@ -11,6 +11,7 @@ import useDropdownItemActions from '@settings/_lib/hooks/use-dropdown-item-actio
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
+import LookupsFormModalFooter from '../lookups-form-modal-footer/lookups-form-modal-footer';
 
 const EditLookupsItemForm = ({
 	close,
@@ -52,11 +53,22 @@ const EditLookupsItemForm = ({
 		<FormProvider {...methods}>
 			<KbModal
 				modalSchema={{
-					size: 'sm',
+					size: 'md',
 					growSubmitButtons: true,
-					submitLabel: t('submit'),
+					submitLabel: t('save_changes'),
 					closeLabel: t('cancel'),
-					title: t('update')
+					closeIcon: true,
+					title: t('update'),
+					footer: (
+						<LookupsFormModalFooter
+							submitLabel={t('save_changes')}
+							onClose={close}
+							onSubmit={methods.handleSubmit(
+								handleEditLookupItem,
+								handleFormErrors
+							)}
+						/>
+					)
 				}}
 				isModalFooterDisabled={loading}
 				opened={opened}

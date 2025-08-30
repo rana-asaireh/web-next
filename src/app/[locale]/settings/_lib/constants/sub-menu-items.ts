@@ -502,11 +502,6 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.HIRING_TYPES]
 	},
 	{
-		label: t('visa_management'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.VISA_MANAGEMENT,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.VISA_MANAGEMENT]
-	},
-	{
 		label: t('locations'),
 		route: JOB_SEEKER_DROPDOWN_ROUTES.LOCATIONS,
 		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.LOCATIONS]
@@ -533,12 +528,6 @@ export const getSettingsJobPostDropdownRoutes = ({
 	t: ITranslateFunction;
 	user: IUserLoginData;
 }): INavItem[] => [
-	{
-		label: t('company'),
-		route: JOB_POST_DROPDOWN_ROUTES.COMPANIES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.COMPANIES]
-		// Note: requires websiteSettings?.[ENABLE_SHARE_WTIH_CLIENT_KEY]
-	},
 	{
 		label: t('sectors'),
 		route: JOB_POST_DROPDOWN_ROUTES.SECTORS,

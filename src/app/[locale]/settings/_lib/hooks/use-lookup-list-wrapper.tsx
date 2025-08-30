@@ -70,7 +70,8 @@ export const useLookupListWrapper = ({
 				add: requiredPermissions?.add as string[]
 			},
 			allowedUserTypes: [USER_TYPE.ADMIN],
-			withBorder: !isDragList,
+			withBorder: false,
+			withCustomFooter: true,
 			t,
 			onClickEditButton,
 			onClickDeleteButton,

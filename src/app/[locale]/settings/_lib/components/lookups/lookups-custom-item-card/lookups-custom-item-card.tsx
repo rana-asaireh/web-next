@@ -7,7 +7,7 @@ const LookupsCustomItemCard = ({
 	children: ReactNode;
 }): ReactNode => {
 	return (
-		<Card h="fit-content" py={0} shadow="sm">
+		<Card radius="lg" h="fit-content" py={0} shadow="sm">
 			{children}
 		</Card>
 	);

@@ -5,7 +5,7 @@ import {UseFormReturn} from 'react-hook-form';
 export const useDropdownStatusSearch = ({
 	revalidateApiKey,
 	name,
-	defaultSelectedValue = 'all'
+	defaultSelectedValue = 'active'
 }: {
 	revalidateApiKey: string;
 	name: string;

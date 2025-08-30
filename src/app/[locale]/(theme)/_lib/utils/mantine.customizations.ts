@@ -5,10 +5,17 @@ import {
 	Input,
 	InputBase,
 	MantineSize,
-	MantineThemeComponent
+	MantineThemeComponent,
+	Modal
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
-import {buttonVariables, inputVariables} from './theme.constant';
+import {
+	actionIconVariables,
+	buttonVariables,
+	inputVariables,
+	ModalVars
+} from './theme.constant';
+import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
 /**
  * Customize Mantine Button
@@ -18,12 +25,36 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 		defaultProps: {
 			size: BREAK_POINTS.MD
 		},
+		styles: () => ({
+			label: {fontWeight: 'normal', fontSize: '1rem'}
+		}),
 		vars: (_, props) => {
 			if (
 				props.size &&
 				Object.values(BREAK_POINTS).includes(props.size)
 			) {
 				return buttonVariables[props.size]();
+			}
+
+			return {root: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Action Icon Button
+ */
+export const customizeMantineActionIconButton = (): MantineThemeComponent =>
+	Button.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG,
+			radius: BREAK_POINTS.MD
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return actionIconVariables[props.size]();
 			}
 
 			return {root: {}};
@@ -67,5 +98,30 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 			}
 
 			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Input
+ */
+export const customizeMantineModal = (): MantineThemeComponent =>
+	Modal.extend({
+		defaultProps: {
+			size: MODAL_SIZE.MD
+		},
+		vars: (_, props) => {
+			const sizeVars =
+				props.size &&
+				Object.values(MODAL_SIZE).includes(props.size as Size)
+					? ModalVars[props.size]()
+					: {};
+
+			return {
+				root: {},
+				...sizeVars,
+				content: {
+					'--paper-radius': '1rem'
+				}
+			};
 		}
 	});

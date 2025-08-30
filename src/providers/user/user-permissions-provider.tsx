@@ -9,7 +9,7 @@ import {
 	useState
 } from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
+// import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {
 	IUserLoginData,
@@ -18,6 +18,7 @@ import {
 import {isAllowedRoute} from '@auth/_lib/utils/authorization-managment';
 import {useCurrentUser} from '../current-user-provider';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
 
 /**
  * Context value type for user permissions

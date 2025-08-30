@@ -39,7 +39,7 @@ export const findMatchedDynamicRoute = ({
 	path: string;
 }): boolean => {
 	// Create a regular expression from the pattern
-	const regex = new RegExp(`^${route.replace(/\[.*?\]/g, '[^/]+')}$`);
+	const regex = new RegExp(`^${route?.replace(/\[.*?\]/g, '[^/]+')}$`);
 
 	// Test if the path matches the pattern
 	return regex.test(path);

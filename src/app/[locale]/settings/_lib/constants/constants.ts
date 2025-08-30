@@ -60,8 +60,8 @@ export const ADMIN_SETTINGS_ROUTES = {
 };
 
 export const DROPDOWN_VALUES_ROUTES = {
-	JOB_SEEKER: '/admin/dropdown-values/job-seeker',
-	JOB_POST: '/admin/dropdown-values/job-post',
+	JOB_SEEKER: '/settings/lookups/job-seeker',
+	JOB_POST: '/settings/lookups/job-post',
 	INTERNAL_DATABASE: '/admin/dropdown-values/internal-database',
 	MULTI_EMPLOYER: '/admin/dropdown-values/multi-employer'
 };
@@ -70,11 +70,11 @@ export const COMMON_DROPDOWN_FIELDS = {
 	SECTORS: 'sectors',
 	FUNCTIONAL_AREAS: 'functional-areas',
 	COUNTRIES_AND_CITIES: 'countries-and-cities',
-	EDUCATION_LEVELS: 'education-levels',
-	EXPERIENCE_LEVEL: 'experience-level',
+	EDUCATION_LEVELS: 'educational-levels',
+	EXPERIENCE_LEVEL: 'experience-levels',
 	GENDERS: 'genders',
-	MARITAL_STATUS: 'marital-status',
-	VISA_STATUS: 'visa-status',
+	MARITAL_STATUS: 'marital-statuses',
+	VISA_STATUS: 'visa-statuses',
 	SKILLS: 'skills',
 	LANGUAGES: 'languages',
 	NOTICE_PERIODS: 'notice-periods'
@@ -116,7 +116,7 @@ export const JOB_POST_DROPDOWN_ROUTES = {
 	SKILLS: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/${COMMON_DROPDOWN_FIELDS.SKILLS}`,
 	LANGUAGES: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/${COMMON_DROPDOWN_FIELDS.LANGUAGES}`,
 	BENEFITS: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/benefits`,
-	CERTIFICATES: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/certificates`,
+	CERTIFICATES: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/certifications`,
 	AGE_GROUPS: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/age-groups`,
 	NOTICE_PERIODS: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/${COMMON_DROPDOWN_FIELDS.NOTICE_PERIODS}`,
 	REJECTION_REASONS: `${DROPDOWN_VALUES_ROUTES.JOB_POST}/rejection-reasons`,

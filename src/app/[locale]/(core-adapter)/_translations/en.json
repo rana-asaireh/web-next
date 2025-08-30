@@ -50,7 +50,7 @@
 		"intermediate": "Intermediate",
 		"expert": "Expert",
 		"beginner": "Beginner",
-		"no_result_found": "No results found",
+		"no_result_found": "No Results Found",
 		"buy_more_credits": "Buy More Credits",
 		"view_all": "View all",
 		"not_looking_but_open": "Not Looking But Open",
@@ -87,7 +87,8 @@
 		"arabic": "العربية",
 		"select_current_page": "Select Current Page",
 		"no_available_data": "No Data Available",
-		"video_support_error": "Your browser does not support the video."
+		"video_support_error": "Your browser does not support the video.",
+		"close": "Close"
 	},
 	"filter": {
 		"advanced_filter": "Advanced Filter",

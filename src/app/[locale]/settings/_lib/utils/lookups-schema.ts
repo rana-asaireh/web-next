@@ -9,7 +9,7 @@ import {MIME_TYPES} from '@mantine/dropzone';
 import {SHOW_ON_MAP_KEY} from '../constants/lookups.constant';
 
 /**
- * Default lookup: Arabic + English names
+ * Default lookup: Arabic + English names (no hint)
  */
 export const getLookupSchemaForm = ({
 	t,
@@ -37,7 +37,65 @@ export const getLookupSchemaForm = ({
 ];
 
 /**
- * Experience Levels: EN/AR + from/to numbers
+ * Hinted bases (to avoid repeating hints everywhere)
+ */
+export const getLookupSchemaAlphaNum = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: string;
+}): InputSchema[] => [
+	{
+		name: `translations.AR.${lookupType}`,
+		valuePath: `translations.AR.${lookupType}`,
+		label: t('name_ar'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}],
+		inputHint: t('alpha_num_hint')
+	},
+	{
+		name: `translations.EN.${lookupType}`,
+		valuePath: `translations.EN.${lookupType}`,
+		label: t('name_en'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}],
+		inputHint: t('alpha_num_hint')
+	}
+];
+
+export const getLookupSchemaAlphaNumSpace = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: string;
+}): InputSchema[] => [
+	{
+		name: `translations.AR.${lookupType}`,
+		valuePath: `translations.AR.${lookupType}`,
+		label: t('name_ar'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}],
+		inputHint: t('alpha_num_space_hint')
+	},
+	{
+		name: `translations.EN.${lookupType}`,
+		valuePath: `translations.EN.${lookupType}`,
+		label: t('name_en'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}],
+		inputHint: t('alpha_num_space_hint')
+	}
+];
+
+/**
+ * Experience Levels: EN/AR names + from/to numbers
+ * (names follow alpha_num_space hint)
  */
 export const getExperienceLevelSchema = ({
 	t,
@@ -46,7 +104,7 @@ export const getExperienceLevelSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaAlphaNumSpace({t, lookupType}),
 	{
 		name: 'experienceFrom',
 		label: t('experience_from'),
@@ -62,7 +120,7 @@ export const getExperienceLevelSchema = ({
 ];
 
 /**
- * Age Groups OR Expected Salary Ranges: min/max numbers
+ * Age Groups OR Expected Salary Ranges: min/max numbers (no hint needed)
  */
 export const getAgeGroupSchema = ({
 	t
@@ -86,7 +144,7 @@ export const getAgeGroupSchema = ({
 ];
 
 /**
- * Skills: EN/AR + regex validation + note under input
+ * Skills: EN/AR + hint (alpha_num) — keep as-is, just ensure both inputs show the hint
  */
 export const getSkillsSchema = ({
 	t,
@@ -101,19 +159,21 @@ export const getSkillsSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		validations: [
 			{rule: 'required'},
-			{rule: 'regex', value: '^[a-zA-Z0-9 ]{2,100}$'}
-		]
+			{rule: 'regex', value: '^[a-zA-Z0-9 ]{2,100}$'} // unchanged
+		],
+		inputHint: t('alpha_num_hint')
 	},
 	{
 		name: `translations.AR.${lookupType}`,
 		label: t('name_ar'),
 		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}]
+		validations: [{rule: 'required'}],
+		inputHint: t('alpha_num_hint')
 	}
 ];
 
 /**
- * Study Majors: EN/AR + stricter regex + note under input
+ * Study Majors: EN/AR + alpha_num_space hint
  */
 export const getStudyMajorsSchema = ({
 	t,
@@ -128,19 +188,22 @@ export const getStudyMajorsSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		validations: [
 			{rule: 'required'},
-			{rule: 'regex', value: '^[a-zA-Z0-9 ]{4,100}$'}
-		]
+			{rule: 'regex', value: '^[a-zA-Z0-9 ]{4,100}$'} // unchanged
+		],
+		inputHint: t('alpha_num_space_hint')
 	},
 	{
 		name: `translations.AR.${lookupType}`,
 		label: t('name_ar'),
 		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}]
+		validations: [{rule: 'required'}],
+		inputHint: t('alpha_num_space_hint')
 	}
 ];
 
 /**
  * Sectors / Benefits: EN/AR + icon upload
+ * (names follow alpha_num hint)
  */
 export const getSectorsSchema = ({
 	t,
@@ -149,7 +212,7 @@ export const getSectorsSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaAlphaNum({t, lookupType}),
 	{
 		name: 'icon',
 		label: t('icon'),
@@ -162,9 +225,7 @@ export const getSectorsSchema = ({
 			MIME_TYPES.webp,
 			MIME_TYPES.avif
 		],
-		dropzoneProps: {
-			maxSize: 5
-		},
+		dropzoneProps: {maxSize: 5},
 		multiple: false
 	}
 ];
@@ -172,7 +233,7 @@ export const getSectorsSchema = ({
 export const getBenefitsSchema = getSectorsSchema;
 
 /**
- * Certificates: EN/AR + note under input
+ * Certificates: EN/AR names (alpha_num hint) + note
  */
 export const getCertificatesSchema = ({
 	t,
@@ -180,18 +241,11 @@ export const getCertificatesSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
-	{
-		name: 'note',
-		label: t('note'),
-		inputType: INPUT_TYPE.TEXTAREA,
-		placeholder: t('enter_note')
-	}
-];
+}): InputSchema[] => [...getLookupSchemaAlphaNum({t, lookupType})];
 
 /**
- * Gender, Marital Status, Visa, Languages, Hiring Sources, Hiring Types: EN/AR + note under input
+ * With-note variants: same base fields, just with the required hint type
+ * (used by: gender, marital-status, visa-statuses, languages, hiring-sources, hiring-types)
  */
 export const getWithNoteSchema = ({
 	t,
@@ -201,8 +255,24 @@ export const getWithNoteSchema = ({
 	lookupType?: string;
 }): InputSchema[] => [...getLookupSchemaForm({t, lookupType})];
 
+export const getWithNoteSchemaAlphaNum = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: string;
+}): InputSchema[] => [...getLookupSchemaAlphaNum({t, lookupType})];
+
+export const getWithNoteSchemaAlphaNumSpace = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: string;
+}): InputSchema[] => [...getLookupSchemaAlphaNumSpace({t, lookupType})];
+
 /**
- * Hospitals: Complex custom form
+ * Hospitals: Complex custom form (leave names as default base without hints)
  */
 export const getHospitalsSchema = ({
 	t,

@@ -8,10 +8,11 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
 import {useParams} from 'next/navigation';
-import {capitalizeFirstLetter} from '@core-adapter/_lib/utils/general';
+import {normalizeString} from '@core-adapter/_lib/utils/general';
 import useDropdownItemActions from '@settings/_lib/hooks/use-dropdown-item-actions';
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import LookupsFormModalFooter from '../lookups-form-modal-footer/lookups-form-modal-footer';
 
 const AddLookupsItemForm = ({
 	close,
@@ -47,15 +48,27 @@ const AddLookupsItemForm = ({
 		<FormProvider {...methods}>
 			<KbModal
 				modalSchema={{
-					size: 'sm',
+					size: 'md',
 					growSubmitButtons: true,
 					submitLabel: t('submit'),
 					closeLabel: t('cancel'),
+					closeIcon: true,
 					title: t('create_new', {
-						value: capitalizeFirstLetter({
-							str: lookupValue as string
-						})
-					})
+						value: t(
+							normalizeString({
+								text: lookupValue as string
+							})
+						)
+					}),
+					footer: (
+						<LookupsFormModalFooter
+							onClose={close}
+							onSubmit={methods.handleSubmit(
+								handleAddLookupItem,
+								handleFormErrors
+							)}
+						/>
+					)
 				}}
 				isModalFooterDisabled={loading}
 				opened={opened}
