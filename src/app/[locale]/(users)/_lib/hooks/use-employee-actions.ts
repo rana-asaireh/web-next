@@ -15,8 +15,9 @@ import {
 	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
-import {logout} from '@auth/_lib/utils/authorization-managment';
+// import {logout} from '@auth/_lib/utils/authorization-managment';
 
+// TODO: Resolve lint error caused by the logout function in this hook. Currently disabled, as the employee user type is not implemented and may not be needed.
 const useEmployeeActions = ({
 	employee,
 	isCurrentLoggedUser,
@@ -69,7 +70,7 @@ const useEmployeeActions = ({
 					{method: 'DELETE'}
 				);
 				if (isCurrentLoggedUser) {
-					return logout();
+					// return logout();
 				}
 				await revalidateEmployeesListAfterDelete();
 				showSuccessToast({
