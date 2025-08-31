@@ -12,7 +12,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
 import useMoveApplicantsToStage from '@jobs/_lib/components/card-actions/hooks/use-move-applicants-to-stage';
 import {IMoveToApplicantsStage} from '@jobs/_lib/components/card-actions/models/move-applicants-to-stage.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {LANGUAGES} from '@bloovo/web-core/constants';
@@ -84,8 +84,8 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 		icon: iconCardActionButton,
 		permissions: [
 			isUnsuccessful
-				? USER_PERMISSIONS.MOVE_CANDIDATE_TO_SUCCESSFUL_UNSUCCESSFUL_STAGES
-				: USER_PERMISSIONS.MOVE_CANDIDATE_TO_NEXT_STAGE
+				? USER_PERMISSIONS.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE
+				: USER_PERMISSIONS.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE
 		],
 		allowedUserTypes: [],
 		onClick: handleOpenModal

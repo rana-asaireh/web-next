@@ -20,7 +20,7 @@ import HiringProcessDocuments from './hiring-process-documents/hiring-process-do
 import HiringProcessLogsWrapper from './process-log/hiring-process-log-wrapper';
 import JobseekerProfileNotFound from '@users/_lib/components/jobseeker/jobseeker-profile-not-found';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IKbStepperTab} from '@bloovo/web-core/ui';
 
 const CandidateHiringProcessManagementPanel = ({
@@ -103,7 +103,9 @@ const CandidateHiringProcessManagementPanel = ({
 					userTypes: []
 				}) ||
 					hasPermission({
-						requiredPermissions: [USER_PERMISSIONS.VIEW_TEAM_FEEDS]
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS
+						]
 					})) && (
 					<TabsPanel value="team_feeds">
 						<TeamFeeds />
@@ -113,7 +115,9 @@ const CandidateHiringProcessManagementPanel = ({
 					userTypes: []
 				}) ||
 					hasPermission({
-						requiredPermissions: [USER_PERMISSIONS.VIEW_RATINGS]
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+						]
 					})) && (
 					<TabsPanel value="rating">
 						<Ratings />

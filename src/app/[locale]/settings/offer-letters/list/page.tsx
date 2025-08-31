@@ -7,7 +7,7 @@ import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {useOfferLetters} from '@settings/_lib/components/offer-letters/hooks/use-offer-letters';
 import DefaultSettingsListWrapper from '@settings/_lib/components/default-settings-list-wrappper/default-settings-list-wrapper';
 import useOfferLetter from '@settings/_lib/components/offer-letters/hooks/use-offer-letter';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 const OfferLettersList = (props: {
@@ -30,16 +30,16 @@ const OfferLettersList = (props: {
 			t={t}
 			requiredPermissions={{
 				add: [
-					USER_PERMISSIONS.VIEW_OFFER_LETTERS,
-					USER_PERMISSIONS.ADD_OFFER_LETTERS
+					USER_PERMISSIONS.OFFER_LETTER_LIST,
+					USER_PERMISSIONS.OFFER_LETTER_CREATE
 				],
 				edit: [
-					USER_PERMISSIONS.VIEW_OFFER_LETTERS,
-					USER_PERMISSIONS.EDIT_OFFER_LETTERS
+					USER_PERMISSIONS.OFFER_LETTER_LIST,
+					USER_PERMISSIONS.OFFER_LETTER_UPDATE
 				],
 				deleteRestore: [
-					USER_PERMISSIONS.VIEW_OFFER_LETTERS,
-					USER_PERMISSIONS.DELETE_RESTORE_OFFER_LETTERS
+					USER_PERMISSIONS.OFFER_LETTER_LIST,
+					USER_PERMISSIONS.OFFER_LETTER_DELETE
 				]
 			}}
 			onClickAddButton={handleAdd}

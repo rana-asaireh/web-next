@@ -28,7 +28,7 @@ import {OfferType} from '../models/hiring-process.type';
 import RegenerateOfferConfirmationModal from './regenerate-offer-confirmation-modal/regenerate-offer-confirmation-modal';
 import useRegenerateModal from './hooks/use-regenerate-modal';
 import {IOffer} from '@jobs/_lib/models/hiring-process/offer.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 import {
 	IKbStepperTab,
@@ -198,7 +198,7 @@ const OfferStage = ({
 										isRegeneratingMode) && (
 										<KbProtectedButton
 											requiredPermissions={[
-												USER_PERMISSIONS.SHARE_OFFER
+												USER_PERMISSIONS.OFFER_LETTER_CREATE
 											]}
 											allowedUserTypes={[]}
 										>
@@ -222,8 +222,7 @@ const OfferStage = ({
 										!!offers?.length && (
 										<KbProtectedButton
 											requiredPermissions={[
-												USER_PERMISSIONS.SHARE_OFFER,
-												USER_PERMISSIONS.RE_SHARE_OFFER
+												USER_PERMISSIONS.OFFER_LETTER_CREATE
 											]}
 											allowedUserTypes={[]}
 										>
