@@ -609,11 +609,6 @@ export const getSettingsJobPostDropdownRoutes = ({
 		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.NOTICE_PERIODS]
 	},
 	{
-		label: t('rejection_reasons'),
-		route: JOB_POST_DROPDOWN_ROUTES.REJECTION_REASONS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.REJECTION_REASONS]
-	},
-	{
 		label: t('hospitals'),
 		route: JOB_POST_DROPDOWN_ROUTES.HOSPITALS,
 		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.HOSPITALS]
