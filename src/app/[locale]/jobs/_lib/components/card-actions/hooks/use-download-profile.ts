@@ -11,7 +11,7 @@ import {
 	kbFetch,
 	showDangerToast
 } from '@bloovo/web-core/utils';
-import {useWebsiteSettings} from '@core-adapter/_lib/hooks/use-website-settings';
+import {useWebsiteSettings} from '@/app/[locale]/settings/_lib/hooks/use-website-settings';
 import {getLogoUrl} from '@core-adapter/_lib/utils/general';
 
 const useDownloadProfile = ({

@@ -4,8 +4,7 @@ import {AppShell, AppShellMain, Container, Flex} from '@mantine/core';
 import React from 'react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import AuthFooter from '@auth/_lib/components/auth-layout/auth-layout-footer';
-import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
-
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import {useScreen} from '@bloovo/web-core/hooks';
 
 const ErrorsLayout = ({

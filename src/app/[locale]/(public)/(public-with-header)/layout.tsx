@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {AppShell, Container} from '@mantine/core';
-import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 
 const PublicWithHeaderLayout: React.FC<{
 	children: React.ReactNode;

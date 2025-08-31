@@ -14,7 +14,7 @@ const NotificationsMenu = (): ReactNode => {
 		<>
 			<ThemeIcon
 				radius="xl"
-				size="md"
+				size={35}
 				bg="misc.0"
 				c="black"
 				onClick={() => setDrawerOpened(true)}

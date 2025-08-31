@@ -3,7 +3,7 @@
 import {Box, Container} from '@mantine/core';
 import {useHeadroom} from '@mantine/hooks';
 import {useState} from 'react';
-import KbMainHeader from '@core-adapter/_lib/components/kb-main-header/kb-main-header';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 
 import classes from './style/landing-page-fixed-header.module.css';
 

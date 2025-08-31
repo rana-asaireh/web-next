@@ -3,7 +3,7 @@
 import React, {useMemo} from 'react';
 import {KbLogo as KbLogoCore, IKbLogo} from '@bloovo/web-core/ui';
 import {useRouter} from 'next/navigation';
-import {useWebsiteSettings} from '../../hooks/use-website-settings';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useLocale} from 'next-intl';
 import {IconBuilding} from '@tabler/icons-react';
 import {Box} from '@mantine/core';
@@ -13,7 +13,6 @@ import {getLogoUrl} from '@core-adapter/_lib/utils/general';
 /**
  * Renders the application logo from the website settings or a specified schema.
  * If the logo is not available, a default icon is displayed.
- * @param {object} props - The component props.
  * @param {IKbLogo} [props.schema] - Optional configuration for the logo image.
  * @returns {JSX.Element} The logo image component.
  *
