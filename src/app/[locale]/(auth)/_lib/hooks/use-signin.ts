@@ -103,6 +103,7 @@ export const useSignIn = ({
 					remember
 				});
 				// Set user data in local storage to sync with angular project
+				//TODO: Remove user from storage when entire project ready
 				setCurrentUserInStorage({
 					userStorageData: {
 						user: userData,

@@ -14,8 +14,9 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {isJobSeeker} from '@users/_lib/utils/user-type';
+import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 
 export const getHeaderLanguageSelectorSchema = ({
 	t,
@@ -74,7 +75,7 @@ export const getMainHeaderUserMenuItems = ({
 	userType,
 	isDelegated,
 	refreshToken,
-	isAdminPath,
+	isPublicPage,
 	userId,
 	t,
 	switchUser,
@@ -108,8 +109,7 @@ export const getMainHeaderUserMenuItems = ({
 						{
 							key: 'mainAccount',
 							label: t('back_to_my_account'),
-							onClick: () =>
-								delegateUser({userId: 'mainAccount'})
+							onClick: () => delegateUser({})
 						}
 					]
 					: []),
@@ -124,7 +124,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'toSystem',
 			label: t('to_the_system'),
 			icon: <IconHome2 size={18} />,
-			show: !isJobseeker && !isAdminPath && userType === USER_TYPE.ADMIN,
+			show: !isJobseeker && isPublicPage && isAdmin({userType}),
 			onClick: () => redirectToDefaultPage({userType: USER_TYPE.ADMIN})
 		},
 		{
@@ -142,7 +142,7 @@ export const getMainHeaderUserMenuItems = ({
 			icon: <IconSettings size={18} />,
 			show: !isJobseeker || !!isProfileCompleted,
 			onClick() {
-				redirectToAngularPage({link: '/user-settings/change-password'});
+				redirectToAngularPage({link: ANGULAR_ROUTES.CHANGE_PASSWORD});
 			}
 		},
 		{

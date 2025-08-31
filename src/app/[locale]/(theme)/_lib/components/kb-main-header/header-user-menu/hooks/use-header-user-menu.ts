@@ -7,7 +7,7 @@ import {
 	IRole,
 	IUserLoginData
 } from '@users/_lib/models/user-data.interface';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {isPageInList, kbFetch} from '@bloovo/web-core/utils';
 import {USER_APIS} from '@users/_lib/constants/apis';
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
@@ -16,15 +16,18 @@ import {useCurrentUser} from '@/providers/current-user-provider';
 import {setUserPermissionsStorage} from '@auth/_lib/utils/user-permissions';
 import {usePathname} from 'next/navigation';
 import {
-	getUserFromStorage,
+	getUserRolesFromStorage,
 	setCurrentUserInStorage
 } from '@users/_lib/utils/user-client-storage-management';
 import {getAllUserPermissionNames} from '@users/_lib/utils/user-permissions';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
-import {getUserRoles} from '@/app/[locale]/(users)/_lib/utils/user-roles';
+import {getUserRoles} from '@users/_lib/utils/user-roles';
+import {UserType} from '@users/_lib/models/user.type';
+import {PUBLIC_PAGES} from '@auth/_lib/route-guard-containers';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -50,7 +53,6 @@ export const useHeaderUserMenu = ({
 	const {settings} = useWebsiteSettings();
 	const {fetchUser} = useCurrentUser();
 	const pathname = usePathname();
-	const isAdminPath = pathname.includes('/admin');
 	const {
 		delegation_feature: isDelegationFeatureEnabled = false,
 		jobseeker_view_enabled: jobseekerViewEnabled = false
@@ -72,6 +74,10 @@ export const useHeaderUserMenu = ({
 		jobseekerViewEnabled &&
 		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
+	const isPublicPage = isPageInList({
+		pagesList: PUBLIC_PAGES,
+		pathname
+	}) as boolean;
 
 	/**
 	 * Shared handler for updating user state after switching or delegation.
@@ -133,11 +139,11 @@ export const useHeaderUserMenu = ({
 		redirectToDefaultPage({userType: type});
 	};
 	// TODO : we should edit routes when refactor the pages
-	const redirectToDefaultPage = ({userType}: {userType: string}) => {
-		if (userType == USER_TYPE.ADMIN) {
-			redirectToAngularPage({link: '/admin/dashboard'});
-		} else if (userType == USER_TYPE.JOBSEEKER) {
-			redirectToAngularPage({link: '/job-seeker/profile'});
+	const redirectToDefaultPage = ({userType}: {userType: UserType}) => {
+		if (isAdmin({userType})) {
+			redirectToAngularPage({link: ANGULAR_ROUTES.ADMIN_DASHBOARD});
+		} else if (isJobSeeker({userType})) {
+			redirectToAngularPage({link: ANGULAR_ROUTES.JOB_SEEKER_PROFILE});
 		}
 	};
 
@@ -151,7 +157,7 @@ export const useHeaderUserMenu = ({
 	/**
 	 * Delegates user context to another user.
 	 */
-	const delegateUser = async ({userId}: {userId: string}) => {
+	const delegateUser = async ({userId}: {userId?: string}) => {
 		await handleUserSwitchOrDelegation(() => delegateUserApi({userId}));
 	};
 
@@ -162,9 +168,9 @@ export const useHeaderUserMenu = ({
 	};
 
 	// Calls the API to delegate user context to another user
-	const delegateUserApi = async ({userId}: {userId: string}) => {
+	const delegateUserApi = async ({userId}: {userId?: string}) => {
 		let body;
-		if (userId != 'mainAccount') {
+		if (userId) {
 			body = JSON.stringify({delegation_user: userId});
 		}
 
@@ -179,7 +185,7 @@ export const useHeaderUserMenu = ({
 		delegationUsersList,
 		isDelegationFeatureEnabled,
 		isProfileCompleted,
-		isAdminPath,
+		isPublicPage,
 		isDelegated: !!delegatee,
 		userType,
 		userId,
@@ -192,7 +198,7 @@ export const useHeaderUserMenu = ({
 
 	const userRoles = isAdminUser
 		? getUserRoles({
-			roles: getUserFromStorage()?.user?.roles || [], // TODO: for now we take from storage, because MASTER project dosent store roles in cookies..
+			roles: getUserRolesFromStorage(), // TODO: for now we take from storage, because MASTER project dosent store roles in cookies..
 			userType,
 			locale,
 			t

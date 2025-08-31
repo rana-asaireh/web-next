@@ -13,8 +13,8 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {getUserFromStorage} from '@/app/[locale]/(users)/_lib/utils/user-client-storage-management';
-import {IUserStorageData} from '@/app/[locale]/(users)/_lib/models/user-data.interface';
+import {getUserFromStorage} from '@users/_lib/utils/user-client-storage-management';
+import {IUserStorageData} from '@users/_lib/models/user-data.interface';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	// Avoid destructuring `userData` directly — `getUserFromStorage()` may return undefined,

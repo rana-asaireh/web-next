@@ -27,11 +27,11 @@ export interface IGetUserMenuItems {
 	isDelegated?: boolean;
 	refreshToken: string;
 	userId: string;
-	isAdminPath: boolean;
+	isPublicPage: boolean;
 	t: ITranslateFunction;
 	switchUser: () => Promise<void>;
 	redirectToDefaultPage: ({userType}: {userType: UserType}) => void;
-	delegateUser: ({userId}: {userId: string}) => Promise<void>;
+	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
 }
 
 export interface IHeaderUserInfo {
@@ -50,6 +50,11 @@ export interface IUseHeaderLgMenuReturn {
 		hasSubItems: boolean
 	) => string | undefined;
 	resetExpandedKey: () => void;
+	getMenuItems: (userMenuItems: IUserMenuItem[]) => (IUserMenuItem & {
+		hasSubItems: boolean;
+		isLast: boolean;
+		arrowDirection: string | undefined;
+	})[];
 }
 export interface IHeaderHelpMessages {
 	id: string;

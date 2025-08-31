@@ -22,18 +22,17 @@ import {IconChevronUp, IconChevronDown} from '@tabler/icons-react';
 import {useHeaderUserMenu} from './hooks/use-header-user-menu';
 import {useHeaderLgMenu} from './hooks/use-header-lg-menu';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
+import {useLocale} from 'next-intl';
 
 const HeaderUserMenu = (): ReactNode => {
 	const {user, loading} = useCurrentUser();
 	const {full_name, profile_picture, delegatee} = (user ||
 		{}) as IAdminUserData & IJobseekerUserData;
 	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
-	const {
-		expandedKey,
-		handleMenuItemClick,
-		getArrowDirection,
-		resetExpandedKey
-	} = useHeaderLgMenu();
+	const {expandedKey, handleMenuItemClick, resetExpandedKey, getMenuItems} =
+		useHeaderLgMenu();
+	const locale = useLocale();
+	const fontWeight = locale === 'ar' ? '700' : '500'; // fontweight in arabic is different in english
 	const name = delegatee?.full_name || full_name;
 
 	const menuItemProps = {
@@ -43,16 +42,15 @@ const HeaderUserMenu = (): ReactNode => {
 	};
 
 	// Extract menu item components for better performance
+	//some of props value are fixed to be identical with master design..
 	const RegularMenuItem = React.memo(
 		({
 			item,
-			isDivider,
 			rightSection,
 			isSubMenuItem,
 			onClick
 		}: {
 			item: Partial<IUserMenuItem>;
-			isDivider: boolean;
 			rightSection?: React.ReactNode;
 			isSubMenuItem?: boolean;
 			onClick?: () => void;
@@ -63,26 +61,24 @@ const HeaderUserMenu = (): ReactNode => {
 					leftSection={item.icon}
 					rightSection={rightSection}
 					onClick={onClick ?? item.onClick}
-					{...(isSubMenuItem && {p: 'none'})}
-					style={
-						onClick
-							? {cursor: 'pointer', userSelect: 'none'}
-							: undefined
-					}
-					closeMenuOnClick={!onClick ? undefined : false}
+					{...(isSubMenuItem
+						? {py: '8px', px: 'md'}
+						: {px: '14px', py: '15px'})}
+					{...(onClick && {
+						style: {cursor: 'pointer', userSelect: 'none'},
+						closeMenuOnClick: false
+					})}
 				>
 					<Text
-						ps="sm"
-						{...(isSubMenuItem && {fz: 'sm'})}
-						{...(item.key === 'mainAccount' && {
-							fw: 'bold',
-							fz: 'md'
+						fs="16px"
+						{...((!isSubMenuItem || item.key === 'mainAccount') && {
+							fw: fontWeight
 						})}
+						{...(isSubMenuItem ? {fz: '15px'} : {ps: 'sm'})}
 					>
 						{item.label}
 					</Text>
 				</MenuItem>
-				{isDivider && <MenuDivider m="0" />}
 			</>
 		)
 	);
@@ -103,58 +99,43 @@ const HeaderUserMenu = (): ReactNode => {
 					/>
 				</Group>
 			</MenuTarget>
-			<MenuDropdown p="0" miw={230}>
-				{userMenuItems.map((item, index) => {
-					if (!item.show) return null;
-					const hasSubItems =
-						Array.isArray(item.subItems) &&
-						item.subItems.length > 0;
-					const isLast = index >= userMenuItems.length - 1;
-					const arrowDirection = getArrowDirection(
-						item.key,
-						hasSubItems
-					);
+			<MenuDropdown top="83px" p="0" miw={230}>
+				{getMenuItems(userMenuItems).map((item) => {
+					if (!item) return null;
+					const {hasSubItems, isLast, arrowDirection, ...menuItem} =
+						item;
 
 					return (
-						<React.Fragment key={item.key}>
+						<React.Fragment key={menuItem.key}>
 							<RegularMenuItem
-								item={item}
-								isDivider={hasSubItems ? false : !isLast}
+								item={menuItem}
 								onClick={
 									hasSubItems
-										? () => handleMenuItemClick(item.key)
-										: item.onClick
+										? () =>
+											handleMenuItemClick(
+												menuItem.key
+											)
+										: menuItem.onClick
 								}
-								rightSection={
-									hasSubItems ? (
+								{...(hasSubItems && {
+									rightSection:
 										arrowDirection === 'up' ? (
 											<IconChevronUp size="18px" />
 										) : (
 											<IconChevronDown size="18px" />
 										)
-									) : undefined
-								}
+								})}
 							/>
 							{hasSubItems &&
-								expandedKey === item.key &&
-								(item.subItems ?? []).map(
-									(subItem, subItemIndex) => (
-										<Box key={subItem.key}>
-											<RegularMenuItem
-												item={subItem}
-												isSubMenuItem={true}
-												isDivider={
-													subItemIndex <
-													(item.subItems?.length ??
-														0) -
-														1
-														? false
-														: !isLast
-												}
-											/>
-										</Box>
-									)
-								)}
+								expandedKey === menuItem.key &&
+								(menuItem.subItems ?? []).map((subItem) => (
+									<Box key={subItem.key}>
+										<RegularMenuItem
+											item={subItem}
+											isSubMenuItem={true}
+										/>
+									</Box>
+								))}
 							{!isLast && <MenuDivider m="0" />}
 						</React.Fragment>
 					);

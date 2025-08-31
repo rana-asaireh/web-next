@@ -29,7 +29,8 @@ import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
 import {USER_APIS} from '@/app/[locale]/(users)/_lib/constants/apis';
 import {redirectToAngularPage} from '@/app/[locale]/(users)/_lib/utils/user';
-import {removeStorages} from '@users/_lib/utils/user-client-storage-management';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
+import {removeUserDetailsFromStorages} from '@users/_lib/utils/user-client-storage-management';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -101,7 +102,7 @@ const removeUserCookie = async () => {
 	});
 };
 
-const signOutApi = async ({
+const logoutFromApi = async ({
 	userId,
 	refreshToken
 }: {
@@ -124,11 +125,11 @@ export const logout = async ({
 	userId: string;
 	refreshToken: string;
 }): Promise<void> => {
-	await signOutApi({userId, refreshToken});
+	await logoutFromApi({userId, refreshToken});
 	await removeUserCookie();
-	removeStorages();
+	removeUserDetailsFromStorages();
 	//TODO: edit route of login when implement its page
-	redirectToAngularPage({link: '/auth'});
+	redirectToAngularPage({link: ANGULAR_ROUTES.AUTH});
 
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();

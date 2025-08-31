@@ -9,7 +9,7 @@ import {
 	setSessionStorage
 } from '@bloovo/web-core/utils';
 import {STORAGE_KEYS} from '../constants/constants';
-import {IUserStorageData} from '../models/user-data.interface';
+import {IRole, IUserStorageData} from '../models/user-data.interface';
 
 export const getUserFromStorage = (): IUserStorageData | null => {
 	return (getLocalStorage({
@@ -39,7 +39,11 @@ export const isRememberMeActive = (): boolean => {
 	return !!getLocalStorage({name: STORAGE_KEYS.USER});
 };
 
-export const removeStorages = (): void => {
+export const getUserRolesFromStorage = (): IRole[] => {
+	return getUserFromStorage()?.user?.roles || [];
+};
+
+export const removeUserDetailsFromStorages = (): void => {
 	const {PERMISSIONS, USER} = STORAGE_KEYS;
 	if (isRememberMeActive()) {
 		removeLocalStorage({name: PERMISSIONS});
