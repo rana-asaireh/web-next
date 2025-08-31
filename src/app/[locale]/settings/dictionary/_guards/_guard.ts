@@ -17,5 +17,5 @@ export const isAllowedToAccessAdminDictionary = ({
 
 	// }
 
-	return false;
+	return true;
 };

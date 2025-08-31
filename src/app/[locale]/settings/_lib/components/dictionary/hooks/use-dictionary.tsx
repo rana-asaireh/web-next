@@ -7,7 +7,7 @@ import {FieldValues} from 'react-hook-form';
 import DictionaryTableActions from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table-actions';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
-import {useState} from 'react';
+import {ReactNode, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
@@ -25,6 +25,7 @@ import {
 } from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
 import {IDictionaryTranslation} from '@settings/_lib/components/dictionary/models/dictionary.interface';
+import {Text} from '@mantine/core';
 
 const useDictionary = (): IUseDictionary => {
 	const t = useTranslations('settings_dictionary');
@@ -155,26 +156,46 @@ const useDictionary = (): IUseDictionary => {
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
 		const translatedCategory = t(item.category);
 
+		const TruncatedText = ({children}: {children: ReactNode}) => (
+			<Text truncate maw={100}>
+				{children}
+			</Text>
+		);
+
 		return [
 			{
 				key: 'category',
-				value:
-					translatedCategory === item.category
-						? item.category
-						: translatedCategory
+				value: (
+					<TruncatedText>
+						{translatedCategory === item.category
+							? item.category
+							: translatedCategory}
+					</TruncatedText>
+				)
 			},
-			{key: 'key', value: item.key},
+			{
+				key: 'key',
+				value: <TruncatedText>{item.key}</TruncatedText>
+			},
 			{
 				key: 'arabic',
-				value: getWrappedBidiText({
-					value: item.translations?.AR?.value || '-'
-				})
+				value: (
+					<TruncatedText>
+						{getWrappedBidiText({
+							value: item.translations?.AR?.value || '-'
+						})}
+					</TruncatedText>
+				)
 			},
 			{
 				key: 'english',
-				value: getWrappedBidiText({
-					value: item.translations?.EN?.value || '-'
-				})
+				value: (
+					<TruncatedText>
+						{getWrappedBidiText({
+							value: item.translations?.EN?.value || '-'
+						})}
+					</TruncatedText>
+				)
 			},
 			{
 				key: 'action',

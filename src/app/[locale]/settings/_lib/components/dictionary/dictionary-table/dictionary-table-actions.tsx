@@ -36,7 +36,7 @@ const DictionaryTableActions = ({
 
 	return (
 		<>
-			<Flex wrap="nowrap" gap="sm">
+			<Flex wrap="nowrap" gap="sm" justify="flex-end">
 				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}
 					icon={IconPencilMinus}

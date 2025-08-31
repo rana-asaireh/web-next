@@ -19,7 +19,8 @@ export const getAddNewDictionaryButtonSchema = ({
 	return {
 		label: t('add_new_button'),
 		fullWidth: false,
-		leftSection: <IconPlus size={20} stroke={2} />
+		leftSection: <IconPlus size={20} stroke={2} />,
+		size: 'lg'
 	};
 };
 export const getSyncDictionaryButtonSchema = ({
@@ -30,7 +31,7 @@ export const getSyncDictionaryButtonSchema = ({
 	return {
 		label: t('sync_button'),
 		fullWidth: true,
-
+		size: 'lg',
 		leftSection: <IconRefresh size={20} stroke={2} />
 	};
 };
