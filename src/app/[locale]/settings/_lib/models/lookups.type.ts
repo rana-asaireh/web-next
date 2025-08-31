@@ -3,6 +3,8 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {IElasticHit} from './lookups.interface';
 
 type BaseLookupFormProps = {
+	normalizeLookupValue?: string;
+	title?: string;
 	opened: boolean;
 	lookupType: string;
 	t: ITranslateFunction;

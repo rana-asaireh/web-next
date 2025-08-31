@@ -173,7 +173,6 @@
 		"alpha_num_space_hint": "Value can only contain letters, numbers, and one space between each two words.",
 		"sectors": "Sector",
 		"functional_areas": "Functional Area",
-		"countries_and_cities": "Country/City",
 		"educational_levels": "Education Level",
 		"universities": "University",
 		"study_majors": "Study Major",
@@ -198,6 +197,9 @@
 		"rejection_reasons": "Rejection Reason",
 		"hospitals": "Hospital",
 		"contract_types": "Contract Type",
-		"contract_periods": "Contract Period"
+		"contract_periods": "Contract Period",
+		"country": "Country",
+		"city": "City",
+		"university": "University"
 	}
 }

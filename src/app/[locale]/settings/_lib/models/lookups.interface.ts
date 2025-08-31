@@ -29,6 +29,8 @@ export interface ILookupListWrapperBase {
 	icon?: ReactNode;
 	requiredPermissions?: ILookupPermissions;
 	isDragList?: boolean;
+	withActions?: boolean;
+	withBorder?: boolean;
 	t: ITranslateFunction;
 }
 
@@ -39,8 +41,15 @@ export interface IDropdownLookups extends IElasticResponse {
 export interface IDropdownLookupListWrapper
 	extends ILookupListWrapperBase,
 		ILookupListActions {
+	title?: string;
 	apiLink?: string;
 	withAlphabetFilter?: boolean;
+	withBorder?: boolean;
+	items?: IElasticHit[];
+	isLoading?: boolean;
+	pages?: number;
+	page?: number;
+	onItemClick?: (item: IElasticHit) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {
 		newItems: IElasticHit[];
@@ -126,6 +135,8 @@ export interface ILookupModalDefaultProps {
 	opened: boolean;
 	item?: IElasticHit;
 	lookupType?: string;
+	title?: string;
+	normalizeLookupValue?: string;
 }
 
 export interface IUseDropdownItemActionsReturn {
@@ -154,4 +165,31 @@ export interface IUseLookupListWrapperReturn {
 	buildSharedProps: (args: {
 		item: IElasticHit | IKbListCardItem;
 	}) => IKbListSecondaryCardActions;
+}
+
+export interface IUseCustomLookupListWrapperReturn
+	extends Omit<
+		IUseLookupListWrapperReturn,
+		'items' | 'setItems' | 'isLoading' | 'lookupDocsList'
+	> {
+	_?: unknown;
+}
+
+export interface IUseCountryDependentLookupsReturn {
+	countries: IElasticHit[];
+	countriesLoading: boolean;
+	countriesError: unknown;
+	countriesPages?: number;
+	countriesPage?: number;
+	leftTitle: string;
+	dependent: IElasticHit[];
+	dependentLoading: boolean;
+	dependentPages?: number;
+	dependentPage?: number;
+	rightTitle: string;
+	selectedCountry: {item: IElasticHit | null};
+	queryString: string;
+	selectedLookupValue: string | null;
+	setSelectedLookupValue: (value: string | null) => void;
+	onSelectCountry: ({item}: {item: IElasticHit}) => void;
 }

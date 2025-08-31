@@ -173,7 +173,6 @@
 		"alpha_num_space_hint": "لا يمكن أن تحتوي القيمة فقط إﻻ على أحرف وأرقام ومسافة واحدة بين كل كلمتين",
 		"sectors": "قطاع وظيفي",
 		"functional_areas": "مجال وظيفي",
-		"countries_and_cities": "دولة/مدينة",
 		"education_levels": "مستوى تعليمي",
 		"universities": "جامعة",
 		"study_majors": "تخصص دراسي",
@@ -198,6 +197,9 @@
 		"rejection_reasons": "سبب رفض",
 		"hospitals": "مستشفى",
 		"contract_types": "نوع عقد",
-		"contract_periods": "فترة عقد"
+		"contract_periods": "فترة عقد",
+		"country": "الدولة",
+		"city": "المدينة",
+		"university": "الجامعة"
 	}
 }

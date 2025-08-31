@@ -20,7 +20,9 @@ const AddLookupsItemForm = ({
 	formInputsSchema,
 	SubmitFormComponent,
 	opened,
-	lookupType
+	lookupType,
+	title,
+	normalizeLookupValue
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const {lookupValue} = useParams() ?? {};
 	const schemaForm = formInputsSchema({
@@ -30,7 +32,8 @@ const AddLookupsItemForm = ({
 	const {addItem, loading, error} = useDropdownItemActions({
 		t,
 		close,
-		schema: schemaForm
+		schema: schemaForm,
+		normalizeValue: normalizeLookupValue
 	});
 
 	const methods = useZodForm({
@@ -55,9 +58,10 @@ const AddLookupsItemForm = ({
 					closeIcon: true,
 					title: t('create_new', {
 						value: t(
-							normalizeString({
-								text: lookupValue as string
-							})
+							title ||
+								normalizeString({
+									text: lookupValue as string
+								})
 						)
 					}),
 					footer: (

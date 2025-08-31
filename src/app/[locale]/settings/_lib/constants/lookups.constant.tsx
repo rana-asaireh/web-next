@@ -47,13 +47,8 @@ const SHARED_LOOKUPS = {
 		formInputsSchema: getSectorsSchema
 	},
 
-	'functional-area': {
-		name: 'functional-area',
-		...SHARED_LOOKUP_CONFIG
-	},
-
-	'countries-cities': {
-		name: 'countries-cities',
+	countries: {
+		name: 'countries',
 		...SHARED_LOOKUP_CONFIG
 	},
 
@@ -161,8 +156,6 @@ const JOB_POST_SPECIAL = {
 		...SHARED_LOOKUP_CONFIG,
 		formInputsSchema: getAgeGroupSchema
 	},
-
-	'rejection-reasons': {name: 'rejection-reasons', ...SHARED_LOOKUP_CONFIG},
 
 	hospitals: {
 		name: 'hospitals',

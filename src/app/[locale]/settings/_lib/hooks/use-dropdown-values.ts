@@ -34,7 +34,7 @@ const buildUrl = ({
 	isDragList?: boolean;
 }) => {
 	const normalizedType = normalizeString({text: lookupType});
-	const typeParam = normalizedType ? `type=${normalizedType}` : '';
+	const typeParam = normalizedType ? `type=${normalizedType}&limit=50` : '';
 	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
 
 	return queryString
@@ -46,14 +46,16 @@ const useDropdownValues = ({
 	searchParams,
 	isDragList,
 	shouldHitLookupsListApi = false,
+	normalizeValue,
 	t
 }: {
 	searchParams: Record<string, string | string[]>;
 	isDragList?: boolean;
 	shouldHitLookupsListApi?: boolean;
+	normalizeValue?: string;
 	t: ITranslateFunction;
 }): IUseDropdownValuesReturn => {
-	const {lookupType, lookupValue} = useParams() ?? {};
+	const {lookupType, lookupValue = 'countries'} = useParams() ?? {};
 	const [openAdd, setOpenAdd] = useState(false);
 	const [openEdit, setOpenEdit] = useState(false);
 	const [selectedItem, setSelectedItem] = useState<
@@ -78,7 +80,8 @@ const useDropdownValues = ({
 		url,
 		shouldHitApi: shouldHitLookupsListApi
 	});
-	const {deleteItem} = useDropdownItemActions({t});
+
+	const {deleteItem} = useDropdownItemActions({t, normalizeValue});
 
 	const handleDelete = async ({
 		actionType,

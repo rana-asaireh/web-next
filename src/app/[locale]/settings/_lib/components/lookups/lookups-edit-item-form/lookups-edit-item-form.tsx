@@ -20,7 +20,8 @@ const EditLookupsItemForm = ({
 	SubmitFormComponent,
 	opened,
 	item,
-	lookupType
+	lookupType,
+	normalizeLookupValue
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
@@ -29,6 +30,7 @@ const EditLookupsItemForm = ({
 	const {editItem, loading, error} = useDropdownItemActions({
 		item,
 		schema: schemaForm,
+		normalizeValue: normalizeLookupValue,
 		t,
 		close
 	});

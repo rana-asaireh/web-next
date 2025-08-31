@@ -23,11 +23,13 @@ import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 const useDropdownItemActions = ({
 	item,
 	schema,
+	normalizeValue,
 	t,
 	close
 }: {
 	item?: IElasticHit;
 	schema?: InputSchema[];
+	normalizeValue?: string;
 	t: ITranslateFunction;
 	close?: () => void;
 }): IUseDropdownItemActionsReturn => {
@@ -35,7 +37,10 @@ const useDropdownItemActions = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const normalizedType = normalizeString({text: lookupType as string});
-	const url = useMemo(() => `/${lookupValue}`, [lookupValue]);
+	const url = useMemo(
+		() => `/${normalizeValue || lookupValue}`,
+		[lookupValue, normalizeValue]
+	);
 
 	/**
 	 * Add new item
@@ -61,7 +66,7 @@ const useDropdownItemActions = ({
 
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
-					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}`
+					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${normalizeValue || lookupValue}`
 				],
 				revalidate: true
 			});
@@ -100,7 +105,7 @@ const useDropdownItemActions = ({
 
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
-					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}`
+					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${normalizeValue || lookupValue}`
 				],
 				revalidate: true
 			});
@@ -133,7 +138,7 @@ const useDropdownItemActions = ({
 
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
-					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}`
+					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${normalizeValue || lookupValue}`
 				],
 				revalidate: true
 			});
