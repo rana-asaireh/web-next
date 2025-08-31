@@ -1,11 +1,11 @@
-import React from 'react';
+import React, {ReactNode} from 'react';
 import {Container, Flex, Group, Typography} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
-const AuthFooter: React.FC = () => {
+const KbMainFooter = (): ReactNode => {
 	const t = useTranslations('auth');
 
 	return (
@@ -33,4 +33,4 @@ const AuthFooter: React.FC = () => {
 	);
 };
 
-export default AuthFooter;
+export default KbMainFooter;
