@@ -11,3 +11,9 @@ export const LANGUAGES = {
 export const FETCH_API_INTERCEPTOR_PREFIX = '/be-api';
 
 export const JOBBIT_LOGO_ALT = 'Jobbit Logo';
+
+export const FILE_API_CONFIG = {
+	uploadUrl: '/files',
+	fileIdKey: 'file_key',
+	fetchUrl: '/files?fileKey={id}'
+};

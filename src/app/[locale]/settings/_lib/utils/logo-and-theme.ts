@@ -8,6 +8,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {MIME_TYPES} from '@mantine/dropzone';
 import {THEME_SETTINGS_ROUTES} from '../constants/constants';
 import {IThemeTabsProps} from '../models/theme';
+import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/general';
 
 export const getLogoAndThemeInputSchema = ({
 	t
@@ -22,6 +23,7 @@ export const getLogoAndThemeInputSchema = ({
 			description: t('theme_settings.upload_high_quality_photo'),
 			accept: [MIME_TYPES.jpeg, MIME_TYPES.png],
 			multiple: false,
+			fileApiConfig: FILE_API_CONFIG,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 			dropzoneProps: {
@@ -34,6 +36,7 @@ export const getLogoAndThemeInputSchema = ({
 			name: 'favicon',
 			label: t('theme_settings.fav_icon'),
 			description: t('theme_settings.upload_square_photo'),
+			fileApiConfig: FILE_API_CONFIG,
 			accept: [MIME_TYPES.jpeg, MIME_TYPES.png],
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,

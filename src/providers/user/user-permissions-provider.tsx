@@ -72,7 +72,7 @@ export const UserPermissionsProvider = ({
 	 */
 	useLayoutEffect(() => {
 		// Fetch permissions if not loaded
-		if (!permissions) fetchPermissions();
+		if (!permissions?.length) fetchPermissions();
 
 		// Check if current route is allowed for user with their permissions
 		const isAllowed = isAllowedRoute({
