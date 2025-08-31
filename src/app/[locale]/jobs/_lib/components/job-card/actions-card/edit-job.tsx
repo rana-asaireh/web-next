@@ -5,7 +5,7 @@ import {IconPencilMinus} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useRouter} from 'next/navigation';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IEditJobProps} from '@jobs/_lib/models/jobs-list';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
@@ -21,8 +21,8 @@ const EditJob: React.FC<IEditJobProps> = ({id}) => {
 	return (
 		<KbProtectedButton
 			requiredPermissions={[
-				USER_PERMISSIONS.VIEW_JOBS,
-				USER_PERMISSIONS.EDIT_JOBS
+				USER_PERMISSIONS.JOB_POST_LIST,
+				USER_PERMISSIONS.JOB_POST_UPDATE
 			]}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>

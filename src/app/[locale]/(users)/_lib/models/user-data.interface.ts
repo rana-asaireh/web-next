@@ -18,7 +18,7 @@ export interface IUserData {
 	is_internal: boolean;
 	accessToken: string;
 	refreshToken: string;
-	permissions: {key: string}[];
+	permissions: string[];
 	roles: Role[];
 }
 export interface IJobseekerUserData extends IUserData {
@@ -75,3 +75,8 @@ export interface Role {
 }
 
 export type IUserLoginData = IJobseekerUserData | IAdminUserData;
+
+export interface IUserPermissionsContext {
+	permissions: string[] | undefined;
+	fetchPermissions: () => void;
+}

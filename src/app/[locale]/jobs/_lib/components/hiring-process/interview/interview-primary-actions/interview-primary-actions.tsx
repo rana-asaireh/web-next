@@ -2,7 +2,7 @@ import HiringProcessActionStage from '@jobs/_lib/components/hiring-process/hirin
 import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IInterviewPrimaryAction} from '@jobs/_lib/components/hiring-process/models/interview.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
 import {KbButton} from '@bloovo/web-core/ui';
 
@@ -52,7 +52,7 @@ const InterviewPrimaryActions = ({
 								{hasRescheduleCandidate && (
 									<KbProtectedButton
 										requiredPermissions={[
-											USER_PERMISSIONS.RE_SCHEDULE_INTERVIEWS
+											USER_PERMISSIONS.INTERVIEW_SCHEDULE
 										]}
 										allowedUserTypes={[]}
 									>
@@ -83,7 +83,7 @@ const InterviewPrimaryActions = ({
 								{canInviteCandidate && (
 									<KbProtectedButton
 										requiredPermissions={[
-											USER_PERMISSIONS.SCHEDULE_INTERVIEWS
+											USER_PERMISSIONS.INTERVIEW_SCHEDULE
 										]}
 										allowedUserTypes={[]}
 									>

@@ -1,20 +1,3 @@
-html  {
-    font-size: 85%;
-}
-:root{
-    --mantine-scale:1.2
-}
-
-
-@media(min-width:1700px){
-    html{
-        font-size: 89%;
-
-    }
-    :root{
-        --mantine-scale:1.16
-    }
-}
 
 .cursor-pointer {
     cursor: pointer;
@@ -58,12 +41,8 @@ html  {
 .image-fit-fill{
     object-fit: fill;
 }
-
 .w-100{
     width:100%
-}
-.border-radius-lg{
-    border-radius: var(--mantine-radius-lg);
 }
 .border-solid-light{
     border:1px solid var(--mantine-border-light)

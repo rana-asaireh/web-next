@@ -37,7 +37,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	}).toString();
 
 	const {user} = useCurrentUser();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user?.type);
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user);
 
 	const vacanciesAnalyticsDetailsPage =
 		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(user?.type);

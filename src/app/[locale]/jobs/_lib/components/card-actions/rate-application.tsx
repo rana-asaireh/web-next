@@ -8,7 +8,7 @@ import useRateApplication from '@jobs/_lib/components/card-actions/hooks/use-rat
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {Box, Stack, Text} from '@mantine/core';
 import {getRatingFormSchema} from '@jobs/_lib/utils/hiring-process/schemas/rating-form-schema';
-import {USER_PERMISSIONS} from '@users/_lib/constants/permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	KbCardActionButton,
@@ -54,7 +54,9 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 	return (
 		<>
 			<KbProtectedButton
-				requiredPermissions={[USER_PERMISSIONS.ADD_RATING]}
+				requiredPermissions={[
+					USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
+				]}
 				allowedUserTypes={[]}
 			>
 				<KbCardActionButton

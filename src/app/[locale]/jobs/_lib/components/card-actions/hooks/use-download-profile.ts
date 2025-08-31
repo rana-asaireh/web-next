@@ -11,6 +11,8 @@ import {
 	kbFetch,
 	showDangerToast
 } from '@bloovo/web-core/utils';
+import {useWebsiteSettings} from '@/app/[locale]/settings/_lib/hooks/use-website-settings';
+import {getLogoUrl} from '@core-adapter/_lib/utils/general';
 
 const useDownloadProfile = ({
 	t
@@ -29,6 +31,7 @@ const useDownloadProfile = ({
 
 	const locale = useLocale()?.toUpperCase();
 	const {uploadFormFileToServer} = useFileUpload();
+	const {settings} = useWebsiteSettings();
 
 	const previewTemplateProfile = async ({
 		file,
@@ -59,9 +62,12 @@ const useDownloadProfile = ({
 			const {data} = await kbFetch<{data: IApplicant}>(
 				`${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${candidateId}`
 			);
+			const logoImageUrl =
+				getLogoUrl({locale, logo: settings?.logo}) ?? '';
 			const blobResponse = await generateUserProfileTemplate({
 				data,
 				locale,
+				logoImageUrl,
 				t
 			});
 			if (!blobResponse) return;

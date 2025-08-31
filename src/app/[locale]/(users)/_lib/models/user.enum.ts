@@ -1,5 +1,8 @@
 export enum USER_TYPE {
-	EMPLOYEE = 'Employee',
+	EMPLOYEE = 'Employee', // TODO:: Will removed later
 	ADMIN = 'Admin',
-	JOBSEEKER = 'Jobseeker'
+	JOBSEEKER = 'Jobseeker',
+	AGENCY = 'Agency',
+	SYSTEM = 'SystemUser',
+	OFFICER = 'Officer'
 }
