@@ -13,17 +13,21 @@ const LookupsSecondaryListHeader = ({
 	title,
 	revalidateApiKey,
 	requiredPermissions,
+	searchKey,
+	statusKey,
 	onClickAddButton,
 	t
 }: {
 	title: string;
 	revalidateApiKey: string;
 	requiredPermissions?: string[];
+	searchKey?: string;
+	statusKey?: string;
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }): React.ReactNode => {
 	return (
-		<Stack>
+		<Stack p="md">
 			<Flex justify="space-between" align="center">
 				<Title order={5}>{title}</Title>
 				<KbProtectedButton
@@ -46,10 +50,15 @@ const LookupsSecondaryListHeader = ({
 			<Flex gap="sm" align="center">
 				<KbTopSearchPrimaryInput
 					generalConfigs={{
-						largeScreenInputWidth: '250px'
+						largeScreenInputWidth: '250px',
+						resetButtonVariant: 'light',
+						searchKey
 					}}
 				/>
-				<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
+				<DropdownStatusSearch
+					revalidateApiKey={revalidateApiKey}
+					name={statusKey}
+				/>
 			</Flex>
 		</Stack>
 	);

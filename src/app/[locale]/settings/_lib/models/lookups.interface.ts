@@ -49,6 +49,10 @@ export interface IDropdownLookupListWrapper
 	isLoading?: boolean;
 	pages?: number;
 	page?: number;
+	background?: string;
+	pageKey?: string;
+	searchKey?: string;
+	statusKey?: string;
 	onItemClick?: (item: IElasticHit) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {

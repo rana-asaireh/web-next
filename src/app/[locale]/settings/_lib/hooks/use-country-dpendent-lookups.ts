@@ -16,10 +16,16 @@ import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 const useCountryDependentLookups = ({
 	searchParams,
 	dependentMode,
+	pageKey,
+	searchKey,
+	statusKey,
 	t
 }: {
 	searchParams: Record<string, string | string[]>;
 	dependentMode: string;
+	pageKey?: string;
+	searchKey?: string;
+	statusKey?: string;
 	t: ITranslateFunction;
 }): IUseCountryDependentLookupsReturn => {
 	const {lookupType} = useParams() ?? {};
@@ -61,10 +67,52 @@ const useCountryDependentLookups = ({
 	const selectedId = selectedCountry?.item?._id;
 	const dependentUrl = useMemo(() => {
 		if (!selectedId) return '';
+
 		const base = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${dependentMode}?type=${typeParam}&country=${selectedId}`;
 
-		return queryString ? `${base}&${queryString.slice(1)}` : base;
-	}, [selectedId, dependentMode, typeParam, queryString]);
+		if (!queryString) return base;
+
+		// Parse the query string safely
+		const params = new URLSearchParams(queryString);
+
+		// Remove generic page (avoid conflicts)
+		params.delete('page');
+
+		// Extract custom page key (like cities_page)
+		const customPage = params.get(pageKey as string);
+		if (customPage) {
+			params.delete(pageKey as string);
+			params.set('page', customPage);
+		}
+
+		// Remove generic search then map custom searchKey -> search
+		params.delete('search');
+		const customSearch = params.get(searchKey as string);
+		if (customSearch) {
+			params.delete(searchKey as string);
+			params.set('search', customSearch);
+		}
+
+		// Remove generic record_status then map custom statusKey -> record_status
+		params.delete('record_status');
+		const customStatus = params.get(statusKey as string);
+		if (customStatus) {
+			params.delete(statusKey as string);
+			params.set('record_status', customStatus);
+		}
+
+		const finalQuery = params.toString();
+
+		return finalQuery ? `${base}&${finalQuery}` : base;
+	}, [
+		selectedId,
+		dependentMode,
+		typeParam,
+		queryString,
+		pageKey,
+		searchKey,
+		statusKey
+	]);
 
 	const {data: dependentData, isLoading: dependentLoading} =
 		useKbFetch<IDropdownLookups>({

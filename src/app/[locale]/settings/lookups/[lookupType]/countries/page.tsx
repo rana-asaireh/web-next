@@ -12,6 +12,9 @@ const CustomLookupsPage = (props: {
 			lookupValue="countries"
 			dependentMode="cities"
 			title="country"
+			pageKey="cities_page"
+			searchKey="cities_search"
+			statusKey="cities_status"
 		/>
 	);
 };

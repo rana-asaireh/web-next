@@ -16,13 +16,19 @@ const CountriesLookupWrapper = ({
 	lookupValue,
 	dependentMode,
 	withActions,
-	title
+	title,
+	pageKey,
+	searchKey,
+	statusKey
 }: {
 	searchParams: Record<string, string | string[]>;
 	lookupValue: string;
 	dependentMode: string;
 	withActions?: boolean;
 	title?: string;
+	pageKey?: string;
+	searchKey?: string;
+	statusKey?: string;
 }): ReactNode => {
 	const t = useTranslations('lookups');
 	const {lookupType} = useParams() ?? {};
@@ -46,6 +52,9 @@ const CountriesLookupWrapper = ({
 	} = useCountryDependentLookups({
 		searchParams,
 		dependentMode,
+		pageKey,
+		searchKey,
+		statusKey,
 		t
 	});
 
@@ -107,6 +116,10 @@ const CountriesLookupWrapper = ({
 				{!!selectedCountry?.item && (
 					<GridCol span={{md: 6}}>
 						<CustomLookupListWrapper
+							background="primary.0"
+							pageKey={pageKey}
+							searchKey={searchKey}
+							statusKey={statusKey}
 							withBorder={true}
 							title={rightTitle}
 							searchParams={searchParams}

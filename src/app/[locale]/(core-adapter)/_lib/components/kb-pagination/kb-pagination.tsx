@@ -18,17 +18,20 @@ import {useSearchParams, useRouter} from 'next/navigation';
 export const KbPagination = ({
 	page,
 	pages,
-	queryString
+	queryString,
+	pageKey
 }: {
 	page: number;
 	pages: number;
 	queryString: string;
+	pageKey?: string;
 }): React.ReactElement => {
 	return (
 		<KbPaginationCore
 			page={page}
 			pages={pages}
 			queryString={queryString}
+			pageKey={pageKey}
 			searchParams={useSearchParams()}
 			router={useRouter()}
 		/>

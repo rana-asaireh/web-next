@@ -23,6 +23,10 @@ const CustomLookupListWrapper = ({
 	page,
 	withActions,
 	withBorder,
+	background,
+	pageKey,
+	searchKey,
+	statusKey,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -42,17 +46,19 @@ const CustomLookupListWrapper = ({
 	});
 
 	return (
-		<Card>
+		<Card p={0}>
 			<Stack>
 				<LookupsSecondaryListHeader
+					searchKey={searchKey}
+					statusKey={statusKey}
 					title={title as string}
 					revalidateApiKey={url as string}
 					requiredPermissions={requiredPermissions?.add}
 					t={t}
 					onClickAddButton={onClickAddButton}
 				/>
-
-				<Stack gap="0">
+				<Divider />
+				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
 						<Grid gutter="sm">
 							{items.map((item: IElasticHit) => (
@@ -72,6 +78,7 @@ const CustomLookupListWrapper = ({
 								>
 									<ListComponent
 										{...buildSharedProps({item})}
+										background={background}
 									/>
 									<Divider />
 								</GridCol>
@@ -99,11 +106,12 @@ const CustomLookupListWrapper = ({
 				)}
 
 				{!loading && !!pages && (
-					<Flex justify="flex-end" mt="lg">
+					<Flex justify="flex-end" mt="lg" p="md">
 						<KbPagination
 							pages={pages}
 							page={page || 1}
 							queryString={queryString}
+							pageKey={pageKey}
 						/>
 					</Flex>
 				)}

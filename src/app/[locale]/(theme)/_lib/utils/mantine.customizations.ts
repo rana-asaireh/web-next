@@ -1,6 +1,7 @@
 'use client';
 
 import {
+	ActionIcon,
 	Button,
 	Input,
 	InputBase,
@@ -44,7 +45,7 @@ export const customizeMantineButton = (): MantineThemeComponent =>
  * Customize Mantine Action Icon Button
  */
 export const customizeMantineActionIconButton = (): MantineThemeComponent =>
-	Button.extend({
+	ActionIcon.extend({
 		defaultProps: {
 			size: BREAK_POINTS.LG,
 			radius: BREAK_POINTS.MD
@@ -52,7 +53,7 @@ export const customizeMantineActionIconButton = (): MantineThemeComponent =>
 		vars: (_, props) => {
 			if (
 				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
+				Object.values(BREAK_POINTS).includes(props.size as string)
 			) {
 				return actionIconVariables[props.size]();
 			}
