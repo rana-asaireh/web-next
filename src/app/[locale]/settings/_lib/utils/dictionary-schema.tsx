@@ -1,5 +1,4 @@
 import {IconPlus, IconRefresh} from '@tabler/icons-react';
-import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
@@ -51,7 +50,8 @@ export const getDictionaryFormSchema = ({
 		isDebounced: true,
 		component: KbDropdownByApi,
 		options: [],
-		fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
+		//TODO: uncomment and check why its causing issue
+		// fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
 		disabled: isEditMode
 	},
 	{
@@ -92,8 +92,9 @@ export const getDictionaryFilterFormSchema = ({
 			accordianLabel: 'category',
 			placeholder: t('select'),
 			isDebounced: true,
-			component: KbDropdownByApi,
-			fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+			component: KbDropdownByApi
+			//TODO: uncomment and check why its causing issue
+			// fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 		}
 	];
 };
