@@ -1,11 +1,11 @@
 'use client';
 
-import {useLanguageTabs} from '@core-adapter/_lib/hooks/use-language-tabs';
-import LanguagesTabsLoading from './language-tabs-loading';
+import {useLanguageTabs} from './hooks/use-language-tabs';
 import {ReactNode} from 'react';
-import KbTabs from '../kb-tabs/kb-tabs';
+import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
+import KbLanguagesTabsLoading from './kb-language-tabs-loading';
 
-const LanguagesTabs = ({
+const KbLanguagesTabs = ({
 	onLanguageChange
 }: {
 	onLanguageChange: ({languageAbbr}: {languageAbbr: string}) => void;
@@ -18,7 +18,7 @@ const LanguagesTabs = ({
 	} = useLanguageTabs({onLanguageChange});
 
 	if (isLoadingLanguages) {
-		return <LanguagesTabsLoading />;
+		return <KbLanguagesTabsLoading />;
 	}
 
 	return (
@@ -30,4 +30,4 @@ const LanguagesTabs = ({
 	);
 };
 
-export default LanguagesTabs;
+export default KbLanguagesTabs;

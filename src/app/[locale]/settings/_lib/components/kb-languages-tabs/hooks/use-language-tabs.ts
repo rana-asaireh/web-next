@@ -1,8 +1,9 @@
 'use client';
 
 import {useEffect, useState, useMemo} from 'react';
-import {useLanguages} from '@core-adapter/_lib/hooks/use-languages';
-import {IUseLanguageTabs} from '@core-adapter/_lib/model/language';
+import {useLanguages} from '@settings/_lib/hooks/use-languages';
+import {IUseLanguageTabs} from '../models/language';
+import {ILanguage} from '@settings/_lib/model/language';
 
 export const useLanguageTabs = ({
 	onLanguageChange
@@ -33,7 +34,7 @@ export const useLanguageTabs = ({
 
 	const languagesTabs = useMemo(
 		() =>
-			languages.map(({abbreviation, name, native_name}) => ({
+			languages.map(({abbreviation, name, native_name}: ILanguage) => ({
 				value: abbreviation,
 				label: native_name || name
 			})),

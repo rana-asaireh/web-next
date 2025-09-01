@@ -1,10 +1,7 @@
-import {
-	ILogoTheme,
-	IWebsiteSettings
-} from '@/app/[locale]/(core-adapter)/_lib/model/website-settings';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
+import {ILogoTheme, IWebsiteSettings} from './website-settings.interface';
 
 export interface ILogoTranslations {
 	[key: string]: string | undefined;

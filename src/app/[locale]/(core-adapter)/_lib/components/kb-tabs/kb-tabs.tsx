@@ -29,7 +29,7 @@ export const KbTabs = ({
 	} as TabsProps;
 
 	const defaultTabSchema = {
-		fz: 'lg'
+		fz: 'md'
 	} as TabsTabProps;
 
 	const routeMode = pathname

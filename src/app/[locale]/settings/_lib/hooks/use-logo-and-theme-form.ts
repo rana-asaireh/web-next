@@ -1,14 +1,14 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getLogoAndThemeInputSchema} from '@/app/[locale]/settings/_lib/utils/logo-and-theme';
+import {getLogoAndThemeInputSchema} from '@settings/_lib/utils/logo-and-theme';
 import {
 	ILogoAndThemeFormValues,
 	IUseLogoAndThemeFormProps,
 	IUseLogoAndThemeForm
 } from '@settings/_lib/models/theme';
-import {useLanguages} from '@core-adapter/_lib/hooks/use-languages';
-import {ILogoTheme} from '@/app/[locale]/(core-adapter)/_lib/model/website-settings';
+import {useLanguages} from './use-languages';
+import {ILogoTheme} from '../models/website-settings.interface';
 
 export const useLogoAndThemeForm = ({
 	websiteSettings,

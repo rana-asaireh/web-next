@@ -8,7 +8,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {MIME_TYPES} from '@mantine/dropzone';
 import {THEME_SETTINGS_ROUTES} from '../constants/constants';
 import {IThemeTabsProps} from '../models/theme';
-import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/general';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 export const getLogoAndThemeInputSchema = ({
 	t

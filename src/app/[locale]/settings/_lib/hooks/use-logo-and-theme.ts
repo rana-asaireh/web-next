@@ -8,8 +8,8 @@ import {
 	IUpdateThemePayload,
 	IUseLogoAndTheme
 } from '@settings/_lib/models/theme';
-import {useWebsiteSettings} from '@core-adapter/_lib/hooks/use-website-settings';
 import {THEME_API_URLS} from '../constants/api';
+import {useWebsiteSettings} from './use-website-settings';
 
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const t = useTranslations();
@@ -19,7 +19,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	>(undefined);
 	const {setErrors, resetErrors} = useError();
 
-	const {settings, revalidateSettings} = useWebsiteSettings();
+	const {settings, reValidateWebsiteSettings} = useWebsiteSettings();
 
 	const updateTheme = async ({data}: {data: IUpdateThemePayload}) => {
 		setIsSubmitting(true);
@@ -30,7 +30,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 				payload: data
 			});
 			// Revalidate the settings data after a successful update
-			revalidateSettings();
+			reValidateWebsiteSettings();
 			showSuccessToast({
 				t,
 				title: t('theme_settings.theme_updated_successfully'),

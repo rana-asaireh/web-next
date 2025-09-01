@@ -1,6 +1,6 @@
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
-
+	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
 	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
 	ASSESSMENT_INVITATION: ''
