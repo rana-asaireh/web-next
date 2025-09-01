@@ -87,7 +87,6 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 					isRead: true,
 					seen: true
 				}))
-				// unseen_notifications: 0
 			};
 		});
 		// Update the SWR cache
