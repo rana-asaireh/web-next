@@ -1,9 +1,10 @@
 import React, {ReactNode} from 'react';
-import {Container, Flex, Group, Typography} from '@mantine/core';
+import {Container, Flex, Group} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {KbCopyRight} from '@bloovo/web-core/ui';
 
 const KbMainFooter = (): ReactNode => {
 	const t = useTranslations('auth');
@@ -11,9 +12,7 @@ const KbMainFooter = (): ReactNode => {
 	return (
 		<Container fluid h="100%">
 			<Flex h="100%" justify="space-between" align="center">
-				<Typography>
-					{t('copyright', {date: new Date().getFullYear()})}
-				</Typography>
+				<KbCopyRight schema={{fz: 'md'}} />
 				<Group gap="lg">
 					<KbLink
 						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
