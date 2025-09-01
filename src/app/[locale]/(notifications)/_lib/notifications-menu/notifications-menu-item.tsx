@@ -12,12 +12,10 @@ const NotificationsMenuItem = ({
 	notification,
 	itemIndex,
 	parentIndex
-	// setNotificationModalContentOpened
 }: {
 	notification: INotification;
 	itemIndex: number;
 	parentIndex: number;
-	// setNotificationModalContentOpened: (opened: boolean) => void;
 }): ReactNode => {
 	const [isHovered, setIsHovered] = useState(false);
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
@@ -31,7 +29,6 @@ const NotificationsMenuItem = ({
 		createdAt
 	} = useNotificationsItem({
 		notification
-		// setNotificationModalContentOpened
 	});
 
 	const openNotificationHandler = async () => {
@@ -39,7 +36,6 @@ const NotificationsMenuItem = ({
 	};
 	const closeNotificationHandler = async () => {
 		closeNotificationModalContent();
-		// setNotificationModalContentOpened(false);
 	};
 
 	return (

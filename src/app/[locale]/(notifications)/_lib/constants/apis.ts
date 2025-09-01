@@ -1,4 +1,4 @@
-export const NOTIFICATION_BASE_API = '/notifications';
+const NOTIFICATION_BASE_API = '/notifications';
 export const NOTIFICATIONS_APIS = {
 	USER_NOTIFICATIONS: NOTIFICATION_BASE_API,
 	UNREAD_NOTIFICATIONS: `/v2/${NOTIFICATION_BASE_API}/unseen-count`,

@@ -29,14 +29,8 @@ const NotificationsMenuListWrapper = ({
 		isLoading: isLoadingPaginatedData
 	});
 
-	const hasNotifications =
-		notificationsDocs &&
-		notificationsDocs[0] &&
-		notificationsDocs[0].docs?.length > 0;
-	const noNotificationsFound =
-		notificationsDocs &&
-		notificationsDocs[0] &&
-		notificationsDocs[0].docs?.length === 0;
+	const hasNotifications = (notificationsDocs?.[0]?.docs?.length ?? 0) > 0;
+	const noNotificationsFound = !hasNotifications;
 
 	return (
 		<Box
@@ -70,7 +64,7 @@ const NotificationsMenuListWrapper = ({
 				{isLoadingNotification && <NotificationsMenuLoading />}
 				{!isLoadingNotification && hasNotifications && (
 					<NotificationsMenuList
-						notificationsDocs={notificationsDocs}
+						notificationsDocs={notificationsDocs ?? []}
 						isLoadingPaginatedData={isLoadingPaginatedData}
 					/>
 				)}

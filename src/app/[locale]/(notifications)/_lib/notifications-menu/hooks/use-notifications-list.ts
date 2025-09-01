@@ -99,7 +99,7 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 			await kbFetch(`${NOTIFICATIONS_APIS.READ_ALL_NOTIFICATIONS}`, {
 				method: 'PUT'
 			});
-			revalidateCountNotificationApi();
+			await revalidateCountNotificationApi();
 		} finally {
 			revalidateAllAsRead();
 		}

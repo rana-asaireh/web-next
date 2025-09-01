@@ -8,10 +8,8 @@ import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/u
 
 const useNotificationsItem = ({
 	notification
-	// setNotificationModalContentOpened
 }: {
 	notification: INotification;
-	// setNotificationModalContentOpened: (opened: boolean) => void;
 }): IUseNotificationsItemResponse => {
 	const router = useRouter();
 
@@ -42,7 +40,6 @@ const useNotificationsItem = ({
 		parentIndex: number;
 	}) => {
 		if (content) {
-			// setNotificationModalContentOpened(true);
 			openNotificationModalContent();
 			if (!isRead)
 				await readNotification({
