@@ -71,4 +71,5 @@ export interface IUseLoggedInUserPermissionsReturn {
 	}: {
 		userTypes: string[];
 	}) => boolean;
+	hasRole: ({requiredRoles}: {requiredRoles: string[]}) => boolean;
 }
