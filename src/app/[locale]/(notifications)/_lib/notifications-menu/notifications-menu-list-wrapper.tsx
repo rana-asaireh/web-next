@@ -30,7 +30,7 @@ const NotificationsMenuListWrapper = ({
 	});
 
 	const hasNotifications = (notificationsDocs?.[0]?.docs?.length ?? 0) > 0;
-	const noNotificationsFound = !hasNotifications;
+	const noNotificationsFound = hasNotifications === false;
 
 	return (
 		<Box
