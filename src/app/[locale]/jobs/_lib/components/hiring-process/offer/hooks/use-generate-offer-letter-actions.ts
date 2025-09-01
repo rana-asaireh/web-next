@@ -53,7 +53,7 @@ const useGenerateOfferLetterActions = ({
 				}
 			);
 
-			return _id || ''; // Cast to string, because it causes lint error..
+			return _id || ''; // TODO: i did this because it causes lint error, please check whats changed in core package..
 		} catch (error) {
 			setErrors(error as Errors);
 

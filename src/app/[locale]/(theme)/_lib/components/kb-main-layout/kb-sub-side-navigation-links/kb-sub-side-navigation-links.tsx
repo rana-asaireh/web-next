@@ -9,11 +9,18 @@ const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	navList
 }) => {
 	const {isLoading} = useLoggedInUserPermissions();
+	const headerHeight = 80;
+	const mainContentPadding = 16;
 
 	return (
-		<ScrollArea scrollbarSize={6} type="auto" overscrollBehavior="none">
+		<ScrollArea
+			scrollbarSize={6}
+			type="auto"
+			overscrollBehavior="none"
+			h={`calc(100vh - (${headerHeight}px + ${mainContentPadding}px))`}
+		>
 			{isLoading && (
-				<KbSubSideNavLinksLoading navListLength={navList.length || 0} />
+				<KbSubSideNavLinksLoading navListLength={navList.length} />
 			)}
 			{!isLoading &&
 				navList?.map((navItem, index) => {

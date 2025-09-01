@@ -1,5 +1,5 @@
 import {Icon, IconProps} from '@tabler/icons-react';
-import {ForwardRefExoticComponent, ReactNode, RefAttributes} from 'react';
+import {ForwardRefExoticComponent, RefAttributes} from 'react';
 
 export interface INavItem {
 	label: string;
@@ -12,7 +12,7 @@ export interface INavItem {
 }
 
 export interface IKbMainLayoutProps {
-	children: ReactNode;
+	children: React.ReactNode;
 	subItems?: INavItem[];
 }
 
@@ -20,7 +20,6 @@ export interface IKbMainLayoutChildProps {
 	navList: INavItem[];
 	isNavbarOpened?: boolean;
 	subItems?: INavItem[];
-	isFooterVisible?: boolean;
 }
 
 export interface NavLinkItemProps {

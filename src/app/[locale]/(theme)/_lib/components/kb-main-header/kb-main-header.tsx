@@ -1,6 +1,6 @@
 'use client';
 
-import {ActionIcon, Box, Flex, Group} from '@mantine/core';
+import {ActionIcon, Box, Burger, Flex, Group} from '@mantine/core';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
 import {useCurrentUser} from '@providers/current-user-provider';
@@ -8,9 +8,14 @@ import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
 import HeaderAuthorizedActionsBar from '@theme/_lib/components/kb-main-header/header-authorized-actions-bar';
-import {IconMenu2} from '@tabler/icons-react';
 
-const KbMainHeader = ({toggle}: {toggle?: () => void}): ReactNode => {
+const KbMainHeader = ({
+	opened,
+	toggle
+}: {
+	opened?: boolean;
+	toggle?: () => void;
+}): ReactNode => {
 	const {user, loading} = useCurrentUser();
 	const accessToken = !!user?.accessToken;
 
@@ -27,9 +32,11 @@ const KbMainHeader = ({toggle}: {toggle?: () => void}): ReactNode => {
 							variant="outline"
 							component={Box}
 						>
-							<IconMenu2
+							<Burger
+								opened={opened}
 								onClick={toggle}
-								style={{padding: 'xs'}}
+								size="sm"
+								p="xs"
 							/>
 						</ActionIcon>
 					)}

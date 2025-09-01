@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Container, Flex, Group} from '@mantine/core';
+import {Flex, SimpleGrid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -10,25 +10,23 @@ const KbMainFooter = (): ReactNode => {
 	const t = useTranslations('auth');
 
 	return (
-		<Container fluid h="100%">
-			<Flex h="100%" justify="space-between" align="center">
-				<KbCopyRight schema={{fz: 'md'}} />
-				<Group gap="lg">
-					<KbLink
-						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
-						href={ROUTES.TERMS_AND_CONDITIONS}
-					>
-						{t('terms_and_conditions')}
-					</KbLink>
-					<KbLink
-						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
-						href={ROUTES.PRIVACY}
-					>
-						{t('privacy')}
-					</KbLink>
-				</Group>
+		<SimpleGrid cols={{base: 1, md: 2}} ta={{base: 'center', md: 'unset'}}>
+			<KbCopyRight schema={{fz: 'md'}} />
+			<Flex gap="lg" justify={{base: 'center', md: 'flex-end'}}>
+				<KbLink
+					styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
+					href={ROUTES.TERMS_AND_CONDITIONS}
+				>
+					{t('terms_and_conditions')}
+				</KbLink>
+				<KbLink
+					styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
+					href={ROUTES.PRIVACY}
+				>
+					{t('privacy')}
+				</KbLink>
 			</Flex>
-		</Container>
+		</SimpleGrid>
 	);
 };
 

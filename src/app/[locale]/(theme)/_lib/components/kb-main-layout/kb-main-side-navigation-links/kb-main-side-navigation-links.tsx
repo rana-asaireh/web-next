@@ -6,6 +6,7 @@ import {ScrollArea} from '@mantine/core';
 import KbMainSideNavigationLinksLoading from './kb-main-side-navigation-links-loading';
 
 import KbSubSideNavigationLinksMobileDrawer from '../kb-sub-side-navigation-links/kb-sub-side-navigation-links-mobile-drawer';
+import {miscColors} from '../../../utils/theme.constant';
 
 const KbMainSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	navList,
@@ -25,7 +26,7 @@ const KbMainSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	return (
 		<>
 			<ScrollArea
-				style={{borderRight: '1px solid #e5e5e5 '}} // same as hyrdd
+				style={{borderRight: `1px solid ${miscColors[8]}`}}
 				bg="white"
 				scrollbarSize={5}
 				px="md"
