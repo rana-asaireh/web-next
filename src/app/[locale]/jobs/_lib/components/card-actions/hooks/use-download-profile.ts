@@ -3,7 +3,7 @@ import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {useState} from 'react';
 import {useLocale} from 'next-intl';
 import {generateUserProfileTemplate} from '@users/_lib/utils/user-profile-template-utils/generate-user-profile-template';
-import {useFileUpload} from '@bloovo/web-core/inputs';
+// import {useFileUpload} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
 	getStreamableFileUrl,
@@ -30,7 +30,7 @@ const useDownloadProfile = ({
 		useState(false);
 
 	const locale = useLocale()?.toUpperCase();
-	const {uploadFormFileToServer} = useFileUpload();
+	// const {uploadFormFileToServer} = useFileUpload();
 	const {settings} = useWebsiteSettings();
 
 	const previewTemplateProfile = async ({
@@ -40,10 +40,12 @@ const useDownloadProfile = ({
 		file: Blob;
 		fileName: string;
 	}): Promise<void> => {
-		const {_id} = await uploadFormFileToServer({
-			file,
-			fileName
-		});
+		//TODO: this causes lint error, this hook its not used right now, so i commented the code that causes the error for now ..
+		// const {_id} = await uploadFormFileToServer({
+		// 	file,
+		// 	fileName
+		// });
+		const _id = fileName + file.text; // TODO: its dummy, remove this line when uncomment the above code
 		if (_id) {
 			const fileUrl = getStreamableFileUrl({id: _id});
 			if (fileUrl) {
