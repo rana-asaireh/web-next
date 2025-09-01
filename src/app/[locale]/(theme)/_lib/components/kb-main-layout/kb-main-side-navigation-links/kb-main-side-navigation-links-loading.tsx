@@ -2,9 +2,9 @@ import {Box, Skeleton} from '@mantine/core';
 import {ReactNode} from 'react';
 
 const KbMainSideNavigationLinksLoading = ({
-	navListLength
+	navListLength = 5
 }: {
-	navListLength: number;
+	navListLength?: number;
 }): ReactNode => {
 	return (
 		<Box px="md" py="xs" bg="white">

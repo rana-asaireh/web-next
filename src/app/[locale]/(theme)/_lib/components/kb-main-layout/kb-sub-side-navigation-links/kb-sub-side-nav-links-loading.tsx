@@ -2,9 +2,9 @@ import {Skeleton, Stack} from '@mantine/core';
 import {ReactNode} from 'react';
 
 const KbSubNavLinksLoading = ({
-	navListLength
+	navListLength = 10
 }: {
-	navListLength: number;
+	navListLength?: number;
 }): ReactNode => {
 	return (
 		<Stack mt="md" px="md">
