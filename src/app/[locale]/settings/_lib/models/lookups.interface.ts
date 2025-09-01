@@ -53,6 +53,7 @@ export interface IDropdownLookupListWrapper
 	pageKey?: string;
 	searchKey?: string;
 	statusKey?: string;
+	span?: number;
 	onItemClick?: (item: IElasticHit) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {
@@ -196,4 +197,15 @@ export interface IUseCountryDependentLookupsReturn {
 	selectedLookupValue: string | null;
 	setSelectedLookupValue: (value: string | null) => void;
 	onSelectCountry: ({item}: {item: IElasticHit}) => void;
+}
+
+export interface ICountriesLookupWrapperProps {
+	searchParams: Record<string, string | string[]>;
+	lookupValue: string;
+	dependentMode: string;
+	withActions?: boolean;
+	title?: string;
+	pageKey?: string;
+	searchKey?: string;
+	statusKey?: string;
 }

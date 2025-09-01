@@ -35,7 +35,8 @@ const LookupsListHeader = ({
 			>
 				<KbTopSearchPrimaryInput
 					generalConfigs={{
-						largeScreenInputWidth: '400px'
+						largeScreenInputWidth: '400px',
+						resetButtonVariant: 'light'
 					}}
 				/>
 				<Flex direction={{base: 'column', md: 'row'}} gap="sm">

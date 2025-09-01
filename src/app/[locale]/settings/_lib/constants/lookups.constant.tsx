@@ -9,7 +9,6 @@ import {
 	getAgeGroupSchema,
 	getSkillsSchema,
 	getStudyMajorsSchema,
-	getSectorsSchema,
 	getBenefitsSchema,
 	getCertificatesSchema,
 	getWithNoteSchema,
@@ -17,7 +16,8 @@ import {
 	getLocationsSchema,
 	getLookupSchemaAlphaNum,
 	getWithNoteSchemaAlphaNum,
-	getWithNoteSchemaAlphaNumSpace
+	getWithNoteSchemaAlphaNumSpace,
+	getJobPostSectorsSchema
 } from '../utils/lookups-schema';
 import {IconArrowsMove} from '@tabler/icons-react';
 import Notice from '../components/notice/notice';
@@ -44,7 +44,7 @@ const SHARED_LOOKUPS = {
 	sectors: {
 		name: 'sectors',
 		...SHARED_LOOKUP_CONFIG,
-		formInputsSchema: getSectorsSchema
+		formInputsSchema: getLookupSchemaAlphaNum
 	},
 
 	countries: {
@@ -132,9 +132,10 @@ const SHARED_LOOKUPS = {
 
 // JOB-POST SPECIAL ONLY (visible in Job Post sidebar)
 const JOB_POST_SPECIAL = {
-	'functional-areas': {
-		name: 'functional-areas',
-		...SHARED_LOOKUP_CONFIG
+	sectors: {
+		name: 'sectors',
+		...SHARED_LOOKUP_CONFIG,
+		formInputsSchema: getJobPostSectorsSchema
 	},
 	departments: {name: 'departments', ...SHARED_LOOKUP_CONFIG},
 

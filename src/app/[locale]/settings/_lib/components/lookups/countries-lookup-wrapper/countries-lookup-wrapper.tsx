@@ -5,7 +5,10 @@ import {useTranslations} from 'next-intl';
 import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
-import {IElasticHit} from '@settings/_lib/models/lookups.interface';
+import {
+	ICountriesLookupWrapperProps,
+	IElasticHit
+} from '@settings/_lib/models/lookups.interface';
 import {Grid, GridCol} from '@mantine/core';
 import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lookup-list-wrapper/custom-lookup-list-wrapper';
 import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
@@ -20,16 +23,7 @@ const CountriesLookupWrapper = ({
 	pageKey,
 	searchKey,
 	statusKey
-}: {
-	searchParams: Record<string, string | string[]>;
-	lookupValue: string;
-	dependentMode: string;
-	withActions?: boolean;
-	title?: string;
-	pageKey?: string;
-	searchKey?: string;
-	statusKey?: string;
-}): ReactNode => {
+}: ICountriesLookupWrapperProps): ReactNode => {
 	const t = useTranslations('lookups');
 	const {lookupType} = useParams() ?? {};
 	const normalizeType = normalizeString({text: lookupType as string});
@@ -120,7 +114,8 @@ const CountriesLookupWrapper = ({
 							pageKey={pageKey}
 							searchKey={searchKey}
 							statusKey={statusKey}
-							withBorder={true}
+							withBorder={false}
+							span={6}
 							title={rightTitle}
 							searchParams={searchParams}
 							requiredPermissions={requiredPermissions}

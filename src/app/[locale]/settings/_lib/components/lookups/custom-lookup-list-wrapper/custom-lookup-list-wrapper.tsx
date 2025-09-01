@@ -27,6 +27,7 @@ const CustomLookupListWrapper = ({
 	pageKey,
 	searchKey,
 	statusKey,
+	span,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -63,7 +64,7 @@ const CustomLookupListWrapper = ({
 						<Grid gutter="sm">
 							{items.map((item: IElasticHit) => (
 								<GridCol
-									span={{base: withBorder ? 6 : 12}}
+									span={{base: span ?? 12}}
 									key={item._id}
 									onClick={
 										onItemClick
@@ -80,7 +81,7 @@ const CustomLookupListWrapper = ({
 										{...buildSharedProps({item})}
 										background={background}
 									/>
-									<Divider />
+									{!span && <Divider />}
 								</GridCol>
 							))}
 						</Grid>

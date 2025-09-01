@@ -205,7 +205,7 @@ export const getStudyMajorsSchema = ({
  * Sectors / Benefits: EN/AR + icon upload
  * (names follow alpha_num hint)
  */
-export const getSectorsSchema = ({
+export const getJobPostSectorsSchema = ({
 	t,
 	lookupType
 }: {
@@ -230,7 +230,7 @@ export const getSectorsSchema = ({
 	}
 ];
 
-export const getBenefitsSchema = getSectorsSchema;
+export const getBenefitsSchema = getJobPostSectorsSchema;
 
 /**
  * Certificates: EN/AR names (alpha_num hint) + note

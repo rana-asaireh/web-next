@@ -200,6 +200,7 @@
 		"contract_periods": "Contract Period",
 		"country": "Country",
 		"city": "City",
-		"university": "University"
+		"university": "University",
+		"search": "Search"
 	}
 }
