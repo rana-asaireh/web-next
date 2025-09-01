@@ -1,7 +1,6 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {IconChevronDown} from '@tabler/icons-react';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
@@ -19,7 +18,7 @@ export const getOfferLetterTemplateSchema = ({
 			placeholder: t('select'),
 			rightSection: <IconChevronDown />,
 			searchable: true,
-			fetchByApi: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTERS}?recordStatus=active`,
+			// fetchByApi: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTERS}?recordStatus=active`,
 			validations: [{rule: 'required'}]
 		}
 	];

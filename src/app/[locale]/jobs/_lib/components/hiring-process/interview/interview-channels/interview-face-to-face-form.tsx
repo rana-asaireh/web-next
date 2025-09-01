@@ -6,7 +6,6 @@ import {
 	getInterviewLocationTypeSchema,
 	getLocationEmployerListSchema
 } from '@jobs/_lib/utils/hiring-process/schemas/interview-face-to-face-channel-schema';
-import {LOCATIONS_LINKS} from '@settings/_lib/constants/api';
 import {Stack} from '@mantine/core';
 import {INTERVIEW_LOCATIONS_TYPES} from '@jobs/_lib/constants/hiring-process';
 import {Dispatch, SetStateAction, useEffect} from 'react';
@@ -49,8 +48,8 @@ const InterviewFaceToFaceForm = ({
 			{addressType === INTERVIEW_LOCATIONS_TYPES.DROPDOWN && (
 				<KbDropdownByApi
 					schema={{
-						...locationEmployerListSchema,
-						fetchByApi: `${LOCATIONS_LINKS.LOCATIONS_LIST}?recordStatus=active`
+						...locationEmployerListSchema
+						// fetchByApi: `${LOCATIONS_LINKS.LOCATIONS_LIST}?recordStatus=active`
 					}}
 				/>
 			)}
