@@ -147,7 +147,7 @@ export const getDashboardFilterFormSchema = ({
 			placeholder: t('by_users'),
 			isDebounced: true,
 			component: KbDropdownByApi,
-			fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER
+			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER}
 		}
 	];
 };
@@ -170,7 +170,7 @@ export const getAdminDashboardFilterFormSchema = ({
 			placeholder: t('employer_name_placeholder'),
 			isDebounced: true,
 			component: KbDropdownByApi,
-			fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES
+			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES}
 		}
 	];
 };
