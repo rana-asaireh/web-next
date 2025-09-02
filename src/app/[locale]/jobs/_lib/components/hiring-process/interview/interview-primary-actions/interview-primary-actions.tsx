@@ -3,7 +3,7 @@ import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IInterviewPrimaryAction} from '@jobs/_lib/components/hiring-process/models/interview.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewPrimaryActions = ({
@@ -50,7 +50,7 @@ const InterviewPrimaryActions = ({
 						{!disabled && (
 							<>
 								{hasRescheduleCandidate && (
-									<KbProtectedButton
+									<KbProtected
 										requiredPermissions={[
 											USER_PERMISSIONS.INTERVIEW_SCHEDULE
 										]}
@@ -65,7 +65,7 @@ const InterviewPrimaryActions = ({
 												handleInterviewRescheduleRequest
 											}
 										/>
-									</KbProtectedButton>
+									</KbProtected>
 								)}
 								{(showHistoryList || rescheduleMode) && (
 									<Box>
@@ -81,7 +81,7 @@ const InterviewPrimaryActions = ({
 									</Box>
 								)}
 								{canInviteCandidate && (
-									<KbProtectedButton
+									<KbProtected
 										requiredPermissions={[
 											USER_PERMISSIONS.INTERVIEW_SCHEDULE
 										]}
@@ -96,7 +96,7 @@ const InterviewPrimaryActions = ({
 												disabled
 											}}
 										/>
-									</KbProtectedButton>
+									</KbProtected>
 								)}
 							</>
 						)}

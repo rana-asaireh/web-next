@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {getAddNewJobTemplateButtonSchema} from '@settings/_lib/utils/job-templates-schema';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useJobTemplateItem} from '@settings/_lib/components/job-templates/hooks/use-job-template-item';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
@@ -30,7 +30,7 @@ const JobTemplatesHeader = ({
 				<Title order={3}>{t('title')}</Title>
 				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
-					<KbProtectedButton
+					<KbProtected
 						requiredPermissions={[
 							USER_PERMISSIONS.JOB_TEMPLATES_LIST,
 							USER_PERMISSIONS.JOB_TEMPLATES_CREATE
@@ -41,7 +41,7 @@ const JobTemplatesHeader = ({
 							schema={getAddNewJobTemplateButtonSchema({t})}
 							onClick={onClickAddButton}
 						/>
-					</KbProtectedButton>
+					</KbProtected>
 				</Flex>
 			</Flex>
 			<KbTopSearchPrimaryInput />
