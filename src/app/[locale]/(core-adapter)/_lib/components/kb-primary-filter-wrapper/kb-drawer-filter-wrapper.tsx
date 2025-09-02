@@ -6,7 +6,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {IconFilter} from '@tabler/icons-react';
+import {getDefaultFilterButtonSchema} from './utils/kb-drawer-filter.schema';
 
 /**
  * KbDrawerFilterWrapper component renders a KbDrawerFilterWrapper with primary filters.
@@ -36,14 +36,6 @@ export const KbDrawerFilterWrapper = ({
 	searchParamsUrl: Record<string, string | string[]>;
 	buttonSchema?: IKbButton;
 }): React.ReactElement => {
-	const defaultButtonSchema = {
-		size: 'lg',
-		fullWidth: false,
-		leftSection: <IconFilter size="16px" />,
-		rightSection: null,
-		variant: 'light'
-	} as IKbButton;
-
 	return (
 		<KbDrawerFilterWrapperCore
 			apiLink={apiLink}
@@ -53,7 +45,7 @@ export const KbDrawerFilterWrapper = ({
 			pathname={usePathname()}
 			router={useRouter()}
 			SWRConfig={SWRConfig}
-			buttonSchema={{...defaultButtonSchema, ...buttonSchema}}
+			buttonSchema={{...getDefaultFilterButtonSchema(), ...buttonSchema}}
 		/>
 	);
 };
