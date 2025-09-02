@@ -63,9 +63,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 					</KbMainLayoutContent>
 				</AppShellMain>
 				<AppShellFooter p="lg" zIndex={2} bd="none" pos="relative">
-					<Container fluid>
-						<KbMainFooter />
-					</Container>
+					<KbMainFooter />
 				</AppShellFooter>
 			</AppShell>
 		</>

@@ -1,12 +1,12 @@
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {
-	IconBriefcaseFilled,
-	IconBuildingSkyscraper,
-	IconDashboardFilled,
-	IconFolderFilled,
+	IconBriefcase,
+	IconBuilding,
+	IconDashboard,
+	IconFolder,
 	IconSchool,
-	IconSettings2,
-	IconUserSearch
+	IconSettings,
+	IconUser
 } from '@tabler/icons-react';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
 import {
@@ -34,7 +34,7 @@ export const getMainSideNavLinks = ({
 	return [
 		{
 			label: t('dashboard'),
-			icon: IconDashboardFilled,
+			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
 			allowedUserTypes: [],
 			requiredPermissions: [],
@@ -42,7 +42,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('jobs'),
-			icon: IconBriefcaseFilled,
+			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS_LIST(),
 			requiredPermissions: [],
 			allowedUserTypes: [],
@@ -50,7 +50,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('folders'),
-			icon: IconFolderFilled,
+			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			requiredPermissions: [],
 			allowedUserTypes: [],
@@ -58,7 +58,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('agencies'),
-			icon: IconBuildingSkyscraper,
+			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			requiredPermissions: [],
 			allowedUserTypes: [],
@@ -66,7 +66,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('candidate_search'),
-			icon: IconUserSearch,
+			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
 			requiredPermissions: [],
 			allowedUserTypes: allowedUserTypes,
@@ -81,7 +81,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('settings'),
-			icon: IconSettings2,
+			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
 			routesToActivate: [SETTINGS_ROUTES.SECURITY],
 			requiredPermissions: []

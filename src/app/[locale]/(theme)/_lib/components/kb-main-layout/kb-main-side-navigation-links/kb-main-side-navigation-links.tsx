@@ -4,9 +4,8 @@ import KbMainNavLink from './kb-main-side-nav-link';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {ScrollArea} from '@mantine/core';
 import KbMainSideNavigationLinksLoading from './kb-main-side-navigation-links-loading';
-
 import KbSubSideNavigationLinksMobileDrawer from '../kb-sub-side-navigation-links/kb-sub-side-navigation-links-mobile-drawer';
-import {miscColors} from '../../../utils/theme.constant';
+import {miscColors} from '@theme/_lib/utils/theme.constant';
 
 const KbMainSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	navList,

@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Flex, SimpleGrid} from '@mantine/core';
+import {Flex, Grid, GridCol} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -10,23 +10,27 @@ const KbMainFooter = (): ReactNode => {
 	const t = useTranslations('auth');
 
 	return (
-		<SimpleGrid cols={{base: 1, md: 2}} ta={{base: 'center', md: 'unset'}}>
-			<KbCopyRight schema={{fz: 'md'}} />
-			<Flex gap="lg" justify={{base: 'center', md: 'flex-end'}}>
-				<KbLink
-					styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
-					href={ROUTES.TERMS_AND_CONDITIONS}
-				>
-					{t('terms_and_conditions')}
-				</KbLink>
-				<KbLink
-					styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
-					href={ROUTES.PRIVACY}
-				>
-					{t('privacy')}
-				</KbLink>
-			</Flex>
-		</SimpleGrid>
+		<Grid py="md">
+			<GridCol span={{base: 12, sm: 6}}>
+				<KbCopyRight schema={{fz: 'sm'}} />
+			</GridCol>
+			<GridCol span={{base: 12, sm: 6}}>
+				<Flex gap={{base: 10, md: 20}} justify={{base: 'flex-end'}}>
+					<KbLink
+						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
+						href={ROUTES.TERMS_AND_CONDITIONS}
+					>
+						{t('terms_and_conditions')}
+					</KbLink>
+					<KbLink
+						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
+						href={ROUTES.PRIVACY}
+					>
+						{t('privacy')}
+					</KbLink>
+				</Flex>
+			</GridCol>
+		</Grid>
 	);
 };
 
