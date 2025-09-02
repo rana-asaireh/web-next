@@ -1,10 +1,10 @@
-export const SHARED_PROFILE_LOGO_IMAGE = '/images/bg/jobbit-logo-white-bg.webp';
+export const SHARED_PROFILE_LOGO_IMAGE = '';
 
 export const SHARED_PROFILE_ICONS = {
-	CV: '/images/bg/my-cv.svg',
-	VIDEO: '/images/bg/video-player.svg',
-	BACKGROUND: '/images/bg/bg-shared-profile.webp',
-	MALE_AVATAR: '/svg/male.svg'
+	CV: '',
+	VIDEO: '',
+	BACKGROUND: '',
+	MALE_AVATAR: ''
 };
 
 export const SOCIAL_IMAGES_PATH = '/images/custom-social-icons/';

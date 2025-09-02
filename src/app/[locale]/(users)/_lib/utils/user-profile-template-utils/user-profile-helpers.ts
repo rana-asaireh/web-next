@@ -6,8 +6,6 @@ import instagramIcon from '@public/images/social/instagram.svg';
 import linkedInIcon from '@public/images/social/linkedin.svg';
 import xIcon from '@public/images/social/x.svg';
 import {AlignType} from '@users/_lib/models/user-profile-template.type';
-import bgFemale from '@public/images/bg/female.webp';
-import bgMale from '@public/images/bg/male.webp';
 import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
 import {
 	convertImageToBase64,
@@ -21,6 +19,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISharedProfileCard} from '@users/_lib/models/shared-profile.interface';
 import {useTranslations} from 'next-intl';
+import {StaticImageData} from 'next/image';
 
 export const getPositionX = ({
 	positionX,
@@ -389,7 +388,12 @@ export const getUserPicture = ({
 		? getStreamableFileUrl({id: profilePicture})
 		: undefined;
 
-	return getValidUserPicture({pictureUrl, gender, bgFemale, bgMale});
+	return getValidUserPicture({
+		pictureUrl,
+		gender,
+		bgFemale: undefined as unknown as StaticImageData,
+		bgMale: undefined as unknown as StaticImageData
+	});
 };
 
 export const addTitleWithDateHelper = ({
