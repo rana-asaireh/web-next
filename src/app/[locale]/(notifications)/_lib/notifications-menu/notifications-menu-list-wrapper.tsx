@@ -46,7 +46,7 @@ const NotificationsMenuListWrapper = ({
 			/>
 			<Divider color="misc.1" />
 			<ScrollArea
-				style={{flex: 1}}
+				flex={1}
 				type="auto"
 				scrollbars="y"
 				scrollbarSize={12}

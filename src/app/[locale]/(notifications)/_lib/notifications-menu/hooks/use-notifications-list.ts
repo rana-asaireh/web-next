@@ -71,7 +71,6 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 		updatedPaginatedData[parentIndex] = {
 			...pageToUpdate,
 			docs: updatedDocs
-			// unseen_notifications: pageToUpdate.unseen_notifications - 1
 		};
 		mutateCache({newData: updatedPaginatedData});
 	};
