@@ -1,6 +1,7 @@
 import {Text, ThemeIcon} from '@mantine/core';
 import {IconAdjustmentsHorizontal, IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
+import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 import {infoColorsArray} from '@bloovo/web-core/theme';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
@@ -145,9 +146,8 @@ export const getDashboardFilterFormSchema = ({
 			accordianLabel: 'by_users',
 			placeholder: t('by_users'),
 			isDebounced: true,
-			component: KbDropdownByApi
-			//TODO: something changed in core package, caused lint error, please check
-			// fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER
+			component: KbDropdownByApi,
+			fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER
 		}
 	];
 };
@@ -169,9 +169,8 @@ export const getAdminDashboardFilterFormSchema = ({
 			accordianLabel: 'employer_name',
 			placeholder: t('employer_name_placeholder'),
 			isDebounced: true,
-			component: KbDropdownByApi
-			//TODO: something changed in core package, caused lint error, please check
-			// fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES
+			component: KbDropdownByApi,
+			fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES
 		}
 	];
 };

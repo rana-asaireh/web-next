@@ -12,7 +12,7 @@ import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {KbFieldWithCheckbox} from '@bloovo/web-core/ui';
 import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
 import JobTemplateDropdown from '@settings/_lib/components/job-templates/job-template-dropdown/job-template-dropdown';
-// import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
+import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import dayjs from 'dayjs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
@@ -34,9 +34,8 @@ export const getJobInformationSchema = ({
 				inputType: INPUT_TYPE.SELECT,
 				SWRConfig,
 				columnsSpan: {lg: 6},
-				component: JobTemplateDropdown
-				//TODO: uncomment and check why its causing issue
-				// fetchByApi: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
+				component: JobTemplateDropdown,
+				fetchByApi: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
 			},
 			{
 				name: 'jobInformation.jobTitle',
