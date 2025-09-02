@@ -16,7 +16,9 @@ export const getUserRoles = ({
 	return roles?.length
 		? (roles as IRole[])
 			.map((role: IRole) =>
-				getFieldTranslation({locale, field: role})
+				decodeURIComponent(
+					escape(getFieldTranslation({locale, field: role}))
+				)
 			)
 			.join(', ')
 		: t(userType?.toLowerCase() || '');

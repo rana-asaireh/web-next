@@ -15,10 +15,7 @@ import {setUserDataToken} from '@auth/_lib/utils/token-management';
 import {useCurrentUser} from '@/providers/current-user-provider';
 import {setUserPermissionsStorage} from '@auth/_lib/utils/user-permissions';
 import {usePathname} from 'next/navigation';
-import {
-	getUserRolesFromStorage,
-	setCurrentUserInStorage
-} from '@users/_lib/utils/user-client-storage-management';
+import {setCurrentUserInStorage} from '@users/_lib/utils/user-client-storage-management';
 import {getAllUserPermissionNames} from '@users/_lib/utils/user-permissions';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
@@ -28,6 +25,7 @@ import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
 import {UserType} from '@users/_lib/models/user.type';
 import {PUBLIC_PAGES} from '@auth/_lib/route-guard-containers';
+import {generateUserDataWithoutPermissions} from '@/app/[locale]/(users)/_lib/utils/users-management';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -59,6 +57,7 @@ export const useHeaderUserMenu = ({
 	} = settings || {};
 
 	const {
+		roles,
 		type: userType,
 		delegated_users: delegationUsersList,
 		is_user_switched,
@@ -108,12 +107,17 @@ export const useHeaderUserMenu = ({
 			delegatee
 		} = currentUser;
 
+		let roles = [];
 		if (USER_TYPE.ADMIN === type) {
 			setUserPermissionsStorage({
 				permissions: getAllUserPermissionNames({
 					roles: currentUser.roles as IRole[]
 				})
 			});
+			const user = await generateUserDataWithoutPermissions({
+				user: currentUser
+			});
+			roles = user?.roles || [];
 		}
 		await setUserDataToken({
 			currentUser: {
@@ -130,6 +134,7 @@ export const useHeaderUserMenu = ({
 				is_user_switched,
 				is_delegated,
 				delegatee,
+				roles,
 				delegated_users: delegationUsersList // delegate_users not return when do delegation, so we take the main one!
 			} as IAdminUserData & IJobseekerUserData
 		});
@@ -198,7 +203,7 @@ export const useHeaderUserMenu = ({
 
 	const userRoles = isAdminUser
 		? getUserRoles({
-			roles: getUserRolesFromStorage(), // TODO: for now we take from storage, because MASTER project dosent store roles in cookies..
+			roles,
 			userType,
 			locale,
 			t
