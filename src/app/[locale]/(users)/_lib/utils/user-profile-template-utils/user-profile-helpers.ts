@@ -1,14 +1,9 @@
 /* eslint-disable max-lines */
 import jsPDF from 'jspdf';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
-import facebookIcon from '@public/images/social/facebook.svg';
-import instagramIcon from '@public/images/social/instagram.svg';
-import linkedInIcon from '@public/images/social/linkedin.svg';
-import xIcon from '@public/images/social/x.svg';
 import {AlignType} from '@users/_lib/models/user-profile-template.type';
 import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
 import {
-	convertImageToBase64,
 	formatDate,
 	getDataTranslation,
 	getStreamableFileUrl,
@@ -583,57 +578,58 @@ export const getContactInformation = async ({
 			infoPositionX += textWidth + 7;
 		});
 
-		await getSocialSection({
-			infoPositionX,
-			doc,
-			data,
-			locale,
-			currentHeight,
-			isArabic,
-			pageWidth
-		});
+		// Removed as it's not needed for now; will be restored when this page is refactored depend on the new template design
+		// await getSocialSection({
+		// 	infoPositionX,
+		// 	doc,
+		// 	data,
+		// 	locale,
+		// 	currentHeight,
+		// 	isArabic,
+		// 	pageWidth
+		// });
 	}
 };
-const getSocialSection = async ({
-	infoPositionX,
-	doc,
-	data,
-	pageWidth,
-	isArabic,
-	currentHeight
-}: {
-	infoPositionX: number;
-	doc: jsPDF;
-	data: IApplicant;
-	locale: string;
-	pageWidth: number;
-	isArabic: boolean;
-	currentHeight: number;
-}): Promise<void> => {
-	const profileSocialMediaButtons = [
-		{icon: facebookIcon, url: data?.socialLinks?.facebookUrl},
-		{icon: xIcon, url: data?.socialLinks?.xUrl},
-		{icon: linkedInIcon, url: data?.socialLinks?.linkedinUrl},
-		{icon: instagramIcon, url: data?.socialLinks?.instagramUrl}
-	];
-	let currentX = getPositionX({
-		positionX: infoPositionX + (isArabic ? 5 : 0),
-		pageWidth,
-		isArabic
-	});
-	for (const item of profileSocialMediaButtons) {
-		if (!item.url) continue;
-		const iconBaseUrl = await convertImageToBase64({
-			src: item?.icon?.src
-		});
-		doc.addImage(iconBaseUrl, 'PNG', currentX, currentHeight - 4, 5, 5);
-		doc.link(currentX, currentHeight - 4, 5, 5, {
-			url: item.url
-		});
-		if (isArabic) {
-			currentX -= 8;
-		} else {
-			currentX += 8;
-		}
-	}
-};
+// const getSocialSection = async ({
+// 	infoPositionX,
+// 	doc,
+// 	data,
+// 	pageWidth,
+// 	isArabic,
+// 	currentHeight
+// }: {
+// 	infoPositionX: number;
+// 	doc: jsPDF;
+// 	data: IApplicant;
+// 	locale: string;
+// 	pageWidth: number;
+// 	isArabic: boolean;
+// 	currentHeight: number;
+// }): Promise<void> => {
+// const profileSocialMediaButtons = [
+// 	{icon: facebookIcon, url: data?.socialLinks?.facebookUrl},
+// 	{icon: xIcon, url: data?.socialLinks?.xUrl},
+// 	{icon: linkedInIcon, url: data?.socialLinks?.linkedinUrl},
+// 	{icon: instagramIcon, url: data?.socialLinks?.instagramUrl}
+// ];
+// let currentX = getPositionX({
+// 	positionX: infoPositionX + (isArabic ? 5 : 0),
+// 	pageWidth,
+// 	isArabic
+// });
+// for (const item of profileSocialMediaButtons) {
+// 	if (!item.url) continue;
+// 	const iconBaseUrl = await convertImageToBase64({
+// 		src: item?.icon?.src
+// 	});
+// 	doc.addImage(iconBaseUrl, 'PNG', currentX, currentHeight - 4, 5, 5);
+// 	doc.link(currentX, currentHeight - 4, 5, 5, {
+// 		url: item.url
+// 	});
+// 	if (isArabic) {
+// 		currentX -= 8;
+// 	} else {
+// 		currentX += 8;
+// 	}
+// }
+// };

@@ -7,43 +7,43 @@ export const SHARED_PROFILE_ICONS = {
 	MALE_AVATAR: ''
 };
 
-export const SOCIAL_IMAGES_PATH = '/images/custom-social-icons/';
+export const SOCIAL_IMAGES_PATH = '';
 
 export const SOCIAL_MEDIA_PLATFORMS = {
 	linkedinUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}linkedin.svg`,
+		icon: ``,
 		displayName: 'linkedin'
 	},
 	instagramUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}instagram.svg`,
+		icon: ``,
 		displayName: 'instagram'
 	},
 	xUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}x.svg`,
+		icon: `g`,
 		displayName: 'x'
 	},
 	facebookUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}facebook.svg`,
+		icon: ``,
 		displayName: 'facebook'
 	},
 	tiktokUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}tiktok.svg`,
+		icon: ``,
 		displayName: 'tiktok'
 	},
 	snapchatUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}snapchat.svg`,
+		icon: ``,
 		displayName: 'snapchat'
 	},
 	telegramUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}telegram.svg`,
+		icon: ``,
 		displayName: 'telegram'
 	},
 	portfolioUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}world.svg`,
+		icon: ``,
 		displayName: 'portfolio'
 	},
 	whatsappUrl: {
-		icon: `${SOCIAL_IMAGES_PATH}whatsapp.svg`,
+		icon: ``,
 		displayName: 'whatsapp'
 	}
 };
