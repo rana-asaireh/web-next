@@ -4,20 +4,19 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
 import {Box, Divider, ScrollArea} from '@mantine/core';
 import KbSubSideNavLink from './kb-sub-side-nav-link';
 import KbSubSideNavLinksLoading from './kb-sub-side-nav-links-loading';
+import {HEADER_HEIGHT, MAIN_CONTENT_PADDING} from '../constants/theme';
 
 const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	navList
 }) => {
 	const {isLoading} = useLoggedInUserPermissions();
-	const headerHeight = 80;
-	const mainContentPadding = 16;
 
 	return (
 		<ScrollArea
 			scrollbarSize={6}
 			type="auto"
 			overscrollBehavior="none"
-			h={`calc(100vh - (${headerHeight}px + ${mainContentPadding}px))`}
+			h={`calc(100vh - (${HEADER_HEIGHT}px + ${MAIN_CONTENT_PADDING}px))`}
 		>
 			{isLoading && (
 				<KbSubSideNavLinksLoading navListLength={navList.length} />
