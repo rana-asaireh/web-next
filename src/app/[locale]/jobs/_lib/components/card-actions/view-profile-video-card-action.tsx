@@ -5,7 +5,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbCardActionButton, KbModal, KbVideo} from '@bloovo/web-core/ui';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const ViewProfileVideoActionCard = ({
 	videoProfileId
@@ -21,7 +21,7 @@ const ViewProfileVideoActionCard = ({
 
 	return (
 		<>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[USER_PERMISSIONS.CANDIDATE_SEARCH_LIST]}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
@@ -32,7 +32,7 @@ const ViewProfileVideoActionCard = ({
 					loading={isLoadingVideo}
 					tooltipTitle={t('view_profile_video')}
 				/>
-			</KbProtectedButton>
+			</KbProtected>
 			<KbModal
 				modalSchema={{
 					size: 'md',

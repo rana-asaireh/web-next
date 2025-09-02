@@ -17,7 +17,7 @@ import {
 	KbInputsRenderer,
 	KbBlockquoteMessage
 } from '@bloovo/web-core/ui';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const RateApplication: React.FC<{applicationId?: string}> = ({
@@ -53,7 +53,7 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 
 	return (
 		<>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[
 					USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
 				]}
@@ -65,7 +65,7 @@ const RateApplication: React.FC<{applicationId?: string}> = ({
 					onClick={() => setRateApplicationModal(true)}
 					tooltipTitle={t('rate_application')}
 				/>
-			</KbProtectedButton>
+			</KbProtected>
 			<FormProvider {...methods}>
 				<KbModal
 					modalSchema={{
