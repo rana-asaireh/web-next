@@ -14,7 +14,7 @@ import {useCurrentUser} from '@providers/current-user-provider';
 import HeaderUserMenuInfo from './header-user-menu-info';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import {useHeaderUserMenu} from '@theme/_lib/components/kb-main-header/header-user-menu/hooks/use-header-user-menu';
-import {IUserMenuItem} from '@/app/[locale]/(theme)/_lib/model/header.interface';
+import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 
 const HeaderUserMenu = (): ReactNode => {
 	const {user, loading} = useCurrentUser();

@@ -6,7 +6,7 @@ import ViewDocumentsListModal from '@jobs/_lib/components/view-documents-list/vi
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const ViewDocumentsList = ({
 	applicationId
@@ -19,7 +19,7 @@ const ViewDocumentsList = ({
 
 	return (
 		<>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[
 					USER_PERMISSIONS.JOB_APPLICATION_VIEW_DOCUMENTS
 				]}
@@ -31,7 +31,7 @@ const ViewDocumentsList = ({
 					onClick={openDocumentsModal}
 					tooltipTitle={t('view_documents')}
 				/>
-			</KbProtectedButton>
+			</KbProtected>
 			<ViewDocumentsListModal
 				applicationId={applicationId}
 				opened={opened}

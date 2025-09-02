@@ -42,7 +42,8 @@ export const generateUserDataWithoutPermissions = async ({
 	// clone while preserving immutability
 	const {roles, ...rest} = user;
 	const sanitizedRoles =
-		roles?.map(({name, translations}: Role) => ({
+		roles?.map(({fixed, name, translations}: Role) => ({
+			fixed,
 			name,
 			translations
 		})) ?? [];

@@ -9,7 +9,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {IEditJobProps} from '@jobs/_lib/models/jobs-list';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const EditJob: React.FC<IEditJobProps> = ({id}) => {
 	const router = useRouter();
@@ -19,7 +19,7 @@ const EditJob: React.FC<IEditJobProps> = ({id}) => {
 	};
 
 	return (
-		<KbProtectedButton
+		<KbProtected
 			requiredPermissions={[
 				USER_PERMISSIONS.JOB_POST_LIST,
 				USER_PERMISSIONS.JOB_POST_UPDATE
@@ -31,7 +31,7 @@ const EditJob: React.FC<IEditJobProps> = ({id}) => {
 				icon={IconPencilMinus}
 				onClick={handleOnClick}
 			/>
-		</KbProtectedButton>
+		</KbProtected>
 	);
 };
 
