@@ -24,7 +24,7 @@ import {
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
-import {IDictionaryTranslation} from '@settings/_lib/components/dictionary/models/dictionary.interface';
+// import {IDictionaryTranslation} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {Text} from '@mantine/core';
 
 const useDictionary = (): IUseDictionary => {
@@ -136,18 +136,19 @@ const useDictionary = (): IUseDictionary => {
 	}): IKbTableBodyRow =>
 		data.length
 			? data.map((item) => {
-				const translations: IDictionaryTranslation = {
-					AR: {value: ''},
-					EN: {value: ''}
-				};
-				item.value.forEach((translation) => {
-					translations[translation.lang.abbreviation] = {
-						value: translation.value,
-						_id: translation._id
-					};
-				});
+				// const translations: IDictionaryTranslation = {
+				// 	AR: {value: ''},
+				// 	EN: {value: ''}
+				// };
+				// console.log('item',item)
+				// item.translations.forEach((translation) => {
+				// 	translations[translation.lang.abbreviation] = {
+				// 		value: translation.value,
+				// 		_id: translation._id
+				// 	};
+				// });
 
-				item.translations = translations;
+				// item.translations = translations;
 
 				return getDictionaryTableRowData({item});
 			})

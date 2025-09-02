@@ -40,13 +40,13 @@ export const OFFERS_SETTINGS_API_LINKS = {
 };
 
 export const DICTIONARY_LINKS = {
-	GET_DICTIONARY_CATEGORIES: '/dictionary/categories',
-	GET_DICTIONARY_TRANSLATIONS: '/dictionary/translations',
-	CREATE_DICTIONARY_TRANSLATIONS: '/dictionary',
+	GET_DICTIONARY_CATEGORIES: '/v1/dictionary/categories',
+	GET_DICTIONARY_TRANSLATIONS: '/v1/dictionary',
+	CREATE_DICTIONARY_TRANSLATIONS: '/v1/dictionary',
 	EDIT_DICTIONARY_TRANSLATIONS: (dictionaryId: string): string =>
-		`/dictionary/${dictionaryId}`,
+		`/v1/dictionary/${dictionaryId}`,
 	DELETE_DICTIONARY_TRANSLATIONS: (dictionaryId: string): string =>
-		`/dictionary/${dictionaryId}`,
-	GET_TRANSLATION_BY_LANG: '/dictionary/translations',
-	SYNC_TRANSLATION: '/dictionary/sync'
+		`/v1/dictionary/${dictionaryId}`,
+	GET_TRANSLATION_BY_LANG: '/v1/dictionary/translations',
+	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };

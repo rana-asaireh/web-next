@@ -94,7 +94,8 @@ export const getDictionaryFilterFormSchema = ({
 			placeholder: t('select'),
 			isDebounced: true,
 			component: KbDropdownByApi,
-			fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+			fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
+			multiselect: true
 		}
 	];
 };
