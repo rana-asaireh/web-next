@@ -7,6 +7,7 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
 import {
 	convertSearchParamsToQueryString,
 	getFieldTranslation
+	// getStreamableFileUrl
 } from '@bloovo/web-core/utils';
 import {IKbListCardItem, TranslationDetails} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -15,6 +16,7 @@ import {
 	IUseLookupListWrapperProps,
 	IUseLookupListWrapperReturn
 } from '@settings/_lib/models/lookups.interface';
+// import { FILE_API_CONFIG } from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
 
 export const useLookupListWrapper = ({
 	searchParams,
@@ -45,6 +47,9 @@ export const useLookupListWrapper = ({
 	useEffect(() => setItems(lookupDocsList), [data?.pages]);
 
 	const buildSharedProps = ({item}: {item: IElasticHit}) => {
+		// const itemImage = getStreamableFileUrl({fileApiConfig: FILE_API_CONFIG, id: item?.icon})
+		// alert(itemImage);
+
 		return {
 			item: {
 				...item,

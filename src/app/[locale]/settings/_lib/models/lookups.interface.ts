@@ -65,6 +65,7 @@ export interface IDropdownLookupListWrapper
 }
 
 export interface IElasticHit extends IKbListCardItem {
+	icon?: string;
 	type: string;
 	address?: string;
 	show_on_map?: boolean;
@@ -138,6 +139,7 @@ export interface ILookupModalDefaultProps {
 		lookupType: string;
 	}) => InputSchema[];
 	opened: boolean;
+	isDragList?: boolean;
 	item?: IElasticHit;
 	lookupType?: string;
 	title?: string;

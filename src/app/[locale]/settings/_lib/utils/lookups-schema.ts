@@ -7,6 +7,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {MIME_TYPES} from '@mantine/dropzone';
 import {SHOW_ON_MAP_KEY} from '../constants/lookups.constant';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 /**
  * Default lookup: Arabic + English names (no hint)
@@ -225,8 +226,9 @@ export const getJobPostSectorsSchema = ({
 			MIME_TYPES.webp,
 			MIME_TYPES.avif
 		],
-		dropzoneProps: {maxSize: 5},
-		multiple: false
+		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
+		multiple: false,
+		fileApiConfig: FILE_API_CONFIG
 	}
 ];
 

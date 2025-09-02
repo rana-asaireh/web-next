@@ -9,6 +9,7 @@ import {
 } from '@settings/_lib/constants/lookups.constant';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {isNullable} from '@bloovo/web-core/utils';
+import {mutate} from 'swr';
 
 export const getDropdownItemConfig = ({
 	lookupType,
@@ -86,4 +87,12 @@ export const formatLookupPayload = ({
 	});
 
 	return payload;
+};
+
+export const revalidateLookupsList = async ({
+	url
+}: {
+	url?: string;
+}): Promise<void> => {
+	await mutate(url);
 };

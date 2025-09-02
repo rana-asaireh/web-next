@@ -9,14 +9,13 @@ import {
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
-import {formatLookupPayload} from '../utils/lookups';
+import {formatLookupPayload, revalidateLookupsList} from '../utils/lookups';
 import {
 	IElasticHit,
 	IUseDropdownItemActionsReturn
 } from '../models/lookups.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 
@@ -24,12 +23,14 @@ const useDropdownItemActions = ({
 	item,
 	schema,
 	normalizeValue,
+	isDragList,
 	t,
 	close
 }: {
 	item?: IElasticHit;
 	schema?: InputSchema[];
 	normalizeValue?: string;
+	isDragList?: boolean;
 	t: ITranslateFunction;
 	close?: () => void;
 }): IUseDropdownItemActionsReturn => {
@@ -41,6 +42,13 @@ const useDropdownItemActions = ({
 		() => `/${normalizeValue || lookupValue}`,
 		[lookupValue, normalizeValue]
 	);
+	const revalidateUrl = useMemo(() => {
+		const typeParam = normalizedType
+			? `type=${normalizedType}&limit=50`
+			: '';
+
+		return `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
+	}, [lookupValue, normalizedType, isDragList]);
 
 	/**
 	 * Add new item
@@ -64,12 +72,10 @@ const useDropdownItemActions = ({
 				body: JSON.stringify(payload)
 			});
 
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${normalizeValue || lookupValue}`
-				],
-				revalidate: true
+			await revalidateLookupsList({
+				url: revalidateUrl
 			});
+
 			showSuccessToast({message: t('added_successfully')});
 			close?.();
 		} catch (err) {
@@ -103,11 +109,8 @@ const useDropdownItemActions = ({
 				body: JSON.stringify({...payload, order: item?.order})
 			});
 
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${normalizeValue || lookupValue}`
-				],
-				revalidate: true
+			await revalidateLookupsList({
+				url: revalidateUrl
 			});
 
 			showSuccessToast({message: t('updated_successfully')});
@@ -136,12 +139,10 @@ const useDropdownItemActions = ({
 
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${normalizeValue || lookupValue}`
-				],
-				revalidate: true
+			await revalidateLookupsList({
+				url: revalidateUrl
 			});
+
 			showSuccessToast({
 				message: restore
 					? t('restored_successfully')

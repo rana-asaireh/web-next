@@ -8,6 +8,7 @@ import {
 	customizeMantineButton,
 	customizeMantineInput,
 	customizeMantineInputBase,
+	customizeMantineInputWrapper,
 	customizeMantineModal
 } from './mantine.customizations';
 
@@ -26,6 +27,7 @@ export const mantineCustomTheme: MantineThemeOverride = {
 		InputBase: customizeMantineInputBase(),
 		Input: customizeMantineInput(),
 		ActionIcon: customizeMantineActionIconButton(),
-		Modal: customizeMantineModal()
+		Modal: customizeMantineModal(),
+		InputWrapper: customizeMantineInputWrapper()
 	}
 };

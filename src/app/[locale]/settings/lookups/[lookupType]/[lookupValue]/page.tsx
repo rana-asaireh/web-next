@@ -71,6 +71,7 @@ const LookupsPage = (props: {
 					t={t}
 					opened={openAdd}
 					lookupType={normalizeType}
+					isDragList={isDragList}
 					close={() => setOpenAdd(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitFormComponent}
@@ -81,6 +82,7 @@ const LookupsPage = (props: {
 				<EditFormComponent
 					t={t}
 					opened={openEdit}
+					isDragList={isDragList}
 					close={() => setOpenEdit(false)}
 					item={selectedItem as IElasticHit}
 					lookupType={normalizeType}

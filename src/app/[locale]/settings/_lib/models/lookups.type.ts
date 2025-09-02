@@ -6,6 +6,7 @@ type BaseLookupFormProps = {
 	normalizeLookupValue?: string;
 	title?: string;
 	opened: boolean;
+	isDragList?: boolean;
 	lookupType: string;
 	t: ITranslateFunction;
 	close: () => void;

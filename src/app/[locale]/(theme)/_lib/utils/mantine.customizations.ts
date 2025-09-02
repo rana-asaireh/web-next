@@ -126,3 +126,17 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 			};
 		}
 	});
+
+/**
+ * Customize Mantine Input Wrapper
+ */
+export const customizeMantineInputWrapper = (): MantineThemeComponent =>
+	Input.Wrapper.extend({
+		styles: {
+			label: {fontWeight: 'normal', fontSize: '1rem'}
+		}
+		// classNames: {
+		// 	// To target label tag inside input.
+		// 	label: {}
+		// }
+	});
