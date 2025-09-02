@@ -1,3 +1,5 @@
+import {USER_PERMISSIONS} from '@/app/[locale]/(users)/_lib/constants/user-permissions.constant';
+import {hasPermissions} from '@/app/[locale]/(users)/_lib/utils/user-permissions';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 /**
@@ -8,14 +10,24 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 //TODO:: to implement guard depending on the user later
 export const isAllowedToAccessAdminDictionary = ({
-	user: _user
+	user
 }: {
 	user: IUserLoginData;
 }): boolean => {
-	// if (user) {
-	// 	const {type} = user;
+	if (user) {
+		const {permissions} = user;
 
-	// }
+		return hasPermissions({
+			requiredPermissions: [
+				USER_PERMISSIONS.DICTIONARY_LIST,
+				USER_PERMISSIONS.DICTIONARY_CREATE,
+				USER_PERMISSIONS.DICTIONARY_UPDATE,
+				USER_PERMISSIONS.DICTIONARY_DELETE,
+				USER_PERMISSIONS.DICTIONARY_SYNC
+			],
+			userPermissions: permissions
+		});
+	}
 
-	return true;
+	return false;
 };
