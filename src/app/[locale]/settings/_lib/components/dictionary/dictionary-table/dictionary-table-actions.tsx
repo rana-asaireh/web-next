@@ -6,8 +6,10 @@ import {IconPencilMinus, IconTrash} from '@tabler/icons-react';
 import {Flex, Text} from '@mantine/core';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {KbCardActionButton, KbModal} from '@bloovo/web-core/ui';
+import {KbCardActionButton, KbModal, KbProtected} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {DICTIONARY_PERMISSIONS} from '../../../permissions/dictionary.permissions';
+import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
 
 const DictionaryTableActions = ({
 	translationItem
@@ -15,6 +17,8 @@ const DictionaryTableActions = ({
 	translationItem: IDictionary;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const [
 		isEditDictionaryModalOpen,
 		{open: openEditDictionaryModal, close: closeEditDictionaryModal}
@@ -37,16 +41,32 @@ const DictionaryTableActions = ({
 	return (
 		<>
 			<Flex wrap="nowrap" gap="sm" justify="flex-end">
-				<KbCardActionButton
-					color={LAYOUT_COLORS.HEADING}
-					icon={IconPencilMinus}
-					onClick={openEditDictionaryModal}
-				/>
-				<KbCardActionButton
-					color={LAYOUT_COLORS.DANGER_4}
-					icon={IconTrash}
-					onClick={openDeleteDictionaryModal}
-				/>
+				<KbProtected
+					requiredPermissions={DICTIONARY_PERMISSIONS.DICTIONARY_UPDATE()}
+					hasPermission={hasPermission}
+					isAllowedUserTypeToPerformAction={
+						isAllowedUserTypeToPerformAction
+					}
+				>
+					<KbCardActionButton
+						color={LAYOUT_COLORS.HEADING}
+						icon={IconPencilMinus}
+						onClick={openEditDictionaryModal}
+					/>
+				</KbProtected>
+				<KbProtected
+					requiredPermissions={DICTIONARY_PERMISSIONS.DICTIONARY_DELETE()}
+					hasPermission={hasPermission}
+					isAllowedUserTypeToPerformAction={
+						isAllowedUserTypeToPerformAction
+					}
+				>
+					<KbCardActionButton
+						color={LAYOUT_COLORS.DANGER_4}
+						icon={IconTrash}
+						onClick={openDeleteDictionaryModal}
+					/>
+				</KbProtected>
 			</Flex>
 			{isEditDictionaryModalOpen && (
 				<EditTranslationDictionaryItemForm
@@ -68,6 +88,10 @@ const DictionaryTableActions = ({
 					setOpened={closeDeleteDictionaryModal}
 					onSubmitClick={deleteTranslationItem}
 					allowedUserTypes={[USER_TYPE.ADMIN]}
+					hasPermission={hasPermission}
+					isAllowedUserTypeToPerformAction={
+						isAllowedUserTypeToPerformAction
+					}
 				>
 					<Text>{t('delete_dictionary_content')}</Text>
 				</KbModal>

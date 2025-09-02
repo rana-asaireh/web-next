@@ -12,13 +12,17 @@ import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-sear
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import {useSearchParams} from 'next/navigation';
 import {DICTIONARY_LINKS} from '../../../constants/api';
-import {KbButton, TopSearchWrapper} from '@bloovo/web-core/ui';
+import {KbButton, TopSearchWrapper, KbProtected} from '@bloovo/web-core/ui';
+import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
+import {DICTIONARY_PERMISSIONS} from '../../../permissions/dictionary.permissions';
 
 const DictionaryHeader = ({
 	onClickAddButton
 }: {
 	onClickAddButton: () => void;
 }): React.ReactNode => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const t = useTranslations('settings_dictionary');
 	const {isLoadingSyncDictionary, syncTranslation} = useDictionary();
 
@@ -54,18 +58,34 @@ const DictionaryHeader = ({
 						direction={{base: 'column', sm: 'row'}}
 						mb="sm"
 					>
-						<KbButton
-							schema={{
-								...getSyncDictionaryButtonSchema({t}),
-								loading: isLoadingSyncDictionary
-							}}
-							onClick={syncTranslation}
-						/>
+						<KbProtected
+							requiredPermissions={DICTIONARY_PERMISSIONS.DICTIONARY_SYNC()}
+							hasPermission={hasPermission}
+							isAllowedUserTypeToPerformAction={
+								isAllowedUserTypeToPerformAction
+							}
+						>
+							<KbButton
+								schema={{
+									...getSyncDictionaryButtonSchema({t}),
+									loading: isLoadingSyncDictionary
+								}}
+								onClick={syncTranslation}
+							/>
+						</KbProtected>
 
-						<KbButton
-							schema={getAddNewDictionaryButtonSchema({t})}
-							onClick={onClickAddButton}
-						/>
+						<KbProtected
+							requiredPermissions={DICTIONARY_PERMISSIONS.DICTIONARY_CREATE()}
+							hasPermission={hasPermission}
+							isAllowedUserTypeToPerformAction={
+								isAllowedUserTypeToPerformAction
+							}
+						>
+							<KbButton
+								schema={getAddNewDictionaryButtonSchema({t})}
+								onClick={onClickAddButton}
+							/>
+						</KbProtected>
 					</Flex>
 				</Flex>
 			</TopSearchWrapper>
