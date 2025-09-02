@@ -289,8 +289,8 @@ function DashboardControls() {
 				EXPORT_DASHBOARD_REPORT
 			]}
 			requiredRoles={[
-				FIXED_ROLES_KEYS.RECRUITER,
-				FIXED_ROLES_KEYS.HIRING_MANAGER
+				FIXED_ROLES_KEYS.RECRUITER.key,
+				FIXED_ROLES_KEYS.HIRING_MANAGER.key
 			]}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 			hasPermission={hasPermission}
