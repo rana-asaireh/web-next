@@ -36,7 +36,6 @@ const KbMainHeader = ({
 								opened={opened}
 								onClick={toggle}
 								size="sm"
-								p="xs"
 							/>
 						</ActionIcon>
 					)}
