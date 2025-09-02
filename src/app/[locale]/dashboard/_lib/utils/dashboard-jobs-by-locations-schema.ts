@@ -33,7 +33,10 @@ export const getNumberOfJobStatusSchema = ({
 		name: 'jobStatus',
 		inputType: INPUT_TYPE.SELECT,
 		SWRConfig,
-		fetchByApi: `${JOBS_API_LINKS.JOB_STATUS}?name=Published&name=Expired`,
+		// Updated to match the new fetchByApi implementation; will be revised again during page refactor
+		fetchByApi: {
+			api: `${JOBS_API_LINKS.JOB_STATUS}?name=Published&name=Expired`
+		},
 		options: [],
 		placeholder: t('status'),
 		searchable: false

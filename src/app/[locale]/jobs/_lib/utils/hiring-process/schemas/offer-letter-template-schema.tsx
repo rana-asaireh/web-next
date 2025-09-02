@@ -19,7 +19,10 @@ export const getOfferLetterTemplateSchema = ({
 			placeholder: t('select'),
 			rightSection: <IconChevronDown />,
 			searchable: true,
-			fetchByApi: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTERS}?recordStatus=active`,
+			// Updated to match the new fetchByApi implementation; will be revised again during page refactor
+			fetchByApi: {
+				api: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTERS}?recordStatus=active`
+			},
 			validations: [{rule: 'required'}]
 		}
 	];

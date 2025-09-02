@@ -50,7 +50,10 @@ const InterviewFaceToFaceForm = ({
 				<KbDropdownByApi
 					schema={{
 						...locationEmployerListSchema,
-						fetchByApi: `${LOCATIONS_LINKS.LOCATIONS_LIST}?recordStatus=active`
+						// Updated to match the new fetchByApi implementation; will be revised again during page refactor
+						fetchByApi: {
+							api: `${LOCATIONS_LINKS.LOCATIONS_LIST}?recordStatus=active`
+						}
 					}}
 				/>
 			)}
