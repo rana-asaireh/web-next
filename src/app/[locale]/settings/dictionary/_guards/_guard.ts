@@ -16,6 +16,21 @@ export const isAllowedToAccessAdminDictionary = ({
 }): boolean => {
 	if (user) {
 		const {permissions} = user;
+		// console.log('permissions create',permissions.includes(USER_PERMISSIONS.DICTIONARY_CREATE))
+		// console.log('permissions update',permissions.includes(USER_PERMISSIONS.DICTIONARY_UPDATE))
+		// console.log('permissions delete',permissions.includes(USER_PERMISSIONS.DICTIONARY_DELETE))
+		// console.log('permissions sync',permissions.includes(USER_PERMISSIONS.DICTIONARY_SYNC))
+		// console.log('permissions list',permissions.includes(USER_PERMISSIONS.DICTIONARY_LIST))
+		// console.log('hasPermissions',hasPermissions({
+		// 	requiredPermissions: [
+		// 		USER_PERMISSIONS.DICTIONARY_LIST,
+		// 		USER_PERMISSIONS.DICTIONARY_CREATE,
+		// 		USER_PERMISSIONS.DICTIONARY_UPDATE,
+		// 		USER_PERMISSIONS.DICTIONARY_DELETE,
+		// 		USER_PERMISSIONS.DICTIONARY_SYNC
+		// 	],
+		// 	userPermissions: permissions
+		// }))
 
 		return hasPermissions({
 			requiredPermissions: [
