@@ -51,7 +51,7 @@ export const getDictionaryFormSchema = ({
 		isDebounced: true,
 		component: KbDropdownByApi,
 		options: [],
-		fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
+		fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES},
 		disabled: isEditMode
 	},
 	{
@@ -93,7 +93,7 @@ export const getDictionaryFilterFormSchema = ({
 			placeholder: t('select'),
 			isDebounced: true,
 			component: KbDropdownByApi,
-			fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+			fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES}
 		}
 	];
 };

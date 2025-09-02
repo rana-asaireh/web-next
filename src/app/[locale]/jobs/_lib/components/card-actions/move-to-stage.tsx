@@ -22,7 +22,7 @@ import {
 	KbModal
 } from '@bloovo/web-core/ui';
 import {showDangerToast} from '@bloovo/web-core/utils';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 	applicationId,
@@ -103,12 +103,12 @@ const MoveToStage: React.FC<IMoveToApplicantsStage> = ({
 
 	return (
 		<>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={permissions}
 				allowedUserTypes={allowedUserTypes}
 			>
 				<KbCardActionButton {...cardActionButtonProps} />
-			</KbProtectedButton>
+			</KbProtected>
 			<FormProvider {...methods}>
 				<KbModal
 					modalSchema={{

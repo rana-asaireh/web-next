@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import useInviteCandidatesToJob from '@jobs/_lib/components/card-actions/hooks/use-invite-candidates-to-job';
 import InviteCandidateToJobModal from '@jobs/_lib/components/invite-candidates-to-job-form-modal/invite-candidate-to-job-modal';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
@@ -34,7 +34,7 @@ const InviteCandidateToJob = ({
 
 	return (
 		<>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[
 					USER_PERMISSIONS.JOB_APPLICATION_APPLY_APPLICANT
 				]}
@@ -44,7 +44,7 @@ const InviteCandidateToJob = ({
 					schema={{...actionButtonProps}}
 					onClick={() => setOpenedInviteCandidatesModal(true)}
 				></KbButton>
-			</KbProtectedButton>
+			</KbProtected>
 			<InviteCandidateToJobModal
 				error={error}
 				candidateId={candidateId}

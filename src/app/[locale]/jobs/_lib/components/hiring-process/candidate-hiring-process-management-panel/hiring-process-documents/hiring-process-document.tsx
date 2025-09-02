@@ -14,7 +14,7 @@ import {
 	formatDateTime
 } from '@bloovo/web-core/utils';
 import {KbCardActionButton, TranslationDetails} from '@bloovo/web-core/ui';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const HiringProcessDocument = ({
 	document
@@ -70,7 +70,7 @@ const HiringProcessDocument = ({
 					</Text>
 				</Group>
 			</Stack>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[
 					USER_PERMISSIONS.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS
 				]}
@@ -81,7 +81,7 @@ const HiringProcessDocument = ({
 					icon={IconDownload}
 					onClick={handleDownloadDocument}
 				/>
-			</KbProtectedButton>
+			</KbProtected>
 		</Flex>
 	);
 };
