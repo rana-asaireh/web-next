@@ -51,6 +51,7 @@ export const getDictionaryFormSchema = ({
 		isDebounced: true,
 		component: KbDropdownByApi,
 		options: [],
+		// Updated to match the new fetchByApi implementation; will be revised again during page refactor
 		fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES},
 		disabled: isEditMode
 	},
@@ -93,6 +94,7 @@ export const getDictionaryFilterFormSchema = ({
 			placeholder: t('select'),
 			isDebounced: true,
 			component: KbDropdownByApi,
+			// Updated to match the new fetchByApi implementation; will be revised again during page refactor
 			fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES}
 		}
 	];

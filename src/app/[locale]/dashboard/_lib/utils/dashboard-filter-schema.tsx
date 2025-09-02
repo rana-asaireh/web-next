@@ -147,6 +147,7 @@ export const getDashboardFilterFormSchema = ({
 			placeholder: t('by_users'),
 			isDebounced: true,
 			component: KbDropdownByApi,
+			// Updated to match the new fetchByApi implementation; will be revised again during page refactor
 			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER}
 		}
 	];
@@ -170,6 +171,7 @@ export const getAdminDashboardFilterFormSchema = ({
 			placeholder: t('employer_name_placeholder'),
 			isDebounced: true,
 			component: KbDropdownByApi,
+			// Updated to match the new fetchByApi implementation; will be revised again during page refactor
 			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES}
 		}
 	];
