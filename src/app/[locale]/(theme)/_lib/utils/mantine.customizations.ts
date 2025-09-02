@@ -18,6 +18,11 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 		defaultProps: {
 			size: BREAK_POINTS.MD
 		},
+		styles: {
+			label: {
+				fontWeight: 'normal'
+			}
+		},
 		vars: (_, props) => {
 			if (
 				props.size &&
