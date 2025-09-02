@@ -69,6 +69,7 @@ const EditLookupsItemForm = ({
 								handleEditLookupItem,
 								handleFormErrors
 							)}
+							loading={loading}
 						/>
 					)
 				}}

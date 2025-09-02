@@ -18,8 +18,10 @@ const LookupsSubmitFormWithMap = ({
 	schemaForm: InputSchema[];
 }): ReactNode => {
 	const t = useTranslations('lookups');
-	const [address, setAddress] = useState<string | undefined>(undefined);
 	const {watch} = useFormContext();
+	const [address, setAddress] = useState<string | undefined>(
+		watch('address')
+	);
 	const showOnMap = watch(SHOW_ON_MAP_KEY) || [];
 
 	// Split schemas into "all except last" and "last"

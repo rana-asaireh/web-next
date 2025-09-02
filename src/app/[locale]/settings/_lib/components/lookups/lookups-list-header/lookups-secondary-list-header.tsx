@@ -3,7 +3,7 @@
 import {Flex, Stack, Title} from '@mantine/core';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -30,7 +30,7 @@ const LookupsSecondaryListHeader = ({
 		<Stack p="md">
 			<Flex justify="space-between" align="center">
 				<Title order={5}>{title}</Title>
-				<KbProtectedButton
+				<KbProtected
 					requiredPermissions={requiredPermissions}
 					allowedUserTypes={[USER_TYPE.ADMIN]}
 				>
@@ -44,7 +44,7 @@ const LookupsSecondaryListHeader = ({
 						}}
 						onClick={onClickAddButton}
 					/>
-				</KbProtectedButton>
+				</KbProtected>
 			</Flex>
 
 			<Flex gap="sm" align="center">

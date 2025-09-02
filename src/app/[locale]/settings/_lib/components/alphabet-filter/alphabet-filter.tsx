@@ -12,7 +12,7 @@ const AlphabetFilter = (): ReactNode => {
 			{alphabet.map((letter) => (
 				<ActionIcon
 					key={letter}
-					size="sm"
+					size="md"
 					variant={activeLetter === letter ? '' : 'default'}
 					c={activeLetter === letter ? 'white' : ''}
 					style={{borderRadius: '50%'}}

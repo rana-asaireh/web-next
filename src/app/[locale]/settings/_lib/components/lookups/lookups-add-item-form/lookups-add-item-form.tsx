@@ -52,7 +52,7 @@ const AddLookupsItemForm = ({
 			<KbModal
 				modalSchema={{
 					size: 'md',
-					growSubmitButtons: true,
+					disabled: loading,
 					submitLabel: t('submit'),
 					closeLabel: t('cancel'),
 					closeIcon: true,
@@ -71,6 +71,7 @@ const AddLookupsItemForm = ({
 								handleAddLookupItem,
 								handleFormErrors
 							)}
+							loading={loading}
 						/>
 					)
 				}}

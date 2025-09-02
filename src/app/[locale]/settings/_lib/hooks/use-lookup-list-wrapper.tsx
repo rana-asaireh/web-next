@@ -6,8 +6,8 @@ import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {
 	convertSearchParamsToQueryString,
-	getFieldTranslation
-	// getStreamableFileUrl
+	getFieldTranslation,
+	getStreamableFileUrl
 } from '@bloovo/web-core/utils';
 import {IKbListCardItem, TranslationDetails} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -16,7 +16,7 @@ import {
 	IUseLookupListWrapperProps,
 	IUseLookupListWrapperReturn
 } from '@settings/_lib/models/lookups.interface';
-// import { FILE_API_CONFIG } from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
+import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
 
 export const useLookupListWrapper = ({
 	searchParams,
@@ -47,8 +47,10 @@ export const useLookupListWrapper = ({
 	useEffect(() => setItems(lookupDocsList), [data?.pages]);
 
 	const buildSharedProps = ({item}: {item: IElasticHit}) => {
-		// const itemImage = getStreamableFileUrl({fileApiConfig: FILE_API_CONFIG, id: item?.icon})
-		// alert(itemImage);
+		const itemImage = getStreamableFileUrl({
+			fileApiConfig: FILE_API_CONFIG,
+			id: item?.icon
+		});
 
 		return {
 			item: {
@@ -62,6 +64,7 @@ export const useLookupListWrapper = ({
 							])
 			},
 			icon,
+			...(item?.icon && {iconImageSrc: itemImage}),
 			title:
 				item?.name ||
 				getFieldTranslation({
