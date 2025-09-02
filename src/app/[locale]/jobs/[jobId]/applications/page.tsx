@@ -23,7 +23,7 @@ import {getJobseekerIds} from '@jobs/_lib/utils/applications';
 import {useJobs} from '@jobs/_lib/hooks/use-jobs';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	IKbButton,
@@ -111,7 +111,7 @@ const Applications = (props: {
 											allowedUserTypes={[]}
 											styleProps={{w: '100%'}}
 										>
-											<KbProtectedButton
+											<KbProtected
 												requiredPermissions={[
 													USER_PERMISSIONS.JOB_APPLICATION_LIST,
 													USER_PERMISSIONS.JOB_POST_SUGGESTED_CANDIDATES
@@ -125,7 +125,7 @@ const Applications = (props: {
 														suggestedCandidatesButtonSchema
 													}
 												/>
-											</KbProtectedButton>
+											</KbProtected>
 										</KbLink>
 										{!loading && !isJobStatusDraft && (
 											<UploadCV jobId={jobId} />

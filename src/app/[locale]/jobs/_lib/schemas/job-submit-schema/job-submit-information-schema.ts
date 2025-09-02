@@ -14,6 +14,7 @@ import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
 import JobTemplateDropdown from '@settings/_lib/components/job-templates/job-template-dropdown/job-template-dropdown';
 import dayjs from 'dayjs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 
 const todayDate = dayjs(new Date()).toDate();
 const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
@@ -33,8 +34,10 @@ export const getJobInformationSchema = ({
 				inputType: INPUT_TYPE.SELECT,
 				SWRConfig,
 				columnsSpan: {lg: 6},
-				component: JobTemplateDropdown
-				// fetchByApi: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
+				component: JobTemplateDropdown,
+				fetchByApi: {
+					api: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
+				}
 			},
 			{
 				name: 'jobInformation.jobTitle',

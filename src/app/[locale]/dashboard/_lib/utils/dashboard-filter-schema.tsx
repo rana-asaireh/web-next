@@ -11,6 +11,7 @@ import {
 	KbDropdownByApi
 } from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 
 export const getDashboardReportButtonSchema = ({
 	t
@@ -145,8 +146,8 @@ export const getDashboardFilterFormSchema = ({
 			accordianLabel: 'by_users',
 			placeholder: t('by_users'),
 			isDebounced: true,
-			component: KbDropdownByApi
-			// fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER
+			component: KbDropdownByApi,
+			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER}
 		}
 	];
 };
@@ -168,8 +169,8 @@ export const getAdminDashboardFilterFormSchema = ({
 			accordianLabel: 'employer_name',
 			placeholder: t('employer_name_placeholder'),
 			isDebounced: true,
-			component: KbDropdownByApi
-			// fetchByApi: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES
+			component: KbDropdownByApi,
+			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES}
 		}
 	];
 };

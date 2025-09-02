@@ -9,6 +9,7 @@ import {
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {DICTIONARY_LINKS} from '../constants/api';
 
 export const getAddNewDictionaryButtonSchema = ({
 	t
@@ -50,7 +51,7 @@ export const getDictionaryFormSchema = ({
 		isDebounced: true,
 		component: KbDropdownByApi,
 		options: [],
-		// fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
+		fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES},
 		disabled: isEditMode
 	},
 	{
@@ -91,8 +92,8 @@ export const getDictionaryFilterFormSchema = ({
 			accordianLabel: 'category',
 			placeholder: t('select'),
 			isDebounced: true,
-			component: KbDropdownByApi
-			// fetchByApi: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+			component: KbDropdownByApi,
+			fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES}
 		}
 	];
 };
