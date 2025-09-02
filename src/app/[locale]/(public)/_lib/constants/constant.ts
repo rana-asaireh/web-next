@@ -3,7 +3,6 @@ export const PUBLIC_ROUTES = {
 	ALL_JOBS: '/all-jobs',
 	PUBLIC: '/public',
 	JOBSEEKER: '/public/jobseeker',
-	NOT_FOUND: '/404',
-	SHARED_PROFILE: '/shared-profile/[jobseeker-id]'
+	NOT_FOUND: '/404'
 };
 export const JOBS_DETAILS_APP_LINK = `${process.env.NEXT_PUBLIC_API_SERVER}/jobDetails?ID=`;
