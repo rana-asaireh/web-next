@@ -3,7 +3,7 @@
 import {Flex, Title} from '@mantine/core';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -31,7 +31,7 @@ const DefaultSettingsListHeader = ({
 				<Title order={3}>{t('title')}</Title>
 				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
-					<KbProtectedButton
+					<KbProtected
 						requiredPermissions={requiredPermissions}
 						allowedUserTypes={[USER_TYPE.ADMIN]}
 					>
@@ -43,7 +43,7 @@ const DefaultSettingsListHeader = ({
 							}}
 							onClick={onClickAddButton}
 						/>
-					</KbProtectedButton>
+					</KbProtected>
 				</Flex>
 			</Flex>
 			<KbTopSearchPrimaryInput />

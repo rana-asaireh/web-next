@@ -20,6 +20,19 @@ export const hasPermissions = ({
 	);
 };
 
+// Method to check if the user role is one of the required roles
+export const hasRoles = ({
+	requiredRoles,
+	userRoles
+}: {
+	requiredRoles: string[];
+	userRoles: string[];
+}): boolean => {
+	if (!userRoles) return false;
+
+	return requiredRoles.some((role) => userRoles.includes(role));
+};
+
 export const extractUserPermissionsKeys = ({
 	permissions
 }: {
