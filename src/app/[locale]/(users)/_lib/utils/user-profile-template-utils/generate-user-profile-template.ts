@@ -1,5 +1,4 @@
 /* eslint-disable max-lines */
-import backgroundImage from '@public/images/bg/background.webp';
 import jsPDF from 'jspdf';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {infoColorsArray, miscColorsArray} from '@bloovo/web-core/theme';
@@ -62,7 +61,7 @@ export const generateUserProfileTemplate = async ({
 	/*Resource Data*/
 	const logoUrl = await convertImageToBase64({src: logoImageUrl});
 	const backgroundUrl = await convertImageToBase64({
-		src: backgroundImage.src
+		src: ''
 	});
 	const fontUrl = await convertFontToBase64(arabicFontLight);
 	doc?.addFileToVFS('arabic-font.ttf', fontUrl);
