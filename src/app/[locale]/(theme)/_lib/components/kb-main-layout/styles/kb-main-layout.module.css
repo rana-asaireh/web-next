@@ -17,13 +17,3 @@
 .subLink:not([data-active]):hover span {
 	color: var(--mantine-color-primary-filled);
 }
-
-.subItemsCard {
-	transition:
-		margin-top 0.2s ease-in-out,
-		height 0.1s ease-in-out;
-}
-
-.subItemsCardScrolled {
-	margin-top: 0 !important;
-}
