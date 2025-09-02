@@ -82,7 +82,7 @@ export const UserPermissionsProvider = ({
 
 		setIsAllowedToAccessRoute(isAllowed);
 
-		if (!isAllowed) {
+		if (user && !isAllowed) {
 			router.replace(
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
 			);

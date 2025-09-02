@@ -14,7 +14,7 @@ import {
 	getCategoriesTranslation,
 	getMessagesTranslationFromFilesBasedOnLocale
 } from '@/i18n/utils/i18n';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {IKbTableBodyRow} from '@bloovo/web-core/ui';
@@ -29,6 +29,7 @@ import {Text} from '@mantine/core';
 
 const useDictionary = (): IUseDictionary => {
 	const t = useTranslations('settings_dictionary');
+	const locale = useLocale().toLocaleUpperCase();
 	const [isLoadingFormDictionary, setLoadingFormDictionary] =
 		useState<boolean>(false);
 	const [isLoadingSyncDictionary, setLoadingSyncDictionary] =
@@ -155,8 +156,6 @@ const useDictionary = (): IUseDictionary => {
 			: [];
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
-		const translatedCategory = t(item.category);
-
 		const TruncatedText = ({children}: {children: ReactNode}) => (
 			<Text truncate maw={100}>
 				{children}
@@ -168,9 +167,8 @@ const useDictionary = (): IUseDictionary => {
 				key: 'category',
 				value: (
 					<TruncatedText>
-						{translatedCategory === item.category
-							? item.category
-							: translatedCategory}
+						{item.category?.translations?.[locale]?.name ||
+							item.category?.key}
 					</TruncatedText>
 				)
 			},
