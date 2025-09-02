@@ -21,3 +21,11 @@ export const getUserRoles = ({
 			.join(', ')
 		: t(userType?.toLowerCase() || '');
 };
+
+export const getUserFixedRolesNames = ({roles}: {roles: Role[]}): string[] => {
+	return roles?.length
+		? roles
+			.filter((role: Role) => role.fixed)
+			.map(({name}: Role) => name.toLocaleLowerCase())
+		: [];
+};

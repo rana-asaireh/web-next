@@ -8,7 +8,7 @@ import useMoveToStage from '@jobs/_lib/components/hiring-process/hiring-process-
 import {MoveToStageModalBody} from '@jobs/_lib/components/hiring-process/hiring-process-action-stage/move-to-stage-modal-body/move-to-stage-modal-body';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbButton, KbModal} from '@bloovo/web-core/ui';
 
@@ -51,7 +51,7 @@ const HiringProcessActionStage = ({
 					{children}
 					{nextStageName && !disabled && (
 						<Box ps={{base: 0, lg: 'xs'}}>
-							<KbProtectedButton
+							<KbProtected
 								requiredPermissions={[
 									USER_PERMISSIONS.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE
 								]}
@@ -73,7 +73,7 @@ const HiringProcessActionStage = ({
 										setOpenMoveToStageModal(true);
 									}}
 								/>
-							</KbProtectedButton>
+							</KbProtected>
 						</Box>
 					)}
 
@@ -109,7 +109,7 @@ const HiringProcessActionStage = ({
 					</KbModal>
 
 					{!disabled && (
-						<KbProtectedButton
+						<KbProtected
 							requiredPermissions={[
 								USER_PERMISSIONS.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE
 							]}
@@ -129,7 +129,7 @@ const HiringProcessActionStage = ({
 									});
 								}}
 							/>
-						</KbProtectedButton>
+						</KbProtected>
 					)}
 				</Flex>
 			)}
