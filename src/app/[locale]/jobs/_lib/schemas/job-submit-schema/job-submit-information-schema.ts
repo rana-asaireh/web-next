@@ -35,7 +35,9 @@ export const getJobInformationSchema = ({
 				SWRConfig,
 				columnsSpan: {lg: 6},
 				component: JobTemplateDropdown,
-				fetchByApi: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
+				fetchByApi: {
+					api: `${JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST}?recordStatus=active`
+				}
 			},
 			{
 				name: 'jobInformation.jobTitle',

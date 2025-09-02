@@ -29,7 +29,7 @@ import RegenerateOfferConfirmationModal from './regenerate-offer-confirmation-mo
 import useRegenerateModal from './hooks/use-regenerate-modal';
 import {IOffer} from '@jobs/_lib/models/hiring-process/offer.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {
 	IKbStepperTab,
 	KbBlockquoteMessage,
@@ -196,7 +196,7 @@ const OfferStage = ({
 									)}
 									{(!offers?.length ||
 										isRegeneratingMode) && (
-										<KbProtectedButton
+										<KbProtected
 											requiredPermissions={[
 												USER_PERMISSIONS.OFFER_LETTER_CREATE
 											]}
@@ -215,12 +215,12 @@ const OfferStage = ({
 														isShareWithCandidateDisabled
 												}}
 											/>
-										</KbProtectedButton>
+										</KbProtected>
 									)}
 									{!hasAcceptedOffer &&
 										!isRegeneratingMode &&
 										!!offers?.length && (
-										<KbProtectedButton
+										<KbProtected
 											requiredPermissions={[
 												USER_PERMISSIONS.OFFER_LETTER_CREATE
 											]}
@@ -249,7 +249,7 @@ const OfferStage = ({
 													regenerateOffer();
 												}}
 											/>
-										</KbProtectedButton>
+										</KbProtected>
 									)}
 								</HiringProcessActionStage>
 							)}

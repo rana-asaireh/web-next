@@ -6,7 +6,7 @@ import useResendPassword from '@jobs/_lib/components/card-actions/hooks/use-rese
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbCardActionButton, KbModal, KbError} from '@bloovo/web-core/ui';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const ResendPassword: React.FC<{jobseekerId?: string; jobPostId?: string}> = ({
 	jobseekerId = '',
@@ -28,11 +28,11 @@ const ResendPassword: React.FC<{jobseekerId?: string; jobPostId?: string}> = ({
 
 	return (
 		<>
-			<KbProtectedButton allowedUserTypes={[]}>
+			<KbProtected allowedUserTypes={[]}>
 				<KbCardActionButton
 					{...resendActivationCardActionButtonProps}
 				/>
-			</KbProtectedButton>
+			</KbProtected>
 			<KbModal
 				modalSchema={{
 					size: 'sm',

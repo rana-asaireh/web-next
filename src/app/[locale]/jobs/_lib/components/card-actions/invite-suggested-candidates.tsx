@@ -8,7 +8,7 @@ import {IInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job
 import InviteCandidatesToJobFormConfirmation from '@jobs/_lib/components/invite-candidates-to-job-form-confirmation/invite-candidates-to-job-form-confirmation';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useInviteSuggestedDisabled from '@jobs/_lib/hooks/use-invite-suggested-disabled';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
@@ -39,7 +39,7 @@ const InviteSuggestedCandidates = ({
 
 	return (
 		<>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[
 					USER_PERMISSIONS.JOB_APPLICATION_APPLY_APPLICANT
 				]}
@@ -49,7 +49,7 @@ const InviteSuggestedCandidates = ({
 					schema={{...actionButtonProps}}
 					onClick={() => setOpenedInviteCandidatesModal(true)}
 				/>
-			</KbProtectedButton>
+			</KbProtected>
 			<InviteCandidatesToJobFormConfirmation
 				message={t('are_you_sure_you_want_to_invite_this_candidate')}
 				opened={openedInviteCandidatesModal}

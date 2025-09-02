@@ -6,7 +6,7 @@ import {IconFileUpload} from '@tabler/icons-react';
 import UploadCvFormWrapper from '@jobs/_lib/components/upload-cv/upload-cv-form-wrapper';
 import {useDisclosure} from '@mantine/hooks';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import KbProtectedButton from '@core-adapter/_lib/components/kb-protected-button/kb-protected-button';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {KbButton} from '@bloovo/web-core/ui';
 import {Box} from '@mantine/core';
 
@@ -17,7 +17,7 @@ const UploadCV = ({jobId}: {jobId: string}): ReactNode => {
 
 	return (
 		<Box>
-			<KbProtectedButton
+			<KbProtected
 				requiredPermissions={[
 					USER_PERMISSIONS.JOB_APPLICATION_UPLOAD_CV
 				]}
@@ -32,7 +32,7 @@ const UploadCV = ({jobId}: {jobId: string}): ReactNode => {
 					}}
 					onClick={openCertificateModal}
 				></KbButton>
-			</KbProtectedButton>
+			</KbProtected>
 
 			{opened && (
 				<UploadCvFormWrapper
