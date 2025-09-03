@@ -18,7 +18,6 @@ import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
 import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
-import {UserPermissionsProvider} from '@providers/user/user-permissions-provider';
 import {ThemeProvider} from '@/providers/theme-provider';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
@@ -66,13 +65,11 @@ export default async function RootLayout(
 						<FetchAdapters>
 							<DirectionProvider>
 								<UserProvider>
-									<UserPermissionsProvider>
-										<SocketProvider>
-											{children}
-											<Notifications />
-											<KbToastTrigger />
-										</SocketProvider>
-									</UserPermissionsProvider>
+									<SocketProvider>
+										{children}
+										<Notifications />
+										<KbToastTrigger />
+									</SocketProvider>
 								</UserProvider>
 							</DirectionProvider>
 						</FetchAdapters>

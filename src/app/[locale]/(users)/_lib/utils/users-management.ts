@@ -2,8 +2,7 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData, Role} from '@users/_lib/models/user-data.interface';
-import {FieldValues} from 'react-hook-form';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
@@ -18,9 +17,6 @@ export async function setCurrentUser({
 	userData: Partial<IUserLoginData>;
 	remember: boolean;
 }): Promise<void> {
-	const userDetails: string = JSON.stringify(
-		await generateUserDataWithoutPermissions({user: userData})
-	);
 	const options = remember
 		? {
 			path: '/',
@@ -30,29 +26,12 @@ export async function setCurrentUser({
 			sameSite: true
 		} // 30 days expiration // TODO: to optimize this
 		: {path: '/', httpOnly: true};
-	await setCookie({name: 'CURRENT_USER', value: userDetails, options});
+	await setCookie({
+		name: 'CURRENT_USER',
+		value: JSON.stringify(userData),
+		options
+	});
 }
-
-export const generateUserDataWithoutPermissions = async ({
-	user
-}: {
-	user: Partial<IUserLoginData>;
-}): Promise<FieldValues> => {
-	if (!user) return {};
-	// clone while preserving immutability
-	const {roles, ...rest} = user;
-	const sanitizedRoles =
-		roles?.map(({fixed, name, translations}: Role) => ({
-			fixed,
-			name,
-			translations
-		})) ?? [];
-
-	return {
-		...rest,
-		...(sanitizedRoles.length ? {roles: sanitizedRoles} : {})
-	};
-};
 
 /**
  * Gets the user details from the cookie.

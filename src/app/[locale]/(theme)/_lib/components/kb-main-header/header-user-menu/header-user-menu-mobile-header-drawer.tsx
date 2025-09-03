@@ -5,7 +5,7 @@ import {Box, Flex, ThemeIcon} from '@mantine/core';
 import {IconX} from '@tabler/icons-react';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import HeaderUserMenuInfo from './header-user-menu-info';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 const HeaderUserMenuMobileHeaderDrawer = ({
 	userRoles,
@@ -14,7 +14,7 @@ const HeaderUserMenuMobileHeaderDrawer = ({
 	userRoles: string;
 	close: () => void;
 }): ReactNode => {
-	const {user, loading} = useCurrentUser();
+	const {user, loading} = useCurrentUserContext();
 	const {full_name, profile_picture} = user || {};
 
 	return (

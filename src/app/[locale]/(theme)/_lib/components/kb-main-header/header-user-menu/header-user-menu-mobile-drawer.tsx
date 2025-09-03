@@ -4,7 +4,7 @@ import React, {ReactNode} from 'react';
 import {Divider, Group, Text, NavLink, Box} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {KbDrawer} from '@bloovo/web-core/ui';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import {useHeaderUserMenu} from './hooks/use-header-user-menu';
 import HeaderUserMenuMobileHeaderDrawer from './header-user-menu-mobile-header-drawer';
@@ -13,7 +13,7 @@ import {HeaderLanguageSelector} from '../header-language-selector';
 
 const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
-	const {user, loading} = useCurrentUser();
+	const {user, loading} = useCurrentUserContext();
 	const {profile_picture} = user || {};
 	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
 

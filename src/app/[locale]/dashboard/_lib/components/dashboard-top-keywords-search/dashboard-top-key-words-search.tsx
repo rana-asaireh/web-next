@@ -7,7 +7,7 @@ import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {IDashboardTopKeywordsSearch} from '@dashboard/_lib/models/dashboard-top-keywords-search.interface';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {
@@ -36,7 +36,7 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 	const topKeywordsSearchBucketsLength = topKeywordsSearchBuckets?.length;
 	const canShowMoreButton = Number(topKeywordsSearchBucketsLength) > 2;
 
-	const {user} = useCurrentUser();
+	const {user} = useCurrentUserContext();
 	const topKeywordsSearchPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(
 		user?.type
 	);

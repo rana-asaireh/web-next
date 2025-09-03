@@ -9,7 +9,7 @@ import React, {
 } from 'react';
 import {socket} from '@/socket/socket';
 import {Socket} from 'socket.io-client';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 interface SocketContextType {
 	socket?: Socket;
@@ -24,7 +24,7 @@ export const SocketProvider = ({
 	children: ReactNode;
 }): React.ReactNode => {
 	const [isConnected, setIsConnected] = useState(false);
-	const {user} = useCurrentUser();
+	const {user} = useCurrentUserContext();
 
 	const onConnect = () => setIsConnected(true);
 	const onDisconnect = () => setIsConnected(false);

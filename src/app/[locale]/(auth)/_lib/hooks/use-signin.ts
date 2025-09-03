@@ -10,19 +10,16 @@ import {
 	ISignInPayload,
 	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
-import {
-	getAllUserPermissionNames,
-	isValidUserType
-} from '@users/_lib/utils/user-permissions';
+import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
-import {setUserPermissionsStorage} from '../utils/user-permissions';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 export const useSignIn = ({
 	t
@@ -39,6 +36,7 @@ export const useSignIn = ({
 		recaptchaToken: string;
 	}) => Promise<void>;
 } => {
+	const {setFullUserData} = useCurrentUser();
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
@@ -81,8 +79,12 @@ export const useSignIn = ({
 				recaptchaToken
 			});
 			const userData = decryptUserData({user});
+			setFullUserData(userData);
 			const {remember = false} = data;
-			const {type, completed, roles} = userData as IJobseekerUserData;
+			const {type, completed} = userData as IJobseekerUserData;
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars
+			const {roles, ...userDataWithoutRoles} =
+				userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -91,25 +93,15 @@ export const useSignIn = ({
 					refreshToken
 				})
 			) {
-				const userPermissions = getAllUserPermissionNames({roles});
 				await setCurrentUser({
-					userData: {...userData, accessToken, refreshToken},
+					userData: {
+						...userDataWithoutRoles,
+						accessToken,
+						refreshToken
+					},
 					remember
 				});
-				// Set user data in local storage to sync with angular project
-				setLocalStorage({
-					name: 'user',
-					value: {
-						user: userData,
-						token: accessToken,
-						refresh_token: refreshToken
-					}
-				});
-				// Set user permissions in local/session storage
-				setUserPermissionsStorage({
-					permissions: userPermissions,
-					remember
-				});
+
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,

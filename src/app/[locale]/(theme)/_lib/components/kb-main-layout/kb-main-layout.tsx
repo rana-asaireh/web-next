@@ -6,7 +6,6 @@ import {useDisclosure} from '@mantine/hooks';
 import classes from './styles/kb-main-layout.module.css';
 import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
-import {useCurrentUser} from '@providers/current-user-provider';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import KbMainLayoutContent from './kb-main-layout-content';
@@ -16,14 +15,13 @@ import {
 	LAYOUT_COLORS,
 	SCREEN_BREAK_POINTS_NUMBERS
 } from '@bloovo/web-core/theme';
-import {useUserPermissions} from '@/providers/user/user-permissions-provider';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
-	const {user} = useCurrentUser();
-	const {permissions} = useUserPermissions();
+	const {permissions, user} = useCurrentUserContext();
 	const {isXXLScreen} = useScreen();
 	const userData = {...user, permissions} as IUserLoginData;
 	const sideNavList = getMainSideNavLinks({t, user: userData});

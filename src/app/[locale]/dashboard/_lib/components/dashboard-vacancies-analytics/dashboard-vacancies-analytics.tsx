@@ -33,7 +33,7 @@ import {
 	KbNoResultWrapper
 } from '@bloovo/web-core/ui';
 import {getDirection} from '@bloovo/web-core/utils';
-import {useCurrentUser} from '@/providers/current-user-provider';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const DashboardVacanciesAnalytics = (): ReactNode => {
 	const t = useTranslations('dashboard');
@@ -117,7 +117,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 		'vacancyAnalysisType',
 		'vacancyAnalysisYear'
 	]);
-	const {user} = useCurrentUser();
+	const {user} = useCurrentUserContext();
 	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(
 		user?.type
 	);

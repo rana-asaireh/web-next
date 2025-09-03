@@ -17,3 +17,7 @@ export const EMPLOYEES_APIS = {
 export const PUBLIC_API_LINKS = {
 	SHARED_PROFILE_SETTINGS: ''
 };
+
+export const CURRENT_USER_APIS = {
+	ME: '/me'
+};

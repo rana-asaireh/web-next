@@ -3,7 +3,7 @@
 import {useEffect} from 'react';
 import {usePathname, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {showWarningToast} from '@bloovo/web-core/utils';
 
 const KbToastTrigger = (): null => {
@@ -13,7 +13,7 @@ const KbToastTrigger = (): null => {
 	// isFirstTime is back with set password email link to differentiate
 	// between forget password and set password for the first time (ex: employee)
 	const isFirstTime = searchParams.get('isFirstTime');
-	const accessToken = useCurrentUser()?.user?.accessToken;
+	const accessToken = useCurrentUserContext()?.user?.accessToken;
 
 	useEffect(() => {
 		//TODO: to be more customizable

@@ -1,7 +1,7 @@
 import {useSocket} from '@providers/socket-provider';
 import {useEffect, useState} from 'react';
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const useNotifications = (): {
@@ -9,7 +9,7 @@ const useNotifications = (): {
 	notificationCounter: number;
 } => {
 	const {socket} = useSocket();
-	const {user} = useCurrentUser();
+	const {user} = useCurrentUserContext();
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
