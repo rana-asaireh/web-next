@@ -68,7 +68,8 @@ const DictionaryHeader = ({
 							<KbButton
 								schema={{
 									...getSyncDictionaryButtonSchema({t}),
-									loading: isLoadingSyncDictionary
+									loading: isLoadingSyncDictionary,
+									variant: 'light'
 								}}
 								onClick={syncTranslation}
 							/>

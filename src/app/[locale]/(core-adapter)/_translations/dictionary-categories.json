@@ -329,6 +329,27 @@
                     "name": "Shared Profile"
                 }
             }
+        },
+        {
+            "key": "help",
+             "translations": {
+                       "AR": {
+                           "name": "المساعدة"
+                       },
+                       "EN": {
+                           "name": "Help"
+                       }
+             }
+        }, {
+            "key": "employer",
+            "translations": {
+                "AR": {
+                    "name": "صاحب العمل"
+                },
+                "EN": {
+                    "name": "Employer"
+                }
+            }
         }
     ]
 }
