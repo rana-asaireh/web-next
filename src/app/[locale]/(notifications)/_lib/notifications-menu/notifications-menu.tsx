@@ -1,21 +1,25 @@
-import React, {ReactNode, useEffect, useState} from 'react';
+import React, {ReactNode, useEffect} from 'react';
 import {Indicator, ThemeIcon} from '@mantine/core';
 import {IconBell} from '@tabler/icons-react';
 import {COLORS} from '@bloovo/web-core/theme';
 import NotificationsMenuListWrapper from './notifications-menu-list-wrapper';
 import useNotifications from '@notifications/_lib/notifications-menu/hooks/use-notifications';
 import {KbDrawer} from '@bloovo/web-core/ui';
+import {useDisclosure} from '@mantine/hooks';
 
 const NotificationsMenu = (): ReactNode => {
 	const {notificationCounter, isReceivingNotification, mutate} =
 		useNotifications();
-	const [drawerOpened, setDrawerOpened] = useState(false);
+	const [
+		isNotificationDrawerOpened,
+		{open: openNotificationDrawer, close: closeNotificationDrawer}
+	] = useDisclosure(false);
 
 	useEffect(() => {
-		if (!drawerOpened) {
+		if (!isNotificationDrawerOpened) {
 			mutate();
 		}
-	}, [drawerOpened]);
+	}, [isNotificationDrawerOpened]);
 
 	return (
 		<>
@@ -24,12 +28,14 @@ const NotificationsMenu = (): ReactNode => {
 				size={35}
 				bg="misc.0"
 				c="black"
-				onClick={() => setDrawerOpened(true)}
+				onClick={openNotificationDrawer}
 			>
 				<Indicator
 					offset={4}
 					size={12}
-					disabled={!notificationCounter || drawerOpened}
+					disabled={
+						!notificationCounter || isNotificationDrawerOpened
+					}
 					processing={isReceivingNotification}
 					color={COLORS.DANGER}
 				>
@@ -37,8 +43,8 @@ const NotificationsMenu = (): ReactNode => {
 				</Indicator>
 			</ThemeIcon>
 			<KbDrawer
-				opened={drawerOpened}
-				onClose={() => setDrawerOpened(false)}
+				opened={isNotificationDrawerOpened}
+				onClose={closeNotificationDrawer}
 				withHeader={false}
 				position="right"
 				size="sm"
