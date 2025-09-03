@@ -1,6 +1,5 @@
 import React, {ReactNode} from 'react';
 import {Container} from '@mantine/core';
-import bg from '@public/images/bg/bg-confirmation.webp';
 
 const EmailConfirmationBackground = ({
 	children
@@ -9,7 +8,6 @@ const EmailConfirmationBackground = ({
 }): ReactNode => {
 	return (
 		<Container
-			bg={`url(${bg.src})`}
 			bgsz="auto"
 			bgr="no-repeat"
 			bgp="center"

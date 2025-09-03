@@ -1,13 +1,11 @@
 import {Box, Overlay} from '@mantine/core';
-import Image from 'next/image';
+import Image, {StaticImageData} from 'next/image';
 import MiniCvCardImageText from './mini-cv-card-image-text';
 import {useLocale} from 'next-intl';
 import {
 	IProfileImageOverlayData,
 	IUserProfilePictureData
 } from '@users/_lib/models/applicant-data.interface';
-import bgFemale from '@public/images/bg/female.webp';
-import bgMale from '@public/images/bg/male.webp';
 import {isNullable, getValidUserPicture} from '@bloovo/web-core/utils';
 
 const MiniCvCardImage = ({
@@ -32,8 +30,8 @@ const MiniCvCardImage = ({
 		profilePicture = getValidUserPicture({
 			pictureUrl,
 			gender,
-			bgFemale,
-			bgMale
+			bgFemale: undefined as unknown as StaticImageData,
+			bgMale: undefined as unknown as StaticImageData
 		});
 	}
 
