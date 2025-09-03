@@ -43,7 +43,7 @@ const NotificationsMenuItem = ({
 			<Box
 				className="cursor-pointer"
 				p="md"
-				bg={isHovered ? LAYOUT_COLORS.GRAY_1 : ''}
+				bg={isHovered ? 'gray.1' : ''}
 				onClick={openNotificationHandler}
 				onMouseEnter={() => setIsHovered(true)}
 				onMouseLeave={() => setIsHovered(false)}

@@ -1,5 +1,7 @@
 import {useSocket} from '@providers/socket-provider';
 import {useEffect, useState} from 'react';
+import {KeyedMutator} from 'swr';
+
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import {useCurrentUser} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -7,6 +9,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 const useNotifications = (): {
 	isReceivingNotification: boolean;
 	notificationCounter: number;
+	mutate: KeyedMutator<{unseen_count: number}>;
 } => {
 	const {socket} = useSocket();
 	const {user} = useCurrentUser();
@@ -14,7 +17,7 @@ const useNotifications = (): {
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
 
-	const {data} = useKbFetch<number>({
+	const {data, mutate} = useKbFetch<{unseen_count: number}>({
 		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
 	});
 
@@ -35,7 +38,7 @@ const useNotifications = (): {
 
 	useEffect(() => {
 		if (data) {
-			setNotificationCounter(data);
+			setNotificationCounter(data?.unseen_count);
 			processingReceiveNotification();
 		}
 	}, [data]);
@@ -50,7 +53,8 @@ const useNotifications = (): {
 
 	return {
 		notificationCounter,
-		isReceivingNotification
+		isReceivingNotification,
+		mutate: mutate as KeyedMutator<{unseen_count: number}>
 	};
 };
 

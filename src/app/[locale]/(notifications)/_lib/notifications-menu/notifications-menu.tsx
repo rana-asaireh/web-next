@@ -1,4 +1,4 @@
-import React, {ReactNode, useState} from 'react';
+import React, {ReactNode, useEffect, useState} from 'react';
 import {Indicator, ThemeIcon} from '@mantine/core';
 import {IconBell} from '@tabler/icons-react';
 import {COLORS} from '@bloovo/web-core/theme';
@@ -7,8 +7,15 @@ import useNotifications from '@notifications/_lib/notifications-menu/hooks/use-n
 import {KbDrawer} from '@bloovo/web-core/ui';
 
 const NotificationsMenu = (): ReactNode => {
-	const {notificationCounter, isReceivingNotification} = useNotifications();
+	const {notificationCounter, isReceivingNotification, mutate} =
+		useNotifications();
 	const [drawerOpened, setDrawerOpened] = useState(false);
+
+	useEffect(() => {
+		if (!drawerOpened) {
+			mutate();
+		}
+	}, [drawerOpened]);
 
 	return (
 		<>
@@ -22,7 +29,7 @@ const NotificationsMenu = (): ReactNode => {
 				<Indicator
 					offset={4}
 					size={12}
-					disabled={!notificationCounter}
+					disabled={!notificationCounter || drawerOpened}
 					processing={isReceivingNotification}
 					color={COLORS.DANGER}
 				>

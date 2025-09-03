@@ -1,20 +1,16 @@
 import React, {ReactNode, useRef} from 'react';
-import {Box, Divider, ScrollArea} from '@mantine/core';
+import {Flex, Divider, ScrollArea} from '@mantine/core';
 import NotificationsMenuLoading from './notifications-menu-loading';
 import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
 import NotificationsMenuListHeader from './notifications-menu-list-header';
 import NotificationsMenuList from './notifications-menu-list';
-import {useTranslations} from 'next-intl';
 import {useScroll} from '@bloovo/web-core/hooks';
-import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
 const NotificationsMenuListWrapper = ({
 	notificationCounter
 }: {
 	notificationCounter: number;
 }): ReactNode => {
-	const t = useTranslations('notifications');
-
 	const notificationScrollRef = useRef<HTMLDivElement>(null);
 	const {
 		notificationsDocs,
@@ -30,16 +26,9 @@ const NotificationsMenuListWrapper = ({
 	});
 
 	const hasNotifications = (notificationsDocs?.[0]?.docs?.length ?? 0) > 0;
-	const noNotificationsFound = hasNotifications === false;
 
 	return (
-		<Box
-			style={{
-				height: '100vh',
-				display: 'flex',
-				flexDirection: 'column'
-			}}
-		>
+		<Flex h="100vh" direction="column">
 			<NotificationsMenuListHeader
 				notificationCounter={notificationCounter}
 				isMarkAsReadShown={!!notificationsDocs?.length}
@@ -68,15 +57,8 @@ const NotificationsMenuListWrapper = ({
 						isLoadingPaginatedData={isLoadingPaginatedData}
 					/>
 				)}
-				{!isLoadingNotification && noNotificationsFound && (
-					<Box h={400}>
-						<KbNoResultWrapper
-							label={t('no_notifications_found')}
-						/>
-					</Box>
-				)}
 			</ScrollArea>
-		</Box>
+		</Flex>
 	);
 };
 
