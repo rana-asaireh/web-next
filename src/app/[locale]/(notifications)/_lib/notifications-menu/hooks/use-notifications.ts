@@ -13,17 +13,11 @@ const useNotifications = (): {
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
-	useKbFetch<{unseen_count: number}>({
-		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS,
-		swrOptions: {
-			onSuccess: (data: {unseen_count: number} | undefined) => {
-				if (data) {
-					setNotificationCounter(data?.unseen_count);
-					processingReceiveNotification();
-				}
-			}
-		}
+
+	const {data} = useKbFetch<number>({
+		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
 	});
+
 	const streamCounterNotification = () => {
 		setNotificationCounter((prev: number) => +prev + 1);
 		processingReceiveNotification();
@@ -38,6 +32,13 @@ const useNotifications = (): {
 			socket?.off(userId, streamCounterNotification);
 		};
 	}, [socket]);
+
+	useEffect(() => {
+		if (data) {
+			setNotificationCounter(data);
+			processingReceiveNotification();
+		}
+	}, [data]);
 
 	// This adds a blurring animation when a new notification is received
 	const processingReceiveNotification = () => {
