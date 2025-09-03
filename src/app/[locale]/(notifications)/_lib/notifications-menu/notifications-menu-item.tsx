@@ -23,10 +23,10 @@ const NotificationsMenuItem = ({
 		openNotificationItem,
 		isNotificationModalContentOpened,
 		closeNotificationModalContent,
-		content,
-		subject,
-		isRead,
-		createdAt
+		notification_content,
+		notification_title,
+		seen,
+		created_at
 	} = useNotificationsItem({
 		notification
 	});
@@ -54,7 +54,7 @@ const NotificationsMenuItem = ({
 							<ThemeIcon
 								size={8}
 								color={
-									!isRead
+									!seen
 										? LAYOUT_COLORS.SUCCESS_COLOR
 										: 'misc.2'
 								}
@@ -62,21 +62,21 @@ const NotificationsMenuItem = ({
 						</Box>
 						<Flex direction="column">
 							<Text
-								c={!isRead ? 'misc.6' : 'misc.3'}
-								fw={!isRead ? 'bold' : 'normal'}
+								c={!seen ? 'misc.6' : 'misc.3'}
+								fw={!seen ? 'bold' : 'normal'}
 								size="sm"
 							>
-								{subject}
+								{notification_title}
 							</Text>
 							<Title>
 								<Text
 									mt="xs"
-									c={!isRead ? 'misc.6' : 'misc.3'}
+									c={!seen ? 'misc.6' : 'misc.3'}
 									fw="normal"
 									size="sm"
 								>
 									{getTimeFromNow({
-										date: createdAt,
+										date: created_at,
 										locale
 									})}
 								</Text>
@@ -85,13 +85,13 @@ const NotificationsMenuItem = ({
 					</Flex>
 				</Flex>
 			</Box>
-			{isNotificationModalContentOpened && content && (
+			{isNotificationModalContentOpened && notification_content && (
 				<NotificationsMenuItemContent
 					isNotificationModalContentOpened={
 						isNotificationModalContentOpened
 					}
-					content={content}
-					subject={subject}
+					notification_content={notification_content}
+					notification_title={notification_title}
 					closeNotificationModalContent={closeNotificationHandler}
 				/>
 			)}

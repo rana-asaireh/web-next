@@ -7,7 +7,6 @@ export interface INotifications extends IElasticResponse {
 export interface INotification {
 	_id: string;
 	userId: string;
-	isRead: boolean;
 	link?: string;
 	template: ITemplateTranslations;
 	senderName: string;
@@ -30,8 +29,8 @@ export interface ITemplateTranslationsEntity {
 
 export interface IUseNotificationsItemResponse {
 	isNotificationModalContentOpened: boolean;
-	content?: string;
-	subject: string;
+	notification_content?: string;
+	notification_title: string;
 	openNotificationItem: ({
 		itemIndex,
 		parentIndex
@@ -40,8 +39,8 @@ export interface IUseNotificationsItemResponse {
 		parentIndex: number;
 	}) => Promise<void>;
 	closeNotificationModalContent: () => void;
-	isRead: boolean;
-	createdAt: string;
+	seen: boolean;
+	created_at: string;
 }
 export interface IUseNotificationsListResponse {
 	notificationsDocs?: IInfiniteDataResponse<INotification>[];

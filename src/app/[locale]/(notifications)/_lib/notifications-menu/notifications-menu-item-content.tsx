@@ -5,13 +5,13 @@ import {KbButton, KbModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const NotificationsMenuItemContent = ({
-	subject,
-	content,
+	notification_title,
+	notification_content,
 	isNotificationModalContentOpened,
 	closeNotificationModalContent
 }: {
-	subject: string;
-	content: string;
+	notification_title: string;
+	notification_content: string;
 	isNotificationModalContentOpened: boolean;
 	closeNotificationModalContent: () => void;
 }): ReactNode => {
@@ -30,7 +30,7 @@ const NotificationsMenuItemContent = ({
 	return (
 		<KbModal
 			modalSchema={{
-				title: subject,
+				title: notification_title,
 				closeIcon: true,
 				footer: FooterModalButton,
 				type: 'submit'
@@ -39,7 +39,7 @@ const NotificationsMenuItemContent = ({
 			setOpened={closeNotificationModalContent}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
-			<Box dangerouslySetInnerHTML={{__html: content}}></Box>
+			<Box dangerouslySetInnerHTML={{__html: notification_content}}></Box>
 		</KbModal>
 	);
 };

@@ -21,10 +21,7 @@ import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
-import {
-	IJobseekerUserData,
-	IRole
-} from '@users/_lib/models/user-data.interface';
+import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {setUserPermissionsStorage} from '../utils/user-permissions';
 
 export const useSignIn = ({
@@ -95,7 +92,7 @@ export const useSignIn = ({
 				})
 			) {
 				const userPermissions = getAllUserPermissionNames({
-					roles: roles as IRole[]
+					roles
 				});
 				await setCurrentUser({
 					userData: {...userData, accessToken, refreshToken},

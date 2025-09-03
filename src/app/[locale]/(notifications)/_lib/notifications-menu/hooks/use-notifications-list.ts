@@ -5,12 +5,9 @@ import {
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import useInfiniteScrollData from '@core-adapter/_lib/hooks/use-infinite-scroll-data';
-import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {useLocale} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 const useNotificationsList = (): IUseNotificationsListResponse => {
-	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
 	const {
 		collectionDataPages,
 		isLoadingPaginatedData,
@@ -18,8 +15,7 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 		loadMoreData,
 		mutateCache
 	} = useInfiniteScrollData<INotification>({
-		api: `${NOTIFICATIONS_APIS.USER_NOTIFICATIONS}?limit=20&lang=${locale}`,
-		httpOptions: {method: 'GET'},
+		api: `${NOTIFICATIONS_APIS.USER_NOTIFICATIONS}?limit=20`,
 		swrOptions: {
 			revalidateOnMount: true
 		},
@@ -64,7 +60,6 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 		const updatedDocs = [...pageToUpdate.docs];
 		updatedDocs[itemIndex] = {
 			...updatedDocs[itemIndex],
-			isRead: true,
 			seen: true
 		};
 
@@ -83,7 +78,6 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 				...page,
 				docs: page.docs.map((item) => ({
 					...item,
-					isRead: true,
 					seen: true
 				}))
 			};

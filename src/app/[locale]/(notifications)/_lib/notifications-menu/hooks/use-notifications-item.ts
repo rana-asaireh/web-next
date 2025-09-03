@@ -22,12 +22,12 @@ const useNotificationsItem = ({
 	] = useDisclosure(false);
 
 	const {
-		seen: isRead,
+		seen,
 		_id,
 		link,
-		notification_content: content,
-		notification_title: subject,
-		created_at: createdAt
+		notification_content,
+		notification_title,
+		created_at
 	} = notification || {};
 
 	const {readNotification} = useNotificationsList();
@@ -39,9 +39,9 @@ const useNotificationsItem = ({
 		itemIndex: number;
 		parentIndex: number;
 	}) => {
-		if (content) {
+		if (notification_content) {
 			openNotificationModalContent();
-			if (!isRead)
+			if (!seen)
 				await readNotification({
 					notificationId: _id,
 					parentIndex,
@@ -54,12 +54,12 @@ const useNotificationsItem = ({
 
 	return {
 		isNotificationModalContentOpened,
-		content,
-		subject,
+		notification_content,
+		notification_title,
 		openNotificationItem,
 		closeNotificationModalContent,
-		isRead,
-		createdAt
+		seen,
+		created_at
 	};
 };
 
