@@ -37,7 +37,7 @@ const useInviteCandidateToJob = ({
 		newSearchValue
 	}: IGetJobPostList) => void;
 } => {
-	const {user} = useCurrentUserContext();
+	const {userLightData} = useCurrentUserContext();
 	const searchParams = useSearchParams();
 	const params = useParams();
 	const jobId = params?.['jobId'] as string;
@@ -90,7 +90,7 @@ const useInviteCandidateToJob = ({
 						companyName:
 							(companyTranslations?.[lang]
 								?.companyName as string) || '',
-						userType: user?.type as UserType
+						userType: userLightData?.type as UserType
 					})
 				})
 			) || []

@@ -24,7 +24,7 @@ export const SocketProvider = ({
 	children: ReactNode;
 }): React.ReactNode => {
 	const [isConnected, setIsConnected] = useState(false);
-	const {user} = useCurrentUserContext();
+	const {userLightData} = useCurrentUserContext();
 
 	const onConnect = () => setIsConnected(true);
 	const onDisconnect = () => setIsConnected(false);
@@ -43,13 +43,13 @@ export const SocketProvider = ({
 		socket?.disconnect();
 	};
 	useEffect(() => {
-		if (!user?._id) return;
+		if (!userLightData?._id) return;
 		bindSocketEvents();
 
 		return () => {
 			cleanupSocketEvents();
 		};
-	}, [user?._id]);
+	}, [userLightData?._id]);
 
 	return (
 		<SocketContext.Provider value={{socket, isConnected}}>

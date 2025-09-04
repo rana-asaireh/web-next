@@ -81,10 +81,15 @@ export const useSignIn = ({
 			const userData = decryptUserData({user});
 			setFullUserData(userData);
 			const {remember = false} = data;
-			const {type, completed} = userData as IJobseekerUserData;
-			// eslint-disable-next-line @typescript-eslint/no-unused-vars
-			const {roles, ...userDataWithoutRoles} =
-				userData as IJobseekerUserData;
+			const {
+				email,
+				first_name,
+				last_name,
+				full_name,
+				profile_picture,
+				type,
+				completed
+			} = userData as IJobseekerUserData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -95,7 +100,13 @@ export const useSignIn = ({
 			) {
 				await setCurrentUser({
 					userData: {
-						...userDataWithoutRoles,
+						email,
+						first_name,
+						last_name,
+						full_name,
+						profile_picture,
+						type,
+						completed,
 						accessToken,
 						refreshToken
 					},

@@ -10,8 +10,8 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
-	const {permissions, user} = useCurrentUserContext();
-	const userData = {...user, permissions} as IUserLoginData;
+	const {permissions, userLightData} = useCurrentUserContext();
+	const userData = {...userLightData, permissions} as IUserLoginData;
 	const settingsSideMenuLinks = getSettingsSideMenuLinks({t, user: userData});
 
 	return (

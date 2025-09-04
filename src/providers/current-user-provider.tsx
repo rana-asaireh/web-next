@@ -6,7 +6,7 @@ import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
 
 const UserContext = createContext<
 	| {
-			user: IUserLoginData;
+			userLightData: IUserLoginData;
 			loading: boolean;
 			permissions: string[];
 	  }
@@ -23,7 +23,11 @@ export const UserProvider = ({
 
 	return (
 		<UserContext.Provider
-			value={{user: user as IUserLoginData, loading, permissions}}
+			value={{
+				userLightData: user as IUserLoginData,
+				loading,
+				permissions
+			}}
 		>
 			{isAllowedToAccessRoute && children}
 		</UserContext.Provider>
@@ -31,7 +35,7 @@ export const UserProvider = ({
 };
 
 export const useCurrentUserContext = (): {
-	user: IUserLoginData | undefined;
+	userLightData: IUserLoginData | undefined;
 	loading: boolean;
 	permissions: string[];
 } => {

@@ -14,8 +14,8 @@ const HeaderUserMenuMobileHeaderDrawer = ({
 	userRoles: string;
 	close: () => void;
 }): ReactNode => {
-	const {user, loading} = useCurrentUserContext();
-	const {full_name, profile_picture} = user || {};
+	const {userLightData, loading} = useCurrentUserContext();
+	const {full_name, profile_picture} = userLightData || {};
 
 	return (
 		<Box bg="primary" c="white" p={{base: 'md', sm: 'lg'}}>

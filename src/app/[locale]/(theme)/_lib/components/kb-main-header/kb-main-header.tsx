@@ -16,8 +16,8 @@ const KbMainHeader = ({
 	opened?: boolean;
 	toggle?: () => void;
 }): ReactNode => {
-	const {user, loading} = useCurrentUserContext();
-	const accessToken = !!user?.accessToken;
+	const {userLightData, loading} = useCurrentUserContext();
+	const accessToken = !!userLightData?.accessToken;
 
 	return (
 		<Flex align="center" mx="0">

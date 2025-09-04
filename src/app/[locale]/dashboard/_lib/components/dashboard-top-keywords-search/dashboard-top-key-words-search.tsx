@@ -36,9 +36,9 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 	const topKeywordsSearchBucketsLength = topKeywordsSearchBuckets?.length;
 	const canShowMoreButton = Number(topKeywordsSearchBucketsLength) > 2;
 
-	const {user} = useCurrentUserContext();
+	const {userLightData} = useCurrentUserContext();
 	const topKeywordsSearchPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(
-		user?.type
+		userLightData?.type
 	);
 
 	return (

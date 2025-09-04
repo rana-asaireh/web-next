@@ -36,11 +36,11 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 		...(vacancyAnalysisYear && {vacancyAnalysisYear})
 	}).toString();
 
-	const {user} = useCurrentUserContext();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user);
+	const {userLightData} = useCurrentUserContext();
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userLightData);
 
 	const vacanciesAnalyticsDetailsPage =
-		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(user?.type);
+		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (
 		<Flex justify="space-between" align="flex-start">

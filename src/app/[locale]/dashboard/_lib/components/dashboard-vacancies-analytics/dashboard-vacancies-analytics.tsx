@@ -117,9 +117,9 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 		'vacancyAnalysisType',
 		'vacancyAnalysisYear'
 	]);
-	const {user} = useCurrentUserContext();
+	const {userLightData} = useCurrentUserContext();
 	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(
-		user?.type
+		userLightData?.type
 	);
 
 	return (

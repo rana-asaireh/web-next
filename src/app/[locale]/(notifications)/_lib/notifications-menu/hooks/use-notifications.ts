@@ -9,7 +9,7 @@ const useNotifications = (): {
 	notificationCounter: number;
 } => {
 	const {socket} = useSocket();
-	const {user} = useCurrentUserContext();
+	const {userLightData} = useCurrentUserContext();
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
@@ -22,7 +22,7 @@ const useNotifications = (): {
 	};
 
 	useEffect(() => {
-		const userId = user?._id;
+		const userId = userLightData?._id;
 		if (!socket || !userId) return;
 		socket?.on(userId, streamCounterNotification);
 

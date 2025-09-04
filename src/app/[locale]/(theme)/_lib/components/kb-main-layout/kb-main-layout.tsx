@@ -21,9 +21,9 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
-	const {permissions, user} = useCurrentUserContext();
+	const {permissions, userLightData} = useCurrentUserContext();
 	const {isXXLScreen} = useScreen();
-	const userData = {...user, permissions} as IUserLoginData;
+	const userData = {...userLightData, permissions} as IUserLoginData;
 	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const isMoreThanXXLScreen =

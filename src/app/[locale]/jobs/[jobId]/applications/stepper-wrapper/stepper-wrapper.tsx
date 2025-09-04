@@ -31,7 +31,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		jobPostId: params?.['jobId'] as string
 	});
 	const jobPostId = jobPostData?._id;
-	const {user: userData} = useCurrentUserContext();
+	const {userLightData: userData} = useCurrentUserContext();
 
 	const [stage, setStage] = useState<string | null>(null);
 	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;

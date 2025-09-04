@@ -13,7 +13,7 @@ const KbToastTrigger = (): null => {
 	// isFirstTime is back with set password email link to differentiate
 	// between forget password and set password for the first time (ex: employee)
 	const isFirstTime = searchParams.get('isFirstTime');
-	const accessToken = useCurrentUserContext()?.user?.accessToken;
+	const accessToken = useCurrentUserContext()?.userLightData?.accessToken;
 
 	useEffect(() => {
 		//TODO: to be more customizable

@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, useCallback, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -29,7 +29,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	 * Fetches user data from cookie API
 	 * Sets user state and loading flag
 	 */
-	const fetchUserLightData = useCallback(async () => {
+	const fetchUserLightData = async () => {
 		const {data: user} = await kbFetch<{data: IUserLoginData}>(
 			`/next-api/cookie?cookieName=CURRENT_USER`,
 			{},
@@ -37,7 +37,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		);
 		setUserLightData(user);
 		setLoading(false);
-	}, []);
+	};
 
 	/**
 	 * Fetches user data from /me API
@@ -48,14 +48,12 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	});
 
 	useEffect(() => {
-		setFullUserData(decryptUserData({user: currentUser?.user as string}));
-	}, [currentUser?.user]);
-
-	useEffect(() => {
 		if (currentUser?.user) {
-			const {roles} = decryptUserData({
-				user: currentUser.user
-			}) as IUserLoginData;
+			const decryptedUserData = decryptUserData({
+				user: currentUser?.user as string
+			});
+			setFullUserData(decryptedUserData);
+			const {roles} = decryptedUserData as IUserLoginData;
 			const formattedPermissions = getAllUserPermissionNames({roles});
 			setCurrentUserPermissions(formattedPermissions);
 		}
