@@ -2,6 +2,10 @@ import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
+export interface IDictionaryCategory {
+	_id: string;
+	name: string;
+}
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
 	totalPages: number;
@@ -9,14 +13,14 @@ export interface IDictionaries extends IElasticResponse {
 export interface IDictionary {
 	_id: string;
 	key: string;
-	category: string;
+	category: IDictionaryCategory;
 	value: IDictionaryValue[];
 	translations?: IDictionaryTranslation;
 }
 export interface IDictionaryValue {
 	_id: string;
 	value: string;
-	category: string;
+	category: IDictionaryCategory;
 	lang: {
 		_id: string;
 		name: string;
