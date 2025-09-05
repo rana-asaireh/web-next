@@ -5,6 +5,7 @@ import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/u
 import NotificationsMenuListHeader from './notifications-menu-list-header';
 import NotificationsMenuList from './notifications-menu-list';
 import {useScroll} from '@bloovo/web-core/hooks';
+import classes from './notifications.module.css';
 
 const NotificationsMenuListWrapper = ({
 	notificationCounter
@@ -41,13 +42,8 @@ const NotificationsMenuListWrapper = ({
 				scrollbarSize={12}
 				viewportRef={notificationScrollRef}
 				onScrollPositionChange={onBottomScroll}
-				styles={{
-					thumb: {
-						backgroundColor: 'misc.2',
-						'&:hover': {
-							backgroundColor: 'misc.8'
-						}
-					}
+				classNames={{
+					thumb: classes.scrollAreaThumb
 				}}
 			>
 				{isLoadingNotification && <NotificationsMenuLoading />}
