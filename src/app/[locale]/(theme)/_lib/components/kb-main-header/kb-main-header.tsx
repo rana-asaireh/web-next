@@ -8,6 +8,7 @@ import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
 import HeaderAuthorizedActionsBar from '@theme/_lib/components/kb-main-header/header-authorized-actions-bar';
+import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
 const KbMainHeader = ({
 	opened,
@@ -21,8 +22,13 @@ const KbMainHeader = ({
 
 	return (
 		<Flex align="center" mx="0">
-			<Flex justify="space-between" h="77" align="center" w="100%">
-				<Group>
+			<Flex
+				justify="space-between"
+				h={HEADER_HEIGHT}
+				align="center"
+				w="100%"
+			>
+				<Group align="center">
 					{toggle && (
 						<ActionIcon
 							hiddenFrom="md"
