@@ -1,12 +1,11 @@
 'use client';
 
 import {AppShell, Container} from '@mantine/core';
-import AuthFooter from '@auth/_lib/components/auth-layout/auth-layout-footer';
 import React from 'react';
 import classes from '@auth/_lib/styles/auth-layout.module.css';
-import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
-
 import {useScreen} from '@bloovo/web-core/hooks';
+import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
+import KbMainFooter from '@theme/_lib/components/kb-main-footer/kb-main-footer';
 
 const AuthLayout: React.FC<{
 	children: React.ReactNode;
@@ -20,7 +19,7 @@ const AuthLayout: React.FC<{
 				<AppShell.Main className={classes.authLayoutMain}>
 					{children}
 				</AppShell.Main>
-				<AuthFooter />
+				<KbMainFooter />
 			</Container>
 		</AppShell>
 	);

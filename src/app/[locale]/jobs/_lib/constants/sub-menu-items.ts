@@ -71,11 +71,6 @@ export const getJobsSideMenuLinks = ({
 		]
 	},
 	{
-		label: t('shared_profiles'),
-		route: ADMIN_JOBS_ROUTES.SHARED_PROFILES,
-		routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_PROFILES]
-	},
-	{
 		label: t('shared_offers'),
 		route: ADMIN_JOBS_ROUTES.SHARED_OFFERS,
 		routesToActivate: [
