@@ -44,7 +44,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	 */
 	const {data: currentUser, isLoading} = useKbFetch<{user: string}>({
 		url: CURRENT_USER_APIS.ME,
-		shouldHitApi: !!fullUserData?.accessToken
+		shouldHitApi: !fullUserData?.accessToken
 	});
 
 	useEffect(() => {
