@@ -1,3 +1,4 @@
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
 import {AvatarProps} from '@mantine/core';
 import {useEffect, useState} from 'react';
@@ -32,7 +33,10 @@ export const useHeaderMenuAvatar = ({
 	const [imageLoading, setImageLoading] = useState(false);
 	const hasUserAvatar = !isApiLoading && !isNullable({value: profilePicture});
 	const avatarImageSrc = hasUserAvatar
-		? getStreamableFileUrl({id: profilePicture})
+		? getStreamableFileUrl({
+			id: profilePicture,
+			fileApiConfig: FILE_API_CONFIG
+		})
 		: null;
 
 	// Start loading when we get a new image

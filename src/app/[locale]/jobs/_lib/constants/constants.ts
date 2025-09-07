@@ -36,7 +36,6 @@ export const ADMIN_JOBS_ROUTES = {
 		'/admin/man-power-plan/interviews/pending-interviews-scheduling',
 	INTERVIEWS_COMPLETED: '/admin/man-power-plan/interviews/completed',
 	DETAILS: '/admin/man-power-plan/details',
-	SHARED_PROFILES: '/admin/man-power-plan/shared-profiles',
 	SHARED_OFFERS: '/admin/man-power-plan/shared-offers',
 	SHARED_OFFERS_REQUISITIONS:
 		'/admin/man-power-plan/shared-offers/offer-requisitions',

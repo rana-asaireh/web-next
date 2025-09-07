@@ -1,12 +1,12 @@
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
 import {
-	IconBriefcaseFilled,
-	IconBuildingSkyscraper,
-	IconDashboardFilled,
-	IconFolderFilled,
+	IconBriefcase,
+	IconBuilding,
+	IconDashboard,
+	IconFolder,
 	IconSchool,
-	IconSettings2,
-	IconUserSearch
+	IconSettings,
+	IconUser
 } from '@tabler/icons-react';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
 import {
@@ -15,7 +15,6 @@ import {
 } from '@settings/_lib/constants/constants';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
@@ -29,12 +28,10 @@ export const getMainSideNavLinks = ({
 	t: ITranslateFunction;
 	user: IUserLoginData;
 }): INavItem[] => {
-	const allowedUserTypes = [USER_TYPE.ADMIN];
-
 	return [
 		{
 			label: t('dashboard'),
-			icon: IconDashboardFilled,
+			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
 			allowedUserTypes: [],
 			requiredPermissions: [],
@@ -42,7 +39,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('jobs'),
-			icon: IconBriefcaseFilled,
+			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS_LIST(),
 			requiredPermissions: [],
 			allowedUserTypes: [],
@@ -50,7 +47,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('folders'),
-			icon: IconFolderFilled,
+			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			requiredPermissions: [],
 			allowedUserTypes: [],
@@ -58,7 +55,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('agencies'),
-			icon: IconBuildingSkyscraper,
+			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			requiredPermissions: [],
 			allowedUserTypes: [],
@@ -66,10 +63,10 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('candidate_search'),
-			icon: IconUserSearch,
+			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
 			requiredPermissions: [],
-			allowedUserTypes: allowedUserTypes,
+			allowedUserTypes: [],
 			routesToActivate: []
 		},
 		{
@@ -81,7 +78,7 @@ export const getMainSideNavLinks = ({
 		},
 		{
 			label: t('settings'),
-			icon: IconSettings2,
+			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
 			routesToActivate: [SETTINGS_ROUTES.SECURITY],
 			requiredPermissions: []

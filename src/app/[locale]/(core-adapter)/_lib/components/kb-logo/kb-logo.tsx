@@ -1,14 +1,12 @@
 'use client';
 
-import React, {useMemo} from 'react';
+import React from 'react';
 import {KbLogo as KbLogoCore, IKbLogo} from '@bloovo/web-core/ui';
 import {useRouter} from 'next/navigation';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {useLocale} from 'next-intl';
 import {IconBuilding} from '@tabler/icons-react';
 import {Box} from '@mantine/core';
 import classes from './styles/kb-logo.module.css';
-import {getLogoUrl} from '@core-adapter/_lib/utils/general';
+import {useKbLogo} from './hooks/use-kb-logo';
 
 /**
  * Renders the application logo from the website settings or a specified schema.
@@ -23,25 +21,8 @@ import {getLogoUrl} from '@core-adapter/_lib/utils/general';
  */
 
 export const KbLogo = ({schema}: {schema?: IKbLogo}): React.ReactElement => {
-	const locale = useLocale().toLocaleUpperCase();
+	const {logoUrl, defaultSchema} = useKbLogo({schema});
 	const router = useRouter();
-	const {settings} = useWebsiteSettings();
-
-	// Get the logo URL from the settings and memoize it
-	const logoUrl = useMemo(() => {
-		const {logo} = settings || {};
-
-		return getLogoUrl({locale, logo});
-	}, [settings]);
-
-	// Define the default schema for the logo
-	const defaultSchema =
-		schema ||
-		({
-			src: logoUrl,
-			height: 60,
-			fit: 'contain'
-		} as IKbLogo);
 
 	return (
 		<Box className={classes.kbLogo}>
