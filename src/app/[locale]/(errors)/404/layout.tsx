@@ -1,6 +1,6 @@
 'use client';
 
-import {AppShell, AppShellMain, Container, Flex} from '@mantine/core';
+import {AppShell, Container, Flex} from '@mantine/core';
 import React from 'react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
@@ -18,9 +18,9 @@ const ErrorsLayout = ({
 		<AppShell bg={LAYOUT_COLORS.BODY_BG} header={{height: 85}}>
 			<Container size={isSmallScreen ? 'sm' : 'lg'}>
 				<KbMainHeader />
-				<AppShellMain bg="body">
+				<AppShell.Main bg="body">
 					<Flex direction="column">{children}</Flex>
-				</AppShellMain>
+				</AppShell.Main>
 				<KbMainFooter />
 			</Container>
 		</AppShell>
