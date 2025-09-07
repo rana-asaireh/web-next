@@ -6,7 +6,6 @@ import {useDisclosure} from '@mantine/hooks';
 import classes from './styles/kb-main-layout.module.css';
 import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
-
 import {useCurrentUser} from '@providers/current-user-provider';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';

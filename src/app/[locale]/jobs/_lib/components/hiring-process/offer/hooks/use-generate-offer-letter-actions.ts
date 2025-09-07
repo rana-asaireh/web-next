@@ -53,7 +53,7 @@ const useGenerateOfferLetterActions = ({
 				}
 			);
 
-			return _id;
+			return _id as string;
 		} catch (error) {
 			setErrors(error as Errors);
 
