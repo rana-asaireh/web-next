@@ -1,14 +1,7 @@
 'use client';
 
 import React from 'react';
-import {
-	AppShell,
-	AppShellFooter,
-	AppShellHeader,
-	AppShellMain,
-	AppShellNavbar,
-	Container
-} from '@mantine/core';
+import {AppShell, Container} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
@@ -45,24 +38,24 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 				transitionDuration={500}
 				transitionTimingFunction="ease-in-out"
 			>
-				<AppShellHeader>
+				<AppShell.Header>
 					<Container fluid>
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>
-				</AppShellHeader>
-				<AppShellNavbar w="84" zIndex={1}>
+				</AppShell.Header>
+				<AppShell.Navbar w="84" zIndex={1}>
 					<KbMainSideNavigationLinks
 						isNavbarOpened={isNavbarOpened}
 						navList={sideNavList}
 						subItems={subItems}
 					/>
-				</AppShellNavbar>
-				<AppShellMain bg="body">
+				</AppShell.Navbar>
+				<AppShell.Main bg="body">
 					<KbMainLayoutContent subItems={subItems}>
 						{children}
 					</KbMainLayoutContent>
-				</AppShellMain>
-				<AppShellFooter
+				</AppShell.Main>
+				<AppShell.Footer
 					py="lg"
 					px="md"
 					zIndex={2}
@@ -70,7 +63,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 					pos="relative"
 				>
 					<KbMainFooter />
-				</AppShellFooter>
+				</AppShell.Footer>
 			</AppShell>
 		</>
 	);
