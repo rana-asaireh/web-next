@@ -35,7 +35,7 @@ const KbMainHeader = ({
 							<Burger
 								opened={opened}
 								onClick={toggle}
-								size="xs"
+								size="sm"
 							/>
 						</ActionIcon>
 					)}
