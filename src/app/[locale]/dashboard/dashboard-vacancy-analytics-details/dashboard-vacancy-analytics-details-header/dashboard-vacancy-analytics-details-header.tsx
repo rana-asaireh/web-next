@@ -11,6 +11,7 @@ import {useSearchParams} from 'next/navigation';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {KbInputsRenderer, TopSearchWrapper} from '@bloovo/web-core/ui';
 import {useCurrentUserContext} from '@providers/current-user-provider';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 
 const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const {getVacancyYearSchema, getSegmentedCountryCitySchema} =
@@ -37,7 +38,9 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	}).toString();
 
 	const {userLightData} = useCurrentUserContext();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userLightData);
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(
+		userLightData as IUserLightDataWithPermissions
+	);
 
 	const vacanciesAnalyticsDetailsPage =
 		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
