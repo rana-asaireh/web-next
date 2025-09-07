@@ -8,12 +8,14 @@ import {getAllUserPermissionNames} from '../utils/user-permissions';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {CURRENT_USER_APIS} from '../constants/apis';
 import {IUseCurrentUserReturn} from '../models/user.interface';
+import {usePathname} from 'next/navigation';
 
 /**
  * Custom hook for managing current user state
  * Provides a lightweight fetch method for retrieving user data and permissions
  */
 export const useCurrentUser = (): IUseCurrentUserReturn => {
+	const pathname = usePathname();
 	const [userLightData, setUserLightData] = useState<
 		IUserLoginData | undefined
 	>(undefined);
@@ -58,6 +60,10 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 			setCurrentUserPermissions(formattedPermissions);
 		}
 	}, [currentUser?.user]);
+
+	useEffect(() => {
+		if (!userLightData?.accessToken) fetchUserLightData();
+	}, [pathname]);
 
 	return {
 		userFullData: fullUserData,

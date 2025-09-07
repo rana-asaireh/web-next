@@ -3,6 +3,7 @@
 import {createContext, JSX, useContext} from 'react';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
+import {useCurrentUser} from '@/app/[locale]/(users)/_lib/hooks/use-current-user';
 
 const UserContext = createContext<
 	| {
@@ -20,12 +21,15 @@ export const UserProvider = ({
 	children: React.ReactNode;
 }): JSX.Element => {
 	const {
-		isAllowedToAccessRoute,
+		currentUserPermissions: permissions,
 		userLightData,
 		userFullData,
-		loading,
+		loading
+	} = useCurrentUser();
+	const {isAllowedToAccessRoute} = useLayoutGuard({
+		userLightData,
 		permissions
-	} = useLayoutGuard();
+	});
 
 	return (
 		<UserContext.Provider
