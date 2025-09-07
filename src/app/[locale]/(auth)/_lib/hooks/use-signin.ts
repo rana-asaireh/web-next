@@ -18,7 +18,7 @@ import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
-import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = ({
 	t
@@ -79,6 +79,7 @@ export const useSignIn = ({
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
 			const {
+				_id,
 				email,
 				first_name,
 				last_name,
@@ -86,7 +87,7 @@ export const useSignIn = ({
 				profile_picture,
 				type,
 				completed
-			} = userData as IJobseekerUserData;
+			} = userData as IUserLightData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -97,6 +98,7 @@ export const useSignIn = ({
 			) {
 				await setCurrentUser({
 					userData: {
+						_id,
 						email,
 						first_name,
 						last_name,

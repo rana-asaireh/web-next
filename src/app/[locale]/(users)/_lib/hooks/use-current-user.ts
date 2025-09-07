@@ -2,11 +2,14 @@
 
 import {useState, useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {
+	IUserLightData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getAllUserPermissionNames} from '../utils/user-permissions';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
-import {CURRENT_USER_APIS} from '../constants/apis';
+import {CURRENT_USER_COOKIE_DATA} from '../constants/apis';
 import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
 
@@ -17,7 +20,7 @@ import {usePathname} from 'next/navigation';
 export const useCurrentUser = (): IUseCurrentUserReturn => {
 	const pathname = usePathname();
 	const [userLightData, setUserLightData] = useState<
-		IUserLoginData | undefined
+		IUserLightData | undefined
 	>(undefined);
 	const [fullUserData, setFullUserData] = useState<
 		IUserLoginData | undefined
@@ -32,8 +35,8 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	 * Sets user state and loading flag
 	 */
 	const fetchUserLightData = async () => {
-		const {data: user} = await kbFetch<{data: IUserLoginData}>(
-			`/next-api/cookie?cookieName=CURRENT_USER`,
+		const {data: user} = await kbFetch<{data: IUserLightData}>(
+			CURRENT_USER_COOKIE_DATA.CURRENT_USER_COOKIE,
 			{},
 			process.env.NEXT_PUBLIC_FRONTEND_ENV
 		);
@@ -45,7 +48,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	 * Fetches user data from /me API
 	 */
 	const {data: currentUser, isLoading} = useKbFetch<{user: string}>({
-		url: CURRENT_USER_APIS.ME,
+		url: CURRENT_USER_COOKIE_DATA.ME,
 		shouldHitApi: !!userLightData?.accessToken && !fullUserData
 	});
 
@@ -63,15 +66,13 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 
 	useEffect(() => {
 		if (!userLightData?.accessToken) fetchUserLightData();
-	}, [pathname]);
+	}, [pathname, userLightData?.accessToken]);
 
 	return {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
 		loading: loading || isLoading,
-		fetchUserLightData,
-		setUserLightData,
-		setLoading
+		fetchUserLightData
 	};
 };

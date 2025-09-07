@@ -2,19 +2,19 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
  *
- * @param userData - IUserLoginData.
+ * @param userData - IUserLightData.
  * @param remember - Flag to set long-term cookie.
  */
 export async function setCurrentUser({
 	userData,
 	remember = false
 }: {
-	userData: Partial<IUserLoginData>;
+	userData: Partial<IUserLightData>;
 	remember: boolean;
 }): Promise<void> {
 	const options = remember
@@ -26,9 +26,32 @@ export async function setCurrentUser({
 			sameSite: true
 		} // 30 days expiration // TODO: to optimize this
 		: {path: '/', httpOnly: true};
+	const {
+		_id,
+		email,
+		first_name,
+		last_name,
+		full_name,
+		profile_picture,
+		type,
+		completed,
+		accessToken,
+		refreshToken
+	} = userData;
 	await setCookie({
 		name: 'CURRENT_USER',
-		value: JSON.stringify(userData),
+		value: JSON.stringify({
+			_id,
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
+			completed,
+			accessToken,
+			refreshToken
+		}),
 		options
 	});
 }
@@ -38,14 +61,14 @@ export async function setCurrentUser({
  *
  * @returns An object containing the user details.
  */
-export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
+export async function getCurrentUser(): Promise<IUserLightData | undefined> {
 	const userDetails = await getCookie({name: 'CURRENT_USER'});
 	if (!userDetails) {
 		return undefined;
 	}
 
 	try {
-		const userData = JSON.parse(userDetails) as IUserLoginData;
+		const userData = JSON.parse(userDetails) as IUserLightData;
 
 		return userData;
 	} catch {

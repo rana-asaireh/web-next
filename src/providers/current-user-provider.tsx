@@ -1,13 +1,16 @@
 'use client';
 
 import {createContext, JSX, useContext} from 'react';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {
+	IUserLightData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
-import {useCurrentUser} from '@/app/[locale]/(users)/_lib/hooks/use-current-user';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 const UserContext = createContext<
 	| {
-			userLightData: IUserLoginData;
+			userLightData: IUserLightData;
 			userFullData: IUserLoginData;
 			loading: boolean;
 			permissions: string[];
@@ -46,7 +49,7 @@ export const UserProvider = ({
 };
 
 export const useCurrentUserContext = (): {
-	userLightData: IUserLoginData | undefined;
+	userLightData: IUserLightData | undefined;
 	userFullData: IUserLoginData | undefined;
 	loading: boolean;
 	permissions: string[];

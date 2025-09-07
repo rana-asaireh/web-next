@@ -5,7 +5,7 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 const useUserLookupType = (): {lookupType: UserType} => {
 	const {userLightData} = useCurrentUserContext();
 
-	const userType = userLightData?.type || USER_TYPE.ADMIN;
+	const userType = userLightData?.type || USER_TYPE.JOBSEEKER;
 	const lookupType = userType;
 
 	return {

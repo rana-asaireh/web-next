@@ -2,7 +2,10 @@
 
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {
+	IUserLightData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 
 // Fetches a new access token using the refresh token
@@ -28,7 +31,7 @@ export async function refreshAccessToken({
 }
 
 export const handleRefreshToken = async (): Promise<
-	IUserLoginData | undefined
+	IUserLightData | undefined
 > => {
 	const currentUser = await getCurrentUser();
 	if (currentUser && currentUser.accessToken) {

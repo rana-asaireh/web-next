@@ -15,7 +15,7 @@ import {
 	LAYOUT_COLORS,
 	SCREEN_BREAK_POINTS_NUMBERS
 } from '@bloovo/web-core/theme';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
@@ -23,7 +23,10 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
 	const {permissions, userLightData} = useCurrentUserContext();
 	const {isXXLScreen} = useScreen();
-	const userData = {...userLightData, permissions} as IUserLoginData;
+	const userData = {
+		...userLightData,
+		permissions
+	} as IUserLightDataWithPermissions;
 	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const isMoreThanXXLScreen =
