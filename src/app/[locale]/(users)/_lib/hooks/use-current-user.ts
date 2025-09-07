@@ -9,7 +9,7 @@ import {
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getAllUserPermissionNames} from '../utils/user-permissions';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
-import {CURRENT_USER_COOKIE_DATA_APIS} from '../constants/apis';
+import {CURRENT_USER_APIS} from '../constants/apis';
 import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
 
@@ -36,7 +36,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	 */
 	const fetchUserLightData = async () => {
 		const {data: user} = await kbFetch<{data: IUserLightData}>(
-			CURRENT_USER_COOKIE_DATA_APIS.CURRENT_USER_COOKIE,
+			CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA,
 			{},
 			process.env.NEXT_PUBLIC_FRONTEND_ENV
 		);
@@ -50,7 +50,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	const {data: currentUser, isLoading: loadingFullData} = useKbFetch<{
 		user: string;
 	}>({
-		url: CURRENT_USER_COOKIE_DATA_APIS.ME,
+		url: CURRENT_USER_APIS.ME,
 		shouldHitApi: !!userLightData?.accessToken && !fullUserData
 	});
 

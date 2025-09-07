@@ -18,7 +18,7 @@ export const PUBLIC_API_LINKS = {
 	SHARED_PROFILE_SETTINGS: ''
 };
 
-export const CURRENT_USER_COOKIE_DATA_APIS = {
+export const CURRENT_USER_APIS = {
 	ME: '/me',
-	CURRENT_USER_COOKIE: '/next-api/cookie?cookieName=CURRENT_USER'
+	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER'
 };
