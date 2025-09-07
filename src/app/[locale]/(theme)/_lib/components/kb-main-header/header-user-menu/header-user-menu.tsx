@@ -17,9 +17,9 @@ import {useHeaderUserMenu} from '@theme/_lib/components/kb-main-header/header-us
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 
 const HeaderUserMenu = (): ReactNode => {
-	const {userLightData, loading} = useCurrentUserContext();
+	const {userFullData, userLightData, loading} = useCurrentUserContext();
 	const {full_name, profile_picture} = userLightData || {};
-	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userLightData});
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
 
 	const menuItemProps = {
 		p: 'md',

@@ -13,9 +13,9 @@ import {HeaderLanguageSelector} from '../header-language-selector';
 
 const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
-	const {userLightData, loading} = useCurrentUserContext();
+	const {userLightData, userFullData, loading} = useCurrentUserContext();
 	const {profile_picture} = userLightData || {};
-	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userLightData});
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
 
 	const handleClickDrawerItemAction = ({
 		action
