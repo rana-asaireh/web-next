@@ -1,5 +1,5 @@
-import {DIRECTIONS, LANGUAGES} from '../constant/general';
 import {ILogoTheme} from '@settings/_lib/models/website-settings.interface';
+import {DIRECTIONS, LANGUAGES} from '../constant/general';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 
@@ -58,16 +58,8 @@ export const getDirection = ({locale}: {locale: string}): string => {
 	return language ? language.direction : DIRECTIONS.LTR;
 };
 
-export const getStreamableFileUrl = ({
-	id,
-	isThumbnail
-}: {
-	id?: string;
-	isThumbnail?: boolean;
-}): string => {
-	const queryParams = isThumbnail ? `?thumbnail=${isThumbnail}` : '';
-
-	return `${apiBaseUrl}/settings/file/${id}/stream${queryParams}`;
+export const getStreamableFileUrl = ({id}: {id?: string}): string => {
+	return `${apiBaseUrl}/files?fileKey=${id}`;
 };
 
 /**

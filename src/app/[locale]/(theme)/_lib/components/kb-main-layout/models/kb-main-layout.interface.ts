@@ -21,10 +21,6 @@ export interface IKbMainLayoutChildProps {
 	isNavbarOpened?: boolean;
 	subItems?: INavItem[];
 }
-export interface IKbMainLayoutContentProps extends IKbMainLayoutProps {
-	isMoreThanXXLScreen: boolean;
-	navList: INavItem[];
-}
 
 export interface NavLinkItemProps {
 	label: string;
