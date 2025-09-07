@@ -60,13 +60,12 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	}, [currentUser?.user]);
 
 	return {
-		userFullData: decryptUserData({user: currentUser?.user as string}),
+		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
 		loading: loading || isLoading,
 		fetchUserLightData,
 		setUserLightData,
-		setLoading,
-		setFullUserData
+		setLoading
 	};
 };

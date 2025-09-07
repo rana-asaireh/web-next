@@ -10,13 +10,15 @@ import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 export const useLayoutGuard = (): {
 	isAllowedToAccessRoute: boolean;
-	user: IUserLoginData | undefined;
+	userLightData: IUserLoginData | undefined;
+	userFullData: IUserLoginData | undefined;
 	loading: boolean;
 	permissions: string[];
 } => {
 	const {
 		currentUserPermissions: permissions,
-		userLightData: user,
+		userLightData,
+		userFullData,
 		fetchUserLightData: fetchUserData,
 		loading
 	} = useCurrentUser();
@@ -31,16 +33,22 @@ export const useLayoutGuard = (): {
 	useLayoutEffect(() => {
 		const isAllowed = isAllowedRoute({
 			pathname,
-			user: {...user, permissions} as IUserLoginData
+			user: {...userLightData, permissions} as IUserLoginData
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);
-		if (user && !isAllowed) {
+		if (userLightData && !isAllowed) {
 			router.replace(
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
 			);
 		}
-	}, [user]);
+	}, [userLightData]);
 
-	return {isAllowedToAccessRoute, user, loading, permissions};
+	return {
+		isAllowedToAccessRoute,
+		userFullData,
+		userLightData,
+		loading,
+		permissions
+	};
 };

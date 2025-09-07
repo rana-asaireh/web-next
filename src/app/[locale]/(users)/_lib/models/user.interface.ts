@@ -68,7 +68,4 @@ export interface IUseCurrentUserReturn {
 		React.SetStateAction<IUserLoginData | undefined>
 	>;
 	setLoading: React.Dispatch<React.SetStateAction<boolean>>;
-	setFullUserData: React.Dispatch<
-		React.SetStateAction<IUserLoginData | undefined>
-	>;
 }

@@ -19,7 +19,6 @@ import {
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 export const useSignIn = ({
 	t
@@ -36,7 +35,6 @@ export const useSignIn = ({
 		recaptchaToken: string;
 	}) => Promise<void>;
 } => {
-	const {setFullUserData} = useCurrentUser();
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
@@ -79,7 +77,6 @@ export const useSignIn = ({
 				recaptchaToken
 			});
 			const userData = decryptUserData({user});
-			setFullUserData(userData);
 			const {remember = false} = data;
 			const {
 				email,

@@ -7,6 +7,7 @@ import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
 const UserContext = createContext<
 	| {
 			userLightData: IUserLoginData;
+			userFullData: IUserLoginData;
 			loading: boolean;
 			permissions: string[];
 	  }
@@ -18,13 +19,19 @@ export const UserProvider = ({
 }: {
 	children: React.ReactNode;
 }): JSX.Element => {
-	const {isAllowedToAccessRoute, user, loading, permissions} =
-		useLayoutGuard();
+	const {
+		isAllowedToAccessRoute,
+		userLightData,
+		userFullData,
+		loading,
+		permissions
+	} = useLayoutGuard();
 
 	return (
 		<UserContext.Provider
 			value={{
-				userLightData: user as IUserLoginData,
+				userLightData: userLightData as IUserLoginData,
+				userFullData: userFullData as IUserLoginData,
 				loading,
 				permissions
 			}}
@@ -36,6 +43,7 @@ export const UserProvider = ({
 
 export const useCurrentUserContext = (): {
 	userLightData: IUserLoginData | undefined;
+	userFullData: IUserLoginData | undefined;
 	loading: boolean;
 	permissions: string[];
 } => {
