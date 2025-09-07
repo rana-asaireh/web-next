@@ -78,16 +78,7 @@ export const useSignIn = ({
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {
-				_id,
-				email,
-				first_name,
-				last_name,
-				full_name,
-				profile_picture,
-				type,
-				completed
-			} = userData as IUserLightData;
+			const {type, completed} = userData as IUserLightData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -97,18 +88,7 @@ export const useSignIn = ({
 				})
 			) {
 				await setCurrentUser({
-					userData: {
-						_id,
-						email,
-						first_name,
-						last_name,
-						full_name,
-						profile_picture,
-						type,
-						completed,
-						accessToken,
-						refreshToken
-					},
+					userData: {...userData, completed},
 					remember
 				});
 

@@ -9,7 +9,7 @@ import {
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getAllUserPermissionNames} from '../utils/user-permissions';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
-import {CURRENT_USER_COOKIE_DATA} from '../constants/apis';
+import {CURRENT_USER_COOKIE_DATA_APIS} from '../constants/apis';
 import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
 
@@ -25,7 +25,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	const [fullUserData, setFullUserData] = useState<
 		IUserLoginData | undefined
 	>(undefined);
-	const [loading, setLoading] = useState<boolean>(false);
+	const [loadingLightData, setLoadingLightData] = useState<boolean>(false);
 	const [currentUserPermissions, setCurrentUserPermissions] = useState<
 		string[]
 	>([]);
@@ -36,19 +36,21 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	 */
 	const fetchUserLightData = async () => {
 		const {data: user} = await kbFetch<{data: IUserLightData}>(
-			CURRENT_USER_COOKIE_DATA.CURRENT_USER_COOKIE,
+			CURRENT_USER_COOKIE_DATA_APIS.CURRENT_USER_COOKIE,
 			{},
 			process.env.NEXT_PUBLIC_FRONTEND_ENV
 		);
 		setUserLightData(user);
-		setLoading(false);
+		setLoadingLightData(false);
 	};
 
 	/**
 	 * Fetches user data from /me API
 	 */
-	const {data: currentUser, isLoading} = useKbFetch<{user: string}>({
-		url: CURRENT_USER_COOKIE_DATA.ME,
+	const {data: currentUser, isLoading: loadingFullData} = useKbFetch<{
+		user: string;
+	}>({
+		url: CURRENT_USER_COOKIE_DATA_APIS.ME,
 		shouldHitApi: !!userLightData?.accessToken && !fullUserData
 	});
 
@@ -72,7 +74,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
-		loading: loading || isLoading,
+		loading: loadingLightData || loadingFullData,
 		fetchUserLightData
 	};
 };

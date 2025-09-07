@@ -2,19 +2,22 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {
+	IUserLightData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
  *
- * @param userData - IUserLightData.
+ * @param userData - IUserLoginData & {completed?: boolean}.
  * @param remember - Flag to set long-term cookie.
  */
 export async function setCurrentUser({
 	userData,
 	remember = false
 }: {
-	userData: Partial<IUserLightData>;
+	userData: Partial<IUserLoginData & {completed?: boolean}>;
 	remember: boolean;
 }): Promise<void> {
 	const options = remember

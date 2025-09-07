@@ -90,10 +90,10 @@ export interface IUserLightData
 		| 'full_name'
 		| 'profile_picture'
 		| 'type'
+		| 'accessToken'
+		| 'refreshToken'
 	> {
 	completed?: boolean;
-	accessToken: string;
-	refreshToken: string;
 }
 
 export interface IUserLightDataWithPermissions extends IUserLightData {

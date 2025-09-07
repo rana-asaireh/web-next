@@ -38,10 +38,6 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  *   permissions
  * });
  *
- * if (!isAllowedToAccessRoute) {
- *   return <LoadingSpinner />; // Or null until redirect happens
- * }
- *
  * return <UserProvider>{children}</UserProvider>;
  * ```
  */
