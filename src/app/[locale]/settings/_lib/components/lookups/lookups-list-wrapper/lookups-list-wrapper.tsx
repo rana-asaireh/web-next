@@ -17,7 +17,7 @@ import {
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
 
-const LookupListWrapper = ({
+const LookupsListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
@@ -132,4 +132,4 @@ const LookupListWrapper = ({
 	);
 };
 
-export default LookupListWrapper;
+export default LookupsListWrapper;

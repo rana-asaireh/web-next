@@ -11,7 +11,7 @@ import {SHOW_ON_MAP_KEY} from '../constants/lookups.constant';
 /**
  * Default lookup: Arabic + English names
  */
-export const getLookupSchemaForm = ({
+export const getLookupSchemaBaseForm = ({
 	t,
 	lookupType
 }: {
@@ -46,7 +46,7 @@ export const getExperienceLevelSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'experienceFrom',
 		label: t('experience_from'),
@@ -149,7 +149,7 @@ export const getSectorsSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
 		label: t('icon'),
@@ -181,7 +181,7 @@ export const getCertificatesSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'note',
 		label: t('note'),
@@ -199,7 +199,7 @@ export const getWithNoteSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [...getLookupSchemaForm({t, lookupType})];
+}): InputSchema[] => [...getLookupSchemaBaseForm({t, lookupType})];
 
 /**
  * Hospitals: Complex custom form
@@ -211,7 +211,7 @@ export const getHospitalsSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'email',
 		label: t('email'),

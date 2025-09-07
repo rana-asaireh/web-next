@@ -3,7 +3,7 @@ import AddLookupsItemForm from '../components/lookups/lookups-add-item-form/look
 import EditLookupsItemForm from '../components/lookups/lookups-edit-item-form/lookups-edit-item-form';
 import LookupsSubmitForm from '../components/lookups/lookups-submit-form/lookups-submit-form';
 import {
-	getLookupSchemaForm,
+	getLookupSchemaBaseForm,
 	getExperienceLevelSchema,
 	getAgeGroupSchema,
 	getSkillsSchema,
@@ -25,7 +25,7 @@ const SHARED_LOOKUP_CONFIG = {
 	EditFormComponent: EditLookupsItemForm,
 	SubmitFormComponent: LookupsSubmitForm,
 	ListComponent: KbListSecondaryCard,
-	formInputsSchema: getLookupSchemaForm,
+	formInputsSchema: getLookupSchemaBaseForm,
 	requiredPermissions: PERMISSIONS,
 	isDragList: false
 };
