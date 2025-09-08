@@ -13,7 +13,7 @@ import {
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
@@ -95,6 +95,15 @@ export const useSignIn = ({
 						completed
 					},
 					remember
+				});
+				// Set user data in local storage to sync with angular project
+				setLocalStorage({
+					name: 'user',
+					value: {
+						user: userData,
+						token: accessToken,
+						refresh_token: refreshToken
+					}
 				});
 
 				redirectToAuthorizedRoute({

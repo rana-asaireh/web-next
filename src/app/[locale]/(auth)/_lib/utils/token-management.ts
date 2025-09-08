@@ -1,24 +1,8 @@
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
-
-export const setUserDataToken = async ({
-	currentUser
-}: {
-	currentUser: IUserLightData | undefined;
-}): Promise<{currentUser: IUserLightData}> => {
-	return await fetchServerApi({
-		url: `/next-api/set-user-data`,
-		options: {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify({currentUser})
-		},
-		baseApi: process.env.NEXT_PUBLIC_FRONTEND_ENV
-	});
-};
+import {setCurrentUser} from '@users/_lib/utils/users-management';
+import {getLocalStorage, setLocalStorage} from '@bloovo/web-core/utils';
 
 /**
  * Re-sends the fetch request after refreshing the access token.
@@ -44,15 +28,14 @@ export const refreshTokenSendFetchRequest = async ({
 		refreshTokenPromise = handleRefreshToken();
 		currentUser = await refreshTokenPromise;
 		if (currentUser?.accessToken) {
-			const newUser = await setUserDataToken({
-				currentUser
+			await setNewTokenCookieAndLocalStorage({
+				userData: currentUser
 			});
-
 			refreshTokenInProgress = false;
 
 			return updateFetchHeadersAndResendRequest({
 				fetchOptions,
-				user: newUser.currentUser,
+				user: currentUser,
 				fetchUrl
 			});
 		}
@@ -89,5 +72,29 @@ const updateFetchHeadersAndResendRequest = ({
 		url: '',
 		options: fetchOptions,
 		baseApi: fetchUrl
+	});
+};
+
+// Sets the user data with new tokens in both cookies and local storage.
+const setNewTokenCookieAndLocalStorage = async ({
+	userData
+}: {
+	userData: IUserLightData;
+}): Promise<void> => {
+	await setCurrentUser({
+		userData,
+		remember: !!userData
+	});
+	// Update local storage to sync with angular project
+	const currentUserStorage = getLocalStorage({name: 'user'}) as {
+		user: IUserLightData;
+	};
+	setLocalStorage({
+		name: 'user',
+		value: {
+			user: currentUserStorage?.user,
+			token: userData.accessToken,
+			refresh_token: userData.refreshToken
+		}
 	});
 };
