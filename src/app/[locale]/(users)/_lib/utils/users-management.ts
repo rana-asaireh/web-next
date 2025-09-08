@@ -2,25 +2,24 @@
 
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {IUserLoginData, IRole} from '@users/_lib/models/user-data.interface';
-import {FieldValues} from 'react-hook-form';
+import {
+	IUserLightData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
  *
- * @param userData - IUserLoginData.
+ * @param userData - IUserLoginData & {completed?: boolean}.
  * @param remember - Flag to set long-term cookie.
  */
 export async function setCurrentUser({
 	userData,
 	remember = false
 }: {
-	userData: Partial<IUserLoginData>;
+	userData: Partial<IUserLoginData & {completed?: boolean}>;
 	remember: boolean;
 }): Promise<void> {
-	const userDetails: string = JSON.stringify(
-		await generateUserDataWithoutPermissions({user: userData})
-	);
 	const options = remember
 		? {
 			path: '/',
@@ -30,43 +29,49 @@ export async function setCurrentUser({
 			sameSite: true
 		} // 30 days expiration // TODO: to optimize this
 		: {path: '/', httpOnly: true};
-	await setCookie({name: 'CURRENT_USER', value: userDetails, options});
+	const {
+		_id,
+		email,
+		first_name,
+		last_name,
+		full_name,
+		profile_picture,
+		type,
+		completed,
+		accessToken,
+		refreshToken
+	} = userData;
+	await setCookie({
+		name: 'CURRENT_USER',
+		value: JSON.stringify({
+			_id,
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
+			completed,
+			accessToken,
+			refreshToken
+		}),
+		options
+	});
 }
-
-export const generateUserDataWithoutPermissions = async ({
-	user
-}: {
-	user: Partial<IUserLoginData>;
-}): Promise<FieldValues> => {
-	if (!user) return {};
-	// clone while preserving immutability
-	const {roles, ...rest} = user;
-	const sanitizedRoles =
-		roles?.map(({fixed, name, translations}: IRole) => ({
-			fixed,
-			name,
-			translations
-		})) ?? [];
-
-	return {
-		...rest,
-		...(sanitizedRoles.length ? {roles: sanitizedRoles} : {})
-	};
-};
 
 /**
  * Gets the user details from the cookie.
  *
  * @returns An object containing the user details.
  */
-export async function getCurrentUser(): Promise<IUserLoginData | undefined> {
+export async function getCurrentUser(): Promise<IUserLightData | undefined> {
 	const userDetails = await getCookie({name: 'CURRENT_USER'});
 	if (!userDetails) {
 		return undefined;
 	}
 
 	try {
-		const userData = JSON.parse(userDetails) as IUserLoginData;
+		const userData = JSON.parse(userDetails) as IUserLightData;
 
 		return userData;
 	} catch {

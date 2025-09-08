@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
 	JOB_TEMPLATE_SETTINGS_ROUTES,
@@ -17,25 +17,31 @@ import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/g
 import {IGuards} from '@auth/_lib/models/guard.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
-	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserLoginData) =>
-		isAllowedToAccessAdminDictionary({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserLoginData) =>
-		isAllowedToAccessJobTemplatesSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserLoginData) =>
-		isAllowedToAccessEditJobTemplateSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserLoginData) =>
-		isAllowedToAccessNewJobTemplateSettings({user}),
-	[LOOKUPS.LOCATIONS]: (user: IUserLoginData) =>
+	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (
+		user: IUserLightDataWithPermissions
+	) => isAllowedToAccessAdminDictionary({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (
+		user: IUserLightDataWithPermissions
+	) => isAllowedToAccessJobTemplatesSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (
+		user: IUserLightDataWithPermissions
+	) => isAllowedToAccessEditJobTemplateSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (
+		user: IUserLightDataWithPermissions
+	) => isAllowedToAccessNewJobTemplateSettings({user}),
+	[LOOKUPS.LOCATIONS]: (user: IUserLightDataWithPermissions) =>
 		isAllowedToAccessLocationsSettings({user}),
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]': (
-		user: IUserLoginData
+		user: IUserLightDataWithPermissions
 	) => isAllowedToAccessEditOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (user: IUserLoginData) =>
-		isAllowedToAccessOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserLoginData) =>
-		isAllowedToAccessAddOfferLettersSettings({user}),
-	[SETTINGS_ROUTES.SECURITY]: (user: IUserLoginData) =>
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (
+		user: IUserLightDataWithPermissions
+	) => isAllowedToAccessOfferLettersSettings({user}),
+	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (
+		user: IUserLightDataWithPermissions
+	) => isAllowedToAccessAddOfferLettersSettings({user}),
+	[SETTINGS_ROUTES.SECURITY]: (user: IUserLightDataWithPermissions) =>
 		isAllowedToAccessPasswordAndSecurity({user})
-	// [SETTINGS_ROUTES.NOTIFICATION_SETTINGS]: (user: IUserLoginData) =>
+	// [SETTINGS_ROUTES.NOTIFICATION_SETTINGS]: (user: IUserLightDataWithPermissions) =>
 	// 	isAllowedToAccessNotificationSettings({user}),
 };

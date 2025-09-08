@@ -11,7 +11,7 @@ import {
 	MenuTarget,
 	Text
 } from '@mantine/core';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import HeaderUserMenuInfo from './header-user-menu-info';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import {
@@ -25,10 +25,10 @@ import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {useLocale} from 'next-intl';
 
 const HeaderUserMenu = (): ReactNode => {
-	const {user, loading} = useCurrentUser();
-	const {full_name, profile_picture, delegatee} = (user ||
+	const {userFullData, userLightData, loading} = useCurrentUserContext();
+	const {full_name, profile_picture, delegatee} = (userLightData ||
 		{}) as IAdminUserData & IJobseekerUserData;
-	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
 	const {expandedKey, handleMenuItemClick, resetExpandedKey, getMenuItems} =
 		useHeaderLgMenu();
 	const locale = useLocale();

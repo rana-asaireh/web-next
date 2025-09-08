@@ -18,6 +18,11 @@ export const PUBLIC_API_LINKS = {
 	SHARED_PROFILE_SETTINGS: ''
 };
 
+export const CURRENT_USER_APIS = {
+	ME: '/me',
+	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER'
+};
+
 export const USER_APIS = {
 	SWITCH_USER: '/users/switch',
 	DELEGATE_USER: '/admins/switch',

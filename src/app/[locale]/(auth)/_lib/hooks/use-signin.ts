@@ -10,10 +10,7 @@ import {
 	ISignInPayload,
 	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
-import {
-	getAllUserPermissionNames,
-	isValidUserType
-} from '@users/_lib/utils/user-permissions';
+import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {kbFetch} from '@bloovo/web-core/utils';
@@ -21,12 +18,7 @@ import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
-import {
-	IJobseekerUserData,
-	IRole
-} from '@users/_lib/models/user-data.interface';
-import {setUserPermissionsStorage} from '../utils/user-permissions';
-import {setCurrentUserInStorage} from '@/app/[locale]/(users)/_lib/utils/user-client-storage-management';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = ({
 	t
@@ -86,7 +78,7 @@ export const useSignIn = ({
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {type, completed, roles} = userData as IJobseekerUserData;
+			const {type, completed} = userData as IUserLightData;
 			const isThisValidUserType = isValidUserType({type});
 			if (
 				isValidUser({
@@ -95,27 +87,11 @@ export const useSignIn = ({
 					refreshToken
 				})
 			) {
-				const userPermissions = getAllUserPermissionNames({
-					roles: roles as IRole[]
-				});
 				await setCurrentUser({
-					userData: {...userData, accessToken, refreshToken},
+					userData: {...userData, completed},
 					remember
 				});
-				// Set user data in local storage to sync with angular project
-				//TODO: Remove user from storage when entire project ready
-				setCurrentUserInStorage({
-					userStorageData: {
-						user: userData,
-						token: accessToken,
-						refresh_token: refreshToken
-					},
-					rememberMe: remember
-				});
-				// Set user permissions in local/session storage
-				setUserPermissionsStorage({
-					permissions: userPermissions
-				});
+
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,

@@ -5,13 +5,13 @@ import HeaderUserMenuMobileDrawer from '@theme/_lib/components/kb-main-header/he
 import NotificationsMenu from '@notifications/_lib/notifications-menu/notifications-menu';
 import {HeaderLanguageSelector} from './header-language-selector';
 import HeaderHelpMessages from './header-help-message';
-import {useCurrentUser} from '@/providers/current-user-provider';
 import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 const HeaderAuthorizedActionsBar = (): ReactNode => {
-	const {user} = useCurrentUser();
-	const {delegatee, full_name} = (user || {}) as IAdminUserData;
+	const {userFullData} = useCurrentUser();
+	const {delegatee, full_name} = (userFullData || {}) as IAdminUserData;
 
 	const t = useTranslations('navbar');
 
