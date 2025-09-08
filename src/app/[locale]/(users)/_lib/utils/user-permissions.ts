@@ -14,7 +14,7 @@ export const hasPermissions = ({
 }): boolean => {
 	if (!userPermissions) return false;
 
-	return requiredPermissions?.every((permission) =>
+	return requiredPermissions?.some((permission) =>
 		userPermissions?.includes(permission)
 	);
 };
