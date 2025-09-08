@@ -36,16 +36,13 @@ export const formatLookupPayload = ({
 }): IFormattedLookupsFormPayload => {
 	const enTranslations = fieldData?.translations?.EN || {};
 	const arTranslations = fieldData?.translations?.AR || {};
-
+	const {job_post, job_seeker} = enTranslations;
+	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
 	// Base translations handling
-	const enJobPost =
-		enTranslations.job_post || enTranslations.job_seeker || fieldData.name;
-	const enJobSeeker =
-		enTranslations.job_seeker || enTranslations.job_post || fieldData.name;
-	const arJobPost =
-		arTranslations.job_post || arTranslations.job_seeker || fieldData.name;
-	const arJobSeeker =
-		arTranslations.job_seeker || arTranslations.job_post || fieldData.name;
+	const enJobPost = job_post || job_seeker || fieldData.name;
+	const enJobSeeker = job_seeker || job_post || fieldData.name;
+	const arJobPost = ar_JobPost || ar_JobSeeker || fieldData.name;
+	const arJobSeeker = ar_JobSeeker || ar_JobPost || fieldData.name;
 
 	const payload: {
 		name: string;

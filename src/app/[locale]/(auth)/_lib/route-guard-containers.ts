@@ -33,16 +33,14 @@ export const PUBLIC_PAGES = [
 	PUBLIC_JOBS_ROUTES.ALL_PUBLIC_JOBS,
 	PUBLIC_ROUTES.ALL_PARTNERS,
 	PUBLIC_ROUTES.PUBLIC,
-	PUBLIC_ROUTES.JOBSEEKER,
-	PUBLIC_ROUTES.SHARED_PROFILE
+	PUBLIC_ROUTES.JOBSEEKER
 ];
 // set email pages
 export const EMAILS_PAGES = [];
 export const ALLOWED_PUBLIC_PAGES_PAGES_ROUTES = {
 	[PUBLIC_JOBS_ROUTES.ALL_PUBLIC_JOBS]: true,
 	[PUBLIC_ROUTES.ALL_PARTNERS]: true,
-	[`${PUBLIC_ROUTES.PUBLIC}/[page_slug]`]: true,
-	[PUBLIC_ROUTES.SHARED_PROFILE]: true
+	[`${PUBLIC_ROUTES.PUBLIC}/[page_slug]`]: true
 };
 
 export const ALLOWED_OUTER_PAGES_ROUTES = {
@@ -76,10 +74,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
-export const PUBLIC_DYNAMIC_ROUTES = [
-	`${PUBLIC_ROUTES.PUBLIC}/[page_slug]`,
-	PUBLIC_ROUTES.SHARED_PROFILE
-];
+export const PUBLIC_DYNAMIC_ROUTES = [`${PUBLIC_ROUTES.PUBLIC}/[page_slug]`];
 
 //SETUP:: Implement All Your Module routing guard here
 export const ALLOWED_ROUTES: IGuards = {

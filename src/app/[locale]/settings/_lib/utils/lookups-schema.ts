@@ -12,7 +12,7 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 /**
  * Default lookup: Arabic + English names (no hint)
  */
-export const getLookupSchemaForm = ({
+export const getLookupSchemaBaseForm = ({
 	t,
 	lookupType
 }: {
@@ -255,7 +255,7 @@ export const getWithNoteSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [...getLookupSchemaForm({t, lookupType})];
+}): InputSchema[] => [...getLookupSchemaBaseForm({t, lookupType})];
 
 export const getWithNoteSchemaAlphaNum = ({
 	t,
@@ -283,7 +283,7 @@ export const getHospitalsSchema = ({
 	t: ITranslateFunction;
 	lookupType?: string;
 }): InputSchema[] => [
-	...getLookupSchemaForm({t, lookupType}),
+	...getLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'email',
 		label: t('email'),

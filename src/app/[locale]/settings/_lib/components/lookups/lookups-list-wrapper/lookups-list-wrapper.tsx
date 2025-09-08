@@ -19,7 +19,7 @@ import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-cu
 import NoResultIcon from '@public/svg/no-result-icon-with-background.svg';
 import Image from 'next/image';
 
-const LookupListWrapper = ({
+const LookupsListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
@@ -156,4 +156,4 @@ const LookupListWrapper = ({
 	);
 };
 
-export default LookupListWrapper;
+export default LookupsListWrapper;

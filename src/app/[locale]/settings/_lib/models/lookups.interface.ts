@@ -99,12 +99,12 @@ export interface IUseDropdownValuesReturn {
 	lookupType?: string;
 	lookupValue?: string;
 	url: string;
-	openAdd: boolean;
-	openEdit: boolean;
+	showAddModal: boolean;
+	showEditModal: boolean;
 	selectedItem: IElasticHit | IKbListCardItem | null;
 	items: IElasticHit[];
-	setOpenAdd: (val: boolean) => void;
-	setOpenEdit: (val: boolean) => void;
+	setShowAddModal: (val: boolean) => void;
+	setShowEditModal: (val: boolean) => void;
 	setSelectedItem: (item: IElasticHit | IKbListCardItem | null) => void;
 	setItems: (items: IElasticHit[]) => void;
 	handleReorder: (args: {

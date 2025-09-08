@@ -4,7 +4,7 @@ import EditLookupsItemForm from '../components/lookups/lookups-edit-item-form/lo
 import LookupsSubmitForm from '../components/lookups/lookups-submit-form/lookups-submit-form';
 import LookupsSubmitFormWithMap from '../components/lookups/lookups-submit-form/lookups-submit-form-with-map';
 import {
-	getLookupSchemaForm,
+	getLookupSchemaBaseForm,
 	getExperienceLevelSchema,
 	getAgeGroupSchema,
 	getSkillsSchema,
@@ -32,7 +32,7 @@ const SHARED_LOOKUP_CONFIG = {
 	EditFormComponent: EditLookupsItemForm,
 	SubmitFormComponent: LookupsSubmitForm,
 	ListComponent: KbListSecondaryCard,
-	formInputsSchema: getLookupSchemaForm,
+	formInputsSchema: getLookupSchemaBaseForm,
 	requiredPermissions: PERMISSIONS,
 	isDragList: false as boolean,
 	HintComponent: undefined as React.FC | undefined,

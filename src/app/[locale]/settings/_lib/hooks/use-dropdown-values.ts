@@ -56,8 +56,8 @@ const useDropdownValues = ({
 	t: ITranslateFunction;
 }): IUseDropdownValuesReturn => {
 	const {lookupType, lookupValue = 'countries'} = useParams() ?? {};
-	const [openAdd, setOpenAdd] = useState(false);
-	const [openEdit, setOpenEdit] = useState(false);
+	const [showAddModal, setShowAddModal] = useState(false);
+	const [showEditModal, setShowEditModal] = useState(false);
 	const [selectedItem, setSelectedItem] = useState<
 		IElasticHit | IKbListCardItem | null
 	>(null);
@@ -139,12 +139,12 @@ const useDropdownValues = ({
 		lookupType: normalizeString({text: lookupType as string}),
 		lookupValue: lookupValue as string,
 		url,
-		openAdd,
-		openEdit,
+		showAddModal,
+		showEditModal,
 		selectedItem,
 		items,
-		setOpenAdd,
-		setOpenEdit,
+		setShowAddModal,
+		setShowEditModal,
 		setSelectedItem,
 		setItems,
 		handleReorder,

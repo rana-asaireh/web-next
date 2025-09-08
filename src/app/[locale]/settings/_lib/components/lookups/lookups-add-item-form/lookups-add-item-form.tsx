@@ -3,7 +3,6 @@
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbBlockquoteMessage, KbModal} from '@bloovo/web-core/ui';
-import {removeEmptyFields} from '@bloovo/web-core/utils';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
@@ -43,7 +42,6 @@ const AddLookupsItemForm = ({
 	const handleAddLookupItem = async (
 		fieldData: FieldValues
 	): Promise<void> => {
-		removeEmptyFields({data: fieldData});
 		await addItem({fieldData});
 	};
 
