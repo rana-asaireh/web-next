@@ -88,7 +88,12 @@ export const useSignIn = ({
 				})
 			) {
 				await setCurrentUser({
-					userData: {...userData, completed},
+					userData: {
+						...userData,
+						accessToken,
+						refreshToken,
+						completed
+					},
 					remember
 				});
 

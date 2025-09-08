@@ -25,7 +25,7 @@ const KbSubSideNavigationLinksMobileDrawer = ({
 			<Box
 				hiddenFrom="md"
 				pos="absolute"
-				top={20}
+				top={{base: 20, sm: 25}}
 				right={isArabic ? 'unset' : -15}
 				left={isArabic ? -15 : 'unset'}
 			>

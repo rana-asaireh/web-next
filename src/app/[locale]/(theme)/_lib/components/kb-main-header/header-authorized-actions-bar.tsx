@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Badge, Box, Flex, Group} from '@mantine/core';
+import {Badge, Box, Flex} from '@mantine/core';
 import HeaderUserMenu from './header-user-menu/header-user-menu';
 import HeaderUserMenuMobileDrawer from '@theme/_lib/components/kb-main-header/header-user-menu/header-user-menu-mobile-drawer';
 import NotificationsMenu from '@notifications/_lib/notifications-menu/notifications-menu';
@@ -16,7 +16,7 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 	const t = useTranslations('navbar');
 
 	return (
-		<Group gap="xs">
+		<Flex align="center" gap="md" h="100%">
 			<Flex align="baseline" gap="xl">
 				{!!delegatee && (
 					// Using static colors to ensure consistency with HYRDD design
@@ -41,13 +41,13 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 			</Flex>
 			<NotificationsMenu />
 			<HeaderHelpMessages />
-			<Box visibleFrom="md" ps="md">
+			<Box visibleFrom="md">
 				<HeaderUserMenu />
 			</Box>
 			<Box hiddenFrom="md">
 				<HeaderUserMenuMobileDrawer />
 			</Box>
-		</Group>
+		</Flex>
 	);
 };
 
