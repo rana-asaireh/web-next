@@ -1,47 +1,69 @@
 'use client';
 
 import React from 'react';
-import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
-import {Box, Flex} from '@mantine/core';
-import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {useSearchParams} from 'next/navigation';
-import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
+import {useTranslations} from 'next-intl';
+import {Box, Flex, Text, Stack} from '@mantine/core';
+import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {KbBlockquoteMessage, KbNoResult} from '@bloovo/web-core/ui';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {
+	HEADER_HEIGHT,
+	MAIN_CONTENT_PADDING
+} from '@theme/_lib/constants/theme.constant';
+import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
 
-const KbPrimaryListLayout: React.FC<IKbPrimaryListLayoutProps> = ({
+const KbPrimaryListLayout = ({
 	headerRightChildren,
 	children,
-	filterSchemaProps
-}) => {
-	const searchParamsUrl = Object.fromEntries(useSearchParams()?.entries());
+	filterSchemaProps,
+	error,
+	page,
+	pages,
+	isLoading,
+	docsLength
+}: IKbPrimaryListLayoutProps): React.ReactNode => {
+	const t = useTranslations('core');
+	const searchParams = useSearchParams();
+	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: searchParamsUrl
+	});
 
 	return (
-		<>
-			<Flex
-				gap={{base: 'md', sm: 'none'}}
-				align={{sm: 'center'}}
-				direction={{base: 'column', sm: 'row'}}
-				justify="space-between"
-				wrap={'wrap'}
-			>
-				<Flex gap="md">
-					<KbTopSearchPrimaryInput />
-					{filterSchemaProps && (
-						<Box mb="sm">
-							<KbDrawerFilterWrapper
-								{...filterSchemaProps}
-								searchParamsUrl={searchParamsUrl}
-							/>
-						</Box>
-					)}
-				</Flex>
-				{headerRightChildren && (
-					<Flex align="center" mb="sm" gap="sm">
-						{headerRightChildren}
-					</Flex>
-				)}
-			</Flex>
+		<Stack
+			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
+		>
+			<KbPrimaryListLayoutHeader
+				headerRightChildren={headerRightChildren}
+				filterSchemaProps={filterSchemaProps}
+				searchParamsUrl={searchParamsUrl}
+			/>
+
 			{children}
-		</>
+
+			{!isLoading && !docsLength && (
+				<Box h="70vh">
+					<KbNoResult label={t('no_result_found')} />
+				</Box>
+			)}
+			{!!pages && !!page && (
+				<Flex justify="flex-end" mt="auto">
+					<KbPagination
+						page={page}
+						pages={pages}
+						queryString={queryString}
+					/>
+				</Flex>
+			)}
+			{error?.message && (
+				<KbBlockquoteMessage>
+					<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
+				</KbBlockquoteMessage>
+			)}
+		</Stack>
 	);
 };
 

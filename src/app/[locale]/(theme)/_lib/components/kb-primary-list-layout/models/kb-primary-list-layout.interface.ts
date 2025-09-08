@@ -1,8 +1,19 @@
+import {Errors} from '@bloovo/web-core/models';
 import {IKbDrawerFilterWrapperProps} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/models/kb-drawer-filter-wrapper.interface';
 import {ReactNode} from 'react';
 
 export interface IKbPrimaryListLayoutProps {
 	children: ReactNode;
-	headerRightChildren?: ReactNode;
+	headerRightChildren: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
+	error?: Errors | null;
+	isLoading?: boolean;
+	page?: number;
+	pages?: number;
+	docsLength?: number;
+}
+export interface IKbPrimaryListLayoutHeaderProps {
+	headerRightChildren: ReactNode;
+	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
+	searchParamsUrl: Record<string, string | string[]>;
 }

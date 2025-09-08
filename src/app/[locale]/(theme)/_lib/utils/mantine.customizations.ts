@@ -21,7 +21,7 @@ import {
 export const customizeMantineButton = (): MantineThemeComponent =>
 	Button.extend({
 		defaultProps: {
-			size: BREAK_POINTS.MD
+			size: BREAK_POINTS.LG
 		},
 		styles: {
 			label: {
