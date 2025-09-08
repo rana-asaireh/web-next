@@ -1,6 +1,6 @@
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {UserType} from '@users/_lib/models/user.type';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 import {
 	ALLOWED_ROUTES,
 	DEFAULT_ROUTES,
@@ -70,14 +70,13 @@ export const getMatchedPublicRoutesIndex = ({
 };
 
 // Check if Public Page is Dynamic or not
-
 export const isDynamicPublicPage = ({
 	pathname,
 	routeCheck
 }: {
 	pathname: string;
-	routeCheck: boolean | ((user: IUserLoginData) => boolean);
-}): ((user: IUserLoginData) => boolean) | boolean => {
+	routeCheck: boolean | ((user: IUserLightDataWithPermissions) => boolean);
+}): ((user: IUserLightDataWithPermissions) => boolean) | boolean => {
 	const matchedRoute = getMatchedPublicRoutesIndex({
 		currentPath: pathname
 	});

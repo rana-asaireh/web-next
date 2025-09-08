@@ -15,9 +15,9 @@ const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 			{isLoading ? (
 				<HeaderUserInfoMenuLoading />
 			) : (
-				<Box maw={maxWidth} className="ltr word-break-all">
+				<Box maw={maxWidth} className="word-break-all">
 					<Tooltip label={userName}>
-						<Text fz="sm" mb="-xs" fw={500} lineClamp={1}>
+						<Text fz="sm" mb="-xs" dir="ltr" fw={500} lineClamp={1}>
 							{userName}
 						</Text>
 					</Tooltip>

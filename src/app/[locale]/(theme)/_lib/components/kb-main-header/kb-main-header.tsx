@@ -3,11 +3,12 @@
 import {ActionIcon, Box, Burger, Flex, Group} from '@mantine/core';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
 import HeaderAuthorizedActionsBar from '@theme/_lib/components/kb-main-header/header-authorized-actions-bar';
+import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
 const KbMainHeader = ({
 	opened,
@@ -16,13 +17,18 @@ const KbMainHeader = ({
 	opened?: boolean;
 	toggle?: () => void;
 }): ReactNode => {
-	const {user, loading} = useCurrentUser();
-	const accessToken = !!user?.accessToken;
+	const {userLightData, loading} = useCurrentUserContext();
+	const accessToken = !!userLightData?.accessToken;
 
 	return (
 		<Flex align="center" mx="0">
-			<Flex justify="space-between" h="77" align="center" w="100%">
-				<Group>
+			<Flex
+				justify="space-between"
+				h={HEADER_HEIGHT}
+				align="center"
+				w="100%"
+			>
+				<Group align="center">
 					{toggle && (
 						<ActionIcon
 							hiddenFrom="md"

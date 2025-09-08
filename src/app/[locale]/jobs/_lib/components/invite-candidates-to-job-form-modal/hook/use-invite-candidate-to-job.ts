@@ -6,7 +6,7 @@ import {useParams, useSearchParams} from 'next/navigation';
 import {IGetJobPostList} from '@jobs/_lib/models/invite-candidates-to-job.interface';
 import {CandidateSourceToApplyInvite} from '@jobs/_lib/models/candidate-source.type';
 import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {useError} from '@bloovo/web-core/hooks';
 import {
@@ -37,7 +37,7 @@ const useInviteCandidateToJob = ({
 		newSearchValue
 	}: IGetJobPostList) => void;
 } => {
-	const {user} = useCurrentUser();
+	const {userLightData} = useCurrentUserContext();
 	const searchParams = useSearchParams();
 	const params = useParams();
 	const jobId = params?.['jobId'] as string;
@@ -90,7 +90,7 @@ const useInviteCandidateToJob = ({
 						companyName:
 							(companyTranslations?.[lang]
 								?.companyName as string) || '',
-						userType: user?.type as UserType
+						userType: userLightData?.type as UserType
 					})
 				})
 			) || []
