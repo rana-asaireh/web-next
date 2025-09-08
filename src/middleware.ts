@@ -101,6 +101,17 @@ const middleware = async (
 			return handleMiddlewareRoutingResponse;
 		}
 	} else {
+		// Check if the unauthenticated user is trying to access an outer page and outer pages are not allowed via env variable
+		const isAllowedOuterPagesRoutes =
+			process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
+		if (!isAllowedOuterPagesRoutes && isOuterPage) {
+			return redirectToPage({
+				url,
+				locale,
+				target: PUBLIC_ROUTES.NOT_FOUND
+			});
+		}
+
 		// Check if the unauthenticated user is trying to access an inner page
 		if (
 			!isOuterPage &&
