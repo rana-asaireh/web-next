@@ -20,6 +20,10 @@ export interface IUserData {
 	refreshToken: string;
 	permissions: string[];
 	roles: Role[];
+	employer_info?: IEmployer;
+	employer?: {
+		employer_info: Omit<IEmployer, 'employer_company'>;
+	};
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -98,4 +102,23 @@ export interface IUserLightData
 
 export interface IUserLightDataWithPermissions extends IUserLightData {
 	permissions: string[];
+}
+
+export interface IEmployer extends IUserData {
+	employer_company: IEmployerCompany;
+}
+export interface IEmployerCompany {
+	_id: string;
+	name: string;
+	email: string;
+	establishment_date: Date;
+	type: string;
+	classification: string;
+	size: string;
+	cr_number: string;
+	mother_company_country: string;
+	mother_company_city: string;
+	profile_picture: string;
+	cover_picture: string;
+	website_url: string;
 }

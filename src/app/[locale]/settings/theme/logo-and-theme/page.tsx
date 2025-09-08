@@ -25,12 +25,10 @@ const LogoAndThemePage = (): ReactNode => {
 			<LoadingOverlay visible={isSubmitting} />
 			<KbLanguagesTabs onLanguageChange={handleLanguageChange} />
 			<Box mt="md">
-				{/* TODO: we should prevent from updating if he dosnt have role 'USER_PERMISSIONS.THEME_SETTINGS_UPDATE' */}
 				<LogoAndThemeForm
 					websiteSettings={settings}
 					onSubmit={updateTheme}
 					isSubmitting={isSubmitting}
-					canUpdate={true}
 					selectedLanguage={selectedLanguage}
 				/>
 			</Box>

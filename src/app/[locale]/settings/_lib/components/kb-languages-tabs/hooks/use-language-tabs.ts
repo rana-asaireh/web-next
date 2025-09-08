@@ -2,8 +2,7 @@
 
 import {useEffect, useState, useMemo} from 'react';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
-import {IUseLanguageTabs} from '../models/language';
-import {ILanguage} from '@settings/_lib/model/language';
+import {ILanguage, IUseLanguageTabs} from '@settings/_lib/models/language';
 
 export const useLanguageTabs = ({
 	onLanguageChange

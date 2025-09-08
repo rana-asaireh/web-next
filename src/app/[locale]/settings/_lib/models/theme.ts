@@ -38,12 +38,12 @@ export interface IUseLogoAndThemeForm {
 	defaultLanguage?: {abbreviation: string};
 	t: ITranslateFunction;
 	handleFormSubmit: ({data}: {data: ILogoAndThemeFormValues}) => void;
+	shouldRenderFavicon: ({name}: {name: string}) => boolean;
 }
 
 export interface ILogoAndThemeFormProps {
 	websiteSettings?: IWebsiteSettings;
 	isSubmitting?: boolean;
-	canUpdate?: boolean;
 	selectedLanguage?: string;
 	onSubmit: ({data}: {data: IUpdateThemePayload}) => void;
 }

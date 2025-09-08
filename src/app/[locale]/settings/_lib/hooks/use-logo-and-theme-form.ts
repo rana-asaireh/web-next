@@ -26,6 +26,13 @@ export const useLogoAndThemeForm = ({
 		[selectedLanguage, defaultLanguage]
 	);
 
+	const shouldRenderFavicon = useCallback(
+		({name}: {name: string}): boolean => {
+			return name === 'favicon' && !isDefaultLanguage;
+		},
+		[isDefaultLanguage]
+	);
+
 	const getInitialFormValues = useCallback((): ILogoAndThemeFormValues => {
 		if (!websiteSettings) return {} as ILogoAndThemeFormValues;
 		const {
@@ -145,6 +152,7 @@ export const useLogoAndThemeForm = ({
 		isDefaultLanguage,
 		defaultLanguage,
 		t,
-		handleFormSubmit
+		handleFormSubmit,
+		shouldRenderFavicon
 	};
 };

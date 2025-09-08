@@ -64,4 +64,6 @@ export interface IUseCurrentUserReturn {
 	currentUserPermissions: string[];
 	loading: boolean;
 	fetchUserLightData: () => Promise<void>;
+	isEmployerSystem: () => boolean;
+	isEmployerUser: () => boolean;
 }

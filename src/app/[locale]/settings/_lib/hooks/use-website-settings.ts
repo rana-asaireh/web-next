@@ -3,9 +3,9 @@ import {
 	IWebsiteSettings,
 	IUseWebsiteSettings
 } from '@/app/[locale]/settings/_lib/models/website-settings.interface';
-import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
+import {mutate} from 'swr';
 
 export const useWebsiteSettings = (): IUseWebsiteSettings => {
 	const settingsApi = SETTINGS_API_LINKS.SETTINGS;
@@ -13,12 +13,12 @@ export const useWebsiteSettings = (): IUseWebsiteSettings => {
 		data: settings,
 		isLoading: isLoadingSettings,
 		error: settingsError
-	} = useKbFetch<IWebsiteSettings>({url: settingsApi});
+	} = useKbFetch<IWebsiteSettings>({
+		url: settingsApi
+	});
 
 	const reValidateWebsiteSettings = useCallback(() => {
-		revalidateByExactMatchApiKeys({
-			keysToRevalidate: [settingsApi]
-		});
+		mutate(settingsApi);
 	}, []);
 
 	return {

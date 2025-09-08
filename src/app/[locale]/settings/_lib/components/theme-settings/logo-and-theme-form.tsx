@@ -8,16 +8,23 @@ import {ILogoAndThemeFormProps} from '@settings/_lib/models/theme';
 import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
 import ThemeColorBox from '@settings/_lib/components/theme-settings/theme-color-box';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
+import {THEME_PERMISSIONS} from '@settings/_lib/permissions/theme.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	websiteSettings,
 	isSubmitting,
-	canUpdate,
 	selectedLanguage,
 	onSubmit
 }) => {
-	const {methods, inputSchema, isDefaultLanguage, t, handleFormSubmit} =
-		useLogoAndThemeForm({websiteSettings, selectedLanguage, onSubmit});
+	const {
+		methods,
+		inputSchema,
+		isDefaultLanguage,
+		t,
+		handleFormSubmit,
+		shouldRenderFavicon
+	} = useLogoAndThemeForm({websiteSettings, selectedLanguage, onSubmit});
 
 	return (
 		<FormProvider {...methods}>
@@ -28,9 +35,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 			>
 				<Grid>
 					{inputSchema.map((schema) => {
-						const isFaviconAndNotDefault =
-							schema.name === 'favicon' && !isDefaultLanguage;
-						if (isFaviconAndNotDefault) {
+						if (shouldRenderFavicon({name: schema.name})) {
 							return null;
 						}
 
@@ -63,20 +68,22 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 					)}
 				</Grid>
 
-				{canUpdate && (
+				<KbProtected
+					requiredPermissions={THEME_PERMISSIONS.THEME_UPDATE}
+				>
 					<Flex mt="xl" justify="flex-end">
 						<KbButton
 							schema={{
 								type: 'submit',
 								label: t('theme_settings.update'),
 								loading: isSubmitting,
-								disabled: isSubmitting || !canUpdate,
+								disabled: isSubmitting,
 								size: 'lg',
 								fullWidth: false
 							}}
 						/>
 					</Flex>
-				)}
+				</KbProtected>
 			</form>
 		</FormProvider>
 	);

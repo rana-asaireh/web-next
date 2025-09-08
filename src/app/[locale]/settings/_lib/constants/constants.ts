@@ -43,7 +43,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
 	STAGES_BUILDER: '/admin/stages-builder',
-	THEME: '/admin/settings/theme',
+	THEME: '/settings/theme/logo-and-theme',
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
 	INVIEWS: '/admin/inviews',
@@ -183,5 +183,7 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 
 export const THEME_SETTINGS_ROUTES = {
 	LOGO_AND_THEME: '/settings/theme/logo-and-theme',
-	WEBSITE_SOCIAL_MEDIA: '/settings/theme/website-social-media'
+	//TODO: to be changed after implement social media page
+	WEBSITE_SOCIAL_MEDIA:
+		'/admin/settings/theme?selected_tab=website_social_media'
 };

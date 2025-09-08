@@ -1,6 +1,6 @@
 import {SETTINGS_API_LINKS} from '../constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {ILanguage, IUseLanguages} from '../model/language';
+import {ILanguage, IUseLanguages} from '../models/language';
 
 export const useLanguages = (): IUseLanguages => {
 	const {
