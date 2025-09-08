@@ -100,8 +100,15 @@ export interface IUserLightData
 		| 'refreshToken'
 	> {
 	completed?: boolean;
+	rememberMe?: boolean;
 }
 
 export interface IUserLightDataWithPermissions extends IUserLightData {
 	permissions: string[];
+}
+
+export interface IUserStorageData {
+	user: IUserLoginData;
+	token: string;
+	refresh_token: string;
 }

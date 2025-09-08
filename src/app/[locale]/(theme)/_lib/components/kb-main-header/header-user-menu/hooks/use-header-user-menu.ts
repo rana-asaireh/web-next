@@ -9,7 +9,6 @@ import {isPageInList, kbFetch} from '@bloovo/web-core/utils';
 import {USER_APIS} from '@users/_lib/constants/apis';
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
-import {setUserDataToken} from '@auth/_lib/utils/token-management';
 import {usePathname} from 'next/navigation';
 import {setCurrentUserInStorage} from '@users/_lib/utils/user-client-storage-management';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
@@ -20,6 +19,8 @@ import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
 import {UserType} from '@users/_lib/models/user.type';
 import {PUBLIC_PAGES} from '@auth/_lib/route-guard-containers';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {setCurrentUser} from '@users/_lib/utils/users-management';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -61,11 +62,15 @@ export const useHeaderUserMenu = ({
 		_id: userId
 	} = (user as IAdminUserData & IJobseekerUserData) || {};
 
+	const filteredDelegationUsersList = delegationUsersList?.filter(
+		({user}) => user._id !== userId
+	);
 	const isAdminUser = isAdmin({userType});
 	const canSwitchUserAccountType =
 		jobseekerViewEnabled &&
 		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
+	const {userLightData, revalidateFullUserData} = useCurrentUser();
 	const isPublicPage = isPageInList({
 		pagesList: PUBLIC_PAGES,
 		pathname
@@ -74,6 +79,8 @@ export const useHeaderUserMenu = ({
 	/**
 	 * Shared handler for updating user state after switching or delegation.
 	 * Accepts an API call function that returns the user/token payload.
+	 *
+	 * @param sendSwitchUserApi - Function that returns a Promise resolving to IUserSwitchApiResponse
 	 */
 	const handleUserSwitchOrDelegation = async (
 		sendSwitchUserApi: () => Promise<IUserSwitchApiResponse>
@@ -83,45 +90,28 @@ export const useHeaderUserMenu = ({
 			IJobseekerUserData;
 
 		setCurrentUserInStorage({
-			userStorageData: {user: currentUser, token, refresh_token}
+			userStorageData: {user: currentUser, token, refresh_token},
+			rememberMe: userLightData?.rememberMe || false
 		});
 
-		const {
-			first_name,
-			last_name,
-			_id,
-			middle_name,
-			full_name,
-			confirmed,
-			profile_picture,
-			type,
-			is_user_switched,
-			is_delegated,
-			delegatee
-		} = currentUser;
-
-		await setUserDataToken({
-			currentUser: {
-				first_name,
-				last_name,
-				_id,
-				middle_name,
-				full_name,
-				confirmed,
-				type,
-				profile_picture,
+		await setCurrentUser({
+			userData: {
+				...currentUser,
 				accessToken: token,
 				refreshToken: refresh_token,
-				is_user_switched,
-				is_delegated,
-				delegatee,
-				roles,
-				delegated_users: delegationUsersList // delegate_users not return when do delegation, so we take the main one!
-			} as IAdminUserData & IJobseekerUserData
+				completed: currentUser?.completed
+			},
+			remember: userLightData?.rememberMe || false
 		});
-		redirectToDefaultPage({userType: type});
+
+		await revalidateFullUserData();
+		redirectToDefaultPage({userType: currentUser.type});
 	};
-	// TODO : we should edit routes when refactor the pages
+
+	/**
+	 * Redirects user to their default page based on user type.
+	 * Extend this function to support new user types as needed.
+	 */
 	const redirectToDefaultPage = ({userType}: {userType: UserType}) => {
 		if (isAdmin({userType})) {
 			redirectToAngularPage({link: ANGULAR_ROUTES.ADMIN_DASHBOARD});
@@ -144,6 +134,9 @@ export const useHeaderUserMenu = ({
 		await handleUserSwitchOrDelegation(() => delegateUserApi({userId}));
 	};
 
+	/**
+	 * Calls the API to switch user context (admin <-> jobseeker).
+	 */
 	const switchUserApi = async () => {
 		return await kbFetch<IUserSwitchApiResponse>(USER_APIS.SWITCH_USER, {
 			method: 'POST'
@@ -163,9 +156,10 @@ export const useHeaderUserMenu = ({
 		});
 	};
 
+	// Build the user menu items for the header
 	const userMenuItems = getMainHeaderUserMenuItems({
 		canSwitchUserAccountType,
-		delegationUsersList,
+		delegationUsersList: filteredDelegationUsersList,
 		isDelegationFeatureEnabled,
 		isProfileCompleted,
 		isPublicPage,
@@ -179,6 +173,7 @@ export const useHeaderUserMenu = ({
 		t
 	});
 
+	// Format user roles for display (admin only)
 	const userRoles = isAdminUser
 		? getUserRoles({
 			roles,

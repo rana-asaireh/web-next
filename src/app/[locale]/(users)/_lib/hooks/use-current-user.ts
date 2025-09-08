@@ -47,11 +47,15 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	/**
 	 * Fetches user data from /me API
 	 */
-	const {data: currentUser, isLoading: loadingFullData} = useKbFetch<{
+	const {
+		data: currentUser,
+		isLoading: loadingFullData,
+		mutate
+	} = useKbFetch<{
 		user: string;
 	}>({
 		url: CURRENT_USER_APIS.ME,
-		shouldHitApi: !!userLightData?.accessToken && !fullUserData
+		shouldHitApi: !!userLightData?.accessToken
 	});
 
 	useEffect(() => {
@@ -70,11 +74,16 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		if (!userLightData?.accessToken) fetchUserLightData();
 	}, [pathname, userLightData?.accessToken]);
 
+	const revalidateFullUserData = async () => {
+		await mutate?.();
+	};
+
 	return {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
 		loading: loadingLightData || loadingFullData,
-		fetchUserLightData
+		fetchUserLightData,
+		revalidateFullUserData
 	};
 };

@@ -25,8 +25,8 @@ import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {useLocale} from 'next-intl';
 
 const HeaderUserMenu = (): ReactNode => {
-	const {userFullData, userLightData, loading} = useCurrentUserContext();
-	const {full_name, profile_picture, delegatee} = (userLightData ||
+	const {userFullData, loading} = useCurrentUserContext();
+	const {full_name, profile_picture, delegatee} = (userFullData ||
 		{}) as IAdminUserData & IJobseekerUserData;
 	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
 	const {expandedKey, handleMenuItemClick, resetExpandedKey, getMenuItems} =

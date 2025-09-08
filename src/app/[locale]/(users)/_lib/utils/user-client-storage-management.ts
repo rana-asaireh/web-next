@@ -27,25 +27,17 @@ export const setCurrentUserInStorage = ({
 	userStorageData: IUserStorageData;
 	rememberMe?: boolean;
 }): void => {
-	if (isRememberMeActive() || rememberMe) {
+	if (rememberMe) {
 		setLocalStorage({name: STORAGE_KEYS.USER, value: userStorageData});
 	} else {
 		setSessionStorage({name: STORAGE_KEYS.USER, value: userStorageData});
 	}
 };
 
-export const isRememberMeActive = (): boolean => {
-	//if user not saved in local storage thats mean its in session storage
-	return !!getLocalStorage({name: STORAGE_KEYS.USER});
-};
-
 export const removeUserDetailsFromStorages = (): void => {
 	const {PERMISSIONS, USER} = STORAGE_KEYS;
-	if (isRememberMeActive()) {
-		removeLocalStorage({name: PERMISSIONS});
-		removeLocalStorage({name: USER});
-	} else {
-		removeSessionStorage({name: PERMISSIONS});
-		removeSessionStorage({name: USER});
-	}
+	removeLocalStorage({name: PERMISSIONS});
+	removeLocalStorage({name: USER});
+	removeSessionStorage({name: PERMISSIONS});
+	removeSessionStorage({name: USER});
 };

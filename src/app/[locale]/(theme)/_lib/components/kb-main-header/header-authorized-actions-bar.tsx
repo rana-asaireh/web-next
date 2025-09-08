@@ -12,7 +12,6 @@ import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 const HeaderAuthorizedActionsBar = (): ReactNode => {
 	const {userFullData} = useCurrentUser();
 	const {delegatee, full_name} = (userFullData || {}) as IAdminUserData;
-
 	const t = useTranslations('navbar');
 
 	return (
