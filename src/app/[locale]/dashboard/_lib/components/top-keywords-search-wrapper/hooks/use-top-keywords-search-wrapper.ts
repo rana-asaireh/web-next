@@ -4,8 +4,9 @@ import {
 	IUseTopKeywordsSearchWrapperResponse
 } from '@dashboard/_lib/models/dashboard-top-keywords-search.interface';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 
 const useTopKeywordsSearchWrapper = ({
 	searchParams
@@ -29,9 +30,13 @@ const useTopKeywordsSearchWrapper = ({
 		});
 	const pages = Math.ceil((topKeywordsData?.totalDocs?.value || 0) / 12);
 
-	const {user} = useCurrentUser();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user);
-	const topKeywordsPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(user?.type);
+	const {userLightData} = useCurrentUserContext();
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(
+		userLightData as IUserLightDataWithPermissions
+	);
+	const topKeywordsPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(
+		userLightData?.type
+	);
 
 	return {
 		topKeywordsData,

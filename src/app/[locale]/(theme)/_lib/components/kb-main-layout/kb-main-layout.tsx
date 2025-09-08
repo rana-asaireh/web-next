@@ -5,22 +5,23 @@ import {AppShell, Container} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
-import {useCurrentUser} from '@providers/current-user-provider';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {useUserPermissions} from '@/providers/user/user-permissions-provider';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
-	const {user} = useCurrentUser();
-	const {permissions} = useUserPermissions();
-	const userData = {...user, permissions} as IUserLoginData;
+	const {permissions, userLightData} = useCurrentUserContext();
+	const userData = {
+		...userLightData,
+		permissions
+	} as IUserLightDataWithPermissions;
 	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 
