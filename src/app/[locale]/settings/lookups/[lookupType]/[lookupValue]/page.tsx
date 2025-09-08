@@ -31,11 +31,11 @@ const LookupsPage = (props: {
 		}) || {};
 
 	const {
-		openAdd,
-		openEdit,
+		showAddModal,
+		showEditModal,
 		selectedItem,
-		setOpenAdd,
-		setOpenEdit,
+		setShowAddModal,
+		setShowEditModal,
 		setSelectedItem,
 		handleDelete,
 		handleReorder
@@ -53,31 +53,31 @@ const LookupsPage = (props: {
 				requiredPermissions={requiredPermissions}
 				t={t}
 				ListComponent={ListComponent}
-				onClickAddButton={() => setOpenAdd(true)}
+				onClickAddButton={() => setShowAddModal(true)}
 				onClickEditButton={({item}) => {
 					setSelectedItem(item);
-					setOpenEdit(true);
+					setShowEditModal(true);
 				}}
 				onClickDeleteButton={handleDelete}
 				onReorder={handleReorder}
 			/>
 
-			{AddFormComponent && openAdd && (
+			{AddFormComponent && showAddModal && (
 				<AddFormComponent
 					t={t}
-					opened={openAdd}
+					opened={showAddModal}
 					lookupType={normalizeType}
-					close={() => setOpenAdd(false)}
+					close={() => setShowAddModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitFormComponent}
 				/>
 			)}
 
-			{EditFormComponent && openEdit && (
+			{EditFormComponent && showEditModal && (
 				<EditFormComponent
 					t={t}
-					opened={openEdit}
-					close={() => setOpenEdit(false)}
+					opened={showEditModal}
+					close={() => setShowEditModal(false)}
 					item={selectedItem as IElasticHit}
 					lookupType={normalizeType}
 					formInputsSchema={formInputsSchema}
