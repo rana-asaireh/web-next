@@ -13,16 +13,17 @@ const KbPrimaryListLayoutHeader = ({
 }: IKbPrimaryListLayoutHeaderProps): React.ReactNode => {
 	return (
 		<Flex
-			gap={{base: 'md', sm: 'none'}}
-			align={{sm: 'center'}}
-			direction={{base: 'column', sm: 'row'}}
-			justify="space-between"
-			wrap={'wrap'}
+			gap="xs"
+			align={{md: 'start'}}
+			direction={{base: 'column', md: 'row'}}
+			justify={'space-between'}
 		>
-			<Flex gap="md">
-				<KbTopSearchPrimaryInput />
+			<Flex gap="md" align="start" w="100%">
+				<Box w={{base: '100%', md: 'auto'}}>
+					<KbTopSearchPrimaryInput />
+				</Box>
 				{filterSchemaProps && (
-					<Box mb="sm">
+					<Box mb="sm" p="0" m="0">
 						<KbDrawerFilterWrapper
 							{...filterSchemaProps}
 							searchParamsUrl={searchParamsUrl}
@@ -30,10 +31,19 @@ const KbPrimaryListLayoutHeader = ({
 					</Box>
 				)}
 			</Flex>
+
 			{headerRightChildren && (
-				<Flex align="center" mb="sm" gap="sm">
-					{headerRightChildren}
-				</Flex>
+				<Box w={{base: '100%', md: 'auto'}}>
+					<Flex
+						align="start"
+						justify={{base: 'flex-start', md: 'flex-end'}}
+						mb="sm"
+						gap="sm"
+						w="100%"
+					>
+						{headerRightChildren}
+					</Flex>
+				</Box>
 			)}
 		</Flex>
 	);

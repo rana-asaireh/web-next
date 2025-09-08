@@ -15,6 +15,40 @@ import {
 } from '@theme/_lib/constants/theme.constant';
 import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
 
+/**
+ * KbPrimaryListLayout - A reusable layout component for base list pages
+ *
+ * This component provides a standardized layout structure that includes:
+ * - A header with filtering capabilities
+ * - Main content area for list items
+ * - Pagination controls
+ * - Error and empty state handling
+ *
+ * @param headerRightChildren - Custom components to render in the header's right section
+ * @param children - Main content to be displayed (usually a list of items)
+ * @param filterSchemaProps - Configuration for the filter functionality in the header
+ * @param error - Error object containing error messages to display
+ * @param page - Current page number for pagination
+ * @param pages - Total number of pages available
+ * @param isLoading - Loading state indicator
+ * @param docsLength - Number of documents/items in the current result set
+ *
+ * example usage:
+ * ```tsx
+ * <KbPrimaryListLayout
+ *  headerRightChildren={<AddButton />}
+ * filterSchemaProps={filterConfig}
+ * error={error}
+ * page={page}
+ * pages={pages}
+ * isLoading={loading}
+ * docsLength={docs.length}
+ * >
+ *  <ItemList items={items} />
+ * </KbPrimaryListLayout>
+ * ```
+ */
+
 const KbPrimaryListLayout = ({
 	headerRightChildren,
 	children,
