@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access dashboard based on user details.
@@ -10,7 +10,7 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 export const isAllowedToAccessDashboardCandidateAnalytics = ({
 	user: _user
 }: {
-	user?: IUserLoginData;
+	user?: IUserLightDataWithPermissions;
 }): boolean => {
 	// if (_user) {
 	// const { permissions} = user;

@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@/app/[locale]/(users)/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@/app/[locale]/(users)/_lib/models/user-data.interface';
 
 // TODO: TODO: (Needs Discussion):
 // The 'permissions' key in localStorage is currently saving roles, not just permissions.
@@ -7,7 +7,7 @@ import {IUserLoginData} from '@/app/[locale]/(users)/_lib/models/user-data.inter
 export const isAllowedToAccessThemeSettings = ({
 	user
 }: {
-	user: IUserLoginData;
+	user: IUserLightDataWithPermissions;
 }): boolean => {
 	if (!user) return false;
 

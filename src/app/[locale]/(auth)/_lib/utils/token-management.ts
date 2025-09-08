@@ -1,12 +1,12 @@
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 
 export const setUserDataToken = async ({
 	currentUser
 }: {
-	currentUser: IUserLoginData | undefined;
-}): Promise<{currentUser: IUserLoginData}> => {
+	currentUser: IUserLightData | undefined;
+}): Promise<{currentUser: IUserLightData}> => {
 	return await fetchServerApi({
 		url: `/next-api/set-user-data`,
 		options: {
@@ -29,7 +29,7 @@ export const setUserDataToken = async ({
  * @returns {Promise<Response>} - A Promise that resolves to the fetch response.
  */
 let refreshTokenInProgress = false;
-let refreshTokenPromise: Promise<IUserLoginData | undefined>;
+let refreshTokenPromise: Promise<IUserLightData | undefined>;
 export const refreshTokenSendFetchRequest = async ({
 	fetchUrl,
 	fetchOptions,
@@ -37,7 +37,7 @@ export const refreshTokenSendFetchRequest = async ({
 }: {
 	fetchUrl: string;
 	fetchOptions: RequestInit;
-	currentUser?: IUserLoginData;
+	currentUser?: IUserLightData;
 }): Promise<unknown | undefined> => {
 	if (!refreshTokenInProgress) {
 		refreshTokenInProgress = true;
@@ -76,7 +76,7 @@ const updateFetchHeadersAndResendRequest = ({
 	fetchUrl
 }: {
 	fetchOptions: RequestInit;
-	user?: IUserLoginData;
+	user?: IUserLightData;
 	fetchUrl: string;
 }) => {
 	fetchOptions.headers = {

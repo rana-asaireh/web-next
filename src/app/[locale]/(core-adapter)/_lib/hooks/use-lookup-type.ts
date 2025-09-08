@@ -1,11 +1,11 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
-import {useCurrentUser} from '@/providers/current-user-provider';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const useUserLookupType = (): {lookupType: UserType} => {
-	const {user} = useCurrentUser();
+	const {userLightData} = useCurrentUserContext();
 
-	const userType = user?.type || USER_TYPE.ADMIN;
+	const userType = userLightData?.type || USER_TYPE.JOBSEEKER;
 	const lookupType = userType;
 
 	return {

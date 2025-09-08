@@ -1,59 +1,64 @@
 'use client';
 
-import {createContext, JSX, useContext, useEffect, useState} from 'react';
-import {usePathname} from 'next/navigation';
-import {kbFetch} from '@bloovo/web-core/utils';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {createContext, JSX, useContext} from 'react';
+import {
+	IUserLightData,
+	IUserLoginData
+} from '@users/_lib/models/user-data.interface';
+import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 const UserContext = createContext<
 	| {
-			user: IUserLoginData | undefined;
+			userLightData: IUserLightData;
+			userFullData: IUserLoginData;
 			loading: boolean;
-			fetchUser: () => Promise<void>;
+			permissions: string[];
 	  }
-				| undefined
-				>(undefined);
+	| undefined
+>(undefined);
 
 export const UserProvider = ({
 	children
 }: {
 	children: React.ReactNode;
 }): JSX.Element => {
-	const pathname = usePathname();
-	const [user, setUser] = useState<IUserLoginData | undefined>(undefined);
-	const [loading, setLoading] = useState<boolean>(true);
-
-	const fetchUser = async () => {
-		const {data: currentUser} = await kbFetch<{data: IUserLoginData}>(
-			`/next-api/cookie?cookieName=CURRENT_USER`,
-			{},
-			process.env.NEXT_PUBLIC_FRONTEND_ENV
-		);
-		setUser(currentUser);
-		setLoading(false);
-	};
-
-	useEffect(() => {
-		if (!user) {
-			fetchUser();
-		}
-	}, [pathname]);
+	const {
+		currentUserPermissions: permissions,
+		userLightData,
+		userFullData,
+		loading
+	} = useCurrentUser();
+	const {isAllowedToAccessRoute} = useLayoutGuard({
+		userLightData,
+		permissions
+	});
 
 	return (
-		<UserContext.Provider value={{user, loading, fetchUser}}>
-			{children}
+		<UserContext.Provider
+			value={{
+				userLightData: userLightData as IUserLoginData,
+				userFullData: userFullData as IUserLoginData,
+				loading,
+				permissions
+			}}
+		>
+			{isAllowedToAccessRoute && children}
 		</UserContext.Provider>
 	);
 };
 
-export const useCurrentUser = (): {
-	user: IUserLoginData | undefined;
+export const useCurrentUserContext = (): {
+	userLightData: IUserLightData | undefined;
+	userFullData: IUserLoginData | undefined;
 	loading: boolean;
-	fetchUser: () => Promise<void>;
+	permissions: string[];
 } => {
 	const context = useContext(UserContext);
 	if (!context) {
-		throw new Error('useCurrentUser must be used within a UserProvider');
+		throw new Error(
+			'useCurrentUserContext must be used within a UserProvider'
+		);
 	}
 
 	return context;

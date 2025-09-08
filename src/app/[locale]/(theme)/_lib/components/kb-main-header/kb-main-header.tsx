@@ -3,7 +3,7 @@
 import {ActionIcon, Box, Burger, Flex, Group} from '@mantine/core';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
@@ -16,8 +16,8 @@ const KbMainHeader = ({
 	opened?: boolean;
 	toggle?: () => void;
 }): ReactNode => {
-	const {user, loading} = useCurrentUser();
-	const accessToken = !!user?.accessToken;
+	const {userLightData, loading} = useCurrentUserContext();
+	const accessToken = !!userLightData?.accessToken;
 
 	return (
 		<Flex align="center" mx="0">
