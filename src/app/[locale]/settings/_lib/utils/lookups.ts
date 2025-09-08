@@ -1,6 +1,6 @@
 import {
 	IDropdownItemProps,
-	IElasticHit,
+	ILookup,
 	IFormattedLookupsFormPayload
 } from '@settings/_lib/models/lookups.interface';
 import {
@@ -31,7 +31,7 @@ export const formatLookupPayload = ({
 	fieldData,
 	schema
 }: {
-	fieldData: IElasticHit;
+	fieldData: ILookup;
 	schema?: InputSchema[];
 }): IFormattedLookupsFormPayload => {
 	const enTranslations = fieldData?.translations?.EN || {};
@@ -68,7 +68,7 @@ export const formatLookupPayload = ({
 	// Add all schema-defined fields dynamically
 	schema?.forEach((field) => {
 		const key = field.name;
-		const value = fieldData[key as keyof IElasticHit];
+		const value = fieldData[key as keyof ILookup];
 		const isShowOnMap = key === SHOW_ON_MAP_KEY;
 
 		if (isShowOnMap) {

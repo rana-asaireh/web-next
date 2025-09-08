@@ -38,28 +38,6 @@ const DefaultSettingsListWrapper = ({
 				requiredPermissions={requiredPermissions?.add}
 			/>
 			{isLoading && <KbListSecondaryCardLoading />}
-			{/* //TODO: to be removed or updated later */}
-			{/* {dataList && dataList?.length > 0 && (
-				<Grid gutter="sm">
-					{dataList?.map((item) => (
-						<GridCol span={{sm: 6, lg: 4}} key={item._id}>
-							<KbListSecondaryCard
-								item={item}
-								icon={icon}
-								requiredPermissions={requiredPermissions}
-								t={t}
-								onClickEditButton={onClickEditButton}
-								onClickDeleteButton={onClickDeleteButton}
-								allowedUserTypes={[USER_TYPE.ADMIN]}
-								hasPermission={hasPermission}
-								isAllowedUserTypeToPerformAction={
-									isAllowedUserTypeToPerformAction
-								}
-							/>
-						</GridCol>
-					))}
-				</Grid>
-			)} */}
 			{!isLoading && !dataList?.length && (
 				<Box h={{xs: '70vh'}}>
 					<KbNoResultWrapper />

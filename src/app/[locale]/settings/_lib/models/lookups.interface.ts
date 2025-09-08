@@ -35,7 +35,7 @@ export interface ILookupListWrapperBase {
 }
 
 export interface IDropdownLookups extends IElasticResponse {
-	docs: IKbListCardItem[] | IElasticHit[];
+	docs: IKbListCardItem[] | ILookup[];
 }
 
 export interface IDropdownLookupListWrapper
@@ -45,7 +45,7 @@ export interface IDropdownLookupListWrapper
 	apiLink?: string;
 	withAlphabetFilter?: boolean;
 	withBorder?: boolean;
-	items?: IElasticHit[];
+	items?: ILookup[];
 	isLoading?: boolean;
 	pages?: number;
 	page?: number;
@@ -54,17 +54,14 @@ export interface IDropdownLookupListWrapper
 	searchKey?: string;
 	statusKey?: string;
 	span?: number;
-	onItemClick?: (item: IElasticHit) => void;
+	onItemClick?: (item: ILookup) => void;
 	onClickAddButton: () => void;
-	onReorder?: (args: {
-		newItems: IElasticHit[];
-		originalItems: IElasticHit[];
-	}) => void;
+	onReorder?: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
 	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
 	HintComponent?: React.ComponentType;
 }
 
-export interface IElasticHit extends IKbListCardItem {
+export interface ILookup extends IKbListCardItem {
 	icon?: string;
 	type: string;
 	address?: string;
@@ -101,15 +98,15 @@ export interface IUseDropdownValuesReturn {
 	url: string;
 	showAddModal: boolean;
 	showEditModal: boolean;
-	selectedItem: IElasticHit | IKbListCardItem | null;
-	items: IElasticHit[];
+	selectedItem: ILookup | IKbListCardItem | null;
+	items: ILookup[];
 	setShowAddModal: (val: boolean) => void;
 	setShowEditModal: (val: boolean) => void;
-	setSelectedItem: (item: IElasticHit | IKbListCardItem | null) => void;
-	setItems: (items: IElasticHit[]) => void;
+	setSelectedItem: (item: ILookup | IKbListCardItem | null) => void;
+	setItems: (items: ILookup[]) => void;
 	handleReorder: (args: {
-		newItems: IElasticHit[];
-		originalItems: IElasticHit[];
+		newItems: ILookup[];
+		originalItems: ILookup[];
 	}) => Promise<void>;
 	handleDelete: (args: {
 		actionType: string;
@@ -140,7 +137,7 @@ export interface ILookupModalDefaultProps {
 	}) => InputSchema[];
 	opened: boolean;
 	isDragList?: boolean;
-	item?: IElasticHit;
+	item?: ILookup;
 	lookupType?: string;
 	title?: string;
 	normalizeLookupValue?: string;
@@ -166,11 +163,11 @@ export interface IUseLookupListWrapperReturn {
 	url?: string;
 	lookupType?: string;
 	isLoading: boolean;
-	lookupDocsList: IElasticHit[] | IKbListCardItem[];
-	items: IElasticHit[] | IKbListCardItem[];
-	setItems: Dispatch<SetStateAction<IElasticHit[]>>;
+	lookupDocsList: ILookup[] | IKbListCardItem[];
+	items: ILookup[] | IKbListCardItem[];
+	setItems: Dispatch<SetStateAction<ILookup[]>>;
 	buildSharedProps: (args: {
-		item: IElasticHit | IKbListCardItem;
+		item: ILookup | IKbListCardItem;
 	}) => IKbListSecondaryCardActions;
 }
 
@@ -183,31 +180,60 @@ export interface IUseCustomLookupListWrapperReturn
 }
 
 export interface IUseCountryDependentLookupsReturn {
-	countries: IElasticHit[];
+	countries: ILookup[];
 	countriesLoading: boolean;
 	countriesError: unknown;
 	countriesPages?: number;
 	countriesPage?: number;
 	leftTitle: string;
-	dependent: IElasticHit[];
+	dependentDocs: ILookup[];
 	dependentLoading: boolean;
 	dependentPages?: number;
 	dependentPage?: number;
 	rightTitle: string;
-	selectedCountry: {item: IElasticHit | null};
+	selectedCountry: {item: ILookup | null};
 	queryString: string;
 	selectedLookupValue: string | null;
 	setSelectedLookupValue: (value: string | null) => void;
-	onSelectCountry: ({item}: {item: IElasticHit}) => void;
+	onSelectCountry: ({item}: {item: ILookup}) => void;
 }
 
-export interface ICountriesLookupWrapperProps {
+export interface ILookupSharedProps {
+	searchParams?: Record<string, string | string[]>;
+	pageKey?: string;
+	searchKey?: string;
+	statusKey?: string;
+}
+
+export interface ICountriesLookupWrapperProps extends ILookupSharedProps {
 	searchParams: Record<string, string | string[]>;
 	lookupValue: string;
 	dependentMode: string;
 	withActions?: boolean;
 	title?: string;
-	pageKey?: string;
+}
+
+export interface ILookupsSecondaryHeaderProps {
+	title: string;
+	revalidateApiKey: string;
+	requiredPermissions?: string[];
 	searchKey?: string;
 	statusKey?: string;
+	onClickAddButton?: () => void;
+	t: ITranslateFunction;
+}
+
+export interface IUseCountryDependentLookupsProps extends ILookupSharedProps {
+	searchParams: Record<string, string | string[]>;
+	dependentMode: string;
+	t: ITranslateFunction;
+}
+
+export interface IUseDropdownValuesActionsProps {
+	item?: ILookup;
+	schema?: InputSchema[];
+	normalizeValue?: string;
+	isDragList?: boolean;
+	t: ITranslateFunction;
+	close?: () => void;
 }

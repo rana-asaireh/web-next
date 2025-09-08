@@ -1,6 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {IElasticHit} from './lookups.interface';
+import {ILookup} from './lookups.interface';
 
 type BaseLookupFormProps = {
 	normalizeLookupValue?: string;
@@ -21,4 +21,4 @@ type BaseLookupFormProps = {
 };
 
 export type AddLookupFormProps = BaseLookupFormProps;
-export type EditLookupFormProps = BaseLookupFormProps & {item: IElasticHit};
+export type EditLookupFormProps = BaseLookupFormProps & {item: ILookup};

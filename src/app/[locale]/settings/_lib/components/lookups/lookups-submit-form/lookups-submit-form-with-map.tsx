@@ -26,7 +26,7 @@ const LookupsSubmitFormWithMap = ({
 
 	// Split schemas into "all except last" and "last"
 	const restSchemas = schemaForm.slice(0, -1);
-	const lastSchema = schemaForm[schemaForm.length - 1];
+	const mapInputSchema = schemaForm[schemaForm.length - 1];
 
 	return (
 		<Stack>
@@ -35,10 +35,10 @@ const LookupsSubmitFormWithMap = ({
 			))}
 
 			<Flex justify="space-between" align="center">
-				{lastSchema && (
+				{mapInputSchema && (
 					<KbInputsRenderer
-						inputSchema={lastSchema}
-						key={lastSchema.name}
+						inputSchema={mapInputSchema}
+						key={mapInputSchema.name}
 					/>
 				)}
 				{!!showOnMap.length && (

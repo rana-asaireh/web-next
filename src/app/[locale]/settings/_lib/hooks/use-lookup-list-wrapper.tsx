@@ -12,11 +12,11 @@ import {
 import {IKbListCardItem, TranslationDetails} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
-	IElasticHit,
+	ILookup,
 	IUseLookupListWrapperProps,
 	IUseLookupListWrapperReturn
 } from '@settings/_lib/models/lookups.interface';
-import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 export const useLookupListWrapper = ({
 	searchParams,
@@ -41,12 +41,12 @@ export const useLookupListWrapper = ({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
-	const [items, setItems] = useState<IElasticHit[] | IKbListCardItem[]>(
+	const [items, setItems] = useState<ILookup[] | IKbListCardItem[]>(
 		lookupDocsList
 	);
 	useEffect(() => setItems(lookupDocsList), [data?.pages]);
 
-	const buildSharedProps = ({item}: {item: IElasticHit}) => {
+	const buildSharedProps = ({item}: {item: ILookup}) => {
 		const itemImage = getStreamableFileUrl({
 			fileApiConfig: FILE_API_CONFIG,
 			id: item?.icon
@@ -59,9 +59,7 @@ export const useLookupListWrapper = ({
 					lookupType === 'employer'
 						? !!item.deleted
 						: (item?.deleted ??
-							!item?.[
-								`${lookupType}_enabled` as keyof IElasticHit
-							])
+							!item?.[`${lookupType}_enabled` as keyof ILookup])
 			},
 			icon,
 			...(item?.icon && {iconImageSrc: itemImage}),

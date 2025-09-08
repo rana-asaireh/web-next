@@ -9,7 +9,7 @@ import {
 import {TranslationDetails} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
-	IElasticHit,
+	ILookup,
 	IUseCustomLookupListWrapperReturn,
 	IUseLookupListWrapperProps
 } from '@settings/_lib/models/lookups.interface';
@@ -34,7 +34,7 @@ export const useCustomLookupListWrapper = ({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
-	const buildSharedProps = ({item}: {item: IElasticHit}) => {
+	const buildSharedProps = ({item}: {item: ILookup}) => {
 		return {
 			item: {
 				...item,
@@ -43,7 +43,7 @@ export const useCustomLookupListWrapper = ({
 						? !!item.deleted
 						: (item?.deleted ??
 							!item?.[
-								`${normalizedType}_enabled` as keyof IElasticHit
+								`${normalizedType}_enabled` as keyof ILookup
 							])
 			},
 			icon,

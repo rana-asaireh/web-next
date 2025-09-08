@@ -7,7 +7,7 @@ import {useParams} from 'next/navigation';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {
 	ICountriesLookupWrapperProps,
-	IElasticHit
+	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import {Grid, GridCol} from '@mantine/core';
 import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lookup-list-wrapper/custom-lookup-list-wrapper';
@@ -32,7 +32,7 @@ const CountriesLookupWrapper = ({
 		countries,
 		countriesLoading,
 		leftTitle,
-		dependent,
+		dependentDocs,
 		dependentLoading,
 		rightTitle,
 		selectedCountry,
@@ -66,11 +66,11 @@ const CountriesLookupWrapper = ({
 		}) || {};
 
 	const {
-		openAdd,
-		openEdit,
+		showAddModal,
+		showEditModal,
 		selectedItem,
-		setOpenAdd,
-		setOpenEdit,
+		setShowAddModal,
+		setShowEditModal,
 		setSelectedItem,
 		handleDelete
 	} = useDropdownValues({
@@ -98,10 +98,10 @@ const CountriesLookupWrapper = ({
 							onSelectCountry({item});
 							setSelectedLookupValue('countries');
 						}}
-						onClickAddButton={() => setOpenAdd(true)}
+						onClickAddButton={() => setShowAddModal(true)}
 						onClickEditButton={({item}) => {
-							setSelectedItem(item as IElasticHit);
-							setOpenEdit(true);
+							setSelectedItem(item as ILookup);
+							setShowEditModal(true);
 						}}
 						onClickDeleteButton={handleDelete}
 					/>
@@ -121,17 +121,17 @@ const CountriesLookupWrapper = ({
 							requiredPermissions={requiredPermissions}
 							t={t}
 							ListComponent={ListComponent}
-							items={dependent}
+							items={dependentDocs}
 							isLoading={dependentLoading}
 							pages={dependentPages}
 							page={dependentPage || 1}
 							onItemClick={() => {
 								setSelectedLookupValue('cities');
 							}}
-							onClickAddButton={() => setOpenAdd(true)}
+							onClickAddButton={() => setShowAddModal(true)}
 							onClickEditButton={({item}) => {
-								setSelectedItem(item as IElasticHit);
-								setOpenEdit(true);
+								setSelectedItem(item as ILookup);
+								setShowEditModal(true);
 							}}
 							onClickDeleteButton={handleDelete}
 						/>
@@ -139,25 +139,25 @@ const CountriesLookupWrapper = ({
 				)}
 			</Grid>
 
-			{AddFormComponent && openAdd && (
+			{AddFormComponent && showAddModal && (
 				<AddFormComponent
 					t={t}
-					opened={openAdd}
+					opened={showAddModal}
 					lookupType={normalizeType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					title={title}
-					close={() => setOpenAdd(false)}
+					close={() => setShowAddModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitFormComponent}
 				/>
 			)}
 
-			{EditFormComponent && openEdit && (
+			{EditFormComponent && showEditModal && (
 				<EditFormComponent
 					t={t}
-					opened={openEdit}
-					close={() => setOpenEdit(false)}
-					item={selectedItem as IElasticHit}
+					opened={showEditModal}
+					close={() => setShowEditModal(false)}
+					item={selectedItem as ILookup}
 					lookupType={normalizeType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					formInputsSchema={formInputsSchema}

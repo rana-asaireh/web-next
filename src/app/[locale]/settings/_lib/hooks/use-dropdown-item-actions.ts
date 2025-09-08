@@ -11,12 +11,11 @@ import {
 import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {formatLookupPayload, revalidateLookupsList} from '../utils/lookups';
 import {
-	IElasticHit,
-	IUseDropdownItemActionsReturn
+	ILookup,
+	IUseDropdownItemActionsReturn,
+	IUseDropdownValuesActionsProps
 } from '../models/lookups.interface';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
-import {InputSchema} from '@bloovo/web-core/ui';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 
 const useDropdownItemActions = ({
@@ -26,14 +25,7 @@ const useDropdownItemActions = ({
 	isDragList,
 	t,
 	close
-}: {
-	item?: IElasticHit;
-	schema?: InputSchema[];
-	normalizeValue?: string;
-	isDragList?: boolean;
-	t: ITranslateFunction;
-	close?: () => void;
-}): IUseDropdownItemActionsReturn => {
+}: IUseDropdownValuesActionsProps): IUseDropdownItemActionsReturn => {
 	const {lookupType, lookupValue} = useParams() ?? {};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
@@ -62,7 +54,7 @@ const useDropdownItemActions = ({
 		setLoading(true);
 		try {
 			const payload = formatLookupPayload({
-				fieldData: fieldData as IElasticHit,
+				fieldData: fieldData as ILookup,
 				schema
 			});
 			removeEmptyFields({data: fieldData});
@@ -99,7 +91,7 @@ const useDropdownItemActions = ({
 		setLoading(true);
 		try {
 			const payload = formatLookupPayload({
-				fieldData: fieldData as IElasticHit,
+				fieldData: fieldData as ILookup,
 				schema
 			});
 			removeEmptyFields({data: fieldData});

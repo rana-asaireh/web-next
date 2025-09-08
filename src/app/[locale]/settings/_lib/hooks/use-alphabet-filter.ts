@@ -3,43 +3,12 @@
 import {useState, useCallback, useEffect, useMemo} from 'react';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useLocale} from 'next-intl';
-
-const EN_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const AR_ALPHABET = [
-	'ا',
-	'ب',
-	'ت',
-	'ث',
-	'ج',
-	'ح',
-	'خ',
-	'د',
-	'ذ',
-	'ر',
-	'ز',
-	'س',
-	'ش',
-	'ص',
-	'ض',
-	'ط',
-	'ظ',
-	'ع',
-	'غ',
-	'ف',
-	'ق',
-	'ك',
-	'ل',
-	'م',
-	'ن',
-	'ه',
-	'و',
-	'ي'
-];
+import {AR_ALPHABET, EN_ALPHABET} from '../constants/constants';
 
 export const useAlphabetFilter = (): {
 	alphabet: string[];
-	activeLetter: string | null;
 	handleClick: ({letter}: {letter: string}) => void;
+	isActiveLetter: ({letter}: {letter: string}) => boolean;
 } => {
 	const router = useRouter();
 	const pathname = usePathname();
@@ -90,5 +59,9 @@ export const useAlphabetFilter = (): {
 		[activeLetter, setQuery]
 	);
 
-	return {alphabet, activeLetter, handleClick};
+	const isActiveLetter = ({letter}: {letter: string}) => {
+		return activeLetter === letter;
+	};
+
+	return {alphabet, handleClick, isActiveLetter};
 };

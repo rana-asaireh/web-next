@@ -8,7 +8,7 @@ import {
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
-import {getUserRoles} from '@/app/[locale]/(users)/_lib/utils/user-roles';
+import {getUserRoles} from '@users/_lib/utils/user-roles';
 
 /**
  * Custom hook to manage the user menu in the main header.

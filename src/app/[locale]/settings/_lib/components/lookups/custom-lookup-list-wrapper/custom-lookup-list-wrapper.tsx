@@ -5,7 +5,7 @@ import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {
 	IDropdownLookupListWrapper,
-	IElasticHit
+	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import Image from 'next/image';
 import NoResultIcon from '@public/svg/no-result-icon-with-background.svg';
@@ -62,7 +62,7 @@ const CustomLookupListWrapper = ({
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
 						<Grid gutter="sm">
-							{items.map((item: IElasticHit) => (
+							{items.map((item: ILookup) => (
 								<GridCol
 									span={{base: span ?? 12}}
 									key={item._id}

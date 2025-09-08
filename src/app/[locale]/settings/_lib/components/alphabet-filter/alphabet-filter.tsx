@@ -5,7 +5,7 @@ import {useAlphabetFilter} from '@settings/_lib/hooks/use-alphabet-filter';
 import {ReactNode} from 'react';
 
 const AlphabetFilter = (): ReactNode => {
-	const {alphabet, activeLetter, handleClick} = useAlphabetFilter();
+	const {alphabet, handleClick, isActiveLetter} = useAlphabetFilter();
 
 	return (
 		<Group gap="sm" wrap="wrap">
@@ -13,9 +13,9 @@ const AlphabetFilter = (): ReactNode => {
 				<ActionIcon
 					key={letter}
 					size="md"
-					variant={activeLetter === letter ? '' : 'default'}
-					c={activeLetter === letter ? 'white' : ''}
-					style={{borderRadius: '50%'}}
+					variant={isActiveLetter({letter}) ? '' : 'default'}
+					c={isActiveLetter({letter}) ? 'white' : ''}
+					bdrs="50%"
 					onClick={() => handleClick({letter})}
 				>
 					<Text fs="xl">{letter}</Text>

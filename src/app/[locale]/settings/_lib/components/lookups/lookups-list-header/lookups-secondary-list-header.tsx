@@ -6,8 +6,8 @@ import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbButton} from '@bloovo/web-core/ui';
+import {ILookupsSecondaryHeaderProps} from '@settings/_lib/models/lookups.interface';
 
 const LookupsSecondaryListHeader = ({
 	title,
@@ -17,15 +17,7 @@ const LookupsSecondaryListHeader = ({
 	statusKey,
 	onClickAddButton,
 	t
-}: {
-	title: string;
-	revalidateApiKey: string;
-	requiredPermissions?: string[];
-	searchKey?: string;
-	statusKey?: string;
-	onClickAddButton?: () => void;
-	t: ITranslateFunction;
-}): React.ReactNode => {
+}: ILookupsSecondaryHeaderProps): React.ReactNode => {
 	return (
 		<Stack p="md">
 			<Flex justify="space-between" align="center">

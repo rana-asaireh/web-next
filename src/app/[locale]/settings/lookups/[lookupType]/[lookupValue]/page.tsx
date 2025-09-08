@@ -6,7 +6,7 @@ import LookupsListWrapper from '@settings/_lib/components/lookups/lookups-list-w
 import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
-import {IElasticHit} from '@settings/_lib/models/lookups.interface';
+import {ILookup} from '@settings/_lib/models/lookups.interface';
 import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
 
 const LookupsPage = (props: {
@@ -84,7 +84,7 @@ const LookupsPage = (props: {
 					opened={showEditModal}
 					isDragList={isDragList}
 					close={() => setShowEditModal(false)}
-					item={selectedItem as IElasticHit}
+					item={selectedItem as ILookup}
 					lookupType={normalizeType}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitFormComponent}

@@ -20,11 +20,24 @@ import {
 	getJobPostSectorsSchema
 } from '../utils/lookups-schema';
 import {IconArrowsMove} from '@tabler/icons-react';
-import Notice from '../components/notice/notice';
+import NoticeCard from '../components/notice/notice';
 
 const PERMISSIONS = {add: [], edit: [], deleteRestore: []}; //TODO:: permissions | implement later the correct permissions
 
 export const SHOW_ON_MAP_KEY = 'show_on_map';
+
+const sharedNoticeComponent = (
+	<NoticeCard
+		icon={
+			<IconArrowsMove
+				size={20}
+				color="var(--mantine-primary-color-filled)"
+			/>
+		}
+		message="lookup_levels_hint"
+		translationNamespace="lookups"
+	/>
+);
 
 // Reusable base config for any lookup entry
 const SHARED_LOOKUP_CONFIG = {
@@ -57,18 +70,7 @@ const SHARED_LOOKUPS = {
 		name: 'education-levels',
 		...SHARED_LOOKUP_CONFIG,
 		isDragList: true,
-		HintComponent: () => (
-			<Notice
-				icon={
-					<IconArrowsMove
-						size={20}
-						color="var(--mantine-primary-color-filled)"
-					/>
-				}
-				message="lookup_levels_hint"
-				translationNamespace="lookups"
-			/>
-		)
+		HintComponent: () => sharedNoticeComponent
 	},
 
 	// drag list + hint + custom schema (names: alpha_num_space hint inside)
@@ -77,18 +79,7 @@ const SHARED_LOOKUPS = {
 		...SHARED_LOOKUP_CONFIG,
 		isDragList: true,
 		formInputsSchema: getExperienceLevelSchema,
-		HintComponent: () => (
-			<Notice
-				icon={
-					<IconArrowsMove
-						size={20}
-						color="var(--mantine-primary-color-filled)"
-					/>
-				}
-				message="lookup_levels_hint"
-				translationNamespace="lookups"
-			/>
-		)
+		HintComponent: () => sharedNoticeComponent
 	},
 
 	// names shown with alpha_num_space (via override in JOB_SEEKER below)

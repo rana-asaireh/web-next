@@ -12,7 +12,7 @@ import {IconArrowsMove} from '@tabler/icons-react';
 import LookupsCustomItemCard from '../lookups-custom-item-card/lookups-custom-item-card';
 import {
 	IDropdownLookupListWrapper,
-	IElasticHit
+	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
@@ -69,7 +69,7 @@ const LookupsListWrapper = ({
 			<Stack gap="0">
 				{isDragList
 					? !!items.length && (
-						<KbDraggableList<IElasticHit>
+						<KbDraggableList<ILookup>
 							items={items}
 							onReorder={(newItems) => {
 								setItems(newItems);
@@ -112,7 +112,7 @@ const LookupsListWrapper = ({
 					)
 					: !!lookupDocsList.length && (
 						<Grid gutter="sm">
-							{lookupDocsList.map((item: IElasticHit) => (
+							{lookupDocsList.map((item: ILookup) => (
 								<GridCol
 									span={{sm: 6, lg: 4}}
 									key={item._id}

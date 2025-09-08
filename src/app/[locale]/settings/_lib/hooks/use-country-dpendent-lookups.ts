@@ -7,10 +7,10 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {
 	IDropdownLookups,
-	IElasticHit,
+	ILookup,
+	IUseCountryDependentLookupsProps,
 	IUseCountryDependentLookupsReturn
 } from '@settings/_lib/models/lookups.interface';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 
 const useCountryDependentLookups = ({
@@ -20,14 +20,7 @@ const useCountryDependentLookups = ({
 	searchKey,
 	statusKey,
 	t
-}: {
-	searchParams: Record<string, string | string[]>;
-	dependentMode: string;
-	pageKey?: string;
-	searchKey?: string;
-	statusKey?: string;
-	t: ITranslateFunction;
-}): IUseCountryDependentLookupsReturn => {
+}: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
 	const {lookupType} = useParams() ?? {};
 	const typeParam = (() => {
 		const base = normalizeString({text: (lookupType as string) || ''});
@@ -39,7 +32,7 @@ const useCountryDependentLookups = ({
 
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const [selectedCountry, setSelectedCountry] = useState<{
-		item: IElasticHit | null;
+		item: ILookup | null;
 	}>({item: null});
 	const [selectedLookupValue, setSelectedLookupValue] = useState<
 		string | null
@@ -120,7 +113,7 @@ const useCountryDependentLookups = ({
 			shouldHitApi: !!selectedId
 		});
 
-	const dependent = dependentData?.docs ?? [];
+	const dependentDocs = dependentData?.docs ?? [];
 
 	// Titles
 	const leftTitle = t?.('country') ?? 'Country';
@@ -129,7 +122,7 @@ const useCountryDependentLookups = ({
 			? (t?.('city') ?? 'City')
 			: (t?.('university') ?? 'University');
 
-	const onSelectCountry = useCallback(({item}: {item: IElasticHit}) => {
+	const onSelectCountry = useCallback(({item}: {item: ILookup}) => {
 		setSelectedCountry({item});
 	}, []);
 
@@ -140,7 +133,7 @@ const useCountryDependentLookups = ({
 		countriesPages: countriesData?.pages,
 		countriesPage: countriesData?.page,
 		leftTitle,
-		dependent,
+		dependentDocs,
 		dependentLoading,
 		dependentPages: dependentData?.pages,
 		dependentPage: dependentData?.page,

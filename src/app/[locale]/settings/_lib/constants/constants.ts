@@ -179,3 +179,35 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 	JOB_POST: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-post`,
 	JOB_APPLICATION: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-application`
 };
+
+export const EN_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+export const AR_ALPHABET = [
+	'ا',
+	'ب',
+	'ت',
+	'ث',
+	'ج',
+	'ح',
+	'خ',
+	'د',
+	'ذ',
+	'ر',
+	'ز',
+	'س',
+	'ش',
+	'ص',
+	'ض',
+	'ط',
+	'ظ',
+	'ع',
+	'غ',
+	'ف',
+	'ق',
+	'ك',
+	'ل',
+	'م',
+	'ن',
+	'ه',
+	'و',
+	'ي'
+];

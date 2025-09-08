@@ -9,7 +9,7 @@ import {
 } from '@bloovo/web-core/utils';
 import {
 	IDropdownLookups,
-	IElasticHit,
+	ILookup,
 	IUseDropdownValuesReturn
 } from '../models/lookups.interface';
 import {normalizeString} from '@core-adapter/_lib/utils/general';
@@ -59,11 +59,11 @@ const useDropdownValues = ({
 	const [showAddModal, setShowAddModal] = useState(false);
 	const [showEditModal, setShowEditModal] = useState(false);
 	const [selectedItem, setSelectedItem] = useState<
-		IElasticHit | IKbListCardItem | null
+		ILookup | IKbListCardItem | null
 	>(null);
 
 	// drag/drop states
-	const [items, setItems] = useState<IElasticHit[]>([]);
+	const [items, setItems] = useState<ILookup[]>([]);
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const url = useMemo(
 		() =>
@@ -97,8 +97,8 @@ const useDropdownValues = ({
 		newItems,
 		originalItems
 	}: {
-		newItems: IElasticHit[];
-		originalItems: IElasticHit[];
+		newItems: ILookup[];
+		originalItems: ILookup[];
 	}) => {
 		setItems(newItems);
 		const movedItem = newItems.find(
