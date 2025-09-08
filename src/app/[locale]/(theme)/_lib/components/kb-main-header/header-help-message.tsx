@@ -21,9 +21,8 @@ const HeaderHelpMessages = (): ReactNode => {
 				onClick={open}
 				c="black"
 				className="cursor-pointer"
-				mb="xs"
 			>
-				<IconHelp size={20} />
+				<IconHelp size={21} />
 			</ThemeIcon>
 
 			<KbDrawer

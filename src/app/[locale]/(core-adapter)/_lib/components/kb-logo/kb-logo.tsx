@@ -4,7 +4,7 @@ import React from 'react';
 import {KbLogo as KbLogoCore, IKbLogo} from '@bloovo/web-core/ui';
 import {useRouter} from 'next/navigation';
 import {IconBuilding} from '@tabler/icons-react';
-import {Box} from '@mantine/core';
+import {Flex} from '@mantine/core';
 import classes from './styles/kb-logo.module.css';
 import {useKbLogo} from './hooks/use-kb-logo';
 
@@ -25,12 +25,12 @@ export const KbLogo = ({schema}: {schema?: IKbLogo}): React.ReactElement => {
 	const router = useRouter();
 
 	return (
-		<Box className={classes.kbLogo}>
+		<Flex align="center" className={classes.kbLogo}>
 			{logoUrl ? (
 				<KbLogoCore schema={defaultSchema} router={router} />
 			) : (
 				<IconBuilding size={60} />
 			)}
-		</Box>
+		</Flex>
 	);
 };

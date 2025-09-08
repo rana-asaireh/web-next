@@ -29,13 +29,13 @@ const HeaderUserMenuAvatar = ({
 					onLoad: () => setImageLoading(false),
 					onError: () => setImageLoading(false)
 				}}
-				me="sm"
+				me={withArrow ? 'sm' : undefined}
 			>
 				{isLoading ? (
 					<Skeleton circle />
 				) : (
 					<IconUserFilled
-						size={size - 10}
+						size={size - 8}
 						color="var(--mantine-color-primary-filled)"
 					/>
 				)}
