@@ -27,8 +27,8 @@ import {
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
-import {USER_APIS} from '@/app/[locale]/(users)/_lib/constants/apis';
-import {redirectToAngularPage} from '@/app/[locale]/(users)/_lib/utils/user';
+import {USER_APIS} from '@users/_lib/constants/apis';
+import {redirectToAngularPage} from '@users/_lib/utils/user';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {removeUserDetailsFromStorages} from '@users/_lib/utils/user-client-storage-management';
 
@@ -104,28 +104,35 @@ const removeUserCookie = async () => {
 
 const logoutFromApi = async ({
 	userId,
-	refreshToken
+	refreshToken,
+	accessToken
 }: {
 	userId: string;
 	refreshToken: string;
+	accessToken: string;
 }) => {
 	await fetchServerApi({
 		url: USER_APIS.LOGOUT_USER_SESSION.replace('${userId}', userId),
 		options: {
 			method: 'PUT',
-			body: JSON.stringify({refresh_token: refreshToken})
+			body: JSON.stringify({refresh_token: refreshToken}),
+			headers: {
+				Authorization: `Bearer ${accessToken}`
+			}
 		}
 	});
 };
 
 export const logout = async ({
 	userId,
-	refreshToken
+	refreshToken,
+	accessToken
 }: {
 	userId: string;
 	refreshToken: string;
+	accessToken: string;
 }): Promise<void> => {
-	await logoutFromApi({userId, refreshToken});
+	await logoutFromApi({userId, refreshToken, accessToken});
 	await removeUserCookie();
 	removeUserDetailsFromStorages();
 	//TODO: edit route of login when implement its page

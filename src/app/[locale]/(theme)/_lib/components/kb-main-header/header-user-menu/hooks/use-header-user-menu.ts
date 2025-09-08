@@ -58,7 +58,6 @@ export const useHeaderUserMenu = ({
 		completed,
 		confirmation_date,
 		delegatee,
-		refreshToken,
 		_id: userId
 	} = (user as IAdminUserData & IJobseekerUserData) || {};
 
@@ -165,8 +164,7 @@ export const useHeaderUserMenu = ({
 		isPublicPage,
 		isDelegated: !!delegatee,
 		userType,
-		userId,
-		refreshToken,
+		userLightData,
 		redirectToDefaultPage,
 		switchUser,
 		delegateUser,

@@ -74,15 +74,19 @@ export const getMainHeaderUserMenuItems = ({
 	isProfileCompleted,
 	userType,
 	isDelegated,
-	refreshToken,
+	userLightData,
 	isPublicPage,
-	userId,
 	t,
 	switchUser,
 	delegateUser,
 	redirectToDefaultPage
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const isJobseeker = isJobSeeker({userType});
+	const {
+		_id: userId = '',
+		refreshToken = '',
+		accessToken = ''
+	} = userLightData || {};
 
 	return [
 		{
@@ -150,7 +154,7 @@ export const getMainHeaderUserMenuItems = ({
 			label: t('sign_out'),
 			icon: <IconLogout2 size={18} />,
 			show: true,
-			onClick: () => logout({userId: userId, refreshToken: refreshToken})
+			onClick: () => logout({userId, refreshToken, accessToken})
 		}
 	];
 };

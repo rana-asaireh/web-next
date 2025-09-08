@@ -13,13 +13,10 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {getUserFromStorage} from '@users/_lib/utils/user-client-storage-management';
-import {IUserStorageData} from '@users/_lib/models/user-data.interface';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
-	// Avoid destructuring `userData` directly — `getUserFromStorage()` may return undefined,
-	// which causes a compile error
-	const userData = getUserFromStorage() as IUserStorageData | undefined;
+	const {userLightData} = useCurrentUser();
 
 	useEffect(() => {
 		setGlobalErrorHandler(
@@ -46,10 +43,16 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						title,
 						message
 					});
-					if (inactiveUser && userData && userData?.user) {
+					if (inactiveUser && userLightData) {
+						const {
+							refreshToken,
+							_id: userId,
+							accessToken
+						} = userLightData;
 						logout({
-							refreshToken: userData?.refresh_token,
-							userId: userData?.user._id
+							refreshToken,
+							userId,
+							accessToken
 						});
 					}
 					throw '';

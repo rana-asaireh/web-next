@@ -1,5 +1,8 @@
 import {ReactNode} from 'react';
-import {IDelegatedUsers} from '@users/_lib/models/user-data.interface';
+import {
+	IDelegatedUsers,
+	IUserLightData
+} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {UserType} from '@users/_lib/models/user.type';
 
@@ -25,8 +28,7 @@ export interface IGetUserMenuItems {
 	isProfileCompleted?: boolean;
 	userType: UserType;
 	isDelegated?: boolean;
-	refreshToken: string;
-	userId: string;
+	userLightData?: IUserLightData;
 	isPublicPage: boolean;
 	t: ITranslateFunction;
 	switchUser: () => Promise<void>;
