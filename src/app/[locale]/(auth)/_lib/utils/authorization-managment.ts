@@ -10,7 +10,7 @@ import {
 } from '@auth/_lib/guards';
 import {
 	IJobseekerUserData,
-	IUserLightDataWithPermissions
+	IUserLoginData
 } from '@users/_lib/models/user-data.interface';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
@@ -125,7 +125,7 @@ export const isAllowedRoute = ({
 	user
 }: {
 	pathname: string;
-	user: IUserLightDataWithPermissions | null;
+	user: IUserLoginData | null;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({pathname, locales});
 	// Check for static routes

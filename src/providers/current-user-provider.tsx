@@ -30,8 +30,7 @@ export const UserProvider = ({
 		loading
 	} = useCurrentUser();
 	const {isAllowedToAccessRoute} = useLayoutGuard({
-		userLightData,
-		permissions
+		userFullData: {...userFullData, permissions} as IUserLoginData
 	});
 
 	return (

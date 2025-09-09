@@ -3,10 +3,7 @@
 import {useLayoutEffect, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
-import {
-	IUserLightData,
-	IUserLightDataWithPermissions
-} from '@users/_lib/models/user-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {isAllowedRoute} from '@auth/_lib/utils/authorization-managment';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
@@ -43,11 +40,9 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  */
 
 export const useLayoutGuard = ({
-	userLightData,
-	permissions
+	userFullData
 }: {
-	userLightData: IUserLightData | undefined;
-	permissions: string[];
+	userFullData: IUserLoginData | undefined;
 }): {
 	isAllowedToAccessRoute: boolean;
 } => {
@@ -56,22 +51,18 @@ export const useLayoutGuard = ({
 	const router = useRouter();
 
 	useLayoutEffect(() => {
-		if (!permissions.length) return;
 		const isAllowed = isAllowedRoute({
 			pathname,
-			user: {
-				...userLightData,
-				permissions
-			} as IUserLightDataWithPermissions
+			user: userFullData as IUserLoginData
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);
-		if (userLightData && !isAllowed) {
+		if (userFullData?._id && !isAllowed) {
 			router.replace(
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
 			);
 		}
-	}, [userLightData, permissions, pathname]);
+	}, [userFullData, pathname]);
 
 	return {
 		isAllowedToAccessRoute
