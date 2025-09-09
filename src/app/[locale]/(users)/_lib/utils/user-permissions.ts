@@ -1,5 +1,3 @@
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
-import {EMPLOYEE_PERMISSIONS_ROUTE_MAP} from '@users/_lib/constants/permissions';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {Role} from '../models/user-data.interface';
 import {permission} from '@auth/_lib/utils/permission';
@@ -38,20 +36,6 @@ export const extractUserPermissionsKeys = ({
 	permissions: {key: string}[];
 }): string[] => {
 	return permission({permissionsList: permissions});
-};
-
-export const getEmployeeDefaultRoute = ({
-	permissions
-}: {
-	permissions?: string[];
-}): string => {
-	for (const permission in EMPLOYEE_PERMISSIONS_ROUTE_MAP) {
-		if (permissions?.includes(permission)) {
-			return EMPLOYEE_PERMISSIONS_ROUTE_MAP[permission];
-		}
-	}
-
-	return SETTINGS_ROUTES.SECURITY;
 };
 
 export const isValidUserType = ({type}: {type: string}): boolean => {

@@ -1,4 +1,6 @@
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 
 /**
  * Checks if the user is allowed to access dashboard based on user details.
@@ -6,16 +8,20 @@ import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interf
  * @returns {boolean} - Returns true if the user is allowed to access dashboard page.
  */
 
-//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessDashboardJobAnalytics = ({
-	user: _user
+	user
 }: {
 	user?: IUserLightDataWithPermissions;
 }): boolean => {
-	// if (user) {
-	// 	const {type, permissions} = user;
+	if (user) {
+		const {permissions} = user;
 
-	// }
+		return hasPermissions({
+			userPermissions: permissions,
+			requiredPermissions:
+				DASHBOARD_PERMISSIONS.ADMIN_DASHBOARD_JOB_ANALYTICS
+		});
+	}
 
 	return false;
 };

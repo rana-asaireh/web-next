@@ -6,16 +6,18 @@ import {isAllowedToAccessDashboardJobAnalytics} from '../../job-analytics/_guard
 
 export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
+	ADMIN_DASHBOARD_JOB_ANALYTICS: '/admin/dashboard/job-analytics',
+	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
+	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search',
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS:
-		'/admin/dashboard/dashboard-vacancy-analytics-details',
-	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search'
+		'/admin/dashboard/dashboard-vacancy-analytics-details'
 };
 export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserLightDataWithPermissions): string => {
 		if (isAllowedToAccessDashboardJobAnalytics({user})) {
-			return '/admin/dashboard/job-analytics';
+			return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS;
 		} else if (isAllowedToAccessDashboardCandidateAnalytics({user})) {
-			return '/admin/dashboard/candidate-analytics';
+			return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS;
 		}
 
 		return '/admin/dashboard/job-requisitions';
