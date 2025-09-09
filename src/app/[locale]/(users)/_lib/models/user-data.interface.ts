@@ -74,7 +74,7 @@ export interface Role {
 	translations?: ITranslations;
 }
 
-export type IUserLoginData = IJobseekerUserData | IAdminUserData;
+export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
 export interface IUserPermissionsContext {
 	permissions: string[] | undefined;

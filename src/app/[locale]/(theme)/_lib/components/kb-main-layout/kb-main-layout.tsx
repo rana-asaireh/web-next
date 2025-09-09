@@ -8,7 +8,7 @@ import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
@@ -21,7 +21,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const userData = {
 		...userLightData,
 		permissions
-	} as IUserLoginData;
+	} as IUserFullData;
 	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 

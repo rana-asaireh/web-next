@@ -3,7 +3,7 @@
 import {createContext, JSX, useContext} from 'react';
 import {
 	IUserLightData,
-	IUserLoginData
+	IUserFullData
 } from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
@@ -11,7 +11,7 @@ import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 const UserContext = createContext<
 	| {
 			userLightData: IUserLightData;
-			userFullData: IUserLoginData;
+			userFullData: IUserFullData;
 			loading: boolean;
 			permissions: string[];
 	  }
@@ -30,14 +30,14 @@ export const UserProvider = ({
 		loading
 	} = useCurrentUser();
 	const {isAllowedToAccessRoute} = useLayoutGuard({
-		userFullData: {...userFullData, permissions} as IUserLoginData
+		userFullData: {...userFullData, permissions} as IUserFullData
 	});
 
 	return (
 		<UserContext.Provider
 			value={{
-				userLightData: userLightData as IUserLoginData,
-				userFullData: userFullData as IUserLoginData,
+				userLightData: userLightData as IUserFullData,
+				userFullData: userFullData as IUserFullData,
 				loading,
 				permissions
 			}}
@@ -49,7 +49,7 @@ export const UserProvider = ({
 
 export const useCurrentUserContext = (): {
 	userLightData: IUserLightData | undefined;
-	userFullData: IUserLoginData | undefined;
+	userFullData: IUserFullData | undefined;
 	loading: boolean;
 	permissions: string[];
 } => {

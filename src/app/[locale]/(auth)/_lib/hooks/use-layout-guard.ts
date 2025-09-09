@@ -3,7 +3,7 @@
 import {useLayoutEffect, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedRoute} from '@auth/_lib/utils/authorization-managment';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
@@ -12,7 +12,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  * permissions and route authorization rules.
  *
  * @param {Object} params - The parameters object.
- * @param {IUserLoginData | undefined} params.userLightData - Basic user information (e.g. id, type, etc.).
+ * @param {IUserFullData | undefined} params.userLightData - Basic user information (e.g. id, type, etc.).
  * @param {string[]} params.permissions - List of permissions assigned to the user.
  *
  * @returns {Object} - An object containing:
@@ -42,7 +42,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 export const useLayoutGuard = ({
 	userFullData
 }: {
-	userFullData: IUserLoginData | undefined;
+	userFullData: IUserFullData | undefined;
 }): {
 	isAllowedToAccessRoute: boolean;
 } => {
@@ -53,7 +53,7 @@ export const useLayoutGuard = ({
 	useLayoutEffect(() => {
 		const isAllowed = isAllowedRoute({
 			pathname,
-			user: userFullData as IUserLoginData
+			user: userFullData as IUserFullData
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);

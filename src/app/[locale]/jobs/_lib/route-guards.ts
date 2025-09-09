@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessApplications} from '@jobs/[jobId]/applications/_guards/guard';
 import {isAllowedToAccessJobApplicationHiringProcess} from '@jobs/hiring-process/[application-id]/_guards/guard';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
@@ -10,18 +10,18 @@ import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminJobsList} from '../admin-list/_guards/guard';
 
 export const JOBS_GUARD: IGuards = {
-	'/jobs/[jobId]/applications': (user: IUserLoginData) =>
+	'/jobs/[jobId]/applications': (user: IUserFullData) =>
 		isAllowedToAccessApplications({user}),
-	'/jobs/hiring-process/[jobApplicationId]': (user: IUserLoginData) =>
+	'/jobs/hiring-process/[jobApplicationId]': (user: IUserFullData) =>
 		isAllowedToAccessJobApplicationHiringProcess({user}),
-	[JOBS_ROUTES.JOBS_LIST()]: (user: IUserLoginData) =>
+	[JOBS_ROUTES.JOBS_LIST()]: (user: IUserFullData) =>
 		isAllowedToAccessEmployerJobsList({user}),
-	'/jobs/[jobId]/suggested-candidates': (user: IUserLoginData) =>
+	'/jobs/[jobId]/suggested-candidates': (user: IUserFullData) =>
 		isAllowedToAccessEmployerSuggestedCandidates({user}),
-	[JOBS_ROUTES.ADD_JOB]: (user: IUserLoginData) =>
+	[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) =>
 		isAllowedToAccessEmployerAddJob({user}),
-	'/jobs/edit-job/[jobId]': (user: IUserLoginData) =>
+	'/jobs/edit-job/[jobId]': (user: IUserFullData) =>
 		isAllowedToAccessEmployerEditJob({user}),
-	[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserLoginData) =>
+	[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) =>
 		isAllowedToAccessAdminJobsList({user})
 };

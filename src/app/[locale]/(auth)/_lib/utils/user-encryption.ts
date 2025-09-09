@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import * as crypto from 'crypto';
@@ -53,7 +53,7 @@ export const decryptUserData = ({
 	user
 }: {
 	user: string;
-}): IUserLoginData | undefined => {
+}): IUserFullData | undefined => {
 	if (!user) {
 		return;
 	}

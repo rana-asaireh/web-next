@@ -10,7 +10,7 @@ import {
 } from '@auth/_lib/guards';
 import {
 	IJobseekerUserData,
-	IUserLoginData
+	IUserFullData
 } from '@users/_lib/models/user-data.interface';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
@@ -117,7 +117,7 @@ export const logout = async (): Promise<void> => {
 /**
  * Determines if the current route is allowed for the user.
  * @param {string} pathname - The current pathname.
- * @param {IUserLoginData | null} user - The current user object.
+ * @param {IUserFullData | null} user - The current user object.
  * @returns {boolean} - Returns true if the route is allowed.
  */
 export const isAllowedRoute = ({
@@ -125,7 +125,7 @@ export const isAllowedRoute = ({
 	user
 }: {
 	pathname: string;
-	user: IUserLoginData | null;
+	user: IUserFullData | null;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({pathname, locales});
 	// Check for static routes

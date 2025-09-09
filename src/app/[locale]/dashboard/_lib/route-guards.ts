@@ -2,7 +2,7 @@ import {
 	ADMIN_DASHBOARD_ROUTES,
 	DASHBOARD_ROUTES
 } from '@dashboard/_lib/constants/constants';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessDashboard} from '@dashboard/_guards/guards';
 import {isAllowedToAccessTopKeywordsSearch} from '@dashboard/top-keywords-search/guards/guard';
 import {isAllowedToAccessDashboardVacanciesDetails} from '@dashboard/dashboard-vacancy-analytics-details/guards/guards';
@@ -12,18 +12,18 @@ import {isAllowedToAccessTopAdminKeywordsSearch} from '@users/admin/dashboard/to
 import {isAllowedToAccessDashboardAdminVacanciesDetails} from '@users/admin/dashboard/dashboard-vacancy-analytics-details/guards/guards';
 
 export const DASHBOARD_GUARDS: IGuards = {
-	[DASHBOARD_ROUTES.DASHBOARD()]: (user: IUserLoginData) =>
+	[DASHBOARD_ROUTES.DASHBOARD()]: (user: IUserFullData) =>
 		isAllowedToAccessDashboard({user}),
-	[DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH()]: (user: IUserLoginData) =>
+	[DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH()]: (user: IUserFullData) =>
 		isAllowedToAccessTopKeywordsSearch({user}),
-	[DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS()]: (user: IUserLoginData) =>
+	[DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS()]: (user: IUserFullData) =>
 		isAllowedToAccessDashboardVacanciesDetails({user}),
-	[ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD]: (user: IUserLoginData) =>
+	[ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD]: (user: IUserFullData) =>
 		isAllowedAccessToAdminDashboard({user}),
 	[ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH]: (
-		user: IUserLoginData
+		user: IUserFullData
 	) => isAllowedToAccessTopAdminKeywordsSearch({user}),
 	[ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS]: (
-		user: IUserLoginData
+		user: IUserFullData
 	) => isAllowedToAccessDashboardAdminVacanciesDetails({user})
 };
