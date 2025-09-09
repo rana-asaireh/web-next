@@ -56,6 +56,7 @@ export const useLayoutGuard = ({
 	const router = useRouter();
 
 	useLayoutEffect(() => {
+		if (!permissions.length) return;
 		const isAllowed = isAllowedRoute({
 			pathname,
 			user: {
