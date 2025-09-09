@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import {KbNoResultWrapper as KbNoResultWrapperCore} from '@bloovo/web-core/ui';
 import NoResultIcon from '@public/svg/no-result-found.svg';
-import Image from 'next/image';
 
 /**
  * No Results Found
