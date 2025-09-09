@@ -12,8 +12,13 @@ import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interf
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
-import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
+import {
+	HEADER_HEIGHT,
+	TESTING_MODE_BANNER_HEIGHT
+} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import KbTestingModeBannerWrapper from './kb-testing-mode-banner-wrapper';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
@@ -24,6 +29,8 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	} as IUserLightDataWithPermissions;
 	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
+	const {settings} = useWebsiteSettings();
+	const {enable_testing_mode = false} = settings || {};
 
 	const navbarConfiguration = {
 		width: 84,
@@ -31,19 +38,28 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 		collapsed: {mobile: !isNavbarOpened}
 	};
 
+	const headerHeight = enable_testing_mode
+		? HEADER_HEIGHT + TESTING_MODE_BANNER_HEIGHT
+		: HEADER_HEIGHT;
+
 	return (
 		<>
 			<AppShell
 				bg={LAYOUT_COLORS.BODY_BG}
-				header={{height: HEADER_HEIGHT}}
+				header={{height: headerHeight}}
 				navbar={navbarConfiguration}
 				transitionDuration={500}
 				transitionTimingFunction="ease-in-out"
 			>
 				<AppShell.Header>
-					<Container fluid>
-						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
-					</Container>
+					<KbTestingModeBannerWrapper>
+						<Container fluid>
+							<KbMainHeader
+								opened={isNavbarOpened}
+								toggle={toggle}
+							/>
+						</Container>
+					</KbTestingModeBannerWrapper>
 				</AppShell.Header>
 				<AppShell.Navbar w="84" zIndex={1}>
 					<KbMainSideNavigationLinks

@@ -6,7 +6,8 @@
 		"active": "Active",
 		"inactive": "Inactive",
 		"search": "Search",
-		"select": "Select"
+		"select": "Select",
+		"header_banner_message" : "This is a KABi test environment site and is a pilot site that does not represent the entity"
 	},
 	"notificationSettings": {
 		"notification_settings": "Notification Settings",

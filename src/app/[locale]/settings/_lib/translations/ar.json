@@ -6,7 +6,8 @@
 		"active": "نشط",
 		"inactive": "غير نشط",
 		"search": "ابحث",
-		"select":"اختر"
+		"select":"اختر",
+		"header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة"
 	},
 	"notificationSettings": {
 		"notification_settings": "إعدادات الإشعارات",
