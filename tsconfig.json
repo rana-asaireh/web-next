@@ -21,7 +21,7 @@
 			"@/*": ["./src/*"],
 			"@public/*": ["./public/*"],
 			"@app/*": ["./src/app/*"],
-			"@auth/*": ["./src/app/[locale]/(auth)/*"],
+			"@auth/*": ["./src/app/[locale]/auth/*"],
 			"@admin/*": ["./src/app/[locale]/(users)/admin/*"],
 			"@locale/*": ["./src/app/[locale]/*"],
 			"@emails/*": ["./src/app/[locale]/(emails)/*"],
