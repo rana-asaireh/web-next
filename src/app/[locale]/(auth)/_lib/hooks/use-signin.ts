@@ -96,6 +96,7 @@ export const useSignIn = ({
 					},
 					remember
 				});
+				//TODO::Remove store user from local storage after finishing refactor
 				// Set user data in local storage to sync with angular project
 				setLocalStorage({
 					name: 'user',

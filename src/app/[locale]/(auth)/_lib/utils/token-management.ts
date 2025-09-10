@@ -85,6 +85,7 @@ const setNewTokenCookieAndLocalStorage = async ({
 		userData,
 		remember: !!userData
 	});
+	//TODO::Remove store user from local storage after finishing refactor
 	// Update local storage to sync with angular project
 	const currentUserStorage = getLocalStorage({name: 'user'}) as {
 		user: IUserLightData;
