@@ -16,6 +16,7 @@ import {
 } from '@core-adapter/_lib/constant/general';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {ROUTES} from '@auth/_lib/constants/constants';
+import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -109,12 +110,24 @@ const middleware = async (
 		if (handleMiddlewareRoutingResponse) {
 			return handleMiddlewareRoutingResponse;
 		}
-	} else if (isProtectedRoute && !isAuthenticated) {
-		return redirectToPage({
-			url,
-			locale,
-			target: ROUTES.LOGIN
-		});
+	} else {
+		const isAllowedAccessAuthRestrictedPagesRoutes =
+			process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
+		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthRestrictedPage) {
+			return redirectToPage({
+				url,
+				locale,
+				target: PUBLIC_ROUTES.NOT_FOUND
+			});
+		}
+
+		if (isProtectedRoute && !isAuthenticated) {
+			return redirectToPage({
+				url,
+				locale,
+				target: ROUTES.LOGIN
+			});
+		}
 	}
 
 	// Allow access to the requested page
