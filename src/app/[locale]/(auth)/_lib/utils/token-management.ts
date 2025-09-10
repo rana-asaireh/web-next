@@ -2,7 +2,8 @@ import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
-import {getLocalStorage, setLocalStorage} from '@bloovo/web-core/utils';
+import {getLocalStorage} from '@bloovo/web-core/utils';
+import {setUserDataStorage} from './user-storage';
 
 /**
  * Re-sends the fetch request after refreshing the access token.
@@ -85,17 +86,18 @@ const setNewTokenCookieAndLocalStorage = async ({
 		userData,
 		remember: !!userData
 	});
-	//TODO::Remove store user from local storage after finishing refactor
 	// Update local storage to sync with angular project
 	const currentUserStorage = getLocalStorage({name: 'user'}) as {
 		user: IUserLightData;
 	};
-	setLocalStorage({
-		name: 'user',
-		value: {
+
+	//TODO::Remove store user from local storage after finishing refactor
+	setUserDataStorage({
+		user: {
 			user: currentUserStorage?.user,
 			token: userData.accessToken,
 			refresh_token: userData.refreshToken
-		}
+		},
+		remember: !!userData?.rememberMe
 	});
 };

@@ -94,6 +94,7 @@ export interface IUserLightData
 		| 'refreshToken'
 	> {
 	completed?: boolean;
+	rememberMe?: boolean;
 }
 
 export interface IUserLightDataWithPermissions extends IUserLightData {

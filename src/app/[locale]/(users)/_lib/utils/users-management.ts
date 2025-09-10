@@ -53,7 +53,8 @@ export async function setCurrentUser({
 			type,
 			completed,
 			accessToken,
-			refreshToken
+			refreshToken,
+			rememberMe: !!remember
 		}),
 		options
 	});

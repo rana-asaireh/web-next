@@ -13,12 +13,13 @@ import {
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {kbFetch, setLocalStorage} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {setUserDataStorage} from '../utils/user-storage';
 
 export const useSignIn = ({
 	t
@@ -96,17 +97,15 @@ export const useSignIn = ({
 					},
 					remember
 				});
-				//TODO::Remove store user from local storage after finishing refactor
-				// Set user data in local storage to sync with angular project
-				setLocalStorage({
-					name: 'user',
-					value: {
+				//TODO::Remove store user from local storage or session storage after finishing refactor
+				setUserDataStorage({
+					user: {
 						user: userData,
 						token: accessToken,
 						refresh_token: refreshToken
-					}
+					},
+					remember
 				});
-
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
