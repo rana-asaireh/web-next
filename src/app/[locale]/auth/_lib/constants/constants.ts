@@ -23,9 +23,9 @@ export const PASSWORD_LENGTH_STRENGTH_NUMBERS = {
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
-	LOGIN: '/login',
-	SIGN_UP: '/signup-type',
-	FORGET_PASSWORD: '/forget-password',
+	LOGIN: '/auth/login',
+	SIGN_UP: '/auth/signup-type',
+	FORGET_PASSWORD: '/auth/forget-password',
 	TERMS_AND_CONDITIONS: '/public/terms',
 	PRIVACY: '/public/privacy-policy',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST:

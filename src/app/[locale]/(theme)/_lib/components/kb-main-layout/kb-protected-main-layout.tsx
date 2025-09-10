@@ -15,7 +15,10 @@ import KbMainLayoutContent from './kb-main-layout-content';
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
-const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
+const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
+	children,
+	subItems
+}) => {
 	const t = useTranslations('side_navigation');
 	const {permissions, userLightData} = useCurrentUserContext();
 	const userData = {
@@ -71,4 +74,4 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	);
 };
 
-export default KbMainLayout;
+export default KbProtectedMainLayout;
