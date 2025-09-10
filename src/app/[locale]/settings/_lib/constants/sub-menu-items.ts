@@ -17,6 +17,7 @@ import {
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -28,8 +29,9 @@ export const getSettingsSideMenuLinks = ({
 	{
 		label: t('user_roles'),
 		route: USERS_SETTINGS_ROUTES.USER_ROLES,
-		routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES]
-		// requiredPermissions: ['ROLES_LIST']
+		routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
+		requiredPermissions: [],
+		allowedUserTypes: [USER_TYPE.ADMIN]
 	},
 	{
 		label: t('users'),

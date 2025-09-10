@@ -13,36 +13,71 @@ import {
 	SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES
 } from '@settings/_lib/constants/constants';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {
+	ADMIN_DASHBOARD_ROUTES,
+	DASHBOARD_ROUTES
+} from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/constant';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/constant';
+import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
+import {isSiteEmployer, isSiteManager} from '@users/_lib/utils/user-type';
 
 export const getMainSideNavLinks = ({
 	t,
 	user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserLoginData;
 }): INavItem[] => {
+	const {permissions} = user || {};
+
+	// The item will be displayed if any of the following conditions are true:
+	// - The current userType is included in allowedUserTypes
+	// - The current user's permissions satisfy requiredPermissions
+	// - The current user's roles satisfy requiredRoles
+	// - isVisible is set to true
+
 	return [
 		{
 			label: t('dashboard'),
 			icon: IconDashboard,
-			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			allowedUserTypes: [],
-			requiredPermissions: [],
-			routesToActivate: []
+			route: DASHBOARD_ROUTES.DASHBOARD(user as IUserLoginData),
+			requiredPermissions: DASHBOARD_PERMISSIONS.VIEW_DASHBOARD_PAGE,
+			routesToActivate: [
+				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
+				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
+				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS
+			],
+			isVisible:
+				isSiteManager({
+					user,
+					userPermissions: permissions
+				}) ||
+				isSiteEmployer({
+					user,
+					userPermissions: permissions
+				})
 		},
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS_LIST(),
+			allowedUserTypes: [USER_TYPE.ADMIN],
 			requiredPermissions: [],
-			allowedUserTypes: [],
+			routesToActivate: []
+		},
+		{
+			label: t('profile'),
+			icon: IconUser,
+			route: JOBSEEKER_ROUTES.JOBSEEKER_PROFILE,
+			allowedUserTypes: [USER_TYPE.JOBSEEKER],
+			requiredPermissions: [],
 			routesToActivate: []
 		},
 		{
@@ -50,7 +85,7 @@ export const getMainSideNavLinks = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			requiredPermissions: [],
-			allowedUserTypes: [],
+			allowedUserTypes: [USER_TYPE.ADMIN],
 			routesToActivate: []
 		},
 		{

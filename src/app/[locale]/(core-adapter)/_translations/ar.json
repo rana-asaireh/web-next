@@ -143,7 +143,7 @@
 		"total_no_of_applications": "إجمالي عدد الطلبات الوظيفية"
 	},
 	"side_navigation": {
-		"profile": "الملف الشخصي",
+		"profile": "حساب تعريفي",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
 		"candidate_search": "البحث عن المرشحين",
@@ -265,6 +265,5 @@
 		"folders": "المجلدات",
 		"agencies": "وكالات",
 		"career_fair_events": "معارض الوظائف"
-
 	}
 }

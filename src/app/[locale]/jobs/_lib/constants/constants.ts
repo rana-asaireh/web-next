@@ -1,14 +1,34 @@
-import {UserType} from '@users/_lib/models/user.type';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
+import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const JOBS_ROUTES = {
-	JOBS_LIST: (userType?: UserType | undefined): string => {
-		switch (userType) {
-			case USER_TYPE.ADMIN:
-				return '/jobs/admin-list';
-			default:
-				return '/admin/man-power-plan/budget-vacancies';
+	JOBS_LIST: (user?: IUserLoginData): string => {
+		const {roles, permissions} = user || {};
+		const userRoles = roles?.map((role) => role?.key || '') || [];
+		if (
+			hasRoles({
+				userRoles,
+				requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key]
+			})
+		) {
+			return ADMIN_JOBS_ROUTES.SHARED_PROFILES;
+		} else if (
+			hasRoles({
+				userRoles,
+				requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key]
+			}) ||
+			(permissions &&
+				hasPermissions({
+					userPermissions: permissions,
+					requiredPermissions: [USER_PERMISSIONS.JOB_POST_TAB_VIEW]
+				}))
+		) {
+			return '';
 		}
+
+		return ADMIN_JOBS_ROUTES.BUDGET_VACANCIES;
 	},
 	SUGGESTED_CANDIDATE: (jobId: string): string =>
 		`/jobs/${jobId}/suggested-candidates`,
@@ -37,6 +57,7 @@ export const ADMIN_JOBS_ROUTES = {
 	INTERVIEWS_COMPLETED: '/admin/man-power-plan/interviews/completed',
 	DETAILS: '/admin/man-power-plan/details',
 	SHARED_OFFERS: '/admin/man-power-plan/shared-offers',
+	SHARED_PROFILES: '/admin/man-power-plan/shared-profiles',
 	SHARED_OFFERS_REQUISITIONS:
 		'/admin/man-power-plan/shared-offers/offer-requisitions',
 	SHARED_OFFERS_WITH_CANDIDATES:
