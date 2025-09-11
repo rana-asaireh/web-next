@@ -6,7 +6,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import {useScreen} from '@bloovo/web-core/hooks';
 import KbMainFooter from '@theme/_lib/components/kb-main-footer/kb-main-footer';
-import KbSystemBannerWrapper from '@theme/_lib/components/kb-main-layout/kb-system-banner-wrapper';
+import KbTestingModeBanner from '@theme/_lib/components/kb-main-layout/kb-testing-mode-banner';
 
 const ErrorsLayout = ({
 	children
@@ -17,15 +17,14 @@ const ErrorsLayout = ({
 
 	return (
 		<AppShell bg={LAYOUT_COLORS.BODY_BG} header={{height: 85}}>
-			<KbSystemBannerWrapper>
-				<Container size={isSmallScreen ? 'sm' : 'lg'}>
-					<KbMainHeader />
-					<AppShell.Main bg="body">
-						<Flex direction="column">{children}</Flex>
-					</AppShell.Main>
-					<KbMainFooter />
-				</Container>
-			</KbSystemBannerWrapper>
+			<KbTestingModeBanner />
+			<Container size={isSmallScreen ? 'sm' : 'lg'}>
+				<KbMainHeader />
+				<AppShell.Main bg="body">
+					<Flex direction="column">{children}</Flex>
+				</AppShell.Main>
+				<KbMainFooter />
+			</Container>
 		</AppShell>
 	);
 };

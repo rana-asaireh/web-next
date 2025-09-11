@@ -2,7 +2,7 @@
 
 import {Alert, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {TESTING_MODE_BANNER_HEIGHT} from '@theme/_lib/constants/theme.constant';
+import {BANNER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {ReactNode} from 'react';
 
 const KbSystemBanner = ({
@@ -24,7 +24,7 @@ const KbSystemBanner = ({
 			variant="filled"
 			color={color}
 			radius="0"
-			h={TESTING_MODE_BANNER_HEIGHT}
+			h={BANNER_HEIGHT}
 			p="0"
 			display="flex"
 			style={{justifyContent: 'center', alignItems: 'center'}}
