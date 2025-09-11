@@ -59,10 +59,12 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 			const decryptedUserData = decryptUserData({
 				user: currentUser?.user as string
 			});
-			setFullUserData(decryptedUserData);
-			const {roles} = decryptedUserData as IUserFullData;
-			const formattedPermissions = getAllUserPermissionNames({roles});
-			setCurrentUserPermissions(formattedPermissions);
+			if (decryptedUserData) {
+				setFullUserData(decryptedUserData);
+				const {roles} = decryptedUserData as IUserFullData;
+				const formattedPermissions = getAllUserPermissionNames({roles});
+				setCurrentUserPermissions(formattedPermissions);
+			}
 		}
 	}, [currentUser?.user]);
 

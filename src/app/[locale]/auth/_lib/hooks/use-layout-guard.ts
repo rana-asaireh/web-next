@@ -54,8 +54,12 @@ export const useLayoutGuard = ({
 	userFullData: IUserFullData | undefined;
 }): {
 	isAllowedToAccessRoute: boolean;
+	permissionCheckComplete: boolean;
 } => {
 	const [isAllowedToAccessRoute, setIsAllowedToAccessRoute] = useState(false);
+	// Track when permission evaluation is complete to prevent content flash
+	const [permissionCheckComplete, setPermissionCheckComplete] =
+		useState(false);
 	const pathname = usePathname();
 	const router = useRouter();
 	const pathnameWithoutLocale = excludeLocaleFromPath({
@@ -93,6 +97,7 @@ export const useLayoutGuard = ({
 		user: IUserFullData;
 	}): boolean => {
 		let routeCheck = PROTECTED_ROUTES[pathnameWithoutLocale];
+
 		// Check dynamic routes if no static match is found
 		if (routeCheck === undefined) {
 			const matchedRoute = getMatchedDynamicRoutesIndex({
@@ -102,6 +107,7 @@ export const useLayoutGuard = ({
 				routeCheck = PROTECTED_ROUTES[matchedRoute];
 			}
 		}
+
 		// If routeCheck is a function, execute it with the user data
 		if (typeof routeCheck === 'function') {
 			return routeCheck(user!);
@@ -112,18 +118,38 @@ export const useLayoutGuard = ({
 	};
 
 	useLayoutEffect(() => {
-		if (!userFullData?._id && !isPublicRoute && !isAuthRestrictedPage)
-			return;
-		if (isPublicRoute || (isAuthRestrictedPage && !userFullData?._id)) {
+		// Public routes are always accessible
+		if (isPublicRoute) {
 			setIsAllowedToAccessRoute(true);
+			setPermissionCheckComplete(true);
 
 			return;
 		}
+
+		// Auth-restricted pages (login, signup) are accessible without user data
+		if (isAuthRestrictedPage && !userFullData?._id) {
+			setIsAllowedToAccessRoute(true);
+			setPermissionCheckComplete(true);
+
+			return;
+		}
+
+		// For protected routes, wait until we have user data
+		if (!userFullData?._id && !isPublicRoute && !isAuthRestrictedPage) {
+			setPermissionCheckComplete(false);
+
+			return;
+		}
+
+		// Perform actual permission check with user data
 		const isAllowed = isAllowedToAccessProtectedRoute({
 			user: userFullData as IUserFullData
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);
+		setPermissionCheckComplete(true);
+
+		// Redirect unauthorized users to 404
 		if (!isAllowed) {
 			router.replace(
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
@@ -132,6 +158,7 @@ export const useLayoutGuard = ({
 	}, [userFullData, pathname]);
 
 	return {
-		isAllowedToAccessRoute
+		isAllowedToAccessRoute,
+		permissionCheckComplete
 	};
 };
