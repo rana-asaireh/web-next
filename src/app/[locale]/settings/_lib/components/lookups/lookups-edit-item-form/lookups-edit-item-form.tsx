@@ -59,17 +59,7 @@ const EditLookupsItemForm = ({
 					closeLabel: t('cancel'),
 					closeIcon: true,
 					title: t('update'),
-					footer: (
-						<LookupsFormModalFooter
-							submitLabel={t('save_changes')}
-							onClose={close}
-							onSubmit={methods.handleSubmit(
-								handleEditLookupItem,
-								handleFormErrors
-							)}
-							loading={loading}
-						/>
-					)
+					footer: LookupsFormModalFooter
 				}}
 				isModalFooterDisabled={loading}
 				opened={opened}

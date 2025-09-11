@@ -62,16 +62,7 @@ const AddLookupsItemForm = ({
 								})
 						)
 					}),
-					footer: (
-						<LookupsFormModalFooter
-							onClose={close}
-							onSubmit={methods.handleSubmit(
-								handleAddLookupItem,
-								handleFormErrors
-							)}
-							loading={loading}
-						/>
-					)
+					footer: LookupsFormModalFooter
 				}}
 				isModalFooterDisabled={loading}
 				opened={opened}

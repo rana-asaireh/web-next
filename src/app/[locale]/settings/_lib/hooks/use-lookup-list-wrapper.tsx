@@ -17,6 +17,7 @@ import {
 	IUseLookupListWrapperReturn
 } from '@settings/_lib/models/lookups.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import LookupsFormModalFooter from '../components/lookups/lookups-form-modal-footer/lookups-form-modal-footer';
 
 export const useLookupListWrapper = ({
 	searchParams,
@@ -77,7 +78,7 @@ export const useLookupListWrapper = ({
 			},
 			allowedUserTypes: [USER_TYPE.ADMIN],
 			withBorder: false,
-			withCustomFooter: true,
+			Footer: LookupsFormModalFooter,
 			t,
 			onClickEditButton,
 			onClickDeleteButton,

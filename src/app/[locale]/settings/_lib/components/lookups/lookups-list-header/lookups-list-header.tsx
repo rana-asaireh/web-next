@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Stack} from '@mantine/core';
+import {Box, Flex, Stack} from '@mantine/core';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -29,17 +29,14 @@ const LookupsListHeader = ({
 		<Stack gap="xs">
 			<Flex
 				gap={{base: 'md', sm: 'none'}}
-				align={{sm: 'center'}}
-				direction={{base: 'column', sm: 'row'}}
+				align={{lg: 'center'}}
+				direction={{base: 'column', lg: 'row'}}
 				justify="space-between"
 			>
-				<KbTopSearchPrimaryInput
-					generalConfigs={{
-						largeScreenInputWidth: '400px',
-						resetButtonVariant: 'light'
-					}}
-				/>
-				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
+				<Box w={{lg: '45%'}}>
+					<KbTopSearchPrimaryInput />
+				</Box>
+				<Flex direction={{base: 'column', lg: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
 					<KbProtected
 						requiredPermissions={requiredPermissions}

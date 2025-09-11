@@ -42,8 +42,6 @@ const LookupsSecondaryListHeader = ({
 			<Flex gap="sm" align="center">
 				<KbTopSearchPrimaryInput
 					generalConfigs={{
-						largeScreenInputWidth: '250px',
-						resetButtonVariant: 'light',
 						searchKey
 					}}
 				/>

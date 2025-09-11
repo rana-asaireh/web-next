@@ -1,23 +1,23 @@
-import React, {ReactNode} from 'react';
+import React from 'react';
 import {Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 
-const LookupsFormModalFooter = ({
-	onClose,
-	onSubmit,
+const LookupsFormModalFooter: React.FC<{
+	onCloseModal?: () => void;
+	onSubmitClick?: () => void;
+	loading?: boolean;
+	disabled?: boolean;
+	submitLabel?: React.ReactNode;
+	isDanger?: boolean;
+}> = ({
+	onCloseModal,
+	onSubmitClick,
 	loading,
 	disabled,
 	submitLabel,
 	isDanger = false
-}: {
-	onClose: () => void;
-	onSubmit: () => void;
-	loading?: boolean;
-	disabled?: boolean;
-	submitLabel?: string;
-	isDanger?: boolean;
-}): ReactNode => {
+}) => {
 	const t = useTranslations('lookups');
 
 	return (
@@ -29,19 +29,19 @@ const LookupsFormModalFooter = ({
 					radius: 'md',
 					fullWidth: false
 				}}
-				onClick={onClose}
+				onClick={onCloseModal}
 			/>
 
 			<KbButton
 				schema={{
 					variant: !isDanger ? 'filled' : 'danger',
-					label: submitLabel || t('submit'),
+					label: (submitLabel as string) ?? t('submit'),
 					radius: 'md',
 					fullWidth: false,
 					disabled: disabled || loading,
 					loading
 				}}
-				onClick={onSubmit}
+				onClick={onSubmitClick}
 			/>
 		</Flex>
 	);
