@@ -7,7 +7,7 @@ import {useTranslations} from 'next-intl';
 import BroadcastAvatarContainer from '@jobs/_lib/components/job-card/broadcast/broadcast-avatar-container';
 import BroadcastForm from '@jobs/_lib/components/job-card/broadcast/broadcast-form';
 import useBroadcastJob from '@jobs/_lib/components/job-card/actions-card/hooks/use-broadcast-job';
-import BroadcastJobFooter from '@jobs/_lib/components/job-card/broadcast/broadcast-job-footer';
+// import BroadcastJobFooter from '@jobs/_lib/components/job-card/broadcast/broadcast-job-footer';
 import InfoBroadcast from '@jobs/_lib/components/job-card/info-broadcast/info-broadcast';
 import {
 	IKbButton,
@@ -25,7 +25,7 @@ const BroadcastJob = (): React.ReactNode => {
 	const {
 		openedBroadcastModal,
 		setOpenedBroadcastModal,
-		handleSubmitBroadCastOpenInfoBroadcast,
+		// handleSubmitBroadCastOpenInfoBroadcast,
 		openedInfoBroadcastModal,
 		setOpenedInfoBroadcastModal
 	} = useBroadcastJob();
@@ -39,13 +39,13 @@ const BroadcastJob = (): React.ReactNode => {
 	};
 
 	const modalSchema: IKbModalSchema = {
-		title: t('broadcast_my_job'),
-		footer: (
-			<BroadcastJobFooter
-				onCloseModal={() => setOpenedBroadcastModal(false)}
-				onSubmitClick={handleSubmitBroadCastOpenInfoBroadcast}
-			/>
-		)
+		title: t('broadcast_my_job')
+		// footer: (
+		// 	<BroadcastJobFooter
+		// 		onCloseModal={() => setOpenedBroadcastModal(false)}
+		// 		onSubmitClick={handleSubmitBroadCastOpenInfoBroadcast}
+		// 	/>
+		// )
 	};
 
 	return (
