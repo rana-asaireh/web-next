@@ -18,7 +18,7 @@ import {
 } from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import KbTestingModeBannerWrapper from './kb-testing-mode-banner-wrapper';
+import KbSystemBannerWrapper from './kb-system-banner-wrapper';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
@@ -52,14 +52,14 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 				transitionTimingFunction="ease-in-out"
 			>
 				<AppShell.Header>
-					<KbTestingModeBannerWrapper>
+					<KbSystemBannerWrapper>
 						<Container fluid>
 							<KbMainHeader
 								opened={isNavbarOpened}
 								toggle={toggle}
 							/>
 						</Container>
-					</KbTestingModeBannerWrapper>
+					</KbSystemBannerWrapper>
 				</AppShell.Header>
 				<AppShell.Navbar w="84" zIndex={1}>
 					<KbMainSideNavigationLinks
