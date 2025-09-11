@@ -1,8 +1,8 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import TestingModeBanner from './kb-system-banner';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import KbSystemBanner from './kb-system-banner';
 
 const KbSystemBannerWrapper: React.FC<{
 	children: ReactNode;
@@ -13,9 +13,9 @@ const KbSystemBannerWrapper: React.FC<{
 
 	return (
 		<>
-			{enable_testing_mode && <TestingModeBanner />}
+			{enable_testing_mode && <KbSystemBanner />}
 			{shouldShowExpiredBanner && (
-				<TestingModeBanner remainingDays={system_remaining_days} />
+				<KbSystemBanner remainingDays={system_remaining_days} />
 			)}
 			{children}
 		</>
