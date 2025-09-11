@@ -7,7 +7,8 @@
 		"inactive": "غير نشط",
 		"search": "ابحث",
 		"select":"اختر",
-		"header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة"
+		"header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
+		"system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {days} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك."
 	},
 	"notificationSettings": {
 		"notification_settings": "إعدادات الإشعارات",
