@@ -3,7 +3,6 @@ import {UserType} from '@users/_lib/models/user.type';
 import {
 	DEFAULT_ROUTES,
 	JOBS_DYNAMIC_ROUTES,
-	PUBLIC_DYNAMIC_ROUTES,
 	SETTINGS_DYNAMIC_ROUTES,
 	USERS_DYNAMIC_ROUTES
 } from '@auth/_lib/route-guard-containers';
@@ -54,15 +53,4 @@ export const getMatchedDynamicRoutesIndex = ({
 		...USERS_DYNAMIC_ROUTES,
 		...JOBS_DYNAMIC_ROUTES
 	].find((route) => findMatchedDynamicRoute({route, path: currentPath}));
-};
-
-// Find the first route pattern that matches the current path
-export const getMatchedPublicRoutesIndex = ({
-	currentPath
-}: {
-	currentPath: string;
-}): string | undefined => {
-	return PUBLIC_DYNAMIC_ROUTES.find((route) =>
-		findMatchedDynamicRoute({route, path: currentPath})
-	);
 };

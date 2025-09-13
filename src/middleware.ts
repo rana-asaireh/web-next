@@ -9,7 +9,10 @@ import {handleMiddlewareRouting} from '@auth/_lib/utils/authorization-managment'
 import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
 import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
-import {AUTH_RESTRICTED_ROUTES} from '@auth/_lib/route-guard-containers';
+import {
+	AUTH_RESTRICTED_ROUTES,
+	PROTECTED_MODULE_ROUTES
+} from '@auth/_lib/route-guard-containers';
 import {
 	LANGUAGES,
 	FETCH_API_INTERCEPTOR_PREFIX
@@ -79,17 +82,7 @@ const middleware = async (
 		return handleI18nRouting(request);
 	}
 
-	const protectedRoutes = [
-		'/admin',
-		'/dashboard',
-		'/profile',
-		'/settings',
-		'/folders',
-		'/agency',
-		'/jobseeker'
-	];
-
-	const isProtectedRoute = protectedRoutes.some((route) =>
+	const isProtectedRoute = PROTECTED_MODULE_ROUTES.some((route) =>
 		pathname.startsWith(route)
 	);
 

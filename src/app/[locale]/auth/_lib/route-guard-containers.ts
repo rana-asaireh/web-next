@@ -49,3 +49,13 @@ export const PROTECTED_ROUTES: IGuards = {
 	...SEARCH_GUARDS,
 	...SETTINGS_GUARDS
 };
+
+export const PROTECTED_MODULE_ROUTES = [
+	'/admin',
+	'/dashboard',
+	'/profile',
+	'/settings',
+	'/folders',
+	'/agency',
+	'/jobseeker'
+];

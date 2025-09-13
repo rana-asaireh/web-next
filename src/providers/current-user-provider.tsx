@@ -29,14 +29,14 @@ export const UserProvider = ({
 		userFullData,
 		loading
 	} = useCurrentUser();
-	const {isAllowedToAccessRoute, permissionCheckComplete} = useLayoutGuard({
+	const {isAllowedToAccessRoute, isPermissionCheckComplete} = useLayoutGuard({
 		userFullData: {...userFullData, permissions} as IUserFullData
 	});
 
 	// Prevent rendering protected content until permission check is complete
 	// This eliminates the flash of unauthorized content during authentication flow
 	const shouldRenderChildren =
-		permissionCheckComplete && isAllowedToAccessRoute;
+		isPermissionCheckComplete && isAllowedToAccessRoute;
 
 	return (
 		<UserContext.Provider
