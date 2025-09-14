@@ -26,18 +26,19 @@ export const SocketProvider = ({
 }): React.ReactNode => {
 	const [isConnected, setIsConnected] = useState(false);
 	const {userLightData} = useCurrentUserContext();
+	const accessToken = userLightData?.accessToken as string;
 
 	const onConnect = () => setIsConnected(true);
 	const onDisconnect = () => setIsConnected(false);
 
 	const bindSocketEvents = useCallback(() => {
-		connectSocket({accessToken: userLightData?.accessToken as string});
+		connectSocket({accessToken});
 		socket?.on('connect', onConnect);
 		socket?.on('disconnect', onDisconnect);
 		socket?.on('connect_error', async () => {
 			socket?.connect();
 		});
-	}, [userLightData?.accessToken]);
+	}, [accessToken]);
 	const cleanupSocketEvents = useCallback(() => {
 		socket?.off('connect', onConnect);
 		socket?.off('disconnect', onDisconnect);
@@ -49,7 +50,7 @@ export const SocketProvider = ({
 		return () => {
 			cleanupSocketEvents();
 		};
-	}, [bindSocketEvents, cleanupSocketEvents, userLightData?.accessToken]);
+	}, [bindSocketEvents, cleanupSocketEvents, accessToken]);
 
 	return (
 		<SocketContext.Provider value={{socket, isConnected}}>
