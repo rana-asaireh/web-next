@@ -18,6 +18,7 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import KbSystemBanner from './kb-system-banner';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import KbMaintenanceBanner from './kb-maintenance-banner';
+import KbTestingModeBanner from './kb-testing-mode-banner';
 
 const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 	children,
@@ -32,11 +33,8 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 	const sideNavList = getMainSideNavLinks({t, user: userData});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const {settings} = useWebsiteSettings();
-	const {
-		enable_testing_mode = false,
-		enable_expired_system = false,
-		system_remaining_days
-	} = settings || {};
+	const {enable_expired_system = false, system_remaining_days} =
+		settings || {};
 
 	const shouldShowSystemExpirationDateBanner =
 		isAdmin({userType: userData.type}) &&
@@ -64,7 +62,7 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 				<AppShell.Header>
 					<Box ref={bannersRef}>
 						<KbMaintenanceBanner />
-						{enable_testing_mode && <KbSystemBanner />}
+						{<KbTestingModeBanner />}
 						{shouldShowSystemExpirationDateBanner && (
 							<KbSystemBanner
 								remainingDays={system_remaining_days}
