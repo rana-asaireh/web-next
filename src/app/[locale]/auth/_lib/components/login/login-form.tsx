@@ -19,7 +19,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 const LoginForm: React.FC = () => {
 	const t = useTranslations('auth');
 	const loginSchema = getLoginInputSchema({t});
-	const {loading, error, signIn} = useSignIn({t});
+	const {loading, error, signIn} = useSignIn();
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.LOGIN
 	});
