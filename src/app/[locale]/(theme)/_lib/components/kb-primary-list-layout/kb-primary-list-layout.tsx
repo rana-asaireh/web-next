@@ -25,7 +25,7 @@ import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrappe
  * - Pagination controls
  * - Error and empty state handling
  *
- * @param headerChildren - Custom components to render in the header's right section
+ * @param headerSecondaryChildren - Custom components to render in the header's right section
  * @param children - Main content to be displayed (usually a list of items)
  * @param filterSchemaProps - Configuration for the filter functionality in the header
  * @param error - Error object containing error messages to display
@@ -37,7 +37,7 @@ import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrappe
  * example usage:
  * ```tsx
  * <KbPrimaryListLayout
- *  headerChildren={<AddButton />}
+ *  headerSecondaryChildren={<AddButton />}
  * filterSchemaProps={filterConfig}
  * error={error}
  * page={page}
