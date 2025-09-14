@@ -1,12 +1,12 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ADMIN_JOBS_ROUTES, JOBSEEKER_JOB_ROUTES} from './constants';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {isSiteEmployer, isSuperAdmin} from '@users/_lib/utils/user-type';
-import {JOBS_PERMISSIONS} from '../permissions/jobs.permissions';
+import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 
 export const getAdminJobsSideMenuLinks = ({
 	t,
@@ -14,7 +14,7 @@ export const getAdminJobsSideMenuLinks = ({
 	websiteSettings
 }: {
 	t: ITranslateFunction;
-	user: IUserLoginData;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	const {job_vacancy_approver_cycle_enabled} = websiteSettings || {};
@@ -185,7 +185,7 @@ export const getJobseekerJobsSideMenuLinks = ({
 }: {
 	t: ITranslateFunction;
 	websiteSettings?: IWebsiteSettings;
-	user?: IUserLoginData;
+	user?: IUserFullData;
 }): INavItem[] => [
 	{
 		label: t('jobseeker_all_jobs'),

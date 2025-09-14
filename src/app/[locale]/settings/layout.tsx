@@ -2,15 +2,12 @@
 
 import React from 'react';
 import {Container} from '@mantine/core';
-import KbMainLayout from '@theme/_lib/components/kb-main-layout/kb-main-layout';
 import {useTranslations} from 'next-intl';
-import {
-	IUserLightDataWithPermissions,
-	IUserLoginData
-} from '@users/_lib/models/user-data.interface';
-import {getSettingsSideMenuLinks} from './_lib/constants/sub-menu-items';
-import {useCurrentUserContext} from '@/providers/current-user-provider';
-import {useWebsiteSettings} from './_lib/hooks/use-website-settings';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
@@ -18,23 +15,23 @@ const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const userData = {
 		...userFullData,
 		permissions
-	} as IUserLightDataWithPermissions;
+	} as IUserFullData;
 	const {settings, isLoadingSettings} = useWebsiteSettings();
 	const settingsSideMenuLinks = getSettingsSideMenuLinks({
 		t,
-		user: userData as IUserLoginData,
+		user: userData,
 		websiteSettings: settings
 	});
 
 	return (
-		<KbMainLayout
+		<KbProtectedMainLayout
 			subItems={settingsSideMenuLinks}
 			isLoadingSideNav={isLoadingSettings}
 		>
 			<Container fluid px="xs">
 				{children}
 			</Container>
-		</KbMainLayout>
+		</KbProtectedMainLayout>
 	);
 };
 

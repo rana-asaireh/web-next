@@ -2,7 +2,7 @@ import {usePathname, useRouter} from 'next/navigation';
 import {locales} from '@/i18n/i18n-config';
 import {useToggle} from '@mantine/hooks';
 import {useCallback, useEffect} from 'react';
-import {findMatchedDynamicRoute} from '@auth/_lib/guards';
+import {findMatchedDynamicRoute} from '@auth/_lib/utils/routes-management';
 import {
 	INavItem,
 	IUseKbMainLayoutNavigation

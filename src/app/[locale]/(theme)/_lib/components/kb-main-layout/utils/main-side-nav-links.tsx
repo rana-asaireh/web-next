@@ -25,7 +25,7 @@ import {
 } from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/constant';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/constant';
@@ -46,7 +46,7 @@ export const getMainSideNavLinks = ({
 	websiteSettings
 }: {
 	t: ITranslateFunction;
-	user: IUserLoginData;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	// The item will be displayed if any of the following conditions are true:
@@ -59,7 +59,7 @@ export const getMainSideNavLinks = ({
 		{
 			label: t('dashboard'),
 			icon: IconDashboard,
-			route: DASHBOARD_ROUTES.DASHBOARD(user as IUserLoginData),
+			route: DASHBOARD_ROUTES.DASHBOARD(user),
 			...DASHBOARD_PERMISSIONS.isViewDashboardPage(user),
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
@@ -70,7 +70,7 @@ export const getMainSideNavLinks = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			route: JOBS_ROUTES.JOBS(user as IUserLoginData),
+			route: JOBS_ROUTES.JOBS(user),
 			requiredPermissions: JOBS_PERMISSIONS.VIEW_JOBS_PAGE_PERMISSIONS,
 			isVisible: JOBS_PERMISSIONS.IS_VIEW_JOBS_PAGE({
 				user
@@ -197,7 +197,7 @@ export const mainSideNavLinksSystemUser = ({
 	user: _user
 }: {
 	t: ITranslateFunction;
-	user: IUserLoginData;
+	user: IUserFullData;
 }): INavItem[] => {
 	return [];
 };
@@ -207,7 +207,7 @@ export const mainSideNavLinkAgencyUser = ({
 	user
 }: {
 	t: ITranslateFunction;
-	user: IUserLoginData;
+	user: IUserFullData;
 }): INavItem[] => {
 	return [
 		{

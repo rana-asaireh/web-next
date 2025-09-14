@@ -12,7 +12,7 @@ const config: Config = {
 		'^@public/(.*)$': '<rootDir>/public/$1',
 		'^next/font/local$': '<rootDir>/__mocks__/next/font/local.js',
 		'^next/font/google$': '<rootDir>/__mocks__/next/font/google.js',
-		'^@auth/(.*)$': '<rootDir>/src/app/[locale]/(auth)/$1',
+		'^@auth/(.*)$': '<rootDir>/src/app/[locale]/auth/$1',
 		'^@users/_lib/constants/constants$':
 			'<rootDir>/src/app/[locale]/(users)/_lib/constants/constants.ts',
 		'^@users/_lib/utils/users-management$':

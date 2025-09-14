@@ -15,7 +15,7 @@ import {
 	EXPORTABLE_FIELDS_ROUTES
 } from '@settings/_lib/constants/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IWebsiteSettings} from '../models/website-settings.interface';
@@ -29,7 +29,7 @@ export const getSettingsSideMenuLinks = ({
 	websiteSettings
 }: {
 	t: ITranslateFunction;
-	user: IUserLoginData;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	const {delegation_feature, enable_banned_candidate_screen} =
