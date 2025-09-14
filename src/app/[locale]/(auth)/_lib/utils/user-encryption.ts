@@ -49,7 +49,14 @@ export const encryptPassword = async ({
  * @param user - The encrypted user string in the format "iv:encryptedData".
  * @returns The decrypted user object.
  */
-export const decryptUserData = ({user}: {user: string}): IUserLoginData => {
+export const decryptUserData = ({
+	user
+}: {
+	user: string;
+}): IUserLoginData | undefined => {
+	if (!user) {
+		return;
+	}
 	const encryptionKey = Buffer.from(userEncryptionKey, 'base64');
 	const [ivHex, encryptedHex] = user.split(':');
 	const iv = Buffer.from(ivHex, 'hex');

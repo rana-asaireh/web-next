@@ -15,7 +15,7 @@ import {getAllApplicationsStage} from '@jobs/_lib/utils/applications';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
-import {useCurrentUser} from '@/providers/current-user-provider';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {KbStepperTabs} from '@bloovo/web-core/ui';
 import {updateQueryString} from '@bloovo/web-core/utils';
@@ -31,7 +31,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		jobPostId: params?.['jobId'] as string
 	});
 	const jobPostId = jobPostData?._id;
-	const {user: userData} = useCurrentUser();
+	const {userLightData: userData} = useCurrentUserContext();
 
 	const [stage, setStage] = useState<string | null>(null);
 	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;

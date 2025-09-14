@@ -1,9 +1,8 @@
 import React from 'react';
 import {Card, Center} from '@mantine/core';
-import bgMale from '@public/images/bg/male.webp';
-import bgFemale from '@public/images/bg/female.webp';
 import {getValidUserPicture} from '@bloovo/web-core/utils';
 import {KbUserPicture} from '@bloovo/web-core/ui';
+import {StaticImageData} from 'next/image';
 
 const UserPicture = ({
 	userPictureData
@@ -17,8 +16,8 @@ const UserPicture = ({
 }): React.ReactNode => {
 	const {isLoadingData, profilePicture, gender} = userPictureData || {};
 	const srcImage = getValidUserPicture({
-		bgFemale,
-		bgMale,
+		bgFemale: undefined as unknown as StaticImageData,
+		bgMale: undefined as unknown as StaticImageData,
 		pictureUrl: profilePicture,
 		gender
 	});

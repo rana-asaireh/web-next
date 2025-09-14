@@ -1,7 +1,6 @@
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {useState} from 'react';
-import {useLocale} from 'next-intl';
 import {generateUserProfileTemplate} from '@users/_lib/utils/user-profile-template-utils/generate-user-profile-template';
 import {useFileUpload} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -11,8 +10,6 @@ import {
 	kbFetch,
 	showDangerToast
 } from '@bloovo/web-core/utils';
-import {useWebsiteSettings} from '@/app/[locale]/settings/_lib/hooks/use-website-settings';
-import {getLogoUrl} from '@core-adapter/_lib/utils/general';
 
 const useDownloadProfile = ({
 	t
@@ -29,9 +26,7 @@ const useDownloadProfile = ({
 	const [isLoadingDownloadProfile, setIsLoadingDownloadProfile] =
 		useState(false);
 
-	const locale = useLocale()?.toUpperCase();
 	const {uploadFormFileToServer} = useFileUpload();
-	const {settings} = useWebsiteSettings();
 
 	const previewTemplateProfile = async ({
 		file,
@@ -62,14 +57,7 @@ const useDownloadProfile = ({
 			const {data} = await kbFetch<{data: IApplicant}>(
 				`${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${candidateId}`
 			);
-			const logoImageUrl =
-				getLogoUrl({locale, logo: settings?.logo}) ?? '';
-			const blobResponse = await generateUserProfileTemplate({
-				data,
-				locale,
-				logoImageUrl,
-				t
-			});
+			const blobResponse = await generateUserProfileTemplate();
 			if (!blobResponse) return;
 			await previewTemplateProfile({
 				file: blobResponse,

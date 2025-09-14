@@ -1,5 +1,5 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ADMIN_JOBS_ROUTES} from './constants';
 
@@ -8,7 +8,7 @@ export const getJobsSideMenuLinks = ({
 	user: _user
 }: {
 	t: ITranslateFunction;
-	user: IUserLoginData;
+	user: IUserLightDataWithPermissions;
 }): INavItem[] => [
 	{
 		label: t('budget_vacancies'),
@@ -69,11 +69,6 @@ export const getJobsSideMenuLinks = ({
 				routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED]
 			}
 		]
-	},
-	{
-		label: t('shared_profiles'),
-		route: ADMIN_JOBS_ROUTES.SHARED_PROFILES,
-		routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_PROFILES]
 	},
 	{
 		label: t('shared_offers'),

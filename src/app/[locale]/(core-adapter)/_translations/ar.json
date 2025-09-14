@@ -50,7 +50,8 @@
 		"intermediate": "متوسط",
 		"expert": "خبير",
 		"beginner": "مبتدئ",
-		"no_result_found": "لا يوجد نتائج",
+		"no_result_found": "لم يتم العثور على نتائج",
+		"no_records_found": "لا يوجد نتائج",
 		"buy_more_credits": "شراء المزيد من الاشتراكات",
 		"view_all": "عرض الكل",
 		"not_looking_but_open": "لا يبحث ولكنه متاح",
@@ -85,7 +86,7 @@
 		"used_credits": "الرصيد المستخدم",
 		"category": "الفئة",
 		"select_all_pages": "اختر جميع الصفحات",
-		"copy_right": "© {value} KABi Technologies. جميع الحقوق محفوظة.",
+		"copy_right": "جميع حقوق النشر محفوظة لشركة كابي التقنيات {value}.",
 		"english": "English",
 		"arabic": "العربية",
 		"select_current_page": "اختر الصفحة الحالية",
@@ -258,7 +259,6 @@
 		"suggested_dates_requests": "طلبات التواريخ المقترحة",
 		"pending_interview_scheduling": "جدولة المقابلات المعلقة",
 		"completed_interviews": "المقابلات المنتهية",
-		"shared_profiles": "الملفات الشخصية المشاركة",
 		"shared_offers": "عروض مشاركة",
 		"offer_requisitions": "طلبات العرض",
 		"offers_shared_with_candidates": "عروض تم مشاركتها مع المرشحين",
@@ -266,6 +266,5 @@
 		"folders": "المجلدات",
 		"agencies": "وكالات",
 		"career_fair_events": "معارض الوظائف"
-
 	}
 }
