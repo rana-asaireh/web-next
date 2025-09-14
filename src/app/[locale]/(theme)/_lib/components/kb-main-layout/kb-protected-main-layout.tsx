@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import {AppShell, Container} from '@mantine/core';
-import {useDisclosure, useHeadroom} from '@mantine/hooks';
+import {AppShell, Box, Container} from '@mantine/core';
+import {useDisclosure, useElementSize} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
@@ -12,14 +12,12 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
-import {
-	HEADER_HEIGHT,
-	BANNER_HEIGHT
-} from '@theme/_lib/constants/theme.constant';
+import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import KbSystemBanner from './kb-system-banner';
 import {isAdmin} from '@users/_lib/utils/user-type';
+import KbMaintenanceBanner from './kb-maintenance-banner';
 
 const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 	children,
@@ -51,32 +49,28 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 		breakpoint: isNavbarOpened ? '' : 'md',
 		collapsed: {mobile: !isNavbarOpened}
 	};
-	const pinned = useHeadroom({fixedAt: 15});
 
-	const hideTestingModeBanner = pinned ? enable_testing_mode : false;
-
-	const headerHeight =
-		HEADER_HEIGHT +
-		(shouldShowSystemExpirationDateBanner && hideTestingModeBanner
-			? BANNER_HEIGHT * 2
-			: shouldShowSystemExpirationDateBanner || hideTestingModeBanner
-				? BANNER_HEIGHT
-				: 0);
+	const {ref: bannersRef, height: bannersHeight} = useElementSize();
 
 	return (
 		<>
 			<AppShell
 				bg={LAYOUT_COLORS.BODY_BG}
-				header={{height: headerHeight}}
+				header={{height: HEADER_HEIGHT + bannersHeight}}
 				navbar={navbarConfiguration}
 				transitionDuration={500}
 				transitionTimingFunction="ease-in-out"
 			>
 				<AppShell.Header>
-					{hideTestingModeBanner && <KbSystemBanner />}
-					{shouldShowSystemExpirationDateBanner && (
-						<KbSystemBanner remainingDays={system_remaining_days} />
-					)}
+					<Box ref={bannersRef}>
+						<KbMaintenanceBanner />
+						{enable_testing_mode && <KbSystemBanner />}
+						{shouldShowSystemExpirationDateBanner && (
+							<KbSystemBanner
+								remainingDays={system_remaining_days}
+							/>
+						)}
+					</Box>
 					<Container fluid>
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>
