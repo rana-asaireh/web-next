@@ -12,6 +12,7 @@ import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interf
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
+import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
@@ -34,7 +35,7 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 		<>
 			<AppShell
 				bg={LAYOUT_COLORS.BODY_BG}
-				header={{height: 80}}
+				header={{height: HEADER_HEIGHT}}
 				navbar={navbarConfiguration}
 				transitionDuration={500}
 				transitionTimingFunction="ease-in-out"
