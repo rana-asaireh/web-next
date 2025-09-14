@@ -31,18 +31,18 @@ export const SocketProvider = ({
 	const onDisconnect = () => setIsConnected(false);
 
 	const bindSocketEvents = useCallback(() => {
+		connectSocket({accessToken: userLightData?.accessToken as string});
 		socket?.on('connect', onConnect);
 		socket?.on('disconnect', onDisconnect);
 		socket?.on('connect_error', async () => {
 			socket?.connect();
 		});
-	}, []);
+	}, [userLightData?.accessToken]);
 	const cleanupSocketEvents = useCallback(() => {
-		connectSocket({accessToken: userLightData?.accessToken as string});
 		socket?.off('connect', onConnect);
 		socket?.off('disconnect', onDisconnect);
 		socket?.disconnect();
-	}, [userLightData?.accessToken]);
+	}, []);
 	useEffect(() => {
 		bindSocketEvents();
 
