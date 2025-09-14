@@ -15,7 +15,7 @@ import {
 	EXPORTABLE_FIELDS_ROUTES
 } from '@settings/_lib/constants/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {THEME_PERMISSIONS} from '../permissions/theme.permissions';
 
@@ -24,7 +24,7 @@ export const getSettingsSideMenuLinks = ({
 	user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): INavItem[] => [
 	{
 		label: t('user_roles'),
@@ -426,7 +426,7 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 	user: _user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): INavItem[] => [
 	{
 		label: t('sectors'),
@@ -528,7 +528,7 @@ export const getSettingsJobPostDropdownRoutes = ({
 	user: _user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): INavItem[] => [
 	{
 		label: t('company'),
@@ -644,7 +644,7 @@ export const getSettingsInternalDatabaseDropdownRoutes = ({
 	user: _user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): INavItem[] => [
 	{
 		label: t('current_statuses'),
@@ -705,7 +705,7 @@ export const getSettingsMultiEmployerDropdownRoutes = ({
 	user: _user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): INavItem[] => [
 	{
 		label: t('company_sizes'),

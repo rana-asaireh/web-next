@@ -1,4 +1,4 @@
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
 	JOB_TEMPLATE_SETTINGS_ROUTES,
@@ -19,34 +19,25 @@ import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessThemeSettings} from './guards/theme-settings.guard';
 
 export const SETTINGS_GUARDS: IGuards = {
-	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessAdminDictionary({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessJobTemplatesSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessEditJobTemplateSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessNewJobTemplateSettings({user}),
-	[LOOKUPS.LOCATIONS]: (user: IUserLightDataWithPermissions) =>
+	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
+		isAllowedToAccessAdminDictionary({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) =>
+		isAllowedToAccessJobTemplatesSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserFullData) =>
+		isAllowedToAccessEditJobTemplateSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) =>
+		isAllowedToAccessNewJobTemplateSettings({user}),
+	[LOOKUPS.LOCATIONS]: (user: IUserFullData) =>
 		isAllowedToAccessLocationsSettings({user}),
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]': (
-		user: IUserLightDataWithPermissions
+		user: IUserFullData
 	) => isAllowedToAccessEditOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessAddOfferLettersSettings({user}),
-	[SETTINGS_ROUTES.SECURITY]: (user: IUserLightDataWithPermissions) =>
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (user: IUserFullData) =>
+		isAllowedToAccessOfferLettersSettings({user}),
+	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
+		isAllowedToAccessAddOfferLettersSettings({user}),
+	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	// [SETTINGS_ROUTES.NOTIFICATION_SETTINGS]: (user: IUserLightDataWithPermissions) =>
-	// 	isAllowedToAccessNotificationSettings({user}),
-	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (
-		user: IUserLightDataWithPermissions
-	) => isAllowedToAccessThemeSettings({user})
+	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
+		isAllowedToAccessThemeSettings({user})
 };

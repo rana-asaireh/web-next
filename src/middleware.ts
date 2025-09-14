@@ -2,26 +2,23 @@ import createMiddleware from 'next-intl/middleware';
 import {type NextRequest, NextResponse} from 'next/server';
 import {
 	excludeLocaleFromPath,
-	redirectToPage,
-	isPageInList
+	isPageInList,
+	redirectToPage
 } from '@core-adapter/_lib/utils/general';
-import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
-import {handleMiddlewareRouting} from '@auth/_lib/utils/authorization-managment';
 import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
-import {isDynamicPublicPage} from '@auth/_lib/guards';
 import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {
-	ALLOWED_ROUTES,
-	EMAILS_PAGES,
-	OUTER_PAGES,
-	PUBLIC_PAGES
+	AUTH_ROUTES,
+	PROTECTED_MODULE_ROUTES
 } from '@auth/_lib/route-guard-containers';
 import {
 	LANGUAGES,
 	FETCH_API_INTERCEPTOR_PREFIX
 } from '@core-adapter/_lib/constant/general';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {ROUTES} from '@auth/_lib/constants/constants';
+import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -40,7 +37,10 @@ const middleware = async (
 		request.cookies.get('NEXT_LOCALE')?.value ||
 		LANGUAGES?.en?.abbreviation;
 	// Retrieve the current user cookie value
-	const currentUser = request.cookies.get('CURRENT_USER')?.value;
+	const currentUserCookieValue = request.cookies.get('CURRENT_USER')?.value;
+	const currentUser = JSON.parse(
+		currentUserCookieValue ?? 'null'
+	) as IUserLightData;
 	if (pathname.includes('/next-api')) {
 		return NextResponse.next();
 	}
@@ -57,61 +57,63 @@ const middleware = async (
 	}
 
 	if (pathname.includes(FETCH_API_INTERCEPTOR_PREFIX)) {
-		return apiInterceptor({locale, request, currentUser});
+		return apiInterceptor({
+			locale,
+			request,
+			currentUser: currentUserCookieValue
+		});
 	}
 
 	// Remove the locale from the pathname
 	pathname = excludeLocaleFromPath({locales, pathname});
 
 	// Check if the user is authenticated and the cookie is not expired
-	const isAuthenticated = currentUser && isAuthenticatedUser(currentUser);
+	const isAuthenticated = !!currentUser?.accessToken;
 
-	const isOuterPage = isPageInList({
-		pagesList: OUTER_PAGES,
+	const isAuthPage = isPageInList({
+		pagesList: AUTH_ROUTES,
 		pathname
 	}) as boolean;
-	const isPublicPages = isPageInList({
-		pagesList: PUBLIC_PAGES,
-		pathname
-	}) as boolean;
-	const isEmailPages = isPageInList({
-		pagesList: EMAILS_PAGES,
-		pathname
-	}) as boolean;
+
 	const isLandingPage = pathname === '' || pathname === '/';
-	const isAllowedDynamicPublicPage = isDynamicPublicPage({
-		pathname,
-		routeCheck: ALLOWED_ROUTES[pathname]
-	});
 
 	if (isLandingPage) {
 		return handleI18nRouting(request);
 	}
 
-	if (isAuthenticated) {
-		const user = currentUser ? JSON.parse(currentUser) : null;
-		const handleMiddlewareRoutingResponse = handleMiddlewareRouting({
+	const isProtectedRoute = PROTECTED_MODULE_ROUTES.some((route) =>
+		pathname.startsWith(route)
+	);
+
+	// If the user is authenticated and trying to access an auth route (like login or signup), redirect them to the appropriate page
+	// If the user is authenticated and trying to access a protected route, allow access
+	// If the user is unauthenticated and trying to access a protected route, redirect them to the login page
+	if (isAuthPage && isAuthenticated) {
+		const {type} = currentUser;
+
+		return redirectToPage({
 			url,
-			user,
 			locale,
-			isOuterPage,
-			pathname
+			target: getDefaultRoute({
+				type
+			})
 		});
-		if (handleMiddlewareRoutingResponse) {
-			return handleMiddlewareRoutingResponse;
-		}
 	} else {
-		// Check if the unauthenticated user is trying to access an inner page
-		if (
-			!isOuterPage &&
-			!isPublicPages &&
-			!isAllowedDynamicPublicPage &&
-			!isEmailPages
-		) {
+		const isAllowedAccessAuthRestrictedPagesRoutes =
+			process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
+		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage) {
 			return redirectToPage({
 				url,
 				locale,
-				target: PUBLIC_ROUTES.NOT_FOUND
+				target: ROUTES.NOT_FOUND
+			});
+		}
+
+		if (isProtectedRoute && !isAuthenticated) {
+			return redirectToPage({
+				url,
+				locale,
+				target: ROUTES.LOGIN
 			});
 		}
 	}

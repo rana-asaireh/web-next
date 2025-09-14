@@ -78,7 +78,7 @@ export interface Role {
 	translations?: ITranslations;
 }
 
-export type IUserLoginData = IJobseekerUserData | IAdminUserData;
+export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
 export interface IUserPermissionsContext {
 	permissions: string[] | undefined;
@@ -100,13 +100,6 @@ export interface IUserLightData
 	completed?: boolean;
 }
 
-export interface IUserLightDataWithPermissions extends IUserLightData {
-	permissions: string[];
-}
-
-export interface IEmployer extends IUserData {
-	employer_company: IEmployerCompany;
-}
 export interface IEmployerCompany {
 	_id: string;
 	name: string;

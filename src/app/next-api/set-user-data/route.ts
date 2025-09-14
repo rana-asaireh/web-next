@@ -1,9 +1,9 @@
 import {NextRequest, NextResponse} from 'next/server';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {cookies} from 'next/headers';
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
-	let currentUser: IUserLoginData | null = null;
+	let currentUser: IUserFullData | null = null;
 
 	try {
 		const data = await request.json();

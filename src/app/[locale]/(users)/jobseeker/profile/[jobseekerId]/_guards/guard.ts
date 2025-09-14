@@ -1,4 +1,4 @@
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 /**
  * Checks if the user is allowed to access employer search based on path and user details.
  * @param {object} params - The parameters including path and user.
@@ -9,7 +9,7 @@ import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interf
 export const isAllowedToAccessEmployerProfileShowProfile = ({
 	user: _user
 }: {
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): boolean => {
 	// if (user) {
 	// 	const {type, permissions} = user;
