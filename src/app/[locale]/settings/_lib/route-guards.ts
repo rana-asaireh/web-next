@@ -36,6 +36,4 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user})
-	// [SETTINGS_ROUTES.NOTIFICATION_SETTINGS]: (user: IUserFullData) =>
-	// 	isAllowedToAccessNotificationSettings({user}),
 };

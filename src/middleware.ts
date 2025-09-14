@@ -9,7 +9,7 @@ import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
 import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
 import {
-	AUTH_RESTRICTED_ROUTES,
+	AUTH_ROUTES,
 	PROTECTED_MODULE_ROUTES
 } from '@auth/_lib/route-guard-containers';
 import {
@@ -19,7 +19,7 @@ import {
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
-import {getDefaultRoute} from '@auth/_lib/guards';
+import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -72,7 +72,7 @@ const middleware = async (
 	const isAuthenticated = !!currentUser?.accessToken;
 
 	const isAuthRestrictedPage = isPageInList({
-		pagesList: AUTH_RESTRICTED_ROUTES,
+		pagesList: AUTH_ROUTES,
 		pathname
 	}) as boolean;
 

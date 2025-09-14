@@ -3,16 +3,15 @@ import {useRouter} from 'next/navigation';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {
-	isValidUser,
+	isAuthenticatedUser,
 	redirectToAuthorizedRoute
 } from '@auth/_lib/utils/authorization-managment';
 import {
 	ISignInPayload,
 	ISignInResponse
 } from '@auth/_lib/models/signin.interface';
-import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {useError} from '@bloovo/web-core/hooks';
-import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {Errors} from '@bloovo/web-core/models';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {
 	decryptUserData,
@@ -20,11 +19,7 @@ import {
 } from '@auth/_lib/utils/user-encryption';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
-export const useSignIn = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): {
+export const useSignIn = (): {
 	loading: boolean;
 	error: Errors | null;
 	signIn: ({
@@ -79,10 +74,8 @@ export const useSignIn = ({
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
 			const {type, completed} = userData as IUserLightData;
-			const isThisValidUserType = isValidUserType({type});
 			if (
-				isValidUser({
-					type,
+				isAuthenticatedUser({
 					accessToken,
 					refreshToken
 				})
@@ -105,9 +98,6 @@ export const useSignIn = ({
 					// TODO:: will back and will return later when added permission
 					// permissions
 				});
-			} else if (!isThisValidUserType) {
-				// TODO: will be removed when have jobseeker
-				throw new Errors({errors: t('not_user')});
 			}
 		} catch (error) {
 			setErrors(error as Error);

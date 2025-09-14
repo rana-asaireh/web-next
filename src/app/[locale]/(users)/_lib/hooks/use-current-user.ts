@@ -55,17 +55,16 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	});
 
 	useEffect(() => {
-		if (currentUser?.user) {
-			const decryptedUserData = decryptUserData({
-				user: currentUser?.user as string
-			});
-			if (decryptedUserData) {
-				setFullUserData(decryptedUserData);
-				const {roles} = decryptedUserData as IUserFullData;
-				const formattedPermissions = getAllUserPermissionNames({roles});
-				setCurrentUserPermissions(formattedPermissions);
-			}
-		}
+		if (!currentUser?.user) return;
+		const decryptedUserData = decryptUserData({
+			user: currentUser.user
+		});
+
+		if (!decryptedUserData) return;
+		setFullUserData(decryptedUserData);
+		const {roles} = decryptedUserData;
+		const formattedPermissions = getAllUserPermissionNames({roles});
+		setCurrentUserPermissions(formattedPermissions);
 	}, [currentUser?.user]);
 
 	useEffect(() => {

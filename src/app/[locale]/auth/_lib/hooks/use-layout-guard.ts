@@ -9,9 +9,9 @@ import {
 	getRouteWithLocale,
 	isPageInList
 } from '@core-adapter/_lib/utils/general';
-import {isAllowedToAccessProtectedRoute} from '../guards';
+import {isAllowedToAccessProtectedRoute} from '../utils/routes-management';
 import {locales} from '@/i18n/i18n-config';
-import {AUTH_RESTRICTED_ROUTES} from '../route-guard-containers';
+import {AUTH_ROUTES} from '../route-guard-containers';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
@@ -77,7 +77,7 @@ export const useLayoutGuard = ({
 		}) || pathnameWithoutLocale.startsWith('/public');
 
 	const isAuthRestrictedPage = isPathInPageList({
-		pageList: AUTH_RESTRICTED_ROUTES
+		pageList: AUTH_ROUTES
 	});
 
 	useLayoutEffect(() => {

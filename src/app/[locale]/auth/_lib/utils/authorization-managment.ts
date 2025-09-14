@@ -2,7 +2,6 @@ import {ROUTES} from '@auth/_lib/constants/constants';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
-import {isValidUserType} from '@users/_lib/utils/user-permissions';
 import {DEFAULT_ROUTES} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
@@ -10,7 +9,7 @@ import {
 	getRouteWithLocale
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
+import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 
 /**
  * Utility method to handle redirection based on user type and auth expiry.
@@ -21,18 +20,13 @@ export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
 	type
-	// permissions
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
 	completed?: boolean;
-	// permissions: {key: string}[];
 }): Promise<void> => {
-	const isValidUser =
-		!accessToken || !(await isAuthenticatedUser(accessToken));
-
-	if (!isValidUser) {
+	if (!accessToken) {
 		// If there's no user, no access token, or the token is expired, redirect to the login page
 		handleRouting({targetUrl: ROUTES.LOGIN, router});
 
@@ -74,7 +68,7 @@ const handleRouting = ({
 
 const removeUserCookie = async () => {
 	await fetchServerApi({
-		url: `/next-api/cookie?cookieName=CURRENT_USER`,
+		url: CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA,
 		options: {
 			method: 'DELETE'
 		},
@@ -98,16 +92,12 @@ export const logout = async (): Promise<void> => {
 	});
 };
 
-export const isValidUser = ({
-	type,
+export const isAuthenticatedUser = ({
 	accessToken,
 	refreshToken
 }: {
-	type: string;
 	accessToken?: string;
 	refreshToken?: string;
 }): boolean => {
-	const isAuthenticatedUser = !!accessToken && !!refreshToken;
-
-	return isAuthenticatedUser && isValidUserType({type});
+	return !!accessToken && !!refreshToken;
 };
