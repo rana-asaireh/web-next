@@ -6,10 +6,20 @@ import {IInfiniteDataResponse} from '@bloovo/web-core/ui';
 
 const NotificationsMenuList = ({
 	notificationsDocs,
-	isLoadingPaginatedData
+	isLoadingPaginatedData,
+	readNotification
 }: {
 	notificationsDocs: IInfiniteDataResponse<INotification>[];
 	isLoadingPaginatedData: boolean;
+	readNotification: ({
+		notificationId,
+		itemIndex,
+		parentIndex
+	}: {
+		notificationId: string;
+		itemIndex: number;
+		parentIndex: number;
+	}) => void;
 }): ReactNode => {
 	return (
 		<>
@@ -20,6 +30,7 @@ const NotificationsMenuList = ({
 						parentIndex={parentIndex}
 						itemIndex={itemIndex}
 						notification={item}
+						readNotification={readNotification}
 					/>
 				))
 			)}

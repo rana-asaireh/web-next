@@ -11,11 +11,21 @@ import useNotificationsItem from './hooks/use-notifications-item';
 const NotificationsMenuItem = ({
 	notification,
 	itemIndex,
-	parentIndex
+	parentIndex,
+	readNotification
 }: {
 	notification: INotification;
 	itemIndex: number;
 	parentIndex: number;
+	readNotification: ({
+		notificationId,
+		itemIndex,
+		parentIndex
+	}: {
+		notificationId: string;
+		itemIndex: number;
+		parentIndex: number;
+	}) => void;
 }): ReactNode => {
 	const [isHovered, setIsHovered] = useState(false);
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
@@ -28,7 +38,8 @@ const NotificationsMenuItem = ({
 		seen,
 		created_at
 	} = useNotificationsItem({
-		notification
+		notification,
+		readNotification
 	});
 
 	const openNotificationHandler = async () => {

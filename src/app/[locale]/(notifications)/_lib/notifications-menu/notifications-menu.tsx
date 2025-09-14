@@ -8,8 +8,11 @@ import {KbDrawer} from '@bloovo/web-core/ui';
 import {useDisclosure} from '@mantine/hooks';
 
 const NotificationsMenu = (): ReactNode => {
-	const {notificationCounter, isReceivingNotification, mutate} =
-		useNotifications();
+	const {
+		notificationCounter,
+		isReceivingNotification,
+		revalidateUnseenCounter
+	} = useNotifications();
 	const [
 		isNotificationDrawerOpened,
 		{open: openNotificationDrawer, close: closeNotificationDrawer}
@@ -17,9 +20,9 @@ const NotificationsMenu = (): ReactNode => {
 
 	useEffect(() => {
 		if (!isNotificationDrawerOpened) {
-			mutate();
+			revalidateUnseenCounter();
 		}
-	}, [isNotificationDrawerOpened]);
+	}, [isNotificationDrawerOpened, revalidateUnseenCounter]);
 
 	return (
 		<>
@@ -51,6 +54,7 @@ const NotificationsMenu = (): ReactNode => {
 			>
 				<NotificationsMenuListWrapper
 					notificationCounter={notificationCounter}
+					revalidateUnseenCounter={revalidateUnseenCounter}
 				/>
 			</KbDrawer>
 		</>

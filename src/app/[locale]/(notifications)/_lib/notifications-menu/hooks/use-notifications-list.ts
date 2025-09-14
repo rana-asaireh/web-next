@@ -5,9 +5,12 @@ import {
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import useInfiniteScrollData from '@core-adapter/_lib/hooks/use-infinite-scroll-data';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
-const useNotificationsList = (): IUseNotificationsListResponse => {
+const useNotificationsList = ({
+	revalidateUnseenCounter
+}: {
+	revalidateUnseenCounter: () => void;
+}): IUseNotificationsListResponse => {
 	const {
 		collectionDataPages,
 		isLoadingPaginatedData,
@@ -38,7 +41,7 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 					method: 'PUT'
 				}
 			);
-			await revalidateCountNotificationApi();
+			revalidateUnseenCounter();
 		} finally {
 			revalidateIsReadData({itemIndex, parentIndex});
 		}
@@ -91,17 +94,10 @@ const useNotificationsList = (): IUseNotificationsListResponse => {
 			await kbFetch(`${NOTIFICATIONS_APIS.READ_ALL_NOTIFICATIONS}`, {
 				method: 'PUT'
 			});
-			await revalidateCountNotificationApi();
+			revalidateUnseenCounter();
 		} finally {
 			revalidateAllAsRead();
 		}
-	};
-
-	const revalidateCountNotificationApi = async () => {
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS],
-			revalidate: true
-		});
 	};
 
 	return {

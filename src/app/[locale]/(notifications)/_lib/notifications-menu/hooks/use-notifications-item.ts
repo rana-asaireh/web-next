@@ -4,12 +4,21 @@ import {
 } from '@notifications/_lib/models/notifications.interface';
 import {useDisclosure} from '@mantine/hooks';
 import {useRouter} from 'next/navigation';
-import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
 
 const useNotificationsItem = ({
-	notification
+	notification,
+	readNotification
 }: {
 	notification: INotification;
+	readNotification: ({
+		notificationId,
+		itemIndex,
+		parentIndex
+	}: {
+		notificationId: string;
+		itemIndex: number;
+		parentIndex: number;
+	}) => void;
 }): IUseNotificationsItemResponse => {
 	const router = useRouter();
 
@@ -29,8 +38,6 @@ const useNotificationsItem = ({
 		notification_title,
 		created_at
 	} = notification || {};
-
-	const {readNotification} = useNotificationsList();
 
 	const openNotificationItem = async ({
 		itemIndex,

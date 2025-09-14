@@ -1,17 +1,17 @@
 import React, {ReactNode} from 'react';
 import {Flex, Text, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const NotificationsMenuListHeader = ({
 	isMarkAsReadShown,
-	notificationCounter
+	notificationCounter,
+	markAllNotificationsAsRead
 }: {
 	isMarkAsReadShown: boolean;
 	notificationCounter: number;
+	markAllNotificationsAsRead: () => void;
 }): ReactNode => {
-	const {markAllNotificationsAsRead} = useNotificationsList();
 	const t = useTranslations('notifications');
 
 	return (

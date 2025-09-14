@@ -1,7 +1,7 @@
 import {useSocket} from '@providers/socket-provider';
-import {useEffect, useState} from 'react';
-import {KeyedMutator} from 'swr';
+import {useEffect, useState, useCallback} from 'react';
 
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -9,7 +9,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 const useNotifications = (): {
 	isReceivingNotification: boolean;
 	notificationCounter: number;
-	mutate: KeyedMutator<{unseen_count: number}>;
+	revalidateUnseenCounter: () => void;
 } => {
 	const {socket} = useSocket();
 	const {userLightData} = useCurrentUserContext();
@@ -17,16 +17,23 @@ const useNotifications = (): {
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
 
-	const {data, mutate} = useKbFetch<{unseen_count: number}>({
+	const {data} = useKbFetch<{unseen_count: number}>({
 		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
 	});
 
-	const streamCounterNotification = () => {
-		setNotificationCounter((prev: number) => +prev + 1);
-		processingReceiveNotification();
-	};
+	const revalidateUnseenCounter = useCallback(() => {
+		revalidateByBaseApiKeys({
+			keysToRevalidate: [NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS],
+			revalidate: true
+		});
+	}, []);
 
 	useEffect(() => {
+		const streamCounterNotification = () => {
+			setNotificationCounter((prev: number) => +prev + 1);
+			processingReceiveNotification();
+		};
+
 		const userId = userLightData?._id;
 		if (!socket || !userId) return;
 		socket?.on(userId, streamCounterNotification);
@@ -34,7 +41,7 @@ const useNotifications = (): {
 		return () => {
 			socket?.off(userId, streamCounterNotification);
 		};
-	}, [socket]);
+	}, [socket, userLightData?._id]);
 
 	useEffect(() => {
 		if (data) {
@@ -54,7 +61,7 @@ const useNotifications = (): {
 	return {
 		notificationCounter,
 		isReceivingNotification,
-		mutate: mutate as KeyedMutator<{unseen_count: number}>
+		revalidateUnseenCounter
 	};
 };
 
