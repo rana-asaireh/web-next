@@ -113,7 +113,7 @@ export const useLayoutGuard = ({
 				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
 			);
 		}
-	}, [userFullData, pathname]);
+	}, [userFullData, pathname, isPublicRoute, isAuthRestrictedPage]);
 
 	return {
 		isAllowedToAccessRoute,
