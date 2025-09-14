@@ -6,6 +6,7 @@ export const getDefaultFilterButtonSchema = (): IKbButton => {
 		size: 'lg',
 		leftSection: <IconFilter size="16px" />,
 		rightSection: null,
+		radius: 'md',
 		variant: 'light'
 	};
 };
