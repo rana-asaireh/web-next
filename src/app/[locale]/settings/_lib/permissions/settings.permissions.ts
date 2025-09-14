@@ -1,250 +1,468 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {
 	isEmployerSystem,
+	isSiteEmployer,
 	isSiteManager,
 	isSiteMangerSystem
 } from '@users/_lib/utils/user-type';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
-	IS_VIEW_ACCESS_REQUEST_SETTINGS_PAGE: ({
+	isViewUserRolesSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
+	}),
+	isViewUserSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
+		const {delegation_feature} = websiteSettings || {};
+
+		return {
+			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
+			isVisible:
+				delegation_feature ||
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+					userPermissions: user.permissions || []
+				})
+		};
+	},
+	isViewGrantedUsersSettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {delegation_feature} = websiteSettings || {};
+
+		return {
+			isVisible: !!delegation_feature
+		};
+	},
+	isViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
+	}),
+	isViewAccessRequestSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 		const {sso_enabled} = websiteSettings || {};
 
-		return (
-			!!sso_enabled &&
-			hasPermissions({
-				requiredPermissions: [
-					USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_LIST
-				],
-				userPermissions
-			})
-		);
+		return {
+			isVisible:
+				!!sso_enabled &&
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_LIST
+					],
+					userPermissions
+				})
+		};
 	},
-	IS_VIEW_HIRING_PROGRAMS_SETTINGS_PAGE: ({
+	isViewHiringProgramsSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 		const {hiring_program_enabled} = websiteSettings || {};
 
-		return (
-			!!hiring_program_enabled &&
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.HIRING_PROGRAM_LIST],
-				userPermissions
-			})
-		);
+		return {
+			isVisible:
+				!!hiring_program_enabled &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.HIRING_PROGRAM_LIST],
+					userPermissions
+				})
+		};
 	},
-	IS_VIEW_DROPDOWN_VALUES_PAGE: ({
+	isViewOrganizationSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ORG_STRUCTURE_LIST]
+	}),
+	isViewDropdownValuesPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DROPDOWN_VALUES_LIST],
-				userPermissions: permissions
-			}) &&
-			(!websiteSettings?.multi_employer_enabled ||
-				!isEmployerSystem({user}))
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.DROPDOWN_VALUES_LIST
+					],
+					userPermissions: permissions
+				}) &&
+				(!websiteSettings?.multi_employer_enabled ||
+					!isEmployerSystem({user}))
+		};
 	},
-	IS_VIEW_INTERNAL_DATABASE_PAGE: ({
+	isViewExpectedMonthlySalarySettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {upload_cv_expected_salary_percentage_range_enabled} =
+			websiteSettings || {};
+
+		return {
+			isVisible: !!upload_cv_expected_salary_percentage_range_enabled
+		};
+	},
+	isViewCompaniesSettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {ENABLE_SHARE_WTIH_CLIENT_KEY} = websiteSettings || {};
+
+		return {
+			isVisible: !!ENABLE_SHARE_WTIH_CLIENT_KEY
+		};
+	},
+	isViewContractTypeSettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {enable_contract_type} = websiteSettings || {};
+
+		return {
+			isVisible: !!enable_contract_type
+		};
+	},
+	isViewInternalDatabasePage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 		const {internal_database} = websiteSettings || {};
 
-		return (
-			!!internal_database &&
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DROPDOWN_LIST],
-				userPermissions: permissions || []
-			})
-		);
+		return {
+			isVisible:
+				!!internal_database &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.DROPDOWN_LIST],
+					userPermissions: permissions || []
+				})
+		};
 	},
-	IS_VIEW_MULTI_EMPLOYER_SETTINGS_PAGE: ({
+	isViewMultiEmployerSettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
-		return isSiteManager({user}) && isSiteMangerSystem({user});
+		user: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: isSiteManager({user}) && isSiteMangerSystem({user})
+		};
 	},
-	IS_VIEW_ROUTING_DOCS_SETTINGS_PAGE: ({
+	isViewBannedCandidatesSettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {enable_banned_candidate_screen} = websiteSettings || {};
+
+		return {
+			isVisible: !!enable_banned_candidate_screen
+		};
+	},
+	isViewOfferSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.OFFER_LETTER_LIST,
+			USER_PERMISSIONS.OFFER_REQUISITION_CREATE,
+			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
+			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
+			USER_PERMISSIONS.SALARY_BENEFITS_LIST
+		]
+	}),
+	isViewOfferLetterSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST]
+	}),
+	isViewRoutingDocsSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {show_routing_docs} = websiteSettings || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_LIST],
-				userPermissions: user?.permissions
-			}) && !!show_routing_docs
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_LIST],
+					userPermissions: user?.permissions
+				}) && !!show_routing_docs
+		};
 	},
-	IS_VIEW_JOB_VACANCY_SETTINGS_PAGE: ({
+	isViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
+	}),
+	isViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
+			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
+			USER_PERMISSIONS.SALARY_BENEFITS_LIST
+		]
+	}),
+	isViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+	}),
+	isViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
+	}),
+	isViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
+	}),
+	isViewInterviewSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.INTERVIEW_EXTRA_FIELDS_LIST,
+			USER_PERMISSIONS.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST
+		]
+	}),
+	isViewInterviewFieldSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.INTERVIEW_EXTRA_FIELDS_LIST]
+	}),
+	isViewInterviewFaceToFaceSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST
+		]
+	}),
+	isViewJobVacancySettingsPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 		const {job_vacancy_approver_cycle_enabled} = websiteSettings || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [
-					USER_PERMISSIONS.JOB_VACANCY_REQUISITIONS_UPDATE
-				],
-				userPermissions: permissions || []
-			}) && !!job_vacancy_approver_cycle_enabled
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.JOB_VACANCY_REQUISITIONS_UPDATE
+					],
+					userPermissions: permissions || []
+				}) && !!job_vacancy_approver_cycle_enabled
+		};
 	},
-	IS_VIEW_ALERT_TEMPLATES_SETTINGS_PAGE: ({
+	isViewAlertTemplatesSettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.EMAIL_TEMPLATES_LIST],
-				userPermissions
-			}) && !isEmployerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.EMAIL_TEMPLATES_LIST
+					],
+					userPermissions
+				}) && !isEmployerSystem({user})
+		};
 	},
-	IS_VIEW_JOB_TEMPLATES_SETTINGS_PAGE: ({
+	isViewJobTemplatesSettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_LIST],
-				userPermissions
-			}) && !isSiteMangerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_LIST],
+					userPermissions
+				}) && !isSiteMangerSystem({user})
+		};
 	},
-	IS_VIEW_BRANDING_SETTINGS_PAGE: ({
+	isViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
+	}),
+	isViewStagesBuilderSettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.STAGE_BUILDER_LIST,
+			USER_PERMISSIONS.STAGE_BUILDER_CREATE,
+			USER_PERMISSIONS.STAGE_BUILDER_UPDATE,
+			USER_PERMISSIONS.STAGE_BUILDER_DELETE
+		],
+		isVisible: isSiteEmployer({user})
+	}),
+	isViewBrandingSettingsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [
-					USER_PERMISSIONS.THEME_SETTINGS_LIST,
-					USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST
-				],
-				userPermissions
-			}) && !isEmployerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.THEME_SETTINGS_LIST,
+						USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST
+					],
+					userPermissions
+				}) && !isEmployerSystem({user})
+		};
 	},
-	IS_VIEW_INVIEWS_SETTINGS_PAGE: ({
+	isViewQuestionsBuilderPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.QUESTIONNAIRE_LIST]
+	}),
+	isViewEvaluationFormsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LIST]
+	}),
+	isViewEvaluationFormLayoutsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST]
+	}),
+	isViewEvaluationFormThemePage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_THEME_LIST]
+	}),
+	isViewInviewsSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 		const {inviews_settings} = websiteSettings || {};
 
-		return (
-			!isEmployerSystem({user}) &&
-			!!inviews_settings?.enabled &&
-			hasPermissions({
-				requiredPermissions: [
-					USER_PERMISSIONS.INVIEWS_TARGETED_PROFILE_LIST
-				],
-				userPermissions: permissions || []
-			})
-		);
+		return {
+			isVisible:
+				!isEmployerSystem({user}) &&
+				!!inviews_settings?.enabled &&
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.INVIEWS_TARGETED_PROFILE_LIST
+					],
+					userPermissions: permissions || []
+				})
+		};
 	},
-	IS_VIEW_REMINDERS_SETTINGS_PAGE: ({
+	isViewSurveyBuilderPage: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.SURVEY_LIST,
+			USER_PERMISSIONS.SURVEY_LAYOUTS_LIST,
+			USER_PERMISSIONS.SURVEY_THEME_LIST
+		]
+	}),
+	isViewSurveyBuilderListPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SURVEY_LIST]
+	}),
+	isViewSurveyBuilderLayoutPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SURVEY_LAYOUTS_LIST]
+	}),
+	isViewSurveyBuilderThemePage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SURVEY_THEME_LIST]
+	}),
+	isViewVisaManagementSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST]
+	}),
+	isViewRemindersSettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_LIST],
-				userPermissions
-			}) && !isEmployerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_LIST],
+					userPermissions
+				}) && !isEmployerSystem({user})
+		};
 	},
-	IS_VIEW_DICTIONARY_SETTINGS_PAGE: ({
+	isViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.JOB_EXTRA_FIELDS_LIST]
+	}),
+	isViewExportableFieldsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
+	}),
+	isViewJobPostExportableFieldsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
+	}),
+	isViewJobApplicationExportableFieldsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
+	}),
+	isViewSortingCriteriaSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SCORING_CRITERIA]
+	}),
+	isViewDictionarySettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DICTIONARY_LIST],
-				userPermissions
-			}) && !isEmployerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.DICTIONARY_LIST],
+					userPermissions
+				}) && !isEmployerSystem({user})
+		};
 	},
-	IS_VIEW_AUDIT_LOG_SETTINGS_PAGE: ({
+	isViewAssessmentBuilderPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ASSESSMENTS_LIST]
+	}),
+	isViewAuditLogSettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.AUDIT_LOG_LIST],
-				userPermissions
-			}) && !isEmployerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.AUDIT_LOG_LIST],
+					userPermissions
+				}) && !isEmployerSystem({user})
+		};
 	},
-	IS_VIEW_AUDIT_SECURITY_SETTINGS_PAGE: ({
+	isViewAuditSecuritySettingsPage: ({
 		user
 	}: {
-		user: IUserLoginData;
-	}): boolean => {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.AUDIT_LOG_SECURITY_LIST],
-				userPermissions
-			}) && !isEmployerSystem({user})
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [
+						USER_PERMISSIONS.AUDIT_LOG_SECURITY_LIST
+					],
+					userPermissions
+				}) && !isEmployerSystem({user})
+		};
 	}
 };

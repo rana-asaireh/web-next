@@ -7,18 +7,14 @@ import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 
 const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({
 	children,
-	subItems,
-	isLoadingSideNav
+	subItems
 }) => {
 	return (
 		<Container fluid m="0" p="md">
 			{subItems?.length ? (
 				<Flex gap="md">
 					<Card visibleFrom="md" p="0" w="100%" maw={276}>
-						<KbSubSideNavigationLinks
-							isLoadingSideNav={isLoadingSideNav}
-							navList={subItems}
-						/>
+						<KbSubSideNavigationLinks navList={subItems} />
 					</Card>
 					<Box w="100%">{children}</Box>
 				</Flex>

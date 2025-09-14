@@ -1,23 +1,25 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const AGENCY_PERMISSIONS = {
-	IS_VIEW_AGENCY_PAGE: ({
+	isViewAgencyPage: ({
 		user,
 		websiteSettings
 	}: {
-		user: IUserLoginData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
-	}): boolean => {
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 
-		return (
-			hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.AGENCY_LIST],
-				userPermissions: permissions
-			}) && !websiteSettings?.multi_employer_enabled
-		);
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.AGENCY_LIST],
+					userPermissions: permissions
+				}) && !websiteSettings?.multi_employer_enabled
+		};
 	}
 };

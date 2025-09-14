@@ -1,5 +1,5 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 import {
 	isSiteEmployer,
@@ -16,10 +16,13 @@ import {
 export const isAllowedToAccessDashboardJobRequisitions = ({
 	user
 }: {
-	user?: IUserLoginData;
+	user?: IUserFullData;
 }): boolean => {
 	if (user) {
 		const {permissions} = user;
+		const {requiredPermissions} =
+			DASHBOARD_PERMISSIONS.isViewAdminDashboardJobRequisitionsPage() ||
+			{};
 
 		return (
 			isSuperAdmin({userPermissions: permissions}) ||
@@ -29,11 +32,11 @@ export const isAllowedToAccessDashboardJobRequisitions = ({
 			isSiteEmployer({
 				user
 			}) ||
-			hasPermissions({
-				userPermissions: permissions,
-				requiredPermissions:
-					DASHBOARD_PERMISSIONS.VIEW_ADMIN_DASHBOARD_JOB_REQUISITIONS_PAGE
-			})
+			(!!requiredPermissions &&
+				hasPermissions({
+					userPermissions: permissions,
+					requiredPermissions
+				}))
 		);
 	}
 

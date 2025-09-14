@@ -1,11 +1,11 @@
 import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const JOBS_ROUTES = {
-	JOBS: (user?: IUserLoginData): string => {
+	JOBS: (user?: IUserFullData): string => {
 		const {roles: userRoles, permissions} = user || {};
 		if (userRoles) {
 			if (

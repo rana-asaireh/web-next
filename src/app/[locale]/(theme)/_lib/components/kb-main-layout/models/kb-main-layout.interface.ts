@@ -16,14 +16,12 @@ export interface INavItem {
 export interface IKbMainLayoutProps {
 	children: React.ReactNode;
 	subItems?: INavItem[];
-	isLoadingSideNav?: boolean;
 }
 
 export interface IKbMainLayoutChildProps {
 	navList: INavItem[];
 	isNavbarOpened?: boolean;
 	subItems?: INavItem[];
-	isLoadingSideNav?: boolean;
 }
 
 export interface NavLinkItemProps {

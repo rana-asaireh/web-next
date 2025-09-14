@@ -33,12 +33,12 @@ import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permi
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
 import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
-import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 import {MULTI_EMPLOYER_PERMISSIONS} from '@multi-employer/_lib/permissions/multi-employer.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {CANDIDATE_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
+import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -46,7 +46,7 @@ export const getMainSideNavLinks = ({
 	websiteSettings
 }: {
 	t: ITranslateFunction;
-	user: IUserFullData;
+	user?: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	// The item will be displayed if any of the following conditions are true:
@@ -54,47 +54,53 @@ export const getMainSideNavLinks = ({
 	// - The current user's permissions satisfy requiredPermissions
 	// - The current user's roles satisfy requiredRoles
 	// - isVisible is set to true
+	if (!user) return [];
 
 	return [
+		...mainSideNavLinkAdminUser({t, websiteSettings, user: user!}),
+		...mainSideNavLinkJobSeekerUser({t, websiteSettings}),
+		...mainSideNavLinksSystemUser({t, user}),
+		...mainSideNavLinkAgencyUser({t, user})
+	];
+};
+
+//TODO: to be filled later
+export const mainSideNavLinksSystemUser = ({
+	t: _t,
+	user: _user
+}: {
+	t: ITranslateFunction;
+	user?: IUserFullData;
+}): INavItem[] => {
+	return [];
+};
+
+export const mainSideNavLinkAgencyUser = ({
+	t,
+	user
+}: {
+	t: ITranslateFunction;
+	user?: IUserFullData;
+}): INavItem[] => {
+	return [
 		{
-			label: t('dashboard'),
-			icon: IconDashboard,
-			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.isViewDashboardPage(user),
-			routesToActivate: [
-				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
-				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
-				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS
-			]
-		},
-		{
-			label: t('jobs'),
-			icon: IconBriefcase,
-			route: JOBS_ROUTES.JOBS(user),
-			requiredPermissions: JOBS_PERMISSIONS.VIEW_JOBS_PAGE_PERMISSIONS,
-			isVisible: JOBS_PERMISSIONS.IS_VIEW_JOBS_PAGE({
-				user
-			}),
-			routesToActivate: [
-				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
-				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
-				ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS,
-				ADMIN_JOBS_ROUTES.PUBLISHED_JOBS,
-				ADMIN_JOBS_ROUTES.INTERVIEWS,
-				ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
-				ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED,
-				ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
-				ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
-				ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
-				ADMIN_JOBS_ROUTES.DETAILS,
-				ADMIN_JOBS_ROUTES.SHARED_PROFILES,
-				ADMIN_JOBS_ROUTES.SHARED_OFFERS,
-				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
-				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
-				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS
-			]
-		},
+			label: t('agency_profile'),
+			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
+			routesToActivate: [],
+			icon: IconUser,
+			allowedUserTypes: [USER_TYPE.AGENCY]
+		}
+	];
+};
+
+export const mainSideNavLinkJobSeekerUser = ({
+	t,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => {
+	return [
 		{
 			label: t('profile'),
 			icon: IconUser,
@@ -128,20 +134,71 @@ export const getMainSideNavLinks = ({
 				JOBSEEKER_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE,
 				JOBSEEKER_SETTINGS_ROUTES.LOGIN_ACTIVITY
 			]
+		}
+	];
+};
+
+export const mainSideNavLinkAdminUser = ({
+	t,
+	websiteSettings,
+	user
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+	user: IUserFullData;
+}): INavItem[] => {
+	return [
+		{
+			label: t('dashboard'),
+			icon: IconDashboard,
+			route: DASHBOARD_ROUTES.DASHBOARD(user),
+			...DASHBOARD_PERMISSIONS.isViewDashboardPage(user),
+			routesToActivate: [
+				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
+				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
+				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS
+			]
+		},
+		{
+			label: t('jobs'),
+			icon: IconBriefcase,
+			route: JOBS_ROUTES.JOBS(user),
+			...JOBS_PERMISSIONS.isViewJobsPage({
+				user
+			}),
+			routesToActivate: [
+				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
+				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
+				ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS,
+				ADMIN_JOBS_ROUTES.PUBLISHED_JOBS,
+				ADMIN_JOBS_ROUTES.INTERVIEWS,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
+				ADMIN_JOBS_ROUTES.DETAILS,
+				ADMIN_JOBS_ROUTES.SHARED_PROFILES,
+				ADMIN_JOBS_ROUTES.SHARED_OFFERS,
+				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
+				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
+				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
+				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS
+			]
 		},
 		{
 			label: t('folders'),
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
-			requiredPermissions: [USER_PERMISSIONS.FOLDERS_LIST],
-			routesToActivate: []
+			routesToActivate: [],
+			...FOLDERS_PERMISSIONS.isViewFolderPage()
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			isVisible: AGENCY_PERMISSIONS.IS_VIEW_AGENCY_PAGE({
+			...AGENCY_PERMISSIONS.isViewAgencyPage({
 				user,
 				websiteSettings
 			})
@@ -150,19 +207,17 @@ export const getMainSideNavLinks = ({
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			requiredPermissions: [USER_PERMISSIONS.CANDIDATE_SEARCH_LIST],
-			requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key],
+			...CANDIDATE_SEARCH_PERMISSIONS.isViewCandidateSearchPage(),
 			routesToActivate: []
 		},
 		{
 			label: t('career_fair_events'),
 			route: CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST,
 			icon: IconSchool,
-			isVisible:
-				CAREER_FAIR_EVENTS_PERMISSIONS.IS_VIEW_CAREER_FAIR_EVENTS_PAGE({
-					user,
-					websiteSettings
-				}),
+			...CAREER_FAIR_EVENTS_PERMISSIONS.isViewCareerFairEventsPage({
+				user,
+				websiteSettings
+			}),
 			routesToActivate: []
 		},
 		{
@@ -172,10 +227,9 @@ export const getMainSideNavLinks = ({
 				permissions: user?.permissions || []
 			}),
 			icon: IconBuilding,
-			isVisible:
-				MULTI_EMPLOYER_PERMISSIONS.IS_VIEW_MULTI_EMPLOYER_COMPANY_PAGE({
-					user
-				}),
+			...MULTI_EMPLOYER_PERMISSIONS.isViewMultiEmployerCompanyPage({
+				user
+			}),
 			routesToActivate: []
 		},
 		{
@@ -185,37 +239,6 @@ export const getMainSideNavLinks = ({
 			routesToActivate: [SETTINGS_ROUTES.SECURITY],
 			allowedUserTypes: [USER_TYPE.ADMIN],
 			requiredPermissions: []
-		},
-		...mainSideNavLinksSystemUser({t, user}),
-		...mainSideNavLinkAgencyUser({t, user})
-	];
-};
-
-//TODO: to be filled later
-export const mainSideNavLinksSystemUser = ({
-	t: _t,
-	user: _user
-}: {
-	t: ITranslateFunction;
-	user: IUserFullData;
-}): INavItem[] => {
-	return [];
-};
-
-export const mainSideNavLinkAgencyUser = ({
-	t,
-	user
-}: {
-	t: ITranslateFunction;
-	user: IUserFullData;
-}): INavItem[] => {
-	return [
-		{
-			label: t('agency_profile'),
-			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
-			routesToActivate: [],
-			icon: IconUser,
-			allowedUserTypes: [USER_TYPE.AGENCY]
 		}
 	];
 };

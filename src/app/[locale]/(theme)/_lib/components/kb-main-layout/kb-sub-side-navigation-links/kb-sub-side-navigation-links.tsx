@@ -10,11 +10,9 @@ import {
 } from '@theme/_lib/constants/theme.constant';
 
 const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
-	navList,
-	isLoadingSideNav
+	navList
 }) => {
 	const {isLoading} = useLoggedInUserPermissions();
-	const isLoadingFinal = isLoading || isLoadingSideNav;
 
 	return (
 		<ScrollArea
@@ -23,10 +21,10 @@ const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 			overscrollBehavior="none"
 			h={`calc(100vh - (${HEADER_HEIGHT}px + ${MAIN_CONTENT_PADDING}px))`}
 		>
-			{isLoadingFinal && (
+			{isLoading && (
 				<KbSubSideNavLinksLoading navListLength={navList.length} />
 			)}
-			{!isLoadingFinal &&
+			{!isLoading &&
 				navList?.map((navItem, index) => {
 					return (
 						<Box key={`${navItem.label}-${index}`}>

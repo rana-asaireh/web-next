@@ -1,11 +1,11 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 import {
 	isSiteEmployer,
 	isSiteManager,
 	isSuperAdmin
 } from '@users/_lib/utils/user-type';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access job analytics dashboard based on user details.
@@ -16,10 +16,12 @@ import {
 export const isAllowedToAccessDashboardJobAnalytics = ({
 	user
 }: {
-	user?: IUserLoginData;
+	user?: IUserFullData;
 }): boolean => {
 	if (user) {
 		const {permissions} = user;
+		const {requiredPermissions} =
+			DASHBOARD_PERMISSIONS.isViewAdminDashboardJobAnalyticsPage() || {};
 
 		return (
 			isSuperAdmin({userPermissions: permissions}) ||
@@ -29,11 +31,11 @@ export const isAllowedToAccessDashboardJobAnalytics = ({
 			isSiteEmployer({
 				user
 			}) ||
-			hasPermissions({
-				userPermissions: permissions,
-				requiredPermissions:
-					DASHBOARD_PERMISSIONS.VIEW_ADMIN_DASHBOARD_JOB_ANALYTICS_PAGE
-			})
+			(!!requiredPermissions &&
+				hasPermissions({
+					userPermissions: permissions,
+					requiredPermissions
+				}))
 		);
 	}
 
