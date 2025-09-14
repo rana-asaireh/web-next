@@ -16,7 +16,7 @@ import {
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/constant';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/constant';
@@ -26,7 +26,7 @@ export const getMainSideNavLinks = ({
 	user
 }: {
 	t: ITranslateFunction;
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): INavItem[] => {
 	return [
 		{
