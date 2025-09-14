@@ -1,6 +1,7 @@
 'use client';
 
 import {
+	ActionIcon,
 	Button,
 	Input,
 	InputBase,
@@ -8,7 +9,11 @@ import {
 	MantineThemeComponent
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
-import {buttonVariables, inputVariables} from './theme.constant';
+import {
+	actionIconVariables,
+	buttonVariables,
+	inputVariables
+} from './theme.constant';
 
 /**
  * Customize Mantine Button
@@ -16,7 +21,7 @@ import {buttonVariables, inputVariables} from './theme.constant';
 export const customizeMantineButton = (): MantineThemeComponent =>
 	Button.extend({
 		defaultProps: {
-			size: BREAK_POINTS.MD
+			size: BREAK_POINTS.LG
 		},
 		styles: {
 			label: {
@@ -72,5 +77,25 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 			}
 
 			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Action Button
+ */
+export const customizeMantineActionButton = (): MantineThemeComponent =>
+	ActionIcon.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size as string)
+			) {
+				return actionIconVariables[props.size]();
+			}
+
+			return {root: {}};
 		}
 	});
