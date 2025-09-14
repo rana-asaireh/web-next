@@ -1,7 +1,5 @@
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {getDefaultRoute} from '@auth/_lib/guards';
-import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {locales} from '@/i18n/i18n-config';
 import {isValidUserType} from '@users/_lib/utils/user-permissions';
@@ -9,8 +7,7 @@ import {DEFAULT_ROUTES} from '@auth/_lib/route-guard-containers';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	excludeLocaleFromPath,
-	getRouteWithLocale,
-	redirectToPage
+	getRouteWithLocale
 } from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {isAuthenticatedUser} from '@core-adapter/_lib/utils/client-storage-management';
@@ -99,59 +96,6 @@ export const logout = async (): Promise<void> => {
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();
 	});
-};
-
-/*
- * This function is responsible for specific cases:
- *
- * 1. If the user is authenticated and didn't complete registration form keep redirecting him to the registration form.
- * 2. If the user is authenticated and completed the registration form this user shouldn't access registration form again and should be directed to his default page.
- * 3. If the user is authenticated and trying to access an auth restricted page, redirect them to the default route.
- * 4. Check if the authenticated user is allowed to access the route if not redirect him to 404 page.
- * */
-export const handleMiddlewareRouting = ({
-	url,
-	user,
-	locale,
-	isAuthRestrictedPage,
-	pathname: _pathname
-}: {
-	url: URL;
-	user: IUserLightData;
-	locale: string;
-	isAuthRestrictedPage: boolean;
-	pathname: string;
-}): Response | undefined => {
-	const {type, completed} = user;
-	// TODO:: will back after set permissions in the system
-	// 	const isRegistrationPage =
-	// ${ROUTES.EMPLOYER_COMPLETE_REGISTRATION}.includes(pathname);
-	// const isRegistrationPageCompleteCheckPoint =
-	// ${ROUTES.EMPLOYER_COMPLETE_REGISTRATION_CHECKPOINT}.includes(
-	// pathname
-	// );
-	// const extractedPermissionsKeys = extractUserPermissionsKeys({permissions});
-	const isThisUserTypeHasCompleteRegistration = [
-		USER_TYPE.JOBSEEKER
-	].includes(type as USER_TYPE);
-
-	// handle user redirection based on completed status
-	if (!completed && !isThisUserTypeHasCompleteRegistration) {
-		//  If the user is authenticated and didn't complete registration form
-		//  keep redirecting him to the registration form.
-	}
-
-	// If the user is authenticated and trying to access an outer page, redirect them to the default route
-	if (isAuthRestrictedPage) {
-		return redirectToPage({
-			url,
-			locale,
-			target: getDefaultRoute({
-				type
-				// permissions: extractedPermissionsKeys
-			})
-		});
-	}
 };
 
 export const isValidUser = ({

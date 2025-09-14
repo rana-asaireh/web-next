@@ -5,7 +5,6 @@ import {
 	isPageInList,
 	redirectToPage
 } from '@core-adapter/_lib/utils/general';
-import {handleMiddlewareRouting} from '@auth/_lib/utils/authorization-managment';
 import {getRouting} from '@/i18n/routing';
 import {locales} from '@/i18n/i18n-config';
 import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
@@ -20,6 +19,7 @@ import {
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
+import {getDefaultRoute} from '@auth/_lib/guards';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -89,20 +89,16 @@ const middleware = async (
 	// If the user is authenticated and trying to access an auth route (like login or signup), redirect them to the appropriate page
 	// If the user is authenticated and trying to access a protected route, allow access
 	// If the user is unauthenticated and trying to access a protected route, redirect them to the login page
-	if (
-		(isProtectedRoute && isAuthenticated) ||
-		(isAuthRestrictedPage && isAuthenticated)
-	) {
-		const handleMiddlewareRoutingResponse = handleMiddlewareRouting({
+	if (isAuthRestrictedPage && isAuthenticated) {
+		const {type} = currentUser;
+
+		return redirectToPage({
 			url,
-			user: currentUser,
 			locale,
-			isAuthRestrictedPage,
-			pathname
+			target: getDefaultRoute({
+				type
+			})
 		});
-		if (handleMiddlewareRoutingResponse) {
-			return handleMiddlewareRoutingResponse;
-		}
 	} else {
 		const isAllowedAccessAuthRestrictedPagesRoutes =
 			process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
