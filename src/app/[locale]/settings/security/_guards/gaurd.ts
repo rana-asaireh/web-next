@@ -1,4 +1,4 @@
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access settings-security based on path and user details.
@@ -10,7 +10,7 @@ import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interf
 export const isAllowedToAccessPasswordAndSecurity = ({
 	user: _user
 }: {
-	user: IUserLightDataWithPermissions;
+	user: IUserFullData;
 }): boolean => {
 	// if (user) {
 	// 	const {type} = user;

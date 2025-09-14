@@ -95,7 +95,3 @@ export interface IUserLightData
 	> {
 	completed?: boolean;
 }
-
-export interface IUserLightDataWithPermissions extends IUserLightData {
-	permissions: string[];
-}
