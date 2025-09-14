@@ -1,7 +1,6 @@
 'use client';
 
 import {io, Socket} from 'socket.io-client';
-import {getCurrentUser} from '@users/_lib/utils/users-management';
 
 const SOCKET_URL = process.env.NEXT_PUBLIC_API_SERVER?.replace(
 	/\/api$/,
@@ -17,10 +16,11 @@ export const socket: Socket = io(SOCKET_URL, {
 	reconnectionDelay: 1000
 });
 
-export const connectSocket = async (): Promise<void> => {
-	const currentUser = await getCurrentUser();
-	const accessToken = currentUser?.accessToken;
-
+export const connectSocket = async ({
+	accessToken
+}: {
+	accessToken: string;
+}): Promise<void> => {
 	if (socket.connected) {
 		return;
 	}

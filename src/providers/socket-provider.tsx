@@ -44,13 +44,18 @@ export const SocketProvider = ({
 	}, []);
 	useEffect(() => {
 		if (!userLightData?._id) return;
-		connectSocket();
+		connectSocket({accessToken: userLightData?.accessToken});
 		bindSocketEvents();
 
 		return () => {
 			cleanupSocketEvents();
 		};
-	}, [userLightData?._id, bindSocketEvents, cleanupSocketEvents]);
+	}, [
+		userLightData?._id,
+		bindSocketEvents,
+		cleanupSocketEvents,
+		userLightData?.accessToken
+	]);
 
 	return (
 		<SocketContext.Provider value={{socket, isConnected}}>
