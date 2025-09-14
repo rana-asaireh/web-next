@@ -1,6 +1,7 @@
 import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 import {IUseLoggedInUserPermissionsReturn} from '@users/_lib/models/roles-permissions.interface';
 import {getUserFixedRolesNames} from '../utils/user-roles';
+import {IRole} from '../models/user-data.interface';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
