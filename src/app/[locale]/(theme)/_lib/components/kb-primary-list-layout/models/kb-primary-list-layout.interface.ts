@@ -4,16 +4,16 @@ import {ReactNode} from 'react';
 
 export interface IKbPrimaryListLayoutProps {
 	children: ReactNode;
-	headerRightChildren: ReactNode;
+	headerRightChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	error?: Errors | null;
 	isLoading?: boolean;
 	page?: number;
 	pages?: number;
-	docsLength?: number;
+	totalDocs?: number;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
-	headerRightChildren: ReactNode;
+	headerRightChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	searchParamsUrl: Record<string, string | string[]>;
 }

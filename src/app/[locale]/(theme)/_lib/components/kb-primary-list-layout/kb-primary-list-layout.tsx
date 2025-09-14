@@ -2,18 +2,19 @@
 
 import React from 'react';
 import {useSearchParams} from 'next/navigation';
-import {useTranslations} from 'next-intl';
 import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {KbBlockquoteMessage, KbNoResult} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {
 	HEADER_HEIGHT,
 	MAIN_CONTENT_PADDING
 } from '@theme/_lib/constants/theme.constant';
 import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
+import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
+import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-record-found';
 
 /**
  * KbPrimaryListLayout - A reusable layout component for base list pages
@@ -31,7 +32,7 @@ import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
  * @param page - Current page number for pagination
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
- * @param docsLength - Number of documents/items in the current result set
+ * @param totalDocs - Number of documents/items in the current result set
  *
  * example usage:
  * ```tsx
@@ -42,7 +43,7 @@ import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
  * page={page}
  * pages={pages}
  * isLoading={loading}
- * docsLength={docs.length}
+ * totalDocs={docs.length}
  * >
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
@@ -57,14 +58,14 @@ const KbPrimaryListLayout = ({
 	page,
 	pages,
 	isLoading,
-	docsLength
+	totalDocs
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
-	const t = useTranslations('core');
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
+	const isSearching = !!searchParamsUrl.search;
 
 	return (
 		<Stack
@@ -78,9 +79,9 @@ const KbPrimaryListLayout = ({
 
 			{children}
 
-			{!isLoading && !docsLength && (
+			{!isLoading && !totalDocs && (
 				<Box h="70vh">
-					<KbNoResult label={t('no_result_found')} />
+					{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}
 				</Box>
 			)}
 			{!!pages && !!page && (
