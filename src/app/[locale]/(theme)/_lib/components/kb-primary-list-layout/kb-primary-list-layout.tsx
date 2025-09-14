@@ -25,7 +25,7 @@ import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrappe
  * - Pagination controls
  * - Error and empty state handling
  *
- * @param headerRightChildren - Custom components to render in the header's right section
+ * @param headerChildren - Custom components to render in the header's right section
  * @param children - Main content to be displayed (usually a list of items)
  * @param filterSchemaProps - Configuration for the filter functionality in the header
  * @param error - Error object containing error messages to display
@@ -37,7 +37,7 @@ import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrappe
  * example usage:
  * ```tsx
  * <KbPrimaryListLayout
- *  headerRightChildren={<AddButton />}
+ *  headerChildren={<AddButton />}
  * filterSchemaProps={filterConfig}
  * error={error}
  * page={page}
@@ -51,7 +51,7 @@ import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrappe
  */
 
 const KbPrimaryListLayout = ({
-	headerRightChildren,
+	headerSecondaryChildren,
 	children,
 	filterSchemaProps,
 	error,
@@ -65,14 +65,16 @@ const KbPrimaryListLayout = ({
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
-	const isSearching = !!searchParamsUrl.search;
+
+	// Determine if a search is being performed based on the presence of search parameters
+	const isSearching = !!searchParamsUrl.term;
 
 	return (
 		<Stack
 			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
 		>
 			<KbPrimaryListLayoutHeader
-				headerRightChildren={headerRightChildren}
+				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
 			/>

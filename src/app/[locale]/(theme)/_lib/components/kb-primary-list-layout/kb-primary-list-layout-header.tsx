@@ -7,7 +7,7 @@ import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-fi
 import {IKbPrimaryListLayoutHeaderProps} from './models/kb-primary-list-layout.interface';
 
 const KbPrimaryListLayoutHeader = ({
-	headerRightChildren,
+	headerSecondaryChildren,
 	filterSchemaProps,
 	searchParamsUrl
 }: IKbPrimaryListLayoutHeaderProps): React.ReactNode => {
@@ -32,7 +32,7 @@ const KbPrimaryListLayoutHeader = ({
 				)}
 			</Flex>
 
-			{headerRightChildren && (
+			{headerSecondaryChildren && (
 				<Box w={{base: '100%', md: 'auto'}}>
 					<Flex
 						align="start"
@@ -41,7 +41,7 @@ const KbPrimaryListLayoutHeader = ({
 						gap="sm"
 						w="100%"
 					>
-						{headerRightChildren}
+						{headerSecondaryChildren}
 					</Flex>
 				</Box>
 			)}
