@@ -60,11 +60,7 @@ export const getMainSideNavLinks = ({
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user as IUserLoginData),
-			requiredPermissions:
-				DASHBOARD_PERMISSIONS.VIEW_DASHBOARD_PAGE_PERMISSIONS,
-			isVisible: DASHBOARD_PERMISSIONS.IS_VIEW_DASHBOARD_PAGE({
-				user
-			}),
+			...DASHBOARD_PERMISSIONS.isViewDashboardPage(user),
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,

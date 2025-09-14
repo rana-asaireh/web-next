@@ -1,6 +1,7 @@
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {isSiteEmployer, isSiteManager} from '@users/_lib/utils/user-type';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 const ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE: string[] = [
 	USER_PERMISSIONS.DASHBOARD_VIEW,
@@ -40,24 +41,20 @@ const ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE: string[] = [
 ];
 
 export const DASHBOARD_PERMISSIONS = {
-	VIEW_DASHBOARD_PAGE_PERMISSIONS: [
-		...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
-		...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
-		...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
-		USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
-		USER_PERMISSIONS.SITE_MANAGER_ADMIN,
-		USER_PERMISSIONS.EMPLOYER_ADMIN,
-		USER_PERMISSIONS.SUPER_ADMIN
-	],
-	IS_VIEW_DASHBOARD_PAGE: ({user}: {user: IUserLoginData}): boolean => {
-		return (
-			isSiteManager({
-				user
-			}) ||
-			isSiteEmployer({
-				user
-			})
-		);
+	isViewDashboardPage: (user: IUserLoginData): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
+				...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
+				...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
+				USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+				USER_PERMISSIONS.SITE_MANAGER_ADMIN,
+				USER_PERMISSIONS.EMPLOYER_ADMIN,
+				USER_PERMISSIONS.SUPER_ADMIN
+			],
+			isVisible: isSiteManager({user}) || isSiteEmployer({user}),
+			requiredRoles: []
+		};
 	},
 	VIEW_ADMIN_DASHBOARD_JOB_ANALYTICS_PAGE:
 		ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
