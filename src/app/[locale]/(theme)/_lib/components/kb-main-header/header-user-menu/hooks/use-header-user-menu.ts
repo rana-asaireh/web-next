@@ -3,7 +3,7 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
 	IJobseekerUserData,
-	IUserLoginData
+	IUserFullData
 } from '@users/_lib/models/user-data.interface';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
@@ -18,13 +18,13 @@ import {getUserRoles} from '@/app/[locale]/(users)/_lib/utils/user-roles';
  * profile completion status, and system-wide feature flags. It also formats
  * the display of user roles for admin users.
  *
- * @param {IUserLoginData} [props.user] - The logged-in user's data.
+ * @param {IUserFullData} [props.user] - The logged-in user's data.
  * @returns {{ userMenuItems: IUserMenuItem[]; userRoles: string; }} An object containing the user menu items and formatted user roles.
  */
 export const useHeaderUserMenu = ({
 	user
 }: {
-	user?: IUserLoginData;
+	user?: IUserFullData;
 }): {
 	userRoles: string;
 	userMenuItems: IUserMenuItem[];
