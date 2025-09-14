@@ -2,33 +2,64 @@ import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const JOBS_ROUTES = {
-	JOBS_LIST: (user?: IUserLoginData): string => {
-		const {roles, permissions} = user || {};
-		const userRoles = roles?.map((role) => role?.key || '') || [];
-		if (
-			hasRoles({
-				userRoles,
-				requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key]
-			})
-		) {
-			return ADMIN_JOBS_ROUTES.SHARED_PROFILES;
-		} else if (
-			hasRoles({
-				userRoles,
-				requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key]
-			}) ||
-			(permissions &&
-				hasPermissions({
-					userPermissions: permissions,
-					requiredPermissions: [USER_PERMISSIONS.JOB_POST_TAB_VIEW]
-				}))
-		) {
-			return '';
+	JOBS: (user?: IUserLoginData): string => {
+		const {roles: userRoles, permissions} = user || {};
+		if (userRoles) {
+			if (
+				hasRoles({
+					userRoles,
+					requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key]
+				}) &&
+				!hasRoles({
+					userRoles,
+					requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key]
+				})
+			) {
+				return ADMIN_JOBS_ROUTES.SHARED_PROFILES;
+			} else if (
+				hasRoles({
+					userRoles,
+					requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key]
+				}) ||
+				(permissions &&
+					hasPermissions({
+						userPermissions: permissions,
+						requiredPermissions: [
+							USER_PERMISSIONS.JOB_POST_TAB_VIEW
+						]
+					}))
+			) {
+				return ADMIN_JOBS_ROUTES.BUDGET_VACANCIES;
+			} else if (
+				hasRoles({
+					userRoles,
+					requiredRoles: [FIXED_ROLES_KEYS.OFFICER.key]
+				})
+			) {
+				return ADMIN_JOBS_ROUTES.SHARED_APPLICANTS;
+			} else if (
+				hasRoles({
+					userRoles,
+					requiredRoles: [FIXED_ROLES_KEYS.INTERVIEWER.key]
+				})
+			) {
+				return ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING;
+			}
 		}
 
 		return ADMIN_JOBS_ROUTES.BUDGET_VACANCIES;
+	},
+	JOBSEEKER_JOBS: (websiteSettings?: IWebsiteSettings): string => {
+		if (!websiteSettings?.hide_jobs_from_candidate_side) {
+			return JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS;
+		} else if (!websiteSettings?.hide_my_jobs_from_candidate_side) {
+			return JOBSEEKER_JOB_ROUTES.JOBSEEKER_MY_JOBS;
+		}
+
+		return JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS;
 	},
 	SUGGESTED_CANDIDATE: (jobId: string): string =>
 		`/jobs/${jobId}/suggested-candidates`,
@@ -64,6 +95,13 @@ export const ADMIN_JOBS_ROUTES = {
 		'/admin/man-power-plan/shared-offers/with-candidates',
 	SHARED_APPLICANTS: '/admin/man-power-plan/shared-applicants'
 } as const;
+
+export const JOBSEEKER_JOB_ROUTES = {
+	JOBSEEKER_ALL_JOBS: '/job-seeker/jobs/all-jobs',
+	JOBSEEKER_MY_JOBS: '/job-seeker/jobs/my-jobs',
+	JOBSEEKER_REFERRED_CANDIDATES: '/job-seeker/jobs/referred-candidates',
+	JOBSEEKER_SUGGESTED_JOBS: '/job-seeker/jobs/suggested-jobs'
+};
 
 export const JOB_STATUS = {
 	PUBLISHED: 'Published',

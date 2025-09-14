@@ -57,19 +57,15 @@ export const isSuperAdmin = ({
  * @param {string[]} userPermissions - A list of the user's permission keys.
  * @returns {boolean} Returns `true` if the user is a site manager, otherwise `false`.
  */
-export const isSiteManager = ({
-	user,
-	userPermissions
-}: {
-	user: IUserLoginData;
-	userPermissions: string[];
-}): boolean => {
+export const isSiteManager = ({user}: {user: IUserLoginData}): boolean => {
+	const {permissions} = user || {};
+
 	return (
 		(user as IAdminUserData)?.multi_employer_enabled &&
 		((user as IAdminUserData)?.is_site_manager ||
 			hasPermissions({
 				requiredPermissions: [USER_PERMISSIONS.SITE_MANAGER_ADMIN],
-				userPermissions: userPermissions as string[]
+				userPermissions: permissions as string[]
 			}))
 	);
 };
@@ -82,13 +78,9 @@ export const isSiteManager = ({
  * @param {string[]} userPermissions - A list of the user's permission keys.
  * @returns {boolean} Returns `true` if the user is a site employer, otherwise `false`.
  */
-export const isSiteEmployer = ({
-	user,
-	userPermissions
-}: {
-	user: IUserLoginData;
-	userPermissions: string[];
-}): boolean => {
+export const isSiteEmployer = ({user}: {user: IUserLoginData}): boolean => {
+	const {permissions: userPermissions} = user || {};
+
 	return (
 		(user as IAdminUserData)?.multi_employer_enabled &&
 		(!!(user as IAdminUserData)?.employer_info ||
@@ -96,5 +88,44 @@ export const isSiteEmployer = ({
 				requiredPermissions: [USER_PERMISSIONS.EMPLOYER_ADMIN],
 				userPermissions: userPermissions as string[]
 			}))
+	);
+};
+
+/**
+ * Checks if a user is an employer user.
+ * An employer user is identified by having either employer_info or employer present.
+ * @param {IUserLoginData} user - The user data object.
+ * @returns {boolean} Returns `true` if the user is an employer user, otherwise `false`.
+ */
+export const isEmployerUser = ({user}: {user: IUserLoginData}): boolean => {
+	return !!(
+		(user as IAdminUserData)?.employer_info ||
+		(user as IAdminUserData)?.employer
+	);
+};
+
+/**
+ * Checks if a user is an employer system.
+ * An employer system is identified by having either employer_info or employer present.
+ * @param {IUserLoginData} user - The user data object.
+ * @returns {boolean} Returns `true` if the user is an employer system, otherwise `false`.
+ */
+export const isEmployerSystem = ({user}: {user: IUserLoginData}): boolean => {
+	return (
+		(user as IAdminUserData)?.multi_employer_enabled &&
+		isEmployerUser({user})
+	);
+};
+
+/**
+ * Checks if a user is an employer system.
+ * An employer system is identified by having either employer_info or employer present.
+ * @param {IUserLoginData} user - The user data object.
+ * @returns {boolean} Returns `true` if the user is an employer system, otherwise `false`.
+ */
+export const isSiteMangerSystem = ({user}: {user: IUserLoginData}): boolean => {
+	return (
+		(user as IAdminUserData)?.multi_employer_enabled &&
+		!isEmployerUser({user})
 	);
 };

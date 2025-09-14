@@ -1,7 +1,7 @@
 import React from 'react';
 import {IKbMainLayoutChildProps} from '../models/kb-main-layout.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {Box, Divider, ScrollArea} from '@mantine/core';
+import {Box, ScrollArea} from '@mantine/core';
 import KbSubSideNavLink from './kb-sub-side-nav-link';
 import KbSubSideNavLinksLoading from './kb-sub-side-nav-links-loading';
 import {
@@ -10,9 +10,11 @@ import {
 } from '@theme/_lib/constants/theme.constant';
 
 const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
-	navList
+	navList,
+	isLoadingSideNav
 }) => {
 	const {isLoading} = useLoggedInUserPermissions();
+	const isLoadingFinal = isLoading || isLoadingSideNav;
 
 	return (
 		<ScrollArea
@@ -21,15 +23,14 @@ const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 			overscrollBehavior="none"
 			h={`calc(100vh - (${HEADER_HEIGHT}px + ${MAIN_CONTENT_PADDING}px))`}
 		>
-			{isLoading && (
+			{isLoadingFinal && (
 				<KbSubSideNavLinksLoading navListLength={navList.length} />
 			)}
-			{!isLoading &&
+			{!isLoadingFinal &&
 				navList?.map((navItem, index) => {
 					return (
 						<Box key={`${navItem.label}-${index}`}>
 							<KbSubSideNavLink {...navItem} index={index} />
-							<Divider />
 						</Box>
 					);
 				})}

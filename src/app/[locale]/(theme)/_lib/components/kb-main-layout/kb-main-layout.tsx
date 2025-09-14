@@ -17,17 +17,25 @@ import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
-const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
+const KbMainLayout: React.FC<IKbMainLayoutProps> = ({
+	children,
+	subItems,
+	isLoadingSideNav
+}) => {
 	const t = useTranslations('side_navigation');
 	const {permissions, userFullData} = useCurrentUserContext();
 	const userData = {
 		...userFullData,
 		permissions
 	} as IUserLightDataWithPermissions;
+	const {settings} = useWebsiteSettings();
+
 	const sideNavList = getMainSideNavLinks({
 		t,
-		user: userData as IUserLoginData
+		user: userData as IUserLoginData,
+		websiteSettings: settings
 	});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 
@@ -59,7 +67,10 @@ const KbMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 					/>
 				</AppShell.Navbar>
 				<AppShell.Main bg="body">
-					<KbMainLayoutContent subItems={subItems}>
+					<KbMainLayoutContent
+						isLoadingSideNav={isLoadingSideNav}
+						subItems={subItems}
+					>
 						{children}
 					</KbMainLayoutContent>
 				</AppShell.Main>

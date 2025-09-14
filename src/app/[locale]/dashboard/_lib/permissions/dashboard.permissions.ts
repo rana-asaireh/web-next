@@ -1,3 +1,5 @@
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {isSiteEmployer, isSiteManager} from '@users/_lib/utils/user-type';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 const ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE: string[] = [
@@ -38,7 +40,7 @@ const ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE: string[] = [
 ];
 
 export const DASHBOARD_PERMISSIONS = {
-	VIEW_DASHBOARD_PAGE: [
+	VIEW_DASHBOARD_PAGE_PERMISSIONS: [
 		...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
 		...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
 		...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
@@ -47,6 +49,16 @@ export const DASHBOARD_PERMISSIONS = {
 		USER_PERMISSIONS.EMPLOYER_ADMIN,
 		USER_PERMISSIONS.SUPER_ADMIN
 	],
+	IS_VIEW_DASHBOARD_PAGE: ({user}: {user: IUserLoginData}): boolean => {
+		return (
+			isSiteManager({
+				user
+			}) ||
+			isSiteEmployer({
+				user
+			})
+		);
+	},
 	VIEW_ADMIN_DASHBOARD_JOB_ANALYTICS_PAGE:
 		ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
 	VIEW_ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PAGE:

@@ -15,7 +15,7 @@ export const JOBS_GUARD: IGuards = {
 	'/jobs/hiring-process/[jobApplicationId]': (
 		user: IUserLightDataWithPermissions
 	) => isAllowedToAccessJobApplicationHiringProcess({user}),
-	[JOBS_ROUTES.JOBS_LIST()]: (user: IUserLightDataWithPermissions) =>
+	[JOBS_ROUTES.JOBS()]: (user: IUserLightDataWithPermissions) =>
 		isAllowedToAccessEmployerJobsList({user}),
 	'/jobs/[jobId]/suggested-candidates': (
 		user: IUserLightDataWithPermissions

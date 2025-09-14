@@ -20,6 +20,7 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {KbStepperTabs} from '@bloovo/web-core/ui';
 import {updateQueryString} from '@bloovo/web-core/utils';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 
 export const StepperWrapper = (): React.ReactNode => {
 	const t = useTranslations('jobs');
@@ -63,7 +64,7 @@ export const StepperWrapper = (): React.ReactNode => {
 				<Stack>
 					<KbBack
 						title={jobPostData?.jobInformation?.jobTitle}
-						route={JOBS_ROUTES.JOBS_LIST(userData?.type)}
+						route={JOBS_ROUTES.JOBS(userData as IUserLoginData)}
 					/>
 					<KbStepperTabs
 						tabsList={[

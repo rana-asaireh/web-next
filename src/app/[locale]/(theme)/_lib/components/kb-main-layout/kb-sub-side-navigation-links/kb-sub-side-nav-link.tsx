@@ -1,4 +1,4 @@
-import {NavLink, Text} from '@mantine/core';
+import {Divider, NavLink, Text} from '@mantine/core';
 import classes from '@theme/_lib/components/kb-main-layout/styles/kb-main-layout.module.css';
 import {NavLinkItemProps} from '../models/kb-main-layout.interface';
 import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-side-nav-layout';
@@ -72,24 +72,18 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 			>
 				{subItems && (
 					<>
-						{subItems?.map((child, childIndex) => {
-							<KbProtected
-								allowedUserTypes={child?.allowedUserTypes}
-								requiredPermissions={child?.requiredPermissions}
-								requiredRoles={child?.requiredRoles}
-								isVisible={child?.isVisible}
-							>
-								<KbSubNavLink
-									key={`${label}-${index}-${childIndex}`}
-									{...child}
-									index={childIndex}
-									isSubMenu
-								/>
-							</KbProtected>;
-						})}
+						{subItems?.map((child, childIndex) => (
+							<KbSubNavLink
+								key={`${label}-${index}-${childIndex}`}
+								{...child}
+								index={childIndex}
+								isSubMenu
+							/>
+						))}
 					</>
 				)}
 			</NavLink>
+			{!isSubMenu && <Divider />}
 		</KbProtected>
 	);
 };

@@ -44,7 +44,8 @@ export interface IAdminUserData extends IUserData {
 	can_receive_applicant: boolean;
 	can_request_job: boolean;
 	multi_employer_enabled: boolean;
-	employer_info: unknown;
+	employer_info: IUserData;
+	employer: IUserData;
 	delegated_users: IDelegatedUsers[];
 }
 

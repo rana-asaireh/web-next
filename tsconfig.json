@@ -39,6 +39,7 @@
 			"@theme/*": ["./src/app/[locale]/(theme)/*"],
 			"@agency/*": ["./src/app/[locale]/agency/*"],
 			"@career/*": ["./src/app/[locale]/career-fair-events/*"],
+			"@multi-employer/*": ["./src/app/[locale]/multi-employer/*"],
 
 		},
 		"types": ["jest", "@testing-library/jest-dom"],

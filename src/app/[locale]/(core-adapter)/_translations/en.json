@@ -254,6 +254,13 @@
 		"folders": "Folders",
 		"agencies": "Agencies",
 		"career_fair_events": "Career Fair Events",
-		"profile": "Profile"
+		"profile": "Profile",
+		"jobseeker_all_jobs": "All Jobs",
+		"jobseeker_my_jobs": "My Jobs",
+		"jobseeker_referred_candidates": "Referred Candidates",
+		"jobseeker_suggested_jobs": "Suggested Jobs",
+		"multi-employer": "Employers",
+		"shared_profiles": "Shared Profiles",
+		"agency_profile":"Profile"
 	}
 }

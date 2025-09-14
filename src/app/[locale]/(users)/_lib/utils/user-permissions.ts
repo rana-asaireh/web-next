@@ -23,11 +23,12 @@ export const hasRoles = ({
 	userRoles
 }: {
 	requiredRoles: string[];
-	userRoles: string[];
+	userRoles: Role[];
 }): boolean => {
 	if (!userRoles) return false;
+	const roles = userRoles?.map((role) => role?.key || '') || [];
 
-	return requiredRoles.some((role) => userRoles.includes(role));
+	return requiredRoles.some((role) => roles.includes(role));
 };
 
 export const extractUserPermissionsKeys = ({

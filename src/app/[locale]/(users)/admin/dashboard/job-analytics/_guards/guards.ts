@@ -24,12 +24,10 @@ export const isAllowedToAccessDashboardJobAnalytics = ({
 		return (
 			isSuperAdmin({userPermissions: permissions}) ||
 			isSiteManager({
-				user,
-				userPermissions: permissions
+				user
 			}) ||
 			isSiteEmployer({
-				user,
-				userPermissions: permissions
+				user
 			}) ||
 			hasPermissions({
 				userPermissions: permissions,
