@@ -18,7 +18,7 @@ const KbMaintenanceBanner = (): ReactNode => {
 	return (
 		<Flex bg="blue" align="center" data-testid="maintenance-banner">
 			<Container fluid w="100%" p="md">
-				<Flex w="100%" justify={'space-between'} align="center">
+				<Flex w="100%" justify="space-between" align="center">
 					<Flex gap="xs">
 						<IconInfoCircleFilled color="white" size={20} />
 						<Text c="white">{maintenanceMessage}</Text>
