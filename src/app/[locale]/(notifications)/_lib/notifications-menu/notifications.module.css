@@ -1,7 +1,0 @@
-.scrollAreaThumb {
-	background-color: var(--mantine-color-misc-2);
-}
-
-.scrollAreaThumb:hover {
-	background-color: var(--mantine-color-misc-8);
-}
