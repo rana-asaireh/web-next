@@ -8,8 +8,13 @@ import {
 	USERS_DYNAMIC_ROUTES
 } from '@auth/_lib/route-guard-containers';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
+import {
+	excludeLocaleFromPath,
+	getRouteWithLocale
+} from '@core-adapter/_lib/utils/general';
 import {locales} from '@/i18n/i18n-config';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const getDefaultRoute = ({
 	type,
@@ -95,4 +100,59 @@ export const isAllowedToAccessProtectedRoute = ({
 
 	// Return true for open pages, false otherwise
 	return !!protectedRoute;
+};
+
+/**
+ * Utility method to handle redirection based on user type and auth expiry.
+ *
+ * @param params - Object containing the Next.js router object for navigation.
+ */
+export const redirectToAuthorizedRoute = async ({
+	router,
+	accessToken,
+	type
+}: {
+	router: AppRouterInstance;
+	accessToken: string;
+	type: string;
+	completed?: boolean;
+}): Promise<void> => {
+	if (!accessToken) {
+		// If there's no user, no access token, or the token is expired, redirect to the login page
+		handleRouting({targetUrl: ROUTES.LOGIN, router});
+
+		return;
+	}
+
+	// Redirect based on user type
+	switch (type) {
+		case USER_TYPE.ADMIN:
+			handleRouting({
+				targetUrl: DEFAULT_ROUTES?.ADMIN,
+				router
+			});
+			break;
+		case USER_TYPE.JOBSEEKER:
+			handleRouting({
+				// TODO:: will replace it with the default jobseeker page
+				targetUrl: DEFAULT_ROUTES?.JOBSEEKER,
+				router
+			});
+			break;
+		default:
+			// If user type is not recognized, redirect to login page
+			handleRouting({targetUrl: ROUTES.LOGIN, router});
+			break;
+	}
+};
+
+const handleRouting = ({
+	targetUrl,
+	router
+}: {
+	targetUrl: string;
+	router: AppRouterInstance;
+}): void => {
+	const route = getRouteWithLocale({route: targetUrl});
+	router.push(route);
 };

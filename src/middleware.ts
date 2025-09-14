@@ -70,7 +70,7 @@ const middleware = async (
 	// Check if the user is authenticated and the cookie is not expired
 	const isAuthenticated = !!currentUser?.accessToken;
 
-	const isAuthRestrictedPage = isPageInList({
+	const isAuthPage = isPageInList({
 		pagesList: AUTH_ROUTES,
 		pathname
 	}) as boolean;
@@ -88,7 +88,7 @@ const middleware = async (
 	// If the user is authenticated and trying to access an auth route (like login or signup), redirect them to the appropriate page
 	// If the user is authenticated and trying to access a protected route, allow access
 	// If the user is unauthenticated and trying to access a protected route, redirect them to the login page
-	if (isAuthRestrictedPage && isAuthenticated) {
+	if (isAuthPage && isAuthenticated) {
 		const {type} = currentUser;
 
 		return redirectToPage({
@@ -101,7 +101,7 @@ const middleware = async (
 	} else {
 		const isAllowedAccessAuthRestrictedPagesRoutes =
 			process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
-		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthRestrictedPage) {
+		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage) {
 			return redirectToPage({
 				url,
 				locale,

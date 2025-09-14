@@ -75,14 +75,14 @@ export const useLayoutGuard = ({
 		pathnameWithoutLocale.startsWith('/public') ||
 		pathnameWithoutLocale === ROUTES.NOT_FOUND;
 
-	const isAuthRestrictedPage = isPathInPageList({
+	const isAuthPage = isPathInPageList({
 		pageList: AUTH_ROUTES
 	});
 
 	useLayoutEffect(() => {
 		// Public routes are always accessible
 		// Auth-restricted pages are accessible only if user is not logged in
-		if (isPublicRoute || isAuthRestrictedPage) {
+		if (isPublicRoute || isAuthPage) {
 			setIsAllowedToAccessRoute(true);
 			setIsPermissionCheckComplete(true);
 
@@ -110,7 +110,7 @@ export const useLayoutGuard = ({
 		if (!isAllowed) {
 			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
 		}
-	}, [userFullData, pathname, isPublicRoute, isAuthRestrictedPage]);
+	}, [userFullData, pathname, isPublicRoute, isAuthPage]);
 
 	return {
 		isAllowedToAccessRoute,

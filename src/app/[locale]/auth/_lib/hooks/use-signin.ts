@@ -2,10 +2,7 @@ import {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
-import {
-	isAuthenticatedUser,
-	redirectToAuthorizedRoute
-} from '@auth/_lib/utils/authorization-managment';
+import {isAuthenticatedUser} from '@auth/_lib/utils/authorization-managment';
 import {
 	ISignInPayload,
 	ISignInResponse
@@ -18,6 +15,7 @@ import {
 	encryptPassword
 } from '@auth/_lib/utils/user-encryption';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {redirectToAuthorizedRoute} from '../utils/routes-management';
 
 export const useSignIn = (): {
 	loading: boolean;
