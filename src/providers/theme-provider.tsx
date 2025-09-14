@@ -7,8 +7,8 @@ import {mantineCustomTheme} from '@theme/_lib/utils/mantine-adapter';
 import {ReactNode, useEffect, useMemo} from 'react';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {useRouter} from 'next/navigation';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {getSystemThemeColor} from '@theme/_lib/utils/theme';
+import {ROUTES} from '@auth/_lib/constants/constants';
 
 /**
  * ThemeProvider component that wraps the application and provides Mantine theme
@@ -20,9 +20,7 @@ export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
 	// Redirect to 404 if settings are not available
 	useEffect(() => {
 		if (!settings && settingsError && !isLoadingSettings) {
-			router.replace(
-				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
-			);
+			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
 		}
 	}, [settings, settingsError, isLoadingSettings]);
 
