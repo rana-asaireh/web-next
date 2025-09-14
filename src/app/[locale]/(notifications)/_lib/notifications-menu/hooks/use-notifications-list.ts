@@ -96,8 +96,8 @@ const useNotificationsList = ({
 			await kbFetch(`${NOTIFICATIONS_APIS.READ_ALL_NOTIFICATIONS}`, {
 				method: 'PUT'
 			});
-			revalidateUnseenCounter();
 		} finally {
+			revalidateUnseenCounter();
 			revalidateAllAsRead();
 		}
 	};

@@ -3,7 +3,6 @@ import {useEffect, useState, useCallback} from 'react';
 
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
-import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const useNotifications = (): {
@@ -12,7 +11,6 @@ const useNotifications = (): {
 	revalidateUnseenCounter: () => void;
 } => {
 	const {socket} = useSocket();
-	const {userLightData} = useCurrentUserContext();
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
@@ -34,14 +32,12 @@ const useNotifications = (): {
 			processingReceiveNotification();
 		};
 
-		const userId = userLightData?._id;
-		if (!socket || !userId) return;
-		socket?.on(userId, streamCounterNotification);
+		socket?.on('notification', () => streamCounterNotification());
 
 		return () => {
-			socket?.off(userId, streamCounterNotification);
+			socket?.off('notification', () => streamCounterNotification());
 		};
-	}, [socket, userLightData?._id]);
+	}, [socket]);
 
 	useEffect(() => {
 		if (data) {
