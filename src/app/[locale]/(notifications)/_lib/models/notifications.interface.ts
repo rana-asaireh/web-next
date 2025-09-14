@@ -8,23 +8,12 @@ export interface INotification {
 	_id: string;
 	userId: string;
 	link?: string;
-	template: ITemplateTranslations;
 	senderName: string;
 	image?: string;
 	created_at: string;
 	notification_title: string;
 	notification_content: string;
 	seen: boolean;
-}
-export interface ITemplateTranslations {
-	EN: ITemplateTranslationsEntity;
-	AR: ITemplateTranslationsEntity;
-}
-
-export interface ITemplateTranslationsEntity {
-	name: string;
-	subject: string;
-	content?: string;
 }
 
 export interface IUseNotificationsItemResponse {
