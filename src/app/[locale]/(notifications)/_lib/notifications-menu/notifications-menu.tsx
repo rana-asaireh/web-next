@@ -1,4 +1,4 @@
-import React, {ReactNode, useEffect} from 'react';
+import React, {ReactNode} from 'react';
 import {Indicator, ThemeIcon} from '@mantine/core';
 import {IconBell} from '@tabler/icons-react';
 import {COLORS} from '@bloovo/web-core/theme';
@@ -17,12 +17,6 @@ const NotificationsMenu = (): ReactNode => {
 		isNotificationDrawerOpened,
 		{open: openNotificationDrawer, close: closeNotificationDrawer}
 	] = useDisclosure(false);
-
-	useEffect(() => {
-		if (!isNotificationDrawerOpened) {
-			revalidateUnseenCounter();
-		}
-	}, [isNotificationDrawerOpened, revalidateUnseenCounter]);
 
 	return (
 		<>

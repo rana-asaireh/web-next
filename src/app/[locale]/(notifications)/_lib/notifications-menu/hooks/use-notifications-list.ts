@@ -25,6 +25,8 @@ const useNotificationsList = ({
 		isPageCollection: true
 	});
 
+	const hasNotifications = (collectionDataPages?.[0]?.docs?.length ?? 0) > 0;
+
 	const readNotification = async ({
 		notificationId,
 		itemIndex,
@@ -41,8 +43,8 @@ const useNotificationsList = ({
 					method: 'PUT'
 				}
 			);
-			revalidateUnseenCounter();
 		} finally {
+			revalidateUnseenCounter();
 			revalidateIsReadData({itemIndex, parentIndex});
 		}
 	};
@@ -106,7 +108,8 @@ const useNotificationsList = ({
 		isLoadingPaginatedData,
 		readNotification,
 		markAllNotificationsAsRead,
-		loadMoreData
+		loadMoreData,
+		hasNotifications
 	};
 };
 

@@ -20,7 +20,8 @@ const NotificationsMenuListWrapper = ({
 		isLoadingPaginatedData,
 		loadMoreData,
 		readNotification,
-		markAllNotificationsAsRead
+		markAllNotificationsAsRead,
+		hasNotifications
 	} = useNotificationsList({revalidateUnseenCounter});
 
 	const {onBottomScroll} = useScroll({
@@ -28,8 +29,6 @@ const NotificationsMenuListWrapper = ({
 		callback: loadMoreData,
 		isLoading: isLoadingPaginatedData
 	});
-
-	const hasNotifications = (notificationsDocs?.[0]?.docs?.length ?? 0) > 0;
 
 	return (
 		<Flex h="100vh" direction="column">

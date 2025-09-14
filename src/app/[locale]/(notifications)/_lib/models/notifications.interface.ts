@@ -57,4 +57,5 @@ export interface IUseNotificationsListResponse {
 	}) => Promise<void>;
 	markAllNotificationsAsRead: () => Promise<void>;
 	loadMoreData: () => void;
+	hasNotifications: boolean;
 }
