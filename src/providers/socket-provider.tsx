@@ -38,24 +38,18 @@ export const SocketProvider = ({
 		});
 	}, []);
 	const cleanupSocketEvents = useCallback(() => {
+		connectSocket({accessToken: userLightData?.accessToken as string});
 		socket?.off('connect', onConnect);
 		socket?.off('disconnect', onDisconnect);
 		socket?.disconnect();
-	}, []);
+	}, [userLightData?.accessToken]);
 	useEffect(() => {
-		if (!userLightData?._id) return;
-		connectSocket({accessToken: userLightData?.accessToken});
 		bindSocketEvents();
 
 		return () => {
 			cleanupSocketEvents();
 		};
-	}, [
-		userLightData?._id,
-		bindSocketEvents,
-		cleanupSocketEvents,
-		userLightData?.accessToken
-	]);
+	}, [bindSocketEvents, cleanupSocketEvents, userLightData?.accessToken]);
 
 	return (
 		<SocketContext.Provider value={{socket, isConnected}}>
