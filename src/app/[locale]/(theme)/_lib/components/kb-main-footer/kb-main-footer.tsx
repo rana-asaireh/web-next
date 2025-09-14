@@ -11,11 +11,14 @@ const KbMainFooter = (): ReactNode => {
 
 	return (
 		<Grid py="md">
-			<GridCol span={{base: 12, sm: 6}}>
-				<KbCopyRight schema={{fz: 'sm'}} />
+			<GridCol span={{base: 12, sm: 7}}>
+				<KbCopyRight schema={{fz: 'md'}} />
 			</GridCol>
-			<GridCol span={{base: 12, sm: 6}}>
-				<Flex gap={{base: 10, md: 20}} justify={{base: 'flex-end'}}>
+			<GridCol span={{base: 12, sm: 5}}>
+				<Flex
+					gap={{base: 10, md: 20}}
+					justify={{base: 'flex-start', sm: 'flex-end'}}
+				>
 					<KbLink
 						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
 						href={ROUTES.TERMS_AND_CONDITIONS}
