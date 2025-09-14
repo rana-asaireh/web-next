@@ -9,12 +9,9 @@ import {
 	getRouteWithLocale,
 	isPageInList
 } from '@core-adapter/_lib/utils/general';
-import {getMatchedDynamicRoutesIndex} from '../guards';
+import {isAllowedToAccessProtectedRoute} from '../guards';
 import {locales} from '@/i18n/i18n-config';
-import {
-	AUTH_RESTRICTED_ROUTES,
-	PROTECTED_ROUTES
-} from '../route-guard-containers';
+import {AUTH_RESTRICTED_ROUTES} from '../route-guard-containers';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
@@ -83,38 +80,6 @@ export const useLayoutGuard = ({
 		pageList: AUTH_RESTRICTED_ROUTES
 	});
 
-	/**
-	 * Determines if the current route is allowed for the user.
-	 * @param {string} pathname - The current pathname.
-	 * @param {IUserFullData} user - The current user object.
-	 * @returns {boolean} - Returns true if the route is allowed.
-	 */
-	const isAllowedToAccessProtectedRoute = ({
-		user
-	}: {
-		user: IUserFullData;
-	}): boolean => {
-		let protectedRoute = PROTECTED_ROUTES[pathnameWithoutLocale];
-
-		// Check dynamic routes if no static match is found
-		if (protectedRoute === undefined) {
-			const matchedRouteIndex = getMatchedDynamicRoutesIndex({
-				currentPath: pathnameWithoutLocale
-			});
-			if (matchedRouteIndex) {
-				protectedRoute = PROTECTED_ROUTES[matchedRouteIndex];
-			}
-		}
-
-		// If protectedRoute  is a function, execute it with the user data
-		if (typeof protectedRoute === 'function') {
-			return protectedRoute(user!);
-		}
-
-		// Return true for open pages, false otherwise
-		return !!protectedRoute;
-	};
-
 	useLayoutEffect(() => {
 		// Public routes are always accessible
 		// Auth-restricted pages are accessible only if user is not logged in
@@ -135,7 +100,8 @@ export const useLayoutGuard = ({
 
 		// Perform actual permission check with user data
 		const isAllowed = isAllowedToAccessProtectedRoute({
-			user: userFullData as IUserFullData
+			user: userFullData as IUserFullData,
+			pathName: pathname
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);

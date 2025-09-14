@@ -1,7 +1,4 @@
-import {
-	ERROR_EXCEPTION_API_PATHS,
-	ROUTES
-} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/constants';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {getDefaultRoute} from '@auth/_lib/guards';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
@@ -156,13 +153,6 @@ export const handleMiddlewareRouting = ({
 		});
 	}
 };
-
-export const isErrorExceptionApiPath = ({
-	pathname
-}: {
-	pathname: string;
-}): boolean =>
-	ERROR_EXCEPTION_API_PATHS.some((api) => pathname?.split('?')[0] === api);
 
 export const isValidUser = ({
 	type,
