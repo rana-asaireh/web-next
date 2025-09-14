@@ -8,7 +8,7 @@ import {Flex, Grid, GridCol} from '@mantine/core';
 import PublicJobItem from '@jobs/_lib/components/public-jobs-list/public-job-item';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import PublicJobsTopBar from '@jobs/_lib/components/public-jobs-list/public-jobs-top-bar';
-import AllJobsPublicListLoading from '@public-module/(public-with-header)/all-jobs/loading';
+import AllJobsPublicListLoading from '@/app/[locale]/public/all-jobs/loading';
 import {publicJobItem} from '@jobs/_lib/utils/public-job-item';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {KbListPrimaryCard, KbNoResultWrapper} from '@bloovo/web-core/ui';

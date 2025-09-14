@@ -36,7 +36,8 @@ export const ROUTES = {
 		'/email-checkpoint/activiation-expired-link',
 	JOBSEEKER_REGISTER: '/jobseeker-signup',
 	DOWNLOAD_APP_LINK: '/download-application',
-	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup'
+	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup',
+	NOT_FOUND: '/404'
 };
 
 export const PASSWORD_REGEX_PATTERN: RegExp =

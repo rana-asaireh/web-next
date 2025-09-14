@@ -1,8 +1,8 @@
 import {IDynamicPageTemplateInterface} from '@public-module/_lib/models/page-template.interface';
 import {DYNAMIC_PAGE_TEMPLATES_API} from '@public-module/_lib/constants/apis';
 import {redirect} from 'next/navigation';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
+import {ROUTES} from '@auth/_lib/constants/constants';
 
 const usePageTemplate = (): {
 	getPageTemplate: ({
@@ -17,7 +17,7 @@ const usePageTemplate = (): {
 				url: DYNAMIC_PAGE_TEMPLATES_API.replace('{key}', templateKey)
 			});
 		} catch {
-			redirect(PUBLIC_ROUTES.NOT_FOUND);
+			redirect(ROUTES.NOT_FOUND);
 		}
 	};
 

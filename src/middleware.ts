@@ -18,7 +18,6 @@ import {
 } from '@core-adapter/_lib/constant/general';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {ROUTES} from '@auth/_lib/constants/constants';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
 
 /**
@@ -106,7 +105,7 @@ const middleware = async (
 			return redirectToPage({
 				url,
 				locale,
-				target: PUBLIC_ROUTES.NOT_FOUND
+				target: ROUTES.NOT_FOUND
 			});
 		}
 

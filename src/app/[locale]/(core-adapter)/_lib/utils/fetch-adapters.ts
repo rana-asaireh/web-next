@@ -1,5 +1,5 @@
+import {ROUTES} from '@auth/_lib/constants/constants';
 import {refreshTokenSendFetchRequest} from '@auth/_lib/utils/token-management';
-import {PAGE_404} from '@bloovo/web-core/constants';
 import {HttpResponseStatus, IFetchOptions} from '@bloovo/web-core/models';
 import {isClient} from '@bloovo/web-core/utils';
 import {isErrorExceptionApiPath} from '@errors/_lib/utils/general';
@@ -15,9 +15,9 @@ export const redirectToErrorPage = ({
 		errorData?.statusCode === HttpResponseStatus.NOT_FOUND &&
 		isClient &&
 		!isErrorExceptionApiPath({pathname: url}) &&
-		window.location.href !== PAGE_404;
+		window.location.href !== ROUTES.NOT_FOUND;
 	if (shouldRedirectTo404) {
-		window.location.href = PAGE_404;
+		window.location.href = ROUTES.NOT_FOUND;
 	}
 };
 

@@ -2,7 +2,6 @@
 
 import {useLayoutEffect, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/constant';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {
 	excludeLocaleFromPath,
@@ -12,6 +11,7 @@ import {
 import {isAllowedToAccessProtectedRoute} from '../utils/routes-management';
 import {locales} from '@/i18n/i18n-config';
 import {AUTH_ROUTES} from '../route-guard-containers';
+import {ROUTES} from '../constants/constants';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
@@ -72,9 +72,8 @@ export const useLayoutGuard = ({
 	//TODO: we will move all public routes inside public module later
 	// so we dont need to check by isPageInList
 	const isPublicRoute =
-		isPathInPageList({
-			pageList: Object.values(PUBLIC_ROUTES)
-		}) || pathnameWithoutLocale.startsWith('/public');
+		pathnameWithoutLocale.startsWith('/public') ||
+		pathnameWithoutLocale === ROUTES.NOT_FOUND;
 
 	const isAuthRestrictedPage = isPathInPageList({
 		pageList: AUTH_ROUTES
@@ -109,9 +108,7 @@ export const useLayoutGuard = ({
 
 		// Redirect unauthorized users to 404
 		if (!isAllowed) {
-			router.replace(
-				getRouteWithLocale({route: PUBLIC_ROUTES.NOT_FOUND})
-			);
+			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
 		}
 	}, [userFullData, pathname, isPublicRoute, isAuthRestrictedPage]);
 
