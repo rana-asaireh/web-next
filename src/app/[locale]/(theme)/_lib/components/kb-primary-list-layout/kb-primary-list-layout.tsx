@@ -67,7 +67,7 @@ const KbPrimaryListLayout = ({
 	});
 
 	// Determine if a search is being performed based on the presence of search parameters
-	const isSearching = !!searchParamsUrl.term;
+	const isSearchResult = !!searchParamsUrl.term;
 
 	return (
 		<Stack
@@ -83,7 +83,11 @@ const KbPrimaryListLayout = ({
 
 			{!isLoading && !totalDocs && (
 				<Box h="70vh">
-					{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}
+					{isSearchResult ? (
+						<KbNoRecordFound />
+					) : (
+						<KbNoResultWrapper />
+					)}
 				</Box>
 			)}
 			{!!pages && !!page && (
