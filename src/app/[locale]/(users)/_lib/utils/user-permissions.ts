@@ -1,6 +1,5 @@
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import {EMPLOYEE_PERMISSIONS_ROUTE_MAP} from '@users/_lib/constants/permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {permission} from '@auth/_lib/utils/permission';
 import {IRole} from '@users/_lib/models/user-data.interface';
 
@@ -52,10 +51,6 @@ export const getEmployeeDefaultRoute = ({
 	}
 
 	return SETTINGS_ROUTES.SECURITY;
-};
-
-export const isValidUserType = ({type}: {type: string}): boolean => {
-	return Object.values(USER_TYPE).includes(type as USER_TYPE);
 };
 
 export function getAllUserPermissionNames({roles}: {roles: IRole[]}): string[] {

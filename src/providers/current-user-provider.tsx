@@ -3,7 +3,7 @@
 import {createContext, JSX, useContext} from 'react';
 import {
 	IUserLightData,
-	IUserLoginData
+	IUserFullData
 } from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
@@ -11,7 +11,7 @@ import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 const UserContext = createContext<
 	| {
 			userLightData: IUserLightData;
-			userFullData: IUserLoginData;
+			userFullData: IUserFullData;
 			loading: boolean;
 			permissions: string[];
 	  }
@@ -29,28 +29,32 @@ export const UserProvider = ({
 		userFullData,
 		loading
 	} = useCurrentUser();
-	const {isAllowedToAccessRoute} = useLayoutGuard({
-		userLightData,
-		permissions
+	const {isAllowedToAccessRoute, isPermissionCheckComplete} = useLayoutGuard({
+		userFullData: {...userFullData, permissions} as IUserFullData
 	});
+
+	// Prevent rendering protected content until permission check is complete
+	// This eliminates the flash of unauthorized content during authentication flow
+	const shouldRenderChildren =
+		isPermissionCheckComplete && isAllowedToAccessRoute;
 
 	return (
 		<UserContext.Provider
 			value={{
-				userLightData: userLightData as IUserLoginData,
-				userFullData: userFullData as IUserLoginData,
+				userLightData: userLightData as IUserFullData,
+				userFullData: userFullData as IUserFullData,
 				loading,
 				permissions
 			}}
 		>
-			{isAllowedToAccessRoute && children}
+			{shouldRenderChildren && children}
 		</UserContext.Provider>
 	);
 };
 
 export const useCurrentUserContext = (): {
 	userLightData: IUserLightData | undefined;
-	userFullData: IUserLoginData | undefined;
+	userFullData: IUserFullData | undefined;
 	loading: boolean;
 	permissions: string[];
 } => {

@@ -1,8 +1,8 @@
 import React from 'react';
-import KbMainLayout from '@theme/_lib/components/kb-main-layout/kb-main-layout';
+import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
-	return <KbMainLayout>{children}</KbMainLayout>;
+	return <KbProtectedMainLayout>{children}</KbProtectedMainLayout>;
 };
 
 export default RootLayout;

@@ -1,0 +1,158 @@
+import {ROUTES} from '@auth/_lib/constants/constants';
+import {UserType} from '@users/_lib/models/user.type';
+import {
+	DEFAULT_ROUTES,
+	JOBS_DYNAMIC_ROUTES,
+	PROTECTED_ROUTES,
+	SETTINGS_DYNAMIC_ROUTES,
+	USERS_DYNAMIC_ROUTES
+} from '@auth/_lib/route-guard-containers';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {
+	excludeLocaleFromPath,
+	getRouteWithLocale
+} from '@core-adapter/_lib/utils/general';
+import {locales} from '@/i18n/i18n-config';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+
+export const getDefaultRoute = ({
+	type,
+	permissions: _permissions
+}: {
+	type: UserType;
+	permissions?: string[];
+}): string => {
+	const routes: {[key in UserType]?: () => string} = {
+		Admin: () => DEFAULT_ROUTES.ADMIN,
+		Jobseeker: () => DEFAULT_ROUTES.JOBSEEKER
+	};
+
+	const route = routes[type];
+	if (route) {
+		return route();
+	}
+
+	return ROUTES.LOGIN;
+};
+
+//will return if currentPath match a dynamic route from SETTINGS_DYNAMIC_ROUTES,USERS_DYNAMIC_ROUTES,JOBS_DYNAMIC_ROUTES, ..etc
+export const findMatchedDynamicRoute = ({
+	route,
+	path
+}: {
+	route: string;
+	path: string;
+}): boolean => {
+	// Create a regular expression from the pattern
+	const regex = new RegExp(`^${route.replace(/\[.*?\]/g, '[^/]+')}$`);
+
+	// Test if the path matches the pattern
+	return regex.test(path);
+};
+
+// Find the first route pattern that matches the current path
+export const getMatchedDynamicRoutesIndex = ({
+	currentPath
+}: {
+	currentPath: string;
+}): string | undefined => {
+	return [
+		...SETTINGS_DYNAMIC_ROUTES,
+		...USERS_DYNAMIC_ROUTES,
+		...JOBS_DYNAMIC_ROUTES
+	].find((route) => findMatchedDynamicRoute({route, path: currentPath}));
+};
+
+/**
+ * Determines if the current route is allowed for the user.
+ * @param {string} pathname - The current pathname.
+ * @param {IUserFullData} user - The current user object.
+ * @returns {boolean} - Returns true if the route is allowed.
+ */
+export const isAllowedToAccessProtectedRoute = ({
+	user,
+	pathName
+}: {
+	user: IUserFullData;
+	pathName: string;
+}): boolean => {
+	const pathnameWithoutLocale = excludeLocaleFromPath({
+		locales,
+		pathname: pathName
+	});
+	let protectedRoute = PROTECTED_ROUTES[pathnameWithoutLocale];
+
+	// Check dynamic routes if no static match is found
+	if (protectedRoute === undefined) {
+		const matchedRouteIndex = getMatchedDynamicRoutesIndex({
+			currentPath: pathnameWithoutLocale
+		});
+		if (matchedRouteIndex) {
+			protectedRoute = PROTECTED_ROUTES[matchedRouteIndex];
+		}
+	}
+
+	// If protectedRoute  is a function, execute it with the user data
+	if (typeof protectedRoute === 'function') {
+		return protectedRoute(user!);
+	}
+
+	// Return true for open pages, false otherwise
+	return !!protectedRoute;
+};
+
+/**
+ * Utility method to handle redirection based on user type and auth expiry.
+ *
+ * @param params - Object containing the Next.js router object for navigation.
+ */
+export const redirectToAuthorizedRoute = async ({
+	router,
+	accessToken,
+	type
+}: {
+	router: AppRouterInstance;
+	accessToken: string;
+	type: string;
+	completed?: boolean;
+}): Promise<void> => {
+	if (!accessToken) {
+		// If there's no user, no access token, or the token is expired, redirect to the login page
+		handleRouting({targetUrl: ROUTES.LOGIN, router});
+
+		return;
+	}
+
+	// Redirect based on user type
+	switch (type) {
+		case USER_TYPE.ADMIN:
+			handleRouting({
+				targetUrl: DEFAULT_ROUTES?.ADMIN,
+				router
+			});
+			break;
+		case USER_TYPE.JOBSEEKER:
+			handleRouting({
+				// TODO:: will replace it with the default jobseeker page
+				targetUrl: DEFAULT_ROUTES?.JOBSEEKER,
+				router
+			});
+			break;
+		default:
+			// If user type is not recognized, redirect to login page
+			handleRouting({targetUrl: ROUTES.LOGIN, router});
+			break;
+	}
+};
+
+const handleRouting = ({
+	targetUrl,
+	router
+}: {
+	targetUrl: string;
+	router: AppRouterInstance;
+}): void => {
+	const route = getRouteWithLocale({route: targetUrl});
+	router.push(route);
+};
