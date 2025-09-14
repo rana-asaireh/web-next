@@ -5,9 +5,10 @@ import React, {
 	useContext,
 	useEffect,
 	useState,
-	ReactNode
+	ReactNode,
+	useCallback
 } from 'react';
-import {socket} from '@/socket/socket';
+import {socket, connectSocket} from '@/socket/socket';
 import {Socket} from 'socket.io-client';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 
@@ -29,27 +30,32 @@ export const SocketProvider = ({
 	const onConnect = () => setIsConnected(true);
 	const onDisconnect = () => setIsConnected(false);
 
-	const bindSocketEvents = () => {
-		if (!socket?.connected) socket?.connect();
+	const bindSocketEvents = useCallback(() => {
 		socket?.on('connect', onConnect);
 		socket?.on('disconnect', onDisconnect);
 		socket?.on('connect_error', async () => {
 			socket?.connect();
 		});
-	};
-	const cleanupSocketEvents = () => {
+	}, []);
+	const cleanupSocketEvents = useCallback(() => {
 		socket?.off('connect', onConnect);
 		socket?.off('disconnect', onDisconnect);
 		socket?.disconnect();
-	};
+	}, []);
 	useEffect(() => {
 		if (!userLightData?._id) return;
+		connectSocket({accessToken: userLightData?.accessToken});
 		bindSocketEvents();
 
 		return () => {
 			cleanupSocketEvents();
 		};
-	}, [userLightData?._id]);
+	}, [
+		userLightData?._id,
+		bindSocketEvents,
+		cleanupSocketEvents,
+		userLightData?.accessToken
+	]);
 
 	return (
 		<SocketContext.Provider value={{socket, isConnected}}>
