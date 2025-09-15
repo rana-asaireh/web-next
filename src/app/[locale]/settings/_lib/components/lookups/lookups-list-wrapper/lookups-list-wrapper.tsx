@@ -2,11 +2,7 @@
 
 import {Box, Divider, Flex, Grid, GridCol, Stack, Text} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
-import {
-	KbListSecondaryCardLoading,
-	KbNoResultWrapper,
-	KbDraggableList
-} from '@bloovo/web-core/ui';
+import {KbListSecondaryCardLoading, KbDraggableList} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {IconArrowsMove} from '@tabler/icons-react';
 import LookupsCustomItemCard from '../lookups-custom-item-card/lookups-custom-item-card';
@@ -16,8 +12,7 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
-import NoResultIcon from '@public/svg/no-result-icon-with-background.svg';
-import Image from 'next/image';
+import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 
 const LookupsListWrapper = ({
 	searchParams,
@@ -127,19 +122,7 @@ const LookupsListWrapper = ({
 			</Stack>
 			{!isLoading && !lookupDocsList.length && (
 				<Box h={{xs: '70vh'}}>
-					<KbNoResultWrapper
-						icon={
-							<Image
-								src={NoResultIcon}
-								alt="No results"
-								width={145}
-								height={145}
-								priority
-							/>
-						}
-						background="transparent"
-						bold={true}
-					/>
+					<KbNoResultWrapper />
 				</Box>
 			)}
 

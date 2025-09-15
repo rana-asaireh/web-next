@@ -1,16 +1,14 @@
 'use client';
 
 import {Box, Card, Divider, Flex, Grid, GridCol, Stack} from '@mantine/core';
-import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {
 	IDropdownLookupListWrapper,
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
-import Image from 'next/image';
-import NoResultIcon from '@public/svg/no-result-icon-with-background.svg';
 import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary-list-header';
 import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
+import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -90,19 +88,7 @@ const CustomLookupListWrapper = ({
 
 				{!loading && !items?.length && (
 					<Box h={{xs: '70vh'}}>
-						<KbNoResultWrapper
-							icon={
-								<Image
-									src={NoResultIcon}
-									alt="No results"
-									width={145}
-									height={145}
-									priority
-								/>
-							}
-							background="transparent"
-							bold={true}
-						/>
+						<KbNoResultWrapper />
 					</Box>
 				)}
 
