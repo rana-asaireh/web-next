@@ -73,18 +73,15 @@ export const getMainSideNavLinks = ({
 	return [
 		...mainSideNavLinkAdminUser({t, websiteSettings, user: user!}),
 		...mainSideNavLinkJobSeekerUser({t, websiteSettings}),
-		...mainSideNavLinksSystemUser({t, user}),
+		...mainSideNavLinksSystemUser({t}),
 		...mainSideNavLinkAgencyUser({t, user})
 	];
 };
 
-//TODO: to be filled later
 export const mainSideNavLinksSystemUser = ({
 	t,
-	user: _user
 }: {
 	t: ITranslateFunction;
-	user?: IUserFullData;
 }): INavItem[] => {
 	return [
 		{
