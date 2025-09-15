@@ -17,6 +17,7 @@ import {redirectToAngularPage} from '@users/_lib/utils/user';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 
 export const getHeaderLanguageSelectorSchema = ({
 	t,
@@ -94,14 +95,14 @@ export const getMainHeaderUserMenuItems = ({
 			label: isJobseeker
 				? t('switch_to_admin')
 				: t('switch_to_jobseeker'),
-			icon: <IconEyeFilled size={18} />,
+			icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 			show: canSwitchUserAccountType,
 			onClick: switchUser
 		},
 		{
 			key: 'delegations',
 			label: t('users_delegations'),
-			icon: <IconUserFilled size={18} />,
+			icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 			show: !!(
 				!isJobseeker &&
 				!!delegationUsersList?.length &&
@@ -113,7 +114,8 @@ export const getMainHeaderUserMenuItems = ({
 						{
 							key: 'mainAccount',
 							label: t('back_to_my_account'),
-							onClick: () => delegateUser({})
+							onClick: () => delegateUser({}),
+							highlighted: true
 						}
 					]
 					: []),
@@ -127,14 +129,14 @@ export const getMainHeaderUserMenuItems = ({
 		{
 			key: 'toSystem',
 			label: t('to_the_system'),
-			icon: <IconHome2 size={18} />,
+			icon: <IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 			show: !isJobseeker && isPublicPage && isAdmin({userType}),
 			onClick: () => redirectToDefaultPage({userType: USER_TYPE.ADMIN})
 		},
 		{
 			key: 'profile',
 			label: t('profile'),
-			icon: <IconUserFilled size={18} />,
+			icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 			show: isJobseeker,
 			onClick: () => {
 				redirectToDefaultPage({userType: USER_TYPE.JOBSEEKER});
@@ -143,7 +145,7 @@ export const getMainHeaderUserMenuItems = ({
 		{
 			key: 'settings',
 			label: t('settings'),
-			icon: <IconSettings size={18} />,
+			icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 			show: !isJobseeker || !!isProfileCompleted,
 			onClick() {
 				redirectToAngularPage({link: ANGULAR_ROUTES.CHANGE_PASSWORD});
@@ -152,9 +154,39 @@ export const getMainHeaderUserMenuItems = ({
 		{
 			key: 'signOut',
 			label: t('sign_out'),
-			icon: <IconLogout2 size={18} />,
+			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 			show: true,
 			onClick: () => logout({userId, refreshToken, accessToken})
 		}
 	];
+};
+
+// === MENU ITEM UTILITIES ===
+
+/**
+ * Filters and processes menu items for display
+ * @param userMenuItems - Array of user menu items
+ * @returns Filtered array of visible menu items
+ */
+export const getVisibleMenuItems = (
+	userMenuItems: IUserMenuItem[]
+): IUserMenuItem[] => {
+	return userMenuItems.filter(({show}) => show);
+};
+
+/**
+ * Handles menu item click - executes action and closes menu
+ * @param action - The action function to execute
+ * @param onClose - Function to close the menu/drawer
+ */
+export const handleMenuItemClick = (
+	action?: () => void,
+	onClose?: () => void
+): void => {
+	if (action) {
+		action();
+	}
+	if (onClose) {
+		onClose();
+	}
 };

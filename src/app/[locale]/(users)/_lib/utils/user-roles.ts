@@ -15,11 +15,14 @@ export const getUserRoles = ({
 }): string => {
 	return roles?.length
 		? (roles as Role[])
-			.map((role: Role) =>
-				decodeURIComponent(
-					escape(getFieldTranslation({locale, field: role}))
-				)
-			)
+			.map((role: Role) => {
+				const translation = getFieldTranslation({
+					locale,
+					field: role
+				});
+
+				return translation;
+			})
 			.join(', ')
 		: t(userType?.toLowerCase() || '');
 };

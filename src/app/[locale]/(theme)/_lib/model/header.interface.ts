@@ -10,6 +10,7 @@ export interface IUserMenuSubItem {
 	key: string;
 	label: string;
 	onClick: () => void;
+	highlighted?: boolean; // For special styling (e.g., "back to my account")
 }
 
 export interface IUserMenuItem {
@@ -64,4 +65,27 @@ export interface IHeaderHelpMessages {
 	descriptionKey: string;
 	listItems?: string[];
 	showOnlyWhenDefaultAuth?: boolean;
+}
+
+export interface IHeaderUserMenuItemProps {
+	item: IUserMenuItem;
+	isSubMenuOpened?: boolean;
+	isMobile?: boolean;
+	children?: ReactNode;
+	onItemClick: (action?: () => void) => void;
+	onSubMenuToggle?: () => void;
+}
+
+export interface IHeaderUserMenuListProps {
+	menuItems: IUserMenuItem[];
+	openedSubMenuKey?: string;
+	isMobile?: boolean;
+	showDividers?: boolean;
+	onItemClick: (action?: () => void) => void;
+	onSubMenuToggle?: (key: string) => void;
+}
+
+export interface IHeaderUserSubMenuItemsProps {
+	subItems?: IUserMenuSubItem[];
+	onItemClick: (action?: () => void) => void;
 }
