@@ -1,13 +1,13 @@
 import React, {ReactNode} from 'react';
 import {Badge, Box, Flex} from '@mantine/core';
-import HeaderUserMenu from './header-user-menu/header-user-menu';
-import HeaderUserMenuMobileDrawer from '@theme/_lib/components/kb-main-header/header-user-menu/header-user-menu-mobile-drawer';
 import NotificationsMenu from '@notifications/_lib/notifications-menu/notifications-menu';
 import {HeaderLanguageSelector} from './header-language-selector';
 import HeaderHelpMessages from './header-help-message';
 import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import HeaderUserMenu from '@users/_lib/components/user-main-header/header-user-menu';
+import HeaderUserMenuMobileDrawer from '@users/_lib/components/user-main-header/header-user-menu-mobile-drawer';
 
 const HeaderAuthorizedActionsBar = (): ReactNode => {
 	const {userFullData} = useCurrentUser();

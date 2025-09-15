@@ -8,9 +8,9 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import {useHeaderUserMenu} from './hooks/use-header-user-menu';
 import HeaderUserMenuMobileHeaderDrawer from './header-user-menu-mobile-header-drawer';
-import {HeaderLanguageSelector} from '../header-language-selector';
 import {handleMenuItemClick} from '@theme/_lib/utils/header';
 import HeaderUserMenuList from './shared/header-user-menu-list';
+import {HeaderLanguageSelector} from '@theme/_lib/components/kb-main-header/header-language-selector';
 
 const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);

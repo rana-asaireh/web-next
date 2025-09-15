@@ -45,20 +45,6 @@ export interface IHeaderUserInfo {
 	isLoading: boolean;
 }
 
-export interface IUseHeaderLgMenuReturn {
-	expandedKey: string | null;
-	handleMenuItemClick: (itemKey: string) => void;
-	getArrowDirection: (
-		itemKey: string,
-		hasSubItems: boolean
-	) => string | undefined;
-	resetExpandedKey: () => void;
-	getMenuItems: (userMenuItems: IUserMenuItem[]) => (IUserMenuItem & {
-		hasSubItems: boolean;
-		isLast: boolean;
-		arrowDirection: string | undefined;
-	})[];
-}
 export interface IHeaderHelpMessages {
 	id: string;
 	titleKey: string;
