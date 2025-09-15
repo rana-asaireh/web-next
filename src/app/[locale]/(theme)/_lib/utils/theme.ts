@@ -1,4 +1,8 @@
-import {MantineColorsTuple, MantineThemeColors} from '@mantine/core';
+import {
+	colorsTuple,
+	MantineColorsTuple,
+	MantineThemeColors
+} from '@mantine/core';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
 import {createColorShade} from '@bloovo/web-core/theme';
@@ -32,6 +36,7 @@ export const getSystemThemeColor = ({
 		primary: primaryColors,
 		info: primaryColors,
 		secondary: secondaryColors,
-		misc: miscColorsVariables as unknown as MantineColorsTuple
+		misc: miscColorsVariables as unknown as MantineColorsTuple,
+		body: colorsTuple('#f2f3f9')
 	};
 };

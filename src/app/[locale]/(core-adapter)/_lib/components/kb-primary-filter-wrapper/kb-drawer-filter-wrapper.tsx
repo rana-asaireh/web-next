@@ -1,12 +1,9 @@
 import React from 'react';
-import {
-	IKbButton,
-	IKbPrimaryFiltersSchema,
-	KbDrawerFilterWrapper as KbDrawerFilterWrapperCore
-} from '@bloovo/web-core/ui';
+import {KbDrawerFilterWrapper as KbDrawerFilterWrapperCore} from '@bloovo/web-core/ui';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {getDefaultFilterButtonSchema} from './utils/kb-drawer-filter.schema';
+import {IKbDrawerFilterWrapperProps} from './models/kb-drawer-filter-wrapper.interface';
 
 /**
  * KbDrawerFilterWrapper component renders a KbDrawerFilterWrapper with primary filters.
@@ -30,12 +27,7 @@ export const KbDrawerFilterWrapper = ({
 	apiLink,
 	searchParamsUrl,
 	buttonSchema
-}: {
-	filterSchema: IKbPrimaryFiltersSchema[];
-	apiLink: string;
-	searchParamsUrl: Record<string, string | string[]>;
-	buttonSchema?: IKbButton;
-}): React.ReactElement => {
+}: IKbDrawerFilterWrapperProps): React.ReactElement => {
 	return (
 		<KbDrawerFilterWrapperCore
 			apiLink={apiLink}
