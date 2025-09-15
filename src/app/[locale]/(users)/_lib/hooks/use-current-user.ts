@@ -65,7 +65,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		});
 
 		if (!decryptedUserData) return;
-		setFullUserData(decryptedUserData);
+		setFullUserData({...userLightData, ...decryptedUserData});
 		const {roles} = decryptedUserData;
 		const formattedPermissions = getAllUserPermissionNames({roles});
 		setCurrentUserPermissions(formattedPermissions);

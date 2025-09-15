@@ -1,10 +1,9 @@
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
-import {locales} from '@/i18n/i18n-config';
-import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {removeUserDataFromStorage} from './user-storage';
+import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
+import {redirectToAngularPage} from './routes-management';
 
 const removeUserCookie = async () => {
 	await fetchServerApi({
@@ -26,7 +25,7 @@ const logoutFromApi = async ({
 	accessToken: string;
 }) => {
 	await fetchServerApi({
-		url: CURRENT_USER_APIS.LOGOUT_USER_SESSION.replace('${userId}', userId),
+		url: CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}),
 		options: {
 			method: 'PUT',
 			body: JSON.stringify({refresh_token: refreshToken}),
@@ -49,15 +48,7 @@ export const logout = async ({
 	await logoutFromApi({userId, refreshToken, accessToken});
 	await removeUserCookie();
 	removeUserDataFromStorage();
-	const pathnameWithoutLocale = excludeLocaleFromPath({
-		locales,
-		pathname: window?.location?.pathname
-	});
-	window.location.href =
-		pathnameWithoutLocale == '/' || pathnameWithoutLocale == ''
-			? '/'
-			: ROUTES.LOGIN;
-
+	redirectToAngularPage({link: ROUTES.LOGIN});
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();
 	});

@@ -10,7 +10,7 @@ import {
 	IAdminUserData,
 	IJobseekerUserData
 } from '@users/_lib/models/user-data.interface';
-import {useHeaderUserMenu} from './hooks/use-header-user-menu';
+import {useHeaderUserMenu} from '@users/_lib/hooks/use-header-user-menu';
 import {handleMenuItemClick} from '@theme/_lib/utils/header';
 import HeaderUserMenuList from './shared/header-user-menu-list';
 

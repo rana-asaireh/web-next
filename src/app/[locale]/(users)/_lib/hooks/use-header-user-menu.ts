@@ -10,8 +10,8 @@ import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
-import {useAccountTypeSwitching} from './use-account-type-switching';
-import {useUserDelegation} from './use-user-delegation';
+import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
+import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
 
 /**
  * Custom hook to manage the user menu in the main header.

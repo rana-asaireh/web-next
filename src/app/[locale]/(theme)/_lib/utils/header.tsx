@@ -17,8 +17,10 @@ import {
 	IJobseekerUserData
 } from '@users/_lib/models/user-data.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {redirectToAngularPage} from '@users/_lib/utils/user';
-import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
+import {
+	redirectToAngularPage,
+	redirectToDefaultPage
+} from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
@@ -90,9 +92,9 @@ export const getMainHeaderUserMenuItems = ({
 		completed,
 		confirmation_date,
 		delegatee,
-		_id: userId = '',
-		refreshToken = '',
-		accessToken = ''
+		_id: userId,
+		refreshToken,
+		accessToken
 	} = userFullData as IAdminUserData & IJobseekerUserData;
 
 	const isJobseeker = isJobSeeker({userType});

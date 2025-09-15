@@ -1,5 +1,10 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {setLocalStorage, setSessionStorage} from '@bloovo/web-core/utils';
+import {
+	removeLocalStorage,
+	removeSessionStorage,
+	setLocalStorage,
+	setSessionStorage
+} from '@bloovo/web-core/utils';
 
 /**
  * Stores user in either localStorage (if remember=true)
@@ -27,6 +32,6 @@ export const setUserDataStorage = ({
 };
 
 export const removeUserDataFromStorage = (): void => {
-	setLocalStorage({name: 'user', value: null});
-	setSessionStorage({name: 'user', value: null});
+	removeLocalStorage({name: 'name'});
+	removeSessionStorage({name: 'name'});
 };

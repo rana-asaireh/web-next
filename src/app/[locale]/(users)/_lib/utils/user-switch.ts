@@ -1,7 +1,7 @@
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
-import {setUserDataStorage} from '@auth/_lib/utils/user-storage';
+import {setUserDataStorage} from '@/app/[locale]/(core-adapter)/_lib/utils/client-storage-managment';
 import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 

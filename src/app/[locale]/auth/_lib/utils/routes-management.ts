@@ -16,7 +16,6 @@ import {locales} from '@/i18n/i18n-config';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
-import {redirectToAngularPage} from '@users/_lib/utils/user';
 
 export const getDefaultRoute = ({
 	type,
@@ -174,6 +173,18 @@ export const redirectToDefaultPage = ({
 }): void => {
 	const defaultRoute = getDefaultRoute({type: userType});
 	redirectToAngularPage({link: defaultRoute});
+};
+
+/**
+ * Redirects the user to an Angular page.
+ * Uses `NEXT_PUBLIC_FRONTEND_ENV` as the base URL.
+ *
+ * @todo Delete this function after the Angular pages is refactored.
+ *
+ * @param link - Relative path to redirect to
+ */
+export const redirectToAngularPage = ({link}: {link: string}): void => {
+	window.location.href = process.env.NEXT_PUBLIC_FRONTEND_ENV + link;
 };
 
 /**

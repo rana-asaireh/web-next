@@ -82,10 +82,6 @@ export interface Role {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserPermissionsContext {
-	permissions: string[] | undefined;
-	fetchPermissions: () => void;
-}
 export interface IUserLightData
 	extends Pick<
 		IUserData,

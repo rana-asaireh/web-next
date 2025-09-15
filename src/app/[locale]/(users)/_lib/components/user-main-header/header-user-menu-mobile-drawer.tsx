@@ -6,7 +6,7 @@ import {useDisclosure} from '@mantine/hooks';
 import {KbDrawer} from '@bloovo/web-core/ui';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
-import {useHeaderUserMenu} from './hooks/use-header-user-menu';
+import {useHeaderUserMenu} from '@users/_lib/hooks/use-header-user-menu';
 import HeaderUserMenuMobileHeaderDrawer from './header-user-menu-mobile-header-drawer';
 import {handleMenuItemClick} from '@theme/_lib/utils/header';
 import HeaderUserMenuList from './shared/header-user-menu-list';
