@@ -15,9 +15,9 @@ import {HeaderLanguageSelector} from '@theme/_lib/components/kb-main-header/head
 const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const [subMenuOpened, {toggle: toggleSubMenu}] = useDisclosure(false);
-	const {userLightData, userFullData, loading} = useCurrentUserContext();
+	const {userLightData, loading} = useCurrentUserContext();
 	const {profile_picture} = userLightData || {};
-	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
+	const {userMenuItems, userRoles} = useHeaderUserMenu();
 
 	return (
 		<>

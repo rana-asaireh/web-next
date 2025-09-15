@@ -2,8 +2,8 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
-	IJobseekerUserData,
-	IUserFullData
+	IDelegatedUsers,
+	IJobseekerUserData
 } from '@users/_lib/models/user-data.interface';
 import {usePathname} from 'next/navigation';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
@@ -21,14 +21,9 @@ import {useUserSwitching} from './use-user-switching';
  * profile completion status, and system-wide feature flags. It also formats
  * the display of user roles for admin users.
  *
- * @param {IUserFullData} [props.user] - The logged-in user's data.
  * @returns {{ userMenuItems: IUserMenuItem[]; userRoles: string; }} An object containing the user menu items and formatted user roles.
  */
-export const useHeaderUserMenu = ({
-	user
-}: {
-	user?: IUserFullData;
-}): {
+export const useHeaderUserMenu = (): {
 	userRoles: string;
 	userMenuItems: IUserMenuItem[];
 } => {
@@ -41,6 +36,7 @@ export const useHeaderUserMenu = ({
 		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
+	const {userLightData, userFullData} = useCurrentUser();
 	const {
 		roles,
 		type: userType,
@@ -50,17 +46,19 @@ export const useHeaderUserMenu = ({
 		confirmation_date,
 		delegatee,
 		_id: userId
-	} = (user as IAdminUserData & IJobseekerUserData) || {};
+	} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 
-	const filteredDelegationUsersList = delegationUsersList?.filter(
-		({user}) => user._id !== userId
-	);
+	const removeActingUserFromDelegationsUsersList = (): IDelegatedUsers[] => {
+		if (!delegationUsersList) return [];
+
+		return delegationUsersList.filter(({user}) => user._id !== userId);
+	};
+
 	const isAdminUser = isAdmin({userType});
 	const canSwitchUserAccountType =
 		jobseekerViewEnabled &&
 		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
-	const {userLightData} = useCurrentUser();
 	const isPublicPage = pathname.includes('/public');
 
 	// Use consolidated switching hook for all user switching functionality
@@ -70,7 +68,7 @@ export const useHeaderUserMenu = ({
 	// Build the user menu items for the header
 	const userMenuItems = getMainHeaderUserMenuItems({
 		canSwitchUserAccountType,
-		delegationUsersList: filteredDelegationUsersList,
+		delegationUsersList: removeActingUserFromDelegationsUsersList(),
 		isDelegationFeatureEnabled,
 		isProfileCompleted,
 		isPublicPage,

@@ -49,7 +49,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 							_id: userId,
 							accessToken
 						} = userLightData;
-						logout({
+						await logout({
 							refreshToken,
 							userId,
 							accessToken

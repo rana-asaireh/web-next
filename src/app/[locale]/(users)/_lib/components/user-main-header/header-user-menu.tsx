@@ -18,7 +18,7 @@ const HeaderUserMenu = (): ReactNode => {
 	const {userFullData, loading} = useCurrentUserContext();
 	const {full_name, profile_picture, delegatee} = (userFullData ||
 		{}) as IAdminUserData & IJobseekerUserData;
-	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
+	const {userMenuItems, userRoles} = useHeaderUserMenu();
 	const name = delegatee?.full_name || full_name;
 
 	const [opened, {toggle, close}] = useDisclosure(false);
