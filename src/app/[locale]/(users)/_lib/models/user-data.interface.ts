@@ -100,6 +100,9 @@ export interface IUserLightData
 	completed?: boolean;
 }
 
+export interface IEmployer extends IUserData {
+	employer_company: IEmployerCompany;
+}
 export interface IEmployerCompany {
 	_id: string;
 	name: string;
