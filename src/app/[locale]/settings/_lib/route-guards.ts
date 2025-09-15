@@ -37,6 +37,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	'/settings/lookups/[lookupType]/[lookupValue]': (user: IUserLoginData) =>
+	'/settings/lookups/[lookupType]/[lookupValue]': (user: IUserFullData) =>
 		isAllowedToAccessLookupsSettings({user})
 };
