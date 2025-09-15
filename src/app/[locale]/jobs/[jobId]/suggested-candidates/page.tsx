@@ -39,10 +39,7 @@ const SuggestedCandidates = (props: {
 			<GridCol span={{xs: 5, lg: 3}} pe={0}>
 				<Stack p={0}>
 					<Box pb="xs">
-						<KbBack
-							title={t('suggested_candidates')}
-							route={JOBS_ROUTES.APPLICATIONS(jobId || '')}
-						/>
+						<KbBack route={JOBS_ROUTES.APPLICATIONS(jobId || '')} />
 					</Box>
 
 					<KbPrimaryFilterCardWrapper

@@ -8,6 +8,7 @@ import {useTranslations} from 'next-intl';
 import ErrorsWrapperBackground from '../_lib/components/errors-wrapper-background/errors-wrapper-background';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 
 export default function Custom404(): React.ReactNode {
 	const t = useTranslations('errors');
@@ -15,6 +16,7 @@ export default function Custom404(): React.ReactNode {
 	return (
 		<ErrorsWrapperBackground>
 			<Container ta="center" p="xl">
+				<KbBack route={ROUTES.LANDING_PAGE} />
 				<Title c={LAYOUT_COLORS.DANGER_COLOR} fz={120}>
 					4
 					<IconExclamationCircle

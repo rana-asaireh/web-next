@@ -32,7 +32,6 @@ const Profile: React.FC = () => {
 	});
 
 	const applicantId = applicantData?.data?._id;
-	const candidateName = applicantData?.data?.fullName;
 	const cachedRouteQueryParams = getRouteFromQueryParamsGlobalState({
 		pagePathname: CANDIDATE_ROUTES.CANDIDATE_SEARCH_LIST,
 		locales
@@ -48,10 +47,7 @@ const Profile: React.FC = () => {
 			{!isLoading && applicantId && (
 				<>
 					<Group justify="space-between">
-						<KbBack
-							title={t('candidate_profile', {candidateName})}
-							route={candidateSearchBackRoute}
-						/>
+						<KbBack route={candidateSearchBackRoute} />
 						<KbListPrimaryCardActionButtons
 							actionsCardSchema={jobseekerProfileActionsSchema}
 							isAllowedUserTypeToPerformAction={
