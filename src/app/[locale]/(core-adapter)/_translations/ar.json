@@ -272,6 +272,16 @@
 		"jobseeker_suggested_jobs": "الوظائف المقترحة",
 		"multi-employer": "أرباب العمل",
 		"shared_profiles": "الملفات الشخصية المشتركة",
-		"agency_profile": "حساب تعريفي"
+		"agency_profile": "حساب تعريفي",
+		"fields_builder": "منشئ حقول",
+		"form_builder": "منشئ النماذج",
+		"reg_form_categories": "تصنيفات نماذج التسجيل",
+				"website_settings": "إعدادات الموقع",
+			"technical_support": "الدعم الفني",
+			"currency_exchange": "صرف العملات",
+			"edit_landing_page": "تحرير الصفحة الرئيسية",
+			"sms_settings": "إعدادات الرسائل",
+			"login_providers": "مزودات تسجيل الدخول",
+			"customization": "المخصص"
 	}
 }

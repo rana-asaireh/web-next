@@ -262,6 +262,16 @@
 		"jobseeker_suggested_jobs": "Suggested Jobs",
 		"multi-employer": "Employers",
 		"shared_profiles": "Shared Profiles",
-		"agency_profile":"Profile"
+		"agency_profile":"Profile",
+			"fields_builder": "Fields Builder",
+			"form_builder": "Form Builder",
+			"reg_form_categories": "Registration form categories",
+			"website_settings": "Website Settings",
+			"technical_support": "Technical Support",
+			"currency_exchange": "Currency Exchange",
+			"edit_landing_page": "Edit Landing Page",
+			"sms_settings": "SMS Settings",
+			"login_providers": "Login Providers",
+			"customization": "Customization"
 	}
 }

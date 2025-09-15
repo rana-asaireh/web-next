@@ -4,13 +4,22 @@ import {
 	JOBSEEKER_JOB_ROUTES
 } from '@jobs/_lib/constants/constants';
 import {
+	IconArrowsExchange,
 	IconBriefcase,
 	IconBuilding,
+	IconCashEdit,
 	IconDashboard,
+	IconFilePencil,
 	IconFolder,
+	IconHexagonMinus2,
+	IconLogin2,
+	IconMessageCircle,
 	IconSchool,
 	IconSettings,
-	IconUser
+	IconSettings2,
+	IconTool,
+	IconUser,
+	IconWorld
 } from '@tabler/icons-react';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
 import {
@@ -39,6 +48,11 @@ import {MULTI_EMPLOYER_PERMISSIONS} from '@multi-employer/_lib/permissions/multi
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {CANDIDATE_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
+import {
+	FORM_BUILDER_ROUTES,
+	SYSTEM_USER_CUSTOMIZATION_ROUTES,
+	SYSTEM_USER_ROUTES
+} from '@system-admin/_lib/constants/constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -66,13 +80,85 @@ export const getMainSideNavLinks = ({
 
 //TODO: to be filled later
 export const mainSideNavLinksSystemUser = ({
-	t: _t,
+	t,
 	user: _user
 }: {
 	t: ITranslateFunction;
 	user?: IUserFullData;
 }): INavItem[] => {
-	return [];
+	return [
+		{
+			label: t('website_settings'),
+			icon: IconTool,
+			route: SYSTEM_USER_ROUTES.WEBSITE_SETTINGS,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('technical_support'),
+			icon: IconHexagonMinus2,
+			route: SYSTEM_USER_ROUTES.TECHNICAL_SUPPORT,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('currency_exchange'),
+			icon: IconArrowsExchange,
+			route: SYSTEM_USER_ROUTES.CURRENCY_RATE,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('edit_landing_page'),
+			icon: IconFilePencil,
+			route: SYSTEM_USER_ROUTES.EDIT_LANDING_PAGE,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('sms_settings'),
+			icon: IconMessageCircle,
+			route: SYSTEM_USER_ROUTES.SMS_SETTINGS,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('login_providers'),
+			icon: IconLogin2,
+			route: SYSTEM_USER_ROUTES.LOGIN_PROVIDERS,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('form_builder'),
+			icon: IconCashEdit,
+			route: SYSTEM_USER_ROUTES.FORM_BUILDER,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: [
+				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
+				FORM_BUILDER_ROUTES.FORM_REGISTRATION,
+				FORM_BUILDER_ROUTES.CATEGORIES
+			]
+		},
+		{
+			label: t('languages'),
+			icon: IconWorld,
+			route: SYSTEM_USER_ROUTES.LANGUAGES,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: []
+		},
+		{
+			label: t('customization'),
+			icon: IconSettings2,
+			route: SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
+			allowedUserTypes: [USER_TYPE.SYSTEM],
+			routesToActivate: [
+				SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
+				SYSTEM_USER_CUSTOMIZATION_ROUTES.ADD_JOB,
+				SYSTEM_USER_CUSTOMIZATION_ROUTES.CV_CUSTOMIZATION
+			]
+		}
+	];
 };
 
 export const mainSideNavLinkAgencyUser = ({
