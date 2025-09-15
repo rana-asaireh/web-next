@@ -2,16 +2,16 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
-	IDelegatedUsers,
 	IJobseekerUserData
 } from '@users/_lib/models/user-data.interface';
 import {usePathname} from 'next/navigation';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
-import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {isAdmin} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
-import {useUserSwitching} from './use-user-switching';
+import {useAccountTypeSwitching} from './use-account-type-switching';
+import {useUserDelegation} from './use-user-delegation';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -36,50 +36,31 @@ export const useHeaderUserMenu = (): {
 		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
-	const {userLightData, userFullData} = useCurrentUser();
-	const {
-		roles,
-		type: userType,
-		delegated_users: delegationUsersList,
-		is_user_switched,
-		completed,
-		confirmation_date,
-		delegatee,
-		_id: userId
-	} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
-
-	const removeActingUserFromDelegationsUsersList = (): IDelegatedUsers[] => {
-		if (!delegationUsersList) return [];
-
-		return delegationUsersList.filter(({user}) => user._id !== userId);
-	};
+	const {userFullData} = useCurrentUser();
+	const {roles, type: userType} =
+		(userFullData as IAdminUserData & IJobseekerUserData) || {};
 
 	const isAdminUser = isAdmin({userType});
-	const canSwitchUserAccountType =
-		jobseekerViewEnabled &&
-		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
-	const isProfileCompleted = !!(completed && confirmation_date);
 	const isPublicPage = pathname.includes('/public');
 
-	// Use consolidated switching hook for all user switching functionality
-	const {toggleUserAccountType, delegateUser, redirectToDefaultPage} =
-		useUserSwitching();
+	// Use account type switching hook for switching between admin/jobseeker views
+	const {toggleUserAccountType} = useAccountTypeSwitching();
+
+	// Use delegation hook for user delegation functionality
+	const {delegateUser} = useUserDelegation();
 
 	// Build the user menu items for the header
-	const userMenuItems = getMainHeaderUserMenuItems({
-		canSwitchUserAccountType,
-		delegationUsersList: removeActingUserFromDelegationsUsersList(),
-		isDelegationFeatureEnabled,
-		isProfileCompleted,
-		isPublicPage,
-		isDelegated: !!delegatee,
-		userType,
-		userLightData,
-		redirectToDefaultPage,
-		switchUser: toggleUserAccountType,
-		delegateUser,
-		t
-	});
+	const userMenuItems = userFullData
+		? getMainHeaderUserMenuItems({
+			userFullData,
+			isPublicPage,
+			isDelegationFeatureEnabled,
+			jobseekerViewEnabled,
+			t,
+			switchUser: toggleUserAccountType,
+			delegateUser
+		})
+		: [];
 
 	// Format user roles for display (admin only)
 	const userRoles = isAdminUser

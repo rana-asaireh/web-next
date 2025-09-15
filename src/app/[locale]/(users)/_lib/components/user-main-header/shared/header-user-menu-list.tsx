@@ -1,6 +1,5 @@
 import React from 'react';
 import {Box, MenuDivider, Divider} from '@mantine/core';
-import {getVisibleMenuItems} from '@theme/_lib/utils/header';
 import HeaderUserMenuItem from './header-user-menu-item';
 import HeaderUserSubMenuItems from './header-user-sub-menu-items';
 import {IHeaderUserMenuListProps} from '@theme/_lib/model/header.interface';
@@ -17,8 +16,6 @@ const HeaderUserMenuList: React.FC<IHeaderUserMenuListProps> = ({
 	onItemClick,
 	onSubMenuToggle
 }) => {
-	const visibleItems = getVisibleMenuItems(menuItems);
-
 	const renderDivider = () => {
 		if (isMobile) {
 			return <Divider />;
@@ -29,7 +26,7 @@ const HeaderUserMenuList: React.FC<IHeaderUserMenuListProps> = ({
 
 	return (
 		<>
-			{visibleItems.map((item, index) => {
+			{menuItems.map((item, index) => {
 				const hasSubItems = item.subItems && item.subItems.length > 0;
 				const isSubMenuOpened =
 					hasSubItems && openedSubMenuKey === item.key;
@@ -55,7 +52,7 @@ const HeaderUserMenuList: React.FC<IHeaderUserMenuListProps> = ({
 							</HeaderUserMenuItem>
 						</Box>
 						{showDividers &&
-							index < visibleItems.length - 1 &&
+							index < menuItems.length - 1 &&
 							renderDivider()}
 					</React.Fragment>
 				);

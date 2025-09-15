@@ -1,10 +1,6 @@
 import {ReactNode} from 'react';
-import {
-	IDelegatedUsers,
-	IUserLightData
-} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {UserType} from '@users/_lib/models/user.type';
 
 export interface IUserMenuSubItem {
 	key: string;
@@ -17,23 +13,17 @@ export interface IUserMenuItem {
 	key: string;
 	label: string;
 	icon?: ReactNode;
-	show: boolean;
 	onClick?: () => void;
 	subItems?: IUserMenuSubItem[];
 }
 
 export interface IGetUserMenuItems {
-	canSwitchUserAccountType: boolean;
-	delegationUsersList?: IDelegatedUsers[];
-	isDelegationFeatureEnabled?: boolean;
-	isProfileCompleted?: boolean;
-	userType: UserType;
-	isDelegated?: boolean;
-	userLightData?: IUserLightData;
+	userFullData: IUserFullData;
 	isPublicPage: boolean;
+	isDelegationFeatureEnabled?: boolean;
+	jobseekerViewEnabled?: boolean;
 	t: ITranslateFunction;
 	switchUser: () => Promise<void>;
-	redirectToDefaultPage: ({userType}: {userType: UserType}) => void;
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
 }
 

@@ -12,8 +12,13 @@ import {IKbButton} from '@bloovo/web-core/ui';
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
+import {
+	IAdminUserData,
+	IJobseekerUserData
+} from '@users/_lib/models/user-data.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
+import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
@@ -69,110 +74,156 @@ export const getAuthLinks = ({
 ];
 
 export const getMainHeaderUserMenuItems = ({
-	canSwitchUserAccountType,
-	delegationUsersList,
-	isDelegationFeatureEnabled,
-	isProfileCompleted,
-	userType,
-	isDelegated,
-	userLightData,
+	userFullData,
 	isPublicPage,
+	isDelegationFeatureEnabled,
+	jobseekerViewEnabled,
 	t,
 	switchUser,
-	delegateUser,
-	redirectToDefaultPage
+	delegateUser
 }: IGetUserMenuItems): IUserMenuItem[] => {
-	const isJobseeker = isJobSeeker({userType});
+	// Extract needed values from userFullData
 	const {
+		type: userType,
+		delegated_users: delegationUsersList,
+		is_user_switched,
+		completed,
+		confirmation_date,
+		delegatee,
 		_id: userId = '',
 		refreshToken = '',
 		accessToken = ''
-	} = userLightData || {};
+	} = userFullData as IAdminUserData & IJobseekerUserData;
+
+	const isJobseeker = isJobSeeker({userType});
+	const isAdminUser = isAdmin({userType});
+	const canSwitchUserAccountType = !!(
+		jobseekerViewEnabled &&
+		(isAdminUser || (isJobseeker && is_user_switched))
+	);
+	const isProfileCompleted = !!(completed && confirmation_date);
+	const isDelegated = !!delegatee;
+
+	// Filter out current user from delegations list
+	const removeActingUserFromDelegationsUsersList =
+		delegationUsersList?.filter(({user}) => user._id !== userId) || [];
+
+	const showDelegationMenu =
+		!isJobseeker &&
+		!!removeActingUserFromDelegationsUsersList?.length &&
+		isDelegationFeatureEnabled;
+
+	const showGoToSystem = !isJobseeker && isPublicPage && isAdminUser;
+	const showSettings = !isJobseeker || !!isProfileCompleted;
 
 	return [
-		{
-			key: 'switchUser',
-			label: isJobseeker
-				? t('switch_to_admin')
-				: t('switch_to_jobseeker'),
-			icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			show: canSwitchUserAccountType,
-			onClick: switchUser
-		},
-		{
-			key: 'delegations',
-			label: t('users_delegations'),
-			icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			show: !!(
-				!isJobseeker &&
-				!!delegationUsersList?.length &&
-				isDelegationFeatureEnabled
-			),
-			subItems: [
-				...(isDelegated
-					? [
-						{
-							key: 'mainAccount',
-							label: t('back_to_my_account'),
-							onClick: () => delegateUser({}),
-							highlighted: true
-						}
-					]
-					: []),
-				...(delegationUsersList?.map(({user: {_id, full_name}}) => ({
-					key: _id,
-					label: full_name,
-					onClick: () => delegateUser({userId: _id})
-				})) ?? [])
+		...(canSwitchUserAccountType
+			? [
+				{
+					key: 'switchUser',
+					label: isJobseeker
+						? t('switch_to_admin')
+						: t('switch_to_jobseeker'),
+					icon: (
+						<IconEyeFilled
+							{...DEFAULT_USER_HEADER_ICONS_STYLES}
+						/>
+					),
+					onClick: switchUser
+				}
 			]
-		},
-		{
-			key: 'toSystem',
-			label: t('to_the_system'),
-			icon: <IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			show: !isJobseeker && isPublicPage && isAdmin({userType}),
-			onClick: () => redirectToDefaultPage({userType: USER_TYPE.ADMIN})
-		},
-		{
-			key: 'profile',
-			label: t('profile'),
-			icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			show: isJobseeker,
-			onClick: () => {
-				redirectToDefaultPage({userType: USER_TYPE.JOBSEEKER});
-			}
-		},
-		{
-			key: 'settings',
-			label: t('settings'),
-			icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			show: !isJobseeker || !!isProfileCompleted,
-			onClick() {
-				redirectToAngularPage({link: ANGULAR_ROUTES.CHANGE_PASSWORD});
-			}
-		},
+			: []),
+		...(showDelegationMenu
+			? [
+				{
+					key: 'delegations',
+					label: t('users_delegations'),
+					icon: (
+						<IconUserFilled
+							{...DEFAULT_USER_HEADER_ICONS_STYLES}
+						/>
+					),
+					subItems: [
+						...(isDelegated
+							? [
+								{
+									key: 'mainAccount',
+									label: t('back_to_my_account'),
+									onClick: () => delegateUser({}),
+									highlighted: true
+								}
+							]
+							: []),
+						...(removeActingUserFromDelegationsUsersList?.map(
+							({user: {_id, full_name}}) => ({
+								key: _id,
+								label: full_name,
+								onClick: () => delegateUser({userId: _id})
+							})
+						) ?? [])
+					]
+				}
+			]
+			: []),
+		...(showGoToSystem
+			? [
+				{
+					key: 'toSystem',
+					label: t('to_the_system'),
+					icon: (
+						<IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />
+					),
+					onClick: () =>
+						redirectToDefaultPage({userType: USER_TYPE.ADMIN})
+				}
+			]
+			: []),
+		...(isJobseeker
+			? [
+				{
+					key: 'profile',
+					label: t('profile'),
+					icon: (
+						<IconUserFilled
+							{...DEFAULT_USER_HEADER_ICONS_STYLES}
+						/>
+					),
+					onClick: () => {
+						redirectToDefaultPage({
+							userType: USER_TYPE.JOBSEEKER
+						});
+					}
+				}
+			]
+			: []),
+		...(showSettings
+			? [
+				{
+					key: 'settings',
+					label: t('settings'),
+					icon: (
+						<IconSettings
+							{...DEFAULT_USER_HEADER_ICONS_STYLES}
+						/>
+					),
+					onClick() {
+						redirectToAngularPage({
+							link: ANGULAR_ROUTES.CHANGE_PASSWORD
+						});
+					}
+				}
+			]
+			: []),
 		{
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			show: true,
 			onClick: () => logout({userId, refreshToken, accessToken})
 		}
 	];
 };
 
 // === MENU ITEM UTILITIES ===
-
-/**
- * Filters and processes menu items for display
- * @param userMenuItems - Array of user menu items
- * @returns Filtered array of visible menu items
- */
-export const getVisibleMenuItems = (
-	userMenuItems: IUserMenuItem[]
-): IUserMenuItem[] => {
-	return userMenuItems.filter(({show}) => show);
-};
 
 /**
  * Handles menu item click - executes action and closes menu
