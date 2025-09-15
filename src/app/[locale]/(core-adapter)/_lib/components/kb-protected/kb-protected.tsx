@@ -38,20 +38,16 @@ export const KbProtected = ({
 	}
 
 	return (
-		<>
-			<KbProtectedCore
-				requiredPermissions={requiredPermissions}
-				requiredRoles={requiredRoles}
-				allowedUserTypes={allowedUserTypes}
-				hasPermission={hasPermission}
-				hasRole={hasRole}
-				isAllowedUserTypeToPerformAction={
-					isAllowedUserTypeToPerformAction
-				}
-			>
-				{children}
-			</KbProtectedCore>
-		</>
+		<KbProtectedCore
+			requiredPermissions={requiredPermissions}
+			requiredRoles={requiredRoles}
+			allowedUserTypes={allowedUserTypes}
+			hasPermission={hasPermission}
+			hasRole={hasRole}
+			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
+		>
+			{children}
+		</KbProtectedCore>
 	);
 };
 
