@@ -1,7 +1,7 @@
 import {IEntity} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
-import {IUserLightData, IUserLoginData} from './user-data.interface';
+import {IUserLightData, IUserFullData} from './user-data.interface';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -59,7 +59,7 @@ export interface IProfileVideo {
 }
 
 export interface IUseCurrentUserReturn {
-	userFullData: IUserLoginData | undefined;
+	userFullData: IUserFullData | undefined;
 	userLightData: IUserLightData | undefined;
 	currentUserPermissions: string[];
 	loading: boolean;

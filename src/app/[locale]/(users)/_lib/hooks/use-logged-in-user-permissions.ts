@@ -1,7 +1,7 @@
 import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 import {IUseLoggedInUserPermissionsReturn} from '@users/_lib/models/roles-permissions.interface';
 import {getUserFixedRolesNames} from '../utils/user-roles';
-import {IRole} from '../models/user-data.interface';
+import {Role} from '../models/user-data.interface';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
@@ -13,7 +13,7 @@ const useLoggedInUserPermissions = (): IUseLoggedInUserPermissionsReturn => {
 	const {roles} = currentLoggedUser || {};
 	const userType = currentLoggedUser?.type;
 	const currentUserFixedRolesNames = getUserFixedRolesNames({
-		roles: roles as IRole[]
+		roles: roles as Role[]
 	});
 
 	const isAllowedUserTypeToPerformAction = ({

@@ -20,7 +20,7 @@ export interface IUserData {
 	accessToken: string;
 	refreshToken: string;
 	permissions: string[];
-	roles: IRole[];
+	roles: Role[];
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -67,7 +67,7 @@ export interface IRegistrationForm {
 	name: string;
 	dynamic_registration_form: boolean;
 }
-export interface IRole {
+export interface Role {
 	_id: string;
 	name: string;
 	icon?: string;
@@ -80,7 +80,7 @@ export interface IRole {
 	hidden: boolean;
 }
 
-export type IUserLoginData = IJobseekerUserData | IAdminUserData;
+export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
 export interface IUserPermissionsContext {
 	permissions: string[] | undefined;
@@ -101,14 +101,4 @@ export interface IUserLightData
 	> {
 	completed?: boolean;
 	rememberMe?: boolean;
-}
-
-export interface IUserLightDataWithPermissions extends IUserLightData {
-	permissions: string[];
-}
-
-export interface IUserStorageData {
-	user: IUserLoginData;
-	token: string;
-	refresh_token: string;
 }

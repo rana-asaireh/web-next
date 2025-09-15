@@ -1,5 +1,5 @@
 import {Dispatch, SetStateAction} from 'react';
-import {IUserLoginData} from './user-data.interface';
+import {IUserFullData} from './user-data.interface';
 import {IKbCheckbox} from '@bloovo/web-core/inputs';
 import {ITranslation} from '@bloovo/web-core/models';
 
@@ -60,7 +60,7 @@ export interface IGetPermissionChecked {
 export interface IUseLoggedInUserPermissionsReturn {
 	isLoading: boolean;
 	permissions: string[] | null;
-	currentLoggedUser?: IUserLoginData | undefined;
+	currentLoggedUser?: IUserFullData | undefined;
 	hasPermission: ({
 		requiredPermissions
 	}: {

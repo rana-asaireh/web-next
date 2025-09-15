@@ -3,14 +3,13 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
 	IJobseekerUserData,
-	IUserLoginData
+	IUserFullData
 } from '@users/_lib/models/user-data.interface';
-import {isPageInList, kbFetch} from '@bloovo/web-core/utils';
-import {USER_APIS} from '@users/_lib/constants/apis';
+import {kbFetch} from '@bloovo/web-core/utils';
+import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {usePathname} from 'next/navigation';
-import {setCurrentUserInStorage} from '@users/_lib/utils/user-client-storage-management';
 import {redirectToAngularPage} from '@users/_lib/utils/user';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
@@ -18,9 +17,9 @@ import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
 import {UserType} from '@users/_lib/models/user.type';
-import {PUBLIC_PAGES} from '@auth/_lib/route-guard-containers';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
+import {setUserDataStorage} from '@/app/[locale]/auth/_lib/utils/user-storage';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -30,13 +29,13 @@ import {setCurrentUser} from '@users/_lib/utils/users-management';
  * profile completion status, and system-wide feature flags. It also formats
  * the display of user roles for admin users.
  *
- * @param {IUserLoginData} [props.user] - The logged-in user's data.
+ * @param {IUserFullData} [props.user] - The logged-in user's data.
  * @returns {{ userMenuItems: IUserMenuItem[]; userRoles: string; }} An object containing the user menu items and formatted user roles.
  */
 export const useHeaderUserMenu = ({
 	user
 }: {
-	user?: IUserLoginData;
+	user?: IUserFullData;
 }): {
 	userRoles: string;
 	userMenuItems: IUserMenuItem[];
@@ -70,11 +69,7 @@ export const useHeaderUserMenu = ({
 		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
 	const isProfileCompleted = !!(completed && confirmation_date);
 	const {userLightData, revalidateFullUserData} = useCurrentUser();
-	const isPublicPage = isPageInList({
-		pagesList: PUBLIC_PAGES,
-		pathname
-	}) as boolean;
-
+	const isPublicPage = pathname.includes('/public');
 	/**
 	 * Shared handler for updating user state after switching or delegation.
 	 * Accepts an API call function that returns the user/token payload.
@@ -88,9 +83,9 @@ export const useHeaderUserMenu = ({
 		const currentUser = decryptUserData({user}) as IAdminUserData &
 			IJobseekerUserData;
 
-		setCurrentUserInStorage({
-			userStorageData: {user: currentUser, token, refresh_token},
-			rememberMe: userLightData?.rememberMe || false
+		setUserDataStorage({
+			user: {user: currentUser, token, refresh_token},
+			remember: userLightData?.rememberMe || false
 		});
 
 		await setCurrentUser({
@@ -137,9 +132,12 @@ export const useHeaderUserMenu = ({
 	 * Calls the API to switch user context (admin <-> jobseeker).
 	 */
 	const switchUserApi = async () => {
-		return await kbFetch<IUserSwitchApiResponse>(USER_APIS.SWITCH_USER, {
-			method: 'POST'
-		});
+		return await kbFetch<IUserSwitchApiResponse>(
+			CURRENT_USER_APIS.SWITCH_USER,
+			{
+				method: 'POST'
+			}
+		);
 	};
 
 	// Calls the API to delegate user context to another user
@@ -149,10 +147,13 @@ export const useHeaderUserMenu = ({
 			body = JSON.stringify({delegation_user: userId});
 		}
 
-		return await kbFetch<IUserSwitchApiResponse>(USER_APIS.DELEGATE_USER, {
-			method: 'POST',
-			body
-		});
+		return await kbFetch<IUserSwitchApiResponse>(
+			CURRENT_USER_APIS.DELEGATE_USER,
+			{
+				method: 'POST',
+				body
+			}
+		);
 	};
 
 	// Build the user menu items for the header

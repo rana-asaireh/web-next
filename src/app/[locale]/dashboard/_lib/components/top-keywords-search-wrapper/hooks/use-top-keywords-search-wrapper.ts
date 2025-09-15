@@ -6,7 +6,7 @@ import {
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IUserLightDataWithPermissions} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 const useTopKeywordsSearchWrapper = ({
 	searchParams
@@ -32,7 +32,7 @@ const useTopKeywordsSearchWrapper = ({
 
 	const {userLightData} = useCurrentUserContext();
 	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(
-		userLightData as IUserLightDataWithPermissions
+		userLightData as IUserFullData
 	);
 	const topKeywordsPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(
 		userLightData?.type
