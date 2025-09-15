@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Determines if the user has admin privileges to access the jobs list.
@@ -10,7 +10,7 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 export const isAllowedToAccessAdminJobsList = ({
 	user: _user
 }: {
-	user: IUserLoginData;
+	user: IUserFullData;
 }): boolean => {
 	// if (user) {
 	// 	const {type} = user;

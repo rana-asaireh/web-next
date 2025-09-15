@@ -10,7 +10,8 @@ import {useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {KbInputsRenderer, TopSearchWrapper} from '@bloovo/web-core/ui';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const {getVacancyYearSchema, getSegmentedCountryCitySchema} =
@@ -36,11 +37,13 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 		...(vacancyAnalysisYear && {vacancyAnalysisYear})
 	}).toString();
 
-	const {user} = useCurrentUser();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(user);
+	const {userLightData} = useCurrentUserContext();
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(
+		userLightData as IUserFullData
+	);
 
 	const vacanciesAnalyticsDetailsPage =
-		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(user?.type);
+		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (
 		<Flex justify="space-between" align="flex-start">

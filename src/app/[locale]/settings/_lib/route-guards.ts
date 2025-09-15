@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
 	JOB_TEMPLATE_SETTINGS_ROUTES,
@@ -18,27 +18,25 @@ import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessLookupsSettings} from '../lookups/_guards/gaurd';
 
 export const SETTINGS_GUARDS: IGuards = {
-	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserLoginData) =>
+	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
 		isAllowedToAccessAdminDictionary({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserLoginData) =>
+	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) =>
 		isAllowedToAccessJobTemplatesSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserLoginData) =>
+	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserFullData) =>
 		isAllowedToAccessEditJobTemplateSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserLoginData) =>
+	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) =>
 		isAllowedToAccessNewJobTemplateSettings({user}),
-	[LOOKUPS.LOCATIONS]: (user: IUserLoginData) =>
+	[LOOKUPS.LOCATIONS]: (user: IUserFullData) =>
 		isAllowedToAccessLocationsSettings({user}),
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]': (
-		user: IUserLoginData
+		user: IUserFullData
 	) => isAllowedToAccessEditOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (user: IUserLoginData) =>
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (user: IUserFullData) =>
 		isAllowedToAccessOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserLoginData) =>
+	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
 		isAllowedToAccessAddOfferLettersSettings({user}),
-	[SETTINGS_ROUTES.SECURITY]: (user: IUserLoginData) =>
+	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
 	'/settings/lookups/[lookupType]/[lookupValue]': (user: IUserLoginData) =>
 		isAllowedToAccessLookupsSettings({user})
-	// [SETTINGS_ROUTES.NOTIFICATION_SETTINGS]: (user: IUserLoginData) =>
-	// 	isAllowedToAccessNotificationSettings({user}),
 };

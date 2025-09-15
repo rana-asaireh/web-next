@@ -74,9 +74,24 @@ export interface Role {
 	translations?: ITranslations;
 }
 
-export type IUserLoginData = IJobseekerUserData | IAdminUserData;
+export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
 export interface IUserPermissionsContext {
 	permissions: string[] | undefined;
 	fetchPermissions: () => void;
+}
+export interface IUserLightData
+	extends Pick<
+		IUserData,
+		| '_id'
+		| 'email'
+		| 'first_name'
+		| 'last_name'
+		| 'full_name'
+		| 'profile_picture'
+		| 'type'
+		| 'accessToken'
+		| 'refreshToken'
+	> {
+	completed?: boolean;
 }

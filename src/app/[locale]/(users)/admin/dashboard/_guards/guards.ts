@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access admin dashboard based on user details.
@@ -10,7 +10,7 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 export const isAllowedAccessToAdminDashboard = ({
 	user: _user
 }: {
-	user: IUserLoginData;
+	user: IUserFullData;
 }): boolean => {
 	// if (user) {
 	// 	const {type} = user;

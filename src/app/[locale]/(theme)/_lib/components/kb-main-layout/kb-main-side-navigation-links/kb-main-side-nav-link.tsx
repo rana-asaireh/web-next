@@ -21,7 +21,8 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 			route
 		});
 
-	const LeftSectionComponent = icon ? React.createElement(icon) : null;
+	const Icon = icon;
+	const LeftSectionComponent = Icon ? <Icon size={25} /> : null;
 
 	const {activeBackground, activeFontWeight, activeColor} =
 		getActiveSideMenuLink({
@@ -42,7 +43,7 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 				label={LeftSectionComponent}
 				bg={activeBackground}
 				onClick={handleNavLinksRouting}
-				mt={{base: 'sm', sm: 'md'}}
+				mt={{base: 'sm', xs: 'md'}}
 				ta="center"
 				w={50}
 				h={55}

@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access candidate search based on path and user details.
@@ -10,7 +10,7 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 export const isAllowedToAccessCandidateSearchList = ({
 	user: _user
 }: {
-	user: IUserLoginData;
+	user: IUserFullData;
 }): boolean => {
 	// if (user) {
 	// 	const {type, permissions} = user;

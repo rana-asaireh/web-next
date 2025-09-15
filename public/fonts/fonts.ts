@@ -4,9 +4,19 @@ import localFont from 'next/font/local';
 export const fsAlbert = localFont({
 	src: [
 		{
+			path: './FS-Albert-Arabic-Web-Bolder.ttf',
+			style: 'normal',
+			weight: '800'
+		},
+		{
 			path: './FS-Albert-Arabic-Web-Bold.ttf',
 			style: 'normal',
-			weight: 'bold'
+			weight: '700'
+		},
+		{
+			path: './FS-Albert-Arabic-Web-Medium.ttf',
+			style: 'normal',
+			weight: '500'
 		},
 		{
 			path: './FS-Albert-Arabic-Web-Light.ttf',
@@ -20,7 +30,7 @@ export const fsAlbert = localFont({
 });
 
 export const roboto = Roboto({
-	weight: ['400', '500', '700'],
+	weight: ['400', '500', '700', '800'],
 	subsets: ['latin'],
 	variable: '--fs-roboto',
 	display: 'swap',

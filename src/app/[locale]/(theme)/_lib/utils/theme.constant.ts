@@ -41,7 +41,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '1.7rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.SM]
 			}
 		};
 	},
@@ -49,7 +50,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '2.2rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.MD]
 			}
 		};
 	},
@@ -57,7 +59,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '2.7rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.MD]
 			}
 		};
 	},
@@ -65,7 +68,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '3rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.XL]
 			}
 		};
 	}

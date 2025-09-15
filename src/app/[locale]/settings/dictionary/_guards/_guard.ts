@@ -1,4 +1,4 @@
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access dictionary based on path and user type and permission.
@@ -10,7 +10,7 @@ import {IUserLoginData} from '@users/_lib/models/user-data.interface';
 export const isAllowedToAccessAdminDictionary = ({
 	user: _user
 }: {
-	user: IUserLoginData;
+	user: IUserFullData;
 }): boolean => {
 	// if (user) {
 	// 	const {type} = user;
