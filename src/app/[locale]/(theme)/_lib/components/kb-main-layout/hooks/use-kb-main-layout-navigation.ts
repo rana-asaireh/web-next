@@ -3,7 +3,7 @@ import {locales} from '@/i18n/i18n-config';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {useToggle} from '@mantine/hooks';
 import {useCallback, useEffect} from 'react';
-import {findMatchedDynamicRoute} from '@auth/_lib/guards';
+import {findMatchedDynamicRoute} from '@auth/_lib/utils/routes-management';
 import {
 	INavItem,
 	IUseKbMainLayoutNavigation

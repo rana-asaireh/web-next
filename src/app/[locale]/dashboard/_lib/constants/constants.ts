@@ -1,7 +1,7 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
 import {isAllowedToAccessDashboardCandidateAnalytics} from '@dashboard/candidate-analytics/_guards/guards';
-import {IUserLoginData} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessDashboardJobAnalytics} from '../../job-analytics/_guards/guards';
 
 export const ADMIN_DASHBOARD_ROUTES = {
@@ -11,7 +11,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search'
 };
 export const DASHBOARD_ROUTES = {
-	DASHBOARD: (user?: IUserLoginData): string => {
+	DASHBOARD: (user?: IUserFullData): string => {
 		if (isAllowedToAccessDashboardJobAnalytics({user})) {
 			return '/admin/dashboard/job-analytics';
 		} else if (isAllowedToAccessDashboardCandidateAnalytics({user})) {

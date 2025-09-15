@@ -4,6 +4,7 @@ import {MantineThemeOverride} from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {fontSizes, headingsSizes, radiusValues} from './theme.constant';
 import {
+	customizeMantineActionButton,
 	customizeMantineButton,
 	customizeMantineInput,
 	customizeMantineInputBase
@@ -22,6 +23,7 @@ export const mantineCustomTheme: MantineThemeOverride = {
 	components: {
 		Button: customizeMantineButton(),
 		InputBase: customizeMantineInputBase(),
-		Input: customizeMantineInput()
+		Input: customizeMantineInput(),
+		ActionIcon: customizeMantineActionButton()
 	}
 };

@@ -2,30 +2,18 @@
 
 import React from 'react';
 import {Box, Card, Container, Flex} from '@mantine/core';
-import {IKbMainLayoutContentProps} from './models/kb-main-layout.interface';
 import KbSubSideNavigationLinks from './kb-sub-side-navigation-links/kb-sub-side-navigation-links';
-import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
+import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 
-const KbMainLayoutContent: React.FC<IKbMainLayoutContentProps> = ({
+const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({
 	children,
-	subItems,
-	navList,
-	isMoreThanXXLScreen
+	subItems
 }) => {
 	return (
 		<Container fluid m="0" p="md">
 			{subItems?.length ? (
 				<Flex gap="md">
-					{isMoreThanXXLScreen && (
-						<Box bg="white" p="0" m="0">
-							<KbMainSideNavigationLinks
-								isNavbarOpened={false}
-								navList={navList}
-								subItems={subItems}
-							/>
-						</Box>
-					)}
-					<Card visibleFrom="md" p="0" w="100%" maw={276}>
+					<Card visibleFrom="md" p="0" miw={276} maw={276}>
 						<KbSubSideNavigationLinks navList={subItems} />
 					</Card>
 					<Box w="100%">{children}</Box>

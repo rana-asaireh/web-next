@@ -32,6 +32,7 @@ const NotificationsMenu = (): ReactNode => {
 					bg="misc.0"
 					c="black"
 					className="cursor-pointer"
+					mt="xs"
 				>
 					<Indicator
 						label={notificationCounter}
@@ -41,7 +42,7 @@ const NotificationsMenu = (): ReactNode => {
 						processing={isReceivingNotification}
 						color={COLORS.DANGER}
 					>
-						<IconBell size={20} />
+						<IconBell size={23} />
 					</Indicator>
 				</ThemeIcon>
 			</MenuTarget>

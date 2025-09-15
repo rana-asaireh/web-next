@@ -10,16 +10,16 @@ import {
 	MenuTarget,
 	Text
 } from '@mantine/core';
-import {useCurrentUser} from '@providers/current-user-provider';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import HeaderUserMenuInfo from './header-user-menu-info';
 import HeaderUserMenuAvatar from './header-user-menu-avatar';
 import {useHeaderUserMenu} from '@theme/_lib/components/kb-main-header/header-user-menu/hooks/use-header-user-menu';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 
 const HeaderUserMenu = (): ReactNode => {
-	const {user, loading} = useCurrentUser();
-	const {full_name, profile_picture} = user || {};
-	const {userMenuItems, userRoles} = useHeaderUserMenu({user});
+	const {userFullData, userLightData, loading} = useCurrentUserContext();
+	const {full_name, profile_picture} = userLightData || {};
+	const {userMenuItems, userRoles} = useHeaderUserMenu({user: userFullData});
 
 	const menuItemProps = {
 		p: 'md',

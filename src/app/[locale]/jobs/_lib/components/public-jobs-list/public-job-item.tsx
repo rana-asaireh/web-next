@@ -6,7 +6,6 @@ import {IconBuildingSkyscraper} from '@tabler/icons-react';
 import {useLocale, useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {IFormattedLandingJobItem} from '@jobs/_lib/models/landing-job-item.interface';
-import {JOBS_DETAILS_APP_LINK} from '@public-module/_lib/constants/constant';
 import {useLineClampBasedOnScreenSize} from '@bloovo/web-core/hooks';
 import {KbButton} from '@bloovo/web-core/ui';
 import {formatDate, isMobileDevice} from '@bloovo/web-core/utils';
@@ -89,10 +88,7 @@ const PublicJobItem = ({
 					mt="md"
 					display={{xs: 'block', md: 'none'}}
 				>
-					<KbLink
-						href={`${JOBS_DETAILS_APP_LINK}${_id}`}
-						target="_blank"
-					>
+					<KbLink href={`#${_id}`} target="_blank">
 						<KbButton
 							schema={{
 								label: t('view_apply'),
