@@ -3,13 +3,13 @@ import EditTranslationDictionaryItemForm from '@settings/_lib/components/diction
 import {useTranslations} from 'next-intl';
 import {IDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {IconPencilMinus, IconTrash} from '@tabler/icons-react';
-import {Flex, Text} from '@mantine/core';
+import {Flex} from '@mantine/core';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {KbCardActionButton, KbModal, KbProtected} from '@bloovo/web-core/ui';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbCardActionButton, KbProtected} from '@bloovo/web-core/ui';
 import {DICTIONARY_PERMISSIONS} from '../../../permissions/dictionary.permissions';
 import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
+import KbConfirmationModal from '@/app/[locale]/(core-adapter)/_lib/components/kb-confirmation-modal/kb-confirmation-modal';
 
 const DictionaryTableActions = ({
 	translationItem
@@ -76,25 +76,15 @@ const DictionaryTableActions = ({
 				/>
 			)}
 			{isDeletedDictionaryModalOpen && (
-				<KbModal
-					modalSchema={{
-						size: 'sm',
-						growSubmitButtons: true,
-						title: t('delete_dictionary'),
-						type: 'danger'
-					}}
-					isModalFooterDisabled={isLoadingFormDictionary}
+				<KbConfirmationModal
 					opened={isDeletedDictionaryModalOpen}
-					setOpened={closeDeleteDictionaryModal}
-					onSubmitClick={deleteTranslationItem}
-					allowedUserTypes={[USER_TYPE.ADMIN]}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
-				>
-					<Text>{t('delete_dictionary_content')}</Text>
-				</KbModal>
+					onClose={closeDeleteDictionaryModal}
+					onConfirm={deleteTranslationItem}
+					title={t('delete_dictionary')}
+					message={t('delete_dictionary_content')}
+					modalType="danger"
+					isLoading={isLoadingFormDictionary}
+				/>
 			)}
 		</>
 	);
