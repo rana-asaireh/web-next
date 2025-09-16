@@ -50,3 +50,7 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const ROLES_LINKS = {
+	GET_ALL_ROLES: '/roles'
+};
