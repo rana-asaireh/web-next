@@ -5,6 +5,12 @@ import {FieldValues} from 'react-hook-form';
 export interface IDictionaryCategory {
 	_id: string;
 	name: string;
+	key: string;
+	translations: {
+		[key: string]: {
+			name: string;
+		};
+	};
 }
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
