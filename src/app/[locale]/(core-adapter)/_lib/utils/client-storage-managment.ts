@@ -32,6 +32,6 @@ export const setUserDataStorage = ({
 };
 
 export const removeUserDataFromStorage = (): void => {
-	removeLocalStorage({name: 'name'});
-	removeSessionStorage({name: 'name'});
+	removeLocalStorage({name: 'user'});
+	removeSessionStorage({name: 'user'});
 };

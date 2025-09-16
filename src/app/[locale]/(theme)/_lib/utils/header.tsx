@@ -18,7 +18,7 @@ import {
 } from '@users/_lib/models/user-data.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
 import {
-	redirectToAngularPage,
+	handleRouting,
 	redirectToDefaultPage
 } from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
@@ -82,9 +82,9 @@ export const getMainHeaderUserMenuItems = ({
 	jobseekerViewEnabled,
 	t,
 	switchUser,
-	delegateUser
+	delegateUser,
+	router
 }: IGetUserMenuItems): IUserMenuItem[] => {
-	// Extract needed values from userFullData
 	const {
 		type: userType,
 		delegated_users: delegationUsersList,
@@ -116,7 +116,7 @@ export const getMainHeaderUserMenuItems = ({
 		isDelegationFeatureEnabled;
 
 	const showGoToSystem = !isJobseeker && isPublicPage && isAdminUser;
-	const showSettings = !isJobseeker || !!isProfileCompleted;
+	const showSettings = !isJobseeker || isProfileCompleted;
 
 	return [
 		...(canSwitchUserAccountType
@@ -176,7 +176,10 @@ export const getMainHeaderUserMenuItems = ({
 						<IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />
 					),
 					onClick: () =>
-						redirectToDefaultPage({userType: USER_TYPE.ADMIN})
+						redirectToDefaultPage({
+							userType: USER_TYPE.ADMIN,
+							router
+						})
 				}
 			]
 			: []),
@@ -192,7 +195,8 @@ export const getMainHeaderUserMenuItems = ({
 					),
 					onClick: () => {
 						redirectToDefaultPage({
-							userType: USER_TYPE.JOBSEEKER
+							userType: USER_TYPE.JOBSEEKER,
+							router
 						});
 					}
 				}
@@ -209,8 +213,9 @@ export const getMainHeaderUserMenuItems = ({
 						/>
 					),
 					onClick() {
-						redirectToAngularPage({
-							link: ANGULAR_ROUTES.CHANGE_PASSWORD
+						handleRouting({
+							targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
+							router
 						});
 					}
 				}
@@ -220,7 +225,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			onClick: () => logout({userId, refreshToken, accessToken})
+			onClick: () => logout({userId, refreshToken, accessToken, router})
 		}
 	];
 };

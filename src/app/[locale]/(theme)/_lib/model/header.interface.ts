@@ -1,6 +1,7 @@
 import {ReactNode} from 'react';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
 export interface IUserMenuSubItem {
 	key: string;
@@ -22,6 +23,7 @@ export interface IGetUserMenuItems {
 	isPublicPage: boolean;
 	isDelegationFeatureEnabled?: boolean;
 	jobseekerViewEnabled?: boolean;
+	router: AppRouterInstance;
 	t: ITranslateFunction;
 	switchUser: () => Promise<void>;
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;

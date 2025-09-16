@@ -1,9 +1,12 @@
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
-import {setUserDataStorage} from '@/app/[locale]/(core-adapter)/_lib/utils/client-storage-managment';
+import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {CURRENT_USER_APIS} from '../constants/apis';
+import {mutate} from 'swr';
 
 /**
  * Shared utility function for handling user state updates after account switching or delegation.
@@ -15,20 +18,18 @@ import {IUserLightData} from '@users/_lib/models/user-data.interface';
  *
  * @param userSwitchResponse - The response from the switch/delegation API
  * @param currentUserData - Current user light data for remember me preference
- * @param revalidateUserData - Function to revalidate full user data
  */
 export const handleUserStateUpdate = async ({
 	userSwitchResponse,
 	currentUserData,
-	revalidateUserData
+	router
 }: {
 	userSwitchResponse: IUserSwitchApiResponse;
 	currentUserData: IUserLightData;
-	revalidateUserData: () => Promise<void>;
+	router: AppRouterInstance;
 }): Promise<void> => {
 	const {refresh_token, token, user} = userSwitchResponse;
 	const currentUser = decryptUserData({user});
-
 	// Update user storage with new tokens and user data
 	setUserDataStorage({
 		user: {user: currentUser, token, refresh_token},
@@ -45,9 +46,9 @@ export const handleUserStateUpdate = async ({
 		remember: currentUserData?.rememberMe || false
 	});
 
-	// Revalidate full user data to ensure consistency
-	await revalidateUserData();
+	// Revalidate user-related data
+	mutate(CURRENT_USER_APIS.ME);
 
 	// Redirect to default page based on user type
-	redirectToDefaultPage({userType: currentUser.type});
+	redirectToDefaultPage({userType: currentUser.type, router});
 };

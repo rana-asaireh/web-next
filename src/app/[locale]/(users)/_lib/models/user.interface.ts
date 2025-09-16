@@ -64,7 +64,6 @@ export interface IUseCurrentUserReturn {
 	currentUserPermissions: string[];
 	loading: boolean;
 	fetchUserLightData: () => Promise<void>;
-	revalidateFullUserData: () => Promise<void>;
 }
 
 export interface IUserSwitchApiResponse {

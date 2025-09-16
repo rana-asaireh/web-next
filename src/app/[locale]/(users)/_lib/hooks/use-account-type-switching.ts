@@ -1,8 +1,9 @@
 import {kbFetch} from '@bloovo/web-core/utils';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
+import {useRouter} from 'next/navigation';
 
 /**
  * Custom hook for handling user account type switching functionality.
@@ -16,8 +17,8 @@ import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
 export const useAccountTypeSwitching = (): {
 	toggleUserAccountType: () => Promise<void>;
 } => {
-	const {userLightData, revalidateFullUserData} = useCurrentUser();
-
+	const {userLightData} = useCurrentUserContext();
+	const router = useRouter();
 	/**
 	 * Toggles user account type between admin and jobseeker.
 	 * This allows admins to switch to a jobseeker view and vice versa,
@@ -35,7 +36,7 @@ export const useAccountTypeSwitching = (): {
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
 			currentUserData: userLightData,
-			revalidateUserData: revalidateFullUserData
+			router
 		});
 	};
 

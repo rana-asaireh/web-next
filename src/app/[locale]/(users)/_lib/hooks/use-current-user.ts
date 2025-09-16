@@ -14,8 +14,11 @@ import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
 
 /**
+ * WARNING: This hook Should only use in current-user-provider
+ * as it will make multiple requests if used in multiple components
  * Custom hook for managing current user state
  * Provides a lightweight fetch method for retrieving user data and permissions
+ *
  */
 export const useCurrentUser = (): IUseCurrentUserReturn => {
 	const pathname = usePathname();
@@ -47,11 +50,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	/**
 	 * Fetches user data from /me API
 	 */
-	const {
-		data: currentUser,
-		isLoading: loadingFullData,
-		mutate
-	} = useKbFetch<{
+	const {data: currentUser, isLoading: loadingFullData} = useKbFetch<{
 		user: string;
 	}>({
 		url: CURRENT_USER_APIS.ME,
@@ -65,7 +64,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		});
 
 		if (!decryptedUserData) return;
-		setFullUserData({...userLightData, ...decryptedUserData});
+		setFullUserData(decryptedUserData);
 		const {roles} = decryptedUserData;
 		const formattedPermissions = getAllUserPermissionNames({roles});
 		setCurrentUserPermissions(formattedPermissions);
@@ -75,16 +74,11 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		if (!userLightData?.accessToken) fetchUserLightData();
 	}, [pathname, userLightData?.accessToken]);
 
-	const revalidateFullUserData = async () => {
-		await mutate?.();
-	};
-
 	return {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
 		loading: loadingLightData || loadingFullData,
-		fetchUserLightData,
-		revalidateFullUserData
+		fetchUserLightData
 	};
 };

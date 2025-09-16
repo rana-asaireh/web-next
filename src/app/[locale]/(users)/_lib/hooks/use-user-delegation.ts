@@ -1,8 +1,9 @@
 import {kbFetch} from '@bloovo/web-core/utils';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
+import {useRouter} from 'next/navigation';
 
 /**
  * Custom hook for handling user delegation functionality.
@@ -17,8 +18,8 @@ import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
 export const useUserDelegation = (): {
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
 } => {
-	const {userLightData, revalidateFullUserData} = useCurrentUser();
-
+	const {userLightData} = useCurrentUserContext();
+	const router = useRouter();
 	/**
 	 * Switches to a delegated user account or returns to main account.
 	 * - If userId is provided: delegates to that specific user account
@@ -29,23 +30,19 @@ export const useUserDelegation = (): {
 	 */
 	const delegateUser = async ({userId}: {userId?: string}) => {
 		if (!userLightData) return;
-		let body;
-		if (userId) {
-			body = JSON.stringify({delegation_user: userId});
-		}
 
 		const apiResponse = await kbFetch<IUserSwitchApiResponse>(
 			CURRENT_USER_APIS.DELEGATE_USER,
 			{
 				method: 'POST',
-				body
+				payload: {delegation_user: userId}
 			}
 		);
 
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
 			currentUserData: userLightData,
-			revalidateUserData: revalidateFullUserData
+			router
 		});
 	};
 

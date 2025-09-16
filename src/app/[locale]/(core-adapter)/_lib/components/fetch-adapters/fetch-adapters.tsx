@@ -13,11 +13,12 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {useRouter} from 'next/navigation';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
-	const {userLightData} = useCurrentUser();
-
+	const {userLightData} = useCurrentUserContext();
+	const router = useRouter();
 	useEffect(() => {
 		setGlobalErrorHandler(
 			async ({fetchUrl, fetchOptions, errorData, apiPrefix, url}) => {
@@ -52,7 +53,8 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						await logout({
 							refreshToken,
 							userId,
-							accessToken
+							accessToken,
+							router
 						});
 					}
 					throw '';

@@ -4,12 +4,12 @@ import {
 	IAdminUserData,
 	IJobseekerUserData
 } from '@users/_lib/models/user-data.interface';
-import {usePathname} from 'next/navigation';
+import {usePathname, useRouter} from 'next/navigation';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
 import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
 
@@ -31,12 +31,13 @@ export const useHeaderUserMenu = (): {
 	const locale = useLocale();
 	const {settings} = useWebsiteSettings();
 	const pathname = usePathname();
+	const router = useRouter();
 	const {
 		delegation_feature: isDelegationFeatureEnabled = false,
 		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
-	const {userFullData} = useCurrentUser();
+	const {userFullData} = useCurrentUserContext();
 	const {roles, type: userType} =
 		(userFullData as IAdminUserData & IJobseekerUserData) || {};
 
@@ -58,7 +59,8 @@ export const useHeaderUserMenu = (): {
 			jobseekerViewEnabled,
 			t,
 			switchUser: toggleUserAccountType,
-			delegateUser
+			delegateUser,
+			router
 		})
 		: [];
 

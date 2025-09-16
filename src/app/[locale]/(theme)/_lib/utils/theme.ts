@@ -1,3 +1,4 @@
+import {warningColor} from './theme.constant';
 import {
 	colorsTuple,
 	MantineColorsTuple,
@@ -32,11 +33,17 @@ export const getSystemThemeColor = ({
 		settings?.secondary_color
 	) as MantineColorsTuple;
 
+	// Create color shades for the secondary color
+	const warningColors = [...createColorShade(warningColor)];
+	warningColors[0] = '#fdeed9';
+	warningColors[1] = '#fce7ca';
+
 	return {
 		primary: primaryColors,
 		info: primaryColors,
 		secondary: secondaryColors,
 		misc: miscColorsVariables as unknown as MantineColorsTuple,
-		body: colorsTuple('#f2f3f9')
+		body: colorsTuple('#f2f3f9'),
+		warning: warningColors as unknown as MantineColorsTuple
 	};
 };

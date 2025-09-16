@@ -167,3 +167,5 @@ export const miscColors = [
 	'#e5e5e5', //$gray-light
 	'#837d7d' //$gray-light2
 ] as unknown as MantineColorsTuple;
+
+export const warningColor = '#f6ab40';

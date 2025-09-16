@@ -148,7 +148,7 @@ export const redirectToAuthorizedRoute = async ({
 	}
 };
 
-const handleRouting = ({
+export const handleRouting = ({
 	targetUrl,
 	router
 }: {
@@ -167,24 +167,14 @@ const handleRouting = ({
  * @param params.userType - The type of user (admin, jobseeker, etc.)
  */
 export const redirectToDefaultPage = ({
-	userType
+	userType,
+	router
 }: {
 	userType: UserType;
+	router: AppRouterInstance;
 }): void => {
 	const defaultRoute = getDefaultRoute({type: userType});
-	redirectToAngularPage({link: defaultRoute});
-};
-
-/**
- * Redirects the user to an Angular page.
- * Uses `NEXT_PUBLIC_FRONTEND_ENV` as the base URL.
- *
- * @todo Delete this function after the Angular pages is refactored.
- *
- * @param link - Relative path to redirect to
- */
-export const redirectToAngularPage = ({link}: {link: string}): void => {
-	window.location.href = process.env.NEXT_PUBLIC_FRONTEND_ENV + link;
+	handleRouting({targetUrl: defaultRoute, router});
 };
 
 /**

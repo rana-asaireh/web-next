@@ -5,12 +5,12 @@ import {HeaderLanguageSelector} from './header-language-selector';
 import HeaderHelpMessages from './header-help-message';
 import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import HeaderUserMenu from '@users/_lib/components/user-main-header/header-user-menu';
 import HeaderUserMenuMobileDrawer from '@users/_lib/components/user-main-header/header-user-menu-mobile-drawer';
 
 const HeaderAuthorizedActionsBar = (): ReactNode => {
-	const {userFullData} = useCurrentUser();
+	const {userFullData} = useCurrentUserContext();
 	const {delegatee, full_name} = (userFullData || {}) as IAdminUserData;
 	const t = useTranslations('navbar');
 
@@ -18,15 +18,14 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 		<Flex align="center" gap="md" h="100%">
 			<Flex align="baseline" gap="xl">
 				{!!delegatee && (
-					// Using static colors to ensure consistency with HYRDD design
 					<Badge
 						style={{textTransform: 'none'}}
 						fw="normal"
 						variant="light"
-						bd="1px solid #fce7ca"
+						bd="1px solid warning.1"
 						fz="sm"
-						color="#f6ab40"
-						bg="#fdeed9"
+						color="warning"
+						bg="warning.0"
 						size="xl"
 						radius="sm"
 						p="md"

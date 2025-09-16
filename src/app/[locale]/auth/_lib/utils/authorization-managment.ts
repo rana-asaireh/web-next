@@ -3,7 +3,8 @@ import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
-import {redirectToAngularPage} from './routes-management';
+import {handleRouting} from './routes-management';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
 const removeUserCookie = async () => {
 	await fetchServerApi({
@@ -39,16 +40,18 @@ const logoutFromApi = async ({
 export const logout = async ({
 	userId,
 	refreshToken,
-	accessToken
+	accessToken,
+	router
 }: {
 	userId: string;
 	refreshToken: string;
 	accessToken: string;
+	router: AppRouterInstance;
 }): Promise<void> => {
 	await logoutFromApi({userId, refreshToken, accessToken});
 	await removeUserCookie();
 	removeUserDataFromStorage();
-	redirectToAngularPage({link: ROUTES.LOGIN});
+	handleRouting({targetUrl: ROUTES.LOGIN, router});
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();
 	});
