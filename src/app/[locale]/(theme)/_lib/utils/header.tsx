@@ -26,6 +26,19 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 
+/**
+ * Filters out the current acting user from the list of delegation users.
+ * @param delegationUsersList - The list of delegation users.
+ * @param userId - The ID of the current user to be filtered out.
+ * @returns A new list of delegation users without the current user.
+ */
+const filterDelegationUsers = (
+	delegationUsersList: IAdminUserData['delegated_users'],
+	userId: string
+) => {
+	return delegationUsersList?.filter(({user}) => user._id !== userId) || [];
+};
+
 export const getHeaderLanguageSelectorSchema = ({
 	t,
 	openedMenu,
@@ -107,13 +120,10 @@ export const getMainHeaderUserMenuItems = ({
 	const isDelegated = !!delegatee;
 
 	// Filter out current user from delegations list
-	const removeActingUserFromDelegationsUsersList =
-		delegationUsersList?.filter(({user}) => user._id !== userId) || [];
+	const delegationUsers = filterDelegationUsers(delegationUsersList, userId);
 
 	const showDelegationMenu =
-		!isJobseeker &&
-		!!removeActingUserFromDelegationsUsersList?.length &&
-		isDelegationFeatureEnabled;
+		!isJobseeker && !!delegationUsers?.length && isDelegationFeatureEnabled;
 
 	const showGoToSystem = !isJobseeker && isPublicPage && isAdminUser;
 	const showSettings = !isJobseeker || isProfileCompleted;
@@ -156,7 +166,7 @@ export const getMainHeaderUserMenuItems = ({
 								}
 							]
 							: []),
-						...(removeActingUserFromDelegationsUsersList?.map(
+						...(delegationUsers?.map(
 							({user: {_id, full_name}}) => ({
 								key: _id,
 								label: full_name,
