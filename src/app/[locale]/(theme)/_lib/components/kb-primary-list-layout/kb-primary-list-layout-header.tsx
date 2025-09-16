@@ -13,13 +13,19 @@ const KbPrimaryListLayoutHeader = ({
 }: IKbPrimaryListLayoutHeaderProps): React.ReactNode => {
 	return (
 		<Flex
-			gap="xs"
+			gap={{base: 'xs', lg: 'md'}}
 			align={{md: 'start'}}
 			direction={{base: 'column', md: 'row'}}
 			justify={'space-between'}
+			wrap={{base: 'wrap', lg: 'nowrap'}}
 		>
-			<Flex gap="md" align="start" w="100%">
-				<Box w={{base: '100%', md: 'auto'}}>
+			<Flex
+				align="start"
+				w={{base: '100%', lg: 'auto'}}
+				gap="sm"
+				wrap="nowrap"
+			>
+				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbTopSearchPrimaryInput />
 				</Box>
 				{filterSchemaProps && (
