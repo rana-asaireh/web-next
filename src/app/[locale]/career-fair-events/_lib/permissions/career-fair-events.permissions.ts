@@ -16,7 +16,7 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 		const {permissions} = user || {};
 
 		return {
-			isVisible: !!(
+			isVisible:
 				(!isEmployerUser({user}) &&
 					hasPermissions({
 						requiredPermissions: [
@@ -38,7 +38,6 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 						userPermissions: permissions
 					}) &&
 					websiteSettings?.career_fair_enabled)
-			)
 		};
 	}
 };

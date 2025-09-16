@@ -15,6 +15,13 @@ export const hasPermissions = ({
 	);
 };
 
+// Method to get user role keys
+export const getUserRoleKeys = ({userRoles}: {userRoles: Role[]}): string[] => {
+	if (!userRoles) return [];
+
+	return userRoles?.map((role) => role?.key || '') || [];
+};
+
 // Method to check if the user role is one of the required roles
 export const hasRoles = ({
 	requiredRoles,
@@ -23,8 +30,7 @@ export const hasRoles = ({
 	requiredRoles: string[];
 	userRoles: Role[];
 }): boolean => {
-	if (!userRoles) return false;
-	const roles = userRoles?.map((role) => role?.key || '') || [];
+	const roles = getUserRoleKeys({userRoles});
 
 	return requiredRoles.some((role) => roles.includes(role));
 };
