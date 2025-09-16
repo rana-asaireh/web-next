@@ -33,21 +33,10 @@ const CandidateSearchList = (props: {
 
 	return (
 		<Grid>
-			{/* <GridCol mb="sm">
-				<KbCreditsBar
-					title={t('available_credits_title')}
-					description={t(
-						'available_credits_for_candidate_search_feature'
-					)}
-				/>
-			</GridCol> */}
 			<GridCol span={{xs: 5, lg: 3}} pe={0}>
 				<Stack p={0}>
 					<Box pb="xs">
-						<KbBack
-							title={t('all_candidates')}
-							route={CANDIDATE_ROUTES.CANDIDATE_SEARCH}
-						/>
+						<KbBack route={CANDIDATE_ROUTES.CANDIDATE_SEARCH} />
 					</Box>
 					<KbPrimaryFilterCardWrapper
 						filterSchema={candidateListFilterSchema}
