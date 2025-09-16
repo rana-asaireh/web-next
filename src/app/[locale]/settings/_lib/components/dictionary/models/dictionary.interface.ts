@@ -9,6 +9,7 @@ export interface IDictionaryCategory {
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
 	totalPages: number;
+	totalDocs: number;
 }
 export interface IDictionary {
 	_id: string;
