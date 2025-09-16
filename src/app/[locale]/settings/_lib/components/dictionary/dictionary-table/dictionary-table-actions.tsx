@@ -17,6 +17,7 @@ const DictionaryTableActions = ({
 	translationItem: IDictionary;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
+	const tCore = useTranslations('core');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 	const [
@@ -80,10 +81,11 @@ const DictionaryTableActions = ({
 					opened={isDeletedDictionaryModalOpen}
 					onClose={closeDeleteDictionaryModal}
 					onConfirm={deleteTranslationItem}
-					title={t('delete_dictionary')}
+					title={tCore('delete')}
 					message={t('delete_dictionary_content')}
 					modalType="danger"
 					isLoading={isLoadingFormDictionary}
+					closeLabel={tCore('close')}
 				/>
 			)}
 		</>

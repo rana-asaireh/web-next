@@ -85,7 +85,7 @@ const KbConfirmationModal = ({
 			isModalFooterDisabled={isLoading}
 			allowedUserTypes={[]}
 		>
-			<Text size="sm" mb="lg">
+			<Text size="sm" fw="bold" mb="lg">
 				{message}
 			</Text>
 		</KbModal>

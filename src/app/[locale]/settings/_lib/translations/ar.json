@@ -114,7 +114,7 @@
 		"name_en_placeholder":"ادخل العبارة باللغة الإنجليزية",
 		"delete_dictionary":"حذف العبارة",
 		"delete":"حذف",
-		"delete_dictionary_content":"هل أنت متأكد من رغبتك في حذف هذه العبارة؟",
+		"delete_dictionary_content":"هل أنت متأكد أنك تريد حذف إدخال القاموس هذا؟",
 		"action":"الإجراء",
 		"arabic":"اللغة العربية",
 		"english":"اللغة الإنجليزية",
