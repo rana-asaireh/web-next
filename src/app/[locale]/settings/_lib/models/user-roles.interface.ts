@@ -22,3 +22,7 @@ export interface IUserRolesList extends IElasticResponse {
 	totalPages?: number;
 	totalDocs?: number;
 }
+
+export interface IUserRolesHeaderProps {
+	onClickAddButton: () => void;
+}
