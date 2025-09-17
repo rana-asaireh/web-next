@@ -22,7 +22,11 @@ const RolesPage = (): React.ReactNode => {
 		isDeleteModalOpen,
 		onCloseDeleteModal,
 		onConfirmDelete,
-		onClickAddButton
+		onClickAddButton,
+		roleToRestore,
+		isRestoreModalOpen,
+		onCloseRestoreModal,
+		onConfirmRestore
 	} = useUserRolesList({
 		defaultStatus: RECORD_STATUS_OPTIONS.ACTIVE
 	});
@@ -56,6 +60,16 @@ const RolesPage = (): React.ReactNode => {
 				opened={isDeleteModalOpen}
 				onClose={onCloseDeleteModal}
 				onConfirm={onConfirmDelete}
+				closeLabel={tCore('close')}
+			/>
+			<KbConfirmationModal
+				title={t('restore_title')}
+				message={t('restore_content', {
+					roleName: roleToRestore?.name ?? ''
+				})}
+				opened={isRestoreModalOpen}
+				onClose={onCloseRestoreModal}
+				onConfirm={onConfirmRestore}
 				closeLabel={tCore('close')}
 			/>
 		</>

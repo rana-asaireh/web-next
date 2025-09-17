@@ -6,6 +6,8 @@ import {IUserRolesCardProps} from '@settings/_lib/models/user-roles.interface';
 import GetRoleIcon from '../../utils/get-role-icon';
 import UserRolesCardActions from './user-roles-card-actions';
 import UserRolesCardTitle from './user-roles-card-title';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {useLocale} from 'next-intl';
 
 const UserRolesCard = ({
 	role,
@@ -13,6 +15,8 @@ const UserRolesCard = ({
 	onClickEdit,
 	onClickRestore
 }: IUserRolesCardProps): ReactNode => {
+	const locale = useLocale();
+
 	return (
 		<Card shadow="sm" padding="lg" radius="md" h="250" pos="relative">
 			<CardSection bg={role.fixed ? 'primary.0' : ''} h="142" mb="24">
@@ -34,7 +38,14 @@ const UserRolesCard = ({
 						zIndex: 2
 					}}
 				>
-					<UserRolesCardTitle name={role.name} fixed={role.fixed} />
+					<UserRolesCardTitle
+						name={getFieldTranslation({
+							field: role,
+							locale: locale,
+							translationKey: 'name'
+						})}
+						fixed={role.fixed}
+					/>
 					<UserRolesCardActions
 						role={role}
 						fixed={role.fixed}
@@ -46,7 +57,14 @@ const UserRolesCard = ({
 				</Box>
 			) : (
 				<Box>
-					<UserRolesCardTitle name={role.name} fixed={role.fixed} />
+					<UserRolesCardTitle
+						name={getFieldTranslation({
+							field: role,
+							locale: locale,
+							translationKey: 'name'
+						})}
+						fixed={role.fixed}
+					/>
 					<UserRolesCardActions
 						role={role}
 						fixed={role.fixed}

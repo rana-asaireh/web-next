@@ -1,6 +1,6 @@
 'use client';
 
-import {Grid, Text} from '@mantine/core';
+import {Grid} from '@mantine/core';
 import {ReactNode} from 'react';
 import UserRolesCard from '../user-roles-card/user-roles-card';
 import {IUserRolesItemGetModel} from '@settings/_lib/models/user-roles.interface';
@@ -14,9 +14,6 @@ interface IUserRolesListProps {
 
 const UserRolesList = (props: IUserRolesListProps): ReactNode => {
 	const {roles, onClickDelete, onClickRestore, onClickEdit} = props;
-	if (roles?.length === 0) {
-		return <Text>No roles found.</Text>;
-	}
 
 	return (
 		<Grid>

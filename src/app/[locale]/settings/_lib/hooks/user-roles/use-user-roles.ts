@@ -27,9 +27,13 @@ export const useUserRolesList = ({
 	onClickRestore: (role: IUserRolesItemGetModel) => void;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
 	roleToDelete: IUserRolesItemGetModel | null;
+	roleToRestore: IUserRolesItemGetModel | null;
 	isDeleteModalOpen: boolean;
+	isRestoreModalOpen: boolean;
 	onConfirmDelete: () => void;
+	onConfirmRestore: () => void;
 	onCloseDeleteModal: () => void;
+	onCloseRestoreModal: () => void;
 	onClickAddButton: () => void;
 } => {
 	const t = useTranslations('user_roles_settings');
@@ -38,6 +42,8 @@ export const useUserRolesList = ({
 	if (!params.get('status')) params.append('status', defaultStatus);
 	const queryString = params.toString();
 	const [roleToDelete, setRoleToDelete] =
+		useState<IUserRolesItemGetModel | null>(null);
+	const [roleToRestore, setRoleToRestore] =
 		useState<IUserRolesItemGetModel | null>(null);
 
 	const apiUrl = `${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`;
@@ -52,8 +58,8 @@ export const useUserRolesList = ({
 	const onClickDelete = (role: IUserRolesItemGetModel) => {
 		setRoleToDelete(role);
 	};
-	const onClickRestore = (_role: IUserRolesItemGetModel) => {
-		// TODO: will implement restore logic later
+	const onClickRestore = (role: IUserRolesItemGetModel) => {
+		setRoleToRestore(role);
 	};
 	const onClickEdit = (_role: IUserRolesItemGetModel) => {
 		// TODO: will implement edit logic later
@@ -83,8 +89,34 @@ export const useUserRolesList = ({
 		setRoleToDelete(null);
 	};
 
+	const onConfirmRestore = async () => {
+		if (!roleToRestore) return;
+		await kbFetch(`${ROLES_LINKS.RESTORE_ROLE(roleToRestore._id)}`, {
+			method: 'DELETE'
+		});
+
+		showSuccessToast({
+			message: t('restore_success_message', {
+				roleName: roleToRestore.name
+			})
+		});
+
+		revalidateByBaseApiKeys({
+			keysToRevalidate: [
+				`${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`
+			],
+			revalidate: true
+		});
+
+		setRoleToRestore(null);
+	};
+
 	const onCloseDeleteModal = () => {
 		setRoleToDelete(null);
+	};
+
+	const onCloseRestoreModal = () => {
+		setRoleToRestore(null);
 	};
 
 	return {
@@ -95,9 +127,13 @@ export const useUserRolesList = ({
 		onClickRestore,
 		onClickEdit,
 		roleToDelete,
+		roleToRestore,
 		isDeleteModalOpen: !!roleToDelete,
+		isRestoreModalOpen: !!roleToRestore,
 		onConfirmDelete,
+		onConfirmRestore,
 		onCloseDeleteModal,
+		onCloseRestoreModal,
 		onClickAddButton
 	};
 };
