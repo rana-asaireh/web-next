@@ -3,9 +3,10 @@
 import {Box, CardSection, Center} from '@mantine/core';
 import {ReactNode} from 'react';
 import {IUserRolesCardProps} from '@settings/_lib/models/user-roles.interface';
-import GetRoleIcon from '@settings/_lib/utils/get-role-icon';
+import RoleIcon from '@/app/[locale]/settings/_lib/components/user-roles/user-roles-card/role-icon';
 import UserRolesCardActions from './user-roles-card-actions';
 import UserRolesCardTitle from './user-roles-card-title';
+import styles from './user-roles.module.css';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
@@ -22,60 +23,30 @@ const UserRolesCard = ({
 		<KbListPrimaryCard schema={{h: '250', pos: 'relative'}}>
 			<CardSection bg={role.fixed ? 'primary.0' : ''} h="142" mb="24">
 				<Center h="100%" w="100%">
-					<GetRoleIcon
+					<RoleIcon
 						icon={role.icon}
 						bg={role.fixed ? 'primary.1' : 'primary.0'}
 					/>
 				</Center>
 			</CardSection>
-			{!role.fixed ? (
-				<Box
-					style={{
-						position: 'absolute',
-						top: 120,
-						left: 0,
-						right: 0,
-						bottom: 0,
-						zIndex: 2
-					}}
-				>
-					<UserRolesCardTitle
-						name={getFieldTranslation({
-							field: role,
-							locale: locale,
-							translationKey: 'name'
-						})}
-						fixed={role.fixed}
-					/>
-					<UserRolesCardActions
-						role={role}
-						fixed={role.fixed}
-						deleted={role.deleted}
-						onClickEdit={onClickEdit}
-						onClickDelete={onClickDelete}
-						onClickRestore={onClickRestore}
-					/>
-				</Box>
-			) : (
-				<Box>
-					<UserRolesCardTitle
-						name={getFieldTranslation({
-							field: role,
-							locale: locale,
-							translationKey: 'name'
-						})}
-						fixed={role.fixed}
-					/>
-					<UserRolesCardActions
-						role={role}
-						fixed={role.fixed}
-						deleted={role.deleted}
-						onClickEdit={onClickEdit}
-						onClickDelete={onClickDelete}
-						onClickRestore={onClickRestore}
-					/>
-				</Box>
-			)}
+			<Box className={!role.fixed ? styles.actionWrapper : ''}>
+				<UserRolesCardTitle
+					name={getFieldTranslation({
+						field: role,
+						locale: locale,
+						translationKey: 'name'
+					})}
+					fixed={role.fixed}
+				/>
+				<UserRolesCardActions
+					role={role}
+					fixed={role.fixed}
+					deleted={role.deleted}
+					onClickEdit={onClickEdit}
+					onClickDelete={onClickDelete}
+					onClickRestore={onClickRestore}
+				/>
+			</Box>
 		</KbListPrimaryCard>
 	);
 };

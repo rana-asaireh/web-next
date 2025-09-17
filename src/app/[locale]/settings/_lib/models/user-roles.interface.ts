@@ -34,7 +34,12 @@ export interface IUserRole {
 	fixed: boolean;
 	icon: string;
 	deleted_at: string | null;
-	[key: string]: unknown;
+	is_super: boolean;
+	deleted: boolean;
+	translations: {
+		AR: ITranslation;
+		EN: ITranslation;
+	};
 }
 
 export interface IUserRolesCardProps {

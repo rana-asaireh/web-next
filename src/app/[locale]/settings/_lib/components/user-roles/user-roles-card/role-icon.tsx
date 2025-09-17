@@ -8,7 +8,7 @@ import {
 } from '@tabler/icons-react';
 import {FC, ReactNode} from 'react';
 
-const GetRoleIcon = ({icon, bg}: {icon?: string; bg?: string}): ReactNode => {
+const RoleIcon = ({icon, bg}: {icon?: string; bg?: string}): ReactNode => {
 	const theme = useMantineTheme();
 	const _roleIcon: Record<string, FC> = {
 		'ri-user-2-fill': IconUser,
@@ -26,7 +26,7 @@ const GetRoleIcon = ({icon, bg}: {icon?: string; bg?: string}): ReactNode => {
 	);
 };
 
-export default GetRoleIcon;
+export default RoleIcon;
 // <IconUser />
 // <IconUserVoice />
 // <IconUserImport />

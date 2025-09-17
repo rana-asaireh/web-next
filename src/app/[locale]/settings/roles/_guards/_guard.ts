@@ -9,7 +9,6 @@ import {IUserData} from '@users/_lib/models/user-data.interface';
  * @returns {boolean} - Returns true if the user is allowed to access roles page.
  */
 
-//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessRoles = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
