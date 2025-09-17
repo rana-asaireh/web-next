@@ -138,9 +138,9 @@ const useDropdownValues = ({
 	};
 
 	return {
-		data,
-		isLoading,
-		error,
+		lookupsData: data,
+		lookupsLoading: isLoading,
+		LookupsError: error,
 		queryString,
 		lookupType,
 		lookupValue,

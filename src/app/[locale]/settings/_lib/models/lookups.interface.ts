@@ -9,6 +9,7 @@ import {
 import {AddLookupFormProps, EditLookupFormProps} from './lookups.type';
 import {FieldValues} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export interface ILookupPermissions {
 	add?: string[];
@@ -89,9 +90,9 @@ export interface IFormattedLookupsFormPayload extends ILookupBase {
 }
 
 export interface IUseDropdownValuesReturn {
-	data?: IDropdownLookups;
-	isLoading: boolean;
-	error: unknown;
+	lookupsData?: IDropdownLookups;
+	lookupsLoading: boolean;
+	LookupsError: unknown;
 	queryString: string;
 	lookupType?: string;
 	lookupValue?: string;
@@ -236,4 +237,17 @@ export interface IUseDropdownValuesActionsProps {
 	isDragList?: boolean;
 	t: ITranslateFunction;
 	close?: () => void;
+}
+
+export interface ISharedLookupItemProps {
+	item: ILookup & {deleted: boolean};
+	icon?: ReactNode;
+	iconImageSrc?: string;
+	title?: string;
+	requiredPermissions: {
+		edit: string[];
+		deleteRestore: string[];
+		add: string[];
+	};
+	allowedUserTypes: USER_TYPE[];
 }

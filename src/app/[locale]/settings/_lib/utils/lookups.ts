@@ -1,15 +1,23 @@
 import {
 	IDropdownItemProps,
 	ILookup,
-	IFormattedLookupsFormPayload
+	IFormattedLookupsFormPayload,
+	ISharedLookupItemProps
 } from '@settings/_lib/models/lookups.interface';
 import {
 	LOOKUPS_VALUES_CONFIG,
 	SHOW_ON_MAP_KEY
 } from '@settings/_lib/constants/lookups.constant';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {isNullable} from '@bloovo/web-core/utils';
+import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
+import {
+	getFieldTranslation,
+	getStreamableFileUrl,
+	isNullable
+} from '@bloovo/web-core/utils';
 import {mutate} from 'swr';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {ReactNode} from 'react';
 
 export const getDropdownItemConfig = ({
 	lookupType,
@@ -92,4 +100,59 @@ export const revalidateLookupsList = async ({
 	url?: string;
 }): Promise<void> => {
 	await mutate(url);
+};
+
+/**
+ * Returns shared lookup item props used in list/card rendering.
+ */
+export const getSharedLookupItemProps = ({
+	item,
+	lookupType,
+	locale,
+	icon,
+	requiredPermissions
+}: {
+	item: ILookup;
+	lookupType: string;
+	locale: string;
+	icon?: ReactNode;
+	requiredPermissions?: {
+		edit?: string[];
+		deleteRestore?: string[];
+		add?: string[];
+	};
+}): ISharedLookupItemProps => {
+	const itemImage = item?.icon
+		? getStreamableFileUrl({
+			fileApiConfig: FILE_API_CONFIG,
+			id: item.icon
+		})
+		: undefined;
+
+	const isDeletedLookupItem =
+		lookupType === 'employer'
+			? !!item.deleted
+			: (item?.deleted ??
+				!item?.[`${lookupType}_enabled` as keyof ILookup]);
+
+	return {
+		item: {
+			...item,
+			deleted: isDeletedLookupItem
+		},
+		icon,
+		iconImageSrc: itemImage,
+		title:
+			getFieldTranslation({
+				field: item,
+				translationKey: lookupType as keyof TranslationDetails,
+				locale
+			}) || item?.name,
+		requiredPermissions: {
+			edit: requiredPermissions?.edit as string[],
+			deleteRestore: requiredPermissions?.deleteRestore as string[],
+			add: requiredPermissions?.add as string[]
+		},
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	};
 };
