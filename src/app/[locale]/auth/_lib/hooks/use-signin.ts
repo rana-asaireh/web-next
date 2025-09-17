@@ -14,6 +14,7 @@ import {
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {redirectToAuthorizedRoute} from '../utils/routes-management';
 import {IUserApiResponse} from '@users/_lib/models/user.interface';
+import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 
 export const useSignIn = (): {
 	loading: boolean;
@@ -85,7 +86,15 @@ export const useSignIn = (): {
 					},
 					remember
 				});
-
+				//TODO::Remove store user from local storage or session storage after finishing refactor
+				setUserDataStorage({
+					user: {
+						user: userData,
+						token: accessToken,
+						refresh_token: refreshToken
+					},
+					remember
+				});
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
