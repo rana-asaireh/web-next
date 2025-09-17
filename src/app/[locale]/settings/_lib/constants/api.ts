@@ -52,5 +52,7 @@ export const DICTIONARY_LINKS = {
 };
 
 export const ROLES_LINKS = {
-	GET_ALL_ROLES: '/roles'
+	GET_ALL_ROLES: '/roles',
+	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
+	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
 };

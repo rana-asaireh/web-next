@@ -8,6 +8,12 @@ import {useSearchParams} from 'next/navigation';
 import {RECORD_STATUS_OPTIONS} from '@settings/_lib/constants/record-status.constants';
 import {Errors} from '@bloovo/web-core/models';
 import {useState} from 'react';
+import {
+	kbFetch,
+	showSuccessToast,
+	revalidateByBaseApiKeys
+} from '@bloovo/web-core/utils';
+import {useTranslations} from 'next-intl';
 
 export const useUserRolesList = ({
 	defaultStatus = RECORD_STATUS_OPTIONS.ACTIVE
@@ -26,6 +32,7 @@ export const useUserRolesList = ({
 	onCloseDeleteModal: () => void;
 	onClickAddButton: () => void;
 } => {
+	const t = useTranslations('user_roles_settings');
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('status')) params.append('status', defaultStatus);
@@ -56,9 +63,23 @@ export const useUserRolesList = ({
 		// TODO: Add logic to add new role
 	};
 
-	const onConfirmDelete = () => {
+	const onConfirmDelete = async () => {
 		if (!roleToDelete) return;
-		// TODO: will implement delete logic later
+		await kbFetch(`${ROLES_LINKS.DELETE_ROLE(roleToDelete._id)}`, {
+			method: 'DELETE'
+		});
+
+		showSuccessToast({
+			message: t('delete_success_message', {roleName: roleToDelete.name})
+		});
+
+		revalidateByBaseApiKeys({
+			keysToRevalidate: [
+				`${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`
+			],
+			revalidate: true
+		});
+
 		setRoleToDelete(null);
 	};
 
