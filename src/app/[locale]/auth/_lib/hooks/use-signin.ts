@@ -13,7 +13,7 @@ import {
 } from '@auth/_lib/utils/user-encryption';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {redirectToAuthorizedRoute} from '../utils/routes-management';
-import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
+import {IUserApiResponse} from '@users/_lib/models/user.interface';
 
 export const useSignIn = (): {
 	loading: boolean;
@@ -35,7 +35,7 @@ export const useSignIn = (): {
 	}: {
 		payload: ISignInPayload;
 		recaptchaToken: string;
-	}): Promise<IUserSwitchApiResponse> => {
+	}): Promise<IUserApiResponse> => {
 		const password = await encryptPassword({password: payload.password});
 		const body = {
 			...payload,
@@ -46,7 +46,7 @@ export const useSignIn = (): {
 		return (await kbFetch(API_LINKS.LOGIN, {
 			method: 'POST',
 			payload: body
-		})) as IUserSwitchApiResponse;
+		})) as IUserApiResponse;
 	};
 
 	const signIn = async ({

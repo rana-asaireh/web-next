@@ -1,4 +1,4 @@
-import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
+import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
@@ -24,7 +24,7 @@ export const handleUserStateUpdate = async ({
 	currentUserData,
 	router
 }: {
-	userSwitchResponse: IUserSwitchApiResponse;
+	userSwitchResponse: IUserApiResponse;
 	currentUserData: IUserLightData;
 	router: AppRouterInstance;
 }): Promise<void> => {

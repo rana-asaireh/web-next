@@ -1,6 +1,6 @@
 import {kbFetch} from '@bloovo/web-core/utils';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {IUserSwitchApiResponse} from '@users/_lib/models/user.interface';
+import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
 import {useRouter} from 'next/navigation';
@@ -31,7 +31,7 @@ export const useUserDelegation = (): {
 	const delegateUser = async ({userId}: {userId?: string}) => {
 		if (!userLightData) return;
 
-		const apiResponse = await kbFetch<IUserSwitchApiResponse>(
+		const apiResponse = await kbFetch<IUserApiResponse>(
 			CURRENT_USER_APIS.DELEGATE_USER,
 			{
 				method: 'POST',
