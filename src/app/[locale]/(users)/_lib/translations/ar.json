@@ -82,12 +82,11 @@
 		"activation_employer_message": "هل أنت متأكد من رغبتك في تفعيل حساب {companyName}؟",
 		"activate": "تفعيل",
 		"pending": "قيد الانتظار",
-		"pending": "قيد الانتظار",
 		"employers_details": "تفاصيل أصحاب العمل",
 		"all": "الكل",
 		"employer_activated": "تم تفعيل صاحب العمل!",
 		"employer_activated_message": "تم تفعيل حساب {name} بنجاح.",
-		"date":  "التاريخ",
+		"date": "التاريخ",
 		"no_available_data": "لا توجد بيانات متاحة"
 	},
 	"job_seeker": {
@@ -229,5 +228,8 @@
 		"whatsapp": "واتساب",
 		"telegram": "تيليجرام",
 		"portfolio": "ملف الأعمال"
+	},
+	"navbar": {
+		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
 	}
 }

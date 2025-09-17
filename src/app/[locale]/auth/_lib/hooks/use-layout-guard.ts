@@ -1,0 +1,118 @@
+'use client';
+
+import {useLayoutEffect, useState} from 'react';
+import {usePathname, useRouter} from 'next/navigation';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {
+	excludeLocaleFromPath,
+	getRouteWithLocale,
+	isPageInList
+} from '@core-adapter/_lib/utils/general';
+import {
+	isAllowedToAccessProtectedRoute,
+	isPublicRoute
+} from '../utils/routes-management';
+import {locales} from '@/i18n/i18n-config';
+import {AUTH_ROUTES} from '../route-guard-containers';
+import {ROUTES} from '../constants/constants';
+
+/**
+ * React hook to guard access to application routes based on user authentication and route protection rules.
+ *
+ * @param {Object} params - Parameters object.
+ * @param {IUserFullData | undefined} params.userFullData - The current user's full data object, or undefined if not authenticated.
+ *
+ * @returns {{ isAllowedToAccessRoute: boolean; isPermissionCheckComplete: boolean }} - An object containing:
+ *   - isAllowedToAccessRoute: Whether the current user is authorized to access the current route.
+ *   - isPermissionCheckComplete: Whether the permission check has completed (prevents content flash).
+ *
+ * @description
+ * This hook determines if the user is allowed to access the current route:
+ * 1. Retrieves the current pathname from Next.js navigation.
+ * 2. Checks if the route is public, auth-restricted, or protected.
+ * 3. For protected routes, evaluates user permissions and route rules.
+ * 4. Updates state to reflect access and completion status.
+ * 5. Redirects unauthorized users to the localized NOT_FOUND page.
+ *
+ * @example
+ * ```tsx
+ * const { isAllowedToAccessRoute, isPermissionCheckComplete } = useLayoutGuard({
+ *   userFullData
+ * });
+ *
+ * if (!isPermissionCheckComplete) return <LoadingSpinner />;
+ * if (!isAllowedToAccessRoute) return null;
+ * return <UserProvider>{children}</UserProvider>;
+ * ```
+ */
+
+export const useLayoutGuard = ({
+	userFullData
+}: {
+	userFullData: IUserFullData | undefined;
+}): {
+	isAllowedToAccessRoute: boolean;
+	isPermissionCheckComplete: boolean;
+} => {
+	const [isAllowedToAccessRoute, setIsAllowedToAccessRoute] = useState(false);
+	// Track when permission evaluation is complete to prevent content flash
+	const [isPermissionCheckComplete, setIsPermissionCheckComplete] =
+		useState(false);
+	const pathname = usePathname();
+	const router = useRouter();
+	const pathnameWithoutLocale = excludeLocaleFromPath({
+		pathname,
+		locales
+	});
+
+	const isPathInPageList = ({pageList}: {pageList: string[]}): boolean => {
+		return isPageInList({
+			pagesList: pageList,
+			pathname: pathnameWithoutLocale
+		}) as boolean;
+	};
+
+	const isPublic = isPublicRoute({pathname: pathnameWithoutLocale});
+
+	const isAuthPage = isPathInPageList({
+		pageList: AUTH_ROUTES
+	});
+
+	useLayoutEffect(() => {
+		// Public routes are always accessible
+		// Auth-restricted pages are accessible only if user is not logged in
+		if (isPublic || isAuthPage) {
+			setIsAllowedToAccessRoute(true);
+			setIsPermissionCheckComplete(true);
+
+			return;
+		}
+
+		// For protected routes, wait until we have user data
+		// in middleware we already redirect unauthenticated user to login page
+		if (!userFullData?._id) {
+			setIsPermissionCheckComplete(false);
+
+			return;
+		}
+
+		// Perform actual permission check with user data
+		const isAllowed = isAllowedToAccessProtectedRoute({
+			user: userFullData as IUserFullData,
+			pathName: pathname
+		});
+
+		setIsAllowedToAccessRoute(isAllowed);
+		setIsPermissionCheckComplete(true);
+
+		// Redirect unauthorized users to 404
+		if (!isAllowed) {
+			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
+		}
+	}, [userFullData, pathname, isPublic, isAuthPage]);
+
+	return {
+		isAllowedToAccessRoute,
+		isPermissionCheckComplete
+	};
+};

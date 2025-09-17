@@ -4,7 +4,7 @@ import {useState, useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {
 	IUserLightData,
-	IUserLoginData
+	IUserFullData
 } from '@users/_lib/models/user-data.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getAllUserPermissionNames} from '../utils/user-permissions';
@@ -14,17 +14,20 @@ import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
 
 /**
+ * WARNING: This hook Should only use in current-user-provider
+ * as it will make multiple requests if used in multiple components
  * Custom hook for managing current user state
  * Provides a lightweight fetch method for retrieving user data and permissions
+ *
  */
 export const useCurrentUser = (): IUseCurrentUserReturn => {
 	const pathname = usePathname();
 	const [userLightData, setUserLightData] = useState<
 		IUserLightData | undefined
 	>(undefined);
-	const [fullUserData, setFullUserData] = useState<
-		IUserLoginData | undefined
-	>(undefined);
+	const [fullUserData, setFullUserData] = useState<IUserFullData | undefined>(
+		undefined
+	);
 	const [loadingLightData, setLoadingLightData] = useState<boolean>(false);
 	const [currentUserPermissions, setCurrentUserPermissions] = useState<
 		string[]
@@ -51,19 +54,20 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		user: string;
 	}>({
 		url: CURRENT_USER_APIS.ME,
-		shouldHitApi: !!userLightData?.accessToken && !fullUserData
+		shouldHitApi: !!userLightData?.accessToken
 	});
 
 	useEffect(() => {
-		if (currentUser?.user) {
-			const decryptedUserData = decryptUserData({
-				user: currentUser?.user as string
-			});
-			setFullUserData(decryptedUserData);
-			const {roles} = decryptedUserData as IUserLoginData;
-			const formattedPermissions = getAllUserPermissionNames({roles});
-			setCurrentUserPermissions(formattedPermissions);
-		}
+		if (!currentUser?.user) return;
+		const decryptedUserData = decryptUserData({
+			user: currentUser.user
+		});
+
+		if (!decryptedUserData) return;
+		setFullUserData(decryptedUserData);
+		const {roles} = decryptedUserData;
+		const formattedPermissions = getAllUserPermissionNames({roles});
+		setCurrentUserPermissions(formattedPermissions);
 	}, [currentUser?.user]);
 
 	useEffect(() => {

@@ -2,7 +2,8 @@ import {
 	BREAK_POINTS,
 	IItemVars,
 	IVars,
-	IInputVars
+	IInputVars,
+	createColorShade
 } from '@bloovo/web-core/theme';
 import {MantineColorsTuple} from '@mantine/core';
 
@@ -40,7 +41,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '1.7rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.SM]
 			}
 		};
 	},
@@ -48,7 +50,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '2.2rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.MD]
 			}
 		};
 	},
@@ -56,7 +59,8 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '2.7rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.MD]
 			}
 		};
 	},
@@ -64,7 +68,43 @@ export const buttonVariables: IVars = {
 		return {
 			root: {
 				'--button-height': '3rem',
-				'--button-padding-x': '0.75rem'
+				'--button-padding-x': '0.75rem',
+				'--button-fz': fontSizes[BREAK_POINTS.XL]
+			}
+		};
+	}
+};
+// represents  action icon variables.
+export const actionIconVariables: IVars = {
+	[BREAK_POINTS.SM]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '1.7rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.SM]
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '2.2rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.LG]
+			}
+		};
+	},
+	[BREAK_POINTS.MD]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '2.7rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.MD]
+			}
+		};
+	},
+	[BREAK_POINTS.XL]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '3rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.XL]
 			}
 		};
 	}
@@ -128,3 +168,13 @@ export const miscColors = [
 	'#e5e5e5', //$gray-light
 	'#837d7d' //$gray-light2
 ] as unknown as MantineColorsTuple;
+
+//  color shades for the warning color
+export const warningColors = (): MantineColorsTuple => {
+	const warningColor = '#f6ab40';
+	const colors = [...createColorShade(warningColor)];
+	colors[0] = '#fdeed9';
+	colors[1] = '#fce7ca';
+
+	return colors as unknown as MantineColorsTuple;
+};
