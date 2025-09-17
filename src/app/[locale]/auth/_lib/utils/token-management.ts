@@ -1,9 +1,9 @@
+import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {getLocalStorage} from '@bloovo/web-core/utils';
-import {setUserDataStorage} from './user-storage';
 
 /**
  * Re-sends the fetch request after refreshing the access token.
