@@ -1,7 +1,7 @@
 import {Center, useMantineTheme} from '@mantine/core';
 import {
 	IconUser,
-	IconUserShare,
+	IconUserQuestion,
 	IconUserDown,
 	IconUserPlus,
 	IconKey
@@ -12,7 +12,7 @@ const RoleIcon = ({icon, bg}: {icon?: string; bg?: string}): ReactNode => {
 	const theme = useMantineTheme();
 	const _roleIcon: Record<string, FC> = {
 		'ri-user-2-fill': IconUser,
-		'ri-user-voice-fill': IconUserShare,
+		'ri-user-voice-fill': IconUserQuestion,
 		'ri-user-received-2-fill': IconUserDown,
 		'ri-user-add-fill': IconUserPlus
 	};
