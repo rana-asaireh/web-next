@@ -36,7 +36,6 @@ const UserRolesCard = ({
 						locale: locale,
 						translationKey: 'name'
 					})}
-					fixed={role.fixed}
 				/>
 				<UserRolesCardActions
 					role={role}

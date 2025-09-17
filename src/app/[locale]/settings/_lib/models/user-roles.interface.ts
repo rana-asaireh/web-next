@@ -51,7 +51,6 @@ export interface IUserRolesCardProps {
 
 export interface IUserRolesCardTitleProps {
 	name: string;
-	fixed: boolean;
 }
 
 export interface IUserRolesCardActionsProps {
