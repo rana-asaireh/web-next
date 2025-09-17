@@ -9,6 +9,11 @@ export const RECORD_STATUS_OPTIONS = {
 
 export const getStatusOptions = ({t}: {t: ITranslateFunction}): IKbOption[] => [
 	{
+		id: RECORD_STATUS_OPTIONS.ALL,
+		label: t('all'),
+		value: RECORD_STATUS_OPTIONS.ALL
+	},
+	{
 		id: RECORD_STATUS_OPTIONS.ACTIVE,
 		label: t('active'),
 		value: RECORD_STATUS_OPTIONS.ACTIVE
@@ -17,10 +22,5 @@ export const getStatusOptions = ({t}: {t: ITranslateFunction}): IKbOption[] => [
 		id: RECORD_STATUS_OPTIONS.DELETED,
 		label: t('deleted'),
 		value: RECORD_STATUS_OPTIONS.DELETED
-	},
-	{
-		id: RECORD_STATUS_OPTIONS.ALL,
-		label: t('all'),
-		value: RECORD_STATUS_OPTIONS.ALL
 	}
 ];

@@ -22,7 +22,7 @@ const UserRolesCardActions = ({
 	if (fixed) return null;
 
 	return (
-		<Flex justify="center">
+		<Flex justify="center" mt="sm">
 			{!deleted && (
 				<KbProtected
 					requiredPermissions={ROLES_PERMISSIONS.ROLES_UPDATE()}

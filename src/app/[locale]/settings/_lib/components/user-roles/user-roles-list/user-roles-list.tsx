@@ -1,6 +1,6 @@
 'use client';
 
-import {Grid} from '@mantine/core';
+import {Grid, GridCol} from '@mantine/core';
 import {ReactNode} from 'react';
 import UserRolesCard from '../user-roles-card/user-roles-card';
 import {IUserRolesListProps} from '@settings/_lib/models/user-roles.interface';
@@ -27,7 +27,7 @@ const UserRolesList = (props: IUserRolesListProps): ReactNode => {
 	return (
 		<Grid>
 			{roles?.map((role) => (
-				<Grid.Col
+				<GridCol
 					key={role._id}
 					span={{base: 12, sm: 6, md: 4, lg: 4, xl: 3}}
 				>
@@ -37,7 +37,7 @@ const UserRolesList = (props: IUserRolesListProps): ReactNode => {
 						onClickRestore={onClickRestore}
 						onClickEdit={onClickEdit}
 					/>
-				</Grid.Col>
+				</GridCol>
 			))}
 		</Grid>
 	);

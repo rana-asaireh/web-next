@@ -20,7 +20,7 @@ const UserRolesCard = ({
 	const locale = useLocale();
 
 	return (
-		<KbListPrimaryCard schema={{h: '250', pos: 'relative'}}>
+		<KbListPrimaryCard schema={{h: '250', pos: 'relative', radius: 'lg'}}>
 			<CardSection bg={role.fixed ? 'primary.0' : ''} h="142" mb="24">
 				<Center h="100%" w="100%">
 					<RoleIcon

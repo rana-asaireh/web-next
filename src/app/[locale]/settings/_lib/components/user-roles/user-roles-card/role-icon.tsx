@@ -2,7 +2,7 @@ import {Center, useMantineTheme} from '@mantine/core';
 import {
 	IconUser,
 	IconUserQuestion,
-	IconUserDown,
+	IconUserScreen,
 	IconUserPlus,
 	IconKey
 } from '@tabler/icons-react';
@@ -12,8 +12,8 @@ const RoleIcon = ({icon, bg}: {icon?: string; bg?: string}): ReactNode => {
 	const theme = useMantineTheme();
 	const _roleIcon: Record<string, FC> = {
 		'ri-user-2-fill': IconUser,
-		'ri-user-voice-fill': IconUserQuestion,
-		'ri-user-received-2-fill': IconUserDown,
+		'ri-user-voice-fill': IconUserScreen,
+		'ri-user-received-2-fill': IconUserQuestion,
 		'ri-user-add-fill': IconUserPlus
 	};
 
@@ -21,14 +21,9 @@ const RoleIcon = ({icon, bg}: {icon?: string; bg?: string}): ReactNode => {
 
 	return (
 		<Center bg={bg} h="64" w="68" bdrs="md">
-			<Icon color={theme.colors.primary[6]} />
+			<Icon color={theme.colors.primary[6]} size={30} />
 		</Center>
 	);
 };
 
 export default RoleIcon;
-// <IconUser />
-// <IconUserVoice />
-// <IconUserImport />
-// <IconUserPlus />
-//<IconKey/>

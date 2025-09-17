@@ -136,6 +136,9 @@
 		"restore_content": "هل أنت متأكد من رغبتك في استعادة هذا الدور؟{roleName}",
 		"restore_title": "استعادة الدور",
 		"delete_success_message": " تم حذف {roleName} بنجاح.",
-		"restore_success_message": " تم استعادة {roleName} بنجاح."
+		"restore_success_message": " تم استعادة {roleName} بنجاح.",
+		"all": "الجميع",
+        "deleted": "تم الحذف",
+        "active": "مفعل"
 	}
 }

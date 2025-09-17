@@ -135,6 +135,9 @@
 		"restore_content": "Are you sure you want to restore {roleName}?",
 		"restore_title": "Restore Role",
 		"delete_success_message": "{roleName} was deleted successfully.",
-		"restore_success_message": "{roleName} was restored successfully."
+		"restore_success_message": "{roleName} was restored successfully.",
+		"all": "All",
+        "deleted": "Deleted",
+        "active": "Active"
 	}
 }

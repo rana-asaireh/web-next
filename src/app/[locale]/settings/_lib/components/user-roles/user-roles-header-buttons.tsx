@@ -20,9 +20,8 @@ const UserRolesHeaderButtons = ({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 	const t = useTranslations('user_roles_settings');
-	const tCore = useTranslations('core');
 
-	const statusOptions = getStatusOptions({t: tCore});
+	const statusOptions = getStatusOptions({t});
 
 	return (
 		<Flex
