@@ -14,8 +14,8 @@ export const getUserRoles = ({
 	t: ITranslateFunction;
 }): string => {
 	return roles?.length
-		? (roles as Role[])
-			.map((role: Role) => {
+		? (roles as IRole[])
+			.map((role: IRole) => {
 				const translation = getFieldTranslation({
 					locale,
 					field: role
