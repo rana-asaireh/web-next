@@ -13,9 +13,9 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useRouter} from 'next/navigation';
+import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	const {userLightData} = useCurrentUserContext();
@@ -26,7 +26,9 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 				// Handle different error scenarios based on status codes returned from the API
 				const {status, status_code, title, message} =
 					(errorData as IErrorDataResponse) || {};
+
 				const statusCode = status_code || status;
+
 				if (
 					statusCode === HttpResponseStatus.NOT_AUTHORIZED &&
 					!apiPrefix

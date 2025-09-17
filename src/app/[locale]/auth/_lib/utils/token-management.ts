@@ -1,6 +1,9 @@
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {
+	IUserFullData,
+	IUserLightData
+} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {getLocalStorage} from '@bloovo/web-core/utils';
@@ -88,7 +91,7 @@ const setNewTokenCookieAndLocalStorage = async ({
 	});
 	// Update local storage to sync with angular project
 	const currentUserStorage = getLocalStorage({name: 'user'}) as {
-		user: IUserLightData;
+		user: IUserFullData;
 	};
 
 	//TODO::Remove store user from local storage after finishing refactor
