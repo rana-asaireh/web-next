@@ -65,3 +65,9 @@ export interface IUseCurrentUserReturn {
 	loading: boolean;
 	fetchUserLightData: () => Promise<void>;
 }
+
+export interface IUserApiResponse {
+	refresh_token: string;
+	token: string;
+	user: string;
+}

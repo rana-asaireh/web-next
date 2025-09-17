@@ -14,10 +14,15 @@ export const getUserRoles = ({
 	t: ITranslateFunction;
 }): string => {
 	return roles?.length
-		? (roles as IRole[])
-			.map((role: IRole) =>
-				getFieldTranslation({locale, field: role})
-			)
+		? (roles as Role[])
+			.map((role: Role) => {
+				const translation = getFieldTranslation({
+					locale,
+					field: role
+				});
+
+				return translation;
+			})
 			.join(', ')
 		: t(userType?.toLowerCase() || '');
 };

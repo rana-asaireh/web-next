@@ -1,7 +1,7 @@
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 import {EMPLOYEE_PERMISSIONS_ROUTE_MAP} from '@users/_lib/constants/permissions';
 import {permission} from '@auth/_lib/utils/permission';
-import {IRole} from '@users/_lib/models/user-data.interface';
+import {IPermission} from '../models/permissions.interface';
 
 // Method to check if the user has at least one of the required permissions
 export const hasPermissions = ({
@@ -34,7 +34,7 @@ export const hasRoles = ({
 export const extractUserPermissionsKeys = ({
 	permissions
 }: {
-	permissions: {key: string}[];
+	permissions: IPermission[];
 }): string[] => {
 	return permission({permissionsList: permissions});
 };
