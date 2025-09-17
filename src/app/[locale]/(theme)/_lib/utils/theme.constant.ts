@@ -80,28 +80,32 @@ export const actionIconVariables: IVars = {
 	[BREAK_POINTS.SM]: (): IItemVars => {
 		return {
 			root: {
-				'--ai-size': '1.7rem'
+				'--ai-size': '1.7rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.SM]
 			}
 		};
 	},
 	[BREAK_POINTS.MD]: (): IItemVars => {
 		return {
 			root: {
-				'--ai-size': '2.2rem'
+				'--ai-size': '2.2rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.MD]
 			}
 		};
 	},
 	[BREAK_POINTS.LG]: (): IItemVars => {
 		return {
 			root: {
-				'--ai-size': '2.7rem'
+				'--ai-size': '2.7rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.MD]
 			}
 		};
 	},
 	[BREAK_POINTS.XL]: (): IItemVars => {
 		return {
 			root: {
-				'--ai-size': '3rem'
+				'--ai-size': '3rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.XL]
 			}
 		};
 	}
