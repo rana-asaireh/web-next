@@ -99,11 +99,11 @@ export interface IUseDropdownValuesReturn {
 	showAddModal: boolean;
 	showEditModal: boolean;
 	selectedItem: ILookup | IKbListCardItem | null;
-	items: ILookup[];
+	draggableItems: ILookup[];
 	setShowAddModal: (val: boolean) => void;
 	setShowEditModal: (val: boolean) => void;
 	setSelectedItem: (item: ILookup | IKbListCardItem | null) => void;
-	setItems: (items: ILookup[]) => void;
+	setDraggableItems: (items: ILookup[]) => void;
 	handleReorder: (args: {
 		newItems: ILookup[];
 		originalItems: ILookup[];

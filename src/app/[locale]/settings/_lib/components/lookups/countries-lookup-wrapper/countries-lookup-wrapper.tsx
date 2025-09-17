@@ -4,7 +4,6 @@ import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {
 	ICountriesLookupWrapperProps,
 	ILookup
@@ -25,8 +24,7 @@ const CountriesLookupWrapper = ({
 	statusKey
 }: ICountriesLookupWrapperProps): ReactNode => {
 	const t = useTranslations('lookups');
-	const {lookupType} = useParams() ?? {};
-	const normalizeType = normalizeString({text: lookupType as string});
+	const {lookupType} = useParams<{lookupType: string}>() ?? {};
 
 	const {
 		countries,
@@ -61,8 +59,8 @@ const CountriesLookupWrapper = ({
 		formInputsSchema
 	} =
 		getDropdownItemConfig({
-			lookupType: normalizeType,
-			lookupValue: lookupValue
+			lookupType,
+			lookupValue
 		}) || {};
 
 	const {
@@ -143,7 +141,7 @@ const CountriesLookupWrapper = ({
 				<AddFormComponent
 					t={t}
 					opened={showAddModal}
-					lookupType={normalizeType}
+					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					title={title}
 					close={() => setShowAddModal(false)}
@@ -158,7 +156,7 @@ const CountriesLookupWrapper = ({
 					opened={showEditModal}
 					close={() => setShowEditModal(false)}
 					item={selectedItem as ILookup}
-					lookupType={normalizeType}
+					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitFormComponent}

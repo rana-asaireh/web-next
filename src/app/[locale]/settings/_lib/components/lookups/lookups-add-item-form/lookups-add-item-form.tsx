@@ -23,7 +23,7 @@ const AddLookupsItemForm = ({
 	title,
 	normalizeLookupValue
 }: ILookupModalDefaultProps): React.ReactNode => {
-	const {lookupValue} = useParams() ?? {};
+	const {lookupValue} = useParams<{lookupValue: string}>() ?? {};
 	const schemaForm = formInputsSchema({
 		t,
 		lookupType: lookupType as string
@@ -58,7 +58,7 @@ const AddLookupsItemForm = ({
 						value: t(
 							title ||
 								normalizeString({
-									text: lookupValue as string
+									text: lookupValue
 								})
 						)
 					}),

@@ -14,7 +14,6 @@ import {
 	IUseLookupListWrapperProps
 } from '@settings/_lib/models/lookups.interface';
 import {useParams} from 'next/navigation';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
 
 export const useCustomLookupListWrapper = ({
 	searchParams,
@@ -26,25 +25,25 @@ export const useCustomLookupListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton
 }: IUseLookupListWrapperProps): IUseCustomLookupListWrapperReturn => {
-	const {lookupType} = useParams() ?? {};
+	const {lookupType} = useParams<{lookupType: string}>() ?? {};
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const normalizedType = normalizeString({text: lookupType as string});
+	const normalizedType = lookupType;
 
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
 	const buildSharedProps = ({item}: {item: ILookup}) => {
+		const isDeletedLookupItem =
+			lookupType === 'employer'
+				? !!item.deleted
+				: (item?.deleted ??
+					!item?.[`${normalizedType}_enabled` as keyof ILookup]);
+
 		return {
 			item: {
 				...item,
-				deleted:
-					lookupType === 'employer'
-						? !!item.deleted
-						: (item?.deleted ??
-							!item?.[
-								`${normalizedType}_enabled` as keyof ILookup
-							])
+				deleted: isDeletedLookupItem
 			},
 			icon,
 			title:

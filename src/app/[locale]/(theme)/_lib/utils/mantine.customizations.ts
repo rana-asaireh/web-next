@@ -13,8 +13,10 @@ import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
 	actionIconVariables,
 	buttonVariables,
+	fontSizes,
 	inputVariables,
-	ModalVars
+	modalVariables,
+	radiusValues
 } from './theme.constant';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
@@ -27,7 +29,7 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG
 		},
 		styles: () => ({
-			label: {fontWeight: 'normal', fontSize: '1rem'}
+			label: {fontWeight: 'normal', fontSize: fontSizes.md}
 		}),
 		vars: (_, props) => {
 			if (
@@ -35,27 +37,6 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 				Object.values(BREAK_POINTS).includes(props.size)
 			) {
 				return buttonVariables[props.size]();
-			}
-
-			return {root: {}};
-		}
-	});
-
-/**
- * Customize Mantine Action Icon Button
- */
-export const customizeMantineActionIconButton = (): MantineThemeComponent =>
-	ActionIcon.extend({
-		defaultProps: {
-			size: BREAK_POINTS.LG,
-			radius: BREAK_POINTS.MD
-		},
-		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size as string)
-			) {
-				return actionIconVariables[props.size]();
 			}
 
 			return {root: {}};
@@ -108,7 +89,8 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 export const customizeMantineActionButton = (): MantineThemeComponent =>
 	ActionIcon.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG
+			size: BREAK_POINTS.LG,
+			radius: BREAK_POINTS.MD
 		},
 		vars: (_, props) => {
 			if (
@@ -123,7 +105,7 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 	});
 
 /**
- * Customize Mantine Input
+ * Customize Mantine Modal
  */
 export const customizeMantineModal = (): MantineThemeComponent =>
 	Modal.extend({
@@ -134,14 +116,14 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 			const sizeVars =
 				props.size &&
 				Object.values(MODAL_SIZE).includes(props.size as Size)
-					? ModalVars[props.size]()
+					? modalVariables[props.size]()
 					: {};
 
 			return {
 				root: {},
 				...sizeVars,
 				content: {
-					'--paper-radius': '1rem'
+					'--paper-radius': radiusValues.XL
 				}
 			};
 		}
@@ -153,10 +135,6 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
-			label: {fontWeight: 'normal', fontSize: '1rem'}
+			label: {fontWeight: 'normal', fontSize: fontSizes.md}
 		}
-		// classNames: {
-		// 	// To target label tag inside input.
-		// 	label: {}
-		// }
 	});

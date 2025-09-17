@@ -6,7 +6,10 @@ import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {ROUTES} from './constants/constants';
 import {IGuards} from './models/guard.interface';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {
+	DROPDOWN_VALUES_ROUTES,
+	SETTINGS_ROUTES
+} from '@settings/_lib/constants/constants';
 
 // those are routes that can be accessed without authentication
 // also if the user is authenticated and try to access those routes we will redirect them to their default route
@@ -35,7 +38,7 @@ export const JOBS_DYNAMIC_ROUTES = [
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
-	'/settings/lookups/[lookupType]/[lookupValue]'
+	DROPDOWN_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 

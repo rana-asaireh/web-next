@@ -11,7 +11,6 @@ import {
 	getStudyMajorsSchema,
 	getBenefitsSchema,
 	getCertificatesSchema,
-	getWithNoteSchema,
 	getHospitalsSchema,
 	getLocationsSchema,
 	getLookupSchemaAlphaNum,
@@ -85,18 +84,15 @@ const SHARED_LOOKUPS = {
 	// names shown with alpha_num_space (via override in JOB_SEEKER below)
 	genders: {
 		name: 'genders',
-		...SHARED_LOOKUP_CONFIG,
-		formInputsSchema: getWithNoteSchema
+		...SHARED_LOOKUP_CONFIG
 	},
 	'marital-statuses': {
 		name: 'marital-statuses',
-		...SHARED_LOOKUP_CONFIG,
-		formInputsSchema: getWithNoteSchema
+		...SHARED_LOOKUP_CONFIG
 	},
 	'visa-statuses': {
 		name: 'visa-statuses',
-		...SHARED_LOOKUP_CONFIG,
-		formInputsSchema: getWithNoteSchema
+		...SHARED_LOOKUP_CONFIG
 	},
 
 	// alphabet filter on skills (alpha_num hint embedded in getSkillsSchema)
@@ -110,8 +106,7 @@ const SHARED_LOOKUPS = {
 	// will be overridden per-context to alpha_num (job_seeker + job_post)
 	languages: {
 		name: 'languages',
-		...SHARED_LOOKUP_CONFIG,
-		formInputsSchema: getWithNoteSchema
+		...SHARED_LOOKUP_CONFIG
 	},
 
 	// will be overridden in job_post to alpha_num

@@ -48,10 +48,12 @@ export const useLookupListWrapper = ({
 	useEffect(() => setItems(lookupDocsList), [data?.pages]);
 
 	const buildSharedProps = ({item}: {item: ILookup}) => {
-		const itemImage = getStreamableFileUrl({
-			fileApiConfig: FILE_API_CONFIG,
-			id: item?.icon
-		});
+		const itemImage = item?.icon
+			? getStreamableFileUrl({
+				fileApiConfig: FILE_API_CONFIG,
+				id: item?.icon
+			})
+			: undefined;
 
 		return {
 			item: {
@@ -63,7 +65,7 @@ export const useLookupListWrapper = ({
 							!item?.[`${lookupType}_enabled` as keyof ILookup])
 			},
 			icon,
-			...(item?.icon && {iconImageSrc: itemImage}),
+			iconImageSrc: itemImage,
 			title:
 				item?.name ||
 				getFieldTranslation({

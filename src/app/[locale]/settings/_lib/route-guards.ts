@@ -1,6 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
+	DROPDOWN_VALUES_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
@@ -37,6 +38,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	'/settings/lookups/[lookupType]/[lookupValue]': (user: IUserFullData) =>
+	[DROPDOWN_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
 		isAllowedToAccessLookupsSettings({user})
 };

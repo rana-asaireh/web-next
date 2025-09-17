@@ -1,4 +1,3 @@
-import {ILogoTheme} from '@settings/_lib/models/website-settings.interface';
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
@@ -85,21 +84,6 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 	return `/${locale}${route}`;
 };
 
-// Get the logo URL for a specific locale
-export const getLogoUrl = ({
-	logo,
-	locale
-}: {
-	logo?: ILogoTheme;
-	locale: string;
-}): string | null => {
-	const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
-
-	return typeof logoId === 'string' && logoId?.trim()?.length > 0
-		? getStreamableFileUrl({id: logoId})
-		: null;
-};
-
 /**
  * Generic normalizer for params
  * Example: replaces `-` with `_`
@@ -115,17 +99,4 @@ export const normalizeString = ({
 	const [searchValue, replaceValue] = replacer;
 
 	return text.replaceAll(searchValue, replaceValue);
-};
-
-/**
- * Capitalizes the first letter of a given string.
- *
- * @param param0 - An object containing the string to capitalize.
- * @param param0.str - The string whose first letter will be capitalized.
- * @returns The input string with its first letter capitalized. If the input is empty or falsy, returns it as is.
- */
-export const capitalizeFirstLetter = ({str}: {str: string}): string => {
-	if (!str) return str;
-
-	return str.charAt(0).toUpperCase() + str.slice(1);
 };

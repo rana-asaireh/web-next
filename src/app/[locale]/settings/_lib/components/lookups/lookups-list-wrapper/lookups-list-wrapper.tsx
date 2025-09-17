@@ -47,6 +47,21 @@ const LookupsListWrapper = ({
 		onClickDeleteButton
 	});
 
+	const onHandleReorder = ({
+		newItems,
+		originalItems
+	}: {
+		newItems: ILookup[];
+		originalItems: ILookup[];
+	}) => {
+		setItems(newItems);
+		if (onReorder)
+			onReorder({
+				newItems,
+				originalItems
+			});
+	};
+
 	return (
 		<Stack>
 			<LookupsListHeader
@@ -66,14 +81,12 @@ const LookupsListWrapper = ({
 					? !!items.length && (
 						<KbDraggableList<ILookup>
 							items={items}
-							onReorder={(newItems) => {
-								setItems(newItems);
-								if (onReorder)
-									onReorder({
-										newItems,
-										originalItems: lookupDocsList
-									});
-							}}
+							onReorder={(newItems) =>
+								onHandleReorder({
+									newItems,
+									originalItems: lookupDocsList
+								})
+							}
 							getId={(item) => item._id}
 							dragOnWholeItem={true}
 							renderDragItem={({listeners, attributes}) => (

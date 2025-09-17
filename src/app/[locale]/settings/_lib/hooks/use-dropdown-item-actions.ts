@@ -8,7 +8,6 @@ import {
 	removeEmptyFields,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {formatLookupPayload, revalidateLookupsList} from '../utils/lookups';
 import {
 	ILookup,
@@ -26,21 +25,19 @@ const useDropdownItemActions = ({
 	t,
 	close
 }: IUseDropdownValuesActionsProps): IUseDropdownItemActionsReturn => {
-	const {lookupType, lookupValue} = useParams() ?? {};
+	const {lookupType, lookupValue} =
+		useParams<{lookupType: string; lookupValue: string}>() ?? {};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
-	const normalizedType = normalizeString({text: lookupType as string});
 	const url = useMemo(
 		() => `/${normalizeValue || lookupValue}`,
 		[lookupValue, normalizeValue]
 	);
 	const revalidateUrl = useMemo(() => {
-		const typeParam = normalizedType
-			? `type=${normalizedType}&limit=50`
-			: '';
+		const typeParam = lookupType ? `type=${lookupType}&limit=50` : '';
 
 		return `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
-	}, [lookupValue, normalizedType, isDragList]);
+	}, [lookupValue, lookupType, isDragList]);
 
 	/**
 	 * Add new item
@@ -59,7 +56,7 @@ const useDropdownItemActions = ({
 			});
 			removeEmptyFields({data: fieldData});
 
-			await kbFetch(`${url}?type=${normalizedType}`, {
+			await kbFetch(`${url}?type=${lookupType}`, {
 				method: 'POST',
 				body: JSON.stringify(payload)
 			});
@@ -96,7 +93,7 @@ const useDropdownItemActions = ({
 			});
 			removeEmptyFields({data: fieldData});
 
-			await kbFetch(`${url}/${id}?type=${normalizedType}`, {
+			await kbFetch(`${url}/${id}?type=${lookupType}`, {
 				method: 'PUT',
 				body: JSON.stringify({...payload, order: item?.order})
 			});
@@ -127,7 +124,7 @@ const useDropdownItemActions = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			const deleteUrl = `${url}/${id}?type=${normalizedType}&_restore=${Boolean(restore)}`;
+			const deleteUrl = `${url}/${id}?type=${lookupType}&_restore=${Boolean(restore)}`;
 
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 

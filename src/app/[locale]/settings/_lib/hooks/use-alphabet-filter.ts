@@ -52,9 +52,12 @@ export const useAlphabetFilter = (): {
 
 	const handleClick = useCallback(
 		({letter}: {letter: string}) => {
-			const next = activeLetter === letter ? null : letter;
-			setActiveLetter(next);
-			setQuery({letter: next});
+			if (activeLetter === letter) {
+				return;
+			}
+			const nextActiveLetter = letter;
+			setActiveLetter(nextActiveLetter);
+			setQuery({letter: nextActiveLetter});
 		},
 		[activeLetter, setQuery]
 	);

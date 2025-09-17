@@ -60,10 +60,11 @@ export const ADMIN_SETTINGS_ROUTES = {
 };
 
 export const DROPDOWN_VALUES_ROUTES = {
-	JOB_SEEKER: '/settings/lookups/job-seeker',
-	JOB_POST: '/settings/lookups/job-post',
+	JOB_SEEKER: '/settings/lookups/job_seeker',
+	JOB_POST: '/settings/lookups/job_post',
 	INTERNAL_DATABASE: '/admin/dropdown-values/internal-database',
-	MULTI_EMPLOYER: '/admin/dropdown-values/multi-employer'
+	MULTI_EMPLOYER: '/admin/dropdown-values/multi-employer',
+	LOOKUPS_DYNAMIC_ROUTE: '/settings/lookups/[lookupType]/[lookupValue]'
 };
 
 export const COMMON_DROPDOWN_FIELDS = {
@@ -181,33 +182,4 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 };
 
 export const EN_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-export const AR_ALPHABET = [
-	'ا',
-	'ب',
-	'ت',
-	'ث',
-	'ج',
-	'ح',
-	'خ',
-	'د',
-	'ذ',
-	'ر',
-	'ز',
-	'س',
-	'ش',
-	'ص',
-	'ض',
-	'ط',
-	'ظ',
-	'ع',
-	'غ',
-	'ف',
-	'ق',
-	'ك',
-	'ل',
-	'م',
-	'ن',
-	'ه',
-	'و',
-	'ي'
-];
+export const AR_ALPHABET = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');

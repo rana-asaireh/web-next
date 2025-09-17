@@ -2,6 +2,7 @@
 
 import {useMemo, useState} from 'react';
 import {useParams} from 'next/navigation';
+import {useDisclosure} from '@mantine/hooks';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	convertSearchParamsToQueryString,
@@ -12,7 +13,6 @@ import {
 	ILookup,
 	IUseDropdownValuesReturn
 } from '../models/lookups.interface';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import useDropdownItemActions from './use-dropdown-item-actions';
 import {kbFetch} from '@bloovo/web-core/utils';
@@ -33,9 +33,10 @@ const buildUrl = ({
 	queryString: string;
 	isDragList?: boolean;
 }) => {
-	const normalizedType = normalizeString({text: lookupType});
-	const typeParam = normalizedType ? `type=${normalizedType}&limit=50` : '';
-	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
+	const typeParam = lookupType ? `type=${lookupType}&limit=50` : '';
+	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${
+		isDragList ? 'order:asc' : 'created_at:desc'
+	}`;
 
 	return queryString
 		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
@@ -55,21 +56,26 @@ const useDropdownValues = ({
 	normalizeValue?: string;
 	t: ITranslateFunction;
 }): IUseDropdownValuesReturn => {
-	const {lookupType, lookupValue = 'countries'} = useParams() ?? {};
-	const [showAddModal, setShowAddModal] = useState(false);
-	const [showEditModal, setShowEditModal] = useState(false);
+	const {lookupType, lookupValue = 'countries'} =
+		useParams<{lookupType: string; lookupValue: string}>() ?? {};
+
+	const [showAddModal, {open: openAddModal, close: closeAddModal}] =
+		useDisclosure(false);
+	const [showEditModal, {open: openEditModal, close: closeEditModal}] =
+		useDisclosure(false);
+
 	const [selectedItem, setSelectedItem] = useState<
 		ILookup | IKbListCardItem | null
 	>(null);
 
 	// drag/drop states
-	const [items, setItems] = useState<ILookup[]>([]);
+	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const url = useMemo(
 		() =>
 			buildUrl({
-				lookupType: lookupType as string,
-				lookupValue: lookupValue as string,
+				lookupType,
+				lookupValue,
 				queryString,
 				isDragList
 			}),
@@ -100,7 +106,7 @@ const useDropdownValues = ({
 		newItems: ILookup[];
 		originalItems: ILookup[];
 	}) => {
-		setItems(newItems);
+		setDraggableItems(newItems);
 		const movedItem = newItems.find(
 			(item, index) => item._id !== originalItems[index]?._id
 		);
@@ -117,7 +123,7 @@ const useDropdownValues = ({
 
 		try {
 			await kbFetch(
-				`/${lookupValue}/${updatedItem._id}?type=${normalizeString({text: lookupType as string})}`,
+				`/${lookupValue}/${updatedItem._id}?type=${lookupType}`,
 				{
 					method: 'PUT',
 					body: JSON.stringify({
@@ -127,7 +133,7 @@ const useDropdownValues = ({
 			);
 		} catch (error) {
 			showDangerToast({message: (error as Error).message});
-			setItems(originalItems);
+			setDraggableItems(originalItems);
 		}
 	};
 
@@ -136,17 +142,19 @@ const useDropdownValues = ({
 		isLoading,
 		error,
 		queryString,
-		lookupType: normalizeString({text: lookupType as string}),
-		lookupValue: lookupValue as string,
+		lookupType,
+		lookupValue,
 		url,
 		showAddModal,
 		showEditModal,
 		selectedItem,
-		items,
-		setShowAddModal,
-		setShowEditModal,
+		draggableItems,
+		setShowAddModal: (val: boolean) =>
+			val ? openAddModal() : closeAddModal(),
+		setShowEditModal: (val: boolean) =>
+			val ? openEditModal() : closeEditModal(),
 		setSelectedItem,
-		setItems,
+		setDraggableItems,
 		handleReorder,
 		handleDelete
 	};

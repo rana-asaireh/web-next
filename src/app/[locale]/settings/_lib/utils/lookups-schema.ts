@@ -4,10 +4,56 @@ import {
 	INPUT_TYPE
 } from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema, ValidationRuleType} from '@bloovo/web-core/ui';
 import {MIME_TYPES} from '@mantine/dropzone';
 import {SHOW_ON_MAP_KEY} from '../constants/lookups.constant';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+
+/**
+ * 🔑 Helpers to reduce duplication
+ */
+const buildTranslationField = ({
+	lang,
+	t,
+	lookupType,
+	hintKey,
+	regex
+}: {
+	lang: 'AR' | 'EN';
+	t: ITranslateFunction;
+	lookupType?: string;
+	hintKey?: string;
+	regex?: string;
+}): InputSchema => ({
+	name: `translations.${lang}.${lookupType}`,
+	valuePath: `translations.${lang}.${lookupType}`,
+	label: lang === 'AR' ? t('name_ar') : t('name_en'),
+	placeholder: t('enter'),
+	inputType: INPUT_TYPE.TEXT,
+	validations: [
+		{rule: 'required'},
+		...(regex ? [{rule: 'regex' as ValidationRuleType, value: regex}] : [])
+	],
+	...(hintKey ? {inputHint: t(hintKey)} : {})
+});
+
+/**
+ * AR + EN together
+ */
+const buildTranslationFields = ({
+	t,
+	lookupType,
+	hintKey,
+	regex
+}: {
+	t: ITranslateFunction;
+	lookupType?: string;
+	hintKey?: string;
+	regex?: string;
+}): InputSchema[] => [
+	buildTranslationField({lang: 'AR', t, lookupType, hintKey}),
+	buildTranslationField({lang: 'EN', t, lookupType, hintKey, regex})
+];
 
 /**
  * Default lookup: Arabic + English names (no hint)
@@ -18,27 +64,10 @@ export const getLookupSchemaBaseForm = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [
-	{
-		name: `translations.AR.${lookupType}`,
-		valuePath: `translations.AR.${lookupType}`,
-		label: t('name_ar'),
-		placeholder: t('enter'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}]
-	},
-	{
-		name: `translations.EN.${lookupType}`,
-		valuePath: `translations.EN.${lookupType}`,
-		label: t('name_en'),
-		placeholder: t('enter'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}]
-	}
-];
+}): InputSchema[] => buildTranslationFields({t, lookupType});
 
 /**
- * Hinted bases (to avoid repeating hints everywhere)
+ * Hinted bases (alpha_num / alpha_num_space)
  */
 export const getLookupSchemaAlphaNum = ({
 	t,
@@ -46,26 +75,12 @@ export const getLookupSchemaAlphaNum = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [
-	{
-		name: `translations.AR.${lookupType}`,
-		valuePath: `translations.AR.${lookupType}`,
-		label: t('name_ar'),
-		placeholder: t('enter'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}],
-		inputHint: t('alpha_num_hint')
-	},
-	{
-		name: `translations.EN.${lookupType}`,
-		valuePath: `translations.EN.${lookupType}`,
-		label: t('name_en'),
-		placeholder: t('enter'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}],
-		inputHint: t('alpha_num_hint')
-	}
-];
+}): InputSchema[] =>
+	buildTranslationFields({
+		t,
+		lookupType,
+		hintKey: 'alpha_num_hint'
+	});
 
 export const getLookupSchemaAlphaNumSpace = ({
 	t,
@@ -73,30 +88,15 @@ export const getLookupSchemaAlphaNumSpace = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [
-	{
-		name: `translations.AR.${lookupType}`,
-		valuePath: `translations.AR.${lookupType}`,
-		label: t('name_ar'),
-		placeholder: t('enter'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}],
-		inputHint: t('alpha_num_space_hint')
-	},
-	{
-		name: `translations.EN.${lookupType}`,
-		valuePath: `translations.EN.${lookupType}`,
-		label: t('name_en'),
-		placeholder: t('enter'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}],
-		inputHint: t('alpha_num_space_hint')
-	}
-];
+}): InputSchema[] =>
+	buildTranslationFields({
+		t,
+		lookupType,
+		hintKey: 'alpha_num_space_hint'
+	});
 
 /**
  * Experience Levels: EN/AR names + from/to numbers
- * (names follow alpha_num_space hint)
  */
 export const getExperienceLevelSchema = ({
 	t,
@@ -121,7 +121,7 @@ export const getExperienceLevelSchema = ({
 ];
 
 /**
- * Age Groups OR Expected Salary Ranges: min/max numbers (no hint needed)
+ * Age Groups OR Expected Salary Ranges: min/max numbers
  */
 export const getAgeGroupSchema = ({
 	t
@@ -145,7 +145,7 @@ export const getAgeGroupSchema = ({
 ];
 
 /**
- * Skills: EN/AR + hint (alpha_num) — keep as-is, just ensure both inputs show the hint
+ * Skills: EN/AR + hint (alpha_num)
  */
 export const getSkillsSchema = ({
 	t,
@@ -153,25 +153,13 @@ export const getSkillsSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [
-	{
-		name: `translations.EN.${lookupType}`,
-		label: t('name_en'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [
-			{rule: 'required'},
-			{rule: 'regex', value: '^[a-zA-Z0-9 ]{2,100}$'} // unchanged
-		],
-		inputHint: t('alpha_num_hint')
-	},
-	{
-		name: `translations.AR.${lookupType}`,
-		label: t('name_ar'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}],
-		inputHint: t('alpha_num_hint')
-	}
-];
+}): InputSchema[] =>
+	buildTranslationFields({
+		t,
+		lookupType,
+		hintKey: 'alpha_num_hint',
+		regex: '^[a-zA-Z0-9 ]{2,100}$'
+	});
 
 /**
  * Study Majors: EN/AR + alpha_num_space hint
@@ -182,29 +170,16 @@ export const getStudyMajorsSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [
-	{
-		name: `translations.EN.${lookupType}`,
-		label: t('name_en'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [
-			{rule: 'required'},
-			{rule: 'regex', value: '^[a-zA-Z0-9 ]{4,100}$'} // unchanged
-		],
-		inputHint: t('alpha_num_space_hint')
-	},
-	{
-		name: `translations.AR.${lookupType}`,
-		label: t('name_ar'),
-		inputType: INPUT_TYPE.TEXT,
-		validations: [{rule: 'required'}],
-		inputHint: t('alpha_num_space_hint')
-	}
-];
+}): InputSchema[] =>
+	buildTranslationFields({
+		t,
+		lookupType,
+		hintKey: 'alpha_num_space_hint',
+		regex: '^[a-zA-Z0-9 ]{4,100}$'
+	});
 
 /**
  * Sectors / Benefits: EN/AR + icon upload
- * (names follow alpha_num hint)
  */
 export const getJobPostSectorsSchema = ({
 	t,
@@ -245,25 +220,13 @@ export const getCertificatesSchema = ({
 	lookupType?: string;
 }): InputSchema[] => [...getLookupSchemaAlphaNum({t, lookupType})];
 
-/**
- * With-note variants: same base fields, just with the required hint type
- * (used by: gender, marital-status, visa-statuses, languages, hiring-sources, hiring-types)
- */
-export const getWithNoteSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: string;
-}): InputSchema[] => [...getLookupSchemaBaseForm({t, lookupType})];
-
 export const getWithNoteSchemaAlphaNum = ({
 	t,
 	lookupType
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [...getLookupSchemaAlphaNum({t, lookupType})];
+}): InputSchema[] => getLookupSchemaAlphaNum({t, lookupType});
 
 export const getWithNoteSchemaAlphaNumSpace = ({
 	t,
@@ -271,10 +234,10 @@ export const getWithNoteSchemaAlphaNumSpace = ({
 }: {
 	t: ITranslateFunction;
 	lookupType?: string;
-}): InputSchema[] => [...getLookupSchemaAlphaNumSpace({t, lookupType})];
+}): InputSchema[] => getLookupSchemaAlphaNumSpace({t, lookupType});
 
 /**
- * Hospitals: Complex custom form (leave names as default base without hints)
+ * Hospitals: Complex custom form
  */
 export const getHospitalsSchema = ({
 	t,

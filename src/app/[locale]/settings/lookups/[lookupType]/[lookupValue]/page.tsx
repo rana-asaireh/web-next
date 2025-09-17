@@ -5,7 +5,6 @@ import {useTranslations} from 'next-intl';
 import LookupsListWrapper from '@settings/_lib/components/lookups/lookups-list-wrapper/lookups-list-wrapper';
 import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
 import {ILookup} from '@settings/_lib/models/lookups.interface';
 import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
 
@@ -13,8 +12,8 @@ const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
 }): ReactNode => {
 	const t = useTranslations('lookups');
-	const {lookupType, lookupValue} = useParams() ?? {};
-	const normalizeType = normalizeString({text: lookupType as string});
+	const {lookupType, lookupValue} =
+		useParams<{lookupType: string; lookupValue: string}>() ?? {};
 
 	const {
 		withAlphabetFilter,
@@ -28,8 +27,8 @@ const LookupsPage = (props: {
 		formInputsSchema
 	} =
 		getDropdownItemConfig({
-			lookupType: normalizeType,
-			lookupValue: lookupValue as string
+			lookupType,
+			lookupValue
 		}) || {};
 
 	const {
@@ -70,7 +69,7 @@ const LookupsPage = (props: {
 				<AddFormComponent
 					t={t}
 					opened={showAddModal}
-					lookupType={normalizeType}
+					lookupType={lookupType}
 					isDragList={isDragList}
 					close={() => setShowAddModal(false)}
 					formInputsSchema={formInputsSchema}
@@ -85,7 +84,7 @@ const LookupsPage = (props: {
 					isDragList={isDragList}
 					close={() => setShowEditModal(false)}
 					item={selectedItem as ILookup}
-					lookupType={normalizeType}
+					lookupType={lookupType}
 					formInputsSchema={formInputsSchema}
 					SubmitFormComponent={SubmitFormComponent}
 				/>

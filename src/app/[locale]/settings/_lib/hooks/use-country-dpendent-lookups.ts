@@ -2,7 +2,6 @@
 
 import {useMemo, useState, useCallback} from 'react';
 import {useParams} from 'next/navigation';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {
@@ -21,9 +20,9 @@ const useCountryDependentLookups = ({
 	statusKey,
 	t
 }: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
-	const {lookupType} = useParams() ?? {};
+	const {lookupType} = useParams<{lookupType: string}>() ?? {};
 	const typeParam = (() => {
-		const base = normalizeString({text: (lookupType as string) || ''});
+		const base = lookupType;
 		// If you always want universities to use job_seeker:
 		if (dependentMode === 'universities') return 'job_seeker';
 

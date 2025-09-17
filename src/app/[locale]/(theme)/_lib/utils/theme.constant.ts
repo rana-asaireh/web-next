@@ -108,7 +108,7 @@ export const actionIconVariables: IVars = {
 };
 
 // represents nodal variables.
-export const ModalVars = {
+export const modalVariables = {
 	[MODAL_SIZE.XS]: (): IItemVars => {
 		return {
 			root: {
