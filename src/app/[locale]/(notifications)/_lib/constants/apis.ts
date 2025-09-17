@@ -3,6 +3,6 @@ export const NOTIFICATIONS_APIS = {
 	USER_NOTIFICATIONS: NOTIFICATION_BASE_API,
 	UNREAD_NOTIFICATIONS: `/v2/${NOTIFICATION_BASE_API}/unseen-count`,
 	READ_ALL_NOTIFICATIONS: `${NOTIFICATION_BASE_API}/seen`,
-	READ_NOTIFICATIONS: (notificationId: string): string =>
+	READ_NOTIFICATION: (notificationId: string): string =>
 		`${NOTIFICATION_BASE_API}/${notificationId}/seen`
 };

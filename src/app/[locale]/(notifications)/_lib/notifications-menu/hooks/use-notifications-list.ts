@@ -38,7 +38,7 @@ const useNotificationsList = ({
 	}) => {
 		try {
 			await kbFetch(
-				`${NOTIFICATIONS_APIS.READ_NOTIFICATIONS(notificationId)}`,
+				`${NOTIFICATIONS_APIS.READ_NOTIFICATION(notificationId)}`,
 				{
 					method: 'PUT'
 				}
