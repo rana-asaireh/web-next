@@ -7,6 +7,7 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
+import KbMainHeaderLoading from './kb-main-header-loading';
 import HeaderAuthorizedActionsBar from '@theme/_lib/components/kb-main-header/header-authorized-actions-bar';
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
@@ -49,7 +50,9 @@ const KbMainHeader = ({
 						<KbLogo />
 					</KbLink>
 				</Group>
-				{!loading && (
+				{loading ? (
+					accessToken && <KbMainHeaderLoading />
+				) : (
 					<Box>
 						{accessToken ? (
 							<Flex gap="md">
