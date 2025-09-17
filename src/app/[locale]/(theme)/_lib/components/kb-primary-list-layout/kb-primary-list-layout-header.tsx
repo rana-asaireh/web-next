@@ -23,7 +23,7 @@ const KbPrimaryListLayoutHeader = ({
 				align="start"
 				w={{base: '100%', lg: 'auto'}}
 				gap="sm"
-				wrap={{base: 'wrap', sm: 'nowrap'}}
+				wrap="nowrap"
 			>
 				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbTopSearchPrimaryInput />

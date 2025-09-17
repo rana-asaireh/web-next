@@ -62,17 +62,17 @@ export default async function RootLayout(
 					formats={nextIntlFormats}
 				>
 					<ThemeProvider>
-						<FetchAdapters>
-							<DirectionProvider>
-								<UserProvider>
+						<UserProvider>
+							<FetchAdapters>
+								<DirectionProvider>
 									<SocketProvider>
 										{children}
 										<Notifications />
 										<KbToastTrigger />
 									</SocketProvider>
-								</UserProvider>
-							</DirectionProvider>
-						</FetchAdapters>
+								</DirectionProvider>
+							</FetchAdapters>
+						</UserProvider>
 					</ThemeProvider>
 				</NextIntlClientProvider>
 			</body>

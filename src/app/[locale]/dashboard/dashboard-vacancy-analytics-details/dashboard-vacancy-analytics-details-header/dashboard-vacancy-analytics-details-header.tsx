@@ -47,10 +47,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 
 	return (
 		<Flex justify="space-between" align="flex-start">
-			<KbBack
-				title={t('all_vacancies')}
-				route={`${dashboardPage}?${queryString}`}
-			/>
+			<KbBack route={`${dashboardPage}?${queryString}`} />
 			<Flex align="flex-start" gap="sm" justify="end" wrap="wrap">
 				<KbInputsRenderer
 					inputSchema={segmentedSchema}

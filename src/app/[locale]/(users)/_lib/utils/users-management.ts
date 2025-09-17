@@ -29,6 +29,7 @@ export async function setCurrentUser({
 			sameSite: true
 		} // 30 days expiration // TODO: to optimize this
 		: {path: '/', httpOnly: true};
+
 	const {
 		_id,
 		email,
@@ -53,7 +54,8 @@ export async function setCurrentUser({
 			type,
 			completed,
 			accessToken,
-			refreshToken
+			refreshToken,
+			rememberMe: !!remember
 		}),
 		options
 	});

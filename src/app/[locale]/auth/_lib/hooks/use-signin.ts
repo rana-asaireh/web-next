@@ -3,10 +3,7 @@ import {useRouter} from 'next/navigation';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {isAuthenticatedUser} from '@auth/_lib/utils/authorization-managment';
-import {
-	ISignInPayload,
-	ISignInResponse
-} from '@auth/_lib/models/signin.interface';
+import {ISignInPayload} from '@auth/_lib/models/signin.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {kbFetch} from '@bloovo/web-core/utils';
@@ -16,6 +13,8 @@ import {
 } from '@auth/_lib/utils/user-encryption';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {redirectToAuthorizedRoute} from '../utils/routes-management';
+import {IUserApiResponse} from '@users/_lib/models/user.interface';
+import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 
 export const useSignIn = (): {
 	loading: boolean;
@@ -37,7 +36,7 @@ export const useSignIn = (): {
 	}: {
 		payload: ISignInPayload;
 		recaptchaToken: string;
-	}): Promise<ISignInResponse> => {
+	}): Promise<IUserApiResponse> => {
 		const password = await encryptPassword({password: payload.password});
 		const body = {
 			...payload,
@@ -48,7 +47,7 @@ export const useSignIn = (): {
 		return (await kbFetch(API_LINKS.LOGIN, {
 			method: 'POST',
 			payload: body
-		})) as ISignInResponse;
+		})) as IUserApiResponse;
 	};
 
 	const signIn = async ({
@@ -87,7 +86,15 @@ export const useSignIn = (): {
 					},
 					remember
 				});
-
+				//TODO::Remove store user from local storage or session storage after finishing refactor
+				setUserDataStorage({
+					user: {
+						user: userData,
+						token: accessToken,
+						refresh_token: refreshToken
+					},
+					remember
+				});
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
