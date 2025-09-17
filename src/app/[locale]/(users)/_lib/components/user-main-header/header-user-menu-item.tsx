@@ -19,7 +19,7 @@ const HeaderUserMenuItem: React.FC<IHeaderUserMenuItemProps> = ({
 
 	return (
 		<NavLink
-			py={isMobile ? 'lg' : '1rem'}
+			py={isMobile ? 'lg' : 'md'}
 			px="md"
 			leftSection={icon}
 			disableRightSectionRotation
