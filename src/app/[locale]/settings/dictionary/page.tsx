@@ -12,12 +12,7 @@ import {getDictionaryFilterFormSchema} from '@settings/_lib/utils/dictionary-sch
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
 
-const DictionaryPage = () // 	{
-// 	searchParams
-// }: {
-// 	searchParams: Promise<Record<string, string | string[]>>;
-// }
-: React.ReactNode => {
+const DictionaryPage = (): React.ReactNode => {
 	const [
 		isAddDictionaryModalOpen,
 		{open: openAddDictionaryModal, close: closeAddDictionaryModal}
@@ -40,7 +35,7 @@ const DictionaryPage = () // 	{
 				}
 				isLoading={loadingDictionary}
 				page={dictionaryData?.page}
-				pages={dictionaryData?.totalPages}
+				pages={dictionaryData?.pages}
 				error={errorDictionary}
 				totalDocs={dictionaryData?.totalDocs}
 				filterSchemaProps={{
