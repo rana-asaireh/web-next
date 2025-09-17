@@ -91,7 +91,8 @@
 		"video_support_error": "Your browser does not support the video.",
 		"all": "All",
 		"active": "Active",
-		"deleted": "Deleted"
+		"deleted": "Deleted",
+		"close": "Close"
 	},
 	"filter": {
 		"advanced_filter": "Advanced Filter",

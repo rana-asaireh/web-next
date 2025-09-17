@@ -94,7 +94,8 @@
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
 		"all": "الكل",
 		"active": "نشط",
-		"deleted": "محذوف"
+		"deleted": "محذوف",
+		"close": "اغلاق"
 	},
 	"filter": {
 		"advanced_filter": "تصفية متقدمة",
@@ -144,7 +145,8 @@
 		"total_no_of_jobs": "إجمالي عدد الوظائف",
 		"total_no_of_published_jobs": "إجمالي عدد الوظائف المنشورة",
 		"total_no_of_expired_jobs": "إجمالي عدد الوظائف المنتهية",
-		"total_no_of_applications": "إجمالي عدد الطلبات الوظيفية"
+		"total_no_of_applications": "إجمالي عدد الطلبات الوظيفية",
+		"close": "اغلاق"
 	},
 	"side_navigation": {
 		"profile": "الملف الشخصي",

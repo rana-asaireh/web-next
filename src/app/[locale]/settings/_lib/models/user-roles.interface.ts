@@ -26,3 +26,33 @@ export interface IUserRolesList extends IElasticResponse {
 export interface IUserRolesHeaderProps {
 	onClickAddButton: () => void;
 }
+
+export interface IUserRole {
+	_id: string;
+	name: string;
+	fixed: boolean;
+	icon: string;
+	deleted_at: string | null;
+	[key: string]: unknown;
+}
+
+export interface IUserRolesCardProps {
+	role: IUserRolesItemGetModel;
+	onClickDelete: (role: IUserRolesItemGetModel) => void;
+	onClickRestore: (role: IUserRolesItemGetModel) => void;
+	onClickEdit: (role: IUserRolesItemGetModel) => void;
+}
+
+export interface IUserRolesCardTitleProps {
+	name: string;
+	fixed: boolean;
+}
+
+export interface IUserRolesCardActionsProps {
+	role: IUserRolesItemGetModel;
+	fixed: boolean;
+	deleted: boolean;
+	onClickEdit: (role: IUserRolesItemGetModel) => void;
+	onClickDelete: (role: IUserRolesItemGetModel) => void;
+	onClickRestore: (role: IUserRolesItemGetModel) => void;
+}
