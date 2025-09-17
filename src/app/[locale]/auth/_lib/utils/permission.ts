@@ -36,5 +36,5 @@ export const permission = ({
 }: {
 	permissionsList: IPermission[];
 }): string[] => {
-	return permissionsList?.map(({key}) => key);
+	return permissionsList?.map(({name}) => name);
 };

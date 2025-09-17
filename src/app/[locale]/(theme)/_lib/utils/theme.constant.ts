@@ -2,7 +2,8 @@ import {
 	BREAK_POINTS,
 	IItemVars,
 	IVars,
-	IInputVars
+	IInputVars,
+	createColorShade
 } from '@bloovo/web-core/theme';
 import {MantineColorsTuple} from '@mantine/core';
 
@@ -167,3 +168,13 @@ export const miscColors = [
 	'#e5e5e5', //$gray-light
 	'#837d7d' //$gray-light2
 ] as unknown as MantineColorsTuple;
+
+//  color shades for the warning color
+export const warningColors = (): MantineColorsTuple => {
+	const warningColor = '#f6ab40';
+	const colors = [...createColorShade(warningColor)];
+	colors[0] = '#fdeed9';
+	colors[1] = '#fce7ca';
+
+	return colors as unknown as MantineColorsTuple;
+};

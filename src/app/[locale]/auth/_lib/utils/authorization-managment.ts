@@ -1,9 +1,10 @@
 import {ROUTES} from '@auth/_lib/constants/constants';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
-import {locales} from '@/i18n/i18n-config';
-import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
+import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
+import {handleRouting} from './routes-management';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
 const removeUserCookie = async () => {
 	await fetchServerApi({
@@ -15,17 +16,42 @@ const removeUserCookie = async () => {
 	});
 };
 
-export const logout = async (): Promise<void> => {
-	await removeUserCookie();
-	const pathnameWithoutLocale = excludeLocaleFromPath({
-		locales,
-		pathname: window?.location?.pathname
+const logoutFromApi = async ({
+	userId,
+	refreshToken,
+	accessToken
+}: {
+	userId: string;
+	refreshToken: string;
+	accessToken: string;
+}) => {
+	await fetchServerApi({
+		url: CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}),
+		options: {
+			method: 'PUT',
+			body: JSON.stringify({refresh_token: refreshToken}),
+			headers: {
+				Authorization: `Bearer ${accessToken}`
+			}
+		}
 	});
-	window.location.href =
-		pathnameWithoutLocale == '/' || pathnameWithoutLocale == ''
-			? '/'
-			: ROUTES.LOGIN;
+};
 
+export const logout = async ({
+	userId,
+	refreshToken,
+	accessToken,
+	router
+}: {
+	userId: string;
+	refreshToken: string;
+	accessToken: string;
+	router: AppRouterInstance;
+}): Promise<void> => {
+	await logoutFromApi({userId, refreshToken, accessToken});
+	await removeUserCookie();
+	removeUserDataFromStorage();
+	handleRouting({targetUrl: ROUTES.LOGIN, router});
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();
 	});
