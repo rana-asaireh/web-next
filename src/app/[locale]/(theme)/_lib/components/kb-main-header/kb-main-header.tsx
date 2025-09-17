@@ -1,7 +1,6 @@
 'use client';
 
 import {ActionIcon, Box, Burger, Flex, Group} from '@mantine/core';
-import {ROUTES} from '@auth/_lib/constants/constants';
 import {ReactNode} from 'react';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
@@ -10,6 +9,7 @@ import HeaderUnauthorizedActionBar from './header-unauthorized-action-bar';
 import KbMainHeaderLoading from './kb-main-header-loading';
 import HeaderAuthorizedActionsBar from '@theme/_lib/components/kb-main-header/header-authorized-actions-bar';
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 const KbMainHeader = ({
 	opened,
@@ -46,7 +46,7 @@ const KbMainHeader = ({
 							/>
 						</ActionIcon>
 					)}
-					<KbLink href={ROUTES.LOGIN}>
+					<KbLink href={ANGULAR_ROUTES.AUTH}>
 						<KbLogo />
 					</KbLink>
 				</Group>
