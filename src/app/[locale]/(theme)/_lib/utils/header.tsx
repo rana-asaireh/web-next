@@ -125,8 +125,9 @@ export const getMainHeaderUserMenuItems = ({
 	const showDelegationMenu =
 		!isJobseeker && !!delegationUsers?.length && isDelegationFeatureEnabled;
 
-	const showGoToSystem = !isJobseeker && isPublicPage && isAdminUser;
-	const showSettings = !isJobseeker || isProfileCompleted;
+	const showGoToSystem =
+		((isJobseeker && isProfileCompleted) || isAdminUser) && isPublicPage;
+	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
 		...(canSwitchUserAccountType
@@ -187,7 +188,7 @@ export const getMainHeaderUserMenuItems = ({
 					),
 					onClick: () =>
 						redirectToDefaultPage({
-							userType: USER_TYPE.ADMIN,
+							userType,
 							router
 						})
 				}
