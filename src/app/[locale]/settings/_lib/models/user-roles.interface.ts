@@ -1,3 +1,4 @@
+import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse} from '@bloovo/web-core/ui';
 
 interface ITranslation {
@@ -55,4 +56,33 @@ export interface IUserRolesCardActionsProps {
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
 	onClickDelete: (role: IUserRolesItemGetModel) => void;
 	onClickRestore: (role: IUserRolesItemGetModel) => void;
+}
+
+export interface IUserRolesListProps {
+	userRolesListData: IUserRolesList | undefined;
+	onClickDelete: (role: IUserRolesItemGetModel) => void;
+	onClickRestore: (role: IUserRolesItemGetModel) => void;
+	onClickEdit: (role: IUserRolesItemGetModel) => void;
+	isLoading: boolean;
+}
+
+export interface IUseUserRolesList {
+	userRolesListData: IUserRolesList | undefined;
+	isLoadingUserRolesList: boolean;
+	userRolesListError: Errors | null;
+}
+
+export interface IUseUserRolesActions {
+	onClickDelete: (role: IUserRolesItemGetModel) => void;
+	onClickRestore: (role: IUserRolesItemGetModel) => void;
+	onClickEdit: (role: IUserRolesItemGetModel) => void;
+	roleToDelete: IUserRolesItemGetModel | null;
+	roleToRestore: IUserRolesItemGetModel | null;
+	isDeleteModalOpen: boolean;
+	isRestoreModalOpen: boolean;
+	onConfirmDelete: () => void;
+	onConfirmRestore: () => void;
+	onCloseDeleteModal: () => void;
+	onCloseRestoreModal: () => void;
+	onClickAddButton: () => void;
 }

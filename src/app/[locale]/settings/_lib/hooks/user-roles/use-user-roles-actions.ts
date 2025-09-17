@@ -1,12 +1,8 @@
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IUserRolesItemGetModel,
-	IUserRolesList
+	IUseUserRolesActions
 } from '@settings/_lib/models/user-roles.interface';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {useSearchParams} from 'next/navigation';
-import {RECORD_STATUS_OPTIONS} from '@settings/_lib/constants/record-status.constants';
-import {Errors} from '@bloovo/web-core/models';
 import {useState} from 'react';
 import {
 	kbFetch,
@@ -14,46 +10,16 @@ import {
 	revalidateByBaseApiKeys
 } from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
+import {useSearchParams} from 'next/navigation';
 
-export const useUserRolesList = ({
-	defaultStatus = RECORD_STATUS_OPTIONS.ACTIVE
-}: {
-	defaultStatus?: string;
-}): {
-	userRolesListData: IUserRolesList | undefined;
-	isLoadingUserRolesList: boolean;
-	userRolesListError: Errors | null;
-	onClickDelete: (role: IUserRolesItemGetModel) => void;
-	onClickRestore: (role: IUserRolesItemGetModel) => void;
-	onClickEdit: (role: IUserRolesItemGetModel) => void;
-	roleToDelete: IUserRolesItemGetModel | null;
-	roleToRestore: IUserRolesItemGetModel | null;
-	isDeleteModalOpen: boolean;
-	isRestoreModalOpen: boolean;
-	onConfirmDelete: () => void;
-	onConfirmRestore: () => void;
-	onCloseDeleteModal: () => void;
-	onCloseRestoreModal: () => void;
-	onClickAddButton: () => void;
-} => {
+export const useUserRolesActions = (): IUseUserRolesActions => {
 	const t = useTranslations('user_roles_settings');
-	const searchParams = useSearchParams();
-	const params = new URLSearchParams(searchParams);
-	if (!params.get('status')) params.append('status', defaultStatus);
-	const queryString = params.toString();
 	const [roleToDelete, setRoleToDelete] =
 		useState<IUserRolesItemGetModel | null>(null);
 	const [roleToRestore, setRoleToRestore] =
 		useState<IUserRolesItemGetModel | null>(null);
-
-	const apiUrl = `${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`;
-	const {
-		data: userRolesListData,
-		error: userRolesListError,
-		isLoading: isLoadingUserRolesList
-	} = useKbFetch<IUserRolesList>({
-		url: apiUrl
-	});
+	const searchParams = useSearchParams();
+	const queryString = searchParams.toString();
 
 	const onClickDelete = (role: IUserRolesItemGetModel) => {
 		setRoleToDelete(role);
@@ -120,9 +86,6 @@ export const useUserRolesList = ({
 	};
 
 	return {
-		userRolesListData,
-		isLoadingUserRolesList,
-		userRolesListError,
 		onClickDelete,
 		onClickRestore,
 		onClickEdit,
