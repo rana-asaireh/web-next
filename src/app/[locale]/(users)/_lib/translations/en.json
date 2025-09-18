@@ -230,5 +230,8 @@
 		"whatsapp": "WhatsApp",
 		"telegram": "Telegram",
 		"portfolio": "Portfolio"
+	},
+	"navbar": {
+		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
 	}
 }

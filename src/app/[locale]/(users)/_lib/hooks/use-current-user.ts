@@ -19,8 +19,11 @@ import {
 } from '../utils/current-user';
 
 /**
+ * WARNING: This hook Should only use in current-user-provider
+ * as it will make multiple requests if used in multiple components
  * Custom hook for managing current user state
  * Provides a lightweight fetch method for retrieving user data and permissions
+ *
  */
 export const useCurrentUser = (): IUseCurrentUserReturn => {
 	const pathname = usePathname();
@@ -56,7 +59,7 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		user: string;
 	}>({
 		url: CURRENT_USER_APIS.ME,
-		shouldHitApi: !!userLightData?.accessToken && !fullUserData
+		shouldHitApi: !!userLightData?.accessToken
 	});
 
 	useEffect(() => {

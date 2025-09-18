@@ -67,3 +67,9 @@ export interface IUseCurrentUserReturn {
 	isEmployerSystem: () => boolean;
 	isEmployerUser: () => boolean;
 }
+
+export interface IUserApiResponse {
+	refresh_token: string;
+	token: string;
+	user: string;
+}

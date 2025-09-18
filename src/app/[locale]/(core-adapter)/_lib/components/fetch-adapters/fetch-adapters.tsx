@@ -13,17 +13,27 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
+import {useRouter} from 'next/navigation';
+import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
+	const router = useRouter();
 	useEffect(() => {
 		setGlobalErrorHandler(
 			async ({fetchUrl, fetchOptions, errorData, apiPrefix, url}) => {
-				const {statusCode, title, message} = errorData || {};
+				// Handle different error scenarios based on status codes returned from the API
+				const {status, status_code, title, message} =
+					(errorData as IErrorDataResponse) || {};
+
+				const statusCode = status_code || status;
+
 				if (
 					statusCode === HttpResponseStatus.NOT_AUTHORIZED &&
 					!apiPrefix
-				)
+				) {
+					// Handle 401 Unauthorized errors by attempting to refresh the token
 					return handleUnauthorizedResponse({fetchUrl, fetchOptions});
+				}
 				if (
 					statusCode === HttpResponseStatus.NOT_FOUND &&
 					isClient &&
@@ -41,7 +51,9 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						message
 					});
 					if (inactiveUser) {
-						logout();
+						await logout({
+							router
+						});
 					}
 					throw '';
 				} else if (Array.isArray(message)) {
