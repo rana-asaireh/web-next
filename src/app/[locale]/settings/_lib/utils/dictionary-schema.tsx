@@ -12,25 +12,29 @@ import {
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getAddNewDictionaryButtonSchema = ({
-	t
+	t,
+	fullWidth = false
 }: {
 	t: ITranslateFunction;
+	fullWidth?: boolean;
 }): IKbButton => {
 	return {
 		label: t('add_new_button'),
-		fullWidth: false,
+		fullWidth,
 		leftSection: <IconPlus size={20} stroke={2} />,
 		size: 'lg'
 	};
 };
 export const getSyncDictionaryButtonSchema = ({
-	t
+	t,
+	fullWidth = false
 }: {
 	t: ITranslateFunction;
+	fullWidth?: boolean;
 }): IKbButton => {
 	return {
 		label: t('sync_button'),
-		fullWidth: true,
+		fullWidth,
 		size: 'lg',
 		leftSection: <IconRefresh size={20} stroke={2} />
 	};
