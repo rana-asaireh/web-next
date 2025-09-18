@@ -20,7 +20,7 @@ export const useThemeColorBox = ({name}: {name: string}): IUseThemeColorBox => {
 	);
 
 	const toggleColorPicker = useCallback(() => {
-		setPopoverOpened((o) => !o);
+		setPopoverOpened((opened) => !opened);
 	}, []);
 
 	return {

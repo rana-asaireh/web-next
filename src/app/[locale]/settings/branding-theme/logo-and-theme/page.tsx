@@ -1,11 +1,11 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {Box, LoadingOverlay} from '@mantine/core';
-import LogoAndThemeForm from '@settings/_lib/components/theme-settings/logo-and-theme-form';
+import {Box} from '@mantine/core';
 import {useLogoAndTheme} from '@settings/_lib/hooks/use-logo-and-theme';
-import KbLanguagesTabs from '@settings/_lib/components/kb-languages-tabs/kb-languages-tabs';
-import LogoAndThemeFormLoading from '@settings/_lib/components/theme-settings/logo-and-theme-form-loading';
+import LanguagesTabs from '@settings/_lib/components/languages-tabs/languages-tabs';
+import LogoAndThemeFormLoading from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form-loading';
+import LogoAndThemeForm from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form';
 
 const LogoAndThemePage = (): ReactNode => {
 	const {
@@ -22,8 +22,7 @@ const LogoAndThemePage = (): ReactNode => {
 
 	return (
 		<>
-			<LoadingOverlay visible={isSubmitting} />
-			<KbLanguagesTabs onLanguageChange={handleLanguageChange} />
+			<LanguagesTabs onLanguageChange={handleLanguageChange} />
 			<Box mt="md">
 				<LogoAndThemeForm
 					websiteSettings={settings}

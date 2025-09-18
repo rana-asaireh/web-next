@@ -77,8 +77,3 @@ export interface IThemeTabsProps {
 	label: string;
 	path: string;
 }
-
-export interface IUseThemeSettingsTabs {
-	themeTabs: IThemeTabsProps[];
-	pathname: string;
-}

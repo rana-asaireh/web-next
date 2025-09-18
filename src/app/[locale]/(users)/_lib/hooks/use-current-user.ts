@@ -3,7 +3,6 @@
 import {useState, useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {
-	IAdminUserData,
 	IUserLightData,
 	IUserFullData
 } from '@users/_lib/models/user-data.interface';
@@ -13,10 +12,6 @@ import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {CURRENT_USER_APIS} from '../constants/apis';
 import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
-import {
-	isEmployerSystem as checkIsEmployerSystem,
-	isEmployerUser as checkIsEmployerUser
-} from '../utils/current-user';
 
 /**
  * WARNING: This hook Should only use in current-user-provider
@@ -79,25 +74,11 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		if (!userLightData?.accessToken) fetchUserLightData();
 	}, [pathname, userLightData?.accessToken]);
 
-	const isEmployerSystem = (): boolean => {
-		if (!fullUserData) return false;
-
-		return checkIsEmployerSystem({user: fullUserData as IAdminUserData});
-	};
-
-	const isEmployerUser = (): boolean => {
-		if (!fullUserData) return false;
-
-		return checkIsEmployerUser({user: fullUserData as IAdminUserData});
-	};
-
 	return {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
 		loading: loadingLightData || loadingFullData,
-		fetchUserLightData,
-		isEmployerSystem,
-		isEmployerUser
+		fetchUserLightData
 	};
 };

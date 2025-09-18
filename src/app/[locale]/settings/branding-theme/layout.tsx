@@ -2,8 +2,8 @@
 
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import React from 'react';
-import ThemeSettingsTabs from '../_lib/components/theme-settings/theme-settings-tabs';
 import {Stack} from '@mantine/core';
+import ThemeSettingsTabs from '../_lib/components/branding-theme-settings/theme-settings-tabs';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	return (

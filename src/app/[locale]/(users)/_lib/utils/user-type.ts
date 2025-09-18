@@ -2,6 +2,7 @@ import {UserType} from '@bloovo/web-core/models';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {hasPermissions} from './user-permissions';
 import {SUPER_ADMIN} from '../constants/user-roles.constant';
+import {IAdminUserData, IUserFullData} from '../models/user-data.interface';
 
 //SETUP:: Implement your own user types
 
@@ -44,4 +45,38 @@ export const isSuperAdmin = ({
 		requiredPermissions: [SUPER_ADMIN.key],
 		userPermissions: userPermissions as string[]
 	});
+};
+
+/**
+ * Checks if the given user belongs to a multi-employer system.
+ * A user is considered part of the multi-employer system if:
+ * - They have `multi_employer_enabled` set to true (from admin data), AND
+ * - They are recognized as a multi-employer user.
+ *
+ * @param {IUserFullData} params.user - The full user data object.
+ * @returns {boolean} `true` if the user is in a multi-employer system, otherwise `false`.
+ */
+export const isMultiEmployerSystem = ({
+	user
+}: {
+	user: IUserFullData;
+}): boolean => {
+	const {multi_employer_enabled} = user as IAdminUserData;
+
+	return multi_employer_enabled && isMultiEmployerUser({user});
+};
+
+/**
+ * Determines whether the given user is a multi-employer user.
+ * A user is considered a multi-employer user if they have either:
+ * - An `employer_info` object, OR
+ * - An `employer` object.
+ *
+ * @param {IUserFullData} params.user - The full user data object.
+ * @returns {boolean} `true` if the user is a multi-employer user, otherwise `false`.
+ */
+export const isMultiEmployerUser = ({user}: {user: IUserFullData}): boolean => {
+	const {employer_info, employer} = user;
+
+	return !!employer_info || !!employer;
 };

@@ -6,10 +6,10 @@ import {Flex, Grid, GridCol, SimpleGrid} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ILogoAndThemeFormProps} from '@settings/_lib/models/theme';
 import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
-import ThemeColorBox from '@settings/_lib/components/theme-settings/theme-color-box';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
 import {THEME_PERMISSIONS} from '@settings/_lib/permissions/theme.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import ThemeColorBox from './theme-color-box';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	websiteSettings,

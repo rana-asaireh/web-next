@@ -37,8 +37,8 @@ const ThemeColorBox = ({
 
 	return (
 		<KbListPrimaryCard schema={{shadow: 'none', p: 'md'}}>
-			<Flex justify="space-between" wrap="wrap" rowGap="lg">
-				<Stack gap="xs">
+			<Flex justify="space-between" wrap="nowrap" gap="lg">
+				<Stack gap="md">
 					<Title order={6}>{title}</Title>
 					<Text size="sm" c={LAYOUT_COLORS.SUB_HEADING} fs="italic">
 						{description}
@@ -57,7 +57,7 @@ const ThemeColorBox = ({
 				>
 					<PopoverTarget>
 						<Box
-							w={{base: '20%', sm: '79px'}}
+							miw="67px"
 							h="100px"
 							bdrs="md"
 							bg={value}

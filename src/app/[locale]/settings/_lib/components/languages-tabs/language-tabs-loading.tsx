@@ -1,7 +1,7 @@
 import {Group, Skeleton} from '@mantine/core';
 import {ReactNode} from 'react';
 
-const KbLanguagesTabsLoading = (): ReactNode => {
+const LanguagesTabsLoading = (): ReactNode => {
 	return (
 		<Group gap="xl">
 			{Array(3)
@@ -17,4 +17,4 @@ const KbLanguagesTabsLoading = (): ReactNode => {
 	);
 };
 
-export default KbLanguagesTabsLoading;
+export default LanguagesTabsLoading;
