@@ -50,3 +50,9 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const ROLES_LINKS = {
+	GET_ALL_ROLES: '/roles',
+	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
+	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
+};

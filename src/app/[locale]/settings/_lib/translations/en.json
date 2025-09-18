@@ -126,5 +126,18 @@
 		"deleted_successfully":"Deleted Successfully!",
 		"deleted_successfully_message":"Phrase has been deleted successfully.",
 		"synced_successfully_message":"Translations have been synced successfully."
+	},
+	"user_roles_settings": {
+		"title": "User Roles",
+		"add_new_button": "Create New",
+		"delete_content": "Are you sure you want to delete {roleName} ?",
+		"delete_title": "Delete Role",
+		"restore_content": "Are you sure you want to restore {roleName}?",
+		"restore_title": "Restore Role",
+		"delete_success_message": "{roleName} was deleted successfully.",
+		"restore_success_message": "{roleName} was restored successfully.",
+		"all": "All",
+        "deleted": "Deleted",
+        "active": "Active"
 	}
 }

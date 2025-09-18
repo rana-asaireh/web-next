@@ -127,5 +127,18 @@
 		"deleted_successfully":"تم الحذف بنجاح!",
 		"deleted_successfully_message":"تم حذف العبارة بنجاح.",
 		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
+	},
+	"user_roles_settings": {
+		"title": "أدوار المستخدمين",
+		"add_new_button": "إضافة دور جديد",
+		"delete_content": "هل أنت متأكد من رغبتك في حذف {roleName}؟",
+		"delete_title": "حذف الدور",
+		"restore_content": "هل أنت متأكد من رغبتك في استعادة هذا الدور؟{roleName}",
+		"restore_title": "استعادة الدور",
+		"delete_success_message": " تم حذف {roleName} بنجاح.",
+		"restore_success_message": " تم استعادة {roleName} بنجاح.",
+		"all": "الجميع",
+        "deleted": "تم الحذف",
+        "active": "مفعل"
 	}
 }
