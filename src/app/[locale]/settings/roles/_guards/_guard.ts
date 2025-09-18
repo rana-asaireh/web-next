@@ -18,3 +18,17 @@ export const isAllowedToAccessRoles = ({user}: {user: IUserData}): boolean => {
 		userPermissions: permissions
 	});
 };
+
+export const isAllowedToAccessCreateRolePage = ({
+	user
+}: {
+	user: IUserData;
+}): boolean => {
+	if (!user || !user?.permissions) return false;
+	const {permissions} = user;
+
+	return hasPermissions({
+		requiredPermissions: [...ROLES_PERMISSIONS.ROLES_CREATE()],
+		userPermissions: permissions
+	});
+};

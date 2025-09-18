@@ -3,7 +3,8 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	ROLES_SETTINGS: '/settings/roles'
+	ROLES_SETTINGS: '/settings/roles',
+	ROLES_SETTINGS_CREATE: '/settings/roles/create'
 };
 
 export const LOOKUPS = {

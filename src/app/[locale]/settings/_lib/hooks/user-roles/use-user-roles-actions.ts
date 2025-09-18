@@ -9,11 +9,15 @@ import {
 	showSuccessToast,
 	revalidateByBaseApiKeys
 } from '@bloovo/web-core/utils';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
 	const t = useTranslations('user_roles_settings');
+	const router = useRouter();
+	const locale = useLocale();
 	const [roleToDelete, setRoleToDelete] =
 		useState<IUserRolesItemGetModel | null>(null);
 	const [roleToRestore, setRoleToRestore] =
@@ -32,7 +36,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 	};
 
 	const onClickAddButton = () => {
-		// TODO: Add logic to add new role
+		router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_CREATE}`);
 	};
 
 	const onConfirmDelete = async () => {
