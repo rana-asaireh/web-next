@@ -17,7 +17,6 @@ import {
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {THEME_PERMISSIONS} from '../permissions/theme.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -268,8 +267,12 @@ export const getSettingsSideMenuLinks = ({
 	{
 		label: t('branding_theme'),
 		route: ADMIN_SETTINGS_ROUTES.THEME,
-		routesToActivate: [ADMIN_SETTINGS_ROUTES.THEME],
-		requiredPermissions: THEME_PERMISSIONS.THEME_LIST
+		routesToActivate: [ADMIN_SETTINGS_ROUTES.THEME]
+		// requiredPermissions: [
+		// 	'THEME_SETTINGS_LIST',
+		// 	'EVALUATION_FORM_LAYOUTS_LIST'
+		// ],
+		// allowedUserTypes: ['SITE_ADMIN', 'SITE_MANAGER'] // !isEmployerSystem
 	},
 	{
 		label: t('questions_builder'),

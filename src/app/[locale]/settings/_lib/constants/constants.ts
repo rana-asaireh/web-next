@@ -22,6 +22,13 @@ export const EMPLOYEES_SETTINGS_ROUTES = {
 	EDIT_EMPLOYEE: '/settings/employees/edit-employee/[employeeId]'
 };
 
+export const THEME_SETTINGS_ROUTES = {
+	LOGO_AND_THEME: '/settings/branding-theme/logo-and-theme',
+	//TODO: to be changed after implement social media page
+	WEBSITE_SOCIAL_MEDIA:
+		'/admin/settings/theme?selected_tab=website_social_media'
+};
+
 //
 export const USERS_SETTINGS_ROUTES = {
 	USER_ROLES: '/admin/roles',
@@ -43,7 +50,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
 	STAGES_BUILDER: '/admin/stages-builder',
-	THEME: '/settings/theme/logo-and-theme',
+	THEME: THEME_SETTINGS_ROUTES.LOGO_AND_THEME,
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
 	INVIEWS: '/admin/inviews',
@@ -179,11 +186,4 @@ export const SURVEY_BUILDER_ROUTES = {
 export const EXPORTABLE_FIELDS_ROUTES = {
 	JOB_POST: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-post`,
 	JOB_APPLICATION: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-application`
-};
-
-export const THEME_SETTINGS_ROUTES = {
-	LOGO_AND_THEME: '/settings/branding-theme/logo-and-theme',
-	//TODO: to be changed after implement social media page
-	WEBSITE_SOCIAL_MEDIA:
-		'/admin/settings/theme?selected_tab=website_social_media'
 };
