@@ -99,7 +99,7 @@
 	},
 	"settings_dictionary": {
 		"title": "Dictionary",
-		"add_new_button": "Add New Phrase",
+		"add_new_button": "Create New",
 		"sync_button": "Sync Translations",
 		"add_new_dictionary": "Add New Phrase",
 		"edit_dictionary": "Edit Phrase",

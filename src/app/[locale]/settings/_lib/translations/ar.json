@@ -33,7 +33,7 @@
 	},
 	"job_templates": {
 		"title": "نماذج الوظائف",
-		"add_new_button": "إضافة نماذج جديدة",
+		"add_new_button": "إنشاء جديد",
 		"upload_job_templates": "رفع القوالب الوظيفية",
 		"download_job_templates": "تحميل القوالب الوظيفية",
 		"add_new_template":"إضافة نموذج جديد",

@@ -18,10 +18,6 @@ const DictionaryPage = (): React.ReactNode => {
 		{open: openAddDictionaryModal, close: closeAddDictionaryModal}
 	] = useDisclosure(false);
 	const t = useTranslations('settings_dictionary');
-	// const searchParamsData = use(searchParams);
-	// const queryString = convertSearchParamsToQueryString({
-	// 	searchParams: searchParamsData
-	// });
 	const {loadingDictionary, dictionaryData, errorDictionary} =
 		useDictionary();
 
