@@ -4,9 +4,7 @@ import DictionaryHeader from '@settings/_lib/components/dictionary/dictionary-he
 import AddTranslationDictionaryItemForm from '@settings/_lib/components/dictionary/dictionary-form/add-translation-dictionary-form';
 import DictionaryTable from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table';
 import {useDisclosure} from '@mantine/hooks';
-// import {use} from 'react';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
-// import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import KbPrimaryListLayout from '@app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {getDictionaryFilterFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';

@@ -137,20 +137,6 @@ const useDictionary = (): IUseDictionary => {
 	}): IKbTableBodyRow =>
 		data.length
 			? data.map((item) => {
-				// const translations: IDictionaryTranslation = {
-				// 	AR: {value: ''},
-				// 	EN: {value: ''}
-				// };
-				// console.log('item',item)
-				// item.translations.forEach((translation) => {
-				// 	translations[translation.lang.abbreviation] = {
-				// 		value: translation.value,
-				// 		_id: translation._id
-				// 	};
-				// });
-
-				// item.translations = translations;
-
 				return getDictionaryTableRowData({item});
 			})
 			: [];
