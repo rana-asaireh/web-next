@@ -1,63 +1,61 @@
 'use client';
 
 import React from 'react';
-import {Box, Center, Flex, Grid, GridCol, Text} from '@mantine/core';
+import {Center, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.interface';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {PermissionIcon} from './permission-icon';
 
 export const PermissionCategoryGrid = ({
 	permissions,
 	activeTab,
 	setActiveTab,
-	t
+	t,
+	field
 }: IPermissionCategoryGridProps): React.ReactElement => (
 	<Grid>
 		{permissions.map((category) => {
 			const isActive = activeTab === category.key;
+			const categoryPermissionIds = category.permissions.map(
+				(p) => p._id
+			);
+			const isAnySelected = categoryPermissionIds.some((id) =>
+				field?.value?.includes(id)
+			);
+			const borderColor =
+				isActive || isAnySelected ? 'primary.6' : 'misc.2';
 
 			return (
 				<GridCol
 					key={category.key}
 					span={{base: 12, sm: 6, md: 4, lg: 3}}
 				>
-					<Box
+					<Flex
 						onClick={() => setActiveTab(category.key)}
 						style={{cursor: 'pointer'}}
+						bg={isActive ? 'primary.0' : 'white'}
+						bdrs="md"
+						bd={`1px solid var(--mantine-color-${borderColor.replace(
+							'.',
+							'-'
+						)})`}
+						p="md"
+						h={90}
+						justify="flex-start"
+						align="center"
+						gap="md"
 					>
-						<KbListPrimaryCard
-							schema={{
-								withBorder: true,
-								radius: 'md',
-								p: 'md',
-								bg: isActive ? 'primary.1' : 'white',
-								h: 90
-							}}
+						<Center
+							bg={isActive ? 'white' : 'primary.0'}
+							w="40"
+							h="40"
+							bdrs="md"
 						>
-							<Flex
-								justify="flex-start"
-								align="center"
-								gap="md"
-								h="100%"
-							>
-								<Center
-									bg={isActive ? 'white' : 'primary.1'}
-									w="40"
-									h="40"
-									bdrs="md"
-								>
-									<PermissionIcon icon={category.icon} />
-								</Center>
-								<Text
-									fz="sm"
-									fw={700}
-									style={{whiteSpace: 'normal'}}
-								>
-									{t(category.label)}
-								</Text>
-							</Flex>
-						</KbListPrimaryCard>
-					</Box>
+							<PermissionIcon icon={category.icon} />
+						</Center>
+						<Text fz="sm" fw={700} style={{whiteSpace: 'normal'}}>
+							{t(category.label)}
+						</Text>
+					</Flex>
 				</GridCol>
 			);
 		})}

@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useEffect} from 'react';
-import {Flex, Grid, Loader, Text} from '@mantine/core';
+import {Flex, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, FormProvider} from 'react-hook-form';
 import {
@@ -16,6 +16,7 @@ import {
 import {PermissionsTabs} from './permissions-tabs';
 import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
 import {useCreateRole} from '../../hooks/user-roles/use-create-role';
+import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 
 export const PermissionsForm = ({
 	form,
@@ -43,7 +44,7 @@ export const PermissionsForm = ({
 		}
 	}, [role, form]);
 	if (isLoading) {
-		return <Loader />;
+		return <PermissionsFormSkeleton />;
 	}
 
 	return (
@@ -61,7 +62,7 @@ export const PermissionsForm = ({
 						))}
 					</Grid>
 
-					<Text size="md" fw={400} my="lg">
+					<Text size="md" fw={500} my="lg">
 						{t('tabs')}
 					</Text>
 

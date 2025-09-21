@@ -8,6 +8,7 @@ import {IPermissionsForm} from '@settings/_lib/models/permissions.interface';
 import {
 	kbFetch,
 	revalidateByBaseApiKeys,
+	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
@@ -27,41 +28,47 @@ export const useCreateRole = (
 
 	const onSubmit = useCallback(
 		async (values: IPermissionsForm) => {
-			const method = isUpdate ? 'PUT' : 'POST';
-			const url = isUpdate
-				? ROLES_LINKS.UPDATE_ROLE(id as string)
-				: ROLES_LINKS.CREATE_ROLE;
+			try {
+				const method = isUpdate ? 'PUT' : 'POST';
+				const url = isUpdate
+					? ROLES_LINKS.UPDATE_ROLE(id as string)
+					: ROLES_LINKS.CREATE_ROLE;
 
-			const payload: {
-				name: string;
-				permissions: string[];
-				fixed: boolean;
-			} = {
-				name: values.name,
-				permissions: values.permissions,
-				fixed: false
-			};
+				const payload: {
+					name: string;
+					permissions: string[];
+					fixed: boolean;
+				} = {
+					name: values.name,
+					permissions: values.permissions,
+					fixed: false
+				};
 
-			await kbFetch(url, {
-				method,
-				body: JSON.stringify(payload)
-			});
+				await kbFetch(url, {
+					method,
+					body: JSON.stringify(payload)
+				});
 
-			showSuccessToast({
-				message: t(
-					isUpdate
-						? 'update_success_message'
-						: 'create_success_message',
-					{
-						roleName: values.name
-					}
-				)
-			});
-			revalidateByBaseApiKeys({
-				keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-				revalidate: true
-			});
-			router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS}`);
+				showSuccessToast({
+					message: t(
+						isUpdate
+							? 'edited_success_message'
+							: 'created_success_message',
+						{
+							roleName: values.name
+						}
+					)
+				});
+				revalidateByBaseApiKeys({
+					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
+					revalidate: true
+				});
+				router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS}`);
+			} catch (_error) {
+				showDangerToast({
+					message: t('name_already_exists')
+				});
+			}
 		},
 		[isUpdate, id, t, locale, router]
 	);

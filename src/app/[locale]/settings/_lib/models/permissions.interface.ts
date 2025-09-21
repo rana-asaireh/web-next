@@ -19,6 +19,7 @@ export interface IPermissionCategoryGridProps {
 	activeTab: string;
 	setActiveTab: (key: string) => void;
 	t: (key: string) => string;
+	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 }
 
 export interface IPermissionContentProps {

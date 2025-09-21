@@ -36,6 +36,7 @@ export const PermissionsTabs = ({
 				activeTab={activeTab}
 				setActiveTab={setActiveTab}
 				t={t}
+				field={field}
 			/>
 
 			<PermissionContent

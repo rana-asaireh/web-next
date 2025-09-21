@@ -59,7 +59,6 @@ export const PermissionContent = ({
 										align="center"
 										justify="space-between"
 									>
-										{/* <Text fw={700}>{t(groupName)}</Text> */}
 										<Checkbox
 											label={t(groupName)}
 											checked={isAllSelected}
