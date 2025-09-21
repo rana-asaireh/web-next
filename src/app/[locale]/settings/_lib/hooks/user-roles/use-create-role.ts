@@ -1,52 +1,72 @@
 'use client';
 
-import {useState} from 'react';
-import {kbFetch, showDangerToast} from '@bloovo/web-core/utils';
-import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {useRouter} from 'next/navigation';
-import {SETTINGS_ROUTES} from '../../constants/constants';
-import {useLocale, useTranslations} from 'next-intl';
-import {
-	ICreateRolePayload,
-	IUseCreateRole
-} from '../../models/permissions.interface';
+import {useCallback} from 'react';
 
-export const useCreateRole = (): IUseCreateRole => {
-	const locale = useLocale();
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {ROLES_LINKS} from '@settings/_lib/constants/api';
+import {IPermissionsForm} from '@settings/_lib/models/permissions.interface';
+import {
+	kbFetch,
+	revalidateByBaseApiKeys,
+	showSuccessToast
+} from '@bloovo/web-core/utils';
+import {useLocale, useTranslations} from 'next-intl';
+import {useRouter} from 'next/navigation';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+
+export const useCreateRole = (
+	form: ReturnType<typeof useZodForm<IPermissionsForm>>,
+	isUpdate?: boolean,
+	id?: string
+): {
+	handleFormSubmit: () => void;
+} => {
 	const t = useTranslations('user_roles_settings');
-	const [isLoading, setIsLoading] = useState(false);
-	const [error, setError] = useState<Error | null>(null);
+	const locale = useLocale();
 	const router = useRouter();
 
-	const createRole = async (payload: ICreateRolePayload): Promise<void> => {
-		setIsLoading(true);
-		setError(null);
-		try {
-			await kbFetch(ROLES_LINKS.CREATE_ROLE, {
-				method: 'POST',
-				payload
+	const onSubmit = useCallback(
+		async (values: IPermissionsForm) => {
+			const method = isUpdate ? 'PUT' : 'POST';
+			const url = isUpdate
+				? ROLES_LINKS.UPDATE_ROLE(id as string)
+				: ROLES_LINKS.CREATE_ROLE;
+
+			const payload: {
+				name: string;
+				permissions: string[];
+				fixed: boolean;
+			} = {
+				name: values.name,
+				permissions: values.permissions,
+				fixed: false
+			};
+
+			await kbFetch(url, {
+				method,
+				body: JSON.stringify(payload)
 			});
-			router.push(`/${locale}${SETTINGS_ROUTES.ROLES_SETTINGS}`);
-		} catch (e: unknown) {
-			setError(e as Error);
-			if (
-				typeof e === 'object' &&
-				e !== null &&
-				'status_code' in e &&
-				e.status_code === 422
-			) {
-				showDangerToast({
-					message: t('role_already_exists')
-				});
-			}
-		} finally {
-			setIsLoading(false);
-		}
-	};
+
+			showSuccessToast({
+				message: t(
+					isUpdate
+						? 'update_success_message'
+						: 'create_success_message',
+					{
+						roleName: values.name
+					}
+				)
+			});
+			revalidateByBaseApiKeys({
+				keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
+				revalidate: true
+			});
+			router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS}`);
+		},
+		[isUpdate, id, t, locale, router]
+	);
 
 	return {
-		createRole,
-		isLoading,
-		error
+		handleFormSubmit: form.handleSubmit(onSubmit)
 	};
 };

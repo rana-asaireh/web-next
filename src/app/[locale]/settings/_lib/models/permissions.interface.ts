@@ -1,9 +1,10 @@
 import {ControllerRenderProps} from 'react-hook-form';
 import {usePermissionsForm} from '../hooks/user-roles/use-permissions-form';
+import {IUserRolesItemGetModel} from './user-roles.interface';
 
 export interface IPermission {
 	_id: string;
-	name: string;
+	name?: string;
 }
 
 export interface IPermissionCategory {
@@ -38,23 +39,15 @@ export interface IPermissionsFormProps {
 		| Record<string, Record<string, IPermission[]>>
 		| undefined;
 	isLoading: boolean;
+	isUpdate?: boolean;
+	id?: string;
+	role?: IUserRolesItemGetModel;
 }
 
 export interface IPermissionsTabsProps {
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	permissions: IPermissionCategory[];
 	groupedPermissions: Record<string, Record<string, IPermission[]>>;
-}
-
-export interface ICreateRolePayload {
-	name: string;
-	permissions: {_id: string}[];
-}
-
-export interface IUseCreateRole {
-	createRole: (payload: ICreateRolePayload) => Promise<void>;
-	isLoading: boolean;
-	error: Error | null;
 }
 
 export interface IPermissionsForm {

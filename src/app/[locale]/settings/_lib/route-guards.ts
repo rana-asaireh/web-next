@@ -17,7 +17,8 @@ import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/g
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {
 	isAllowedToAccessCreateRolePage,
-	isAllowedToAccessRoles
+	isAllowedToAccessRoles,
+	isAllowedToAccessUpdateRolePage
 } from '@settings/roles/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
@@ -43,5 +44,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.ROLES_SETTINGS]: (user: IUserFullData) =>
 		isAllowedToAccessRoles({user}),
 	[SETTINGS_ROUTES.ROLES_SETTINGS_CREATE]: (user: IUserFullData) =>
-		isAllowedToAccessCreateRolePage({user})
+		isAllowedToAccessCreateRolePage({user}),
+	[SETTINGS_ROUTES.ROLES_SETTINGS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateRolePage({user})
 };

@@ -4,7 +4,8 @@ export const SETTINGS_ROUTES = {
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
 	ROLES_SETTINGS: '/settings/roles',
-	ROLES_SETTINGS_CREATE: '/settings/roles/create'
+	ROLES_SETTINGS_CREATE: '/settings/roles/create',
+	ROLES_SETTINGS_UPDATE: '/settings/roles/update/[id]'
 };
 
 export const LOOKUPS = {

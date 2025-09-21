@@ -31,8 +31,13 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 	const onClickRestore = (role: IUserRolesItemGetModel) => {
 		setRoleToRestore(role);
 	};
-	const onClickEdit = (_role: IUserRolesItemGetModel) => {
-		// TODO: will implement edit logic later
+	const onClickEdit = (role: IUserRolesItemGetModel) => {
+		const test =
+			`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_UPDATE}`.replace(
+				'[id]',
+				role._id
+			);
+		router.push(test);
 	};
 
 	const onClickAddButton = () => {

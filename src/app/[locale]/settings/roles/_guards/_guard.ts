@@ -32,3 +32,17 @@ export const isAllowedToAccessCreateRolePage = ({
 		userPermissions: permissions
 	});
 };
+
+export const isAllowedToAccessUpdateRolePage = ({
+	user
+}: {
+	user: IUserData;
+}): boolean => {
+	if (!user || !user?.permissions) return false;
+	const {permissions} = user;
+
+	return hasPermissions({
+		requiredPermissions: [...ROLES_PERMISSIONS.ROLES_UPDATE()],
+		userPermissions: permissions
+	});
+};

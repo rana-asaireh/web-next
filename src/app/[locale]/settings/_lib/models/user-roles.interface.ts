@@ -1,5 +1,6 @@
 import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IPermission} from './permissions.interface';
 
 interface ITranslation {
 	name: string;
@@ -12,6 +13,7 @@ export interface IUserRolesItemGetModel {
 	name: string;
 	icon: string;
 	deleted: boolean;
+	permissions: string[] | IPermission[];
 	translations: {
 		AR: ITranslation;
 		EN: ITranslation;

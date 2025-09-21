@@ -1,11 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Flex, Grid, Loader, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, FormProvider} from 'react-hook-form';
 import {
-	IPermissionsForm,
+	IPermission,
 	IPermissionsFormProps
 } from '@settings/_lib/models/permissions.interface';
 import {
@@ -21,30 +21,34 @@ export const PermissionsForm = ({
 	form,
 	permissions,
 	groupedPermissions,
-	isLoading
+	isLoading,
+	isUpdate,
+	id,
+	role
 }: IPermissionsFormProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
 	const permissionsFormSchema = getPermissionsFormSchema({t});
 	const {watch} = form;
 	const name = watch('name');
 	const permissionsValues = watch('permissions');
-	const {createRole, isLoading: isCreatingRole} = useCreateRole();
-
+	const {handleFormSubmit} = useCreateRole(form, isUpdate, id);
+	useEffect(() => {
+		if (role) {
+			form.reset({
+				name: role.name,
+				permissions: role.permissions?.map((p: string | IPermission) =>
+					typeof p === 'string' ? p : p._id
+				)
+			});
+		}
+	}, [role, form]);
 	if (isLoading) {
 		return <Loader />;
 	}
 
-	const handleSubmit = (data: IPermissionsForm) => {
-		const payload = {
-			name: data.name,
-			permissions: data.permissions.map((p: string) => ({_id: p}))
-		};
-		createRole(payload);
-	};
-
 	return (
 		<FormProvider {...form}>
-			<form onSubmit={form.handleSubmit(handleSubmit)}>
+			<form onSubmit={handleFormSubmit}>
 				<KbListPrimaryCard schema={{p: 'lg'}}>
 					<Grid>
 						{permissionsFormSchema.map((inputSchema) => (
@@ -82,8 +86,9 @@ export const PermissionsForm = ({
 								type: 'submit',
 								disabled:
 									!name || permissionsValues?.length === 0,
-								loading: isCreatingRole,
-								label: t('create_button'),
+								label: t(
+									isUpdate ? 'update_button' : 'create_button'
+								),
 								fullWidth: false
 							}}
 						/>
