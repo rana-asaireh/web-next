@@ -11,7 +11,7 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {
 	IPermission,
 	IPermissionCategory
-} from '../models/permissions.interface';
+} from '../../models/permissions.interface';
 
 export interface IPermissionsForm {
 	name: string;

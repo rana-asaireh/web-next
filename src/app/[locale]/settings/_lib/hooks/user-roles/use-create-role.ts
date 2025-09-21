@@ -1,11 +1,11 @@
 'use client';
 
 import {useState} from 'react';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch, showDangerToast} from '@bloovo/web-core/utils';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {useRouter} from 'next/navigation';
-import {SETTINGS_ROUTES} from '../constants/constants';
-import {useLocale} from 'next-intl';
+import {SETTINGS_ROUTES} from '../../constants/constants';
+import {useLocale, useTranslations} from 'next-intl';
 
 interface ICreateRolePayload {
 	name: string;
@@ -20,6 +20,7 @@ interface IUseCreateRole {
 
 export const useCreateRole = (): IUseCreateRole => {
 	const locale = useLocale();
+	const t = useTranslations('user_roles_settings');
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
 	const router = useRouter();
@@ -33,8 +34,18 @@ export const useCreateRole = (): IUseCreateRole => {
 				payload
 			});
 			router.push(`/${locale}${SETTINGS_ROUTES.ROLES_SETTINGS}`);
-		} catch (e) {
+		} catch (e: unknown) {
 			setError(e as Error);
+			if (
+				typeof e === 'object' &&
+				e !== null &&
+				'status_code' in e &&
+				e.status_code === 422
+			) {
+				showDangerToast({
+					message: t('role_already_exists')
+				});
+			}
 		} finally {
 			setIsLoading(false);
 		}

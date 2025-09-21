@@ -11,11 +11,11 @@ import {
 import {
 	IPermissionsForm,
 	usePermissionsForm
-} from '../../hooks/use-permissions-form';
+} from '../../hooks/user-roles/use-permissions-form';
 import {KbInputsRenderer, KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {PermissionsTabs} from './permissions-tabs';
 import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
-import {useCreateRole} from '../../hooks/use-create-role';
+import {useCreateRole} from '../../hooks/user-roles/use-create-role';
 
 interface IPermissionsFormProps {
 	form: ReturnType<typeof usePermissionsForm>['form'];
@@ -46,7 +46,7 @@ export const PermissionsForm = ({
 	const handleSubmit = (data: IPermissionsForm) => {
 		const payload = {
 			name: data.name,
-			permissions: data.permissions.map((p) => ({_id: p}))
+			permissions: data.permissions.map((p: string) => ({_id: p}))
 		};
 		createRole(payload);
 	};
