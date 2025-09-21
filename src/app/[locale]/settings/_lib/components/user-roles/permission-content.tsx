@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Flex, Stack, Text} from '@mantine/core';
+import {Box, Divider, Flex, Stack, Text} from '@mantine/core';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 import {KbCheckbox} from '@bloovo/web-core/inputs';
 
@@ -26,7 +26,7 @@ export const PermissionContent = ({
 						([groupName, perms]) => (
 							<Box key={groupName}>
 								<Flex
-									bg="primary.1"
+									bg="primary.0"
 									p="md"
 									bdrs="md"
 									mb="md"
@@ -49,6 +49,7 @@ export const PermissionContent = ({
 									value={field.value}
 									onChange={handleCheckboxChange}
 								/>
+								<Divider my="md" color="misc.2" />
 							</Box>
 						)
 					)}

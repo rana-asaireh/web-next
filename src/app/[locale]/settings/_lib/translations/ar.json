@@ -706,6 +706,8 @@
 		"adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
 		"adminAccessRequest_list": "قائمة طلبات الوصول الإداري",
 		"dashboardItems_view_candidate_analytics": "عرض تحليلات المرشحين",
-		"stageBuilder_manage_bcc_stakeholder":"منشىء المراحل - ادارة إشعار المعنيين المخفيين"
+		"stageBuilder_manage_bcc_stakeholder":"منشىء المراحل - ادارة إشعار المعنيين المخفيين",
+        "create_button":"إنشاء"
+
 	}
 }

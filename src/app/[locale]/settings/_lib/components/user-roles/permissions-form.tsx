@@ -1,14 +1,18 @@
 'use client';
 
 import React from 'react';
-import {Button, Grid, Loader, Text} from '@mantine/core';
+import {Flex, Grid, Loader, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {Controller, ControllerRenderProps, FormProvider} from 'react-hook-form';
+import {Controller, FormProvider} from 'react-hook-form';
 import {
 	IPermissionsForm,
 	IPermissionsFormProps
 } from '@settings/_lib/models/permissions.interface';
-import {KbInputsRenderer, KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {
+	KbButton,
+	KbInputsRenderer,
+	KbListPrimaryCard
+} from '@bloovo/web-core/ui';
 import {PermissionsTabs} from './permissions-tabs';
 import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
 import {useCreateRole} from '../../hooks/user-roles/use-create-role';
@@ -40,18 +44,20 @@ export const PermissionsForm = ({
 
 	return (
 		<FormProvider {...form}>
-			<KbListPrimaryCard>
-				<form onSubmit={form.handleSubmit(handleSubmit)}>
+			<form onSubmit={form.handleSubmit(handleSubmit)}>
+				<KbListPrimaryCard schema={{p: 'lg'}}>
 					<Grid>
 						{permissionsFormSchema.map((inputSchema) => (
-							<KbInputsRenderer
+							<Grid.Col
 								key={inputSchema.name}
-								inputSchema={inputSchema}
-							/>
+								span={inputSchema.columnsSpan}
+							>
+								<KbInputsRenderer inputSchema={inputSchema} />
+							</Grid.Col>
 						))}
 					</Grid>
 
-					<Text size="lg" fw={700} mt="lg">
+					<Text size="md" fw={400} my="lg">
 						{t('tabs')}
 					</Text>
 
@@ -61,14 +67,7 @@ export const PermissionsForm = ({
 						<Controller
 							name="permissions"
 							control={form.control}
-							render={({
-								field
-							}: {
-									field: ControllerRenderProps<
-										IPermissionsForm,
-										'permissions'
-									>;
-								}) => (
+							render={({field}) => (
 								<PermissionsTabs
 									field={field}
 									permissions={permissions}
@@ -77,17 +76,20 @@ export const PermissionsForm = ({
 							)}
 						/>
 					)}
-
-					<Button
-						type="submit"
-						mt="lg"
-						disabled={!name || permissionsValues?.length === 0}
-						loading={isCreatingRole}
-					>
-						Show Data
-					</Button>
-				</form>
-			</KbListPrimaryCard>
+					<Flex justify="flex-end">
+						<KbButton
+							schema={{
+								type: 'submit',
+								disabled:
+									!name || permissionsValues?.length === 0,
+								loading: isCreatingRole,
+								label: t('create_button'),
+								fullWidth: false
+							}}
+						/>
+					</Flex>
+				</KbListPrimaryCard>
+			</form>
 		</FormProvider>
 	);
 };

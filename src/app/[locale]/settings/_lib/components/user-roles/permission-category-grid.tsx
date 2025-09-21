@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Center, Flex, Grid, Text} from '@mantine/core';
+import {Box, Center, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.interface';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {PermissionIcon} from './permission-icon';
@@ -17,7 +17,7 @@ export const PermissionCategoryGrid = ({
 			const isActive = activeTab === category.key;
 
 			return (
-				<Grid.Col
+				<GridCol
 					key={category.key}
 					span={{base: 12, sm: 6, md: 4, lg: 3}}
 				>
@@ -58,7 +58,7 @@ export const PermissionCategoryGrid = ({
 							</Flex>
 						</KbListPrimaryCard>
 					</Box>
-				</Grid.Col>
+				</GridCol>
 			);
 		})}
 	</Grid>

@@ -699,6 +699,7 @@
         "adminAccessRequest_update_status": "Admin Access Request - Update Status",
         "adminAccessRequest_list": "Admin Access Request - List",
         "dashboardItems_view_candidate_analytics": "View Candidate Analytics",
-        "stageBuilder_manage_bcc_stakeholder":"Stage Builder - Manage BCC Stakeholder"
+        "stageBuilder_manage_bcc_stakeholder":"Stage Builder - Manage BCC Stakeholder",
+        "create_button":"Create"
     }
 }
