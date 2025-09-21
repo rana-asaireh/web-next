@@ -714,6 +714,7 @@
         "create_button":"Create",
         "edited_success_message":"Role edited successfully",
         "created_success_message":"Role created successfully",
-        "name_already_exists":"This name is already taken"
+        "name_already_exists":"This name is already taken",
+        "update_button":"Update"
     }
 }
