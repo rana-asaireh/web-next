@@ -2,23 +2,8 @@
 
 import React from 'react';
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {ControllerRenderProps} from 'react-hook-form';
-import {
-	IPermission,
-	IPermissionCategory
-} from '@settings/_lib/models/permissions.interface';
+import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 import {KbCheckbox} from '@bloovo/web-core/inputs';
-
-interface IPermissionContentProps {
-	permissions: IPermissionCategory[];
-	activeTab: string;
-	groupedPermissions: Record<string, Record<string, IPermission[]>>;
-	field: ControllerRenderProps<Record<string, string[]>, 'permissions'>;
-	handleCheckboxChange: (
-		val: React.SetStateAction<{value: string[]}>
-	) => void;
-	t: (key: string) => string;
-}
 
 export const PermissionContent = ({
 	permissions,

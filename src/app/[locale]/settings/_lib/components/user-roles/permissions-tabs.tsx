@@ -2,19 +2,9 @@
 
 import React, {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {
-	IPermission,
-	IPermissionCategory
-} from '@settings/_lib/models/permissions.interface';
+import {IPermissionsTabsProps} from '@settings/_lib/models/permissions.interface';
 import {PermissionCategoryGrid} from './permission-category-grid';
 import {PermissionContent} from './permission-content';
-
-interface IPermissionsTabsProps {
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	field: any;
-	permissions: IPermissionCategory[];
-	groupedPermissions: Record<string, Record<string, IPermission[]>>;
-}
 
 export const PermissionsTabs = ({
 	field,

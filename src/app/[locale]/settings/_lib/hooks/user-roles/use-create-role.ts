@@ -6,17 +6,10 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '../../constants/constants';
 import {useLocale, useTranslations} from 'next-intl';
-
-interface ICreateRolePayload {
-	name: string;
-	permissions: {_id: string}[];
-}
-
-interface IUseCreateRole {
-	createRole: (payload: ICreateRolePayload) => Promise<void>;
-	isLoading: boolean;
-	error: Error | null;
-}
+import {
+	ICreateRolePayload,
+	IUseCreateRole
+} from '../../models/permissions.interface';
 
 export const useCreateRole = (): IUseCreateRole => {
 	const locale = useLocale();

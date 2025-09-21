@@ -2,16 +2,9 @@
 
 import React from 'react';
 import {Box, Center, Flex, Grid, Text} from '@mantine/core';
-import {IPermissionCategory} from '@settings/_lib/models/permissions.interface';
+import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.interface';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {PermissionIcon} from './permission-icon';
-
-interface IPermissionCategoryGridProps {
-	permissions: IPermissionCategory[];
-	activeTab: string;
-	setActiveTab: (key: string) => void;
-	t: (key: string) => string;
-}
 
 export const PermissionCategoryGrid = ({
 	permissions,

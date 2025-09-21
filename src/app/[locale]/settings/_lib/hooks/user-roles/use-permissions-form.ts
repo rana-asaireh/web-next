@@ -10,14 +10,9 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 
 import {
 	IPermission,
-	IPermissionCategory
+	IPermissionCategory,
+	IPermissionsForm
 } from '../../models/permissions.interface';
-
-export interface IPermissionsForm {
-	name: string;
-	name_ar: string;
-	permissions: string[];
-}
 
 export const usePermissionsForm = (): {
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>;

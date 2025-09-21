@@ -4,27 +4,12 @@ import React from 'react';
 import {Button, Grid, Loader, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, ControllerRenderProps, FormProvider} from 'react-hook-form';
-import {
-	IPermission,
-	IPermissionCategory
-} from '@settings/_lib/models/permissions.interface';
-import {
-	IPermissionsForm,
-	usePermissionsForm
-} from '../../hooks/user-roles/use-permissions-form';
+import {IPermissionsFormProps} from '@settings/_lib/models/permissions.interface';
+import {IPermissionsForm} from '../../hooks/user-roles/use-permissions-form';
 import {KbInputsRenderer, KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {PermissionsTabs} from './permissions-tabs';
 import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
 import {useCreateRole} from '../../hooks/user-roles/use-create-role';
-
-interface IPermissionsFormProps {
-	form: ReturnType<typeof usePermissionsForm>['form'];
-	permissions: IPermissionCategory[] | undefined;
-	groupedPermissions:
-		| Record<string, Record<string, IPermission[]>>
-		| undefined;
-	isLoading: boolean;
-}
 
 export const PermissionsForm = ({
 	form,
