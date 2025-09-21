@@ -65,7 +65,9 @@ export const usePermissionsForm = (props?: {
 		if (role) {
 			form.reset({
 				name: role.name,
-				permissions: role.permissions
+				permissions: role.permissions?.map((permission) =>
+					typeof permission === 'string' ? permission : permission._id
+				)
 			});
 		}
 	}, [role, form]);
@@ -98,6 +100,9 @@ export const usePermissionsForm = (props?: {
 							groupAcc: Record<string, IPermission[]>,
 							permission: IPermission
 						) => {
+							if (!permission.name) {
+								return groupAcc;
+							}
 							const groupName = permission.name.split('_')[0];
 							if (!groupAcc[groupName]) {
 								groupAcc[groupName] = [];
