@@ -4,7 +4,7 @@ import React from 'react';
 import {Box, Center, Flex, Grid, Text} from '@mantine/core';
 import {IPermissionCategory} from '@settings/_lib/models/permissions.interface';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
-import {PermissionIcon} from './PermissionIcon';
+import {PermissionIcon} from './permission-icon';
 
 interface IPermissionCategoryGridProps {
 	permissions: IPermissionCategory[];
