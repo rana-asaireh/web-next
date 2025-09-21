@@ -1,16 +1,60 @@
+import {IKbProtectedItem} from '@/app/[locale]/(core-adapter)/_lib/model/kb-protected.interface';
 import {USER_PERMISSIONS} from '@/app/[locale]/(users)/_lib/constants/user-permissions.constant';
 
 export const ROLES_PERMISSIONS = {
-	ROLES_LIST: (): string[] => {
-		return [USER_PERMISSIONS.SUPER_ADMIN, USER_PERMISSIONS.ROLES_LIST];
+	isViewUserRolesListPage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.DICTIONARY_LIST
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	ROLES_CREATE: (): string[] => {
-		return [USER_PERMISSIONS.SUPER_ADMIN, USER_PERMISSIONS.ROLES_CREATE];
+	isViewUserRolesCreatePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.ROLES_CREATE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	ROLES_UPDATE: (): string[] => {
-		return [USER_PERMISSIONS.SUPER_ADMIN, USER_PERMISSIONS.ROLES_UPDATE];
+	isViewUserRolesUpdatePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.ROLES_UPDATE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	ROLES_DELETE: (): string[] => {
-		return [USER_PERMISSIONS.SUPER_ADMIN, USER_PERMISSIONS.ROLES_DELETE];
+	isViewUserRolesDeletePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.ROLES_DELETE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
+	},
+	isViewUserRolesRestorePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.ROLES_CREATE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	}
 };

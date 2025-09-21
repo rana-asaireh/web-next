@@ -1,10 +1,11 @@
 'use client';
 
-import React, {useMemo, useState} from 'react';
+import React from 'react';
 import {useTranslations} from 'next-intl';
 import {IPermissionsTabsProps} from '@settings/_lib/models/permissions.interface';
 import {PermissionCategoryGrid} from './permission-category-grid';
 import {PermissionContent} from './permission-content';
+import {usePermissionsTabs} from '../../hooks/user-roles/use-permissions-tabs';
 
 export const PermissionsTabs = ({
 	field,
@@ -12,22 +13,8 @@ export const PermissionsTabs = ({
 	groupedPermissions
 }: IPermissionsTabsProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
-	const [activeTab, setActiveTab] = useState(
-		permissions.length > 0 ? permissions[0].key : ''
-	);
-
-	const activePermissions = useMemo(
-		() => permissions.filter((p) => p.key === activeTab),
-		[activeTab, permissions]
-	);
-
-	const handleCheckboxChange = (
-		val: React.SetStateAction<{value: string[]}>
-	) => {
-		if (typeof val !== 'function') {
-			field.onChange(val.value);
-		}
-	};
+	const {activeTab, setActiveTab, activePermissions, onCheckboxChange} =
+		usePermissionsTabs({permissions, field});
 
 	return (
 		<>
@@ -44,7 +31,7 @@ export const PermissionsTabs = ({
 				activeTab={activeTab}
 				groupedPermissions={groupedPermissions}
 				field={field}
-				handleCheckboxChange={handleCheckboxChange}
+				handleCheckboxChange={onCheckboxChange}
 				t={t}
 			/>
 		</>

@@ -15,7 +15,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
-export const useCreateRole = (
+export const useSubmitRole = (
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>,
 	isUpdate?: boolean,
 	id?: string

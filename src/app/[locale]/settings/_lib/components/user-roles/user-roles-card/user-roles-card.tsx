@@ -7,9 +7,8 @@ import RoleIcon from '@/app/[locale]/settings/_lib/components/user-roles/user-ro
 import UserRolesCardActions from './user-roles-card-actions';
 import UserRolesCardTitle from './user-roles-card-title';
 import styles from './user-roles.module.css';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {useLocale} from 'next-intl';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {useUserRolesCard} from '@settings/_lib/hooks/user-roles/use-user-roles-card';
 
 const UserRolesCard = ({
 	role,
@@ -17,26 +16,17 @@ const UserRolesCard = ({
 	onClickEdit,
 	onClickRestore
 }: IUserRolesCardProps): ReactNode => {
-	const locale = useLocale();
+	const {localizedName, headerBg, iconBg} = useUserRolesCard(role);
 
 	return (
 		<KbListPrimaryCard schema={{h: '250', pos: 'relative', radius: 'lg'}}>
-			<CardSection bg={role.fixed ? 'primary.0' : ''} h="142" mb="24">
+			<CardSection bg={headerBg} h="142" mb="24">
 				<Center h="100%" w="100%">
-					<RoleIcon
-						icon={role.icon}
-						bg={role.fixed ? 'primary.1' : 'primary.0'}
-					/>
+					<RoleIcon icon={role.icon} bg={iconBg} />
 				</Center>
 			</CardSection>
 			<Box className={!role.fixed ? styles.actionWrapper : ''}>
-				<UserRolesCardTitle
-					name={getFieldTranslation({
-						field: role,
-						locale: locale,
-						translationKey: 'name'
-					})}
-				/>
+				<UserRolesCardTitle name={localizedName} />
 				<UserRolesCardActions
 					role={role}
 					fixed={role.fixed}

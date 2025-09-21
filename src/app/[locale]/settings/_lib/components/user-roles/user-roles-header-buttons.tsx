@@ -11,14 +11,11 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IUserRolesHeaderProps} from '@settings/_lib/models/user-roles.interface';
 import {getStatusOptions} from '@settings/_lib/constants/record-status.constants';
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
-import {KbProtected} from '@bloovo/web-core/ui';
+import {KbProtected} from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
 
 const UserRolesHeaderButtons = ({
 	onClickAddButton
 }: IUserRolesHeaderProps): React.ReactNode => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 	const t = useTranslations('user_roles_settings');
 
 	const statusOptions = getStatusOptions({t});
@@ -42,11 +39,12 @@ const UserRolesHeaderButtons = ({
 			</Box>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 				<KbProtected
-					requiredPermissions={ROLES_PERMISSIONS.ROLES_CREATE()}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
+					{...ROLES_PERMISSIONS.isViewUserRolesCreatePage()}
+					// requiredPermissions={ROLES_PERMISSIONS.ROLES_CREATE()}
+					//	hasPermission={hasPermission}
+					// isAllowedUserTypeToPerformAction={
+					// 	isAllowedUserTypeToPerformAction
+					// }
 				>
 					<KbButton
 						schema={getAddNewRoleButtonSchema({t})}

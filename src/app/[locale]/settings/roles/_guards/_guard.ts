@@ -14,7 +14,9 @@ export const isAllowedToAccessRoles = ({user}: {user: IUserData}): boolean => {
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: [...ROLES_PERMISSIONS.ROLES_LIST()],
+		requiredPermissions:
+			ROLES_PERMISSIONS.isViewUserRolesListPage().requiredPermissions ??
+			[],
 		userPermissions: permissions
 	});
 };
@@ -28,7 +30,9 @@ export const isAllowedToAccessCreateRolePage = ({
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: [...ROLES_PERMISSIONS.ROLES_CREATE()],
+		requiredPermissions:
+			ROLES_PERMISSIONS.isViewUserRolesCreatePage().requiredPermissions ??
+			[],
 		userPermissions: permissions
 	});
 };
@@ -42,7 +46,9 @@ export const isAllowedToAccessUpdateRolePage = ({
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: [...ROLES_PERMISSIONS.ROLES_UPDATE()],
+		requiredPermissions:
+			ROLES_PERMISSIONS.isViewUserRolesUpdatePage().requiredPermissions ??
+			[],
 		userPermissions: permissions
 	});
 };

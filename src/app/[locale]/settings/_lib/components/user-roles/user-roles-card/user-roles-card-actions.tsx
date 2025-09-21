@@ -1,13 +1,12 @@
 'use client';
 
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {KbProtected} from '@bloovo/web-core/ui';
+import {KbProtected} from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
 import {Box, Flex} from '@mantine/core';
 import {ReactNode} from 'react';
 import {IconPencil, IconRestore, IconTrash} from '@tabler/icons-react';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {IUserRolesCardActionsProps} from '@settings/_lib/models/user-roles.interface';
-import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
 
 const UserRolesCardActions = ({
 	role,
@@ -17,20 +16,12 @@ const UserRolesCardActions = ({
 	onClickDelete,
 	onClickRestore
 }: IUserRolesCardActionsProps): ReactNode => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 	if (fixed) return null;
 
 	return (
 		<Flex justify="center" mt="sm">
 			{!deleted && (
-				<KbProtected
-					requiredPermissions={ROLES_PERMISSIONS.ROLES_UPDATE()}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
-				>
+				<KbProtected {...ROLES_PERMISSIONS.isViewUserRolesUpdatePage()}>
 					<Box mx="xs">
 						<KbCardActionButton
 							onClick={() => onClickEdit(role)}
@@ -41,13 +32,7 @@ const UserRolesCardActions = ({
 				</KbProtected>
 			)}
 			{!deleted && (
-				<KbProtected
-					requiredPermissions={ROLES_PERMISSIONS.ROLES_DELETE()}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
-				>
+				<KbProtected {...ROLES_PERMISSIONS.isViewUserRolesDeletePage()}>
 					<Box mx="xs">
 						<KbCardActionButton
 							onClick={() => onClickDelete(role)}
@@ -59,11 +44,7 @@ const UserRolesCardActions = ({
 			)}
 			{deleted && (
 				<KbProtected
-					requiredPermissions={ROLES_PERMISSIONS.ROLES_CREATE()}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
+					{...ROLES_PERMISSIONS.isViewUserRolesRestorePage()}
 				>
 					<Box mx="xs">
 						<KbCardActionButton
