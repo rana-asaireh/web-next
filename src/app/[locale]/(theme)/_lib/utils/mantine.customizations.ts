@@ -6,7 +6,8 @@ import {
 	Input,
 	InputBase,
 	MantineSize,
-	MantineThemeComponent
+	MantineThemeComponent,
+	PillsInput
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
@@ -65,6 +66,26 @@ export const customizeMantineInputBase = (): MantineThemeComponent =>
  */
 export const customizeMantineInput = (): MantineThemeComponent =>
 	Input.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return inputVariables[props.size]();
+			}
+
+			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine PillsInput
+ */
+export const customizeMantinePillsInput = (): MantineThemeComponent =>
+	PillsInput.extend({
 		defaultProps: {
 			size: BREAK_POINTS.LG
 		},
