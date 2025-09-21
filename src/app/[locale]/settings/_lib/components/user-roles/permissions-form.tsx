@@ -52,7 +52,7 @@ export const PermissionsForm = ({
 					</Grid>
 
 					<Text size="lg" fw={700} mt="lg">
-						{t('permissions')}
+						{t('tabs')}
 					</Text>
 
 					{permissions &&

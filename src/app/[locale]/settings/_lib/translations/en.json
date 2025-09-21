@@ -128,6 +128,9 @@
 		"synced_successfully_message":"Translations have been synced successfully."
 	},
 	"user_roles_settings": {
+        "role_name":"Role Name",
+        "role_name_placeholder":"Enter",
+        "permissions":"Permissions",
         "agency": "Agency",
         "Officer_v2":"Onbording Officer",
         "admins_export":"Export users details report",
@@ -695,6 +698,7 @@
         "adminAccessRequest": "Admin Access Request",
         "adminAccessRequest_update_status": "Admin Access Request - Update Status",
         "adminAccessRequest_list": "Admin Access Request - List",
-        "dashboardItems_view_candidate_analytics": "View Candidate Analytics"
+        "dashboardItems_view_candidate_analytics": "View Candidate Analytics",
+        "stageBuilder_manage_bcc_stakeholder":"Stage Builder - Manage BCC Stakeholder"
     }
 }

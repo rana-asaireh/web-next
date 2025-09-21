@@ -129,6 +129,9 @@
 		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
 	},
 	"user_roles_settings": {
+		"create_new_role": "أضف دورًا جديدًا",
+		"role_name":"اسم الدور",
+		"role_name_placeholder":"أدخل",
 		"agency": "وكالة",
 		"Officer_v2": "اخصائي التهيئة",
 		"admins_export": "إصدار تقرير تفاصيل المستخدمين",
@@ -702,6 +705,7 @@
 		"adminAccessRequest": "طلب الوصول الإداري",
 		"adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
 		"adminAccessRequest_list": "قائمة طلبات الوصول الإداري",
-		"dashboardItems_view_candidate_analytics": "عرض تحليلات المرشحين"
+		"dashboardItems_view_candidate_analytics": "عرض تحليلات المرشحين",
+		"stageBuilder_manage_bcc_stakeholder":"منشىء المراحل - ادارة إشعار المعنيين المخفيين"
 	}
 }

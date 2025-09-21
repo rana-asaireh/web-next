@@ -16,7 +16,7 @@ const CreateRolePage = (): React.ReactNode => {
 		<>
 			<Flex justify="space-between" align="center" mb="md">
 				<Text size="lg" fw="bold">
-					{t('create_new_role_title')}
+					{t('create_new_role')}
 				</Text>
 				<KbBack />
 			</Flex>
