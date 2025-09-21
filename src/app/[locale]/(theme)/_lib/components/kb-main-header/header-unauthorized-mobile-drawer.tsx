@@ -1,5 +1,13 @@
 import React, {ReactNode} from 'react';
-import {Divider, Flex, Stack, ThemeIcon, NavLink, Box} from '@mantine/core';
+import {
+	Divider,
+	Flex,
+	Stack,
+	ThemeIcon,
+	NavLink,
+	Box,
+	Text
+} from '@mantine/core';
 import {IconMenu2, IconX} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
 import {KbDrawer} from '@bloovo/web-core/ui';
@@ -35,37 +43,37 @@ const HeaderUnauthorizedMobileDrawer = (): ReactNode => {
 				withHeader={false}
 				size="sm"
 			>
-				<Flex p="sm" justify="space-between" align="center">
+				<Flex p="md" justify="space-between" align="center">
 					<KbLogo />
-					<ThemeIcon
-						size="sm"
-						radius="xl"
-						bg="misc.2"
-						c="white"
+					<IconX
+						size="24"
 						className="cursor-pointer"
 						onClick={close}
-					>
-						<IconX size={20} />
-					</ThemeIcon>
+					/>
 				</Flex>
 
 				<Divider />
-				<Stack p="sm" gap="md">
+				<Stack py="lg" gap="lg">
+					<Box px="md">
+						<HeaderLanguageSelector />
+					</Box>
 					{authLinks?.map(({href, label}) => {
 						if (isActivePath({path: href})) return null;
 
 						return (
 							<NavLink
+								p="md"
 								key={href}
 								onClick={close}
 								href={href}
-								label={label}
+								label={
+									<Text fz="md" c="misc.3">
+										{label}
+									</Text>
+								}
 							></NavLink>
 						);
 					})}
-					<Box mt="lg">
-						<HeaderLanguageSelector />
-					</Box>
 				</Stack>
 			</KbDrawer>
 		</>
