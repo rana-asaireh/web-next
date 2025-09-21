@@ -74,11 +74,17 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		if (!userLightData?.accessToken) fetchUserLightData();
 	}, [pathname, userLightData?.accessToken]);
 
+	const clearUserData = () => {
+		setUserLightData(undefined);
+		setFullUserData(undefined);
+		setCurrentUserPermissions([]);
+	};
+
 	return {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
 		loading: loadingLightData || loadingFullData,
-		fetchUserLightData
+		clearUserData
 	};
 };
