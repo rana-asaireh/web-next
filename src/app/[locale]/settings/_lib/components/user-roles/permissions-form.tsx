@@ -4,8 +4,10 @@ import React from 'react';
 import {Button, Grid, Loader, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, ControllerRenderProps, FormProvider} from 'react-hook-form';
-import {IPermissionsFormProps} from '@settings/_lib/models/permissions.interface';
-import {IPermissionsForm} from '../../hooks/user-roles/use-permissions-form';
+import {
+	IPermissionsForm,
+	IPermissionsFormProps
+} from '@settings/_lib/models/permissions.interface';
 import {KbInputsRenderer, KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {PermissionsTabs} from './permissions-tabs';
 import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';

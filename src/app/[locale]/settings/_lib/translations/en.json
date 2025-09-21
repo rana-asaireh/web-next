@@ -198,7 +198,7 @@
         "super_admin": "super admin",
         "site_manager_admin":"site manager admin",
         "employer_admin":"employer admin",
-        "craete_new_role": "Create New Role",
+        "create_new_role": "Create New Role",
         "edit_role": "Update User Role",
         "view_role": "View User Role",
         "tabs": "Available Tabs",
