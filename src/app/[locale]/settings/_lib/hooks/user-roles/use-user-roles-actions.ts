@@ -10,7 +10,6 @@ import {
 	revalidateByBaseApiKeys
 } from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
-import {useSearchParams} from 'next/navigation';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
 
@@ -22,8 +21,6 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		useState<IUserRolesItemGetModel | null>(null);
 	const [roleToRestore, setRoleToRestore] =
 		useState<IUserRolesItemGetModel | null>(null);
-	const searchParams = useSearchParams();
-	const queryString = searchParams.toString();
 
 	const onClickDelete = (role: IUserRolesItemGetModel) => {
 		setRoleToDelete(role);
@@ -55,9 +52,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		});
 
 		revalidateByBaseApiKeys({
-			keysToRevalidate: [
-				`${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`
-			],
+			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 			revalidate: true
 		});
 
@@ -77,9 +72,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		});
 
 		revalidateByBaseApiKeys({
-			keysToRevalidate: [
-				`${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`
-			],
+			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 			revalidate: true
 		});
 
