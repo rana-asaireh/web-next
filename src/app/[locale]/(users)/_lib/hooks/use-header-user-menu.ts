@@ -37,7 +37,7 @@ export const useHeaderUserMenu = (): {
 		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
-	const {userFullData, clearUserData} = useCurrentUserContext();
+	const {userFullData} = useCurrentUserContext();
 	const {roles, type: userType} =
 		(userFullData as IAdminUserData & IJobseekerUserData) || {};
 
@@ -60,8 +60,7 @@ export const useHeaderUserMenu = (): {
 			t,
 			switchUser: toggleUserAccountType,
 			delegateUser,
-			router,
-			clearUserData
+			router
 		})
 		: [];
 

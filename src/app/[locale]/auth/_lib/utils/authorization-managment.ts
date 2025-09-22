@@ -3,7 +3,6 @@ import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
@@ -31,23 +30,16 @@ const logoutFromApi = async ({
 	});
 };
 
-export const logout = async ({
-	router,
-	clearUserData
-}: {
-	router: AppRouterInstance;
-	clearUserData?: () => void;
-}): Promise<void> => {
+export const logout = async (): Promise<void> => {
 	const {refreshToken, _id: userId} =
 		(await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({userId, refreshToken});
 	await removeUserCookie();
 	removeUserDataFromStorage();
-	clearUserData?.();
-	router.push(ANGULAR_ROUTES.AUTH);
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();
 	});
+	location.href = ANGULAR_ROUTES.AUTH;
 };
 
 export const isAuthenticatedUser = ({

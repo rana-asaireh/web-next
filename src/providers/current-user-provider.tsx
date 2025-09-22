@@ -14,10 +14,9 @@ const UserContext = createContext<
 			userFullData: IUserFullData;
 			loading: boolean;
 			permissions: string[];
-			clearUserData: () => void;
 	  }
-				| undefined
-				>(undefined);
+	| undefined
+>(undefined);
 
 export const UserProvider = ({
 	children
@@ -28,8 +27,7 @@ export const UserProvider = ({
 		currentUserPermissions: permissions,
 		userLightData,
 		userFullData,
-		loading,
-		clearUserData
+		loading
 	} = useCurrentUser();
 	const {isAllowedToAccessRoute, isPermissionCheckComplete} = useLayoutGuard({
 		userFullData: {...userFullData, permissions} as IUserFullData
@@ -46,8 +44,7 @@ export const UserProvider = ({
 				userLightData: userLightData as IUserFullData,
 				userFullData: userFullData as IUserFullData,
 				loading,
-				permissions,
-				clearUserData
+				permissions
 			}}
 		>
 			{shouldRenderChildren && children}
@@ -60,7 +57,6 @@ export const useCurrentUserContext = (): {
 	userFullData: IUserFullData | undefined;
 	loading: boolean;
 	permissions: string[];
-	clearUserData: () => void;
 } => {
 	const context = useContext(UserContext);
 	if (!context) {

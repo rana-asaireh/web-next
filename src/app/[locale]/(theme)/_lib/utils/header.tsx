@@ -94,8 +94,7 @@ export const getMainHeaderUserMenuItems = ({
 	t,
 	switchUser,
 	delegateUser,
-	router,
-	clearUserData
+	router
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const {
 		type: userType,
@@ -232,7 +231,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			onClick: () => logout({router, clearUserData})
+			onClick: () => logout()
 		}
 	];
 };
