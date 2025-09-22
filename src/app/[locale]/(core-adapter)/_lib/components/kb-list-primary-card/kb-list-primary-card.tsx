@@ -12,7 +12,7 @@ import React, {ReactNode} from 'react';
  * @returns {JSX.Element} - Returns a KbListPrimaryCard with the provided children.
  */
 
-export const KbPrimaryCard = ({
+export const KbListPrimaryCard = ({
 	children
 }: {
 	children: ReactNode;
