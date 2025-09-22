@@ -23,7 +23,7 @@ export const getUserRoles = ({
 
 				return translation;
 			})
-			.join(', ')
+			.join(`${t('comma')} `)
 		: t(userType?.toLowerCase() || '');
 };
 

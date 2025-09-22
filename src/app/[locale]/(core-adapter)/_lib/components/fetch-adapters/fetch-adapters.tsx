@@ -13,11 +13,9 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {useRouter} from 'next/navigation';
 import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
-	const router = useRouter();
 	useEffect(() => {
 		setGlobalErrorHandler(
 			async ({fetchUrl, fetchOptions, errorData, apiPrefix, url}) => {
@@ -51,9 +49,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						message
 					});
 					if (inactiveUser) {
-						await logout({
-							router
-						});
+						await logout();
 					}
 					throw '';
 				} else if (Array.isArray(message)) {
