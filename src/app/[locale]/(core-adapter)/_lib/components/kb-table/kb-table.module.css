@@ -1,11 +1,25 @@
-.mantine-Table-th{
+.mantineTableThEN{
     background-color: var(--mantine-color-primary-0);
 }
 
-.mantine-Table-th:first-child{
+.mantineTableThAR{
+    background-color: var(--mantine-color-primary-0);
+}
+
+.mantineTableThEN:first-child{
     border-top-left-radius: var(--mantine-radius-lg);
 }
 
-.mantine-Table-th:last-child{
+.mantineTableThEN:last-child{
     border-top-right-radius: var(--mantine-radius-lg);
+    text-align: right;
+}
+
+.mantineTableThAR:first-child{
+    border-top-right-radius: var(--mantine-radius-lg);
+}
+
+.mantineTableThAR:last-child{
+    border-top-left-radius: var(--mantine-radius-lg);
+    text-align: left;
 }
