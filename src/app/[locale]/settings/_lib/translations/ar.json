@@ -722,6 +722,7 @@
         "edited_success_message":"تم تعديل الدور بنجاح",
 		"created_success_message":"تم إنشاء الدور بنجاح",
 		"name_already_exists":"تمّ استخدام هذا الاسم مسبقًا",
-		"update_button":"تحديث"
+		"update_button":"تحديث",
+        "update_role":"تعديل دور المستخدم"
 	}
 }
