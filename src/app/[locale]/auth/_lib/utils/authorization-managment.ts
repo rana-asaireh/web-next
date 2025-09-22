@@ -1,10 +1,13 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {handleRouting} from './routes-management';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {kbFetch} from '@bloovo/web-core/utils';
+import {getCurrentUser} from '@users/_lib/utils/users-management';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
 const removeUserCookie = async () => {
 	await fetchServerApi({
@@ -18,40 +21,28 @@ const removeUserCookie = async () => {
 
 const logoutFromApi = async ({
 	userId,
-	refreshToken,
-	accessToken
+	refreshToken
 }: {
 	userId: string;
 	refreshToken: string;
-	accessToken: string;
 }) => {
-	await fetchServerApi({
-		url: CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}),
-		options: {
-			method: 'PUT',
-			body: JSON.stringify({refresh_token: refreshToken}),
-			headers: {
-				Authorization: `Bearer ${accessToken}`
-			}
-		}
+	await kbFetch(CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}), {
+		method: 'PUT',
+		payload: {refresh_token: refreshToken}
 	});
 };
 
 export const logout = async ({
-	userId,
-	refreshToken,
-	accessToken,
 	router
 }: {
-	userId: string;
-	refreshToken: string;
-	accessToken: string;
 	router: AppRouterInstance;
 }): Promise<void> => {
-	await logoutFromApi({userId, refreshToken, accessToken});
+	const {refreshToken, _id: userId} =
+		(await getCurrentUser()) as IUserLightData;
+	await logoutFromApi({userId, refreshToken});
 	await removeUserCookie();
 	removeUserDataFromStorage();
-	handleRouting({targetUrl: ROUTES.LOGIN, router});
+	handleRouting({targetUrl: ANGULAR_ROUTES.AUTH, router});
 	window.addEventListener('unload', () => {
 		clearGlobalSwrCache();
 	});

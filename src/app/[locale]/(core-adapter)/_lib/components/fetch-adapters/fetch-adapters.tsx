@@ -13,12 +13,10 @@ import {
 } from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useRouter} from 'next/navigation';
 import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
-	const {userLightData} = useCurrentUserContext();
 	const router = useRouter();
 	useEffect(() => {
 		setGlobalErrorHandler(
@@ -32,9 +30,10 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 				if (
 					statusCode === HttpResponseStatus.NOT_AUTHORIZED &&
 					!apiPrefix
-				)
+				) {
 					// Handle 401 Unauthorized errors by attempting to refresh the token
 					return handleUnauthorizedResponse({fetchUrl, fetchOptions});
+				}
 				if (
 					statusCode === HttpResponseStatus.NOT_FOUND &&
 					isClient &&
@@ -51,16 +50,8 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						title,
 						message
 					});
-					if (inactiveUser && userLightData) {
-						const {
-							refreshToken,
-							_id: userId,
-							accessToken
-						} = userLightData;
+					if (inactiveUser) {
 						await logout({
-							refreshToken,
-							userId,
-							accessToken,
 							router
 						});
 					}
