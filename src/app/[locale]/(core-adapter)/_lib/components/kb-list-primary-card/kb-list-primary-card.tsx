@@ -11,11 +11,12 @@ import React, {ReactNode} from 'react';
  *
  * @returns {JSX.Element} - Returns a KbListPrimaryCard with the provided children.
  */
-interface KbPrimaryCardProps {
-	children: ReactNode;
-}
 
-export const KbPrimaryCard: React.FC<KbPrimaryCardProps> = ({children}) => {
+export const KbPrimaryCard = ({
+	children
+}: {
+	children: ReactNode;
+}): React.ReactElement => {
 	return (
 		<KbListPrimaryCard schema={{p: 'md', shadow: 'sm', withBorder: false}}>
 			{children}
