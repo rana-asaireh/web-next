@@ -38,14 +38,7 @@ const UserRolesHeaderButtons = ({
 				/>
 			</Box>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					{...ROLES_PERMISSIONS.isViewUserRolesCreatePage()}
-					// requiredPermissions={ROLES_PERMISSIONS.ROLES_CREATE()}
-					//	hasPermission={hasPermission}
-					// isAllowedUserTypeToPerformAction={
-					// 	isAllowedUserTypeToPerformAction
-					// }
-				>
+				<KbProtected {...ROLES_PERMISSIONS.isViewUserRolesCreatePage()}>
 					<KbButton
 						schema={getAddNewRoleButtonSchema({t})}
 						onClick={onClickAddButton}

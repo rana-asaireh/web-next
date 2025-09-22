@@ -45,10 +45,6 @@ export const usePermissionsForm = (props?: {
 			inputType: INPUT_TYPE.TEXT
 		},
 		{
-			name: 'name_ar',
-			inputType: INPUT_TYPE.TEXT
-		},
-		{
 			name: 'permissions',
 			inputType: INPUT_TYPE.CUSTOM
 		}

@@ -29,12 +29,12 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		setRoleToRestore(role);
 	};
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
-		const test =
+		const redirectTo =
 			`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_UPDATE}`.replace(
 				'[id]',
 				role._id
 			);
-		router.push(test);
+		router.push(redirectTo);
 	};
 
 	const onClickAddButton = () => {

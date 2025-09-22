@@ -53,6 +53,5 @@ export interface IPermissionsTabsProps {
 
 export interface IPermissionsForm {
 	name: string;
-	name_ar: string;
 	permissions: string[];
 }
