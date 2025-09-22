@@ -1,5 +1,6 @@
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
+import {IPermission} from './permissions.interface';
 
 export interface IUserData {
 	_id: string;
@@ -47,6 +48,7 @@ export interface IAdminUserData extends IUserData {
 	employer_info: IUserData;
 	employer: IUserData;
 	delegated_users: IDelegatedUsers[];
+	delegatee: IDelegatedUser | null;
 }
 
 export interface IDelegatedUsers {
@@ -69,19 +71,19 @@ export interface IRegistrationForm {
 }
 export interface Role {
 	_id: string;
-	permissions: {_id: string; name: string}[];
-	fixed: boolean;
 	name: string;
+	icon?: string;
+	permissions: IPermission[];
+	deleted: boolean;
+	fixed: boolean;
 	key?: string;
-	translations?: ITranslations;
+	translations: ITranslations;
+	is_super?: boolean;
+	hidden: boolean;
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserPermissionsContext {
-	permissions: string[] | undefined;
-	fetchPermissions: () => void;
-}
 export interface IUserLightData
 	extends Pick<
 		IUserData,
@@ -96,4 +98,5 @@ export interface IUserLightData
 		| 'refreshToken'
 	> {
 	completed?: boolean;
+	rememberMe?: boolean;
 }

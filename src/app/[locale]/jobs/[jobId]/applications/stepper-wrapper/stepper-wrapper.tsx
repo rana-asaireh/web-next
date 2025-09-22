@@ -61,10 +61,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		<>
 			{jobPostData && (
 				<Stack>
-					<KbBack
-						title={jobPostData?.jobInformation?.jobTitle}
-						route={JOBS_ROUTES.JOBS(userData)}
-					/>
+					<KbBack route={JOBS_ROUTES.JOBS(userData)} />
 					<KbStepperTabs
 						tabsList={[
 							{

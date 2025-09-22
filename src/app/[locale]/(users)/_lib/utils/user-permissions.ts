@@ -1,4 +1,6 @@
 import {Role} from '../models/user-data.interface';
+import {permission} from '@auth/_lib/utils/permission';
+import {IPermission} from '../models/permissions.interface';
 
 // Method to check if the user has at least one of the required permissions
 export const hasPermissions = ({
@@ -33,6 +35,14 @@ export const hasRoles = ({
 	const roles = getUserRoleKeys({userRoles});
 
 	return requiredRoles.some((role) => roles.includes(role));
+};
+
+export const extractUserPermissionsKeys = ({
+	permissions
+}: {
+	permissions: IPermission[];
+}): string[] => {
+	return permission({permissionsList: permissions});
 };
 
 export function getAllUserPermissionNames({roles}: {roles: Role[]}): string[] {

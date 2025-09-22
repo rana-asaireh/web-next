@@ -2,32 +2,30 @@
 
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {API_LINKS} from '@auth/_lib/constants/apis';
-import {
-	IUserLightData,
-	IUserFullData
-} from '@users/_lib/models/user-data.interface';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 
 // Fetches a new access token using the refresh token
 export async function refreshAccessToken({
-	previousRefreshToken
+	previousRefreshToken,
+	previousAccessToken
 }: {
 	previousRefreshToken: string;
+	previousAccessToken: string;
 }): Promise<{accessToken: string; refreshToken: string} | unknown> {
-	const response = await fetchServerApi<IUserFullData>({
+	const response = await fetchServerApi<{token: string}>({
 		url: API_LINKS.REFRESH_TOKEN,
 		options: {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Authorization: 'Bearer ' + previousRefreshToken
-			}
+			body: JSON.stringify({
+				token: previousAccessToken,
+				refresh_token: previousRefreshToken
+			})
 		}
 	});
+	const {token} = response;
 
-	const {accessToken, refreshToken} = response;
-
-	return {accessToken, refreshToken};
+	return {accessToken: token, refreshToken: previousRefreshToken};
 }
 
 export const handleRefreshToken = async (): Promise<
@@ -37,7 +35,8 @@ export const handleRefreshToken = async (): Promise<
 	if (currentUser && currentUser.accessToken) {
 		try {
 			const {accessToken, refreshToken} = (await refreshAccessToken({
-				previousRefreshToken: currentUser.refreshToken!
+				previousRefreshToken: currentUser.refreshToken!,
+				previousAccessToken: currentUser.accessToken!
 			})) as {accessToken: string; refreshToken: string};
 
 			return {...currentUser, accessToken, refreshToken};

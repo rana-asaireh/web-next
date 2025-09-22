@@ -20,5 +20,9 @@ export const PUBLIC_API_LINKS = {
 
 export const CURRENT_USER_APIS = {
 	ME: '/me',
-	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER'
+	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
+	SWITCH_USER: '/users/switch',
+	DELEGATE_USER: '/admins/switch',
+	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string =>
+		`/users/${userId}/logout-user-session`
 };
