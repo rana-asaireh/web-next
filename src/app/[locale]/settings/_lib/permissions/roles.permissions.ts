@@ -1,5 +1,5 @@
-import {IKbProtectedItem} from '@/app/[locale]/(core-adapter)/_lib/model/kb-protected.interface';
-import {USER_PERMISSIONS} from '@/app/[locale]/(users)/_lib/constants/user-permissions.constant';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const ROLES_PERMISSIONS = {
 	isViewUserRolesListPage: (): IKbProtectedItem => {

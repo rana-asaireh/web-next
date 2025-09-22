@@ -1,6 +1,6 @@
 'use client';
 
-import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 export function useRoleCardPermissionGates(): {
 	hasPermission: ReturnType<

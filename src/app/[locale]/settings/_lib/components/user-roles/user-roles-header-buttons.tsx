@@ -11,7 +11,7 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IUserRolesHeaderProps} from '@settings/_lib/models/user-roles.interface';
 import {getStatusOptions} from '@settings/_lib/constants/record-status.constants';
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {KbProtected} from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
+import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const UserRolesHeaderButtons = ({
 	onClickAddButton

@@ -1,7 +1,7 @@
 'use client';
 
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {KbProtected} from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
+import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {Box, Flex} from '@mantine/core';
 import {ReactNode} from 'react';
 import {IconPencil, IconRestore, IconTrash} from '@tabler/icons-react';

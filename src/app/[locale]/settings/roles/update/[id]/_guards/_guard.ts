@@ -1,5 +1,5 @@
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {hasPermissions} from '@/app/[locale]/(users)/_lib/utils/user-permissions';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 
 /**

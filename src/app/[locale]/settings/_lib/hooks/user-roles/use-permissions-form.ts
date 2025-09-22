@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo} from 'react';
+import {useCallback, useEffect, useMemo} from 'react';
 
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
@@ -57,16 +57,19 @@ export const usePermissionsForm = (props?: {
 		}
 	});
 
+	const applyRoleToForm = useCallback(() => {
+		if (!role) return;
+		form.reset({
+			name: role.name,
+			permissions: role.permissions?.map((p) =>
+				typeof p === 'string' ? p : p._id
+			)
+		});
+	}, [form, role]);
+
 	useEffect(() => {
-		if (role) {
-			form.reset({
-				name: role.name,
-				permissions: role.permissions?.map((permission) =>
-					typeof permission === 'string' ? permission : permission._id
-				)
-			});
-		}
-	}, [role, form]);
+		applyRoleToForm();
+	}, [applyRoleToForm]);
 
 	const permissions = useMemo(() => {
 		if (!rawData) return undefined;
