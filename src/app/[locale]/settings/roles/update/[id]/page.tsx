@@ -30,7 +30,7 @@ const UpdateRolePage = (): ReactNode => {
 				groupedPermissions={groupedPermissions}
 				isLoading={isLoading}
 				isUpdate
-				id={id}
+				id={id as string}
 				role={role}
 			/>
 		</>

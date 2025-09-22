@@ -15,11 +15,9 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {
-	isAllowedToAccessCreateRolePage,
-	isAllowedToAccessRoles,
-	isAllowedToAccessUpdateRolePage
-} from '@settings/roles/_guards/_guard';
+import {isAllowedToAccessRoles} from '@settings/roles/_guards/_guard';
+import {isAllowedToAccessCreateRolePage} from '../roles/create/_guards/_guard';
+import {isAllowedToAccessUpdateRolePage} from '../roles/update/[id]/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
