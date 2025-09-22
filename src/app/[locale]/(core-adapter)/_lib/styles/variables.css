@@ -8,6 +8,6 @@
 	--mantine-border-success: #b8e4aa;
 	--mantine-border-danger: #f9afa9;
 	--mantine-color-blue-0: #e6f1ff80;
-	--input-error-size: var(--mantine-font-size-sm);
+	--input-error-size: var(--mantine-font-size-xs);
 
 }
