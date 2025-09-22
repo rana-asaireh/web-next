@@ -37,10 +37,7 @@ const TopKeywordsSearchWrapper = ({
 			<TopSearchWrapper>
 				<Grid justify="space-between" align="center">
 					<GridCol span={{sm: 6, lg: 3}}>
-						<KbBack
-							title={t('candidate_search')}
-							route={dashboardPage}
-						/>
+						<KbBack route={dashboardPage} />
 					</GridCol>
 
 					<GridCol span={{sm: 6, lg: 9}}>

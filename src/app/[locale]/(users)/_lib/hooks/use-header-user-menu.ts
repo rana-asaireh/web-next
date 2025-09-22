@@ -2,13 +2,16 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IAdminUserData,
-	IJobseekerUserData,
-	IUserFullData
+	IJobseekerUserData
 } from '@users/_lib/models/user-data.interface';
+import {usePathname, useRouter} from 'next/navigation';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
-import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {isAdmin} from '@users/_lib/utils/user-type';
 import {getUserRoles} from '@users/_lib/utils/user-roles';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
+import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -18,49 +21,50 @@ import {getUserRoles} from '@users/_lib/utils/user-roles';
  * profile completion status, and system-wide feature flags. It also formats
  * the display of user roles for admin users.
  *
- * @param {IUserFullData} [props.user] - The logged-in user's data.
  * @returns {{ userMenuItems: IUserMenuItem[]; userRoles: string; }} An object containing the user menu items and formatted user roles.
  */
-export const useHeaderUserMenu = ({
-	user
-}: {
-	user?: IUserFullData;
-}): {
+export const useHeaderUserMenu = (): {
 	userRoles: string;
 	userMenuItems: IUserMenuItem[];
 } => {
 	const t = useTranslations('auth');
 	const locale = useLocale();
 	const {settings} = useWebsiteSettings();
+	const pathname = usePathname();
+	const router = useRouter();
 	const {
 		delegation_feature: isDelegationFeatureEnabled = false,
 		jobseeker_view_enabled: jobseekerViewEnabled = false
 	} = settings || {};
 
-	const {
-		roles,
-		type: userType,
-		delegated_users: delegationUsersList,
-		is_user_switched,
-		completed,
-		confirmation_date
-	} = (user as IAdminUserData & IJobseekerUserData) || {};
+	const {userFullData} = useCurrentUserContext();
+	const {roles, type: userType} =
+		(userFullData as IAdminUserData & IJobseekerUserData) || {};
 
 	const isAdminUser = isAdmin({userType});
-	const canSwitchUserAccountType =
-		jobseekerViewEnabled &&
-		(isAdminUser || (isJobSeeker({userType}) && is_user_switched));
-	const isProfileCompleted = !!(completed && confirmation_date);
+	const isPublicPage = pathname.includes('/public');
 
-	const userMenuItems = getMainHeaderUserMenuItems({
-		canSwitchUserAccountType,
-		delegationUsersList,
-		isDelegationFeatureEnabled,
-		isProfileCompleted,
-		userType,
-		t
-	});
+	// Use account type switching hook for switching between admin/jobseeker views
+	const {toggleUserAccountType} = useAccountTypeSwitching();
 
+	// Use delegation hook for user delegation functionality
+	const {delegateUser} = useUserDelegation();
+
+	// Build the user menu items for the header
+	const userMenuItems = userFullData
+		? getMainHeaderUserMenuItems({
+			userFullData,
+			isPublicPage,
+			isDelegationFeatureEnabled,
+			jobseekerViewEnabled,
+			t,
+			switchUser: toggleUserAccountType,
+			delegateUser,
+			router
+		})
+		: [];
+
+	// Format user roles for display (admin only)
 	const userRoles = isAdminUser
 		? getUserRoles({
 			roles,

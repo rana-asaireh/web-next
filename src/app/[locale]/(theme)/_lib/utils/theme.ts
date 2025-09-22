@@ -1,3 +1,4 @@
+import {warningColors} from './theme.constant';
 import {
 	colorsTuple,
 	MantineColorsTuple,
@@ -37,6 +38,8 @@ export const getSystemThemeColor = ({
 		info: primaryColors,
 		secondary: secondaryColors,
 		misc: miscColorsVariables as unknown as MantineColorsTuple,
-		body: colorsTuple('#f2f3f9')
+		body: colorsTuple('#f2f3f9'),
+		warning: warningColors(),
+		danger: colorsTuple('#fd6b6d')
 	};
 };

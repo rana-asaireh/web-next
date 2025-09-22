@@ -63,15 +63,15 @@ export default async function RootLayout(
 				>
 					<ThemeProvider>
 						<FetchAdapters>
-							<DirectionProvider>
-								<UserProvider>
+							<UserProvider>
+								<DirectionProvider>
 									<SocketProvider>
 										{children}
 										<Notifications />
 										<KbToastTrigger />
 									</SocketProvider>
-								</UserProvider>
-							</DirectionProvider>
+								</DirectionProvider>
+							</UserProvider>
 						</FetchAdapters>
 					</ThemeProvider>
 				</NextIntlClientProvider>
