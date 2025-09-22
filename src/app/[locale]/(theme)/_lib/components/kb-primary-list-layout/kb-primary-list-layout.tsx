@@ -72,6 +72,7 @@ const KbPrimaryListLayout = ({
 	return (
 		<Stack
 			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
+			gap="xs"
 		>
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}

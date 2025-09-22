@@ -50,3 +50,8 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const ADMIN_ACCESS_REQUESTS_API = {
+	LIST: '/admin-access-requests',
+	ROLES: '/roles?name=&sort=fixed'
+};

@@ -126,5 +126,27 @@
 		"deleted_successfully":"Deleted Successfully!",
 		"deleted_successfully_message":"Phrase has been deleted successfully.",
 		"synced_successfully_message":"Translations have been synced successfully."
+	},
+	"access_requests": {
+		"accept": "Accept",
+		"decline": "Decline",
+		"reject": "Reject",
+		"accepted": "Accepted",
+		"declined": "Declined",
+		"rejected": "Rejected",
+		"pending": "Pending",
+        "created_on": "Created On",
+        "cancel": "Cancel",
+        "yes": "Yes",
+        "no": "No",
+        "confirmation": "Confirmation",
+        "reject_title_modal": "Are you sure you want to reject this admin request?",
+        "accept_title_modal": "Are you sure you want to accept this admin request?",
+        "enter": "Enter",
+        "reason": "Reason",
+        "select": "Select",
+        "roles": "Roles",
+        "all": "All"
+
 	}
 }
