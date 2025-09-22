@@ -52,7 +52,6 @@ export const isSuperAdmin = ({
  * A site manager is identified by having multi-employer enabled and either
  * the `is_site_manager` flag set to true or possessing the `SITE_MANAGER_ADMIN` permission.
  * @param {IAdminUserData} user - The user data object.
- * @param {string[]} userPermissions - A list of the user's permission keys.
  * @returns {boolean} Returns `true` if the user is a site manager, otherwise `false`.
  */
 export const isSiteManager = ({user}: {user: IUserFullData}): boolean => {
@@ -73,7 +72,6 @@ export const isSiteManager = ({user}: {user: IUserFullData}): boolean => {
  * A site employer is identified by having multi-employer enabled and either
  * employer_info present or possessing the `EMPLOYER_ADMIN` permission.
  * @param {IAdminUserData} user - The user data object.
- * @param {string[]} userPermissions - A list of the user's permission keys.
  * @returns {boolean} Returns `true` if the user is a site employer, otherwise `false`.
  */
 export const isSiteEmployer = ({user}: {user: IUserFullData}): boolean => {
