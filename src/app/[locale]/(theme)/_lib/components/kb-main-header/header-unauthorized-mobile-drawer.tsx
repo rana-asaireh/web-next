@@ -53,7 +53,7 @@ const HeaderUnauthorizedMobileDrawer = (): ReactNode => {
 				</Flex>
 
 				<Divider />
-				<Stack py="lg" gap="lg">
+				<Stack py="lg" gap="md">
 					<Box px="md">
 						<HeaderLanguageSelector />
 					</Box>
@@ -62,7 +62,8 @@ const HeaderUnauthorizedMobileDrawer = (): ReactNode => {
 
 						return (
 							<NavLink
-								p="md"
+								py="sm"
+								px="md"
 								key={href}
 								onClick={close}
 								href={href}
