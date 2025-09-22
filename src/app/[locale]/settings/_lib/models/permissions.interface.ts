@@ -55,3 +55,20 @@ export interface IPermissionsForm {
 	name: string;
 	permissions: string[];
 }
+
+export interface IGroupViewModel {
+	groupName: string;
+	perms: IPermission[];
+	isAllSelected: boolean;
+	onToggleGroup: () => void;
+}
+
+export interface IUsePermissionContentOptions {
+	groupedPermissions: Record<string, Record<string, IPermission[]>>;
+	selectedPermissions: string[];
+	onChangeSelected: (ids: string[]) => void;
+}
+
+export interface IUsePermissionContentResult {
+	getGroupsForCategory: (categoryKey: string) => IGroupViewModel[];
+}

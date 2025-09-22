@@ -1,3 +1,11 @@
 .permissionCategoryGrid {
 	cursor: pointer;
 }
+
+.permissionTabContent {
+	display: none;
+}
+
+.permissionTabContentActive {
+	display: block;
+}

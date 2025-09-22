@@ -53,7 +53,7 @@ export const PermissionCategoryGrid = ({
 						>
 							<PermissionIcon icon={category.icon} />
 						</Center>
-						<Text fz="sm" fw={700} style={{whiteSpace: 'normal'}}>
+						<Text fz="sm" fw={700}>
 							{t(category.label)}
 						</Text>
 					</Flex>
