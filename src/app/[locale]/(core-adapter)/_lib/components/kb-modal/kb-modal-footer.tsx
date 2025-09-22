@@ -11,13 +11,13 @@ import {useTranslations} from 'next-intl';
 import KbProtected from '../kb-protected/kb-protected';
 
 export const KbModalFooter = (
-	modalProps: IModalProps & {footerChildren?: React.ReactNode}
+	modalProps: IModalProps & {additionalFooterChildren?: React.ReactNode}
 ): React.ReactNode => {
 	const t = useTranslations('core');
 
 	const {
 		modalSchema,
-		footerChildren,
+		additionalFooterChildren,
 		isModalFooterDisabled,
 		requiredPermissions,
 		allowedUserTypes,
@@ -59,7 +59,7 @@ export const KbModalFooter = (
 			bg="misc.1"
 			mt="md"
 		>
-			{footerChildren}
+			{additionalFooterChildren}
 			<KbButton
 				schema={{
 					...closeButtonProps,
