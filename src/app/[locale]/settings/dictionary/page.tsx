@@ -5,7 +5,7 @@ import AddTranslationDictionaryItemForm from '@settings/_lib/components/dictiona
 import DictionaryTable from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table';
 import {useDisclosure} from '@mantine/hooks';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
-import KbPrimaryListLayout from '@app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {getDictionaryFilterFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
@@ -18,6 +18,11 @@ const DictionaryPage = (): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const {loadingDictionary, dictionaryData, errorDictionary} =
 		useDictionary();
+	const {page, pages, totalDocs} = dictionaryData || {
+		page: 0,
+		pages: 0,
+		totalDocs: 0
+	};
 
 	return (
 		<>
@@ -28,10 +33,10 @@ const DictionaryPage = (): React.ReactNode => {
 					/>
 				}
 				isLoading={loadingDictionary}
-				page={dictionaryData?.page}
-				pages={dictionaryData?.pages}
+				page={page}
+				pages={pages}
 				error={errorDictionary}
-				totalDocs={dictionaryData?.totalDocs}
+				totalDocs={totalDocs}
 				filterSchemaProps={{
 					filterSchema: getDictionaryFilterFormSchema({t}),
 					apiLink: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES

@@ -1,28 +1,60 @@
-import {USER_PERMISSIONS} from '@/app/[locale]/(users)/_lib/constants/user-permissions.constant';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const DICTIONARY_PERMISSIONS = {
-	DICTIONARY_LIST: (): string[] => {
-		return [USER_PERMISSIONS.SUPER_ADMIN, USER_PERMISSIONS.DICTIONARY_LIST];
+	isViewDictionaryListPage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.DICTIONARY_LIST
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	DICTIONARY_CREATE: (): string[] => {
-		return [
-			USER_PERMISSIONS.SUPER_ADMIN,
-			USER_PERMISSIONS.DICTIONARY_CREATE
-		];
+	isViewDictionaryCreatePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.DICTIONARY_CREATE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	DICTIONARY_UPDATE: (): string[] => {
-		return [
-			USER_PERMISSIONS.SUPER_ADMIN,
-			USER_PERMISSIONS.DICTIONARY_UPDATE
-		];
+	isViewDictionaryUpdatePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.DICTIONARY_UPDATE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	DICTIONARY_DELETE: (): string[] => {
-		return [
-			USER_PERMISSIONS.SUPER_ADMIN,
-			USER_PERMISSIONS.DICTIONARY_DELETE
-		];
+	isViewDictionaryDeletePage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.DICTIONARY_DELETE
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	},
-	DICTIONARY_SYNC: (): string[] => {
-		return [USER_PERMISSIONS.SUPER_ADMIN, USER_PERMISSIONS.DICTIONARY_SYNC];
+	isViewDictionarySyncPage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [
+				USER_PERMISSIONS.SUPER_ADMIN,
+				USER_PERMISSIONS.DICTIONARY_SYNC
+			],
+			isVisible: true,
+			requiredRoles: [],
+			allowedUserTypes: []
+		};
 	}
 };

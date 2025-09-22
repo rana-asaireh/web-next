@@ -1,4 +1,4 @@
-import {hasPermissions} from '@/app/[locale]/(users)/_lib/utils/user-permissions';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.permissions';
 /**
@@ -16,7 +16,9 @@ export const isAllowedToAccessAdminDictionary = ({
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: DICTIONARY_PERMISSIONS.DICTIONARY_LIST(),
+		requiredPermissions:
+			DICTIONARY_PERMISSIONS.isViewDictionaryListPage()
+				.requiredPermissions || [],
 		userPermissions: permissions
 	});
 };

@@ -8,17 +8,15 @@ import {
 } from '@settings/_lib/utils/dictionary-schema';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {useTranslations} from 'next-intl';
-import {KbButton, KbProtected} from '@bloovo/web-core/ui';
-import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
-import {DICTIONARY_PERMISSIONS} from '../../../permissions/dictionary.permissions';
+import {KbButton} from '@bloovo/web-core/ui';
+import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const DictionaryHeader = ({
 	onClickAddButton
 }: {
 	onClickAddButton: () => void;
 }): React.ReactNode => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 	const t = useTranslations('settings_dictionary');
 	const {isLoadingSyncDictionary, syncTranslation} = useDictionary();
 	const isMd = useMediaQuery('(max-width: 768px)');
@@ -38,11 +36,7 @@ const DictionaryHeader = ({
 				mb="sm"
 			>
 				<KbProtected
-					requiredPermissions={DICTIONARY_PERMISSIONS.DICTIONARY_SYNC()}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
+					{...DICTIONARY_PERMISSIONS.isViewDictionarySyncPage()}
 				>
 					<KbButton
 						schema={{
@@ -58,11 +52,7 @@ const DictionaryHeader = ({
 				</KbProtected>
 
 				<KbProtected
-					requiredPermissions={DICTIONARY_PERMISSIONS.DICTIONARY_CREATE()}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
+					{...DICTIONARY_PERMISSIONS.isViewDictionaryCreatePage()}
 				>
 					<KbButton
 						schema={getAddNewDictionaryButtonSchema({
