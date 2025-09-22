@@ -1,6 +1,5 @@
-// import {USER_PERMISSIONS} from '@/app/[locale]/(users)/_lib/constants/user-permissions.constant';
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {hasPermissions} from '@/app/[locale]/(users)/_lib/utils/user-permissions';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 
 /**
@@ -14,7 +13,9 @@ export const isAllowedToAccessRoles = ({user}: {user: IUserData}): boolean => {
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: [...ROLES_PERMISSIONS.ROLES_LIST()],
+		requiredPermissions:
+			ROLES_PERMISSIONS.isViewUserRolesListPage().requiredPermissions ??
+			[],
 		userPermissions: permissions
 	});
 };

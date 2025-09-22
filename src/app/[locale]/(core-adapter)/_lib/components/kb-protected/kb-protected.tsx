@@ -18,15 +18,23 @@ export const KbProtected = ({
 	requiredPermissions,
 	requiredRoles,
 	allowedUserTypes,
+	isVisible,
 	children
 }: {
 	requiredPermissions?: string[];
 	requiredRoles?: string[];
 	allowedUserTypes?: string[];
+	isVisible?: boolean;
 	children: ReactNode;
 }): ReactNode | null => {
 	const {hasPermission, hasRole, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
+
+	// If isVisible is explicitly true → just return the children directly
+
+	if (isVisible) {
+		return <>{children}</>;
+	}
 
 	return (
 		<KbProtectedCore
