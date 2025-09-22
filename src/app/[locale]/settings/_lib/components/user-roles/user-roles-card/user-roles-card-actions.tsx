@@ -1,12 +1,12 @@
 'use client';
 
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {Box, Flex} from '@mantine/core';
 import {ReactNode} from 'react';
 import {IconPencil, IconRestore, IconTrash} from '@tabler/icons-react';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {IUserRolesCardActionsProps} from '@settings/_lib/models/user-roles.interface';
+import KbProtected from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
 
 const UserRolesCardActions = ({
 	role,
@@ -21,7 +21,12 @@ const UserRolesCardActions = ({
 	return (
 		<Flex justify="center" mt="sm">
 			{!deleted && (
-				<KbProtected {...ROLES_PERMISSIONS.isViewUserRolesUpdatePage()}>
+				<KbProtected
+					requiredPermissions={
+						ROLES_PERMISSIONS.isViewUserRolesUpdateActionButton()
+							.requiredPermissions
+					}
+				>
 					<Box mx="xs">
 						<KbCardActionButton
 							onClick={() => onClickEdit(role)}
@@ -32,7 +37,12 @@ const UserRolesCardActions = ({
 				</KbProtected>
 			)}
 			{!deleted && (
-				<KbProtected {...ROLES_PERMISSIONS.isViewUserRolesDeletePage()}>
+				<KbProtected
+					requiredPermissions={
+						ROLES_PERMISSIONS.isViewUserRolesDeleteActionButton()
+							.requiredPermissions
+					}
+				>
 					<Box mx="xs">
 						<KbCardActionButton
 							onClick={() => onClickDelete(role)}
@@ -44,7 +54,10 @@ const UserRolesCardActions = ({
 			)}
 			{deleted && (
 				<KbProtected
-					{...ROLES_PERMISSIONS.isViewUserRolesRestorePage()}
+					requiredPermissions={
+						ROLES_PERMISSIONS.isViewUserRolesRestoreActionButton()
+							.requiredPermissions
+					}
 				>
 					<Box mx="xs">
 						<KbCardActionButton

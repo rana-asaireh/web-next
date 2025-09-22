@@ -24,7 +24,7 @@ export const ROLES_PERMISSIONS = {
 			allowedUserTypes: []
 		};
 	},
-	isViewUserRolesUpdatePage: (): IKbProtectedItem => {
+	isViewUserRolesUpdateActionButton: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,
@@ -35,7 +35,7 @@ export const ROLES_PERMISSIONS = {
 			allowedUserTypes: []
 		};
 	},
-	isViewUserRolesDeletePage: (): IKbProtectedItem => {
+	isViewUserRolesDeleteActionButton: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,
@@ -46,7 +46,7 @@ export const ROLES_PERMISSIONS = {
 			allowedUserTypes: []
 		};
 	},
-	isViewUserRolesRestorePage: (): IKbProtectedItem => {
+	isViewUserRolesRestoreActionButton: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,

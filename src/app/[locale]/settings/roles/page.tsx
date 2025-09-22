@@ -5,9 +5,11 @@ import {RECORD_STATUS_OPTIONS} from '../_lib/constants/record-status.constants';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import UserRolesHeaderButtons from '@settings/_lib/components/user-roles/user-roles-header-buttons';
 import UserRolesList from '@/app/[locale]/settings/_lib/components/user-roles/user-roles-list/user-roles-list';
-import KbConfirmationModal from '@core-adapter/_lib/components/kb-confirmation-modal/kb-confirmation-modal';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
+import {Text} from '@mantine/core';
 import {useUserRolesActions} from '@settings/_lib/hooks/user-roles/use-user-roles-actions';
+import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 
 const RolesPage = (): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
@@ -54,26 +56,49 @@ const RolesPage = (): React.ReactNode => {
 					isLoading={isLoadingUserRolesList}
 				/>
 			</KbPrimaryListLayout>
-			<KbConfirmationModal
-				title={t('delete_title')}
-				message={t('delete_content', {
-					roleName: roleToDelete?.name ?? ''
-				})}
+			<KbModal
 				opened={isDeleteModalOpen}
-				onClose={onCloseDeleteModal}
-				onConfirm={onConfirmDelete}
-				closeLabel={tCore('close')}
-			/>
-			<KbConfirmationModal
-				title={t('restore_title')}
-				message={t('restore_content', {
-					roleName: roleToRestore?.name ?? ''
-				})}
+				setOpened={(o) => !o && onCloseDeleteModal()}
+				onSubmitClick={() => {
+					onConfirmDelete();
+					onCloseDeleteModal();
+				}}
+				allowedUserTypes={[]}
+				modalSchema={{
+					title: t('delete_title'),
+					size: 'md',
+					closeIcon: true,
+					closeLabel: tCore('close'),
+					type: MODAL_TYPE.DANGER as TypeModal
+				}}
+				onCloseModal={onCloseDeleteModal}
+			>
+				<Text size="sm">
+					{t('delete_content', {roleName: roleToDelete?.name ?? ''})}
+				</Text>
+			</KbModal>
+			<KbModal
 				opened={isRestoreModalOpen}
-				onClose={onCloseRestoreModal}
-				onConfirm={onConfirmRestore}
-				closeLabel={tCore('close')}
-			/>
+				setOpened={(o) => !o && onCloseRestoreModal()}
+				onSubmitClick={() => {
+					onConfirmRestore();
+					onCloseRestoreModal();
+				}}
+				allowedUserTypes={[]}
+				modalSchema={{
+					title: t('restore_title'),
+					size: 'md',
+					closeIcon: true,
+					closeLabel: tCore('close')
+				}}
+				onCloseModal={onCloseRestoreModal}
+			>
+				<Text size="sm">
+					{t('restore_content', {
+						roleName: roleToRestore?.name ?? ''
+					})}
+				</Text>
+			</KbModal>
 		</>
 	);
 };
