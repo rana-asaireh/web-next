@@ -1,24 +1,27 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
-import {isAllowedToAccessDashboardCandidateAnalytics} from '@dashboard/candidate-analytics/_guards/guards';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessDashboardJobAnalytics} from '../../job-analytics/_guards/guards';
+import {isAllowedToAccessDashboardJobAnalytics} from '@users/admin/dashboard/job-analytics/_guards/guards';
+import {isAllowedToAccessDashboardCandidateAnalytics} from '@users/admin/dashboard/candidate-analytics/_guards/guard';
 
 export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
+	ADMIN_DASHBOARD_JOB_ANALYTICS: '/admin/dashboard/job-analytics',
+	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
+	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
+	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search',
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS:
-		'/admin/dashboard/dashboard-vacancy-analytics-details',
-	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search'
+		'/admin/dashboard/dashboard-vacancy-analytics-details'
 };
 export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserFullData): string => {
 		if (isAllowedToAccessDashboardJobAnalytics({user})) {
-			return '/admin/dashboard/job-analytics';
+			return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS;
 		} else if (isAllowedToAccessDashboardCandidateAnalytics({user})) {
-			return '/admin/dashboard/candidate-analytics';
+			return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS;
 		}
 
-		return '/admin/dashboard/job-requisitions';
+		return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS;
 	},
 	TOP_KEYWORDS_SEARCH: (userType?: UserType | undefined): string => {
 		switch (userType) {

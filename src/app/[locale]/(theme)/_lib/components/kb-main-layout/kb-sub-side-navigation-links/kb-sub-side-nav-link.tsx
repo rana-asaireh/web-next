@@ -1,11 +1,11 @@
-import {NavLink, Text} from '@mantine/core';
+import {Divider, NavLink, Text} from '@mantine/core';
 import classes from '@theme/_lib/components/kb-main-layout/styles/kb-main-layout.module.css';
 import {NavLinkItemProps} from '../models/kb-main-layout.interface';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-side-nav-layout';
 import useKbMainLayoutNavigation from '@theme/_lib/components/kb-main-layout/hooks/use-kb-main-layout-navigation';
 import React from 'react';
 import {IconMinus, IconPlus} from '@tabler/icons-react';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 	label,
@@ -14,18 +14,15 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 	index,
 	requiredPermissions,
 	allowedUserTypes,
+	requiredRoles,
+	isVisible,
 	isSubMenu = false,
 	routesToActivate
 }) => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
-
-	const {isDropdownOpen, handleNavLinksRouting, isActive, shouldShowNavLink} =
+	const {isDropdownOpen, handleNavLinksRouting, isActive} =
 		useKbMainLayoutNavigation({
 			subItems,
 			routesToActivate,
-			requiredPermissions,
-			allowedUserTypes,
 			route
 		});
 
@@ -39,61 +36,55 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 		isOpenNav: isDropdownOpen
 	});
 
-	if (!shouldShowNavLink) return null;
-
 	return (
-		<NavLink
-			key={label}
-			opened={isDropdownOpen}
-			label={<Text fz="md">{label}</Text>}
-			disableRightSectionRotation
-			active={isDropdownOpen || isActive}
-			c={subMenuActiveColor}
-			className={classes.subLink}
-			fw={activeFontWeight}
-			bg={
-				isSubMenu
-					? subMenuItemsActiveBackground
-					: subMenuActiveBackground
-			}
-			p="md"
-			ps={isSubMenu ? 'lg' : 'md'}
-			childrenOffset={0}
-			rightSection={
-				!!subItems?.length &&
-				(isDropdownOpen ? (
-					<IconMinus size={16} />
-				) : (
-					<IconPlus size={16} />
-				))
-			}
-			onClick={handleNavLinksRouting}
+		<KbProtected
+			allowedUserTypes={allowedUserTypes}
+			requiredPermissions={requiredPermissions}
+			requiredRoles={requiredRoles}
+			isVisible={isVisible}
 		>
-			{subItems && (
-				<>
-					{subItems?.map((child, childIndex) => {
-						const requiredPermissions = child?.requiredPermissions;
-						const allowedUserTypes = child?.allowedUserTypes;
-
-						return !requiredPermissions ||
-							isAllowedUserTypeToPerformAction({
-								userTypes: allowedUserTypes as string[]
-							}) ||
-							hasPermission({
-								requiredPermissions:
-									requiredPermissions as string[]
-							}) ? (
-								<KbSubNavLink
-									key={`${label}-${index}-${childIndex}`}
-									{...child}
-									index={childIndex}
-									isSubMenu
-								/>
-							) : null;
-					})}
-				</>
-			)}
-		</NavLink>
+			<NavLink
+				key={label}
+				opened={isDropdownOpen}
+				label={<Text fz="md">{label}</Text>}
+				disableRightSectionRotation
+				active={isDropdownOpen || isActive}
+				c={subMenuActiveColor}
+				className={classes.subLink}
+				fw={activeFontWeight}
+				bg={
+					isSubMenu
+						? subMenuItemsActiveBackground
+						: subMenuActiveBackground
+				}
+				p="md"
+				ps={isSubMenu ? 'lg' : 'md'}
+				childrenOffset={0}
+				rightSection={
+					!!subItems?.length &&
+					(isDropdownOpen ? (
+						<IconMinus size={16} />
+					) : (
+						<IconPlus size={16} />
+					))
+				}
+				onClick={handleNavLinksRouting}
+			>
+				{subItems && (
+					<>
+						{subItems?.map((child, childIndex) => (
+							<KbSubNavLink
+								key={`${label}-${index}-${childIndex}`}
+								{...child}
+								index={childIndex}
+								isSubMenu
+							/>
+						))}
+					</>
+				)}
+			</NavLink>
+			{!isSubMenu && <Divider />}
+		</KbProtected>
 	);
 };
 
