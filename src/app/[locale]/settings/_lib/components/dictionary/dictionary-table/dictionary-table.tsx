@@ -29,7 +29,7 @@ const DictionaryTable = ({
 			isLoading={isLoading}
 			withColumnBorders={false}
 			striped={true}
-			stripedColor="misc.1"
+			stripedColor="body.1"
 			styles={{
 				th: {
 					backgroundColor: theme.colors.primary[0]

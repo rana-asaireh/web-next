@@ -1,4 +1,4 @@
-import {Errors} from '@bloovo/web-core/models';
+import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
@@ -31,7 +31,7 @@ export interface IDictionaryValue {
 	lang: {
 		_id: string;
 		name: string;
-		abbreviation: 'AR' | 'EN';
+		abbreviation: LanguagesAbbreviations;
 	};
 }
 export interface IDictionaryTranslation {

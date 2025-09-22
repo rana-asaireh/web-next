@@ -17,14 +17,14 @@ import {
 import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
-import {IKbTableBodyRow} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, ITranslations} from '@bloovo/web-core/ui';
 import {
+	getFieldTranslation,
 	getWrappedBidiText,
 	kbFetch,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
-// import {IDictionaryTranslation} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {Text} from '@mantine/core';
 
 const useDictionary = (): IUseDictionary => {
@@ -143,7 +143,7 @@ const useDictionary = (): IUseDictionary => {
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
 		const TruncatedText = ({children}: {children: ReactNode}) => (
-			<Text truncate maw={100}>
+			<Text truncate maw={250}>
 				{children}
 			</Text>
 		);
@@ -153,8 +153,13 @@ const useDictionary = (): IUseDictionary => {
 				key: 'category',
 				value: (
 					<TruncatedText>
-						{item.category?.translations?.[locale]?.name ||
-							item.category?.key}
+						{getFieldTranslation({
+							field: item.category as unknown as {
+								translations?: ITranslations;
+							},
+							locale,
+							translationKey: 'name'
+						}) || item.category?.key}
 					</TruncatedText>
 				)
 			},
