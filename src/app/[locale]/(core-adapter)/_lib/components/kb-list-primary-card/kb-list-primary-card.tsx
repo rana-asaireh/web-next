@@ -1,4 +1,4 @@
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbListPrimaryCard as KbListPrimaryCardCore} from '@bloovo/web-core/ui';
 import React, {ReactNode} from 'react';
 
 /**
@@ -18,8 +18,10 @@ export const KbPrimaryCard = ({
 	children: ReactNode;
 }): React.ReactElement => {
 	return (
-		<KbListPrimaryCard schema={{p: 'md', shadow: 'sm', withBorder: false}}>
+		<KbListPrimaryCardCore
+			schema={{p: 'md', shadow: 'sm', withBorder: false}}
+		>
 			{children}
-		</KbListPrimaryCard>
+		</KbListPrimaryCardCore>
 	);
 };
