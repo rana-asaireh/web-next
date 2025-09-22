@@ -5,12 +5,12 @@ import {
 } from '@settings/_lib/models/admin-access-requests.interface';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {createZodSchemaForVisibleFields} from '@bloovo/web-core/utils';
-import {UpdateAccessRequestStatusModal} from '@settings/admin-access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal';
+import {UpdateAccessRequestStatusModal} from '@settings/access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal';
 import {useTranslations} from 'next-intl';
 import {ReactElement} from 'react';
-import {getRejectAccessStatusInputSchema} from '@settings/_lib/utils/reject-access-status-schema';
+import {getAcceptAccessStatusInputSchema} from '@settings/_lib/utils/accept-access-status-schema';
 
-export const RejectAccessRequest = ({
+export const AcceptAccessRequest = ({
 	opened,
 	onClose,
 	status,
@@ -18,7 +18,7 @@ export const RejectAccessRequest = ({
 	onSuccess
 }: IAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const inputSchema = getRejectAccessStatusInputSchema({t});
+	const inputSchema = getAcceptAccessStatusInputSchema({t});
 	const methods = useForm<IRejectAccessRequestStatus>({
 		resolver: zodResolver(
 			createZodSchemaForVisibleFields({

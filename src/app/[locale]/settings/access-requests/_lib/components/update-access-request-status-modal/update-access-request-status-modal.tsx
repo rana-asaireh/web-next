@@ -16,7 +16,7 @@ import {
 } from '@/app/[locale]/settings/_lib/models/admin-access-requests.interface';
 import {FormProvider, SubmitHandler} from 'react-hook-form';
 import {useAcceptRejectAccess} from '@settings/_lib/hooks/useAcceptRejectAccess';
-import {UpdateAccessRequestStatusModalFooter} from '@settings/admin-access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal-footer';
+import {UpdateAccessRequestStatusModalFooter} from '@settings/access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal-footer';
 
 export const UpdateAccessRequestStatusModal = ({
 	opened,

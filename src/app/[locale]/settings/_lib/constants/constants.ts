@@ -3,7 +3,7 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	ADMIN_ACCESS_REQUESTS: '/settings/admin-access-requests'
+	ADMIN_ACCESS_REQUESTS: '/settings/access-requests'
 };
 
 export const LOOKUPS = {
