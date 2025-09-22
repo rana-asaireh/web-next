@@ -48,6 +48,7 @@ const DictionaryTableActions = ({
 						color={LAYOUT_COLORS.HEADING}
 						icon={IconPencilMinus}
 						onClick={openEditDictionaryModal}
+						wrapperSize="35px"
 					/>
 				</KbProtected>
 				<KbProtected
@@ -57,6 +58,7 @@ const DictionaryTableActions = ({
 						color={LAYOUT_COLORS.DANGER_4}
 						icon={IconTrash}
 						onClick={openDeleteDictionaryModal}
+						wrapperSize="35px"
 					/>
 				</KbProtected>
 			</Flex>
