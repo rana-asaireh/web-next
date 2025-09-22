@@ -1,15 +1,13 @@
 import {getDictionaryTableHeadSchema} from '@settings/_lib/utils/dictionary-schema';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
-import {useMantineTheme} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {KbTable} from '@bloovo/web-core/ui';
+import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 
 const DictionaryTable = ({
 	isLoading
 }: {
 	isLoading: boolean;
 }): React.ReactNode => {
-	const theme = useMantineTheme();
 	const t = useTranslations('settings_dictionary');
 	const {getDictionaryTableBodyData, dictionaryData} = useDictionary();
 	const {docs} = dictionaryData || {
@@ -30,11 +28,6 @@ const DictionaryTable = ({
 			withColumnBorders={false}
 			striped={true}
 			stripedColor="body.1"
-			styles={{
-				th: {
-					backgroundColor: theme.colors.primary[0]
-				}
-			}}
 		/>
 	);
 };
