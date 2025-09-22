@@ -3,12 +3,12 @@ import EditTranslationDictionaryItemForm from '@settings/_lib/components/diction
 import {useTranslations} from 'next-intl';
 import {IDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {IconPencilMinus, IconTrash} from '@tabler/icons-react';
-import {Flex} from '@mantine/core';
+import {Flex, Text} from '@mantine/core';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {KbCardActionButton} from '@bloovo/web-core/ui';
-import {DICTIONARY_PERMISSIONS} from '../../../permissions/dictionary.permissions';
-import KbConfirmationModal from '@core-adapter/_lib/components/kb-confirmation-modal/kb-confirmation-modal';
+import {KbCardActionButton, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
+import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.permissions';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const DictionaryTableActions = ({
@@ -67,18 +67,25 @@ const DictionaryTableActions = ({
 					translationItem={translationItem}
 				/>
 			)}
-			{isDeletedDictionaryModalOpen && (
-				<KbConfirmationModal
-					opened={isDeletedDictionaryModalOpen}
-					onClose={closeDeleteDictionaryModal}
-					onConfirm={deleteTranslationItem}
-					title={tCore('delete')}
-					message={t('delete_dictionary_content')}
-					modalType="danger"
-					isLoading={isLoadingFormDictionary}
-					closeLabel={tCore('close')}
-				/>
-			)}
+			{/* {isDeletedDictionaryModalOpen && ( */}
+			<KbModal
+				opened={isDeletedDictionaryModalOpen}
+				setOpened={(opened) => !opened && closeDeleteDictionaryModal()}
+				onCloseModal={closeDeleteDictionaryModal}
+				onSubmitClick={deleteTranslationItem}
+				isModalFooterDisabled={isLoadingFormDictionary}
+				allowedUserTypes={[]}
+				modalSchema={{
+					title: tCore('delete'),
+					type: MODAL_TYPE.DANGER as TypeModal,
+					closeLabel: tCore('close'),
+					size: 'md',
+					closeIcon: true
+				}}
+			>
+				<Text size="sm">{t('delete_dictionary_content')}</Text>
+			</KbModal>
+			{/* )} */}
 		</>
 	);
 };

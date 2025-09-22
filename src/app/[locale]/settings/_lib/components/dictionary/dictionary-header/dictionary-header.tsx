@@ -1,7 +1,6 @@
 'use client';
 
 import {Flex} from '@mantine/core';
-import {useMediaQuery} from '@mantine/hooks';
 import {
 	getAddNewDictionaryButtonSchema,
 	getSyncDictionaryButtonSchema
@@ -11,6 +10,7 @@ import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 const DictionaryHeader = ({
 	onClickAddButton
@@ -19,7 +19,7 @@ const DictionaryHeader = ({
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const {isLoadingSyncDictionary, syncTranslation} = useDictionary();
-	const isMd = useMediaQuery('(max-width: 768px)');
+	const {isMediumScreen} = useScreen();
 
 	return (
 		<Flex
@@ -42,7 +42,7 @@ const DictionaryHeader = ({
 						schema={{
 							...getSyncDictionaryButtonSchema({
 								t,
-								fullWidth: isMd
+								fullWidth: isMediumScreen
 							}),
 							loading: isLoadingSyncDictionary,
 							variant: 'light'
@@ -57,7 +57,7 @@ const DictionaryHeader = ({
 					<KbButton
 						schema={getAddNewDictionaryButtonSchema({
 							t,
-							fullWidth: isMd
+							fullWidth: isMediumScreen
 						})}
 						onClick={onClickAddButton}
 					/>
