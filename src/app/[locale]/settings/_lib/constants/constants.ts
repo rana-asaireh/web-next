@@ -32,7 +32,7 @@ export const USERS_SETTINGS_ROUTES = {
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ACCESS_REQUESTS: '/admin/access-requests',
+	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',

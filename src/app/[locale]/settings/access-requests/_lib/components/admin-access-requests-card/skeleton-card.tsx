@@ -1,12 +1,11 @@
-import {KbPrimaryCard} from '@/app/[locale]/(core-adapter)/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Box, Flex, Grid, Group, Skeleton, Stack} from '@mantine/core';
-
 import {ReactElement} from 'react';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 export const SkeletonCard = (): ReactElement[] => {
 	return Array.from({length: 10}).map((_, idx) => (
 		<Grid.Col key={idx} span={{base: 12, md: 6}}>
-			<KbPrimaryCard>
+			<KbListPrimaryCard>
 				<Flex justify="space-between" align="center" wrap="wrap">
 					<Group gap="sm">
 						<Box
@@ -41,7 +40,7 @@ export const SkeletonCard = (): ReactElement[] => {
 						</Flex>
 					</Group>
 				</Flex>
-			</KbPrimaryCard>
+			</KbListPrimaryCard>
 		</Grid.Col>
 	));
 };

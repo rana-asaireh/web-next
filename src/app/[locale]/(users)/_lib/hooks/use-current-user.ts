@@ -78,7 +78,6 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
-		loading: loadingLightData || loadingFullData,
-		fetchUserLightData
+		loading: loadingLightData || loadingFullData
 	};
 };
