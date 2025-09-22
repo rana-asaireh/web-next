@@ -1,0 +1,11 @@
+.mantine-Table-th{
+    background-color: var(--mantine-color-primary-0);
+}
+
+.mantine-Table-th:first-child{
+    border-top-left-radius: var(--mantine-radius-lg);
+}
+
+.mantine-Table-th:last-child{
+    border-top-right-radius: var(--mantine-radius-lg);
+}
