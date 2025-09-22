@@ -6,8 +6,6 @@ import {SUPER_ADMIN} from '../constants/user-roles.constant';
 import {IAdminUserData} from '../models/user-data.interface';
 import {USER_PERMISSIONS} from '../constants/user-permissions.constant';
 
-//SETUP:: Implement your own user types
-
 /**
  * Utility methods to check the user's type.
  *
