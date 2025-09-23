@@ -27,8 +27,8 @@ export const UpdateAccessRequestStatusModal = ({
 	inputSchema
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const {onSubmit, loading, error} = useAcceptRejectAccess();
 	const isRejected = status === EAccessRequestStatus.REJECTED;
+	const {onSubmit, loading, error} = useAcceptRejectAccess({t, isRejected});
 
 	const modalTitle = isRejected
 		? t('reject_title_modal')

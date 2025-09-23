@@ -45,7 +45,7 @@ export const AdminAccessRequestsList: FC = () => {
 						options={statusOptions}
 						revalidateApiKey={ADMIN_ACCESS_REQUESTS_API.LIST}
 						name={'request_status'}
-						defaultSelectedValue={'all'}
+						defaultSelectedValue="null"
 					/>
 				}
 			>

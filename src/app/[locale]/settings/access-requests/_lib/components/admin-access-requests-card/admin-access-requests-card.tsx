@@ -6,7 +6,8 @@ import {
 	Stack,
 	Text,
 	ThemeIcon,
-	Tooltip
+	Tooltip,
+	Typography
 } from '@mantine/core';
 import {
 	EAccessRequestStatus,
@@ -27,12 +28,13 @@ export const AdminAccessRequestsCard = ({
 	const {admin, status, created_at, _id} = item || {};
 	const {email, full_name} = admin || {};
 	const {status: accessStatus, reason} = status || {};
+	const fullNameAndEmail = `${full_name} - ${email}`;
 	const t = useTranslations('access_requests');
 
 	return (
-		<Grid.Col key={_id} span={{base: 12, md: 6}}>
+		<Grid.Col key={_id} span={{base: 12, md: 6}} h={'100%'}>
 			<KbListPrimaryCard>
-				<Flex justify="space-between" align="center" wrap="wrap">
+				<Flex justify="space-between" align="center" h={'100%'}>
 					<Group gap="sm">
 						<ThemeIcon
 							color="var(--mantine-color-primary-5)"
@@ -45,9 +47,7 @@ export const AdminAccessRequestsCard = ({
 							/>
 						</ThemeIcon>
 						<Stack gap={0}>
-							<Text fw={500}>
-								{full_name} - {email}
-							</Text>
+							<Text fw={500}>{fullNameAndEmail}</Text>
 							<Group gap={2}>
 								<Text size="sm">{t('created_on')}</Text>
 								<KbDatePreview
@@ -60,19 +60,12 @@ export const AdminAccessRequestsCard = ({
 					<Group gap="xs">
 						{accessStatus !== EAccessRequestStatus.PENDING ? (
 							<Tooltip label={reason || ''}>
-								<Text
-									variant="gradient"
-									gradient={{
-										from: statusColors[
-											item?.status?.status
-										],
-										to: statusColors[item?.status?.status],
-										deg: 0
-									}}
+								<Typography
+									c={statusColors[item?.status?.status]}
 									fw={500}
 								>
 									{t(accessStatus)}
-								</Text>
+								</Typography>
 							</Tooltip>
 						) : (
 							canUpdateStatus &&
