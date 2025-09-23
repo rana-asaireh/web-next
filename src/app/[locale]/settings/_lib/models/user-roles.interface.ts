@@ -44,8 +44,6 @@ export interface IUserRole {
 
 export interface IUserRolesCardProps {
 	role: IUserRolesItemGetModel;
-	onClickDelete: (role: IUserRolesItemGetModel) => void;
-	onClickRestore: (role: IUserRolesItemGetModel) => void;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
 }
 
@@ -58,14 +56,10 @@ export interface IUserRolesCardActionsProps {
 	fixed: boolean;
 	deleted: boolean;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
-	onClickDelete: (role: IUserRolesItemGetModel) => void;
-	onClickRestore: (role: IUserRolesItemGetModel) => void;
 }
 
 export interface IUserRolesListProps {
 	userRolesListData: IUserRolesList | undefined;
-	onClickDelete: (role: IUserRolesItemGetModel) => void;
-	onClickRestore: (role: IUserRolesItemGetModel) => void;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
 	isLoading: boolean;
 }
@@ -77,8 +71,6 @@ export interface IUseUserRolesList {
 }
 
 export interface IUseUserRolesActions {
-	onClickDelete: (role: IUserRolesItemGetModel) => void;
-	onClickRestore: (role: IUserRolesItemGetModel) => void;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
 	roleToDelete: IUserRolesItemGetModel | null;
 	roleToRestore: IUserRolesItemGetModel | null;
@@ -87,6 +79,5 @@ export interface IUseUserRolesActions {
 	onConfirmDelete: () => void;
 	onConfirmRestore: () => void;
 	onCloseDeleteModal: () => void;
-	onCloseRestoreModal: () => void;
 	onClickAddButton: () => void;
 }

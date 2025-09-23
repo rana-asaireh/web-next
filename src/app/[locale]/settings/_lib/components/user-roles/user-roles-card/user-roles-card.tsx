@@ -11,12 +11,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
-const UserRolesCard = ({
-	role,
-	onClickDelete,
-	onClickEdit,
-	onClickRestore
-}: IUserRolesCardProps): ReactNode => {
+const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
 	const locale = useLocale();
 
 	return (
@@ -42,8 +37,6 @@ const UserRolesCard = ({
 					fixed={role.fixed}
 					deleted={role.deleted}
 					onClickEdit={onClickEdit}
-					onClickDelete={onClickDelete}
-					onClickRestore={onClickRestore}
 				/>
 			</Box>
 		</KbListPrimaryCard>
