@@ -18,12 +18,6 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 	const [roleToRestore, setRoleToRestore] =
 		useState<IUserRolesItemGetModel | null>(null);
 
-	const onClickDelete = (role: IUserRolesItemGetModel) => {
-		setRoleToDelete(role);
-	};
-	const onClickRestore = (role: IUserRolesItemGetModel) => {
-		setRoleToRestore(role);
-	};
 	const onClickEdit = (_role: IUserRolesItemGetModel) => {
 		// TODO: will implement edit logic later
 	};
@@ -74,13 +68,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		setRoleToDelete(null);
 	};
 
-	const onCloseRestoreModal = () => {
-		setRoleToRestore(null);
-	};
-
 	return {
-		onClickDelete,
-		onClickRestore,
 		onClickEdit,
 		roleToDelete,
 		roleToRestore,
@@ -89,7 +77,6 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		onConfirmDelete,
 		onConfirmRestore,
 		onCloseDeleteModal,
-		onCloseRestoreModal,
 		onClickAddButton
 	};
 };

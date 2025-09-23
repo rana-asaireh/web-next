@@ -15,8 +15,7 @@ const RolesPage = (): React.ReactNode => {
 			defaultStatus: RECORD_STATUS_OPTIONS.ACTIVE
 		});
 
-	const {onClickDelete, onClickRestore, onClickEdit, onClickAddButton} =
-		useUserRolesActions();
+	const {onClickEdit, onClickAddButton} = useUserRolesActions();
 
 	return (
 		<>
@@ -34,8 +33,6 @@ const RolesPage = (): React.ReactNode => {
 			>
 				<UserRolesList
 					userRolesListData={userRolesListData}
-					onClickDelete={onClickDelete}
-					onClickRestore={onClickRestore}
 					onClickEdit={onClickEdit}
 					isLoading={isLoadingUserRolesList}
 				/>
