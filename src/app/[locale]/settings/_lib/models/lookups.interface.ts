@@ -74,6 +74,7 @@ export interface ILookup extends IKbListCardItem {
 	coordinator_phone_number?: string;
 	coordinator_name?: string;
 	cc_stakeholders?: string[];
+	deleted?: boolean;
 }
 
 export interface ILookupBase {
@@ -240,7 +241,7 @@ export interface IUseDropdownValuesActionsProps {
 }
 
 export interface ISharedLookupItemProps {
-	item: ILookup & {deleted: boolean};
+	item: ILookup;
 	icon?: ReactNode;
 	iconImageSrc?: string;
 	title?: string;

@@ -2,7 +2,7 @@
 
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {KbBlockquoteMessage, KbModal} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
@@ -10,7 +10,7 @@ import useDropdownItemActions from '@settings/_lib/hooks/use-dropdown-item-actio
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
-import LookupsFormModalFooter from '../lookups-form-modal-footer/lookups-form-modal-footer';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 const EditLookupsItemForm = ({
 	close,
@@ -54,16 +54,16 @@ const EditLookupsItemForm = ({
 			<KbModal
 				modalSchema={{
 					size: 'md',
-					growSubmitButtons: true,
 					submitLabel: t('save_changes'),
 					closeLabel: t('cancel'),
 					closeIcon: true,
 					title: t('update'),
-					footer: LookupsFormModalFooter
+					growSubmitButtons: false
 				}}
 				isModalFooterDisabled={loading}
 				opened={opened}
 				setOpened={close}
+				onCloseModal={close}
 				onSubmitClick={methods.handleSubmit(
 					handleEditLookupItem,
 					handleFormErrors

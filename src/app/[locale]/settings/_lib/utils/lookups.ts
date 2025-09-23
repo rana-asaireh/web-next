@@ -138,7 +138,8 @@ export const getSharedLookupItemProps = ({
 	return {
 		item: {
 			...item,
-			deleted: isDeletedLookupItem
+			canDeleted: !isDeletedLookupItem,
+			canRestore: isDeletedLookupItem
 		},
 		icon,
 		iconImageSrc: itemImage,
