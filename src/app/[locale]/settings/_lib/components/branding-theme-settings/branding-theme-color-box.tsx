@@ -14,15 +14,15 @@ import {
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import React, {ReactNode} from 'react';
-import type {IBrandingThemeColorBoxProps} from '@settings/_lib/models/branding-theme';
 import {useBrandingThemeColorBox} from '@settings/_lib/hooks/use-branding-theme-color-box';
+import {IBrandingThemeColorBoxProps} from '@settings/_lib/models/branding-theme';
 
 /**
  * A component to display and pick a color for the theme settings.
  * @param {IBrandingThemeColorBoxProps} props - Component props.
  * @returns {ReactNode} The rendered component.
  */
-const ThemeColorBox = ({
+const BrandingThemeColorBox = ({
 	name,
 	title,
 	description
@@ -80,4 +80,4 @@ const ThemeColorBox = ({
 	);
 };
 
-export default ThemeColorBox;
+export default BrandingThemeColorBox;

@@ -8,8 +8,8 @@ import {ILogoAndThemeFormProps} from '@settings/_lib/models/branding-theme';
 import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import ThemeColorBox from './theme-color-box';
 import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/branding-theme.permissions';
+import BrandingThemeColorBox from './branding-theme-color-box';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	isSubmitting,
@@ -54,7 +54,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 							<SimpleGrid cols={{lg: 2}}>
 								{THEME_COLOR_SETTINGS.map(
 									({name, titleKey, descriptionKey}) => (
-										<ThemeColorBox
+										<BrandingThemeColorBox
 											key={name}
 											title={t(titleKey)}
 											description={t(descriptionKey)}
