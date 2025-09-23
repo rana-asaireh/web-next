@@ -12,7 +12,8 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	SETTINGS_ROUTES
 } from '@settings/_lib/constants/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -33,12 +34,12 @@ export const getSettingsSideMenuLinks = ({
 	if (!user) return [];
 
 	return [
-		// {
-		// 	label: t('user_roles'),
-		// 	route: USERS_SETTINGS_ROUTES.USER_ROLES,
-		// 	routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
-		// 	...ADMIN_SETTINGS_PERMISSIONS.isViewUserRolesSettingsPage()
-		// },
+		{
+			label: t('user_roles'),
+			route: SETTINGS_ROUTES.ROLES_SETTINGS,
+			routesToActivate: [SETTINGS_ROUTES.ROLES_SETTINGS],
+			...ADMIN_SETTINGS_PERMISSIONS.isViewUserRolesSettingsPage()
+		},
 		{
 			label: t('users'),
 			routesToActivate: [
