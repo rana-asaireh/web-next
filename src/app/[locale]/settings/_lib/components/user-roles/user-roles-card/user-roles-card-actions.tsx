@@ -50,7 +50,12 @@ const UserRolesCardActions = ({
 		<Flex justify="center">
 			<KbListSecondaryCardActions
 				requiredPermissions={requiredPermissions}
-				item={{...role, deleted, fixed, type: 'Role'}}
+				item={{
+					...role,
+					canDeleted: !deleted && !fixed,
+					canRestore: deleted && !fixed,
+					type: 'Role'
+				}}
 				allowedUserTypes={[]}
 				t={tOverride as unknown as typeof t}
 				onClickDeleteButton={({actionType, item: _item}) =>
