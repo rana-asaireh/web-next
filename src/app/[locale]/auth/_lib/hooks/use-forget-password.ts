@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {IForgetPasswordPayload} from '@auth/_lib/models/forget-password.interface';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';

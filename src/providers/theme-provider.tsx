@@ -8,7 +8,7 @@ import {ReactNode, useEffect, useMemo} from 'react';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {useRouter} from 'next/navigation';
 import {getSystemThemeColor} from '@theme/_lib/utils/theme';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 /**
  * ThemeProvider component that wraps the application and provides Mantine theme

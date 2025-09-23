@@ -1,5 +1,5 @@
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 export const redirectToExpiredLinkActiviationCheckpoint = ({
 	router

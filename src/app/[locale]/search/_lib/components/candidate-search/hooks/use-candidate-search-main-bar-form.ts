@@ -1,6 +1,6 @@
 import {useCallback, useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {IKbButton} from '@bloovo/web-core/ui';
 
 const useCandidateSearchMainBarForm = ({

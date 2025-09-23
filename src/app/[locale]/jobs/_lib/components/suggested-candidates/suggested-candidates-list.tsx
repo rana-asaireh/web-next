@@ -13,7 +13,7 @@ import {
 import SuggestedCandidateInfoCardWrapper from '@jobs/_lib/components/user-info-card/suggested-candidate-info-card-wrapper';
 import {useTranslations} from 'next-intl';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
+import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {
 	KbListPrimaryCard,
 	KbRing,

@@ -6,7 +6,7 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
-} from '@system-admin/_lib/constants/constants';
+} from '@system-admin/_lib/constants/routes.constants';
 
 export const getSystemFormBuilderSideMenuLinks = ({
 	t,
