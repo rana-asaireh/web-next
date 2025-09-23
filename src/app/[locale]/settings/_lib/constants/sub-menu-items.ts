@@ -33,12 +33,12 @@ export const getSettingsSideMenuLinks = ({
 	if (!user) return [];
 
 	return [
-		{
-			label: t('user_roles'),
-			route: USERS_SETTINGS_ROUTES.USER_ROLES,
-			routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewUserRolesSettingsPage()
-		},
+		// {
+		// 	label: t('user_roles'),
+		// 	route: USERS_SETTINGS_ROUTES.USER_ROLES,
+		// 	routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
+		// 	...ADMIN_SETTINGS_PERMISSIONS.isViewUserRolesSettingsPage()
+		// },
 		{
 			label: t('users'),
 			routesToActivate: [
