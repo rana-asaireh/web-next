@@ -231,7 +231,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			onClick: () => logout({router})
+			onClick: () => logout()
 		}
 	];
 };
