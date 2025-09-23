@@ -38,7 +38,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
-//SETUP:: Implement All Your Module routing guard here
 export const PROTECTED_ROUTES: IGuards = {
 	...JOBS_GUARD,
 	...USERS_GUARD,
