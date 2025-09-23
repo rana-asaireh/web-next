@@ -9,6 +9,7 @@ import {useSearchParams, useRouter} from 'next/navigation';
  * @param props.page - The current active page number.
  * @param props.pages - The total number of pages.
  * @param props.queryString - The base query string to append page numbers to.
+ * @param props.pageKey - The key for the current page in the query string.
  * @returns A React node representing the pagination UI.
  *
  * @example
