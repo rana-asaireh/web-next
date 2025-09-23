@@ -25,7 +25,6 @@ const LogoAndThemePage = (): ReactNode => {
 			<LanguagesTabs onLanguageChange={handleLanguageChange} />
 			<Box mt="md">
 				<LogoAndThemeForm
-					websiteSettings={settings}
 					onSubmit={updateTheme}
 					isSubmitting={isSubmitting}
 					selectedLanguage={selectedLanguage}

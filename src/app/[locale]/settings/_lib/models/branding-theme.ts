@@ -7,11 +7,6 @@ export interface ILogoTranslations {
 	[key: string]: string | undefined;
 }
 
-export interface ILogoData {
-	logo?: string;
-	translations: ILogoTranslations;
-}
-
 export interface ILogoAndThemeFormValues {
 	favicon: string | null;
 	primary_color: string;
@@ -21,15 +16,14 @@ export interface ILogoAndThemeFormValues {
 	logo: string;
 }
 
-export interface IUpdateThemePayload
+export interface IUpdateBrandingThemePayload
 	extends Omit<ILogoAndThemeFormValues, 'logo'> {
 	logo: ILogoTheme | undefined;
 }
 
 export interface IUseLogoAndThemeFormProps {
-	websiteSettings?: IWebsiteSettings;
 	selectedLanguage?: string;
-	onSubmit: ({data}: {data: IUpdateThemePayload}) => void;
+	onSubmit: ({data}: {data: IUpdateBrandingThemePayload}) => void;
 }
 export interface IUseLogoAndThemeForm {
 	methods: UseFormReturn<ILogoAndThemeFormValues>;
@@ -41,22 +35,19 @@ export interface IUseLogoAndThemeForm {
 	shouldRenderFavicon: ({name}: {name: string}) => boolean;
 }
 
-export interface ILogoAndThemeFormProps {
-	websiteSettings?: IWebsiteSettings;
+export interface ILogoAndThemeFormProps extends IUseLogoAndThemeFormProps {
 	isSubmitting?: boolean;
-	selectedLanguage?: string;
-	onSubmit: ({data}: {data: IUpdateThemePayload}) => void;
 }
 
 export interface IUseLogoAndTheme {
 	settings: IWebsiteSettings | undefined;
 	isSubmitting: boolean;
 	selectedLanguage: string | undefined;
-	updateTheme: ({data}: {data: IUpdateThemePayload}) => Promise<void>;
+	updateTheme: ({data}: {data: IUpdateBrandingThemePayload}) => Promise<void>;
 	handleLanguageChange: ({languageAbbr}: {languageAbbr: string}) => void;
 }
 
-export interface IThemeColorBoxProps {
+export interface IBrandingThemeColorBoxProps {
 	title: string;
 	description: string;
 	value?: string;
@@ -64,7 +55,7 @@ export interface IThemeColorBoxProps {
 	name: string;
 }
 
-export interface IUseThemeColorBox {
+export interface IUseBrandingThemeColorBox {
 	value: string;
 	popoverOpened: boolean;
 	setPopoverOpened: (opened: boolean) => void;

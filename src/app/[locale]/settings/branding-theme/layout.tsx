@@ -1,15 +1,13 @@
-'use client';
-
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import React from 'react';
 import {Stack} from '@mantine/core';
-import ThemeSettingsTabs from '../_lib/components/branding-theme-settings/theme-settings-tabs';
+import BrandingAndThemeSettingsTabs from '../_lib/components/branding-theme-settings/branding-theme-settings-tabs';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	return (
-		<KbListPrimaryCard schema={{shadow: 'none', bd: 'none'}}>
+		<KbListPrimaryCard>
 			<Stack gap="md">
-				<ThemeSettingsTabs />
+				<BrandingAndThemeSettingsTabs />
 				{children}
 			</Stack>
 		</KbListPrimaryCard>

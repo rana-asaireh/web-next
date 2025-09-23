@@ -15,8 +15,8 @@ import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters
 import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
+import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessThemeSettings} from './guards/theme-settings.guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>

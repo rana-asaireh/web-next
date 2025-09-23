@@ -1,3 +1,5 @@
+'use client';
+
 import {KbListPrimaryCard as KbListPrimaryCardCore} from '@bloovo/web-core/ui';
 import React, {ReactNode} from 'react';
 

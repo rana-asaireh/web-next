@@ -128,8 +128,8 @@
 		"deleted_successfully_message":"تم حذف العبارة بنجاح.",
 		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
 	},
-	"theme_settings": {
-		"theme_settings": "إعدادات السمة",
+	"branding_theme_settings": {
+		"branding_theme_settings": "إعدادات السمة",
 		"you_should_upload": "الشعار للغة المعتمدة مطلوب",
 		"branding_theme": "العلامة التجارية والموضوع",
 		"logo_and_theme": "الشعار و القالب",

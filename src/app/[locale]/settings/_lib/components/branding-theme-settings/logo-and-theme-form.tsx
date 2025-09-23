@@ -4,15 +4,14 @@ import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {Flex, Grid, GridCol, SimpleGrid} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {ILogoAndThemeFormProps} from '@settings/_lib/models/theme';
+import {ILogoAndThemeFormProps} from '@settings/_lib/models/branding-theme';
 import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
-import {THEME_PERMISSIONS} from '@settings/_lib/permissions/theme.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import ThemeColorBox from './theme-color-box';
+import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/branding-theme.permissions';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
-	websiteSettings,
 	isSubmitting,
 	selectedLanguage,
 	onSubmit
@@ -24,7 +23,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 		t,
 		handleFormSubmit,
 		shouldRenderFavicon
-	} = useLogoAndThemeForm({websiteSettings, selectedLanguage, onSubmit});
+	} = useLogoAndThemeForm({selectedLanguage, onSubmit});
 
 	return (
 		<FormProvider {...methods}>
@@ -43,7 +42,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 							<GridCol
 								span={{md: isDefaultLanguage ? 6 : 12}}
 								key={schema.name}
-								className="mb-4"
+								h="250px"
 							>
 								<KbInputsRenderer inputSchema={schema} />
 							</GridCol>
@@ -52,7 +51,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 
 					{isDefaultLanguage && (
 						<GridCol span={12}>
-							<SimpleGrid cols={{lg: 2}} mt="md">
+							<SimpleGrid cols={{lg: 2}}>
 								{THEME_COLOR_SETTINGS.map(
 									({name, titleKey, descriptionKey}) => (
 										<ThemeColorBox
@@ -69,13 +68,16 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 				</Grid>
 
 				<KbProtected
-					requiredPermissions={THEME_PERMISSIONS.THEME_UPDATE}
+					requiredPermissions={
+						BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()
+							.requiredPermissions
+					}
 				>
 					<Flex mt="xl" justify="flex-end">
 						<KbButton
 							schema={{
 								type: 'submit',
-								label: t('theme_settings.update'),
+								label: t('branding_theme_settings.update'),
 								loading: isSubmitting,
 								disabled: isSubmitting,
 								size: 'lg',

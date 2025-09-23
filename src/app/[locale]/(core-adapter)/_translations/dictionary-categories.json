@@ -329,6 +329,17 @@
                     "name": "Shared Profile"
                 }
             }
+        },
+        {
+            "key": "branding_theme_settings",
+            "translations": {
+                "AR": {
+                    "name": "إعدادات العلامة التجارية"
+                },
+                "EN": {
+                    "name": "Branding Theme Settings"
+                }
+            }
         }
     ]
 }

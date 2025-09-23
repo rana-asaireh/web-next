@@ -14,36 +14,36 @@ import {
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import React, {ReactNode} from 'react';
-import type {IThemeColorBoxProps} from '@settings/_lib/models/theme';
-import {useThemeColorBox} from '@settings/_lib/hooks/use-theme-color-box';
+import type {IBrandingThemeColorBoxProps} from '@settings/_lib/models/branding-theme';
+import {useBrandingThemeColorBox} from '@settings/_lib/hooks/use-branding-theme-color-box';
 
 /**
  * A component to display and pick a color for the theme settings.
- * @param {IThemeColorBoxProps} props - Component props.
+ * @param {IBrandingThemeColorBoxProps} props - Component props.
  * @returns {ReactNode} The rendered component.
  */
 const ThemeColorBox = ({
 	name,
 	title,
 	description
-}: IThemeColorBoxProps): ReactNode => {
+}: IBrandingThemeColorBoxProps): ReactNode => {
 	const {
 		value,
 		popoverOpened,
 		setPopoverOpened,
 		onColorChange,
 		toggleColorPicker
-	} = useThemeColorBox({name});
+	} = useBrandingThemeColorBox({name});
 
 	return (
 		<KbListPrimaryCard schema={{shadow: 'none', p: 'md'}}>
 			<Flex justify="space-between" wrap="nowrap" gap="lg">
-				<Stack gap="md">
+				<Stack gap="xs">
 					<Title order={6}>{title}</Title>
 					<Text size="sm" c={LAYOUT_COLORS.SUB_HEADING} fs="italic">
 						{description}
 					</Text>
-					<Text size="sm" c={LAYOUT_COLORS.SUB_HEADING}>
+					<Text size="md" mt="md" c={LAYOUT_COLORS.SUB_HEADING}>
 						{value}
 					</Text>
 				</Stack>
@@ -63,9 +63,7 @@ const ThemeColorBox = ({
 							bg={value}
 							bd="1px solid var(--mantine-color-gray-3)"
 							onClick={toggleColorPicker}
-							style={{
-								cursor: 'pointer'
-							}}
+							className="cursor-pointer"
 						/>
 					</PopoverTarget>
 					<PopoverDropdown>

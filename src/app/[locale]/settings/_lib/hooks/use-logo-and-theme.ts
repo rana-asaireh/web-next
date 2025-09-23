@@ -5,9 +5,9 @@ import {useTranslations} from 'next-intl';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {
-	IUpdateThemePayload,
+	IUpdateBrandingThemePayload,
 	IUseLogoAndTheme
-} from '@settings/_lib/models/theme';
+} from '@settings/_lib/models/branding-theme';
 import {THEME_API_URLS} from '../constants/api';
 import {useWebsiteSettings} from './use-website-settings';
 
@@ -18,10 +18,9 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 		string | undefined
 	>(undefined);
 	const {setErrors, resetErrors} = useError();
-
 	const {settings, reValidateWebsiteSettings} = useWebsiteSettings();
 
-	const updateTheme = async ({data}: {data: IUpdateThemePayload}) => {
+	const updateTheme = async ({data}: {data: IUpdateBrandingThemePayload}) => {
 		setIsSubmitting(true);
 		resetErrors();
 		try {
@@ -33,7 +32,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 			reValidateWebsiteSettings();
 			showSuccessToast({
 				t,
-				title: t('theme_settings.theme_updated_successfully'),
+				title: t('branding_theme_settings.theme_updated_successfully'),
 				message: ''
 			});
 		} catch (error) {

@@ -6,15 +6,16 @@ import {
 	ILogoAndThemeFormValues,
 	IUseLogoAndThemeFormProps,
 	IUseLogoAndThemeForm
-} from '@settings/_lib/models/theme';
+} from '@settings/_lib/models/branding-theme';
 import {useLanguages} from './use-languages';
 import {ILogoTheme} from '../models/website-settings.interface';
+import {useWebsiteSettings} from './use-website-settings';
 
 export const useLogoAndThemeForm = ({
-	websiteSettings,
 	selectedLanguage,
 	onSubmit
 }: IUseLogoAndThemeFormProps): IUseLogoAndThemeForm => {
+	const {settings: websiteSettings} = useWebsiteSettings();
 	const t = useTranslations();
 	const {defaultLanguage} = useLanguages();
 	const [formLogo, setFormLogo] = useState<
@@ -85,17 +86,19 @@ export const useLogoAndThemeForm = ({
 	useEffect(() => {
 		if (!selectedLanguage) return;
 
-		setFormLogo((prev = {}) => {
-			const currentLogo = prev[selectedLanguage];
-			const newLogo = logo ?? '';
+		setFormLogo((prevLogo) => {
+			const currentLogo = prevLogo?.[selectedLanguage];
+			const updatedLogo = logo ?? '';
 
-			if (currentLogo === newLogo) return prev;
-
-			return {...prev, [selectedLanguage]: newLogo};
+			return currentLogo === updatedLogo
+				? prevLogo
+				: {...prevLogo, [selectedLanguage]: updatedLogo};
 		});
 	}, [logo]);
 
-	const prepareLogoData = (): ILogoTheme | undefined => {
+	const prepareLogoData = (
+		formLogo: Record<string, string>
+	): ILogoTheme | undefined => {
 		const logoObject = {...websiteSettings?.logo} as ILogoTheme;
 		if (logoObject) {
 			// Use all values from formLogo for translations
@@ -127,7 +130,7 @@ export const useLogoAndThemeForm = ({
 		if (!logoValue || logoValue === '') {
 			methods.setError('logo', {
 				type: 'manual',
-				message: t('theme_settings.you_should_upload')
+				message: t('branding_theme_settings.you_should_upload')
 			});
 
 			return true;
@@ -137,7 +140,7 @@ export const useLogoAndThemeForm = ({
 	};
 
 	const handleFormSubmit = ({data}: {data: ILogoAndThemeFormValues}) => {
-		const logo = prepareLogoData();
+		const logo = prepareLogoData({...formLogo});
 		const hasError = setDefaultLanguageLogoError();
 		if (hasError) {
 			return;

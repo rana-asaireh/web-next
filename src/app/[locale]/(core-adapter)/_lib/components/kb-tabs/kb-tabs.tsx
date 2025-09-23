@@ -1,11 +1,10 @@
-import {KbTabs as MainKbTabs} from '@bloovo/web-core/ui';
+import {IKbTabsProps, KbTabs as MainKbTabs} from '@bloovo/web-core/ui';
 import {memo, ReactNode} from 'react';
 import classes from '@core-adapter/_lib/components/kb-tabs/styles/kb-tabs.module.css';
 import {TabsProps, TabsTabProps} from '@mantine/core';
 import {useRouter} from 'next/navigation';
-import {IKbTabsProps} from './models/kb-tabs.interface';
 
-export const KbTabs = ({
+const KbTabs = ({
 	tabs,
 	tabsWrapperSchema,
 	tabSchema,

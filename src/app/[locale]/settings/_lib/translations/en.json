@@ -127,8 +127,8 @@
 		"deleted_successfully_message":"Phrase has been deleted successfully.",
 		"synced_successfully_message":"Translations have been synced successfully."
 	},
-	"theme_settings": {
-		"theme_settings": "Theme Settings",
+	"branding_theme_settings": {
+		"branding_theme_settings": "Theme Settings",
 		"you_should_upload": "logo for the default language is required",
 		"branding_theme": "Branding & Theme",
 		"logo_and_theme": "Logo & Theme",

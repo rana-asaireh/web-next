@@ -5,10 +5,10 @@ import {
 } from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {MIME_TYPES} from '@mantine/dropzone';
 import {THEME_SETTINGS_ROUTES} from '../constants/constants';
-import {IThemeTabsProps} from '../models/theme';
+import {IThemeTabsProps} from '../models/branding-theme';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 
 export const getLogoAndThemeInputSchema = ({
 	t
@@ -19,10 +19,9 @@ export const getLogoAndThemeInputSchema = ({
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
 			name: 'logo',
-			label: t('theme_settings.logo'),
-			description: t('theme_settings.upload_high_quality_photo'),
-			accept: [MIME_TYPES.jpeg, MIME_TYPES.png],
-			multiple: false,
+			label: t('branding_theme_settings.logo'),
+			description: t('branding_theme_settings.upload_high_quality_photo'),
+			accept: IMAGE_MIME_TYPES,
 			fileApiConfig: FILE_API_CONFIG,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
@@ -34,13 +33,12 @@ export const getLogoAndThemeInputSchema = ({
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
 			name: 'favicon',
-			label: t('theme_settings.fav_icon'),
-			description: t('theme_settings.upload_square_photo'),
+			label: t('branding_theme_settings.fav_icon'),
+			description: t('branding_theme_settings.upload_square_photo'),
 			fileApiConfig: FILE_API_CONFIG,
-			accept: [MIME_TYPES.jpeg, MIME_TYPES.png],
+			accept: IMAGE_MIME_TYPES,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
-			multiple: false,
 			dropzoneProps: {
 				maxSize: 5,
 				deleteOnSubmit: true
@@ -49,7 +47,7 @@ export const getLogoAndThemeInputSchema = ({
 	];
 };
 
-export const getThemeTabs = ({
+export const getBrandingAndThemeTabs = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -57,12 +55,12 @@ export const getThemeTabs = ({
 	return [
 		{
 			value: 'logo-and-theme',
-			label: t('theme_settings.logo_and_theme'),
+			label: t('branding_theme_settings.logo_and_theme'),
 			path: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
 		},
 		{
 			value: 'website-social-media',
-			label: t('theme_settings.website_social_media'),
+			label: t('branding_theme_settings.website_social_media'),
 			path: THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
 		}
 	];

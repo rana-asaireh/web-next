@@ -1,13 +1,17 @@
 import {useCallback, useState} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
-import type {IUseThemeColorBox} from '@settings/_lib/models/theme';
+import type {IUseBrandingThemeColorBox} from '@settings/_lib/models/branding-theme';
 
 /**
- * Custom hook to manage the state and logic for the ThemeColorBox component.
+ * Custom hook to manage the state and logic for the BrandingThemeColorBox component.
  * @param {string} name - The name of the form field.
- * @returns {IUseThemeColorBox} The state and handlers for the color box.
+ * @returns {IUseBrandingThemeColorBox} The state and handlers for the color box.
  */
-export const useThemeColorBox = ({name}: {name: string}): IUseThemeColorBox => {
+export const useBrandingThemeColorBox = ({
+	name
+}: {
+	name: string;
+}): IUseBrandingThemeColorBox => {
 	const {setValue} = useFormContext();
 	const value = useWatch({name});
 	const [popoverOpened, setPopoverOpened] = useState(false);
