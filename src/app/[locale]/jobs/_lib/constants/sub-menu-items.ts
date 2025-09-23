@@ -1,7 +1,7 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {ADMIN_JOBS_ROUTES, JOBSEEKER_JOB_ROUTES} from './constants';
+import {ADMIN_JOBS_ROUTES, JOBSEEKER_JOB_ROUTES} from './routes.constants';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 import {JOBS_INTERVIEWS_PERMISSIONS} from '../permissions/jobs.interviews.permissions';

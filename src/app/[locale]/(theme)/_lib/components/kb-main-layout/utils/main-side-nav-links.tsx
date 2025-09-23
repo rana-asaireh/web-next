@@ -1,9 +1,4 @@
 import {
-	ADMIN_JOBS_ROUTES,
-	JOBS_ROUTES,
-	JOBSEEKER_JOB_ROUTES
-} from '@jobs/_lib/constants/constants';
-import {
 	IconArrowsExchange,
 	IconBriefcase,
 	IconBuilding,
@@ -21,26 +16,11 @@ import {
 	IconUser,
 	IconWorld
 } from '@tabler/icons-react';
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
-import {
-	ADMIN_SETTINGS_ROUTES,
-	JOBSEEKER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES,
-	USERS_SETTINGS_ROUTES
-} from '@settings/_lib/constants/constants';
-import {
-	ADMIN_DASHBOARD_ROUTES,
-	DASHBOARD_ROUTES
-} from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
-import {AGENCY_ROUTES} from '@agency/_lib/constants/constant';
-import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/constant';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
 import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
@@ -48,11 +28,31 @@ import {MULTI_EMPLOYER_PERMISSIONS} from '@multi-employer/_lib/permissions/multi
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {CANDIDATE_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
+import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
+import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 import {
+	DASHBOARD_ROUTES,
+	ADMIN_DASHBOARD_ROUTES
+} from '@dashboard/_lib/constants/routes.constants';
+import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
+import {
+	JOBSEEKER_SETTINGS_ROUTES,
+	ADMIN_SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES,
+	SETTINGS_ROUTES
+} from '@settings/_lib/constants/routes.constants';
+import {
+	SYSTEM_USER_ROUTES,
 	FORM_BUILDER_ROUTES,
-	SYSTEM_USER_CUSTOMIZATION_ROUTES,
-	SYSTEM_USER_ROUTES
-} from '@system-admin/_lib/constants/constants';
+	SYSTEM_USER_CUSTOMIZATION_ROUTES
+} from '@system-admin/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
