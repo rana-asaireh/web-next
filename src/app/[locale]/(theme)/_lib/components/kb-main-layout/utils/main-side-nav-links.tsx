@@ -79,7 +79,7 @@ export const getMainSideNavLinks = ({
 };
 
 export const mainSideNavLinksSystemUser = ({
-	t,
+	t
 }: {
 	t: ITranslateFunction;
 }): INavItem[] => {
@@ -235,7 +235,7 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.isViewDashboardPage(user),
+			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -246,7 +246,7 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS(user),
-			...JOBS_PERMISSIONS.isViewJobsPage({
+			...JOBS_PERMISSIONS.canViewJobsPage({
 				user
 			}),
 			routesToActivate: [
@@ -274,14 +274,14 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.isViewFolderPage()
+			...FOLDERS_PERMISSIONS.canViewFolderPage()
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			...AGENCY_PERMISSIONS.isViewAgencyPage({
+			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
 			})
@@ -290,14 +290,14 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			...CANDIDATE_SEARCH_PERMISSIONS.isViewCandidateSearchPage(),
+			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
 			routesToActivate: []
 		},
 		{
 			label: t('career_fair_events'),
 			route: CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST,
 			icon: IconSchool,
-			...CAREER_FAIR_EVENTS_PERMISSIONS.isViewCareerFairEventsPage({
+			...CAREER_FAIR_EVENTS_PERMISSIONS.canViewCareerFairEventsPage({
 				user,
 				websiteSettings
 			}),
@@ -310,7 +310,7 @@ export const mainSideNavLinkAdminUser = ({
 				permissions: user?.permissions || []
 			}),
 			icon: IconBuilding,
-			...MULTI_EMPLOYER_PERMISSIONS.isViewMultiEmployerCompanyPage({
+			...MULTI_EMPLOYER_PERMISSIONS.canViewMultiEmployerCompanyPage({
 				user
 			}),
 			routesToActivate: []

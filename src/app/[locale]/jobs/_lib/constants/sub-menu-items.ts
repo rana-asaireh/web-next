@@ -21,25 +21,25 @@ export const getAdminJobsSideMenuLinks = ({
 			label: t('budget_vacancies'),
 			route: ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 			routesToActivate: [ADMIN_JOBS_ROUTES.BUDGET_VACANCIES],
-			...JOBS_PERMISSIONS.isViewBudgetVacanciesPage({user})
+			...JOBS_PERMISSIONS.canViewBudgetVacanciesPage({user})
 		},
 		{
 			label: t('budget_vacancy_approval'),
 			route: ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
 			routesToActivate: [ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL],
-			...JOBS_PERMISSIONS.isViewBudgetVacancyApprovalPage({user})
+			...JOBS_PERMISSIONS.canViewBudgetVacancyApprovalPage({user})
 		},
 		{
 			label: t('jobs_requisitions'),
 			route: ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS,
 			routesToActivate: [ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS],
-			...JOBS_PERMISSIONS.isViewJobsRequisitionsPage({user})
+			...JOBS_PERMISSIONS.canViewJobsRequisitionsPage({user})
 		},
 		{
 			label: t('published_jobs'),
 			route: ADMIN_JOBS_ROUTES.PUBLISHED_JOBS,
 			routesToActivate: [ADMIN_JOBS_ROUTES.PUBLISHED_JOBS],
-			...JOBS_PERMISSIONS.isViewPublishedJobsPage({user})
+			...JOBS_PERMISSIONS.canViewPublishedJobsPage({user})
 		},
 		{
 			label: t('interviews'),
@@ -52,19 +52,19 @@ export const getAdminJobsSideMenuLinks = ({
 				ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
 				ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED
 			],
-			...JOBS_PERMISSIONS.isViewInterviewsPage({user}),
+			...JOBS_PERMISSIONS.canViewInterviewsPage({user}),
 			subItems: [
 				{
 					label: t('upcoming_interviews'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING],
-					...JOBS_PERMISSIONS.isViewUpcomingInterviewsPage({user})
+					...JOBS_PERMISSIONS.canViewUpcomingInterviewsPage({user})
 				},
 				{
 					label: t('scheduled_interviews'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED],
-					...JOBS_PERMISSIONS.isViewScheduledInterviewsPage({user})
+					...JOBS_PERMISSIONS.canViewScheduledInterviewsPage({user})
 				},
 				{
 					label: t('suggested_dates_requests'),
@@ -72,7 +72,7 @@ export const getAdminJobsSideMenuLinks = ({
 					routesToActivate: [
 						ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES
 					],
-					...JOBS_PERMISSIONS.isViewSuggestedDatesRequestsPage({
+					...JOBS_PERMISSIONS.canViewSuggestedDatesRequestsPage({
 						user,
 						websiteSettings
 					})
@@ -81,13 +81,13 @@ export const getAdminJobsSideMenuLinks = ({
 					label: t('pending_interview_scheduling'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING],
-					...JOBS_PERMISSIONS.isViewPendingInterviewSchedulingPage()
+					...JOBS_PERMISSIONS.canViewPendingInterviewSchedulingPage()
 				},
 				{
 					label: t('completed_interviews'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED],
-					...JOBS_PERMISSIONS.isViewCompletedInterviewsPage({user})
+					...JOBS_PERMISSIONS.canViewCompletedInterviewsPage({user})
 				}
 			]
 		},
@@ -95,7 +95,7 @@ export const getAdminJobsSideMenuLinks = ({
 			label: t('shared_profiles'),
 			route: ADMIN_JOBS_ROUTES.SHARED_PROFILES,
 			routesToActivate: [],
-			...JOBS_PERMISSIONS.isViewSharedProfilesPage({user})
+			...JOBS_PERMISSIONS.canViewSharedProfilesPage({user})
 		},
 		{
 			label: t('shared_offers'),
@@ -105,7 +105,7 @@ export const getAdminJobsSideMenuLinks = ({
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES
 			],
-			...JOBS_PERMISSIONS.isViewSharedOffersPage({user}),
+			...JOBS_PERMISSIONS.canViewSharedOffersPage({user}),
 			subItems: [
 				{
 					label: t('offer_requisitions'),
@@ -129,7 +129,7 @@ export const getAdminJobsSideMenuLinks = ({
 			label: t('shared_applicants'),
 			route: ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
 			routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_APPLICANTS],
-			...JOBS_PERMISSIONS.isViewSharedApplicantsPage({user})
+			...JOBS_PERMISSIONS.canViewSharedApplicantsPage({user})
 		}
 	];
 };
@@ -146,7 +146,7 @@ export const getJobseekerJobsSideMenuLinks = ({
 		label: t('jobseeker_all_jobs'),
 		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS,
 		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS],
-		...JOBS_PERMISSIONS.isViewJobseekerAllJobsPage({
+		...JOBS_PERMISSIONS.canViewJobseekerAllJobsPage({
 			websiteSettings
 		})
 	},
@@ -154,7 +154,7 @@ export const getJobseekerJobsSideMenuLinks = ({
 		label: t('jobseeker_my_jobs'),
 		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_MY_JOBS,
 		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_MY_JOBS],
-		...JOBS_PERMISSIONS.isViewJobseekerMyJobsPage({
+		...JOBS_PERMISSIONS.canViewJobseekerMyJobsPage({
 			websiteSettings
 		})
 	},
@@ -162,7 +162,7 @@ export const getJobseekerJobsSideMenuLinks = ({
 		label: t('jobseeker_referred_candidates'),
 		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_REFERRED_CANDIDATES,
 		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_REFERRED_CANDIDATES],
-		...JOBS_PERMISSIONS.isViewJobseekerReferredCandidatesPage({
+		...JOBS_PERMISSIONS.canViewJobseekerReferredCandidatesPage({
 			websiteSettings,
 			user
 		})
@@ -171,7 +171,7 @@ export const getJobseekerJobsSideMenuLinks = ({
 		label: t('jobseeker_suggested_jobs'),
 		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS,
 		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS],
-		...JOBS_PERMISSIONS.isViewJobseekerSuggestedJobsPage({
+		...JOBS_PERMISSIONS.canViewJobseekerSuggestedJobsPage({
 			websiteSettings
 		})
 	}

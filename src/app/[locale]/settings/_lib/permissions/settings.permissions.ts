@@ -11,10 +11,10 @@ import {
 } from '@users/_lib/utils/user-type';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
-	isViewUserRolesSettingsPage: (): IKbProtectedItem => ({
+	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
-	isViewUserSettingsPage: ({
+	canViewUserSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -33,7 +33,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewGrantedUsersSettingsPage: ({
+	canViewGrantedUsersSettingsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
@@ -44,10 +44,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible: !!delegation_feature
 		};
 	},
-	isViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
+	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
 	}),
-	isViewAccessRequestSettingsPage: ({
+	canViewAccessRequestSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -68,7 +68,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewHiringProgramsSettingsPage: ({
+	canViewHiringProgramsSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -87,10 +87,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewOrganizationSettingsPage: (): IKbProtectedItem => ({
+	canViewOrganizationSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ORG_STRUCTURE_LIST]
 	}),
-	isViewDropdownValuesPage: ({
+	canViewDropdownValuesPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -111,7 +111,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 					!isEmployerSystem({user}))
 		};
 	},
-	isViewExpectedMonthlySalarySettingsPage: ({
+	canViewExpectedMonthlySalarySettingsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
@@ -123,7 +123,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible: !!upload_cv_expected_salary_percentage_range_enabled
 		};
 	},
-	isViewCompaniesSettingsPage: ({
+	canViewCompaniesSettingsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
@@ -134,7 +134,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible: !!ENABLE_SHARE_WTIH_CLIENT_KEY
 		};
 	},
-	isViewContractTypeSettingsPage: ({
+	canViewContractTypeSettingsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
@@ -145,7 +145,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible: !!enable_contract_type
 		};
 	},
-	isViewInternalDatabasePage: ({
+	canViewInternalDatabasePage: ({
 		user,
 		websiteSettings
 	}: {
@@ -164,7 +164,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewMultiEmployerSettingsPage: ({
+	canViewMultiEmployerSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -173,7 +173,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible: isSiteManager({user}) && isSiteMangerSystem({user})
 		};
 	},
-	isViewBannedCandidatesSettingsPage: ({
+	canViewBannedCandidatesSettingsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
@@ -184,7 +184,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible: !!enable_banned_candidate_screen
 		};
 	},
-	isViewOfferSettingsPage: (): IKbProtectedItem => ({
+	canViewOfferSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.OFFER_LETTER_LIST,
 			USER_PERMISSIONS.OFFER_REQUISITION_CREATE,
@@ -193,10 +193,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			USER_PERMISSIONS.SALARY_BENEFITS_LIST
 		]
 	}),
-	isViewOfferLetterSettingsPage: (): IKbProtectedItem => ({
+	canViewOfferLetterSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST]
 	}),
-	isViewRoutingDocsSettingsPage: ({
+	canViewRoutingDocsSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -213,40 +213,40 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !!show_routing_docs
 		};
 	},
-	isViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
+	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
-	isViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({
+	canViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
 			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
 			USER_PERMISSIONS.SALARY_BENEFITS_LIST
 		]
 	}),
-	isViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
+	canViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
 	}),
-	isViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
+	canViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
 	}),
-	isViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
+	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
 	}),
-	isViewInterviewSettingsPage: (): IKbProtectedItem => ({
+	canViewInterviewSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.INTERVIEW_EXTRA_FIELDS_LIST,
 			USER_PERMISSIONS.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST
 		]
 	}),
-	isViewInterviewFieldSettingsPage: (): IKbProtectedItem => ({
+	canViewInterviewFieldSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.INTERVIEW_EXTRA_FIELDS_LIST]
 	}),
-	isViewInterviewFaceToFaceSettingsPage: (): IKbProtectedItem => ({
+	canViewInterviewFaceToFaceSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST
 		]
 	}),
-	isViewJobVacancySettingsPage: ({
+	canViewJobVacancySettingsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -266,7 +266,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !!job_vacancy_approver_cycle_enabled
 		};
 	},
-	isViewAlertTemplatesSettingsPage: ({
+	canViewAlertTemplatesSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -283,7 +283,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	isViewJobTemplatesSettingsPage: ({
+	canViewJobTemplatesSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -298,10 +298,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isSiteMangerSystem({user})
 		};
 	},
-	isViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
 	}),
-	isViewStagesBuilderSettingsPage: ({
+	canViewStagesBuilderSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -314,7 +314,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		],
 		isVisible: isSiteEmployer({user})
 	}),
-	isViewBrandingSettingsPage: ({
+	canViewBrandingSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -332,19 +332,19 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	isViewQuestionsBuilderPage: (): IKbProtectedItem => ({
+	canViewQuestionsBuilderPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.QUESTIONNAIRE_LIST]
 	}),
-	isViewEvaluationFormsPage: (): IKbProtectedItem => ({
+	canViewEvaluationFormsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LIST]
 	}),
-	isViewEvaluationFormLayoutsPage: (): IKbProtectedItem => ({
+	canViewEvaluationFormLayoutsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST]
 	}),
-	isViewEvaluationFormThemePage: (): IKbProtectedItem => ({
+	canViewEvaluationFormThemePage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_THEME_LIST]
 	}),
-	isViewInviewsSettingsPage: ({
+	canViewInviewsSettingsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -366,26 +366,26 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewSurveyBuilderPage: (): IKbProtectedItem => ({
+	canViewSurveyBuilderPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.SURVEY_LIST,
 			USER_PERMISSIONS.SURVEY_LAYOUTS_LIST,
 			USER_PERMISSIONS.SURVEY_THEME_LIST
 		]
 	}),
-	isViewSurveyBuilderListPage: (): IKbProtectedItem => ({
+	canViewSurveyBuilderListPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SURVEY_LIST]
 	}),
-	isViewSurveyBuilderLayoutPage: (): IKbProtectedItem => ({
+	canViewSurveyBuilderLayoutPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SURVEY_LAYOUTS_LIST]
 	}),
-	isViewSurveyBuilderThemePage: (): IKbProtectedItem => ({
+	canViewSurveyBuilderThemePage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SURVEY_THEME_LIST]
 	}),
-	isViewVisaManagementSettingsPage: (): IKbProtectedItem => ({
+	canViewVisaManagementSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST]
 	}),
-	isViewRemindersSettingsPage: ({
+	canViewRemindersSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -400,22 +400,22 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	isViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({
+	canViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_EXTRA_FIELDS_LIST]
 	}),
-	isViewExportableFieldsPage: (): IKbProtectedItem => ({
+	canViewExportableFieldsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
 	}),
-	isViewJobPostExportableFieldsPage: (): IKbProtectedItem => ({
+	canViewJobPostExportableFieldsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
 	}),
-	isViewJobApplicationExportableFieldsPage: (): IKbProtectedItem => ({
+	canViewJobApplicationExportableFieldsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
 	}),
-	isViewSortingCriteriaSettingsPage: (): IKbProtectedItem => ({
+	canViewSortingCriteriaSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SCORING_CRITERIA]
 	}),
-	isViewDictionarySettingsPage: ({
+	canViewDictionarySettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -430,10 +430,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	isViewAssessmentBuilderPage: (): IKbProtectedItem => ({
+	canViewAssessmentBuilderPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ASSESSMENTS_LIST]
 	}),
-	isViewAuditLogSettingsPage: ({
+	canViewAuditLogSettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -448,7 +448,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	isViewAuditSecuritySettingsPage: ({
+	canViewAuditSecuritySettingsPage: ({
 		user
 	}: {
 		user: IUserFullData;

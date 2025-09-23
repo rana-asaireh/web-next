@@ -39,7 +39,7 @@ const ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE: string[] = [
 ];
 
 export const DASHBOARD_PERMISSIONS = {
-	isViewDashboardPage: (user: IUserFullData): IKbProtectedItem => ({
+	canViewDashboardPage: (user: IUserFullData): IKbProtectedItem => ({
 		requiredPermissions: [
 			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
 			...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
@@ -52,17 +52,17 @@ export const DASHBOARD_PERMISSIONS = {
 		isVisible: isSiteManager({user}) || isSiteEmployer({user}),
 		requiredRoles: []
 	}),
-	isViewAdminDashboardJobAnalyticsPage: (): IKbProtectedItem => ({
+	canViewAdminDashboardJobAnalyticsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.DASHBOARD_VIEW,
 			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE
 		]
 	}),
-	isViewAdminDashboardCandidateAnalyticsPage: (): IKbProtectedItem => ({
+	canViewAdminDashboardCandidateAnalyticsPage: (): IKbProtectedItem => ({
 		requiredPermissions:
 			ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE
 	}),
-	isViewAdminDashboardJobRequisitionsPage: (): IKbProtectedItem => ({
+	canViewAdminDashboardJobRequisitionsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.DASHBOARD_VIEW,
 			...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE

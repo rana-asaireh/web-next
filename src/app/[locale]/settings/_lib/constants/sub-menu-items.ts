@@ -37,7 +37,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('user_roles'),
 			route: USERS_SETTINGS_ROUTES.USER_ROLES,
 			routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewUserRolesSettingsPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewUserRolesSettingsPage()
 		},
 		{
 			label: t('users'),
@@ -47,11 +47,11 @@ export const getSettingsSideMenuLinks = ({
 				USERS_SETTINGS_ROUTES.GROUP_USERS
 			],
 			requiredPermissions:
-				ADMIN_SETTINGS_PERMISSIONS.isViewUserSettingsPage({
+				ADMIN_SETTINGS_PERMISSIONS.canViewUserSettingsPage({
 					user,
 					websiteSettings
 				}).requiredPermissions,
-			...(ADMIN_SETTINGS_PERMISSIONS.isViewUserSettingsPage({
+			...(ADMIN_SETTINGS_PERMISSIONS.canViewUserSettingsPage({
 				user,
 				websiteSettings
 			}).isVisible && {
@@ -66,7 +66,7 @@ export const getSettingsSideMenuLinks = ({
 						label: t('granted_delegation'),
 						route: USERS_SETTINGS_ROUTES.GRANTED_USERS,
 						routesToActivate: [],
-						...ADMIN_SETTINGS_PERMISSIONS.isViewGrantedUsersSettingsPage(
+						...ADMIN_SETTINGS_PERMISSIONS.canViewGrantedUsersSettingsPage(
 							{
 								websiteSettings
 							}
@@ -76,7 +76,7 @@ export const getSettingsSideMenuLinks = ({
 						label: t('users_group'),
 						route: USERS_SETTINGS_ROUTES.GROUP_USERS,
 						routesToActivate: [],
-						...ADMIN_SETTINGS_PERMISSIONS.isViewUserGroupsSettingsPage()
+						...ADMIN_SETTINGS_PERMISSIONS.canViewUserGroupsSettingsPage()
 					}
 				]
 			})
@@ -85,7 +85,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('access_requests'),
 			route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewAccessRequestSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestSettingsPage({
 				user,
 				websiteSettings
 			})
@@ -94,7 +94,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('hiring_programs'),
 			route: ADMIN_SETTINGS_ROUTES.HIRING_PROGRAM,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.HIRING_PROGRAM],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewHiringProgramsSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewHiringProgramsSettingsPage({
 				user,
 				websiteSettings
 			})
@@ -103,7 +103,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('organization_settings'),
 			route: ADMIN_SETTINGS_ROUTES.ORG_STRUCTURE,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ORG_STRUCTURE],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewOrganizationSettingsPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewOrganizationSettingsPage()
 		},
 		{
 			label: t('dropdown_values'),
@@ -113,7 +113,7 @@ export const getSettingsSideMenuLinks = ({
 				DROPDOWN_VALUES_ROUTES.INTERNAL_DATABASE,
 				DROPDOWN_VALUES_ROUTES.MULTI_EMPLOYER
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewDropdownValuesPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewDropdownValuesPage({
 				user,
 				websiteSettings
 			}),
@@ -151,7 +151,7 @@ export const getSettingsSideMenuLinks = ({
 					routesToActivate: [
 						`${DROPDOWN_VALUES_ROUTES.INTERNAL_DATABASE}/*`
 					],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewInternalDatabasePage({
+					...ADMIN_SETTINGS_PERMISSIONS.canViewInternalDatabasePage({
 						user,
 						websiteSettings
 					}),
@@ -165,7 +165,7 @@ export const getSettingsSideMenuLinks = ({
 						`${DROPDOWN_VALUES_ROUTES.MULTI_EMPLOYER}/*`
 					],
 
-					...ADMIN_SETTINGS_PERMISSIONS.isViewMultiEmployerSettingsPage(
+					...ADMIN_SETTINGS_PERMISSIONS.canViewMultiEmployerSettingsPage(
 						{
 							user
 						}
@@ -178,7 +178,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('banned_candidates'),
 			route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewBannedCandidatesSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
 				websiteSettings
 			})
 		},
@@ -188,19 +188,19 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS,
 				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewOfferSettingsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
 				{
 					label: t('offer_letter'),
 					route: OFFER_SETTINGS_ROUTES.OFFER_LETTER,
 					routesToActivate: [OFFER_SETTINGS_ROUTES.OFFER_LETTER],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewOfferLetterSettingsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewOfferLetterSettingsPage()
 				},
 				{
 					label: t('routing_docs'),
 					route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS,
 					routesToActivate: [OFFER_SETTINGS_ROUTES.ROUTING_DOCS],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewRoutingDocsSettingsPage(
+					...ADMIN_SETTINGS_PERMISSIONS.canViewRoutingDocsSettingsPage(
 						{
 							user,
 							websiteSettings
@@ -211,7 +211,7 @@ export const getSettingsSideMenuLinks = ({
 					label: t('offer_requisition_settings'),
 					route: OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 					routesToActivate: [OFFER_SETTINGS_ROUTES.OFFER_REQUISITION],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewOfferRequisitionSettingsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewOfferRequisitionSettingsPage()
 				},
 				{
 					label: t('salary_scale'),
@@ -220,7 +220,7 @@ export const getSettingsSideMenuLinks = ({
 						OFFER_SETTINGS_ROUTES.SALARY_SCALE,
 						`${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`
 					],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewSalaryScaleSettingsPage(),
+					...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleSettingsPage(),
 					subItems: [
 						{
 							label: t('salary_scale_structure'),
@@ -228,7 +228,7 @@ export const getSettingsSideMenuLinks = ({
 							routesToActivate: [
 								OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
 							],
-							...ADMIN_SETTINGS_PERMISSIONS.isViewSalaryScaleStructureSettingsPage()
+							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleStructureSettingsPage()
 						},
 						{
 							label: t('salary_range'),
@@ -236,13 +236,13 @@ export const getSettingsSideMenuLinks = ({
 							routesToActivate: [
 								OFFER_SETTINGS_ROUTES.SALARY_RANGE
 							],
-							...ADMIN_SETTINGS_PERMISSIONS.isViewSalaryRangeSettingsPage()
+							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage()
 						},
 						{
 							label: t('benefits_and_deductions'),
 							route: OFFER_SETTINGS_ROUTES.BENEFITS,
 							routesToActivate: [OFFER_SETTINGS_ROUTES.BENEFITS],
-							...ADMIN_SETTINGS_PERMISSIONS.isViewSalaryBenefitsSettingsPage()
+							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
 						}
 					]
 				}
@@ -254,13 +254,13 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS,
 				`${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewInterviewSettingsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewInterviewSettingsPage(),
 			subItems: [
 				{
 					label: t('interview_fields'),
 					route: EXTRA_FIELDS_ROUTES.INTERVIEW_FORM,
 					routesToActivate: [EXTRA_FIELDS_ROUTES.INTERVIEW_FORM],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewInterviewFieldSettingsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewInterviewFieldSettingsPage()
 				},
 				{
 					label: t('face_to_face_interview'),
@@ -268,7 +268,7 @@ export const getSettingsSideMenuLinks = ({
 					routesToActivate: [
 						EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW
 					],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewInterviewFaceToFaceSettingsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewInterviewFaceToFaceSettingsPage()
 				}
 			]
 		},
@@ -276,7 +276,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('job_vacancy'),
 			route: ADMIN_SETTINGS_ROUTES.JOB_VACANCY_REQUISITION,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_VACANCY_REQUISITION],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewJobVacancySettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewJobVacancySettingsPage({
 				user,
 				websiteSettings
 			})
@@ -285,7 +285,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('alert_templates'),
 			route: ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewAlertTemplatesSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAlertTemplatesSettingsPage({
 				user
 			})
 		},
@@ -293,7 +293,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('job_templates'),
 			route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewJobTemplatesSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewJobTemplatesSettingsPage({
 				user
 			})
 		},
@@ -301,13 +301,13 @@ export const getSettingsSideMenuLinks = ({
 			label: t('dynamic_documents'),
 			route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewDynamicDocumentsSettingsPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
 			label: t('stages_builder'),
 			route: ADMIN_SETTINGS_ROUTES.STAGES_BUILDER,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.STAGES_BUILDER],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewStagesBuilderSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewStagesBuilderSettingsPage({
 				user
 			})
 		},
@@ -315,7 +315,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('branding_theme'),
 			route: ADMIN_SETTINGS_ROUTES.THEME,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.THEME],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewBrandingSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewBrandingSettingsPage({
 				user
 			})
 		},
@@ -323,7 +323,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('questions_builder'),
 			route: ADMIN_SETTINGS_ROUTES.JOB_QUESTION_BUILDER,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_QUESTION_BUILDER],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewQuestionsBuilderPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewQuestionsBuilderPage()
 		},
 		{
 			label: t('evaluation_forms_new'),
@@ -331,25 +331,25 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EVALUATION_FORM,
 				`${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewEvaluationFormsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewEvaluationFormsPage(),
 			subItems: [
 				{
 					label: t('evaluation_forms_list'),
 					route: EVALUATION_FORM_ROUTES.LIST,
 					routesToActivate: [EVALUATION_FORM_ROUTES.LIST],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewEvaluationFormsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewEvaluationFormsPage()
 				},
 				{
 					label: t('evaluation_forms_layouts'),
 					route: EVALUATION_FORM_ROUTES.LAYOUT,
 					routesToActivate: [EVALUATION_FORM_ROUTES.LAYOUT],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewEvaluationFormLayoutsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewEvaluationFormLayoutsPage()
 				},
 				{
 					label: t('evaluation_forms_themes'),
 					route: EVALUATION_FORM_ROUTES.THEME,
 					routesToActivate: [EVALUATION_FORM_ROUTES.THEME],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewEvaluationFormThemePage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewEvaluationFormThemePage()
 				}
 			]
 		},
@@ -357,7 +357,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('inviews_targeted_profile'),
 			route: ADMIN_SETTINGS_ROUTES.INVIEWS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.INVIEWS],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewInviewsSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewInviewsSettingsPage({
 				user,
 				websiteSettings
 			})
@@ -368,25 +368,25 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER,
 				`${ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewSurveyBuilderPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewSurveyBuilderPage(),
 			subItems: [
 				{
 					label: t('survey_builder_list'),
 					route: SURVEY_BUILDER_ROUTES.LIST,
 					routesToActivate: [SURVEY_BUILDER_ROUTES.LIST],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewSurveyBuilderListPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewSurveyBuilderListPage()
 				},
 				{
 					label: t('surveys_layouts'),
 					route: SURVEY_BUILDER_ROUTES.LAYOUT,
 					routesToActivate: [SURVEY_BUILDER_ROUTES.LAYOUT],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewSurveyBuilderLayoutPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewSurveyBuilderLayoutPage()
 				},
 				{
 					label: t('surveys_themes'),
 					route: SURVEY_BUILDER_ROUTES.THEME,
 					routesToActivate: [SURVEY_BUILDER_ROUTES.THEME],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewSurveyBuilderThemePage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewSurveyBuilderThemePage()
 				}
 			]
 		},
@@ -394,13 +394,13 @@ export const getSettingsSideMenuLinks = ({
 			label: t('visa_management'),
 			route: ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewVisaManagementSettingsPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewVisaManagementSettingsPage()
 		},
 		{
 			label: t('reminders'),
 			route: ADMIN_SETTINGS_ROUTES.REMINDERS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.REMINDERS],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewRemindersSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewRemindersSettingsPage({
 				user
 			})
 		},
@@ -408,7 +408,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('extra_fields_menu_item'),
 			route: ADMIN_SETTINGS_ROUTES.JOB_EXTRA_FIELDS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_EXTRA_FIELDS],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewJobExtraFieldsSettingsPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewJobExtraFieldsSettingsPage()
 		},
 		{
 			label: t('exportable_fields_menu_item'),
@@ -416,13 +416,13 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
 				`${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewExportableFieldsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFieldsPage(),
 			subItems: [
 				{
 					label: t('job-post_exportable_fields'),
 					route: EXPORTABLE_FIELDS_ROUTES.JOB_POST,
 					routesToActivate: [EXPORTABLE_FIELDS_ROUTES.JOB_POST],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewJobPostExportableFieldsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewJobPostExportableFieldsPage()
 				},
 				{
 					label: t('job-application_exportable_fields'),
@@ -430,7 +430,7 @@ export const getSettingsSideMenuLinks = ({
 					routesToActivate: [
 						EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
 					],
-					...ADMIN_SETTINGS_PERMISSIONS.isViewJobApplicationExportableFieldsPage()
+					...ADMIN_SETTINGS_PERMISSIONS.canViewJobApplicationExportableFieldsPage()
 				}
 			]
 		},
@@ -438,13 +438,13 @@ export const getSettingsSideMenuLinks = ({
 			label: t('sorting_criteria'),
 			route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewSortingCriteriaSettingsPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewSortingCriteriaSettingsPage()
 		},
 		{
 			label: t('dictionary'),
 			route: ADMIN_SETTINGS_ROUTES.DICTIONARY,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.DICTIONARY],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewDictionarySettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewDictionarySettingsPage({
 				user
 			})
 		},
@@ -452,13 +452,13 @@ export const getSettingsSideMenuLinks = ({
 			label: t('assessment_builder'),
 			route: ADMIN_SETTINGS_ROUTES.ASSESSMENT_BUILDER,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ASSESSMENT_BUILDER],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewAssessmentBuilderPage()
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAssessmentBuilderPage()
 		},
 		{
 			label: t('audit_log_settings'),
 			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewAuditLogSettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
 				user
 			})
 		},
@@ -466,7 +466,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('audit_log_security_settings'),
 			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY],
-			...ADMIN_SETTINGS_PERMISSIONS.isViewAuditSecuritySettingsPage({
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditSecuritySettingsPage({
 				user
 			})
 		}
@@ -588,7 +588,7 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		routesToActivate: [
 			JOB_SEEKER_DROPDOWN_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES
 		],
-		...ADMIN_SETTINGS_PERMISSIONS.isViewExpectedMonthlySalarySettingsPage({
+		...ADMIN_SETTINGS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage({
 			websiteSettings
 		})
 	}
@@ -605,7 +605,7 @@ export const getSettingsJobPostDropdownRoutes = ({
 		label: t('company'),
 		route: JOB_POST_DROPDOWN_ROUTES.COMPANIES,
 		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.COMPANIES],
-		...ADMIN_SETTINGS_PERMISSIONS.isViewCompaniesSettingsPage({
+		...ADMIN_SETTINGS_PERMISSIONS.canViewCompaniesSettingsPage({
 			websiteSettings
 		})
 	},
@@ -721,7 +721,7 @@ export const getSettingsJobPostDropdownRoutes = ({
 		label: t('contract_types'),
 		route: JOB_POST_DROPDOWN_ROUTES.CONTRACT_TYPES,
 		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.CONTRACT_TYPES],
-		...ADMIN_SETTINGS_PERMISSIONS.isViewContractTypeSettingsPage({
+		...ADMIN_SETTINGS_PERMISSIONS.canViewContractTypeSettingsPage({
 			websiteSettings
 		})
 	},

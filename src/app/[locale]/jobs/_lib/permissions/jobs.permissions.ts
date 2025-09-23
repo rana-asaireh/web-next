@@ -14,7 +14,7 @@ import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const JOBS_PERMISSIONS = {
-	isViewJobsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+	canViewJobsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {roles: userRoles} = user || {};
 
 		return {
@@ -38,7 +38,7 @@ export const JOBS_PERMISSIONS = {
 					isSiteEmployer({user}))
 		};
 	},
-	isViewBudgetVacanciesPage: ({
+	canViewBudgetVacanciesPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -61,7 +61,7 @@ export const JOBS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewBudgetVacancyApprovalPage: ({
+	canViewBudgetVacancyApprovalPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -88,7 +88,7 @@ export const JOBS_PERMISSIONS = {
 					}))
 		};
 	},
-	isViewJobsRequisitionsPage: ({
+	canViewJobsRequisitionsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -104,7 +104,7 @@ export const JOBS_PERMISSIONS = {
 			isVisible: isSiteEmployer({user})
 		};
 	},
-	isViewPublishedJobsPage: ({
+	canViewPublishedJobsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -118,14 +118,18 @@ export const JOBS_PERMISSIONS = {
 			isVisible: isSiteEmployer({user})
 		};
 	},
-	isViewInterviewsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+	canViewInterviewsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.INTERVIEW_SCHEDULE],
 			requiredRoles: [FIXED_ROLES_KEYS.INTERVIEWER.key],
 			isVisible: isSiteEmployer({user})
 		};
 	},
-	isViewUpcomingInterviewsPage: ({
+	canViewUpcomingInterviewsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -140,7 +144,7 @@ export const JOBS_PERMISSIONS = {
 			isVisible: isSiteEmployer({user})
 		};
 	},
-	isViewScheduledInterviewsPage: ({
+	canViewScheduledInterviewsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -155,7 +159,7 @@ export const JOBS_PERMISSIONS = {
 			isVisible: isSiteEmployer({user})
 		};
 	},
-	isViewSuggestedDatesRequestsPage: ({
+	canViewSuggestedDatesRequestsPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -176,12 +180,12 @@ export const JOBS_PERMISSIONS = {
 				isSuperAdmin({userPermissions})
 		};
 	},
-	isViewPendingInterviewSchedulingPage: (): IKbProtectedItem => {
+	canViewPendingInterviewSchedulingPage: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.INTERVIEW_SCHEDULE]
 		};
 	},
-	isViewCompletedInterviewsPage: ({
+	canViewCompletedInterviewsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -196,7 +200,7 @@ export const JOBS_PERMISSIONS = {
 			isVisible: isSiteEmployer({user})
 		};
 	},
-	isViewSharedProfilesPage: ({
+	canViewSharedProfilesPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -219,7 +223,7 @@ export const JOBS_PERMISSIONS = {
 				})
 		};
 	},
-	isViewSharedOffersPage: ({
+	canViewSharedOffersPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -248,7 +252,7 @@ export const JOBS_PERMISSIONS = {
 					}))
 		};
 	},
-	isViewSharedApplicantsPage: ({
+	canViewSharedApplicantsPage: ({
 		user
 	}: {
 		user: IUserFullData;
@@ -265,21 +269,21 @@ export const JOBS_PERMISSIONS = {
 		};
 	},
 	// Jobseeker Jobs Menu Items
-	isViewJobseekerAllJobsPage: ({
+	canViewJobseekerAllJobsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => ({
 		isVisible: !websiteSettings?.hide_jobs_from_candidate_side
 	}),
-	isViewJobseekerMyJobsPage: ({
+	canViewJobseekerMyJobsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => ({
 		isVisible: !websiteSettings?.hide_jobs_from_candidate_side
 	}),
-	isViewJobseekerReferredCandidatesPage: ({
+	canViewJobseekerReferredCandidatesPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -291,7 +295,7 @@ export const JOBS_PERMISSIONS = {
 			user?.is_internal
 		)
 	}),
-	isViewJobseekerSuggestedJobsPage: ({
+	canViewJobseekerSuggestedJobsPage: ({
 		websiteSettings
 	}: {
 		websiteSettings?: IWebsiteSettings;

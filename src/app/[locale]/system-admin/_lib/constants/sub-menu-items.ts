@@ -31,7 +31,7 @@ export const getSystemFormBuilderSideMenuLinks = ({
 		label: t('reg_form_categories'),
 		route: FORM_BUILDER_ROUTES.CATEGORIES,
 		routesToActivate: [],
-		...FORM_BUILDER_PERMISSIONS.isViewRegistrationFormCategories({
+		...FORM_BUILDER_PERMISSIONS.canViewRegistrationFormCategories({
 			websiteSettings
 		})
 	}

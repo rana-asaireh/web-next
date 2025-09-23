@@ -21,7 +21,7 @@ export const isAllowedToAccessDashboardJobRequisitions = ({
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions} =
-			DASHBOARD_PERMISSIONS.isViewAdminDashboardJobRequisitionsPage() ||
+			DASHBOARD_PERMISSIONS.canViewAdminDashboardJobRequisitionsPage() ||
 			{};
 
 		return (

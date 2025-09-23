@@ -21,7 +21,7 @@ export const isAllowedToAccessDashboardCandidateAnalytics = ({
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions} =
-			DASHBOARD_PERMISSIONS.isViewAdminDashboardCandidateAnalyticsPage() ||
+			DASHBOARD_PERMISSIONS.canViewAdminDashboardCandidateAnalyticsPage() ||
 			{};
 
 		return (

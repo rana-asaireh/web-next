@@ -21,7 +21,7 @@ export const isAllowedToAccessDashboardJobAnalytics = ({
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions} =
-			DASHBOARD_PERMISSIONS.isViewAdminDashboardJobAnalyticsPage() || {};
+			DASHBOARD_PERMISSIONS.canViewAdminDashboardJobAnalyticsPage() || {};
 
 		return (
 			isSuperAdmin({userPermissions: permissions}) ||
