@@ -129,7 +129,7 @@
 	},
 	"branding_theme_settings": {
 		"branding_theme_settings": "Theme Settings",
-		"you_should_upload": "logo for the default language is required",
+		"logo_is_required": "logo for the default language is required",
 		"branding_theme": "Branding & Theme",
 		"logo_and_theme": "Logo & Theme",
 		"website_social_media": "Website and Social Media",

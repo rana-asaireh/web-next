@@ -1,11 +1,7 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {UseFormReturn} from 'react-hook-form';
+import {InputSchema, IKbTab} from '@bloovo/web-core/ui';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {ILogoTheme, IWebsiteSettings} from './website-settings.interface';
-
-export interface ILogoTranslations {
-	[key: string]: string | undefined;
-}
+import {ILanguage} from './language';
 
 export interface ILogoAndThemeFormValues {
 	favicon: string | null;
@@ -13,46 +9,30 @@ export interface ILogoAndThemeFormValues {
 	secondary_color: string;
 	heading_color: string;
 	text_color: string;
-	logo: string;
+	logo: ILogoTheme;
 }
-
-export interface IUpdateBrandingThemePayload
-	extends Omit<ILogoAndThemeFormValues, 'logo'> {
-	logo: ILogoTheme | undefined;
-}
-
-export interface IUseLogoAndThemeFormProps {
-	selectedLanguage?: string;
-	onSubmit: ({data}: {data: IUpdateBrandingThemePayload}) => void;
-}
-export interface IUseLogoAndThemeForm {
-	methods: UseFormReturn<ILogoAndThemeFormValues>;
+export interface ILogoAndThemeFormProps {
 	inputSchema: InputSchema[];
-	isDefaultLanguage: boolean;
-	defaultLanguage?: {abbreviation: string};
-	t: ITranslateFunction;
-	handleFormSubmit: ({data}: {data: ILogoAndThemeFormValues}) => void;
-	shouldRenderFavicon: ({name}: {name: string}) => boolean;
-}
-
-export interface ILogoAndThemeFormProps extends IUseLogoAndThemeFormProps {
-	isSubmitting?: boolean;
+	isDefaultLanguage?: boolean;
 }
 
 export interface IUseLogoAndTheme {
 	settings: IWebsiteSettings | undefined;
 	isSubmitting: boolean;
-	selectedLanguage: string | undefined;
-	updateTheme: ({data}: {data: IUpdateBrandingThemePayload}) => Promise<void>;
-	handleLanguageChange: ({languageAbbr}: {languageAbbr: string}) => void;
+	methods: UseFormReturn<FieldValues>;
+	languages: ILanguage[];
+	defaultLanguage?: ILanguage;
+	updateTheme: ({data}: {data: FieldValues}) => Promise<void>;
+	onFormSubmitError: () => void;
+	getLanguageTabs: () => IKbTab[];
 }
 
 export interface IBrandingThemeColorBoxProps {
 	title: string;
 	description: string;
 	value?: string;
-	handleColorChange?: ({name, color}: {name: string; color: string}) => void;
 	name: string;
+	handleColorChange?: ({name, color}: {name: string; color: string}) => void;
 }
 
 export interface IUseBrandingThemeColorBox {
@@ -63,7 +43,7 @@ export interface IUseBrandingThemeColorBox {
 	onColorChange: (color: string) => void;
 }
 
-export interface IThemeTabsProps {
+export interface IBrandingThemeTabsProps {
 	value: string;
 	label: string;
 	path: string;

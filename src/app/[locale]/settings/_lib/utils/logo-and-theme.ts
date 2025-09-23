@@ -6,11 +6,11 @@ import {
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {THEME_SETTINGS_ROUTES} from '../constants/constants';
-import {IThemeTabsProps} from '../models/branding-theme';
+import {IBrandingThemeTabsProps} from '../models/branding-theme';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 
-export const getLogoAndThemeInputSchema = ({
+export const getLogoAndThemeInputEnSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -18,13 +18,19 @@ export const getLogoAndThemeInputSchema = ({
 	return [
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
-			name: 'logo',
+			name: 'logo.translations.EN',
 			label: t('branding_theme_settings.logo'),
 			description: t('branding_theme_settings.upload_high_quality_photo'),
 			accept: IMAGE_MIME_TYPES,
 			fileApiConfig: FILE_API_CONFIG,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+			columnsSpan: {base: 12, md: 6},
+			validations: [
+				{
+					rule: 'required'
+				}
+			],
 			dropzoneProps: {
 				maxSize: 5,
 				deleteOnSubmit: true
@@ -39,6 +45,33 @@ export const getLogoAndThemeInputSchema = ({
 			accept: IMAGE_MIME_TYPES,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+			columnsSpan: {base: 12, md: 6},
+			dropzoneProps: {
+				maxSize: 5,
+				deleteOnSubmit: true
+			}
+		}
+	];
+};
+
+export const getLogoAndThemeInputOtherLanguagesSchema = ({
+	t,
+	lang
+}: {
+	t: ITranslateFunction;
+	lang?: string;
+}): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.FILE_UPLOAD,
+			name: `logo.translations.${lang || ''}`,
+			label: t('branding_theme_settings.logo'),
+			description: t('branding_theme_settings.upload_high_quality_photo'),
+			accept: IMAGE_MIME_TYPES,
+			fileApiConfig: FILE_API_CONFIG,
+			fileInputType: FILE_INPUT_TYPE.DROPZONE,
+			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+			columnsSpan: 12,
 			dropzoneProps: {
 				maxSize: 5,
 				deleteOnSubmit: true
@@ -51,7 +84,7 @@ export const getBrandingAndThemeTabs = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IThemeTabsProps[] => {
+}): IBrandingThemeTabsProps[] => {
 	return [
 		{
 			value: 'logo-and-theme',

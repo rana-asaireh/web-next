@@ -1,93 +1,44 @@
 'use client';
 
 import React from 'react';
-import {FormProvider} from 'react-hook-form';
-import {Flex, Grid, GridCol, SimpleGrid} from '@mantine/core';
-import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {Grid, GridCol, SimpleGrid} from '@mantine/core';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ILogoAndThemeFormProps} from '@settings/_lib/models/branding-theme';
-import {useLogoAndThemeForm} from '@settings/_lib/hooks/use-logo-and-theme-form';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
-import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/branding-theme.permissions';
 import BrandingThemeColorBox from './branding-theme-color-box';
+import {useTranslations} from 'next-intl';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
-	isSubmitting,
-	selectedLanguage,
-	onSubmit
+	inputSchema,
+	isDefaultLanguage = false
 }) => {
-	const {
-		methods,
-		inputSchema,
-		isDefaultLanguage,
-		t,
-		handleFormSubmit,
-		shouldRenderFavicon
-	} = useLogoAndThemeForm({selectedLanguage, onSubmit});
+	const t = useTranslations();
 
 	return (
-		<FormProvider {...methods}>
-			<form
-				onSubmit={methods.handleSubmit((data) =>
-					handleFormSubmit({data})
-				)}
-			>
-				<Grid>
-					{inputSchema.map((schema) => {
-						if (shouldRenderFavicon({name: schema.name})) {
-							return null;
-						}
+		<Grid gutter="lg">
+			{inputSchema.map((schema) => (
+				<GridCol span={schema.columnsSpan} key={schema.name} h="250px">
+					<KbInputsRenderer inputSchema={schema} />
+				</GridCol>
+			))}
 
-						return (
-							<GridCol
-								span={{md: isDefaultLanguage ? 6 : 12}}
-								key={schema.name}
-								h="250px"
-							>
-								<KbInputsRenderer inputSchema={schema} />
-							</GridCol>
-						);
-					})}
-
-					{isDefaultLanguage && (
-						<GridCol span={12}>
-							<SimpleGrid cols={{lg: 2}}>
-								{THEME_COLOR_SETTINGS.map(
-									({name, titleKey, descriptionKey}) => (
-										<BrandingThemeColorBox
-											key={name}
-											title={t(titleKey)}
-											description={t(descriptionKey)}
-											name={name}
-										/>
-									)
-								)}
-							</SimpleGrid>
-						</GridCol>
-					)}
-				</Grid>
-
-				<KbProtected
-					requiredPermissions={
-						BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()
-							.requiredPermissions
-					}
-				>
-					<Flex mt="xl" justify="flex-end">
-						<KbButton
-							schema={{
-								type: 'submit',
-								label: t('branding_theme_settings.update'),
-								loading: isSubmitting,
-								disabled: isSubmitting,
-								size: 'lg',
-								fullWidth: false
-							}}
-						/>
-					</Flex>
-				</KbProtected>
-			</form>
-		</FormProvider>
+			{isDefaultLanguage && (
+				<GridCol span={12}>
+					<SimpleGrid spacing="lg" cols={{lg: 2}}>
+						{THEME_COLOR_SETTINGS.map(
+							({name, titleKey, descriptionKey}) => (
+								<BrandingThemeColorBox
+									key={name}
+									title={t(titleKey)}
+									description={t(descriptionKey)}
+									name={name}
+								/>
+							)
+						)}
+					</SimpleGrid>
+				</GridCol>
+			)}
+		</Grid>
 	);
 };
 

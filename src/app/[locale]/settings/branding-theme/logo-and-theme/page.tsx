@@ -1,35 +1,68 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {Box} from '@mantine/core';
-import {useLogoAndTheme} from '@settings/_lib/hooks/use-logo-and-theme';
-import LanguagesTabs from '@settings/_lib/components/languages-tabs/languages-tabs';
+import {Flex} from '@mantine/core';
 import LogoAndThemeFormLoading from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form-loading';
-import LogoAndThemeForm from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form';
+import {KbButton} from '@bloovo/web-core/ui';
+import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
+import {useTranslations} from 'next-intl';
+import {FormProvider} from 'react-hook-form';
+import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/branding-theme.permissions';
+import {useLogoAndTheme} from '@settings/_lib/hooks/use-logo-and-theme';
 
 const LogoAndThemePage = (): ReactNode => {
 	const {
 		settings,
 		isSubmitting,
-		selectedLanguage,
+		methods,
+		defaultLanguage,
 		updateTheme,
-		handleLanguageChange
+		onFormSubmitError,
+		getLanguageTabs
 	} = useLogoAndTheme();
-
+	const t = useTranslations();
 	if (!settings) {
 		return <LogoAndThemeFormLoading />;
 	}
+	const defaultLangAbbr = defaultLanguage?.abbreviation;
+	const tabs = getLanguageTabs();
 
 	return (
 		<>
-			<LanguagesTabs onLanguageChange={handleLanguageChange} />
-			<Box mt="md">
-				<LogoAndThemeForm
-					onSubmit={updateTheme}
-					isSubmitting={isSubmitting}
-					selectedLanguage={selectedLanguage}
-				/>
-			</Box>
+			<FormProvider {...methods}>
+				<form
+					onSubmit={methods.handleSubmit(
+						(data) => updateTheme({data}),
+						onFormSubmitError
+					)}
+				>
+					<KbTabs
+						key={defaultLangAbbr}
+						activeTab={defaultLangAbbr}
+						tabs={tabs}
+					/>
+					<KbProtected
+						requiredPermissions={
+							BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()
+								.requiredPermissions
+						}
+					>
+						<Flex mt="xl" justify="flex-end">
+							<KbButton
+								schema={{
+									type: 'submit',
+									label: t('branding_theme_settings.update'),
+									loading: isSubmitting,
+									disabled: isSubmitting,
+									size: 'lg',
+									fullWidth: false
+								}}
+							/>
+						</Flex>
+					</KbProtected>
+				</form>
+			</FormProvider>
 		</>
 	);
 };
