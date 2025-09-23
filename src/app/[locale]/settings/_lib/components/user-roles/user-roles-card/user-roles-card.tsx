@@ -10,12 +10,7 @@ import styles from './user-roles.module.css';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {useUserRolesCard} from '@settings/_lib/hooks/user-roles/use-user-roles-card';
 
-const UserRolesCard = ({
-	role,
-	onClickDelete,
-	onClickEdit,
-	onClickRestore
-}: IUserRolesCardProps): ReactNode => {
+const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
 	const {localizedName, headerBg, iconBg} = useUserRolesCard(role);
 
 	return (
@@ -32,8 +27,6 @@ const UserRolesCard = ({
 					fixed={role.fixed}
 					deleted={role.deleted}
 					onClickEdit={onClickEdit}
-					onClickDelete={onClickDelete}
-					onClickRestore={onClickRestore}
 				/>
 			</Box>
 		</KbListPrimaryCard>

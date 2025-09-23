@@ -7,13 +7,7 @@ import {IUserRolesListProps} from '@settings/_lib/models/user-roles.interface';
 import UserRolesListLoading from '../user-roles-list-loading/user-roles-list-loading';
 
 const UserRolesList = (props: IUserRolesListProps): ReactNode => {
-	const {
-		userRolesListData,
-		onClickDelete,
-		onClickRestore,
-		onClickEdit,
-		isLoading
-	} = props;
+	const {userRolesListData, onClickEdit, isLoading} = props;
 	const {docs: roles} = userRolesListData || {
 		docs: [],
 		totalPages: 0,
@@ -31,12 +25,7 @@ const UserRolesList = (props: IUserRolesListProps): ReactNode => {
 					key={role._id}
 					span={{base: 12, sm: 6, md: 4, lg: 4, xl: 3}}
 				>
-					<UserRolesCard
-						role={role}
-						onClickDelete={onClickDelete}
-						onClickRestore={onClickRestore}
-						onClickEdit={onClickEdit}
-					/>
+					<UserRolesCard role={role} onClickEdit={onClickEdit} />
 				</GridCol>
 			))}
 		</Grid>

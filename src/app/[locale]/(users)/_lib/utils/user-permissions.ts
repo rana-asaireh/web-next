@@ -1,5 +1,3 @@
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
-import {EMPLOYEE_PERMISSIONS_ROUTE_MAP} from '@users/_lib/constants/permissions';
 import {Role} from '../models/user-data.interface';
 import {permission} from '@auth/_lib/utils/permission';
 import {IPermission} from '../models/permissions.interface';
@@ -19,17 +17,24 @@ export const hasPermissions = ({
 	);
 };
 
+// Method to get user role keys
+export const getUserRoleKeys = ({userRoles}: {userRoles: Role[]}): string[] => {
+	if (!userRoles) return [];
+
+	return userRoles?.map((role) => role?.key || '') || [];
+};
+
 // Method to check if the user role is one of the required roles
 export const hasRoles = ({
 	requiredRoles,
 	userRoles
 }: {
 	requiredRoles: string[];
-	userRoles: string[];
+	userRoles: Role[];
 }): boolean => {
-	if (!userRoles) return false;
+	const roles = getUserRoleKeys({userRoles});
 
-	return requiredRoles.some((role) => userRoles.includes(role));
+	return requiredRoles.some((role) => roles.includes(role));
 };
 
 export const extractUserPermissionsKeys = ({
@@ -38,20 +43,6 @@ export const extractUserPermissionsKeys = ({
 	permissions: IPermission[];
 }): string[] => {
 	return permission({permissionsList: permissions});
-};
-
-export const getEmployeeDefaultRoute = ({
-	permissions
-}: {
-	permissions?: string[];
-}): string => {
-	for (const permission in EMPLOYEE_PERMISSIONS_ROUTE_MAP) {
-		if (permissions?.includes(permission)) {
-			return EMPLOYEE_PERMISSIONS_ROUTE_MAP[permission];
-		}
-	}
-
-	return SETTINGS_ROUTES.SECURITY;
 };
 
 export function getAllUserPermissionNames({roles}: {roles: Role[]}): string[] {

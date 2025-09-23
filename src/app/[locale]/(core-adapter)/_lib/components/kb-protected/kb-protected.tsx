@@ -11,8 +11,9 @@ import {KbProtected as KbProtectedCore} from '@bloovo/web-core/ui';
  * @param {string[]} [props.requiredRoles] - A list of roles required to render the children.
  * @param {string[]} [props.allowedUserTypes] - A list of allowed user types permitted to see the children.
  * @param {ReactNode} props.children - The child components to render if access is allowed.
+ * @param {boolean} [props.isVisible] - Optional flag to explicitly control visibility.
  *
- * @returns {ReactNode|null} - Returns the children if the user has appropriate permissions or is of an allowed type, otherwise null.
+ * @returns {ReactNode|null} - Returns the children if the user has appropriate permissions or is of an allowed type or if isVisible is set to true; otherwise, returns null.
  */
 export const KbProtected = ({
 	requiredPermissions,

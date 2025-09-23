@@ -1,3 +1,7 @@
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {IWebsiteSettings} from '../models/website-settings.interface';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
 	GENERAL: '/settings/general',
@@ -28,12 +32,30 @@ export const EMPLOYEES_SETTINGS_ROUTES = {
 //
 export const USERS_SETTINGS_ROUTES = {
 	USER_ROLES: '/admin/roles',
-	USERS: '/admin/users/list',
+	USERS_LIST: '/admin/users/list',
+	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
 	GROUP_USERS: '/admin/users/group-users'
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
+	ADMIN_USERS: ({
+		websiteSettings,
+		permissions
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		permissions: string[];
+	}): string => {
+		const {delegation_feature} = websiteSettings || {};
+		const isHasViewUsersGroup = hasPermissions({
+			requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+			userPermissions: permissions
+		});
+
+		return delegation_feature && isHasViewUsersGroup
+			? USERS_SETTINGS_ROUTES.USERS_LIST
+			: USERS_SETTINGS_ROUTES.USERS;
+	},
 	ACCESS_REQUESTS: '/admin/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
@@ -60,6 +82,15 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	AUDIT_LOG: '/admin/audit-log',
 	AUDIT_LOG_SECURITY: '/admin/audit-log/security'
+};
+export const JOBSEEKER_SETTINGS_ROUTES = {
+	CHANGE_PASSWORD: '/user-settings/change-password',
+	CHANGE_PROFILE_PICTURE: '/user-settings/change-profile-picture',
+	CHANGE_SECURITY_SETTINGS: '/user-settings/change-security-settings',
+	CHANGE_PRIVACY_SETTINGS: '/user-settings/change-privacy-settings',
+	CHANGE_INTEGRATION_SETTINGS: '/user-settings/integration-settings',
+	UPDATE_EMPLOYER_PROFILE: '/user-settings/update-employer-profile',
+	LOGIN_ACTIVITY: '/user-settings/login-activity'
 };
 
 export const DROPDOWN_VALUES_ROUTES = {

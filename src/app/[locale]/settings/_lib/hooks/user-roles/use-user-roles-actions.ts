@@ -22,12 +22,6 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 	const [roleToRestore, setRoleToRestore] =
 		useState<IUserRolesItemGetModel | null>(null);
 
-	const onClickDelete = (role: IUserRolesItemGetModel) => {
-		setRoleToDelete(role);
-	};
-	const onClickRestore = (role: IUserRolesItemGetModel) => {
-		setRoleToRestore(role);
-	};
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
 		const redirectTo =
 			`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_UPDATE}`.replace(
@@ -83,13 +77,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		setRoleToDelete(null);
 	};
 
-	const onCloseRestoreModal = () => {
-		setRoleToRestore(null);
-	};
-
 	return {
-		onClickDelete,
-		onClickRestore,
 		onClickEdit,
 		roleToDelete,
 		roleToRestore,
@@ -98,7 +86,6 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		onConfirmDelete,
 		onConfirmRestore,
 		onCloseDeleteModal,
-		onCloseRestoreModal,
 		onClickAddButton
 	};
 };

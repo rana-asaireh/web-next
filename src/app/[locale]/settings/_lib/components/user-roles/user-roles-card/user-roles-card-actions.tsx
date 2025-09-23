@@ -1,73 +1,73 @@
 'use client';
 
-import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
-import {Box, Flex} from '@mantine/core';
-import {ReactNode} from 'react';
-import {IconPencil, IconRestore, IconTrash} from '@tabler/icons-react';
-import {KbCardActionButton} from '@bloovo/web-core/ui';
+import {ReactNode, useCallback} from 'react';
+import {TranslationValues} from 'next-intl';
+
+import {Flex} from '@mantine/core';
+
+import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
+
+import {createUserRolesCardModalFooterAdapter} from './user-roles-card-modal-footer-adapter';
+
 import {IUserRolesCardActionsProps} from '@settings/_lib/models/user-roles.interface';
-import KbProtected from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
+import {useUserRolesCardActions} from '@settings/_lib/hooks/user-roles/use-user-roles-card-actions';
 
 const UserRolesCardActions = ({
 	role,
 	deleted,
 	fixed,
-	onClickEdit,
-	onClickDelete,
-	onClickRestore
+	onClickEdit
 }: IUserRolesCardActionsProps): ReactNode => {
+	const {
+		t,
+		requiredPermissions,
+		hasPermission,
+		isAllowedUserTypeToPerformAction,
+		handleClickDeleteOrRestore
+	} = useUserRolesCardActions({role});
+
+	const tOverride = useCallback(
+		(key: string, values?: TranslationValues) => {
+			if (key === 'delete_content') {
+				return t('delete_content', {roleName: role.name});
+			}
+			if (key === 'restore_content') {
+				return t('restore_content', {roleName: role.name});
+			}
+
+			return t(key as never, values);
+		},
+		[t, role.name]
+	);
+
+	const ModalFooterAdapter = createUserRolesCardModalFooterAdapter(
+		requiredPermissions.deleteRestore
+	);
+
 	if (fixed) return null;
 
 	return (
-		<Flex justify="center" mt="sm">
-			{!deleted && (
-				<KbProtected
-					requiredPermissions={
-						ROLES_PERMISSIONS.isViewUserRolesUpdateActionButton()
-							.requiredPermissions
-					}
-				>
-					<Box mx="xs">
-						<KbCardActionButton
-							onClick={() => onClickEdit(role)}
-							icon={IconPencil}
-							color="misc"
-						/>
-					</Box>
-				</KbProtected>
-			)}
-			{!deleted && (
-				<KbProtected
-					requiredPermissions={
-						ROLES_PERMISSIONS.isViewUserRolesDeleteActionButton()
-							.requiredPermissions
-					}
-				>
-					<Box mx="xs">
-						<KbCardActionButton
-							onClick={() => onClickDelete(role)}
-							icon={IconTrash}
-							color="danger"
-						/>
-					</Box>
-				</KbProtected>
-			)}
-			{deleted && (
-				<KbProtected
-					requiredPermissions={
-						ROLES_PERMISSIONS.isViewUserRolesRestoreActionButton()
-							.requiredPermissions
-					}
-				>
-					<Box mx="xs">
-						<KbCardActionButton
-							onClick={() => onClickRestore(role)}
-							icon={IconRestore}
-							color="misc"
-						/>
-					</Box>
-				</KbProtected>
-			)}
+		<Flex justify="center">
+			<KbListSecondaryCardActions
+				requiredPermissions={requiredPermissions}
+				item={{
+					...role,
+					canDeleted: !deleted && !fixed,
+					canRestore: deleted && !fixed,
+					type: 'Role'
+				}}
+				allowedUserTypes={[]}
+				t={tOverride as unknown as typeof t}
+				onClickDeleteButton={({actionType, item: _item}) =>
+					handleClickDeleteOrRestore({actionType})
+				}
+				onClickEditButton={({item: _item}) => onClickEdit(role)}
+				hasPermission={hasPermission}
+				isAllowedUserTypeToPerformAction={
+					isAllowedUserTypeToPerformAction
+				}
+				Footer={ModalFooterAdapter}
+			/>
 		</Flex>
 	);
 };

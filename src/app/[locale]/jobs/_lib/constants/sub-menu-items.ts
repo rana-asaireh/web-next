@@ -1,101 +1,178 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {ADMIN_JOBS_ROUTES} from './constants';
+import {ADMIN_JOBS_ROUTES, JOBSEEKER_JOB_ROUTES} from './constants';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 
-export const getJobsSideMenuLinks = ({
+export const getAdminJobsSideMenuLinks = ({
 	t,
-	user: _user
+	user,
+	websiteSettings
 }: {
 	t: ITranslateFunction;
-	user: IUserFullData;
+	user?: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => {
+	if (!user) return [];
+
+	return [
+		{
+			label: t('budget_vacancies'),
+			route: ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
+			routesToActivate: [ADMIN_JOBS_ROUTES.BUDGET_VACANCIES],
+			...JOBS_PERMISSIONS.isViewBudgetVacanciesPage({user})
+		},
+		{
+			label: t('budget_vacancy_approval'),
+			route: ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
+			routesToActivate: [ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL],
+			...JOBS_PERMISSIONS.isViewBudgetVacancyApprovalPage({user})
+		},
+		{
+			label: t('jobs_requisitions'),
+			route: ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS,
+			routesToActivate: [ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS],
+			...JOBS_PERMISSIONS.isViewJobsRequisitionsPage({user})
+		},
+		{
+			label: t('published_jobs'),
+			route: ADMIN_JOBS_ROUTES.PUBLISHED_JOBS,
+			routesToActivate: [ADMIN_JOBS_ROUTES.PUBLISHED_JOBS],
+			...JOBS_PERMISSIONS.isViewPublishedJobsPage({user})
+		},
+		{
+			label: t('interviews'),
+			route: ADMIN_JOBS_ROUTES.INTERVIEWS,
+			routesToActivate: [
+				ADMIN_JOBS_ROUTES.INTERVIEWS,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
+				ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED
+			],
+			...JOBS_PERMISSIONS.isViewInterviewsPage({user}),
+			subItems: [
+				{
+					label: t('upcoming_interviews'),
+					route: ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
+					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING],
+					...JOBS_PERMISSIONS.isViewUpcomingInterviewsPage({user})
+				},
+				{
+					label: t('scheduled_interviews'),
+					route: ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
+					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED],
+					...JOBS_PERMISSIONS.isViewScheduledInterviewsPage({user})
+				},
+				{
+					label: t('suggested_dates_requests'),
+					route: ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
+					routesToActivate: [
+						ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES
+					],
+					...JOBS_PERMISSIONS.isViewSuggestedDatesRequestsPage({
+						user,
+						websiteSettings
+					})
+				},
+				{
+					label: t('pending_interview_scheduling'),
+					route: ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
+					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING],
+					...JOBS_PERMISSIONS.isViewPendingInterviewSchedulingPage()
+				},
+				{
+					label: t('completed_interviews'),
+					route: ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED,
+					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED],
+					...JOBS_PERMISSIONS.isViewCompletedInterviewsPage({user})
+				}
+			]
+		},
+		{
+			label: t('shared_profiles'),
+			route: ADMIN_JOBS_ROUTES.SHARED_PROFILES,
+			routesToActivate: [],
+			...JOBS_PERMISSIONS.isViewSharedProfilesPage({user})
+		},
+		{
+			label: t('shared_offers'),
+			route: ADMIN_JOBS_ROUTES.SHARED_OFFERS,
+			routesToActivate: [
+				ADMIN_JOBS_ROUTES.SHARED_OFFERS,
+				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
+				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES
+			],
+			...JOBS_PERMISSIONS.isViewSharedOffersPage({user}),
+			subItems: [
+				{
+					label: t('offer_requisitions'),
+					route: ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
+					routesToActivate: [
+						ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS
+					],
+					isVisible: true
+				},
+				{
+					label: t('offers_shared_with_candidates'),
+					route: ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
+					routesToActivate: [
+						ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES
+					],
+					isVisible: true
+				}
+			]
+		},
+		{
+			label: t('shared_applicants'),
+			route: ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
+			routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_APPLICANTS],
+			...JOBS_PERMISSIONS.isViewSharedApplicantsPage({user})
+		}
+	];
+};
+export const getJobseekerJobsSideMenuLinks = ({
+	t,
+	websiteSettings,
+	user
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+	user?: IUserFullData;
 }): INavItem[] => [
 	{
-		label: t('budget_vacancies'),
-		route: ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
-		routesToActivate: [ADMIN_JOBS_ROUTES.BUDGET_VACANCIES]
+		label: t('jobseeker_all_jobs'),
+		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS,
+		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS],
+		...JOBS_PERMISSIONS.isViewJobseekerAllJobsPage({
+			websiteSettings
+		})
 	},
 	{
-		label: t('budget_vacancy_approval'),
-		route: ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
-		routesToActivate: [ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL]
+		label: t('jobseeker_my_jobs'),
+		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_MY_JOBS,
+		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_MY_JOBS],
+		...JOBS_PERMISSIONS.isViewJobseekerMyJobsPage({
+			websiteSettings
+		})
 	},
 	{
-		label: t('jobs_requisitions'),
-		route: ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS,
-		routesToActivate: [ADMIN_JOBS_ROUTES.JOBS_REQUISITIONS]
+		label: t('jobseeker_referred_candidates'),
+		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_REFERRED_CANDIDATES,
+		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_REFERRED_CANDIDATES],
+		...JOBS_PERMISSIONS.isViewJobseekerReferredCandidatesPage({
+			websiteSettings,
+			user
+		})
 	},
 	{
-		label: t('published_jobs'),
-		route: ADMIN_JOBS_ROUTES.PUBLISHED_JOBS,
-		routesToActivate: [ADMIN_JOBS_ROUTES.PUBLISHED_JOBS]
-	},
-	{
-		label: t('interviews'),
-		route: ADMIN_JOBS_ROUTES.INTERVIEWS,
-		routesToActivate: [
-			ADMIN_JOBS_ROUTES.INTERVIEWS,
-			ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
-			ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
-			ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
-			ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
-			ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED
-			// ADMIN_JOBS_ROUTES.INTERVIEWS_CANCELLED
-		],
-		subItems: [
-			{
-				label: t('upcoming_interviews'),
-				route: ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
-				routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING]
-			},
-			{
-				label: t('scheduled_interviews'),
-				route: ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
-				routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED]
-			},
-			{
-				label: t('suggested_dates_requests'),
-				route: ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
-				routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES]
-			},
-			{
-				label: t('pending_interview_scheduling'),
-				route: ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING,
-				routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_PENDING]
-			},
-			{
-				label: t('completed_interviews'),
-				route: ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED,
-				routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED]
-			}
-		]
-	},
-	{
-		label: t('shared_offers'),
-		route: ADMIN_JOBS_ROUTES.SHARED_OFFERS,
-		routesToActivate: [
-			ADMIN_JOBS_ROUTES.SHARED_OFFERS,
-			ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
-			ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES
-		],
-		subItems: [
-			{
-				label: t('offer_requisitions'),
-				route: ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
-				routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS]
-			},
-			{
-				label: t('offers_shared_with_candidates'),
-				route: ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
-				routesToActivate: [
-					ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES
-				]
-			}
-		]
-	},
-	{
-		label: t('shared_applicants'),
-		route: ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-		routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_APPLICANTS]
+		label: t('jobseeker_suggested_jobs'),
+		route: JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS,
+		routesToActivate: [JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS],
+		...JOBS_PERMISSIONS.isViewJobseekerSuggestedJobsPage({
+			websiteSettings
+		})
 	}
 ];

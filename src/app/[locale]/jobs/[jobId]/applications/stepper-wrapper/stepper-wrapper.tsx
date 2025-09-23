@@ -31,7 +31,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		jobPostId: params?.['jobId'] as string
 	});
 	const jobPostId = jobPostData?._id;
-	const {userLightData: userData} = useCurrentUserContext();
+	const {userFullData: userData} = useCurrentUserContext();
 
 	const [stage, setStage] = useState<string | null>(null);
 	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
@@ -61,7 +61,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		<>
 			{jobPostData && (
 				<Stack>
-					<KbBack route={JOBS_ROUTES.JOBS_LIST(userData?.type)} />
+					<KbBack route={JOBS_ROUTES.JOBS(userData)} />
 					<KbStepperTabs
 						tabsList={[
 							{

@@ -63,7 +63,6 @@ export interface IUseCurrentUserReturn {
 	userLightData: IUserLightData | undefined;
 	currentUserPermissions: string[];
 	loading: boolean;
-	fetchUserLightData: () => Promise<void>;
 }
 
 export interface IUserApiResponse {
