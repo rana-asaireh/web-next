@@ -6,13 +6,16 @@ import {
 	Input,
 	InputBase,
 	MantineSize,
-	MantineThemeComponent
+	MantineThemeComponent,
+	ModalContent,
+	PillsInput
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
 	actionIconVariables,
 	buttonVariables,
-	inputVariables
+	inputVariables,
+	radiusValues
 } from './theme.constant';
 
 /**
@@ -81,6 +84,26 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 	});
 
 /**
+ * Customize Mantine PillsInput
+ */
+export const customizeMantinePillsInput = (): MantineThemeComponent =>
+	PillsInput.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return inputVariables[props.size]();
+			}
+
+			return {wrapper: {}};
+		}
+	});
+
+/**
  * Customize Mantine Action Button
  */
 export const customizeMantineActionButton = (): MantineThemeComponent =>
@@ -97,5 +120,12 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 			}
 
 			return {root: {}};
+		}
+	});
+
+export const customizeMantineModalBase = (): MantineThemeComponent =>
+	ModalContent.extend({
+		defaultProps: {
+			radius: radiusValues[BREAK_POINTS.XL]
 		}
 	});

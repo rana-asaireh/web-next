@@ -144,7 +144,7 @@
 		"total_no_of_applications": "إجمالي عدد الطلبات الوظيفية"
 	},
 	"side_navigation": {
-		"profile": "الملف الشخصي",
+		"profile": "حساب تعريفي",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
 		"candidate_search": "البحث عن المرشحين",
@@ -265,6 +265,23 @@
 		"shared_applicants": "المتقدمين المشاركين",
 		"folders": "المجلدات",
 		"agencies": "وكالات",
-		"career_fair_events": "معارض الوظائف"
+		"career_fair_events": "معارض الوظائف",
+		"jobseeker_all_jobs": "جميع الوظائف",
+		"jobseeker_my_jobs": "وظائفي",
+		"jobseeker_referred_candidates": "المرشحون الموصى بهم",
+		"jobseeker_suggested_jobs": "الوظائف المقترحة",
+		"multi-employer": "أرباب العمل",
+		"shared_profiles": "الملفات الشخصية المشتركة",
+		"agency_profile": "حساب تعريفي",
+		"fields_builder": "منشئ حقول",
+		"form_builder": "منشئ النماذج",
+		"reg_form_categories": "تصنيفات نماذج التسجيل",
+				"website_settings": "إعدادات الموقع",
+			"technical_support": "الدعم الفني",
+			"currency_exchange": "صرف العملات",
+			"edit_landing_page": "تحرير الصفحة الرئيسية",
+			"sms_settings": "إعدادات الرسائل",
+			"login_providers": "مزودات تسجيل الدخول",
+			"customization": "المخصص"
 	}
 }
