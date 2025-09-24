@@ -68,12 +68,12 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	}, [settings, methods, getInitialFormValues]);
 
 	const updateTheme = async ({data}: {data: FieldValues}) => {
+		setIsSubmitting(true);
 		const defaultLogo = data?.logo?.translations?.EN;
 		const payload = {
 			...data,
 			logo: {...data.logo, logo: defaultLogo}
 		};
-		setIsSubmitting(true);
 		resetErrors();
 		try {
 			await kbFetch(THEME_API_URLS.UPDATE_THEME, {
