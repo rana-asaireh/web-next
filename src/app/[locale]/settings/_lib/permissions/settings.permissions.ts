@@ -1,3 +1,4 @@
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
@@ -6,6 +7,9 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {isEmployerSystem} from '@users/_lib/utils/user-type';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
+	canViewAdminSettingsPage: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	}),
 	canViewAccessRequestSettingsPage: ({
 		user,
 		websiteSettings
