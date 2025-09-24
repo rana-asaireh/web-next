@@ -6,11 +6,12 @@ import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
-import useLookupItemActions from '@/app/[locale]/settings/_lib/hooks/use-lookup-item-actions';
+import useLookupItemActions from '@settings/_lib/hooks/use-lookup-item-actions';
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
 
 const EditLookupsItemForm = ({
 	close,
@@ -24,7 +25,7 @@ const EditLookupsItemForm = ({
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
-		lookupType: lookupType as string
+		lookupType: lookupType as LookupsType
 	});
 	const {editItem, loading, error} = useLookupItemActions({
 		item,

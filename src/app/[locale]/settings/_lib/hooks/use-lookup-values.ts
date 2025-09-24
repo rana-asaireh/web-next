@@ -18,6 +18,7 @@ import useLookupItemActions from './use-lookup-item-actions';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
+import {LookupsType, LookupsValues} from '../models/lookups.type';
 
 /**
  * Builds the API url with type, value and query string
@@ -28,8 +29,8 @@ const buildUrl = ({
 	queryString,
 	listOrder = 'created_at:desc'
 }: {
-	lookupType?: string;
-	lookupValue?: string;
+	lookupType?: LookupsType;
+	lookupValue?: LookupsValues;
 	queryString: string;
 	listOrder?: string;
 }) => {
@@ -57,7 +58,8 @@ const useLookupValues = ({
 	t: ITranslateFunction;
 }): IUseLookupValuesReturn => {
 	const {lookupType, lookupValue = 'countries'} =
-		useParams<{lookupType: string; lookupValue: string}>() ?? {};
+		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
+		{};
 
 	const [showAddModal, {open: openAddModal, close: closeAddModal}] =
 		useDisclosure(false);

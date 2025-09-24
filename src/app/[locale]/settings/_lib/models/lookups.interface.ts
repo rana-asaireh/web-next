@@ -6,7 +6,12 @@ import {
 	InputSchema,
 	ITranslations
 } from '@bloovo/web-core/ui';
-import {AddLookupFormProps, EditLookupFormProps} from './lookups.type';
+import {
+	AddLookupFormProps,
+	EditLookupFormProps,
+	LookupsType,
+	LookupsValues
+} from './lookups.type';
 import {FieldValues} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -92,8 +97,8 @@ export interface IUseLookupValuesReturn {
 	lookupsLoading: boolean;
 	LookupsError: unknown;
 	queryString: string;
-	lookupType?: string;
-	lookupValue?: string;
+	lookupType?: LookupsType;
+	lookupValue?: LookupsValues;
 	url: string;
 	showAddModal: boolean;
 	showEditModal: boolean;
@@ -128,11 +133,11 @@ export interface ILookupModalDefaultProps {
 	t: ITranslateFunction;
 	formInputsSchema: (args: {
 		t: ITranslateFunction;
-		lookupType: string;
+		lookupType: LookupsType;
 	}) => InputSchema[];
 	opened: boolean;
 	item?: ILookup;
-	lookupType?: string;
+	lookupType?: LookupsType;
 	title?: string;
 	normalizeLookupValue?: string;
 	modalHeaderTranslationKey?: string;
@@ -156,7 +161,7 @@ export interface IUseLookupListWrapperReturn {
 	queryString: string;
 	data?: ILookups;
 	url?: string;
-	lookupType?: string;
+	lookupType?: LookupsType;
 	isLoading: boolean;
 	lookupDocsList: ILookup[] | IKbListCardItem[];
 	items: ILookup[] | IKbListCardItem[];
@@ -202,7 +207,7 @@ export interface ILookupSharedProps {
 
 export interface ICountriesLookupWrapperProps extends ILookupSharedProps {
 	searchParams: Record<string, string | string[]>;
-	lookupValue: string;
+	lookupValue: LookupsValues;
 	dependentMode: string;
 	withActions?: boolean;
 	title?: string;

@@ -10,9 +10,10 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {Grid, GridCol} from '@mantine/core';
 import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lookup-list-wrapper/custom-lookup-list-wrapper';
-import useLookupValues from '@/app/[locale]/settings/_lib/hooks/use-lookup-values';
+import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
 import {PERMISSIONS} from '@settings/_lib/constants/lookups.constant';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
 
 const CountriesLookupWrapper = ({
 	searchParams,
@@ -25,7 +26,7 @@ const CountriesLookupWrapper = ({
 	statusKey
 }: ICountriesLookupWrapperProps): ReactNode => {
 	const t = useTranslations('lookups');
-	const {lookupType} = useParams<{lookupType: string}>() ?? {};
+	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
 
 	const {
 		countries,

@@ -1,7 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
-	DROPDOWN_VALUES_ROUTES,
+	LOOKUPS_VALUES_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
@@ -23,6 +23,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessNewJobTemplateSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[DROPDOWN_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
+	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
 		isAllowedToAccessLookupsSettings({user})
 };

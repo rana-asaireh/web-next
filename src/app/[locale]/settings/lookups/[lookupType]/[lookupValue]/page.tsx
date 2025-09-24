@@ -5,15 +5,17 @@ import {useTranslations} from 'next-intl';
 import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {ILookup} from '@settings/_lib/models/lookups.interface';
-import useLookupValues from '@/app/[locale]/settings/_lib/hooks/use-lookup-values';
+import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import {PERMISSIONS} from '@settings/_lib/constants/lookups.constant';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 
 const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
 }): ReactNode => {
 	const t = useTranslations('lookups');
 	const {lookupType, lookupValue} =
-		useParams<{lookupType: string; lookupValue: string}>() ?? {};
+		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
+		{};
 
 	const {
 		AddLookupFormComponent,

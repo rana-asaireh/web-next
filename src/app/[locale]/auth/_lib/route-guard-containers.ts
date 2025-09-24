@@ -5,7 +5,10 @@ import {JOBS_GUARD} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {IGuards} from './models/guard.interface';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {
+	LOOKUPS_VALUES_ROUTES,
+	SETTINGS_ROUTES
+} from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
 
 // those are routes that can be accessed without authentication
@@ -34,8 +37,7 @@ export const JOBS_DYNAMIC_ROUTES = [
 ];
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
-	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
-	DROPDOWN_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE
+	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 

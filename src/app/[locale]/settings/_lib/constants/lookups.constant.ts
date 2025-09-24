@@ -27,8 +27,9 @@ import ExperienceLevelsListWrapper from '../components/lookups/experience-levels
 import SkillsLookupsListWrapper from '../components/lookups/skills-lookups-list-wrapper/skills-lookups-list-wrapper';
 import CertificationsLookupsListWrapper from '../components/lookups/certifications-lookups-list-wrapper/certifications-lookups-list-wrapper';
 import DefaultLookupsSubmitForm from '../components/lookups/lookups-submit-form/default-lookups-submit-form';
+import {COMMON_DROPDOWN_FIELDS} from './constants';
 
-export const PERMISSIONS = {add: [], edit: [], deleteRestore: []}; // TODO: implement
+export const PERMISSIONS = {add: [], edit: [], deleteRestore: []};
 
 export const SHOW_ON_MAP_KEY = 'show_on_map';
 
@@ -44,65 +45,65 @@ const SHARED_LOOKUPS_COMPONENTS = {
 // SHARED (both Job Post & Job Seeker)
 // -------------------------------
 const SHARED_LOOKUPS = {
-	sectors: {
-		name: 'sectors',
+	[COMMON_DROPDOWN_FIELDS.SECTORS]: {
+		name: COMMON_DROPDOWN_FIELDS.SECTORS,
 		translationKey: 'sectors',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLookupSchemaBaseForm
 	},
-	countries: {
-		name: 'countries',
+	[COMMON_DROPDOWN_FIELDS.COUNTRIES_AND_CITIES]: {
+		name: COMMON_DROPDOWN_FIELDS.COUNTRIES_AND_CITIES,
 		translationKey: 'country',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLookupSchemaBaseForm
 	},
-	'educational-levels': {
-		name: 'educational-levels',
+	[COMMON_DROPDOWN_FIELDS.EDUCATION_LEVELS]: {
+		name: COMMON_DROPDOWN_FIELDS.EDUCATION_LEVELS,
 		translationKey: 'educational_levels',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLookupSchemaBaseForm,
 		LookupListComponentWrapper: EducationalLevelsListWrapper
 	},
-	'experience-levels': {
-		name: 'experience-levels',
+	[COMMON_DROPDOWN_FIELDS.EXPERIENCE_LEVEL]: {
+		name: COMMON_DROPDOWN_FIELDS.EXPERIENCE_LEVEL,
 		translationKey: 'experience_level',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getExperienceLevelSchema,
 		LookupListComponentWrapper: ExperienceLevelsListWrapper
 	},
-	genders: {
-		name: 'genders',
+	[COMMON_DROPDOWN_FIELDS.GENDERS]: {
+		name: COMMON_DROPDOWN_FIELDS.GENDERS,
 		translationKey: 'genders',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getGendersSchema
 	},
-	'marital-statuses': {
-		name: 'marital-statuses',
+	[COMMON_DROPDOWN_FIELDS.MARITAL_STATUS]: {
+		name: COMMON_DROPDOWN_FIELDS.MARITAL_STATUS,
 		translationKey: 'marital_status',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getMaritalStatusesSchema
 	},
-	'visa-statuses': {
-		name: 'visa-statuses',
+	[COMMON_DROPDOWN_FIELDS.VISA_STATUS]: {
+		name: COMMON_DROPDOWN_FIELDS.VISA_STATUS,
 		translationKey: 'visa_status',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getVisaStatusesSchema
 	},
-	skills: {
-		name: 'skills',
+	[COMMON_DROPDOWN_FIELDS.SKILLS]: {
+		name: COMMON_DROPDOWN_FIELDS.SKILLS,
 		translationKey: 'skills',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getSkillsSchema,
 		LookupListComponentWrapper: SkillsLookupsListWrapper
 	},
-	languages: {
-		name: 'languages',
+	[COMMON_DROPDOWN_FIELDS.LANGUAGES]: {
+		name: COMMON_DROPDOWN_FIELDS.LANGUAGES,
 		translationKey: 'languages',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLanguagesSchema
 	},
-	'notice-periods': {
-		name: 'notice-periods',
+	[COMMON_DROPDOWN_FIELDS.NOTICE_PERIODS]: {
+		name: COMMON_DROPDOWN_FIELDS.NOTICE_PERIODS,
 		translationKey: 'notice_periods',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getNoticePeriodsSchema
@@ -113,8 +114,8 @@ const SHARED_LOOKUPS = {
 // JOB-POST SPECIAL
 // -------------------------------
 const JOB_POST_SPECIAL = {
-	sectors: {
-		name: 'sectors',
+	[COMMON_DROPDOWN_FIELDS.SECTORS]: {
+		name: COMMON_DROPDOWN_FIELDS.SECTORS,
 		translationKey: 'sectors',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getJobPostSectorsSchema
@@ -169,14 +170,14 @@ const JOB_POST_SPECIAL = {
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLookupSchemaBaseForm
 	},
-	languages: {
-		name: 'languages',
+	[COMMON_DROPDOWN_FIELDS.LANGUAGES]: {
+		name: COMMON_DROPDOWN_FIELDS.LANGUAGES,
 		translationKey: 'languages',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLanguagesSchema
 	},
-	'notice-periods': {
-		name: 'notice-periods',
+	[COMMON_DROPDOWN_FIELDS.NOTICE_PERIODS]: {
+		name: COMMON_DROPDOWN_FIELDS.NOTICE_PERIODS,
 		translationKey: 'notice_periods',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getNoticePeriodsSchema
@@ -199,32 +200,32 @@ const JOB_SEEKER_SPECIAL = {
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getStudyMajorsSchema
 	},
-	'functional-areas': {
-		name: 'functional-areas',
+	[COMMON_DROPDOWN_FIELDS.FUNCTIONAL_AREAS]: {
+		name: COMMON_DROPDOWN_FIELDS.FUNCTIONAL_AREAS,
 		translationKey: 'functional_areas',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getFunctionalAreasSchema
 	},
-	genders: {
-		name: 'genders',
+	[COMMON_DROPDOWN_FIELDS.GENDERS]: {
+		name: COMMON_DROPDOWN_FIELDS.GENDERS,
 		translationKey: 'genders',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getGendersSchema
 	},
-	'marital-statuses': {
-		name: 'marital-statuses',
+	[COMMON_DROPDOWN_FIELDS.MARITAL_STATUS]: {
+		name: COMMON_DROPDOWN_FIELDS.MARITAL_STATUS,
 		translationKey: 'marital_status',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getMaritalStatusesSchema
 	},
-	'visa-statuses': {
-		name: 'visa-statuses',
+	[COMMON_DROPDOWN_FIELDS.VISA_STATUS]: {
+		name: COMMON_DROPDOWN_FIELDS.VISA_STATUS,
 		translationKey: 'visa_status',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getVisaStatusesSchema
 	},
-	languages: {
-		name: 'languages',
+	[COMMON_DROPDOWN_FIELDS.LANGUAGES]: {
+		name: COMMON_DROPDOWN_FIELDS.LANGUAGES,
 		translationKey: 'languages',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getLanguagesSchema

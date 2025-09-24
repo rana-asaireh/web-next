@@ -6,7 +6,7 @@ type BaseLookupFormProps = {
 	normalizeLookupValue?: string;
 	title?: string;
 	opened: boolean;
-	lookupType: string;
+	lookupType: LookupsType;
 	t: ITranslateFunction;
 	close: () => void;
 	formInputsSchema: ({
@@ -14,7 +14,7 @@ type BaseLookupFormProps = {
 		lookupType
 	}: {
 		t: ITranslateFunction;
-		lookupType: string;
+		lookupType: LookupsType;
 	}) => InputSchema[];
 	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 };
@@ -23,3 +23,31 @@ export type AddLookupFormProps = BaseLookupFormProps & {
 	modalHeaderTranslationKey?: string;
 };
 export type EditLookupFormProps = BaseLookupFormProps & {item: ILookup};
+
+export type LookupsType = 'job_post' | 'job_seeker' | 'employer';
+export type LookupsValues =
+	| 'sectors'
+	| 'countries'
+	| 'educational-levels'
+	| 'experience-levels'
+	| 'genders'
+	| 'marital-statuses'
+	| 'visa-statuses'
+	| 'skills'
+	| 'languages'
+	| 'notice-periods'
+	| 'departments'
+	| 'benefits'
+	| 'certifications'
+	| 'age-groups'
+	| 'hospitals'
+	| 'contract-types'
+	| 'contract-periods'
+	| 'job-types'
+	| 'universities'
+	| 'study-majors'
+	| 'functional-areas'
+	| 'hiring-sources'
+	| 'hiring-types'
+	| 'locations'
+	| 'expected-salary-percentage-ranges';

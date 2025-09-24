@@ -11,6 +11,7 @@ import {
 	IUseCountryDependentLookupsReturn
 } from '@settings/_lib/models/lookups.interface';
 import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
+import {LookupsType} from '../models/lookups.type';
 
 const useCountryDependentLookups = ({
 	searchParams,
@@ -20,7 +21,7 @@ const useCountryDependentLookups = ({
 	statusKey,
 	t
 }: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
-	const {lookupType} = useParams<{lookupType: string}>() ?? {};
+	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
 	const typeParam = (() => {
 		const base = lookupType;
 		// If you always want universities to use job_seeker:

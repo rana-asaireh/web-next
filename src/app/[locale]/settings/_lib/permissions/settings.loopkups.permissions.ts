@@ -9,7 +9,7 @@ import {
 	isSiteMangerSystem
 } from '@users/_lib/utils/user-type';
 
-export const SETTINGS_DROPDOWN_PERMISSIONS = {
+export const SETTINGS_LOOKUPS_PERMISSIONS = {
 	canViewDropdownValuesPage: ({
 		user,
 		websiteSettings

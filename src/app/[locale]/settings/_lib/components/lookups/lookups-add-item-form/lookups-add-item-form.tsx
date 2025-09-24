@@ -10,6 +10,7 @@ import useLookupItemActions from '@settings/_lib/hooks/use-lookup-item-actions';
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
 
 const AddLookupsItemForm = ({
 	close,
@@ -24,7 +25,7 @@ const AddLookupsItemForm = ({
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
-		lookupType: lookupType as string
+		lookupType: lookupType as LookupsType
 	});
 	const {addItem, loading, error} = useLookupItemActions({
 		t,

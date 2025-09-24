@@ -18,13 +18,14 @@ import {mutate} from 'swr';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {ReactNode} from 'react';
+import {LookupsType, LookupsValues} from '../models/lookups.type';
 
 export const getLookupsItemConfig = ({
 	lookupType,
 	lookupValue
 }: {
-	lookupType: string;
-	lookupValue: string;
+	lookupType: LookupsType;
+	lookupValue: LookupsValues;
 }): ILookupItemProps => {
 	const typeGroup =
 		LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
@@ -113,7 +114,7 @@ export const getSharedLookupItemProps = ({
 	requiredPermissions
 }: {
 	item: ILookup;
-	lookupType: string;
+	lookupType: LookupsType;
 	locale: string;
 	icon?: ReactNode;
 	requiredPermissions?: {

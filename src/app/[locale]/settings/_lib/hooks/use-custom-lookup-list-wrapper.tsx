@@ -10,6 +10,7 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {useParams} from 'next/navigation';
 import {getSharedLookupItemProps} from '../utils/lookups';
+import {LookupsType} from '../models/lookups.type';
 
 export const useCustomLookupListWrapper = ({
 	searchParams,
@@ -21,7 +22,7 @@ export const useCustomLookupListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton
 }: IUseLookupListWrapperProps): IUseCustomLookupListWrapperReturn => {
-	const {lookupType} = useParams<{lookupType: string}>() ?? {};
+	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 
@@ -32,7 +33,7 @@ export const useCustomLookupListWrapper = ({
 		return {
 			...getSharedLookupItemProps({
 				item,
-				lookupType: lookupType as string,
+				lookupType,
 				locale,
 				icon,
 				requiredPermissions

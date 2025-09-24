@@ -13,6 +13,7 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import LookupsFormModalFooter from '../components/lookups/lookups-form-modal-footer/lookups-form-modal-footer';
 import {getSharedLookupItemProps} from '../utils/lookups';
+import {LookupsType} from '../models/lookups.type';
 
 export const useLookupListWrapper = ({
 	searchParams,
@@ -46,7 +47,7 @@ export const useLookupListWrapper = ({
 		return {
 			...getSharedLookupItemProps({
 				item,
-				lookupType: lookupType as string,
+				lookupType: lookupType as LookupsType,
 				locale,
 				icon,
 				requiredPermissions

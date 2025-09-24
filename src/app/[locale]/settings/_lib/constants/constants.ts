@@ -11,3 +11,6 @@ export const COMMON_DROPDOWN_FIELDS = {
 	LANGUAGES: 'languages',
 	NOTICE_PERIODS: 'notice-periods'
 };
+
+export const EN_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+export const AR_ALPHABET = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');

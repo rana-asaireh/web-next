@@ -16,6 +16,7 @@ import {
 } from '../models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
+import {LookupsType, LookupsValues} from '../models/lookups.type';
 
 const useLookupItemActions = ({
 	item,
@@ -26,7 +27,8 @@ const useLookupItemActions = ({
 	close
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
 	const {lookupType, lookupValue} =
-		useParams<{lookupType: string; lookupValue: string}>() ?? {};
+		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
+		{};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const url = useMemo(
