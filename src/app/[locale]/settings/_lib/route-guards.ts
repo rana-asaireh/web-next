@@ -15,7 +15,7 @@ import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters
 import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
-import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/_guards/guard';
+import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
