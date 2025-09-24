@@ -1,49 +1,3 @@
-import {UserType} from '@users/_lib/models/user.type';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-
-export const JOBS_ROUTES = {
-	JOBS_LIST: (userType?: UserType | undefined): string => {
-		switch (userType) {
-			case USER_TYPE.ADMIN:
-				return '/jobs/admin-list';
-			default:
-				return '/admin/man-power-plan/budget-vacancies';
-		}
-	},
-	SUGGESTED_CANDIDATE: (jobId: string): string =>
-		`/jobs/${jobId}/suggested-candidates`,
-	APPLICATIONS: (jobId: string): string => `/jobs/${jobId}/applications`,
-	ADD_JOB: '/jobs/add-job',
-	APPLICATION_HIRING_PROCESS: (jobApplicationId: string): string =>
-		`/jobs/hiring-process/${jobApplicationId}`,
-	EDIT_JOB: '/jobs/edit-job/[jobId]',
-	ADMIN_JOBS: '/jobs/admin-list'
-};
-
-// src/config/route.constants.ts
-
-export const ADMIN_JOBS_ROUTES = {
-	BUDGET_VACANCIES: '/admin/man-power-plan/budget-vacancies',
-	BUDGET_VACANCY_APPROVAL: '/admin/man-power-plan/budget-vacancy-approval',
-	JOBS_REQUISITIONS: '/admin/man-power-plan/jobs-requisitions',
-	PUBLISHED_JOBS: '/admin/man-power-plan/published-jobs',
-	INTERVIEWS: '/admin/man-power-plan/interviews',
-	INTERVIEWS_UPCOMING: '/admin/man-power-plan/interviews/upcoming',
-	INTERVIEWS_SCHEDULED: '/admin/man-power-plan/interviews/scheduled',
-	INTERVIEWS_SUGGESTED_DATES:
-		'/admin/man-power-plan/interviews/suggested-dates-request',
-	INTERVIEWS_PENDING:
-		'/admin/man-power-plan/interviews/pending-interviews-scheduling',
-	INTERVIEWS_COMPLETED: '/admin/man-power-plan/interviews/completed',
-	DETAILS: '/admin/man-power-plan/details',
-	SHARED_OFFERS: '/admin/man-power-plan/shared-offers',
-	SHARED_OFFERS_REQUISITIONS:
-		'/admin/man-power-plan/shared-offers/offer-requisitions',
-	SHARED_OFFERS_WITH_CANDIDATES:
-		'/admin/man-power-plan/shared-offers/with-candidates',
-	SHARED_APPLICANTS: '/admin/man-power-plan/shared-applicants'
-} as const;
-
 export const JOB_STATUS = {
 	PUBLISHED: 'Published',
 	DRAFT: 'Draft',
@@ -61,9 +15,6 @@ export const PRE_OFFER_STATUS = {
 	ACCEPTED: 'ACCEPTED',
 	REJECTED: 'REJECTED',
 	PENDING: 'PENDING'
-};
-export const PUBLIC_JOBS_ROUTES = {
-	ALL_PUBLIC_JOBS: '/all-jobs'
 };
 
 export const CAROUSEL_AUTOPLAY_DELAY = 5000;

@@ -1,6 +1,5 @@
 import {usePathname, useRouter} from 'next/navigation';
 import {locales} from '@/i18n/i18n-config';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {useToggle} from '@mantine/hooks';
 import {useCallback, useEffect} from 'react';
 import {findMatchedDynamicRoute} from '@auth/_lib/utils/routes-management';
@@ -13,21 +12,15 @@ import {excludeLocaleFromPath, isClient} from '@bloovo/web-core/utils';
 const useKbMainLayoutNavigation = ({
 	subItems,
 	routesToActivate,
-	requiredPermissions,
-	allowedUserTypes,
 	route
 }: {
 	subItems?: INavItem[];
 	routesToActivate: string[];
-	requiredPermissions?: string[];
-	allowedUserTypes?: string[];
 	route?: string;
 }): IUseKbMainLayoutNavigation => {
 	const pathname = usePathname();
 	const [isDropdownOpen, toggleDropdownMenu] = useToggle();
 	const router = useRouter();
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 
 	const getIsActiveRouteDependentOnSubRoute = ({
 		subItems,
@@ -92,28 +85,9 @@ const useKbMainLayoutNavigation = ({
 		}
 	}, [subItems, route, pathname]);
 
-	const skipAccessChecks =
-		!requiredPermissions?.length && !allowedUserTypes?.length;
-
-	const hasRequiredPermissions =
-		!!requiredPermissions?.length &&
-		hasPermission({
-			requiredPermissions: requiredPermissions as string[]
-		});
-
-	const userIsFromAllowedType =
-		!!allowedUserTypes?.length &&
-		isAllowedUserTypeToPerformAction({
-			userTypes: allowedUserTypes as string[]
-		});
-
-	const shouldShowNavLink =
-		skipAccessChecks || hasRequiredPermissions || userIsFromAllowedType;
-
 	return {
 		isDropdownOpen,
 		isActive,
-		shouldShowNavLink,
 		handleNavLinksRouting
 	};
 };

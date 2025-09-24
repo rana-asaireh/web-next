@@ -7,7 +7,7 @@ import SubmitJobBenefits from '@jobs/_lib/components/submit-job/submit-job-benef
 import SubmitJobFormCard from '@jobs/_lib/components/submit-job/submit-job-form-card/submit-job-form-card';
 import SubmitJobSkills from '@jobs/_lib/components/submit-job/submit-job-skills/submit-job-skills';
 import {useJobTemplates} from './hooks/use-job-templates';
-import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {
 	getJobTemplateAdditionalInformationSchema,

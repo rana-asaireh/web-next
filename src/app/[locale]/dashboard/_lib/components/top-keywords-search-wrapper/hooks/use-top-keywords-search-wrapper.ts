@@ -1,4 +1,4 @@
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {
 	IDashboardTopKeywordsSearch,
 	IUseTopKeywordsSearchWrapperResponse
@@ -6,7 +6,6 @@ import {
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 const useTopKeywordsSearchWrapper = ({
 	searchParams
@@ -30,10 +29,8 @@ const useTopKeywordsSearchWrapper = ({
 		});
 	const pages = Math.ceil((topKeywordsData?.totalDocs?.value || 0) / 12);
 
-	const {userLightData} = useCurrentUserContext();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(
-		userLightData as IUserFullData
-	);
+	const {userLightData, userFullData} = useCurrentUserContext();
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userFullData);
 	const topKeywordsPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(
 		userLightData?.type
 	);
