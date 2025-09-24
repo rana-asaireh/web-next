@@ -9,7 +9,7 @@ import CandidateSearchListCards from '@search/_lib/components/candidates-search-
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {KbPrimaryFilterCardWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-primary-filter-card-wrapper';
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {

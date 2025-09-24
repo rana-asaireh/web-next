@@ -1,5 +1,4 @@
 import {
-	Button,
 	Flex,
 	Grid,
 	Group,
@@ -13,7 +12,7 @@ import {
 	EAccessRequestStatus,
 	IAdminAccessRequestsCardProps
 } from '@settings/_lib/models/admin-access-requests.interface';
-import {KbDatePreview} from '@bloovo/web-core/ui';
+import {KbButton, KbDatePreview} from '@bloovo/web-core/ui';
 import {IconUserShield} from '@tabler/icons-react';
 import React, {ReactElement} from 'react';
 import {useTranslations} from 'next-intl';
@@ -71,32 +70,34 @@ export const AdminAccessRequestsCard = ({
 							canUpdateStatus &&
 							accessStatus === EAccessRequestStatus.PENDING && (
 								<Flex gap="sm">
-									<Button
-										size="md"
-										variant="outline"
-										color="red"
+									<KbButton
+										schema={{
+											label: t('reject'),
+											variant: 'outline',
+											color: 'red',
+											size: 'md'
+										}}
 										onClick={() =>
 											handleUpdateStatusClick(
 												EAccessRequestStatus.REJECTED,
 												item
 											)
 										}
-									>
-										{t('reject')}
-									</Button>
-									<Button
-										size="md"
-										variant="outline"
-										color="green"
+									/>
+									<KbButton
+										schema={{
+											label: t('accept'),
+											variant: 'outline',
+											color: 'red',
+											size: 'md'
+										}}
 										onClick={() =>
 											handleUpdateStatusClick(
 												EAccessRequestStatus.ACCEPTED,
 												item
 											)
 										}
-									>
-										{t('accept')}
-									</Button>
+									/>
 								</Flex>
 							)
 						)}

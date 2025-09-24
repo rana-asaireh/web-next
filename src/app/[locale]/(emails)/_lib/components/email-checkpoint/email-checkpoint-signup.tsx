@@ -3,7 +3,7 @@ import {ThemeIcon, Title} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
 import {IconCheckbox} from '@tabler/icons-react';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import KbPageFeedback from '@emails/_lib/components/kb-page-feedback/kb-page-feedback';
 
 const EmailCheckPointSignup: () => ReactNode = () => {

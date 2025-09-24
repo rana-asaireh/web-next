@@ -1,5 +1,5 @@
 import {useRouter, useSearchParams} from 'next/navigation';
-import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useJobTemplates} from '@settings/_lib/components/job-templates/hooks/use-job-templates';
 
 export const useJobTemplateItem = (): {

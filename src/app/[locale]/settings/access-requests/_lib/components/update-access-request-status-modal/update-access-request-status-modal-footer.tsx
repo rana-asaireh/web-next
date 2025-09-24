@@ -6,12 +6,12 @@ import {useTranslations} from 'next-intl';
 export const UpdateAccessRequestStatusModalFooter = ({
 	onClose,
 	loading,
-	isRejected,
+	isAccepted,
 	handleSubmit
 }: {
 	onClose: () => void;
 	loading: boolean;
-	isRejected: boolean;
+	isAccepted: boolean;
 	handleSubmit: () => void;
 }): React.JSX.Element => {
 	const t = useTranslations('access_requests');
@@ -40,7 +40,7 @@ export const UpdateAccessRequestStatusModalFooter = ({
 					label: t('yes'),
 					size: 'md',
 					fullWidth: false,
-					variant: isRejected ? 'danger' : 'filled',
+					variant: isAccepted ? 'filled' : 'danger',
 					type: 'submit'
 				}}
 				onClick={handleSubmit}

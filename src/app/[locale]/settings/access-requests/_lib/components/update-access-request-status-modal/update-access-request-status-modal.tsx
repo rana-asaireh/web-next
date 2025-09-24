@@ -3,11 +3,7 @@
 import React, {ReactElement} from 'react';
 import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
-import {
-	KbBlockquoteMessage,
-	KbInputsRenderer,
-	KbModal
-} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {
 	EAccessRequestStatus,
 	IRejectAccessRequestStatus,
@@ -15,8 +11,10 @@ import {
 	IUpdateAccessRequestStatusModalProps
 } from '@/app/[locale]/settings/_lib/models/admin-access-requests.interface';
 import {FormProvider, SubmitHandler} from 'react-hook-form';
-import {useAcceptRejectAccess} from '@settings/_lib/hooks/useAcceptRejectAccess';
+import {useAcceptRejectAccess} from '@settings/_lib/hooks/use-accept-reject-access';
 import {UpdateAccessRequestStatusModalFooter} from '@settings/access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal-footer';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const UpdateAccessRequestStatusModal = ({
 	opened,
@@ -27,12 +25,12 @@ export const UpdateAccessRequestStatusModal = ({
 	inputSchema
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const isRejected = status === EAccessRequestStatus.REJECTED;
-	const {onSubmit, loading, error} = useAcceptRejectAccess({t, isRejected});
+	const isAccepted = status === EAccessRequestStatus.ACCEPTED;
+	const {onSubmit, loading, error} = useAcceptRejectAccess({t, isAccepted});
 
-	const modalTitle = isRejected
-		? t('reject_title_modal')
-		: t('accept_title_modal');
+	const modalTitle = isAccepted
+		? t('accept_title_modal')
+		: t('reject_title_modal');
 	const handleSubmit: SubmitHandler<IRejectAccessRequestStatus> = async (
 		data: IRejectAccessRequestStatus
 	) => {
@@ -58,7 +56,7 @@ export const UpdateAccessRequestStatusModal = ({
 					<UpdateAccessRequestStatusModalFooter
 						loading={loading}
 						onClose={onClose}
-						isRejected={isRejected}
+						isAccepted={isAccepted}
 						handleSubmit={methodsOnSubmit}
 					/>
 				)
@@ -82,7 +80,9 @@ export const UpdateAccessRequestStatusModal = ({
 					{error?.message && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
-								<Text c="danger.5">{error?.message}</Text>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+									{error?.message}
+								</Text>
 							</KbBlockquoteMessage>
 						</Box>
 					)}

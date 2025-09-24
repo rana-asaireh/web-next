@@ -8,7 +8,8 @@ import {createZodSchemaForVisibleFields} from '@bloovo/web-core/utils';
 import {UpdateAccessRequestStatusModal} from '@settings/access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal';
 import {useTranslations} from 'next-intl';
 import {ReactElement} from 'react';
-import {getRejectAccessStatusInputSchema} from '@settings/_lib/utils/reject-access-status-schema';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const RejectAccessRequest = ({
 	opened,
@@ -18,7 +19,22 @@ export const RejectAccessRequest = ({
 	onSuccess
 }: IAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const inputSchema = getRejectAccessStatusInputSchema({t});
+	const inputSchema = [
+		{
+			inputType: INPUT_TYPE.TEXT_AREA,
+			autosize: true,
+			resize: 'vertical',
+			label: t('reason'),
+			name: 'reason',
+			placeholder: t('enter'),
+			validations: [
+				{rule: 'required'},
+				{rule: 'min', value: 10},
+				{rule: 'max', value: 256}
+			],
+			minRows: 3
+		}
+	] as InputSchema[];
 	const methods = useForm<IRejectAccessRequestStatus>({
 		resolver: zodResolver(
 			createZodSchemaForVisibleFields({

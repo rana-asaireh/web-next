@@ -1,5 +1,5 @@
 import {IconBriefcase} from '@tabler/icons-react';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {ReactNode} from 'react';
 
 // Define the register form cards with translations

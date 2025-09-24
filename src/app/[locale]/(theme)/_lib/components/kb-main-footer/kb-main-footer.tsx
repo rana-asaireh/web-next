@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react';
 import {Flex, Grid, GridCol} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {KbCopyRight} from '@bloovo/web-core/ui';

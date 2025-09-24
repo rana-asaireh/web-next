@@ -4,6 +4,7 @@ import classes from '@theme/_lib/components/kb-main-layout/styles/kb-main-layout
 import {NavLinkItemProps} from '../models/kb-main-layout.interface';
 import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-side-nav-layout';
 import useKbMainLayoutNavigation from '@theme/_lib/components/kb-main-layout/hooks/use-kb-main-layout-navigation';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 	label,
@@ -11,15 +12,14 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 	route,
 	requiredPermissions,
 	allowedUserTypes,
+	requiredRoles,
+	isVisible,
 	routesToActivate
 }) => {
-	const {handleNavLinksRouting, isActive, shouldShowNavLink} =
-		useKbMainLayoutNavigation({
-			routesToActivate,
-			requiredPermissions,
-			allowedUserTypes,
-			route
-		});
+	const {handleNavLinksRouting, isActive} = useKbMainLayoutNavigation({
+		routesToActivate,
+		route
+	});
 
 	const Icon = icon;
 	const LeftSectionComponent = Icon ? <Icon size={25} /> : null;
@@ -30,25 +30,34 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 			isOpenNav: false
 		});
 
-	if (!shouldShowNavLink) return null;
-
 	return (
-		<Tooltip label={label} position="right" transitionProps={{duration: 0}}>
-			<NavLink
-				key={label}
-				className={`${classes.link}`}
-				active={isActive}
-				c={activeColor}
-				fw={activeFontWeight}
-				label={LeftSectionComponent}
-				bg={activeBackground}
-				onClick={handleNavLinksRouting}
-				mt={{base: 'sm', xs: 'md'}}
-				ta="center"
-				w={50}
-				h={55}
-			></NavLink>
-		</Tooltip>
+		<KbProtected
+			allowedUserTypes={allowedUserTypes}
+			requiredPermissions={requiredPermissions}
+			requiredRoles={requiredRoles}
+			isVisible={isVisible}
+		>
+			<Tooltip
+				label={label}
+				position="right"
+				transitionProps={{duration: 0}}
+			>
+				<NavLink
+					key={label}
+					className={`${classes.link}`}
+					active={isActive}
+					c={activeColor}
+					fw={activeFontWeight}
+					label={LeftSectionComponent}
+					bg={activeBackground}
+					onClick={handleNavLinksRouting}
+					mt={{base: 'sm', xs: 'md'}}
+					ta="center"
+					w={50}
+					h={55}
+				></NavLink>
+			</Tooltip>
+		</KbProtected>
 	);
 };
 

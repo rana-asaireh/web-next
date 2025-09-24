@@ -3,7 +3,7 @@
 import React from 'react';
 import {Group, Stack, Text} from '@mantine/core';
 import AuthWrapperBackground from '../auth-wrapper-background/auth-wrapper-background';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
 import SignupForm from './signup-form';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
