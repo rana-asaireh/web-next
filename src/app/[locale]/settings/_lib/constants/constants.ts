@@ -1,4 +1,4 @@
-export const COMMON_DROPDOWN_FIELDS = {
+export const COMMON_LOOKUPS_FIELDS = {
 	SECTORS: 'sectors',
 	FUNCTIONAL_AREAS: 'functional-areas',
 	COUNTRIES_AND_CITIES: 'countries',

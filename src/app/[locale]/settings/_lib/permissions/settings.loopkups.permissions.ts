@@ -10,7 +10,7 @@ import {
 } from '@users/_lib/utils/user-type';
 
 export const SETTINGS_LOOKUPS_PERMISSIONS = {
-	canViewDropdownValuesPage: ({
+	canViewLookupsValuesPage: ({
 		user,
 		websiteSettings
 	}: {

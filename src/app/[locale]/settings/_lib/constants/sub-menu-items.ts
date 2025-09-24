@@ -124,7 +124,7 @@ export const getSettingsSideMenuLinks = ({
 				LOOKUPS_VALUES_ROUTES.INTERNAL_DATABASE,
 				LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER
 			],
-			...SETTINGS_LOOKUPS_PERMISSIONS.canViewDropdownValuesPage({
+			...SETTINGS_LOOKUPS_PERMISSIONS.canViewLookupsValuesPage({
 				user,
 				websiteSettings
 			}),
