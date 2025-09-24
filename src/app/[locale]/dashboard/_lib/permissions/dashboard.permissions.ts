@@ -1,4 +1,8 @@
-import {isSiteEmployer, isSiteManager} from '@users/_lib/utils/user-type';
+import {
+	isSiteEmployer,
+	isSiteManager,
+	isSuperAdmin
+} from '@users/_lib/utils/user-type';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -39,7 +43,7 @@ const ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE: string[] = [
 ];
 
 export const DASHBOARD_PERMISSIONS = {
-	isViewDashboardPage: (user: IUserFullData): IKbProtectedItem => ({
+	canViewDashboardPage: (user: IUserFullData): IKbProtectedItem => ({
 		requiredPermissions: [
 			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
 			...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
@@ -52,20 +56,56 @@ export const DASHBOARD_PERMISSIONS = {
 		isVisible: isSiteManager({user}) || isSiteEmployer({user}),
 		requiredRoles: []
 	}),
-	isViewAdminDashboardJobAnalyticsPage: (): IKbProtectedItem => ({
+	canViewAdminDashboardJobAnalyticsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.DASHBOARD_VIEW,
 			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE
-		]
+		],
+		isVisible:
+			isSuperAdmin({userPermissions: user.permissions}) ||
+			isSiteManager({
+				user
+			}) ||
+			isSiteEmployer({
+				user
+			})
 	}),
-	isViewAdminDashboardCandidateAnalyticsPage: (): IKbProtectedItem => ({
+	canViewAdminDashboardCandidateAnalyticsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => ({
 		requiredPermissions:
-			ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE
+			ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
+		isVisible:
+			isSuperAdmin({userPermissions: user.permissions}) ||
+			isSiteManager({
+				user
+			}) ||
+			isSiteEmployer({
+				user
+			})
 	}),
-	isViewAdminDashboardJobRequisitionsPage: (): IKbProtectedItem => ({
+	canViewAdminDashboardJobRequisitionsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.DASHBOARD_VIEW,
 			...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE
-		]
+		],
+		isVisible:
+			isSuperAdmin({userPermissions: user?.permissions}) ||
+			isSiteManager({
+				user
+			}) ||
+			isSiteEmployer({
+				user
+			})
 	})
 };

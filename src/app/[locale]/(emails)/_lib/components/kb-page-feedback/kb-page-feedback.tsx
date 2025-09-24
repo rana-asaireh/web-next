@@ -3,7 +3,7 @@
 import React, {ReactNode} from 'react';
 import {Stack, Center} from '@mantine/core';
 import {useRouter} from 'next/navigation';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
 import {KbButton, IKbButton} from '@bloovo/web-core/ui';
 

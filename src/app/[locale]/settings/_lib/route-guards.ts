@@ -6,7 +6,7 @@ import {
 	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES
-} from '@settings/_lib/constants/constants';
+} from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';

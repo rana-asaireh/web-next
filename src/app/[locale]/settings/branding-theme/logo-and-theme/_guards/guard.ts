@@ -6,5 +6,6 @@ export const isAllowedToAccessThemeSettings = ({
 }: {
 	user: IUserFullData;
 }): boolean => {
-	return BRANDING_THEME_PERMISSIONS.canViewBrandingThemePage(user).isVisible!;
+	return BRANDING_THEME_PERMISSIONS.canViewBrandingThemePage({user})
+		.isVisible!;
 };

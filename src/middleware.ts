@@ -17,7 +17,7 @@ import {
 	FETCH_API_INTERCEPTOR_PREFIX
 } from '@core-adapter/_lib/constant/general';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
 
 /**

@@ -5,7 +5,11 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isSiteEmployer} from '@users/_lib/utils/user-type';
 
 export const BRANDING_THEME_PERMISSIONS = {
-	canViewBrandingThemePage: (user: IUserFullData): IKbProtectedItem => ({
+	canViewBrandingThemePage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => ({
 		isVisible:
 			!isSiteEmployer({user}) &&
 			hasPermissions({
