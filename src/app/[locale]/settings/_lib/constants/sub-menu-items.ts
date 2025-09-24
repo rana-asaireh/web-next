@@ -12,7 +12,8 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	THEME_SETTINGS_ROUTES
 } from '@settings/_lib/constants/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -314,8 +315,13 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('branding_theme'),
-			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.THEME}),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.THEME],
+			route: getRouteWithLocale({
+				route: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
+			}),
+			routesToActivate: [
+				THEME_SETTINGS_ROUTES.LOGO_AND_THEME,
+				THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.isViewBrandingSettingsPage({
 				user
 			})

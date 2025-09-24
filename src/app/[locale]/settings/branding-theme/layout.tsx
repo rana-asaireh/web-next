@@ -6,7 +6,7 @@ import BrandingAndThemeSettingsTabs from '../_lib/components/branding-theme-sett
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	return (
 		<KbListPrimaryCard>
-			<Stack gap="md">
+			<Stack gap="sm">
 				<BrandingAndThemeSettingsTabs />
 				{children}
 			</Stack>

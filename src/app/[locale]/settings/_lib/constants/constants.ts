@@ -72,7 +72,6 @@ export const ADMIN_SETTINGS_ROUTES = {
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
 	STAGES_BUILDER: '/admin/stages-builder',
-	THEME: THEME_SETTINGS_ROUTES.LOGO_AND_THEME,
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
 	INVIEWS: '/admin/inviews',
