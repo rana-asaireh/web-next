@@ -1,35 +1,30 @@
 'use client';
 
-import {Box, Divider, Flex, Grid, GridCol, Stack, Text} from '@mantine/core';
+import {Divider, Flex, Stack, Text} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
-import {KbListSecondaryCardLoading, KbDraggableList} from '@bloovo/web-core/ui';
-import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import {KbDraggableList, KbListSecondaryCard} from '@bloovo/web-core/ui';
 import {IconArrowsMove} from '@tabler/icons-react';
 import LookupsCustomItemCard from '../lookups-custom-item-card/lookups-custom-item-card';
 import {
-	IDropdownLookupListWrapper,
+	ILookupListWrapperProps,
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
-import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import DraggableLookupHint from '@settings/_lib/components/draggable-lookup-hint/draggable-lookup-hint';
 
-const LookupsListWrapper = ({
+const ExperienceLevelsListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
-	isDragList = false,
-	withAlphabetFilter,
-	HintComponent,
 	t,
 	onClickAddButton,
 	onClickEditButton,
 	onClickDeleteButton,
-	onReorder,
-	ListComponent
-}: IDropdownLookupListWrapper): React.ReactNode => {
+	onReorder
+}: ILookupListWrapperProps): React.ReactNode => {
 	const {
-		queryString,
 		data,
 		url,
 		isLoading,
@@ -41,7 +36,7 @@ const LookupsListWrapper = ({
 		searchParams,
 		icon,
 		requiredPermissions,
-		isDragList,
+		listOrder: 'order:asc',
 		t,
 		onClickEditButton,
 		onClickDeleteButton
@@ -63,22 +58,35 @@ const LookupsListWrapper = ({
 	};
 
 	return (
-		<Stack>
-			<LookupsListHeader
-				t={t}
-				onClickAddButton={onClickAddButton}
-				revalidateApiKey={url as string}
-				requiredPermissions={requiredPermissions?.add}
-				withAlphabetFilter={withAlphabetFilter}
-				HintComponent={HintComponent}
-			/>
+		<KbPrimaryListLayout
+			isLoading={isLoading}
+			totalDocs={lookupDocsList?.length}
+			page={data?.page}
+			pages={data?.pages}
+			headerSecondaryChildren={
+				<LookupsListHeader
+					t={t}
+					onClickAddButton={onClickAddButton}
+					revalidateApiKey={url as string}
+					requiredPermissions={requiredPermissions?.add}
+				/>
+			}
+		>
+			<>
+				<DraggableLookupHint
+					icon={
+						<IconArrowsMove
+							size={20}
+							color="var(--mantine-primary-color-filled)"
+						/>
+					}
+					message="lookup_levels_hint"
+					translationNamespace="lookups"
+				/>
 
-			{isLoading && !isDragList && <KbListSecondaryCardLoading />}
-			{isLoading && isDragList && <LookupsCustomItemCardLoading />}
-
-			<Stack gap="0">
-				{isDragList
-					? !!items.length && (
+				{isLoading && <LookupsCustomItemCardLoading />}
+				<Stack gap="0">
+					{!!items.length && (
 						<KbDraggableList<ILookup>
 							items={items}
 							onReorder={(newItems) =>
@@ -105,51 +113,21 @@ const LookupsListWrapper = ({
 									<Flex align="center" gap="30px">
 										<Flex gap={2}>
 											{handle}
-											<Text size="md">
-												{index + 1}
-											</Text>
+											<Text size="md">{index + 1}</Text>
 										</Flex>
 										<Divider orientation="vertical" />
-										<ListComponent
+										<KbListSecondaryCard
 											{...buildSharedProps({item})}
 										/>
 									</Flex>
 								</LookupsCustomItemCard>
 							)}
 						/>
-					)
-					: !!lookupDocsList.length && (
-						<Grid gutter="sm">
-							{lookupDocsList.map((item: ILookup) => (
-								<GridCol
-									span={{sm: 6, lg: 4}}
-									key={item._id}
-								>
-									<ListComponent
-										{...buildSharedProps({item})}
-									/>
-								</GridCol>
-							))}
-						</Grid>
 					)}
-			</Stack>
-			{!isLoading && !lookupDocsList.length && (
-				<Box h={{xs: '70vh'}}>
-					<KbNoResultWrapper />
-				</Box>
-			)}
-
-			{!isLoading && !!data?.pages && (
-				<Flex justify="flex-end" mt="lg">
-					<KbPagination
-						pages={data?.pages}
-						page={data?.page}
-						queryString={queryString}
-					/>
-				</Flex>
-			)}
-		</Stack>
+				</Stack>
+			</>
+		</KbPrimaryListLayout>
 	);
 };
 
-export default LookupsListWrapper;
+export default ExperienceLevelsListWrapper;

@@ -1,29 +1,23 @@
 'use client';
 
-import {Box, Flex, Stack} from '@mantine/core';
+import {Flex, Stack} from '@mantine/core';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbButton} from '@bloovo/web-core/ui';
-import AlphabetFilter from '@settings/_lib/components/alphabet-filter/alphabet-filter';
 
 const LookupsListHeader = ({
 	revalidateApiKey,
 	requiredPermissions,
-	withAlphabetFilter = false,
 	onClickAddButton,
-	t,
-	HintComponent
+	t
 }: {
 	revalidateApiKey: string;
 	requiredPermissions?: string[];
-	withAlphabetFilter?: boolean;
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
-	HintComponent?: React.ComponentType;
 }): React.ReactNode => {
 	return (
 		<Stack gap="xs">
@@ -33,9 +27,6 @@ const LookupsListHeader = ({
 				direction={{base: 'column', lg: 'row'}}
 				justify="space-between"
 			>
-				<Box w={{lg: '45%'}}>
-					<KbTopSearchPrimaryInput />
-				</Box>
 				<Flex direction={{base: 'column', lg: 'row'}} gap="sm">
 					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
 					<KbProtected
@@ -55,8 +46,6 @@ const LookupsListHeader = ({
 					</KbProtected>
 				</Flex>
 			</Flex>
-			{withAlphabetFilter && <AlphabetFilter />}
-			{HintComponent && <HintComponent />}
 		</Stack>
 	);
 };

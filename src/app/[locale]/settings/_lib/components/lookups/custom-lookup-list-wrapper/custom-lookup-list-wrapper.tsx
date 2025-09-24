@@ -3,12 +3,13 @@
 import {Box, Card, Divider, Flex, Grid, GridCol, Stack} from '@mantine/core';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {
-	IDropdownLookupListWrapper,
+	ILookupListWrapperProps,
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary-list-header';
 import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
+import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -30,9 +31,8 @@ const CustomLookupListWrapper = ({
 	onClickAddButton,
 	onClickEditButton,
 	onClickDeleteButton,
-	ListComponent,
 	onItemClick
-}: IDropdownLookupListWrapper): React.ReactNode => {
+}: ILookupListWrapperProps): React.ReactNode => {
 	const {queryString, url, buildSharedProps} = useCustomLookupListWrapper({
 		searchParams,
 		icon,
@@ -75,7 +75,7 @@ const CustomLookupListWrapper = ({
 											: undefined
 									}
 								>
-									<ListComponent
+									<KbListSecondaryCard
 										{...buildSharedProps({item})}
 										background={background}
 									/>

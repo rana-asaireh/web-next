@@ -6,9 +6,7 @@ import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
-import {useParams} from 'next/navigation';
-import {normalizeString} from '@core-adapter/_lib/utils/general';
-import useDropdownItemActions from '@settings/_lib/hooks/use-dropdown-item-actions';
+import useLookupItemActions from '@settings/_lib/hooks/use-lookup-item-actions';
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -17,18 +15,18 @@ const AddLookupsItemForm = ({
 	close,
 	t,
 	formInputsSchema,
-	SubmitFormComponent,
+	SubmitLookupFormComponent,
 	opened,
 	lookupType,
 	title,
-	normalizeLookupValue
+	normalizeLookupValue,
+	modalHeaderTranslationKey
 }: ILookupModalDefaultProps): React.ReactNode => {
-	const {lookupValue} = useParams<{lookupValue: string}>() ?? {};
 	const schemaForm = formInputsSchema({
 		t,
 		lookupType: lookupType as string
 	});
-	const {addItem, loading, error} = useDropdownItemActions({
+	const {addItem, loading, error} = useLookupItemActions({
 		t,
 		close,
 		schema: schemaForm,
@@ -55,12 +53,7 @@ const AddLookupsItemForm = ({
 					closeLabel: t('cancel'),
 					closeIcon: true,
 					title: t('create_new', {
-						value: t(
-							title ||
-								normalizeString({
-									text: lookupValue
-								})
-						)
+						value: t(title || modalHeaderTranslationKey || '')
 					}),
 					growSubmitButtons: false
 				}}
@@ -75,7 +68,7 @@ const AddLookupsItemForm = ({
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<Stack>
-					<SubmitFormComponent schemaForm={schemaForm} />
+					<SubmitLookupFormComponent schemaForm={schemaForm} />
 					{error?.message && (
 						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>

@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import {useLocale} from 'next-intl';
-import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
+import useLookupValues from '@/app/[locale]/settings/_lib/hooks/use-lookup-values';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
@@ -18,7 +18,7 @@ export const useLookupListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
-	isDragList,
+	listOrder = 'created_at:desc',
 	t,
 	onClickEditButton,
 	onClickDeleteButton
@@ -26,10 +26,10 @@ export const useLookupListWrapper = ({
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 
-	const {lookupsData, lookupsLoading, url, lookupType} = useDropdownValues({
-		searchParams,
+	const {lookupsData, lookupsLoading, url, lookupType} = useLookupValues({
 		t,
-		isDragList,
+		searchParams,
+		listOrder,
 		shouldHitLookupsListApi: true
 	});
 	const lookupDocsList = lookupsData?.docs || [];

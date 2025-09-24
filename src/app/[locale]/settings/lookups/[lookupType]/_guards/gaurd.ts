@@ -1,9 +1,9 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
- * Checks if the user is allowed to access DropdownValuesSettings page based on path and user details.
+ * Checks if the user is allowed to access LookupsSettings page based on path and user details.
  * @param {object} params - The parameters including path and user.
- * @returns {boolean} - Returns true if the user is allowed to access DropdownValuesSettings.
+ * @returns {boolean} - Returns true if the user is allowed to access LookupsSettings.
  */
 
 //TODO:: to implement guard depending on the user later

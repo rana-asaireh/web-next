@@ -29,22 +29,21 @@ export interface ILookupListWrapperBase {
 	searchParams: Record<string, string | string[]>;
 	icon?: ReactNode;
 	requiredPermissions?: ILookupPermissions;
-	isDragList?: boolean;
+	listOrder?: string;
 	withActions?: boolean;
 	withBorder?: boolean;
 	t: ITranslateFunction;
 }
 
-export interface IDropdownLookups extends IElasticResponse {
+export interface ILookups extends IElasticResponse {
 	docs: IKbListCardItem[] | ILookup[];
 }
 
-export interface IDropdownLookupListWrapper
+export interface ILookupListWrapperProps
 	extends ILookupListWrapperBase,
 		ILookupListActions {
 	title?: string;
 	apiLink?: string;
-	withAlphabetFilter?: boolean;
 	withBorder?: boolean;
 	items?: ILookup[];
 	isLoading?: boolean;
@@ -58,8 +57,6 @@ export interface IDropdownLookupListWrapper
 	onItemClick?: (item: ILookup) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
-	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
-	HintComponent?: React.ComponentType;
 }
 
 export interface ILookup extends IKbListCardItem {
@@ -90,8 +87,8 @@ export interface IFormattedLookupsFormPayload extends ILookupBase {
 	employer: string;
 }
 
-export interface IUseDropdownValuesReturn {
-	lookupsData?: IDropdownLookups;
+export interface IUseLookupValuesReturn {
+	lookupsData?: ILookups;
 	lookupsLoading: boolean;
 	LookupsError: unknown;
 	queryString: string;
@@ -116,21 +113,17 @@ export interface IUseDropdownValuesReturn {
 	}) => Promise<void>;
 }
 
-export interface IDropdownItemProps {
-	name?: string;
-	requiredPermissions?: ILookupPermissions;
-	isDragList?: boolean;
-	withAlphabetFilter?: boolean;
-	HintComponent?: React.ComponentType;
-	AddFormComponent?: React.ComponentType<AddLookupFormProps>;
-	EditFormComponent?: React.ComponentType<EditLookupFormProps>;
-	ListComponent: React.ComponentType<IKbListSecondaryCardActions>;
-	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
+export interface ILookupItemProps {
+	AddLookupFormComponent?: React.ComponentType<AddLookupFormProps>;
+	EditLookupFormComponent?: React.ComponentType<EditLookupFormProps>;
+	LookupListComponentWrapper: React.ComponentType<ILookupListWrapperProps>;
+	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	formInputsSchema: (args: {t: ITranslateFunction}) => InputSchema[];
+	translationKey?: string;
 }
 
 export interface ILookupModalDefaultProps {
-	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
+	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	close: () => void;
 	t: ITranslateFunction;
 	formInputsSchema: (args: {
@@ -138,14 +131,14 @@ export interface ILookupModalDefaultProps {
 		lookupType: string;
 	}) => InputSchema[];
 	opened: boolean;
-	isDragList?: boolean;
 	item?: ILookup;
 	lookupType?: string;
 	title?: string;
 	normalizeLookupValue?: string;
+	modalHeaderTranslationKey?: string;
 }
 
-export interface IUseDropdownItemActionsReturn {
+export interface IUseLookupItemActionsReturn {
 	addItem: (args: {fieldData: FieldValues}) => Promise<void>;
 	editItem: (args: {id: string; fieldData: FieldValues}) => Promise<void>;
 	deleteItem: (args: {id: string; restore: boolean}) => Promise<void>;
@@ -161,7 +154,7 @@ export interface IUseLookupListWrapperProps
 export interface IUseLookupListWrapperReturn {
 	locale: string;
 	queryString: string;
-	data?: IDropdownLookups;
+	data?: ILookups;
 	url?: string;
 	lookupType?: string;
 	isLoading: boolean;
@@ -231,11 +224,11 @@ export interface IUseCountryDependentLookupsProps extends ILookupSharedProps {
 	t: ITranslateFunction;
 }
 
-export interface IUseDropdownValuesActionsProps {
+export interface IUseLookupValuesActionsProps {
 	item?: ILookup;
 	schema?: InputSchema[];
 	normalizeValue?: string;
-	isDragList?: boolean;
+	listOrder?: string;
 	t: ITranslateFunction;
 	close?: () => void;
 }

@@ -11,20 +11,20 @@ import {
 import {formatLookupPayload, revalidateLookupsList} from '../utils/lookups';
 import {
 	ILookup,
-	IUseDropdownItemActionsReturn,
-	IUseDropdownValuesActionsProps
+	IUseLookupItemActionsReturn,
+	IUseLookupValuesActionsProps
 } from '../models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 
-const useDropdownItemActions = ({
+const useLookupItemActions = ({
 	item,
 	schema,
 	normalizeValue,
-	isDragList,
+	listOrder = 'created_at:desc',
 	t,
 	close
-}: IUseDropdownValuesActionsProps): IUseDropdownItemActionsReturn => {
+}: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
 	const {lookupType, lookupValue} =
 		useParams<{lookupType: string; lookupValue: string}>() ?? {};
 	const [loading, setLoading] = useState(false);
@@ -36,8 +36,8 @@ const useDropdownItemActions = ({
 	const revalidateUrl = useMemo(() => {
 		const typeParam = lookupType ? `type=${lookupType}&limit=50` : '';
 
-		return `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${isDragList ? 'order:asc' : 'created_at:desc'}`;
-	}, [lookupValue, lookupType, isDragList]);
+		return `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${listOrder}`;
+	}, [lookupValue, lookupType, listOrder]);
 
 	/**
 	 * Add new item
@@ -147,4 +147,4 @@ const useDropdownItemActions = ({
 	return {addItem, editItem, deleteItem, loading, error, url};
 };
 
-export default useDropdownItemActions;
+export default useLookupItemActions;

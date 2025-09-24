@@ -4,7 +4,7 @@ import {ReactNode} from 'react';
 import {Stack} from '@mantine/core';
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
-const LookupsSubmitForm = ({
+const DefaultLookupsSubmitForm = ({
 	schemaForm
 }: {
 	schemaForm: InputSchema[];
@@ -18,4 +18,4 @@ const LookupsSubmitForm = ({
 	);
 };
 
-export default LookupsSubmitForm;
+export default DefaultLookupsSubmitForm;

@@ -151,12 +151,7 @@ export const OFFER_SETTINGS_ROUTES = {
 	SALARY_SCALE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale`,
 	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
 	SALARY_RANGE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/salary-range`,
-	BENEFITS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/benefits`,
-	// TODO:: TO BE REMOVED (OLD)
-	OFFER_LETTERS: '/settings/offer-letters/list',
-	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
-	EDIT_OFFER_LETTER:
-		'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+	BENEFITS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/benefits`
 };
 
 export const EXTRA_FIELDS_ROUTES = {

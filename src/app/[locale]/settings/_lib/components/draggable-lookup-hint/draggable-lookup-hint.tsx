@@ -3,7 +3,7 @@ import {Card, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 
-const NoticeCard = ({
+const DraggableLookupHint = ({
 	icon,
 	message,
 	translationNamespace
@@ -26,4 +26,4 @@ const NoticeCard = ({
 	);
 };
 
-export default NoticeCard;
+export default DraggableLookupHint;

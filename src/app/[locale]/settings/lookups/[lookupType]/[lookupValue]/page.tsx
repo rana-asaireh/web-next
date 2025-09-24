@@ -2,11 +2,11 @@
 
 import {ReactNode, use} from 'react';
 import {useTranslations} from 'next-intl';
-import LookupsListWrapper from '@settings/_lib/components/lookups/lookups-list-wrapper/lookups-list-wrapper';
-import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
+import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {ILookup} from '@settings/_lib/models/lookups.interface';
-import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
+import useLookupValues from '@/app/[locale]/settings/_lib/hooks/use-lookup-values';
+import {PERMISSIONS} from '@settings/_lib/constants/lookups.constant';
 
 const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -16,17 +16,14 @@ const LookupsPage = (props: {
 		useParams<{lookupType: string; lookupValue: string}>() ?? {};
 
 	const {
-		withAlphabetFilter,
-		isDragList,
-		requiredPermissions,
-		HintComponent,
-		AddFormComponent,
-		EditFormComponent,
-		ListComponent,
-		SubmitFormComponent,
-		formInputsSchema
+		AddLookupFormComponent,
+		EditLookupFormComponent,
+		LookupListComponentWrapper,
+		SubmitLookupFormComponent,
+		formInputsSchema,
+		translationKey
 	} =
-		getDropdownItemConfig({
+		getLookupsItemConfig({
 			lookupType,
 			lookupValue
 		}) || {};
@@ -40,22 +37,17 @@ const LookupsPage = (props: {
 		setSelectedItem,
 		handleDelete,
 		handleReorder
-	} = useDropdownValues({
+	} = useLookupValues({
 		searchParams: use(props.searchParams),
-		t,
-		isDragList
+		t
 	});
 
 	return (
 		<>
-			<LookupsListWrapper
-				withAlphabetFilter={withAlphabetFilter}
-				isDragList={isDragList}
+			<LookupListComponentWrapper
 				searchParams={use(props.searchParams)}
-				requiredPermissions={requiredPermissions}
+				requiredPermissions={PERMISSIONS}
 				t={t}
-				ListComponent={ListComponent}
-				HintComponent={HintComponent}
 				onClickAddButton={() => setShowAddModal(true)}
 				onClickEditButton={({item}) => {
 					setSelectedItem(item);
@@ -65,28 +57,27 @@ const LookupsPage = (props: {
 				onReorder={handleReorder}
 			/>
 
-			{AddFormComponent && showAddModal && (
-				<AddFormComponent
+			{AddLookupFormComponent && showAddModal && (
+				<AddLookupFormComponent
 					t={t}
 					opened={showAddModal}
 					lookupType={lookupType}
-					isDragList={isDragList}
+					modalHeaderTranslationKey={translationKey}
 					close={() => setShowAddModal(false)}
 					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitFormComponent}
+					SubmitLookupFormComponent={SubmitLookupFormComponent}
 				/>
 			)}
 
-			{EditFormComponent && showEditModal && (
-				<EditFormComponent
+			{EditLookupFormComponent && showEditModal && (
+				<EditLookupFormComponent
 					t={t}
 					opened={showEditModal}
-					isDragList={isDragList}
 					close={() => setShowEditModal(false)}
 					item={selectedItem as ILookup}
 					lookupType={lookupType}
 					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitFormComponent}
+					SubmitLookupFormComponent={SubmitLookupFormComponent}
 				/>
 			)}
 		</>

@@ -41,7 +41,7 @@ const LookupsSecondaryListHeader = ({
 
 			<Flex gap="sm" align="center">
 				<KbTopSearchPrimaryInput
-					generalConfigs={{
+					customConfigs={{
 						searchKey
 					}}
 				/>

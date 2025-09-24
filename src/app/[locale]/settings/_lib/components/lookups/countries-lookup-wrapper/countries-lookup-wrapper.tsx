@@ -2,7 +2,7 @@
 
 import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
-import {getDropdownItemConfig} from '@settings/_lib/utils/lookups';
+import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {
 	ICountriesLookupWrapperProps,
@@ -10,8 +10,9 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {Grid, GridCol} from '@mantine/core';
 import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lookup-list-wrapper/custom-lookup-list-wrapper';
-import useDropdownValues from '@settings/_lib/hooks/use-dropdown-values';
+import useLookupValues from '@/app/[locale]/settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
+import {PERMISSIONS} from '@settings/_lib/constants/lookups.constant';
 
 const CountriesLookupWrapper = ({
 	searchParams,
@@ -51,14 +52,12 @@ const CountriesLookupWrapper = ({
 	});
 
 	const {
-		requiredPermissions,
-		AddFormComponent,
-		EditFormComponent,
-		ListComponent,
-		SubmitFormComponent,
+		AddLookupFormComponent,
+		EditLookupFormComponent,
+		SubmitLookupFormComponent,
 		formInputsSchema
 	} =
-		getDropdownItemConfig({
+		getLookupsItemConfig({
 			lookupType,
 			lookupValue
 		}) || {};
@@ -71,7 +70,7 @@ const CountriesLookupWrapper = ({
 		setShowEditModal,
 		setSelectedItem,
 		handleDelete
-	} = useDropdownValues({
+	} = useLookupValues({
 		searchParams,
 		t,
 		normalizeValue: lookupValue as string
@@ -84,10 +83,9 @@ const CountriesLookupWrapper = ({
 					<CustomLookupListWrapper
 						title={leftTitle}
 						searchParams={searchParams}
-						requiredPermissions={requiredPermissions}
+						requiredPermissions={PERMISSIONS}
 						withActions={withActions}
 						t={t}
-						ListComponent={ListComponent}
 						items={countries}
 						isLoading={countriesLoading}
 						pages={countriesPages}
@@ -116,9 +114,8 @@ const CountriesLookupWrapper = ({
 							span={6}
 							title={rightTitle}
 							searchParams={searchParams}
-							requiredPermissions={requiredPermissions}
+							requiredPermissions={PERMISSIONS}
 							t={t}
-							ListComponent={ListComponent}
 							items={dependentDocs}
 							isLoading={dependentLoading}
 							pages={dependentPages}
@@ -137,8 +134,8 @@ const CountriesLookupWrapper = ({
 				)}
 			</Grid>
 
-			{AddFormComponent && showAddModal && (
-				<AddFormComponent
+			{AddLookupFormComponent && showAddModal && (
+				<AddLookupFormComponent
 					t={t}
 					opened={showAddModal}
 					lookupType={lookupType}
@@ -146,12 +143,12 @@ const CountriesLookupWrapper = ({
 					title={title}
 					close={() => setShowAddModal(false)}
 					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitFormComponent}
+					SubmitLookupFormComponent={SubmitLookupFormComponent}
 				/>
 			)}
 
-			{EditFormComponent && showEditModal && (
-				<EditFormComponent
+			{EditLookupFormComponent && showEditModal && (
+				<EditLookupFormComponent
 					t={t}
 					opened={showEditModal}
 					close={() => setShowEditModal(false)}
@@ -159,7 +156,7 @@ const CountriesLookupWrapper = ({
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					formInputsSchema={formInputsSchema}
-					SubmitFormComponent={SubmitFormComponent}
+					SubmitLookupFormComponent={SubmitLookupFormComponent}
 				/>
 			)}
 		</>

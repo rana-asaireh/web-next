@@ -5,7 +5,7 @@ import {useParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {
-	IDropdownLookups,
+	ILookups,
 	ILookup,
 	IUseCountryDependentLookupsProps,
 	IUseCountryDependentLookupsReturn
@@ -48,7 +48,7 @@ const useCountryDependentLookups = ({
 		data: countriesData,
 		isLoading: countriesLoading,
 		error: countriesError
-	} = useKbFetch<IDropdownLookups>({
+	} = useKbFetch<ILookups>({
 		url: countriesUrl,
 		shouldHitApi: true
 	});
@@ -107,7 +107,7 @@ const useCountryDependentLookups = ({
 	]);
 
 	const {data: dependentData, isLoading: dependentLoading} =
-		useKbFetch<IDropdownLookups>({
+		useKbFetch<ILookups>({
 			url: dependentUrl,
 			shouldHitApi: !!selectedId
 		});

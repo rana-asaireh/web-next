@@ -6,7 +6,6 @@ type BaseLookupFormProps = {
 	normalizeLookupValue?: string;
 	title?: string;
 	opened: boolean;
-	isDragList?: boolean;
 	lookupType: string;
 	t: ITranslateFunction;
 	close: () => void;
@@ -17,8 +16,10 @@ type BaseLookupFormProps = {
 		t: ITranslateFunction;
 		lookupType: string;
 	}) => InputSchema[];
-	SubmitFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
+	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 };
 
-export type AddLookupFormProps = BaseLookupFormProps;
+export type AddLookupFormProps = BaseLookupFormProps & {
+	modalHeaderTranslationKey?: string;
+};
 export type EditLookupFormProps = BaseLookupFormProps & {item: ILookup};

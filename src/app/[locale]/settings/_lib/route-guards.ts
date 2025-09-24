@@ -3,17 +3,11 @@ import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_gu
 import {
 	DROPDOWN_VALUES_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
-	LOOKUPS,
-	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES
 } from '@settings/_lib/constants/constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';
-import {isAllowedToAccessLocationsSettings} from '@settings/locations/list/_guards/gaurd';
-import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters/edit-offer-letter/[offerLetterId]/_guards/gaurd';
-import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
-import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessLookupsSettings} from '../lookups/[lookupType]/_guards/gaurd';
@@ -27,15 +21,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessEditJobTemplateSettings({user}),
 	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) =>
 		isAllowedToAccessNewJobTemplateSettings({user}),
-	[LOOKUPS.LOCATIONS]: (user: IUserFullData) =>
-		isAllowedToAccessLocationsSettings({user}),
-	'/settings/offer-letters/edit-offer-letter/[offerLetterId]': (
-		user: IUserFullData
-	) => isAllowedToAccessEditOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (user: IUserFullData) =>
-		isAllowedToAccessOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
-		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
 	[DROPDOWN_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>

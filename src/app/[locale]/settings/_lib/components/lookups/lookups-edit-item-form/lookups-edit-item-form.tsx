@@ -6,7 +6,7 @@ import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
-import useDropdownItemActions from '@settings/_lib/hooks/use-dropdown-item-actions';
+import useLookupItemActions from '@/app/[locale]/settings/_lib/hooks/use-lookup-item-actions';
 import {Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
@@ -16,7 +16,7 @@ const EditLookupsItemForm = ({
 	close,
 	t,
 	formInputsSchema,
-	SubmitFormComponent,
+	SubmitLookupFormComponent,
 	opened,
 	item,
 	lookupType,
@@ -26,7 +26,7 @@ const EditLookupsItemForm = ({
 		t,
 		lookupType: lookupType as string
 	});
-	const {editItem, loading, error} = useDropdownItemActions({
+	const {editItem, loading, error} = useLookupItemActions({
 		item,
 		schema: schemaForm,
 		normalizeValue: normalizeLookupValue,
@@ -71,7 +71,7 @@ const EditLookupsItemForm = ({
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
 				<Stack>
-					<SubmitFormComponent schemaForm={schemaForm} />
+					<SubmitLookupFormComponent schemaForm={schemaForm} />
 					{error?.message && (
 						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>

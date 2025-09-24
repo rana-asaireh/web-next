@@ -9,12 +9,12 @@ import {
 	showDangerToast
 } from '@bloovo/web-core/utils';
 import {
-	IDropdownLookups,
+	ILookups,
 	ILookup,
-	IUseDropdownValuesReturn
+	IUseLookupValuesReturn
 } from '../models/lookups.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
-import useDropdownItemActions from './use-dropdown-item-actions';
+import useLookupItemActions from './use-lookup-item-actions';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
@@ -26,16 +26,16 @@ const buildUrl = ({
 	lookupType,
 	lookupValue,
 	queryString,
-	isDragList = false
+	listOrder = 'created_at:desc'
 }: {
 	lookupType?: string;
 	lookupValue?: string;
 	queryString: string;
-	isDragList?: boolean;
+	listOrder?: string;
 }) => {
 	const typeParam = lookupType ? `type=${lookupType}&limit=50` : '';
 	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${
-		isDragList ? 'order:asc' : 'created_at:desc'
+		listOrder
 	}`;
 
 	return queryString
@@ -43,19 +43,19 @@ const buildUrl = ({
 		: baseUrl;
 };
 
-const useDropdownValues = ({
+const useLookupValues = ({
 	searchParams,
-	isDragList,
+	listOrder,
 	shouldHitLookupsListApi = false,
 	normalizeValue,
 	t
 }: {
 	searchParams: Record<string, string | string[]>;
-	isDragList?: boolean;
+	listOrder?: string;
 	shouldHitLookupsListApi?: boolean;
 	normalizeValue?: string;
 	t: ITranslateFunction;
-}): IUseDropdownValuesReturn => {
+}): IUseLookupValuesReturn => {
 	const {lookupType, lookupValue = 'countries'} =
 		useParams<{lookupType: string; lookupValue: string}>() ?? {};
 
@@ -77,17 +77,17 @@ const useDropdownValues = ({
 				lookupType,
 				lookupValue,
 				queryString,
-				isDragList
+				listOrder
 			}),
-		[lookupType, lookupValue, queryString, isDragList]
+		[lookupType, lookupValue, queryString, listOrder]
 	);
 
-	const {data, isLoading, error} = useKbFetch<IDropdownLookups>({
+	const {data, isLoading, error} = useKbFetch<ILookups>({
 		url,
 		shouldHitApi: shouldHitLookupsListApi
 	});
 
-	const {deleteItem} = useDropdownItemActions({t, normalizeValue});
+	const {deleteItem} = useLookupItemActions({t, normalizeValue});
 
 	const handleDelete = async ({
 		actionType,
@@ -160,4 +160,4 @@ const useDropdownValues = ({
 	};
 };
 
-export default useDropdownValues;
+export default useLookupValues;

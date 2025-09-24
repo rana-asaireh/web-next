@@ -1,5 +1,5 @@
 import {
-	IDropdownItemProps,
+	ILookupItemProps,
 	ILookup,
 	IFormattedLookupsFormPayload,
 	ISharedLookupItemProps
@@ -19,13 +19,13 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {ReactNode} from 'react';
 
-export const getDropdownItemConfig = ({
+export const getLookupsItemConfig = ({
 	lookupType,
 	lookupValue
 }: {
 	lookupType: string;
 	lookupValue: string;
-}): IDropdownItemProps => {
+}): ILookupItemProps => {
 	const typeGroup =
 		LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
