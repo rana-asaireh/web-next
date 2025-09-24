@@ -1,5 +1,5 @@
 import {InputSchema, IKbTab} from '@bloovo/web-core/ui';
-import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {FieldErrors, FieldValues, UseFormReturn} from 'react-hook-form';
 import {ILogoTheme, IWebsiteSettings} from './website-settings.interface';
 import {ILanguage} from './language';
 
@@ -22,8 +22,9 @@ export interface IUseLogoAndTheme {
 	methods: UseFormReturn<FieldValues>;
 	languages: ILanguage[];
 	defaultLanguage?: ILanguage;
+	isLoadingSettings: boolean;
 	updateTheme: ({data}: {data: FieldValues}) => Promise<void>;
-	onFormSubmitError: () => void;
+	onFormSubmitError: ({error}: {error: FieldErrors<FieldValues>}) => void;
 	getLanguageTabs: () => IKbTab[];
 }
 

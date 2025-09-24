@@ -6,7 +6,7 @@ import {
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {THEME_SETTINGS_ROUTES} from '../constants/constants';
-import {IBrandingThemeTabsProps} from '../models/branding-theme';
+import {IBrandingThemeTabsProps} from '../models/branding-theme.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 

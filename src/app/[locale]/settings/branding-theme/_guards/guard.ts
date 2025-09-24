@@ -1,5 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/branding-theme.permissions';
+import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/settings.branding-theme.permissions';
 
 export const isAllowedToAccessThemeSettings = ({
 	user

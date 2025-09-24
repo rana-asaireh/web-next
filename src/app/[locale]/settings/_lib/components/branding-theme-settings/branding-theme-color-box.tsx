@@ -15,7 +15,7 @@ import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import React, {ReactNode} from 'react';
 import {useBrandingThemeColorBox} from '@settings/_lib/hooks/use-branding-theme-color-box';
-import {IBrandingThemeColorBoxProps} from '@settings/_lib/models/branding-theme';
+import {IBrandingThemeColorBoxProps} from '@settings/_lib/models/branding-theme.interface';
 
 /**
  * A component to display and pick a color for the theme settings.

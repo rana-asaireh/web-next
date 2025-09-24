@@ -3,7 +3,7 @@
 import React from 'react';
 import {Grid, GridCol, SimpleGrid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {ILogoAndThemeFormProps} from '@settings/_lib/models/branding-theme';
+import {ILogoAndThemeFormProps} from '@settings/_lib/models/branding-theme.interface';
 import {THEME_COLOR_SETTINGS} from '@settings/_lib/constants/theme-settings';
 import BrandingThemeColorBox from './branding-theme-color-box';
 import {useTranslations} from 'next-intl';

@@ -8,12 +8,12 @@ import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/branding-theme.permissions';
+import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/settings.branding-theme.permissions';
 import {useLogoAndTheme} from '@settings/_lib/hooks/use-logo-and-theme';
 
 const LogoAndThemePage = (): ReactNode => {
 	const {
-		settings,
+		isLoadingSettings,
 		isSubmitting,
 		methods,
 		defaultLanguage,
@@ -22,7 +22,7 @@ const LogoAndThemePage = (): ReactNode => {
 		getLanguageTabs
 	} = useLogoAndTheme();
 	const t = useTranslations();
-	if (!settings) {
+	if (isLoadingSettings) {
 		return <LogoAndThemeFormLoading />;
 	}
 	const defaultLangAbbr = defaultLanguage?.abbreviation;
@@ -34,7 +34,7 @@ const LogoAndThemePage = (): ReactNode => {
 				<form
 					onSubmit={methods.handleSubmit(
 						(data) => updateTheme({data}),
-						onFormSubmitError
+						(error) => onFormSubmitError({error})
 					)}
 				>
 					<KbTabs
@@ -43,10 +43,7 @@ const LogoAndThemePage = (): ReactNode => {
 						tabs={tabs}
 					/>
 					<KbProtected
-						requiredPermissions={
-							BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()
-								.requiredPermissions
-						}
+						{...BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()}
 					>
 						<Flex mt="xl" justify="flex-end">
 							<KbButton

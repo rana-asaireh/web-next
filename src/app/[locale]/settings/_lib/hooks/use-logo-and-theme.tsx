@@ -9,12 +9,13 @@ import {
 	showDangerToast
 } from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
-import {IKbTab} from '@bloovo/web-core/ui';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {IKbTab, ITranslatedEntity} from '@bloovo/web-core/ui';
 import LogoAndThemeForm from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form';
 import {
 	ILogoAndThemeFormValues,
 	IUseLogoAndTheme
-} from '@settings/_lib/models/branding-theme';
+} from '@settings/_lib/models/branding-theme.interface';
 import {THEME_API_URLS} from '../constants/api';
 import {useWebsiteSettings} from './use-website-settings';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -22,14 +23,15 @@ import {
 	getLogoAndThemeInputOtherLanguagesSchema,
 	getLogoAndThemeInputEnSchema
 } from '../utils/logo-and-theme';
-import {FieldValues} from 'react-hook-form';
+import {FieldErrors, FieldValues} from 'react-hook-form';
 import {useLanguages} from '../hooks/use-languages';
 import {ILanguage} from '@settings/_lib/models/language';
 
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors, resetErrors} = useError();
-	const {settings, reValidateWebsiteSettings} = useWebsiteSettings();
+	const {settings, isLoadingSettings, reValidateWebsiteSettings} =
+		useWebsiteSettings();
 	const {languages, defaultLanguage} = useLanguages();
 	const t = useTranslations();
 	const methods = useZodForm({
@@ -67,18 +69,9 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 
 	const updateTheme = async ({data}: {data: FieldValues}) => {
 		const defaultLogo = data?.logo?.translations?.EN;
-		if (!defaultLogo) {
-			showDangerToast({
-				t,
-				title: t('branding_theme_settings.logo_is_required'),
-				message: ''
-			});
-
-			return;
-		}
 		const payload = {
 			...data,
-			logo: {...data.logo, logo: data?.logo.translations?.EN}
+			logo: {...data.logo, logo: defaultLogo}
 		};
 		setIsSubmitting(true);
 		resetErrors();
@@ -101,14 +94,16 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 		}
 	};
 
-	const onFormSubmitError = () => {
-		const defaultLogo = methods.getValues('logo.translations.EN');
-		if (!defaultLogo) {
+	const onFormSubmitError = ({error}: {error: FieldErrors<FieldValues>}) => {
+		const isDefaultLogoError = !!(error?.logo as ITranslatedEntity)
+			?.translations?.EN;
+		if (isDefaultLogoError) {
 			showDangerToast({
 				t,
 				title: t('branding_theme_settings.logo_is_required'),
 				message: ''
 			});
+			handleFormErrors(error);
 
 			return;
 		}
@@ -138,6 +133,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 
 	return {
 		settings,
+		isLoadingSettings,
 		isSubmitting,
 		methods,
 		languages,
