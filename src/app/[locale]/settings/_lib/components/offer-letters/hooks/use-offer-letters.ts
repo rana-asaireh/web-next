@@ -1,5 +1,5 @@
 import {useRouter} from 'next/navigation';
-import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 export const useOfferLetters = ({

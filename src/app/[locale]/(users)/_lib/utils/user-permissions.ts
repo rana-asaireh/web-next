@@ -1,6 +1,16 @@
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {Role} from '../models/user-data.interface';
 import {permission} from '@auth/_lib/utils/permission';
 import {IPermission} from '../models/permissions.interface';
+
+// Method to check if the user has super admin permission
+export const hasSuperAdminPermission = ({
+	userPermissions
+}: {
+	userPermissions: string[] | null;
+}): boolean => {
+	return !!userPermissions?.includes(USER_PERMISSIONS.SUPER_ADMIN);
+};
 
 // Method to check if the user has at least one of the required permissions
 export const hasPermissions = ({
@@ -12,8 +22,11 @@ export const hasPermissions = ({
 }): boolean => {
 	if (!userPermissions) return false;
 
-	return requiredPermissions?.some((permission) =>
-		userPermissions?.includes(permission)
+	return (
+		hasSuperAdminPermission({userPermissions}) ||
+		requiredPermissions?.some((permission) =>
+			userPermissions?.includes(permission)
+		)
 	);
 };
 

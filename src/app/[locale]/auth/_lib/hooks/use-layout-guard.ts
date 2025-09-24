@@ -14,7 +14,7 @@ import {
 } from '../utils/routes-management';
 import {locales} from '@/i18n/i18n-config';
 import {AUTH_ROUTES} from '../route-guard-containers';
-import {ROUTES} from '../constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.

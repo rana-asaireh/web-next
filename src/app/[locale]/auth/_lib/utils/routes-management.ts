@@ -1,4 +1,4 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {
 	DEFAULT_ROUTES,

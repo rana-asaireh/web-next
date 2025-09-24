@@ -9,7 +9,7 @@ import ApplicationsLoading from './loading';
 import UploadCV from '@jobs/_lib/components/upload-cv/upload-cv';
 import {useTranslations} from 'next-intl';
 import {IconFileTextAi} from '@tabler/icons-react';
-import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {StepperWrapper} from '@jobs/[jobId]/applications/stepper-wrapper/stepper-wrapper';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
 import {

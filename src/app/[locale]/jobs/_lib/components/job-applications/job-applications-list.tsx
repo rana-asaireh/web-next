@@ -8,7 +8,7 @@ import ApplicationSkillsProgress from '@jobs/_lib/components/job-applications/ap
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
 import JobsUserInfoCardWrapper from '@jobs/_lib/components/user-info-card/jobs-user-info-card-wrapper';
-import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';

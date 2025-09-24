@@ -7,7 +7,7 @@ import LoginInputs from './login-inputs';
 import {IKbButton, KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
 import {getLoginInputSchema} from '@auth/_lib/utils/login-inputs-schema';
 import {useTranslations} from 'next-intl';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useSignIn} from '@auth/_lib/hooks/use-signin';
 import {ISignInPayload} from '@auth/_lib/models/signin.interface';
 import KbTokenWrapper from '@auth/_lib/components/kb-token-wrapper/kb-token-wrapper';
