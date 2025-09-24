@@ -20,7 +20,7 @@ import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-lay
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {ADMIN_SETTINGS_PERMISSIONS} from '../permissions/settings.permissions';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
