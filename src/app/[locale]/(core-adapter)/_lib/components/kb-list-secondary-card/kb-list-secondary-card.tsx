@@ -4,6 +4,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {TextProps, TitleProps} from '@mantine/core';
 import React from 'react';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 /**
  * KbListSecondaryCard component renders a secondary card for knowledge base list items.
@@ -55,12 +56,15 @@ export const KbListSecondaryCard = ({
 	hasPermission,
 	isAllowedUserTypeToPerformAction
 }: IKbListSecondaryCardActions): React.ReactElement => {
+	const {isLargeScreen} = useScreen();
 	const titleSchema: TitleProps = {
-		size: 'md'
+		size: 'md',
+		maw: isLargeScreen ? '60%' : '100%'
 	};
 
 	const subTitleSchema: TextProps = {
-		color: 'misc.4'
+		color: 'misc.4',
+		maw: isLargeScreen ? '60%' : '100%'
 	};
 
 	return (

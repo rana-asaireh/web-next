@@ -127,5 +127,21 @@
 		"deleted_successfully":"تم الحذف بنجاح!",
 		"deleted_successfully_message":"تم حذف العبارة بنجاح.",
 		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
-	}
+	},
+  "dynamic_document": {
+    "delete_title": "حذف",
+    "delete_content": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
+    "cancel": "اغلاق",
+    "submit": "إرسال",
+    "active": " مفعل ",
+    "deleted": " تم الحذف ",
+    "all": " الجميع ",
+    "create_new": "إنشاء جديد",
+    "dynamic_document_deleted_successfully": "تم حذف المستند الديناميكي بنجاح!",
+    "dynamic_document_restored_successfully": "تم إستعادة المستند الديناميكي بنجاح!",
+    "restore_title": "استرجاع",
+    "restore_content": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
+    "created_on": "أُنشى في"
+
+  }
 }

@@ -301,6 +301,15 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	isViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
 	}),
+	canCreateDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canEditDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
 	isViewStagesBuilderSettingsPage: ({
 		user
 	}: {

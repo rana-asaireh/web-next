@@ -12,7 +12,8 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	SETTINGS_ROUTES
 } from '@settings/_lib/constants/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -20,6 +21,7 @@ import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-lay
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {ADMIN_SETTINGS_PERMISSIONS} from '../permissions/settings.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -299,8 +301,10 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('dynamic_documents'),
-			route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.DYNAMIC_DOCUMENTS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.DYNAMIC_DOCUMENTS],
 			...ADMIN_SETTINGS_PERMISSIONS.isViewDynamicDocumentsSettingsPage()
 		},
 		{

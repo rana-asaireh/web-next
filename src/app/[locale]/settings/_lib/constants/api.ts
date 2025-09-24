@@ -50,3 +50,9 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const DYNAMIC_DOCUMENTS_API = {
+	GET_ALL: '/dynamic-documents',
+	DELETE: (id: string): string => `/dynamic-documents/${id}`,
+	GET_VARIABLES: '/dynamic-documents/variables'
+};

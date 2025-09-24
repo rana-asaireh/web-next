@@ -126,5 +126,20 @@
 		"deleted_successfully":"Deleted Successfully!",
 		"deleted_successfully_message":"Phrase has been deleted successfully.",
 		"synced_successfully_message":"Translations have been synced successfully."
-	}
+	},
+  "dynamic_document": {
+    "delete_title": "Delete",
+    "delete_content": "Are you sure you want to delete this Dynamic document?",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "active": "Active",
+    "deleted": "Deleted",
+    "all": "All",
+    "create_new": "Create New",
+    "dynamic_document_deleted_successfully": "Dynamic document deleted successfully",
+    "dynamic_document_restored_successfully": "Dynamic document restored successfully",
+    "restore_title": "Restore",
+    "restore_content": "Are you sure you want to restore this Dynamic document?",
+    "created_on": "Created On"
+  }
 }
