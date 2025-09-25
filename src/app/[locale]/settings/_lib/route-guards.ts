@@ -1,11 +1,12 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
+	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES
-} from '@settings/_lib/constants/constants';
+} from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';
@@ -37,6 +38,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[SETTINGS_ROUTES.DYNAMIC_DOCUMENTS]: (user: IUserFullData) =>
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS]: (user: IUserFullData) =>
 		isAllowedToDynamicDocuments({user})
 };

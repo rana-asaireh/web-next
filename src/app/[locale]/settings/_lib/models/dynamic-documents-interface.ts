@@ -17,11 +17,7 @@ export interface IDynamicDocumentsList extends IElasticResponse {
 	totalDocs: number;
 }
 export interface IDynamicDocuments {
-	documents: IDynamicDocument[];
-	page: number | undefined;
-	limit: number | undefined;
-	pages: number | undefined;
-	totalDocs: number | undefined;
+	documentsData?: IDynamicDocumentsList;
 	modalState: {opened: boolean; doc: IDynamicDocument | null};
 	isLoading: boolean;
 	handlePageChange: (newPage: number) => void;

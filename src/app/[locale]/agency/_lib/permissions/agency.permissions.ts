@@ -5,7 +5,7 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const AGENCY_PERMISSIONS = {
-	isViewAgencyPage: ({
+	canViewAgencyPage: ({
 		user,
 		websiteSettings
 	}: {

@@ -6,7 +6,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {isEmployerUser} from '@users/_lib/utils/user-type';
 
 export const CAREER_FAIR_EVENTS_PERMISSIONS = {
-	isViewCareerFairEventsPage: ({
+	canViewCareerFairEventsPage: ({
 		user,
 		websiteSettings
 	}: {

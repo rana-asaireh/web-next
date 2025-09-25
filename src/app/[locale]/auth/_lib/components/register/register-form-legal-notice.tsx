@@ -1,7 +1,7 @@
 import {Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 const RegisterFormLegalNotice: React.FC = () => {

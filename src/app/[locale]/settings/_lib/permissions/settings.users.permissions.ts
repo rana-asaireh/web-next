@@ -1,0 +1,44 @@
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+
+export const SETTINGS_USERS_PERMISSIONS = {
+	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
+	}),
+	canViewUserSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {delegation_feature} = websiteSettings || {};
+
+		return {
+			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
+			isVisible:
+				delegation_feature ||
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+					userPermissions: user.permissions || []
+				})
+		};
+	},
+	canViewGrantedUsersSettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {delegation_feature} = websiteSettings || {};
+
+		return {
+			isVisible: !!delegation_feature
+		};
+	},
+	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
+	})
+};

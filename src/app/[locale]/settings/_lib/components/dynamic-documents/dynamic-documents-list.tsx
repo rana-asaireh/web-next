@@ -14,21 +14,19 @@ import {DYNAMIC_DOCUMENTS_API} from '@settings/_lib/constants/api';
 import {KbButton} from '@bloovo/web-core/ui';
 import {formatDate} from '@bloovo/web-core/utils';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
-import {SkeletonCard} from '@settings/dynamic-documents/_lib/components/dynamic-documents-list/skeleton-card';
+import {DynamicDocumentsListLoading} from '@settings/_lib/components/dynamic-documents/dynamic-documents-list-loading';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
 	const {
-		documents,
 		isLoading,
-		page,
-		pages,
-		totalDocs,
 		filterOptions,
 		handleDeleteConfirm,
-		handleEdit
+		handleEdit,
+		documentsData
 	} = useDynamicDocuments();
 	const locale = useLocale();
+	const {docs: documents, totalDocs, page, pages} = documentsData || {};
 
 	return (
 		<KbPrimaryListLayout
@@ -58,9 +56,9 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 		>
 			<Grid gutter="md">
 				{isLoading ? (
-					<SkeletonCard />
+					<DynamicDocumentsListLoading />
 				) : (
-					documents.map((doc: IDynamicDocument) => (
+					documents?.map((doc: IDynamicDocument) => (
 						<Grid.Col
 							key={doc?._id}
 							span={{base: 12, md: 6}}

@@ -12,11 +12,8 @@ import {
 } from '@settings/_lib/models/dynamic-documents-interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IKbOption} from '@bloovo/web-core/ui';
-import {
-	kbFetch,
-	revalidateByBaseApiKeys,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {mutate} from 'swr';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
@@ -31,9 +28,8 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		doc: null
 	});
 	const queryString = searchParams.toString();
-	const dynamicDocApi = `${DYNAMIC_DOCUMENTS_API.GET_ALL}?${queryString}`;
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
-		url: dynamicDocApi
+		url: `${DYNAMIC_DOCUMENTS_API.GET_ALL}?${queryString}`
 	});
 	const handlePageChange = (newPage: number) => {
 		const params = new URLSearchParams(searchParams);
@@ -67,20 +63,14 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		setModalState({opened: false, doc: null});
 	};
 	const revalidateAdminAccessRequestsData = async () => {
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [DYNAMIC_DOCUMENTS_API.GET_ALL],
-			revalidate: true
-		});
+		await mutate(DYNAMIC_DOCUMENTS_API.GET_ALL);
 	};
 	const handleDeleteConfirm = async ({item}: {item: IDynamicDocument}) => {
 		if (!item) return;
 		const {_id, deleted} = item;
-		await kbFetch(
-			`${DYNAMIC_DOCUMENTS_API.DELETE(_id)}?_restore=${deleted}`,
-			{
-				method: 'DELETE'
-			}
-		);
+		await kbFetch(`${DYNAMIC_DOCUMENTS_API.DELETE({_id, deleted})}`, {
+			method: 'DELETE'
+		});
 		showSuccessToast({
 			message: t(
 				deleted
@@ -97,11 +87,7 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	] as IKbOption[];
 
 	return {
-		documents: documentsData?.docs || [],
-		page: documentsData?.page,
-		limit: documentsData?.limit,
-		pages: documentsData?.pages,
-		totalDocs: documentsData?.totalDocs,
+		documentsData,
 		modalState,
 		isLoading,
 		handlePageChange,

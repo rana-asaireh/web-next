@@ -3,7 +3,7 @@
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {Container, Text, Title} from '@mantine/core';
 import {IconExclamationCircle} from '@tabler/icons-react';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
 import ErrorsWrapperBackground from '../_lib/components/errors-wrapper-background/errors-wrapper-background';
 import {KbButton} from '@bloovo/web-core/ui';
