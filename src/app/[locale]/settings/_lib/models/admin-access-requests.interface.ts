@@ -6,7 +6,7 @@ import {
 import {UseFormReturn} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 
-export enum EAccessRequestStatus {
+export enum AccessRequestStatusEnum {
 	REJECTED = 'rejected',
 	ACCEPTED = 'accepted',
 	PENDING = 'pending'
@@ -24,7 +24,7 @@ export interface IAdminAccessRequestItem extends IKbListCardItem {
 		_id: string;
 		name: string;
 	};
-	status: {status: EAccessRequestStatus; reason: string | null};
+	status: {status: AccessRequestStatusEnum; reason: string | null};
 	created_at: Date;
 }
 
@@ -39,7 +39,7 @@ export interface IAccessRequestStatusModalProps {
 	opened: boolean;
 	onClose: () => void;
 	onSuccess: () => void;
-	status: EAccessRequestStatus;
+	status: AccessRequestStatusEnum;
 	adminAccessRequest: IAdminAccessRequestItem | null;
 }
 export interface IUpdateAccessRequestStatusModalProps
@@ -54,36 +54,40 @@ export interface IRejectAccessRequestStatus {
 export interface IRejectAccessRequestStatusPayload {
 	reason: string;
 	_id: string;
-	status: EAccessRequestStatus;
+	status: AccessRequestStatusEnum;
 	roles?: string[];
 }
 export interface IAdminAccessRequestsCardProps {
 	item: IAdminAccessRequestItem;
-	canUpdateStatus: boolean;
 	handleUpdateStatusClick: (
-		status: EAccessRequestStatus,
+		status: AccessRequestStatusEnum,
 		adminAccessRequest: IAdminAccessRequestItem
 	) => void;
 }
 export interface IAdminAccessRequestsReturn {
 	isLoading: boolean;
 	accessRequestsList: IAdminAccessRequestList | undefined;
-	canUpdateStatus: boolean;
-	page: number;
 	requestStatus: string;
-	statusOptions: {value: EAccessRequestStatus; label: string}[];
+	statusOptions: {value: AccessRequestStatusEnum; label: string}[];
 	handleUpdateStatusClick: (
-		status: EAccessRequestStatus,
+		status: AccessRequestStatusEnum,
 		adminAccessRequest: IAdminAccessRequestItem
 	) => void;
 	isModalOpened: boolean;
 	closeModal: () => void;
 	onModalSuccess: () => void;
 	selectedRequest: IAdminAccessRequestItem | null;
-	selectedStatus: EAccessRequestStatus | null;
+	selectedStatus: AccessRequestStatusEnum | null;
 }
 export interface IAdminAcceptAccessRequestsReturn {
-	loading: boolean;
+	isLoadingChangeStatus: boolean;
 	error: Errors | null;
-	onSubmit: (payload: IRejectAccessRequestStatusPayload) => Promise<void>;
+	onSubmitAcceptRejectStatus: ({
+		payload,
+		onSuccess
+	}: ISubmitAcceptRejectStatus) => Promise<void>;
+}
+export interface ISubmitAcceptRejectStatus {
+	payload: IRejectAccessRequestStatusPayload;
+	onSuccess: () => void;
 }

@@ -4,14 +4,14 @@ import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ADMIN_ACCESS_REQUESTS_API} from '../constants/api';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
-	EAccessRequestStatus,
+	AccessRequestStatusEnum,
 	IAdminAccessRequestItem,
 	IAdminAccessRequestList,
 	IAdminAccessRequestsReturn
 } from '../models/admin-access-requests.interface';
-import {generateAccessRequestStatusList} from '@settings/_lib/utils/generate-access-request-status-list';
+import {generateAccessRequestStatusList} from '@settings/_lib/utils/access-request';
+import {mutate} from 'swr';
 
 export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const t = useTranslations('access_requests');
@@ -19,20 +19,19 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const [selectedRequest, setSelectedRequest] =
 		useState<IAdminAccessRequestItem | null>(null);
 	const [selectedStatus, setSelectedStatus] =
-		useState<EAccessRequestStatus | null>(null);
+		useState<AccessRequestStatusEnum | null>(null);
 	const [isModalOpened, {open: openModal, close: closeModal}] =
 		useDisclosure(false);
 	const queryParams = new URLSearchParams(searchParams);
 	const queryString = searchParams.toString();
-	const page = +(queryParams.get('page') ?? 1);
 	const requestStatus = queryParams.get('request_status') || '';
 	const {data: accessRequestsList, isLoading} =
 		useKbFetch<IAdminAccessRequestList>({
-			url: `${ADMIN_ACCESS_REQUESTS_API.LIST}?${queryString}`
+			url: `${ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}?${queryString}`
 		});
 	const statusOptions = generateAccessRequestStatusList({t});
 	const handleUpdateStatusClick = (
-		status: EAccessRequestStatus,
+		status: AccessRequestStatusEnum,
 		adminAccessRequest: IAdminAccessRequestItem
 	) => {
 		setSelectedRequest(adminAccessRequest);
@@ -41,22 +40,13 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	};
 
 	const onModalSuccess = async () => {
-		await revalidateAdminAccessRequestsData();
+		await mutate(`${ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}`);
 		closeModal();
-	};
-
-	const revalidateAdminAccessRequestsData = async () => {
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [ADMIN_ACCESS_REQUESTS_API.LIST],
-			revalidate: true
-		});
 	};
 
 	return {
 		isLoading,
 		accessRequestsList,
-		canUpdateStatus: true,
-		page,
 		requestStatus,
 		statusOptions,
 		handleUpdateStatusClick,

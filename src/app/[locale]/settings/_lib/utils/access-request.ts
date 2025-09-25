@@ -1,4 +1,4 @@
-import {EAccessRequestStatus} from '@settings/_lib/models/admin-access-requests.interface';
+import {AccessRequestStatusEnum} from '@settings/_lib/models/admin-access-requests.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const generateAccessRequestStatusList = ({
@@ -6,10 +6,10 @@ export const generateAccessRequestStatusList = ({
 }: {
 	t: ITranslateFunction;
 }): {
-	value: EAccessRequestStatus;
+	value: AccessRequestStatusEnum;
 	label: string;
 }[] =>
-	Object.values(EAccessRequestStatus).map((status) => ({
+	Object.values(AccessRequestStatusEnum).map((status) => ({
 		value: status,
 		label: t(status)
 	}));

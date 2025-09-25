@@ -1,35 +1,39 @@
 'use client';
 
-import KbPrimaryListLayout from '@/app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {useAdminAccessRequests} from '@/app/[locale]/settings/_lib/hooks/use-admin-access-requests';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {useAdminAccessRequests} from '@settings/_lib/hooks/use-admin-access-requests';
 import React, {FC} from 'react';
-import {AdminAccessRequestsCard} from '@settings/access-requests/_lib/components/admin-access-requests-card/admin-access-requests-card';
+import {AdminAccessRequestsCard} from '@settings/_lib/components/access-requests/admin-access-requests-card';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
 import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
-import {SkeletonCard} from '@settings/access-requests/_lib/components/admin-access-requests-card/skeleton-card';
+import {AdminAccessRequestsLoading} from '@settings/_lib/components/access-requests/admin-access-requests-loading';
 import {
-	EAccessRequestStatus,
+	AccessRequestStatusEnum,
 	IAdminAccessRequestItem
 } from '@settings/_lib/models/admin-access-requests.interface';
 import {Grid} from '@mantine/core';
-import {AcceptAccessRequest} from '@settings/access-requests/_lib/components/update-access-request-status-modal/accept-access-request';
-import {RejectAccessRequest} from '@settings/access-requests/_lib/components/update-access-request-status-modal/reject-access-request';
-import {getAccessStatusOptions} from '@settings/_lib/utils/accsess-request-status';
+import {AcceptAccessRequest} from '@settings/_lib/components/access-requests/admin-access-requests-form/accept-access-request';
+import {RejectAccessRequest} from '@settings/_lib/components/access-requests/admin-access-requests-form/reject-access-request';
+import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema';
 
 export const AdminAccessRequestsList: FC = () => {
 	const {
 		isLoading,
 		accessRequestsList,
-		page,
 		selectedStatus,
 		isModalOpened,
 		closeModal,
 		onModalSuccess,
 		selectedRequest,
-		handleUpdateStatusClick,
-		canUpdateStatus
+		handleUpdateStatusClick
 	} = useAdminAccessRequests();
+	const {
+		page,
+		totalPages,
+		totalDocs,
+		docs: accessRequestsDocs
+	} = accessRequestsList || {};
 	const t = useTranslations('access_requests');
 	const statusOptions = getAccessStatusOptions({t});
 
@@ -38,22 +42,24 @@ export const AdminAccessRequestsList: FC = () => {
 			<KbPrimaryListLayout
 				isLoading={isLoading}
 				page={page}
-				pages={accessRequestsList?.totalPages}
-				totalDocs={accessRequestsList?.totalDocs}
+				pages={totalPages}
+				totalDocs={totalDocs}
 				headerSecondaryChildren={
 					<DropdownStatusSearch
 						options={statusOptions}
-						revalidateApiKey={ADMIN_ACCESS_REQUESTS_API.LIST}
-						name={'request_status'}
+						revalidateApiKey={
+							ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST
+						}
+						name="request_status"
 						defaultSelectedValue="null"
 					/>
 				}
 			>
 				<Grid gutter="md">
 					{isLoading ? (
-						<SkeletonCard />
+						<AdminAccessRequestsLoading />
 					) : (
-						accessRequestsList?.docs.map(
+						accessRequestsDocs?.map(
 							(item: IAdminAccessRequestItem) => (
 								<AdminAccessRequestsCard
 									item={item}
@@ -61,14 +67,13 @@ export const AdminAccessRequestsList: FC = () => {
 									handleUpdateStatusClick={
 										handleUpdateStatusClick
 									}
-									canUpdateStatus={canUpdateStatus}
 								/>
 							)
 						)
 					)}
 				</Grid>
 			</KbPrimaryListLayout>
-			{selectedStatus === EAccessRequestStatus.ACCEPTED && (
+			{selectedStatus === AccessRequestStatusEnum.ACCEPTED && (
 				<AcceptAccessRequest
 					opened={isModalOpened}
 					onClose={closeModal}
@@ -77,7 +82,7 @@ export const AdminAccessRequestsList: FC = () => {
 					status={selectedStatus}
 				/>
 			)}
-			{selectedStatus === EAccessRequestStatus.REJECTED && (
+			{selectedStatus === AccessRequestStatusEnum.REJECTED && (
 				<RejectAccessRequest
 					opened={isModalOpened}
 					onClose={closeModal}

@@ -1,6 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
+	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
@@ -16,6 +17,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminAccessRequests} from '../access-requests/_guards/gaurd';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -37,6 +39,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[SETTINGS_ROUTES.ADMIN_ACCESS_REQUESTS]: (user: IUserFullData) =>
-		isAllowedToAccessAdminAccessRequests({user})
+	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessAdminAccessRequests({user, websiteSettings})
 };

@@ -2,7 +2,7 @@ import {Box, Flex, Grid, Group, Skeleton, Stack} from '@mantine/core';
 import {ReactElement} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
-export const SkeletonCard = (): ReactElement[] => {
+export const AdminAccessRequestsLoading = (): ReactElement[] => {
 	return Array.from({length: 10}).map((_, idx) => (
 		<Grid.Col key={idx} span={{base: 12, md: 6}}>
 			<KbListPrimaryCard>

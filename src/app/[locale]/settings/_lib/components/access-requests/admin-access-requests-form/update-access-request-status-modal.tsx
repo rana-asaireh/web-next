@@ -5,16 +5,16 @@ import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {
-	EAccessRequestStatus,
+	AccessRequestStatusEnum,
 	IRejectAccessRequestStatus,
 	IRejectAccessRequestStatusPayload,
 	IUpdateAccessRequestStatusModalProps
-} from '@/app/[locale]/settings/_lib/models/admin-access-requests.interface';
+} from '@settings/_lib/models/admin-access-requests.interface';
 import {FormProvider, SubmitHandler} from 'react-hook-form';
 import {useAcceptRejectAccess} from '@settings/_lib/hooks/use-accept-reject-access';
-import {UpdateAccessRequestStatusModalFooter} from '@settings/access-requests/_lib/components/update-access-request-status-modal/update-access-request-status-modal-footer';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 export const UpdateAccessRequestStatusModal = ({
 	opened,
@@ -22,11 +22,13 @@ export const UpdateAccessRequestStatusModal = ({
 	status,
 	adminAccessRequest,
 	methods,
-	inputSchema
+	inputSchema,
+	onSuccess
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const isAccepted = status === EAccessRequestStatus.ACCEPTED;
-	const {onSubmit, loading, error} = useAcceptRejectAccess({t, isAccepted});
+	const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
+	const {onSubmitAcceptRejectStatus, isLoadingChangeStatus, error} =
+		useAcceptRejectAccess({t, isAccepted});
 
 	const modalTitle = isAccepted
 		? t('accept_title_modal')
@@ -40,9 +42,12 @@ export const UpdateAccessRequestStatusModal = ({
 			status,
 			roles: data?.roles
 		} as IRejectAccessRequestStatusPayload;
-		await onSubmit(payload);
+		await onSubmitAcceptRejectStatus({payload, onSuccess});
 	};
-	const methodsOnSubmit = methods.handleSubmit(handleSubmit);
+	const methodsOnSubmit = methods.handleSubmit(
+		handleSubmit,
+		handleFormErrors
+	);
 
 	return (
 		<KbModal
@@ -52,15 +57,12 @@ export const UpdateAccessRequestStatusModal = ({
 				size: 'md',
 				closeIcon: true,
 				title: t('confirmation'),
-				footer: (
-					<UpdateAccessRequestStatusModalFooter
-						loading={loading}
-						onClose={onClose}
-						isAccepted={isAccepted}
-						handleSubmit={methodsOnSubmit}
-					/>
-				)
+				type: isAccepted ? 'submit' : 'danger',
+				submitLabel: t('yes'),
+				closeLabel: t('no')
 			}}
+			onSubmitClick={methodsOnSubmit}
+			isModalFooterDisabled={isLoadingChangeStatus}
 			onCloseModal={onClose}
 			setOpened={onClose}
 			opened={opened}

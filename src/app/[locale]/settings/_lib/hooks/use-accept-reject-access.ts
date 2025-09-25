@@ -1,11 +1,12 @@
 import {
 	IAdminAcceptAccessRequestsReturn,
-	IRejectAccessRequestStatusPayload
+	ISubmitAcceptRejectStatus
 } from '@settings/_lib/models/admin-access-requests.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {useState} from 'react';
 import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
 /**
  * Custom hook to handle accepting or rejecting admin access requests.
  *
@@ -13,9 +14,12 @@ import {useError} from '@bloovo/web-core/hooks';
  * @param {(key: string) => string} params.t - Translation function for localizing messages.
  * @param {boolean} params.isAccepted - Determines if the action is a rejection (true) or acceptance (false).
  * @returns {{
- *   loading: boolean,
+ *   isLoadingChangeStatus: boolean,
  *   error: Errors | null,
- *   onSubmit: (payload: IRejectAccessRequestStatusPayload) => Promise<void>
+ *   onSubmitAcceptRejectStatus: ({
+ * 			payload,
+ * 			onSuccess
+ * 		}:ISubmitAcceptRejectStatus) => Promise<void>
  * }} Hook state and submit handler.
  */
 
@@ -26,19 +30,24 @@ export const useAcceptRejectAccess = ({
 	t: (_key: string) => string;
 	isAccepted: boolean;
 }): IAdminAcceptAccessRequestsReturn => {
-	const [loading, setLoading] = useState(false);
-	const {error} = useError();
+	const [isLoadingChangeStatus, setLoadingChangeStatus] = useState(false);
+	const {error, resetErrors, setErrors} = useError();
 
-	const onSubmit = async (
-		payload: IRejectAccessRequestStatusPayload
-	): Promise<void> => {
-		setLoading(true);
+	const onSubmitAcceptRejectStatus = async ({
+		payload,
+		onSuccess
+	}: ISubmitAcceptRejectStatus): Promise<void> => {
+		resetErrors();
+		setLoadingChangeStatus(true);
 		try {
 			const {_id, status, reason, roles} = payload;
-			await kbFetch(`${ADMIN_ACCESS_REQUESTS_API.UPDATE_STATUS(_id)}`, {
-				method: 'PUT',
-				payload: {status, reason, roles}
-			});
+			await kbFetch(
+				`${ADMIN_ACCESS_REQUESTS_API.UPDATE_STATUS_ACCESS_REQUESTS(_id)}`,
+				{
+					method: 'PUT',
+					payload: {status, reason, roles}
+				}
+			);
 
 			showSuccessToast({
 				title: t('access_requests'),
@@ -48,14 +57,17 @@ export const useAcceptRejectAccess = ({
 						: 'admin_access_request_rejected'
 				)
 			});
+			onSuccess();
+		} catch (error) {
+			setErrors(error as Errors);
 		} finally {
-			setLoading(false);
+			setLoadingChangeStatus(false);
 		}
 	};
 
 	return {
-		onSubmit,
-		loading,
+		onSubmitAcceptRejectStatus,
+		isLoadingChangeStatus,
 		error
 	};
 };
