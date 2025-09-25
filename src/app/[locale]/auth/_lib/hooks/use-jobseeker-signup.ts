@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {API_LINKS} from '@auth/_lib/constants/apis';
 import {ISignUpPayload} from '@auth/_lib/models/signup.interface';
 import {useRouter} from 'next/navigation';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {IUseJobseekerSignup} from '@auth/_lib/models/jobseeker-signup.interface';
 import {generateOptionsWithRecaptcha, kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';

@@ -14,7 +14,7 @@ import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {useParams, useRouter} from 'next/navigation';
 import {useEffect, useState} from 'react';
 import {IJobTemplate} from './models/job-templates-interface';
-import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	getJobTemplateAdditionalInformationSchema,
 	getJobTemplateMainInformationSchema

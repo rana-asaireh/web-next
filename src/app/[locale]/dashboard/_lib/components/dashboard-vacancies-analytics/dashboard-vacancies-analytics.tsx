@@ -11,7 +11,7 @@ import {
 	Text
 } from '@mantine/core';
 import {useFormContext} from 'react-hook-form';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {useLocale, useTranslations} from 'next-intl';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {useRouter, useSearchParams} from 'next/navigation';
