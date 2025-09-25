@@ -49,6 +49,7 @@ export const useAcceptRejectAccess = ({
 				}
 			);
 
+			onSuccess();
 			showSuccessToast({
 				title: t('access_requests'),
 				message: t(
@@ -57,7 +58,6 @@ export const useAcceptRejectAccess = ({
 						: 'admin_access_request_rejected'
 				)
 			});
-			onSuccess();
 		} catch (error) {
 			setErrors(error as Errors);
 		} finally {

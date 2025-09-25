@@ -18,7 +18,11 @@ export const AcceptAccessRequest = ({
 	const t = useTranslations('access_requests');
 	const inputSchema = getAcceptAccessStatusInputSchema({t});
 	const methods = useZodForm<IRejectAccessRequestStatus>({
-		inputSchema
+		inputSchema,
+		defaultValues: {
+			reason: '',
+			roles: []
+		}
 	});
 
 	return (

@@ -43,6 +43,7 @@ export const UpdateAccessRequestStatusModal = ({
 			roles: data?.roles
 		} as IRejectAccessRequestStatusPayload;
 		await onSubmitAcceptRejectStatus({payload, onSuccess});
+		methods?.reset();
 	};
 	const methodsOnSubmit = methods.handleSubmit(
 		handleSubmit,

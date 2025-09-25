@@ -28,10 +28,6 @@ export const getAcceptAccessStatusInputSchema = ({
 			label: t('reason'),
 			name: 'reason',
 			placeholder: t('enter'),
-			validations: [
-				{rule: 'min', value: 10},
-				{rule: 'max', value: 256}
-			],
 			minRows: 3
 		}
 	];

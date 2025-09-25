@@ -12,7 +12,7 @@ import {
 	IUpdateStatus
 } from '../models/admin-access-requests.interface';
 import {generateAccessRequestStatusList} from '@settings/_lib/utils/access-request';
-import {mutate} from 'swr';
+import {revalidateByBaseApiKeys} from '@bloovo/web-core/utils';
 
 export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const t = useTranslations('access_requests');
@@ -41,7 +41,13 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	};
 
 	const onModalSuccess = async () => {
-		await mutate(`${ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}`);
+		const queryParams = queryString ? '?' + queryString : '';
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [
+				`${ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}${queryParams}`
+			],
+			revalidate: true
+		});
 		closeModal();
 	};
 
