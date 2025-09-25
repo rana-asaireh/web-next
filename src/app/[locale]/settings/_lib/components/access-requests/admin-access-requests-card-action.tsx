@@ -4,7 +4,7 @@ import {
 	AccessRequestStatusEnum,
 	IAdminAccessRequestsCardProps
 } from '@settings/_lib/models/admin-access-requests.interface';
-import {accessRequestStatusColors} from '@settings/_lib/constants/access-request-status-colors';
+import {accessRequestStatus} from '@settings/_lib/constants/access-request-status';
 import {useTranslations} from 'next-intl';
 import React from 'react';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
@@ -23,10 +23,7 @@ export const AdminAccessRequestsCardAction = ({
 		<Flex gap="xs" justify={'end'}>
 			{accessStatus !== AccessRequestStatusEnum.PENDING ? (
 				<Tooltip label={reason || ''}>
-					<Typography
-						c={accessRequestStatusColors[accessStatus]}
-						fw={500}
-					>
+					<Typography c={accessRequestStatus[accessStatus]} fw={500}>
 						{t(accessStatus)}
 					</Typography>
 				</Tooltip>

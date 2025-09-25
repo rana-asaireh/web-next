@@ -13,7 +13,6 @@ export enum AccessRequestStatusEnum {
 }
 
 export interface IAdminAccessRequestItem extends IKbListCardItem {
-	_id: string;
 	admin: {
 		_id: string;
 		full_name: string;
