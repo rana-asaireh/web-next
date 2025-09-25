@@ -17,38 +17,28 @@ export const AdminAccessRequestsCard = ({
 	const t = useTranslations('access_requests');
 
 	return (
-		<Grid.Col key={_id} span={{base: 12, lg: 6}} mih={'100%'}>
+		<Grid.Col key={_id} span={{base: 12, lg: 6}} mih="100%">
 			<KbListPrimaryCard>
 				<Flex
-					justify={'space-between'}
-					wrap={'nowrap'}
-					align={'start'}
-					w={'100%'}
+					justify="space-between"
+					wrap="nowrap"
+					align="start"
+					w="100%"
 					gap="md"
-					h={'100%'}
+					h="100%"
 				>
-					<Flex
-						wrap={'nowrap'}
-						h={'100%'}
-						style={{flex: '1', minWidth: 0}}
-						gap="sm"
-					>
+					<Flex wrap="nowrap" h="100%" flex={1} miw={0} gap="sm">
 						<ThemeIcon
 							color="var(--mantine-color-primary-5)"
 							size={40}
-							variant={'light'}
-							style={{flexShrink: 0}}
+							variant="light"
 						>
 							<IconUserShield
 								stroke={1.5}
 								color="var(--mantine-color-primary-5)"
 							/>
 						</ThemeIcon>
-						<Flex
-							gap={0}
-							direction={'column'}
-							style={{flex: '1', minWidth: 0}}
-						>
+						<Flex gap={0} direction="column" flex={1} miw={0}>
 							<Tooltip label={fullNameAndEmail || ''}>
 								<Text fw={500} truncate={true} lineClamp={1}>
 									{fullNameAndEmail}
@@ -65,8 +55,7 @@ export const AdminAccessRequestsCard = ({
 							</Group>
 						</Flex>
 					</Flex>
-
-					<Box style={{flexShrink: 0}}>
+					<Box>
 						<AdminAccessRequestsCardAction
 							item={item}
 							handleUpdateStatusClick={handleUpdateStatusClick}

@@ -39,7 +39,7 @@ export interface IAccessRequestStatusModalProps {
 	onClose: () => void;
 	onSuccess: () => void;
 	status: AccessRequestStatusEnum;
-	adminAccessRequest: IAdminAccessRequestItem | null;
+	selectedRequestItem: IAdminAccessRequestItem | null;
 }
 export interface IUpdateAccessRequestStatusModalProps
 	extends IAccessRequestStatusModalProps {
@@ -58,24 +58,24 @@ export interface IRejectAccessRequestStatusPayload {
 }
 export interface IAdminAccessRequestsCardProps {
 	item: IAdminAccessRequestItem;
-	handleUpdateStatusClick: (
-		status: AccessRequestStatusEnum,
-		adminAccessRequest: IAdminAccessRequestItem
-	) => void;
+	handleUpdateStatusClick: ({
+		status,
+		accessRequestItem
+	}: IUpdateStatus) => void;
 }
 export interface IAdminAccessRequestsReturn {
-	isLoading: boolean;
+	isLoadingList: boolean;
 	accessRequestsList: IAdminAccessRequestList | undefined;
 	requestStatus: string;
 	statusOptions: {value: AccessRequestStatusEnum; label: string}[];
-	handleUpdateStatusClick: (
-		status: AccessRequestStatusEnum,
-		adminAccessRequest: IAdminAccessRequestItem
-	) => void;
+	handleUpdateStatusClick: ({
+		status,
+		accessRequestItem
+	}: IUpdateStatus) => void;
 	isModalOpened: boolean;
 	closeModal: () => void;
 	onModalSuccess: () => void;
-	selectedRequest: IAdminAccessRequestItem | null;
+	selectedRequestItem: IAdminAccessRequestItem | null;
 	selectedStatus: AccessRequestStatusEnum | null;
 }
 export interface IAdminAcceptAccessRequestsReturn {
@@ -89,4 +89,8 @@ export interface IAdminAcceptAccessRequestsReturn {
 export interface ISubmitAcceptRejectStatus {
 	payload: IRejectAccessRequestStatusPayload;
 	onSuccess: () => void;
+}
+export interface IUpdateStatus {
+	status: AccessRequestStatusEnum;
+	accessRequestItem: IAdminAccessRequestItem;
 }

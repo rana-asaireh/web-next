@@ -19,14 +19,14 @@ import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema
 
 export const AdminAccessRequestsList: FC = () => {
 	const {
-		isLoading,
+		isLoadingList,
 		accessRequestsList,
 		selectedStatus,
 		isModalOpened,
 		closeModal,
 		onModalSuccess,
-		selectedRequest,
-		handleUpdateStatusClick
+		handleUpdateStatusClick,
+		selectedRequestItem
 	} = useAdminAccessRequests();
 	const {
 		page,
@@ -40,7 +40,7 @@ export const AdminAccessRequestsList: FC = () => {
 	return (
 		<>
 			<KbPrimaryListLayout
-				isLoading={isLoading}
+				isLoading={isLoadingList}
 				page={page}
 				pages={totalPages}
 				totalDocs={totalDocs}
@@ -56,7 +56,7 @@ export const AdminAccessRequestsList: FC = () => {
 				}
 			>
 				<Grid gutter="md">
-					{isLoading ? (
+					{isLoadingList ? (
 						<AdminAccessRequestsLoading />
 					) : (
 						accessRequestsDocs?.map(
@@ -78,7 +78,7 @@ export const AdminAccessRequestsList: FC = () => {
 					opened={isModalOpened}
 					onClose={closeModal}
 					onSuccess={onModalSuccess}
-					adminAccessRequest={selectedRequest}
+					selectedRequestItem={selectedRequestItem}
 					status={selectedStatus}
 				/>
 			)}
@@ -87,7 +87,7 @@ export const AdminAccessRequestsList: FC = () => {
 					opened={isModalOpened}
 					onClose={closeModal}
 					onSuccess={onModalSuccess}
-					adminAccessRequest={selectedRequest}
+					selectedRequestItem={selectedRequestItem}
 					status={selectedStatus}
 				/>
 			)}

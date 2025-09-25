@@ -16,11 +16,11 @@ export const AdminAccessRequestsCardAction = ({
 }: IAdminAccessRequestsCardProps): React.ReactElement => {
 	const {status} = item || {};
 	const t = useTranslations('access_requests');
-
 	const {status: accessStatus, reason} = status || {};
+	const isPending = accessStatus === AccessRequestStatusEnum.PENDING;
 
 	return (
-		<Flex gap="xs" justify={'end'}>
+		<Flex gap="xs" justify="end">
 			{accessStatus !== AccessRequestStatusEnum.PENDING ? (
 				<Tooltip label={reason || ''}>
 					<Typography c={accessRequestStatus[accessStatus]} fw={500}>
@@ -28,7 +28,7 @@ export const AdminAccessRequestsCardAction = ({
 					</Typography>
 				</Tooltip>
 			) : (
-				accessStatus === AccessRequestStatusEnum.PENDING && (
+				isPending && (
 					<KbProtected
 						{...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}
 					>
@@ -42,10 +42,10 @@ export const AdminAccessRequestsCardAction = ({
 										fullWidth: true
 									}}
 									onClick={() =>
-										handleUpdateStatusClick(
-											AccessRequestStatusEnum.REJECTED,
-											item
-										)
+										handleUpdateStatusClick({
+											accessRequestItem: item,
+											status: AccessRequestStatusEnum.REJECTED
+										})
 									}
 								/>
 							</Box>
@@ -58,10 +58,10 @@ export const AdminAccessRequestsCardAction = ({
 										fullWidth: true
 									}}
 									onClick={() =>
-										handleUpdateStatusClick(
-											AccessRequestStatusEnum.ACCEPTED,
-											item
-										)
+										handleUpdateStatusClick({
+											accessRequestItem: item,
+											status: AccessRequestStatusEnum.ACCEPTED
+										})
 									}
 								/>
 							</Box>

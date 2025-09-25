@@ -20,7 +20,7 @@ export const UpdateAccessRequestStatusModal = ({
 	opened,
 	onClose,
 	status,
-	adminAccessRequest,
+	selectedRequestItem,
 	methods,
 	inputSchema,
 	onSuccess
@@ -38,7 +38,7 @@ export const UpdateAccessRequestStatusModal = ({
 	) => {
 		const payload = {
 			reason: data.reason,
-			_id: adminAccessRequest?._id,
+			_id: selectedRequestItem?._id,
 			status,
 			roles: data?.roles
 		} as IRejectAccessRequestStatusPayload;

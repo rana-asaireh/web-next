@@ -12,20 +12,19 @@ export const RejectAccessRequest = ({
 	opened,
 	onClose,
 	status,
-	adminAccessRequest,
+	selectedRequestItem,
 	onSuccess
 }: IAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
 	const inputSchema = getRejectAccessStatusInputSchema({t});
 	const methods = useZodForm<IRejectAccessRequestStatus>({
-		inputSchema,
-		validateDependencyFields: true
+		inputSchema
 	});
 
 	return (
 		<UpdateAccessRequestStatusModal
 			status={status}
-			adminAccessRequest={adminAccessRequest}
+			selectedRequestItem={selectedRequestItem}
 			onClose={onClose}
 			opened={opened}
 			onSuccess={onSuccess}

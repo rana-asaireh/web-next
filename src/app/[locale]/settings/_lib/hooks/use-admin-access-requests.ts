@@ -8,7 +8,8 @@ import {
 	AccessRequestStatusEnum,
 	IAdminAccessRequestItem,
 	IAdminAccessRequestList,
-	IAdminAccessRequestsReturn
+	IAdminAccessRequestsReturn,
+	IUpdateStatus
 } from '../models/admin-access-requests.interface';
 import {generateAccessRequestStatusList} from '@settings/_lib/utils/access-request';
 import {mutate} from 'swr';
@@ -16,7 +17,7 @@ import {mutate} from 'swr';
 export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const t = useTranslations('access_requests');
 	const searchParams = useSearchParams();
-	const [selectedRequest, setSelectedRequest] =
+	const [selectedRequestItem, setSelectedRequestItem] =
 		useState<IAdminAccessRequestItem | null>(null);
 	const [selectedStatus, setSelectedStatus] =
 		useState<AccessRequestStatusEnum | null>(null);
@@ -25,16 +26,16 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const queryParams = new URLSearchParams(searchParams);
 	const queryString = searchParams.toString();
 	const requestStatus = queryParams.get('request_status') || '';
-	const {data: accessRequestsList, isLoading} =
+	const {data: accessRequestsList, isLoading: isLoadingList} =
 		useKbFetch<IAdminAccessRequestList>({
 			url: `${ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}?${queryString}`
 		});
 	const statusOptions = generateAccessRequestStatusList({t});
-	const handleUpdateStatusClick = (
-		status: AccessRequestStatusEnum,
-		adminAccessRequest: IAdminAccessRequestItem
-	) => {
-		setSelectedRequest(adminAccessRequest);
+	const handleUpdateStatusClick = ({
+		status,
+		accessRequestItem
+	}: IUpdateStatus) => {
+		setSelectedRequestItem(accessRequestItem);
 		setSelectedStatus(status);
 		openModal();
 	};
@@ -45,7 +46,7 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	};
 
 	return {
-		isLoading,
+		isLoadingList,
 		accessRequestsList,
 		requestStatus,
 		statusOptions,
@@ -53,7 +54,7 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 		isModalOpened,
 		closeModal,
 		onModalSuccess,
-		selectedRequest,
+		selectedRequestItem,
 		selectedStatus
 	};
 };
