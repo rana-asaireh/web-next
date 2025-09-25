@@ -21,53 +21,51 @@ export const AdminAccessRequestsCardAction = ({
 
 	return (
 		<Flex gap="xs" justify="end">
-			{accessStatus !== AccessRequestStatusEnum.PENDING ? (
+			{isPending ? (
+				<KbProtected
+					{...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}
+				>
+					<Flex gap="sm">
+						<Box>
+							<KbButton
+								schema={{
+									label: t('reject'),
+									variant: 'outline',
+									color: 'danger',
+									fullWidth: true
+								}}
+								onClick={() =>
+									handleUpdateStatusClick({
+										accessRequestItem: item,
+										status: AccessRequestStatusEnum.REJECTED
+									})
+								}
+							/>
+						</Box>
+						<Box>
+							<KbButton
+								schema={{
+									label: t('accept'),
+									variant: 'outline',
+									color: 'success',
+									fullWidth: true
+								}}
+								onClick={() =>
+									handleUpdateStatusClick({
+										accessRequestItem: item,
+										status: AccessRequestStatusEnum.ACCEPTED
+									})
+								}
+							/>
+						</Box>
+					</Flex>
+				</KbProtected>
+			) : (
 				<Tooltip label={reason || ''}>
 					<Typography c={accessRequestStatus[accessStatus]} fw={500}>
 						{t(accessStatus)}
 					</Typography>
 				</Tooltip>
-			) : (
-				isPending && (
-					<KbProtected
-						{...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}
-					>
-						<Flex gap="sm">
-							<Box>
-								<KbButton
-									schema={{
-										label: t('reject'),
-										variant: 'outline',
-										color: 'danger',
-										fullWidth: true
-									}}
-									onClick={() =>
-										handleUpdateStatusClick({
-											accessRequestItem: item,
-											status: AccessRequestStatusEnum.REJECTED
-										})
-									}
-								/>
-							</Box>
-							<Box>
-								<KbButton
-									schema={{
-										label: t('accept'),
-										variant: 'outline',
-										color: 'success',
-										fullWidth: true
-									}}
-									onClick={() =>
-										handleUpdateStatusClick({
-											accessRequestItem: item,
-											status: AccessRequestStatusEnum.ACCEPTED
-										})
-									}
-								/>
-							</Box>
-						</Flex>
-					</KbProtected>
-				)
 			)}
 		</Flex>
 	);
