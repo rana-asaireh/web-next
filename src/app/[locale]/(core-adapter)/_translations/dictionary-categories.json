@@ -253,6 +253,17 @@
                 }
             }
         },
+      {
+        "key": "access_requests",
+        "translations": {
+          "AR": {
+            "name": "الوصول الإداري"
+          },
+          "EN": {
+            "name": "Access Request"
+          }
+        }
+      },
         {
             "key": "side_navigation",
             "translations": {
