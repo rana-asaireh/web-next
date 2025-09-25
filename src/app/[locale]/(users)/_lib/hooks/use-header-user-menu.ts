@@ -12,6 +12,8 @@ import {getUserRoles} from '@users/_lib/utils/user-roles';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
 import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
+import {isPublicRoute} from '@auth/_lib/utils/routes-management';
+import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
 
 /**
  * Custom hook to manage the user menu in the main header.
@@ -42,7 +44,9 @@ export const useHeaderUserMenu = (): {
 		(userFullData as IAdminUserData & IJobseekerUserData) || {};
 
 	const isAdminUser = isAdmin({userType});
-	const isPublicPage = pathname.includes('/public');
+	const isPublicPage = isPublicRoute({
+		pathname: excludeLocaleFromPath({pathname})
+	});
 
 	// Use account type switching hook for switching between admin/jobseeker views
 	const {toggleUserAccountType} = useAccountTypeSwitching();
