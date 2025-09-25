@@ -16,7 +16,7 @@ const KbTabs = ({
 
 	// Default styles for HYRDD, can be overridden by passing a different schema prop
 	const defaultWrapperSchema = {
-		c: 'gray.6',
+		c: 'misc.4',
 		orientation: 'horizontal',
 		placement: 'left',
 		m: 0,
