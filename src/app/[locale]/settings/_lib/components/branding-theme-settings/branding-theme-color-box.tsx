@@ -36,7 +36,7 @@ const BrandingThemeColorBox = ({
 	} = useBrandingThemeColorBox({name});
 
 	return (
-		<KbListPrimaryCard schema={{shadow: 'none', p: 'md'}}>
+		<KbListPrimaryCard schema={{shadow: 'none', p: 'md', radius: 'lg'}}>
 			<Flex justify="space-between" wrap="nowrap" gap="lg">
 				<Stack gap="xs">
 					<Title order={6}>{title}</Title>

@@ -21,7 +21,7 @@ export const KbListPrimaryCard = ({
 }): React.ReactElement => {
 	return (
 		<KbListPrimaryCardCore
-			schema={{p: 'md', shadow: 'sm', withBorder: false}}
+			schema={{p: 'md', shadow: 'sm', withBorder: false, bdrs: 'lg'}}
 		>
 			{children}
 		</KbListPrimaryCardCore>
