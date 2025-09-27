@@ -50,3 +50,13 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const VISA_MANAGEMENT_LINKS = {
+	GET_ALL_VISAS: '/visa-management',
+	CREATE_VISA: '/visa-management',
+	GET_VISA: (visaId: string): string => `/visa-management/${visaId}`,
+	UPDATE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
+	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
+	EXPORT_TO_EXCEL: '/visa-management/export',
+	GET_JOB_TEMPLATES: '/job-templates'
+};

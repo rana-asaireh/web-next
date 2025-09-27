@@ -15,6 +15,10 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {isAllowedToAccessVisaManagementList} from '@settings/visa-management/_guards/_guard';
+import {isAllowedToAccessVisaManagementCreate} from '@settings/visa-management/create/_guards/_guard';
+import {isAllowedToAccessVisaManagementUpdate} from '@settings/visa-management/update/[id]/_guards/_guard';
+import {VISA_MANAGEMENT_SETTINGS_ROUTES} from './constants/constants';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -35,5 +39,11 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
-		isAllowedToAccessPasswordAndSecurity({user})
+		isAllowedToAccessPasswordAndSecurity({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementList({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementCreate({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementUpdate({user})
 };
