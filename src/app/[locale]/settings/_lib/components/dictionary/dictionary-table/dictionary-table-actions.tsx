@@ -62,14 +62,11 @@ const DictionaryTableActions = ({
 					/>
 				</KbProtected>
 			</Flex>
-			{isEditDictionaryModalOpen && (
-				<EditTranslationDictionaryItemForm
-					openedEditedDictionary={isEditDictionaryModalOpen}
-					closeEditDictionaryModal={closeEditDictionaryModal}
-					translationItem={translationItem}
-				/>
-			)}
-			{/* {isDeletedDictionaryModalOpen && ( */}
+			<EditTranslationDictionaryItemForm
+				openedEditedDictionary={isEditDictionaryModalOpen}
+				closeEditDictionaryModal={closeEditDictionaryModal}
+				translationItem={translationItem}
+			/>
 			<KbModal
 				opened={isDeletedDictionaryModalOpen}
 				setOpened={(opened) => !opened && closeDeleteDictionaryModal()}
@@ -87,7 +84,6 @@ const DictionaryTableActions = ({
 			>
 				<Text size="sm">{t('delete_dictionary_content')}</Text>
 			</KbModal>
-			{/* )} */}
 		</>
 	);
 };

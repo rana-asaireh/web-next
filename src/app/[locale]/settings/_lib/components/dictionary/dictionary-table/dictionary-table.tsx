@@ -28,6 +28,7 @@ const DictionaryTable = ({
 			withColumnBorders={false}
 			striped={true}
 			stripedColor="body.1"
+			layout="auto"
 		/>
 	);
 };

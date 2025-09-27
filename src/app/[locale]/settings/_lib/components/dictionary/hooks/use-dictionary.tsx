@@ -143,7 +143,7 @@ const useDictionary = (): IUseDictionary => {
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
 		const TruncatedText = ({children}: {children: ReactNode}) => (
-			<Text truncate maw={250}>
+			<Text truncate maw={250} style={{overflow: 'hidden'}}>
 				{children}
 			</Text>
 		);

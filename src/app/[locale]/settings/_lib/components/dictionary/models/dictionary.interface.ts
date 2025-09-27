@@ -1,5 +1,9 @@
 import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbTableBodyRow} from '@bloovo/web-core/ui';
+import {
+	IElasticResponse,
+	IKbTableBodyRow,
+	IKbListCardItem
+} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
 export interface IDictionaryCategory {
@@ -17,12 +21,14 @@ export interface IDictionaries extends IElasticResponse {
 	totalPages: number;
 	totalDocs: number;
 }
-export interface IDictionary {
+export interface IDictionary extends Omit<IKbListCardItem, 'translations'> {
 	_id: string;
 	key: string;
 	category: IDictionaryCategory;
 	value: IDictionaryValue[];
 	translations?: IDictionaryTranslation;
+	canDeleted: boolean;
+	canRestore?: boolean;
 }
 export interface IDictionaryValue {
 	_id: string;
