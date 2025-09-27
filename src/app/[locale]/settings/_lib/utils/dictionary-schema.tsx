@@ -117,5 +117,5 @@ export const getDictionaryTableHeadSchema = ({
 	{key: 'key', value: t('key')},
 	{key: 'arabic', value: t('arabic')},
 	{key: 'english', value: t('english')},
-	{key: 'action', value: t('action'), width: '100px'}
+	{key: 'action', value: t('action')}
 ];
