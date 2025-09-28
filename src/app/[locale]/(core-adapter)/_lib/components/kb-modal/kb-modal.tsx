@@ -10,7 +10,8 @@ export const KbModal = (
 	const {modalSchema} = modalProps;
 	const schema = {
 		...modalSchema,
-		footer: <KbModalFooter {...modalProps} />
+		footer: <KbModalFooter {...modalProps} />,
+		size: modalSchema?.size || 'md'
 	};
 
 	return <KbKbModalCore {...modalProps} modalSchema={schema} />;
