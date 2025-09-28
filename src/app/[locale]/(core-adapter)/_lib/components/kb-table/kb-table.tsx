@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {KbTable as KbTableCore} from '@bloovo/web-core/ui';
-import css from '@core-adapter/_lib/styles/kb-table.module.css';
+import css from './styles/kb-table.module.css';
 
 type KbTableProps = React.ComponentProps<typeof KbTableCore>;
 
