@@ -2,24 +2,24 @@
 
 import React from 'react';
 import {KbTable as KbTableCore} from '@bloovo/web-core/ui';
-import css from './kb-table.module.css';
-import {useLocale} from 'next-intl';
+import css from '@core-adapter/_lib/styles/kb-table.module.css';
 
 type KbTableProps = React.ComponentProps<typeof KbTableCore>;
 
 export const KbTable = ({
 	striped = true,
-	stripedColor = 'body.1',
+	stripedColor = 'body',
 	...restProps
 }: KbTableProps): React.ReactElement => {
-	const locale = useLocale();
-
 	return (
 		<KbTableCore
+			withColumnBorders={false}
+			highlightOnHover={false}
 			striped={striped}
+			borderColor="transparent"
 			stripedColor={stripedColor}
 			classNames={{
-				th: css[`mantineTableTh${locale?.toUpperCase()}`]
+				th: css.mantineTableTh
 			}}
 			{...restProps}
 		/>
