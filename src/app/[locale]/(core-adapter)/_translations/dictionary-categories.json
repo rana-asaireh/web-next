@@ -334,10 +334,10 @@
         "key": "dynamic_document",
         "translations": {
           "AR": {
-            "name": "المستند الديناميكي"
+            "name": " المستند الديناميكي"
           },
           "EN": {
-            "name": "Dynamic document"
+            "name": " Dynamic Documents"
           }
         }
       }

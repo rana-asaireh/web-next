@@ -57,7 +57,9 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 								onClickDeleteButton={() =>
 									handleDeleteConfirm({item: doc})
 								}
-								onClickEditButton={() => handleEdit(doc)}
+								onClickEditButton={() =>
+									handleEdit({docId: doc._id})
+								}
 								icon={<IconFileText stroke={1.5} size={20} />}
 								requiredPermissions={{
 									add:
@@ -73,12 +75,8 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 											{user}
 										).requiredPermissions || []
 								}}
-								titleSchema={{
-									...textSchema
-								}}
-								subTitleSchema={{
-									...textSchema
-								}}
+								titleSchema={textSchema}
+								subTitleSchema={textSchema}
 							/>
 						</GridCol>
 					))

@@ -22,8 +22,8 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		url: `${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
 	});
 
-	const handleEdit = (doc: IDynamicDocument) => {
-		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(doc._id));
+	const handleEdit = ({docId}: {docId: string}) => {
+		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId));
 	};
 
 	const revalidateAdminAccessRequestsData = async () => {

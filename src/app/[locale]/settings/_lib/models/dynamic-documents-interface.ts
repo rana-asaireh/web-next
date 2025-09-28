@@ -15,7 +15,7 @@ export interface IDynamicDocumentsList extends IElasticResponse {
 export interface IDynamicDocuments {
 	isLoading: boolean;
 	handleDeleteConfirm: ({item}: {item: IDynamicDocument}) => Promise<void>;
-	handleEdit: (doc: IDynamicDocument) => void;
+	handleEdit: ({docId}: {docId: string}) => void;
 	documentsData?: IDynamicDocumentsList;
 }
 export enum DaynmicDocumentFilterStatusOptionsEnum {

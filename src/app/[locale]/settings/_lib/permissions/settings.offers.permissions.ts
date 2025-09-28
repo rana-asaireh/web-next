@@ -37,52 +37,16 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
-	canViewDynamicDocumentsSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST],
-				userPermissions: user?.permissions
-			})
-		};
-	},
-	canCreateDynamicDocumentsSettingsPage: ({
-		user
-	}: {
-		user?: IUserFullData;
-	}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE],
-				userPermissions: user?.permissions || []
-			})
-		};
-	},
-	canEditDynamicDocumentsSettingsPage: ({
-		user
-	}: {
-		user?: IUserFullData;
-	}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE],
-				userPermissions: user?.permissions || []
-			})
-		};
-	},
-	canDeleteDynamicDocumentsSettingsPage: ({
-		user
-	}: {
-		user?: IUserFullData;
-	}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE],
-				userPermissions: user?.permissions || []
-			})
-		};
-	}
+	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
+	}),
+	canCreateDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canEditDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE]
+	}),
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	})
 };
