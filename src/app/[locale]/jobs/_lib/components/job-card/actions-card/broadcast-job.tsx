@@ -40,7 +40,7 @@ const BroadcastJob = (): React.ReactNode => {
 
 	const modalSchema: IKbModalSchema = {
 		title: t('broadcast_my_job'),
-		footer: (
+		footer: () => (
 			<BroadcastJobFooter
 				onCloseModal={() => setOpenedBroadcastModal(false)}
 				onSubmitClick={handleSubmitBroadCastOpenInfoBroadcast}
