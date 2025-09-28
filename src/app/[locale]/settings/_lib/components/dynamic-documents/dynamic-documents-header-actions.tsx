@@ -15,7 +15,7 @@ export const DynamicDocumentsHeaderActions: React.FC = () => {
 
 	return (
 		<>
-			<Box w={'100%'}>
+			<Box w="100%">
 				<DropdownStatusSearch
 					revalidateApiKey={
 						DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST
