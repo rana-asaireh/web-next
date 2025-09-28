@@ -146,6 +146,8 @@
 		"UPDATE": "تعديل",
 		"DELETE": "حذف",
 		"RESTORE": "إستعادة",
-		"EXPORT": "تصدير"
+		"EXPORT": "تصدير",
+		"previous": "السابق",
+		"next": "التالي"
 	}
 }

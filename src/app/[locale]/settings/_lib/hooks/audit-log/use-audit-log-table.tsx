@@ -1,13 +1,6 @@
-import React from 'react';
 import {useTranslations, useLocale} from 'next-intl';
-import {Text, Tooltip} from '@mantine/core';
-import {IconEye} from '@tabler/icons-react';
 import {IAuditLog, IUseAuditLogTable} from '../../models/audit-log.interface';
-import {
-	IKbTableHead,
-	IKbTableBodyRow,
-	KbCardActionButton
-} from '@bloovo/web-core/ui';
+import {IKbTableHead} from '@bloovo/web-core/ui';
 import {formatDate, getMeridiemTime} from '@bloovo/web-core/utils';
 
 export const useAuditLogTable = (data?: IAuditLog[]): IUseAuditLogTable => {
@@ -72,152 +65,9 @@ export const useAuditLogTable = (data?: IAuditLog[]): IUseAuditLogTable => {
 			};
 		}) || [];
 
-	// Transform the processed data into table rows with UI components
-	const tableRows: IKbTableBodyRow = processedData.map(
-		({auditLog, formattedDate, moduleName, handleViewChanges}) => [
-			{
-				key: 'date_time',
-				value: (
-					<Tooltip label={formattedDate}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{formattedDate}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'user_type',
-				value: (
-					<Tooltip label={auditLog.user?.type || '--'}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{auditLog.user?.type || '--'}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'user_name',
-				value: (
-					<Tooltip label={auditLog.user?.full_name || '--'}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{auditLog.user?.full_name || '--'}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'email',
-				value: (
-					<Tooltip label={auditLog.user?.email || '--'}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{auditLog.user?.email || '--'}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'ip_address',
-				value: (
-					<Tooltip label={auditLog.ip || '--'}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{auditLog.ip || '--'}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'action_type',
-				value: (
-					<Tooltip label={t(auditLog.operation)}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{t(auditLog.operation)}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'module',
-				value: (
-					<Tooltip label={moduleName}>
-						<Text
-							size="16px"
-							c="success"
-							style={{
-								whiteSpace: 'nowrap',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis'
-							}}
-						>
-							{moduleName}
-						</Text>
-					</Tooltip>
-				)
-			},
-			{
-				key: 'changes',
-				value: (
-					<KbCardActionButton
-						icon={IconEye}
-						color="primary"
-						onClick={handleViewChanges}
-						tooltipTitle="View Changes"
-					/>
-				)
-			}
-		]
-	);
-
 	return {
 		tableHead,
-		tableRows,
+		processedData,
 		t,
 		locale
 	};

@@ -4,12 +4,20 @@ import {useAuditLogs} from '../_lib/hooks/audit-log/use-audit-logs';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import AuditLogTable from '../_lib/components/audit-log/audit-log-table';
 import AuditLogWarning from '../_lib/components/audit-log/audit-log-warning';
+import {KbButton} from '@bloovo/web-core/ui';
+import {Stack, Flex} from '@mantine/core';
+import {useTranslations} from 'next-intl';
 
 const AuditLogPage = (): React.ReactNode => {
+	const t = useTranslations('audit_log');
 	const {
 		data: auditLogs,
 		isLoading,
-		error
+		error,
+		handleNextPage,
+		handlePrevPage,
+		canGoNext,
+		canGoPrev
 	} = useAuditLogs({
 		queryParams: {
 			security_change: false
@@ -29,8 +37,33 @@ const AuditLogPage = (): React.ReactNode => {
 			error={error}
 			totalDocs={totalDocs}
 		>
-			{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
-			<AuditLogTable data={auditLogs} isLoading={isLoading} />
+			<Stack gap="md">
+				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
+				<AuditLogTable data={auditLogs} isLoading={isLoading} />
+
+				{/* Pagination Buttons */}
+				<Flex justify="flex-end" gap="md">
+					<KbButton
+						schema={{
+							variant: 'light',
+							disabled: !canGoPrev || isLoading,
+							label: t('previous'),
+							fullWidth: false
+						}}
+						onClick={handlePrevPage}
+					/>
+
+					<KbButton
+						schema={{
+							variant: 'filled',
+							disabled: !canGoNext || isLoading,
+							label: t('next'),
+							fullWidth: false
+						}}
+						onClick={handleNextPage}
+					/>
+				</Flex>
+			</Stack>
 		</KbPrimaryListLayout>
 	);
 };

@@ -145,6 +145,8 @@
 		"UPDATE": "Update",
 		"DELETE": "Delete",
 		"RESTORE": "Restore",
-		"EXPORT": "Export"
+		"EXPORT": "Export",
+		"previous": "Previous",
+		"next": "Next"
 	}
 }
