@@ -50,3 +50,8 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const AUDIT_LOG_LINKS = {
+	GET_AUDIT_LOGS: '/audit',
+	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`
+};
