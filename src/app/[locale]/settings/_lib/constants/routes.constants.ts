@@ -7,7 +7,8 @@ export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
-	DICTIONARY_SETTINGS: '/settings/dictionary'
+	DICTIONARY_SETTINGS: '/settings/dictionary',
+	AUDIT_LOG_SETTINGS: '/settings/audit-log'
 };
 
 export const LOOKUPS = {
