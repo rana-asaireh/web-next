@@ -2,13 +2,13 @@ import {
 	IAccessRequestStatusModalProps,
 	IRejectAccessRequestStatus
 } from '@settings/_lib/models/admin-access-requests.interface';
-import {UpdateAccessRequestStatusModal} from '@settings/_lib/components/access-requests/admin-access-requests-form/update-access-request-status-modal';
+import {UpdateAccessRequestStatusModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/update-access-request-status-modal';
 import {useTranslations} from 'next-intl';
 import {ReactElement} from 'react';
-import {getRejectAccessStatusInputSchema} from '@settings/_lib/utils/request-access-schema';
+import {getAcceptAccessStatusInputSchema} from '@settings/_lib/utils/request-access-schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
-export const RejectAccessRequest = ({
+export const AcceptAccessRequestModal = ({
 	opened,
 	onClose,
 	status,
@@ -16,9 +16,13 @@ export const RejectAccessRequest = ({
 	onSuccess
 }: IAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const inputSchema = getRejectAccessStatusInputSchema({t});
+	const inputSchema = getAcceptAccessStatusInputSchema({t});
 	const methods = useZodForm<IRejectAccessRequestStatus>({
-		inputSchema
+		inputSchema,
+		defaultValues: {
+			reason: '',
+			roles: []
+		}
 	});
 
 	return (
@@ -30,6 +34,8 @@ export const RejectAccessRequest = ({
 			onSuccess={onSuccess}
 			methods={methods}
 			inputSchema={inputSchema}
+			modalTitle={'accept_title_modal'}
+			type={'submit'}
 		/>
 	);
 };

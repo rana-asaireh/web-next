@@ -60,7 +60,6 @@ export const getAccessStatusOptions = ({
 	t: ITranslateFunction;
 }): IKbOption[] => {
 	return [
-		{id: 'all', value: 'null', label: t('all')},
 		{
 			id: 'pending',
 			value: 'pending',

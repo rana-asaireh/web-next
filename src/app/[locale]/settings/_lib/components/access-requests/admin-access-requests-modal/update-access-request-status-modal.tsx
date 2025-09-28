@@ -5,7 +5,6 @@ import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {
-	AccessRequestStatusEnum,
 	IRejectAccessRequestStatus,
 	IRejectAccessRequestStatusPayload,
 	IUpdateAccessRequestStatusModalProps
@@ -23,16 +22,14 @@ export const UpdateAccessRequestStatusModal = ({
 	selectedRequestItem,
 	methods,
 	inputSchema,
-	onSuccess
+	onSuccess,
+	modalTitle,
+	type
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
 	const {onSubmitAcceptRejectStatus, isLoadingChangeStatus, error} =
-		useAcceptRejectAccess({t, isAccepted});
+		useAcceptRejectAccess({t, isAccepted: true});
 
-	const modalTitle = isAccepted
-		? t('accept_title_modal')
-		: t('reject_title_modal');
 	const handleSubmit: SubmitHandler<IRejectAccessRequestStatus> = async (
 		data: IRejectAccessRequestStatus
 	) => {
@@ -55,10 +52,9 @@ export const UpdateAccessRequestStatusModal = ({
 			key={status}
 			allowedUserTypes={['admin']}
 			modalSchema={{
-				size: 'md',
 				closeIcon: true,
 				title: t('confirmation'),
-				type: isAccepted ? 'submit' : 'danger',
+				type,
 				submitLabel: t('yes'),
 				closeLabel: t('no')
 			}}
@@ -70,7 +66,7 @@ export const UpdateAccessRequestStatusModal = ({
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methodsOnSubmit}>
-					<Text>{modalTitle}</Text>
+					<Text>{t(modalTitle)}</Text>
 					{inputSchema?.map(({component: Component, ...schema}) => (
 						<Box key={schema.name}>
 							{Component ? (

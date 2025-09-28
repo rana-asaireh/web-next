@@ -5,7 +5,7 @@ import {UseFormReturn} from 'react-hook-form';
 export const useDropdownStatusSearch = ({
 	revalidateApiKey,
 	name,
-	defaultSelectedValue = 'all'
+	defaultSelectedValue = ''
 }: {
 	revalidateApiKey: string;
 	name: string;
@@ -39,7 +39,7 @@ export const useDropdownStatusSearch = ({
 		methods.setValue(name, value);
 		existingParams.delete('page');
 		// this line if the selected value will not pass to the Backend make the value of it null
-		if (value === 'null') existingParams.delete(name);
+		if (value === undefined) existingParams.delete(name);
 		const query = existingParams.toString();
 		router.push(`${pathname}?${query}`);
 		revalidateByBaseApiKeys({

@@ -13,7 +13,7 @@ const DropdownStatusSearch = ({
 	revalidateApiKey,
 	name = 'recordStatus',
 	options,
-	defaultSelectedValue
+	defaultSelectedValue = ''
 }: {
 	revalidateApiKey: string;
 	name?: string;

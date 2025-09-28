@@ -20,7 +20,7 @@ export const getDropdownDynamicStatusSearchSchema = ({
 }): InputSchema => {
 	return {
 		name,
-		clearable: false,
+		clearable: true,
 		inputType: INPUT_TYPE.SELECT,
 		SWRConfig,
 		placeholder: t('select'),
