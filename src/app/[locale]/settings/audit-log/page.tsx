@@ -1,7 +1,9 @@
 'use client';
 
-import {Text, Loader} from '@mantine/core';
 import {useAuditLogs} from '../_lib/hooks/audit-log/use-audit-logs';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import AuditLogTable from '../_lib/components/audit-log/audit-log-table';
+import AuditLogWarning from '../_lib/components/audit-log/audit-log-warning';
 
 const AuditLogPage = (): React.ReactNode => {
 	const {
@@ -14,26 +16,22 @@ const AuditLogPage = (): React.ReactNode => {
 		}
 	});
 
-	if (isLoading) {
-		return <Loader size="md" />;
-	}
-
-	if (error) {
-		return <Text c="red">Error loading audit logs</Text>;
-	}
+	// For now, we'll use dummy pagination values since we're not implementing pagination yet
+	const page = 1;
+	const pages = 1;
+	const totalDocs = auditLogs?.length || 0;
 
 	return (
-		<>
-			<Text size="xl" fw={600} mb="md">
-				Audit Log
-			</Text>
-			<Text size="sm" c="dimmed" mb="lg">
-				Found {auditLogs?.length || 0} audit log entries
-			</Text>
-			<Text size="sm">
-				Data loaded successfully. Ready for UI implementation.
-			</Text>
-		</>
+		<KbPrimaryListLayout
+			isLoading={isLoading}
+			page={page}
+			pages={pages}
+			error={error}
+			totalDocs={totalDocs}
+		>
+			{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
+			<AuditLogTable data={auditLogs} isLoading={isLoading} />
+		</KbPrimaryListLayout>
 	);
 };
 export default AuditLogPage;

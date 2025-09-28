@@ -1,3 +1,6 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbTableHead} from '@bloovo/web-core/ui';
+
 export interface IAuditLogUser {
 	_id: string;
 	full_name: string;
@@ -36,4 +39,16 @@ export interface IAuditLogQueryParams {
 	action_type?: string;
 	date_from?: string;
 	date_to?: string;
+}
+
+export interface IUseAuditLogTable {
+	tableHead: IKbTableHead;
+	processedData: {
+		auditLog: IAuditLog;
+		formattedDate: string;
+		moduleName: string;
+		handleViewChanges: () => void;
+	}[];
+	t: ITranslateFunction;
+	locale: string;
 }

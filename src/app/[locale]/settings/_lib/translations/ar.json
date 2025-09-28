@@ -127,5 +127,25 @@
 		"deleted_successfully":"تم الحذف بنجاح!",
 		"deleted_successfully_message":"تم حذف العبارة بنجاح.",
 		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
+	},
+	"audit_log": {
+		"date_and_time": "التاريخ والوقت",
+		"user_type": "نوع المستخدم",
+		"user_name": "اسم المستخدم",
+		"email_user": "البريد الالكتروني للمستخدم",
+		"addres_ip": "عنوان بروتوكول الانترنت",
+		"action_type": "نوع الإجراء",
+		"module": "الوحدة",
+		"changes": "التعديلات",
+		"data_will_be_saved_for_one_year": "سيتم حفظ هذه المعلومات لمدة سنة واحدة فقط",
+		"login_count": "عدد مرات تسجيل الدخول",
+		"last_login_date": "تاريخ آخر تسجيل دخول",
+		"mfa_status": "حالة المصادقة متعددة العوامل",
+		"changes_summary": "ملخص التغييرات",
+		"CREATE": "إنشاء",
+		"UPDATE": "تعديل",
+		"DELETE": "حذف",
+		"RESTORE": "إستعادة",
+		"EXPORT": "تصدير"
 	}
 }
