@@ -14,6 +14,7 @@ import {useAcceptRejectAccess} from '@settings/_lib/hooks/use-accept-reject-acce
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 
 export const UpdateAccessRequestStatusModal = ({
 	opened,
@@ -28,7 +29,7 @@ export const UpdateAccessRequestStatusModal = ({
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
 	const {onSubmitAcceptRejectStatus, isLoadingChangeStatus, error} =
-		useAcceptRejectAccess({t, isAccepted: true});
+		useAcceptRejectAccess({t});
 
 	const handleSubmit: SubmitHandler<IRejectAccessRequestStatus> = async (
 		data: IRejectAccessRequestStatus
@@ -50,7 +51,10 @@ export const UpdateAccessRequestStatusModal = ({
 	return (
 		<KbModal
 			key={status}
-			allowedUserTypes={['admin']}
+			allowedUserTypes={
+				ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestModal()
+					.allowedUserTypes || []
+			}
 			modalSchema={{
 				closeIcon: true,
 				title: t('confirmation'),

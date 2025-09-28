@@ -34,7 +34,6 @@ export interface IAccessRequestStatusModalProps {
 	opened: boolean;
 	onClose: () => void;
 	onSuccess: () => void;
-	status: AccessRequestStatusEnum;
 	selectedRequestItem: IAdminAccessRequestItem | null;
 }
 export interface IUpdateAccessRequestStatusModalProps
@@ -43,6 +42,7 @@ export interface IUpdateAccessRequestStatusModalProps
 	inputSchema: InputSchema[];
 	modalTitle: string;
 	type: 'submit' | 'danger';
+	status: AccessRequestStatusEnum;
 }
 export interface IRejectAccessRequestStatus {
 	reason: string;

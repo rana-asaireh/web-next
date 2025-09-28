@@ -1,4 +1,5 @@
 import {
+	AccessRequestStatusEnum,
 	IAccessRequestStatusModalProps,
 	IRejectAccessRequestStatus
 } from '@settings/_lib/models/admin-access-requests.interface';
@@ -11,7 +12,6 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 export const RejectAccessRequestModal = ({
 	opened,
 	onClose,
-	status,
 	selectedRequestItem,
 	onSuccess
 }: IAccessRequestStatusModalProps): ReactElement => {
@@ -23,15 +23,15 @@ export const RejectAccessRequestModal = ({
 
 	return (
 		<UpdateAccessRequestStatusModal
-			status={status}
+			status={AccessRequestStatusEnum.REJECTED}
 			selectedRequestItem={selectedRequestItem}
 			onClose={onClose}
 			opened={opened}
 			onSuccess={onSuccess}
 			methods={methods}
 			inputSchema={inputSchema}
-			modalTitle={'reject_title_modal'}
-			type={'danger'}
+			modalTitle="reject_title_modal"
+			type="danger"
 		/>
 	);
 };

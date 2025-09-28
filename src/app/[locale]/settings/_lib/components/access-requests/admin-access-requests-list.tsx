@@ -78,7 +78,6 @@ export const AdminAccessRequestsList: FC = () => {
 					onClose={closeModal}
 					onSuccess={onModalSuccess}
 					selectedRequestItem={selectedRequestItem}
-					status={selectedStatus}
 				/>
 			)}
 			{selectedStatus === AccessRequestStatusEnum.REJECTED && (
@@ -87,7 +86,6 @@ export const AdminAccessRequestsList: FC = () => {
 					onClose={closeModal}
 					onSuccess={onModalSuccess}
 					selectedRequestItem={selectedRequestItem}
-					status={selectedStatus}
 				/>
 			)}
 		</>
