@@ -37,7 +37,25 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
-	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
+	canViewDynamicDocumentsSettingsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canCreateDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canEditDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
 	})
 };

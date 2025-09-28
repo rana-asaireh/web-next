@@ -2,30 +2,24 @@
 
 import {useLocale, useTranslations} from 'next-intl';
 import {Grid} from '@mantine/core';
-import {IconCirclePlusFilled} from '@tabler/icons-react';
 import React from 'react';
 import {useDynamicDocuments} from '@settings/_lib/hooks/use-dynamic-documents';
 import {IDynamicDocument} from '@settings/_lib/models/dynamic-documents-interface';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {IconFileText} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
-import {DYNAMIC_DOCUMENTS_API} from '@settings/_lib/constants/api';
-import {KbButton} from '@bloovo/web-core/ui';
 import {formatDate} from '@bloovo/web-core/utils';
-import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {DynamicDocumentsListLoading} from '@settings/_lib/components/dynamic-documents/dynamic-documents-list-loading';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-documents/dynamic-documents-header-actions';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
-	const {
-		isLoading,
-		filterOptions,
-		handleDeleteConfirm,
-		handleEdit,
-		documentsData
-	} = useDynamicDocuments();
+	const {isLoading, handleDeleteConfirm, handleEdit, documentsData} =
+		useDynamicDocuments();
 	const locale = useLocale();
+	const {isLargeScreen} = useScreen();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
 
 	return (
@@ -34,25 +28,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			page={page}
 			pages={pages}
 			totalDocs={totalDocs}
-			headerSecondaryChildren={
-				<>
-					<DropdownStatusSearch
-						revalidateApiKey={DYNAMIC_DOCUMENTS_API.GET_ALL}
-						name="status"
-						defaultSelectedValue="all"
-						options={filterOptions}
-					/>
-					<KbButton
-						schema={{
-							label: t('create_new'),
-							leftSection: (
-								<IconCirclePlusFilled size={16} stroke={1.5} />
-							),
-							size: 'lg'
-						}}
-					/>
-				</>
-			}
+			headerSecondaryChildren={<DynamicDocumentsHeaderActions />}
 		>
 			<Grid gutter="md">
 				{isLoading ? (
@@ -62,7 +38,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 						<Grid.Col
 							key={doc?._id}
 							span={{base: 12, md: 6}}
-							h={'100%'}
+							h="100%"
 						>
 							<KbListSecondaryCard
 								t={t}
@@ -79,25 +55,23 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 									handleDeleteConfirm({item: doc})
 								}
 								onClickEditButton={() => handleEdit(doc)}
-								hasPermission={() => true}
-								isAllowedUserTypeToPerformAction={() => true}
-								icon={
-									<IconFileText
-										stroke={1.5}
-										color="var(--mantine-color-primary-5)"
-										size={20}
-									/>
-								}
+								icon={<IconFileText stroke={1.5} size={20} />}
 								requiredPermissions={{
 									add:
-										ADMIN_SETTINGS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
+										SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
 											.requiredPermissions || [],
 									deleteRestore:
-										ADMIN_SETTINGS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
+										SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
 											.requiredPermissions || [],
 									edit:
-										ADMIN_SETTINGS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
+										SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
 											.requiredPermissions || []
+								}}
+								titleSchema={{
+									maw: isLargeScreen ? '60%' : '100%'
+								}}
+								subTitleSchema={{
+									maw: isLargeScreen ? '60%' : '100%'
 								}}
 							/>
 						</Grid.Col>

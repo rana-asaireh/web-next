@@ -318,7 +318,9 @@ export const getSettingsSideMenuLinks = ({
 			label: t('dynamic_documents'),
 			route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS],
-			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
+			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage({
+				user
+			})
 		},
 		{
 			label: t('stages_builder'),

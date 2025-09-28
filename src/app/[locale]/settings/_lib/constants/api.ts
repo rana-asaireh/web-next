@@ -52,8 +52,13 @@ export const DICTIONARY_LINKS = {
 };
 
 export const DYNAMIC_DOCUMENTS_API = {
-	GET_ALL: '/dynamic-documents',
-	DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
-		`/dynamic-documents/${_id}?_restore${deleted}`,
-	GET_VARIABLES: '/dynamic-documents/variables'
+	DYNAMIC_DOCUMENTS_LIST: '/dynamic-documents',
+	DYNAMIC_DOCUMENTS_DELETE: ({
+		_id,
+		deleted
+	}: {
+		_id: string;
+		deleted: boolean;
+	}): string => `/dynamic-documents/${_id}?_restore${deleted}`,
+	DYNAMIC_DOCUMENTS_VARIABLES: '/dynamic-documents/variables'
 };

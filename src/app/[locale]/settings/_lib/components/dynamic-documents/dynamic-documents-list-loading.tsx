@@ -9,7 +9,6 @@ export const DynamicDocumentsListLoading = (): ReactElement[] => {
 				<Flex justify="space-between" align="center" wrap="wrap">
 					<Group gap="sm">
 						<Box
-							bg={'#5628c31A'}
 							p={'sm'}
 							bdrs={'md'}
 							h={40}

@@ -1,4 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 /**
  * Checks if the user is allowed to access settings-security based on path and user details.
@@ -8,14 +9,11 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 //TODO:: to implement guard depending on the user later
 export const isAllowedToDynamicDocuments = ({
-	user: _user
+	user
 }: {
 	user: IUserFullData;
 }): boolean => {
-	// if (user) {
-	// 	const {type} = user;
-
-	// }
-
-	return true;
+	return SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage({
+		user
+	}).isVisible!;
 };
