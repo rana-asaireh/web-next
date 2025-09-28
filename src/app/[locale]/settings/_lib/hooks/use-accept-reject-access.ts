@@ -31,7 +31,6 @@ export const useAcceptRejectAccess = ({
 }): IAdminAcceptAccessRequestsReturn => {
 	const [isLoadingChangeStatus, setLoadingChangeStatus] = useState(false);
 	const {error, resetErrors, setErrors} = useError();
-	const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
 
 	const onSubmitAcceptRejectStatus = async ({
 		payload,
@@ -48,7 +47,7 @@ export const useAcceptRejectAccess = ({
 					payload: {status, reason, roles}
 				}
 			);
-
+			const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
 			onSuccess();
 			showSuccessToast({
 				title: t('access_requests'),
