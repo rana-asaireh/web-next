@@ -32,7 +32,7 @@ const NotificationsMenuItemContent = ({
 			modalSchema={{
 				title: subject,
 				closeIcon: true,
-				footer: FooterModalButton,
+				footer: () => FooterModalButton,
 				type: 'submit'
 			}}
 			opened={isNotificationModalContentOpened}
