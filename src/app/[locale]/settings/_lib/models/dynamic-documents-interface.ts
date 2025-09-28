@@ -17,6 +17,11 @@ export interface IDynamicDocuments {
 	handleDeleteConfirm: ({item}: {item: IDynamicDocument}) => Promise<void>;
 	handleEdit: ({docId}: {docId: string}) => void;
 	documentsData?: IDynamicDocumentsList;
+	dynamicRequiredPermissions: {
+		add: string[];
+		deleteRestore: string[];
+		edit: string[];
+	};
 }
 export enum DaynmicDocumentFilterStatusOptionsEnum {
 	ACTIVE = 'active',

@@ -10,16 +10,18 @@ import {IconFileText} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {formatDate} from '@bloovo/web-core/utils';
 import {DynamicDocumentsListLoading} from '@settings/_lib/components/dynamic-documents/dynamic-documents-list-loading';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-documents/dynamic-documents-header-actions';
 import {useScreen} from '@bloovo/web-core/hooks';
-import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
-	const {userFullData: user} = useCurrentUserContext() || {};
 	const t = useTranslations('dynamic_document');
-	const {isLoading, handleDeleteConfirm, handleEdit, documentsData} =
-		useDynamicDocuments();
+	const {
+		isLoading,
+		handleDeleteConfirm,
+		handleEdit,
+		documentsData,
+		dynamicRequiredPermissions
+	} = useDynamicDocuments();
 	const locale = useLocale();
 	const {isLargeScreen} = useScreen();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
@@ -61,21 +63,8 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 									handleEdit({docId: doc._id})
 								}
 								icon={<IconFileText stroke={1.5} size={20} />}
-								requiredPermissions={{
-									add:
-										SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage(
-											{user}
-										).requiredPermissions || [],
-									deleteRestore:
-										SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage(
-											{user}
-										).requiredPermissions || [],
-									edit:
-										SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage(
-											{user}
-										).requiredPermissions || []
-								}}
-								titleSchema={textSchema}
+								requiredPermissions={dynamicRequiredPermissions}
+								titleSchema={{...textSchema, fw: 500}}
 								subTitleSchema={textSchema}
 							/>
 						</GridCol>

@@ -63,7 +63,7 @@ export const KbListSecondaryCard = ({
 	};
 	const defaultSubTitleSchema: TextProps = {
 		...subTitleSchema,
-		size: 'md'
+		c: 'misc.4'
 	};
 
 	return (

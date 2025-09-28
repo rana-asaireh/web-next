@@ -12,6 +12,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {mutate} from 'swr';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
@@ -49,10 +50,23 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		await revalidateAdminAccessRequestsData();
 	};
 
+	const dynamicRequiredPermissions = {
+		add:
+			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
+				.requiredPermissions || [],
+		deleteRestore:
+			SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
+				.requiredPermissions || [],
+		edit:
+			SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
+				.requiredPermissions || []
+	};
+
 	return {
 		isLoading,
 		handleDeleteConfirm,
 		handleEdit,
-		documentsData
+		documentsData,
+		dynamicRequiredPermissions
 	};
 };
