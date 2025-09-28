@@ -1,7 +1,7 @@
 'use client';
 
 import {useLocale, useTranslations} from 'next-intl';
-import {Grid} from '@mantine/core';
+import {Grid, GridCol} from '@mantine/core';
 import React from 'react';
 import {useDynamicDocuments} from '@settings/_lib/hooks/use-dynamic-documents';
 import {IDynamicDocument} from '@settings/_lib/models/dynamic-documents-interface';
@@ -13,14 +13,17 @@ import {DynamicDocumentsListLoading} from '@settings/_lib/components/dynamic-doc
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-documents/dynamic-documents-header-actions';
 import {useScreen} from '@bloovo/web-core/hooks';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
+	const {userFullData: user} = useCurrentUserContext() || {};
 	const t = useTranslations('dynamic_document');
 	const {isLoading, handleDeleteConfirm, handleEdit, documentsData} =
 		useDynamicDocuments();
 	const locale = useLocale();
 	const {isLargeScreen} = useScreen();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
+	const textSchema = {maw: isLargeScreen ? '60%' : '100%'};
 
 	return (
 		<KbPrimaryListLayout
@@ -35,7 +38,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 					<DynamicDocumentsListLoading />
 				) : (
 					documents?.map((doc: IDynamicDocument) => (
-						<Grid.Col
+						<GridCol
 							key={doc?._id}
 							span={{base: 12, md: 6}}
 							h="100%"
@@ -58,23 +61,26 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 								icon={<IconFileText stroke={1.5} size={20} />}
 								requiredPermissions={{
 									add:
-										SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
-											.requiredPermissions || [],
+										SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage(
+											{user}
+										).requiredPermissions || [],
 									deleteRestore:
-										SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
-											.requiredPermissions || [],
+										SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage(
+											{user}
+										).requiredPermissions || [],
 									edit:
-										SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
-											.requiredPermissions || []
+										SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage(
+											{user}
+										).requiredPermissions || []
 								}}
 								titleSchema={{
-									maw: isLargeScreen ? '60%' : '100%'
+									...textSchema
 								}}
 								subTitleSchema={{
-									maw: isLargeScreen ? '60%' : '100%'
+									...textSchema
 								}}
 							/>
-						</Grid.Col>
+						</GridCol>
 					))
 				)}
 			</Grid>

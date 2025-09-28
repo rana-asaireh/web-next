@@ -49,13 +49,40 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			})
 		};
 	},
-	canCreateDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
-	}),
-	canEditDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
-	}),
-	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
-	})
+	canCreateDynamicDocumentsSettingsPage: ({
+		user
+	}: {
+		user?: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE],
+				userPermissions: user?.permissions || []
+			})
+		};
+	},
+	canEditDynamicDocumentsSettingsPage: ({
+		user
+	}: {
+		user?: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE],
+				userPermissions: user?.permissions || []
+			})
+		};
+	},
+	canDeleteDynamicDocumentsSettingsPage: ({
+		user
+	}: {
+		user?: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE],
+				userPermissions: user?.permissions || []
+			})
+		};
+	}
 };

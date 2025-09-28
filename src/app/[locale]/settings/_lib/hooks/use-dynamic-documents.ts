@@ -1,6 +1,6 @@
 'use client';
 
-import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {DYNAMIC_DOCUMENTS_API} from '../constants/api';
 import {
@@ -11,10 +11,10 @@ import {
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {mutate} from 'swr';
+import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
-	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const t = useTranslations('dynamic_document');
 	const queryString = searchParams.toString();
@@ -23,7 +23,7 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	});
 
 	const handleEdit = (doc: IDynamicDocument) => {
-		router.push(`${pathname}/update/${doc._id}`);
+		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(doc._id));
 	};
 
 	const revalidateAdminAccessRequestsData = async () => {
