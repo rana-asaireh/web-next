@@ -6,7 +6,21 @@
 		"active": "Active",
 		"inactive": "Inactive",
 		"search": "Search",
-		"select": "Select"
+		"deleted": "Deleted",
+		"select": "Select",
+		"create_new": "Create New",
+		"create": "Create",
+		"update": "Update",
+		"close": "Close",
+		"enter": "Enter",
+		"role":"Role",
+		"created_on": "Created On {date}",
+		"users_group": {
+			"create": "Create New User Group",
+			"update": "Update User Group",
+			"group_name": "Group Name",
+			"users_in_group": "Users in Group"
+		}
 	},
 	"notificationSettings": {
 		"notification_settings": "Notification Settings",

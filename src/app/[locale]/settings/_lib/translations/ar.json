@@ -3,10 +3,24 @@
 		"password_and_security": "كلمة المرور والأمان",
 		"mfa_settings": "إعدادات المصادقة متعددة العوامل",
 		"all": "الكل",
-		"active": "نشط",
+		"active": "مفعل",
 		"inactive": "غير نشط",
 		"search": "ابحث",
-		"select":"اختر"
+		"deleted": "تم الحذف",
+		"select": "اختر",
+		"create_new": "إنشاء جديد",
+		"create": "إنشاء",
+		"update": "تحديث",
+		"close": "إغلاق",
+		"role":"الدور",
+		"enter": "أدخل",
+		"created_on":"انشئ في {date}",
+		"users_group": {
+			"create": "اضافة مجموعة مستخدمين ",
+			"update": "تحديث مجموعة المستخدمين",
+			"group_name": "اسم المجموعة",
+			"users_in_group": "المستخدمون في المجموعة"
+		}
 	},
 	"notificationSettings": {
 		"notification_settings": "إعدادات الإشعارات",

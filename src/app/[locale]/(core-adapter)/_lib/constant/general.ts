@@ -10,4 +10,15 @@ export const LANGUAGES = {
 
 export const FETCH_API_INTERCEPTOR_PREFIX = '/be-api';
 
-export const JOBBIT_LOGO_ALT = 'Jobbit Logo';
+/**
+ * Mapping of application locale codes to standard Intl locale identifiers
+ */
+export const LOCALE_MAP: {[key: string]: string} = {
+	en: 'en-GB',
+	ar: 'ar-AE'
+};
+
+/**
+ * Default locale to use when the provided locale is not found in the map
+ */
+export const DEFAULT_LOCALE = 'en-GB';

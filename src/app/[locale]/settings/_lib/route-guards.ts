@@ -4,7 +4,8 @@ import {
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
+	SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -14,6 +15,7 @@ import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters
 import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
+import {isAllowedToAccessGroupUsersSettings} from '@settings/users/group-users/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
@@ -35,5 +37,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
-		isAllowedToAccessPasswordAndSecurity({user})
+		isAllowedToAccessPasswordAndSecurity({user}),
+	[USERS_SETTINGS_ROUTES.GROUP_USERS]: (user: IUserFullData) =>
+		isAllowedToAccessGroupUsersSettings({user})
 };
