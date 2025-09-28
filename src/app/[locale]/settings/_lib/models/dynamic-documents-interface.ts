@@ -9,8 +9,6 @@ export interface IDynamicDocument extends IKbListCardItem {
 
 export interface IDynamicDocumentsList extends IElasticResponse {
 	docs: IDynamicDocument[];
-	limit: number;
-	totalDocs: number;
 }
 export interface IDynamicDocuments {
 	isLoading: boolean;
