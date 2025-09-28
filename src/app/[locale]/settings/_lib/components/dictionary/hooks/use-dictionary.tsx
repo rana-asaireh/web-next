@@ -17,9 +17,10 @@ import {
 import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
-import {IKbTableBodyRow, ITranslations} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {
-	getFieldTranslation,
+	getDataTranslation,
+	// getFieldTranslation,
 	getWrappedBidiText,
 	kbFetch,
 	showSuccessToast
@@ -143,7 +144,7 @@ const useDictionary = (): IUseDictionary => {
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
 		const TruncatedText = ({children}: {children: ReactNode}) => (
-			<Text truncate maw={250} style={{overflow: 'hidden'}}>
+			<Text truncate maw={100} className="break-word">
 				{children}
 			</Text>
 		);
@@ -153,13 +154,12 @@ const useDictionary = (): IUseDictionary => {
 				key: 'category',
 				value: (
 					<TruncatedText>
-						{getFieldTranslation({
-							field: item.category as unknown as {
-								translations?: ITranslations;
-							},
+						{getDataTranslation({
+							field: item.category as unknown as ITranslatedEntity,
 							locale,
-							translationKey: 'name'
-						}) || item.category?.key}
+							translationName: 'name',
+							defaultValue: item.category?.key
+						})}
 					</TruncatedText>
 				)
 			},

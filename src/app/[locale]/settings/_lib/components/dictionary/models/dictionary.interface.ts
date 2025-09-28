@@ -5,21 +5,14 @@ import {
 	IKbListCardItem
 } from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
-export interface IDictionaryCategory {
-	_id: string;
-	name: string;
+export interface IDictionaryCategory extends ITranslatedEntity {
 	key: string;
-	translations: {
-		[key: string]: {
-			name: string;
-		};
-	};
 }
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
-	totalPages: number;
-	totalDocs: number;
+	// totalDocs: number;
 }
 export interface IDictionary extends Omit<IKbListCardItem, 'translations'> {
 	_id: string;

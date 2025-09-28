@@ -42,7 +42,7 @@ const DictionaryTableActions = ({
 		<>
 			<Flex wrap="nowrap" gap="sm" justify="flex-end">
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.isViewDictionaryUpdatePage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionaryUpdatePage()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.HEADING}
@@ -52,7 +52,7 @@ const DictionaryTableActions = ({
 					/>
 				</KbProtected>
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.isViewDictionaryDeletePage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionaryDeletePage()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.DANGER_4}
@@ -69,7 +69,7 @@ const DictionaryTableActions = ({
 			/>
 			<KbModal
 				opened={isDeletedDictionaryModalOpen}
-				setOpened={(opened) => !opened && closeDeleteDictionaryModal()}
+				setOpened={openDeleteDictionaryModal}
 				onCloseModal={closeDeleteDictionaryModal}
 				onSubmitClick={deleteTranslationItem}
 				isModalFooterDisabled={isLoadingFormDictionary}

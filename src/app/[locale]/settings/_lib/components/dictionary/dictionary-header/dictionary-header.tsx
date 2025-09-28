@@ -36,7 +36,7 @@ const DictionaryHeader = ({
 				mb="sm"
 			>
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.isViewDictionarySyncPage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionarySync()}
 				>
 					<KbButton
 						schema={{
@@ -52,7 +52,7 @@ const DictionaryHeader = ({
 				</KbProtected>
 
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.isViewDictionaryCreatePage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionaryCreatePage()}
 				>
 					<KbButton
 						schema={getAddNewDictionaryButtonSchema({

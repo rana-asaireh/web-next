@@ -350,6 +350,17 @@
                     "name": "Employer"
                 }
             }
+        },
+        {
+            "key": "navbar",
+            "translations": {
+                "AR": {
+                    "name": "القائمة العليا"
+                },
+                "EN": {
+                    "name": "Navbar"
+                }
+            }
         }
     ]
 }

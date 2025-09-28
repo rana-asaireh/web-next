@@ -99,7 +99,6 @@
 		"offer_letter_content_min_validation": "يجب أن يكون المحتوى مكونًا من {min} حرفًا على الأقل."
 	},
 	"settings_dictionary":{
-		"title":"القاموس",
 		"add_new_button":"إضافة عبارة جديدة",
 		"sync_button": "مزامنة الترجمات",
 		"add_new_dictionary":"إضافة عبارة جديدة",
@@ -127,17 +126,6 @@
 		"updated_successfully_message":"تم تعديل العبارة بنجاح.",
 		"deleted_successfully":"تم الحذف بنجاح!",
 		"deleted_successfully_message":"تم حذف العبارة بنجاح.",
-		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح.",
-		"sync_translations": "مزامنة الترجمات",
-		"create_New": "إنشاء جديد",
-		"actions_new": "الإجراءات",
-		"delete_dictionary_confirmation_body": "هل أنت متأكد أنك تريد حذف عنصر القاموس هذا؟",
-		"dictionary_entry_created_successfully": "تم إنشاء إدخال القاموس بنجاح",
-		"dictionary_entry_updated_successfully": "تم تحديث إدخال القاموس بنجاح",
-		"dictionary_entry_deleted_successfully": "تم حذف إدخال القاموس بنجاح",
-		"dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
-		"dictionary": "القاموس",
-		"common": "عام",
-		"job_alerts": "تنبيهات الوظائف"
+		"synced_successfully_message":"تمت مزامنة الترجمات بنجاح."
 	}
 }

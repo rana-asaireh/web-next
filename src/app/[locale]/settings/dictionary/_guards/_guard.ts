@@ -17,7 +17,7 @@ export const isAllowedToAccessAdminDictionary = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			DICTIONARY_PERMISSIONS.isViewDictionaryListPage()
+			DICTIONARY_PERMISSIONS.canViewDictionaryListPage()
 				.requiredPermissions || [],
 		userPermissions: permissions
 	});

@@ -25,9 +25,6 @@ const DictionaryTable = ({
 			tableHead={tableHead}
 			tableRows={tableBody}
 			isLoading={isLoading}
-			withColumnBorders={false}
-			striped={true}
-			stripedColor="body.1"
 			layout="auto"
 		/>
 	);
