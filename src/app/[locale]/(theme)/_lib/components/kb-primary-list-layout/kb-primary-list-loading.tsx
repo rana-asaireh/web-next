@@ -2,14 +2,31 @@ import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {Group, Skeleton, Stack, Flex, GridColProps} from '@mantine/core';
 import {ReactNode} from 'react';
 
+/**
+ * Loading skeleton layout for KB Primary List.
+ * Displays header skeletons and list card loading placeholders.
+ *
+ * @param {boolean} [props.withFilter] - Whether to show filter button skeleton in header
+ * @param {number} [props.numberOfRightActions=1] - Number of right action skeletons in header
+ * @param {GridColProps['span']} [props.cardSpan={base:12,sm:6}] - Grid span for each card skeleton
+ * @param {number} [props.numberOfCards=10] - Number of card skeletons to display
+ * @returns {ReactNode} Loading skeleton layout
+ */
+
 const KbPrimaryListLoading = ({
 	withFilter,
 	numberOfRightActions = 1,
-	cardSpan = {base: 12, sm: 6}
+	cardSpan = {base: 12, sm: 6},
+	numberOfCards = 10
 }: {
+	/** Whether to show filter button skeleton in header */
 	withFilter?: boolean;
+	/** Number of right action skeletons in header */
 	numberOfRightActions?: number;
+	/** Grid span for each card skeleton */
 	cardSpan?: GridColProps['span'];
+	/** Number of card skeletons to display */
+	numberOfCards?: number;
 }): ReactNode => {
 	const leftHeaderGroupCount = withFilter ? 4 : 3;
 
@@ -71,8 +88,11 @@ const KbPrimaryListLoading = ({
 				)}
 			</Flex>
 
-			{/* User Group Cards Skeleton */}
-			<KbListSecondaryCardLoading span={cardSpan} numberOfCards={10} />
+			{/* Cards Skeleton */}
+			<KbListSecondaryCardLoading
+				span={cardSpan}
+				numberOfCards={numberOfCards}
+			/>
 		</Stack>
 	);
 };
