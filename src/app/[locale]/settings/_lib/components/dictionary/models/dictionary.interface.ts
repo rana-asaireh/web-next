@@ -12,7 +12,6 @@ export interface IDictionaryCategory extends ITranslatedEntity {
 }
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
-	// totalDocs: number;
 }
 export interface IDictionary extends Omit<IKbListCardItem, 'translations'> {
 	_id: string;
@@ -20,8 +19,6 @@ export interface IDictionary extends Omit<IKbListCardItem, 'translations'> {
 	category: IDictionaryCategory;
 	value: IDictionaryValue[];
 	translations?: IDictionaryTranslation;
-	canDeleted: boolean;
-	canRestore?: boolean;
 }
 export interface IDictionaryValue {
 	_id: string;

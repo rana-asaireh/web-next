@@ -12,7 +12,8 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -29,6 +30,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -461,8 +463,10 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('dictionary'),
-			route: ADMIN_SETTINGS_ROUTES.DICTIONARY,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DICTIONARY],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.DICTIONARY_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.DICTIONARY_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewDictionarySettingsPage({
 				user
 			})

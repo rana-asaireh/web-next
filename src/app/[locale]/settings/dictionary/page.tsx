@@ -9,6 +9,7 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {getDictionaryFilterFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
+import {Box} from '@mantine/core';
 
 const DictionaryPage = (): React.ReactNode => {
 	const [
@@ -42,7 +43,9 @@ const DictionaryPage = (): React.ReactNode => {
 					apiLink: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 				}}
 			>
-				<DictionaryTable isLoading={loadingDictionary} />
+				<Box w={{base: '100%', md: 'calc(100vw - 420px)'}}>
+					<DictionaryTable isLoading={loadingDictionary} />
+				</Box>
 			</KbPrimaryListLayout>
 			{isAddDictionaryModalOpen && (
 				<AddTranslationDictionaryItemForm

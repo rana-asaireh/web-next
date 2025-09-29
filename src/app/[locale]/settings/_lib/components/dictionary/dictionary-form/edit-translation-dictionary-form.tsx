@@ -3,9 +3,11 @@ import {getDictionaryFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {IDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {getDataTranslation} from '@bloovo/web-core/utils';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 const EditTranslationDictionaryItemForm = ({
 	translationItem,
@@ -24,10 +26,16 @@ const EditTranslationDictionaryItemForm = ({
 		editTranslationDictionaryItem
 	} = useDictionary();
 	const {category, key, translations, _id} = translationItem;
+	const locale = useLocale().toLocaleUpperCase();
 	const methods = useZodForm({
 		inputSchema: dictionarySchemaForm,
 		defaultValues: {
-			category: category?._id,
+			category: getDataTranslation({
+				field: category as unknown as ITranslatedEntity,
+				locale: locale,
+				translationName: 'name',
+				defaultValue: category?.key
+			}),
 			key,
 			translations: {
 				AR: {value: translations?.AR?.value},

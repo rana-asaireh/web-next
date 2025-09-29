@@ -20,7 +20,6 @@ import {Errors} from '@bloovo/web-core/models';
 import {IKbTableBodyRow, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {
 	getDataTranslation,
-	// getFieldTranslation,
 	getWrappedBidiText,
 	kbFetch,
 	showSuccessToast
@@ -144,7 +143,7 @@ const useDictionary = (): IUseDictionary => {
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
 		const TruncatedText = ({children}: {children: ReactNode}) => (
-			<Text truncate maw={100} className="break-word">
+			<Text truncate maw={240} className="break-word">
 				{children}
 			</Text>
 		);
