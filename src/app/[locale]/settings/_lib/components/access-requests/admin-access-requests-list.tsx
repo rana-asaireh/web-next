@@ -51,6 +51,7 @@ export const AdminAccessRequestsList: FC = () => {
 							ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST
 						}
 						name="request_status"
+						searchable={false}
 					/>
 				}
 			>
