@@ -24,6 +24,7 @@ export const getDropdownDynamicStatusSearchSchema = ({
 		inputType: INPUT_TYPE.SELECT,
 		SWRConfig,
 		placeholder: t('select'),
-		options: options || getDefaultOptions({t})
+		options: options || getDefaultOptions({t}),
+		searchable: false
 	};
 };

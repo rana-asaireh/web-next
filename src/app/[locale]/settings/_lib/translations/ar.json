@@ -2,9 +2,9 @@
 	"settings": {
 		"password_and_security": "كلمة المرور والأمان",
 		"mfa_settings": "إعدادات المصادقة متعددة العوامل",
-		"all": "الكل",
+		"all": "الجميع",
 		"active": "مفعل",
-		"inactive": "غير نشط",
+		"deleted": "تم الحذف",
 		"search": "ابحث",
 		"deleted": "تم الحذف",
 		"select": "اختر",
