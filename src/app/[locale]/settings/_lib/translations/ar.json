@@ -3,8 +3,8 @@
 		"password_and_security": "كلمة المرور والأمان",
 		"mfa_settings": "إعدادات المصادقة متعددة العوامل",
 		"all": "الكل",
-		"active": "نشط",
-		"inactive": "غير نشط",
+		"active": "مفعل",
+		"deleted": "تم الحذف",
 		"search": "ابحث",
 		"select":"اختر"
 	},
