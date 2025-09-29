@@ -12,7 +12,7 @@ import {
 	AccessRequestStatusEnum,
 	IAdminAccessRequestItem
 } from '@settings/_lib/models/admin-access-requests.interface';
-import {Grid} from '@mantine/core';
+import {SimpleGrid} from '@mantine/core';
 import {AcceptAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/accept-access-request-modal';
 import {RejectAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/reject-access-request-modal';
 import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema';
@@ -55,7 +55,7 @@ export const AdminAccessRequestsList: FC = () => {
 					/>
 				}
 			>
-				<Grid gutter="md">
+				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 					{isLoadingList ? (
 						<AdminAccessRequestsLoading />
 					) : (
@@ -71,7 +71,7 @@ export const AdminAccessRequestsList: FC = () => {
 							)
 						)
 					)}
-				</Grid>
+				</SimpleGrid>
 			</KbPrimaryListLayout>
 			{selectedStatus === AccessRequestStatusEnum.ACCEPTED && (
 				<AcceptAccessRequestModal

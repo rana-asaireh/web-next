@@ -23,8 +23,8 @@ export const KbListPrimaryCard = ({
 				p: 'md',
 				shadow: 'sm',
 				withBorder: false,
-				h: '100%',
-				radius: 'sm'
+				bdrs: 'lg',
+				h: '100%'
 			}}
 		>
 			{children}
