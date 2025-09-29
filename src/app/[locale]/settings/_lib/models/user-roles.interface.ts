@@ -22,8 +22,6 @@ export interface IUserRolesItemGetModel {
 
 export interface IUserRolesList extends IElasticResponse {
 	docs: IUserRolesItemGetModel[];
-	totalPages?: number;
-	totalDocs?: number;
 }
 
 export interface IUserRolesHeaderProps {

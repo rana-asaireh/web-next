@@ -14,7 +14,7 @@ export const isAllowedToAccessRoles = ({user}: {user: IUserData}): boolean => {
 
 	return hasPermissions({
 		requiredPermissions:
-			ROLES_PERMISSIONS.isViewUserRolesListPage().requiredPermissions ??
+			ROLES_PERMISSIONS.canViewUserRolesListPage().requiredPermissions ??
 			[],
 		userPermissions: permissions
 	});

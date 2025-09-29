@@ -40,7 +40,7 @@ const UserRolesHeaderButtons = ({
 			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 				<KbProtected
 					requiredPermissions={
-						ROLES_PERMISSIONS.isViewUserRolesCreatePage()
+						ROLES_PERMISSIONS.canViewUserRolesCreatePage()
 							.requiredPermissions
 					}
 				>
