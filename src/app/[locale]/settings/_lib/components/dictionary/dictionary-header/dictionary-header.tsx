@@ -52,7 +52,7 @@ const DictionaryHeader = ({
 				</KbProtected>
 
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionaryCreatePage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionaryCreateModal()}
 				>
 					<KbButton
 						schema={getAddNewDictionaryButtonSchema({

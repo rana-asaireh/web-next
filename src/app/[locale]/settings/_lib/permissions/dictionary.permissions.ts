@@ -10,7 +10,7 @@ export const DICTIONARY_PERMISSIONS = {
 			]
 		};
 	},
-	canViewDictionaryCreatePage: (): IKbProtectedItem => {
+	canViewDictionaryCreateModal: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,
