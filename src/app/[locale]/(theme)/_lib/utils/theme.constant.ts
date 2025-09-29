@@ -5,6 +5,7 @@ import {
 	IInputVars,
 	createColorShade
 } from '@bloovo/web-core/theme';
+import {MODAL_SIZE} from '@bloovo/web-core/ui';
 import {MantineColorsTuple} from '@mantine/core';
 
 // represents components radius values.
@@ -155,6 +156,46 @@ export const inputVariables: {
 		};
 	}
 };
+
+// represents modal variables.
+export const modalVariables = {
+	[MODAL_SIZE.XS]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '300px'
+			}
+		};
+	},
+	[MODAL_SIZE.SM]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '400px'
+			}
+		};
+	},
+	[MODAL_SIZE.MD]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '500px'
+			}
+		};
+	},
+	[MODAL_SIZE.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '650px'
+			}
+		};
+	},
+	[MODAL_SIZE.XL]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '70%'
+			}
+		};
+	}
+};
+
 // Misc colors matching with legacy gray colors
 export const miscColors = [
 	'#fcfbfd', //$gray-100

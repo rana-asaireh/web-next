@@ -7,6 +7,7 @@ import {
 	InputBase,
 	MantineSize,
 	MantineThemeComponent,
+	Modal,
 	ModalContent,
 	PillsInput
 } from '@mantine/core';
@@ -15,8 +16,10 @@ import {
 	actionIconVariables,
 	buttonVariables,
 	inputVariables,
+	modalVariables,
 	radiusValues
 } from './theme.constant';
+import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
 /**
  * Customize Mantine Button
@@ -127,5 +130,27 @@ export const customizeMantineModalBase = (): MantineThemeComponent =>
 	ModalContent.extend({
 		defaultProps: {
 			radius: radiusValues[BREAK_POINTS.XL]
+		}
+	});
+
+/**
+ * Customize Mantine Modal
+ */
+export const customizeMantineModal = (): MantineThemeComponent =>
+	Modal.extend({
+		defaultProps: {
+			size: MODAL_SIZE.MD
+		},
+		vars: (_, props) => {
+			const sizeVars =
+				props.size &&
+				Object.values(MODAL_SIZE).includes(props.size as Size)
+					? modalVariables[props.size]()
+					: {};
+
+			return {
+				root: {},
+				...sizeVars
+			};
 		}
 	});
