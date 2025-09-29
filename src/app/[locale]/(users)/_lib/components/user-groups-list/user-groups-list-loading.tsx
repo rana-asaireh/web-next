@@ -37,7 +37,7 @@ const UserGroupsListLoading = (): ReactNode => {
 			</SimpleGrid>
 
 			{/* User Group Cards Skeleton */}
-			<SimpleGrid cols={{base: 1, sm: 2}} spacing="md">
+			<SimpleGrid cols={{base: 1, sm: 2}} spacing="sm">
 				{Array.from({length: 8}).map((_, idx) => (
 					<Group
 						key={idx}

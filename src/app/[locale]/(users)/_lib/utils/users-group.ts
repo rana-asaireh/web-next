@@ -1,8 +1,9 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
-import {revalidateByBaseApiKeys, SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {USER_GROUPS_APIS, USER_ROLES_APIS} from '../constants/apis';
+import {mutate} from 'swr';
 
 export const getUsersGroupInputSchema = ({
 	t,
@@ -61,8 +62,5 @@ export const revalidateUserGroupList = ({
 	queryString
 }: {
 	queryString?: string;
-}): Promise<undefined[]> =>
-	revalidateByBaseApiKeys({
-		keysToRevalidate: [USER_GROUPS_APIS.GET_USER_GROUPS({queryString})],
-		revalidate: true
-	});
+}): Promise<undefined[] | undefined> =>
+	mutate(USER_GROUPS_APIS.GET_USER_GROUPS({queryString}));
