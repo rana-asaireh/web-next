@@ -53,6 +53,7 @@ export const KbModalFooter = (
 			justify="flex-end"
 			gap="sm"
 			w="calc(100% + (2 * var(--mantine-spacing-lg)))"
+			m="calc(-1 * var(--mantine-spacing-lg))"
 			px="lg"
 			py="md"
 			bg="misc.1"

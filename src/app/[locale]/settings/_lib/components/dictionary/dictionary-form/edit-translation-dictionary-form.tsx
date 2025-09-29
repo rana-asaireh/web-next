@@ -45,7 +45,7 @@ const EditTranslationDictionaryItemForm = ({
 
 	const handleEditDictionary = async (fieldData: FieldValues) => {
 		await editTranslationDictionaryItem({
-			fieldData,
+			fieldData: {...fieldData, category: category?._id},
 			id: _id,
 			closeEditDictionaryModal
 		});
