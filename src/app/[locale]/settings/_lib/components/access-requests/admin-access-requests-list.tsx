@@ -6,7 +6,6 @@ import React, {FC} from 'react';
 import {AdminAccessRequestsCard} from '@settings/_lib/components/access-requests/admin-access-requests-card';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
-import {AdminAccessRequestsLoading} from '@settings/_lib/components/access-requests/admin-access-requests-loading';
 import {
 	AccessRequestStatusEnum,
 	IAdminAccessRequestItem
@@ -16,6 +15,7 @@ import {AcceptAccessRequestModal} from '@settings/_lib/components/access-request
 import {RejectAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/reject-access-request-modal';
 import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
+import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 
 export const AdminAccessRequestsList: FC = () => {
 	const {
@@ -52,15 +52,15 @@ export const AdminAccessRequestsList: FC = () => {
 						}
 						name="request_status"
 						searchable={false}
-						defaultSelectedValue={''}
+						defaultSelectedValue=""
 					/>
 				}
 			>
-				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-					{isLoadingList ? (
-						<AdminAccessRequestsLoading />
-					) : (
-						accessRequestsDocs?.map(
+				{isLoadingList ? (
+					<KbListSecondaryCardLoading span={{sm: 12, lg: 6}} />
+				) : (
+					<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+						{accessRequestsDocs?.map(
 							(item: IAdminAccessRequestItem) => (
 								<AdminAccessRequestsCard
 									item={item}
@@ -70,9 +70,9 @@ export const AdminAccessRequestsList: FC = () => {
 									}
 								/>
 							)
-						)
-					)}
-				</SimpleGrid>
+						)}
+					</SimpleGrid>
+				)}
 			</KbPrimaryListLayout>
 			{selectedStatus === AccessRequestStatusEnum.ACCEPTED && (
 				<AcceptAccessRequestModal
