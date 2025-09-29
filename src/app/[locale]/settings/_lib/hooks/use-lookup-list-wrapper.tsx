@@ -53,7 +53,9 @@ export const useLookupListWrapper = ({
 				requiredPermissions
 			}),
 			withBorder: false,
-			Footer: LookupsFormModalFooter,
+			actionsModalSchema: {
+				footer: LookupsFormModalFooter
+			},
 			t,
 			onClickEditButton,
 			onClickDeleteButton,
