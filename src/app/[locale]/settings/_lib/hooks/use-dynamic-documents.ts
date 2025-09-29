@@ -1,76 +1,45 @@
 'use client';
 
-import {useState} from 'react';
-import {usePathname, useRouter, useSearchParams} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {DYNAMIC_DOCUMENTS_API} from '../constants/api';
 import {
-	FilterStatusOptions,
 	IDynamicDocument,
 	IDynamicDocuments,
 	IDynamicDocumentsList
 } from '@settings/_lib/models/dynamic-documents-interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IKbOption} from '@bloovo/web-core/ui';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {mutate} from 'swr';
+import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
-	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const t = useTranslations('dynamic_document');
-	const [modalState, setModalState] = useState<{
-		opened: boolean;
-		doc: IDynamicDocument | null;
-	}>({
-		opened: false,
-		doc: null
-	});
 	const queryString = searchParams.toString();
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
-		url: `${DYNAMIC_DOCUMENTS_API.GET_ALL}?${queryString}`
+		url: `${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
 	});
-	const handlePageChange = (newPage: number) => {
-		const params = new URLSearchParams(searchParams);
-		params.set('page', String(newPage));
-		router.push(`${pathname}?${params.toString()}`);
+
+	const handleEdit = ({docId}: {docId: string}) => {
+		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId));
 	};
 
-	const handleSearch = ({
-		query: newQuery,
-		filter: newFilter
-	}: {
-		query: string;
-		filter: string;
-	}) => {
-		const params = new URLSearchParams(searchParams);
-		params.set('term', newQuery);
-		params.set('filter', newFilter);
-		params.set('page', '1');
-		router.push(`${pathname}?${params.toString()}`);
-	};
-
-	const handleEdit = (doc: IDynamicDocument) => {
-		router.push(`${pathname}/update/${doc._id}`);
-	};
-
-	const openDeleteModal = (doc: IDynamicDocument) => {
-		setModalState({opened: true, doc});
-	};
-
-	const closeDeleteModal = () => {
-		setModalState({opened: false, doc: null});
-	};
 	const revalidateAdminAccessRequestsData = async () => {
-		await mutate(DYNAMIC_DOCUMENTS_API.GET_ALL);
+		await mutate(DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST);
 	};
+
 	const handleDeleteConfirm = async ({item}: {item: IDynamicDocument}) => {
 		if (!item) return;
 		const {_id, deleted} = item;
-		await kbFetch(`${DYNAMIC_DOCUMENTS_API.DELETE({_id, deleted})}`, {
-			method: 'DELETE'
-		});
+		await kbFetch(
+			`${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`,
+			{
+				method: 'DELETE'
+			}
+		);
 		showSuccessToast({
 			message: t(
 				deleted
@@ -80,22 +49,24 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		});
 		await revalidateAdminAccessRequestsData();
 	};
-	const filterOptions = [
-		{id: '1', label: t('all'), value: FilterStatusOptions.ALL},
-		{id: '2', label: t('active'), value: FilterStatusOptions.ACTIVE},
-		{id: '3', label: t('deleted'), value: FilterStatusOptions.DELETED}
-	] as IKbOption[];
+
+	const dynamicRequiredPermissions = {
+		add:
+			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
+				.requiredPermissions || [],
+		deleteRestore:
+			SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
+				.requiredPermissions || [],
+		edit:
+			SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
+				.requiredPermissions || []
+	};
 
 	return {
-		documentsData,
-		modalState,
 		isLoading,
-		handlePageChange,
-		handleSearch,
-		handleEdit,
-		openDeleteModal,
-		closeDeleteModal,
 		handleDeleteConfirm,
-		filterOptions
+		handleEdit,
+		documentsData,
+		dynamicRequiredPermissions
 	};
 };

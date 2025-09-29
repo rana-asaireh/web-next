@@ -1,8 +1,4 @@
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	IKbOption
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 
 export interface IDynamicDocument extends IKbListCardItem {
 	content: string;
@@ -13,22 +9,19 @@ export interface IDynamicDocument extends IKbListCardItem {
 
 export interface IDynamicDocumentsList extends IElasticResponse {
 	docs: IDynamicDocument[];
-	limit: number;
-	totalDocs: number;
 }
 export interface IDynamicDocuments {
-	documentsData?: IDynamicDocumentsList;
-	modalState: {opened: boolean; doc: IDynamicDocument | null};
 	isLoading: boolean;
-	handlePageChange: (newPage: number) => void;
-	handleSearch: ({query, filter}: {query: string; filter: string}) => void;
-	handleEdit: (doc: IDynamicDocument) => void;
-	openDeleteModal: (doc: IDynamicDocument) => void;
-	closeDeleteModal: () => void;
 	handleDeleteConfirm: ({item}: {item: IDynamicDocument}) => Promise<void>;
-	filterOptions: IKbOption[];
+	handleEdit: ({docId}: {docId: string}) => void;
+	documentsData?: IDynamicDocumentsList;
+	dynamicRequiredPermissions: {
+		add: string[];
+		deleteRestore: string[];
+		edit: string[];
+	};
 }
-export enum FilterStatusOptions {
+export enum DaynmicDocumentFilterStatusOptionsEnum {
 	ACTIVE = 'active',
 	DELETED = 'deleted',
 	ALL = 'all'

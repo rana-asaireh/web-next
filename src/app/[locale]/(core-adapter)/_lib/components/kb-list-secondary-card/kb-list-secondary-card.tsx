@@ -4,7 +4,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {TextProps, TitleProps} from '@mantine/core';
 import React from 'react';
-import {useScreen} from '@bloovo/web-core/hooks';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 /**
  * KbListSecondaryCard component renders a secondary card for knowledge base list items.
@@ -23,8 +23,6 @@ import {useScreen} from '@bloovo/web-core/hooks';
  *   onClickDeleteButton={handleDelete}
  *   hasPermission={hasEditPermission}
  *   isAllowedUserTypeToPerformAction={isUserAllowed}
- *   requiredPermissions={['edit', 'delete']}
- *   allowedUserTypes={['admin', 'editor']}
  * />
  * ```
  *
@@ -38,8 +36,6 @@ import {useScreen} from '@bloovo/web-core/hooks';
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
  * @param {Function} [props.onClickEditButton] - Callback function when edit button is clicked
- * @param {Function} props.hasPermission - Function to check if user has specific permissions
- * @param {Function} props.isAllowedUserTypeToPerformAction - Function to check if user type is allowed to perform actions
  *
  * @returns {React.ReactElement} The rendered KbListSecondaryCard component
  */
@@ -53,26 +49,29 @@ export const KbListSecondaryCard = ({
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
-	hasPermission,
-	isAllowedUserTypeToPerformAction
-}: IKbListSecondaryCardActions): React.ReactElement => {
-	const {isLargeScreen} = useScreen();
-	const titleSchema: TitleProps = {
-		size: 'md',
-		maw: isLargeScreen ? '60%' : '100%'
+	titleSchema,
+	subTitleSchema
+}: Omit<
+	IKbListSecondaryCardActions,
+	'hasPermission' | 'isAllowedUserTypeToPerformAction'
+>): React.ReactElement => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
+	const defaultTitleSchema: TitleProps = {
+		...titleSchema,
+		size: 'md'
 	};
-
-	const subTitleSchema: TextProps = {
-		color: 'misc.4',
-		maw: isLargeScreen ? '60%' : '100%'
+	const defaultSubTitleSchema: TextProps = {
+		...subTitleSchema,
+		c: 'misc.4'
 	};
 
 	return (
 		<KbListSecondaryCardCore
 			item={item}
 			icon={icon}
-			titleSchema={titleSchema}
-			subTitleSchema={subTitleSchema}
+			titleSchema={defaultTitleSchema}
+			subTitleSchema={defaultSubTitleSchema}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={allowedUserTypes}
 			title={title}
