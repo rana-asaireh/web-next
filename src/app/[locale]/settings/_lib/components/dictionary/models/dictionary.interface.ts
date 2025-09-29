@@ -14,7 +14,6 @@ export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
 }
 export interface IDictionary extends Omit<IKbListCardItem, 'translations'> {
-	_id: string;
 	key: string;
 	category: IDictionaryCategory;
 	value: IDictionaryValue[];

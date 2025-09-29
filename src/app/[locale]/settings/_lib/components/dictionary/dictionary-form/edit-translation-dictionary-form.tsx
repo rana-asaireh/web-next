@@ -33,7 +33,6 @@ const EditTranslationDictionaryItemForm = ({
 			category: getDataTranslation({
 				field: category as unknown as ITranslatedEntity,
 				locale: locale,
-				translationName: 'name',
 				defaultValue: category?.key
 			}),
 			key,

@@ -156,7 +156,6 @@ const useDictionary = (): IUseDictionary => {
 						{getDataTranslation({
 							field: item.category as unknown as ITranslatedEntity,
 							locale,
-							translationName: 'name',
 							defaultValue: item.category?.key
 						})}
 					</TruncatedText>
