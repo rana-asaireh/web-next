@@ -23,6 +23,7 @@ import {usePathname, useSearchParams, useRouter} from 'next/navigation';
  * <KbTopSearchPrimaryInput
  * resetConfig={{ canReset: true, resetAdvanceFilter: true }}
  * schema={myInputSchema}
+ * customConfigs={{ searchKey: 'query' }}
  * onChange={() => console.log('Search submitted')}
  * />
  */
@@ -42,7 +43,7 @@ export const KbTopSearchPrimaryInput = ({
 		<TopSearchPrimaryInput
 			resetConfig={resetConfig}
 			schema={schema}
-			generalConfigs={customConfigs}
+			customConfigs={customConfigs}
 			onChange={onChange}
 			pathname={usePathname()}
 			searchParams={useSearchParams()}

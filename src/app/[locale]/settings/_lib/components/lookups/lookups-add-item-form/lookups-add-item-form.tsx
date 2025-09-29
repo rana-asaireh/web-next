@@ -48,7 +48,6 @@ const AddLookupsItemForm = ({
 		<FormProvider {...methods}>
 			<KbModal
 				modalSchema={{
-					size: 'md',
 					disabled: loading,
 					submitLabel: t('submit'),
 					closeLabel: t('cancel'),

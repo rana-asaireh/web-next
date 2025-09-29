@@ -150,10 +150,7 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 
 			return {
 				root: {},
-				...sizeVars,
-				content: {
-					'--paper-radius': radiusValues.XL
-				}
+				...sizeVars
 			};
 		}
 	});

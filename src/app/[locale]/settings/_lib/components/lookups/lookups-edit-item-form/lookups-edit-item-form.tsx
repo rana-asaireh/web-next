@@ -54,7 +54,6 @@ const EditLookupsItemForm = ({
 		<FormProvider {...methods}>
 			<KbModal
 				modalSchema={{
-					size: 'md',
 					submitLabel: t('save_changes'),
 					closeLabel: t('cancel'),
 					closeIcon: true,
