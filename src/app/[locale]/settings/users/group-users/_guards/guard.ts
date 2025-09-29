@@ -11,6 +11,6 @@ export const isAllowedToAccessGroupUsersSettings = ({
 }: {
 	user: IUserFullData;
 }): boolean => {
-	return !!USER_GROUPS_PERMISSIONS.canViewUserGroupsSettingsPage({user})
-		.isVisible;
+	return USER_GROUPS_PERMISSIONS.canViewUserGroupsSettingsPage({user})
+		.isVisible!;
 };

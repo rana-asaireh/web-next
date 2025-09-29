@@ -26,3 +26,25 @@ export const CURRENT_USER_APIS = {
 	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string =>
 		`/users/${userId}/logout-user-session`
 };
+
+export const USER_GROUPS_APIS = {
+	CREATE_USER_GROUP: '/admin-groups',
+	GET_USER_GROUPS: ({queryString}: {queryString?: string}): string =>
+		`/admin-groups${queryString ? `${queryString}` : ''}`,
+	UPDATE_USER_GROUP: ({userId}: {userId: string}): string =>
+		`/admin-groups/${userId}`,
+	DELETE_USER_GROUP: ({userId}: {userId: string}): string =>
+		`/admin-groups/${userId}`
+};
+
+export const USER_ROLES_APIS = {
+	GET_INTERVIEWER_ROLE: '/roles?fixed=true&name=interviewer',
+	GET_USERS_BY_ROLE: ({
+		roleId,
+		queryString
+	}: {
+		roleId: string;
+		queryString?: string;
+	}): string =>
+		`/admins?roles=${roleId}${queryString ? `&${queryString}` : ''}&status=active`
+};

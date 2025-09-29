@@ -14,12 +14,22 @@
 		"close": "Close",
 		"enter": "Enter",
 		"role":"Role",
-		"created_on": "Created On {date}",
-		"users_group": {
+		"user_groups": {
 			"create": "Create New User Group",
 			"update": "Update User Group",
 			"group_name": "Group Name",
-			"users_in_group": "Users in Group"
+			"users_in_group": "Users in Group",
+			"delete_title": "Delete User Group",
+			"delete_content": "Are you sure you want to delete this user group?",
+			"restore_title": "Restore User Group",
+			"restore_content": "Are you sure you want to restore this user group?",
+			"submit": "Submit",
+			"cancel": "Cancel",
+			"created_on": "Created On {date}",
+			"user_group_deleted": "{groupName} was deleted successfully.",
+			"user_group_restored": "{groupName} was restored successfully.",
+			"created_successfully":"User group created successfully.",
+			"updated_successfully":"User group updated successfully."
 		}
 	},
 	"notificationSettings": {

@@ -29,6 +29,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -82,9 +83,11 @@ export const getSettingsSideMenuLinks = ({
 						)
 					},
 					{
-						label: t('users_group'),
-						route: USERS_SETTINGS_ROUTES.GROUP_USERS,
-						routesToActivate: [],
+						label: t('user_groups'),
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.GROUP_USERS
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.GROUP_USERS],
 						...SETTINGS_USERS_PERMISSIONS.canViewUserGroupsSettingsPage()
 					}
 				]
