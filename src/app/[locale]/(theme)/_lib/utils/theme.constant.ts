@@ -162,14 +162,14 @@ export const modalVariables = {
 	[MODAL_SIZE.XS]: (): IItemVars => {
 		return {
 			root: {
-				'--modal-size': '300px'
+				'--modal-size': '320px'
 			}
 		};
 	},
 	[MODAL_SIZE.SM]: (): IItemVars => {
 		return {
 			root: {
-				'--modal-size': '360px'
+				'--modal-size': '380px'
 			}
 		};
 	},
