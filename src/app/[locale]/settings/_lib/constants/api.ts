@@ -53,5 +53,6 @@ export const DICTIONARY_LINKS = {
 
 export const AUDIT_LOG_LINKS = {
 	GET_AUDIT_LOGS: '/audit',
-	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`
+	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
+	GET_AUDIT_MODULES: '/audit/modules'
 };

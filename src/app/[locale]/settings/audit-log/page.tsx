@@ -7,6 +7,8 @@ import AuditLogWarning from '../_lib/components/audit-log/audit-log-warning';
 import {KbButton} from '@bloovo/web-core/ui';
 import {Stack, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
+import {getAuditLogFilterSchema} from '../_lib/utils/audit-log-schema';
+import {AUDIT_LOG_LINKS} from '../_lib/constants/api';
 
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
@@ -36,6 +38,13 @@ const AuditLogPage = (): React.ReactNode => {
 			pages={pages}
 			error={error}
 			totalDocs={totalDocs}
+			filterSchemaProps={{
+				filterSchema: getAuditLogFilterSchema({
+					isSecurity: false,
+					t
+				}),
+				apiLink: AUDIT_LOG_LINKS.GET_AUDIT_LOGS
+			}}
 		>
 			<Stack gap="md">
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
