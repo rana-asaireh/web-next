@@ -35,9 +35,7 @@ const DictionaryHeader = ({
 				direction={{base: 'column', sm: 'row'}}
 				mb="sm"
 			>
-				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionarySync()}
-				>
+				<KbProtected {...DICTIONARY_PERMISSIONS.canSyncDictionary()}>
 					<KbButton
 						schema={{
 							...getSyncDictionaryButtonSchema({

@@ -18,7 +18,7 @@ export const DICTIONARY_PERMISSIONS = {
 			]
 		};
 	},
-	canViewDictionaryUpdatePage: (): IKbProtectedItem => {
+	canViewDictionaryUpdateModal: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,
@@ -26,7 +26,7 @@ export const DICTIONARY_PERMISSIONS = {
 			]
 		};
 	},
-	canViewDictionaryDeletePage: (): IKbProtectedItem => {
+	canViewDictionaryDeleteModal: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,
@@ -34,7 +34,7 @@ export const DICTIONARY_PERMISSIONS = {
 			]
 		};
 	},
-	canViewDictionarySync: (): IKbProtectedItem => {
+	canSyncDictionary: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,

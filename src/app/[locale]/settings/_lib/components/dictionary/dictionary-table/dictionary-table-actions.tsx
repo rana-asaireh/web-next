@@ -42,7 +42,7 @@ const DictionaryTableActions = ({
 		<>
 			<Flex wrap="nowrap" gap="sm" justify="flex-end">
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionaryUpdatePage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.HEADING}
@@ -52,7 +52,7 @@ const DictionaryTableActions = ({
 					/>
 				</KbProtected>
 				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionaryDeletePage()}
+					{...DICTIONARY_PERMISSIONS.canViewDictionaryDeleteModal()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.DANGER_4}
