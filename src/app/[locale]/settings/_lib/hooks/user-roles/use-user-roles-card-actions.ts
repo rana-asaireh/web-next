@@ -46,10 +46,10 @@ export const useUserRolesCardActions = ({
 	const requiredPermissions = {
 		add: [],
 		edit:
-			ROLES_PERMISSIONS.isViewUserRolesUpdateActionButton()
+			ROLES_PERMISSIONS.canViewUserRolesUpdateActionButton()
 				.requiredPermissions ?? [],
 		deleteRestore:
-			ROLES_PERMISSIONS.isViewUserRolesDeleteActionButton()
+			ROLES_PERMISSIONS.canViewUserRolesDeleteActionButton()
 				.requiredPermissions ?? []
 	};
 
