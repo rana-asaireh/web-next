@@ -17,8 +17,8 @@ export const isAllowedToAccessCreateRolePage = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			ROLES_PERMISSIONS.isViewUserRolesCreatePage().requiredPermissions ??
-			[],
+			ROLES_PERMISSIONS.canViewUserRolesCreatePage()
+				.requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };

@@ -18,7 +18,7 @@ export const isAllowedToAccessUpdateRolePage = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			ROLES_PERMISSIONS.isViewUserRolesUpdateActionButton()
+			ROLES_PERMISSIONS.canViewUserRolesUpdateActionButton()
 				.requiredPermissions ?? [],
 		userPermissions: permissions
 	});
