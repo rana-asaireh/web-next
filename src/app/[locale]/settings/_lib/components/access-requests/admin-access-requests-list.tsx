@@ -6,7 +6,6 @@ import React, {FC} from 'react';
 import {AdminAccessRequestsCard} from '@settings/_lib/components/access-requests/admin-access-requests-card';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {AdminAccessRequestsLoading} from '@settings/_lib/components/access-requests/admin-access-requests-loading';
 import {
 	AccessRequestStatusEnum,
@@ -16,6 +15,7 @@ import {SimpleGrid} from '@mantine/core';
 import {AcceptAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/accept-access-request-modal';
 import {RejectAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/reject-access-request-modal';
 import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 
 export const AdminAccessRequestsList: FC = () => {
 	const {
@@ -52,6 +52,7 @@ export const AdminAccessRequestsList: FC = () => {
 						}
 						name="request_status"
 						searchable={false}
+						defaultSelectedValue={''}
 					/>
 				}
 			>
