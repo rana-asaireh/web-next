@@ -9,6 +9,7 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {getDictionaryFilterFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
+import {KbTableLoading} from '@bloovo/web-core/ui';
 
 const DictionaryPage = (): React.ReactNode => {
 	const [
@@ -41,6 +42,7 @@ const DictionaryPage = (): React.ReactNode => {
 					filterSchema: getDictionaryFilterFormSchema({t}),
 					apiLink: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 				}}
+				contentLoading={<KbTableLoading />}
 			>
 				<DictionaryTable isLoading={loadingDictionary} />
 			</KbPrimaryListLayout>
