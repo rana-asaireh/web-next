@@ -20,8 +20,6 @@ export const DynamicDocumentsHeaderActions: React.FC = () => {
 					revalidateApiKey={
 						DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST
 					}
-					name="status"
-					defaultSelectedValue="active"
 					options={statusOptionsFilterSchema}
 				/>
 			</Box>
