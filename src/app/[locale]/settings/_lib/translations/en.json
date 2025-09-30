@@ -148,6 +148,12 @@
 		"DELETE": "Delete", 
 		"RESTORE": "Restore",
 		"EXPORT": "Export",
+		"added": "Added",
+		"removed": "Removed",
+		"modified": "Modified",
+		"loading": "Loading",
+		"close": "Close",
+		"no_changes_found": "No changes found",
 		"previous": "Previous",
 		"next": "Next"
 	}

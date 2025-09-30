@@ -149,6 +149,12 @@
 		"DELETE": "حذف",
 		"RESTORE": "إستعادة",
 		"EXPORT": "تصدير",
+		"added": "مضاف",
+		"removed": "محذوف",
+		"modified": "معدل",
+		"loading": "جاري التحميل",
+		"close": "إغلاق",
+		"no_changes_found": "لم يتم العثور على تغييرات",
 		"previous": "السابق",
 		"next": "التالي"
 	}

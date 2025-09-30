@@ -8,7 +8,7 @@ import {
 import {AUDIT_LOG_LINKS} from '../constants/api';
 
 // Audit action types matching Angular constants
-const AUDIT_ACTION_TYPE = {
+export const AUDIT_ACTION_TYPE = {
 	CREATE: 'CREATE',
 	UPDATE: 'UPDATE',
 	DELETE: 'DELETE',

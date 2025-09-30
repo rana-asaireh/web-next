@@ -3,7 +3,15 @@ import {IAuditLog, IUseAuditLogTable} from '../../models/audit-log.interface';
 import {IKbTableHead} from '@bloovo/web-core/ui';
 import {formatDate, getMeridiemTime} from '@bloovo/web-core/utils';
 
-export const useAuditLogTable = (data?: IAuditLog[]): IUseAuditLogTable => {
+interface IUseAuditLogTableProps {
+	data?: IAuditLog[];
+	onViewChanges?: (auditLog: IAuditLog) => void;
+}
+
+export const useAuditLogTable = ({
+	data,
+	onViewChanges
+}: IUseAuditLogTableProps): IUseAuditLogTable => {
 	const t = useTranslations('audit_log');
 	const locale = useLocale();
 
@@ -54,7 +62,9 @@ export const useAuditLogTable = (data?: IAuditLog[]): IUseAuditLogTable => {
 
 			// Handle View Changes button click
 			const handleViewChanges = () => {
-				// TODO: Implement view changes functionality
+				if (onViewChanges) {
+					onViewChanges(auditLog);
+				}
 			};
 
 			return {

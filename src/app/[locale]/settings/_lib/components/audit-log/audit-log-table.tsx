@@ -9,10 +9,18 @@ import {useAuditLogTable} from '../../hooks/audit-log/use-audit-log-table';
 interface IAuditLogTableProps {
 	data?: IAuditLog[];
 	isLoading?: boolean;
+	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
-const AuditLogTable: React.FC<IAuditLogTableProps> = ({data, isLoading}) => {
-	const {tableHead, processedData, t} = useAuditLogTable(data);
+const AuditLogTable: React.FC<IAuditLogTableProps> = ({
+	data,
+	isLoading,
+	onViewChanges
+}) => {
+	const {tableHead, processedData, t} = useAuditLogTable({
+		data,
+		onViewChanges
+	});
 
 	const processedTableRows =
 		processedData?.map(

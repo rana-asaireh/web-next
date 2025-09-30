@@ -16,6 +16,14 @@ export interface IAuditLogChanges {
 	after: {[key: string]: string | Date | boolean | number | undefined};
 }
 
+export interface ILogChangeItem {
+	mode: string;
+	key: string;
+	indexes: string[] | undefined;
+	before: string | Date | boolean | number | undefined | null;
+	after: string | Date | boolean | number | undefined | null;
+}
+
 export interface IAuditLog {
 	_id: string;
 	object_name: string;
