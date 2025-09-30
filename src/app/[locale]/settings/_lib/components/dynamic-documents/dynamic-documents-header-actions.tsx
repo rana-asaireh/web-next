@@ -1,5 +1,4 @@
 import {useTranslations} from 'next-intl';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {DYNAMIC_DOCUMENTS_API} from '@settings/_lib/constants/api';
 import {KbButton} from '@bloovo/web-core/ui';
 import {getDynamicDocumentStatusSearchSchema} from '@settings/_lib/utils/dynamic-documents';
@@ -7,6 +6,7 @@ import {IconCirclePlusFilled} from '@tabler/icons-react';
 import React from 'react';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {Box} from '@mantine/core';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 
 export const DynamicDocumentsHeaderActions: React.FC = () => {
 	const t = useTranslations('dynamic_document');

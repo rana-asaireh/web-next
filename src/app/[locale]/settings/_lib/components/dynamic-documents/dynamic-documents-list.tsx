@@ -11,7 +11,6 @@ import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-seconda
 import {formatDate} from '@bloovo/web-core/utils';
 import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-documents/dynamic-documents-header-actions';
 import {useScreen} from '@bloovo/web-core/hooks';
-import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
@@ -22,6 +21,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 		documentsData,
 		dynamicRequiredPermissions
 	} = useDynamicDocuments();
+
 	const locale = useLocale();
 	const {isLargeScreen} = useScreen();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
@@ -34,40 +34,33 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			pages={pages}
 			totalDocs={totalDocs}
 			headerSecondaryChildren={<DynamicDocumentsHeaderActions />}
+			numberOfCards={10}
+			numberOfRightActions={2}
 		>
-			{isLoading ? (
-				<KbListSecondaryCardLoading
-					span={{sm: 12, lg: 6}}
-					numberOfCards={10}
-				/>
-			) : (
-				<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
-					{documents?.map((doc: IDynamicDocument) => (
-						<KbListSecondaryCard
-							t={t}
-							title={doc.name}
-							subTitle={`${t('created_on')} ${formatDate({dateString: doc.created_at, locale})}`}
-							item={{
-								...doc,
-								canDeleted: !doc?.deleted,
-								canRestore: doc?.deleted
-							}}
-							key={doc._id}
-							allowedUserTypes={[]}
-							onClickDeleteButton={() =>
-								handleDeleteConfirm({item: doc})
-							}
-							onClickEditButton={() =>
-								handleEdit({docId: doc._id})
-							}
-							icon={<IconFileText stroke={1.5} size={20} />}
-							requiredPermissions={dynamicRequiredPermissions}
-							titleSchema={{...textSchema, fw: 500}}
-							subTitleSchema={textSchema}
-						/>
-					))}
-				</SimpleGrid>
-			)}
+			<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
+				{documents?.map((doc: IDynamicDocument) => (
+					<KbListSecondaryCard
+						t={t}
+						title={doc.name}
+						subTitle={`${t('created_on')} ${formatDate({dateString: doc.created_at, locale})}`}
+						item={{
+							...doc,
+							canDeleted: !doc?.deleted,
+							canRestore: doc?.deleted
+						}}
+						key={doc._id}
+						allowedUserTypes={[]}
+						onClickDeleteButton={() =>
+							handleDeleteConfirm({item: doc})
+						}
+						onClickEditButton={() => handleEdit({docId: doc._id})}
+						icon={<IconFileText stroke={1.5} size={20} />}
+						requiredPermissions={dynamicRequiredPermissions}
+						titleSchema={{...textSchema, fw: 500}}
+						subTitleSchema={textSchema}
+					/>
+				))}
+			</SimpleGrid>
 		</KbPrimaryListLayout>
 	);
 };

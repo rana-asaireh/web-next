@@ -11,6 +11,9 @@ export interface IKbPrimaryListLayoutProps {
 	page?: number;
 	pages?: number;
 	totalDocs?: number;
+	contentLoading?: ReactNode;
+	numberOfCards?: number;
+	numberOfRightActions?: number;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;

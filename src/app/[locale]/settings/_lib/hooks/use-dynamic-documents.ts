@@ -10,9 +10,9 @@ import {
 } from '@settings/_lib/models/dynamic-documents-interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {mutate} from 'swr';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
@@ -20,15 +20,22 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	const t = useTranslations('dynamic_document');
 	const queryString = searchParams.toString();
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
-		url: `${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
+		url: `${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}?${queryString}`,
+		swrOptions: {keepPreviousData: true}
 	});
+	const isFirstPageLoad = isLoading && !documentsData;
 
 	const handleEdit = ({docId}: {docId: string}) => {
 		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId));
 	};
 
 	const revalidateAdminAccessRequestsData = async () => {
-		await mutate(DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST);
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [
+				`${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}${queryString}`
+			],
+			revalidate: true
+		});
 	};
 
 	const handleDeleteConfirm = async ({item}: {item: IDynamicDocument}) => {
@@ -40,6 +47,7 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 				method: 'DELETE'
 			}
 		);
+		await revalidateAdminAccessRequestsData();
 		showSuccessToast({
 			message: t(
 				deleted
@@ -47,7 +55,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 					: 'dynamic_document_deleted_successfully'
 			)
 		});
-		await revalidateAdminAccessRequestsData();
 	};
 
 	const dynamicRequiredPermissions = {
@@ -67,6 +74,7 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		handleDeleteConfirm,
 		handleEdit,
 		documentsData,
-		dynamicRequiredPermissions
+		dynamicRequiredPermissions,
+		isFirstPageLoad
 	};
 };

@@ -1,6 +1,6 @@
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {UseFormReturn} from 'react-hook-form';
+import {mutate} from 'swr';
 
 export const useDropdownStatusSearch = ({
 	revalidateApiKey,
@@ -42,9 +42,10 @@ export const useDropdownStatusSearch = ({
 		if (value === 'null') existingParams.delete(name);
 		const query = existingParams.toString();
 		router.push(`${pathname}?${query}`);
-		revalidateByBaseApiKeys({
-			keysToRevalidate: [`${revalidateApiKey}?${query}`]
-		});
+		// revalidateByBaseApiKeys({
+		// 	keysToRevalidate: [`${revalidateApiKey}?${query}`]
+		// });
+		mutate(`${revalidateApiKey}?${query}`);
 	};
 
 	return {
