@@ -121,49 +121,16 @@
                 }
             }
         },
-         {
-            "key": "privacy-policy",
-            "translations": {
-                "AR": {
-                    "name": "سياسة الخصوصية"
-                },
-                "EN": {
-                    "name": "Privacy Policy"
-                }
-            }
-        },
         {
-            "key": "terms",
-            "translations": {
-                "AR": {
-                    "name": "شروط الخدمة"
-                },
-                "EN": {
-                    "name": "Terms of Service"
-                }
+          "key": "dynamic_document",
+          "translations": {
+            "AR": {
+              "name": " المستند الديناميكي"
+            },
+            "EN": {
+              "name": " Dynamic Documents"
             }
-        },
-        {
-            "key": "shared_profile",
-            "translations": {
-                "AR": {
-                    "name": "الملف الشخصي المشترك"
-                },
-                "EN": {
-                    "name": "Shared Profile"
-                }
-            }
-        },
-      {
-        "key": "dynamic_document",
-        "translations": {
-          "AR": {
-            "name": " المستند الديناميكي"
-          },
-          "EN": {
-            "name": " Dynamic Documents"
           }
         }
-      }
     ]
 }
