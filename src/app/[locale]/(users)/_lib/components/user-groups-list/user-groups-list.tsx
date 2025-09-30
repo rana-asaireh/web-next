@@ -10,13 +10,13 @@ import useUserGroupsList from '@users/_lib/hooks/use-user-groups-list';
 import {USER_GROUPS_APIS} from '@users/_lib/constants/apis';
 import {IUserGroup} from '@users/_lib/models/user-group.interface';
 import {UserGroupItem} from './user-group-item';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 import {UserGroupModal} from './user-group-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_GROUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.user-groups.permissions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import UserGroupsListLoading from './user-groups-list-loading';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
+import KbPrimaryListLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
 
 const UserGroupsList = (): React.ReactNode => {
 	const t = useTranslations();
@@ -39,7 +39,7 @@ const UserGroupsList = (): React.ReactNode => {
 	});
 
 	if (isLoadingUserGroups) {
-		return <UserGroupsListLoading />;
+		return <KbPrimaryListLoading numberOfRightActions={2} />;
 	}
 
 	const headerSecondaryChildren = (

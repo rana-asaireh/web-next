@@ -4,13 +4,14 @@ import {IUserGroupItemProps} from '@users/_lib/models/user-group.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import {formatDate} from '@core-adapter/_lib/utils/dates';
 import {USER_GROUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.user-groups.permissions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import useUserGroupItemActions from '@users/_lib/hooks/use-user-group-item-actions';
 import {ReactNode} from 'react';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {formatDate} from '@bloovo/web-core/utils';
 
 export function UserGroupItem({
 	userGroup,
@@ -32,12 +33,14 @@ export function UserGroupItem({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
-	const createdOn = t('created_on', {
-		date: formatDate({
-			dateString: userGroup?.created_at?.toString() || '',
-			locale
+	const createdOn = userGroup?.created_at
+		? t('created_on', {
+			date: formatDate({
+				dateString: userGroup.created_at,
+				locale: locale as LanguagesAbbreviations
+			})
 		})
-	});
+		: '';
 	const userGroupData = {
 		...userGroup,
 		canDeleted: USER_GROUPS_PERMISSIONS.canDeleteUserGroup({
