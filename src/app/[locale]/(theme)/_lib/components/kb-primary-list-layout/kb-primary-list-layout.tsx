@@ -66,17 +66,20 @@ const KbPrimaryListLayout = ({
 	pages,
 	isLoading,
 	totalDocs,
-	contentLoading = (
-		<KbListSecondaryCardLoading span={{sm: 12, lg: 6}} numberOfCards={10} />
-	),
-	numberOfCards,
-	numberOfRightActions
+	contentLoading,
+	numberOfCards = 10,
+	numberOfRightActions = 1,
+	span = {sm: 12, lg: 6}
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
+
+	const contentLoadingComponent = contentLoading || (
+		<KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />
+	);
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParamsUrl.term;
@@ -99,7 +102,7 @@ const KbPrimaryListLayout = ({
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
 			/>
-			{isLoading ? contentLoading : children}
+			{isLoading ? contentLoadingComponent : children}
 
 			{!isLoading && !totalDocs && (
 				<Box h="70vh">
