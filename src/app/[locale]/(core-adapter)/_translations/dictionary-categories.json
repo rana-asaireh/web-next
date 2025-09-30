@@ -12,17 +12,6 @@
             }
         },
         {
-            "key": "candidate",
-            "translations": {
-                "AR": {
-                    "name": "المرشح"
-                },
-                "EN": {
-                    "name": "Candidate"
-                }
-            }
-        },
-        {
             "key": "core",
             "translations": {
                 "AR": {
@@ -41,39 +30,6 @@
                 },
                 "EN": {
                     "name": "Dashboard"
-                }
-            }
-        },
-        {
-            "key": "documents",
-            "translations": {
-                "AR": {
-                    "name": "المستندات"
-                },
-                "EN": {
-                    "name": "Documents"
-                }
-            }
-        },
-        {
-            "key": "employee",
-            "translations": {
-                "AR": {
-                    "name": "الموظف"
-                },
-                "EN": {
-                    "name": "Employee"
-                }
-            }
-        },
-        {
-            "key": "employees",
-            "translations": {
-                "AR": {
-                    "name": "الموظفون"
-                },
-                "EN": {
-                    "name": "Employees"
                 }
             }
         },
@@ -111,17 +67,6 @@
             }
         },
         {
-            "key": "job_templates",
-            "translations": {
-                "AR": {
-                    "name": "نماذج التوظيف"
-                },
-                "EN": {
-                    "name": "Job Templates"
-                }
-            }
-        },
-        {
             "key": "jobs",
             "translations": {
                 "AR": {
@@ -133,94 +78,6 @@
             }
         },
         {
-            "key": "jobseeker",
-            "translations": {
-                "AR": {
-                    "name": "صفحة الباحث عن العمل"
-                },
-                "EN": {
-                    "name": "Job Seeker Page"
-                }
-            }
-        },
-        {
-            "key": "job_seeker",
-            "translations": {
-                "AR": {
-                    "name": "باحث عن عمل"
-                },
-                "EN": {
-                    "name": "Job Seeker User"
-                }
-            }
-        },
-        {
-            "key": "landing-page",
-            "translations": {
-                "AR": {
-                    "name": "الصفحة الرئيسية"
-                },
-                "EN": {
-                    "name": "Landing Page"
-                }
-            }
-        },
-        {
-            "key": "locations",
-            "translations": {
-                "AR": {
-                    "name": "المواقع"
-                },
-                "EN": {
-                    "name": "Locations"
-                }
-            }
-        },
-        {
-            "key": "notificationSettings",
-            "translations": {
-                "AR": {
-                    "name": "إعدادات الإشعارات"
-                },
-                "EN": {
-                    "name": "Notification Settings"
-                }
-            }
-        },
-        {
-            "key": "offer_letters",
-            "translations": {
-                "AR": {
-                    "name": "العرض الوظيفي"
-                },
-                "EN": {
-                    "name": "Offer Letters"
-                }
-            }
-        },
-        {
-            "key": "process_log",
-            "translations": {
-                "AR": {
-                    "name": "سجل العمليات"
-                },
-                "EN": {
-                    "name": "Process Log"
-                }
-            }
-        },
-        {
-            "key": "rating",
-            "translations": {
-                "AR": {
-                    "name": "التقييم"
-                },
-                "EN": {
-                    "name": "Rating"
-                }
-            }
-        },
-        {
             "key": "search",
             "translations": {
                 "AR": {
@@ -228,17 +85,6 @@
                 },
                 "EN": {
                     "name": "Search"
-                }
-            }
-        },
-        {
-            "key": "settings",
-            "translations": {
-                "AR": {
-                    "name": "الإعدادات"
-                },
-                "EN": {
-                    "name": "Settings"
                 }
             }
         },
@@ -265,28 +111,6 @@
             }
         },
         {
-            "key": "team_feed",
-            "translations": {
-                "AR": {
-                    "name": "ملاحظات الفريق"
-                },
-                "EN": {
-                    "name": "Team Feed"
-                }
-            }
-        },
-        {
-            "key": "upload_cv",
-            "translations": {
-                "AR": {
-                    "name": "تحميل السيرة الذاتية"
-                },
-                "EN": {
-                    "name": "Upload CV"
-                }
-            }
-        },
-        {
             "key": "notifications",
             "translations": {
                 "AR": {
@@ -294,28 +118,6 @@
                 },
                 "EN": {
                     "name": "Notification"
-                }
-            }
-        },
-         {
-            "key": "privacy-policy",
-            "translations": {
-                "AR": {
-                    "name": "سياسة الخصوصية"
-                },
-                "EN": {
-                    "name": "Privacy Policy"
-                }
-            }
-        },
-        {
-            "key": "terms",
-            "translations": {
-                "AR": {
-                    "name": "شروط الخدمة"
-                },  
-                "EN": {
-                    "name": "Terms of Service"
                 }
             }
         }
