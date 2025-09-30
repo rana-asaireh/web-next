@@ -26,7 +26,7 @@
 		"click_to_upload": "انقر للرفع",
 		"or_drag_and_drop": "أو قم بسحب الملف وتركه",
 		"only_files_with_max_of_size_mb": "الملفات المسموحة فقط {acceptedFile} والحجم الاقصى {maxSize} ميغابايت",
-		"delete": "احذف",
+		"delete": "حذف",
 		"re_upload": "اعد الرفع",
 		"uploaded_file": "الملف المرفوع {num}",
 		"back": "عودة",
