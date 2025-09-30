@@ -18,7 +18,7 @@ import {
 import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-record-found';
-import KbPageLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
+import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
 
 /**
  * KbPrimaryListLayout - A reusable layout component for base list pages
@@ -82,7 +82,7 @@ const KbPrimaryListLayout = ({
 	const isSearching = !!searchParamsUrl.term;
 	if (isLoading && !totalDocs) {
 		return (
-			<KbPageLoading
+			<KbPrimaryListPageLoading
 				numberOfCards={numberOfCards}
 				numberOfRightActions={numberOfRightActions}
 				contentLoading={contentLoading}

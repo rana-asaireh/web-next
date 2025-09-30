@@ -13,7 +13,7 @@ import {ReactNode} from 'react';
  * @returns {ReactNode} Loading skeleton layout
  */
 
-const KbPrimaryListLoading = ({
+const KbPrimaryListPageLoading = ({
 	withFilter,
 	numberOfRightActions = 1,
 	cardSpan = {base: 12, sm: 6},
@@ -101,4 +101,4 @@ const KbPrimaryListLoading = ({
 	);
 };
 
-export default KbPrimaryListLoading;
+export default KbPrimaryListPageLoading;
