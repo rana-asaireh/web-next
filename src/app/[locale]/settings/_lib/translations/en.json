@@ -1,4 +1,12 @@
 {
+	"settings": {
+		"password_and_security": "Password & Security",
+		"all": "All",
+		"active": "Active",
+		"deleted": "Deleted",
+		"search": "Search",
+		"select": "Select"
+	},
 	"settings_dictionary": {
 		"title": "Dictionary",
 		"add_new_button": "Add New Phrase",
@@ -9,9 +17,9 @@
 		"select": "Select Category",
 		"enter": "Enter Key",
 		"key": "Key",
-		"name_ar":"Phrase in Arabic",
+		"name_ar": "Phrase in Arabic",
 		"name_ar_placeholder": "Enter Phrase in Arabic",
-		"name_en":"Phrase in English",
+		"name_en": "Phrase in English",
 		"name_en_placeholder": "Enter Phrase in English",
 		"delete_dictionary": "Delete Phrase",
 		"delete": "Delete",
@@ -21,12 +29,36 @@
 		"english": "English",
 		"filter": "Filter",
 		"cancel": "Cancel",
-		"added_successfully":"Added Successfully!",
-		"added_successfully_message":"Phrase has been added successfully.",
-		"updated_successfully":"Edited Successfully!",
-		"updated_successfully_message":"Phrase has been edited successfully.",
-		"deleted_successfully":"Deleted Successfully!",
-		"deleted_successfully_message":"Phrase has been deleted successfully.",
-		"synced_successfully_message":"Translations have been synced successfully."
+		"added_successfully": "Added Successfully!",
+		"added_successfully_message": "Phrase has been added successfully.",
+		"updated_successfully": "Edited Successfully!",
+		"updated_successfully_message": "Phrase has been edited successfully.",
+		"deleted_successfully": "Deleted Successfully!",
+		"deleted_successfully_message": "Phrase has been deleted successfully.",
+		"synced_successfully_message": "Translations have been synced successfully."
+	},
+	"access_requests": {
+		"accept": "Accept",
+		"decline": "Decline",
+		"reject": "Reject",
+		"accepted": "Accepted",
+		"declined": "Declined",
+		"rejected": "Rejected",
+		"pending": "Pending",
+		"created_on": "Created On",
+		"cancel": "Cancel",
+		"yes": "Yes",
+		"no": "No",
+		"confirmation": "Confirmation",
+		"reject_title_modal": "Are you sure you want to reject this admin request?",
+		"accept_title_modal": "Are you sure you want to accept this admin request?",
+		"enter": "Enter",
+		"reason": "Reason",
+		"select": "Select",
+		"roles": "Roles",
+		"all": "All",
+		"access_requests": "Admin Access Request",
+		"admin_access_request_accepted": "Admin access request accepted successfully!",
+		"admin_access_request_rejected": "Admin access request rejected successfully!"
 	}
 }
