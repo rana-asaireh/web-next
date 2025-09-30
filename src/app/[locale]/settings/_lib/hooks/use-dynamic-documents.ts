@@ -23,7 +23,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		url: `${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}?${queryString}`,
 		swrOptions: {keepPreviousData: true}
 	});
-	const isFirstPageLoad = isLoading && !documentsData;
 
 	const handleEdit = ({docId}: {docId: string}) => {
 		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId));
@@ -74,7 +73,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		handleDeleteConfirm,
 		handleEdit,
 		documentsData,
-		dynamicRequiredPermissions,
-		isFirstPageLoad
+		dynamicRequiredPermissions
 	};
 };

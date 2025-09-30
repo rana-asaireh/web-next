@@ -2,12 +2,6 @@
 	"errors": {
 		"not_found_title": "This page is not found",
 		"not_found_content": "We can't seem to find the page you're looking for. It might have been moved or deleted.",
-		"back_to_home": "Back to Home",
-		"activation_link_expired": "Activation Link Has Expired!",
-		"go_to_signin": "Go to Sign In",
-		"go_to_home_page": "Go to Home Page",
-		"activation_failed": "Activation Failed!",
-		"activation_successfully": "Activated Successfully!",
-        "activation_failed_message": "Something went wrong, please try to activate the account again."
-	}
+		"back_to_home": "Back to Home"
+		}
 }

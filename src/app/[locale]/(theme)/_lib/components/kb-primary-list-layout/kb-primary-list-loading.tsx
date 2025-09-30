@@ -1,6 +1,6 @@
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {Group, Skeleton, Stack, Flex, GridColProps} from '@mantine/core';
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 
 /**
  * Loading skeleton layout for KB Primary List.
@@ -13,7 +13,7 @@ import React, {ReactNode} from 'react';
  * @returns {ReactNode} Loading skeleton layout
  */
 
-const KbPageLoading = ({
+const KbPrimaryListPageLoading = ({
 	withFilter,
 	numberOfRightActions = 1,
 	cardSpan = {base: 12, sm: 6},
@@ -101,4 +101,4 @@ const KbPageLoading = ({
 	);
 };
 
-export default KbPageLoading;
+export default KbPrimaryListPageLoading;

@@ -42,9 +42,6 @@ export const useDropdownStatusSearch = ({
 		if (value === 'null') existingParams.delete(name);
 		const query = existingParams.toString();
 		router.push(`${pathname}?${query}`);
-		// revalidateByBaseApiKeys({
-		// 	keysToRevalidate: [`${revalidateApiKey}?${query}`]
-		// });
 		mutate(`${revalidateApiKey}?${query}`);
 	};
 

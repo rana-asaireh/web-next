@@ -20,7 +20,6 @@ export interface IDynamicDocuments {
 		deleteRestore: string[];
 		edit: string[];
 	};
-	isFirstPageLoad: boolean;
 }
 export enum DaynmicDocumentFilterStatusOptionsEnum {
 	ACTIVE = 'active',

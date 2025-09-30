@@ -4,6 +4,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {TextProps, TitleProps} from '@mantine/core';
 import React from 'react';
+import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 /**
@@ -18,6 +19,7 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  *   icon={<IconDocument />}
  *   title="Knowledge Base Item"
  *   subTitle="Additional information"
+ *   actionsModalSchema={modalSchema}
  *   t={translateFunction}
  *   onClickEditButton={handleEdit}
  *   onClickDeleteButton={handleDelete}
@@ -33,6 +35,7 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  * @param {string[]} [props.allowedUserTypes] - Array of allowed user types for actions
  * @param {string} props.title - Primary title text for the card
  * @param {string} [props.subTitle] - Secondary subtitle text for the card
+ * @param {string} [props.actionsModalSchema] - Schema for the actions modal
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
  * @param {Function} [props.onClickEditButton] - Callback function when edit button is clicked
@@ -46,6 +49,7 @@ export const KbListSecondaryCard = ({
 	allowedUserTypes,
 	title,
 	subTitle,
+	actionsModalSchema,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -77,6 +81,13 @@ export const KbListSecondaryCard = ({
 			title={title}
 			subTitle={subTitle}
 			withBorder={false}
+			actionsModalSchema={{
+				...actionsModalSchema,
+				footer: (modalProps) => (
+					<KbModalFooter {...modalProps} {...actionsModalSchema} />
+				),
+				size: 'md'
+			}}
 			t={t}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
