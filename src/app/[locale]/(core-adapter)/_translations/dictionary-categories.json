@@ -1,136 +1,730 @@
 {
     "categories": [
         {
-            "key": "auth",
-            "translations": {
-                "AR": {
-                    "name": "المصادقة"
-                },
-                "EN": {
-                    "name": "Authentication"
-                }
+          "key": "access_requests",
+          "translations": {
+            "AR": {
+              "name": "طلبات الوصول"
+            },
+            "EN": {
+              "name": "Access Requests"
             }
+          }
         },
         {
-            "key": "core",
-            "translations": {
-                "AR": {
-                    "name": "النظام الأساسي"
-                },
-                "EN": {
-                    "name": "Core"
-                }
+          "key": "branding_theme_settings",
+          "translations": {
+            "AR": {
+              "name": "إعدادات العلامة التجارية"
+            },
+            "EN": {
+              "name": "Branding Theme Settings"
             }
+          }
         },
         {
-            "key": "dashboard",
-            "translations": {
-                "AR": {
-                    "name": "لوحة التحكم"
-                },
-                "EN": {
-                    "name": "Dashboard"
-                }
+          "key": "navbar",
+          "translations": {
+            "AR": {
+              "name": "القائمة العليا"
+            },
+            "EN": {
+              "name": "Navbar"
             }
+          }
         },
         {
-            "key": "errors",
-            "translations": {
-                "AR": {
-                    "name": "الأخطاء"
-                },
-                "EN": {
-                    "name": "Errors"
-                }
+          "key": "interview",
+          "translations": {
+            "EN": {
+              "name": "interview"
+            },
+            "AR": {
+              "name": "interview"
             }
+          }
         },
         {
-            "key": "filter",
-            "translations": {
-                "AR": {
-                    "name": "التصفية"
-                },
-                "EN": {
-                    "name": "Filter"
-                }
+          "key": "page_not_found",
+          "translations": {
+            "EN": {
+              "name": "page_not_found"
+            },
+            "AR": {
+              "name": "page_not_found"
             }
+          }
         },
         {
-            "key": "hiring_process",
-            "translations": {
-                "AR": {
-                    "name": "عملية التوظيف"
-                },
-                "EN": {
-                    "name": "Hiring Process"
-                }
+          "key": "landing_page",
+          "translations": {
+            "EN": {
+              "name": "landing_page"
+            },
+            "AR": {
+              "name": "landing_page"
             }
+          }
         },
         {
-            "key": "jobs",
-            "translations": {
-                "AR": {
-                    "name": "الوظائف"
-                },
-                "EN": {
-                    "name": "Jobs"
-                }
+          "key": "login",
+          "translations": {
+            "EN": {
+              "name": "login"
+            },
+            "AR": {
+              "name": "login"
             }
+          }
         },
         {
-            "key": "search",
-            "translations": {
-                "AR": {
-                    "name": "البحث"
-                },
-                "EN": {
-                    "name": "Search"
-                }
+          "key": "agency",
+          "translations": {
+            "EN": {
+              "name": "agency"
+            },
+            "AR": {
+              "name": "agency"
             }
+          }
         },
         {
-            "key": "settings_dictionary",
-            "translations": {
-                "AR": {
-                    "name": "قاموس الإعدادات"
-                },
-                "EN": {
-                    "name": "Settings Dictionary"
-                }
+          "key": "terms_page",
+          "translations": {
+            "EN": {
+              "name": "terms_page"
+            },
+            "AR": {
+              "name": "terms_page"
             }
+          }
         },
         {
-            "key": "side_navigation",
-            "translations": {
-                "AR": {
-                    "name": "القائمة الجانبية"
-                },
-                "EN": {
-                    "name": "Side Navigation"
-                }
+          "key": "privacy",
+          "translations": {
+            "EN": {
+              "name": "privacy"
+            },
+            "AR": {
+              "name": "privacy"
             }
+          }
         },
         {
-            "key": "notifications",
-            "translations": {
-                "AR": {
-                    "name": "الإشعارات"
-                },
-                "EN": {
-                    "name": "Notification"
-                }
+          "key": "home_page",
+          "translations": {
+            "EN": {
+              "name": "home_page"
+            },
+            "AR": {
+              "name": "home_page"
             }
+          }
         },
         {
-            "key": "navbar",
-            "translations": {
-                "AR": {
-                    "name": "القائمة العليا"
-                },
-                "EN": {
-                    "name": "Navbar"
-                }
+          "key": "multi_employer",
+          "translations": {
+            "EN": {
+              "name": "multi_employer"
+            },
+            "AR": {
+              "name": "multi_employer"
             }
+          }
+        },
+        {
+          "key": "nouns",
+          "translations": {
+            "EN": {
+              "name": "nouns"
+            },
+            "AR": {
+              "name": "nouns"
+            }
+          }
+        },
+        {
+          "key": "talent_acquisition",
+          "translations": {
+            "EN": {
+              "name": "talent_acquisition"
+            },
+            "AR": {
+              "name": "talent_acquisition"
+            }
+          }
+        },
+        {
+          "key": "user_settings",
+          "translations": {
+            "EN": {
+              "name": "user_settings"
+            },
+            "AR": {
+              "name": "user_settings"
+            }
+          }
+        },
+        {
+          "key": "registration",
+          "translations": {
+            "EN": {
+              "name": "registration"
+            },
+            "AR": {
+              "name": "registration"
+            }
+          }
+        },
+        {
+          "key": "forget_password",
+          "translations": {
+            "EN": {
+              "name": "forget_password"
+            },
+            "AR": {
+              "name": "forget_password"
+            }
+          }
+        },
+        {
+          "key": "assessment_builder",
+          "translations": {
+            "EN": {
+              "name": "assessment_builder"
+            },
+            "AR": {
+              "name": "assessment_builder"
+            }
+          }
+        },
+        {
+          "key": "career_fair_events",
+          "translations": {
+            "EN": {
+              "name": "career_fair_events"
+            },
+            "AR": {
+              "name": "career_fair_events"
+            }
+          }
+        },
+        {
+          "key": "technical_settings",
+          "translations": {
+            "EN": {
+              "name": "technical_settings"
+            },
+            "AR": {
+              "name": "technical_settings"
+            }
+          }
+        },
+        {
+          "key": "terms_and_conditions",
+          "translations": {
+            "EN": {
+              "name": "terms_and_conditions"
+            },
+            "AR": {
+              "name": "terms_and_conditions"
+            }
+          }
+        },
+        {
+          "key": "man_power_plan",
+          "translations": {
+            "EN": {
+              "name": "man_power_plan"
+            },
+            "AR": {
+              "name": "man_power_plan"
+            }
+          }
+        },
+        {
+          "key": "validation",
+          "translations": {
+            "EN": {
+              "name": "validation"
+            },
+            "AR": {
+              "name": "validation"
+            }
+          }
+        },
+        {
+          "key": "others",
+          "translations": {
+            "EN": {
+              "name": "others"
+            },
+            "AR": {
+              "name": "others"
+            }
+          }
+        },
+        {
+          "key": "signup",
+          "translations": {
+            "EN": {
+              "name": "signup"
+            },
+            "AR": {
+              "name": "signup"
+            }
+          }
+        },
+        {
+          "key": "reset_password",
+          "translations": {
+            "EN": {
+              "name": "reset_password"
+            },
+            "AR": {
+              "name": "reset_password"
+            }
+          }
+        },
+        {
+          "key": "delegation_transactions",
+          "translations": {
+            "EN": {
+              "name": "delegation_transactions"
+            },
+            "AR": {
+              "name": "delegation_transactions"
+            }
+          }
+        },
+        {
+          "key": "talent_hub",
+          "translations": {
+            "EN": {
+              "name": "talent_hub"
+            },
+            "AR": {
+              "name": "talent_hub"
+            }
+          }
+        },
+        {
+          "key": "internal_database",
+          "translations": {
+            "EN": {
+              "name": "internal_database"
+            },
+            "AR": {
+              "name": "internal_database"
+            }
+          }
+        },
+        {
+          "key": "reset_multi_factor_authentication",
+          "translations": {
+            "EN": {
+              "name": "reset_multi_factor_authentication"
+            },
+            "AR": {
+              "name": "reset_multi_factor_authentication"
+            }
+          }
+        },
+        {
+          "key": "audit_log",
+          "translations": {
+            "EN": {
+              "name": "audit_log"
+            },
+            "AR": {
+              "name": "audit_log"
+            }
+          }
+        },
+        {
+          "key": "fields_list",
+          "translations": {
+            "EN": {
+              "name": "fields_list"
+            },
+            "AR": {
+              "name": "fields_list"
+            }
+          }
+        },
+        {
+          "key": "privacy_and_policy_page",
+          "translations": {
+            "EN": {
+              "name": "privacy_and_policy_page"
+            },
+            "AR": {
+              "name": "privacy_and_policy_page"
+            }
+          }
+        },
+        {
+          "key": "candidate_search",
+          "translations": {
+            "EN": {
+              "name": "candidate_search"
+            },
+            "AR": {
+              "name": "candidate_search"
+            }
+          }
+        },
+        {
+          "key": "shared_profile",
+          "translations": {
+            "AR": {
+              "name": "الملف الشخصي المشترك"
+            },
+            "EN": {
+              "name": "Shared Profile"
+            }
+          }
+        },
+        {
+          "key": "help",
+          "translations": {
+            "AR": {
+              "name": "المساعدة"
+            },
+            "EN": {
+              "name": "Help"
+            }
+          }
+        },
+        {
+          "key": "employer",
+          "translations": {
+            "AR": {
+              "name": "صاحب العمل"
+            },
+            "EN": {
+              "name": "Employer"
+            }
+          }
+        },
+        {
+          "key": "filter",
+          "translations": {
+            "AR": {
+              "name": "التصفية"
+            },
+            "EN": {
+              "name": "Filter"
+            }
+          }
+        },
+        {
+          "key": "hiring_process",
+          "translations": {
+            "AR": {
+              "name": "عملية التوظيف"
+            },
+            "EN": {
+              "name": "Hiring Process"
+            }
+          }
+        },
+        {
+          "key": "job_templates",
+          "translations": {
+            "AR": {
+              "name": "نماذج التوظيف"
+            },
+            "EN": {
+              "name": "Job Templates"
+            }
+          }
+        },
+        {
+          "key": "jobs",
+          "translations": {
+            "AR": {
+              "name": "الوظائف"
+            },
+            "EN": {
+              "name": "Jobs"
+            }
+          }
+        },
+        {
+          "key": "jobseeker",
+          "translations": {
+            "AR": {
+              "name": "صفحة الباحث عن العمل"
+            },
+            "EN": {
+              "name": "Job Seeker Page"
+            }
+          }
+        },
+        {
+          "key": "job_seeker",
+          "translations": {
+            "AR": {
+              "name": "باحث عن عمل"
+            },
+            "EN": {
+              "name": "Job Seeker User"
+            }
+          }
+        },
+        {
+          "key": "landing-page",
+          "translations": {
+            "AR": {
+              "name": "الصفحة الرئيسية"
+            },
+            "EN": {
+              "name": "Landing Page"
+            }
+          }
+        },
+        {
+          "key": "locations",
+          "translations": {
+            "AR": {
+              "name": "المواقع"
+            },
+            "EN": {
+              "name": "Locations"
+            }
+          }
+        },
+        {
+          "key": "notificationSettings",
+          "translations": {
+            "AR": {
+              "name": "إعدادات الإشعارات"
+            },
+            "EN": {
+              "name": "Notification Settings"
+            }
+          }
+        },
+        {
+          "key": "offer_letters",
+          "translations": {
+            "AR": {
+              "name": "العرض الوظيفي"
+            },
+            "EN": {
+              "name": "Offer Letters"
+            }
+          }
+        },
+        {
+          "key": "process_log",
+          "translations": {
+            "AR": {
+              "name": "سجل العمليات"
+            },
+            "EN": {
+              "name": "Process Log"
+            }
+          }
+        },
+        {
+          "key": "rating",
+          "translations": {
+            "AR": {
+              "name": "التقييم"
+            },
+            "EN": {
+              "name": "Rating"
+            }
+          }
+        },
+        {
+          "key": "search",
+          "translations": {
+            "AR": {
+              "name": "البحث"
+            },
+            "EN": {
+              "name": "Search"
+            }
+          }
+        },
+        {
+          "key": "settings",
+          "translations": {
+            "AR": {
+              "name": "الإعدادات"
+            },
+            "EN": {
+              "name": "Settings"
+            }
+          }
+        },
+        {
+          "key": "settings_dictionary",
+          "translations": {
+            "AR": {
+              "name": "قاموس الإعدادات"
+            },
+            "EN": {
+              "name": "Settings Dictionary"
+            }
+          }
+        },
+        {
+          "key": "side_navigation",
+          "translations": {
+            "AR": {
+              "name": "القائمة الجانبية"
+            },
+            "EN": {
+              "name": "Side Navigation"
+            }
+          }
+        },
+        {
+          "key": "team_feed",
+          "translations": {
+            "AR": {
+              "name": "ملاحظات الفريق"
+            },
+            "EN": {
+              "name": "Team Feed"
+            }
+          }
+        },
+        {
+          "key": "upload_cv",
+          "translations": {
+            "AR": {
+              "name": "تحميل السيرة الذاتية"
+            },
+            "EN": {
+              "name": "Upload CV"
+            }
+          }
+        },
+        {
+          "key": "notifications",
+          "translations": {
+            "AR": {
+              "name": "الإشعارات"
+            },
+            "EN": {
+              "name": "Notification"
+            }
+          }
+        },
+        {
+          "key": "privacy-policy",
+          "translations": {
+            "AR": {
+              "name": "سياسة الخصوصية"
+            },
+            "EN": {
+              "name": "Privacy Policy"
+            }
+          }
+        },
+        {
+          "key": "terms",
+          "translations": {
+            "AR": {
+              "name": "شروط الخدمة"
+            },
+            "EN": {
+              "name": "Terms of Service"
+            }
+          }
+        },
+        {
+          "key": "auth",
+          "translations": {
+            "AR": {
+              "name": "المصادقة"
+            },
+            "EN": {
+              "name": "Authentication"
+            }
+          }
+        },
+        {
+          "key": "candidate",
+          "translations": {
+            "AR": {
+              "name": "المرشح"
+            },
+            "EN": {
+              "name": "Candidate"
+            }
+          }
+        },
+        {
+          "key": "core",
+          "translations": {
+            "AR": {
+              "name": "النظام الأساسي"
+            },
+            "EN": {
+              "name": "Core"
+            }
+          }
+        },
+        {
+          "key": "dashboard",
+          "translations": {
+            "AR": {
+              "name": "لوحة التحكم"
+            },
+            "EN": {
+              "name": "Dashboard"
+            }
+          }
+        },
+        {
+          "key": "documents",
+          "translations": {
+            "AR": {
+              "name": "المستندات"
+            },
+            "EN": {
+              "name": "Documents"
+            }
+          }
+        },
+        {
+          "key": "employee",
+          "translations": {
+            "AR": {
+              "name": "الموظف"
+            },
+            "EN": {
+              "name": "Employee"
+            }
+          }
+        },
+        {
+          "key": "employees",
+          "translations": {
+            "AR": {
+              "name": "الموظفون"
+            },
+            "EN": {
+              "name": "Employees"
+            }
+          }
+        },
+        {
+          "key": "errors",
+          "translations": {
+            "AR": {
+              "name": "الأخطاء"
+            },
+            "EN": {
+              "name": "Errors"
+            }
+          }
         }
-    ]
+      ]
 }
