@@ -82,7 +82,8 @@ export const KbListSecondaryCard = ({
 				...actionsModalSchema,
 				footer: (modalProps) => (
 					<KbModalFooter {...modalProps} {...actionsModalSchema} />
-				)
+				),
+				size: 'md'
 			}}
 			t={t}
 			onClickDeleteButton={onClickDeleteButton}
