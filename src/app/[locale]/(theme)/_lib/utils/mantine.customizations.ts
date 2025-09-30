@@ -19,6 +19,7 @@ import {
 	modalVariables,
 	radiusValues
 } from './theme.constant';
+import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
 /**
@@ -130,6 +131,26 @@ export const customizeMantineModalBase = (): MantineThemeComponent =>
 	ModalContent.extend({
 		defaultProps: {
 			radius: radiusValues[BREAK_POINTS.XL]
+		}
+	});
+
+/**
+ * Customize Mantine DatePicker
+ */
+export const customizeMantineDatePicker = (): MantineThemeComponent =>
+	DatePickerInput.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG as MantineSize
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return inputVariables[props.size]();
+			}
+
+			return {wrapper: {}};
 		}
 	});
 
