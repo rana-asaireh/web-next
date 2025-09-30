@@ -12,8 +12,7 @@ const getDefaultOptions = ({t}: {t: ITranslateFunction}) => [
 export const getDropdownDynamicStatusSearchSchema = ({
 	t,
 	options,
-	name,
-	searchable = true
+	name
 }: {
 	t: ITranslateFunction;
 	options?: IKbOption[];
@@ -27,6 +26,6 @@ export const getDropdownDynamicStatusSearchSchema = ({
 		SWRConfig,
 		placeholder: t('select'),
 		options: options || getDefaultOptions({t}),
-		searchable: searchable
+		searchable: false
 	};
 };
