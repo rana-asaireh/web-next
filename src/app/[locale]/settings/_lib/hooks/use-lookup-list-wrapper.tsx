@@ -2,18 +2,18 @@
 
 import {useEffect, useState} from 'react';
 import {useLocale} from 'next-intl';
-import useLookupValues from '@/app/[locale]/settings/_lib/hooks/use-lookup-values';
+import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IKbListCardItem, IModalProps} from '@bloovo/web-core/ui';
 import {
 	ILookup,
 	IUseLookupListWrapperProps,
 	IUseLookupListWrapperReturn
 } from '@settings/_lib/models/lookups.interface';
-import LookupsFormModalFooter from '../components/lookups/lookups-form-modal-footer/lookups-form-modal-footer';
 import {getSharedLookupItemProps} from '../utils/lookups';
 import {LookupsType} from '../models/lookups.type';
+import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
 export const useLookupListWrapper = ({
 	searchParams,
@@ -54,7 +54,9 @@ export const useLookupListWrapper = ({
 			}),
 			withBorder: false,
 			actionsModalSchema: {
-				footer: LookupsFormModalFooter
+				footer: (props: Partial<IModalProps>) => (
+					<KbModalFooter {...props} modalSchema={{type: 'danger'}} />
+				)
 			},
 			t,
 			onClickEditButton,
