@@ -61,7 +61,7 @@ export const AdminAccessRequestsCardAction = ({
 					</Flex>
 				</KbProtected>
 			) : (
-				<Tooltip label={reason || ''}>
+				<Tooltip label={reason} disabled={!reason}>
 					<Typography c={accessRequestStatus[accessStatus]} fw={500}>
 						{t(accessStatus)}
 					</Typography>

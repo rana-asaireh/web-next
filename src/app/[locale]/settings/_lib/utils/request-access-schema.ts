@@ -28,10 +28,6 @@ export const getAcceptAccessStatusInputSchema = ({
 			label: t('reason'),
 			name: 'reason',
 			placeholder: t('enter'),
-			validations: [
-				{rule: 'min', value: 10},
-				{rule: 'max', value: 256}
-			],
 			minRows: 3
 		}
 	];
@@ -64,7 +60,6 @@ export const getAccessStatusOptions = ({
 	t: ITranslateFunction;
 }): IKbOption[] => {
 	return [
-		{id: 'all', value: 'null', label: t('all')},
 		{
 			id: 'pending',
 			value: 'pending',

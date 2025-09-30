@@ -187,5 +187,8 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 					userPermissions
 				}) && !isEmployerSystem({user})
 		};
-	}
+	},
+	canViewAccessRequestModal: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	})
 };

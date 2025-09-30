@@ -29,22 +29,20 @@ export interface IAdminAccessRequestItem extends IKbListCardItem {
 
 export interface IAdminAccessRequestList extends IElasticResponse {
 	docs: IAdminAccessRequestItem[];
-	totalDocs: number;
-	totalPages: number;
-	hasNextPage: boolean;
-	hasPrevPage: boolean;
 }
 export interface IAccessRequestStatusModalProps {
 	opened: boolean;
 	onClose: () => void;
 	onSuccess: () => void;
-	status: AccessRequestStatusEnum;
 	selectedRequestItem: IAdminAccessRequestItem | null;
 }
 export interface IUpdateAccessRequestStatusModalProps
 	extends IAccessRequestStatusModalProps {
 	methods: UseFormReturn<IRejectAccessRequestStatus>;
 	inputSchema: InputSchema[];
+	modalTitle: string;
+	type: 'submit' | 'danger';
+	status: AccessRequestStatusEnum;
 }
 export interface IRejectAccessRequestStatus {
 	reason: string;

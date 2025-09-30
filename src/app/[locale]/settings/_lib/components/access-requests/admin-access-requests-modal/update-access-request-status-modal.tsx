@@ -5,7 +5,6 @@ import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {
-	AccessRequestStatusEnum,
 	IRejectAccessRequestStatus,
 	IRejectAccessRequestStatusPayload,
 	IUpdateAccessRequestStatusModalProps
@@ -15,6 +14,7 @@ import {useAcceptRejectAccess} from '@settings/_lib/hooks/use-accept-reject-acce
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 
 export const UpdateAccessRequestStatusModal = ({
 	opened,
@@ -23,16 +23,14 @@ export const UpdateAccessRequestStatusModal = ({
 	selectedRequestItem,
 	methods,
 	inputSchema,
-	onSuccess
+	onSuccess,
+	modalTitle,
+	type
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
 	const {onSubmitAcceptRejectStatus, isLoadingChangeStatus, error} =
-		useAcceptRejectAccess({t, isAccepted});
+		useAcceptRejectAccess({t});
 
-	const modalTitle = isAccepted
-		? t('accept_title_modal')
-		: t('reject_title_modal');
 	const handleSubmit: SubmitHandler<IRejectAccessRequestStatus> = async (
 		data: IRejectAccessRequestStatus
 	) => {
@@ -43,6 +41,7 @@ export const UpdateAccessRequestStatusModal = ({
 			roles: data?.roles
 		} as IRejectAccessRequestStatusPayload;
 		await onSubmitAcceptRejectStatus({payload, onSuccess});
+		methods?.reset();
 	};
 	const methodsOnSubmit = methods.handleSubmit(
 		handleSubmit,
@@ -52,12 +51,14 @@ export const UpdateAccessRequestStatusModal = ({
 	return (
 		<KbModal
 			key={status}
-			allowedUserTypes={['admin']}
+			allowedUserTypes={
+				ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestModal()
+					.allowedUserTypes || []
+			}
 			modalSchema={{
-				size: 'md',
 				closeIcon: true,
 				title: t('confirmation'),
-				type: isAccepted ? 'submit' : 'danger',
+				type,
 				submitLabel: t('yes'),
 				closeLabel: t('no')
 			}}
@@ -69,7 +70,7 @@ export const UpdateAccessRequestStatusModal = ({
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methodsOnSubmit}>
-					<Text>{modalTitle}</Text>
+					<Text>{t(modalTitle)}</Text>
 					{inputSchema?.map(({component: Component, ...schema}) => (
 						<Box key={schema.name}>
 							{Component ? (

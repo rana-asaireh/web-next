@@ -103,10 +103,10 @@
         "key": "access_requests",
         "translations": {
           "AR": {
-            "name": "الوصول الإداري"
+            "name": "طلبات الوصول"
           },
           "EN": {
-            "name": "Access Request"
+            "name": "Access Requests"
           }
         }
       },

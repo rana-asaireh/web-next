@@ -19,7 +19,13 @@ export const KbListPrimaryCard = ({
 }): React.ReactElement => {
 	return (
 		<KbListPrimaryCardCore
-			schema={{p: 'md', shadow: 'sm', withBorder: false, h: '100%'}}
+			schema={{
+				p: 'md',
+				shadow: 'sm',
+				withBorder: false,
+				bdrs: 'lg',
+				h: '100%'
+			}}
 		>
 			{children}
 		</KbListPrimaryCardCore>

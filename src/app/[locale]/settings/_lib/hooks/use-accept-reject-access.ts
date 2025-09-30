@@ -1,4 +1,5 @@
 import {
+	AccessRequestStatusEnum,
 	IAdminAcceptAccessRequestsReturn,
 	ISubmitAcceptRejectStatus
 } from '@settings/_lib/models/admin-access-requests.interface';
@@ -24,11 +25,9 @@ import {Errors} from '@bloovo/web-core/models';
  */
 
 export const useAcceptRejectAccess = ({
-	t,
-	isAccepted
+	t
 }: {
 	t: (_key: string) => string;
-	isAccepted: boolean;
 }): IAdminAcceptAccessRequestsReturn => {
 	const [isLoadingChangeStatus, setLoadingChangeStatus] = useState(false);
 	const {error, resetErrors, setErrors} = useError();
@@ -48,7 +47,8 @@ export const useAcceptRejectAccess = ({
 					payload: {status, reason, roles}
 				}
 			);
-
+			const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
+			onSuccess();
 			showSuccessToast({
 				title: t('access_requests'),
 				message: t(
@@ -57,7 +57,6 @@ export const useAcceptRejectAccess = ({
 						: 'admin_access_request_rejected'
 				)
 			});
-			onSuccess();
 		} catch (error) {
 			setErrors(error as Errors);
 		} finally {

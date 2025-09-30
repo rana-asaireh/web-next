@@ -13,12 +13,14 @@ const DropdownStatusSearch = ({
 	revalidateApiKey,
 	name = 'status',
 	options,
-	defaultSelectedValue = 'active'
+	defaultSelectedValue = 'active',
+	searchable
 }: {
 	revalidateApiKey: string;
 	name?: string;
 	options?: IKbOption[];
 	defaultSelectedValue?: string;
+	searchable?: boolean;
 }): React.ReactNode => {
 	const {selectedValue, handleUrlQuery} = useDropdownStatusSearch({
 		revalidateApiKey,
@@ -39,7 +41,8 @@ const DropdownStatusSearch = ({
 	const inputSchema = getDropdownDynamicStatusSearchSchema({
 		t,
 		name,
-		options
+		options,
+		searchable
 	});
 	useEffect(() => {
 		methods.setValue(name, selectedValue);
