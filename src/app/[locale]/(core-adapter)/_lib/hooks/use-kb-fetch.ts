@@ -24,7 +24,7 @@ const useKbFetch = <T>({
 		url,
 		options,
 		shouldHitApi,
-		swrOptions,
+		swrOptions: {keepPreviousData: true, ...swrOptions},
 		useSWR
 	});
 };
