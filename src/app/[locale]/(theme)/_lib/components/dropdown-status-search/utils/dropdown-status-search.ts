@@ -17,7 +17,6 @@ export const getDropdownDynamicStatusSearchSchema = ({
 	t: ITranslateFunction;
 	options?: IKbOption[];
 	name: string;
-	searchable?: boolean;
 }): InputSchema => {
 	return {
 		name,
