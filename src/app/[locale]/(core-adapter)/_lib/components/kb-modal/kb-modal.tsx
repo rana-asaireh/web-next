@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {IModalProps, KbModal as KbKbModalCore} from '@bloovo/web-core/ui';
+import {IModalProps, KbModal as KbModalCore, Size} from '@bloovo/web-core/ui';
 import {KbModalFooter} from './kb-modal-footer';
 
 export const KbModal = (
@@ -9,9 +9,10 @@ export const KbModal = (
 ): React.ReactNode => {
 	const {modalSchema} = modalProps;
 	const schema = {
+		size: 'md' as Size,
 		...modalSchema,
 		footer: () => <KbModalFooter {...modalProps} />
 	};
 
-	return <KbKbModalCore {...modalProps} modalSchema={schema} />;
+	return <KbModalCore {...modalProps} modalSchema={schema} />;
 };
