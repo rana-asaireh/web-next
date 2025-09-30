@@ -1,22 +1,4 @@
 {
-	"settings": {
-		"password_and_security": "كلمة المرور والأمان",
-		"mfa_settings": "إعدادات المصادقة متعددة العوامل",
-		"all": "الجميع",
-		"active": "مفعل",
-		"deleted": "تم الحذف",
-		"search": "ابحث",
-		"select":"اختر"
-	},
-	"notificationSettings": {
-		"notification_settings": "إعدادات الإشعارات",
-		"job_recommendation_daily": "توصيات الوظائف (يوميًا)",
-		"job_status_updates": "تحديثات حالة الوظائف",
-		"viewed_profile_updates": "تحديثات مشاهدة الملف الشخصي",
-		"jobs_messages_from_recruiters": "وظائف ورسائل من مسؤول التوظيف",
-		"promotional_mail": "رسائل ترويجية",
-		"update_changes": "تحديث التغييرات"
-	},
 	"employees": {
 		"employees": "الموظفون",
 		"export": "تصدير",

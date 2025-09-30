@@ -318,17 +318,6 @@
                     "name": "Terms of Service"
                 }
             }
-        },
-        {
-            "key": "shared_profile",
-            "translations": {
-                "AR": {
-                    "name": "الملف الشخصي المشترك"
-                },
-                "EN": {
-                    "name": "Shared Profile"
-                }
-            }
         }
     ]
 }

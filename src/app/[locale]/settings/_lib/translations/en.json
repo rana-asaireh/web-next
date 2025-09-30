@@ -1,22 +1,4 @@
 {
-	"settings": {
-		"password_and_security": "Password & Security",
-		"mfa_settings": "Multi-Factor Authentication Settings",
-		"all": "All",
-		"active": "Active",
-		"deleted": "Deleted",
-		"search": "Search",
-		"select": "Select"
-	},
-	"notificationSettings": {
-		"notification_settings": "Notification Settings",
-		"job_recommendation_daily": "Job Recommendation (Daily)",
-		"job_status_updates": "Job Status Updates",
-		"viewed_profile_updates": "Viewed Profile Updates",
-		"jobs_messages_from_recruiters": "Jobs & Messages From Recruiters",
-		"promotional_mail": "Promotional Mail",
-		"update_changes": "Update Changes"
-	},
 	"employees": {
 		"employees": "Employees",
 		"export": "Export",
