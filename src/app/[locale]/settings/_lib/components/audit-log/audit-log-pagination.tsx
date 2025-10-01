@@ -3,14 +3,7 @@
 import {useTranslations} from 'next-intl';
 import {Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
-
-interface IAuditLogPaginationProps {
-	isLoading: boolean;
-	canGoNext: boolean;
-	canGoPrev: boolean;
-	onNext: () => void;
-	onPrev: () => void;
-}
+import {IAuditLogPaginationProps} from '@settings/_lib/models/audit-log.interface';
 
 const AuditLogPagination: React.FC<IAuditLogPaginationProps> = ({
 	isLoading,

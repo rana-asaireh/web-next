@@ -4,10 +4,7 @@ import React from 'react';
 import {Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
-
-interface IAuditLogChangesModalFooterProps {
-	onCloseModal: () => void;
-}
+import {IAuditLogChangesModalFooterProps} from '@settings/_lib/models/audit-log.interface';
 
 const AuditLogChangesModalFooter: React.FC<
 	IAuditLogChangesModalFooterProps

@@ -1,4 +1,4 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, IUseKbFetchResponse} from '@bloovo/web-core/models';
 import {IKbTableHead} from '@bloovo/web-core/ui';
 
 export interface IAuditLogUser {
@@ -59,4 +59,68 @@ export interface IUseAuditLogTable {
 	}[];
 	t: ITranslateFunction;
 	locale: string;
+}
+
+export interface IUseAuditLogChanges {
+	selectedAuditLog: IAuditLog | null;
+	isModalOpen: boolean;
+	isLoading: boolean;
+	openModal: (auditLog: IAuditLog) => void;
+	closeModal: () => void;
+	auditLogWithChanges: IAuditLog | null;
+	handleViewChanges: (auditLog: IAuditLog) => void;
+}
+
+export interface IUseAuditLogTableProps {
+	data?: IAuditLog[];
+	onViewChanges?: (auditLog: IAuditLog) => void;
+}
+
+export interface IUseAuditLogsParams {
+	queryParams?: IAuditLogQueryParams;
+	shouldHitApi?: boolean;
+}
+
+export interface IUseAuditLogsWithPagination
+	extends IUseKbFetchResponse<IAuditLog[]> {
+	handleNextPage: () => void;
+	handlePrevPage: () => void;
+	canGoNext: boolean;
+	canGoPrev: boolean;
+	resetPagination: () => void;
+}
+export interface IAuditLogChangesBodyProps {
+	isLoading: boolean;
+	auditLog: IAuditLog | null;
+	modelChanges: ILogChangeItem[];
+}
+
+export interface IAuditLogChangesContentProps {
+	modelChanges: ILogChangeItem[];
+}
+
+export interface IAuditLogChangesModalFooterProps {
+	onCloseModal: () => void;
+}
+
+export interface IAuditLogChangesModalProps {
+	opened: boolean;
+	onClose: () => void;
+	auditLog: IAuditLog | null;
+	isLoading?: boolean;
+	allowedUserTypes: string[];
+}
+
+export interface IAuditLogPaginationProps {
+	isLoading: boolean;
+	canGoNext: boolean;
+	canGoPrev: boolean;
+	onNext: () => void;
+	onPrev: () => void;
+}
+
+export interface IAuditLogTableProps {
+	data?: IAuditLog[];
+	isLoading?: boolean;
+	onViewChanges?: (auditLog: IAuditLog) => void;
 }

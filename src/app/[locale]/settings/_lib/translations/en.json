@@ -62,15 +62,15 @@
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
 	},
 	"audit_log": {
-		"date_and_time": "Date and Time",
+		"date_and_time": "Date & Time",
 		"user_type": "User Type",
 		"user_name": "User Name",
 		"email_user": "Email User",
-		"addres_ip": "Address IP",
+		"ip_address": "IP Address",
 		"action_type": "Action Type",
 		"module": "Module",
 		"changes": "Changes",
-		"data_will_be_saved_for_one_year": "Data will be saved for one year",
+		"data_will_be_saved_for_one_year": "This data will be saved for one year only",
 		"login_count": "Login Count",
 		"last_login_date": "Last Login Date",
 		"mfa_status": "MFA Status",

@@ -2,11 +2,7 @@
 
 import React from 'react';
 import {Text, Group, Badge, Divider, Flex} from '@mantine/core';
-import {ILogChangeItem} from '../../models/audit-log.interface';
-
-interface IAuditLogChangesContentProps {
-	modelChanges: ILogChangeItem[];
-}
+import {IAuditLogChangesContentProps} from '@settings/_lib/models/audit-log.interface';
 
 const AuditLogChangesContent: React.FC<IAuditLogChangesContentProps> = ({
 	modelChanges

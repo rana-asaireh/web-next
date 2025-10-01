@@ -5,23 +5,11 @@ import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IAuditLog,
-	IAuditLogQueryParams
-} from '../../models/audit-log.interface';
-import {AUDIT_LOG_LINKS} from '../../constants/api';
-import {IUseKbFetchResponse} from '@bloovo/web-core/models';
-
-interface IUseAuditLogsParams {
-	queryParams?: IAuditLogQueryParams;
-	shouldHitApi?: boolean;
-}
-
-interface IUseAuditLogsWithPagination extends IUseKbFetchResponse<IAuditLog[]> {
-	handleNextPage: () => void;
-	handlePrevPage: () => void;
-	canGoNext: boolean;
-	canGoPrev: boolean;
-	resetPagination: () => void;
-}
+	IAuditLogQueryParams,
+	IUseAuditLogsParams,
+	IUseAuditLogsWithPagination
+} from '@settings/_lib/models/audit-log.interface';
+import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 
 export const useAuditLogs = ({
 	queryParams = {},
@@ -80,9 +68,7 @@ export const useAuditLogs = ({
 	};
 
 	const queryString = buildQueryString(mergedQueryParams);
-	// console.log('query string', queryString);
 	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}${queryString}`;
-	// console.log('url', url);
 	const fetchResult = useKbFetch<IAuditLog[]>({
 		url,
 		shouldHitApi

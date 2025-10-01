@@ -1,21 +1,14 @@
 'use client';
 
 import {useState, useCallback} from 'react';
-import {IAuditLog} from '../../models/audit-log.interface';
-import {AUDIT_LOG_LINKS} from '../../constants/api';
+import {
+	IAuditLog,
+	IUseAuditLogChanges
+} from '@settings/_lib/models/audit-log.interface';
+import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log-schema';
-import {getStreamableFileUrl, downloadFile} from '@bloovo/web-core/utils';
-
-interface IUseAuditLogChanges {
-	selectedAuditLog: IAuditLog | null;
-	isModalOpen: boolean;
-	isLoading: boolean;
-	openModal: (auditLog: IAuditLog) => void;
-	closeModal: () => void;
-	auditLogWithChanges: IAuditLog | null;
-	handleViewChanges: (auditLog: IAuditLog) => void;
-}
+import {downloadFile} from '@bloovo/web-core/utils';
 
 export const useAuditLogChanges = (): IUseAuditLogChanges => {
 	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(
@@ -35,7 +28,7 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 
 	const handleExportFile = async (auditLog: IAuditLog) => {
 		if (auditLog.report_file) {
-			const fileUrl = getStreamableFileUrl({id: auditLog.report_file});
+			const fileUrl = `${process.env.NEXT_PUBLIC_API_SERVER}/files?fileKey=${auditLog.report_file}`;
 			if (fileUrl) {
 				await downloadFile({
 					fileUrl,

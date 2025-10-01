@@ -1,16 +1,10 @@
 'use client';
 
-import {Text, Tooltip} from '@mantine/core';
 import {IconEye} from '@tabler/icons-react';
-import {IAuditLog} from '../../models/audit-log.interface';
+import {IAuditLogTableProps} from '@settings/_lib/models/audit-log.interface';
 import {KbTable, KbCardActionButton} from '@bloovo/web-core/ui';
-import {useAuditLogTable} from '../../hooks/audit-log/use-audit-log-table';
-
-interface IAuditLogTableProps {
-	data?: IAuditLog[];
-	isLoading?: boolean;
-	onViewChanges?: (auditLog: IAuditLog) => void;
-}
+import {useAuditLogTable} from '@settings/_lib/hooks/audit-log/use-audit-log-table';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 	data,
@@ -28,127 +22,113 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 				{
 					key: 'date_time',
 					value: (
-						<Tooltip label={formattedDate}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{formattedDate}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={formattedDate}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{formattedDate}
+						</KbTruncatedText>
 					)
 				},
 				{
 					key: 'user_type',
 					value: (
-						<Tooltip label={auditLog.user?.type || '--'}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{auditLog.user?.type || '--'}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={auditLog.user?.type || '--'}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{auditLog.user?.type || '--'}
+						</KbTruncatedText>
 					)
 				},
 				{
 					key: 'user_name',
 					value: (
-						<Tooltip label={auditLog.user?.full_name || '--'}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{auditLog.user?.full_name || '--'}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={auditLog.user?.full_name || '--'}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{auditLog.user?.full_name || '--'}
+						</KbTruncatedText>
 					)
 				},
 				{
 					key: 'email',
 					value: (
-						<Tooltip label={auditLog.user?.email || '--'}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{auditLog.user?.email || '--'}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={auditLog.user?.email || '--'}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{auditLog.user?.email || '--'}
+						</KbTruncatedText>
 					)
 				},
 				{
 					key: 'ip_address',
 					value: (
-						<Tooltip label={auditLog.ip || '--'}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{auditLog.ip || '--'}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={auditLog.ip || '--'}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{auditLog.ip || '--'}
+						</KbTruncatedText>
 					)
 				},
 				{
 					key: 'action_type',
 					value: (
-						<Tooltip label={t(auditLog.operation)}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{t(auditLog.operation)}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={t(auditLog.operation)}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{t(auditLog.operation)}
+						</KbTruncatedText>
 					)
 				},
 				{
 					key: 'module',
 					value: (
-						<Tooltip label={moduleName}>
-							<Text
-								size="16px"
-								c="success"
-								style={{
-									whiteSpace: 'nowrap',
-									overflow: 'hidden',
-									textOverflow: 'ellipsis'
-								}}
-							>
-								{moduleName}
-							</Text>
-						</Tooltip>
+						<KbTruncatedText
+							tooltipText={moduleName}
+							textSchema={{
+								size: '16px',
+								c: 'misc.4',
+								maw: 150,
+								miw: 150
+							}}
+						>
+							{moduleName}
+						</KbTruncatedText>
 					)
 				},
 				{

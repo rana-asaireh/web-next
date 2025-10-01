@@ -1,12 +1,10 @@
 import {useTranslations, useLocale} from 'next-intl';
-import {IAuditLog, IUseAuditLogTable} from '../../models/audit-log.interface';
+import {
+	IUseAuditLogTable,
+	IUseAuditLogTableProps
+} from '@settings/_lib/models/audit-log.interface';
 import {IKbTableHead} from '@bloovo/web-core/ui';
 import {formatDate, getMeridiemTime} from '@bloovo/web-core/utils';
-
-interface IUseAuditLogTableProps {
-	data?: IAuditLog[];
-	onViewChanges?: (auditLog: IAuditLog) => void;
-}
 
 export const useAuditLogTable = ({
 	data,
@@ -35,32 +33,27 @@ export const useAuditLogTable = ({
 		return `${formattedDate} ${formattedTime}`;
 	};
 
-	// Table header configuration
 	const tableHead: IKbTableHead = [
 		{key: 'date_time', value: t('date_and_time')},
 		{key: 'user_type', value: t('user_type')},
 		{key: 'user_name', value: t('user_name')},
 		{key: 'email', value: t('email_user')},
-		{key: 'ip_address', value: t('addres_ip')},
+		{key: 'ip_address', value: t('ip_address')},
 		{key: 'action_type', value: t('action_type')},
 		{key: 'module', value: t('module')},
 		{key: 'changes', value: t('changes')}
 	];
 
-	// Transform audit log data to processed data
 	const processedData =
 		data?.map((auditLog) => {
-			// Format the date as "28 September, 2025 12:33 PM"
 			const formattedDate = auditLog.created_at
 				? formatDateTimeCustom(auditLog.created_at.toString(), locale)
 				: '--';
 
-			// Format the module name (handle report_name if present)
 			const moduleName = auditLog.report_name
 				? `${auditLog.object_name} - ${t(auditLog.report_name)}`
 				: auditLog.object_name;
 
-			// Handle View Changes button click
 			const handleViewChanges = () => {
 				if (onViewChanges) {
 					onViewChanges(auditLog);

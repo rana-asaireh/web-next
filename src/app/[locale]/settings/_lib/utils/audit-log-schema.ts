@@ -1,11 +1,6 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	InputSchema,
-	IKbPrimaryFiltersSchema,
-	KbDropdownByApi
-} from '@bloovo/web-core/ui';
-import {AUDIT_LOG_LINKS} from '../constants/api';
+import {InputSchema, IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -39,15 +34,6 @@ export const getAuditLogFilterSchema = ({
 	t: ITranslateFunction;
 }): IKbPrimaryFiltersSchema[] => {
 	const baseFilters: IKbPrimaryFiltersSchema[] = [
-		{
-			name: 'module',
-			accordianLabel: 'module',
-			inputType: INPUT_TYPE.SELECT,
-			isFilterInput: true,
-			size: 'xs',
-			component: KbDropdownByApi,
-			fetchByApi: {api: AUDIT_LOG_LINKS.GET_AUDIT_MODULES}
-		},
 		{
 			name: 'date_from',
 			accordianLabel: 'date_from',

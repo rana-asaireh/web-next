@@ -2,19 +2,14 @@
 
 import React, {useState, useEffect} from 'react';
 import {useTranslations} from 'next-intl';
-import {IAuditLog, ILogChangeItem} from '../../models/audit-log.interface';
+import {
+	IAuditLogChangesModalProps,
+	ILogChangeItem
+} from '@settings/_lib/models/audit-log.interface';
 import {formatDate} from '@bloovo/web-core/utils';
 import {KbModal} from '@bloovo/web-core/ui';
 import AuditLogChangesModalFooter from './audit-log-changes-modal-footer';
 import AuditLogChangesBody from './audit-log-changes-body';
-
-interface IAuditLogChangesModalProps {
-	opened: boolean;
-	onClose: () => void;
-	auditLog: IAuditLog | null;
-	isLoading?: boolean;
-	allowedUserTypes: string[];
-}
 
 const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 	opened,
@@ -114,14 +109,20 @@ const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 	};
 
 	const formatDateValue = (
-		data: string | number | null
-	): string | number | null => {
+		data: string | number | boolean | Date | undefined | null
+	): string | number | boolean | Date | undefined | null => {
 		if (
 			typeof data === 'string' &&
-			data.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/)
+			/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(data)
 		) {
 			return formatDate({
 				dateString: new Date(data),
+				locale: 'en'
+			});
+		}
+		if (data instanceof Date) {
+			return formatDate({
+				dateString: data,
 				locale: 'en'
 			});
 		}
