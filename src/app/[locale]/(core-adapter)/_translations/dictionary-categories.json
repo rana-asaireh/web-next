@@ -70,10 +70,10 @@
 			"key": "delegation_transactions",
 			"translations": {
 				"EN": {
-					"name": "delegation_transactions"
+					"name": "Delegation Transactions"
 				},
 				"AR": {
-					"name": "delegation_transactions"
+					"name": "معاملات التفويض"
 				}
 			}
 		},
@@ -246,10 +246,10 @@
 			"key": "privacy_and_policy_page",
 			"translations": {
 				"EN": {
-					"name": "privacy_and_policy_page"
+					"name": "Privacy & Policy Page"
 				},
 				"AR": {
-					"name": "privacy_and_policy_page"
+					"name": "صفحة الخصوصية والسياسة"
 				}
 			}
 		},
@@ -323,10 +323,10 @@
 			"key": "talent_hub",
 			"translations": {
 				"EN": {
-					"name": "talent_hub"
+					"name": "Talent Hub"
 				},
 				"AR": {
-					"name": "talent_hub"
+					"name": "مركز المواهب"
 				}
 			}
 		},
@@ -356,10 +356,10 @@
 			"key": "terms_page",
 			"translations": {
 				"EN": {
-					"name": "terms_page"
+					"name": "Terms & Conditions Page"
 				},
 				"AR": {
-					"name": "terms_page"
+					"name": "صفحة الشروط والأحكام"
 				}
 			}
 		},
