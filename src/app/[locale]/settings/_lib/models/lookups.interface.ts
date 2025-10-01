@@ -192,8 +192,8 @@ export interface IUseCountryDependentLookupsReturn {
 	rightTitle: string;
 	selectedCountry: {item: ILookup | null};
 	queryString: string;
-	selectedLookupValue: string | null;
-	setSelectedLookupValue: (value: string | null) => void;
+	selectedLookupValue: LookupsValues | null;
+	setSelectedLookupValue: (value: LookupsValues | null) => void;
 	onSelectCountry: ({item}: {item: ILookup}) => void;
 }
 

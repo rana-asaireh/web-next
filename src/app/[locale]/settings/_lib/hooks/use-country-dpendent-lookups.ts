@@ -11,7 +11,7 @@ import {
 	IUseCountryDependentLookupsReturn
 } from '@settings/_lib/models/lookups.interface';
 import {BASE_LOOKUPS_API_LINK} from '../constants/api';
-import {LookupsType} from '../models/lookups.type';
+import {LookupsType, LookupsValues} from '../models/lookups.type';
 
 const useCountryDependentLookups = ({
 	searchParams,
@@ -27,9 +27,8 @@ const useCountryDependentLookups = ({
 	const [selectedCountry, setSelectedCountry] = useState<{
 		item: ILookup | null;
 	}>({item: null});
-	const [selectedLookupValue, setSelectedLookupValue] = useState<
-		string | null
-	>('countries');
+	const [selectedLookupValue, setSelectedLookupValue] =
+		useState<LookupsValues | null>('countries');
 
 	// Countries list url
 	const countriesUrl = useMemo(() => {

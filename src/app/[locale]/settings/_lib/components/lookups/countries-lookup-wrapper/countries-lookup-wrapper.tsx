@@ -119,7 +119,9 @@ const CountriesLookupWrapper = ({
 						pages={dependentPages}
 						page={dependentPage || 1}
 						onItemClick={() => {
-							setSelectedLookupValue(dependentMode);
+							setSelectedLookupValue(
+								dependentMode as LookupsValues
+							);
 						}}
 						onClickAddButton={() => setShowAddModal(true)}
 						onClickEditButton={({item}) => {
