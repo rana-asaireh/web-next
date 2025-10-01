@@ -25,7 +25,7 @@ const DropdownStatusSearch = ({
 		name,
 		defaultSelectedValue
 	});
-	const t = useTranslations();
+	const t = useTranslations('settings');
 	useGlobalStateQueryParams({
 		pathname: usePathname(),
 		searchParams: useSearchParams()
