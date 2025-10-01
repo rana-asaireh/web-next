@@ -64,7 +64,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ALERT_TEMPLATES: '/admin/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS: '/settings/dynamic-documents',
-	DYNAMIC_DOCUMENTS_CREATE: '/admin/dynamic-documents/create',
+	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
 	DYNAMIC_DOCUMENTS_UPDATE: (documentId: string): string =>
 		`/admin/dynamic-documents/update/${documentId}`,
 	STAGES_BUILDER: '/admin/stages-builder',

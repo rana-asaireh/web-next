@@ -11,6 +11,7 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useSWRConfig} from 'swr';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
@@ -65,7 +66,11 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 				.requiredPermissions || []
 	};
 	const handleCreate = () => {
-		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE);
+		router.push(
+			getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE
+			})
+		);
 	};
 
 	return {

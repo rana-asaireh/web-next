@@ -25,6 +25,8 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  *   onClickDeleteButton={handleDelete}
  *   hasPermission={hasEditPermission}
  *   isAllowedUserTypeToPerformAction={isUserAllowed}
+ *   requiredPermissions={['edit', 'delete']}
+ *   allowedUserTypes={['admin', 'editor']}
  * />
  * ```
  *
@@ -96,6 +98,7 @@ export const KbListSecondaryCard = ({
 			onClickEditButton={onClickEditButton}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
+			wrapperRadius="lg"
 		/>
 	);
 };
