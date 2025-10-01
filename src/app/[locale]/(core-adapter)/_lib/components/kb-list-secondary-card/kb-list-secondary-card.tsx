@@ -90,6 +90,7 @@ export const KbListSecondaryCard = ({
 			onClickEditButton={onClickEditButton}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
+			wrapperRadius="lg"
 		/>
 	);
 };
