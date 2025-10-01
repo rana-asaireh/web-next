@@ -1,8 +1,8 @@
-import AddLookupsItemForm from '../components/lookups/lookups-add-item-form/lookups-add-item-form';
-import EditLookupsItemForm from '../components/lookups/lookups-edit-item-form/lookups-edit-item-form';
+import DefaultAddLookupsItemFormModal from '../components/lookups/default-lookups-add-item-form-modal/default-lookups-add-item-form-modal';
+import DefaultEditLookupsItemFormModal from '../components/lookups/default-lookups-edit-item-form-modal/default-lookups-edit-item-form-modal';
 import LookupsSubmitFormWithMap from '../components/lookups/lookups-submit-form/lookups-submit-form-with-map';
 import {
-	getLookupSchemaBaseForm,
+	getDefaultLookupSchemaBaseForm,
 	getExperienceLevelSchema,
 	getAgeGroupSchema,
 	getSkillsSchema,
@@ -27,16 +27,17 @@ import ExperienceLevelsListWrapper from '../components/lookups/experience-levels
 import SkillsLookupsListWrapper from '../components/lookups/skills-lookups-list-wrapper/skills-lookups-list-wrapper';
 import CertificationsLookupsListWrapper from '../components/lookups/certifications-lookups-list-wrapper/certifications-lookups-list-wrapper';
 import DefaultLookupsSubmitForm from '../components/lookups/lookups-submit-form/default-lookups-submit-form';
-import {COMMON_LOOKUPS_FIELDS} from './constants';
+import {COMMON_LOOKUPS_FIELDS} from './lookups.routes.contstants';
 
+// TODO: to be removed in lookups permissions ticket
 export const PERMISSIONS = {add: [], edit: [], deleteRestore: []};
 
 export const SHOW_ON_MAP_KEY = 'show_on_map';
 
 // Base reusable UI config (no schema here)
 const SHARED_LOOKUPS_COMPONENTS = {
-	AddLookupFormComponent: AddLookupsItemForm,
-	EditLookupFormComponent: EditLookupsItemForm,
+	AddLookupFormComponent: DefaultAddLookupsItemFormModal,
+	EditLookupFormComponent: DefaultEditLookupsItemFormModal,
 	SubmitLookupFormComponent: DefaultLookupsSubmitForm,
 	LookupListComponentWrapper: DefaultLookupsListWrapper
 };
@@ -49,19 +50,19 @@ const SHARED_LOOKUPS = {
 		name: COMMON_LOOKUPS_FIELDS.SECTORS,
 		translationKey: 'sectors',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.COUNTRIES_AND_CITIES]: {
 		name: COMMON_LOOKUPS_FIELDS.COUNTRIES_AND_CITIES,
 		translationKey: 'country',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS]: {
 		name: COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS,
 		translationKey: 'educational_levels',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm,
+		formInputsSchema: getDefaultLookupSchemaBaseForm,
 		LookupListComponentWrapper: EducationalLevelsListWrapper
 	},
 	[COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL]: {
@@ -124,7 +125,7 @@ const JOB_POST_SPECIAL = {
 		name: 'departments',
 		translationKey: 'departments',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	benefits: {
 		name: 'benefits',
@@ -156,19 +157,19 @@ const JOB_POST_SPECIAL = {
 		name: 'contract-types',
 		translationKey: 'contract_types',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	'contract-periods': {
 		name: 'contract-periods',
 		translationKey: 'contract_periods',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	'job-types': {
 		name: 'job-types',
 		translationKey: 'job_types',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
@@ -192,7 +193,7 @@ const JOB_SEEKER_SPECIAL = {
 		name: 'universities',
 		translationKey: 'universities',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getLookupSchemaBaseForm
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	'study-majors': {
 		name: 'study-majors',
@@ -270,3 +271,6 @@ export const LOOKUPS_VALUES_CONFIG = {
 		...JOB_SEEKER_SPECIAL
 	}
 };
+
+export const EN_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+export const AR_ALPHABET = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');

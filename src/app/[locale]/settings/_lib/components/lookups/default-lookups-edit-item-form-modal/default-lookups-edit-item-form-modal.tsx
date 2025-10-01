@@ -2,59 +2,60 @@
 
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
 import useLookupItemActions from '@settings/_lib/hooks/use-lookup-item-actions';
-import {Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
+import DefaultLookupsSubmitForm from '../default-lookups-submit-form/default-lookups-submit-form';
 
-const AddLookupsItemForm = ({
+const DefaultEditLookupsItemFormModal = ({
 	close,
 	t,
 	formInputsSchema,
 	SubmitLookupFormComponent,
 	opened,
+	item,
 	lookupType,
-	title,
-	normalizeLookupValue,
-	modalHeaderTranslationKey
+	normalizeLookupValue
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
 		lookupType: lookupType as LookupsType
 	});
-	const {addItem, loading, error} = useLookupItemActions({
-		t,
-		close,
+	const {editItem, loading, error} = useLookupItemActions({
+		item,
 		schema: schemaForm,
-		normalizeValue: normalizeLookupValue
+		normalizeValue: normalizeLookupValue,
+		t,
+		close
 	});
 
 	const methods = useZodForm({
-		inputSchema: schemaForm
+		inputSchema: schemaForm,
+		defaultValues: {
+			...item,
+			_id: item?._id,
+			show_on_map: item?.show_on_map ? [SHOW_ON_MAP_KEY] : []
+		}
 	});
 
-	const handleAddLookupItem = async (
+	const handleEditLookupItem = async (
 		fieldData: FieldValues
 	): Promise<void> => {
-		await addItem({fieldData});
+		await editItem({id: fieldData._id, fieldData});
 	};
 
 	return (
 		<FormProvider {...methods}>
 			<KbModal
 				modalSchema={{
-					disabled: loading,
-					submitLabel: t('submit'),
+					submitLabel: t('save_changes'),
 					closeLabel: t('cancel'),
 					closeIcon: true,
-					title: t('create_new', {
-						value: t(title || modalHeaderTranslationKey || '')
-					}),
+					title: t('update'),
 					growSubmitButtons: false
 				}}
 				isModalFooterDisabled={loading}
@@ -62,24 +63,19 @@ const AddLookupsItemForm = ({
 				setOpened={close}
 				onCloseModal={close}
 				onSubmitClick={methods.handleSubmit(
-					handleAddLookupItem,
+					handleEditLookupItem,
 					handleFormErrors
 				)}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 			>
-				<Stack>
-					<SubmitLookupFormComponent schemaForm={schemaForm} />
-					{error?.message && (
-						<KbBlockquoteMessage>
-							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-								{error.message}
-							</Text>
-						</KbBlockquoteMessage>
-					)}
-				</Stack>
+				<DefaultLookupsSubmitForm
+					schemaForm={schemaForm}
+					SubmitLookupFormComponent={SubmitLookupFormComponent}
+					error={error}
+				/>
 			</KbModal>
 		</FormProvider>
 	);
 };
 
-export default AddLookupsItemForm;
+export default DefaultEditLookupsItemFormModal;

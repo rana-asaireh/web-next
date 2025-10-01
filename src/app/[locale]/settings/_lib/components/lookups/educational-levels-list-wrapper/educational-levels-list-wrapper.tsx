@@ -31,7 +31,7 @@ const EducationalLevelsListWrapper = ({
 		lookupDocsList,
 		items,
 		setItems,
-		buildSharedProps
+		buildLookupItemSharedProps
 	} = useLookupListWrapper({
 		searchParams,
 		icon,
@@ -117,7 +117,9 @@ const EducationalLevelsListWrapper = ({
 										</Flex>
 										<Divider orientation="vertical" />
 										<KbListSecondaryCard
-											{...buildSharedProps({item})}
+											{...buildLookupItemSharedProps({
+												item
+											})}
 										/>
 									</Flex>
 								</LookupsCustomItemCard>

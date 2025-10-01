@@ -5,11 +5,9 @@ import {JOBS_GUARD} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {IGuards} from './models/guard.interface';
-import {
-	LOOKUPS_VALUES_ROUTES,
-	SETTINGS_ROUTES
-} from '@settings/_lib/constants/routes.constants';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 // those are routes that can be accessed without authentication
 // also if the user is authenticated and try to access those routes we will redirect them to their default route

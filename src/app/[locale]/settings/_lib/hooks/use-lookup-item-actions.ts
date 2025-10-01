@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, useMemo} from 'react';
+import {useState} from 'react';
 import {useParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {
@@ -21,8 +21,8 @@ import {LookupsType, LookupsValues} from '../models/lookups.type';
 const useLookupItemActions = ({
 	item,
 	schema,
-	normalizeValue,
 	listOrder = 'created_at:desc',
+	normalizeValue,
 	t,
 	close
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
@@ -31,19 +31,7 @@ const useLookupItemActions = ({
 		{};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
-	const url = useMemo(
-		() => `/${normalizeValue || lookupValue}`,
-		[lookupValue, normalizeValue]
-	);
-	const revalidateUrl = useMemo(() => {
-		const typeParam = lookupType ? `type=${lookupType}&limit=50` : '';
 
-		return `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${listOrder}`;
-	}, [lookupValue, lookupType, listOrder]);
-
-	/**
-	 * Add new item
-	 */
 	const addItem = async ({
 		fieldData
 	}: {
@@ -58,13 +46,21 @@ const useLookupItemActions = ({
 			});
 			removeEmptyFields({data: fieldData});
 
-			await kbFetch(`${url}?type=${lookupType}`, {
-				method: 'POST',
-				body: JSON.stringify(payload)
-			});
+			await kbFetch(
+				SETTINGS_LOOKUPS_API_LINKS.ADD_LOOKUP({
+					lookupType,
+					lookupValue: normalizeValue || lookupValue
+				}),
+				{
+					method: 'POST',
+					body: JSON.stringify(payload)
+				}
+			);
 
 			await revalidateLookupsList({
-				url: revalidateUrl
+				lookupType,
+				lookupValue,
+				listOrder
 			});
 
 			showSuccessToast({message: t('added_successfully')});
@@ -76,9 +72,6 @@ const useLookupItemActions = ({
 		}
 	};
 
-	/**
-	 * Edit existing item
-	 */
 	const editItem = async ({
 		id,
 		fieldData
@@ -95,13 +88,22 @@ const useLookupItemActions = ({
 			});
 			removeEmptyFields({data: fieldData});
 
-			await kbFetch(`${url}/${id}?type=${lookupType}`, {
-				method: 'PUT',
-				body: JSON.stringify({...payload, order: item?.order})
-			});
+			await kbFetch(
+				SETTINGS_LOOKUPS_API_LINKS.EDIT_LOOKUP({
+					id,
+					lookupType,
+					lookupValue: normalizeValue || lookupValue
+				}),
+				{
+					method: 'PUT',
+					body: JSON.stringify({...payload, order: item?.order})
+				}
+			);
 
 			await revalidateLookupsList({
-				url: revalidateUrl
+				lookupType,
+				lookupValue,
+				listOrder
 			});
 
 			showSuccessToast({message: t('updated_successfully')});
@@ -113,9 +115,6 @@ const useLookupItemActions = ({
 		}
 	};
 
-	/**
-	 * Delete / Restore item
-	 */
 	const deleteItem = async ({
 		id,
 		restore = false
@@ -126,12 +125,19 @@ const useLookupItemActions = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			const deleteUrl = `${url}/${id}?type=${lookupType}&_restore=${Boolean(restore)}`;
+			const deleteUrl = SETTINGS_LOOKUPS_API_LINKS.DELETE_LOOKUP({
+				id,
+				lookupType,
+				lookupValue: normalizeValue || lookupValue,
+				restore: Boolean(restore)
+			});
 
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 
 			await revalidateLookupsList({
-				url: revalidateUrl
+				lookupType,
+				lookupValue,
+				listOrder
 			});
 
 			showSuccessToast({
@@ -146,7 +152,7 @@ const useLookupItemActions = ({
 		}
 	};
 
-	return {addItem, editItem, deleteItem, loading, error, url};
+	return {addItem, editItem, deleteItem, loading, error};
 };
 
 export default useLookupItemActions;

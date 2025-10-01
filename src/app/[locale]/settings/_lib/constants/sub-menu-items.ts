@@ -3,11 +3,6 @@
 import {
 	USERS_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
-	LOOKUPS_VALUES_ROUTES,
-	JOB_SEEKER_LOOKUPS_ROUTES,
-	JOB_POST_LOOKUPS_ROUTES,
-	INTERNAL_DATABASE_LOOKUPS_ROUTES,
-	MULTI_EMPLOYER_LOOKUPS_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
@@ -29,6 +24,12 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {
+	JOB_POST_LOOKUPS_ROUTES,
+	JOB_SEEKER_LOOKUPS_ROUTES,
+	LOOKUPS_VALUES_ROUTES,
+	MULTI_EMPLOYER_LOOKUPS_ROUTES
+} from './lookups.routes.contstants';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -121,7 +122,6 @@ export const getSettingsSideMenuLinks = ({
 			routesToActivate: [
 				LOOKUPS_VALUES_ROUTES.JOB_SEEKER,
 				LOOKUPS_VALUES_ROUTES.JOB_POST,
-				LOOKUPS_VALUES_ROUTES.INTERNAL_DATABASE,
 				LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER
 			],
 			...SETTINGS_LOOKUPS_PERMISSIONS.canViewLookupsValuesPage({
@@ -153,21 +153,6 @@ export const getSettingsSideMenuLinks = ({
 							t,
 							websiteSettings
 						})
-					]
-				},
-				{
-					label: t('internal_database'),
-					routesToActivate: [
-						`${LOOKUPS_VALUES_ROUTES.INTERNAL_DATABASE}/*`
-					],
-					...SETTINGS_LOOKUPS_PERMISSIONS.canViewInternalDatabasePage(
-						{
-							user,
-							websiteSettings
-						}
-					),
-					subItems: [
-						...getSettingsInternalDatabaseDropdownRoutes({t})
 					]
 				},
 				{
@@ -748,75 +733,6 @@ export const getSettingsJobPostDropdownRoutes = ({
 		label: t('contract_periods'),
 		route: JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS,
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS],
-		isVisible: true
-	}
-];
-
-export const getSettingsInternalDatabaseDropdownRoutes = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): INavItem[] => [
-	{
-		label: t('current_statuses'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.CURRENT_STATUSES,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.CURRENT_STATUSES],
-		isVisible: true
-	},
-	{
-		label: t('performance_results'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.PERFORMANCE_RESULTS,
-		routesToActivate: [
-			INTERNAL_DATABASE_LOOKUPS_ROUTES.PERFORMANCE_RESULTS
-		],
-		isVisible: true
-	},
-	{
-		label: t('key_talents'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.KEY_TALENTS,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.KEY_TALENTS],
-		isVisible: true
-	},
-	{
-		label: t('categories'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.CATEGORIES,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.CATEGORIES],
-		isVisible: true
-	},
-	{
-		label: t('products'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.PRODUCTS,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.PRODUCTS],
-		isVisible: true
-	},
-	{
-		label: t('specialties'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.SPECIALTIES,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.SPECIALTIES],
-		isVisible: true
-	},
-	{
-		label: t('project_fields'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.PROJECT_FIELDS,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.PROJECT_FIELDS],
-		isVisible: true
-	},
-	{
-		label: t('project_subfields'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.PROJECT_SUBFIELDS,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.PROJECT_SUBFIELDS],
-		isVisible: true
-	},
-	{
-		label: t('specialties-types'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.SPECIALTIES_TYPES,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.SPECIALTIES_TYPES],
-		isVisible: true
-	},
-	{
-		label: t('specialties-levels'),
-		route: INTERNAL_DATABASE_LOOKUPS_ROUTES.SPECIALTIES_LEVELS,
-		routesToActivate: [INTERNAL_DATABASE_LOOKUPS_ROUTES.SPECIALTIES_LEVELS],
 		isVisible: true
 	}
 ];

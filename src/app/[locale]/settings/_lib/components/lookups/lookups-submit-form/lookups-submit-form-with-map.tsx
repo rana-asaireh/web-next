@@ -25,6 +25,8 @@ const LookupsSubmitFormWithMap = ({
 	const showOnMap = watch(SHOW_ON_MAP_KEY) || [];
 
 	// Split schemas into "all except last" and "last"
+	// assuming the last schema is shown on map input
+	// to be able to show the search button next to it
 	const restSchemas = schemaForm.slice(0, -1);
 	const mapInputSchema = schemaForm[schemaForm.length - 1];
 

@@ -28,6 +28,7 @@ export type LookupsType = 'job_post' | 'job_seeker' | 'employer';
 export type LookupsValues =
 	| 'sectors'
 	| 'countries'
+	| 'cities'
 	| 'educational-levels'
 	| 'experience-levels'
 	| 'genders'

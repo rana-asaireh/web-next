@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Card, Divider, Flex, Grid, GridCol, Stack} from '@mantine/core';
+import {Box, Card, Divider, Flex, SimpleGrid, Stack} from '@mantine/core';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {
 	ILookupListWrapperProps,
@@ -33,20 +33,21 @@ const CustomLookupListWrapper = ({
 	onClickDeleteButton,
 	onItemClick
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {queryString, url, buildSharedProps} = useCustomLookupListWrapper({
-		searchParams,
-		icon,
-		requiredPermissions,
-		withActions,
-		withBorder,
-		t,
-		onClickEditButton,
-		onClickDeleteButton
-	});
+	const {queryString, url, buildLookupItemSharedProps} =
+		useCustomLookupListWrapper({
+			searchParams,
+			icon,
+			requiredPermissions,
+			withActions,
+			withBorder,
+			t,
+			onClickEditButton,
+			onClickDeleteButton
+		});
 
 	return (
-		<Card p={0}>
-			<Stack>
+		<Card p={0} bga="transparent">
+			<Stack gap={0}>
 				<LookupsSecondaryListHeader
 					searchKey={searchKey}
 					statusKey={statusKey}
@@ -56,13 +57,15 @@ const CustomLookupListWrapper = ({
 					t={t}
 					onClickAddButton={onClickAddButton}
 				/>
-				<Divider />
+				<Divider pb="sm" />
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
-						<Grid gutter="sm">
+						<SimpleGrid
+							cols={{base: 1, lg: span ?? 1}}
+							spacing="xs"
+						>
 							{items.map((item: ILookup) => (
-								<GridCol
-									span={{base: span ?? 12}}
+								<Box
 									key={item._id}
 									onClick={
 										onItemClick
@@ -76,13 +79,13 @@ const CustomLookupListWrapper = ({
 									}
 								>
 									<KbListSecondaryCard
-										{...buildSharedProps({item})}
+										{...buildLookupItemSharedProps({item})}
 										background={background}
 									/>
 									{!span && <Divider />}
-								</GridCol>
+								</Box>
 							))}
-						</Grid>
+						</SimpleGrid>
 					)}
 				</Stack>
 

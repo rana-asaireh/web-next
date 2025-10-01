@@ -1,7 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
-	LOOKUPS_VALUES_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
@@ -11,6 +10,7 @@ import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/a
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessLookupsSettings} from '../lookups/[lookupType]/_guards/gaurd';
+import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>

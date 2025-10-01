@@ -65,25 +65,6 @@ export const SETTINGS_LOOKUPS_PERMISSIONS = {
 			isVisible: !!enable_contract_type
 		};
 	},
-	canViewInternalDatabasePage: ({
-		user,
-		websiteSettings
-	}: {
-		user: IUserFullData;
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
-		const {permissions} = user || {};
-		const {internal_database} = websiteSettings || {};
-
-		return {
-			isVisible:
-				!!internal_database &&
-				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.DROPDOWN_LIST],
-					userPermissions: permissions || []
-				})
-		};
-	},
 	canViewMultiEmployerSettingsPage: ({
 		user
 	}: {

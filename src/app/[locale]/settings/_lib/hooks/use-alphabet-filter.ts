@@ -3,7 +3,7 @@
 import {useState, useCallback, useEffect, useMemo} from 'react';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {useLocale} from 'next-intl';
-import {AR_ALPHABET, EN_ALPHABET} from '../constants/constants';
+import {AR_ALPHABET, EN_ALPHABET} from '../constants/lookups.constant';
 
 export const useAlphabetFilter = (): {
 	alphabet: string[];

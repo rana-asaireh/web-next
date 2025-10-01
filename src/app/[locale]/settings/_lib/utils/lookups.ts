@@ -19,6 +19,7 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {ReactNode} from 'react';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
+import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 
 export const getLookupsItemConfig = ({
 	lookupType,
@@ -96,11 +97,16 @@ export const formatLookupPayload = ({
 };
 
 export const revalidateLookupsList = async ({
-	url
+	lookupType,
+	lookupValue,
+	listOrder = 'created_at:desc'
 }: {
-	url?: string;
+	lookupType: LookupsType;
+	lookupValue: LookupsValues;
+	listOrder?: string;
 }): Promise<void> => {
-	await mutate(url);
+	const revalidateUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType, lookupValue})}&sort=${listOrder}&limit=50`;
+	await mutate(revalidateUrl);
 };
 
 /**

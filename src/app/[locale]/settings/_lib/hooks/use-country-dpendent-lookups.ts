@@ -10,7 +10,7 @@ import {
 	IUseCountryDependentLookupsProps,
 	IUseCountryDependentLookupsReturn
 } from '@settings/_lib/models/lookups.interface';
-import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
+import {BASE_LOOKUPS_API_LINK} from '../constants/api';
 import {LookupsType} from '../models/lookups.type';
 
 const useCountryDependentLookups = ({
@@ -22,13 +22,6 @@ const useCountryDependentLookups = ({
 	t
 }: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
-	const typeParam = (() => {
-		const base = lookupType;
-		// If you always want universities to use job_seeker:
-		if (dependentMode === 'universities') return 'job_seeker';
-
-		return base || 'job_seeker';
-	})();
 
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const [selectedCountry, setSelectedCountry] = useState<{
@@ -36,14 +29,14 @@ const useCountryDependentLookups = ({
 	}>({item: null});
 	const [selectedLookupValue, setSelectedLookupValue] = useState<
 		string | null
-	>(null);
+	>('countries');
 
-	// Countries list
+	// Countries list url
 	const countriesUrl = useMemo(() => {
-		const base = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/countries?type=${typeParam}`;
+		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc&limit=50`;
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
-	}, [typeParam, queryString]);
+	}, [lookupType, queryString]);
 
 	const {
 		data: countriesData,
@@ -56,43 +49,69 @@ const useCountryDependentLookups = ({
 
 	const countries = countriesData?.docs ?? [];
 
+	/**
+	 * Remaps a query parameter from a custom key to a standardized target key.
+	 *
+	 * Example:
+	 *   remapParam({ params, key: "cities_page", targetKey: "page" });
+	 *   - Removes any existing "page"
+	 *   - Checks if "cities_page" exists
+	 *   - If found, deletes "cities_page" and sets its value to "page"
+	 *
+	 * This ensures the final query string always uses the standard targetKey
+	 * while safely handling duplicates or conflicts.
+	 */
+	const remapParam = ({
+		params,
+		key,
+		targetKey
+	}: {
+		params: URLSearchParams;
+		key: string;
+		targetKey: string;
+	}) => {
+		// always remove the generic key first
+		params.delete(targetKey);
+
+		const value = params.get(key);
+		if (value) {
+			params.delete(key);
+			params.set(targetKey, value);
+		}
+	};
+
 	// Dependent list (cities/universities) – loaded when a country is selected
 	const selectedId = selectedCountry?.item?._id;
-	const dependentUrl = useMemo(() => {
+	const dependentLookupUrl = useMemo(() => {
 		if (!selectedId) return '';
 
-		const base = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${dependentMode}?type=${typeParam}&country=${selectedId}`;
+		const base = `${BASE_LOOKUPS_API_LINK}/${dependentMode}?type=${lookupType}&country=${selectedId}`;
 
 		if (!queryString) return base;
 
 		// Parse the query string safely
 		const params = new URLSearchParams(queryString);
 
-		// Remove generic page (avoid conflicts)
-		params.delete('page');
+		// remap pageKey -> page
+		remapParam({
+			params,
+			key: pageKey as string,
+			targetKey: 'page'
+		});
 
-		// Extract custom page key (like cities_page)
-		const customPage = params.get(pageKey as string);
-		if (customPage) {
-			params.delete(pageKey as string);
-			params.set('page', customPage);
-		}
+		// remap searchKey -> search
+		remapParam({
+			params,
+			key: searchKey as string,
+			targetKey: 'search'
+		});
 
-		// Remove generic search then map custom searchKey -> search
-		params.delete('search');
-		const customSearch = params.get(searchKey as string);
-		if (customSearch) {
-			params.delete(searchKey as string);
-			params.set('search', customSearch);
-		}
-
-		// Remove generic record_status then map custom statusKey -> record_status
-		params.delete('record_status');
-		const customStatus = params.get(statusKey as string);
-		if (customStatus) {
-			params.delete(statusKey as string);
-			params.set('record_status', customStatus);
-		}
+		// remap statusKey -> record_status
+		remapParam({
+			params,
+			key: statusKey as string,
+			targetKey: 'record_status'
+		});
 
 		const finalQuery = params.toString();
 
@@ -100,7 +119,7 @@ const useCountryDependentLookups = ({
 	}, [
 		selectedId,
 		dependentMode,
-		typeParam,
+		lookupType,
 		queryString,
 		pageKey,
 		searchKey,
@@ -109,18 +128,15 @@ const useCountryDependentLookups = ({
 
 	const {data: dependentData, isLoading: dependentLoading} =
 		useKbFetch<ILookups>({
-			url: dependentUrl,
+			url: dependentLookupUrl,
 			shouldHitApi: !!selectedId
 		});
 
 	const dependentDocs = dependentData?.docs ?? [];
 
-	// Titles
-	const leftTitle = t?.('country') ?? 'Country';
-	const rightTitle =
-		dependentMode === 'cities'
-			? (t?.('city') ?? 'City')
-			: (t?.('university') ?? 'University');
+	// Titles of 2 sides in country/city or country/university list
+	const leftTitle = t('country');
+	const rightTitle = dependentMode === 'cities' ? t('city') : t('university');
 
 	const onSelectCountry = useCallback(({item}: {item: ILookup}) => {
 		setSelectedCountry({item});

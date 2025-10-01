@@ -1,6 +1,6 @@
 'use client';
 
-import {Grid, GridCol, Stack} from '@mantine/core';
+import {SimpleGrid, Stack} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
 import {
 	ILookupListWrapperProps,
@@ -8,10 +8,7 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {
-	KbListSecondaryCard,
-	KbListSecondaryCardLoading
-} from '@bloovo/web-core/ui';
+import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 import AlphabetFilter from '@settings/_lib/components/alphabet-filter/alphabet-filter';
 
 const SkillsLookupsListWrapper = ({
@@ -23,7 +20,7 @@ const SkillsLookupsListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {data, url, isLoading, lookupDocsList, buildSharedProps} =
+	const {data, url, isLoading, lookupDocsList, buildLookupItemSharedProps} =
 		useLookupListWrapper({
 			searchParams,
 			icon,
@@ -50,18 +47,16 @@ const SkillsLookupsListWrapper = ({
 		>
 			<>
 				<AlphabetFilter />
-				{isLoading && <KbListSecondaryCardLoading />}
 				<Stack gap="0">
 					{!!lookupDocsList?.length && (
-						<Grid gutter="sm">
+						<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
 							{lookupDocsList.map((item: ILookup) => (
-								<GridCol span={{sm: 6, lg: 4}} key={item._id}>
-									<KbListSecondaryCard
-										{...buildSharedProps({item})}
-									/>
-								</GridCol>
+								<KbListSecondaryCard
+									key={item._id}
+									{...buildLookupItemSharedProps({item})}
+								/>
 							))}
-						</Grid>
+						</SimpleGrid>
 					)}
 				</Stack>
 			</>

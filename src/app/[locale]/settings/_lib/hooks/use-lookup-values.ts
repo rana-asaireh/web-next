@@ -21,9 +21,9 @@ import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 
 /**
- * Builds the API url with type, value and query string
+ * Builds the API lookupUrl with type, value and query string
  */
-const buildUrl = ({
+const buildLookupUrl = ({
 	lookupType,
 	lookupValue,
 	queryString,
@@ -34,15 +34,40 @@ const buildUrl = ({
 	queryString: string;
 	listOrder?: string;
 }) => {
-	const typeParam = lookupType ? `type=${lookupType}&limit=50` : '';
-	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS}/${lookupValue}?${typeParam}&sort=${
+	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType: lookupType as LookupsType, lookupValue: lookupValue as LookupsValues})}&sort=${
 		listOrder
-	}`;
+	}&limit=50`;
 
 	return queryString
 		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
 		: baseUrl;
 };
+
+/**
+ * Custom hook `useLookupValues`
+ *
+ * This hook manages fetching, displaying, and interacting with lookup values in the settings module.
+ * It abstracts away all the state management for lookups list screens, including:
+ *
+ * - Reading `lookupType` and `lookupValue` from Next.js route params.
+ * - Building the API URL dynamically with filters, sorting, and query strings.
+ * - Fetching lookups list data using `useKbFetch`.
+ * - Supporting drag-and-drop reordering of lookup items and persisting changes to the backend.
+ *
+ * Returns all the required states, handlers, and data for rendering a lookup values list page.
+ *
+ * Example usage:
+ * ```tsx
+ * const {
+ *   lookupsData,
+ *   lookupsLoading,
+ *   showAddModal,
+ *   setShowAddModal,
+ *   handleDelete,
+ *   handleReorder,
+ * } = useLookupValues({ searchParams, listOrder, shouldHitLookupsListApi: true, t });
+ * ```
+ */
 
 const useLookupValues = ({
 	searchParams,
@@ -54,10 +79,10 @@ const useLookupValues = ({
 	searchParams: Record<string, string | string[]>;
 	listOrder?: string;
 	shouldHitLookupsListApi?: boolean;
-	normalizeValue?: string;
+	normalizeValue?: LookupsValues;
 	t: ITranslateFunction;
 }): IUseLookupValuesReturn => {
-	const {lookupType, lookupValue = 'countries'} =
+	const {lookupType, lookupValue} =
 		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
 		{};
 
@@ -73,9 +98,9 @@ const useLookupValues = ({
 	// drag/drop states
 	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 	const queryString = convertSearchParamsToQueryString({searchParams});
-	const url = useMemo(
+	const lookupUrl = useMemo(
 		() =>
-			buildUrl({
+			buildLookupUrl({
 				lookupType,
 				lookupValue,
 				queryString,
@@ -85,7 +110,7 @@ const useLookupValues = ({
 	);
 
 	const {data, isLoading, error} = useKbFetch<ILookups>({
-		url,
+		url: lookupUrl,
 		shouldHitApi: shouldHitLookupsListApi
 	});
 
@@ -101,6 +126,34 @@ const useLookupValues = ({
 		await deleteItem({id: item?._id, restore: actionType !== 'delete'});
 	};
 
+	/**
+	 * Finds the item that was moved between the original list and the new list.
+	 */
+	const getMovedItem = ({
+		newItems,
+		originalItems
+	}: {
+		newItems: ILookup[];
+		originalItems: ILookup[];
+	}): ILookup | undefined => {
+		return newItems.find(
+			(item, index) => item._id !== originalItems[index]?._id
+		);
+	};
+
+	/**
+	 * Gets the new index of a dragged item in the updated list.
+	 */
+	const getNewDraggedItemIndex = ({
+		newItems,
+		movedItem
+	}: {
+		newItems: ILookup[];
+		movedItem: ILookup;
+	}): number => {
+		return newItems.findIndex((item) => item._id === movedItem._id);
+	};
+
 	const handleReorder = async ({
 		newItems,
 		originalItems
@@ -109,14 +162,10 @@ const useLookupValues = ({
 		originalItems: ILookup[];
 	}) => {
 		setDraggableItems(newItems);
-		const movedItem = newItems.find(
-			(item, index) => item._id !== originalItems[index]?._id
-		);
+		const movedItem = getMovedItem({newItems, originalItems});
 		if (!movedItem) return;
 
-		const newIndex = newItems.findIndex(
-			(item) => item._id === movedItem._id
-		);
+		const newIndex = getNewDraggedItemIndex({newItems, movedItem});
 
 		const updatedItem = {
 			...movedItem,
@@ -128,9 +177,9 @@ const useLookupValues = ({
 				`/${lookupValue}/${updatedItem._id}?type=${lookupType}`,
 				{
 					method: 'PUT',
-					body: JSON.stringify({
+					payload: {
 						...updatedItem
-					})
+					}
 				}
 			);
 		} catch (error) {
@@ -146,7 +195,7 @@ const useLookupValues = ({
 		queryString,
 		lookupType,
 		lookupValue,
-		url,
+		url: lookupUrl,
 		showAddModal,
 		showEditModal,
 		selectedItem,

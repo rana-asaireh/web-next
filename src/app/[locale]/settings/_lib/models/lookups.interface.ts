@@ -139,8 +139,8 @@ export interface ILookupModalDefaultProps {
 	item?: ILookup;
 	lookupType?: LookupsType;
 	title?: string;
-	normalizeLookupValue?: string;
 	modalHeaderTranslationKey?: string;
+	normalizeLookupValue?: LookupsValues;
 }
 
 export interface IUseLookupItemActionsReturn {
@@ -149,7 +149,6 @@ export interface IUseLookupItemActionsReturn {
 	deleteItem: (args: {id: string; restore: boolean}) => Promise<void>;
 	loading: boolean;
 	error: Error | null;
-	url: string;
 }
 
 export interface IUseLookupListWrapperProps
@@ -166,7 +165,7 @@ export interface IUseLookupListWrapperReturn {
 	lookupDocsList: ILookup[] | IKbListCardItem[];
 	items: ILookup[] | IKbListCardItem[];
 	setItems: Dispatch<SetStateAction<ILookup[]>>;
-	buildSharedProps: (args: {
+	buildLookupItemSharedProps: (args: {
 		item: ILookup | IKbListCardItem;
 	}) => IKbListSecondaryCardActions;
 }
@@ -232,8 +231,8 @@ export interface IUseCountryDependentLookupsProps extends ILookupSharedProps {
 export interface IUseLookupValuesActionsProps {
 	item?: ILookup;
 	schema?: InputSchema[];
-	normalizeValue?: string;
 	listOrder?: string;
+	normalizeValue?: LookupsValues;
 	t: ITranslateFunction;
 	close?: () => void;
 }

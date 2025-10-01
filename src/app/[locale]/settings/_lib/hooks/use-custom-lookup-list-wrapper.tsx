@@ -11,6 +11,8 @@ import {
 import {useParams} from 'next/navigation';
 import {getSharedLookupItemProps} from '../utils/lookups';
 import {LookupsType} from '../models/lookups.type';
+import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
+import {IModalProps} from '@bloovo/web-core/ui';
 
 export const useCustomLookupListWrapper = ({
 	searchParams,
@@ -29,7 +31,7 @@ export const useCustomLookupListWrapper = ({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
-	const buildSharedProps = ({item}: {item: ILookup}) => {
+	const buildLookupItemSharedProps = ({item}: {item: ILookup}) => {
 		return {
 			...getSharedLookupItemProps({
 				item,
@@ -38,9 +40,13 @@ export const useCustomLookupListWrapper = ({
 				icon,
 				requiredPermissions
 			}),
-			withCustomFooter: true,
 			withBorder,
 			withActions,
+			actionsModalSchema: {
+				footer: (props: Partial<IModalProps>) => (
+					<KbModalFooter {...props} modalSchema={{type: 'danger'}} />
+				)
+			},
 			t,
 			onClickEditButton,
 			onClickDeleteButton,
@@ -52,6 +58,6 @@ export const useCustomLookupListWrapper = ({
 	return {
 		locale,
 		queryString,
-		buildSharedProps
+		buildLookupItemSharedProps
 	};
 };

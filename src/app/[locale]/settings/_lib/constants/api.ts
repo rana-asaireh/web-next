@@ -1,3 +1,5 @@
+import {LookupsType, LookupsValues} from '../models/lookups.type';
+
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
 
@@ -51,6 +53,40 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: ''
 };
 
+export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 export const SETTINGS_LOOKUPS_API_LINKS = {
-	GET_LOOKUPS: '/settings/lookups'
+	GET_LOOKUPS: ({
+		lookupType,
+		lookupValue
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+	}): string => `${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}`,
+	ADD_LOOKUP: ({
+		lookupType,
+		lookupValue
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+	}): string => `/${lookupValue}?type=${lookupType}`,
+	EDIT_LOOKUP: ({
+		lookupType,
+		lookupValue,
+		id
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+		id: string;
+	}): string => `/${lookupValue}/${id}?type=${lookupType}`,
+	DELETE_LOOKUP: ({
+		lookupType,
+		lookupValue,
+		id,
+		restore = false
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+		id: string;
+		restore?: boolean;
+	}): string => `/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
 };

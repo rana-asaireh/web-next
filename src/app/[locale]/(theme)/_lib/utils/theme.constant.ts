@@ -89,7 +89,7 @@ export const actionIconVariables: IVars = {
 	[BREAK_POINTS.MD]: (): IItemVars => {
 		return {
 			root: {
-				'--ai-size': '2.2rem',
+				'--ai-size': '2.7rem',
 				'--ai-radius': radiusValues[BREAK_POINTS.MD]
 			}
 		};
@@ -97,7 +97,7 @@ export const actionIconVariables: IVars = {
 	[BREAK_POINTS.LG]: (): IItemVars => {
 		return {
 			root: {
-				'--ai-size': '2.7rem',
+				'--ai-size': '2.85rem',
 				'--ai-radius': radiusValues[BREAK_POINTS.MD]
 			}
 		};

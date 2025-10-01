@@ -43,7 +43,7 @@ export const useLookupListWrapper = ({
 	);
 	useEffect(() => setItems(lookupDocsList), [lookupsData?.pages]);
 
-	const buildSharedProps = ({item}: {item: ILookup}) => {
+	const buildLookupItemSharedProps = ({item}: {item: ILookup}) => {
 		return {
 			...getSharedLookupItemProps({
 				item,
@@ -76,6 +76,6 @@ export const useLookupListWrapper = ({
 		lookupDocsList,
 		items,
 		setItems,
-		buildSharedProps
+		buildLookupItemSharedProps
 	};
 };
