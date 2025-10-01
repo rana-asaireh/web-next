@@ -10,7 +10,6 @@ import {IconFileText} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {formatDate} from '@bloovo/web-core/utils';
 import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-documents/dynamic-documents-header-actions';
-import {useScreen} from '@bloovo/web-core/hooks';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
@@ -24,9 +23,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 	} = useDynamicDocuments();
 
 	const locale = useLocale();
-	const {isLargeScreen} = useScreen();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
-	const textSchema = {maw: isLargeScreen ? '60%' : '100%'};
 
 	return (
 		<KbPrimaryListLayout
@@ -65,8 +62,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 						requiredPermissions={
 							dynamicDocumentsRequiredPermissions
 						}
-						titleSchema={{...textSchema, fw: 500}}
-						subTitleSchema={textSchema}
+						titleSchema={{fw: 500}}
 					/>
 				))}
 			</SimpleGrid>
