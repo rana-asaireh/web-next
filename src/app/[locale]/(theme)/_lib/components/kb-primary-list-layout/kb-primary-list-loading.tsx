@@ -13,11 +13,12 @@ import {ReactNode} from 'react';
  * @returns {ReactNode} Loading skeleton layout
  */
 
-const KbPrimaryListLoading = ({
+const KbPrimaryListPageLoading = ({
 	withFilter,
 	numberOfRightActions = 1,
 	cardSpan = {base: 12, sm: 6},
-	numberOfCards = 10
+	numberOfCards = 10,
+	contentLoading
 }: {
 	/** Whether to show filter button skeleton in header */
 	withFilter?: boolean;
@@ -27,6 +28,7 @@ const KbPrimaryListLoading = ({
 	cardSpan?: GridColProps['span'];
 	/** Number of card skeletons to display */
 	numberOfCards?: number;
+	contentLoading?: ReactNode;
 }): ReactNode => {
 	const leftHeaderGroupCount = withFilter ? 4 : 3;
 
@@ -89,12 +91,14 @@ const KbPrimaryListLoading = ({
 			</Flex>
 
 			{/* Cards Skeleton */}
-			<KbListSecondaryCardLoading
-				span={cardSpan}
-				numberOfCards={numberOfCards}
-			/>
+			{contentLoading || (
+				<KbListSecondaryCardLoading
+					span={cardSpan}
+					numberOfCards={numberOfCards}
+				/>
+			)}
 		</Stack>
 	);
 };
 
-export default KbPrimaryListLoading;
+export default KbPrimaryListPageLoading;

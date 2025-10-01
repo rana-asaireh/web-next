@@ -51,7 +51,7 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: ''
 };
 
-export const DYNAMIC_DOCUMENTS_API = {
+export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_LIST: '/dynamic-documents',
 	DYNAMIC_DOCUMENTS_DELETE: ({
 		_id,
@@ -59,6 +59,6 @@ export const DYNAMIC_DOCUMENTS_API = {
 	}: {
 		_id: string;
 		deleted: boolean;
-	}): string => `/dynamic-documents/${_id}?_restore${deleted}`,
+	}): string => `/dynamic-documents/${_id}?_restore=${deleted}`,
 	DYNAMIC_DOCUMENTS_VARIABLES: '/dynamic-documents/variables'
 };
