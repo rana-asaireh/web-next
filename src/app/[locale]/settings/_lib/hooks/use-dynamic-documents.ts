@@ -64,12 +64,16 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 			SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
 				.requiredPermissions || []
 	};
+	const handleCreate = () => {
+		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE);
+	};
 
 	return {
 		isLoading,
 		handleDeleteConfirm,
 		handleEdit,
 		documentsData,
-		dynamicDocumentsRequiredPermissions
+		dynamicDocumentsRequiredPermissions,
+		handleCreate
 	};
 };

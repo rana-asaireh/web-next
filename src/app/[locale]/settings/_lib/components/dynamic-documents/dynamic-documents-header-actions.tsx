@@ -7,7 +7,11 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {Box} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 
-export const DynamicDocumentsHeaderActions: React.FC = () => {
+export const DynamicDocumentsHeaderActions = ({
+	handleCreate
+}: {
+	handleCreate: () => void;
+}): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
 	const {isMediumScreen} = useScreen();
 
@@ -30,6 +34,7 @@ export const DynamicDocumentsHeaderActions: React.FC = () => {
 						size: 'lg',
 						fullWidth: !!isMediumScreen
 					}}
+					onClick={handleCreate}
 				/>
 			</Box>
 		</>

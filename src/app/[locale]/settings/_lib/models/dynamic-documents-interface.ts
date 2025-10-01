@@ -20,4 +20,5 @@ export interface IDynamicDocuments {
 		deleteRestore: string[];
 		edit: string[];
 	};
+	handleCreate: () => void;
 }

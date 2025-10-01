@@ -19,7 +19,8 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 		handleDeleteConfirm,
 		handleEdit,
 		documentsData,
-		dynamicDocumentsRequiredPermissions
+		dynamicDocumentsRequiredPermissions,
+		handleCreate
 	} = useDynamicDocuments();
 
 	const locale = useLocale();
@@ -33,11 +34,13 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			page={page}
 			pages={pages}
 			totalDocs={totalDocs}
-			headerSecondaryChildren={<DynamicDocumentsHeaderActions />}
+			headerSecondaryChildren={
+				<DynamicDocumentsHeaderActions handleCreate={handleCreate} />
+			}
 			numberOfCards={10}
 			numberOfRightActions={2}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
+			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{documents?.map((doc: IDynamicDocument) => (
 					<KbListSecondaryCard
 						t={t}
