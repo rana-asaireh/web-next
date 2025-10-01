@@ -2,9 +2,10 @@
 
 import {IconEye} from '@tabler/icons-react';
 import {IAuditLogTableProps} from '@settings/_lib/models/audit-log.interface';
-import {KbTable, KbCardActionButton} from '@bloovo/web-core/ui';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {useAuditLogTable} from '@settings/_lib/hooks/audit-log/use-audit-log-table';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 
 const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 	data,
