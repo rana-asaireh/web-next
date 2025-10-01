@@ -53,6 +53,10 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 						onClickDeleteButton={() =>
 							handleDeleteConfirm({item: doc})
 						}
+						actionsModalSchema={{
+							type: 'danger',
+							closeIcon: true
+						}}
 						onClickEditButton={() => handleEdit({docId: doc._id})}
 						icon={<IconFileText stroke={1.5} size={20} />}
 						requiredPermissions={

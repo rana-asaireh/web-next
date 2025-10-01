@@ -84,7 +84,10 @@ export const KbListSecondaryCard = ({
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
-					<KbModalFooter {...modalProps} {...actionsModalSchema} />
+					<KbModalFooter
+						{...modalProps}
+						modalSchema={{...actionsModalSchema}}
+					/>
 				),
 				size: 'md'
 			}}

@@ -10,11 +10,13 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
-import {mutate} from 'swr';
+import {useSWRConfig} from 'swr';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
+	const {mutate} = useSWRConfig();
+
 	const t = useTranslations('dynamic_document');
 	const queryString = searchParams.toString();
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
@@ -26,15 +28,14 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	};
 
 	const revalidateDynamicDocumentsList = async () => {
-		await mutate({
-			keysToRevalidate: [
-				`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}${queryString}`
-			]
-		});
+		await mutate(
+			`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
+		);
 	};
 
 	const handleDeleteConfirm = async ({item}: {item: IDynamicDocument}) => {
 		if (!item) return;
+
 		const {_id, deleted} = item;
 		await kbFetch(
 			`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`,
