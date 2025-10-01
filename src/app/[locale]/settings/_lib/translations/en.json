@@ -1,4 +1,7 @@
 {
+  "active": "Active",
+  "deleted": "Deleted",
+  "all": "All",
 	"settings_dictionary": {
 		"title": "Dictionary",
 		"add_new_button": "Add New Phrase",

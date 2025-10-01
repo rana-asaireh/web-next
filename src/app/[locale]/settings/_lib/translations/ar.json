@@ -1,4 +1,7 @@
 {
+  "active": " مفعل ",
+  "deleted": " تم الحذف ",
+  "all": " الجميع ",
 	"settings_dictionary":{
 		"title":"القاموس",
 		"add_new_button":"إضافة عبارة جديدة",
@@ -34,9 +37,6 @@
     "delete_content": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
     "cancel": "اغلاق",
     "submit": "إرسال",
-    "active": " مفعل ",
-    "deleted": " تم الحذف ",
-    "all": " الجميع ",
     "create_new": "إنشاء جديد",
     "dynamic_document_deleted_successfully": "تم حذف المستند الديناميكي بنجاح!",
     "dynamic_document_restored_successfully": "تم إستعادة المستند الديناميكي بنجاح!",

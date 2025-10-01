@@ -1,8 +1,6 @@
-'use client';
-
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {DYNAMIC_DOCUMENTS_API} from '../constants/api';
+import {DYNAMIC_DOCUMENTS_API_LINKS} from '../constants/api';
 import {
 	IDynamicDocument,
 	IDynamicDocuments,
@@ -12,7 +10,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {mutate} from 'swr';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
@@ -20,20 +18,18 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	const t = useTranslations('dynamic_document');
 	const queryString = searchParams.toString();
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
-		url: `${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}?${queryString}`,
-		swrOptions: {keepPreviousData: true}
+		url: `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
 	});
 
 	const handleEdit = ({docId}: {docId: string}) => {
 		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId));
 	};
 
-	const revalidateAdminAccessRequestsData = async () => {
-		await revalidateByBaseApiKeys({
+	const revalidateDynamicDocumentsList = async () => {
+		await mutate({
 			keysToRevalidate: [
-				`${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST}${queryString}`
-			],
-			revalidate: true
+				`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}${queryString}`
+			]
 		});
 	};
 
@@ -41,12 +37,12 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		if (!item) return;
 		const {_id, deleted} = item;
 		await kbFetch(
-			`${DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`,
+			`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`,
 			{
 				method: 'DELETE'
 			}
 		);
-		await revalidateAdminAccessRequestsData();
+		await revalidateDynamicDocumentsList();
 		showSuccessToast({
 			message: t(
 				deleted
@@ -56,7 +52,7 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		});
 	};
 
-	const dynamicRequiredPermissions = {
+	const dynamicDocumentsRequiredPermissions = {
 		add:
 			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
 				.requiredPermissions || [],
@@ -73,6 +69,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		handleDeleteConfirm,
 		handleEdit,
 		documentsData,
-		dynamicRequiredPermissions
+		dynamicDocumentsRequiredPermissions
 	};
 };

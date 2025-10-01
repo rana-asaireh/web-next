@@ -27,8 +27,7 @@ export const KbModalFooter = (
 		onSubmitClick,
 		isAllowedUserTypeToPerformAction,
 		hasPermission
-	} = modalProps;
-
+	} = modalProps || {};
 	const closeButtonProps = getCloseButtonProps({
 		modalSchema: modalSchema as IKbModalSchema,
 		t,

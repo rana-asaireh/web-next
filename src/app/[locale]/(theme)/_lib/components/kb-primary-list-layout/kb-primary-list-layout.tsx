@@ -91,6 +91,7 @@ const KbPrimaryListLayout = ({
 				numberOfCards={numberOfCards}
 				numberOfRightActions={numberOfRightActions}
 				contentLoading={contentLoading}
+				cardSpan={span}
 			/>
 		);
 	}

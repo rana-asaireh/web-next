@@ -19,7 +19,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 		handleDeleteConfirm,
 		handleEdit,
 		documentsData,
-		dynamicRequiredPermissions
+		dynamicDocumentsRequiredPermissions
 	} = useDynamicDocuments();
 
 	const locale = useLocale();
@@ -55,7 +55,9 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 						}
 						onClickEditButton={() => handleEdit({docId: doc._id})}
 						icon={<IconFileText stroke={1.5} size={20} />}
-						requiredPermissions={dynamicRequiredPermissions}
+						requiredPermissions={
+							dynamicDocumentsRequiredPermissions
+						}
 						titleSchema={{...textSchema, fw: 500}}
 						subTitleSchema={textSchema}
 					/>

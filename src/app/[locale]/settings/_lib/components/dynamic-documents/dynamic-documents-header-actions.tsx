@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import {DYNAMIC_DOCUMENTS_API} from '@settings/_lib/constants/api';
+import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconCirclePlusFilled} from '@tabler/icons-react';
 import React from 'react';
@@ -16,7 +16,7 @@ export const DynamicDocumentsHeaderActions: React.FC = () => {
 			<Box w="100%">
 				<DropdownStatusSearch
 					revalidateApiKey={
-						DYNAMIC_DOCUMENTS_API.DYNAMIC_DOCUMENTS_LIST
+						DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST
 					}
 				/>
 			</Box>
