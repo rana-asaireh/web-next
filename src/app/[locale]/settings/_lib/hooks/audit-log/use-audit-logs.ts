@@ -40,15 +40,24 @@ export const useAuditLogs = ({
 	const moduleParam = searchParams.get('module');
 	const dateFrom = searchParams.get('date_from');
 	const dateTo = searchParams.get('date_to');
-	const actionType = searchParams.get('action_type');
-
+	const actionType = searchParams.getAll('action_type');
 	const buildQueryString = (params: IAuditLogQueryParams): string => {
+		// console.log('build query string');
 		const searchParams = new URLSearchParams();
 
 		Object.entries(params).forEach(([key, value]) => {
-			if (value !== undefined && value !== null && value !== '') {
-				searchParams.append(key, String(value));
+			if (value === undefined || value === null || value === '') return;
+			if (key === 'action_type') {
+				const values = Array.isArray(value) ? value : [String(value)];
+				values.forEach((v) => {
+					if (v !== undefined && v !== null && v !== '') {
+						searchParams.append('action_type', String(v));
+					}
+				});
+
+				return;
 			}
+			searchParams.append(key, String(value));
 		});
 
 		const queryString = searchParams.toString();
@@ -64,15 +73,16 @@ export const useAuditLogs = ({
 		...(moduleParam && {module: moduleParam}),
 		...(dateFrom && {date_from: dateFrom}),
 		...(dateTo && {date_to: dateTo}),
-		...(actionType && {action_type: actionType}),
+		...(actionType?.length ? {action_type: actionType} : {}),
 		// Pagination parameters
 		...(nextId && {next_id: nextId}),
 		...(prevId && {prev_id: prevId})
 	};
 
 	const queryString = buildQueryString(mergedQueryParams);
+	// console.log('query string', queryString);
 	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}${queryString}`;
-
+	// console.log('url', url);
 	const fetchResult = useKbFetch<IAuditLog[]>({
 		url,
 		shouldHitApi

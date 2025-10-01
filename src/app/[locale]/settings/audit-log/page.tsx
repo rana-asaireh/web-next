@@ -37,17 +37,15 @@ const AuditLogPage = (): React.ReactNode => {
 		handleViewChanges
 	} = useAuditLogChanges();
 
-	// For now, we'll use dummy pagination values since we're not implementing pagination yet
-	const page = 1;
-	const pages = 1;
+	// using next_id and prev_id to handle pagination
 	const totalDocs = auditLogs?.length || 0;
 
 	return (
 		<>
 			<KbPrimaryListLayout
 				isLoading={isLoading}
-				page={page}
-				pages={pages}
+				page={1}
+				pages={1}
 				error={error}
 				totalDocs={totalDocs}
 				filterSchemaProps={{

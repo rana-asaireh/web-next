@@ -44,7 +44,7 @@ export interface IAuditLogQueryParams {
 	next_id?: string;
 	prev_id?: string;
 	module?: string;
-	action_type?: string;
+	action_type?: string | string[];
 	date_from?: string;
 	date_to?: string;
 }
