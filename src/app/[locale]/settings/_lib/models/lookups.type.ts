@@ -3,7 +3,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {ILookup} from './lookups.interface';
 
 type BaseLookupFormProps = {
-	normalizeLookupValue?: string;
+	normalizeLookupValue?: LookupsValues;
 	title?: string;
 	opened: boolean;
 	lookupType: LookupsType;
