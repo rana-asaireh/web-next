@@ -6,11 +6,12 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import AuditLogTable from '../_lib/components/audit-log/audit-log-table';
 import AuditLogWarning from '../_lib/components/audit-log/audit-log-warning';
 import AuditLogChangesModal from '../_lib/components/audit-log/audit-log-changes-modal';
-import {KbButton} from '@bloovo/web-core/ui';
-import {Stack, Flex} from '@mantine/core';
+import {KbTableLoading} from '@bloovo/web-core/ui';
+import {Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getAuditLogFilterSchema} from '../_lib/utils/audit-log-schema';
 import {AUDIT_LOG_LINKS} from '../_lib/constants/api';
+import AuditLogPagination from '../_lib/components/audit-log/audit-log-pagination';
 
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
@@ -56,6 +57,8 @@ const AuditLogPage = (): React.ReactNode => {
 					}),
 					apiLink: AUDIT_LOG_LINKS.GET_AUDIT_LOGS
 				}}
+				contentLoading={<KbTableLoading />}
+				numberOfRightActions={0}
 			>
 				<Stack gap="md">
 					{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
@@ -66,27 +69,15 @@ const AuditLogPage = (): React.ReactNode => {
 					/>
 
 					{/* Pagination Buttons */}
-					<Flex justify="flex-end" gap="md">
-						<KbButton
-							schema={{
-								variant: 'light',
-								disabled: !canGoPrev || isLoading,
-								label: t('previous'),
-								fullWidth: false
-							}}
-							onClick={handlePrevPage}
+					{!isLoading && !!totalDocs && (
+						<AuditLogPagination
+							isLoading={isLoading}
+							canGoNext={canGoNext}
+							canGoPrev={canGoPrev}
+							onNext={handleNextPage}
+							onPrev={handlePrevPage}
 						/>
-
-						<KbButton
-							schema={{
-								variant: 'filled',
-								disabled: !canGoNext || isLoading,
-								label: t('next'),
-								fullWidth: false
-							}}
-							onClick={handleNextPage}
-						/>
-					</Flex>
+					)}
 				</Stack>
 			</KbPrimaryListLayout>
 
