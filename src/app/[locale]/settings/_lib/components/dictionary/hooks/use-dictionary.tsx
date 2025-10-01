@@ -7,7 +7,7 @@ import {FieldValues} from 'react-hook-form';
 import DictionaryTableActions from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table-actions';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
-import {ReactNode, useState} from 'react';
+import {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
@@ -25,7 +25,7 @@ import {
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
-import {Text} from '@mantine/core';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 const useDictionary = (): IUseDictionary => {
 	const t = useTranslations('settings_dictionary');
@@ -142,47 +142,63 @@ const useDictionary = (): IUseDictionary => {
 			: [];
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {
-		const TruncatedText = ({children}: {children: ReactNode}) => (
-			<Text truncate maw={240} className="break-word">
-				{children}
-			</Text>
-		);
+		const category = getDataTranslation({
+			field: item.category as unknown as ITranslatedEntity,
+			locale,
+			defaultValue: item.category?.key
+		});
+
+		const arabicTranslation = getWrappedBidiText({
+			value: item.translations?.AR?.value || '-'
+		});
+
+		const englishTranslation = getWrappedBidiText({
+			value: item.translations?.EN?.value || '-'
+		});
 
 		return [
 			{
 				key: 'category',
 				value: (
-					<TruncatedText>
-						{getDataTranslation({
-							field: item.category as unknown as ITranslatedEntity,
-							locale,
-							defaultValue: item.category?.key
-						})}
-					</TruncatedText>
+					<KbTruncatedText
+						textSchema={{maw: 240}}
+						tooltipText={category}
+					>
+						{category}
+					</KbTruncatedText>
 				)
 			},
 			{
 				key: 'key',
-				value: <TruncatedText>{item.key}</TruncatedText>
+				value: (
+					<KbTruncatedText
+						textSchema={{maw: 240}}
+						tooltipText={item.key}
+					>
+						{item.key}
+					</KbTruncatedText>
+				)
 			},
 			{
 				key: 'arabic',
 				value: (
-					<TruncatedText>
-						{getWrappedBidiText({
-							value: item.translations?.AR?.value || '-'
-						})}
-					</TruncatedText>
+					<KbTruncatedText
+						textSchema={{maw: 240}}
+						tooltipText={arabicTranslation}
+					>
+						{arabicTranslation}
+					</KbTruncatedText>
 				)
 			},
 			{
 				key: 'english',
 				value: (
-					<TruncatedText>
-						{getWrappedBidiText({
-							value: item.translations?.EN?.value || '-'
-						})}
-					</TruncatedText>
+					<KbTruncatedText
+						textSchema={{maw: 240}}
+						tooltipText={englishTranslation}
+					>
+						{englishTranslation}
+					</KbTruncatedText>
 				)
 			},
 			{
