@@ -19,18 +19,15 @@ export const useAuditLogs = ({
 	const searchParams = useSearchParams();
 	const [showNextButton, setShowNextButton] = useState(true);
 
-	// Get pagination params from URL
 	const nextId = searchParams.get('next_id');
 	const prevId = searchParams.get('prev_id');
 
-	// Get search params from URL
 	const searchTerm = searchParams.get('search') || searchParams.get('term');
 	const moduleParam = searchParams.get('module');
 	const dateFrom = searchParams.get('date_from');
 	const dateTo = searchParams.get('date_to');
 	const actionType = searchParams.getAll('action_type');
 	const buildQueryString = (params: IAuditLogQueryParams): string => {
-		// console.log('build query string');
 		const searchParams = new URLSearchParams();
 
 		Object.entries(params).forEach(([key, value]) => {
@@ -53,16 +50,13 @@ export const useAuditLogs = ({
 		return queryString ? `?${queryString}` : '';
 	};
 
-	// Merge URL search and pagination params with query params
 	const mergedQueryParams = {
 		...queryParams,
-		// Search parameters
 		...(searchTerm && {query: searchTerm}),
 		...(moduleParam && {module: moduleParam}),
 		...(dateFrom && {date_from: dateFrom}),
 		...(dateTo && {date_to: dateTo}),
 		...(actionType?.length ? {action_type: actionType} : {}),
-		// Pagination parameters
 		...(nextId && {next_id: nextId}),
 		...(prevId && {prev_id: prevId})
 	};
@@ -74,12 +68,9 @@ export const useAuditLogs = ({
 		shouldHitApi
 	});
 
-	// Handle data response to determine button visibility (matching Angular logic)
-	useEffect(() => {
+	const syncPaginationWithData = () => {
 		if (fetchResult.data !== undefined) {
-			// If there is no data returned
 			if (!fetchResult.data.length) {
-				// If we have prev_id, we went back before first page, reset ids
 				if (prevId) {
 					const params = new URLSearchParams(searchParams);
 					params.delete('next_id');
@@ -88,26 +79,27 @@ export const useAuditLogs = ({
 
 					return;
 				} else if (nextId) {
-					// If we have next_id we went after last page, hide next button and go back
 					setShowNextButton(false);
 					router.back();
 
 					return;
 				}
 			} else {
-				// We have data, show next button
 				setShowNextButton(true);
 			}
 		}
+	};
+
+	useEffect(() => {
+		syncPaginationWithData();
 	}, [fetchResult.data, nextId, prevId, searchParams, router]);
 
-	// Pagination handlers that update URL
 	const handleNextPage = useCallback(() => {
 		if (fetchResult.data && fetchResult.data.length > 0) {
 			const lastItem = fetchResult.data[fetchResult.data.length - 1];
 			const params = new URLSearchParams(searchParams);
 			params.set('next_id', lastItem._id);
-			params.delete('prev_id'); // Remove prev_id when going forward
+			params.delete('prev_id');
 			router.push(`?${params.toString()}`);
 		}
 	}, [fetchResult.data, searchParams, router]);
@@ -117,27 +109,25 @@ export const useAuditLogs = ({
 			const firstItem = fetchResult.data[0];
 			const params = new URLSearchParams(searchParams);
 			params.set('prev_id', firstItem._id);
-			params.delete('next_id'); // Remove next_id when going back
+			params.delete('next_id');
 			router.push(`?${params.toString()}`);
 		}
 	}, [fetchResult.data, searchParams, router]);
 
-	// Reset pagination by clearing URL params
 	const resetPagination = useCallback(() => {
 		const params = new URLSearchParams(searchParams);
 		params.delete('next_id');
 		params.delete('prev_id');
-		setShowNextButton(true); // Reset next button visibility
+		setShowNextButton(true);
 		router.push(`?${params.toString()}`);
 	}, [searchParams, router]);
 
-	// Determine if we can navigate (matching Angular logic)
 	const canGoNext =
 		showNextButton &&
 		Boolean(fetchResult.data && fetchResult.data.length > 0);
 	const canGoPrev =
 		Boolean(nextId || prevId) &&
-		Boolean(fetchResult.data && fetchResult.data.length > 0); // Show prev button if we have pagination params AND data
+		Boolean(fetchResult.data && fetchResult.data.length > 0);
 
 	return {
 		...fetchResult,

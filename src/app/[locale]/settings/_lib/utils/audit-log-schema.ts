@@ -1,6 +1,11 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
+import {
+	InputSchema,
+	IKbPrimaryFiltersSchema,
+	TranslationFunction,
+	IKbTableHead
+} from '@bloovo/web-core/ui';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -22,7 +27,6 @@ export const getAuditLogSearchSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		name: 'term',
 		placeholder: t('search')
-		// leftSection: <IconSearch stroke={1} size={20} />
 	};
 };
 
@@ -70,4 +74,21 @@ export const getAuditLogFilterSchema = ({
 	}
 
 	return baseFilters;
+};
+
+export const getAuditLogTableHeaderSchema = ({
+	t
+}: {
+	t: TranslationFunction;
+}): IKbTableHead => {
+	return [
+		{key: 'date_time', value: t('date_and_time')},
+		{key: 'user_type', value: t('user_type')},
+		{key: 'user_name', value: t('user_name')},
+		{key: 'email', value: t('email_user')},
+		{key: 'ip_address', value: t('ip_address')},
+		{key: 'action_type', value: t('action_type')},
+		{key: 'module', value: t('module')},
+		{key: 'changes', value: t('changes')}
+	];
 };

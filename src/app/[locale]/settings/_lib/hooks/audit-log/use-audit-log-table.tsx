@@ -5,6 +5,7 @@ import {
 } from '@settings/_lib/models/audit-log.interface';
 import {IKbTableHead} from '@bloovo/web-core/ui';
 import {formatDate, getMeridiemTime} from '@bloovo/web-core/utils';
+import {getAuditLogTableHeaderSchema} from '../../utils/audit-log-schema';
 
 export const useAuditLogTable = ({
 	data,
@@ -13,10 +14,13 @@ export const useAuditLogTable = ({
 	const t = useTranslations('audit_log');
 	const locale = useLocale();
 
-	const formatDateTimeCustom = (
-		dateString: string | Date,
-		locale: string
-	): string => {
+	const formatDateTimeCustom = ({
+		dateString,
+		locale
+	}: {
+		dateString: string | Date;
+		locale: string;
+	}): string => {
 		const date = new Date(dateString);
 
 		const formattedDate = formatDate({
@@ -33,21 +37,15 @@ export const useAuditLogTable = ({
 		return `${formattedDate} ${formattedTime}`;
 	};
 
-	const tableHead: IKbTableHead = [
-		{key: 'date_time', value: t('date_and_time')},
-		{key: 'user_type', value: t('user_type')},
-		{key: 'user_name', value: t('user_name')},
-		{key: 'email', value: t('email_user')},
-		{key: 'ip_address', value: t('ip_address')},
-		{key: 'action_type', value: t('action_type')},
-		{key: 'module', value: t('module')},
-		{key: 'changes', value: t('changes')}
-	];
+	const tableHead: IKbTableHead = getAuditLogTableHeaderSchema({t});
 
 	const processedData =
 		data?.map((auditLog) => {
 			const formattedDate = auditLog.created_at
-				? formatDateTimeCustom(auditLog.created_at.toString(), locale)
+				? formatDateTimeCustom({
+					dateString: auditLog.created_at.toString(),
+					locale
+				})
 				: '--';
 
 			const moduleName = auditLog.report_name
