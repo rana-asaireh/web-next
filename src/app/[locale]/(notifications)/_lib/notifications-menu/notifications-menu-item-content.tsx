@@ -16,7 +16,7 @@ const NotificationsMenuItemContent = ({
 	closeNotificationModalContent: () => void;
 }): ReactNode => {
 	const t = useTranslations('notifications');
-	const FooterModalButton = (
+	const FooterModalButton = () => (
 		<KbButton
 			schema={{
 				label: t('close'),
@@ -32,7 +32,7 @@ const NotificationsMenuItemContent = ({
 			modalSchema={{
 				title: subject,
 				closeIcon: true,
-				footer: () => FooterModalButton,
+				footer: FooterModalButton,
 				type: 'submit'
 			}}
 			opened={isNotificationModalContentOpened}
