@@ -16,7 +16,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/audit-log/_guards/_guard';
-import {isAllowedToAccessSecurityAuditLogListPage} from '@settings/security-audit-log/_guards/_guard';
+import {isAllowedToAccessSecurityAuditLogListPage} from '@settings/audit-log/security/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -40,6 +40,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessPasswordAndSecurity({user}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user: IUserFullData) =>
 		isAllowedToAccessAdminAuditLogListPage({user}),
-	'/settings/security-audit-log': (user: IUserFullData) =>
+	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>
 		isAllowedToAccessSecurityAuditLogListPage({user})
 };

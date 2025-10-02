@@ -9,7 +9,7 @@ export const SETTINGS_ROUTES = {
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
 	AUDIT_LOG_SETTINGS: '/settings/audit-log',
-	AUDIT_LOG_SECURITY_SETTINGS: '/settings/security-audit-log'
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security'
 };
 
 export const LOOKUPS = {
