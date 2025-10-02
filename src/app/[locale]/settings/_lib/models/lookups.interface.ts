@@ -100,12 +100,12 @@ export interface IUseLookupValuesReturn {
 	lookupType?: LookupsType;
 	lookupValue?: LookupsValues;
 	url: string;
-	showAddModal: boolean;
-	showEditModal: boolean;
+	isAddLookupModalShown: boolean;
+	isEditLookupModalShown: boolean;
 	selectedItem: ILookup | IKbListCardItem | null;
 	draggableItems: ILookup[];
-	setShowAddModal: (val: boolean) => void;
-	setShowEditModal: (val: boolean) => void;
+	setShowAddLookupModal: (val: boolean) => void;
+	setShowEditLookupModal: (val: boolean) => void;
 	setSelectedItem: (item: ILookup | IKbListCardItem | null) => void;
 	setDraggableItems: (items: ILookup[]) => void;
 	handleReorder: (args: {
@@ -123,7 +123,7 @@ export interface ILookupItemProps {
 	EditLookupFormComponent?: React.ComponentType<EditLookupFormProps>;
 	LookupListComponentWrapper: React.ComponentType<ILookupListWrapperProps>;
 	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
-	formInputsSchema: (args: {t: ITranslateFunction}) => InputSchema[];
+	formInputsSchema: (args: ILookupItemSchemaProps) => InputSchema[];
 	translationKey?: string;
 }
 
@@ -165,11 +165,10 @@ export interface IUseLookupListWrapperReturn {
 	lookupDocsList: ILookup[] | IKbListCardItem[];
 	items: ILookup[] | IKbListCardItem[];
 	setItems: Dispatch<SetStateAction<ILookup[]>>;
-	buildLookupItemSharedProps: (args: {
+	buildLookupItemSchema: (args: {
 		item: ILookup | IKbListCardItem;
 	}) => IKbListSecondaryCardActions;
 }
-
 export interface IUseCustomLookupListWrapperReturn
 	extends Omit<
 		IUseLookupListWrapperReturn,
@@ -177,7 +176,6 @@ export interface IUseCustomLookupListWrapperReturn
 	> {
 	_?: unknown;
 }
-
 export interface IUseCountryDependentLookupsReturn {
 	countries: ILookup[];
 	countriesLoading: boolean;
@@ -196,14 +194,12 @@ export interface IUseCountryDependentLookupsReturn {
 	setSelectedLookupValue: (value: LookupsValues | null) => void;
 	onSelectCountry: ({item}: {item: ILookup}) => void;
 }
-
 export interface ILookupSharedProps {
 	searchParams?: Record<string, string | string[]>;
 	pageKey?: string;
 	searchKey?: string;
 	statusKey?: string;
 }
-
 export interface ICountriesLookupWrapperProps extends ILookupSharedProps {
 	searchParams: Record<string, string | string[]>;
 	lookupValue: LookupsValues;
@@ -211,7 +207,6 @@ export interface ICountriesLookupWrapperProps extends ILookupSharedProps {
 	withActions?: boolean;
 	title?: string;
 }
-
 export interface ILookupsSecondaryHeaderProps {
 	title: string;
 	revalidateApiKey: string;
@@ -221,13 +216,11 @@ export interface ILookupsSecondaryHeaderProps {
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }
-
 export interface IUseCountryDependentLookupsProps extends ILookupSharedProps {
 	searchParams: Record<string, string | string[]>;
 	dependentMode: string;
 	t: ITranslateFunction;
 }
-
 export interface IUseLookupValuesActionsProps {
 	item?: ILookup;
 	schema?: InputSchema[];
@@ -236,7 +229,6 @@ export interface IUseLookupValuesActionsProps {
 	t: ITranslateFunction;
 	close?: () => void;
 }
-
 export interface ISharedLookupItemProps {
 	item: ILookup;
 	icon?: ReactNode;
@@ -248,4 +240,55 @@ export interface ISharedLookupItemProps {
 		add: string[];
 	};
 	allowedUserTypes: USER_TYPE[];
+}
+export interface IDraggableLookupsListProps {
+	isLoading: boolean;
+	items: ILookup[];
+	lookupDocsList: ILookup[];
+	buildLookupItemSchema: (params: {
+		item: ILookup;
+	}) => IKbListSecondaryCardActions;
+	onHandleReorder: ({
+		newItems,
+		originalItems
+	}: {
+		newItems: ILookup[];
+		originalItems: ILookup[];
+	}) => void;
+}
+export interface ILookupItemSchemaProps {
+	t: ITranslateFunction;
+	lookupType: LookupsType;
+	hint?: string;
+}
+export interface ILookupItemSharedProps {
+	item: ILookup;
+	lookupType: LookupsType;
+	locale: string;
+	icon?: ReactNode;
+	requiredPermissions?: {
+		edit?: string[];
+		deleteRestore?: string[];
+		add?: string[];
+	};
+}
+export interface IDependentLookupUrlGeneratingProps {
+	selectedId?: string;
+	dependentMode: string;
+	lookupType: string;
+	queryString?: string;
+	pageKey?: string;
+	searchKey?: string;
+	statusKey?: string;
+}
+export interface IUseLookupDraggableItemsReturn {
+	draggableItems: ILookup[];
+	setDraggableItems: Dispatch<SetStateAction<ILookup[]>>;
+	handleReorder: ({
+		newItems,
+		originalItems
+	}: {
+		newItems: ILookup[];
+		originalItems: ILookup[];
+	}) => Promise<void>;
 }

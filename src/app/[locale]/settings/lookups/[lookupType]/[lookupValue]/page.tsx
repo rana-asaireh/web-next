@@ -31,11 +31,11 @@ const LookupsPage = (props: {
 		}) || {};
 
 	const {
-		showAddModal,
-		showEditModal,
+		isAddLookupModalShown,
+		isEditLookupModalShown,
 		selectedItem,
-		setShowAddModal,
-		setShowEditModal,
+		setShowAddLookupModal,
+		setShowEditLookupModal,
 		setSelectedItem,
 		handleDelete,
 		handleReorder
@@ -50,32 +50,32 @@ const LookupsPage = (props: {
 				searchParams={use(props.searchParams)}
 				requiredPermissions={PERMISSIONS}
 				t={t}
-				onClickAddButton={() => setShowAddModal(true)}
+				onClickAddButton={() => setShowAddLookupModal(true)}
 				onClickEditButton={({item}) => {
 					setSelectedItem(item);
-					setShowEditModal(true);
+					setShowEditLookupModal(true);
 				}}
 				onClickDeleteButton={handleDelete}
 				onReorder={handleReorder}
 			/>
 
-			{AddLookupFormComponent && showAddModal && (
+			{AddLookupFormComponent && isAddLookupModalShown && (
 				<AddLookupFormComponent
 					t={t}
-					opened={showAddModal}
+					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					modalHeaderTranslationKey={translationKey}
-					close={() => setShowAddModal(false)}
+					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
 				/>
 			)}
 
-			{EditLookupFormComponent && showEditModal && (
+			{EditLookupFormComponent && isEditLookupModalShown && (
 				<EditLookupFormComponent
 					t={t}
-					opened={showEditModal}
-					close={() => setShowEditModal(false)}
+					opened={isEditLookupModalShown}
+					close={() => setShowEditLookupModal(false)}
 					item={selectedItem as ILookup}
 					lookupType={lookupType}
 					formInputsSchema={formInputsSchema}

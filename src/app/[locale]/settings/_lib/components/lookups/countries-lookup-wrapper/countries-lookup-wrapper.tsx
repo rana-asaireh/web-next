@@ -12,7 +12,10 @@ import {SimpleGrid} from '@mantine/core';
 import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lookup-list-wrapper/custom-lookup-list-wrapper';
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
-import {PERMISSIONS} from '@settings/_lib/constants/lookups.constant';
+import {
+	COUNTRIES_LOOKUP_KEY,
+	PERMISSIONS
+} from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 
 const CountriesLookupWrapper = ({
@@ -64,11 +67,11 @@ const CountriesLookupWrapper = ({
 		}) || {};
 
 	const {
-		showAddModal,
-		showEditModal,
+		isAddLookupModalShown,
+		isEditLookupModalShown,
 		selectedItem,
-		setShowAddModal,
-		setShowEditModal,
+		setShowAddLookupModal,
+		setShowEditLookupModal,
 		setSelectedItem,
 		handleDelete
 	} = useLookupValues({
@@ -92,12 +95,12 @@ const CountriesLookupWrapper = ({
 					page={countriesPage || 1}
 					onItemClick={(item) => {
 						onSelectCountry({item});
-						setSelectedLookupValue('countries');
+						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
 					}}
-					onClickAddButton={() => setShowAddModal(true)}
+					onClickAddButton={() => setShowAddLookupModal(true)}
 					onClickEditButton={({item}) => {
 						setSelectedItem(item as ILookup);
-						setShowEditModal(true);
+						setShowEditLookupModal(true);
 					}}
 					onClickDeleteButton={handleDelete}
 				/>
@@ -123,34 +126,34 @@ const CountriesLookupWrapper = ({
 								dependentMode as LookupsValues
 							);
 						}}
-						onClickAddButton={() => setShowAddModal(true)}
+						onClickAddButton={() => setShowAddLookupModal(true)}
 						onClickEditButton={({item}) => {
 							setSelectedItem(item as ILookup);
-							setShowEditModal(true);
+							setShowEditLookupModal(true);
 						}}
 						onClickDeleteButton={handleDelete}
 					/>
 				)}
 			</SimpleGrid>
 
-			{AddLookupFormComponent && showAddModal && (
+			{AddLookupFormComponent && isAddLookupModalShown && (
 				<AddLookupFormComponent
 					t={t}
-					opened={showAddModal}
+					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					title={title}
-					close={() => setShowAddModal(false)}
+					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
 				/>
 			)}
 
-			{EditLookupFormComponent && showEditModal && (
+			{EditLookupFormComponent && isEditLookupModalShown && (
 				<EditLookupFormComponent
 					t={t}
-					opened={showEditModal}
-					close={() => setShowEditModal(false)}
+					opened={isEditLookupModalShown}
+					close={() => setShowEditLookupModal(false)}
 					item={selectedItem as ILookup}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}

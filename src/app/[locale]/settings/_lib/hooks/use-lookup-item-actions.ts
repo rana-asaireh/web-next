@@ -8,7 +8,7 @@ import {
 	removeEmptyFields,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
-import {formatLookupPayload, revalidateLookupsList} from '../utils/lookups';
+import {generateLookupPayload, revalidateLookupsList} from '../utils/lookups';
 import {
 	ILookup,
 	IUseLookupItemActionsReturn,
@@ -40,10 +40,6 @@ const useLookupItemActions = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			const payload = formatLookupPayload({
-				fieldData: fieldData as ILookup,
-				schema
-			});
 			removeEmptyFields({data: fieldData});
 
 			await kbFetch(
@@ -53,7 +49,10 @@ const useLookupItemActions = ({
 				}),
 				{
 					method: 'POST',
-					body: JSON.stringify(payload)
+					payload: generateLookupPayload({
+						fieldData: fieldData as ILookup,
+						schema
+					})
 				}
 			);
 
@@ -82,10 +81,6 @@ const useLookupItemActions = ({
 		resetErrors();
 		setLoading(true);
 		try {
-			const payload = formatLookupPayload({
-				fieldData: fieldData as ILookup,
-				schema
-			});
 			removeEmptyFields({data: fieldData});
 
 			await kbFetch(
@@ -96,7 +91,13 @@ const useLookupItemActions = ({
 				}),
 				{
 					method: 'PUT',
-					body: JSON.stringify({...payload, order: item?.order})
+					payload: {
+						...generateLookupPayload({
+							fieldData: fieldData as ILookup,
+							schema
+						}),
+						order: item?.order
+					}
 				}
 			);
 

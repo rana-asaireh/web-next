@@ -10,6 +10,9 @@ import {SHOW_ON_MAP_KEY} from '../constants/lookups.constant';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType} from '../models/lookups.type';
 
+// -------------------------------------
+// BASE DEFAULT LOOKUP SCHEMA
+// -------------------------------------
 export const getDefaultLookupSchemaBaseForm = ({
 	t,
 	lookupType,
@@ -39,6 +42,11 @@ export const getDefaultLookupSchemaBaseForm = ({
 	}
 ];
 
+// -------------------------------------
+// EXTENDED SCHEMAS (beyond default)
+// -------------------------------------
+
+// Experience Level (adds range fields)
 export const getExperienceLevelSchema = ({
 	t,
 	lookupType
@@ -65,6 +73,7 @@ export const getExperienceLevelSchema = ({
 	}
 ];
 
+// Age Groups (min/max values)
 export const getAgeGroupSchema = ({
 	t
 }: {
@@ -84,28 +93,7 @@ export const getAgeGroupSchema = ({
 	}
 ];
 
-export const getSkillsSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
-export const getStudyMajorsSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({
-		t,
-		lookupType,
-		hint: 'alpha_num_space_hint'
-	});
-
+// Job Post Sectors (adds icon upload)
 export const getJobPostSectorsSchema = ({
 	t,
 	lookupType
@@ -132,101 +120,10 @@ export const getJobPostSectorsSchema = ({
 	}
 ];
 
+// Benefits = same structure as job post sectors
 export const getBenefitsSchema = getJobPostSectorsSchema;
 
-export const getCertificatesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
-export const getLanguagesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
-export const getNoticePeriodsSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
-export const getFunctionalAreasSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
-export const getGendersSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({
-		t,
-		lookupType,
-		hint: 'alpha_num_space_hint'
-	});
-
-export const getMaritalStatusesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({
-		t,
-		lookupType,
-		hint: 'alpha_num_space_hint'
-	});
-
-export const getVisaStatusesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({
-		t,
-		lookupType,
-		hint: 'alpha_num_space_hint'
-	});
-
-export const getHiringSourcesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
-export const getHiringTypesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] =>
-	getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'});
-
+// Hospitals (adds contact details, map toggle)
 export const getHospitalsSchema = ({
 	t,
 	lookupType
@@ -277,6 +174,7 @@ export const getHospitalsSchema = ({
 	}
 ];
 
+// Locations (simplified, with address + map toggle)
 export const getLocationsSchema = ({
 	t
 }: {

@@ -33,7 +33,7 @@ const CustomLookupListWrapper = ({
 	onClickDeleteButton,
 	onItemClick
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {queryString, url, buildLookupItemSharedProps} =
+	const {queryString, url, buildLookupItemSchema} =
 		useCustomLookupListWrapper({
 			searchParams,
 			icon,
@@ -79,7 +79,7 @@ const CustomLookupListWrapper = ({
 									}
 								>
 									<KbListSecondaryCard
-										{...buildLookupItemSharedProps({item})}
+										{...buildLookupItemSchema({item})}
 										background={background}
 									/>
 									{!span && <Divider />}

@@ -2,7 +2,8 @@ import {
 	ILookupItemProps,
 	ILookup,
 	IFormattedLookupsFormPayload,
-	ISharedLookupItemProps
+	ISharedLookupItemProps,
+	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {
 	LOOKUPS_VALUES_CONFIG,
@@ -17,7 +18,6 @@ import {
 import {mutate} from 'swr';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {ReactNode} from 'react';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 
@@ -31,40 +31,31 @@ export const getLookupsItemConfig = ({
 	const typeGroup =
 		LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
-	return typeGroup[lookupValue as keyof typeof typeGroup];
+	return typeGroup[lookupValue];
 };
 
 /**
- * Formats form data into API payload
+ * Generate form data into API payload
  */
-export const formatLookupPayload = ({
+export const generateLookupPayload = ({
 	fieldData,
 	schema
 }: {
 	fieldData: ILookup;
 	schema?: InputSchema[];
 }): IFormattedLookupsFormPayload => {
-	const enTranslations = fieldData?.translations?.EN || {};
-	const arTranslations = fieldData?.translations?.AR || {};
+	const {translations = {}, name} = fieldData;
+	const enTranslations = translations?.EN || {};
+	const arTranslations = translations?.AR || {};
 	const {job_post, job_seeker} = enTranslations;
 	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
 	// Base translations handling
-	const enJobPost = job_post || job_seeker || fieldData.name;
-	const enJobSeeker = job_seeker || job_post || fieldData.name;
-	const arJobPost = ar_JobPost || ar_JobSeeker || fieldData.name;
-	const arJobSeeker = ar_JobSeeker || ar_JobPost || fieldData.name;
+	const enJobPost = job_post || job_seeker || name;
+	const enJobSeeker = job_seeker || job_post || name;
+	const arJobPost = ar_JobPost || ar_JobSeeker || name;
+	const arJobSeeker = ar_JobSeeker || ar_JobPost || name;
 
-	const payload: {
-		name: string;
-		translations: {
-			AR: {job_post: string; job_seeker: string};
-			EN: {job_post: string; job_seeker: string};
-		};
-		job_post: string;
-		job_seeker: string;
-		employer: string;
-		[key: string]: unknown;
-	} = {
+	const payload: IFormattedLookupsFormPayload = {
 		name: enJobPost,
 		translations: {
 			AR: {job_post: arJobPost, job_seeker: arJobSeeker},
@@ -76,20 +67,21 @@ export const formatLookupPayload = ({
 	};
 
 	// Add all schema-defined fields dynamically
-	schema?.forEach((field) => {
-		const key = field.name;
-		const value = fieldData[key as keyof ILookup];
-		const isShowOnMap = key === SHOW_ON_MAP_KEY;
+	// attach all additional schema-defined fields dynamically
+	// ex: show_on_map, experienceFrom, address, etc.
+	schema?.forEach(({name}) => {
+		const value = fieldData[name as keyof ILookup];
+		const isArray = Array.isArray(value);
+		const hasItems = isArray && value.length > 0;
 
-		if (isShowOnMap) {
-			payload[key] =
-				Array.isArray(value) && !!value?.length ? true : false;
-		} else if (
-			!isNullable({value}) &&
-			!(Array.isArray(value) && !value.length) &&
-			!isShowOnMap
-		) {
-			payload[key] = value;
+		if (name === SHOW_ON_MAP_KEY) {
+			payload[name] = hasItems;
+
+			return;
+		}
+
+		if (!isNullable({value}) && (!isArray || hasItems)) {
+			payload[name] = value;
 		}
 	});
 
@@ -118,17 +110,7 @@ export const getSharedLookupItemProps = ({
 	locale,
 	icon,
 	requiredPermissions
-}: {
-	item: ILookup;
-	lookupType: LookupsType;
-	locale: string;
-	icon?: ReactNode;
-	requiredPermissions?: {
-		edit?: string[];
-		deleteRestore?: string[];
-		add?: string[];
-	};
-}): ISharedLookupItemProps => {
+}: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
 			fileApiConfig: FILE_API_CONFIG,
@@ -136,7 +118,7 @@ export const getSharedLookupItemProps = ({
 		})
 		: undefined;
 
-	const isDeletedLookupItem =
+	const canDeleteLookupItem =
 		lookupType === 'employer'
 			? !!item.deleted
 			: (item?.deleted ??
@@ -145,8 +127,8 @@ export const getSharedLookupItemProps = ({
 	return {
 		item: {
 			...item,
-			canDeleted: !isDeletedLookupItem,
-			canRestore: isDeletedLookupItem
+			canDeleted: !canDeleteLookupItem,
+			canRestore: canDeleteLookupItem
 		},
 		icon,
 		iconImageSrc: itemImage,
@@ -161,6 +143,30 @@ export const getSharedLookupItemProps = ({
 			deleteRestore: requiredPermissions?.deleteRestore as string[],
 			add: requiredPermissions?.add as string[]
 		},
+		//TODO: to be removed in permissions ticket
 		allowedUserTypes: [USER_TYPE.ADMIN]
 	};
+};
+
+/**
+ * Builds the API lookupUrl with type, value and query string
+ */
+export const buildLookupUrl = ({
+	lookupType,
+	lookupValue,
+	queryString,
+	listOrder = 'created_at:desc'
+}: {
+	lookupType?: LookupsType;
+	lookupValue?: LookupsValues;
+	queryString: string;
+	listOrder?: string;
+}): string => {
+	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType: lookupType as LookupsType, lookupValue: lookupValue as LookupsValues})}&sort=${
+		listOrder
+	}&limit=50`;
+
+	return queryString
+		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
+		: baseUrl;
 };

@@ -31,7 +31,7 @@ export const useCustomLookupListWrapper = ({
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
-	const buildLookupItemSharedProps = ({item}: {item: ILookup}) => {
+	const buildLookupItemSchema = ({item}: {item: ILookup}) => {
 		return {
 			...getSharedLookupItemProps({
 				item,
@@ -58,6 +58,6 @@ export const useCustomLookupListWrapper = ({
 	return {
 		locale,
 		queryString,
-		buildLookupItemSharedProps
+		buildLookupItemSchema
 	};
 };

@@ -15,6 +15,23 @@ import {getSharedLookupItemProps} from '../utils/lookups';
 import {LookupsType} from '../models/lookups.type';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
+/**
+ * Custom hook `useLookupListWrapper`
+ *
+ * This hook centralizes the logic for rendering and managing a list of lookup values.
+ * It handles:
+ *
+ * - Converting `searchParams` into a query string for API requests.
+ * - Fetching lookup values via `useLookupValues` and exposing loading state, data, and URL.
+ * - Managing local `items` state that mirrors the fetched list of lookup documents.
+ * - Checking user permissions with `useLoggedInUserPermissions` to control which actions are allowed.
+ * - Providing a helper (`buildLookupItemSchema`) that prepares all the shared props
+ *   needed to render each lookup item card (title, icon, locale, permissions, modal schema, etc.).
+ *
+ * The hook returns all necessary data and methods (`locale`, `queryString`, `data`, `items`, etc.)
+ * so that UI components can directly consume them without duplicating lookup-related logic.
+ */
+
 export const useLookupListWrapper = ({
 	searchParams,
 	icon,
@@ -43,7 +60,7 @@ export const useLookupListWrapper = ({
 	);
 	useEffect(() => setItems(lookupDocsList), [lookupsData?.pages]);
 
-	const buildLookupItemSharedProps = ({item}: {item: ILookup}) => {
+	const buildLookupItemSchema = ({item}: {item: ILookup}) => {
 		return {
 			...getSharedLookupItemProps({
 				item,
@@ -76,6 +93,6 @@ export const useLookupListWrapper = ({
 		lookupDocsList,
 		items,
 		setItems,
-		buildLookupItemSharedProps
+		buildLookupItemSchema
 	};
 };

@@ -55,6 +55,7 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param contentLoading
  * @param numberOfCards
  * @param numberOfRightActions
+ * @param span
  */
 
 const KbPrimaryListLayout = ({

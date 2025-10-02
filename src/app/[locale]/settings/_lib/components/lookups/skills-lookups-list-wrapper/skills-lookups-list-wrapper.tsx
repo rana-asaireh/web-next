@@ -20,7 +20,7 @@ const SkillsLookupsListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {data, url, isLoading, lookupDocsList, buildLookupItemSharedProps} =
+	const {data, url, isLoading, lookupDocsList, buildLookupItemSchema} =
 		useLookupListWrapper({
 			searchParams,
 			icon,
@@ -53,7 +53,7 @@ const SkillsLookupsListWrapper = ({
 							{lookupDocsList.map((item: ILookup) => (
 								<KbListSecondaryCard
 									key={item._id}
-									{...buildLookupItemSharedProps({item})}
+									{...buildLookupItemSchema({item})}
 								/>
 							))}
 						</SimpleGrid>

@@ -8,10 +8,27 @@ import {
 	ILookups,
 	ILookup,
 	IUseCountryDependentLookupsProps,
-	IUseCountryDependentLookupsReturn
+	IUseCountryDependentLookupsReturn,
+	IDependentLookupUrlGeneratingProps
 } from '@settings/_lib/models/lookups.interface';
 import {BASE_LOOKUPS_API_LINK} from '../constants/api';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
+import {COUNTRIES_LOOKUP_KEY} from '../constants/lookups.constant';
+
+/**
+ * `useCountryDependentLookups`
+ *
+ * A custom hook that manages fetching and selecting country-based lookups
+ * (e.g., countries → cities/universities). It:
+ * - Fetches the list of available countries.
+ * - Handles selecting a country.
+ * - Dynamically builds and fetches the dependent list (cities/universities)
+ *   based on the selected country.
+ * - Normalizes query params (page, search, status) for consistent API calls.
+ *
+ * Returns countries, dependent lookups, loading states, pagination info,
+ * selected values, and helper callbacks.
+ */
 
 const useCountryDependentLookups = ({
 	searchParams,
@@ -28,7 +45,7 @@ const useCountryDependentLookups = ({
 		item: ILookup | null;
 	}>({item: null});
 	const [selectedLookupValue, setSelectedLookupValue] =
-		useState<LookupsValues | null>('countries');
+		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
 	// Countries list url
 	const countriesUrl = useMemo(() => {
@@ -79,31 +96,29 @@ const useCountryDependentLookups = ({
 		}
 	};
 
-	// Dependent list (cities/universities) – loaded when a country is selected
-	const selectedId = selectedCountry?.item?._id;
-	const dependentLookupUrl = useMemo(() => {
+	// Helper method to generate the dependent lookup URL
+	const generateDependentLookupUrl = ({
+		selectedId,
+		dependentMode,
+		lookupType,
+		queryString,
+		pageKey,
+		searchKey,
+		statusKey
+	}: IDependentLookupUrlGeneratingProps): string => {
 		if (!selectedId) return '';
 
 		const base = `${BASE_LOOKUPS_API_LINK}/${dependentMode}?type=${lookupType}&country=${selectedId}`;
 
 		if (!queryString) return base;
 
-		// Parse the query string safely
 		const params = new URLSearchParams(queryString);
 
 		// remap pageKey -> page
-		remapParam({
-			params,
-			key: pageKey as string,
-			targetKey: 'page'
-		});
+		remapParam({params, key: pageKey as string, targetKey: 'page'});
 
 		// remap searchKey -> search
-		remapParam({
-			params,
-			key: searchKey as string,
-			targetKey: 'search'
-		});
+		remapParam({params, key: searchKey as string, targetKey: 'search'});
 
 		// remap statusKey -> record_status
 		remapParam({
@@ -115,6 +130,20 @@ const useCountryDependentLookups = ({
 		const finalQuery = params.toString();
 
 		return finalQuery ? `${base}&${finalQuery}` : base;
+	};
+
+	// Dependent list (cities/universities) – loaded when a country is selected
+	const selectedId = selectedCountry?.item?._id;
+	const dependentLookupUrl = useMemo(() => {
+		return generateDependentLookupUrl({
+			selectedId,
+			dependentMode,
+			lookupType,
+			queryString,
+			pageKey,
+			searchKey,
+			statusKey
+		});
 	}, [
 		selectedId,
 		dependentMode,

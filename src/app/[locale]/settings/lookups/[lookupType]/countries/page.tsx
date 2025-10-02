@@ -2,6 +2,10 @@
 
 import {ReactNode, use} from 'react';
 import CountriesLookupWrapper from '@settings/_lib/components/lookups/countries-lookup-wrapper/countries-lookup-wrapper';
+import {
+	CITIES_LOOKUP_KEY,
+	COUNTRIES_LOOKUP_KEY
+} from '@settings/_lib/constants/lookups.constant';
 
 const CustomLookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -9,8 +13,8 @@ const CustomLookupsPage = (props: {
 	return (
 		<CountriesLookupWrapper
 			searchParams={use(props.searchParams)}
-			lookupValue="countries"
-			dependentMode="cities"
+			lookupValue={COUNTRIES_LOOKUP_KEY}
+			dependentMode={CITIES_LOOKUP_KEY}
 			title="country"
 			pageKey="cities_page"
 			searchKey="cities_search"
