@@ -16,9 +16,12 @@ export interface IKbPrimaryListLayoutProps {
 	numberOfCards?: number;
 	numberOfRightActions?: number;
 	span?: GridColProps['span'];
+	customSearchKey?: string;
+	customPageKey?: string;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	searchParamsUrl: Record<string, string | string[]>;
+	customSearchKey?: string;
 }

@@ -16,9 +16,9 @@ const CustomLookupsPage = (props: {
 			lookupValue={COUNTRIES_LOOKUP_KEY}
 			dependentMode={CITIES_LOOKUP_KEY}
 			title="country"
-			pageKey="cities_page"
-			searchKey="cities_search"
-			statusKey="cities_status"
+			customPageKey="cities_page"
+			customSearchKey="cities_search"
+			customStatusKey="cities_status"
 		/>
 	);
 };

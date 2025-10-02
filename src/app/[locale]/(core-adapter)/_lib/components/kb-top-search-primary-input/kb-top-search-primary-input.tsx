@@ -12,7 +12,7 @@ import {usePathname, useSearchParams, useRouter} from 'next/navigation';
  * It allows for custom schemas and handles search parameter changes.
  * @param {object} props - The component's props.
  * @param {IResetConfig} [props.resetConfig={canReset: true, resetAdvanceFilter: true}] - Configuration for the reset functionality.
- * @param {ITopSearchPrimaryConfigs} [props.customConfigs={searchKey: 'search'}] - Custom configurations for the search input.
+ * @param {ITopSearchPrimaryConfigs} [props.customConfigs={customSearchKey: 'search'}] - Custom configurations for the search input.
  * @param {InputSchema[]} [props.schema] - Optional custom schema for the input fields.
  * @param {() => void} [props.onChange] - Optional callback function triggered when the search is submitted.
  * @param {string} props.pathname - The current pathname for redirection.
@@ -23,7 +23,7 @@ import {usePathname, useSearchParams, useRouter} from 'next/navigation';
  * <KbTopSearchPrimaryInput
  * resetConfig={{ canReset: true, resetAdvanceFilter: true }}
  * schema={myInputSchema}
- * customConfigs={{ searchKey: 'query' }}
+ * customConfigs={{ customSearchKey: 'query' }}
  * onChange={() => console.log('Search submitted')}
  * />
  */

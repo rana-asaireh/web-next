@@ -1,5 +1,6 @@
 'use client';
 
+import {useMemo} from 'react';
 import {useLocale} from 'next-intl';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
@@ -13,6 +14,7 @@ import {getSharedLookupItemProps} from '../utils/lookups';
 import {LookupsType} from '../models/lookups.type';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IModalProps} from '@bloovo/web-core/ui';
+import {BASE_LOOKUPS_API_LINK} from '../constants/api';
 
 export const useCustomLookupListWrapper = ({
 	searchParams,
@@ -30,6 +32,13 @@ export const useCustomLookupListWrapper = ({
 
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
+
+	// Construct the URL for the countries lookup
+	const url = useMemo(() => {
+		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc&limit=50`;
+
+		return queryString ? `${base}&${queryString.slice(1)}` : base;
+	}, [lookupType, queryString]);
 
 	const buildLookupItemSchema = ({item}: {item: ILookup}) => {
 		return {
@@ -58,6 +67,7 @@ export const useCustomLookupListWrapper = ({
 	return {
 		locale,
 		queryString,
+		url,
 		buildLookupItemSchema
 	};
 };

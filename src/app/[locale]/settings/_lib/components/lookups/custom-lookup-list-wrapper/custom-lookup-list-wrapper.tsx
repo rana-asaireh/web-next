@@ -23,9 +23,9 @@ const CustomLookupListWrapper = ({
 	withActions,
 	withBorder,
 	background,
-	pageKey,
-	searchKey,
-	statusKey,
+	customPageKey,
+	customSearchKey,
+	customStatusKey,
 	span,
 	t,
 	onClickAddButton,
@@ -49,8 +49,8 @@ const CustomLookupListWrapper = ({
 		<Card p={0} bga="transparent">
 			<Stack gap={0}>
 				<LookupsSecondaryListHeader
-					searchKey={searchKey}
-					statusKey={statusKey}
+					customSearchKey={customSearchKey}
+					customStatusKey={customStatusKey}
 					title={title as string}
 					revalidateApiKey={url as string}
 					requiredPermissions={requiredPermissions?.add}
@@ -101,7 +101,7 @@ const CustomLookupListWrapper = ({
 							pages={pages}
 							page={page || 1}
 							queryString={queryString}
-							pageKey={pageKey}
+							customPageKey={customPageKey}
 						/>
 					</Flex>
 				)}

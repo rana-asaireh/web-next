@@ -33,9 +33,9 @@ import {COUNTRIES_LOOKUP_KEY} from '../constants/lookups.constant';
 const useCountryDependentLookups = ({
 	searchParams,
 	dependentMode,
-	pageKey,
-	searchKey,
-	statusKey,
+	customPageKey,
+	customSearchKey,
+	customStatusKey,
 	t
 }: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
@@ -102,9 +102,9 @@ const useCountryDependentLookups = ({
 		dependentMode,
 		lookupType,
 		queryString,
-		pageKey,
-		searchKey,
-		statusKey
+		customPageKey,
+		customSearchKey,
+		customStatusKey
 	}: IDependentLookupUrlGeneratingProps): string => {
 		if (!selectedId) return '';
 
@@ -114,16 +114,20 @@ const useCountryDependentLookups = ({
 
 		const params = new URLSearchParams(queryString);
 
-		// remap pageKey -> page
-		remapParam({params, key: pageKey as string, targetKey: 'page'});
+		// remap customPageKey -> page
+		remapParam({params, key: customPageKey as string, targetKey: 'page'});
 
-		// remap searchKey -> search
-		remapParam({params, key: searchKey as string, targetKey: 'search'});
-
-		// remap statusKey -> record_status
+		// remap customSearchKey -> search
 		remapParam({
 			params,
-			key: statusKey as string,
+			key: customSearchKey as string,
+			targetKey: 'search'
+		});
+
+		// remap customStatusKey -> record_status
+		remapParam({
+			params,
+			key: customStatusKey as string,
 			targetKey: 'record_status'
 		});
 
@@ -140,18 +144,18 @@ const useCountryDependentLookups = ({
 			dependentMode,
 			lookupType,
 			queryString,
-			pageKey,
-			searchKey,
-			statusKey
+			customPageKey,
+			customSearchKey,
+			customStatusKey
 		});
 	}, [
 		selectedId,
 		dependentMode,
 		lookupType,
 		queryString,
-		pageKey,
-		searchKey,
-		statusKey
+		customPageKey,
+		customSearchKey,
+		customStatusKey
 	]);
 
 	const {data: dependentData, isLoading: dependentLoading} =

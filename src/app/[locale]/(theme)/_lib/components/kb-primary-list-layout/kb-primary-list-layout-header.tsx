@@ -9,7 +9,8 @@ import {IKbPrimaryListLayoutHeaderProps} from './models/kb-primary-list-layout.i
 const KbPrimaryListLayoutHeader = ({
 	headerSecondaryChildren,
 	filterSchemaProps,
-	searchParamsUrl
+	searchParamsUrl,
+	customSearchKey
 }: IKbPrimaryListLayoutHeaderProps): React.ReactNode => {
 	return (
 		<Flex
@@ -26,7 +27,9 @@ const KbPrimaryListLayoutHeader = ({
 				wrap="nowrap"
 			>
 				<Box w={{base: '100%', lg: 'auto'}}>
-					<KbTopSearchPrimaryInput />
+					<KbTopSearchPrimaryInput
+						customConfigs={{customSearchKey}}
+					/>
 				</Box>
 				{filterSchemaProps && (
 					<Box mb="sm" p="0" m="0">

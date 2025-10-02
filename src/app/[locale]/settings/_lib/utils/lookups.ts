@@ -143,6 +143,7 @@ export const getSharedLookupItemProps = ({
 			deleteRestore: requiredPermissions?.deleteRestore as string[],
 			add: requiredPermissions?.add as string[]
 		},
+		withTooltip: true,
 		//TODO: to be removed in permissions ticket
 		allowedUserTypes: [USER_TYPE.ADMIN]
 	};

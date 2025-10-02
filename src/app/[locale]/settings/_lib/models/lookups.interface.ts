@@ -55,9 +55,9 @@ export interface ILookupListWrapperProps
 	pages?: number;
 	page?: number;
 	background?: string;
-	pageKey?: string;
-	searchKey?: string;
-	statusKey?: string;
+	customPageKey?: string;
+	customSearchKey?: string;
+	customStatusKey?: string;
 	span?: number;
 	onItemClick?: (item: ILookup) => void;
 	onClickAddButton: () => void;
@@ -196,9 +196,9 @@ export interface IUseCountryDependentLookupsReturn {
 }
 export interface ILookupSharedProps {
 	searchParams?: Record<string, string | string[]>;
-	pageKey?: string;
-	searchKey?: string;
-	statusKey?: string;
+	customPageKey?: string;
+	customSearchKey?: string;
+	customStatusKey?: string;
 }
 export interface ICountriesLookupWrapperProps extends ILookupSharedProps {
 	searchParams: Record<string, string | string[]>;
@@ -211,8 +211,8 @@ export interface ILookupsSecondaryHeaderProps {
 	title: string;
 	revalidateApiKey: string;
 	requiredPermissions?: string[];
-	searchKey?: string;
-	statusKey?: string;
+	customSearchKey?: string;
+	customStatusKey?: string;
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }
@@ -239,6 +239,7 @@ export interface ISharedLookupItemProps {
 		deleteRestore: string[];
 		add: string[];
 	};
+	withTooltip?: boolean;
 	allowedUserTypes: USER_TYPE[];
 }
 export interface IDraggableLookupsListProps {
@@ -277,9 +278,9 @@ export interface IDependentLookupUrlGeneratingProps {
 	dependentMode: string;
 	lookupType: string;
 	queryString?: string;
-	pageKey?: string;
-	searchKey?: string;
-	statusKey?: string;
+	customPageKey?: string;
+	customSearchKey?: string;
+	customStatusKey?: string;
 }
 export interface IUseLookupDraggableItemsReturn {
 	draggableItems: ILookup[];

@@ -9,7 +9,7 @@ import {useSearchParams, useRouter} from 'next/navigation';
  * @param props.page - The current active page number.
  * @param props.pages - The total number of pages.
  * @param props.queryString - The base query string to append page numbers to.
- * @param props.pageKey - The key for the current page that will depends on in the query string instead of default page key in the url.
+ * @param props.customPageKey - The key for the current page that will depends on in the query string instead of default page key in the url.
  * @returns A React node representing the pagination UI.
  *
  * @example
@@ -20,19 +20,19 @@ export const KbPagination = ({
 	page,
 	pages,
 	queryString,
-	pageKey
+	customPageKey
 }: {
 	page: number;
 	pages: number;
 	queryString: string;
-	pageKey?: string;
+	customPageKey?: string;
 }): React.ReactElement => {
 	return (
 		<KbPaginationCore
 			page={page}
 			pages={pages}
 			queryString={queryString}
-			pageKey={pageKey}
+			customPageKey={customPageKey}
 			searchParams={useSearchParams()}
 			router={useRouter()}
 		/>

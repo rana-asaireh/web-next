@@ -59,6 +59,7 @@ const ExperienceLevelsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
+			customSearchKey="search"
 			contentLoading={<LookupsCustomItemCardLoading />}
 			headerSecondaryChildren={
 				<LookupsListHeader

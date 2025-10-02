@@ -13,8 +13,8 @@ const LookupsSecondaryListHeader = ({
 	title,
 	revalidateApiKey,
 	requiredPermissions,
-	searchKey,
-	statusKey,
+	customSearchKey,
+	customStatusKey,
 	onClickAddButton,
 	t
 }: ILookupsSecondaryHeaderProps): React.ReactNode => {
@@ -42,12 +42,12 @@ const LookupsSecondaryListHeader = ({
 			<Flex gap="sm" align="center">
 				<KbTopSearchPrimaryInput
 					customConfigs={{
-						searchKey
+						customSearchKey
 					}}
 				/>
 				<DropdownStatusSearch
 					revalidateApiKey={revalidateApiKey}
-					name={statusKey}
+					name={customStatusKey}
 				/>
 			</Flex>
 		</Stack>

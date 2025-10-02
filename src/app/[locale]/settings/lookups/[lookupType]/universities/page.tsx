@@ -14,9 +14,9 @@ const CustomLookupsPage = (props: {
 			dependentMode={UNIVERSITIES_LOOKUP_KEY}
 			title="university"
 			withActions={false}
-			pageKey="universities_page"
-			searchKey="universities_search"
-			statusKey="universities_status"
+			customPageKey="universities_page"
+			customSearchKey="universities_search"
+			customStatusKey="universities_status"
 		/>
 	);
 };
