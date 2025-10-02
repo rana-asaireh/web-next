@@ -92,3 +92,21 @@ export const getAuditLogTableHeaderSchema = ({
 		{key: 'changes', value: t('changes')}
 	];
 };
+
+export const getSecurityAuditLogTableHeaderSchema = ({
+	t
+}: {
+	t: TranslationFunction;
+}): IKbTableHead => {
+	return [
+		{key: 'date_time', value: t('date_and_time')},
+		{key: 'user_email', value: t('email_user')},
+		{key: 'action_type', value: t('action_type')},
+		{key: 'ip_address', value: t('ip_address')},
+		{key: 'login_count', value: t('login_count')},
+		{key: 'last_login_date', value: t('last_login_date')},
+		{key: 'mfa_status', value: t('mfa_status')},
+		{key: 'changes_summary', value: t('changes_summary')},
+		{key: 'changes', value: t('changes')}
+	];
+};

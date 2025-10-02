@@ -89,6 +89,8 @@
 		"close": "Close",
 		"no_changes_found": "No changes found",
 		"previous": "Previous",
-		"next": "Next"
+		"next": "Next",
+		"disabled": "Disabled",
+		"enabled": "Enabled"
 	}
 }
