@@ -18,7 +18,7 @@ export const isAllowedToAccessVisaManagementUpdate = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			VISA_MANAGEMENT_PERMISSIONS.isViewVisaManagementUpdate()
+			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()
 				.requiredPermissions ?? [],
 		userPermissions: permissions
 	});

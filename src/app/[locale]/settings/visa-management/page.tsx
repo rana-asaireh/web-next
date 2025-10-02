@@ -60,7 +60,6 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 			>
 				<VisaManagementList
 					visaManagementListData={visaManagementListData}
-					isLoadingVisaManagementList={isLoadingVisaManagementList}
 					openDeleteModal={openDeleteModal}
 					openRestoreModal={openRestoreModal}
 					openViewDetailsModal={openViewDetailsModal}

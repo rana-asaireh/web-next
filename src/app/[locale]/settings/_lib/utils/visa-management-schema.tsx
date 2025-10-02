@@ -87,19 +87,29 @@ export const getVisaManagementFormSchema = ({
 			type: 'job_seeker'
 		}
 	},
-
 	{
 		inputType: INPUT_TYPE.DATE_PICKER,
 		name: 'visa_issue_date',
 		label: t('issue_date'),
 		validations: [{rule: 'required', message: t('is_required')}],
-		columnsSpan: {sm: 12, md: 6}
+		columnsSpan: {sm: 12, md: 6},
+		maxDate: new Date()
 	},
 	{
 		inputType: INPUT_TYPE.DATE_PICKER,
 		name: 'visa_end_date',
 		label: t('end_date'),
-		validations: [{rule: 'required', message: t('is_required')}],
+		validations: [
+			{rule: 'required', message: t('is_required')},
+			{
+				rule: 'dateLaterThan',
+				matchField: 'visa_issue_date',
+				isWithValue: true,
+				message: t('field_should_be_later_than_matched_field', {
+					field: ''
+				})
+			}
+		],
 		columnsSpan: {sm: 12, md: 6}
 	},
 	{

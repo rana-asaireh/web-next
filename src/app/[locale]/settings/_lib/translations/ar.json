@@ -112,6 +112,7 @@
 		"is_required": "حقل إجباري",
 		"validation_error": "خطأ التحقق من الصحة",
 		"visa_number_max_length": "رقم التأشيرة يجب أن تكون القيمة القصوى 20 أو أقل",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"field_should_be_later_than_matched_field": "يجب أن تكون القيمة الدنيا {field}"
 	}
 }

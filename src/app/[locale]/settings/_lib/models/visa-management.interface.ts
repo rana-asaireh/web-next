@@ -54,7 +54,6 @@ export interface IVisaManagementItemGetModel {
 
 export interface IVisaManagementList extends IElasticResponse {
 	docs: IVisaManagementItemGetModel[];
-	totalPages?: number;
 }
 
 export interface IVisaManagementFilters {
@@ -84,7 +83,6 @@ export interface IVisaManagementItemProps {
 
 export interface IVisaManagementListProps {
 	visaManagementListData: IVisaManagementList | undefined;
-	isLoadingVisaManagementList: boolean;
 	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
 	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
 	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;

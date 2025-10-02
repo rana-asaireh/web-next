@@ -22,7 +22,7 @@ const VisaManagementActions = ({
 		<Flex gap="xs" justify="flex-start">
 			{!deleted && (
 				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.isViewVisaManagementUpdate()}
+					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.HEADING}
@@ -33,7 +33,7 @@ const VisaManagementActions = ({
 			)}
 			{!deleted && (
 				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.isViewVisaManagementDelete()}
+					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.DANGER_4}
@@ -44,7 +44,7 @@ const VisaManagementActions = ({
 			)}
 			{deleted && (
 				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.isViewVisaManagementCreate()}
+					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.SUCCESS_COLOR}
@@ -55,7 +55,7 @@ const VisaManagementActions = ({
 			)}
 			{!deleted && (
 				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.isViewVisaManagementList()}
+					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementList()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.HEADING}

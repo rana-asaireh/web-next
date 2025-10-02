@@ -8,7 +8,6 @@ import {
 	getExportToExcelButtonSchema
 } from '@settings/_lib/utils/visa-management-schema';
 import {useTranslations} from 'next-intl';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {IVisaManagementHeaderProps} from '@settings/_lib/models/visa-management.interface';
@@ -18,6 +17,7 @@ import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-lo
 import {KbProtected} from '@bloovo/web-core/ui';
 import useVisaExport from '@settings/_lib/hooks/visa-management/use-visa-export';
 import {useSearchParams} from 'next/navigation';
+import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
 
 const VisaManagementHeaderButtons = ({
 	onClickAddButton
@@ -67,7 +67,7 @@ const VisaManagementHeaderButtons = ({
 			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 				<KbProtected
 					requiredPermissions={
-						VISA_MANAGEMENT_PERMISSIONS.isViewVisaManagementCreate()
+						VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()
 							.requiredPermissions
 					}
 					hasPermission={hasPermission}
