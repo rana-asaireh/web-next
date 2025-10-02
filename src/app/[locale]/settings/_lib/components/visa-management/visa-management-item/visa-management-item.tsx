@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Stack, Center, useMantineTheme, Paper} from '@mantine/core';
+import {Flex, Center, useMantineTheme, Paper} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconWorld} from '@tabler/icons-react';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
@@ -40,7 +40,7 @@ const VisaManagementItem = ({
 
 				<Flex direction="column" justify="space-between" flex={1}>
 					{/* Visa Details */}
-					<Stack gap={1}>
+					<Flex direction="column" justify="flex-start" gap="sm">
 						{visaDetailsSchema.map(({label, value}, index) => (
 							<VisaManagementItemText
 								key={index}
@@ -48,7 +48,7 @@ const VisaManagementItem = ({
 								value={value}
 							/>
 						))}
-					</Stack>
+					</Flex>
 
 					<VisaManagementActions
 						visaItem={visaItem}
