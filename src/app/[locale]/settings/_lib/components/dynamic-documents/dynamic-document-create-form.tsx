@@ -42,7 +42,7 @@ export const DynamicDocumentCreateUpdateForm = ({
 	}, [selectedDoc, methods]);
 
 	return (
-		<Flex direction={'column'}>
+		<Flex direction="column">
 			<KbTitle title={title} withBack />
 			<KbListPrimaryCard
 				schema={{
@@ -52,7 +52,7 @@ export const DynamicDocumentCreateUpdateForm = ({
 			>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit)}>
-						<Flex direction="column" gap={'sm'}>
+						<Flex direction="column" gap="sm">
 							<KbInputsRenderer inputSchema={inputSchema[0]} />
 							<Typography>{t('list_of_variables')}</Typography>
 							<ScrollArea
@@ -67,8 +67,8 @@ export const DynamicDocumentCreateUpdateForm = ({
 											<KbCopy
 												key={name}
 												variable={`\${${name}}`}
-												align={'center'}
-												size={'md'}
+												align="center"
+												size="md"
 												radius={4}
 												fullWidth
 												mih={10}
