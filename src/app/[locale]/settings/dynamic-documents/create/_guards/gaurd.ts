@@ -8,7 +8,6 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
  * @returns {boolean} - Returns true if the user is allowed to access Add Offer Letters.
  */
 
-//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessCreateDynamicDocument = ({
 	user
 }: {
