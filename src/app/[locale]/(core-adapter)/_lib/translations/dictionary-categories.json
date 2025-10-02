@@ -120,6 +120,17 @@
                     "name": "Notification"
                 }
             }
+        },
+        {
+            "key": "lookups",
+            "translations": {
+                "AR": {
+                    "name": "القيم المنسدلة"
+                },
+                "EN": {
+                    "name": "Lookups"
+                }
+            }
         }
     ]
 }
