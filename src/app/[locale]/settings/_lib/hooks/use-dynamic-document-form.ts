@@ -46,8 +46,8 @@ export const useDynamicDocumentForm = ({
 	const onSubmit = async (values: IDynamicDocumentForm) => {
 		setCreateUpdateIsLoading(true);
 		try {
+			const {name, content} = values;
 			if (isUpdateMode) {
-				const {name, content} = values;
 				await kbFetch(
 					`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_UPDATE({id})}`,
 					{
@@ -59,7 +59,6 @@ export const useDynamicDocumentForm = ({
 					message: t('dynamic_document_updated_successfully')
 				});
 			} else {
-				const {name, content} = values;
 				await kbFetch(
 					`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_CREATE}`,
 					{
