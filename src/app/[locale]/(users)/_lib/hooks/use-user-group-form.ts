@@ -72,11 +72,16 @@ export const useUserGroupForm = ({
 		if (isEditMode && userGroup) {
 			const formData = {
 				name: userGroup.name,
-				role: userGroup.role?._id,
 				...formatFieldData({
 					name: 'admins',
-					dataList: userGroup.admins || [],
+					data: userGroup.admins,
 					translationKey: 'full_name',
+					locale
+				}),
+				...formatFieldData({
+					name: 'role',
+					data: userGroup.role,
+					translationKey: 'name',
 					locale
 				})
 			};
