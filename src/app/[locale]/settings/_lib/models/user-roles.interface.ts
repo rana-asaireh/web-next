@@ -59,7 +59,7 @@ export interface IUserRolesCardActionsProps {
 export interface IUserRolesListProps {
 	userRolesListData: IUserRolesList | undefined;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
-	isLoading: boolean;
+	// isLoading: boolean;
 }
 
 export interface IUseUserRolesList {

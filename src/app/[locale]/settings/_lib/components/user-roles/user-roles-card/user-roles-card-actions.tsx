@@ -66,7 +66,9 @@ const UserRolesCardActions = ({
 				isAllowedUserTypeToPerformAction={
 					isAllowedUserTypeToPerformAction
 				}
-				Footer={ModalFooterAdapter}
+				actionsModalSchema={{
+					footer: ModalFooterAdapter
+				}}
 			/>
 		</Flex>
 	);

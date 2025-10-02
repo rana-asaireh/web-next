@@ -58,7 +58,7 @@
 		"access_requests": "طلب الوصول الإداري",
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
-	}",""user_roles_settings": {
+	},"user_roles_settings": {
 		"title": "أدوار المستخدمين",
 		"add_new_button": "إضافة دور جديد",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {roleName}؟",

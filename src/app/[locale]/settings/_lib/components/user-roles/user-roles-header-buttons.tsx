@@ -5,13 +5,13 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {RECORD_STATUS_OPTIONS} from '@settings/_lib/constants/record-status.constants';
 import {getAddNewRoleButtonSchema} from '@settings/_lib/utils/user-roles-schema';
 import {useTranslations} from 'next-intl';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
 
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IUserRolesHeaderProps} from '@settings/_lib/models/user-roles.interface';
 import {getStatusOptions} from '@settings/_lib/constants/record-status.constants';
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
 
 const UserRolesHeaderButtons = ({
 	onClickAddButton
