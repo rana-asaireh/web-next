@@ -10,6 +10,7 @@ const KbPrimaryListLayoutHeader = ({
 	headerSecondaryChildren,
 	filterSchemaProps,
 	searchParamsUrl,
+	searchResetConfig,
 	customSearchKey
 }: IKbPrimaryListLayoutHeaderProps): React.ReactNode => {
 	return (
@@ -25,10 +26,13 @@ const KbPrimaryListLayoutHeader = ({
 				w={{base: '100%', lg: 'auto'}}
 				gap="sm"
 				wrap="nowrap"
+				miw="0"
+				flex="1 1 auto"
 			>
-				<Box w={{base: '100%', lg: 'auto'}}>
+				<Box w={{base: '100%'}} maw={{lg: '500px'}} flex="1 1 auto">
 					<KbTopSearchPrimaryInput
 						customConfigs={{customSearchKey}}
+						resetConfig={searchResetConfig}
 					/>
 				</Box>
 				{filterSchemaProps && (

@@ -56,6 +56,7 @@ import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -322,7 +323,14 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('settings'),
 			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
-			routesToActivate: [SETTINGS_ROUTES.SECURITY],
+			routesToActivate: [
+				SETTINGS_ROUTES.SECURITY,
+				LOOKUPS_VALUES_ROUTES.JOB_SEEKER,
+				LOOKUPS_VALUES_ROUTES.JOB_POST,
+				LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER,
+				`${LOOKUPS_VALUES_ROUTES.JOB_POST}/*`,
+				`${LOOKUPS_VALUES_ROUTES.JOB_SEEKER}/*`
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
 		}

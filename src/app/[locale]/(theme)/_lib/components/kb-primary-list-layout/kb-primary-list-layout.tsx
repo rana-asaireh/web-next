@@ -71,6 +71,7 @@ const KbPrimaryListLayout = ({
 	numberOfCards = 10,
 	numberOfRightActions = 1,
 	span = {sm: 12, lg: 6},
+	searchResetConfig,
 	customSearchKey,
 	customPageKey = 'page'
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
@@ -104,6 +105,7 @@ const KbPrimaryListLayout = ({
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
+				searchResetConfig={searchResetConfig}
 				customSearchKey={customSearchKey}
 			/>
 			{isLoading ? contentLoadingComponent : children}

@@ -36,6 +36,7 @@ const DefaultLookupsListWrapper = ({
 			page={data?.page}
 			pages={data?.pages}
 			customSearchKey="search"
+			numberOfCards={30}
 			headerSecondaryChildren={
 				<LookupsListHeader
 					t={t}

@@ -47,8 +47,7 @@ const useCountryDependentLookups = ({
 	const [selectedLookupValue, setSelectedLookupValue] =
 		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
-	// Countries list url
-	const countriesUrl = useMemo(() => {
+	const countriesListUrl = useMemo(() => {
 		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc&limit=50`;
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
@@ -59,7 +58,7 @@ const useCountryDependentLookups = ({
 		isLoading: countriesLoading,
 		error: countriesError
 	} = useKbFetch<ILookups>({
-		url: countriesUrl,
+		url: countriesListUrl,
 		shouldHitApi: true
 	});
 
