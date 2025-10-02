@@ -37,30 +37,6 @@
 		"deleted_successfully_message": "Phrase has been deleted successfully.",
 		"synced_successfully_message": "Translations have been synced successfully."
 	},
-	"access_requests": {
-		"accept": "Accept",
-		"decline": "Decline",
-		"reject": "Reject",
-		"accepted": "Accepted",
-		"declined": "Declined",
-		"rejected": "Rejected",
-		"pending": "Pending",
-		"created_on": "Created On",
-		"cancel": "Cancel",
-		"yes": "Yes",
-		"no": "No",
-		"confirmation": "Confirmation",
-		"reject_title_modal": "Are you sure you want to reject this admin request?",
-		"accept_title_modal": "Are you sure you want to accept this admin request?",
-		"enter": "Enter",
-		"reason": "Reason",
-		"select": "Select",
-		"roles": "Roles",
-		"all": "All",
-		"access_requests": "Admin Access Request",
-		"admin_access_request_accepted": "Admin access request accepted successfully!",
-		"admin_access_request_rejected": "Admin access request rejected successfully!"
-	},
   "access_requests": {
     "accept": "Accept",
     "decline": "Decline",
@@ -98,6 +74,16 @@
     "dynamic_document_restored_successfully": "Dynamic document restored successfully",
     "restore_title": "Restore",
     "restore_content": "Are you sure you want to restore this Dynamic document?",
-    "created_on": "Created On"
+    "created_on": "Created On",
+    "dynamic_document_title_create": "Create New Dynamic Document",
+     "dynamic_document_title_update": "Edit Dynamic Document",
+    "name": "Name",
+    "content": "Content",
+    "list_of_variables": "List of Variables",
+    "enter": "Enter",
+    "save": "Save",
+    "update": "Update",
+    "dynamic_document_updated_successfully": "Dynamic document updated successfully",
+    "dynamic_document_created_successfully": "Dynamic document created successfully"
   }
 }

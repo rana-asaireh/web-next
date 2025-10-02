@@ -34,7 +34,8 @@ export const JOBS_DYNAMIC_ROUTES = [
 ];
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
-	'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	'/settings/dynamic-documents/update/[id]'
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 

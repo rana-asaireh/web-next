@@ -1,4 +1,8 @@
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {
+	IElasticResponse,
+	IKbListCardItem,
+	InputSchema
+} from '@bloovo/web-core/ui';
 
 export interface IDynamicDocument extends IKbListCardItem {
 	content: string;
@@ -20,5 +24,38 @@ export interface IDynamicDocuments {
 		deleteRestore: string[];
 		edit: string[];
 	};
-	handleCreate: () => void;
+	handleCreateDoc: () => void;
+}
+export interface IDynamicDocumentForm {
+	name: string;
+	content: string;
+}
+export interface ICreateDynamicDocumentProps {
+	id?: string;
+}
+export interface IDynamicDocumentFormReturn {
+	variables?: IVariablesItem[];
+	isUpdateMode: boolean;
+	onSubmit: (values: IDynamicDocumentForm) => void;
+	inputSchema: InputSchema[];
+	createUpdateIsLoading: boolean;
+	selectedDoc?: IDocument;
+	title: string;
+	submitLabel: string;
+}
+export interface IVariablesList extends IElasticResponse {
+	data: IVariablesItem[];
+}
+export interface IVariablesItem {
+	name: string;
+	description: string;
+}
+export interface IDocument extends IElasticResponse {
+	name: string;
+	content: string;
+	data: IDocumentItem;
+}
+export interface IDocumentItem {
+	name: string;
+	content: string;
 }

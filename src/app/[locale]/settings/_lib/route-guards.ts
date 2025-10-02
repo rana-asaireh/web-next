@@ -1,12 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
-import {
-	ADMIN_SETTINGS_ROUTES,
-	JOB_TEMPLATE_SETTINGS_ROUTES,
-	LOOKUPS,
-	OFFER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
-} from '@settings/_lib/constants/routes.constants';
+
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';
@@ -16,7 +10,17 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToDynamicDocuments} from '@settings/dynamic-documents/_guards/gaurd';
+import {isAllowedToDynamicDocuments} from '@settings/dynamic-documents/list/_guards/gaurd';
+import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
+import {
+	ADMIN_SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES,
+	JOB_TEMPLATE_SETTINGS_ROUTES,
+	LOOKUPS,
+	OFFER_SETTINGS_ROUTES,
+	SETTINGS_ROUTES
+} from '@settings/_lib/constants/routes.constants';
+import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -38,6 +42,11 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS]: (user: IUserFullData) =>
-		isAllowedToDynamicDocuments({user})
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
+		isAllowedToDynamicDocuments({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateDynamicDocument({user}),
+	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
+		user: IUserFullData
+	) => isAllowedToAccessUpdateDynamicDocument({user})
 };

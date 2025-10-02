@@ -25,9 +25,19 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	});
 
 	const handleEdit = ({docId}: {docId: string}) => {
-		router.push(ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId));
+		router.push(
+			getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId)
+			})
+		);
 	};
-
+	const handleCreateDoc = () => {
+		router.push(
+			getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE
+			})
+		);
+	};
 	const revalidateDynamicDocumentsList = async () => {
 		await mutate(
 			`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
@@ -65,13 +75,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 			SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
 				.requiredPermissions || []
 	};
-	const handleCreate = () => {
-		router.push(
-			getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE
-			})
-		);
-	};
 
 	return {
 		isLoading,
@@ -79,6 +82,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		handleEdit,
 		documentsData,
 		dynamicDocumentsRequiredPermissions,
-		handleCreate
+		handleCreateDoc
 	};
 };
