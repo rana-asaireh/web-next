@@ -1,4 +1,4 @@
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {
 	IDashboardTopKeywordsSearch,
 	IUseTopKeywordsSearchWrapperResponse

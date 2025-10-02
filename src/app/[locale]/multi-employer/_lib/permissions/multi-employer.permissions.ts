@@ -5,7 +5,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const MULTI_EMPLOYER_PERMISSIONS = {
-	isViewMultiEmployerCompanyPage: ({
+	canViewMultiEmployerCompanyPage: ({
 		user
 	}: {
 		user: IUserFullData;

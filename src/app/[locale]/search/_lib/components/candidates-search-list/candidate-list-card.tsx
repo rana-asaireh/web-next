@@ -8,7 +8,7 @@ import CandidateListSkills from '@search/_lib/components/candidates-search-list/
 import CandidateListUserInfoWrapper from '@search/_lib/components/candidates-search-list/candidate-list-user-info-card/candidate-list-user-info-wrapper';
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
-import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
+import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useTranslations} from 'next-intl';

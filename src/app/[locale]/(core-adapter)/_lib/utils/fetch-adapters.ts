@@ -1,4 +1,4 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {refreshTokenSendFetchRequest} from '@auth/_lib/utils/token-management';
 import {HttpResponseStatus, IFetchOptions} from '@bloovo/web-core/models';
 import {isClient} from '@bloovo/web-core/utils';

@@ -1,10 +1,5 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
-import {
-	isSiteEmployer,
-	isSiteManager,
-	isSuperAdmin
-} from '@users/_lib/utils/user-type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
@@ -20,17 +15,13 @@ export const isAllowedToAccessDashboardJobAnalytics = ({
 }): boolean => {
 	if (user) {
 		const {permissions} = user;
-		const {requiredPermissions} =
-			DASHBOARD_PERMISSIONS.isViewAdminDashboardJobAnalyticsPage() || {};
+		const {requiredPermissions, isVisible} =
+			DASHBOARD_PERMISSIONS.canViewAdminDashboardJobAnalyticsPage({
+				user
+			}) || {};
 
 		return (
-			isSuperAdmin({userPermissions: permissions}) ||
-			isSiteManager({
-				user
-			}) ||
-			isSiteEmployer({
-				user
-			}) ||
+			isVisible ||
 			(!!requiredPermissions &&
 				hasPermissions({
 					userPermissions: permissions,
