@@ -36,7 +36,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 			message: t('delete_success_message', {roleName: roleToDelete.name})
 		});
 
-		revalidateByBaseApiKeys({
+		await revalidateByBaseApiKeys({
 			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 			revalidate: true
 		});
@@ -56,7 +56,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 			})
 		});
 
-		revalidateByBaseApiKeys({
+		await revalidateByBaseApiKeys({
 			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 			revalidate: true
 		});

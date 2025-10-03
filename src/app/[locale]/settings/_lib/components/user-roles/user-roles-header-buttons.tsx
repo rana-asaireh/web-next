@@ -2,23 +2,19 @@
 
 import {Box, Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
-import {RECORD_STATUS_OPTIONS} from '@settings/_lib/constants/record-status.constants';
-import {getAddNewRoleButtonSchema} from '@settings/_lib/utils/user-roles-schema';
 import {useTranslations} from 'next-intl';
 
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IUserRolesHeaderProps} from '@settings/_lib/models/user-roles.interface';
-import {getStatusOptions} from '@settings/_lib/constants/record-status.constants';
-import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/roles.permissions';
+import {ROLES_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.roles.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
+import {IconPlus} from '@tabler/icons-react';
 
 const UserRolesHeaderButtons = ({
 	onClickAddButton
 }: IUserRolesHeaderProps): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
-
-	const statusOptions = getStatusOptions({t});
 
 	return (
 		<Flex
@@ -33,23 +29,26 @@ const UserRolesHeaderButtons = ({
 				<DropdownStatusSearch
 					revalidateApiKey={ROLES_LINKS.GET_ALL_ROLES}
 					name="status"
-					options={statusOptions}
-					defaultSelectedValue={RECORD_STATUS_OPTIONS.ACTIVE}
 				/>
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					requiredPermissions={
-						ROLES_PERMISSIONS.canViewUserRolesCreatePage()
-							.requiredPermissions
-					}
-				>
+			<KbProtected
+				requiredPermissions={
+					ROLES_PERMISSIONS.canViewUserRolesCreatePage()
+						.requiredPermissions
+				}
+			>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
-						schema={getAddNewRoleButtonSchema({t})}
+						schema={{
+							label: t('add_new_button'),
+							fullWidth: true,
+							leftSection: <IconPlus size={20} stroke={2} />,
+							size: 'lg'
+						}}
 						onClick={onClickAddButton}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

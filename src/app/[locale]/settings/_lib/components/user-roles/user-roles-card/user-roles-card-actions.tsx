@@ -1,16 +1,16 @@
 'use client';
 
-import {ReactNode, useCallback} from 'react';
+import {ReactNode} from 'react';
 import {TranslationValues} from 'next-intl';
 
 import {Flex} from '@mantine/core';
 
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 
-import {createUserRolesCardModalFooterAdapter} from './user-roles-card-modal-footer-adapter';
-
 import {IUserRolesCardActionsProps} from '@settings/_lib/models/user-roles.interface';
 import {useUserRolesCardActions} from '@settings/_lib/hooks/user-roles/use-user-roles-card-actions';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
 const UserRolesCardActions = ({
 	role,
@@ -23,31 +23,28 @@ const UserRolesCardActions = ({
 		requiredPermissions,
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
-		handleClickDeleteOrRestore
+		handleRoleAction
 	} = useUserRolesCardActions({role});
 
-	const tOverride = useCallback(
-		(key: string, values?: TranslationValues) => {
-			if (key === 'delete_content') {
-				return t('delete_content', {roleName: role.name});
-			}
-			if (key === 'restore_content') {
-				return t('restore_content', {roleName: role.name});
-			}
+	const getModalTranslations = (key: string, values?: TranslationValues) => {
+		const overrides: Record<string, () => string> = {
+			delete_content: () => t('delete_content', {roleName: role.name}),
+			restore_content: () => t('restore_content', {roleName: role.name})
+		};
 
-			return t(key as never, values);
-		},
-		[t, role.name]
-	);
-
-	const ModalFooterAdapter = createUserRolesCardModalFooterAdapter(
-		requiredPermissions.deleteRestore
-	);
+		return (
+			overrides[key]?.() ??
+			t(
+				key as never,
+				values as {[key: string]: string | number | Date | undefined}
+			)
+		);
+	};
 
 	if (fixed) return null;
 
 	return (
-		<Flex justify="center">
+		<Flex justify="center" mt="md">
 			<KbListSecondaryCardActions
 				requiredPermissions={requiredPermissions}
 				item={{
@@ -57,9 +54,9 @@ const UserRolesCardActions = ({
 					type: 'Role'
 				}}
 				allowedUserTypes={[]}
-				t={tOverride as unknown as typeof t}
+				t={getModalTranslations as ITranslateFunction}
 				onClickDeleteButton={({actionType, item: _item}) =>
-					handleClickDeleteOrRestore({actionType})
+					handleRoleAction({actionType})
 				}
 				onClickEditButton={({item: _item}) => onClickEdit(role)}
 				hasPermission={hasPermission}
@@ -67,7 +64,16 @@ const UserRolesCardActions = ({
 					isAllowedUserTypeToPerformAction
 				}
 				actionsModalSchema={{
-					footer: ModalFooterAdapter
+					footer: (props) => (
+						<KbModalFooter
+							{...props}
+							modalSchema={{
+								...props.modalSchema,
+								submitLabel: t('submit'),
+								type: 'danger'
+							}}
+						/>
+					)
 				}}
 			/>
 		</Flex>

@@ -2,7 +2,7 @@
 
 import {
 	Center,
-	Group,
+	Flex,
 	Skeleton,
 	Stack,
 	CardSection,
@@ -15,16 +15,15 @@ const UserRolesListLoading = (): React.ReactNode => {
 		<KbListPrimaryCard key={index} schema={{h: '250', pos: 'relative'}}>
 			<CardSection h="142" mb="24">
 				<Center h="100%" w="100%" bg="gray.0">
-					<Skeleton height={64} circle />
+					<Skeleton height={64} width={64} />
 				</Center>
 			</CardSection>
 			<Stack align="center" justify="center">
 				<Skeleton height={20} width="50%" />
-				<Group mt="md">
-					<Skeleton height={32} circle />
-					<Skeleton height={32} circle />
-					<Skeleton height={32} circle />
-				</Group>
+				<Flex gap="md">
+					<Skeleton height={32} width={32} />
+					<Skeleton height={32} width={32} />
+				</Flex>
 			</Stack>
 		</KbListPrimaryCard>
 	));
