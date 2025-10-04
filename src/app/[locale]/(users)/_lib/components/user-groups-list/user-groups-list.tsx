@@ -16,7 +16,6 @@ import {USER_GROUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.user-
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import KbPrimaryListLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
 
 const UserGroupsList = (): React.ReactNode => {
 	const t = useTranslations();
@@ -37,10 +36,6 @@ const UserGroupsList = (): React.ReactNode => {
 	} = useUserGroupsList({
 		queryString
 	});
-
-	if (isLoadingUserGroups) {
-		return <KbPrimaryListLoading numberOfRightActions={2} />;
-	}
 
 	const headerSecondaryChildren = (
 		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
@@ -76,6 +71,7 @@ const UserGroupsList = (): React.ReactNode => {
 			pages={userGroups?.totalPages}
 			isLoading={isLoadingUserGroups}
 			totalDocs={userGroups?.totalDocs}
+			numberOfRightActions={2}
 		>
 			<UserGroupModal
 				modalState={modalState}

@@ -1,16 +1,14 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {USER_GROUPS_APIS, USER_ROLES_APIS} from '../constants/apis';
 import {mutate} from 'swr';
 
 export const getUsersGroupInputSchema = ({
-	t,
-	selectedRole
+	t
 }: {
 	t: ITranslateFunction;
-	selectedRole?: string;
 }): InputSchema[] => {
 	return [
 		{
@@ -21,7 +19,7 @@ export const getUsersGroupInputSchema = ({
 			validations: [{rule: 'required'}]
 		},
 		{
-			inputType: INPUT_TYPE.LOOKUP,
+			inputType: INPUT_TYPE.SELECT,
 			SWRConfig,
 			name: 'role',
 			label: t('role'),
@@ -29,13 +27,14 @@ export const getUsersGroupInputSchema = ({
 			validations: [{rule: 'required'}],
 			searchable: true,
 			clearable: true,
+			component: KbDropdownByApi,
 			isDebounced: true,
-			lookup: {
-				key: USER_ROLES_APIS.GET_INTERVIEWER_ROLE
+			fetchByApi: {
+				api: USER_ROLES_APIS.GET_INTERVIEWER_ROLE
 			}
 		},
 		{
-			inputType: INPUT_TYPE.LOOKUP,
+			inputType: INPUT_TYPE.SELECT,
 			SWRConfig,
 			name: 'admins',
 			label: t('user_groups.users_in_group'),
@@ -43,17 +42,14 @@ export const getUsersGroupInputSchema = ({
 			placeholder: t('select'),
 			searchable: true,
 			clearable: true,
+			component: KbDropdownByApi,
 			multiselect: true,
-			lookup: {
-				key: USER_ROLES_APIS.GET_USERS_BY_ROLE({
-					roleId: selectedRole || ''
-				}),
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
-				getOptionFromItem: ({option}: {option: any}) => ({
-					id: option._id,
-					value: option._id,
-					label: option.full_name
-				})
+			fetchByApi: {
+				api: USER_ROLES_APIS.GET_USERS_BY_ROLE,
+				translationKey: 'full_name',
+				dependentKey: 'role',
+				dependentPreferredKey: 'roles',
+				searchTermKey: 'name'
 			}
 		}
 	];

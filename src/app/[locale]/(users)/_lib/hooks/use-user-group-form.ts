@@ -14,7 +14,6 @@ import {
 } from '../models/user-group.interface';
 import {USER_GROUPS_APIS} from '../constants/apis';
 import {revalidateUserGroupList} from '../utils/users-group';
-import {formatFieldData} from '@core-adapter/_lib/utils/forms';
 
 /**
  * Custom hook to manage user group form logic for create and update operations.
@@ -42,29 +41,7 @@ export const useUserGroupForm = ({
 	const t = useTranslations('settings');
 	const isEditMode = !!userGroup?.name;
 	const [isLoading, setIsLoading] = useState(false);
-	// Watch the role field to update users dropdown dynamically
-	const selectedRole = methods.watch('role');
 	const locale = useLocale();
-
-	/**
-	 * Resets the admins field in the form to an empty array.
-	 */
-	const resetUsersField = () => {
-		methods.setValue('admins', []);
-	};
-
-	// Reset users field when role changes
-	useEffect(() => {
-		// Only reset admins if this is NOT the initial load and role actually changed
-		// Check if we have an existing userGroup and the role is different from the initial value
-		if (
-			selectedRole &&
-			userGroup?.role &&
-			selectedRole !== userGroup.role?._id
-		) {
-			resetUsersField();
-		}
-	}, [selectedRole, userGroup, methods]);
 
 	// Reset form when userGroup changes
 	useEffect(() => {
@@ -72,18 +49,8 @@ export const useUserGroupForm = ({
 		if (isEditMode && userGroup) {
 			const formData = {
 				name: userGroup.name,
-				...formatFieldData({
-					name: 'admins',
-					data: userGroup.admins,
-					translationKey: 'full_name',
-					locale
-				}),
-				...formatFieldData({
-					name: 'role',
-					data: userGroup.role,
-					translationKey: 'name',
-					locale
-				})
+				role: userGroup?.role?._id || '',
+				admins: userGroup?.admins?.map((admin) => admin._id) || []
 			};
 			methods.reset(formData);
 		} else {

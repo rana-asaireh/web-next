@@ -39,12 +39,5 @@ export const USER_GROUPS_APIS = {
 
 export const USER_ROLES_APIS = {
 	GET_INTERVIEWER_ROLE: '/roles?fixed=true&name=interviewer',
-	GET_USERS_BY_ROLE: ({
-		roleId,
-		queryString
-	}: {
-		roleId: string;
-		queryString?: string;
-	}): string =>
-		`/admins?roles=${roleId}${queryString ? `&${queryString}` : ''}&status=active`
+	GET_USERS_BY_ROLE: `/admins?status=active`
 };
