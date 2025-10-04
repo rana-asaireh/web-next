@@ -7,7 +7,7 @@ import {USER_GROUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.user-
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import useUserGroupItemActions from '@users/_lib/hooks/use-user-group-item-actions';
+import {useUserGroupActions} from '@users/_lib/hooks/use-user-group-actions';
 import {ReactNode} from 'react';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {formatDate} from '@bloovo/web-core/utils';
@@ -20,7 +20,7 @@ export function UserGroupItem({
 	const t = useTranslations('settings.user_groups');
 
 	const {userFullData} = useCurrentUserContext();
-	const {handleDeleteOrRestore} = useUserGroupItemActions({t, queryString});
+	const {handleDeleteOrRestore} = useUserGroupActions({queryString});
 	const locale = useLocale();
 
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
@@ -34,6 +34,8 @@ export function UserGroupItem({
 			})
 		})
 		: '';
+
+	//TODO: move to hook
 	const userGroupData = {
 		...userGroup,
 		canDeleted: USER_GROUPS_PERMISSIONS.canDeleteUserGroup({

@@ -2,10 +2,14 @@ import {useTranslations} from 'next-intl';
 import {IUserGroupModalProps} from '@users/_lib/models/user-group.interface';
 import {UserGroupForm} from './user-group-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getUsersGroupInputSchema} from '@users/_lib/utils/users-group';
+import {
+	getUsersGroupInputSchema,
+	getUserGroupModalSchema
+} from '@users/_lib/utils/users-group';
 import {useUserGroupForm} from '@users/_lib/hooks/use-user-group-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ReactNode} from 'react';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const UserGroupModal = ({
 	modalState,
@@ -16,10 +20,12 @@ export const UserGroupModal = ({
 	const methods = useZodForm({
 		inputSchema: getUsersGroupInputSchema({t})
 	});
-
 	const {userGroup, isOpen: isUserGroupModalOpen} = modalState;
-
-	const {onSubmit, modalSchema, isLoading} = useUserGroupForm({
+	const modalSchema = getUserGroupModalSchema({
+		isEditMode: !!userGroup?.name,
+		t
+	});
+	const {onSubmit, isLoading} = useUserGroupForm({
 		userGroup,
 		queryString,
 		methods,
@@ -29,7 +35,7 @@ export const UserGroupModal = ({
 
 	return (
 		<KbModal
-			allowedUserTypes={[]}
+			allowedUserTypes={[USER_TYPE.ADMIN]}
 			modalSchema={modalSchema}
 			opened={isUserGroupModalOpen}
 			setOpened={onClose}

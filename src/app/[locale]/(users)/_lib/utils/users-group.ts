@@ -1,6 +1,10 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
+import {
+	InputSchema,
+	KbDropdownByApi,
+	IKbModalSchema
+} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
 	ADMIN_USERS_APIS,
@@ -57,6 +61,34 @@ export const getUsersGroupInputSchema = ({
 			}
 		}
 	];
+};
+
+/**
+ * Generates a modal schema configuration for creating or updating a user group.
+ *
+ * @param params - The parameters for configuring the modal.
+ * @param params.isEditMode - Boolean indicating if the modal is in edit mode.
+ * @param params.t - Translation function for localizing modal labels.
+ * @returns The modal schema object for user group creation or update.
+ */
+export const getUserGroupModalSchema = ({
+	isEditMode,
+	t
+}: {
+	isEditMode: boolean;
+	t: ITranslateFunction;
+}): IKbModalSchema => {
+	const title = isEditMode ? 'user_groups.update' : 'user_groups.create';
+	const submitLabel = isEditMode ? 'update' : 'create';
+
+	return {
+		title: t(title),
+		size: 'md',
+		type: 'submit',
+		closeIcon: true,
+		closeLabel: t('close'),
+		submitLabel: t(submitLabel)
+	};
 };
 
 export const revalidateUserGroupList = ({

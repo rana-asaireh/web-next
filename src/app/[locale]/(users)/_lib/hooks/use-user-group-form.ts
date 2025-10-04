@@ -1,29 +1,22 @@
-import {useEffect, useState} from 'react';
-import {useLocale, useTranslations} from 'next-intl';
+import {useEffect} from 'react';
+import {useLocale} from 'next-intl';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
-import {IKbModalSchema} from '@bloovo/web-core/ui';
-import {Errors} from '@bloovo/web-core/models';
 import {
 	IUserGroup,
 	IUseUseGroupFormReturn
 } from '../models/user-group.interface';
-import {USER_GROUPS_APIS} from '../constants/apis';
-import {revalidateUserGroupList} from '../utils/users-group';
+import {useUserGroupActions} from './use-user-group-actions';
 
 /**
- * Custom hook to manage user group form logic for create and update operations.
- * Handles form state, submission, and modal schema for user group management.
+ * Custom hook to manage user group form logic.
+ * Handles form state management and delegates CRUD operations to useUserGroupActions.
  *
  * @param {IUserGroup} [params.userGroup] - The user group object for edit mode
  * @param {string} [params.queryString] - Query string for revalidation
  * @param {UseFormReturn<FieldValues>} params.methods - React Hook Form methods
  * @param {Function} params.onClose - Callback to close the modal
- * @returns {IUseUseGroupFormReturn} - Object containing onSubmit and modalSchema
+ * @param {boolean} params.isUserGroupModalOpen - Modal open state
+ * @returns {IUseUseGroupFormReturn} - Object containing onSubmit and isLoading
  */
 export const useUserGroupForm = ({
 	userGroup,
@@ -38,12 +31,15 @@ export const useUserGroupForm = ({
 	onClose: () => void;
 	isUserGroupModalOpen: boolean;
 }): IUseUseGroupFormReturn => {
-	const t = useTranslations('settings');
 	const isEditMode = !!userGroup?.name;
-	const [isLoading, setIsLoading] = useState(false);
 	const locale = useLocale();
 
-	// Reset form when userGroup changes
+	const {createUserGroup, updateUserGroup, isSubmittingUserGroup} =
+		useUserGroupActions({
+			queryString,
+			onClose
+		});
+
 	useEffect(() => {
 		if (!isUserGroupModalOpen) return;
 		if (isEditMode && userGroup) {
@@ -63,104 +59,19 @@ export const useUserGroupForm = ({
 	}, [isUserGroupModalOpen, userGroup, isEditMode, methods, locale]);
 
 	/**
-	 * Shared request handler for creating or updating user groups.
-	 * Sends a request to the specified API endpoint with the provided form data,
-	 * shows a success or error toast, and revalidates the user group list.
-	 *
-	 * @param {FieldValues} data - Form data for the user group.
-	 * @param {Object} params - Request parameters.
-	 * @param {string} params.apiLink - API endpoint for the request.
-	 * @param {string} params.successMessage - Translation key for success toast.
-	 * @param {'POST' | 'PUT'} params.method - HTTP method.
-	 */
-	const sendRequest = async (
-		data: FieldValues,
-		{
-			apiLink,
-			successMessage,
-			method
-		}: {apiLink: string; successMessage: string; method: 'POST' | 'PUT'}
-	) => {
-		setIsLoading(true);
-		try {
-			await kbFetch(apiLink, {
-				method,
-				payload: data
-			});
-			await revalidateUserGroupList({queryString});
-
-			showSuccessToast({
-				t,
-				title: t(successMessage),
-				message: ''
-			});
-
-			onClose();
-		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
-		} finally {
-			setIsLoading(false);
-		}
-	};
-
-	const createUserGroup = async (data: FieldValues) => {
-		await sendRequest(data, {
-			apiLink: USER_GROUPS_APIS.CREATE_USER_GROUP,
-			successMessage: 'user_groups.created_successfully',
-			method: 'POST'
-		});
-	};
-
-	/**
-	 * Updates an existing user group using the provided form data.
-	 * Shows success or error toast and revalidates the user group list.
-	 * @param {FieldValues} data - Form data for updating user group
-	 */
-	const updateUserGroup = async (data: FieldValues) => {
-		if (!userGroup?._id) return;
-		await sendRequest(data, {
-			apiLink: USER_GROUPS_APIS.UPDATE_USER_GROUP({
-				userId: userGroup._id
-			}),
-			successMessage: 'user_groups.updated_successfully',
-			method: 'PUT'
-		});
-	};
-
-	/**
-	 * Handles form submission for creating or updating a user group.
+	 * Handles form submission by delegating to the appropriate CRUD operation.
 	 * @param {FieldValues} data - Form data
 	 */
 	const onSubmit = async (data: FieldValues) => {
-		if (isEditMode) {
-			await updateUserGroup(data);
+		if (isEditMode && userGroup?._id) {
+			await updateUserGroup(data, userGroup._id);
 		} else {
 			await createUserGroup(data);
 		}
 	};
 
-	const title = isEditMode ? 'user_groups.update' : 'user_groups.create';
-	const submitLabel = isEditMode ? 'update' : 'create';
-
-	/**
-	 * Modal schema configuration for the user group form modal.
-	 * @type {IKbModalSchema}
-	 */
-	const modalSchema: IKbModalSchema = {
-		title: t(title),
-		size: 'md',
-		type: 'submit',
-		closeIcon: true,
-		closeLabel: t('close'),
-		submitLabel: t(submitLabel)
-	};
-
 	return {
 		onSubmit,
-		modalSchema,
-		isLoading
+		isLoading: isSubmittingUserGroup
 	};
 };

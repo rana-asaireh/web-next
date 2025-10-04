@@ -1,4 +1,4 @@
-import {useState, useCallback} from 'react';
+import {useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {USER_GROUPS_APIS} from '../constants/apis';
 import {
@@ -15,23 +15,20 @@ const useUserGroupsList = ({
 	queryString?: string;
 }): IUserGroupsListReturn => {
 	const {data, isLoading: isLoadingUserGroups} = useKbFetch<IUserGroupList>({
-		url: USER_GROUPS_APIS.GET_USER_GROUPS({queryString}),
-		swrOptions: {keepPreviousData: true}
+		url: USER_GROUPS_APIS.GET_USER_GROUPS({queryString})
 	});
 
-	// Modal state
 	const [modalState, setModalState] = useState<IUserGroupModalState>({
 		isOpen: false,
 		userGroup: undefined
 	});
 
-	// Modal handlers
-	const openCreateModal = useCallback(() => {
+	const openCreateModal = () => {
 		setModalState({
 			isOpen: true,
 			userGroup: undefined
 		});
-	}, []);
+	};
 
 	const openEditModal = ({item}: {item: IKbListCardItem}) => {
 		setModalState({
@@ -39,10 +36,9 @@ const useUserGroupsList = ({
 			userGroup: item as unknown as IUserGroup
 		});
 	};
-
-	const closeModal = useCallback(() => {
+	const closeModal = () => {
 		setModalState((prev) => ({...prev, isOpen: false}));
-	}, []);
+	};
 
 	return {
 		userGroups: data,

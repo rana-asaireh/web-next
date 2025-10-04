@@ -1,4 +1,4 @@
-import {IKbListCardItem, IKbModalSchema} from '@bloovo/web-core/ui';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {Role} from './user-data.interface';
 import {IPaginationResponse} from '@core-adapter/_lib/model/general';
 import {FieldValues} from 'react-hook-form';
@@ -7,19 +7,21 @@ import {FieldValues} from 'react-hook-form';
  * Interface for useUserGroupForm hook return value
  */
 export interface IUseUseGroupFormReturn {
-	modalSchema: IKbModalSchema;
 	isLoading: boolean;
 	onSubmit: (data: FieldValues) => Promise<void>;
 }
 
 /**
- * Interface for useUserGroupItemActions hook return value
+ * Interface for useUserGroupActions hook return value
  */
-export interface IUseUserGroupItemReturn {
+export interface IUseUserGroupActionsReturn {
+	createUserGroup: (data: FieldValues) => Promise<void>;
+	updateUserGroup: (data: FieldValues, userGroupId: string) => Promise<void>;
 	handleDeleteOrRestore: (params: {
 		actionType: string;
 		item: IKbListCardItem;
 	}) => Promise<void>;
+	isSubmittingUserGroup: boolean;
 }
 
 /**
