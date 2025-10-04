@@ -72,16 +72,16 @@ export const useUserGroupForm = ({
 	 * @param {FieldValues} data - Form data for user group
 	 * @param {Object} params - Request params
 	 * @param {string} params.apiLink - API endpoint for the request
-	 * @param {string} params.suceessMessage - Translation key for success toast
+	 * @param {string} params.successMessage - Translation key for success toast
 	 * @param {'POST' | 'PUT'} params.method - HTTP method
 	 */
 	const sendRequest = async (
 		data: FieldValues,
 		{
 			apiLink,
-			suceessMessage,
+			successMessage,
 			method
-		}: {apiLink: string; suceessMessage: string; method: 'POST' | 'PUT'}
+		}: {apiLink: string; successMessage: string; method: 'POST' | 'PUT'}
 	) => {
 		setIsLoading(true);
 		try {
@@ -93,7 +93,7 @@ export const useUserGroupForm = ({
 
 			showSuccessToast({
 				t,
-				title: t(suceessMessage),
+				title: t(successMessage),
 				message: ''
 			});
 
@@ -111,7 +111,7 @@ export const useUserGroupForm = ({
 	const createUserGroup = async (data: FieldValues) => {
 		await sendRequest(data, {
 			apiLink: USER_GROUPS_APIS.CREATE_USER_GROUP,
-			suceessMessage: 'user_groups.created_successfully',
+			successMessage: 'user_groups.created_successfully',
 			method: 'POST'
 		});
 	};
@@ -127,7 +127,7 @@ export const useUserGroupForm = ({
 			apiLink: USER_GROUPS_APIS.UPDATE_USER_GROUP({
 				userId: userGroup._id
 			}),
-			suceessMessage: 'user_groups.updated_successfully',
+			successMessage: 'user_groups.updated_successfully',
 			method: 'PUT'
 		});
 	};
