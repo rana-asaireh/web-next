@@ -4,15 +4,6 @@ import {IPaginationResponse} from '@core-adapter/_lib/model/general';
 import {FieldValues} from 'react-hook-form';
 
 /**
- * User Group Item for dropdown selections
- */
-export interface IUserGroupItem {
-	_id: string;
-	label: string;
-	option: string;
-	role: string;
-}
-/**
  * Interface for useUserGroupForm hook return value
  */
 export interface IUseUseGroupFormReturn {
@@ -37,11 +28,7 @@ export interface IUseUserGroupItemReturn {
 export interface IUserGroup {
 	_id: string;
 	name: string;
-	email: string;
-	phone_number: string;
-	profile_picture?: string;
 	role?: Role;
-	users?: IUserGroupItem[];
 	admins?: IUserGroupAdmin[];
 	created_at?: Date;
 	deleted: boolean;

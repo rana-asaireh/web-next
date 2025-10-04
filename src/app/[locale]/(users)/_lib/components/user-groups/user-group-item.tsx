@@ -2,7 +2,6 @@ import {useLocale, useTranslations} from 'next-intl';
 import {IconUser} from '@tabler/icons-react';
 import {IUserGroupItemProps} from '@users/_lib/models/user-group.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {USER_GROUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.user-groups.permissions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
@@ -23,12 +22,6 @@ export function UserGroupItem({
 	const {userFullData} = useCurrentUserContext();
 	const {handleDeleteOrRestore} = useUserGroupItemActions({t, queryString});
 	const locale = useLocale();
-
-	const requiredPermissions = {
-		add: [USER_PERMISSIONS.USER_GROUP_CREATE],
-		edit: [USER_PERMISSIONS.USER_GROUP_UPDATE],
-		deleteRestore: [USER_PERMISSIONS.USER_GROUP_DELETE]
-	};
 
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
@@ -60,7 +53,6 @@ export function UserGroupItem({
 			title={userGroup.name}
 			actionsModalSchema={{type: 'danger'}}
 			subTitle={createdOn}
-			requiredPermissions={requiredPermissions}
 			allowedUserTypes={
 				USER_GROUPS_PERMISSIONS.canViewUserGroupsSettingsPage({
 					user: userFullData as IUserFullData

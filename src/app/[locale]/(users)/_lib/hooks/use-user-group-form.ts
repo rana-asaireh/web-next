@@ -63,17 +63,15 @@ export const useUserGroupForm = ({
 	}, [isUserGroupModalOpen, userGroup, isEditMode, methods, locale]);
 
 	/**
-	 * Creates a new user group using the provided form data.
-	 * Shows success or error toast and revalidates the user group list.
-	 * @param {FieldValues} data - Form data for creating user group
-	 */
-	/**
-	 * Shared request handler for creating/updating user groups.
-	 * @param {FieldValues} data - Form data for user group
-	 * @param {Object} params - Request params
-	 * @param {string} params.apiLink - API endpoint for the request
-	 * @param {string} params.successMessage - Translation key for success toast
-	 * @param {'POST' | 'PUT'} params.method - HTTP method
+	 * Shared request handler for creating or updating user groups.
+	 * Sends a request to the specified API endpoint with the provided form data,
+	 * shows a success or error toast, and revalidates the user group list.
+	 *
+	 * @param {FieldValues} data - Form data for the user group.
+	 * @param {Object} params - Request parameters.
+	 * @param {string} params.apiLink - API endpoint for the request.
+	 * @param {string} params.successMessage - Translation key for success toast.
+	 * @param {'POST' | 'PUT'} params.method - HTTP method.
 	 */
 	const sendRequest = async (
 		data: FieldValues,

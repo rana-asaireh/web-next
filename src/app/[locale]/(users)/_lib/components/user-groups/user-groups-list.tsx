@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {KbButton} from '@bloovo/web-core/ui';
@@ -37,31 +37,34 @@ const UserGroupsList = (): React.ReactNode => {
 		queryString
 	});
 
-	const headerSecondaryChildren = (
-		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
-			<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
-				<DropdownStatusSearch
-					revalidateApiKey={USER_GROUPS_APIS.GET_USER_GROUPS({})}
-				/>
-			</Box>
-			<KbProtected
-				{...USER_GROUPS_PERMISSIONS.canCreateUserGroup({
-					user: userFullData as IUserFullData
-				})}
-			>
+	const headerSecondaryChildren = useMemo(
+		() => (
+			<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
 				<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
-					<KbButton
-						schema={{
-							leftSection: <IconCirclePlusFilled size={16} />,
-							variant: 'filled',
-							size: 'lg',
-							label: t('settings.create_new')
-						}}
-						onClick={openCreateModal}
+					<DropdownStatusSearch
+						revalidateApiKey={USER_GROUPS_APIS.GET_USER_GROUPS({})}
 					/>
 				</Box>
-			</KbProtected>
-		</Flex>
+				<KbProtected
+					{...USER_GROUPS_PERMISSIONS.canCreateUserGroup({
+						user: userFullData as IUserFullData
+					})}
+				>
+					<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
+						<KbButton
+							schema={{
+								leftSection: <IconCirclePlusFilled size={16} />,
+								variant: 'filled',
+								size: 'lg',
+								label: t('settings.create_new')
+							}}
+							onClick={openCreateModal}
+						/>
+					</Box>
+				</KbProtected>
+			</Flex>
+		),
+		[userFullData, t, openCreateModal]
 	);
 
 	return (

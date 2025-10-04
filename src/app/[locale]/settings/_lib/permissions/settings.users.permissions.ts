@@ -37,8 +37,5 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		return {
 			isVisible: !!delegation_feature
 		};
-	},
-	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
-	})
+	}
 };

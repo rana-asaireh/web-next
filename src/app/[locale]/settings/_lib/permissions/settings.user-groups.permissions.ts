@@ -22,7 +22,8 @@ export const USER_GROUPS_PERMISSIONS = {
 				requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
 				userPermissions
 			}),
-			allowedUserTypes: [USER_TYPE.ADMIN]
+			allowedUserTypes: [USER_TYPE.ADMIN],
+			requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
 		};
 	},
 	canCreateUserGroup: ({user}: {user: IUserFullData}): IKbProtectedItem => {

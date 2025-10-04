@@ -32,7 +32,7 @@ export const USERS_SETTINGS_ROUTES = {
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
-	GROUP_USERS: '/settings/users/group-users'
+	USER_GROUPS: '/settings/users/user-groups'
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
