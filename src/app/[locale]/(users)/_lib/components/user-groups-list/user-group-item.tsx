@@ -58,6 +58,7 @@ export function UserGroupItem({
 			item={userGroupData as unknown as IKbListCardItem}
 			icon={<IconUser size={24} />}
 			title={userGroup.name}
+			actionsModalSchema={{type: 'danger'}}
 			subTitle={createdOn}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={
