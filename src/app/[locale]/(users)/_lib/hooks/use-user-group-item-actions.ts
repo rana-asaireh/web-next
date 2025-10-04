@@ -60,7 +60,6 @@ const useUserGroupItemActions = ({
 		isRestore?: boolean;
 		userGroup: IUserGroup;
 	}) => {
-		if (!userGroup?._id) return;
 		const groupName = userGroup.name;
 		try {
 			await kbFetch(

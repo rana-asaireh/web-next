@@ -2,7 +2,11 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {USER_GROUPS_APIS, USER_ROLES_APIS} from '../constants/apis';
+import {
+	ADMIN_USERS_APIS,
+	USER_GROUPS_APIS,
+	USER_ROLES_APIS
+} from '../constants/apis';
 import {mutate} from 'swr';
 
 export const getUsersGroupInputSchema = ({
@@ -45,7 +49,7 @@ export const getUsersGroupInputSchema = ({
 			component: KbDropdownByApi,
 			multiselect: true,
 			fetchByApi: {
-				api: USER_ROLES_APIS.GET_USERS_BY_ROLE,
+				api: ADMIN_USERS_APIS.GET_USERS_BY_ROLE({}),
 				translationKey: 'full_name',
 				dependentKey: 'role',
 				dependentPreferredKey: 'roles',
