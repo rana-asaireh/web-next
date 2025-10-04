@@ -64,9 +64,10 @@ const useUserGroupItemActions = ({
 		const groupName = userGroup.name;
 		try {
 			await kbFetch(
-				`${USER_GROUPS_APIS.DELETE_USER_GROUP({
-					userId: userGroup._id
-				})}?_restore=${isRestore}`,
+				USER_GROUPS_APIS.DELETE_USER_GROUP({
+					userId: userGroup._id,
+					isRestore
+				}),
 				{method: 'DELETE'}
 			);
 			revalidateUserGroupList({queryString});

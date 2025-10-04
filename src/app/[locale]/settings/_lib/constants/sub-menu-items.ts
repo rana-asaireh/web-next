@@ -29,7 +29,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,

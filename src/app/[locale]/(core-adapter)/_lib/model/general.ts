@@ -16,9 +16,3 @@ export interface IPaginationResponse {
 	nextPage?: number;
 	prevPage?: number;
 }
-
-export interface ILookUpInfo {
-	id: string;
-	value: string;
-	label: string;
-}

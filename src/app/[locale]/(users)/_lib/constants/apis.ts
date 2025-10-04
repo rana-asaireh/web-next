@@ -33,8 +33,13 @@ export const USER_GROUPS_APIS = {
 		`/admin-groups${queryString ? `${queryString}` : ''}`,
 	UPDATE_USER_GROUP: ({userId}: {userId: string}): string =>
 		`/admin-groups/${userId}`,
-	DELETE_USER_GROUP: ({userId}: {userId: string}): string =>
-		`/admin-groups/${userId}`
+	DELETE_USER_GROUP: ({
+		userId,
+		isRestore = false
+	}: {
+		userId: string;
+		isRestore?: boolean;
+	}): string => `/admin-groups/${userId}?_restore=${isRestore}`
 };
 
 export const USER_ROLES_APIS = {
