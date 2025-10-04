@@ -12,8 +12,7 @@ export const UserGroupForm = ({
 }): ReactNode => {
 	const t = useTranslations('settings');
 	const schema = getUsersGroupInputSchema({
-		t,
-		selectedRole: methods.getValues('role')
+		t
 	});
 
 	return (
