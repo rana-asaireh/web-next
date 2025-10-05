@@ -50,13 +50,6 @@ export interface IUseUserRolesList {
 
 export interface IUseUserRolesActions {
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
-	roleToDelete: IUserRolesItemGetModel | null;
-	roleToRestore: IUserRolesItemGetModel | null;
-	isDeleteModalOpen: boolean;
-	isRestoreModalOpen: boolean;
-	onConfirmDelete: () => void;
-	onConfirmRestore: () => void;
-	onCloseDeleteModal: () => void;
 	onClickAddButton: () => void;
 }
 

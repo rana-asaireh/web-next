@@ -2,22 +2,8 @@ import {
 	IUserRolesItemGetModel,
 	IUseUserRolesActions
 } from '@settings/_lib/models/user-roles.interface';
-import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {useState} from 'react';
-import {
-	kbFetch,
-	showSuccessToast,
-	revalidateByBaseApiKeys
-} from '@bloovo/web-core/utils';
-import {useTranslations} from 'next-intl';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
-	const t = useTranslations('user_roles_settings');
-	const [roleToDelete, setRoleToDelete] =
-		useState<IUserRolesItemGetModel | null>(null);
-	const [roleToRestore, setRoleToRestore] =
-		useState<IUserRolesItemGetModel | null>(null);
-
 	const onClickEdit = (_role: IUserRolesItemGetModel) => {
 		// TODO: will implement edit logic later
 	};
@@ -26,57 +12,31 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		// TODO: Add logic to add new role
 	};
 
-	const onConfirmDelete = async () => {
-		if (!roleToDelete) return;
-		await kbFetch(`${ROLES_LINKS.DELETE_ROLE(roleToDelete._id)}`, {
-			method: 'DELETE'
-		});
+	// 	if (!roleToRestore) return;
+	// 	await kbFetch(`${ROLES_LINKS.RESTORE_ROLE(roleToRestore._id)}`, {
+	// 		method: 'DELETE'
+	// 	});
 
-		showSuccessToast({
-			message: t('delete_success_message', {roleName: roleToDelete.name})
-		});
+	// 	showSuccessToast({
+	// 		message: t('restore_success_message', {
+	// 			roleName: roleToRestore.name
+	// 		})
+	// 	});
 
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-			revalidate: true
-		});
+	// 	await revalidateByBaseApiKeys({
+	// 		keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
+	// 		revalidate: true
+	// 	});
 
-		setRoleToDelete(null);
-	};
+	// 	setRoleToRestore(null);
+	// };
 
-	const onConfirmRestore = async () => {
-		if (!roleToRestore) return;
-		await kbFetch(`${ROLES_LINKS.RESTORE_ROLE(roleToRestore._id)}`, {
-			method: 'DELETE'
-		});
-
-		showSuccessToast({
-			message: t('restore_success_message', {
-				roleName: roleToRestore.name
-			})
-		});
-
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-			revalidate: true
-		});
-
-		setRoleToRestore(null);
-	};
-
-	const onCloseDeleteModal = () => {
-		setRoleToDelete(null);
-	};
+	// const onCloseDeleteModal = () => {
+	// 	setRoleToDelete(null);
+	// };
 
 	return {
 		onClickEdit,
-		roleToDelete,
-		roleToRestore,
-		isDeleteModalOpen: !!roleToDelete,
-		isRestoreModalOpen: !!roleToRestore,
-		onConfirmDelete,
-		onConfirmRestore,
-		onCloseDeleteModal,
 		onClickAddButton
 	};
 };
