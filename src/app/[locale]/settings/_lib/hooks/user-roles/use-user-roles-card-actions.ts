@@ -1,4 +1,4 @@
-import {useTranslations} from 'next-intl';
+import {TranslationValues, useTranslations} from 'next-intl';
 
 import {
 	kbFetch,
@@ -37,7 +37,7 @@ export const useUserRolesCardActions = ({
 	async function handleRoleAction({actionType}: {actionType: string}) {
 		const actions = userRoleCardActions(role, t);
 		await actions[actionType as keyof typeof actions]();
-		revalidateByBaseApiKeys({
+		await revalidateByBaseApiKeys({
 			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 			revalidate: true
 		});
@@ -67,11 +67,24 @@ export const useUserRolesCardActions = ({
 		};
 	}
 
+	const getModalTranslations = (key: string, values?: TranslationValues) => {
+		const overrides: Record<string, () => string> = {
+			delete_content: () => t('delete_content', {roleName: role.name}),
+			restore_content: () => t('restore_content', {roleName: role.name})
+		};
+
+		return (
+			overrides[key]?.() ??
+			t(key as never, values as {[key: string]: string})
+		);
+	};
+
 	return {
 		t,
 		requiredPermissions,
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
-		handleRoleAction
+		handleRoleAction,
+		getModalTranslations
 	};
 };

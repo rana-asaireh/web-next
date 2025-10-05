@@ -1,7 +1,6 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {TranslationValues} from 'next-intl';
 
 import {Flex} from '@mantine/core';
 
@@ -23,23 +22,9 @@ const UserRolesCardActions = ({
 		requiredPermissions,
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
-		handleRoleAction
+		handleRoleAction,
+		getModalTranslations
 	} = useUserRolesCardActions({role});
-
-	const getModalTranslations = (key: string, values?: TranslationValues) => {
-		const overrides: Record<string, () => string> = {
-			delete_content: () => t('delete_content', {roleName: role.name}),
-			restore_content: () => t('restore_content', {roleName: role.name})
-		};
-
-		return (
-			overrides[key]?.() ??
-			t(
-				key as never,
-				values as {[key: string]: string | number | Date | undefined}
-			)
-		);
-	};
 
 	if (fixed) return null;
 
