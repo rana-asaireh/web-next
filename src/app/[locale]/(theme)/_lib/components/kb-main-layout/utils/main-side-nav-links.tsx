@@ -1,9 +1,4 @@
 import {
-	ADMIN_JOBS_ROUTES,
-	JOBS_ROUTES,
-	JOBSEEKER_JOB_ROUTES
-} from '@jobs/_lib/constants/constants';
-import {
 	IconArrowsExchange,
 	IconBriefcase,
 	IconBuilding,
@@ -21,26 +16,10 @@ import {
 	IconUser,
 	IconWorld
 } from '@tabler/icons-react';
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
-import {
-	ADMIN_SETTINGS_ROUTES,
-	JOBSEEKER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES,
-	USERS_SETTINGS_ROUTES
-} from '@settings/_lib/constants/constants';
-import {
-	ADMIN_DASHBOARD_ROUTES,
-	DASHBOARD_ROUTES
-} from '@dashboard/_lib/constants/constants';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {FOLDER_ROUTES} from '@folders/_lib/constants/constant';
-import {AGENCY_ROUTES} from '@agency/_lib/constants/constant';
-import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/constant';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {JOBSEEKER_ROUTES} from '@users/_lib/constants/constants';
 import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
@@ -48,11 +27,35 @@ import {MULTI_EMPLOYER_PERMISSIONS} from '@multi-employer/_lib/permissions/multi
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {CANDIDATE_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
+import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
+import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 import {
+	DASHBOARD_ROUTES,
+	ADMIN_DASHBOARD_ROUTES
+} from '@dashboard/_lib/constants/routes.constants';
+import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
+import {
+	JOBSEEKER_SETTINGS_ROUTES,
+	ADMIN_SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES,
+	SETTINGS_ROUTES
+} from '@settings/_lib/constants/routes.constants';
+import {
+	SYSTEM_USER_ROUTES,
 	FORM_BUILDER_ROUTES,
-	SYSTEM_USER_CUSTOMIZATION_ROUTES,
-	SYSTEM_USER_ROUTES
-} from '@system-admin/_lib/constants/constants';
+	SYSTEM_USER_CUSTOMIZATION_ROUTES
+} from '@system-admin/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
+import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
+import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
+import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -88,49 +91,49 @@ export const mainSideNavLinksSystemUser = ({
 			label: t('website_settings'),
 			icon: IconTool,
 			route: SYSTEM_USER_ROUTES.WEBSITE_SETTINGS,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('technical_support'),
 			icon: IconHexagonMinus2,
 			route: SYSTEM_USER_ROUTES.TECHNICAL_SUPPORT,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('currency_exchange'),
 			icon: IconArrowsExchange,
 			route: SYSTEM_USER_ROUTES.CURRENCY_RATE,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('edit_landing_page'),
 			icon: IconFilePencil,
 			route: SYSTEM_USER_ROUTES.EDIT_LANDING_PAGE,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewEditLandingPageTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('sms_settings'),
 			icon: IconMessageCircle,
 			route: SYSTEM_USER_ROUTES.SMS_SETTINGS,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewSmsSettingsTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('login_providers'),
 			icon: IconLogin2,
 			route: SYSTEM_USER_ROUTES.LOGIN_PROVIDERS,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewLoginProvidersTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('form_builder'),
 			icon: IconCashEdit,
 			route: SYSTEM_USER_ROUTES.FORM_BUILDER,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab(),
 			routesToActivate: [
 				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
 				FORM_BUILDER_ROUTES.FORM_REGISTRATION,
@@ -141,14 +144,14 @@ export const mainSideNavLinksSystemUser = ({
 			label: t('languages'),
 			icon: IconWorld,
 			route: SYSTEM_USER_ROUTES.LANGUAGES,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('customization'),
 			icon: IconSettings2,
 			route: SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
-			allowedUserTypes: [USER_TYPE.SYSTEM],
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab(),
 			routesToActivate: [
 				SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
 				SYSTEM_USER_CUSTOMIZATION_ROUTES.ADD_JOB,
@@ -171,7 +174,7 @@ export const mainSideNavLinkAgencyUser = ({
 			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
 			routesToActivate: [],
 			icon: IconUser,
-			allowedUserTypes: [USER_TYPE.AGENCY]
+			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
 		}
 	];
 };
@@ -188,13 +191,13 @@ export const mainSideNavLinkJobSeekerUser = ({
 			label: t('profile'),
 			icon: IconUser,
 			route: JOBSEEKER_ROUTES.JOBSEEKER_PROFILE,
-			allowedUserTypes: [USER_TYPE.JOBSEEKER],
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerProfilePage(),
 			routesToActivate: []
 		},
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			allowedUserTypes: [USER_TYPE.JOBSEEKER],
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerJobsPage(),
 			route: JOBS_ROUTES.JOBSEEKER_JOBS(websiteSettings),
 			routesToActivate: [
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS,
@@ -206,7 +209,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			allowedUserTypes: [USER_TYPE.JOBSEEKER],
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerSettingsPage(),
 			route: JOBSEEKER_SETTINGS_ROUTES.CHANGE_PASSWORD,
 			routesToActivate: [
 				JOBSEEKER_SETTINGS_ROUTES.CHANGE_PASSWORD,
@@ -235,7 +238,7 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.isViewDashboardPage(user),
+			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -246,7 +249,7 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS(user),
-			...JOBS_PERMISSIONS.isViewJobsPage({
+			...JOBS_PERMISSIONS.canViewJobsPage({
 				user
 			}),
 			routesToActivate: [
@@ -274,14 +277,14 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.isViewFolderPage()
+			...FOLDERS_PERMISSIONS.canViewFolderPage()
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			...AGENCY_PERMISSIONS.isViewAgencyPage({
+			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
 			})
@@ -290,14 +293,14 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			...CANDIDATE_SEARCH_PERMISSIONS.isViewCandidateSearchPage(),
+			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
 			routesToActivate: []
 		},
 		{
 			label: t('career_fair_events'),
 			route: CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST,
 			icon: IconSchool,
-			...CAREER_FAIR_EVENTS_PERMISSIONS.isViewCareerFairEventsPage({
+			...CAREER_FAIR_EVENTS_PERMISSIONS.canViewCareerFairEventsPage({
 				user,
 				websiteSettings
 			}),
@@ -310,7 +313,7 @@ export const mainSideNavLinkAdminUser = ({
 				permissions: user?.permissions || []
 			}),
 			icon: IconBuilding,
-			...MULTI_EMPLOYER_PERMISSIONS.isViewMultiEmployerCompanyPage({
+			...MULTI_EMPLOYER_PERMISSIONS.canViewMultiEmployerCompanyPage({
 				user
 			}),
 			routesToActivate: []
@@ -320,7 +323,7 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
 			routesToActivate: [SETTINGS_ROUTES.SECURITY],
-			allowedUserTypes: [USER_TYPE.ADMIN],
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
 		}
 	];

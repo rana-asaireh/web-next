@@ -2,25 +2,13 @@ import {
 	IUserRolesItemGetModel,
 	IUseUserRolesActions
 } from '@settings/_lib/models/user-roles.interface';
-import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {useState} from 'react';
-import {
-	kbFetch,
-	showSuccessToast,
-	revalidateByBaseApiKeys
-} from '@bloovo/web-core/utils';
-import {useLocale, useTranslations} from 'next-intl';
+import {useLocale} from 'next-intl';
 import {useRouter} from 'next/navigation';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
-	const t = useTranslations('user_roles_settings');
 	const router = useRouter();
 	const locale = useLocale();
-	const [roleToDelete, setRoleToDelete] =
-		useState<IUserRolesItemGetModel | null>(null);
-	const [roleToRestore, setRoleToRestore] =
-		useState<IUserRolesItemGetModel | null>(null);
 
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
 		const redirectTo =
@@ -35,57 +23,8 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_CREATE}`);
 	};
 
-	const onConfirmDelete = async () => {
-		if (!roleToDelete) return;
-		await kbFetch(`${ROLES_LINKS.DELETE_ROLE(roleToDelete._id)}`, {
-			method: 'DELETE'
-		});
-
-		showSuccessToast({
-			message: t('delete_success_message', {roleName: roleToDelete.name})
-		});
-
-		revalidateByBaseApiKeys({
-			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-			revalidate: true
-		});
-
-		setRoleToDelete(null);
-	};
-
-	const onConfirmRestore = async () => {
-		if (!roleToRestore) return;
-		await kbFetch(`${ROLES_LINKS.RESTORE_ROLE(roleToRestore._id)}`, {
-			method: 'DELETE'
-		});
-
-		showSuccessToast({
-			message: t('restore_success_message', {
-				roleName: roleToRestore.name
-			})
-		});
-
-		revalidateByBaseApiKeys({
-			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-			revalidate: true
-		});
-
-		setRoleToRestore(null);
-	};
-
-	const onCloseDeleteModal = () => {
-		setRoleToDelete(null);
-	};
-
 	return {
 		onClickEdit,
-		roleToDelete,
-		roleToRestore,
-		isDeleteModalOpen: !!roleToDelete,
-		isRestoreModalOpen: !!roleToRestore,
-		onConfirmDelete,
-		onConfirmRestore,
-		onCloseDeleteModal,
 		onClickAddButton
 	};
 };

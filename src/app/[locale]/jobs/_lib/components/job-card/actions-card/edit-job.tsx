@@ -4,7 +4,7 @@ import React from 'react';
 import {IconPencilMinus} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useRouter} from 'next/navigation';
-import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IEditJobProps} from '@jobs/_lib/models/jobs-list';
 import {USER_TYPE} from '@users/_lib/models/user.enum';

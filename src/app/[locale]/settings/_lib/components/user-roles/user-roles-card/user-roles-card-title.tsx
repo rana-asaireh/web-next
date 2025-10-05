@@ -1,15 +1,16 @@
 'use client';
 
-import {Flex, Text, Tooltip} from '@mantine/core';
+import {Flex, Text} from '@mantine/core';
 import {ReactNode} from 'react';
 import {IUserRolesCardTitleProps} from '@settings/_lib/models/user-roles.interface';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 const UserRolesCardTitle = ({name}: IUserRolesCardTitleProps): ReactNode => {
 	return (
-		<Flex px="lg" justify="center" align="center">
-			<Tooltip label={name}>
-				<Text truncate="end">{name}</Text>
-			</Tooltip>
+		<Flex justify="center" align="center">
+			<KbTruncatedText tooltipText={name}>
+				<Text>{name}</Text>
+			</KbTruncatedText>
 		</Flex>
 	);
 };

@@ -1,10 +1,8 @@
 import {Errors} from '@bloovo/web-core/models';
-import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IElasticResponse, TranslationFunction} from '@bloovo/web-core/ui';
 import {IPermission} from './permissions.interface';
-
-interface ITranslation {
-	name: string;
-}
+import {ReactNode} from 'react';
+import {ITranslation} from '@bloovo/web-core/models';
 
 export interface IUserRolesItemGetModel {
 	_id: string;
@@ -14,10 +12,7 @@ export interface IUserRolesItemGetModel {
 	icon: string;
 	deleted: boolean;
 	permissions: string[] | IPermission[];
-	translations: {
-		AR: ITranslation;
-		EN: ITranslation;
-	};
+	translations: ITranslation;
 }
 
 export interface IUserRolesList extends IElasticResponse {
@@ -26,20 +21,6 @@ export interface IUserRolesList extends IElasticResponse {
 
 export interface IUserRolesHeaderProps {
 	onClickAddButton: () => void;
-}
-
-export interface IUserRole {
-	_id: string;
-	name: string;
-	fixed: boolean;
-	icon: string;
-	deleted_at: string | null;
-	is_super: boolean;
-	deleted: boolean;
-	translations: {
-		AR: ITranslation;
-		EN: ITranslation;
-	};
 }
 
 export interface IUserRolesCardProps {
@@ -61,7 +42,6 @@ export interface IUserRolesCardActionsProps {
 export interface IUserRolesListProps {
 	userRolesListData: IUserRolesList | undefined;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
-	isLoading: boolean;
 }
 
 export interface IUseUserRolesList {
@@ -72,12 +52,33 @@ export interface IUseUserRolesList {
 
 export interface IUseUserRolesActions {
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
-	roleToDelete: IUserRolesItemGetModel | null;
-	roleToRestore: IUserRolesItemGetModel | null;
-	isDeleteModalOpen: boolean;
-	isRestoreModalOpen: boolean;
-	onConfirmDelete: () => void;
-	onConfirmRestore: () => void;
-	onCloseDeleteModal: () => void;
 	onClickAddButton: () => void;
+}
+
+export interface IUserRolesCardModalFooterProps {
+	onCloseModal?: () => void;
+	onSubmitClick?: () => void;
+	submitLabel?: ReactNode;
+	loading?: boolean;
+	isDanger?: boolean;
+}
+
+export interface IUserRoleActionsHookResult {
+	t: TranslationFunction;
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	hasPermission: ({
+		requiredPermissions
+	}: {
+		requiredPermissions: string[];
+	}) => boolean;
+	isAllowedUserTypeToPerformAction: ({
+		userTypes
+	}: {
+		userTypes: string[];
+	}) => boolean;
+	handleRoleAction: ({actionType}: {actionType: string}) => Promise<void>;
 }

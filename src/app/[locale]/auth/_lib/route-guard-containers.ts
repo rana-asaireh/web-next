@@ -1,12 +1,12 @@
+import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {USERS_GUARD} from '@users/_lib/route-guards';
-import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
 import {DASHBOARD_GUARDS} from '@dashboard/_lib/route-guards';
 import {JOBS_GUARD} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
-import {ROUTES} from './constants/constants';
 import {IGuards} from './models/guard.interface';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {ROUTES} from './constants/routes.constants';
 
 // those are routes that can be accessed without authentication
 // also if the user is authenticated and try to access those routes we will redirect them to their default route
@@ -39,7 +39,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
-//SETUP:: Implement All Your Module routing guard here
 export const PROTECTED_ROUTES: IGuards = {
 	...JOBS_GUARD,
 	...USERS_GUARD,

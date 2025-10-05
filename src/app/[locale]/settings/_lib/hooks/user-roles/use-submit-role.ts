@@ -13,7 +13,7 @@ import {
 } from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const useSubmitRole = (
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>,

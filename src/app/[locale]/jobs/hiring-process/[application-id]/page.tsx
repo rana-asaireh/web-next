@@ -7,7 +7,7 @@ import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-
 import useHiringProcessStagesStepper from '@jobs/_lib/components/hiring-process/hooks/use-hiring-process-stages-stepper';
 import MiniCvApplicationsCardWrapper from '@users/_lib/components/mini-cv-card/mini-cv-applications-card-wrapper/mini-cv-applications-card-wrapper';
 import CandidateHiringProcessManagementPanel from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/candidate-hiring-process-management-panel';
-import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {KbStepperTabs} from '@bloovo/web-core/ui';
 

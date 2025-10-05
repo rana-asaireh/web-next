@@ -7,7 +7,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobTemplate} from '@settings/_lib/components/job-templates/models/job-templates-interface';
 import EditJobTemplateForm from '@settings/_lib/components/job-templates/edit-job-template-form';
 import EditJobTemplatesLoading from './loading';
-import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 
 const EditJobTemplate = (props: {

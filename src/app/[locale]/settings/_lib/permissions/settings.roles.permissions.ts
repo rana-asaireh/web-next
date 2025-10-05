@@ -33,13 +33,5 @@ export const ROLES_PERMISSIONS = {
 				USER_PERMISSIONS.ROLES_DELETE
 			]
 		};
-	},
-	canViewUserRolesRestoreActionButton: (): IKbProtectedItem => {
-		return {
-			requiredPermissions: [
-				USER_PERMISSIONS.SUPER_ADMIN,
-				USER_PERMISSIONS.ROLES_CREATE
-			]
-		};
 	}
 };
