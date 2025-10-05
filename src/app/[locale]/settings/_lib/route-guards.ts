@@ -15,7 +15,7 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessRoles} from '@settings/roles/_guards/_guard';
+import {isAllowedToAccessRoles} from '@/app/[locale]/settings/roles/_guards/guard';
 import {isAllowedToAccessCreateRolePage} from '../roles/create/_guards/_guard';
 import {isAllowedToAccessUpdateRolePage} from '../roles/update/[id]/_guards/_guard';
 
@@ -39,10 +39,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[SETTINGS_ROUTES.ROLES_SETTINGS]: (user: IUserFullData) =>
+	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
 		isAllowedToAccessRoles({user}),
-	[SETTINGS_ROUTES.ROLES_SETTINGS_CREATE]: (user: IUserFullData) =>
+	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user: IUserFullData) =>
 		isAllowedToAccessCreateRolePage({user}),
-	[SETTINGS_ROUTES.ROLES_SETTINGS_UPDATE]: (user: IUserFullData) =>
+	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateRolePage({user})
 };

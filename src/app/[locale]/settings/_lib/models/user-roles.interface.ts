@@ -1,8 +1,8 @@
 import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse, TranslationFunction} from '@bloovo/web-core/ui';
 import {IPermission} from './permissions.interface';
-import {ReactNode} from 'react';
 import {ITranslation} from '@bloovo/web-core/models';
+import {TranslationValues} from 'next-intl';
 
 export interface IUserRolesItemGetModel {
 	_id: string;
@@ -55,14 +55,6 @@ export interface IUseUserRolesActions {
 	onClickAddButton: () => void;
 }
 
-export interface IUserRolesCardModalFooterProps {
-	onCloseModal?: () => void;
-	onSubmitClick?: () => void;
-	submitLabel?: ReactNode;
-	loading?: boolean;
-	isDanger?: boolean;
-}
-
 export interface IUserRoleActionsHookResult {
 	t: TranslationFunction;
 	requiredPermissions: {
@@ -81,4 +73,5 @@ export interface IUserRoleActionsHookResult {
 		userTypes: string[];
 	}) => boolean;
 	handleRoleAction: ({actionType}: {actionType: string}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }

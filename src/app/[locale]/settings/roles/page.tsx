@@ -14,27 +14,23 @@ const RolesPage = (): React.ReactNode => {
 	const {onClickEdit, onClickAddButton} = useUserRolesActions();
 
 	return (
-		<>
-			<KbPrimaryListLayout
-				headerSecondaryChildren={
-					<UserRolesHeaderButtons
-						onClickAddButton={onClickAddButton}
-					/>
-				}
-				isLoading={isLoadingUserRolesList}
-				page={userRolesListData?.page}
-				pages={userRolesListData?.totalPages}
-				error={userRolesListError}
-				totalDocs={userRolesListData?.totalDocs}
-				numberOfRightActions={2}
-				contentLoading={<UserRolesListLoading />}
-			>
-				<UserRolesList
-					userRolesListData={userRolesListData}
-					onClickEdit={onClickEdit}
-				/>
-			</KbPrimaryListLayout>
-		</>
+		<KbPrimaryListLayout
+			headerSecondaryChildren={
+				<UserRolesHeaderButtons onClickAddButton={onClickAddButton} />
+			}
+			isLoading={isLoadingUserRolesList}
+			page={userRolesListData?.page}
+			pages={userRolesListData?.totalPages}
+			error={userRolesListError}
+			totalDocs={userRolesListData?.totalDocs}
+			numberOfRightActions={2}
+			contentLoading={<UserRolesListLoading />}
+		>
+			<UserRolesList
+				userRolesListData={userRolesListData}
+				onClickEdit={onClickEdit}
+			/>
+		</KbPrimaryListLayout>
 	);
 };
 export default RolesPage;

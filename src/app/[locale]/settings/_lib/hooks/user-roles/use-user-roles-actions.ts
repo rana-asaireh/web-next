@@ -12,7 +12,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
 		const redirectTo =
-			`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_UPDATE}`.replace(
+			`/${locale}/${SETTINGS_ROUTES.USER_ROLES_UPDATE}`.replace(
 				'[id]',
 				role._id
 			);
@@ -20,7 +20,7 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 	};
 
 	const onClickAddButton = () => {
-		router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS_CREATE}`);
+		router.push(`/${locale}/${SETTINGS_ROUTES.USER_ROLES_CREATE}`);
 	};
 
 	return {

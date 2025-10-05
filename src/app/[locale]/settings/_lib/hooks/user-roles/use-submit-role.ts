@@ -63,7 +63,7 @@ export const useSubmitRole = (
 					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 					revalidate: true
 				});
-				router.push(`/${locale}/${SETTINGS_ROUTES.ROLES_SETTINGS}`);
+				router.push(`/${locale}/${SETTINGS_ROUTES.USER_ROLES}`);
 			} catch (_error) {
 				showDangerToast({
 					message: t('name_already_exists')

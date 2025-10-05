@@ -6,7 +6,7 @@ export const ROLES_PERMISSIONS = {
 		return {
 			requiredPermissions: [
 				USER_PERMISSIONS.SUPER_ADMIN,
-				USER_PERMISSIONS.DICTIONARY_LIST
+				USER_PERMISSIONS.ROLES_LIST
 			]
 		};
 	},

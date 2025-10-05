@@ -8,9 +8,9 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	ROLES_SETTINGS: '/settings/roles',
-	ROLES_SETTINGS_CREATE: '/settings/roles/create',
-	ROLES_SETTINGS_UPDATE: '/settings/roles/update/[id]'
+	USER_ROLES: '/settings/roles',
+	USER_ROLES_CREATE: '/settings/roles/create',
+	USER_ROLES_UPDATE: '/settings/roles/update/[id]'
 };
 
 export const LOOKUPS = {
