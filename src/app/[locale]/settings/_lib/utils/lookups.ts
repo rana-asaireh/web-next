@@ -114,7 +114,7 @@ export const getSharedLookupItemProps = ({
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
 			fileApiConfig: FILE_API_CONFIG,
-			id: item.icon
+			id: item.icon.trim()
 		})
 		: undefined;
 

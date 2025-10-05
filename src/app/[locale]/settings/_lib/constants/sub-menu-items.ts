@@ -598,14 +598,6 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		isVisible: true
 	},
 	{
-		label: t('visa_management'),
-		route: getRouteWithLocale({
-			route: JOB_SEEKER_LOOKUPS_ROUTES.VISA_MANAGEMENT
-		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.VISA_MANAGEMENT],
-		isVisible: true
-	},
-	{
 		label: t('locations'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.LOCATIONS
@@ -780,14 +772,6 @@ export const getSettingsJobPostDropdownRoutes = ({
 			route: JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS
 		}),
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS],
-		isVisible: true
-	},
-	{
-		label: t('rejection_reasons'),
-		route: getRouteWithLocale({
-			route: JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS
-		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS],
 		isVisible: true
 	},
 	{

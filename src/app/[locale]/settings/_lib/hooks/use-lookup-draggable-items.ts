@@ -9,6 +9,10 @@ import {
 } from '../models/lookups.interface';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 
+/**
+ * Custom hook to manage draggable reordering of lookup items
+ * and persist the new order to the backend.
+ */
 export const useLookupDraggableItems = ({
 	lookupType,
 	lookupValue
@@ -19,7 +23,7 @@ export const useLookupDraggableItems = ({
 	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 
 	/**
-	 * Finds the item that was moved between the original list and the new list.
+	 * Finds which item was moved by comparing new and original arrays.
 	 */
 	const getMovedItem = ({
 		newItems,
@@ -31,35 +35,66 @@ export const useLookupDraggableItems = ({
 		newItems.find((item, index) => item._id !== originalItems[index]?._id);
 
 	/**
-	 * Gets the new index of a dragged item in the updated list.
+	 * Gets the index of a specific item by its id.
 	 */
-	const getNewDraggedItemIndex = ({
-		newItems,
-		movedItem
-	}: {
-		newItems: ILookup[];
-		movedItem: ILookup;
-	}): number => newItems.findIndex((item) => item._id === movedItem._id);
+	const getIndexById = (items: ILookup[], id: string): number =>
+		items.findIndex((item) => item._id === id);
 
 	/**
-	 * Handles reordering and persists the change to the backend.
+	 * Calculates the new order value for a moved item
+	 * based on its old and new positions in the list.
+	 */
+	const calculateNeighborOrder = ({
+		oldIndex,
+		newIndex,
+		referenceItems
+	}: {
+		oldIndex: number;
+		newIndex: number;
+		referenceItems: ILookup[];
+	}): number => {
+		const calcIndex =
+			(newIndex > oldIndex
+				? newIndex
+				: oldIndex - newIndex === 1
+					? oldIndex
+					: newIndex + 1) - 2;
+
+		const safeIndex = Math.max(
+			0,
+			Math.min(calcIndex, referenceItems.length - 1)
+		);
+
+		return referenceItems[safeIndex]?.order ?? newIndex;
+	};
+
+	/**
+	 * Handles reordering and persists the change to backend.
 	 */
 	const handleReorder = async ({
 		newItems,
-		originalItems
+		originalItems: prevItems
 	}: {
 		newItems: ILookup[];
 		originalItems: ILookup[];
 	}) => {
 		setDraggableItems(newItems);
-		const movedItem = getMovedItem({newItems, originalItems});
+
+		const movedItem = getMovedItem({newItems, originalItems: prevItems});
 		if (!movedItem) return;
 
-		const newIndex = getNewDraggedItemIndex({newItems, movedItem});
+		const oldIndex = getIndexById(prevItems, movedItem._id);
+		const newIndex = getIndexById(newItems, movedItem._id);
 
-		const updatedItem = {
+		const targetOrder = calculateNeighborOrder({
+			oldIndex,
+			newIndex,
+			referenceItems: prevItems
+		});
+
+		const updatedItem: ILookup = {
 			...movedItem,
-			order: newIndex
+			order: targetOrder
 		};
 
 		try {
@@ -72,7 +107,8 @@ export const useLookupDraggableItems = ({
 			);
 		} catch (error) {
 			showDangerToast({message: (error as Error).message});
-			setDraggableItems(originalItems);
+			// rollback to previous list
+			setDraggableItems(prevItems);
 		}
 	};
 

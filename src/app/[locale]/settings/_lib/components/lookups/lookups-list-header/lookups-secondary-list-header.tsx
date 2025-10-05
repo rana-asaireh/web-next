@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Stack, Title} from '@mantine/core';
+import {Box, Flex, Stack, Title} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -39,12 +39,20 @@ const LookupsSecondaryListHeader = ({
 				</KbProtected>
 			</Flex>
 
-			<Flex gap="sm" align="center">
-				<KbTopSearchPrimaryInput
-					customConfigs={{
-						customSearchKey
-					}}
-				/>
+			<Flex
+				gap="sm"
+				align="center"
+				justify="space-between"
+				wrap={{base: 'wrap', xs: 'nowrap'}}
+				flex="1 1 auto"
+			>
+				<Box w={{base: '100%'}} maw={{lg: '500px'}} flex="1 1 auto">
+					<KbTopSearchPrimaryInput
+						customConfigs={{
+							customSearchKey
+						}}
+					/>
+				</Box>
 				<DropdownStatusSearch
 					revalidateApiKey={revalidateApiKey}
 					name={customStatusKey}

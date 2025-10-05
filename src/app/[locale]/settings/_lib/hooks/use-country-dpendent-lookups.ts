@@ -48,7 +48,7 @@ const useCountryDependentLookups = ({
 		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
 	const countriesListUrl = useMemo(() => {
-		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc&limit=50`;
+		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc`;
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
 	}, [lookupType, queryString]);

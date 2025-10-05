@@ -40,8 +40,13 @@ const SHARED_LOOKUPS = {
 		name: COMMON_LOOKUPS_FIELDS.SECTORS,
 		translationKey: 'sectors',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
+	[COMMON_LOOKUPS_FIELDS.FUNCTIONAL_AREAS]: {
+		name: COMMON_LOOKUPS_FIELDS.FUNCTIONAL_AREAS,
+		translationKey: 'functional_areas',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.COUNTRIES_AND_CITIES]: {
 		name: COMMON_LOOKUPS_FIELDS.COUNTRIES_AND_CITIES,
@@ -77,21 +82,13 @@ const SHARED_LOOKUPS = {
 		name: COMMON_LOOKUPS_FIELDS.MARITAL_STATUS,
 		translationKey: 'marital_status',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({
-				...props,
-				hint: 'alpha_num_space_hint'
-			})
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.VISA_STATUS]: {
 		name: COMMON_LOOKUPS_FIELDS.VISA_STATUS,
 		translationKey: 'visa_status',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({
-				...props,
-				hint: 'alpha_num_space_hint'
-			})
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.SKILLS]: {
 		name: COMMON_LOOKUPS_FIELDS.SKILLS,
@@ -112,8 +109,7 @@ const SHARED_LOOKUPS = {
 		name: COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS,
 		translationKey: 'notice_periods',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	}
 } as const;
 
@@ -121,6 +117,12 @@ const SHARED_LOOKUPS = {
 // JOB-POST SPECIAL
 // -------------------------------
 const JOB_POST_SPECIAL = {
+	[COMMON_LOOKUPS_FIELDS.GENDERS]: {
+		name: COMMON_LOOKUPS_FIELDS.GENDERS,
+		translationKey: 'genders',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
 	[COMMON_LOOKUPS_FIELDS.SECTORS]: {
 		name: COMMON_LOOKUPS_FIELDS.SECTORS,
 		translationKey: 'sectors',
@@ -198,11 +200,21 @@ const JOB_POST_SPECIAL = {
 // JOB-SEEKER SPECIAL
 // -------------------------------
 const JOB_SEEKER_SPECIAL = {
+	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
+		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
+		translationKey: 'languages',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
 	universities: {
 		name: 'universities',
 		translationKey: 'universities',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getDefaultLookupSchemaBaseForm
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({
+				...props,
+				hint: 'alpha_num_space_hint'
+			})
 	},
 	'study-majors': {
 		name: 'study-majors',
@@ -213,13 +225,6 @@ const JOB_SEEKER_SPECIAL = {
 				...props,
 				hint: 'alpha_num_space_hint'
 			})
-	},
-	[COMMON_LOOKUPS_FIELDS.FUNCTIONAL_AREAS]: {
-		name: COMMON_LOOKUPS_FIELDS.FUNCTIONAL_AREAS,
-		translationKey: 'functional_areas',
-		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	[COMMON_LOOKUPS_FIELDS.GENDERS]: {
 		name: COMMON_LOOKUPS_FIELDS.GENDERS,

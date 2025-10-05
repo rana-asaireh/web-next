@@ -56,8 +56,7 @@ export const getExperienceLevelSchema = ({
 }): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({
 		t,
-		lookupType,
-		hint: 'alpha_num_space_hint'
+		lookupType
 	}),
 	{
 		name: 'experienceFrom',
