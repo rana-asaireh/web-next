@@ -64,10 +64,13 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		});
 
 		if (!decryptedUserData) return;
-		setFullUserData(decryptedUserData);
 		const {roles} = decryptedUserData;
 		const formattedPermissions = getAllUserPermissionNames({roles});
 		setCurrentUserPermissions(formattedPermissions);
+		setFullUserData({
+			...decryptedUserData,
+			permissions: formattedPermissions
+		});
 	}, [currentUser?.user]);
 
 	useEffect(() => {
@@ -78,7 +81,6 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 		userFullData: fullUserData,
 		userLightData,
 		currentUserPermissions,
-		loading: loadingLightData || loadingFullData,
-		fetchUserLightData
+		loading: loadingLightData || loadingFullData
 	};
 };

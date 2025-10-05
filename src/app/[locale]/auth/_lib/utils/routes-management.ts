@@ -1,4 +1,4 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {
 	DEFAULT_ROUTES,
@@ -35,7 +35,7 @@ export const getDefaultRoute = ({
 		return route();
 	}
 
-	return ROUTES.LOGIN;
+	return ANGULAR_ROUTES.AUTH;
 };
 
 //will return if currentPath match a dynamic route from SETTINGS_DYNAMIC_ROUTES,USERS_DYNAMIC_ROUTES,JOBS_DYNAMIC_ROUTES, ..etc
@@ -121,7 +121,7 @@ export const redirectToAuthorizedRoute = async ({
 }): Promise<void> => {
 	if (!accessToken) {
 		// If there's no user, no access token, or the token is expired, redirect to the login page
-		handleRouting({targetUrl: ROUTES.LOGIN, router});
+		handleRouting({targetUrl: ANGULAR_ROUTES.AUTH, router});
 
 		return;
 	}

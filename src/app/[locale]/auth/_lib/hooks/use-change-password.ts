@@ -4,7 +4,7 @@ import {
 	IChangePasswordPayload,
 	IUseChangePasswordReturn
 } from '@auth/_lib/models/change-password-payload.interface';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {redirectToExpiredLinkActiviationCheckpoint} from '@auth/_lib/utils/expired-links';
 import {useError} from '@bloovo/web-core/hooks';

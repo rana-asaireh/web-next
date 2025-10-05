@@ -1,6 +1,6 @@
 import classes from '@jobs/_lib/components/job-card/style/job-card.module.css';
 import {Text} from '@mantine/core';
-import {JOB_STATUS, JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import dayjs from 'dayjs';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
@@ -14,6 +14,7 @@ import {
 	IMiniInfoCard,
 	ITranslatedEntity
 } from '@bloovo/web-core/ui';
+import {JOB_STATUS} from '@jobs/_lib/constants/constants';
 
 export const getCheckboxSchema = ({
 	id,

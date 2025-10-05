@@ -1,6 +1,6 @@
 import {Grid, Flex, GridCol} from '@mantine/core';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import {getJobsStatusOptions} from '@jobs/_lib/utils/admin-jobs-filter-schema';

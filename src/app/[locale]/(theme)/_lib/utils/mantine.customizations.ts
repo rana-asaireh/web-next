@@ -6,14 +6,21 @@ import {
 	Input,
 	InputBase,
 	MantineSize,
-	MantineThemeComponent
+	MantineThemeComponent,
+	Modal,
+	ModalContent,
+	PillsInput
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
 	actionIconVariables,
 	buttonVariables,
-	inputVariables
+	inputVariables,
+	modalVariables,
+	radiusValues
 } from './theme.constant';
+import {DatePickerInput} from '@mantine/dates';
+import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
 /**
  * Customize Mantine Button
@@ -81,6 +88,26 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 	});
 
 /**
+ * Customize Mantine PillsInput
+ */
+export const customizeMantinePillsInput = (): MantineThemeComponent =>
+	PillsInput.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return inputVariables[props.size]();
+			}
+
+			return {wrapper: {}};
+		}
+	});
+
+/**
  * Customize Mantine Action Button
  */
 export const customizeMantineActionButton = (): MantineThemeComponent =>
@@ -97,5 +124,54 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 			}
 
 			return {root: {}};
+		}
+	});
+
+export const customizeMantineModalBase = (): MantineThemeComponent =>
+	ModalContent.extend({
+		defaultProps: {
+			radius: radiusValues[BREAK_POINTS.XL]
+		}
+	});
+
+/**
+ * Customize Mantine DatePicker
+ */
+export const customizeMantineDatePicker = (): MantineThemeComponent =>
+	DatePickerInput.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG as MantineSize
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return inputVariables[props.size]();
+			}
+
+			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Modal
+ */
+export const customizeMantineModal = (): MantineThemeComponent =>
+	Modal.extend({
+		defaultProps: {
+			size: MODAL_SIZE.MD
+		},
+		vars: (_, props) => {
+			const sizeVars =
+				props.size &&
+				Object.values(MODAL_SIZE).includes(props.size as Size)
+					? modalVariables[props.size]()
+					: {};
+
+			return {
+				root: {},
+				...sizeVars
+			};
 		}
 	});

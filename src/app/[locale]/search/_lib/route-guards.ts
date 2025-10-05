@@ -1,4 +1,4 @@
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessCandidateSearch} from '@search/candidate/_guards/guard';
 import {isAllowedToAccessCandidateSearchList} from '@search/candidate-search-list/_guards/guard';

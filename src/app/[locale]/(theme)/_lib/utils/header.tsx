@@ -9,7 +9,6 @@ import {
 import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
-import {ROUTES} from '@auth/_lib/constants/constants';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
 import {
@@ -22,7 +21,6 @@ import {
 	redirectToDefaultPage
 } from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 
@@ -77,12 +75,12 @@ export const getAuthLinks = ({
 	className: string;
 }[] => [
 	{
-		href: getRouteWithLocale({route: ROUTES.LOGIN}),
+		href: ANGULAR_ROUTES.AUTH,
 		label: t('sign_in'),
 		className: 'btn login-btn'
 	},
 	{
-		href: getRouteWithLocale({route: ROUTES.SIGN_UP}),
+		href: ANGULAR_ROUTES.SIGN_UP,
 		label: t('register'),
 		className: 'btn signup-btn'
 	}
@@ -105,11 +103,8 @@ export const getMainHeaderUserMenuItems = ({
 		completed,
 		confirmation_date,
 		delegatee,
-		_id: userId,
-		refreshToken,
-		accessToken
+		_id: userId
 	} = userFullData as IAdminUserData & IJobseekerUserData;
-
 	const isJobseeker = isJobSeeker({userType});
 	const isAdminUser = isAdmin({userType});
 	const canSwitchUserAccountType = !!(
@@ -236,7 +231,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			onClick: () => logout({userId, refreshToken, accessToken, router})
+			onClick: () => logout()
 		}
 	];
 };

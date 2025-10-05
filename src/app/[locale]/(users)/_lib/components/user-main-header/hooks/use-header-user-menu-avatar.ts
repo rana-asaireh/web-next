@@ -53,7 +53,7 @@ export const useHeaderMenuAvatar = ({
 			size,
 			alt: 'user',
 			className: 'cursor-pointer',
-			classNames: {image: 'image-fit-cover'}
+			classNames: {image: 'image-fit-fill'}
 		}
 		: {size};
 

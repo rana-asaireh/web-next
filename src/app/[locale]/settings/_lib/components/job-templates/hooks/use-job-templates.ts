@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {useRouter} from 'next/navigation';
-import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {JOB_TEMPLATE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	revalidateJobTemplateList,
 	revalidateJobTemplateListAfterDelete

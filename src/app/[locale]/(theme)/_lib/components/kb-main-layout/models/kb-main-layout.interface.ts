@@ -9,6 +9,8 @@ export interface INavItem {
 	routesToActivate: string[];
 	requiredPermissions?: string[];
 	allowedUserTypes?: string[];
+	isVisible?: boolean;
+	requiredRoles?: string[];
 }
 
 export interface IKbMainLayoutProps {
@@ -32,11 +34,12 @@ export interface NavLinkItemProps {
 	routesToActivate: string[];
 	requiredPermissions?: string[];
 	allowedUserTypes?: string[];
+	isVisible?: boolean;
+	requiredRoles?: string[];
 }
 
 export interface IUseKbMainLayoutNavigation {
 	isDropdownOpen: boolean;
 	isActive: boolean;
-	shouldShowNavLink: boolean;
 	handleNavLinksRouting: () => void;
 }

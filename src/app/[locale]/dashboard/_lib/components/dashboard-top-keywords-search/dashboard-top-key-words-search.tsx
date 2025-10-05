@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {IDashboardTopKeywordsSearch} from '@dashboard/_lib/models/dashboard-top-keywords-search.interface';
 import {useRouter, useSearchParams} from 'next/navigation';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {formatNumber} from '@bloovo/web-core/utils';
