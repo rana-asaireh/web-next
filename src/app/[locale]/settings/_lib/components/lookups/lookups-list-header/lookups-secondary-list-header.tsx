@@ -15,6 +15,7 @@ const LookupsSecondaryListHeader = ({
 	requiredPermissions,
 	customSearchKey,
 	customStatusKey,
+	withCreateButton = true,
 	onClickAddButton,
 	t
 }: ILookupsSecondaryHeaderProps): React.ReactNode => {
@@ -22,21 +23,23 @@ const LookupsSecondaryListHeader = ({
 		<Stack p="md">
 			<Flex justify="space-between" align="center">
 				<Title order={5}>{title}</Title>
-				<KbProtected
-					requiredPermissions={requiredPermissions}
-					allowedUserTypes={[USER_TYPE.ADMIN]}
-				>
-					<KbButton
-						schema={{
-							label: t('add_new_button'),
-							fullWidth: false,
-							size: 'lg',
-							radius: 'md',
-							leftSection: <IconPlus size={20} stroke={2} />
-						}}
-						onClick={onClickAddButton}
-					/>
-				</KbProtected>
+				{withCreateButton && (
+					<KbProtected
+						requiredPermissions={requiredPermissions}
+						allowedUserTypes={[USER_TYPE.ADMIN]}
+					>
+						<KbButton
+							schema={{
+								label: t('add_new_button'),
+								fullWidth: false,
+								size: 'lg',
+								radius: 'md',
+								leftSection: <IconPlus size={20} stroke={2} />
+							}}
+							onClick={onClickAddButton}
+						/>
+					</KbProtected>
+				)}
 			</Flex>
 
 			<Flex

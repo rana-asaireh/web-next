@@ -13,6 +13,7 @@ import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lo
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
 import {
+	CITIES_LOOKUP_KEY,
 	COUNTRIES_LOOKUP_KEY,
 	PERMISSIONS
 } from '@settings/_lib/constants/lookups.constant';
@@ -93,6 +94,11 @@ const CountriesLookupWrapper = ({
 					requiredPermissions={PERMISSIONS}
 					withActions={withActions}
 					withTooltip={false}
+					withCreateButton={
+						customSearchKey?.includes(CITIES_LOOKUP_KEY)
+							? true
+							: false
+					}
 					t={countriesTranslations}
 					items={countries}
 					isLoading={countriesLoading}
@@ -132,7 +138,12 @@ const CountriesLookupWrapper = ({
 								dependentMode as LookupsValues
 							);
 						}}
-						onClickAddButton={() => setShowAddLookupModal(true)}
+						onClickAddButton={() => {
+							setShowAddLookupModal(true);
+							setSelectedLookupValue(
+								dependentMode as LookupsValues
+							);
+						}}
 						onClickEditButton={({item}) => {
 							setSelectedItem(item as ILookup);
 							setShowEditLookupModal(true);
@@ -152,7 +163,9 @@ const CountriesLookupWrapper = ({
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					selectedItemId={selectedCountry?.item?._id}
+					selectedItemId={
+						selectedCountry?.item?._id || selectedItem?._id
+					}
 				/>
 			)}
 
@@ -166,7 +179,9 @@ const CountriesLookupWrapper = ({
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					selectedItemId={selectedCountry?.item?._id}
+					selectedItemId={
+						selectedCountry?.item?._id || selectedItem?._id
+					}
 				/>
 			)}
 		</>

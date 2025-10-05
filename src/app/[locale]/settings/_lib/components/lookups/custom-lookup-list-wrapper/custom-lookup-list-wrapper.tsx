@@ -29,6 +29,7 @@ const CustomLookupListWrapper = ({
 	customStatusKey,
 	span,
 	selectedItem,
+	withCreateButton,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -58,6 +59,7 @@ const CustomLookupListWrapper = ({
 					revalidateApiKey={url as string}
 					requiredPermissions={requiredPermissions?.add}
 					t={t}
+					withCreateButton={withCreateButton}
 					onClickAddButton={onClickAddButton}
 				/>
 				<Divider pb="1px" />

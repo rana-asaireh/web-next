@@ -60,6 +60,7 @@ export const generateLookupPayload = ({
 	const enJobSeeker = job_seeker || job_post || name;
 	const arJobPost = ar_JobPost || ar_JobSeeker || name;
 	const arJobSeeker = ar_JobSeeker || ar_JobPost || name;
+	const countryId = fieldData.country_id;
 
 	const payload: IFormattedLookupsFormPayload = {
 		name: enJobPost,
@@ -69,7 +70,8 @@ export const generateLookupPayload = ({
 		},
 		job_post: enJobPost,
 		job_seeker: enJobSeeker,
-		employer: enJobPost
+		employer: enJobPost,
+		...(countryId && {country_id: countryId})
 	};
 
 	// Add all schema-defined fields dynamically

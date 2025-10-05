@@ -49,14 +49,17 @@ export const getDefaultLookupSchemaBaseForm = ({
 // Experience Level (adds range fields)
 export const getExperienceLevelSchema = ({
 	t,
-	lookupType
+	lookupType,
+	hint
 }: {
 	t: ITranslateFunction;
 	lookupType?: LookupsType;
+	hint?: string;
 }): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({
 		t,
-		lookupType
+		lookupType,
+		hint
 	}),
 	{
 		name: 'experienceFrom',
@@ -100,7 +103,7 @@ export const getJobPostSectorsSchema = ({
 	t: ITranslateFunction;
 	lookupType?: LookupsType;
 }): InputSchema[] => [
-	...getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'}),
+	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
 		label: t('icon'),
@@ -120,7 +123,31 @@ export const getJobPostSectorsSchema = ({
 ];
 
 // Benefits = same structure as job post sectors
-export const getBenefitsSchema = getJobPostSectorsSchema;
+export const getBenefitsSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
+	...getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'}),
+	{
+		name: 'icon',
+		label: t('icon'),
+		inputType: INPUT_TYPE.FILE_UPLOAD,
+		fileInputType: FILE_INPUT_TYPE.DROPZONE,
+		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+		accept: [
+			MIME_TYPES.jpeg,
+			MIME_TYPES.png,
+			MIME_TYPES.webp,
+			MIME_TYPES.avif
+		],
+		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
+		multiple: false,
+		fileApiConfig: FILE_API_CONFIG
+	}
+];
 
 // Hospitals (adds contact details, map toggle)
 export const getHospitalsSchema = ({

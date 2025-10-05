@@ -58,6 +58,7 @@ export interface ILookupListWrapperProps
 	customPageKey?: string;
 	customSearchKey?: string;
 	customStatusKey?: string;
+	withCreateButton?: boolean;
 	span?: number;
 	selectedItem?: ILookup | null;
 	onItemClick?: (item: ILookup) => void;
@@ -78,6 +79,7 @@ export interface ILookup extends IKbListCardItem {
 	coordinator_name?: string;
 	cc_stakeholders?: string[];
 	deleted?: boolean;
+	country_id?: string;
 }
 
 export interface ILookupBase {
@@ -215,6 +217,7 @@ export interface ILookupsSecondaryHeaderProps {
 	requiredPermissions?: string[];
 	customSearchKey?: string;
 	customStatusKey?: string;
+	withCreateButton?: boolean;
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }

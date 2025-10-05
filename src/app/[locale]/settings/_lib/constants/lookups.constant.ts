@@ -200,6 +200,17 @@ const JOB_POST_SPECIAL = {
 // JOB-SEEKER SPECIAL
 // -------------------------------
 const JOB_SEEKER_SPECIAL = {
+	[COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL]: {
+		name: COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL,
+		translationKey: 'experience_level',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getExperienceLevelSchema({
+				...props,
+				hint: 'alpha_num_space_hint'
+			}),
+		LookupListComponentWrapper: ExperienceLevelsListWrapper
+	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
 		translationKey: 'languages',

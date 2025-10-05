@@ -41,7 +41,12 @@ const DefaultAddLookupsItemFormModal = ({
 	const handleAddLookupItem = async (
 		fieldData: FieldValues
 	): Promise<void> => {
-		await addItem({fieldData});
+		await addItem({
+			fieldData: {
+				...fieldData,
+				...(selectedItemId && {country_id: selectedItemId})
+			}
+		});
 	};
 
 	return (
