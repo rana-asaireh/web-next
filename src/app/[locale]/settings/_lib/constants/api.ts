@@ -50,3 +50,7 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const USERS_LINKS = {
+	GET_USERS_LIST: (queryString: string): string => `/admins${queryString}`
+};

@@ -1,0 +1,40 @@
+import {ITranslations} from '@bloovo/web-core/ui';
+
+export interface ISettingsUserRole {
+	_id: string;
+	name: string;
+	fixed: boolean;
+	translations?: ITranslations;
+}
+
+export interface ISettingsUserOrgStructure {
+	name?: string;
+	translations?: ITranslations;
+}
+
+export interface ISettingsUser {
+	_id: string;
+	full_name: string;
+	first_name: string;
+	last_name: string;
+	fixed_user: boolean;
+	email: string;
+	job_title?: string;
+	phone_number?: string;
+	deleted: boolean;
+	roles: ISettingsUserRole[];
+	admin_org_structures: ISettingsUserOrgStructure[];
+	is_delegated: boolean;
+}
+
+export interface ISettingsUsersListResponse {
+	docs: ISettingsUser[];
+	hasNextPage: boolean;
+	hasPrevPage: boolean;
+	limit: number;
+	nextPage?: number | null;
+	page: number;
+	pagingCounter: number;
+	totalPages: number;
+	totalDocs: number;
+}
