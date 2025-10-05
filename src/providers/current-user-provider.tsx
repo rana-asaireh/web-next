@@ -7,6 +7,7 @@ import {
 } from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import PageLoading from '@locale/loading';
 
 const UserContext = createContext<
 	| {
@@ -38,6 +39,8 @@ export const UserProvider = ({
 	const shouldRenderChildren =
 		isPermissionCheckComplete && isAllowedToAccessRoute;
 
+	const pageLoading = loading || !isPermissionCheckComplete;
+
 	return (
 		<UserContext.Provider
 			value={{
@@ -47,7 +50,8 @@ export const UserProvider = ({
 				permissions
 			}}
 		>
-			{shouldRenderChildren && children}
+			{pageLoading && <PageLoading />}
+			{!pageLoading && shouldRenderChildren && children}
 		</UserContext.Provider>
 	);
 };
