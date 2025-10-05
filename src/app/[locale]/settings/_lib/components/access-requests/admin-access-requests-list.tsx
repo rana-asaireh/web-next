@@ -55,6 +55,7 @@ export const AdminAccessRequestsList: FC = () => {
 						defaultSelectedValue=""
 					/>
 				}
+				searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			>
 				{isLoadingList ? (
 					<KbListSecondaryCardLoading span={{sm: 12, lg: 6}} />

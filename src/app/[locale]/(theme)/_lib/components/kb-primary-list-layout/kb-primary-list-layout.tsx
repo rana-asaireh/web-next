@@ -6,7 +6,10 @@ import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {
+	KbBlockquoteMessage,
+	KbListSecondaryCardLoading
+} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {
 	HEADER_HEIGHT,
@@ -15,6 +18,7 @@ import {
 import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-record-found';
+import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
 
 /**
  * KbPrimaryListLayout - A reusable layout component for base list pages
@@ -48,6 +52,9 @@ import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrappe
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
  * ```
+ * @param contentLoading
+ * @param numberOfCards
+ * @param numberOfRightActions
  */
 
 const KbPrimaryListLayout = ({
@@ -58,7 +65,12 @@ const KbPrimaryListLayout = ({
 	page,
 	pages,
 	isLoading,
-	totalDocs
+	totalDocs,
+	contentLoading,
+	numberOfCards = 10,
+	numberOfRightActions = 1,
+	span = {sm: 12, lg: 6},
+	searchResetConfig
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
@@ -66,8 +78,21 @@ const KbPrimaryListLayout = ({
 		searchParams: searchParamsUrl
 	});
 
+	const contentLoadingComponent = contentLoading || (
+		<KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />
+	);
+
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParamsUrl.term;
+	if (isLoading && !totalDocs) {
+		return (
+			<KbPrimaryListPageLoading
+				numberOfCards={numberOfCards}
+				numberOfRightActions={numberOfRightActions}
+				contentLoading={contentLoading}
+			/>
+		);
+	}
 
 	return (
 		<Stack
@@ -78,9 +103,9 @@ const KbPrimaryListLayout = ({
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
+				searchResetConfig={searchResetConfig}
 			/>
-
-			{children}
+			{isLoading ? contentLoadingComponent : children}
 
 			{!isLoading && !totalDocs && (
 				<Box h="70vh">
