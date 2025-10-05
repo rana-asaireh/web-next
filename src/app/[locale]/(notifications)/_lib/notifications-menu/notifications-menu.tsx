@@ -26,6 +26,7 @@ const NotificationsMenu = (): ReactNode => {
 				bg="misc.0"
 				c="black"
 				onClick={openNotificationDrawer}
+				style={{cursor: 'pointer'}}
 			>
 				<Indicator
 					offset={4}
