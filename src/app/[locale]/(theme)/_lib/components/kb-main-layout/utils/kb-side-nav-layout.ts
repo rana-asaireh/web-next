@@ -2,11 +2,11 @@
 export const getActiveSideMenuLink = ({
 	isActive = false,
 	isOpenNav = false,
-	depth
+	depth = 0
 }: {
 	isActive: boolean;
 	isOpenNav?: boolean;
-	depth: number;
+	depth?: number;
 }): {
 	activeColor: string;
 	activeFontWeight: string;
