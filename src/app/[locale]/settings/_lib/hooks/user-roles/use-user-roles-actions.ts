@@ -12,29 +12,6 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 		// TODO: Add logic to add new role
 	};
 
-	// 	if (!roleToRestore) return;
-	// 	await kbFetch(`${ROLES_LINKS.RESTORE_ROLE(roleToRestore._id)}`, {
-	// 		method: 'DELETE'
-	// 	});
-
-	// 	showSuccessToast({
-	// 		message: t('restore_success_message', {
-	// 			roleName: roleToRestore.name
-	// 		})
-	// 	});
-
-	// 	await revalidateByBaseApiKeys({
-	// 		keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-	// 		revalidate: true
-	// 	});
-
-	// 	setRoleToRestore(null);
-	// };
-
-	// const onCloseDeleteModal = () => {
-	// 	setRoleToDelete(null);
-	// };
-
 	return {
 		onClickEdit,
 		onClickAddButton
