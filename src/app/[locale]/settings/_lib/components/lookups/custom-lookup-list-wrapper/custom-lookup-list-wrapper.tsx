@@ -22,11 +22,13 @@ const CustomLookupListWrapper = ({
 	page,
 	withActions,
 	withBorder,
+	withTooltip,
 	background,
 	customPageKey,
 	customSearchKey,
 	customStatusKey,
 	span,
+	selectedItem,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -40,6 +42,7 @@ const CustomLookupListWrapper = ({
 			requiredPermissions,
 			withActions,
 			withBorder,
+			withTooltip,
 			t,
 			onClickEditButton,
 			onClickDeleteButton
@@ -57,12 +60,12 @@ const CustomLookupListWrapper = ({
 					t={t}
 					onClickAddButton={onClickAddButton}
 				/>
-				<Divider pb="sm" />
+				<Divider pb="1px" />
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
 						<SimpleGrid
 							cols={{base: 1, lg: span ?? 1}}
-							spacing="xs"
+							spacing={background ? 'xs' : 0}
 						>
 							{items.map((item: ILookup) => (
 								<Box
@@ -80,7 +83,13 @@ const CustomLookupListWrapper = ({
 								>
 									<KbListSecondaryCard
 										{...buildLookupItemSchema({item})}
-										background={background}
+										background={
+											background
+												? background
+												: selectedItem?._id === item._id
+													? 'var(--mantine-color-primary-light)'
+													: undefined
+										}
 									/>
 									{!span && <Divider />}
 								</Box>

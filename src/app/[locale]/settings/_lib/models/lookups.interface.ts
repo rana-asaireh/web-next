@@ -37,6 +37,7 @@ export interface ILookupListWrapperBase {
 	listOrder?: string;
 	withActions?: boolean;
 	withBorder?: boolean;
+	withTooltip?: boolean;
 	t: ITranslateFunction;
 }
 
@@ -49,7 +50,6 @@ export interface ILookupListWrapperProps
 		ILookupListActions {
 	title?: string;
 	apiLink?: string;
-	withBorder?: boolean;
 	items?: ILookup[];
 	isLoading?: boolean;
 	pages?: number;
@@ -59,6 +59,7 @@ export interface ILookupListWrapperProps
 	customSearchKey?: string;
 	customStatusKey?: string;
 	span?: number;
+	selectedItem?: ILookup | null;
 	onItemClick?: (item: ILookup) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
@@ -141,6 +142,7 @@ export interface ILookupModalDefaultProps {
 	title?: string;
 	modalHeaderTranslationKey?: string;
 	normalizeLookupValue?: LookupsValues;
+	selectedItemId?: string;
 }
 
 export interface IUseLookupItemActionsReturn {
@@ -225,6 +227,7 @@ export interface IUseLookupValuesActionsProps {
 	item?: ILookup;
 	schema?: InputSchema[];
 	listOrder?: string;
+	selectedItemId?: string;
 	normalizeValue?: LookupsValues;
 	t: ITranslateFunction;
 	close?: () => void;
@@ -267,6 +270,7 @@ export interface ILookupItemSharedProps {
 	lookupType: LookupsType;
 	locale: string;
 	icon?: ReactNode;
+	withTooltip?: boolean;
 	requiredPermissions?: {
 		edit?: string[];
 		deleteRestore?: string[];

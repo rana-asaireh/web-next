@@ -23,6 +23,7 @@ const useLookupItemActions = ({
 	schema,
 	listOrder = 'created_at:desc',
 	normalizeValue,
+	selectedItemId,
 	t,
 	close
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
@@ -58,8 +59,9 @@ const useLookupItemActions = ({
 
 			await revalidateLookupsList({
 				lookupType,
-				lookupValue,
-				listOrder
+				lookupValue: normalizeValue || lookupValue,
+				listOrder,
+				selectedItemId
 			});
 
 			showSuccessToast({message: t('added_successfully')});
@@ -103,8 +105,9 @@ const useLookupItemActions = ({
 
 			await revalidateLookupsList({
 				lookupType,
-				lookupValue,
-				listOrder
+				lookupValue: normalizeValue || lookupValue,
+				listOrder,
+				selectedItemId
 			});
 
 			showSuccessToast({message: t('updated_successfully')});
@@ -137,8 +140,9 @@ const useLookupItemActions = ({
 
 			await revalidateLookupsList({
 				lookupType,
-				lookupValue,
-				listOrder
+				lookupValue: normalizeValue || lookupValue,
+				listOrder,
+				selectedItemId
 			});
 
 			showSuccessToast({

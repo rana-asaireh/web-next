@@ -13,7 +13,7 @@ import {useParams} from 'next/navigation';
 import {getSharedLookupItemProps} from '../utils/lookups';
 import {LookupsType} from '../models/lookups.type';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
-import {IModalProps} from '@bloovo/web-core/ui';
+import {IModalProps, Size} from '@bloovo/web-core/ui';
 import {BASE_LOOKUPS_API_LINK} from '../constants/api';
 
 export const useCustomLookupListWrapper = ({
@@ -22,6 +22,7 @@ export const useCustomLookupListWrapper = ({
 	requiredPermissions,
 	withActions = true,
 	withBorder = false,
+	withTooltip = true,
 	t,
 	onClickEditButton,
 	onClickDeleteButton
@@ -35,7 +36,7 @@ export const useCustomLookupListWrapper = ({
 
 	// Construct the URL for the countries lookup
 	const url = useMemo(() => {
-		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc&limit=50`;
+		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc`;
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
 	}, [lookupType, queryString]);
@@ -47,7 +48,8 @@ export const useCustomLookupListWrapper = ({
 				lookupType,
 				locale,
 				icon,
-				requiredPermissions
+				requiredPermissions,
+				withTooltip
 			}),
 			withBorder,
 			withActions,
@@ -57,7 +59,8 @@ export const useCustomLookupListWrapper = ({
 						{...props}
 						modalSchema={{type: 'danger', closeLabel: t('close')}}
 					/>
-				)
+				),
+				size: 'md' as Size
 			},
 			t,
 			onClickEditButton,

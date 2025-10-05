@@ -6,9 +6,11 @@ import {
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {
+	CITIES_LOOKUP_KEY,
 	COUNTRIES_LOOKUP_KEY,
 	LOOKUPS_VALUES_CONFIG,
-	SHOW_ON_MAP_KEY
+	SHOW_ON_MAP_KEY,
+	UNIVERSITIES_LOOKUP_KEY
 } from '@settings/_lib/constants/lookups.constant';
 import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
 import {
@@ -95,17 +97,37 @@ export const generateLookupPayload = ({
 export const revalidateLookupsList = async ({
 	lookupType,
 	lookupValue,
-	listOrder = 'created_at:desc'
+	listOrder = 'created_at:desc',
+	selectedItemId
 }: {
 	lookupType: LookupsType;
 	lookupValue: LookupsValues;
 	listOrder?: string;
+	selectedItemId?: string;
 }): Promise<void> => {
-	const revalidateUrl =
-		lookupType === (COUNTRIES_LOOKUP_KEY as LookupsType)
-			? `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc`
-			: `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType, lookupValue})}&sort=${listOrder}&limit=50`;
-	await mutate(revalidateUrl);
+	if (
+		lookupValue === COUNTRIES_LOOKUP_KEY ||
+		lookupValue === CITIES_LOOKUP_KEY ||
+		lookupValue === UNIVERSITIES_LOOKUP_KEY
+	) {
+		const countriesUrl = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${listOrder}`;
+		const citiesUrl = `${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}&country=${selectedItemId}`;
+		const universitiesUrl = `${BASE_LOOKUPS_API_LINK}/universities?type=${lookupType}&country=${selectedItemId}`;
+
+		await mutate(countriesUrl);
+
+		if (selectedItemId) {
+			await mutate(citiesUrl);
+			await mutate(universitiesUrl);
+		}
+	} else {
+		const lookupUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
+			lookupType,
+			lookupValue
+		})}&sort=${listOrder}&limit=50`;
+
+		await mutate(lookupUrl);
+	}
 };
 
 /**
@@ -116,7 +138,8 @@ export const getSharedLookupItemProps = ({
 	lookupType,
 	locale,
 	icon,
-	requiredPermissions
+	requiredPermissions,
+	withTooltip = true
 }: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
@@ -150,7 +173,7 @@ export const getSharedLookupItemProps = ({
 			deleteRestore: requiredPermissions?.deleteRestore as string[],
 			add: requiredPermissions?.add as string[]
 		},
-		withTooltip: true,
+		withTooltip,
 		//TODO: to be removed in permissions ticket
 		allowedUserTypes: [USER_TYPE.ADMIN]
 	};

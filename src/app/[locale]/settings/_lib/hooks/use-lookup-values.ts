@@ -91,7 +91,11 @@ const useLookupValues = ({
 		shouldHitApi: shouldHitLookupsListApi
 	});
 
-	const {deleteItem} = useLookupItemActions({t, normalizeValue});
+	const {deleteItem} = useLookupItemActions({
+		t,
+		normalizeValue,
+		selectedItemId: selectedItem?._id
+	});
 	const handleDelete = async ({
 		actionType,
 		item

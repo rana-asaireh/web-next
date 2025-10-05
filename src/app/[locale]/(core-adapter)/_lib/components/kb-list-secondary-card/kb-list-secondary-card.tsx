@@ -53,6 +53,7 @@ export const KbListSecondaryCard = ({
 	title,
 	subTitle,
 	actionsModalSchema,
+	withTooltip,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -78,15 +79,20 @@ export const KbListSecondaryCard = ({
 			title={title}
 			subTitle={subTitle}
 			withBorder={false}
+			withTooltip={withTooltip}
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
 					<KbModalFooter
 						{...modalProps}
-						modalSchema={{...actionsModalSchema}}
+						modalSchema={{
+							...actionsModalSchema,
+							closeLabel: t('close')
+						}}
 					/>
 				),
-				size: 'md'
+				size: 'md',
+				titleSize: 'lg'
 			}}
 			t={t}
 			onClickDeleteButton={onClickDeleteButton}

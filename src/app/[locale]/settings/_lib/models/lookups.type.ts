@@ -7,6 +7,7 @@ type BaseLookupFormProps = {
 	title?: string;
 	opened: boolean;
 	lookupType: LookupsType;
+	selectedItemId?: string;
 	t: ITranslateFunction;
 	close: () => void;
 	formInputsSchema: ({

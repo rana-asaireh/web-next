@@ -26,7 +26,10 @@ const LookupsListHeader = ({
 			w="100%"
 			justify="space-between"
 		>
-			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
+			<DropdownStatusSearch
+				revalidateApiKey={revalidateApiKey}
+				clearable={false}
+			/>
 			<KbProtected
 				requiredPermissions={requiredPermissions}
 				allowedUserTypes={[USER_TYPE.ADMIN]}

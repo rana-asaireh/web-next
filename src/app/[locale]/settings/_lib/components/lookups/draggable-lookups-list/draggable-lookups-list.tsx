@@ -60,8 +60,8 @@ const DraggableLookupsList = ({
 						)}
 						renderItem={(item, index, handle) => (
 							<LookupsCustomItemCard key={item._id}>
-								<Flex align="center" gap="30px">
-									<Flex gap={2}>
+								<Flex align="center" gap="0">
+									<Flex gap={2} miw="70px">
 										{handle}
 										<Text size="md">{index + 1}</Text>
 									</Flex>
