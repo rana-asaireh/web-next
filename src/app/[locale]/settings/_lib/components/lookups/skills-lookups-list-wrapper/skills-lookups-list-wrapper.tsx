@@ -8,8 +8,8 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 import AlphabetFilter from '@settings/_lib/components/alphabet-filter/alphabet-filter';
+import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 
 const SkillsLookupsListWrapper = ({
 	searchParams,

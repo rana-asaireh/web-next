@@ -16,6 +16,7 @@ const AlphabetFilter = (): ReactNode => {
 					variant={isActiveLetter({letter}) ? '' : 'default'}
 					c={isActiveLetter({letter}) ? 'white' : ''}
 					bdrs="50%"
+					bd="none"
 					onClick={() => handleClick({letter})}
 				>
 					<Text fs="xl">{letter}</Text>

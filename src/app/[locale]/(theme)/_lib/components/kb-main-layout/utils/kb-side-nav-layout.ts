@@ -1,10 +1,12 @@
 // Utility function to determine styles for active side menu links
 export const getActiveSideMenuLink = ({
 	isActive = false,
-	isOpenNav = false
+	isOpenNav = false,
+	depth
 }: {
 	isActive: boolean;
 	isOpenNav?: boolean;
+	depth: number;
 }): {
 	activeColor: string;
 	activeFontWeight: string;
@@ -21,7 +23,7 @@ export const getActiveSideMenuLink = ({
 		activeBackground: 'primary.1',
 		subMenuActiveColor: 'white',
 		subMenuActiveBackground: 'primary',
-		subMenuItemsActiveBackground: 'primary.3'
+		subMenuItemsActiveBackground: getSubItemBackgroundBasedOnDepth({depth})
 	};
 
 	const inactiveStyles = {
@@ -34,4 +36,12 @@ export const getActiveSideMenuLink = ({
 	};
 
 	return isActiveOrOpen ? activeStyles : inactiveStyles;
+};
+
+const getSubItemBackgroundBasedOnDepth = ({depth}: {depth: number}): string => {
+	// start from primary.3 and go down one step per depth
+	const startShade = 3;
+	const newShade = Math.max(startShade - depth, 0); // don't go below 0
+
+	return `primary.${newShade}`;
 };

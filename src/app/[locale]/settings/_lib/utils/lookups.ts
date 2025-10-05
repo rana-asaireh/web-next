@@ -6,6 +6,7 @@ import {
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {
+	COUNTRIES_LOOKUP_KEY,
 	LOOKUPS_VALUES_CONFIG,
 	SHOW_ON_MAP_KEY
 } from '@settings/_lib/constants/lookups.constant';
@@ -19,7 +20,10 @@ import {mutate} from 'swr';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
-import {SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
+import {
+	BASE_LOOKUPS_API_LINK,
+	SETTINGS_LOOKUPS_API_LINKS
+} from '../constants/api';
 
 export const getLookupsItemConfig = ({
 	lookupType,
@@ -97,7 +101,10 @@ export const revalidateLookupsList = async ({
 	lookupValue: LookupsValues;
 	listOrder?: string;
 }): Promise<void> => {
-	const revalidateUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType, lookupValue})}&sort=${listOrder}&limit=50`;
+	const revalidateUrl =
+		lookupType === (COUNTRIES_LOOKUP_KEY as LookupsType)
+			? `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc`
+			: `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType, lookupValue})}&sort=${listOrder}&limit=50`;
 	await mutate(revalidateUrl);
 };
 

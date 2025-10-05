@@ -28,7 +28,10 @@ const CountriesLookupWrapper = ({
 	customSearchKey,
 	customStatusKey
 }: ICountriesLookupWrapperProps): ReactNode => {
-	const t = useTranslations('lookups');
+	const countriesTranslations = useTranslations('countries_lookups');
+	const citiesUniversitiesTranslations = useTranslations(
+		'cities_universities_lookups'
+	);
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
 
 	const {
@@ -52,7 +55,7 @@ const CountriesLookupWrapper = ({
 		customPageKey,
 		customSearchKey,
 		customStatusKey,
-		t
+		t: countriesTranslations
 	});
 
 	const {
@@ -76,7 +79,7 @@ const CountriesLookupWrapper = ({
 		handleDelete
 	} = useLookupValues({
 		searchParams,
-		t,
+		t: countriesTranslations,
 		normalizeValue: selectedLookupValue as LookupsValues
 	});
 
@@ -89,7 +92,7 @@ const CountriesLookupWrapper = ({
 					searchParams={searchParams}
 					requiredPermissions={PERMISSIONS}
 					withActions={withActions}
-					t={t}
+					t={countriesTranslations}
 					items={countries}
 					isLoading={countriesLoading}
 					pages={countriesPages}
@@ -117,7 +120,7 @@ const CountriesLookupWrapper = ({
 						title={rightTitle}
 						searchParams={searchParams}
 						requiredPermissions={PERMISSIONS}
-						t={t}
+						t={citiesUniversitiesTranslations}
 						items={dependentDocs}
 						isLoading={dependentLoading}
 						pages={dependentPages}
@@ -139,7 +142,7 @@ const CountriesLookupWrapper = ({
 
 			{AddLookupFormComponent && isAddLookupModalShown && (
 				<AddLookupFormComponent
-					t={t}
+					t={countriesTranslations}
 					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
@@ -152,7 +155,7 @@ const CountriesLookupWrapper = ({
 
 			{EditLookupFormComponent && isEditLookupModalShown && (
 				<EditLookupFormComponent
-					t={t}
+					t={countriesTranslations}
 					opened={isEditLookupModalShown}
 					close={() => setShowEditLookupModal(false)}
 					item={selectedItem as ILookup}

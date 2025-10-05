@@ -48,7 +48,7 @@ const DefaultAddLookupsItemFormModal = ({
 				modalSchema={{
 					disabled: loading,
 					submitLabel: t('submit'),
-					closeLabel: t('cancel'),
+					closeLabel: t('close'),
 					closeIcon: true,
 					title: t('create_new', {
 						value: t(title || modalHeaderTranslationKey || '')

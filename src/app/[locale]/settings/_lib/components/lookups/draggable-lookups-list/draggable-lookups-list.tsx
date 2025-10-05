@@ -1,7 +1,7 @@
 'use client';
 
 import {Divider, Flex, Stack, Text} from '@mantine/core';
-import {KbDraggableList, KbListSecondaryCard} from '@bloovo/web-core/ui';
+import {KbDraggableList} from '@bloovo/web-core/ui';
 import {IconArrowsMove} from '@tabler/icons-react';
 import LookupsCustomItemCard from '../lookups-custom-item-card/lookups-custom-item-card';
 import LookupsCustomItemCardLoading from '../lookups-custom-item-card/lookups-custom-item-card-loading';
@@ -11,6 +11,7 @@ import {
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import {ReactNode} from 'react';
+import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 
 const DraggableLookupsList = ({
 	isLoading,

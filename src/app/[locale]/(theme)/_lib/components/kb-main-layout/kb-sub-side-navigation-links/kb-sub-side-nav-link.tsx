@@ -17,7 +17,8 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 	requiredRoles,
 	isVisible,
 	isSubMenu = false,
-	routesToActivate
+	routesToActivate,
+	depth = 0
 }) => {
 	const {isDropdownOpen, handleNavLinksRouting, isActive} =
 		useKbMainLayoutNavigation({
@@ -33,7 +34,8 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 		subMenuActiveColor
 	} = getActiveSideMenuLink({
 		isActive: isActive,
-		isOpenNav: isDropdownOpen
+		isOpenNav: isDropdownOpen,
+		depth
 	});
 
 	return (
@@ -78,6 +80,7 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 								{...child}
 								index={childIndex}
 								isSubMenu
+								depth={(depth ?? 0) + 1}
 							/>
 						))}
 					</>

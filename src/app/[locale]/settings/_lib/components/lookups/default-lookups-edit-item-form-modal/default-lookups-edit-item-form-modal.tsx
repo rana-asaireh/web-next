@@ -53,7 +53,7 @@ const DefaultEditLookupsItemFormModal = ({
 			<KbModal
 				modalSchema={{
 					submitLabel: t('save_changes'),
-					closeLabel: t('cancel'),
+					closeLabel: t('close'),
 					closeIcon: true,
 					title: t('update'),
 					growSubmitButtons: false
