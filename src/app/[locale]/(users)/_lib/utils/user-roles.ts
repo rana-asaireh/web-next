@@ -27,6 +27,6 @@ export const getUserRoles = ({
 		: t(userType?.toLowerCase() || '');
 };
 
-export const getUserFixedRoles = ({roles}: {roles: Role[]}): Role[] => {
-	return roles?.length ? roles.filter((role: Role) => role.fixed) : [];
+export const getUserFixedRoles = ({roles}: {roles: IRole[]}): IRole[] => {
+	return roles?.length ? roles.filter((role: IRole) => role.fixed) : [];
 };
