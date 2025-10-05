@@ -20,9 +20,11 @@ const UserContext = createContext<
 >(undefined);
 
 export const UserProvider = ({
-	children
+	children,
+	isLoadingSettings
 }: {
 	children: React.ReactNode;
+	isLoadingSettings?: boolean;
 }): JSX.Element => {
 	const {
 		currentUserPermissions: permissions,
@@ -39,7 +41,8 @@ export const UserProvider = ({
 	const shouldRenderChildren =
 		isPermissionCheckComplete && isAllowedToAccessRoute;
 
-	const pageLoading = loading || !isPermissionCheckComplete;
+	const pageLoading =
+		loading || !isPermissionCheckComplete || isLoadingSettings;
 
 	return (
 		<UserContext.Provider

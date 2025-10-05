@@ -1,4 +1,4 @@
-import {warningColors} from './theme.constant';
+import {PRIMARY_COLOR, warningColors} from './theme.constant';
 import {
 	colorsTuple,
 	MantineColorsTuple,
@@ -25,7 +25,7 @@ export const getSystemThemeColor = ({
 
 	// Create color shades for the primary color
 	const primaryColors = createColorShade(
-		settings?.primary_color
+		settings?.primary_color || PRIMARY_COLOR
 	) as MantineColorsTuple;
 
 	// Create color shades for the secondary color
