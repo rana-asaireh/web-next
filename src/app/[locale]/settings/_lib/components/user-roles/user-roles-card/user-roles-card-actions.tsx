@@ -58,7 +58,8 @@ const UserRolesCardActions = ({
 								type: 'danger'
 							}}
 						/>
-					)
+					),
+					size: 'md'
 				}}
 			/>
 		</Flex>
