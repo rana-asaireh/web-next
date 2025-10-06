@@ -220,4 +220,4 @@ export const warningColors = (): MantineColorsTuple => {
 	return colors as unknown as MantineColorsTuple;
 };
 
-export const PRIMARY_COLOR = '#7b67fb';
+export const PRIMARY_COLOR = '#5696C0';
