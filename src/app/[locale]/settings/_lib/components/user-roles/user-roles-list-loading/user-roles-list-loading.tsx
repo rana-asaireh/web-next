@@ -11,7 +11,7 @@ import {
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
 const UserRolesListLoading = (): React.ReactNode => {
-	const skeletonCards = Array.from({length: 6}, (_, index) => (
+	const skeletonCards = Array.from({length: 10}, (_, index) => (
 		<KbListPrimaryCard key={index} schema={{h: '250', pos: 'relative'}}>
 			<CardSection h="142" mb="24">
 				<Center h="100%" w="100%" bg="gray.0">
