@@ -22,10 +22,7 @@ const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
 					mb={role.fixed ? '24' : '-16'}
 				>
 					<Center h="100%" w="100%">
-						<RoleIcon
-							icon={role.icon}
-							bg={role.fixed ? 'primary.1' : 'primary.0'}
-						/>
+						<RoleIcon icon={role.icon} bg="primary.1" />
 					</Center>
 				</Card.Section>
 				<Box>
