@@ -5,7 +5,7 @@ import {useError} from '@bloovo/web-core/hooks';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../constants/constants';
+import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../constants/routes.constants';
 import {useLocale} from 'next-intl';
 import {IUseVisaManagement} from '@settings/_lib/models/visa-management.interface';
 

@@ -11,9 +11,3 @@ export const COMMON_DROPDOWN_FIELDS = {
 	LANGUAGES: 'languages',
 	NOTICE_PERIODS: 'notice-periods'
 };
-
-export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
-	VISA_MANAGEMENT: `/settings/visa-management`,
-	CREATE_VISA: `/settings/visa-management/create`,
-	UPDATE_VISA: `/settings/visa-management/update/[id]`
-};

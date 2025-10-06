@@ -10,7 +10,7 @@ import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-
 import {useRouter} from 'next/navigation';
 import {INPUT_PREFIX} from '@bloovo/web-core/constants';
 import {useLocale} from 'next-intl';
-import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/constants';
+import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	IUseVisaManagementFormProps,
 	IVisaFormData
@@ -100,8 +100,7 @@ export const useVisaManagementForm = ({
 			payload
 		});
 		showSuccessToast({
-			title: 'Success',
-			message: 'Visa created successfully'
+			message: t('visa_created_successfully')
 		});
 	}, []);
 
@@ -113,8 +112,7 @@ export const useVisaManagementForm = ({
 				payload
 			});
 			showSuccessToast({
-				title: 'Success',
-				message: 'Visa updated successfully'
+				message: t('visa_updated_successfully')
 			});
 		},
 		[visaId]

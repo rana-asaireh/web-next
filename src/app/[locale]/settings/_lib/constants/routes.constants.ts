@@ -198,3 +198,9 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 	JOB_POST: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-post`,
 	JOB_APPLICATION: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-application`
 };
+
+export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
+	VISA_MANAGEMENT: `/settings/visa-management`,
+	CREATE_VISA: `/settings/visa-management/create`,
+	UPDATE_VISA: `/settings/visa-management/update/[id]`
+};

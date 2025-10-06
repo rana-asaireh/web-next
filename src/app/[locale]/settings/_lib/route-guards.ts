@@ -18,7 +18,7 @@ import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessVisaManagementList} from '@settings/visa-management/_guards/_guard';
 import {isAllowedToAccessVisaManagementCreate} from '@settings/visa-management/create/_guards/_guard';
 import {isAllowedToAccessVisaManagementUpdate} from '@settings/visa-management/update/[id]/_guards/_guard';
-import {VISA_MANAGEMENT_SETTINGS_ROUTES} from './constants/constants';
+import {VISA_MANAGEMENT_SETTINGS_ROUTES} from './constants/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
