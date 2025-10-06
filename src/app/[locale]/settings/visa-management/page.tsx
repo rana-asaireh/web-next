@@ -123,7 +123,7 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 						opened={showViewDetailsModal}
 						onClose={closeViewDetailsModal}
 						visaItem={selectedVisa}
-						setOpened={openViewDetailsModal}
+						setOpened={() => openViewDetailsModal(selectedVisa)}
 					/>
 				</>
 			)}
