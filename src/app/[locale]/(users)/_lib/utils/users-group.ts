@@ -33,7 +33,7 @@ export const getUsersGroupInputSchema = ({
 			label: t('role'),
 			placeholder: t('select'),
 			validations: [{rule: 'required'}],
-			searchable: true,
+			searchable: false,
 			clearable: true,
 			component: KbDropdownByApi,
 			isDebounced: true,
