@@ -8,7 +8,6 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {miscColors} from '@theme/_lib/utils/theme.constant';
 import {createColorShade} from '@bloovo/web-core/theme';
 
-
 /**
  * Applies the specified opacity to the given color.
  * @param {string} color - The base color in hex format (e.g., #RRGGBB).
@@ -22,12 +21,10 @@ const applyOpacityToColor = ({
 	color: string;
 	opacity: number;
 }): string => {
-	const opacity1 = Math.round(Math.min(Math.max(opacity || 1, 0), 1) * 255);
+	const alphaValue = Math.round(Math.min(Math.max(opacity || 1, 0), 1) * 255);
 
-	return color + opacity1.toString(16).toUpperCase();
+	return color + alphaValue.toString(16).toUpperCase();
 };
-
-
 
 /**
  * Get the system theme colors based on website settings.
