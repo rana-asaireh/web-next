@@ -16,7 +16,7 @@ export const isAllowedToAccessUpdateDynamicDocument = ({
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions} =
-			SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage() ||
+			SETTINGS_OFFERS_PERMISSIONS.canUpdateDynamicDocumentsSettings() ||
 			{};
 
 		return (

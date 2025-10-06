@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import {DynamicDocumentCreateUpdateForm} from '@settings/_lib/components/dynamic-documents/dynamic-document-create-form';
+import {DynamicDocumentSubmitForm} from '@settings/_lib/components/dynamic-documents/dynamic-document-submit-form';
 
 const DynamicDocumentCreatePage: React.FC = () => {
-	return <DynamicDocumentCreateUpdateForm />;
+	return <DynamicDocumentSubmitForm />;
 };
 export default DynamicDocumentCreatePage;

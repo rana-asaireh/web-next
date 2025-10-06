@@ -16,7 +16,7 @@ export const isAllowedToAccessCreateDynamicDocument = ({
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions} =
-			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage() ||
+			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings() ||
 			{};
 
 		return (

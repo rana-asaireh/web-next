@@ -66,13 +66,13 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 
 	const dynamicDocumentsRequiredPermissions = {
 		add:
-			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()
+			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()
 				.requiredPermissions || [],
 		deleteRestore:
 			SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
 				.requiredPermissions || [],
 		edit:
-			SETTINGS_OFFERS_PERMISSIONS.canEditDynamicDocumentsSettingsPage()
+			SETTINGS_OFFERS_PERMISSIONS.canUpdateDynamicDocumentsSettings()
 				.requiredPermissions || []
 	};
 

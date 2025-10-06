@@ -1,23 +1,21 @@
 import React, {useEffect} from 'react';
 import {useTranslations} from 'next-intl';
-import {
-	KbButton,
-	KbInputsRenderer,
-	KbCopy,
-	KbListPrimaryCard
-} from '@bloovo/web-core/ui';
-import {Flex, Group, ScrollArea, Typography} from '@mantine/core';
+import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
+import {Flex, Group, ScrollArea, SimpleGrid, Typography} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useDynamicDocumentForm} from '@settings/_lib/hooks/use-dynamic-document-form';
 import {
 	ICreateDynamicDocumentProps,
 	IDynamicDocumentForm
 } from '@settings/_lib/models/dynamic-documents-interface';
-import {KbTitle} from '@core-adapter/_lib/components/kb-title/kb-title';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
-export const DynamicDocumentCreateUpdateForm = ({
+export const DynamicDocumentSubmitForm = ({
 	id
 }: ICreateDynamicDocumentProps): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
@@ -25,7 +23,7 @@ export const DynamicDocumentCreateUpdateForm = ({
 		onSubmit,
 		inputSchema,
 		variables,
-		createUpdateIsLoading,
+		isSubmitLoading,
 		selectedDoc,
 		title,
 		submitLabel
@@ -33,32 +31,28 @@ export const DynamicDocumentCreateUpdateForm = ({
 	const {isMediumScreen} = useScreen();
 	const methods = useZodForm<IDynamicDocumentForm>({inputSchema});
 	useEffect(() => {
-		if (selectedDoc) {
+		const {name, content} = selectedDoc || {};
+		if (name && content) {
 			methods.reset({
-				name: selectedDoc?.name,
-				content: selectedDoc.content
+				name: name,
+				content: content
 			});
 		}
 	}, [selectedDoc, methods]);
 
 	return (
 		<Flex direction="column">
-			<KbTitle title={title} withBack />
-			<KbListPrimaryCard
-				schema={{
-					withBorder: false,
-					p: 'lg'
-				}}
-			>
+			<KbBackWithTitle title={title} withBack />
+			<KbListPrimaryCard>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit)}>
-						<Flex direction="column" gap="sm">
+						<SimpleGrid spacing="sm">
 							<KbInputsRenderer inputSchema={inputSchema[0]} />
 							<Typography>{t('list_of_variables')}</Typography>
 							<ScrollArea
 								h="200px"
 								type="auto"
-								dir="vertical"
+								dir="horizontal"
 								scrollbarSize="7px"
 							>
 								<Flex direction="row" wrap="wrap" gap="sm">
@@ -75,26 +69,32 @@ export const DynamicDocumentCreateUpdateForm = ({
 												bg={
 													'var(--mantine-border-light)'
 												}
+												c="misc.4"
 											/>
 										)
 									)}
 								</Flex>
 							</ScrollArea>
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
-						</Flex>
-						<Group justify="flex-end" mt="md">
-							<KbButton
-								schema={{
-									label: submitLabel,
-									type: 'submit',
-									fullWidth: isMediumScreen,
-									loading: createUpdateIsLoading,
-									disabled:
-										!methods.formState.isValid ||
-										!methods.formState.isDirty
-								}}
-							/>
-						</Group>
+						</SimpleGrid>
+						<KbProtected
+							{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
+						>
+							<Group justify="flex-end" mt="md">
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										fullWidth: isMediumScreen,
+										loading: isSubmitLoading,
+										disabled:
+											(!methods.formState.isValid ||
+												!methods.formState.isDirty) &&
+											isSubmitLoading
+									}}
+								/>
+							</Group>
+						</KbProtected>
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>

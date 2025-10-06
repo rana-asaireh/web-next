@@ -8,7 +8,7 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
  * @returns {boolean} - Returns true if the user is allowed to access settings-security.
  */
 
-export const isAllowedToDynamicDocuments = ({
+export const isAllowedToAccessDynamicDocumentsList = ({
 	user
 }: {
 	user: IUserFullData;

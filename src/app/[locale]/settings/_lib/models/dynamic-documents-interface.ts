@@ -38,14 +38,12 @@ export interface IDynamicDocumentFormReturn {
 	isUpdateMode: boolean;
 	onSubmit: (values: IDynamicDocumentForm) => void;
 	inputSchema: InputSchema[];
-	createUpdateIsLoading: boolean;
+	isSubmitLoading: boolean;
 	selectedDoc?: IDocument;
 	title: string;
 	submitLabel: string;
 }
-export interface IVariablesList extends IElasticResponse {
-	data: IVariablesItem[];
-}
+
 export interface IVariablesItem {
 	name: string;
 	description: string;

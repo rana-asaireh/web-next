@@ -28,7 +28,7 @@ export const DynamicDocumentsHeaderActions = ({
 			</Box>
 			<Box w={{base: '100%', md: 'auto'}}>
 				<KbProtected
-					{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettingsPage()}
+					{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
 				>
 					<KbButton
 						schema={{

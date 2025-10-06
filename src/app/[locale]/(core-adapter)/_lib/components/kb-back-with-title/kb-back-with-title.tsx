@@ -2,7 +2,7 @@ import React from 'react';
 import {Flex, Typography} from '@mantine/core';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 
-export const KbTitle = ({
+export const KbBackWithTitle = ({
 	title,
 	withBack
 }: {

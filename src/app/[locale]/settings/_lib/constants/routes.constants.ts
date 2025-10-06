@@ -22,7 +22,7 @@ export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 };
 
 export const DYNAMIC_DOCUMENTS_ROUTES = {
-	DYNAMIC_DOCUMENTS_UPDATE: `/settings/dynamic-documents/update/[id]`
+	DYNAMIC_DOCUMENTS_UPDATE: `/settings/dynamic-documents/update/[dynamicDocumentId]`
 };
 
 export const USERS_SETTINGS_ROUTES = {

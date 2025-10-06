@@ -62,7 +62,7 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	}): string => `/dynamic-documents/${_id}?_restore=${deleted}`,
 	DYNAMIC_DOCUMENTS_VARIABLES: '/dynamic-documents/variables',
 	DYNAMIC_DOCUMENTS_CREATE: '/dynamic-documents',
-	DYNAMIC_DOCUMENTS_UPDATE: ({id}: {id: string}): string =>
+	DYNAMIC_DOCUMENTS_UPDATE: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`,
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`
