@@ -21,6 +21,7 @@ import {
 } from './theme.constant';
 import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
+import classes from '../styles/mantine.module.css';
 
 /**
  * Customize Mantine Button
@@ -64,6 +65,17 @@ export const customizeMantineInputBase = (): MantineThemeComponent =>
 			}
 
 			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine InputWrapper
+ */
+export const customizeMantineInputWrapper = (): MantineThemeComponent =>
+	Input.Wrapper.extend({
+		classNames: {
+			// To target label tag inside input.
+			label: classes.label
 		}
 	});
 

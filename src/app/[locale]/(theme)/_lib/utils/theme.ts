@@ -6,25 +6,7 @@ import {
 } from '@mantine/core';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
-import {createColorShade} from '@bloovo/web-core/theme';
-
-/**
- * Applies the specified opacity to the given color.
- * @param {string} color - The base color in hex format (e.g., #RRGGBB).
- * @param {number} opacity - The opacity value between 0 and 1.
- * @returns {string} - The color with applied opacity in hex format (e.g., #RRGGBBAA).
- */
-const applyOpacityToColor = ({
-	color,
-	opacity
-}: {
-	color: string;
-	opacity: number;
-}): string => {
-	const alphaValue = Math.round(Math.min(Math.max(opacity || 1, 0), 1) * 255);
-
-	return color + alphaValue.toString(16).toUpperCase();
-};
+import {createColorShade, applyOpacityToColor} from '@bloovo/web-core/theme';
 
 /**
  * Get the system theme colors based on website settings.

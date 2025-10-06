@@ -1,0 +1,6 @@
+.label {
+	margin-bottom: var(--mantine-spacing-xs);
+	color: var(--mantine-color-misc-5);
+	font-size: var(--mantine-font-size-md);
+	font-weight: 400;
+}
