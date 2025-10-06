@@ -1,8 +1,3 @@
-.appShellMain {
-	max-width: var(--mantine-breakpoint-xxl);
-	margin: 0 auto;
-}
-
 .link {
 	border-radius: var(--mantine-radius-md);
 	display: flex;
@@ -12,7 +7,7 @@
 }
 
 .subLink:hover {
-	background-color: var(--mantine-color-primary-1);
+	background-color: var(--mantine-color-primary-3);
 }
 .subLink:not([data-active]):hover span {
 	color: var(--mantine-color-primary-filled);

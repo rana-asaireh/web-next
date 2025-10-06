@@ -36,6 +36,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 					handleCreateDoc={handleCreateDoc}
 				/>
 			}
+			searchResetConfig={{keepQueryParams: ['status', 'term']}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
 				{documents?.map((doc: IDynamicDocument) => (
