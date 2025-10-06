@@ -20,13 +20,13 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 
 	const t = useTranslations('dynamic_document');
 	const queryString = searchParams.toString();
-	const existingParams = new URLSearchParams({
-		...Object.fromEntries(searchParams),
-		name: searchParams.get('term') || ''
-	}).toString();
+	// const existingParams = new URLSearchParams({
+	// 	...Object.fromEntries(searchParams),
+	// 	name: searchParams.get('term') || ''
+	// }).toString();
 
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
-		url: `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${existingParams}`
+		url: `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
 	});
 
 	const handleEdit = ({docId}: {docId: string}) => {

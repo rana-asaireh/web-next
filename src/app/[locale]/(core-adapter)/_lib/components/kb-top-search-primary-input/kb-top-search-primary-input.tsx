@@ -2,6 +2,7 @@ import React from 'react';
 import {
 	InputSchema,
 	IResetConfig,
+	ITopSearchPrimaryConfigs,
 	TopSearchPrimaryInput
 } from '@bloovo/web-core/ui';
 import {usePathname, useSearchParams, useRouter} from 'next/navigation';
@@ -28,11 +29,13 @@ import {usePathname, useSearchParams, useRouter} from 'next/navigation';
 export const KbTopSearchPrimaryInput = ({
 	resetConfig = {canReset: true, resetAdvanceFilter: true},
 	schema,
-	onChange
+	onChange,
+	customConfigs
 }: {
 	resetConfig?: IResetConfig;
 	schema?: InputSchema[];
 	onChange?: () => void;
+	customConfigs?: ITopSearchPrimaryConfigs;
 }): React.ReactElement => {
 	return (
 		<TopSearchPrimaryInput
@@ -42,6 +45,7 @@ export const KbTopSearchPrimaryInput = ({
 			pathname={usePathname()}
 			searchParams={useSearchParams()}
 			router={useRouter()}
+			customConfigs={customConfigs}
 		/>
 	);
 };

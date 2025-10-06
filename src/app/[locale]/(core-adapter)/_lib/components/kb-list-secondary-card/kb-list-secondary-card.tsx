@@ -2,7 +2,7 @@ import {
 	IKbListSecondaryCardActions,
 	KbListSecondaryCard as KbListSecondaryCardCore
 } from '@bloovo/web-core/ui';
-import {TextProps, TitleProps} from '@mantine/core';
+import {TextProps} from '@mantine/core';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
@@ -63,7 +63,7 @@ export const KbListSecondaryCard = ({
 >): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
-	const defaultTitleSchema: TitleProps = {
+	const defaultTitleSchema: TextProps = {
 		...titleSchema,
 		size: 'md'
 	};

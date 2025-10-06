@@ -41,6 +41,8 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param numberOfCards - Number of loading cards to display during loading state
  * @param numberOfRightActions - Number of right-side header actions
  * @param span - Grid span configuration for loading cards (e.g. {sm: 12, lg: 6})
+ * @param searchResetConfig- Configuration for resetting search parameters
+ * @param searchCustomConfigs - Custom configurations for search functionality
  *
  * example usage:
  * ```tsx
@@ -56,7 +58,6 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
  * ```
-
  */
 
 const KbPrimaryListLayout = ({
@@ -72,7 +73,8 @@ const KbPrimaryListLayout = ({
 	numberOfCards = 10,
 	numberOfRightActions = 1,
 	span = {sm: 12, lg: 6},
-	searchResetConfig
+	searchResetConfig,
+	searchCustomConfigs
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
@@ -106,6 +108,7 @@ const KbPrimaryListLayout = ({
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
 				searchResetConfig={searchResetConfig}
+				searchCustomConfigs={searchCustomConfigs}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 
