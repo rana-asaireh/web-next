@@ -64,7 +64,6 @@ export const DynamicDocumentSubmitForm = ({
 												align="center"
 												size="md"
 												radius={4}
-												fullWidth
 												mih={10}
 												bg={
 													'var(--mantine-border-light)'
@@ -88,9 +87,8 @@ export const DynamicDocumentSubmitForm = ({
 										fullWidth: isMediumScreen,
 										loading: isSubmitLoading,
 										disabled:
-											(!methods.formState.isValid ||
-												!methods.formState.isDirty) &&
-											isSubmitLoading
+											!methods.formState.isValid ||
+											!methods.formState.isDirty
 									}}
 								/>
 							</Group>
