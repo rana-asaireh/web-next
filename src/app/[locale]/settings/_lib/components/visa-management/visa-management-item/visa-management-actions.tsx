@@ -15,7 +15,7 @@ const VisaManagementActions = ({
 	openRestoreModal,
 	openViewDetailsModal
 }: IVisaManagementActionsProps): React.ReactNode => {
-	const {navigateToEdit} = useVisaManagement();
+	const {navigateToEdit} = useVisaManagement({});
 	const {_id, deleted} = visaItem;
 
 	return (
@@ -55,7 +55,7 @@ const VisaManagementActions = ({
 			)}
 			{!deleted && (
 				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementList()}
+					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsPage()}
 				>
 					<KbCardActionButton
 						color={LAYOUT_COLORS.HEADING}

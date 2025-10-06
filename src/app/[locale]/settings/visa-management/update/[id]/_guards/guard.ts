@@ -3,9 +3,9 @@ import {IUserData} from '@users/_lib/models/user-data.interface';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/visa-management.permissions';
 
 /**
- * Checks if the user is allowed to access roles page based on path and user type and permission.
+ * Checks if the user is allowed to access visa management update page based on path and user type and permission.
  * @param {object} params - The parameters including user.
- * @returns {boolean} - Returns true if the user is allowed to access roles page.
+ * @returns {boolean} - Returns true if the user is allowed to access visa management update page.
  */
 
 export const isAllowedToAccessVisaManagementUpdate = ({

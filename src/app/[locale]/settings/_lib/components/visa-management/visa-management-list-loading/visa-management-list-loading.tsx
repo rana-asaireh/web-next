@@ -1,70 +1,74 @@
 'use client';
 
-import {
-	Center,
-	Flex,
-	Grid,
-	GridCol,
-	Group,
-	Skeleton,
-	Stack
-} from '@mantine/core';
+import {SimpleGrid, Flex, Group, Skeleton, Stack} from '@mantine/core';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import KbPaginationSkelton from '@/app/[locale]/(theme)/_lib/components/kb-skeltons/kb-pagination-skelton';
+import {
+	HEADER_HEIGHT,
+	MAIN_CONTENT_PADDING
+} from '@theme/_lib/constants/theme.constant';
 
 const VisaManagementListLoading = (): React.ReactNode => {
-	const skeletonCards = Array.from({length: 6}, (_, index) => (
-		<GridCol key={index} span={{base: 12, lg: 6}}>
-			<KbListPrimaryCard>
-				<Flex
-					direction={{base: 'column', md: 'row'}}
-					gap="sm"
-					justify="space-between"
-				>
-					<Center
-						w={{base: 60, md: 115}}
-						h={{base: 60, md: 125}}
-						bg="gray.0"
-					>
-						<Skeleton height={48} width={48} radius="sm" />
-					</Center>
-
+	const skeletonCards = (
+		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			{[...Array(10)].map((_, index) => (
+				<KbListPrimaryCard key={index}>
 					<Flex
-						direction="column"
+						direction={{base: 'column', md: 'row'}}
+						gap="sm"
 						justify="space-between"
-						style={{flex: 1}}
 					>
-						<Stack gap="xs">
-							<Group gap="xs">
-								<Skeleton height={16} width={80} />
-								<Skeleton height={16} width={120} />
-							</Group>
+						<Skeleton
+							w={{base: 60, md: 115}}
+							h={{base: 60, md: 125}}
+							radius="md"
+						/>
 
-							<Group gap="xs">
-								<Skeleton height={16} width={70} />
-								<Skeleton height={16} width={100} />
-							</Group>
+						<Flex
+							direction="column"
+							justify="space-between"
+							flex={1}
+						>
+							<Flex direction="column" gap="sm">
+								<Skeleton
+									h={16}
+									w={{base: '60%', md: '35%'}}
+									radius="sm"
+								/>
+								<Skeleton
+									h={14}
+									w={{base: '80%', md: '55%'}}
+									radius="sm"
+								/>
+								<Skeleton
+									h={14}
+									w={{base: '70%', md: '45%'}}
+									radius="sm"
+								/>
+								<Skeleton
+									h={14}
+									w={{base: '50%', md: '35%'}}
+									radius="sm"
+								/>
+							</Flex>
 
-							<Group gap="xs">
-								<Skeleton height={16} width={65} />
-								<Skeleton height={16} width={100} />
+							<Group mt="sm" gap="sm" wrap="nowrap">
+								<Skeleton h={35} w={35} radius="sm" />
+								<Skeleton h={35} w={35} radius="sm" />
+								<Skeleton h={35} w={35} radius="sm" />
 							</Group>
-						</Stack>
-
-						<Flex gap="xs" justify="flex-start" mt="sm">
-							<Skeleton height={32} width={32} radius="sm" />
-							<Skeleton height={32} width={32} radius="sm" />
-							<Skeleton height={32} width={32} radius="sm" />
 						</Flex>
 					</Flex>
-				</Flex>
-			</KbListPrimaryCard>
-		</GridCol>
-	));
+				</KbListPrimaryCard>
+			))}
+		</SimpleGrid>
+	);
 
 	return (
-		<Stack gap="sm">
-			<Grid>{skeletonCards}</Grid>
+		<Stack
+			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
+		>
+			{skeletonCards}
 			<KbPaginationSkelton />
 		</Stack>
 	);

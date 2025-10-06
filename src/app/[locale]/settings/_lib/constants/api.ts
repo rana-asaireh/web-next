@@ -7,7 +7,7 @@ export const SETTINGS_API_LINKS = {
 };
 
 export const JOB_TEMPLATES_LINKS = {
-	JOB_TEMPLATES_LIST: '',
+	JOB_TEMPLATES_LIST: '/job-templates',
 	CREATE_JOB_TEMPLATE: '',
 	DELETE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`,
 	GET_JOB_TEMPLATE_DATA: (jobTemplateId: string): string =>
@@ -52,11 +52,11 @@ export const DICTIONARY_LINKS = {
 };
 
 export const VISA_MANAGEMENT_LINKS = {
-	GET_ALL_VISAS: '/visa-management',
+	GET_ALL_VISA_LIST: '/visa-management',
 	CREATE_VISA: '/visa-management',
 	GET_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	UPDATE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
-	EXPORT_TO_EXCEL: '/visa-management/export',
+	EXPORT_VISA: '/visa-management/export',
 	GET_JOB_TEMPLATES: '/job-templates'
 };

@@ -2,7 +2,6 @@
 
 import {Box, Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
-import {RECORD_STATUS_OPTIONS} from '@settings/_lib/constants/record-status.constants';
 import {
 	getAddNewVisaButtonSchema,
 	getExportToExcelButtonSchema
@@ -11,26 +10,20 @@ import {useTranslations} from 'next-intl';
 
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {IVisaManagementHeaderProps} from '@settings/_lib/models/visa-management.interface';
-import {getVisaStatusOptions} from '@settings/_lib/constants/record-status.constants';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/visa-management.permissions';
-import useLoggedInUserPermissions from '@/app/[locale]/(users)/_lib/hooks/use-logged-in-user-permissions';
-import {KbProtected} from '@bloovo/web-core/ui';
 import useVisaExport from '@settings/_lib/hooks/visa-management/use-visa-export';
 import {useSearchParams} from 'next/navigation';
 import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const VisaManagementHeaderButtons = ({
 	onClickAddButton
 }: IVisaManagementHeaderProps): React.ReactNode => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 	const t = useTranslations('settings_visa_management');
 	const searchParams = useSearchParams();
 
-	const statusOptions = getVisaStatusOptions({t});
 	const searchQuery = searchParams.get('term') || '';
-	const initialFilter =
-		searchParams.get('filter') || RECORD_STATUS_OPTIONS.ACTIVE;
+	const initialFilter = searchParams.get('filter') || 'active';
 	const {isLoadingExport, exportToExcel} = useVisaExport({
 		searchQuery,
 		searchFilter: initialFilter
@@ -47,10 +40,7 @@ const VisaManagementHeaderButtons = ({
 		>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
 				<DropdownStatusSearch
-					revalidateApiKey={VISA_MANAGEMENT_LINKS.GET_ALL_VISAS}
-					name="status"
-					options={statusOptions}
-					defaultSelectedValue={RECORD_STATUS_OPTIONS.ACTIVE}
+					revalidateApiKey={VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}
 				/>
 			</Box>
 
@@ -64,23 +54,16 @@ const VisaManagementHeaderButtons = ({
 					onClick={exportToExcel}
 				/>
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					requiredPermissions={
-						VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()
-							.requiredPermissions
-					}
-					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
-				>
+			<KbProtected
+				{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}
+			>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={getAddNewVisaButtonSchema({t})}
 						onClick={onClickAddButton}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

@@ -9,7 +9,6 @@ import {
 	Center
 } from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useParams} from 'next/navigation';
 import {IconWorld} from '@tabler/icons-react';
 import {KbModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -17,16 +16,17 @@ import {IVisaDetailsModalProps} from '@settings/_lib/models/visa-management.inte
 import VisaManagementItemText from '../visa-management-item/visa-management-item-text';
 import {getVisaDetailsSchema} from '@settings/_lib/utils/visa-management-schema';
 import VisaDetailsModalFooter from './visa-details-modal-footer';
+import {useLocale} from 'next-intl';
 
 const VisaDetailsModal = ({
 	opened,
 	onClose,
-	visaItem
+	visaItem,
+	setOpened
 }: IVisaDetailsModalProps): React.ReactNode => {
 	const t = useTranslations('settings_visa_management');
 	const theme = useMantineTheme();
-	const {locale} = useParams<{locale: string}>();
-
+	const locale = useLocale();
 	const visaDetailsSchema = getVisaDetailsSchema({t, visaItem, locale});
 
 	return (
@@ -38,7 +38,7 @@ const VisaDetailsModal = ({
 				footer: () => <VisaDetailsModalFooter onClose={onClose} />
 			}}
 			opened={opened}
-			setOpened={(_opened: boolean) => undefined}
+			setOpened={setOpened}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 			onCloseModal={onClose}
 		>
@@ -58,7 +58,7 @@ const VisaDetailsModal = ({
 
 				<GridCol span={{base: 12, md: 4}}>
 					<Flex w="100%" h="100%" justify="center">
-						<Center bg="primary.0" w={115} h={125} bdrs="md">
+						<Center bg="primary.5" w={115} h={125} bdrs="md">
 							<IconWorld
 								size={80}
 								color={theme.colors.primary[5]}

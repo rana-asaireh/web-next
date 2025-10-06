@@ -15,9 +15,9 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessVisaManagementList} from '@settings/visa-management/_guards/_guard';
-import {isAllowedToAccessVisaManagementCreate} from '@settings/visa-management/create/_guards/_guard';
-import {isAllowedToAccessVisaManagementUpdate} from '@settings/visa-management/update/[id]/_guards/_guard';
+import {isAllowedToAccessVisaManagementList} from '@/app/[locale]/settings/visa-management/_guards/guard';
+import {isAllowedToAccessVisaManagementCreate} from '@/app/[locale]/settings/visa-management/create/_guards/guard';
+import {isAllowedToAccessVisaManagementUpdate} from '@/app/[locale]/settings/visa-management/update/[id]/_guards/guard';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from './constants/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = {

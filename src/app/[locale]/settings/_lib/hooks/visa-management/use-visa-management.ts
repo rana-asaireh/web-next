@@ -1,18 +1,21 @@
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
-import {useError} from '@bloovo/web-core/hooks';
-import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../constants/routes.constants';
-import {useLocale} from 'next-intl';
-import {IUseVisaManagement} from '@settings/_lib/models/visa-management.interface';
+import {
+	IUseVisaManagement,
+	IUseVisaManagementProps
+} from '@settings/_lib/models/visa-management.interface';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
-export const useVisaManagement = (): IUseVisaManagement => {
-	const [loading, setLoading] = useState(false);
-	const {error, setErrors, resetErrors} = useError();
-	const locale = useLocale();
+export const useVisaManagement = ({
+	closeDeleteModal,
+	closeRestoreModal
+}: IUseVisaManagementProps): IUseVisaManagement => {
+	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const router = useRouter();
 
 	const deleteVisa = async ({
@@ -24,8 +27,7 @@ export const useVisaManagement = (): IUseVisaManagement => {
 		restore?: boolean;
 		t: ITranslateFunction;
 	}): Promise<void> => {
-		resetErrors();
-		setLoading(true);
+		setLoadingDeleteVisa(true);
 
 		try {
 			await kbFetch(
@@ -45,30 +47,36 @@ export const useVisaManagement = (): IUseVisaManagement => {
 			});
 
 			// Revalidate the visa list
-			revalidateByBaseApiKeys({
-				keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISAS],
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST],
 				revalidate: true
 			});
-		} catch (error) {
-			setErrors(error as Errors);
+			closeDeleteModal?.();
+			closeRestoreModal?.();
 		} finally {
-			setLoading(false);
+			setLoadingDeleteVisa(false);
 		}
 	};
 
 	const navigateToEdit = (visaId: string): void => {
-		router.push(
-			`/${locale}${VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA.replace('[id]', visaId)}`
-		);
+		const editVisaRoute = getRouteWithLocale({
+			route: VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA.replace(
+				'[id]',
+				visaId
+			)
+		});
+		router.push(editVisaRoute);
 	};
 
 	const navigateToCreate = (): void => {
-		router.push(`/${locale}${VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA}`);
+		const createVisaRoute = getRouteWithLocale({
+			route: VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA
+		});
+		router.push(createVisaRoute);
 	};
 
 	return {
-		loading,
-		error,
+		loading: loadingDeleteVisa,
 		deleteVisa,
 		navigateToEdit,
 		navigateToCreate

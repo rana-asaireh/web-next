@@ -18,7 +18,7 @@ const VisaManagementList = ({
 	};
 
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}}>
+		<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
 			{visaItemsDocs?.map((visa) => (
 				<VisaManagementItem
 					key={visa._id}

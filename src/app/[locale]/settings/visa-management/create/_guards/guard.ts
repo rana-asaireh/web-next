@@ -3,12 +3,12 @@ import {IUserData} from '@users/_lib/models/user-data.interface';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/visa-management.permissions';
 
 /**
- * Checks if the user is allowed to access roles page based on path and user type and permission.
+ * Checks if the user is allowed to access visa management create page based on path and user type and permission.
  * @param {object} params - The parameters including user.
- * @returns {boolean} - Returns true if the user is allowed to access roles page.
+ * @returns {boolean} - Returns true if the user is allowed to access visa management create page.
  */
 
-export const isAllowedToAccessVisaManagementList = ({
+export const isAllowedToAccessVisaManagementCreate = ({
 	user
 }: {
 	user: IUserData;
@@ -18,7 +18,7 @@ export const isAllowedToAccessVisaManagementList = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementList()
+			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()
 				.requiredPermissions ?? [],
 		userPermissions: permissions
 	});

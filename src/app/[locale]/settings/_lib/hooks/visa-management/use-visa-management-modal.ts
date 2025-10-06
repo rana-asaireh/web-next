@@ -1,45 +1,51 @@
 'use client';
 
 import {useState} from 'react';
+import {useDisclosure} from '@mantine/hooks';
 import {
 	IVisaManagementItemGetModel,
 	IVisaManagementModalContextType
 } from '@settings/_lib/models/visa-management.interface';
 
 export const useVisaManagementModal = (): IVisaManagementModalContextType => {
-	const [showDeleteModal, setShowDeleteModal] = useState(false);
-	const [showRestoreModal, setShowRestoreModal] = useState(false);
-	const [showViewDetailsModal, setShowViewDetailsModal] = useState(false);
+	const [showDeleteModal, {open: openDelete, close: closeDelete}] =
+		useDisclosure(false);
+	const [showRestoreModal, {open: openRestore, close: closeRestore}] =
+		useDisclosure(false);
+	const [
+		showViewDetailsModal,
+		{open: openViewDetails, close: closeViewDetails}
+	] = useDisclosure(false);
 	const [selectedVisa, setSelectedVisa] =
 		useState<IVisaManagementItemGetModel | null>(null);
 
 	const openDeleteModal = (visa: IVisaManagementItemGetModel): void => {
 		setSelectedVisa(visa);
-		setShowDeleteModal(true);
+		openDelete();
 	};
 
 	const openRestoreModal = (visa: IVisaManagementItemGetModel): void => {
 		setSelectedVisa(visa);
-		setShowRestoreModal(true);
+		openRestore();
 	};
 
 	const openViewDetailsModal = (visa: IVisaManagementItemGetModel): void => {
 		setSelectedVisa(visa);
-		setShowViewDetailsModal(true);
+		openViewDetails();
 	};
 
 	const closeDeleteModal = (): void => {
-		setShowDeleteModal(false);
+		closeDelete();
 		setSelectedVisa(null);
 	};
 
 	const closeRestoreModal = (): void => {
-		setShowRestoreModal(false);
+		closeRestore();
 		setSelectedVisa(null);
 	};
 
 	const closeViewDetailsModal = (): void => {
-		setShowViewDetailsModal(false);
+		closeViewDetails();
 		setSelectedVisa(null);
 	};
 

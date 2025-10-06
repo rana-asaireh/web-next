@@ -1,12 +1,12 @@
 import {useState} from 'react';
-import {useLocale} from 'next-intl';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {getStreamableFileUrl, kbFetch} from '@bloovo/web-core/utils';
 import {downloadFile} from '@bloovo/web-core/utils';
 import {
 	IUseVisaExportOptions,
 	IExportResponse
 } from '@settings/_lib/models/visa-management.interface';
+import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
 
 export const useVisaExport = ({
 	searchQuery = '',
@@ -16,7 +16,6 @@ export const useVisaExport = ({
 	exportToExcel: () => Promise<void>;
 } => {
 	const [isLoadingExport, setIsLoadingExport] = useState(false);
-	const locale = useLocale();
 
 	const exportToExcel = async (): Promise<void> => {
 		setIsLoadingExport(true);
@@ -24,18 +23,24 @@ export const useVisaExport = ({
 			const params = new URLSearchParams({
 				limit: '1000',
 				visa_number: searchQuery,
-				status: searchFilter,
-				lang: locale.toUpperCase()
+				status: searchFilter
 			});
 
-			const exportUrl = `${VISA_MANAGEMENT_LINKS.EXPORT_TO_EXCEL}?${params.toString()}`;
+			const exportUrl = `${VISA_MANAGEMENT_LINKS.EXPORT_VISA}?${params.toString()}`;
 
-			const data = await kbFetch<IExportResponse>(exportUrl);
-			if (data?.fileKey) {
-				const fileName = data.fileKey.split('_').splice(-1).join('_');
-
-				const downloadUrl = `${process.env.NEXT_PUBLIC_API_SERVER}/files?fileKey=${encodeURIComponent(data.fileKey)}`;
-				await downloadFile({fileUrl: downloadUrl, fileName: fileName});
+			const {fileKey} = await kbFetch<IExportResponse>(exportUrl);
+			if (fileKey) {
+				const fileName = fileKey.split('_').splice(-1).join('_');
+				const fileUrl = getStreamableFileUrl({
+					id: fileKey,
+					fileApiConfig: FILE_API_CONFIG
+				});
+				if (fileUrl) {
+					downloadFile({
+						fileUrl: fileUrl as string,
+						fileName
+					});
+				}
 			}
 		} finally {
 			setIsLoadingExport(false);

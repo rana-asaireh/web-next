@@ -2,7 +2,7 @@ import {IconPlus, IconFileExcel} from '@tabler/icons-react';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
+import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {formatDate} from '@bloovo/web-core/utils';
@@ -67,7 +67,7 @@ export const getVisaManagementFormSchema = ({
 		component: KbDropdownByApi,
 		SWRConfig,
 		fetchByApi: {
-			api: VISA_MANAGEMENT_LINKS.GET_JOB_TEMPLATES,
+			api: JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST,
 			translationKey: 'job_title'
 		}
 	},

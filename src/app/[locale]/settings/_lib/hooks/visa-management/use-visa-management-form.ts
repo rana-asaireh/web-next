@@ -15,6 +15,7 @@ import {
 	IUseVisaManagementFormProps,
 	IVisaFormData
 } from '@settings/_lib/models/visa-management.interface';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -46,7 +47,7 @@ export const useVisaManagementForm = ({
 		url: visaId ? VISA_MANAGEMENT_LINKS.GET_VISA(visaId) : '',
 		shouldHitApi: !!visaId
 	});
-	const fillFormData = useCallback(() => {
+	const prepareFormData = useCallback(() => {
 		const visa = visaData as IVisaManagementItemGetModel;
 
 		form.reset({
@@ -83,18 +84,18 @@ export const useVisaManagementForm = ({
 	// Populate form with existing visa data
 	useEffect(() => {
 		if (visaData && visaId) {
-			fillFormData();
+			prepareFormData();
 		}
-	}, [visaData, visaId, form, fillFormData]);
+	}, [visaData, visaId, form, prepareFormData]);
 
 	// Handle form submission
-	const getPayload = (data: IVisaFormData) => ({
+	const getVisaManagementPayload = (data: IVisaFormData) => ({
 		...data,
 		visa_number: data.visa_number,
 		visa_status: JSON.parse(data.visa_status)
 	});
 	const createVisa = useCallback(async (data: IVisaFormData) => {
-		const payload = getPayload(data);
+		const payload = getVisaManagementPayload(data);
 		await kbFetch(VISA_MANAGEMENT_LINKS.CREATE_VISA, {
 			method: 'POST',
 			payload
@@ -104,19 +105,17 @@ export const useVisaManagementForm = ({
 		});
 	}, []);
 
-	const updateVisa = useCallback(
-		async (data: IVisaFormData) => {
-			const payload = getPayload(data);
-			await kbFetch(VISA_MANAGEMENT_LINKS.UPDATE_VISA(visaId as string), {
-				method: 'PUT',
-				payload
-			});
-			showSuccessToast({
-				message: t('visa_updated_successfully')
-			});
-		},
-		[visaId]
-	);
+	const updateVisa = async (data: IVisaFormData) => {
+		const payload = getVisaManagementPayload(data);
+		await kbFetch(VISA_MANAGEMENT_LINKS.UPDATE_VISA(visaId as string), {
+			method: 'PUT',
+			payload
+		});
+		showSuccessToast({
+			message: t('visa_updated_successfully')
+		});
+	};
+
 	const onSubmit = useCallback(
 		async (data: IVisaFormData): Promise<void> => {
 			setIsLoading(true);
@@ -129,13 +128,14 @@ export const useVisaManagementForm = ({
 
 				// Revalidate data
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISAS]
+					keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST]
 				});
 
 				// Redirect to list page
-				router.push(
-					`/${locale}${VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT}`
-				);
+				const redirectUrl = getRouteWithLocale({
+					route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
+				});
+				router.push(redirectUrl);
 			} finally {
 				setIsLoading(false);
 			}

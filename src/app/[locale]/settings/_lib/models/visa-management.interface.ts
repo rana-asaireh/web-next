@@ -1,5 +1,4 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
 
@@ -49,7 +48,6 @@ export interface IVisaManagementItemGetModel {
 	created_at: Date;
 	updated_at: Date;
 	jobseeker: IUser;
-	__v: number;
 }
 
 export interface IVisaManagementList extends IElasticResponse {
@@ -92,6 +90,7 @@ export interface IVisaDetailsModalProps {
 	opened: boolean;
 	onClose: () => void;
 	visaItem: IVisaManagementItemGetModel;
+	setOpened: (opened: boolean) => void;
 }
 
 export interface IUseVisaManagementFormProps {
@@ -111,7 +110,6 @@ export interface IVisaFormData {
 
 export interface IUseVisaManagement {
 	loading: boolean;
-	error: Errors | null;
 	deleteVisa: (params: {
 		visaId: string;
 		restore?: boolean;
@@ -119,6 +117,11 @@ export interface IUseVisaManagement {
 	}) => Promise<void>;
 	navigateToEdit: (visaId: string) => void;
 	navigateToCreate: () => void;
+}
+
+export interface IUseVisaManagementProps {
+	closeDeleteModal?: () => void;
+	closeRestoreModal?: () => void;
 }
 
 export interface IVisaDetailItem {
