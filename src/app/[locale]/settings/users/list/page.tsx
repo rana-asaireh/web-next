@@ -1,26 +1,30 @@
 'use client';
 
-// import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {useSettingsUsersList} from '../../_lib/hooks/users/use-settings-users-list';
+
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 
 const UsersListPage = (): React.ReactNode => {
+	const {
+		settingsUsersListData,
+		isLoadingSettingsUsersList,
+		settingsUsersListError
+	} = useSettingsUsersList();
+
 	return (
-		<>hello</>
-		// <KbPrimaryListLayout
-		// 	// headerSecondaryChildren={
-		// 	// 	<UserRolesHeaderButtons onClickAddButton={onClickAddButton} />
-		// 	// }
-		// 	isLoading={isLoadingUserRolesList}
-		// 	page={userRolesListData?.page}
-		// 	pages={userRolesListData?.totalPages}
-		// 	error={userRolesListError}
-		// 	totalDocs={userRolesListData?.totalDocs}
-		// 	numberOfRightActions={2}
-		// >
-		// 	<UserRolesList
-		// 		userRolesListData={userRolesListData}
-		// 		onClickEdit={onClickEdit}
-		// 	/>
-		// </KbPrimaryListLayout>
+		<KbPrimaryListLayout
+			// headerSecondaryChildren={
+			// 	<UserRolesHeaderButtons onClickAddButton={onClickAddButton} />
+			// }
+			isLoading={isLoadingSettingsUsersList}
+			page={settingsUsersListData?.page}
+			pages={settingsUsersListData?.totalPages}
+			error={settingsUsersListError}
+			totalDocs={settingsUsersListData?.totalDocs}
+			numberOfRightActions={2}
+		>
+			<>hello</>
+		</KbPrimaryListLayout>
 	);
 };
 export default UsersListPage;

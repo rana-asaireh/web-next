@@ -1,3 +1,4 @@
+import {Errors} from '@bloovo/web-core/models';
 import {ITranslations} from '@bloovo/web-core/ui';
 
 export interface ISettingsUserRole {
@@ -37,4 +38,10 @@ export interface ISettingsUsersListResponse {
 	pagingCounter: number;
 	totalPages: number;
 	totalDocs: number;
+}
+
+export interface IUseSettingsUsersList {
+	settingsUsersListData: ISettingsUsersListResponse | undefined;
+	isLoadingSettingsUsersList: boolean;
+	settingsUsersListError: Errors | null;
 }
