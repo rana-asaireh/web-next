@@ -40,7 +40,8 @@ import {
 	JOBSEEKER_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
+	SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -322,7 +323,12 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('settings'),
 			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
-			routesToActivate: [SETTINGS_ROUTES.SECURITY],
+			routesToActivate: [
+				SETTINGS_ROUTES.SECURITY,
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
+				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
 		}
