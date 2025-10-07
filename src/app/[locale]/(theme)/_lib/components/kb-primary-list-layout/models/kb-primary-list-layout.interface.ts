@@ -1,5 +1,7 @@
 import {Errors} from '@bloovo/web-core/models';
+import {IResetConfig} from '@bloovo/web-core/ui';
 import {IKbDrawerFilterWrapperProps} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/models/kb-drawer-filter-wrapper.interface';
+import {GridColProps} from '@mantine/core';
 import {ReactNode} from 'react';
 
 export interface IKbPrimaryListLayoutProps {
@@ -11,9 +13,15 @@ export interface IKbPrimaryListLayoutProps {
 	page?: number;
 	pages?: number;
 	totalDocs?: number;
+	contentLoading?: ReactNode;
+	numberOfCards?: number;
+	numberOfRightActions?: number;
+	span?: GridColProps['span'];
+	searchResetConfig?: IResetConfig;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	searchParamsUrl: Record<string, string | string[]>;
+	searchResetConfig?: IResetConfig;
 }
