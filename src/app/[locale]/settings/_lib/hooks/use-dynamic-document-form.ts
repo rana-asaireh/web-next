@@ -38,6 +38,9 @@ export const useDynamicDocumentForm = ({
 	const {data: variables} = useKbFetch<IVariablesItem[]>({
 		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_VARIABLES
 	});
+	const {data: applicationStagesVariables} = useKbFetch<string[]>({
+		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_APPLICATION_STAGES_VARIABLES
+	});
 
 	const revalidateDynamicDocumentRequestsData = async () => {
 		await revalidateByBaseApiKeys({
@@ -118,7 +121,10 @@ export const useDynamicDocumentForm = ({
 	const submitLabel = isUpdateMode ? t('update') : t('save');
 
 	return {
-		variables,
+		variables: [
+			...(variables?.map(({name}: {name: string}) => name) || []),
+			...(applicationStagesVariables || [])
+		],
 		isUpdateMode,
 		onSubmit,
 		inputSchema,

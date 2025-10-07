@@ -34,7 +34,7 @@ export interface ICreateDynamicDocumentProps {
 	id?: string;
 }
 export interface IDynamicDocumentFormReturn {
-	variables?: IVariablesItem[];
+	variables?: string[];
 	isUpdateMode: boolean;
 	onSubmit: (values: IDynamicDocumentForm) => void;
 	inputSchema: InputSchema[];

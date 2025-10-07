@@ -56,22 +56,18 @@ export const DynamicDocumentSubmitForm = ({
 								scrollbarSize="7px"
 							>
 								<Flex direction="row" wrap="wrap" gap="sm">
-									{variables?.map(
-										({name}: {name: string}) => (
-											<KbCopy
-												key={name}
-												variable={`\${${name}}`}
-												align="center"
-												size="md"
-												radius={4}
-												mih={10}
-												bg={
-													'var(--mantine-border-light)'
-												}
-												c="misc.4"
-											/>
-										)
-									)}
+									{variables?.map((name: string) => (
+										<KbCopy
+											key={name}
+											variable={`\${${name}}`}
+											align="center"
+											size="md"
+											radius={4}
+											mih={10}
+											bg={'var(--mantine-border-light)'}
+											c="misc.4"
+										/>
+									))}
 								</Flex>
 							</ScrollArea>
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
