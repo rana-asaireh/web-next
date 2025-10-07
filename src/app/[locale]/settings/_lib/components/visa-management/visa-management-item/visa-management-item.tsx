@@ -3,11 +3,11 @@
 import {Flex, Center, useMantineTheme, Paper} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconWorld} from '@tabler/icons-react';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {IVisaManagementItemProps} from '@settings/_lib/models/visa-management.interface';
 import VisaManagementActions from './visa-management-actions';
 import VisaManagementItemText from './visa-management-item-text';
 import {getVisaBasicInfoSchema} from '@settings/_lib/utils/visa-management-schema';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const VisaManagementItem = ({
 	visaItem,
