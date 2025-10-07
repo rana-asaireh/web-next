@@ -51,6 +51,7 @@ export const AdminAccessRequestsList: FC = () => {
 						}
 						name="request_status"
 						defaultSelectedValue=""
+						clearable
 					/>
 				}
 				searchResetConfig={{keepQueryParams: ['status', 'term']}}
