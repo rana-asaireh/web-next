@@ -25,7 +25,7 @@ export interface IPermissionCategoryGridProps {
 export interface IPermissionContentProps {
 	permissions: IPermissionCategory[];
 	activeTab: string;
-	groupedPermissions: Record<string, Record<string, IPermission[]>>;
+	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	handleCheckboxChange: (
 		val: React.SetStateAction<{value: string[]}>
@@ -36,7 +36,7 @@ export interface IPermissionContentProps {
 export interface IPermissionsFormProps {
 	form: ReturnType<typeof usePermissionsForm>['form'];
 	permissions: IPermissionCategory[] | undefined;
-	groupedPermissions:
+	getGroupedPermissions:
 		| Record<string, Record<string, IPermission[]>>
 		| undefined;
 	isLoading: boolean;
@@ -48,7 +48,7 @@ export interface IPermissionsFormProps {
 export interface IPermissionsTabsProps {
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	permissions: IPermissionCategory[];
-	groupedPermissions: Record<string, Record<string, IPermission[]>>;
+	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
 }
 
 export interface IPermissionsForm {
@@ -64,7 +64,7 @@ export interface IGroupViewModel {
 }
 
 export interface IUsePermissionContentOptions {
-	groupedPermissions: Record<string, Record<string, IPermission[]>>;
+	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
 	selectedPermissions: string[];
 	onChangeSelected: (ids: string[]) => void;
 }

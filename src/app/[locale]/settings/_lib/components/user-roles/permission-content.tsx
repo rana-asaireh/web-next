@@ -10,13 +10,13 @@ import classes from './roles.module.css';
 export const PermissionContent = ({
 	permissions,
 	activeTab,
-	groupedPermissions,
+	getGroupedPermissions,
 	field,
 	handleCheckboxChange,
 	t
 }: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
-		groupedPermissions,
+		getGroupedPermissions,
 		selectedPermissions: field.value || [],
 		onChangeSelected: field.onChange
 	});

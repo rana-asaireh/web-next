@@ -85,8 +85,8 @@ export interface IUserRoleActionsHookResult {
 
 export interface IUsePermissionsForm {
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>;
-	permissions: IPermissionCategory[] | undefined;
-	groupedPermissions:
+	getPermissionCategories: IPermissionCategory[] | undefined;
+	getGroupedPermissions:
 		| Record<string, Record<string, IPermission[]>>
 		| undefined;
 	isLoading: boolean;
@@ -104,7 +104,7 @@ export interface IUsePermissionsTabsOptions<
 export interface IUsePermissionsTabsResult {
 	activeTab: string;
 	setActiveTab: (tab: string) => void;
-	activePermissions: IPermissionCategory[];
+	getActivePermissions: IPermissionCategory[];
 	onSinglePermissionCheckboxChange: (
 		val: SetStateAction<{value: string[]}>
 	) => void;
@@ -115,7 +115,7 @@ export interface IUseRolePermissionsFormOptions {
 	isUpdate?: boolean;
 	id?: string;
 	permissions?: IPermissionCategory[];
-	groupedPermissions?: Record<string, Record<string, IPermission[]>>;
+	getGroupedPermissions?: Record<string, Record<string, IPermission[]>>;
 	isLoading?: boolean;
 	role?: {name?: string; permissions?: Array<string | {_id: string}>};
 }

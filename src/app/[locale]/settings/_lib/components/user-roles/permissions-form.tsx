@@ -14,7 +14,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 export const PermissionsForm = ({
 	form,
 	permissions,
-	groupedPermissions,
+	getGroupedPermissions,
 	isLoading,
 	isUpdate,
 	id,
@@ -27,7 +27,7 @@ export const PermissionsForm = ({
 			isUpdate,
 			id,
 			permissions,
-			groupedPermissions,
+			getGroupedPermissions,
 			isLoading,
 			role
 		});
@@ -56,7 +56,7 @@ export const PermissionsForm = ({
 
 					{permissions &&
 						permissions.length > 0 &&
-						groupedPermissions && (
+						getGroupedPermissions && (
 						<Controller
 							name="permissions"
 							control={form.control}
@@ -64,7 +64,9 @@ export const PermissionsForm = ({
 								<PermissionsTabs
 									field={field}
 									permissions={permissions}
-									groupedPermissions={groupedPermissions}
+									getGroupedPermissions={
+										getGroupedPermissions
+									}
 								/>
 							)}
 						/>

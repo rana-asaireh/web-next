@@ -7,7 +7,6 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
-
 import {
 	IPermission,
 	IPermissionCategory,
@@ -18,6 +17,29 @@ import {
 	IUserRolesItemGetModel
 } from '@settings/_lib/models/user-roles.interface';
 
+/**
+ * Builds the role permissions form state and supporting data.
+ *
+ * Fetches permission categories and (optionally) a role by `id` to prefill the form.
+ * Normalizes categories into a list with `key`/`label` and derives `getGroupedPermissions`
+ * for UI rendering (e.g., grouping by the prefix before "_").
+ *
+ * @param {{ id?: string }} [props]
+ *        Optional role id. When provided, the hook loads the role and resets the
+ *        form with its `name` and `permissions`.
+ *
+ * @returns {IUsePermissionsForm}
+ *          - form: Zod-enabled react-hook-form instance for `IPermissionsForm`
+ *          - getPermissionCategories: normalized permission categories with `key` and `label`
+ *          - getGroupedPermissions: Record<categoryKey, Record<groupName, IPermission[]>>
+ *          - isLoading: combined loading state for permissions and role
+ *          - role: fetched role details when `id` is provided
+ *
+ * @example
+ * ```ts
+ * const { form, getPermissionCategories, getGroupedPermissions, isLoading, role } = usePermissionsForm({ id });
+ * ```
+ */
 export const usePermissionsForm = (props?: {
 	id?: string;
 }): IUsePermissionsForm => {
@@ -52,6 +74,9 @@ export const usePermissionsForm = (props?: {
 		}
 	});
 
+	/**
+	 * Initializes form values when editing an existing role.
+	 */
 	const initRoles = useCallback(() => {
 		if (!role) return;
 		form.reset({
@@ -66,7 +91,10 @@ export const usePermissionsForm = (props?: {
 		initRoles();
 	}, [initRoles]);
 
-	const permissions = useMemo(() => {
+	/**
+	 * Maps raw permissions API response to normalized categories with key/label.
+	 */
+	const permissionCategories = useMemo(() => {
 		if (!rawData) return undefined;
 
 		return rawData.map(
@@ -80,11 +108,17 @@ export const usePermissionsForm = (props?: {
 		);
 	}, [rawData]);
 
-	const groupedPermissions = useMemo(() => {
-		if (!Array.isArray(permissions) || permissions.length === 0)
+	/**
+	 * Derives grouped permissions per category, keyed by group name (prefix before "_").
+	 */
+	const getGroupedPermissions = useMemo(() => {
+		if (
+			!Array.isArray(permissionCategories) ||
+			permissionCategories.length === 0
+		)
 			return undefined;
 		const result: Record<string, Record<string, IPermission[]>> = {};
-		for (const category of permissions) {
+		for (const category of permissionCategories) {
 			const {key, permissions: perms} = category;
 			if (!key || !Array.isArray(perms) || perms.length === 0) continue;
 			const groups: Record<string, IPermission[]> = {};
@@ -99,12 +133,12 @@ export const usePermissionsForm = (props?: {
 		}
 
 		return result;
-	}, [permissions]);
+	}, [permissionCategories]);
 
 	return {
 		form,
-		permissions,
-		groupedPermissions,
+		getPermissionCategories: permissionCategories,
+		getGroupedPermissions,
 		isLoading: isLoading || isLoadingRole,
 		role
 	};

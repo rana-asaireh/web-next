@@ -2,25 +2,25 @@ import {
 	IUserRolesItemGetModel,
 	IUseUserRolesActions
 } from '@settings/_lib/models/user-roles.interface';
-import {useLocale} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
 	const router = useRouter();
-	const locale = useLocale();
 
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
-		const redirectTo =
-			`/${locale}/${SETTINGS_ROUTES.USER_ROLES_UPDATE}`.replace(
-				'[id]',
-				role._id
-			);
+		const redirectTo = getRouteWithLocale({
+			route: SETTINGS_ROUTES.USER_ROLES_UPDATE
+		}).replace('[id]', role._id);
 		router.push(redirectTo);
 	};
 
 	const onClickAddButton = () => {
-		router.push(`/${locale}/${SETTINGS_ROUTES.USER_ROLES_CREATE}`);
+		const redirectTo = getRouteWithLocale({
+			route: SETTINGS_ROUTES.USER_ROLES_CREATE
+		});
+		router.push(redirectTo);
 	};
 
 	return {

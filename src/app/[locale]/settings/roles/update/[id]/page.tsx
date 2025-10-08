@@ -11,10 +11,15 @@ import {useParams} from 'next/navigation';
 const UpdateRolePage = (): ReactNode => {
 	const {id} = useParams();
 	const t = useTranslations('user_roles_settings');
-	const {form, permissions, groupedPermissions, isLoading, role} =
-		usePermissionsForm({
-			id: id as string
-		});
+	const {
+		form,
+		getPermissionCategories,
+		getGroupedPermissions,
+		isLoading,
+		role
+	} = usePermissionsForm({
+		id: id as string
+	});
 
 	return (
 		<>
@@ -26,8 +31,8 @@ const UpdateRolePage = (): ReactNode => {
 			</Flex>
 			<PermissionsForm
 				form={form}
-				permissions={permissions}
-				groupedPermissions={groupedPermissions}
+				permissions={getPermissionCategories}
+				getGroupedPermissions={getGroupedPermissions}
 				isLoading={isLoading}
 				isUpdate
 				id={id as string}

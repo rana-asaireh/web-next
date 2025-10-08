@@ -9,7 +9,7 @@ import {PermissionsForm} from '@settings/_lib/components/user-roles/permissions-
 
 const CreateRolePage = (): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
-	const {form, permissions, groupedPermissions, isLoading} =
+	const {form, getPermissionCategories, getGroupedPermissions, isLoading} =
 		usePermissionsForm();
 
 	return (
@@ -22,8 +22,8 @@ const CreateRolePage = (): React.ReactNode => {
 			</Flex>
 			<PermissionsForm
 				form={form}
-				permissions={permissions}
-				groupedPermissions={groupedPermissions}
+				permissions={getPermissionCategories}
+				getGroupedPermissions={getGroupedPermissions}
 				isLoading={isLoading}
 			/>
 		</>
