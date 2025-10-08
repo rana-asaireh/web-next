@@ -3,7 +3,7 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {Box, Grid, GridCol} from '@mantine/core';
+import {Box, Grid, GridCol, ScrollArea} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
@@ -58,47 +58,68 @@ export const ReminderFormModal = ({
 			opened={opened}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(onSubmit)}>
-					<Grid h={500} overflow="auto">
-						{actionSchema?.map(
-							({
-								component: Component,
-								columnsSpan,
-								...schema
-							}) => (
-								<GridCol key={schema.name} span={columnsSpan}>
-									{Component ? (
-										<Component schema={schema}></Component>
-									) : (
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
-									)}
-								</GridCol>
-							)
-						)}
-						{renderSchemaGroup(
-							t('will_start_after'),
-							startFromSchema
-						)}
-						{renderSchemaGroup(
-							t('will_repeat_every'),
-							repeatSchema
-						)}
-						{renderSchemaGroup(t('repeat'), limitSchema)}
-						{selectedActionDescription && (
-							<Box
-								bg="warning.0"
-								p="md"
-								mt="md"
-								bdrs="xl"
-								c={LAYOUT_COLORS.WARNING_COLOR}
-								fz="sm"
-							>
-								{selectedActionDescription}
-							</Box>
-						)}
-					</Grid>
+				<form
+					onSubmit={methods.handleSubmit(onSubmit)}
+					style={{
+						overflow: 'hidden',
+						maxHeight: '500px',
+						height: '500px'
+					}}
+				>
+					<ScrollArea
+						dir="vertical"
+						style={{height: '100%'}}
+						m={0}
+						p={0}
+						w={'100%'}
+					>
+						<Grid p={10} m={0}>
+							{actionSchema?.map(
+								({
+									component: Component,
+									columnsSpan,
+									...schema
+								}) => (
+									<GridCol
+										key={schema.name}
+										span={columnsSpan}
+									>
+										{Component ? (
+											<Component
+												schema={schema}
+											></Component>
+										) : (
+											<KbInputsRenderer
+												inputSchema={schema}
+											/>
+										)}
+									</GridCol>
+								)
+							)}
+							{renderSchemaGroup(
+								t('will_start_after'),
+								startFromSchema
+							)}
+							{renderSchemaGroup(
+								t('will_repeat_every'),
+								repeatSchema
+							)}
+							{renderSchemaGroup(t('repeat'), limitSchema)}
+							{selectedActionDescription && (
+								<Box
+									bg="warning.0"
+									p="md"
+									mt="md"
+									me={'md'}
+									bdrs="xl"
+									c={LAYOUT_COLORS.WARNING_COLOR}
+									fz="sm"
+								>
+									{selectedActionDescription}
+								</Box>
+							)}
+						</Grid>
+					</ScrollArea>
 				</form>
 			</FormProvider>
 		</KbModal>
