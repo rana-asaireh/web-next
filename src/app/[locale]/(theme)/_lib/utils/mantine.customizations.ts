@@ -15,6 +15,7 @@ import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
 	actionIconVariables,
 	buttonVariables,
+	fontSizes,
 	inputVariables,
 	modalVariables,
 	radiusValues
@@ -173,5 +174,18 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 				root: {},
 				...sizeVars
 			};
+		}
+	});
+
+/**
+ * Customize Mantine Input Wrapper
+ */
+export const customizeMantineInputWrapper = (): MantineThemeComponent =>
+	Input.Wrapper.extend({
+		styles: {
+			label: {fontWeight: 'normal', fontSize: fontSizes.md},
+			error: {
+				fontSize: fontSizes.xs
+			}
 		}
 	});
