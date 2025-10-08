@@ -61,10 +61,12 @@ export interface ILookupListWrapperProps
 	withCreateButton?: boolean;
 	span?: number;
 	selectedItem?: ILookup | null;
-	withRadius?: boolean;
 	onItemClick?: (item: ILookup) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
+	ListItemComponent?: React.ComponentType<
+		IKbListSecondaryCardActions & {selected?: boolean}
+	>;
 }
 
 export interface ILookup extends IKbListCardItem {

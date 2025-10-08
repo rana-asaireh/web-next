@@ -19,6 +19,9 @@ import {KbModalFooter} from '../kb-modal/kb-modal-footer';
  *   title="Knowledge Base Item"
  *   subTitle="Additional information"
  *   actionsModalSchema={modalSchema}
+ *   iconImageSrc="/path/to/icon.png"
+ *   withTooltip={true}
+ *   background="white"
  *   t={translateFunction}
  *   onClickEditButton={handleEdit}
  *   onClickDeleteButton={handleDelete}
@@ -58,7 +61,6 @@ export const KbListSecondaryCard = ({
 	withTooltip = true,
 	iconImageSrc,
 	background,
-	wrapperRadius,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -106,7 +108,7 @@ export const KbListSecondaryCard = ({
 			onClickEditButton={onClickEditButton}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
-			wrapperRadius={wrapperRadius ?? 'lg'}
+			wrapperRadius="lg"
 		/>
 	);
 };

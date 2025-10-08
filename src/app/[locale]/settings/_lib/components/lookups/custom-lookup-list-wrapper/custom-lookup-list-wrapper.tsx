@@ -30,12 +30,12 @@ const CustomLookupListWrapper = ({
 	span,
 	selectedItem,
 	withCreateButton,
-	withRadius = true,
 	t,
 	onClickAddButton,
 	onClickEditButton,
 	onClickDeleteButton,
-	onItemClick
+	onItemClick,
+	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
 	const {queryString, url, buildLookupItemSchema} =
 		useCustomLookupListWrapper({
@@ -63,42 +63,50 @@ const CustomLookupListWrapper = ({
 					onClickAddButton={onClickAddButton}
 				/>
 				<Divider pb="0.5px" />
+
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
 						<SimpleGrid
 							cols={{base: 1, lg: span ?? 1}}
 							spacing={background ? 'sm' : 0}
 						>
-							{items.map((item: ILookup) => (
-								<Box
-									key={item._id}
-									onClick={
-										onItemClick
-											? () => onItemClick(item)
-											: undefined
-									}
-									style={
-										onItemClick
-											? {cursor: 'pointer'}
-											: undefined
-									}
-								>
-									<KbListSecondaryCard
-										{...buildLookupItemSchema({item})}
-										background={
-											background
-												? background
-												: selectedItem?._id === item._id
-													? 'primary.1'
-													: undefined
+							{items.map((item: ILookup) => {
+								const itemSchema = buildLookupItemSchema({
+									item
+								});
+
+								return (
+									<Box
+										key={item._id}
+										onClick={
+											onItemClick
+												? () => onItemClick(item)
+												: undefined
 										}
-										wrapperRadius={
-											withRadius ? 'sm' : 'none'
+										style={
+											onItemClick
+												? {cursor: 'pointer'}
+												: undefined
 										}
-									/>
-									{!span && <Divider />}
-								</Box>
-							))}
+									>
+										{ListItemComponent ? (
+											<ListItemComponent
+												{...itemSchema}
+												selected={
+													selectedItem?._id ===
+													item._id
+												}
+											/>
+										) : (
+											<KbListSecondaryCard
+												{...itemSchema}
+												background={background}
+											/>
+										)}
+										{!span && <Divider />}
+									</Box>
+								);
+							})}
 						</SimpleGrid>
 					)}
 				</Stack>

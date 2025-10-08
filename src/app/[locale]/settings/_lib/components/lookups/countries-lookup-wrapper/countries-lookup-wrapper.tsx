@@ -18,6 +18,7 @@ import {
 	PERMISSIONS
 } from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-custom-lookup-item';
 
 const CountriesLookupWrapper = ({
 	searchParams,
@@ -105,7 +106,6 @@ const CountriesLookupWrapper = ({
 					pages={countriesPages}
 					page={countriesPage || 1}
 					selectedItem={selectedCountry?.item}
-					withRadius={false}
 					onItemClick={(item) => {
 						onSelectCountry({item});
 						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
@@ -116,6 +116,7 @@ const CountriesLookupWrapper = ({
 						setShowEditLookupModal(true);
 					}}
 					onClickDeleteButton={handleDelete}
+					ListItemComponent={CountryCustomLookupItem}
 				/>
 
 				{!!selectedCountry?.item && (
