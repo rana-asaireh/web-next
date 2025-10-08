@@ -30,7 +30,7 @@ const VisaManagementItem = ({
 				<Paper
 					w={{base: 60, md: 115}}
 					h={{base: 60, md: 125}}
-					bg="primary.0"
+					bg="var(--mantine-color-primary-light)"
 					radius="md"
 				>
 					<Center h="100%" w="100%">

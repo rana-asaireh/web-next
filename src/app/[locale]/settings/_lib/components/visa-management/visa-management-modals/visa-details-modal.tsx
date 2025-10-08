@@ -58,7 +58,12 @@ const VisaDetailsModal = ({
 
 				<GridCol span={{base: 12, md: 4}}>
 					<Flex w="100%" h="100%" justify="center">
-						<Center bg="primary.5" w={115} h={125} bdrs="md">
+						<Center
+							bg="var(--mantine-color-primary-light)"
+							w={115}
+							h={125}
+							bdrs="md"
+						>
 							<IconWorld
 								size={80}
 								color={theme.colors.primary[5]}

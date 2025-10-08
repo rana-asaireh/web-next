@@ -1,7 +1,7 @@
 'use client';
 
 import {use} from 'react';
-import {Flex, Stack, Text} from '@mantine/core';
+import {Flex, Stack} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import VisaManagementForm from '@settings/_lib/components/visa-management/visa-management-form/visa-management-form';
@@ -9,7 +9,7 @@ import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useVisaManagementForm} from '@settings/_lib/hooks/visa-management/use-visa-management-form';
 import {useTranslations} from 'next-intl';
-import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const VisaManagementUpdatePage = ({
 	params
@@ -22,12 +22,7 @@ const VisaManagementUpdatePage = ({
 
 	return (
 		<Stack>
-			<Flex justify="space-between" align="center">
-				<Text size="xl" fw={700}>
-					{t('update_visa')}
-				</Text>
-				<KbBack />
-			</Flex>
+			<KbBackWithTitle title={t('update_visa')} withBack={true} />
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 					<KbListPrimaryCard>
