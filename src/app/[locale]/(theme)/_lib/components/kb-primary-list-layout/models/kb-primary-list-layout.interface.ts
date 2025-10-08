@@ -7,6 +7,7 @@ import {ReactNode} from 'react';
 export interface IKbPrimaryListLayoutProps {
 	children: ReactNode;
 	headerSecondaryChildren?: ReactNode;
+	subHeaderChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	error?: Errors | null;
 	isLoading?: boolean;
@@ -27,4 +28,5 @@ export interface IKbPrimaryListLayoutHeaderProps {
 	searchParamsUrl: Record<string, string | string[]>;
 	searchResetConfig?: IResetConfig;
 	customSearchKey?: string;
+	subHeaderChildren?: ReactNode;
 }

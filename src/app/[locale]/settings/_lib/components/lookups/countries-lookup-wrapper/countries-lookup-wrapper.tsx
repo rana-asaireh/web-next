@@ -105,6 +105,7 @@ const CountriesLookupWrapper = ({
 					pages={countriesPages}
 					page={countriesPage || 1}
 					selectedItem={selectedCountry?.item}
+					withRadius={false}
 					onItemClick={(item) => {
 						onSelectCountry({item});
 						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
@@ -119,7 +120,7 @@ const CountriesLookupWrapper = ({
 
 				{!!selectedCountry?.item && (
 					<CustomLookupListWrapper
-						background="var(--mantine-color-primary-light)"
+						background="primary.1"
 						customPageKey={customPageKey}
 						customSearchKey={customSearchKey}
 						customStatusKey={customStatusKey}
@@ -163,9 +164,7 @@ const CountriesLookupWrapper = ({
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					selectedItemId={
-						selectedCountry?.item?._id || selectedItem?._id
-					}
+					selectedItemId={selectedCountry?.item?._id}
 				/>
 			)}
 
@@ -179,9 +178,7 @@ const CountriesLookupWrapper = ({
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					selectedItemId={
-						selectedCountry?.item?._id || selectedItem?._id
-					}
+					selectedItemId={selectedCountry?.item?._id}
 				/>
 			)}
 		</>

@@ -38,6 +38,7 @@ export const getActiveSideMenuLink = ({
 	return isActiveOrOpen ? activeStyles : inactiveStyles;
 };
 
+// reflect suitable color gradient based on nav level depth starting from primary.3
 const getSubItemBackgroundBasedOnDepth = ({depth}: {depth: number}): string => {
 	// start from primary.3 and go down one step per depth
 	const startShade = 3;

@@ -10,12 +10,10 @@ import {KbButton} from '@bloovo/web-core/ui';
 
 const LookupsListHeader = ({
 	revalidateApiKey,
-	requiredPermissions,
 	onClickAddButton,
 	t
 }: {
 	revalidateApiKey: string;
-	requiredPermissions?: string[];
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }): React.ReactNode => {
@@ -26,14 +24,8 @@ const LookupsListHeader = ({
 			w="100%"
 			justify="space-between"
 		>
-			<DropdownStatusSearch
-				revalidateApiKey={revalidateApiKey}
-				clearable={false}
-			/>
-			<KbProtected
-				requiredPermissions={requiredPermissions}
-				allowedUserTypes={[USER_TYPE.ADMIN]}
-			>
+			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
+			<KbProtected allowedUserTypes={[USER_TYPE.ADMIN]}>
 				<KbButton
 					schema={{
 						label: t('add_new_button'),

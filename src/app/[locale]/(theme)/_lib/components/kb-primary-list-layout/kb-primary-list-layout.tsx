@@ -60,6 +60,7 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
 
 const KbPrimaryListLayout = ({
 	headerSecondaryChildren,
+	subHeaderChildren,
 	children,
 	filterSchemaProps,
 	error,
@@ -107,6 +108,7 @@ const KbPrimaryListLayout = ({
 				searchParamsUrl={searchParamsUrl}
 				searchResetConfig={searchResetConfig}
 				customSearchKey={customSearchKey}
+				subHeaderChildren={subHeaderChildren}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 

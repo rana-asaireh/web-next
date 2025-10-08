@@ -36,6 +36,8 @@ import {KbModalFooter} from '../kb-modal/kb-modal-footer';
  * @param {string[]} [props.allowedUserTypes] - Array of allowed user types for actions
  * @param {string} props.title - Primary title text for the card
  * @param {string} [props.subTitle] - Secondary subtitle text for the card
+ * @param {string} [props.withTooltip] - Tooltip text for the card title
+ * @param {string} [props.iconImageSrc] - Image source for the card icon
  * @param {string} [props.actionsModalSchema] - Schema for the actions modal
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
@@ -53,8 +55,10 @@ export const KbListSecondaryCard = ({
 	title,
 	subTitle,
 	actionsModalSchema,
-	withTooltip,
+	withTooltip = true,
 	iconImageSrc,
+	background,
+	wrapperRadius,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -82,6 +86,7 @@ export const KbListSecondaryCard = ({
 			withBorder={false}
 			withTooltip={withTooltip}
 			iconImageSrc={iconImageSrc}
+			background={background}
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
@@ -101,7 +106,7 @@ export const KbListSecondaryCard = ({
 			onClickEditButton={onClickEditButton}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
-			wrapperRadius="lg"
+			wrapperRadius={wrapperRadius ?? 'lg'}
 		/>
 	);
 };

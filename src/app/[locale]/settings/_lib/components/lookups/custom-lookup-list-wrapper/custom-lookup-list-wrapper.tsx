@@ -9,7 +9,7 @@ import {
 import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary-list-header';
 import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
-import {KbListSecondaryCard} from '@bloovo/web-core/ui';
+import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -30,6 +30,7 @@ const CustomLookupListWrapper = ({
 	span,
 	selectedItem,
 	withCreateButton,
+	withRadius = true,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -57,17 +58,16 @@ const CustomLookupListWrapper = ({
 					customStatusKey={customStatusKey}
 					title={title as string}
 					revalidateApiKey={url as string}
-					requiredPermissions={requiredPermissions?.add}
 					t={t}
 					withCreateButton={withCreateButton}
 					onClickAddButton={onClickAddButton}
 				/>
-				<Divider pb="1px" />
+				<Divider pb="0.5px" />
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
 						<SimpleGrid
 							cols={{base: 1, lg: span ?? 1}}
-							spacing={background ? 'xs' : 0}
+							spacing={background ? 'sm' : 0}
 						>
 							{items.map((item: ILookup) => (
 								<Box
@@ -89,8 +89,11 @@ const CustomLookupListWrapper = ({
 											background
 												? background
 												: selectedItem?._id === item._id
-													? 'var(--mantine-color-primary-light)'
+													? 'primary.1'
 													: undefined
+										}
+										wrapperRadius={
+											withRadius ? 'sm' : 'none'
 										}
 									/>
 									{!span && <Divider />}

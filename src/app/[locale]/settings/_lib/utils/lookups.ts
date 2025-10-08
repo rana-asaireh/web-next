@@ -50,7 +50,7 @@ export const generateLookupPayload = ({
 	fieldData: ILookup;
 	schema?: InputSchema[];
 }): IFormattedLookupsFormPayload => {
-	const {translations = {}, name} = fieldData;
+	const {translations = {}, name, country_id} = fieldData;
 	const enTranslations = translations?.EN || {};
 	const arTranslations = translations?.AR || {};
 	const {job_post, job_seeker} = enTranslations;
@@ -60,7 +60,6 @@ export const generateLookupPayload = ({
 	const enJobSeeker = job_seeker || job_post || name;
 	const arJobPost = ar_JobPost || ar_JobSeeker || name;
 	const arJobSeeker = ar_JobSeeker || ar_JobPost || name;
-	const countryId = fieldData.country_id;
 
 	const payload: IFormattedLookupsFormPayload = {
 		name: enJobPost,
@@ -71,7 +70,7 @@ export const generateLookupPayload = ({
 		job_post: enJobPost,
 		job_seeker: enJobSeeker,
 		employer: enJobPost,
-		...(countryId && {country_id: countryId})
+		...(country_id && {country_id})
 	};
 
 	// Add all schema-defined fields dynamically

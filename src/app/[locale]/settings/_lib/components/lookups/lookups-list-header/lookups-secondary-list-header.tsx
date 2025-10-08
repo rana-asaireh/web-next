@@ -12,7 +12,6 @@ import {ILookupsSecondaryHeaderProps} from '@settings/_lib/models/lookups.interf
 const LookupsSecondaryListHeader = ({
 	title,
 	revalidateApiKey,
-	requiredPermissions,
 	customSearchKey,
 	customStatusKey,
 	withCreateButton = true,
@@ -24,10 +23,7 @@ const LookupsSecondaryListHeader = ({
 			<Flex justify="space-between" align="center">
 				<Title order={5}>{title}</Title>
 				{withCreateButton && (
-					<KbProtected
-						requiredPermissions={requiredPermissions}
-						allowedUserTypes={[USER_TYPE.ADMIN]}
-					>
+					<KbProtected allowedUserTypes={[USER_TYPE.ADMIN]}>
 						<KbButton
 							schema={{
 								label: t('add_new_button'),
@@ -59,7 +55,6 @@ const LookupsSecondaryListHeader = ({
 				<DropdownStatusSearch
 					revalidateApiKey={revalidateApiKey}
 					name={customStatusKey}
-					clearable={false}
 				/>
 			</Flex>
 		</Stack>

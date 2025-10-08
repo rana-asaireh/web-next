@@ -1,6 +1,6 @@
 'use client';
 
-import {SimpleGrid, Stack} from '@mantine/core';
+import {SimpleGrid} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
 import {
 	ILookupListWrapperProps,
@@ -42,25 +42,20 @@ const SkillsLookupsListWrapper = ({
 					t={t}
 					onClickAddButton={onClickAddButton}
 					revalidateApiKey={url as string}
-					requiredPermissions={requiredPermissions?.add}
 				/>
 			}
+			subHeaderChildren={<AlphabetFilter />}
 		>
-			<>
-				<AlphabetFilter />
-				<Stack gap="0">
-					{!!lookupDocsList?.length && (
-						<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
-							{lookupDocsList.map((item: ILookup) => (
-								<KbListSecondaryCard
-									key={item._id}
-									{...buildLookupItemSchema({item})}
-								/>
-							))}
-						</SimpleGrid>
-					)}
-				</Stack>
-			</>
+			{!!lookupDocsList?.length && (
+				<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
+					{lookupDocsList.map((item: ILookup) => (
+						<KbListSecondaryCard
+							key={item._id}
+							{...buildLookupItemSchema({item})}
+						/>
+					))}
+				</SimpleGrid>
+			)}
 		</KbPrimaryListLayout>
 	);
 };
