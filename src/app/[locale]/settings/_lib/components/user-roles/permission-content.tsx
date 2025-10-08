@@ -5,11 +5,9 @@ import {Box, Checkbox, Divider, Flex, Stack} from '@mantine/core';
 import {KbCheckbox} from '@bloovo/web-core/inputs';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
-import classes from './roles.module.css';
 
 export const PermissionContent = ({
 	permissions,
-	activeTab,
 	getGroupedPermissions,
 	field,
 	handleCheckboxChange,
@@ -24,14 +22,7 @@ export const PermissionContent = ({
 	return (
 		<Box mt="lg">
 			{permissions.map(({key}) => (
-				<Box
-					key={key}
-					className={
-						activeTab === key
-							? classes.permissionTabContentActive
-							: classes.permissionTabContent
-					}
-				>
+				<Box key={key}>
 					<Stack gap="md">
 						{getGroupsForCategory(key).map((group) => (
 							<Box key={group.groupName}>

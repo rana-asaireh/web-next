@@ -4,7 +4,6 @@ import React from 'react';
 import {Center, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.interface';
 import {PermissionIcon} from './permission-icon';
-import classes from './roles.module.css';
 
 export const PermissionCategoryGrid = ({
 	permissions,
@@ -32,7 +31,7 @@ export const PermissionCategoryGrid = ({
 				<GridCol key={key} span={{base: 12, sm: 6, md: 4, lg: 3}}>
 					<Flex
 						onClick={() => setActiveTab(key)}
-						className={classes.permissionCategoryGrid}
+						className="cursor-pointer"
 						bg={containerBackground}
 						bdrs="md"
 						bd={`1px solid var(--mantine-color-${borderColor.replace(
@@ -44,6 +43,8 @@ export const PermissionCategoryGrid = ({
 						justify="flex-start"
 						align="center"
 						gap="md"
+						role="button"
+						aria-pressed={isActive}
 					>
 						<Center bg={iconBackground} w="40" h="40" bdrs="md">
 							<PermissionIcon icon={icon} />

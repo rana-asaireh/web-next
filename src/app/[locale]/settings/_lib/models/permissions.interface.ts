@@ -24,7 +24,6 @@ export interface IPermissionCategoryGridProps {
 
 export interface IPermissionContentProps {
 	permissions: IPermissionCategory[];
-	activeTab: string;
 	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	handleCheckboxChange: (

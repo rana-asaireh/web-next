@@ -32,7 +32,6 @@ export const PermissionsTabs = ({
 
 			<PermissionContent
 				permissions={getActivePermissions}
-				activeTab={activeTab}
 				getGroupedPermissions={getGroupedPermissions}
 				field={field}
 				handleCheckboxChange={onSinglePermissionCheckboxChange}
