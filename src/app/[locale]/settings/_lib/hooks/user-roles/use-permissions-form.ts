@@ -94,8 +94,8 @@ export const usePermissionsForm = (props?: {
 	/**
 	 * Maps raw permissions API response to normalized categories with key/label.
 	 */
-	const permissionCategories = useMemo(() => {
-		if (!rawData) return undefined;
+	const permissionCategories = useMemo<IPermissionCategory[]>(() => {
+		if (!rawData) return [];
 
 		return rawData.map(
 			(
