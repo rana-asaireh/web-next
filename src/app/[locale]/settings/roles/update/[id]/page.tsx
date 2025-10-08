@@ -1,12 +1,11 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {Flex, Text} from '@mantine/core';
-import {KbBack} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back/kb-back';
 import {useTranslations} from 'next-intl';
 import {usePermissionsForm} from '@settings/_lib/hooks/user-roles/use-permissions-form';
 import {PermissionsForm} from '@settings/_lib/components/user-roles/permissions-form';
 import {useParams} from 'next/navigation';
+import {KbBackWithTitle} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const UpdateRolePage = (): ReactNode => {
 	const {id} = useParams();
@@ -23,12 +22,7 @@ const UpdateRolePage = (): ReactNode => {
 
 	return (
 		<>
-			<Flex justify="space-between" align="center" mb="md">
-				<Text size="lg" fw="bold">
-					{t('update_role')}
-				</Text>
-				<KbBack />
-			</Flex>
+			<KbBackWithTitle title={t('update_role')} withBack />
 			<PermissionsForm
 				form={form}
 				permissions={getPermissionCategories}

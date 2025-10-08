@@ -76,7 +76,7 @@ export const useSubmitRole = (
 						}
 					)
 				});
-				revalidateByBaseApiKeys({
+				await revalidateByBaseApiKeys({
 					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 					revalidate: true
 				});
