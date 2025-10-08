@@ -33,7 +33,7 @@ import {IUseRolePermissionsFormOptions} from '@settings/_lib/models/user-roles.i
  * @returns {{
  *   form: ReturnType<typeof useZodForm<IPermissionsForm>>,
  *   inputSchema: InputSchema[],
- *   permissions: IPermissionCategory[] | undefined,
+ *   permissions: IPermissionCategory[],
  *   getGroupedPermissions: Record<string, Record<string, IPermission[]>> | undefined,
  *   isLoading: boolean,
  *   isSubmitDisabled: boolean,
