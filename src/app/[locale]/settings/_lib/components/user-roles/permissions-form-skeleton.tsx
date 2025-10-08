@@ -1,9 +1,9 @@
 import React from 'react';
 import {Box, Flex, Grid, Skeleton} from '@mantine/core';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 export const PermissionsFormSkeleton = (): React.ReactElement => (
-	<KbListPrimaryCard schema={{p: 'lg'}}>
+	<KbListPrimaryCard>
 		<Grid>
 			<Grid.Col span={6}>
 				<Skeleton height={36} radius="md" />

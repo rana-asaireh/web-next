@@ -55,8 +55,8 @@ export const ROLES_LINKS = {
 	GET_ALL_ROLES: '/roles',
 	GET_PERMISSIONS: '/permissions',
 	CREATE_ROLE: '/roles',
-	UPDATE_ROLE: (id: string): string => `/roles/${id}`,
-	GET_ROLE: (id: string): string => `/roles/${id}`,
-	DELETE_ROLE: (id: string): string => `/roles/${id}`,
-	RESTORE_ROLE: (id: string): string => `/roles/restore/${id}`
+	UPDATE_USER_ROLE: (id: string): string => `/roles/${id}`,
+	GET_USER_ROLE: (id: string): string => `/roles/${id}`,
+	DELETE_USER_ROLE: (id: string): string => `/roles/${id}`,
+	RESTORE_USER_ROLE: (id: string): string => `/roles/restore/${id}`
 };

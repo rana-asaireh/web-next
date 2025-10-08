@@ -7,23 +7,14 @@ import {
 	IPermission,
 	IPermissionCategory,
 	IPermissionsForm
-} from '../../models/permissions.interface';
+} from '@settings/_lib/models/permissions.interface';
 import {useTranslations} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
+import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
+import {IUseRolePermissionsFormOptions} from '@settings/_lib/models/user-roles.interface';
 
-interface IUseRolePermissionsFormVmOptions {
-	form: ReturnType<typeof useZodForm<IPermissionsForm>>;
-	isUpdate?: boolean;
-	id?: string;
-	permissions?: IPermissionCategory[];
-	groupedPermissions?: Record<string, Record<string, IPermission[]>>;
-	isLoading?: boolean;
-	role?: {name?: string; permissions?: Array<string | {_id: string}>};
-}
-
-export function useRolePermissionsFormVM(
-	options: IUseRolePermissionsFormVmOptions
+export function useRolePermissionsForm(
+	options: IUseRolePermissionsFormOptions
 ): {
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>;
 	inputSchema: InputSchema[];
@@ -34,7 +25,7 @@ export function useRolePermissionsFormVM(
 	isLoading: boolean;
 	isSubmitDisabled: boolean;
 	handleSubmit: () => void;
-	role: IUseRolePermissionsFormVmOptions['role'];
+	role: IUseRolePermissionsFormOptions['role'];
 } {
 	const {
 		form,
@@ -54,15 +45,15 @@ export function useRolePermissionsFormVM(
 		[t]
 	);
 
-	const values = form.watch(['name', 'permissions']);
-	const isSubmitDisabled = useMemo(() => {
-		const name = values[0] as string | undefined;
-		const selectedPermissions = values[1] as string[] | undefined;
+	const formState = form.watch(['name', 'permissions']);
+	const isSubmitDisabled = () => {
+		const name = formState[0] as string | undefined;
+		const selectedPermissions = formState[1] as string[] | undefined;
 
 		return (
 			!name || !selectedPermissions || selectedPermissions.length === 0
 		);
-	}, [values]);
+	};
 
 	return {
 		form,
@@ -70,7 +61,7 @@ export function useRolePermissionsFormVM(
 		permissions,
 		groupedPermissions,
 		isLoading,
-		isSubmitDisabled,
+		isSubmitDisabled: isSubmitDisabled(),
 		handleSubmit: handleFormSubmit,
 		role
 	};

@@ -1,23 +1,11 @@
 'use client';
 
 import {useMemo, useState, useCallback, SetStateAction} from 'react';
-import {ControllerRenderProps, FieldPath, FieldValues} from 'react-hook-form';
-import {IPermissionCategory} from '../../models/permissions.interface';
-
-interface IUsePermissionsTabsOptions<
-	TFieldValues extends FieldValues,
-	TName extends FieldPath<TFieldValues>
-> {
-	permissions: IPermissionCategory[];
-	field: ControllerRenderProps<TFieldValues, TName>;
-}
-
-interface IUsePermissionsTabsResult {
-	activeTab: string;
-	setActiveTab: (tab: string) => void;
-	activePermissions: IPermissionCategory[];
-	onCheckboxChange: (val: SetStateAction<{value: string[]}>) => void;
-}
+import {FieldPath, FieldValues} from 'react-hook-form';
+import {
+	IUsePermissionsTabsOptions,
+	IUsePermissionsTabsResult
+} from '@settings/_lib/models/user-roles.interface';
 
 export function usePermissionsTabs<
 	TFieldValues extends FieldValues,
@@ -36,14 +24,14 @@ export function usePermissionsTabs<
 		[activeTab, permissions]
 	);
 
-	const onCheckboxChange = useCallback(
-		(val: SetStateAction<{value: string[]}>) => {
-			if (typeof val === 'function') {
-				const next = val({value: (field.value as string[]) ?? []});
-				field.onChange(next.value);
-			} else {
-				field.onChange(val.value);
-			}
+	const onSinglePermissionCheckboxChange = useCallback(
+		(updateValue: SetStateAction<{value: string[]}>) => {
+			const currentValue = (field.value as string[]) ?? [];
+			const nextValue =
+				typeof updateValue === 'function'
+					? updateValue({value: currentValue}).value
+					: updateValue.value;
+			field.onChange(nextValue);
 		},
 		[field]
 	);
@@ -52,6 +40,6 @@ export function usePermissionsTabs<
 		activeTab,
 		setActiveTab,
 		activePermissions,
-		onCheckboxChange
+		onSinglePermissionCheckboxChange
 	};
 }

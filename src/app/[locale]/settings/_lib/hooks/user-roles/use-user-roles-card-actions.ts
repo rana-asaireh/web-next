@@ -49,7 +49,7 @@ export const useUserRolesCardActions = ({
 	) {
 		return {
 			delete: async () => {
-				await kbFetch(ROLES_LINKS.DELETE_ROLE(role._id), {
+				await kbFetch(ROLES_LINKS.DELETE_USER_ROLE(role._id), {
 					method: 'DELETE'
 				});
 				showSuccessToast({
@@ -57,7 +57,7 @@ export const useUserRolesCardActions = ({
 				});
 			},
 			restore: async () => {
-				await kbFetch(ROLES_LINKS.RESTORE_ROLE(role._id), {
+				await kbFetch(ROLES_LINKS.RESTORE_USER_ROLE(role._id), {
 					method: 'DELETE'
 				});
 				showSuccessToast({

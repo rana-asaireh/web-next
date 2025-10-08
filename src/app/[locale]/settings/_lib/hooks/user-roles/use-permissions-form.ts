@@ -13,19 +13,14 @@ import {
 	IPermissionCategory,
 	IPermissionsForm
 } from '../../models/permissions.interface';
-import {IUserRolesItemGetModel} from '../../models/user-roles.interface';
+import {
+	IUsePermissionsForm,
+	IUserRolesItemGetModel
+} from '@settings/_lib/models/user-roles.interface';
 
 export const usePermissionsForm = (props?: {
 	id?: string;
-}): {
-	form: ReturnType<typeof useZodForm<IPermissionsForm>>;
-	permissions: IPermissionCategory[] | undefined;
-	groupedPermissions:
-		| Record<string, Record<string, IPermission[]>>
-		| undefined;
-	isLoading: boolean;
-	role: IUserRolesItemGetModel | undefined;
-} => {
+}): IUsePermissionsForm => {
 	const {id} = props || {id: undefined};
 
 	const {data: rawData, isLoading} = useKbFetch<
@@ -36,7 +31,7 @@ export const usePermissionsForm = (props?: {
 
 	const {data: role, isLoading: isLoadingRole} =
 		useKbFetch<IUserRolesItemGetModel>({
-			url: id ? ROLES_LINKS.GET_ROLE(id) : ''
+			url: id ? ROLES_LINKS.GET_USER_ROLE(id) : ''
 		});
 
 	const inputSchema: InputSchema[] = [
@@ -57,19 +52,19 @@ export const usePermissionsForm = (props?: {
 		}
 	});
 
-	const applyRoleToForm = useCallback(() => {
+	const initRoles = useCallback(() => {
 		if (!role) return;
 		form.reset({
 			name: role.name,
-			permissions: role.permissions?.map((p) =>
-				typeof p === 'string' ? p : p._id
+			permissions: role.permissions?.map((permission) =>
+				typeof permission === 'string' ? permission : permission._id
 			)
 		});
 	}, [form, role]);
 
 	useEffect(() => {
-		applyRoleToForm();
-	}, [applyRoleToForm]);
+		initRoles();
+	}, [initRoles]);
 
 	const permissions = useMemo(() => {
 		if (!rawData) return undefined;
@@ -86,38 +81,24 @@ export const usePermissionsForm = (props?: {
 	}, [rawData]);
 
 	const groupedPermissions = useMemo(() => {
-		if (!permissions) return undefined;
+		if (!Array.isArray(permissions) || permissions.length === 0)
+			return undefined;
+		const result: Record<string, Record<string, IPermission[]>> = {};
+		for (const category of permissions) {
+			const {key, permissions: perms} = category;
+			if (!key || !Array.isArray(perms) || perms.length === 0) continue;
+			const groups: Record<string, IPermission[]> = {};
+			for (const perm of perms) {
+				const name = perm.name;
+				if (!name) continue;
+				// Extract the prefix before "_" to define a group
+				const [groupName] = name.split('_');
+				(groups[groupName] ??= []).push(perm);
+			}
+			result[key] = groups;
+		}
 
-		return permissions.reduce(
-			(
-				acc: Record<string, Record<string, IPermission[]>>,
-				category: IPermissionCategory
-			) => {
-				if (category.permissions) {
-					acc[category.key] = category.permissions.reduce(
-						(
-							groupAcc: Record<string, IPermission[]>,
-							permission: IPermission
-						) => {
-							if (!permission.name) {
-								return groupAcc;
-							}
-							const groupName = permission.name.split('_')[0];
-							if (!groupAcc[groupName]) {
-								groupAcc[groupName] = [];
-							}
-							groupAcc[groupName].push(permission);
-
-							return groupAcc;
-						},
-						{} as Record<string, IPermission[]>
-					);
-				}
-
-				return acc;
-			},
-			{} as Record<string, Record<string, IPermission[]>>
-		);
+		return result;
 	}, [permissions]);
 
 	return {

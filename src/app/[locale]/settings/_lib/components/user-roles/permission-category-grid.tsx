@@ -14,26 +14,26 @@ export const PermissionCategoryGrid = ({
 	field
 }: IPermissionCategoryGridProps): React.ReactElement => (
 	<Grid>
-		{permissions.map((category) => {
-			const isActive = activeTab === category.key;
-			const categoryPermissionIds = category.permissions.map(
-				(p) => p._id
+		{permissions.map(({key, permissions, icon, label}) => {
+			const isActive = activeTab === key;
+			const categoryPermissionIds = permissions.map(
+				(permission) => permission._id
 			);
-			const isAnySelected = categoryPermissionIds.some((id) =>
+			const isAnyPermissionSelected = categoryPermissionIds.some((id) =>
 				field?.value?.includes(id)
 			);
 			const borderColor =
-				isActive || isAnySelected ? 'primary.6' : 'misc.2';
+				isActive || isAnyPermissionSelected ? 'primary.6' : 'misc.2';
+
+			const containerBackground = isActive ? 'primary.0' : '#fff';
+			const iconBackground = isActive ? '#fff' : 'primary.0';
 
 			return (
-				<GridCol
-					key={category.key}
-					span={{base: 12, sm: 6, md: 4, lg: 3}}
-				>
+				<GridCol key={key} span={{base: 12, sm: 6, md: 4, lg: 3}}>
 					<Flex
-						onClick={() => setActiveTab(category.key)}
+						onClick={() => setActiveTab(key)}
 						className={classes.permissionCategoryGrid}
-						bg={isActive ? 'primary.0' : 'white'}
+						bg={containerBackground}
 						bdrs="md"
 						bd={`1px solid var(--mantine-color-${borderColor.replace(
 							'.',
@@ -45,16 +45,11 @@ export const PermissionCategoryGrid = ({
 						align="center"
 						gap="md"
 					>
-						<Center
-							bg={isActive ? 'white' : 'primary.0'}
-							w="40"
-							h="40"
-							bdrs="md"
-						>
-							<PermissionIcon icon={category.icon} />
+						<Center bg={iconBackground} w="40" h="40" bdrs="md">
+							<PermissionIcon icon={icon} />
 						</Center>
 						<Text fz="sm" fw={700}>
-							{t(category.label)}
+							{t(label)}
 						</Text>
 					</Flex>
 				</GridCol>

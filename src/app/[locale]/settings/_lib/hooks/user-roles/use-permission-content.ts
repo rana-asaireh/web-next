@@ -19,16 +19,17 @@ export const usePermissionContent = ({
 
 			return entries.map(
 				([groupName, perms]: [string, IPermission[]]) => {
-					const groupPermissionIds = perms.map(
-						(p: IPermission) => p._id
-					);
-					const safeSelected = selectedPermissions || [];
+					const groupPermissionIds =
+						perms.map((p: IPermission) => p._id) || [];
 					const isAllSelected = groupPermissionIds.every(
-						(id: string) => safeSelected.includes(id)
+						(id: string) =>
+							selectedPermissions?.includes(id) ?? false
 					);
 
 					const onToggleGroup = () => {
-						const currentSelected = new Set(safeSelected);
+						const currentSelected = new Set(
+							selectedPermissions ?? []
+						);
 						if (isAllSelected) {
 							groupPermissionIds.forEach((id: string) =>
 								currentSelected.delete(id)

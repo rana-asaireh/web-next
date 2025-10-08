@@ -23,17 +23,17 @@ export const PermissionContent = ({
 
 	return (
 		<Box mt="lg">
-			{permissions.map((category) => (
+			{permissions.map(({key}) => (
 				<Box
-					key={category.key}
+					key={key}
 					className={
-						activeTab === category.key
+						activeTab === key
 							? classes.permissionTabContentActive
 							: classes.permissionTabContent
 					}
 				>
 					<Stack gap="md">
-						{getGroupsForCategory(category.key).map((group) => (
+						{getGroupsForCategory(key).map((group) => (
 							<Box key={group.groupName}>
 								<Flex
 									bg="primary.0"
@@ -54,11 +54,13 @@ export const PermissionContent = ({
 									schema={{
 										type: 'checkbox',
 										name: group.groupName,
-										options: group.perms.map((p) => ({
-											id: p._id,
-											value: p._id,
-											label: t(p.name || '')
-										})),
+										options: group.perms.map(
+											({_id, name}) => ({
+												id: _id,
+												value: _id,
+												label: t(name || '')
+											})
+										),
 										checkboxSpan: {
 											base: 12,
 											sm: 6,

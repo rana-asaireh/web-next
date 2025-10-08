@@ -13,8 +13,12 @@ export const PermissionsTabs = ({
 	groupedPermissions
 }: IPermissionsTabsProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
-	const {activeTab, setActiveTab, activePermissions, onCheckboxChange} =
-		usePermissionsTabs({permissions, field});
+	const {
+		activeTab,
+		setActiveTab,
+		activePermissions,
+		onSinglePermissionCheckboxChange
+	} = usePermissionsTabs({permissions, field});
 
 	return (
 		<>
@@ -31,7 +35,7 @@ export const PermissionsTabs = ({
 				activeTab={activeTab}
 				groupedPermissions={groupedPermissions}
 				field={field}
-				handleCheckboxChange={onCheckboxChange}
+				handleCheckboxChange={onSinglePermissionCheckboxChange}
 				t={t}
 			/>
 		</>

@@ -2,12 +2,10 @@
 
 import {useLocale} from 'next-intl';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {IUserRolesItemGetModel} from '../../models/user-roles.interface';
-
-interface IUseUserRolesCardResult {
-	localizedName: string;
-	headerBg: string;
-}
+import {
+	IUserRolesItemGetModel,
+	IUseUserRolesCardResult
+} from '@settings/_lib/models/user-roles.interface';
 
 export function useUserRolesCard(
 	role: IUserRolesItemGetModel

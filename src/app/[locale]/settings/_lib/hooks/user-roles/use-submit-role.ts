@@ -26,27 +26,44 @@ export const useSubmitRole = (
 	const locale = useLocale();
 	const router = useRouter();
 
+	const roleActions = ({id}: {id?: string}) => {
+		return {
+			create: async ({
+				name,
+				permissions
+			}: {
+				name: string;
+				permissions: string[];
+			}) => {
+				await kbFetch(ROLES_LINKS.CREATE_ROLE, {
+					method: 'POST',
+					payload: {name, permissions, fixed: false}
+				});
+			},
+			update: async ({
+				name,
+				permissions
+			}: {
+				name: string;
+				permissions: string[];
+			}) => {
+				await kbFetch(ROLES_LINKS.UPDATE_USER_ROLE(id as string), {
+					method: 'PUT',
+					payload: {name, permissions, fixed: false}
+				});
+			}
+		};
+	};
+
 	const onSubmit = useCallback(
 		async (values: IPermissionsForm) => {
 			try {
-				const method = isUpdate ? 'PUT' : 'POST';
-				const url = isUpdate
-					? ROLES_LINKS.UPDATE_ROLE(id as string)
-					: ROLES_LINKS.CREATE_ROLE;
+				const actions = roleActions({id});
+				const action = isUpdate ? actions.update : actions.create;
 
-				const payload: {
-					name: string;
-					permissions: string[];
-					fixed: boolean;
-				} = {
+				await action({
 					name: values.name,
-					permissions: values.permissions,
-					fixed: false
-				};
-
-				await kbFetch(url, {
-					method,
-					body: JSON.stringify(payload)
+					permissions: values.permissions
 				});
 
 				showSuccessToast({
