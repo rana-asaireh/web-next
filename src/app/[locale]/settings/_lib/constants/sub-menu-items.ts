@@ -31,6 +31,7 @@ import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.pe
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/visa-management.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -421,7 +422,7 @@ export const getSettingsSideMenuLinks = ({
 				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
 				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewVisaManagementSettingsPage()
+			...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsPage()
 		},
 		{
 			label: t('reminders'),

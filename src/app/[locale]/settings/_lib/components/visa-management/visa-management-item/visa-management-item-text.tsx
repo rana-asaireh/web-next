@@ -17,7 +17,7 @@ const VisaManagementItemText = ({
 			gap="none"
 			align={isVertical ? 'flex-start' : 'center'}
 		>
-			<Text size="md" fw={600} color={LAYOUT_COLORS.HEADING}>
+			<Text size="md" fw={600} c={LAYOUT_COLORS.HEADING}>
 				{label}
 				{!isVertical && ':'}
 			</Text>

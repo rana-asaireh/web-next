@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useRouter} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -17,6 +17,10 @@ export const useVisaManagement = ({
 }: IUseVisaManagementProps): IUseVisaManagement => {
 	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const router = useRouter();
+
+	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	const queryString = params.toString();
 
 	const deleteVisa = async ({
 		visaId,
@@ -45,10 +49,11 @@ export const useVisaManagement = ({
 				title: t('success'),
 				message
 			});
-
 			// Revalidate the visa list
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST],
+				keysToRevalidate: [
+					`${VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}?${queryString}`
+				],
 				revalidate: true
 			});
 			closeDeleteModal?.();
