@@ -26,7 +26,7 @@ const VisaManagementActions = ({
 				>
 					<KbCardActionButton
 						wrapperSize="35px"
-						color={LAYOUT_COLORS.HEADING}
+						color={LAYOUT_COLORS.BLACK}
 						icon={IconEdit}
 						onClick={() => navigateToEdit(_id)}
 					/>
@@ -50,7 +50,7 @@ const VisaManagementActions = ({
 				>
 					<KbCardActionButton
 						wrapperSize="35px"
-						color={LAYOUT_COLORS.SUCCESS_COLOR}
+						color={LAYOUT_COLORS.BLACK}
 						icon={IconRotate}
 						onClick={() => openRestoreModal(visaItem)}
 					/>
@@ -62,7 +62,7 @@ const VisaManagementActions = ({
 				>
 					<KbCardActionButton
 						wrapperSize="35px"
-						color={LAYOUT_COLORS.HEADING}
+						color={LAYOUT_COLORS.BLACK}
 						icon={IconEye}
 						onClick={() => openViewDetailsModal(visaItem)}
 					/>
