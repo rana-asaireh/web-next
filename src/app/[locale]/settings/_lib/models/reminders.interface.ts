@@ -80,6 +80,7 @@ export interface IReminderFormModal {
 	initialValues?: IReminder;
 	getActionsList: ({actionId}: {actionId: string}) => void;
 	selectedAction?: IActionData;
+	opened: boolean;
 }
 export interface IReminderFormModalReturns {
 	title: string;

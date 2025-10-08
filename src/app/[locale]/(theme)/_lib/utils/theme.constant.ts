@@ -216,6 +216,7 @@ export const warningColors = (): MantineColorsTuple => {
 	const colors = [...createColorShade(warningColor)];
 	colors[0] = '#fdeed9';
 	colors[1] = '#fce7ca';
+	colors[9] = '#fef7ec';
 
 	return colors as unknown as MantineColorsTuple;
 };

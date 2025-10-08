@@ -8,7 +8,6 @@ import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {IReminderFormModalProps} from '@settings/_lib/models/reminders.interface';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useReminderFormModal} from '@settings/_lib/hooks/use-reminder-form-modal';
 import {renderSchemaGroup} from '@settings/_lib/components/reminders/render-schema-group';
 
@@ -34,7 +33,8 @@ export const ReminderFormModal = ({
 	} = useReminderFormModal({
 		initialValues,
 		getActionsList,
-		selectedAction
+		selectedAction,
+		opened
 	});
 
 	return (
@@ -71,7 +71,7 @@ export const ReminderFormModal = ({
 						style={{height: '100%'}}
 						m={0}
 						p={0}
-						w={'100%'}
+						w="100%"
 					>
 						<Grid p={10} m={0}>
 							{actionSchema?.map(
@@ -107,12 +107,12 @@ export const ReminderFormModal = ({
 							{renderSchemaGroup(t('repeat'), limitSchema)}
 							{selectedActionDescription && (
 								<Box
-									bg="warning.0"
+									bg="warning.9"
 									p="md"
 									mt="md"
-									me={'md'}
-									bdrs="xl"
-									c={LAYOUT_COLORS.WARNING_COLOR}
+									me="md"
+									bdrs="md"
+									c="warning.5"
 									fz="sm"
 								>
 									{selectedActionDescription}
