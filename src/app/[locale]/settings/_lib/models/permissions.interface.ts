@@ -34,7 +34,7 @@ export interface IPermissionContentProps {
 
 export interface IPermissionsFormProps {
 	form: ReturnType<typeof usePermissionsForm>['form'];
-	permissions: IPermissionCategory[] | undefined;
+	permissions: IPermissionCategory[];
 	getGroupedPermissions:
 		| Record<string, Record<string, IPermission[]>>
 		| undefined;
