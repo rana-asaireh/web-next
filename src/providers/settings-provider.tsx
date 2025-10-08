@@ -9,11 +9,16 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {useRouter} from 'next/navigation';
 import {getSystemThemeColor} from '@theme/_lib/utils/theme';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
+import {UserProvider} from '@/providers/current-user-provider';
 
 /**
- * ThemeProvider component that wraps the application and provides Mantine theme
+ * SettingsProvider component that wraps the application and provides Mantine theme
  */
-export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
+export const SettingsProvider = ({
+	children
+}: {
+	children: ReactNode;
+}): ReactNode => {
 	const router = useRouter();
 	const {settings, isLoadingSettings, settingsError} = useWebsiteSettings();
 
@@ -41,7 +46,9 @@ export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
 
 	return (
 		<MantineProvider theme={mergedTheme} forceColorScheme="light">
-			{!isLoadingSettings && children}
+			<UserProvider isLoadingSettings={isLoadingSettings}>
+				{children}
+			</UserProvider>
 		</MantineProvider>
 	);
 };

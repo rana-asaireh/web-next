@@ -11,8 +11,8 @@ import {
 	customizeMantinePillsInput,
 	customizeMantineModalBase,
 	customizeMantineDatePicker,
-	customizeMantineInputWrapper,
-	customizeMantineModal
+	customizeMantineModal,
+	customizeMantineInputWrapper
 } from './mantine.customizations';
 
 /**

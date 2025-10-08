@@ -14,7 +14,7 @@ const DropdownStatusSearch = ({
 	name = 'record_status',
 	options,
 	defaultSelectedValue = 'active',
-	clearable = true
+	clearable = false
 }: {
 	revalidateApiKey: string;
 	name?: string;

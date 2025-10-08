@@ -9,7 +9,7 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
-	PillsInput,
+	PillsInput
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
@@ -182,6 +182,9 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
-			label: {fontWeight: 'normal', fontSize: fontSizes.md}
+			label: {fontWeight: 'normal', fontSize: fontSizes.md},
+			error: {
+				fontSize: fontSizes.xs
+			}
 		}
 	});

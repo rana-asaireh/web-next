@@ -13,7 +13,7 @@ export const getDropdownDynamicStatusSearchSchema = ({
 	t,
 	options,
 	name,
-	clearable = true
+	clearable
 }: {
 	t: ITranslateFunction;
 	options?: IKbOption[];
