@@ -81,9 +81,10 @@
        "will_repeat_every": "سوف تتكرر كل",
        "repeat": "تتكرر",
        "reminders_created_successfully": "تم اضافة منبه جديد بنجاح",
-       "reminders_updated_successfully": "تم تحديث التنبيه بنجاح"
-
-
-
+       "reminders_updated_successfully": "تم تحديث التنبيه بنجاح",
+       "hour": "ساعة",
+       "day": "يوم",
+       "month": "شهر",
+       "year": "سنة"
      }
 }

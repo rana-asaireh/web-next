@@ -35,17 +35,18 @@ export const ReminderFormModal = ({
 		...repeatSchema,
 		...limitSchema
 	];
+	const defaultValues = {
+		action: '',
+		limit: '',
+		enabled: false,
+		frequencyValue: '',
+		frequencyUnit: '',
+		startFromValue: '',
+		startFromUnit: ''
+	};
 	const methods = useZodForm({
 		inputSchema,
-		defaultValues: {
-			action: '',
-			limit: '',
-			enabled: false,
-			frequencyValue: '',
-			frequencyUnit: '',
-			startFromValue: '',
-			startFromUnit: ''
-		}
+		defaultValues
 	});
 
 	useEffect(() => {
@@ -64,7 +65,7 @@ export const ReminderFormModal = ({
 			});
 			methods.clearErrors();
 		} else {
-			methods.reset();
+			methods.reset(defaultValues);
 		}
 	}, [initialValues, methods]);
 	const title = initialValues ? t('update_reminder') : t('set_reminder');

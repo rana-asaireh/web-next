@@ -2,11 +2,13 @@ import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {REMINDERS_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const getUnitOptions = () => [
-	{id: 'hour', value: 'hour', label: 'Hour'},
-	{id: 'day', value: 'day', label: 'Day'},
-	{id: 'month', value: 'month', label: 'Month'}
+const getUnitOptions = ({t}: {t: ITranslateFunction}) => [
+	{id: 'hour', value: 'hour', label: t('hour')},
+	{id: 'day', value: 'day', label: t('day')},
+	{id: 'month', value: 'month', label: t('month')},
+	{id: 'year', value: 'year', label: t('year')}
 ];
 const getValues = (length = 30) => {
 	return Array.from({length}, (_, i) => {
@@ -18,7 +20,7 @@ const getValues = (length = 30) => {
 export const getActionSchema = ({
 	t
 }: {
-	t: (_key: string) => string;
+	t: ITranslateFunction;
 }): InputSchema[] => {
 	return [
 		{
@@ -40,7 +42,7 @@ export const getActionSchema = ({
 export const getStartFromSchema = ({
 	t
 }: {
-	t: (_key: string) => string;
+	t: ITranslateFunction;
 }): InputSchema[] => {
 	return [
 		{
@@ -49,7 +51,7 @@ export const getStartFromSchema = ({
 			name: 'startFromUnit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getUnitOptions(),
+			options: getUnitOptions({t}),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -68,7 +70,7 @@ export const getStartFromSchema = ({
 export const getRepeatSchema = ({
 	t
 }: {
-	t: (_key: string) => string;
+	t: ITranslateFunction;
 }): InputSchema[] => {
 	return [
 		{
@@ -78,7 +80,7 @@ export const getRepeatSchema = ({
 			name: 'frequencyUnit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getUnitOptions(),
+			options: getUnitOptions({t}),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -93,11 +95,7 @@ export const getRepeatSchema = ({
 		}
 	];
 };
-export const getLimitSchema = ({
-	t
-}: {
-	t: (_key: string) => string;
-}): InputSchema[] => {
+export const getLimitSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
