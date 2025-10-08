@@ -14,7 +14,7 @@ const getValues = (length = 30) => {
 	return Array.from({length}, (_, i) => {
 		const num = i + 1;
 
-		return {id: `${num}`, value: `${num}`, label: num};
+		return {id: `${num}`, value: num, label: num};
 	});
 };
 export const getActionSchema = ({
@@ -48,7 +48,7 @@ export const getStartFromSchema = ({
 		{
 			inputType: INPUT_TYPE.SELECT,
 			label: t('hour_day_month'),
-			name: 'startFromUnit',
+			name: 'start_from.unit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getUnitOptions({t}),
@@ -58,7 +58,7 @@ export const getStartFromSchema = ({
 			inputType: INPUT_TYPE.SELECT,
 			autosize: true,
 			label: t('start_from_value'),
-			name: 'startFromValue',
+			name: 'start_from.value',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getValues(),
@@ -77,7 +77,7 @@ export const getRepeatSchema = ({
 			inputType: INPUT_TYPE.SELECT,
 			autosize: true,
 			label: t('hour_day_month'),
-			name: 'frequencyUnit',
+			name: 'frequency.unit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getUnitOptions({t}),
@@ -87,7 +87,7 @@ export const getRepeatSchema = ({
 			inputType: INPUT_TYPE.SELECT,
 			autosize: true,
 			label: t('time_value'),
-			name: 'frequencyValue',
+			name: 'frequency.value',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getValues(),

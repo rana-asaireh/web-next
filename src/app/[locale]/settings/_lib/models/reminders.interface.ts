@@ -1,4 +1,9 @@
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {
+	IElasticResponse,
+	IKbListCardItem,
+	InputSchema
+} from '@bloovo/web-core/ui';
+import {SubmitHandler, UseFormReturn} from 'react-hook-form';
 
 export interface IReminderReturns extends IElasticResponse {
 	docs: IReminder[];
@@ -14,16 +19,7 @@ export interface IReminder extends IKbListCardItem {
 	created_at: string;
 }
 
-export interface IReminderForm {
-	action: string;
-	limit: string;
-	enabled: boolean;
-	frequencyValue: string;
-	frequencyUnit: string;
-	startFromValue: string;
-	startFromUnit: string;
-}
-interface IActionData {
+export interface IActionData {
 	_id: string;
 	action: string;
 	translations: {
@@ -38,8 +34,8 @@ interface IActionData {
 	};
 }
 interface IFrequencyStartData {
-	value: string;
-	unit: string;
+	value: string | number;
+	unit: string | number;
 }
 export interface IReminderFormBody {
 	_id?: string;
@@ -65,14 +61,33 @@ export interface IReminderData {
 	isModalOpened: boolean;
 	closeModal: () => void;
 	openModal: () => void;
-	onSubmit: (values: IReminderForm) => Promise<void>;
+	onSubmit: SubmitHandler<IReminder>;
 	initialValues?: IReminder;
+	getActionsList: ({actionId}: {actionId: string}) => void;
+	selectedAction?: IActionData;
 }
 
 export interface IReminderFormModalProps {
 	opened: boolean;
 	onClose: () => void;
-	onSubmit: (values: IReminderForm) => void;
+	onSubmit: SubmitHandler<IReminder>;
 	initialValues?: IReminder;
 	isSubmitting: boolean;
+	getActionsList: ({actionId}: {actionId: string}) => void;
+	selectedAction?: IActionData;
+}
+export interface IReminderFormModal {
+	initialValues?: IReminder;
+	getActionsList: ({actionId}: {actionId: string}) => void;
+	selectedAction?: IActionData;
+}
+export interface IReminderFormModalReturns {
+	title: string;
+	submitLabel: string;
+	selectedActionDescription?: string;
+	methods: UseFormReturn<IReminder>;
+	limitSchema: InputSchema[];
+	repeatSchema: InputSchema[];
+	actionSchema: InputSchema[];
+	startFromSchema: InputSchema[];
 }

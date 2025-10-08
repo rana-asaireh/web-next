@@ -5,10 +5,9 @@ import {useSWRConfig} from 'swr';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {REMINDERS_API_LINKS} from '../constants/api';
 import {
+	IActionData,
 	IReminder,
 	IReminderData,
-	IReminderForm,
-	IReminderFormBody,
 	IReminderReturns
 } from '@settings/_lib/models/reminders.interface';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
@@ -24,6 +23,7 @@ import {useSearchParams} from 'next/navigation';
 
 export const useReminders = (): IReminderData => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [selectedAction, setSelectedAction] = useState<IActionData>();
 	const [initialValues, setInitialValues] = useState<IReminder | undefined>(
 		undefined
 	);
@@ -42,15 +42,19 @@ export const useReminders = (): IReminderData => {
 		url: `${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
 	});
 
+	const {data: actionList} = useKbFetch<IActionData[]>({
+		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
+	});
+
 	const remindersActions = ({id}: {id?: string}) => {
 		return {
-			create: async ({...payload}: IReminderFormBody) => {
+			create: async ({...payload}: IReminder) => {
 				await kbFetch(REMINDERS_API_LINKS.REMINDERS_CREATE_API, {
 					method: 'POST',
 					payload
 				});
 			},
-			update: async ({...payload}: IReminderFormBody) => {
+			update: async ({...payload}: IReminder) => {
 				await kbFetch(REMINDERS_API_LINKS.REMINDERS_UPDATE_API({id}), {
 					method: 'PUT',
 					payload
@@ -59,35 +63,13 @@ export const useReminders = (): IReminderData => {
 		};
 	};
 
-	const onSubmit = async (values: IReminderForm) => {
+	const onSubmit = async (values: IReminder) => {
 		setIsSubmitting(true);
 		const isUpdateMode = !!initialValues;
 		try {
-			const {
-				startFromUnit,
-				startFromValue,
-				frequencyUnit,
-				frequencyValue,
-				enabled,
-				limit,
-				action
-			} = values || {};
-			const payload = {
-				action: action,
-				limit: limit,
-				enabled: enabled,
-				frequency: {
-					value: frequencyValue,
-					unit: frequencyUnit
-				},
-				start_from: {
-					unit: startFromUnit,
-					value: startFromValue
-				}
-			} as IReminderFormBody;
 			const actions = remindersActions({id: initialValues?._id});
 			const actionType = isUpdateMode ? 'update' : 'create';
-			await actions[actionType](payload);
+			await actions[actionType](values);
 
 			showSuccessToast({
 				message: t(
@@ -134,6 +116,11 @@ export const useReminders = (): IReminderData => {
 		}
 	};
 
+	const getActionsList = async ({actionId}: {actionId: string}) => {
+		setSelectedAction(
+			actionList?.find((action) => action._id === actionId) || undefined
+		);
+	};
 	const remindersRequiredPermissions = {
 		add:
 			SETTINGS_OFFERS_PERMISSIONS.canCreateRemindersSettingsPage()
@@ -161,6 +148,8 @@ export const useReminders = (): IReminderData => {
 		},
 		openModal,
 		onSubmit,
-		initialValues
+		initialValues,
+		getActionsList,
+		selectedAction
 	};
 };

@@ -25,7 +25,9 @@ export const RemindersList = (): React.ReactElement => {
 		openModal,
 		isSubmitting,
 		onSubmit,
-		initialValues
+		initialValues,
+		getActionsList,
+		selectedAction
 	} = useReminders();
 	const locale = useLocale();
 	const lang = locale.toUpperCase() as LanguagesAbbreviations;
@@ -84,6 +86,8 @@ export const RemindersList = (): React.ReactElement => {
 				onSubmit={onSubmit}
 				isSubmitting={isSubmitting}
 				initialValues={initialValues}
+				getActionsList={getActionsList}
+				selectedAction={selectedAction}
 			/>
 		</>
 	);
