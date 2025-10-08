@@ -85,7 +85,7 @@ export interface IUserRoleActionsHookResult {
 
 export interface IUsePermissionsForm {
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>;
-	getPermissionCategories: IPermissionCategory[] | undefined;
+	getPermissionCategories: IPermissionCategory[];
 	getGroupedPermissions:
 		| Record<string, Record<string, IPermission[]>>
 		| undefined;
