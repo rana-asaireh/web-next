@@ -82,7 +82,7 @@ export const getVisaManagementFormSchema = ({
 		SWRConfig,
 		lookup: {
 			key: LOOKUP_LINKS.COUNTRIES,
-			type: 'job_seeker'
+			type: 'job_post'
 		}
 	},
 	{
@@ -121,7 +121,7 @@ export const getVisaManagementFormSchema = ({
 		SWRConfig,
 		lookup: {
 			key: LOOKUP_LINKS.COUNTRIES,
-			type: 'job_seeker'
+			type: 'job_post'
 		}
 	},
 	{
@@ -215,7 +215,7 @@ export const getVisaDetailsSchema = ({
 							getFieldTranslation({
 								field: nat,
 								locale,
-								translationKey: 'job_seeker'
+								translationKey: 'job_post'
 							})
 						)
 						.join(', ')

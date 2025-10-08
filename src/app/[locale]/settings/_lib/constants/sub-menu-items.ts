@@ -12,7 +12,8 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -29,6 +30,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -411,8 +413,14 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('visa_management'),
-			route: ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT],
+			route: getRouteWithLocale({
+				route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
+			}),
+			routesToActivate: [
+				VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewVisaManagementSettingsPage()
 		},
 		{

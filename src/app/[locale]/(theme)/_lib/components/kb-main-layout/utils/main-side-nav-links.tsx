@@ -40,7 +40,8 @@ import {
 	JOBSEEKER_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
+	SETTINGS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -322,7 +323,12 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('settings'),
 			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
-			routesToActivate: [SETTINGS_ROUTES.SECURITY],
+			routesToActivate: [
+				SETTINGS_ROUTES.SECURITY,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
 		}
