@@ -3,13 +3,13 @@ import {useRouter, useSearchParams} from 'next/navigation';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../constants/routes.constants';
 import {
 	IUseVisaManagement,
 	IUseVisaManagementProps
 } from '@settings/_lib/models/visa-management.interface';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {mutate} from 'swr';
 
 export const useVisaManagement = ({
 	closeDeleteModal,
@@ -17,7 +17,6 @@ export const useVisaManagement = ({
 }: IUseVisaManagementProps): IUseVisaManagement => {
 	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const router = useRouter();
-
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	const queryString = params.toString();
@@ -49,13 +48,10 @@ export const useVisaManagement = ({
 				title: t('success'),
 				message
 			});
-			// Revalidate the visa list
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}?${queryString}`
-				],
-				revalidate: true
-			});
+			await mutate(
+				`${VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}?${queryString}`
+			);
+
 			closeDeleteModal?.();
 			closeRestoreModal?.();
 		} finally {
