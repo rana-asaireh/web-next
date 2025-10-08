@@ -57,6 +57,5 @@ export const VISA_MANAGEMENT_LINKS = {
 	GET_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	UPDATE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
-	EXPORT_VISA: '/visa-management/export',
-	GET_JOB_TEMPLATES: '/job-templates'
+	EXPORT_VISA: '/visa-management/export'
 };

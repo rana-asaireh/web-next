@@ -39,13 +39,15 @@ const VisaManagementItem = ({
 				</Paper>
 
 				<Flex direction="column" justify="space-between" flex={1}>
-					{visaDetailsSchema.map(({label, value}, index) => (
-						<VisaManagementItemText
-							key={index}
-							label={label}
-							value={value}
-						/>
-					))}
+					<Flex direction="column">
+						{visaDetailsSchema.map(({label, value}, index) => (
+							<VisaManagementItemText
+								key={index}
+								label={label}
+								value={value}
+							/>
+						))}
+					</Flex>
 
 					<VisaManagementActions
 						visaItem={visaItem}

@@ -32,7 +32,7 @@ export const getExportToExcelButtonSchema = ({
 }): IKbButton => {
 	return {
 		label: t('export_to_excel'),
-		variant: 'outline',
+		variant: 'light',
 		fullWidth: true,
 		size: 'lg',
 		leftSection: <IconFileExcel size={20} stroke={2} />
@@ -62,7 +62,6 @@ export const getVisaManagementFormSchema = ({
 		placeholder: t('visa_job'),
 		validations: [{rule: 'required'}],
 		searchable: true,
-		clearable: false,
 		columnsSpan: {sm: 12, md: 6},
 		component: KbDropdownByApi,
 		SWRConfig,
@@ -79,7 +78,6 @@ export const getVisaManagementFormSchema = ({
 		validations: [{rule: 'required', message: t('is_required')}],
 		multiselect: true,
 		searchable: true,
-		clearable: false,
 		columnsSpan: {sm: 12, md: 6},
 		SWRConfig,
 		lookup: {
@@ -119,7 +117,6 @@ export const getVisaManagementFormSchema = ({
 		placeholder: t('country'),
 		validations: [{rule: 'required', message: t('is_required')}],
 		searchable: true,
-		clearable: false,
 		columnsSpan: {sm: 12, md: 6},
 		SWRConfig,
 		lookup: {

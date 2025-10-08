@@ -1,15 +1,10 @@
 'use client';
 
-import {SimpleGrid, Flex, Group, Skeleton, Stack} from '@mantine/core';
+import {SimpleGrid, Flex, Group, Skeleton} from '@mantine/core';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
-import KbPaginationSkelton from '@/app/[locale]/(theme)/_lib/components/kb-skeltons/kb-pagination-skelton';
-import {
-	HEADER_HEIGHT,
-	MAIN_CONTENT_PADDING
-} from '@theme/_lib/constants/theme.constant';
 
 const VisaManagementListLoading = (): React.ReactNode => {
-	const skeletonCards = (
+	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 			{[...Array(10)].map((_, index) => (
 				<KbListPrimaryCard key={index}>
@@ -45,11 +40,6 @@ const VisaManagementListLoading = (): React.ReactNode => {
 									w={{base: '70%', md: '45%'}}
 									radius="sm"
 								/>
-								<Skeleton
-									h={14}
-									w={{base: '50%', md: '35%'}}
-									radius="sm"
-								/>
 							</Flex>
 
 							<Group mt="sm" gap="sm" wrap="nowrap">
@@ -62,15 +52,6 @@ const VisaManagementListLoading = (): React.ReactNode => {
 				</KbListPrimaryCard>
 			))}
 		</SimpleGrid>
-	);
-
-	return (
-		<Stack
-			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
-		>
-			{skeletonCards}
-			<KbPaginationSkelton />
-		</Stack>
 	);
 };
 

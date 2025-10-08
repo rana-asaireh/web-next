@@ -16,6 +16,9 @@ import {
 	IVisaFormData
 } from '@settings/_lib/models/visa-management.interface';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {prepareFormData} from '@bloovo/web-core/utils';
+import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -27,7 +30,7 @@ export const useVisaManagementForm = ({
 	const router = useRouter();
 	const t = useTranslations('settings_visa_management');
 	const [isLoading, setIsLoading] = useState(false);
-	const locale = useLocale();
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 
 	const visaManagementFormSchema = getVisaManagementFormSchema({t});
 	const form = useZodForm<IVisaFormData>({
@@ -47,74 +50,89 @@ export const useVisaManagementForm = ({
 		url: visaId ? VISA_MANAGEMENT_LINKS.GET_VISA(visaId) : '',
 		shouldHitApi: !!visaId
 	});
-	const prepareFormData = useCallback(() => {
+	const setFormDefaultsFromVisaData = useCallback(() => {
 		const visa = visaData as IVisaManagementItemGetModel;
+		const cloneDataToView = JSON.parse(JSON.stringify(visa));
+
+		// Normalize lookups and IDs via shared utility
+		prepareFormData(cloneDataToView, locale, LOOKUP_TYPES.JOB_SEEKER);
 
 		form.reset({
-			visa_number: visa.visa_number.toString(),
-			visa_job: visa.visa_job._id,
-			allowed_nationality: visa.allowed_nationality.map((n) => n._id),
+			visa_number: String(cloneDataToView.visa_number),
+			visa_job: String(cloneDataToView.visa_job),
+			allowed_nationality: Array.isArray(
+				cloneDataToView.allowed_nationality
+			)
+				? (cloneDataToView.allowed_nationality as unknown[]).map((n) =>
+					String(
+						(n as {id?: string; _id?: string})?.id ||
+								(n as {id?: string; _id?: string})?._id ||
+								n
+					)
+				)
+				: [],
 			[`allowed_nationality${INPUT_PREFIX.LOOKUP_INFO}`]:
-				visa.allowed_nationality.map((n) => ({
-					id: n._id,
-					value: n._id,
-					label: n.job_seeker || n.name
-				})),
-			allowed_country: visa.allowed_country._id,
-			[`allowed_country${INPUT_PREFIX.LOOKUP_INFO}`]: [
-				{
-					id: visa.allowed_country._id,
-					value: visa.allowed_country._id,
-					label:
-						visa.allowed_country.job_seeker ||
-						visa.allowed_country.name
-				}
-			],
-			visa_issue_date: new Date(visa.visa_issue_date)
-				.toISOString()
-				.split('T')[0],
-			visa_end_date: new Date(visa.visa_end_date)
-				.toISOString()
-				.split('T')[0],
-			visa_status: String(visa.visa_status),
-			notes: visa.notes || ''
+				cloneDataToView[
+					`allowed_nationality${INPUT_PREFIX.LOOKUP_INFO}`
+				] || [],
+			allowed_country: String(cloneDataToView.allowed_country),
+			[`allowed_country${INPUT_PREFIX.LOOKUP_INFO}`]:
+				cloneDataToView[`allowed_country${INPUT_PREFIX.LOOKUP_INFO}`] ||
+				[],
+			visa_issue_date: cloneDataToView?.visa_issue_date
+				? new Date(cloneDataToView.visa_issue_date)
+					.toISOString()
+					.split('T')[0]
+				: '',
+			visa_end_date: cloneDataToView?.visa_end_date
+				? new Date(cloneDataToView.visa_end_date)
+					.toISOString()
+					.split('T')[0]
+				: '',
+			visa_status: String(cloneDataToView.visa_status),
+			notes: cloneDataToView.notes || ''
 		});
-	}, [visaData, form]);
+	}, [visaData, form, locale]);
 
 	// Populate form with existing visa data
 	useEffect(() => {
 		if (visaData && visaId) {
-			prepareFormData();
+			setFormDefaultsFromVisaData();
 		}
-	}, [visaData, visaId, form, prepareFormData]);
+	}, [visaData, visaId, form, setFormDefaultsFromVisaData]);
 
 	// Handle form submission
 	const getVisaManagementPayload = (data: IVisaFormData) => ({
 		...data,
-		visa_number: data.visa_number,
 		visa_status: JSON.parse(data.visa_status)
 	});
-	const createVisa = useCallback(async (data: IVisaFormData) => {
-		const payload = getVisaManagementPayload(data);
-		await kbFetch(VISA_MANAGEMENT_LINKS.CREATE_VISA, {
-			method: 'POST',
-			payload
-		});
-		showSuccessToast({
-			message: t('visa_created_successfully')
-		});
-	}, []);
+	const createVisa = useCallback(
+		async (data: IVisaFormData) => {
+			const payload = getVisaManagementPayload(data);
+			await kbFetch(VISA_MANAGEMENT_LINKS.CREATE_VISA, {
+				method: 'POST',
+				payload
+			});
+			showSuccessToast({
+				message: t('visa_created_successfully')
+			});
+		},
+		[t]
+	);
 
-	const updateVisa = async (data: IVisaFormData) => {
-		const payload = getVisaManagementPayload(data);
-		await kbFetch(VISA_MANAGEMENT_LINKS.UPDATE_VISA(visaId as string), {
-			method: 'PUT',
-			payload
-		});
-		showSuccessToast({
-			message: t('visa_updated_successfully')
-		});
-	};
+	const updateVisa = useCallback(
+		async (data: IVisaFormData) => {
+			const payload = getVisaManagementPayload(data);
+			await kbFetch(VISA_MANAGEMENT_LINKS.UPDATE_VISA(visaId as string), {
+				method: 'PUT',
+				payload
+			});
+			showSuccessToast({
+				message: t('visa_updated_successfully')
+			});
+		},
+		[visaId, t]
+	);
 
 	const onSubmit = useCallback(
 		async (data: IVisaFormData): Promise<void> => {
@@ -140,7 +158,7 @@ export const useVisaManagementForm = ({
 				setIsLoading(false);
 			}
 		},
-		[visaId, router, locale, createVisa, updateVisa]
+		[visaId, router, createVisa, updateVisa]
 	);
 
 	return {

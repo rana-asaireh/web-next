@@ -1,22 +1,20 @@
 'use client';
 
-import {Stack, Text} from '@mantine/core';
+import {Stack} from '@mantine/core';
 import {useSearchParams} from 'next/navigation';
 import VisaManagementList from '../_lib/components/visa-management/visa-management-list/visa-management-list';
 import {useVisaManagementList} from '../_lib/hooks/visa-management/use-visa-management-list';
 import {useVisaManagement} from '../_lib/hooks/visa-management/use-visa-management';
 import {useVisaManagementModal} from '../_lib/hooks/visa-management/use-visa-management-modal';
-import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import VisaDetailsModal from '../_lib/components/visa-management/visa-management-modals/visa-details-modal';
 import {useTranslations} from 'next-intl';
-import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import KbPrimaryListLayout from '@/app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import VisaManagementHeaderButtons from '@settings/_lib/components/visa-management/visa-management-header/visa-management-header-buttons';
 import VisaManagementListLoading from '../_lib/components/visa-management/visa-management-list-loading/visa-management-list-loading';
+import VisaManagementModals from '../_lib/components/visa-management/visa-management-modals/visa-management-modals';
 
 const VisaManagementListPageContent = (): React.ReactNode => {
 	const searchParams = useSearchParams();
-	const t = useTranslations('settings_visa_management');
+	useTranslations('settings_visa_management');
 
 	const initialFilter = searchParams.get('filter') || 'active';
 
@@ -27,6 +25,8 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 	} = useVisaManagementList({
 		defaultStatus: initialFilter
 	});
+
+	const {page, totalPages, docs} = visaManagementListData || {};
 
 	const {
 		showDeleteModal,
@@ -56,9 +56,9 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 				}
 				error={visaManagementListError}
 				isLoading={isLoadingVisaManagementList}
-				page={visaManagementListData?.page}
-				pages={visaManagementListData?.totalPages}
-				totalDocs={visaManagementListData?.docs?.length}
+				page={page}
+				pages={totalPages}
+				totalDocs={docs?.length}
 				contentLoading={<VisaManagementListLoading />}
 				numberOfRightActions={3}
 			>
@@ -71,62 +71,20 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 			</KbPrimaryListLayout>
 
 			{/* Confirmation Modals */}
-			{selectedVisa && (
-				<>
-					<KbModal
-						opened={showDeleteModal}
-						setOpened={() => openDeleteModal(selectedVisa)}
-						modalSchema={{
-							title: t('delete_visa_confirmation_title'),
-							closeLabel: t('close'),
-							type: MODAL_TYPE.DANGER as TypeModal,
-							closeIcon: true
-						}}
-						onSubmitClick={() =>
-							deleteVisa({
-								visaId: selectedVisa._id,
-								restore: false,
-								t
-							})
-						}
-						onCloseModal={closeDeleteModal}
-						isModalFooterDisabled={loading}
-						allowedUserTypes={[]}
-					>
-						<Text size="sm">{t('delete_visa_confirmation')}</Text>
-					</KbModal>
-
-					<KbModal
-						opened={showRestoreModal}
-						setOpened={() => openRestoreModal(selectedVisa)}
-						modalSchema={{
-							title: t('restore_visa_confirmation_title'),
-							closeLabel: t('close'),
-							type: MODAL_TYPE.DANGER as TypeModal,
-							closeIcon: true
-						}}
-						onSubmitClick={() =>
-							deleteVisa({
-								visaId: selectedVisa._id,
-								restore: true,
-								t
-							})
-						}
-						onCloseModal={closeRestoreModal}
-						isModalFooterDisabled={loading}
-						allowedUserTypes={[]}
-					>
-						<Text size="sm">{t('restore_visa_confirmation')}</Text>
-					</KbModal>
-
-					<VisaDetailsModal
-						opened={showViewDetailsModal}
-						onClose={closeViewDetailsModal}
-						visaItem={selectedVisa}
-						setOpened={() => openViewDetailsModal(selectedVisa)}
-					/>
-				</>
-			)}
+			<VisaManagementModals
+				showDeleteModal={showDeleteModal}
+				showRestoreModal={showRestoreModal}
+				showViewDetailsModal={showViewDetailsModal}
+				selectedVisa={selectedVisa}
+				closeDeleteModal={closeDeleteModal}
+				closeRestoreModal={closeRestoreModal}
+				closeViewDetailsModal={closeViewDetailsModal}
+				openDeleteModal={openDeleteModal}
+				openRestoreModal={openRestoreModal}
+				openViewDetailsModal={openViewDetailsModal}
+				deleteVisa={deleteVisa}
+				loading={loading}
+			/>
 		</Stack>
 	);
 };

@@ -158,3 +158,22 @@ export interface IExportResponse {
 export interface IVisaDetailsModalFooterProps {
 	onClose: () => void;
 }
+
+export interface IVisaManagementModalsProps {
+	showDeleteModal: boolean;
+	showRestoreModal: boolean;
+	showViewDetailsModal: boolean;
+	selectedVisa: IVisaManagementItemGetModel | null;
+	closeDeleteModal: () => void;
+	closeRestoreModal: () => void;
+	closeViewDetailsModal: () => void;
+	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
+	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
+	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
+	deleteVisa: (params: {
+		visaId: string;
+		restore?: boolean;
+		t: ITranslateFunction;
+	}) => Promise<void>;
+	loading: boolean;
+}

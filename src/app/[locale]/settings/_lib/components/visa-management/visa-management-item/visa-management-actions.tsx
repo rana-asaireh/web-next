@@ -25,6 +25,7 @@ const VisaManagementActions = ({
 					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()}
 				>
 					<KbCardActionButton
+						wrapperSize="35px"
 						color={LAYOUT_COLORS.HEADING}
 						icon={IconEdit}
 						onClick={() => navigateToEdit(_id)}
@@ -36,6 +37,7 @@ const VisaManagementActions = ({
 					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete()}
 				>
 					<KbCardActionButton
+						wrapperSize="35px"
 						color={LAYOUT_COLORS.DANGER_4}
 						icon={IconTrash}
 						onClick={() => openDeleteModal(visaItem)}
@@ -47,6 +49,7 @@ const VisaManagementActions = ({
 					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}
 				>
 					<KbCardActionButton
+						wrapperSize="35px"
 						color={LAYOUT_COLORS.SUCCESS_COLOR}
 						icon={IconRotate}
 						onClick={() => openRestoreModal(visaItem)}
@@ -58,6 +61,7 @@ const VisaManagementActions = ({
 					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsPage()}
 				>
 					<KbCardActionButton
+						wrapperSize="35px"
 						color={LAYOUT_COLORS.HEADING}
 						icon={IconEye}
 						onClick={() => openViewDetailsModal(visaItem)}

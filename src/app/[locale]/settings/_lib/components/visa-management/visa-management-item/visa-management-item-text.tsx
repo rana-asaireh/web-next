@@ -13,7 +13,7 @@ const VisaManagementItemText = ({
 	return (
 		<Flex
 			direction={isVertical ? 'column' : 'row'}
-			gap="xs"
+			gap="none"
 			align={isVertical ? 'flex-start' : 'center'}
 		>
 			<Text size="md" fw={600}>

@@ -1,6 +1,6 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
-import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
+import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/visa-management.permissions';
 
 /**
  * Checks if the user is allowed to access visa management page based on path and user type and permission.
@@ -18,7 +18,7 @@ export const isAllowedToAccessVisaManagementList = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			ADMIN_SETTINGS_PERMISSIONS.canViewVisaManagementSettingsPage()
+			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsPage()
 				.requiredPermissions ?? [],
 		userPermissions: permissions
 	});
