@@ -10,6 +10,7 @@ import {PermissionsTabs} from './permissions-tabs';
 import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {useRolePermissionsForm} from '../../hooks/user-roles/use-role-permissions-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const PermissionsForm = ({
 	form,
@@ -50,7 +51,7 @@ export const PermissionsForm = ({
 						))}
 					</Grid>
 
-					<Text size="md" fw={500} my="lg">
+					<Text size="md" fw={600} my="lg" c={LAYOUT_COLORS.HEADING}>
 						{t('tabs')}
 					</Text>
 

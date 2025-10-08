@@ -4,6 +4,7 @@ import React from 'react';
 import {Center, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.interface';
 import {PermissionIcon} from './permission-icon';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const PermissionCategoryGrid = ({
 	permissions,
@@ -24,8 +25,8 @@ export const PermissionCategoryGrid = ({
 			const borderColor =
 				isActive || isAnyPermissionSelected ? 'primary.6' : 'misc.2';
 
-			const containerBackground = isActive ? 'primary.0' : '#fff';
-			const iconBackground = isActive ? '#fff' : 'primary.0';
+			const containerBackground = isActive ? 'primary.1' : '#fff';
+			const iconBackground = isActive ? '#fff' : 'primary.1';
 
 			return (
 				<GridCol key={key} span={{base: 12, sm: 6, md: 4, lg: 3}}>
@@ -49,7 +50,7 @@ export const PermissionCategoryGrid = ({
 						<Center bg={iconBackground} w="40" h="40" bdrs="md">
 							<PermissionIcon icon={icon} />
 						</Center>
-						<Text fz="sm" fw={700}>
+						<Text fz="sm" fw={700} c={LAYOUT_COLORS.HEADING}>
 							{t(label)}
 						</Text>
 					</Flex>

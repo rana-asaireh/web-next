@@ -5,6 +5,7 @@ import {Box, Checkbox, Divider, Flex, Stack} from '@mantine/core';
 import {KbCheckbox} from '@bloovo/web-core/inputs';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const PermissionContent = ({
 	permissions,
@@ -27,7 +28,7 @@ export const PermissionContent = ({
 						{getGroupsForCategory(key).map((group) => (
 							<Box key={group.groupName}>
 								<Flex
-									bg="primary.0"
+									bg="var(--mantine-color-primary-light)"
 									p="md"
 									bdrs="md"
 									mb="md"
@@ -39,6 +40,8 @@ export const PermissionContent = ({
 										label={t(group.groupName)}
 										checked={group.isAllSelected}
 										onChange={group.onToggleGroup}
+										c={LAYOUT_COLORS.HEADING}
+										fw={600}
 									/>
 								</Flex>
 								<KbCheckbox
