@@ -60,5 +60,30 @@
 		"access_requests": "Admin Access Request",
 		"admin_access_request_accepted": "Admin access request accepted successfully!",
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
-	}
+	},
+    "reminders": {
+        "created_on": "Created On",
+        "create_new": "Create New",
+        "delete_title": "Delete",
+        "delete_content": "Are you sure you want to delete this reminder?",
+        "reminder_deleted_successfully": "Reminder deleted successfully",
+        "set_reminder": "Set Reminder",
+        "update_reminder": "Update Reminder",
+        "save_changes": "Save Changes",
+        "submit": "Submit",
+        "close": "Close",
+        "action": "Action",
+        "select": "Select",
+        "hour_day_month": "Hour/Day/Month",
+        "start_from_value": "Start From Value",
+        "time_value": "Time Value",
+        "limit": "Limit",
+        "enabled": "Enabled",
+      "will_start_after": "Will Start After",
+      "will_repeat_every": "Will Repeat Every",
+      "repeat": "Repeat",
+      "reminders_created_successfully": "New reminder added successfully",
+      "reminders_updated_successfully": "Reminders updated successfully"
+
+    }
 }

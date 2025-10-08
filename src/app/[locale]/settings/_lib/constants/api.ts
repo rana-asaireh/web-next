@@ -50,3 +50,14 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const REMINDERS_API_LINKS = {
+	REMINDERS_LIST_API: '/sla-reminders?category=General&',
+	REMINDERS_ACTIONS_API: '/sla-reminders/actions',
+	REMINDERS_CREATE_API: '/sla-reminders',
+	REMINDERS_UPDATE_API: ({id}: {id?: string}): string =>
+		`/sla-reminders/${id}`,
+	REMINDERS_GET_BY_ID_API: ({reminderId}: {reminderId?: string}): string =>
+		`/sla-reminders/${reminderId}`,
+	REMINDERS_DELETE_API: ({id}: {id: string}): string => `/sla-reminders/${id}`
+};

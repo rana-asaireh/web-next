@@ -29,7 +29,9 @@ const KbPrimaryListLayoutHeader = ({
 				flex="1 1 auto"
 			>
 				<Box w={{base: '100%'}} maw={{lg: '500px'}} flex="1 1 auto">
-					<KbTopSearchPrimaryInput resetConfig={searchResetConfig} />
+					<KbTopSearchPrimaryInput
+						resetConfig={{canReset: true, ...searchResetConfig}}
+					/>
 				</Box>
 				{filterSchemaProps && (
 					<Box mb="sm" p="0" m="0">
