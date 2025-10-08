@@ -2,7 +2,7 @@
 
 import React, {useEffect} from 'react';
 import {useTranslations} from 'next-intl';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Box, Grid, GridCol, Typography} from '@mantine/core';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
@@ -51,36 +51,54 @@ export const ReminderFormModal = ({
 	useEffect(() => {
 		if (initialValues) {
 			const {action, enabled, limit, frequency, start_from} =
-				initialValues || {};
+				initialValues;
 			methods.reset({
 				...initialValues,
-				action: action?._id,
+				action: action?._id ?? '',
 				enabled,
-				startFromUnit: start_from?.unit,
-				frequencyUnit: frequency?.unit,
-				frequencyValue: String(frequency?.value),
-				startFromValue: String(start_from?.value),
-				limit: String(limit)
+				startFromUnit: start_from?.unit ?? '',
+				frequencyUnit: frequency?.unit ?? '',
+				frequencyValue: String(frequency?.value ?? ''),
+				startFromValue: String(start_from?.value ?? ''),
+				limit: String(limit ?? '')
 			});
 			methods.clearErrors();
 		} else {
-			methods.reset({
-				action: '',
-				limit: '',
-				enabled: false,
-				frequencyValue: '',
-				frequencyUnit: '',
-				startFromValue: '',
-				startFromUnit: ''
-			});
+			methods.reset();
 		}
-	}, [initialValues, methods.reset]);
+	}, [initialValues, methods]);
 	const title = initialValues ? t('update_reminder') : t('set_reminder');
 	const submitLabel = initialValues ? t('save_changes') : t('submit');
 
+	const renderSchemaGroup = (
+		label: string,
+		schemaArray: InputSchema[]
+	): React.ReactNode => (
+		<>
+			<Box
+				w="100%"
+				style={{borderBottom: '1px solid #e0e0e0'}}
+				py="md"
+				ms="sm"
+			>
+				<Typography fw="bold">{label}</Typography>
+			</Box>
+			{schemaArray.map(
+				({component: Component, columnsSpan, ...schema}) => (
+					<GridCol key={schema.name} span={columnsSpan}>
+						{Component ? (
+							<Component schema={schema} />
+						) : (
+							<KbInputsRenderer inputSchema={schema} />
+						)}
+					</GridCol>
+				)
+			)}
+		</>
+	);
+
 	return (
 		<KbModal
-			key={status}
 			allowedUserTypes={
 				SETTINGS_OFFERS_PERMISSIONS.canCreateRemindersSettingsPage()
 					.allowedUserTypes || []
@@ -119,91 +137,15 @@ export const ReminderFormModal = ({
 								</GridCol>
 							)
 						)}
-						<Box
-							w="100%"
-							style={{
-								borderBottom: '1px solid #e0e0e0'
-							}}
-							py="md"
-							ms="sm"
-						>
-							<Typography fw={'bold'}>
-								{t('will_start_after')}
-							</Typography>
-						</Box>
-						{startFromSchema?.map(
-							({
-								component: Component,
-								columnsSpan,
-								...schema
-							}) => (
-								<GridCol key={schema.name} span={columnsSpan}>
-									{Component ? (
-										<Component schema={schema}></Component>
-									) : (
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
-									)}
-								</GridCol>
-							)
+						{renderSchemaGroup(
+							t('will_start_after'),
+							startFromSchema
 						)}
-						<Box
-							w="100%"
-							style={{
-								borderBottom: '1px solid #e0e0e0'
-							}}
-							py="md"
-							ms="sm"
-						>
-							<Typography fw={'bold'}>
-								{t('will_repeat_every')}
-							</Typography>
-						</Box>
-						{repeatSchema?.map(
-							({
-								component: Component,
-								columnsSpan,
-								...schema
-							}) => (
-								<GridCol key={schema.name} span={columnsSpan}>
-									{Component ? (
-										<Component schema={schema}></Component>
-									) : (
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
-									)}
-								</GridCol>
-							)
+						{renderSchemaGroup(
+							t('will_repeat_every'),
+							repeatSchema
 						)}
-						<Box
-							w="100%"
-							style={{
-								borderBottom: '1px solid #e0e0e0'
-							}}
-							pb="md"
-							ms="sm"
-						>
-							<Typography fw={'bold'}>{t('repeat')}</Typography>
-						</Box>
-						{limitSchema?.map(
-							({
-								component: Component,
-								columnsSpan,
-								...schema
-							}) => (
-								<GridCol key={schema.name} span={columnsSpan}>
-									{Component ? (
-										<Component schema={schema}></Component>
-									) : (
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
-									)}
-								</GridCol>
-							)
-						)}
+						{renderSchemaGroup(t('repeat'), limitSchema)}
 					</Grid>
 				</form>
 			</FormProvider>
