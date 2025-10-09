@@ -653,6 +653,8 @@
         "name_already_exists":"This name is already taken",
         "update_button":"Update",
         "update_role":"Update User Role",
-        "jobApplication_can_manage_on_hold":"Job Application - Can Manage On Hold"
+        "jobApplication_can_manage_on_hold":"Job Application - Can Manage On Hold",
+        "jobPost_cancel_job_during_approval":"Job Post - Cancel Job During Approval",
+		"jobPost_eligible_candidates":"Job Post - Eligible Candidates"
     }
 }

@@ -34,14 +34,9 @@ export const PermissionsForm = ({
 			<form onSubmit={handleSubmit}>
 				<KbListPrimaryCard>
 					<Grid>
-						{/* {inputSchema.map((schema: InputSchema) => ( */}
-						<Grid.Col
-							// key={inputSchema.name}
-							span={inputSchema.columnsSpan}
-						>
+						<Grid.Col span={inputSchema.columnsSpan}>
 							<KbInputsRenderer inputSchema={inputSchema} />
 						</Grid.Col>
-						{/* ))} */}
 					</Grid>
 
 					<Text size="md" fw={600} my="lg" c={LAYOUT_COLORS.HEADING}>
@@ -69,7 +64,10 @@ export const PermissionsForm = ({
 						<KbButton
 							schema={{
 								type: 'submit',
-								disabled: isSubmitDisabled,
+								disabled:
+									isSubmitDisabled ||
+									form.formState.isSubmitting,
+								loading: form.formState.isSubmitting,
 								label: t(
 									isUpdate ? 'update_button' : 'create_button'
 								),

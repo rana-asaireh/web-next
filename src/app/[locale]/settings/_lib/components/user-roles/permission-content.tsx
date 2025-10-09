@@ -45,29 +45,35 @@ export const PermissionContent = ({
 										fw={600}
 									/>
 								</Flex>
-								<KbTruncatedText tooltipText={group.groupName}>
-									<KbCheckbox
-										schema={{
-											type: 'checkbox',
-											name: group.groupName,
-											options: group.perms.map(
-												({_id, name}) => ({
-													id: _id,
-													value: _id,
-													label: t(name || '')
-												})
-											),
-											checkboxSpan: {
-												base: 12,
-												sm: 6,
-												md: 4
-											}
-										}}
-										value={field.value}
-										onChange={handleCheckboxChange}
-									/>
-								</KbTruncatedText>
-
+								<KbCheckbox
+									schema={{
+										type: 'checkbox',
+										name: group.groupName,
+										options: group.perms.map(
+											({_id, name}) => ({
+												id: _id,
+												value: _id,
+												label: (
+													<KbTruncatedText
+														tooltipText={t(
+															name || ''
+														)}
+													>
+														{t(name || '')}
+													</KbTruncatedText>
+												)
+											})
+										),
+										checkboxSpan: {
+											base: 12,
+											sm: 6,
+											md: 4,
+											lg: 3
+										}
+									}}
+									value={field.value}
+									onChange={handleCheckboxChange}
+								/>
 								<Divider my="md" color="misc.2" />
 							</Box>
 						))}

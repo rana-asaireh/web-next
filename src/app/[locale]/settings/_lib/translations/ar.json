@@ -656,6 +656,8 @@
 		"name_already_exists":"تمّ استخدام هذا الاسم مسبقًا",
 		"update_button":"تحديث",
         "update_role":"تعديل دور المستخدم",
-        "jobApplication_can_manage_on_hold":"إدارة طلبات التوظيف المعلّقة"
+        "jobApplication_can_manage_on_hold":"إدارة طلبات التوظيف المعلّقة",
+        "jobPost_cancel_job_during_approval":"إلغاء الوظيفة أثناء الموافقة",
+		"jobPost_eligible_candidates":"المرشحون المؤهلون ﻹعلان الوظيفة"
 	}
 }
