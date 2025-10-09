@@ -107,7 +107,7 @@ const KbPrimaryListLayout = ({
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
 				searchResetConfig={searchResetConfig}
-				customSearchKey={customSearchKey}
+				searchCustomConfigs={{customSearchKey}}
 				subHeaderChildren={subHeaderChildren}
 			/>
 			{isLoading ? contentLoadingComponent : children}

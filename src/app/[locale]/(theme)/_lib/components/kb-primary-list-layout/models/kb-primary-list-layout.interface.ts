@@ -27,6 +27,8 @@ export interface IKbPrimaryListLayoutHeaderProps {
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	searchParamsUrl: Record<string, string | string[]>;
 	searchResetConfig?: IResetConfig;
-	customSearchKey?: string;
+	searchCustomConfigs?: {
+		customSearchKey?: string;
+	};
 	subHeaderChildren?: ReactNode;
 }
