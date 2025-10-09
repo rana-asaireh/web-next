@@ -123,7 +123,7 @@ const KbPrimaryListLayout = ({
 				</Box>
 			)}
 			{!!pages && !!page && (
-				<Flex justify="flex-end" mt="auto">
+				<Flex justify="flex-end" mt="auto" pt="md">
 					<KbPagination
 						page={page}
 						pages={pages}
