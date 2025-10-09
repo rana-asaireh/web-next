@@ -6,7 +6,7 @@ import {IconEye, IconEdit, IconTrash, IconRotate} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
 import {IVisaManagementActionsProps} from '@settings/_lib/models/visa-management.interface';
-import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/visa-management.permissions';
+import {VISA_MANAGEMENT_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.visa-management.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const VisaManagementActions = ({

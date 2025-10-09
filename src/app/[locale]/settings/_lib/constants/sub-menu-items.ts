@@ -31,7 +31,7 @@ import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.pe
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
-import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/visa-management.permissions';
+import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,

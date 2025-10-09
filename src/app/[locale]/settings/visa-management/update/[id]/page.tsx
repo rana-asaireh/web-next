@@ -33,7 +33,10 @@ const VisaManagementUpdatePage = ({
 							schema={{
 								label: t('update'),
 								type: 'submit',
-								isLoading,
+								isLoading:
+									isLoading || form.formState.isSubmitting,
+								disabled:
+									isLoading || form.formState.isSubmitting,
 								fullWidth: false,
 								size: 'lg'
 							}}

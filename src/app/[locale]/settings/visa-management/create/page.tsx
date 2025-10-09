@@ -29,7 +29,10 @@ const VisaManagementCreatePage = (): React.ReactNode => {
 							schema={{
 								label: t('create'),
 								type: 'submit',
-								isLoading,
+								isLoading:
+									isLoading || form.formState.isSubmitting,
+								disabled:
+									isLoading || form.formState.isSubmitting,
 								fullWidth: false,
 								size: 'lg'
 							}}

@@ -77,43 +77,40 @@ export const useVisaManagementForm = ({
 		...data,
 		visa_status: JSON.parse(data.visa_status)
 	});
-	const createVisa = useCallback(
-		async (data: IVisaFormData) => {
-			const payload = getVisaManagementPayload(data);
-			await kbFetch(VISA_MANAGEMENT_LINKS.CREATE_VISA, {
-				method: 'POST',
-				payload
-			});
-			showSuccessToast({
-				message: t('visa_created_successfully')
-			});
+
+	const visaActions = useCallback(
+		({id}: {id?: string}) => {
+			return {
+				create: async (data: IVisaFormData) => {
+					const payload = getVisaManagementPayload(data);
+					await kbFetch(VISA_MANAGEMENT_LINKS.CREATE_VISA, {
+						method: 'POST',
+						payload
+					});
+					showSuccessToast({message: t('visa_created_successfully')});
+				},
+				update: async (data: IVisaFormData) => {
+					const payload = getVisaManagementPayload(data);
+					await kbFetch(
+						VISA_MANAGEMENT_LINKS.UPDATE_VISA(id as string),
+						{
+							method: 'PUT',
+							payload
+						}
+					);
+					showSuccessToast({message: t('visa_updated_successfully')});
+				}
+			};
 		},
 		[t]
-	);
-
-	const updateVisa = useCallback(
-		async (data: IVisaFormData) => {
-			const payload = getVisaManagementPayload(data);
-			await kbFetch(VISA_MANAGEMENT_LINKS.UPDATE_VISA(visaId as string), {
-				method: 'PUT',
-				payload
-			});
-			showSuccessToast({
-				message: t('visa_updated_successfully')
-			});
-		},
-		[visaId, t]
 	);
 
 	const onSubmit = useCallback(
 		async (data: IVisaFormData): Promise<void> => {
 			setIsLoading(true);
 			try {
-				if (visaId) {
-					await updateVisa(data);
-				} else {
-					await createVisa(data);
-				}
+				const {create, update} = visaActions({id: visaId});
+				await (visaId ? update : create)(data);
 
 				// Revalidate data
 				await revalidateByBaseApiKeys({
@@ -129,7 +126,7 @@ export const useVisaManagementForm = ({
 				setIsLoading(false);
 			}
 		},
-		[visaId, router, createVisa, updateVisa]
+		[visaId, router, visaActions]
 	);
 
 	return {
