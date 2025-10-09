@@ -47,6 +47,9 @@ export const KbModalFooter = (
 				radius: 'md'
 			}}
 			onClick={onSubmitClick}
+			onMouseDown={(e) => {
+				e.preventDefault();
+			}}
 		/>
 	);
 
