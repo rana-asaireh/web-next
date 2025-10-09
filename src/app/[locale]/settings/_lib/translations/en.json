@@ -652,6 +652,7 @@
         "created_success_message":"Role created successfully",
         "name_already_exists":"This name is already taken",
         "update_button":"Update",
-        "update_role":"Update User Role"
+        "update_role":"Update User Role",
+        "jobApplication_can_manage_on_hold":"Job Application - Can Manage On Hold"
     }
 }

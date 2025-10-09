@@ -655,6 +655,7 @@
 		"created_success_message":"تم إنشاء الدور بنجاح",
 		"name_already_exists":"تمّ استخدام هذا الاسم مسبقًا",
 		"update_button":"تحديث",
-        "update_role":"تعديل دور المستخدم"
+        "update_role":"تعديل دور المستخدم",
+        "jobApplication_can_manage_on_hold":"إدارة طلبات التوظيف المعلّقة"
 	}
 }
