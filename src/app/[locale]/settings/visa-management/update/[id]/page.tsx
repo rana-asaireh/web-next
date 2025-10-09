@@ -34,7 +34,8 @@ const VisaManagementUpdatePage = ({
 								label: t('update'),
 								type: 'submit',
 								isLoading,
-								fullWidth: false
+								fullWidth: false,
+								size: 'lg'
 							}}
 						/>
 					</Flex>

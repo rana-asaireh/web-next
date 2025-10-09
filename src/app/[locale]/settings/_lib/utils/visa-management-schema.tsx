@@ -1,10 +1,10 @@
 import {IconPlus, IconFileExcel} from '@tabler/icons-react';
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {LOOKUP_LINKS, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {formatDate} from '@bloovo/web-core/utils';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
@@ -82,7 +82,7 @@ export const getVisaManagementFormSchema = ({
 		SWRConfig,
 		lookup: {
 			key: LOOKUP_LINKS.COUNTRIES,
-			type: 'job_post'
+			type: LOOKUP_TYPES.JOB_POST as UserType
 		}
 	},
 	{
@@ -121,7 +121,7 @@ export const getVisaManagementFormSchema = ({
 		SWRConfig,
 		lookup: {
 			key: LOOKUP_LINKS.COUNTRIES,
-			type: 'job_post'
+			type: LOOKUP_TYPES.JOB_POST as UserType
 		}
 	},
 	{

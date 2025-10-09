@@ -30,7 +30,8 @@ const VisaManagementCreatePage = (): React.ReactNode => {
 								label: t('create'),
 								type: 'submit',
 								isLoading,
-								fullWidth: false
+								fullWidth: false,
+								size: 'lg'
 							}}
 						/>
 					</Flex>
