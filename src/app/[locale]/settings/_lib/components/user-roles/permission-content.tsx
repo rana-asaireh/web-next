@@ -6,6 +6,7 @@ import {KbCheckbox} from '@bloovo/web-core/inputs';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 export const PermissionContent = ({
 	permissions,
@@ -44,26 +45,29 @@ export const PermissionContent = ({
 										fw={600}
 									/>
 								</Flex>
-								<KbCheckbox
-									schema={{
-										type: 'checkbox',
-										name: group.groupName,
-										options: group.perms.map(
-											({_id, name}) => ({
-												id: _id,
-												value: _id,
-												label: t(name || '')
-											})
-										),
-										checkboxSpan: {
-											base: 12,
-											sm: 6,
-											md: 4
-										}
-									}}
-									value={field.value}
-									onChange={handleCheckboxChange}
-								/>
+								<KbTruncatedText tooltipText={group.groupName}>
+									<KbCheckbox
+										schema={{
+											type: 'checkbox',
+											name: group.groupName,
+											options: group.perms.map(
+												({_id, name}) => ({
+													id: _id,
+													value: _id,
+													label: t(name || '')
+												})
+											),
+											checkboxSpan: {
+												base: 12,
+												sm: 6,
+												md: 4
+											}
+										}}
+										value={field.value}
+										onChange={handleCheckboxChange}
+									/>
+								</KbTruncatedText>
+
 								<Divider my="md" color="misc.2" />
 							</Box>
 						))}

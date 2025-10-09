@@ -15,7 +15,9 @@ const UpdateRolePage = (): ReactNode => {
 		getPermissionCategories,
 		getGroupedPermissions,
 		isLoading,
-		role
+		role,
+		isSubmitDisabled,
+		handleSubmit
 	} = usePermissionsForm({
 		id: id as string
 	});
@@ -31,6 +33,8 @@ const UpdateRolePage = (): ReactNode => {
 				isUpdate
 				id={id as string}
 				role={role}
+				isSubmitDisabled={isSubmitDisabled}
+				handleSubmit={handleSubmit}
 			/>
 		</>
 	);

@@ -42,6 +42,8 @@ export interface IPermissionsFormProps {
 	isUpdate?: boolean;
 	id?: string;
 	role?: IUserRolesItemGetModel;
+	isSubmitDisabled: boolean;
+	handleSubmit: () => void;
 }
 
 export interface IPermissionsTabsProps {

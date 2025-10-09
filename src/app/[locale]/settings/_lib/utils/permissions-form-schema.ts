@@ -6,13 +6,13 @@ export const getPermissionsFormSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): InputSchema[] => [
-	{
+}): InputSchema => {
+	return {
 		name: 'name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('role_name'),
 		placeholder: t('role_name_placeholder'),
 		columnsSpan: {base: 12, md: 4},
 		validations: [{rule: VALIDATION_RULES.REQUIRED}]
-	}
-];
+	};
+};

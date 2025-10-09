@@ -8,8 +8,14 @@ import {KbBackWithTitle} from '@/app/[locale]/(core-adapter)/_lib/components/kb-
 
 const CreateRolePage = (): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
-	const {form, getPermissionCategories, getGroupedPermissions, isLoading} =
-		usePermissionsForm();
+	const {
+		form,
+		getPermissionCategories,
+		getGroupedPermissions,
+		isLoading,
+		isSubmitDisabled,
+		handleSubmit
+	} = usePermissionsForm();
 
 	return (
 		<>
@@ -19,6 +25,8 @@ const CreateRolePage = (): React.ReactNode => {
 				permissions={getPermissionCategories}
 				getGroupedPermissions={getGroupedPermissions}
 				isLoading={isLoading}
+				isSubmitDisabled={isSubmitDisabled}
+				handleSubmit={handleSubmit}
 			/>
 		</>
 	);

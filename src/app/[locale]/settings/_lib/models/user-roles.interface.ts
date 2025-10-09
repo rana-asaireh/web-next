@@ -91,6 +91,8 @@ export interface IUsePermissionsForm {
 		| undefined;
 	isLoading: boolean;
 	role: IUserRolesItemGetModel | undefined;
+	isSubmitDisabled: boolean;
+	handleSubmit: () => void;
 }
 
 export interface IUsePermissionsTabsOptions<

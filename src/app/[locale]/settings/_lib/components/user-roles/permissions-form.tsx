@@ -8,9 +8,9 @@ import {IPermissionsFormProps} from '@settings/_lib/models/permissions.interface
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {PermissionsTabs} from './permissions-tabs';
 import {PermissionsFormSkeleton} from './permissions-form-skeleton';
-import {useRolePermissionsForm} from '../../hooks/user-roles/use-role-permissions-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
 
 export const PermissionsForm = ({
 	form,
@@ -18,37 +18,30 @@ export const PermissionsForm = ({
 	getGroupedPermissions,
 	isLoading,
 	isUpdate,
-	id,
-	role
+	id: _id,
+	role: _role,
+	isSubmitDisabled,
+	handleSubmit
 }: IPermissionsFormProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
-	const {isSubmitDisabled, handleSubmit, inputSchema} =
-		useRolePermissionsForm({
-			form,
-			isUpdate,
-			id,
-			permissions,
-			getGroupedPermissions,
-			isLoading,
-			role
-		});
 	if (isLoading) {
 		return <PermissionsFormSkeleton />;
 	}
+	const inputSchema = getPermissionsFormSchema({t});
 
 	return (
 		<FormProvider {...form}>
 			<form onSubmit={handleSubmit}>
 				<KbListPrimaryCard>
 					<Grid>
-						{inputSchema.map((schema) => (
-							<Grid.Col
-								key={schema.name}
-								span={schema.columnsSpan}
-							>
-								<KbInputsRenderer inputSchema={schema} />
-							</Grid.Col>
-						))}
+						{/* {inputSchema.map((schema: InputSchema) => ( */}
+						<Grid.Col
+							// key={inputSchema.name}
+							span={inputSchema.columnsSpan}
+						>
+							<KbInputsRenderer inputSchema={inputSchema} />
+						</Grid.Col>
+						{/* ))} */}
 					</Grid>
 
 					<Text size="md" fw={600} my="lg" c={LAYOUT_COLORS.HEADING}>

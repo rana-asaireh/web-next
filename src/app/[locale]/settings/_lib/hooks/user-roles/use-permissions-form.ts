@@ -2,7 +2,6 @@
 
 import {useCallback, useEffect, useMemo} from 'react';
 
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -16,6 +15,9 @@ import {
 	IUsePermissionsForm,
 	IUserRolesItemGetModel
 } from '@settings/_lib/models/user-roles.interface';
+import {useTranslations} from 'next-intl';
+import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
+import {useSubmitRole} from './use-submit-role';
 
 /**
  * Builds the role permissions form state and supporting data.
@@ -55,24 +57,37 @@ export const usePermissionsForm = (props?: {
 		useKbFetch<IUserRolesItemGetModel>({
 			url: id ? ROLES_LINKS.GET_USER_ROLE(id) : ''
 		});
+	const t = useTranslations('user_roles_settings');
 
 	const inputSchema: InputSchema[] = [
-		{
-			name: 'name',
-			inputType: INPUT_TYPE.TEXT
-		},
-		{
-			name: 'permissions',
-			inputType: INPUT_TYPE.CUSTOM
-		}
+		{...getPermissionsFormSchema({t})}
+		// {
+		// 	name: 'permissions',
+		// 	inputType: INPUT_TYPE.CUSTOM
+		// }
 	];
 
 	const form = useZodForm<IPermissionsForm>({
 		inputSchema,
 		defaultValues: {
 			permissions: []
-		}
+		},
+		mode: 'all'
 	});
+
+	// Submit handler wired to create/update role based on id presence
+	const {handleFormSubmit} = useSubmitRole(form, Boolean(id), id);
+
+	// Compute disabled state based on watched fields
+	const formState = form.watch(['name', 'permissions']);
+	const isSubmitDisabled = useMemo(() => {
+		const name = formState[0] as string | undefined;
+		const selectedPermissions = formState[1] as string[] | undefined;
+
+		return (
+			!name || !selectedPermissions || selectedPermissions.length === 0
+		);
+	}, [formState]);
 
 	/**
 	 * Initializes form values when editing an existing role.
@@ -140,6 +155,8 @@ export const usePermissionsForm = (props?: {
 		getPermissionCategories: permissionCategories,
 		getGroupedPermissions,
 		isLoading: isLoading || isLoadingRole,
-		role
+		role,
+		isSubmitDisabled,
+		handleSubmit: handleFormSubmit
 	};
 };
