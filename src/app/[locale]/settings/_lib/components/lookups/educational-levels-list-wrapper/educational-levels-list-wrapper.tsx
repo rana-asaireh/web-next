@@ -60,6 +60,10 @@ const EducationalLevelsListWrapper = ({
 			page={data?.page}
 			pages={data?.pages}
 			searchCustomConfigs={{customSearchKey: 'search'}}
+			searchResetConfig={{
+				keepQueryParams: ['record_status'],
+				canReset: true
+			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
 			headerSecondaryChildren={
 				<LookupsListHeader

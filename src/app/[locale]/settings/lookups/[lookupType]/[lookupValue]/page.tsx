@@ -68,6 +68,7 @@ const LookupsPage = (props: {
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
+					searchParams={use(props.searchParams)}
 				/>
 			)}
 
@@ -80,6 +81,7 @@ const LookupsPage = (props: {
 					lookupType={lookupType}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
+					searchParams={use(props.searchParams)}
 				/>
 			)}
 		</>

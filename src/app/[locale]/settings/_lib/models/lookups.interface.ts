@@ -148,6 +148,7 @@ export interface ILookupModalDefaultProps {
 	modalHeaderTranslationKey?: string;
 	normalizeLookupValue?: LookupsValues;
 	selectedItemId?: string;
+	searchParams?: Record<string, string | string[]>;
 }
 
 export interface IUseLookupItemActionsReturn {
@@ -235,6 +236,7 @@ export interface IUseLookupValuesActionsProps {
 	listOrder?: string;
 	selectedItemId?: string;
 	normalizeValue?: LookupsValues;
+	searchParams?: Record<string, string | string[]>;
 	t: ITranslateFunction;
 	close?: () => void;
 }

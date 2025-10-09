@@ -14,6 +14,7 @@ export const CountryCustomLookupItem = ({
 	allowedUserTypes,
 	title,
 	selected = false,
+	actionsModalSchema,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -40,6 +41,7 @@ export const CountryCustomLookupItem = ({
 					itemTitle={title}
 					t={t}
 					allowedUserTypes={allowedUserTypes}
+					actionsModalSchema={actionsModalSchema}
 					onClickDeleteButton={onClickDeleteButton}
 					onClickEditButton={onClickEditButton}
 					hasPermission={hasPermission}

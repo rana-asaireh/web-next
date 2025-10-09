@@ -1,6 +1,6 @@
 'use client';
 
-import {SimpleGrid} from '@mantine/core';
+import {Box, SimpleGrid} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
 import {
 	ILookupListWrapperProps,
@@ -37,6 +37,10 @@ const CertificationsLookupsListWrapper = ({
 			page={data?.page}
 			pages={data?.pages}
 			searchCustomConfigs={{customSearchKey: 'search'}}
+			searchResetConfig={{
+				keepQueryParams: ['record_status'],
+				canReset: true
+			}}
 			headerSecondaryChildren={
 				<LookupsListHeader
 					t={t}
@@ -44,7 +48,11 @@ const CertificationsLookupsListWrapper = ({
 					revalidateApiKey={url as string}
 				/>
 			}
-			subHeaderChildren={<AlphabetFilter />}
+			subHeaderChildren={
+				<Box mb="md">
+					<AlphabetFilter />
+				</Box>
+			}
 		>
 			{!!lookupDocsList?.length && (
 				<SimpleGrid spacing="sm" cols={{base: 1, sm: 2, lg: 3}}>

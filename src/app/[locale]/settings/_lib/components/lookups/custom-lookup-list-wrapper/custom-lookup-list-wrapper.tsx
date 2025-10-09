@@ -67,7 +67,7 @@ const CustomLookupListWrapper = ({
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
 						<SimpleGrid
-							cols={{base: 1, lg: span ?? 1}}
+							cols={{base: 1, xl: span ?? 1}}
 							spacing={background ? 'sm' : 0}
 						>
 							{items.map((item: ILookup) => {

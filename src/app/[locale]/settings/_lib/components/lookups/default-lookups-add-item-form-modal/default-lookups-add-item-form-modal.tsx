@@ -20,7 +20,8 @@ const DefaultAddLookupsItemFormModal = ({
 	title,
 	modalHeaderTranslationKey,
 	normalizeLookupValue,
-	selectedItemId
+	selectedItemId,
+	searchParams
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
@@ -31,7 +32,8 @@ const DefaultAddLookupsItemFormModal = ({
 		close,
 		schema: schemaForm,
 		normalizeValue: normalizeLookupValue,
-		selectedItemId
+		selectedItemId,
+		searchParams
 	});
 
 	const methods = useZodForm({

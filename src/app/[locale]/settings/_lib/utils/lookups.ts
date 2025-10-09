@@ -99,21 +99,26 @@ export const revalidateLookupsList = async ({
 	lookupType,
 	lookupValue,
 	listOrder = 'created_at:desc',
-	selectedItemId
+	selectedItemId,
+	queryString = ''
 }: {
 	lookupType: LookupsType;
 	lookupValue: LookupsValues;
 	listOrder?: string;
 	selectedItemId?: string;
+	queryString?: string;
 }): Promise<void> => {
+	const normalizedQuery = normalizeQueryKeys({queryString});
+	const querySuffix = normalizedQuery ? `&${normalizedQuery}` : '';
+
 	if (
 		lookupValue === COUNTRIES_LOOKUP_KEY ||
 		lookupValue === CITIES_LOOKUP_KEY ||
 		lookupValue === UNIVERSITIES_LOOKUP_KEY
 	) {
-		const countriesUrl = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${listOrder}`;
-		const citiesUrl = `${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}&country=${selectedItemId}`;
-		const universitiesUrl = `${BASE_LOOKUPS_API_LINK}/universities?type=${lookupType}&country=${selectedItemId}`;
+		const countriesUrl = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${listOrder}${querySuffix}`;
+		const citiesUrl = `${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}&country=${selectedItemId}${querySuffix}`;
+		const universitiesUrl = `${BASE_LOOKUPS_API_LINK}/universities?type=${lookupType}&country=${selectedItemId}${querySuffix}`;
 
 		await mutate(countriesUrl);
 
@@ -125,7 +130,7 @@ export const revalidateLookupsList = async ({
 		const lookupUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
 			lookupType,
 			lookupValue
-		})}&sort=${listOrder}&limit=50`;
+		})}&sort=${listOrder}&limit=50${querySuffix}`;
 
 		await mutate(lookupUrl);
 	}
@@ -152,8 +157,7 @@ export const getSharedLookupItemProps = ({
 	const canDeleteLookupItem =
 		lookupType === 'employer'
 			? !!item.deleted
-			: (item?.deleted ??
-				!item?.[`${lookupType}_enabled` as keyof ILookup]);
+			: !item?.[`${lookupType}_enabled` as keyof ILookup];
 
 	return {
 		item: {
@@ -201,4 +205,35 @@ export const buildLookupUrl = ({
 	return queryString
 		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
 		: baseUrl;
+};
+
+/**
+ * Normalizes custom query keys (like universities_page, cities_status)
+ * to their real equivalents (page, search, record_status).
+ */
+export const normalizeQueryKeys = ({
+	queryString
+}: {
+	queryString: string;
+}): string => {
+	// Remove starting '?' if it exists
+	let cleanQuery = queryString.replace(/^\?/, '');
+
+	// Mapping of custom keys to real keys
+	const keyReplacements: Record<string, string> = {
+		universities_page: 'page',
+		universities_search: 'search',
+		universities_status: 'record_status',
+		cities_page: 'page',
+		cities_search: 'search',
+		cities_status: 'record_status'
+	};
+
+	// Replace all occurrences safely
+	for (const [oldKey, newKey] of Object.entries(keyReplacements)) {
+		const regex = new RegExp(`\\b${oldKey}=`, 'g');
+		cleanQuery = cleanQuery.replace(regex, `${newKey}=`);
+	}
+
+	return cleanQuery;
 };

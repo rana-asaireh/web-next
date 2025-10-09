@@ -82,7 +82,8 @@ const CountriesLookupWrapper = ({
 	} = useLookupValues({
 		searchParams,
 		t: countriesTranslations,
-		normalizeValue: selectedLookupValue as LookupsValues
+		normalizeValue: selectedLookupValue as LookupsValues,
+		selectedItemId: selectedCountry?.item?._id
 	});
 
 	return (
@@ -166,6 +167,7 @@ const CountriesLookupWrapper = ({
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
 					selectedItemId={selectedCountry?.item?._id}
+					searchParams={searchParams}
 				/>
 			)}
 
@@ -180,6 +182,7 @@ const CountriesLookupWrapper = ({
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
 					selectedItemId={selectedCountry?.item?._id}
+					searchParams={searchParams}
 				/>
 			)}
 		</>

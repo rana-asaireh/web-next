@@ -4,6 +4,7 @@ import {useState} from 'react';
 import {useParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {
+	convertSearchParamsToQueryString,
 	kbFetch,
 	removeEmptyFields,
 	showSuccessToast
@@ -24,9 +25,13 @@ const useLookupItemActions = ({
 	listOrder = 'created_at:desc',
 	normalizeValue,
 	selectedItemId,
+	searchParams,
 	t,
 	close
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: searchParams as Record<string, string | string[]>
+	});
 	const {lookupType, lookupValue} =
 		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
 		{};
@@ -61,7 +66,8 @@ const useLookupItemActions = ({
 				lookupType,
 				lookupValue: normalizeValue || lookupValue,
 				listOrder,
-				selectedItemId
+				selectedItemId,
+				queryString
 			});
 
 			showSuccessToast({message: t('added_successfully')});
@@ -107,7 +113,8 @@ const useLookupItemActions = ({
 				lookupType,
 				lookupValue: normalizeValue || lookupValue,
 				listOrder,
-				selectedItemId
+				selectedItemId,
+				queryString
 			});
 
 			showSuccessToast({message: t('updated_successfully')});
@@ -142,7 +149,8 @@ const useLookupItemActions = ({
 				lookupType,
 				lookupValue: normalizeValue || lookupValue,
 				listOrder,
-				selectedItemId
+				selectedItemId,
+				queryString
 			});
 
 			showSuccessToast({

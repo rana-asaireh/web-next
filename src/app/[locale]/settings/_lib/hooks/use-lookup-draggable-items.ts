@@ -81,6 +81,7 @@ export const useLookupDraggableItems = ({
 		setDraggableItems(newItems);
 
 		const movedItem = getMovedItem({newItems, originalItems: prevItems});
+
 		if (!movedItem) return;
 
 		const oldIndex = getIndexById(prevItems, movedItem._id);
@@ -94,6 +95,7 @@ export const useLookupDraggableItems = ({
 
 		const updatedItem: ILookup = {
 			...movedItem,
+			name: movedItem[lookupType as keyof ILookup] as string,
 			order: targetOrder
 		};
 
