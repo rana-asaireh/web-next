@@ -8,7 +8,6 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useTranslations} from 'next-intl';
 import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-schema';
 import {useRouter} from 'next/navigation';
-import {INPUT_PREFIX} from '@bloovo/web-core/constants';
 import {useLocale} from 'next-intl';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
@@ -50,48 +49,20 @@ export const useVisaManagementForm = ({
 		url: visaId ? VISA_MANAGEMENT_LINKS.GET_VISA(visaId) : '',
 		shouldHitApi: !!visaId
 	});
+
 	const setFormDefaultsFromVisaData = useCallback(() => {
 		const visa = visaData as IVisaManagementItemGetModel;
-		const cloneDataToView = JSON.parse(JSON.stringify(visa));
-
-		// Normalize lookups and IDs via shared utility
-		prepareFormData(cloneDataToView, locale, LOOKUP_TYPES.JOB_SEEKER);
-
-		form.reset({
-			visa_number: String(cloneDataToView.visa_number),
-			visa_job: String(cloneDataToView.visa_job),
-			allowed_nationality: Array.isArray(
-				cloneDataToView.allowed_nationality
+		const cloneDataToView = {
+			...JSON.parse(JSON.stringify(visa)),
+			visa_status: JSON.stringify(visa.visa_status),
+			allowed_nationality: visa.allowed_nationality.map(
+				(nationality) => nationality._id
 			)
-				? (cloneDataToView.allowed_nationality as unknown[]).map((n) =>
-					String(
-						(n as {id?: string; _id?: string})?.id ||
-								(n as {id?: string; _id?: string})?._id ||
-								n
-					)
-				)
-				: [],
-			[`allowed_nationality${INPUT_PREFIX.LOOKUP_INFO}`]:
-				cloneDataToView[
-					`allowed_nationality${INPUT_PREFIX.LOOKUP_INFO}`
-				] || [],
-			allowed_country: String(cloneDataToView.allowed_country),
-			[`allowed_country${INPUT_PREFIX.LOOKUP_INFO}`]:
-				cloneDataToView[`allowed_country${INPUT_PREFIX.LOOKUP_INFO}`] ||
-				[],
-			visa_issue_date: cloneDataToView?.visa_issue_date
-				? new Date(cloneDataToView.visa_issue_date)
-					.toISOString()
-					.split('T')[0]
-				: '',
-			visa_end_date: cloneDataToView?.visa_end_date
-				? new Date(cloneDataToView.visa_end_date)
-					.toISOString()
-					.split('T')[0]
-				: '',
-			visa_status: String(cloneDataToView.visa_status),
-			notes: cloneDataToView.notes || ''
-		});
+		};
+
+		prepareFormData(cloneDataToView, locale, LOOKUP_TYPES.JOB_POST);
+
+		form.reset(cloneDataToView);
 	}, [visaData, form, locale]);
 
 	// Populate form with existing visa data
