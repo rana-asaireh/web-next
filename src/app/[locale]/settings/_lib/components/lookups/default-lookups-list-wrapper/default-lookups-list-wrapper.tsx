@@ -35,7 +35,7 @@ const DefaultLookupsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
-			customSearchKey="search"
+			searchCustomConfigs={{customSearchKey: 'search'}}
 			numberOfCards={30}
 			headerSecondaryChildren={
 				<LookupsListHeader

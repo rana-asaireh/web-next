@@ -36,7 +36,7 @@ const SkillsLookupsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
-			customSearchKey="search"
+			searchCustomConfigs={{customSearchKey: 'search'}}
 			headerSecondaryChildren={
 				<LookupsListHeader
 					t={t}

@@ -59,7 +59,7 @@ const EducationalLevelsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
-			customSearchKey="search"
+			searchCustomConfigs={{customSearchKey: 'search'}}
 			contentLoading={<LookupsCustomItemCardLoading />}
 			headerSecondaryChildren={
 				<LookupsListHeader

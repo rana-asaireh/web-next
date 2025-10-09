@@ -37,17 +37,19 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
  * @param totalDocs - Number of documents/items in the current result set
+ * @param searchCustomConfigs - Configuration for the search functionality
  *
  * example usage:
  * ```tsx
  * <KbPrimaryListLayout
  *  headerSecondaryChildren={<AddButton />}
- * filterSchemaProps={filterConfig}
- * error={error}
- * page={page}
- * pages={pages}
- * isLoading={loading}
- * totalDocs={docs.length}
+ *  filterSchemaProps={filterConfig}
+ *  error={error}
+ *  page={page}
+ *  pages={pages}
+ *  isLoading={loading}
+ *  totalDocs={docs.length}
+ *  searchCustomConfigs={{ customSearchKey: 'query' }}
  * >
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
@@ -73,7 +75,7 @@ const KbPrimaryListLayout = ({
 	numberOfRightActions = 1,
 	span = {sm: 12, lg: 6},
 	searchResetConfig,
-	customSearchKey,
+	searchCustomConfigs,
 	customPageKey = 'page'
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
@@ -107,7 +109,7 @@ const KbPrimaryListLayout = ({
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
 				searchResetConfig={searchResetConfig}
-				searchCustomConfigs={{customSearchKey}}
+				searchCustomConfigs={searchCustomConfigs}
 				subHeaderChildren={subHeaderChildren}
 			/>
 			{isLoading ? contentLoadingComponent : children}
