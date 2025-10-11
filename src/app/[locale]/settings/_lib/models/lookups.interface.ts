@@ -64,6 +64,7 @@ export interface ILookupListWrapperProps
 	onItemClick?: (item: ILookup) => void;
 	onClickAddButton: () => void;
 	onReorder?: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
+	setCreateModalTitle?: Dispatch<SetStateAction<string>>;
 	ListItemComponent?: React.ComponentType<
 		IKbListSecondaryCardActions & {selected?: boolean}
 	>;

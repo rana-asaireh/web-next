@@ -102,8 +102,7 @@ const SHARED_LOOKUPS = {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
 		translationKey: 'languages',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS]: {
 		name: COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS,

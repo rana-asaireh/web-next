@@ -154,16 +154,20 @@ export const getSharedLookupItemProps = ({
 		})
 		: undefined;
 
+	const lookupItemTypeStatus = item?.[
+		`${lookupType}_enabled` as keyof ILookup
+	] as boolean;
+
 	const canDeleteLookupItem =
 		lookupType === 'employer'
 			? !!item.deleted
-			: !item?.[`${lookupType}_enabled` as keyof ILookup];
+			: (lookupItemTypeStatus ?? !item.deleted);
 
 	return {
 		item: {
 			...item,
-			canDeleted: !canDeleteLookupItem,
-			canRestore: canDeleteLookupItem
+			canDeleted: canDeleteLookupItem,
+			canRestore: !canDeleteLookupItem
 		},
 		icon,
 		iconImageSrc: itemImage,

@@ -10,6 +10,7 @@ import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary
 import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
+import {CITIES_LOOKUP_KEY} from '../../../constants/lookups.constant';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -35,6 +36,7 @@ const CustomLookupListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton,
 	onItemClick,
+	setCreateModalTitle,
 	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
 	const {queryString, url, buildLookupItemSchema} =
@@ -60,7 +62,14 @@ const CustomLookupListWrapper = ({
 					revalidateApiKey={url as string}
 					t={t}
 					withCreateButton={withCreateButton}
-					onClickAddButton={onClickAddButton}
+					onClickAddButton={() => {
+						onClickAddButton();
+						setCreateModalTitle?.(
+							customPageKey?.includes(CITIES_LOOKUP_KEY)
+								? 'city'
+								: title?.toLowerCase() || ''
+						);
+					}}
 				/>
 				<Divider pb="0.5px" />
 

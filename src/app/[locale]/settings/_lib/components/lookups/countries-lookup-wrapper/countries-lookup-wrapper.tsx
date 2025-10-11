@@ -1,6 +1,6 @@
 'use client';
 
-import {ReactNode} from 'react';
+import {ReactNode, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
@@ -35,6 +35,9 @@ const CountriesLookupWrapper = ({
 		'cities_universities_lookups'
 	);
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
+	const [createModalTitle, setCreateModalTitle] = useState<string>(
+		title || ''
+	);
 
 	const {
 		countries,
@@ -136,6 +139,7 @@ const CountriesLookupWrapper = ({
 						isLoading={dependentLoading}
 						pages={dependentPages}
 						page={dependentPage || 1}
+						setCreateModalTitle={setCreateModalTitle}
 						onItemClick={() => {
 							setSelectedLookupValue(
 								dependentMode as LookupsValues
@@ -162,7 +166,7 @@ const CountriesLookupWrapper = ({
 					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
-					title={title}
+					title={createModalTitle}
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
