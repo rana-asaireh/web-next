@@ -28,11 +28,13 @@ export interface IUserRolesList extends IElasticResponse {
 
 export interface IUserRolesHeaderProps {
 	onClickAddButton: () => void;
+	isPending: boolean;
 }
 
 export interface IUserRolesCardProps {
 	role: IUserRolesItemGetModel;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
+	isPending: boolean;
 }
 
 export interface IUserRolesCardTitleProps {
@@ -44,11 +46,13 @@ export interface IUserRolesCardActionsProps {
 	fixed: boolean;
 	deleted: boolean;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
+	isPending: boolean;
 }
 
 export interface IUserRolesListProps {
 	userRolesListData: IUserRolesList | undefined;
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
+	isPending: boolean;
 }
 
 export interface IUseUserRolesList {
@@ -60,6 +64,7 @@ export interface IUseUserRolesList {
 export interface IUseUserRolesActions {
 	onClickEdit: (role: IUserRolesItemGetModel) => void;
 	onClickAddButton: () => void;
+	isPending: boolean;
 }
 
 export interface IUserRoleActionsHookResult {

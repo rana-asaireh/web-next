@@ -3,7 +3,7 @@ import {
 	IUserRolesItemGetModel,
 	IUseUserRolesActions
 } from '@settings/_lib/models/user-roles.interface';
-import {useRouter, useSearchParams} from 'next/navigation';
+import {useSearchParams} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 import {TranslationValues, useTranslations} from 'next-intl';
@@ -13,27 +13,29 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {ROLES_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.roles.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationFunction} from '@bloovo/web-core/ui';
+import useNavigationTransition from '@/app/[locale]/(core-adapter)/_lib/hooks/use-navigation-transition';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
-	const router = useRouter();
+	const {isPending, navigate} = useNavigationTransition();
 
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
 		const redirectTo = getRouteWithLocale({
 			route: SETTINGS_ROUTES.USER_ROLES_UPDATE
 		}).replace('[id]', role._id);
-		router.push(redirectTo);
+		navigate(redirectTo);
 	};
 
 	const onClickAddButton = () => {
 		const redirectTo = getRouteWithLocale({
 			route: SETTINGS_ROUTES.USER_ROLES_CREATE
 		});
-		router.push(redirectTo);
+		navigate(redirectTo);
 	};
 
 	return {
 		onClickEdit,
-		onClickAddButton
+		onClickAddButton,
+		isPending
 	};
 };
 

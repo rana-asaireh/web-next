@@ -9,7 +9,11 @@ import UserRolesCardTitle from './user-roles-card-title';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {useUserRolesCard} from '@settings/_lib/hooks/user-roles/use-user-roles-card';
 
-const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
+const UserRolesCard = ({
+	role,
+	onClickEdit,
+	isPending
+}: IUserRolesCardProps): ReactNode => {
 	const {localizedName, headerBg} = useUserRolesCard(role);
 
 	return (
@@ -31,6 +35,7 @@ const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
 						fixed={role.fixed}
 						deleted={role.deleted}
 						onClickEdit={onClickEdit}
+						isPending={isPending}
 					/>
 				</Box>
 			</Box>

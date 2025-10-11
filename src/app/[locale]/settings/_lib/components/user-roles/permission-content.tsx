@@ -29,7 +29,7 @@ export const PermissionContent = ({
 						{getGroupsForCategory(key).map((group) => (
 							<Box key={group.groupName}>
 								<Flex
-									bg="var(--mantine-color-primary-light)"
+									bg="primary.1"
 									p="md"
 									bdrs="md"
 									mb="md"
@@ -54,13 +54,22 @@ export const PermissionContent = ({
 												id: _id,
 												value: _id,
 												label: (
-													<KbTruncatedText
-														tooltipText={t(
-															name || ''
-														)}
+													<Box
+														w={{
+															base: 300,
+															sm: 300,
+															md: 160,
+															lg: 205
+														}}
 													>
-														{t(name || '')}
-													</KbTruncatedText>
+														<KbTruncatedText
+															tooltipText={t(
+																name || ''
+															)}
+														>
+															{t(name || '')}
+														</KbTruncatedText>
+													</Box>
 												)
 											})
 										),
