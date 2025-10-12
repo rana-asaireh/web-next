@@ -52,5 +52,6 @@ export const DICTIONARY_LINKS = {
 };
 
 export const THEME_API_URLS = {
-	UPDATE_THEME: '/theme-settings'
+	UPDATE_THEME: '/theme-settings',
+	UPDATE_WEBSITE_SOCIAL_MEDIA: '/website-settings/site-settings'
 };

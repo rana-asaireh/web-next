@@ -1,4 +1,5 @@
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 
@@ -58,7 +59,7 @@ export const getDirection = ({locale}: {locale: string}): string => {
 };
 
 export const getStreamableFileUrl = ({id}: {id?: string}): string => {
-	return `${apiBaseUrl}/files?fileKey=${id}`;
+	return `${apiBaseUrl}${FILE_API_CONFIG.getFileUrl?.replace('{id}', id || '')}`;
 };
 
 /**

@@ -17,6 +17,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {isAllowedToAccessWebsiteSocialMediaSettings} from '@/app/[locale]/settings/branding-theme/website-social-media/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -39,5 +40,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
-		isAllowedToAccessThemeSettings({user})
+		isAllowedToAccessThemeSettings({user}),
+	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
+		isAllowedToAccessWebsiteSocialMediaSettings({user})
 };

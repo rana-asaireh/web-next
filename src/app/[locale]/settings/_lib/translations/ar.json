@@ -58,8 +58,16 @@
 		"logo": "الشعار",
 		"upload_high_quality_photo": "قم بتحميل صورة عالية الجودة",
 		"upload_square_photo": "قم بتحميل صورة مربعة",
-		"fav_icon": "الايقونة الرئيسية"
-	},
+		"fav_icon": "الايقونة الرئيسية",
+      "main_site_title": "العنوان الرئيسي للموقع",
+      "site_keywords": "الكلمات المفتاحية للموقع",
+      "site_description": "وصف الموقع",
+      "select": "اختر",
+      "sharing_image": "صورة مشاركة الروابط الافتراضية",
+      "enter": "ادخل",
+      "updated_successfully": "تم التحديث بنجاح"
+
+    },
 	"access_requests": {
 		"accept": "قبول",
 		"reject": "رفض",

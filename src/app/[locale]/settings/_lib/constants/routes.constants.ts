@@ -201,7 +201,5 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 
 export const THEME_SETTINGS_ROUTES = {
 	LOGO_AND_THEME: '/settings/branding-theme/logo-and-theme',
-	//TODO: to be changed after implement social media page
-	WEBSITE_SOCIAL_MEDIA:
-		'/admin/settings/theme?selected_tab=website_social_media'
+	WEBSITE_SOCIAL_MEDIA: '/settings/branding-theme/website-social-media'
 };

@@ -58,8 +58,15 @@
 		"logo": "Logo",
 		"upload_high_quality_photo": "Upload a high quality photo",
 		"upload_square_photo": "Upload a square photo",
-		"fav_icon": "FavIcon"
-	},
+		"fav_icon": "FavIcon",
+      "main_site_title": "Main Site Title",
+      "site_keywords": "Site Keywords",
+      "site_description": "Site Description",
+      "select": "Select",
+       "sharing_image": "Social Media Default Sharing Image",
+      "enter": "Enter",
+      "updated_successfully": "Updated Successfully"
+    },
 	"access_requests": {
 		"accept": "Accept",
 		"decline": "Decline",
