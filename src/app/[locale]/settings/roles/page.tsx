@@ -28,6 +28,7 @@ const RolesPage = (): React.ReactNode => {
 			totalDocs={userRolesListData?.totalDocs}
 			numberOfRightActions={2}
 			contentLoading={<UserRolesListLoading />}
+			searchCustomConfigs={{customSearchKey: 'name'}}
 		>
 			<UserRolesList
 				userRolesListData={userRolesListData}
