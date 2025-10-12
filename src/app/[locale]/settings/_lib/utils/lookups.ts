@@ -8,6 +8,7 @@ import {
 import {
 	CITIES_LOOKUP_KEY,
 	COUNTRIES_LOOKUP_KEY,
+	LOOKUPS_QUERY_REPLACEMENT_KEYS,
 	LOOKUPS_VALUES_CONFIG,
 	SHOW_ON_MAP_KEY,
 	UNIVERSITIES_LOOKUP_KEY
@@ -221,23 +222,19 @@ export const normalizeQueryKeys = ({
 	queryString: string;
 }): string => {
 	// Remove starting '?' if it exists
-	let cleanQuery = queryString.replace(/^\?/, '');
+	const cleanQuery = queryString.replace(/^\?/, '');
 
-	// Mapping of custom keys to real keys
-	const keyReplacements: Record<string, string> = {
-		universities_page: 'page',
-		universities_search: 'search',
-		universities_status: 'record_status',
-		cities_page: 'page',
-		cities_search: 'search',
-		cities_status: 'record_status'
-	};
+	// Convert query string into an object
+	const query = Object.fromEntries(new URLSearchParams(cleanQuery));
 
-	// Replace all occurrences safely
-	for (const [oldKey, newKey] of Object.entries(keyReplacements)) {
-		const regex = new RegExp(`\\b${oldKey}=`, 'g');
-		cleanQuery = cleanQuery.replace(regex, `${newKey}=`);
-	}
+	// Replace keys safely
+	const replacedQuery = Object.fromEntries(
+		Object.entries(query).map(([key, value]) => [
+			LOOKUPS_QUERY_REPLACEMENT_KEYS[key] || key,
+			value
+		])
+	);
 
-	return cleanQuery;
+	// Convert back to string
+	return new URLSearchParams(replacedQuery).toString();
 };

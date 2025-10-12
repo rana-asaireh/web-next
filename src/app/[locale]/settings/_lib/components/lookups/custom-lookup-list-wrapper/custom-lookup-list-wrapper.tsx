@@ -10,7 +10,7 @@ import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary
 import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import {CITIES_LOOKUP_KEY} from '../../../constants/lookups.constant';
+import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -52,6 +52,12 @@ const CustomLookupListWrapper = ({
 			onClickDeleteButton
 		});
 
+	const handleCreateLookupTitle = (): string => {
+		return customPageKey?.includes(CITIES_LOOKUP_KEY)
+			? 'city'
+			: title?.toLowerCase() || '';
+	};
+
 	return (
 		<Card p={0} bga="transparent">
 			<Stack gap={0}>
@@ -64,11 +70,7 @@ const CustomLookupListWrapper = ({
 					withCreateButton={withCreateButton}
 					onClickAddButton={() => {
 						onClickAddButton();
-						setCreateModalTitle?.(
-							customPageKey?.includes(CITIES_LOOKUP_KEY)
-								? 'city'
-								: title?.toLowerCase() || ''
-						);
+						setCreateModalTitle?.(handleCreateLookupTitle());
 					}}
 				/>
 				<Divider pb="0.5px" />
