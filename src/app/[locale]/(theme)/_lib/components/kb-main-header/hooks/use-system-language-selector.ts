@@ -3,6 +3,7 @@ import {useLocaleSwitch} from '@bloovo/web-core/hooks';
 import {MenuItem} from '@bloovo/web-core/ui';
 import {useLocale, useTranslations} from 'next-intl';
 import {ISystemLanguage} from '@theme/_lib/model/langauge.interface';
+import {setLocalStorage} from '@bloovo/web-core/utils';
 
 /**
  * Custom hook to manage language selection.
@@ -18,10 +19,22 @@ export const useSystemLanguageSelector = (): {
 	const t = useTranslations('core');
 	const locale = useLocale();
 	const {switchLocale} = useLocaleSwitch();
+
+	const changeLanguage = ({locale}: {locale: string}) => {
+		setLocalStorage({
+			name: 'language',
+			value: locale,
+			withStringify: false
+		});
+		switchLocale({locale});
+	};
+
 	const languageList = Object.values(LANGUAGES)
 		.filter(({abbreviation}) => abbreviation !== locale)
 		.map(({abbreviation, name}) => ({
-			onClick: () => switchLocale({locale: abbreviation}),
+			onClick: () => {
+				changeLanguage({locale: abbreviation});
+			},
 			label: t(name)
 		}));
 
