@@ -4,6 +4,7 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
 import {Box, ScrollArea} from '@mantine/core';
 import KbSubSideNavLink from './kb-sub-side-nav-link';
 import KbSubSideNavLinksLoading from './kb-sub-side-nav-links-loading';
+import {MAIN_SIDE_NAV_DEFAULT_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
 const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 	navList
@@ -15,7 +16,7 @@ const KbSubSideNavigationLinks: React.FC<IKbMainLayoutChildProps> = ({
 			scrollbarSize={6}
 			type="auto"
 			overscrollBehavior="none"
-			h="100%"
+			h={MAIN_SIDE_NAV_DEFAULT_HEIGHT}
 		>
 			{isLoading && (
 				<KbSubSideNavLinksLoading navListLength={navList.length} />
