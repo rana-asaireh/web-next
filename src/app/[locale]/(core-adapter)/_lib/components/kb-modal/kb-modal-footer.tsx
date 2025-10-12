@@ -27,8 +27,7 @@ export const KbModalFooter = (
 		onSubmitClick,
 		isAllowedUserTypeToPerformAction,
 		hasPermission
-	} = modalProps;
-
+	} = modalProps || {};
 	const closeButtonProps = getCloseButtonProps({
 		modalSchema: modalSchema as IKbModalSchema,
 		t,
@@ -54,9 +53,9 @@ export const KbModalFooter = (
 		<Flex
 			justify="flex-end"
 			gap="sm"
-			w="calc(100% + (2 * var(--mantine-spacing-lg)))"
-			px="lg"
-			py="md"
+			w="100%"
+			px="calc(var(--mantine-spacing-lg) + var(--mantine-spacing-xs))"
+			py="calc(var(--mantine-spacing-md) + var(--mantine-spacing-xs))"
 			bg="misc.1"
 			mt="md"
 		>
