@@ -222,6 +222,8 @@ export const normalizeQueryKeys = ({
 	queryString: string;
 }): string => {
 	// Remove starting '?' if it exists
+	// Input: "?universities_page=2&universities_status=all"
+	// Output: "universities_page=2&universities_status=all"
 	const cleanQuery = queryString.replace(/^\?/, '');
 
 	// Convert query string into an object
