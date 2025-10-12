@@ -20,7 +20,7 @@ export const getAddNewVisaButtonSchema = ({
 	return {
 		label: t('create_new_visa_button'),
 		fullWidth: true,
-		leftSection: <IconCirclePlusFilled size={20} stroke={2} />,
+		leftSection: <IconCirclePlusFilled size={18} />,
 		size: 'lg'
 	};
 };
@@ -71,18 +71,19 @@ export const getVisaManagementFormSchema = ({
 		}
 	},
 	{
-		inputType: INPUT_TYPE.LOOKUP,
+		inputType: INPUT_TYPE.SELECT,
 		name: 'allowed_nationality',
 		label: t('allowed_nationalities'),
 		placeholder: t('allowed_nationalities'),
 		validations: [{rule: 'required', message: t('is_required')}],
 		multiselect: true,
 		searchable: true,
+		component: KbDropdownByApi,
 		columnsSpan: {sm: 12, md: 6},
 		SWRConfig,
-		lookup: {
-			key: LOOKUP_LINKS.COUNTRIES,
-			type: LOOKUP_TYPES.JOB_POST as UserType
+		fetchByApi: {
+			api: LOOKUP_LINKS.COUNTRIES + '?type=job_post',
+			translationKey: 'job_post'
 		}
 	},
 	{
