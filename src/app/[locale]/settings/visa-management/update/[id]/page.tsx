@@ -10,6 +10,8 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {useVisaManagementForm} from '@settings/_lib/hooks/visa-management/use-visa-management-form';
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../../_lib/constants/routes.constants';
 
 const VisaManagementUpdatePage = ({
 	params
@@ -19,10 +21,17 @@ const VisaManagementUpdatePage = ({
 	const {id} = use(params);
 	const t = useTranslations('settings_visa_management');
 	const {form, isLoading, onSubmit} = useVisaManagementForm({visaId: id});
+	const backRoute = getRouteWithLocale({
+		route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
+	});
 
 	return (
 		<Stack>
-			<KbBackWithTitle title={t('update_visa')} withBack={true} />
+			<KbBackWithTitle
+				title={t('update_visa')}
+				withBack={true}
+				route={backRoute}
+			/>
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 					<KbListPrimaryCard>
