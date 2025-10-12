@@ -6,6 +6,8 @@ import {usePermissionsForm} from '@settings/_lib/hooks/user-roles/use-permission
 import {PermissionsForm} from '@settings/_lib/components/user-roles/permissions-form';
 import {useParams} from 'next/navigation';
 import {KbBackWithTitle} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back-with-title/kb-back-with-title';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const UpdateRolePage = (): ReactNode => {
 	const {id} = useParams();
@@ -22,9 +24,17 @@ const UpdateRolePage = (): ReactNode => {
 		id: id as string
 	});
 
+	const backRoute = getRouteWithLocale({
+		route: SETTINGS_ROUTES.USER_ROLES
+	});
+
 	return (
 		<>
-			<KbBackWithTitle title={t('update_role')} withBack />
+			<KbBackWithTitle
+				title={t('update_role')}
+				withBack
+				route={backRoute}
+			/>
 			<PermissionsForm
 				form={form}
 				permissions={getPermissionCategories}
