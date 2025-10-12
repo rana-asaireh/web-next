@@ -1,4 +1,4 @@
-import {IconPlus, IconFileExcel} from '@tabler/icons-react';
+import {IconCirclePlusFilled, IconFileExcel} from '@tabler/icons-react';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
@@ -20,7 +20,7 @@ export const getAddNewVisaButtonSchema = ({
 	return {
 		label: t('create_new_visa_button'),
 		fullWidth: true,
-		leftSection: <IconPlus size={20} stroke={2} />,
+		leftSection: <IconCirclePlusFilled size={20} stroke={2} />,
 		size: 'lg'
 	};
 };

@@ -146,11 +146,6 @@ export interface IVisaManagementModalProviderProps {
 	children: ReactNode;
 }
 
-export interface IUseVisaExportOptions {
-	searchQuery?: string;
-	searchFilter?: string;
-}
-
 export interface IExportResponse {
 	fileKey: string;
 }

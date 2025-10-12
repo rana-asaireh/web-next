@@ -10,24 +10,16 @@ import {useTranslations} from 'next-intl';
 
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {IVisaManagementHeaderProps} from '@settings/_lib/models/visa-management.interface';
-import {VISA_MANAGEMENT_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.visa-management.permissions';
+import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
 import useVisaExport from '@settings/_lib/hooks/visa-management/use-visa-export';
-import {useSearchParams} from 'next/navigation';
-import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const VisaManagementHeaderButtons = ({
 	onClickAddButton
 }: IVisaManagementHeaderProps): React.ReactNode => {
 	const t = useTranslations('settings_visa_management');
-	const searchParams = useSearchParams();
-
-	const searchQuery = searchParams.get('term') || '';
-	const initialFilter = searchParams.get('filter') || 'active';
-	const {isLoadingExport, exportToExcel} = useVisaExport({
-		searchQuery,
-		searchFilter: initialFilter
-	});
+	const {isLoadingExport, exportToExcel} = useVisaExport();
 
 	return (
 		<Flex

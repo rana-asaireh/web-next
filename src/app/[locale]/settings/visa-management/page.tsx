@@ -61,6 +61,7 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 				totalDocs={docs?.length}
 				contentLoading={<VisaManagementListLoading />}
 				numberOfRightActions={3}
+				searchCustomConfigs={{customSearchKey: 'visa_number'}}
 			>
 				<VisaManagementList
 					visaManagementListData={visaManagementListData}
