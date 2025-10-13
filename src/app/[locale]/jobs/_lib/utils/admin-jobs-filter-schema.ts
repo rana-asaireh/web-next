@@ -95,15 +95,31 @@ export const getJobsStatusOptions = ({
 }): IKbOption[] => {
 	return [
 		{id: 'all', value: 'null', label: t('all')},
-		{
-			id: 'published',
-			value: getJobStatusId({jobStatus, statusName: 'Published'}) ?? '',
-			label: t('published')
-		},
-		{
-			id: 'expired',
-			value: getJobStatusId({jobStatus, statusName: 'Expired'}) ?? '',
-			label: t('expired')
-		}
+		...(getJobStatusId({jobStatus, statusName: 'Draft'})
+			? [
+				{
+					id: 'published',
+					value:
+							getJobStatusId({
+								jobStatus,
+								statusName: 'Published'
+							}) ?? '',
+					label: t('published')
+				}
+			]
+			: []),
+		...(getJobStatusId({jobStatus, statusName: 'Draft'})
+			? [
+				{
+					id: 'expired',
+					value:
+							getJobStatusId({
+								jobStatus,
+								statusName: 'Expired'
+							}) ?? '',
+					label: t('expired')
+				}
+			]
+			: [])
 	];
 };
