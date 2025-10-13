@@ -37,14 +37,6 @@ interface IFrequencyStartData {
 	value: string | number;
 	unit: string | number;
 }
-export interface IReminderFormBody {
-	_id?: string;
-	action: string;
-	limit: string;
-	enabled: boolean;
-	frequency: IFrequencyStartData;
-	start_from: IFrequencyStartData;
-}
 
 export interface IReminderData {
 	remindersData: IReminderReturns | undefined;
@@ -63,7 +55,7 @@ export interface IReminderData {
 	openModal: () => void;
 	onSubmit: SubmitHandler<IReminder>;
 	initialValues?: IReminder;
-	getActionsList: ({actionId}: {actionId: string}) => void;
+	getRemindersActionsList: ({actionId}: {actionId: string}) => void;
 	selectedAction?: IActionData;
 }
 
@@ -73,12 +65,12 @@ export interface IReminderFormModalProps {
 	onSubmit: SubmitHandler<IReminder>;
 	initialValues?: IReminder;
 	isSubmitting: boolean;
-	getActionsList: ({actionId}: {actionId: string}) => void;
+	getRemindersActionsList: ({actionId}: {actionId: string}) => void;
 	selectedAction?: IActionData;
 }
 export interface IReminderFormModal {
 	initialValues?: IReminder;
-	getActionsList: ({actionId}: {actionId: string}) => void;
+	getRemindersActionsList: ({actionId}: {actionId: string}) => void;
 	selectedAction?: IActionData;
 	opened: boolean;
 }

@@ -42,14 +42,5 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canViewRemindersSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_LIST]
-	}),
-	canCreateRemindersSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_CREATE]
-	}),
-	canDeleteRemindersSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_DELETE]
-	}),
-	canUpdateRemindersSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_UPDATE]
 	})
 };

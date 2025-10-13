@@ -5,7 +5,7 @@ import React from 'react';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {Box} from '@mantine/core';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 export const RemindersHeaderActions = ({
 	handleCreate
@@ -18,7 +18,7 @@ export const RemindersHeaderActions = ({
 	return (
 		<Box w={{base: '100%', md: 'auto'}}>
 			<KbProtected
-				{...SETTINGS_OFFERS_PERMISSIONS.canCreateRemindersSettingsPage()}
+				{...SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()}
 			>
 				<KbButton
 					schema={{

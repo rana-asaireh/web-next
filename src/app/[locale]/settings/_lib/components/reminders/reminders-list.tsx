@@ -3,7 +3,7 @@ import {SimpleGrid} from '@mantine/core';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import React from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {useReminders} from '@settings/_lib/hooks/use-reminders';
+import {useReminders} from '@settings/_lib/hooks/reminders/use-reminders';
 import {IconBell} from '@tabler/icons-react';
 import {formatDate} from '@bloovo/web-core/utils';
 import {IReminder} from '@settings/_lib/models/reminders.interface';
@@ -26,7 +26,7 @@ export const RemindersList = (): React.ReactElement => {
 		isSubmitting,
 		onSubmit,
 		initialValues,
-		getActionsList,
+		getRemindersActionsList,
 		selectedAction
 	} = useReminders();
 	const locale = useLocale();
@@ -86,7 +86,7 @@ export const RemindersList = (): React.ReactElement => {
 				onSubmit={onSubmit}
 				isSubmitting={isSubmitting}
 				initialValues={initialValues}
-				getActionsList={getActionsList}
+				getRemindersActionsList={getRemindersActionsList}
 				selectedAction={selectedAction}
 			/>
 		</>

@@ -3,14 +3,13 @@
 import {useState} from 'react';
 import {useSWRConfig} from 'swr';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {REMINDERS_API_LINKS} from '../constants/api';
+import {REMINDERS_API_LINKS} from '../../constants/api';
 import {
 	IActionData,
 	IReminder,
 	IReminderData,
 	IReminderReturns
 } from '@settings/_lib/models/reminders.interface';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useDisclosure} from '@mantine/hooks';
 import {
 	kbFetch,
@@ -20,6 +19,7 @@ import {
 import {useTranslations} from 'next-intl';
 import {Errors} from '@bloovo/web-core/models';
 import {useSearchParams} from 'next/navigation';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 export const useReminders = (): IReminderData => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,7 +42,7 @@ export const useReminders = (): IReminderData => {
 		url: `${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
 	});
 
-	const {data: actionList} = useKbFetch<IActionData[]>({
+	const {data: remindersActionList} = useKbFetch<IActionData[]>({
 		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
 	});
 
@@ -116,20 +116,21 @@ export const useReminders = (): IReminderData => {
 		}
 	};
 
-	const getActionsList = async ({actionId}: {actionId: string}) => {
+	const getRemindersActionsList = async ({actionId}: {actionId: string}) => {
 		setSelectedAction(
-			actionList?.find((action) => action._id === actionId) || undefined
+			remindersActionList?.find((action) => action._id === actionId) ||
+				undefined
 		);
 	};
 	const remindersRequiredPermissions = {
 		add:
-			SETTINGS_OFFERS_PERMISSIONS.canCreateRemindersSettingsPage()
+			SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()
 				.requiredPermissions || [],
 		deleteRestore:
-			SETTINGS_OFFERS_PERMISSIONS.canDeleteRemindersSettingsPage()
+			SETTINGS_REMINDERS_PERMISSIONS.canDeleteRemindersSettingsPage()
 				.requiredPermissions || [],
 		edit:
-			SETTINGS_OFFERS_PERMISSIONS.canUpdateRemindersSettingsPage()
+			SETTINGS_REMINDERS_PERMISSIONS.canUpdateRemindersSettingsPage()
 				.requiredPermissions || []
 	};
 
@@ -149,7 +150,7 @@ export const useReminders = (): IReminderData => {
 		openModal,
 		onSubmit,
 		initialValues,
-		getActionsList,
+		getRemindersActionsList,
 		selectedAction
 	};
 };

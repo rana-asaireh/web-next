@@ -3,12 +3,12 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 /**
- * Checks if the user is allowed to access settings-security based on path and user details.
- * @param {object} params - The parameters including path and user.
- * @returns {boolean} - Returns true if the user is allowed to access settings-security.
+ * Checks if the user is allowed to access reminder settings based on user details.
+ *  @param {object} params - The parameters including user.
+ *  @returns {boolean} - Returns true if the user is allowed to access reminder settings.
  */
 
-export const isAllowedToReminders = ({
+export const isAllowedToAccessReminders = ({
 	user
 }: {
 	user: IUserFullData;

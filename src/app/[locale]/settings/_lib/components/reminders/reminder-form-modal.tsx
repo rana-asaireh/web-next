@@ -6,10 +6,10 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Box, Grid, GridCol, ScrollArea} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {IReminderFormModalProps} from '@settings/_lib/models/reminders.interface';
-import {useReminderFormModal} from '@settings/_lib/hooks/use-reminder-form-modal';
+import {useReminderFormModal} from '@settings/_lib/hooks/reminders/use-reminder-form-modal';
 import {renderSchemaGroup} from '@settings/_lib/components/reminders/render-schema-group';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 export const ReminderFormModal = ({
 	opened,
@@ -17,7 +17,7 @@ export const ReminderFormModal = ({
 	onSubmit,
 	initialValues,
 	isSubmitting,
-	getActionsList,
+	getRemindersActionsList,
 	selectedAction
 }: IReminderFormModalProps): React.ReactElement => {
 	const t = useTranslations('reminders');
@@ -32,7 +32,7 @@ export const ReminderFormModal = ({
 		startFromSchema
 	} = useReminderFormModal({
 		initialValues,
-		getActionsList,
+		getRemindersActionsList,
 		selectedAction,
 		opened
 	});
@@ -40,7 +40,7 @@ export const ReminderFormModal = ({
 	return (
 		<KbModal
 			allowedUserTypes={
-				SETTINGS_OFFERS_PERMISSIONS.canCreateRemindersSettingsPage()
+				SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()
 					.allowedUserTypes || []
 			}
 			modalSchema={{

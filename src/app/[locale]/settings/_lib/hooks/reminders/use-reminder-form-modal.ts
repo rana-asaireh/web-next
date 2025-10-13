@@ -17,7 +17,7 @@ import {prepareFormData} from '@bloovo/web-core/utils';
 
 export const useReminderFormModal = ({
 	initialValues,
-	getActionsList,
+	getRemindersActionsList,
 	selectedAction,
 	opened
 }: IReminderFormModal): IReminderFormModalReturns => {
@@ -35,10 +35,13 @@ export const useReminderFormModal = ({
 	];
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const lang = local.toUpperCase() as LANGUAGES_ABBREVIATION;
-
 	const methods = useZodForm<IReminder>({
 		inputSchema
 	});
+	const title = initialValues ? t('update_reminder') : t('set_reminder');
+	const submitLabel = initialValues ? t('save_changes') : t('submit');
+	const selectedActionId = methods.watch('action');
+
 	useEffect(() => {
 		if (initialValues) {
 			prepareFormData(initialValues, local, '');
@@ -48,12 +51,10 @@ export const useReminderFormModal = ({
 			methods.reset({});
 		}
 	}, [initialValues, local, methods, opened]);
-	const title = initialValues ? t('update_reminder') : t('set_reminder');
-	const submitLabel = initialValues ? t('save_changes') : t('submit');
-	const selectedActionId = methods.watch('action');
+
 	useEffect(() => {
-		getActionsList({actionId: String(selectedActionId)});
-	}, [getActionsList, selectedActionId]);
+		getRemindersActionsList({actionId: String(selectedActionId)});
+	}, [getRemindersActionsList, selectedActionId]);
 
 	return {
 		title,
