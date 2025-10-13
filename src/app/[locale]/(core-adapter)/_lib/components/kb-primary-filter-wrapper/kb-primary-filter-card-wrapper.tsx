@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-	IKbPrimaryFiltersSchema,
-	PrimaryFilterCardWrapper
-} from '@bloovo/web-core/ui';
+import {InputSchema, PrimaryFilterCardWrapper} from '@bloovo/web-core/ui';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
@@ -28,7 +25,7 @@ export const KbPrimaryFilterCardWrapper = ({
 	searchParamsUrl,
 	updateOnSubmit
 }: {
-	filterSchema: IKbPrimaryFiltersSchema[];
+	filterSchema: InputSchema[];
 	apiLink: string;
 	searchParamsUrl: Record<string, string | string[]>;
 	updateOnSubmit?: boolean;
