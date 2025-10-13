@@ -35,7 +35,6 @@ const DefaultLookupsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
-			searchCustomConfigs={{customSearchKey: 'search'}}
 			numberOfCards={30}
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{

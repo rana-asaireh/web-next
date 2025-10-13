@@ -1,4 +1,4 @@
-import {Divider, NavLink, Text} from '@mantine/core';
+import {Divider, NavLink, Text, useMantineTheme} from '@mantine/core';
 import classes from '@theme/_lib/components/kb-main-layout/styles/kb-main-layout.module.css';
 import {NavLinkItemProps} from '../models/kb-main-layout.interface';
 import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-side-nav-layout';
@@ -6,8 +6,6 @@ import useKbMainLayoutNavigation from '@theme/_lib/components/kb-main-layout/hoo
 import React from 'react';
 import {IconMinus, IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {PRIMARY_COLOR} from '@theme/_lib/utils/theme.constant';
 
 const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 	label,
@@ -22,8 +20,8 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 	routesToActivate,
 	depth = 0
 }) => {
-	const {settings} = useWebsiteSettings();
-	const primaryColor = settings?.primary_color || PRIMARY_COLOR;
+	const theme = useMantineTheme();
+	const primaryColor = theme.colors.primary[5];
 	const {isDropdownOpen, handleNavLinksRouting, isActive} =
 		useKbMainLayoutNavigation({
 			subItems,

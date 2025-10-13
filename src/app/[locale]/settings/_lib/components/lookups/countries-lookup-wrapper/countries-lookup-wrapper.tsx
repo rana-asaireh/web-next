@@ -94,7 +94,7 @@ const CountriesLookupWrapper = ({
 			<SimpleGrid cols={{base: 1, lg: 2}}>
 				<CustomLookupListWrapper
 					title={leftTitle}
-					customSearchKey="search"
+					customSearchKey="term"
 					searchParams={searchParams}
 					requiredPermissions={PERMISSIONS}
 					withActions={withActions}

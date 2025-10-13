@@ -120,7 +120,7 @@ const useCountryDependentLookups = ({
 		remapParam({
 			params,
 			key: customSearchKey as string,
-			targetKey: 'search'
+			targetKey: 'term'
 		});
 
 		// remap customStatusKey -> record_status

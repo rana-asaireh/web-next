@@ -325,9 +325,9 @@ export const CITIES_LOOKUP_KEY = 'cities';
 
 export const LOOKUPS_QUERY_REPLACEMENT_KEYS: Record<string, string> = {
 	universities_page: 'page',
-	universities_search: 'search',
+	universities_search: 'term',
 	universities_status: 'record_status',
 	cities_page: 'page',
-	cities_search: 'search',
+	cities_search: 'term',
 	cities_status: 'record_status'
 };
