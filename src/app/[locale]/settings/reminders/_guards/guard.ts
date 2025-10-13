@@ -1,6 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 /**
  * Checks if the user is allowed to access reminder settings based on user details.
@@ -16,7 +16,7 @@ export const isAllowedToAccessReminders = ({
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions} =
-			SETTINGS_OFFERS_PERMISSIONS.canViewRemindersSettingsPage() || {};
+			SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings() || {};
 
 		return (
 			!!requiredPermissions &&

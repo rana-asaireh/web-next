@@ -17,6 +17,7 @@ export interface IReminder extends IKbListCardItem {
 	title: string;
 	_id: string;
 	created_at: string;
+	deleted: boolean;
 }
 
 export interface IActionData {

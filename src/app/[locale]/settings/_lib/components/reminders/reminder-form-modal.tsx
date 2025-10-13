@@ -62,8 +62,8 @@ export const ReminderFormModal = ({
 					onSubmit={methods.handleSubmit(onSubmit)}
 					style={{
 						overflow: 'hidden',
-						maxHeight: '500px',
-						height: '500px'
+						maxHeight: '60vh',
+						height: '60vh'
 					}}
 				>
 					<ScrollArea

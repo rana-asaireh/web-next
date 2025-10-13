@@ -30,6 +30,7 @@ import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.pe
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -420,7 +421,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('reminders'),
 			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.REMINDERS}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.REMINDERS],
-			...SETTINGS_OFFERS_PERMISSIONS.canViewRemindersSettingsPage()
+			...SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings()
 		},
 		{
 			label: t('extra_fields_menu_item'),

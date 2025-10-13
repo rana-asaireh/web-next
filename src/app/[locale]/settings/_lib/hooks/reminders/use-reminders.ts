@@ -127,10 +127,10 @@ export const useReminders = (): IReminderData => {
 			SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()
 				.requiredPermissions || [],
 		deleteRestore:
-			SETTINGS_REMINDERS_PERMISSIONS.canDeleteRemindersSettingsPage()
+			SETTINGS_REMINDERS_PERMISSIONS.canDeleteRemindersSettings()
 				.requiredPermissions || [],
 		edit:
-			SETTINGS_REMINDERS_PERMISSIONS.canUpdateRemindersSettingsPage()
+			SETTINGS_REMINDERS_PERMISSIONS.canUpdateRemindersSettings()
 				.requiredPermissions || []
 	};
 

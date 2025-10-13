@@ -10,7 +10,7 @@ import {IReminder} from '@settings/_lib/models/reminders.interface';
 import {RemindersHeaderActions} from '@settings/_lib/components/reminders/reminders-header-actions';
 import {ReminderFormModal} from '@settings/_lib/components/reminders/reminder-form-modal';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 export const RemindersList = (): React.ReactElement => {
 	const t = useTranslations('reminders');
@@ -55,12 +55,11 @@ export const RemindersList = (): React.ReactElement => {
 								...item,
 								name: item?.action?.translations?.[lang]
 									?.action,
-								canDeleted: true,
-								canRestore: false
+								canDeleted: !item?.deleted
 							}}
 							key={item._id}
 							allowedUserTypes={
-								SETTINGS_OFFERS_PERMISSIONS.canViewRemindersSettingsPage()
+								SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings()
 									.allowedUserTypes!
 							}
 							onClickDeleteButton={() =>

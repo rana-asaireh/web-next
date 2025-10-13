@@ -39,8 +39,5 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
-	}),
-	canViewRemindersSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_LIST]
 	})
 };
