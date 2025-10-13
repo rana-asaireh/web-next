@@ -59,7 +59,7 @@
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
 	},
-	"settings_visa_management":{
+	"visa_management":{
 			"title": "إدارة التأشيرات",
 			"create_new_visa": "إنشاء تأشيرة جديدة",
 			"create_new_visa_button": "إنشاء جديد",

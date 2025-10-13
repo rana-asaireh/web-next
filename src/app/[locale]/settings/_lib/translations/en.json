@@ -61,7 +61,7 @@
 		"admin_access_request_accepted": "Admin access request accepted successfully!",
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
 	},
-	"settings_visa_management":{
+	"visa_management":{
 		"title": "Visa Management",
 		"create_new_visa": "Create New Visa",
 		"create_new_visa_button": "Create New",

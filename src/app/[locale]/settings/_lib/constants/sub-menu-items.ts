@@ -422,7 +422,7 @@ export const getSettingsSideMenuLinks = ({
 				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
 				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
 			],
-			...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsPage()
+			...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()
 		},
 		{
 			label: t('reminders'),

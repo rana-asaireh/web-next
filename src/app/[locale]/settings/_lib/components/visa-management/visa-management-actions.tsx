@@ -58,7 +58,7 @@ const VisaManagementActions = ({
 			)}
 			{!deleted && (
 				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsPage()}
+					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()}
 				>
 					<KbCardActionButton
 						wrapperSize="35px"

@@ -4,14 +4,16 @@ import {use} from 'react';
 import {Flex, Stack} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
-import VisaManagementForm from '@settings/_lib/components/visa-management/visa-management-form/visa-management-form';
+import VisaManagementForm from '@settings/_lib/components/visa-management/visa-management-form';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useVisaManagementForm} from '@settings/_lib/hooks/visa-management/use-visa-management-form';
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../../_lib/constants/routes.constants';
+import {VISA_MANAGEMENT_PERMISSIONS} from '../../../_lib/permissions/settings.visa-management.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const VisaManagementUpdatePage = ({
 	params
@@ -19,7 +21,7 @@ const VisaManagementUpdatePage = ({
 	params: Promise<{id: string}>;
 }): React.ReactNode => {
 	const {id} = use(params);
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 	const {form, isLoading, onSubmit} = useVisaManagementForm({visaId: id});
 	const backRoute = getRouteWithLocale({
 		route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
@@ -37,20 +39,26 @@ const VisaManagementUpdatePage = ({
 					<KbListPrimaryCard>
 						<VisaManagementForm />
 					</KbListPrimaryCard>
-					<Flex justify="flex-end" mt="md">
-						<KbButton
-							schema={{
-								label: t('update'),
-								type: 'submit',
-								isLoading:
-									isLoading || form.formState.isSubmitting,
-								disabled:
-									isLoading || form.formState.isSubmitting,
-								fullWidth: false,
-								size: 'lg'
-							}}
-						/>
-					</Flex>
+					<KbProtected
+						{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()}
+					>
+						<Flex justify="flex-end" mt="md">
+							<KbButton
+								schema={{
+									label: t('update'),
+									type: 'submit',
+									isLoading:
+										isLoading ||
+										form.formState.isSubmitting,
+									disabled:
+										isLoading ||
+										form.formState.isSubmitting,
+									fullWidth: false,
+									size: 'lg'
+								}}
+							/>
+						</Flex>
+					</KbProtected>
 				</form>
 			</FormProvider>
 		</Stack>

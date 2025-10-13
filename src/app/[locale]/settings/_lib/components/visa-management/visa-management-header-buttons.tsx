@@ -7,7 +7,6 @@ import {
 	getExportToExcelButtonSchema
 } from '@settings/_lib/utils/visa-management-schema';
 import {useTranslations} from 'next-intl';
-
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {IVisaManagementHeaderProps} from '@settings/_lib/models/visa-management.interface';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
@@ -18,7 +17,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 const VisaManagementHeaderButtons = ({
 	onClickAddButton
 }: IVisaManagementHeaderProps): React.ReactNode => {
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 	const {isLoadingExport, exportToExcel} = useVisaExport();
 
 	return (
@@ -27,7 +26,6 @@ const VisaManagementHeaderButtons = ({
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
-			mb="sm"
 			w="100%"
 		>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">

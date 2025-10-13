@@ -1,10 +1,12 @@
+import {USER_TYPE} from '@/app/[locale]/(users)/_lib/models/user.enum';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const VISA_MANAGEMENT_PERMISSIONS = {
-	canViewVisaManagementSettingsPage: (): IKbProtectedItem => {
+	canViewVisaManagementSettingsDetails: (): IKbProtectedItem => {
 		return {
-			requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST]
+			requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST],
+			allowedUserTypes: [USER_TYPE.ADMIN]
 		};
 	},
 	canViewVisaManagementCreate: (): IKbProtectedItem => {

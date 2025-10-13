@@ -27,7 +27,7 @@ export const useVisaManagementForm = ({
 	onSubmit: (data: IVisaFormData) => Promise<void>;
 } => {
 	const router = useRouter();
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 	const [isLoading, setIsLoading] = useState(false);
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 
@@ -105,6 +105,13 @@ export const useVisaManagementForm = ({
 		[t]
 	);
 
+	const redirectToVisaManagementList = () => {
+		const redirectUrl = getRouteWithLocale({
+			route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
+		});
+		router.push(redirectUrl);
+	};
+
 	const onSubmit = useCallback(
 		async (data: IVisaFormData): Promise<void> => {
 			setIsLoading(true);
@@ -117,11 +124,7 @@ export const useVisaManagementForm = ({
 					keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST]
 				});
 
-				// Redirect to list page
-				const redirectUrl = getRouteWithLocale({
-					route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
-				});
-				router.push(redirectUrl);
+				redirectToVisaManagementList();
 			} finally {
 				setIsLoading(false);
 			}

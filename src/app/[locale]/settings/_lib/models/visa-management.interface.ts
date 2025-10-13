@@ -1,6 +1,5 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IElasticResponse} from '@bloovo/web-core/ui';
-import {ReactNode} from 'react';
 
 export interface IDropdownListItem {
 	_id: string;
@@ -14,17 +13,6 @@ export interface IUser {
 	first_name: string;
 	last_name: string;
 	email: string;
-}
-
-export interface IVisaManagementItem {
-	visa_number: number;
-	visa_job: string;
-	allowed_nationality: IDropdownListItem[];
-	allowed_country: string;
-	visa_end_date: string;
-	visa_issue_date: string;
-	visa_status: boolean;
-	notes?: string;
 }
 
 export interface IVisaJob {
@@ -52,13 +40,6 @@ export interface IVisaManagementItemGetModel {
 
 export interface IVisaManagementList extends IElasticResponse {
 	docs: IVisaManagementItemGetModel[];
-}
-
-export interface IVisaManagementFilters {
-	page?: number;
-	visa_number?: string;
-	status?: string;
-	limit?: number;
 }
 
 export interface IVisaManagementActionsProps {
@@ -140,10 +121,6 @@ export interface IVisaManagementModalContextType {
 	closeDeleteModal: () => void;
 	closeRestoreModal: () => void;
 	closeViewDetailsModal: () => void;
-}
-
-export interface IVisaManagementModalProviderProps {
-	children: ReactNode;
 }
 
 export interface IExportResponse {

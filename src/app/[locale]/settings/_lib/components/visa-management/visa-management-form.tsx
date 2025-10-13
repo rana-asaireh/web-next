@@ -4,7 +4,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-schema';
 
 const VisaManagementForm = (): React.ReactNode => {
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 
 	const visaManagementFormSchema = getVisaManagementFormSchema({t});
 

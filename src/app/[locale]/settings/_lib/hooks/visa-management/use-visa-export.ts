@@ -11,9 +11,7 @@ export const useVisaExport = (): {
 	exportToExcel: () => Promise<void>;
 } => {
 	const [isLoadingExport, setIsLoadingExport] = useState(false);
-
 	const searchParams = useSearchParams();
-
 	const searchQuery = searchParams.get('visa_number') || '';
 	const searchFilter = searchParams.get('filter') || 'active';
 
@@ -36,7 +34,7 @@ export const useVisaExport = (): {
 					fileApiConfig: FILE_API_CONFIG
 				});
 				if (fileUrl) {
-					downloadFile({
+					await downloadFile({
 						fileUrl: fileUrl as string,
 						fileName
 					});

@@ -15,7 +15,7 @@ const VisaManagementItem = ({
 	openRestoreModal,
 	openViewDetailsModal
 }: IVisaManagementItemProps): React.ReactNode => {
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 	const theme = useMantineTheme();
 	// Schema for visa details to avoid duplication
 	const visaDetailsSchema = getVisaBasicInfoSchema({t, visaItem});

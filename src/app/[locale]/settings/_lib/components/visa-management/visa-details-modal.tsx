@@ -11,12 +11,12 @@ import {
 import {useTranslations} from 'next-intl';
 import {IconWorld} from '@tabler/icons-react';
 import {KbModal} from '@bloovo/web-core/ui';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IVisaDetailsModalProps} from '@settings/_lib/models/visa-management.interface';
-import VisaManagementItemText from '../visa-management-item/visa-management-item-text';
+import VisaManagementItemText from './visa-management-item-text';
 import {getVisaDetailsSchema} from '@settings/_lib/utils/visa-management-schema';
 import VisaDetailsModalFooter from './visa-details-modal-footer';
 import {useLocale} from 'next-intl';
+import {VISA_MANAGEMENT_PERMISSIONS} from '../../permissions/settings.visa-management.permissions';
 
 const VisaDetailsModal = ({
 	opened,
@@ -24,7 +24,7 @@ const VisaDetailsModal = ({
 	visaItem,
 	setOpened
 }: IVisaDetailsModalProps): React.ReactNode => {
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 	const theme = useMantineTheme();
 	const locale = useLocale();
 	const visaDetailsSchema = getVisaDetailsSchema({t, visaItem, locale});
@@ -39,7 +39,10 @@ const VisaDetailsModal = ({
 			}}
 			opened={opened}
 			setOpened={setOpened}
-			allowedUserTypes={[USER_TYPE.ADMIN]}
+			allowedUserTypes={
+				VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()
+					.allowedUserTypes ?? []
+			}
 			onCloseModal={onClose}
 		>
 			<Grid>

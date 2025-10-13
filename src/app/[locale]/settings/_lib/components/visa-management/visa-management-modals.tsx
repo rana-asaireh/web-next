@@ -19,7 +19,7 @@ const VisaManagementModals = ({
 	deleteVisa,
 	loading
 }: IVisaManagementModalsProps): React.ReactNode => {
-	const t = useTranslations('settings_visa_management');
+	const t = useTranslations('visa_management');
 
 	if (!selectedVisa) return null;
 

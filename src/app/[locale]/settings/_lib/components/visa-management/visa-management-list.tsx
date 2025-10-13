@@ -1,7 +1,7 @@
 'use client';
 
 import {SimpleGrid} from '@mantine/core';
-import VisaManagementItem from '../visa-management-item/visa-management-item';
+import VisaManagementItem from './visa-management-item';
 import {IVisaManagementListProps} from '@settings/_lib/models/visa-management.interface';
 
 const VisaManagementList = ({
