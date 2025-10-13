@@ -1,5 +1,9 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse} from '@bloovo/web-core/ui';
+import {
+	IElasticResponse,
+	IKbListSecondaryCardActions
+} from '@bloovo/web-core/ui';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 export interface IDropdownListItem {
 	_id: string;
@@ -44,8 +48,6 @@ export interface IVisaManagementList extends IElasticResponse {
 
 export interface IVisaManagementActionsProps {
 	visaItem: IVisaManagementItemGetModel;
-	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
-	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
 	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
 }
 
@@ -55,16 +57,10 @@ export interface IVisaManagementHeaderProps {
 
 export interface IVisaManagementItemProps {
 	visaItem: IVisaManagementItemGetModel;
-	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
-	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
-	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
 }
 
 export interface IVisaManagementListProps {
 	visaManagementListData: IVisaManagementList | undefined;
-	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
-	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
-	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
 }
 
 export interface IVisaDetailsModalProps {
@@ -111,15 +107,9 @@ export interface IVisaDetailItem {
 }
 
 export interface IVisaManagementModalContextType {
-	showDeleteModal: boolean;
-	showRestoreModal: boolean;
 	showViewDetailsModal: boolean;
 	selectedVisa: IVisaManagementItemGetModel | null;
-	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
-	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
 	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
-	closeDeleteModal: () => void;
-	closeRestoreModal: () => void;
 	closeViewDetailsModal: () => void;
 }
 
@@ -132,20 +122,40 @@ export interface IVisaDetailsModalFooterProps {
 }
 
 export interface IVisaManagementModalsProps {
-	showDeleteModal: boolean;
-	showRestoreModal: boolean;
 	showViewDetailsModal: boolean;
 	selectedVisa: IVisaManagementItemGetModel | null;
-	closeDeleteModal: () => void;
-	closeRestoreModal: () => void;
 	closeViewDetailsModal: () => void;
-	openDeleteModal: (visa: IVisaManagementItemGetModel) => void;
-	openRestoreModal: (visa: IVisaManagementItemGetModel) => void;
 	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
-	deleteVisa: (params: {
-		visaId: string;
-		restore?: boolean;
-		t: ITranslateFunction;
-	}) => Promise<void>;
-	loading: boolean;
+}
+
+// Hook interfaces moved from use-visa-management-actions.ts
+export interface IUseVisaManagementActionsParams {
+	visaItem: IVisaManagementItemGetModel;
+}
+
+export interface IUseVisaManagementActionsReturn {
+	actionsItem: IKbListSecondaryCardActions['item'];
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	allowedUserTypes: string[];
+	hasPermission: ({
+		requiredPermissions
+	}: {
+		requiredPermissions: string[];
+	}) => boolean;
+	isAllowedUserTypeToPerformAction: ({
+		userTypes
+	}: {
+		userTypes: string[];
+	}) => boolean;
+	t: ITranslateFunction;
+	handleClickEdit: () => void;
+	handleClickDeleteOrRestore: (
+		actionType: 'delete' | 'restore'
+	) => Promise<void>;
+	showViewButton: boolean;
+	viewDetailsPermission: IKbProtectedItem;
 }

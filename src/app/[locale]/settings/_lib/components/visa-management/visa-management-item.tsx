@@ -8,17 +8,21 @@ import VisaManagementActions from './visa-management-actions';
 import VisaManagementItemText from './visa-management-item-text';
 import {getVisaBasicInfoSchema} from '@settings/_lib/utils/visa-management-schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import VisaManagementModals from './visa-management-modals';
+import {useVisaManagementModal} from '@settings/_lib/hooks/visa-management/use-visa-management-modal';
 
 const VisaManagementItem = ({
-	visaItem,
-	openDeleteModal,
-	openRestoreModal,
-	openViewDetailsModal
+	visaItem
 }: IVisaManagementItemProps): React.ReactNode => {
 	const t = useTranslations('visa_management');
 	const theme = useMantineTheme();
-	// Schema for visa details to avoid duplication
 	const visaDetailsSchema = getVisaBasicInfoSchema({t, visaItem});
+	const {
+		showViewDetailsModal,
+		selectedVisa,
+		closeViewDetailsModal,
+		openViewDetailsModal
+	} = useVisaManagementModal();
 
 	return (
 		<KbListPrimaryCard>
@@ -51,12 +55,18 @@ const VisaManagementItem = ({
 
 					<VisaManagementActions
 						visaItem={visaItem}
-						openDeleteModal={openDeleteModal}
-						openRestoreModal={openRestoreModal}
 						openViewDetailsModal={openViewDetailsModal}
 					/>
 				</Flex>
 			</Flex>
+			{selectedVisa?._id === visaItem._id && (
+				<VisaManagementModals
+					showViewDetailsModal={showViewDetailsModal}
+					selectedVisa={selectedVisa}
+					closeViewDetailsModal={closeViewDetailsModal}
+					openViewDetailsModal={openViewDetailsModal}
+				/>
+			)}
 		</KbListPrimaryCard>
 	);
 };

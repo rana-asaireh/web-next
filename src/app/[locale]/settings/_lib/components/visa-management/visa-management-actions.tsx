@@ -1,65 +1,69 @@
 'use client';
 
 import {Flex} from '@mantine/core';
-import {KbCardActionButton} from '@bloovo/web-core/ui';
-import {IconEye, IconEdit, IconTrash, IconRotate} from '@tabler/icons-react';
+import {IconEye} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
-import {IVisaManagementActionsProps} from '@settings/_lib/models/visa-management.interface';
-import {VISA_MANAGEMENT_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.visa-management.permissions';
+import {
+	KbCardActionButton,
+	KbListSecondaryCardActions
+} from '@bloovo/web-core/ui';
+import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {useVisaManagementActions} from '@settings/_lib/hooks/visa-management/use-visa-management-actions';
+import {IVisaManagementActionsProps} from '@settings/_lib/models/visa-management.interface';
 
 const VisaManagementActions = ({
 	visaItem,
-	openDeleteModal,
-	openRestoreModal,
 	openViewDetailsModal
 }: IVisaManagementActionsProps): React.ReactNode => {
-	const {navigateToEdit} = useVisaManagement({});
-	const {_id, deleted} = visaItem;
+	const {
+		actionsItem,
+		requiredPermissions,
+		allowedUserTypes,
+		hasPermission,
+		isAllowedUserTypeToPerformAction,
+		t,
+		handleClickEdit,
+		handleClickDeleteOrRestore,
+		showViewButton,
+		viewDetailsPermission
+	} = useVisaManagementActions({visaItem});
 
 	return (
 		<Flex gap="xs" justify="flex-start">
-			{!deleted && (
-				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()}
-				>
-					<KbCardActionButton
-						wrapperSize="35px"
-						color={LAYOUT_COLORS.BLACK}
-						icon={IconEdit}
-						onClick={() => navigateToEdit(_id)}
-					/>
-				</KbProtected>
-			)}
-			{!deleted && (
-				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete()}
-				>
-					<KbCardActionButton
-						wrapperSize="35px"
-						color={LAYOUT_COLORS.DANGER_4}
-						icon={IconTrash}
-						onClick={() => openDeleteModal(visaItem)}
-					/>
-				</KbProtected>
-			)}
-			{deleted && (
-				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete()}
-				>
-					<KbCardActionButton
-						wrapperSize="35px"
-						color={LAYOUT_COLORS.BLACK}
-						icon={IconRotate}
-						onClick={() => openRestoreModal(visaItem)}
-					/>
-				</KbProtected>
-			)}
-			{!deleted && (
-				<KbProtected
-					{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()}
-				>
+			<KbListSecondaryCardActions
+				requiredPermissions={requiredPermissions}
+				allowedUserTypes={allowedUserTypes}
+				item={actionsItem}
+				t={t}
+				hasPermission={hasPermission}
+				isAllowedUserTypeToPerformAction={
+					isAllowedUserTypeToPerformAction
+				}
+				onClickEditButton={() => handleClickEdit()}
+				onClickDeleteButton={({actionType}) =>
+					handleClickDeleteOrRestore(
+						actionType as 'delete' | 'restore'
+					)
+				}
+				actionsModalSchema={{
+					footer: (modalProps) => (
+						<KbModalFooter
+							{...modalProps}
+							modalSchema={{
+								...modalProps.modalSchema,
+								type: 'danger'
+							}}
+						/>
+					)
+				}}
+				actionButtonsSchema={{
+					wrapperSize: '35px',
+					iconSize: 17
+				}}
+			/>
+			{showViewButton && (
+				<KbProtected {...viewDetailsPermission}>
 					<KbCardActionButton
 						wrapperSize="35px"
 						color={LAYOUT_COLORS.BLACK}

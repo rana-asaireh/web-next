@@ -5,10 +5,7 @@ import VisaManagementItem from './visa-management-item';
 import {IVisaManagementListProps} from '@settings/_lib/models/visa-management.interface';
 
 const VisaManagementList = ({
-	visaManagementListData,
-	openDeleteModal,
-	openRestoreModal,
-	openViewDetailsModal
+	visaManagementListData
 }: IVisaManagementListProps): React.ReactNode => {
 	const {docs: visaItemsDocs} = visaManagementListData || {
 		docs: [],
@@ -20,13 +17,7 @@ const VisaManagementList = ({
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 			{visaItemsDocs?.map((visa) => (
-				<VisaManagementItem
-					key={visa._id}
-					visaItem={visa}
-					openDeleteModal={openDeleteModal}
-					openRestoreModal={openRestoreModal}
-					openViewDetailsModal={openViewDetailsModal}
-				/>
+				<VisaManagementItem key={visa._id} visaItem={visa} />
 			))}
 		</SimpleGrid>
 	);

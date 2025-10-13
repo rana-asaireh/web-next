@@ -31,6 +31,7 @@ const VisaManagementHeaderButtons = ({
 			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
 				<DropdownStatusSearch
 					revalidateApiKey={VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}
+					name="status"
 				/>
 			</Box>
 
