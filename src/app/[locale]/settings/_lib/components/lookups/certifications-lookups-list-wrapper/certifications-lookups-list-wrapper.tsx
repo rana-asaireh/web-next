@@ -36,6 +36,7 @@ const CertificationsLookupsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
+			span={{base: 12, sm: 6, lg: 4}}
 			searchCustomConfigs={{customSearchKey: 'search'}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],

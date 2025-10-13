@@ -11,6 +11,7 @@ import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
+import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -74,6 +75,12 @@ const CustomLookupListWrapper = ({
 					}}
 				/>
 				<Divider pb="0.5px" />
+
+				{loading && (
+					<KbListSecondaryCardLoading
+						span={span ? {base: 12, xl: 6} : {base: 12}}
+					/>
+				)}
 
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
