@@ -1,6 +1,6 @@
 import {IKbCheckbox, IKbRadio, IKbSelect} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
-import {ITranslatedEntity, IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
+import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 
 export function getLookupMultiSelectValuesLabel({
 	lookupValues,
@@ -20,16 +20,13 @@ export function getSingleCheckListValueLabel({
 	checkListSchema,
 	checkListValue
 }: {
-	checkListSchema:
-		| IKbCheckbox
-		| IKbRadio
-		| IKbSelect
-		| IKbPrimaryFiltersSchema;
+	checkListSchema: InputSchema;
 	checkListValue: string | string[] | undefined;
 }): string {
-	return (checkListSchema?.options?.find(
-		(option) => option.value === checkListValue
-	)?.label || checkListValue) as string;
+	return ((
+		checkListSchema as IKbCheckbox | IKbRadio | IKbSelect
+	)?.options?.find((option) => option.value === checkListValue)?.label ||
+		checkListValue) as string;
 }
 
 export function getMultipleCheckListValuesLabel({
@@ -37,15 +34,12 @@ export function getMultipleCheckListValuesLabel({
 	checkListSchema
 }: {
 	checkListValue?: string[];
-	checkListSchema:
-		| IKbCheckbox
-		| IKbRadio
-		| IKbSelect
-		| IKbPrimaryFiltersSchema;
+	checkListSchema: InputSchema;
 }): string[] | undefined {
 	return checkListValue?.map((checklistVal) => {
-		return (checkListSchema?.options?.find(
-			(option) => checklistVal === option.value
-		)?.label || checklistVal) as string;
+		return ((
+			checkListSchema as IKbCheckbox | IKbRadio | IKbSelect
+		)?.options?.find((option) => checklistVal === option.value)?.label ||
+			checklistVal) as string;
 	});
 }
