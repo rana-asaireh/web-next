@@ -50,6 +50,7 @@ const LookupsSecondaryListHeader = ({
 						customConfigs={{
 							customSearchKey
 						}}
+						resetConfig={{keysToRevalidate: [revalidateApiKey]}}
 					/>
 				</Box>
 				<DropdownStatusSearch
