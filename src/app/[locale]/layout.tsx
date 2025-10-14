@@ -24,7 +24,7 @@ export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 export default async function RootLayout(
 	props: Readonly<{
 		children: React.ReactNode;
-		params: {locale: string};
+		params: Promise<{locale: string}>;
 	}>
 ): Promise<JSX.Element> {
 	const params = await props.params;
