@@ -57,7 +57,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',
-	BANNED_CANDIDATES: '/admin/banned-candidates',
+	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	EXTRA_FIELDS: '/admin/extra-fields',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',

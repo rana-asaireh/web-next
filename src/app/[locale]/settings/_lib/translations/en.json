@@ -60,5 +60,24 @@
 		"access_requests": "Admin Access Request",
 		"admin_access_request_accepted": "Admin access request accepted successfully!",
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
-	}
+	},
+  "banned_candidate": {
+    "candidate_id": "Candidate ID",
+    "end_date": "Ban End Date",
+    "reason": "Ban Reason",
+    "enter": "Enter",
+    "select": "Select",
+    "action": "Action",
+    "edit_banned_candidate": "Edit Banned Candidate",
+    "add_new_banned_candidate": "Add Banned Candidate",
+    "add_banned_candidate": "Add now",
+    "save_changes": "Save",
+    "add_new": "Add New",
+    "delete_banned_candidate_title": "Delete Ban Record",
+    "delete_banned_candidate_content": "Are You Sure You Want to Delete This Ban?",
+    "reminders_created_successfully": "Candidate was successfully banned",
+    "banned_updated_successfully": "Ban record updated successfully",
+    "un_banned_updated_successfully": "Candidate was successfully unbanned",
+    "close": "Close"
+  }
 }

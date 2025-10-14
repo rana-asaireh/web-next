@@ -58,5 +58,24 @@
 		"access_requests": "طلب الوصول الإداري",
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
-	}
+	},
+  "banned_candidate": {
+    "candidate_id": "معرف المرشح",
+    "end_date": "تاريخ انتهاء الحظر",
+    "reason": "سبب الحظر",
+    "action": "الإجراءات",
+    "enter": "ادخل",
+    "select": "اختار",
+    "edit_banned_candidate": "تعديل بيانات المرشح المحظور",
+    "add_new_banned_candidate": "إضافة مرشح محظور",
+    "add_banned_candidate": "إضافة الآن",
+    "save_changes": "حفظ",
+    "add_new": "أضف جديد",
+    "delete_banned_candidate_title": "حذف سجل الحظر",
+    "delete_banned_candidate_content": "هل أنت متأكد من حذف هذا الحظر؟",
+    "reminders_created_successfully": "تم حظر المرشح بنجاح",
+    "banned_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
+    "un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
+    "close": "إغلاق"
+  }
 }

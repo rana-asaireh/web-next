@@ -29,6 +29,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -189,7 +190,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('banned_candidates'),
-			route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
 				websiteSettings

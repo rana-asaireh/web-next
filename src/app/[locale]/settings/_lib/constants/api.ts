@@ -50,3 +50,17 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+export const BANNED_CANDIDATES_API = {
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
+	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
+	UPDATE_BANNED_CANDIDATES_ITEM: ({
+		candidateId
+	}: {
+		candidateId?: string;
+	}): string => `/banned-candidates/${candidateId}`,
+	DELETE_BANNED_CANDIDATES_ITEM: ({
+		candidateId
+	}: {
+		candidateId?: string;
+	}): string => `/banned-candidates/${candidateId}`
+};
