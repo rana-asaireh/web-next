@@ -13,7 +13,7 @@ import {useParams} from 'next/navigation';
 import {getSharedLookupItemProps} from '../utils/lookups';
 import {LookupsType} from '../models/lookups.type';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
-import {IModalProps, Size} from '@bloovo/web-core/ui';
+import {IModalProps, Size, TypeModal} from '@bloovo/web-core/ui';
 import {BASE_LOOKUPS_API_LINK} from '../constants/api';
 
 export const useCustomLookupListWrapper = ({
@@ -60,7 +60,8 @@ export const useCustomLookupListWrapper = ({
 						modalSchema={{type: 'danger', closeLabel: t('close')}}
 					/>
 				),
-				size: 'md' as Size
+				size: 'md' as Size,
+				type: 'danger' as TypeModal
 			},
 			t,
 			onClickEditButton,

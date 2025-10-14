@@ -5,7 +5,7 @@ import {useLocale} from 'next-intl';
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {IKbListCardItem, IModalProps} from '@bloovo/web-core/ui';
+import {IKbListCardItem, IModalProps, TypeModal} from '@bloovo/web-core/ui';
 import {
 	ILookup,
 	IUseLookupListWrapperProps,
@@ -76,7 +76,8 @@ export const useLookupListWrapper = ({
 						{...props}
 						modalSchema={{type: 'danger', closeLabel: t('close')}}
 					/>
-				)
+				),
+				type: 'danger' as TypeModal
 			},
 			t,
 			onClickEditButton,
