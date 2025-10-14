@@ -79,8 +79,8 @@ export interface IVisaFormData {
 	visa_job: string;
 	allowed_nationality: string[];
 	allowed_country: string;
-	visa_issue_date: string;
-	visa_end_date: string;
+	visa_issue_date: Date;
+	visa_end_date: Date;
 	visa_status: string;
 	notes?: string;
 }

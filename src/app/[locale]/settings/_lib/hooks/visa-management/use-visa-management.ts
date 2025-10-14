@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useSearchParams} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -10,17 +10,16 @@ import {
 } from '@settings/_lib/models/visa-management.interface';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 import {mutate} from 'swr';
-import useNavigationTransition from '@/app/[locale]/(core-adapter)/_lib/hooks/use-navigation-transition';
 
 export const useVisaManagement = ({
 	closeDeleteModal,
 	closeRestoreModal
 }: IUseVisaManagementProps): IUseVisaManagement => {
-	const {isPending, navigate} = useNavigationTransition();
 	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	const queryString = params.toString();
+	const router = useRouter();
 
 	const deleteVisa = async ({
 		visaId,
@@ -61,23 +60,20 @@ export const useVisaManagement = ({
 	};
 
 	const navigateToEdit = (visaId: string): void => {
-		if (isPending) return;
 		const editVisaRoute = getRouteWithLocale({
 			route: VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA.replace(
 				'[id]',
 				visaId
 			)
 		});
-		// router.push(editVisaRoute);
-		navigate(editVisaRoute);
+		router.push(editVisaRoute);
 	};
 
 	const navigateToCreate = (): void => {
-		if (isPending) return;
 		const createVisaRoute = getRouteWithLocale({
 			route: VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA
 		});
-		navigate(createVisaRoute);
+		router.push(createVisaRoute);
 	};
 
 	return {

@@ -2,13 +2,13 @@
 
 import {Stack} from '@mantine/core';
 import {useSearchParams} from 'next/navigation';
-import VisaManagementList from '../_lib/components/visa-management/visa-management-list';
-import {useVisaManagementList} from '../_lib/hooks/visa-management/use-visa-management-list';
-import {useVisaManagement} from '../_lib/hooks/visa-management/use-visa-management';
+import VisaManagementList from '@settings/_lib/components/visa-management/visa-management-list';
+import {useVisaManagementList} from '@settings/_lib/hooks/visa-management/use-visa-management-list';
+import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
 import {useTranslations} from 'next-intl';
 import KbPrimaryListLayout from '@/app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import VisaManagementHeaderButtons from '@settings/_lib/components/visa-management/visa-management-header-buttons';
-import VisaManagementListLoading from '../_lib/components/visa-management/visa-management-list-loading';
+import VisaManagementListLoading from '@settings/_lib/components/visa-management/visa-management-list-loading';
 
 const VisaManagementListPageContent = (): React.ReactNode => {
 	const searchParams = useSearchParams();

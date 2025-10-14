@@ -11,8 +11,8 @@ import {useVisaManagementForm} from '@settings/_lib/hooks/visa-management/use-vi
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../../_lib/constants/routes.constants';
-import {VISA_MANAGEMENT_PERMISSIONS} from '../../../_lib/permissions/settings.visa-management.permissions';
+import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 const VisaManagementUpdatePage = ({

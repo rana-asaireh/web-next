@@ -18,6 +18,7 @@ import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/gener
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import dayjs from 'dayjs';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -32,15 +33,13 @@ export const useVisaManagementForm = ({
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 
 	const visaManagementFormSchema = getVisaManagementFormSchema({t});
+	const todayDate = new Date();
+	const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
 	const form = useZodForm<IVisaFormData>({
 		inputSchema: visaManagementFormSchema,
 		defaultValues: {
-			visa_issue_date: new Date().toISOString().split('T')[0],
-			visa_end_date: new Date(
-				new Date().setDate(new Date().getDate() + 1)
-			)
-				.toISOString()
-				.split('T')[0]
+			visa_issue_date: todayDate,
+			visa_end_date: tomorrowDate
 		}
 	});
 
