@@ -21,7 +21,7 @@ const DraggableLookupsList = ({
 	onHandleReorder
 }: IDraggableLookupsListProps): ReactNode => {
 	return (
-		<>
+		<Stack>
 			<DraggableLookupHint
 				icon={
 					<IconArrowsMove
@@ -75,7 +75,7 @@ const DraggableLookupsList = ({
 					/>
 				)}
 			</Stack>
-		</>
+		</Stack>
 	);
 };
 
