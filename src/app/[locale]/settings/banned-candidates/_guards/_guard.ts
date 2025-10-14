@@ -1,21 +1,17 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
- * Checks if the user is allowed to access dictionary based on path and user type and permission.
- * @param {object} params - The parameters including user.
- * @returns {boolean} - Returns true if the user is allowed to access dictionary.
+ * Checks if the user is allowed to access the admin access requests page.
+ *
+ * @param {Object} params
+ * @param {IUserFullData} params.user - The user object containing full user data. (Required)
+ * @returns {boolean} True if the user can view the access request settings page, otherwise false.
  */
 
-//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessBannedCandidates = ({
-	user: _user
+	user
 }: {
 	user: IUserFullData;
 }): boolean => {
-	// if (user) {
-	// 	const {type} = user;
-
-	// }
-
-	return true;
+	return !!user;
 };

@@ -20,11 +20,7 @@ export const BannedCandidateModal = ({
 
 	return (
 		<KbModal
-			allowedUserTypes={
-				[]
-				// SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()
-				// 	.allowedUserTypes || []
-			}
+			allowedUserTypes={[]}
 			modalSchema={{
 				closeIcon: true,
 				title,
