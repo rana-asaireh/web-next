@@ -1,6 +1,6 @@
 'use client';
 
-import {useMemo, useState, useCallback} from 'react';
+import {useMemo, useState, useCallback, useEffect} from 'react';
 import {useParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
@@ -48,10 +48,14 @@ const useCountryDependentLookups = ({
 		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
 	const countriesListUrl = useMemo(() => {
-		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc`;
+		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc`;
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
 	}, [lookupType, queryString]);
+
+	useEffect(() => {
+		setSelectedCountry({item: null});
+	}, [queryString]);
 
 	const {
 		data: countriesData,
@@ -107,7 +111,7 @@ const useCountryDependentLookups = ({
 	}: IDependentLookupUrlGeneratingProps): string => {
 		if (!selectedId) return '';
 
-		const base = `${BASE_LOOKUPS_API_LINK}/${dependentMode}?type=${lookupType}&country=${selectedId}`;
+		const base = `${BASE_LOOKUPS_API_LINK}/${dependentMode}?type=${lookupType}&country=${selectedId}&sort=${lookupType}:asc`;
 
 		if (!queryString) return base;
 

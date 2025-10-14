@@ -6,12 +6,8 @@ import {
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {
-	CITIES_LOOKUP_KEY,
-	COUNTRIES_LOOKUP_KEY,
-	LOOKUPS_QUERY_REPLACEMENT_KEYS,
 	LOOKUPS_VALUES_CONFIG,
-	SHOW_ON_MAP_KEY,
-	UNIVERSITIES_LOOKUP_KEY
+	SHOW_ON_MAP_KEY
 } from '@settings/_lib/constants/lookups.constant';
 import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
 import {
@@ -19,7 +15,6 @@ import {
 	getStreamableFileUrl,
 	isNullable
 } from '@bloovo/web-core/utils';
-import {mutate} from 'swr';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
@@ -27,6 +22,7 @@ import {
 	BASE_LOOKUPS_API_LINK,
 	SETTINGS_LOOKUPS_API_LINKS
 } from '../constants/api';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const getLookupsItemConfig = ({
 	lookupType,
@@ -97,44 +93,14 @@ export const generateLookupPayload = ({
 };
 
 export const revalidateLookupsList = async ({
-	lookupType,
-	lookupValue,
-	listOrder = 'created_at:desc',
-	selectedItemId,
-	queryString = ''
+	matchedKeysToRevalidate = []
 }: {
-	lookupType: LookupsType;
-	lookupValue: LookupsValues;
-	listOrder?: string;
-	selectedItemId?: string;
-	queryString?: string;
+	matchedKeysToRevalidate?: string[];
 }): Promise<void> => {
-	const normalizedQuery = normalizeQueryKeys({queryString});
-	const querySuffix = normalizedQuery ? `&${normalizedQuery}` : '';
-
-	if (
-		lookupValue === COUNTRIES_LOOKUP_KEY ||
-		lookupValue === CITIES_LOOKUP_KEY ||
-		lookupValue === UNIVERSITIES_LOOKUP_KEY
-	) {
-		const countriesUrl = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${listOrder}${querySuffix}`;
-		const citiesUrl = `${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}&country=${selectedItemId}${querySuffix}`;
-		const universitiesUrl = `${BASE_LOOKUPS_API_LINK}/universities?type=${lookupType}&country=${selectedItemId}${querySuffix}`;
-
-		await mutate(countriesUrl);
-
-		if (selectedItemId) {
-			await mutate(citiesUrl);
-			await mutate(universitiesUrl);
-		}
-	} else {
-		const lookupUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
-			lookupType,
-			lookupValue
-		})}&sort=${listOrder}&limit=50${querySuffix}`;
-
-		await mutate(lookupUrl);
-	}
+	await revalidateByBaseApiKeys({
+		keysToRevalidate: [BASE_LOOKUPS_API_LINK],
+		matchedKeysToRevalidate
+	});
 };
 
 /**
@@ -210,33 +176,4 @@ export const buildLookupUrl = ({
 	return queryString
 		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
 		: baseUrl;
-};
-
-/**
- * Normalizes custom query keys (like universities_page, cities_status)
- * to their real equivalents (page, search, record_status).
- */
-export const normalizeQueryKeys = ({
-	queryString
-}: {
-	queryString: string;
-}): string => {
-	// Remove starting '?' if it exists
-	// Input: "?universities_page=2&universities_status=all"
-	// Output: "universities_page=2&universities_status=all"
-	const cleanQuery = queryString.replace(/^\?/, '');
-
-	// Convert query string into an object
-	const query = Object.fromEntries(new URLSearchParams(cleanQuery));
-
-	// Replace keys safely
-	const replacedQuery = Object.fromEntries(
-		Object.entries(query).map(([key, value]) => [
-			LOOKUPS_QUERY_REPLACEMENT_KEYS[key] || key,
-			value
-		])
-	);
-
-	// Convert back to string
-	return new URLSearchParams(replacedQuery).toString();
 };

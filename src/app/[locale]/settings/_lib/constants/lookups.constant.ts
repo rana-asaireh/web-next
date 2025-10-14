@@ -57,6 +57,7 @@ const SHARED_LOOKUPS = {
 	[COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS]: {
 		name: COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS,
 		translationKey: 'educational_levels',
+		listOrder: 'order:asc',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm,
 		LookupListComponentWrapper: EducationalLevelsListWrapper
@@ -64,6 +65,7 @@ const SHARED_LOOKUPS = {
 	[COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL]: {
 		name: COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL,
 		translationKey: 'experience_level',
+		listOrder: 'order:asc',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getExperienceLevelSchema,
 		LookupListComponentWrapper: ExperienceLevelsListWrapper
@@ -202,6 +204,7 @@ const JOB_SEEKER_SPECIAL = {
 	[COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL]: {
 		name: COMMON_LOOKUPS_FIELDS.EXPERIENCE_LEVEL,
 		translationKey: 'experience_level',
+		listOrder: 'order:asc',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: (props: ILookupItemSchemaProps) =>
 			getExperienceLevelSchema({

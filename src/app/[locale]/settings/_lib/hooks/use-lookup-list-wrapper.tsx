@@ -58,7 +58,7 @@ export const useLookupListWrapper = ({
 	const [items, setItems] = useState<ILookup[] | IKbListCardItem[]>(
 		lookupDocsList
 	);
-	useEffect(() => setItems(lookupDocsList), [lookupsData?.pages]);
+	useEffect(() => setItems(lookupDocsList), [lookupsData]);
 
 	const buildLookupItemSchema = ({item}: {item: ILookup}) => {
 		return {

@@ -48,14 +48,12 @@ const useLookupValues = ({
 	listOrder,
 	shouldHitLookupsListApi = false,
 	normalizeValue,
-	selectedItemId,
 	t
 }: {
 	searchParams: Record<string, string | string[]>;
 	listOrder?: string;
 	shouldHitLookupsListApi?: boolean;
 	normalizeValue?: LookupsValues;
-	selectedItemId?: string;
 	t: ITranslateFunction;
 }): IUseLookupValuesReturn => {
 	const {lookupType, lookupValue} =
@@ -95,9 +93,7 @@ const useLookupValues = ({
 
 	const {deleteItem} = useLookupItemActions({
 		t,
-		normalizeValue,
-		selectedItemId: selectedItemId || selectedItem?._id,
-		searchParams
+		normalizeValue
 	});
 	const handleDelete = async ({
 		actionType,

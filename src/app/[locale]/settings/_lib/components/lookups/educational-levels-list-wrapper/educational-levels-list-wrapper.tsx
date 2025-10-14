@@ -14,6 +14,7 @@ const EducationalLevelsListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
+	listOrder = 'order:asc',
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -32,7 +33,7 @@ const EducationalLevelsListWrapper = ({
 		searchParams,
 		icon,
 		requiredPermissions,
-		listOrder: 'order:asc',
+		listOrder,
 		t,
 		onClickEditButton,
 		onClickDeleteButton
@@ -62,7 +63,7 @@ const EducationalLevelsListWrapper = ({
 			span={{base: 12}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				canReset: true
+				keysToRevalidate: [url as string]
 			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
 			headerSecondaryChildren={

@@ -23,7 +23,8 @@ const LookupsPage = (props: {
 		LookupListComponentWrapper,
 		SubmitLookupFormComponent,
 		formInputsSchema,
-		translationKey
+		translationKey,
+		listOrder
 	} =
 		getLookupsItemConfig({
 			lookupType,
@@ -41,7 +42,8 @@ const LookupsPage = (props: {
 		handleReorder
 	} = useLookupValues({
 		searchParams: use(props.searchParams),
-		t
+		t,
+		listOrder
 	});
 
 	return (
@@ -49,6 +51,7 @@ const LookupsPage = (props: {
 			<LookupListComponentWrapper
 				searchParams={use(props.searchParams)}
 				requiredPermissions={PERMISSIONS}
+				listOrder={listOrder ?? 'created_at:desc'}
 				t={t}
 				onClickAddButton={() => setShowAddLookupModal(true)}
 				onClickEditButton={({item}) => {
@@ -68,7 +71,6 @@ const LookupsPage = (props: {
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					searchParams={use(props.searchParams)}
 				/>
 			)}
 
@@ -81,7 +83,6 @@ const LookupsPage = (props: {
 					lookupType={lookupType}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					searchParams={use(props.searchParams)}
 				/>
 			)}
 		</>

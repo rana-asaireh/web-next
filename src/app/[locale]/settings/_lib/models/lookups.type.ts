@@ -8,7 +8,6 @@ type BaseLookupFormProps = {
 	opened: boolean;
 	lookupType: LookupsType;
 	selectedItemId?: string;
-	searchParams?: Record<string, string | string[]>;
 	t: ITranslateFunction;
 	close: () => void;
 	formInputsSchema: ({

@@ -76,7 +76,7 @@ const CustomLookupListWrapper = ({
 				/>
 				<Divider pb="0.5px" />
 
-				{loading && (
+				{loading && !items?.length && (
 					<KbListSecondaryCardLoading
 						span={span ? {base: 12, xl: 6} : {base: 12}}
 					/>

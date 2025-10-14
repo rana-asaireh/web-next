@@ -132,6 +132,7 @@ export interface ILookupItemProps {
 	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	formInputsSchema: (args: ILookupItemSchemaProps) => InputSchema[];
 	translationKey?: string;
+	listOrder?: string;
 }
 
 export interface ILookupModalDefaultProps {
@@ -149,7 +150,6 @@ export interface ILookupModalDefaultProps {
 	modalHeaderTranslationKey?: string;
 	normalizeLookupValue?: LookupsValues;
 	selectedItemId?: string;
-	searchParams?: Record<string, string | string[]>;
 }
 
 export interface IUseLookupItemActionsReturn {
@@ -234,10 +234,7 @@ export interface IUseCountryDependentLookupsProps extends ILookupSharedProps {
 export interface IUseLookupValuesActionsProps {
 	item?: ILookup;
 	schema?: InputSchema[];
-	listOrder?: string;
-	selectedItemId?: string;
 	normalizeValue?: LookupsValues;
-	searchParams?: Record<string, string | string[]>;
 	t: ITranslateFunction;
 	close?: () => void;
 }

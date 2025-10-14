@@ -4,7 +4,6 @@ import {useState} from 'react';
 import {useParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {
-	convertSearchParamsToQueryString,
 	kbFetch,
 	removeEmptyFields,
 	showSuccessToast
@@ -16,25 +15,29 @@ import {
 	IUseLookupValuesActionsProps
 } from '../models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
-import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
+import {
+	BASE_LOOKUPS_API_LINK,
+	SETTINGS_LOOKUPS_API_LINKS
+} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
+import {useSwrConfigs} from '@core-adapter/_lib/hooks/use-swr-configs';
 
 const useLookupItemActions = ({
 	item,
 	schema,
-	listOrder = 'created_at:desc',
 	normalizeValue,
-	selectedItemId,
-	searchParams,
 	t,
 	close
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
-	const queryString = convertSearchParamsToQueryString({
-		searchParams: searchParams as Record<string, string | string[]>
-	});
+	const {getMatchedKeys} = useSwrConfigs();
 	const {lookupType, lookupValue} =
 		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
 		{};
+	const matchedKeysToRevalidate = getMatchedKeys({
+		keysToRevalidate: [
+			`${BASE_LOOKUPS_API_LINK}/${normalizeValue || lookupValue}`
+		]
+	});
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 
@@ -63,11 +66,7 @@ const useLookupItemActions = ({
 			);
 
 			await revalidateLookupsList({
-				lookupType,
-				lookupValue: normalizeValue || lookupValue,
-				listOrder,
-				selectedItemId,
-				queryString
+				matchedKeysToRevalidate
 			});
 
 			showSuccessToast({message: t('added_successfully')});
@@ -110,11 +109,7 @@ const useLookupItemActions = ({
 			);
 
 			await revalidateLookupsList({
-				lookupType,
-				lookupValue: normalizeValue || lookupValue,
-				listOrder,
-				selectedItemId,
-				queryString
+				matchedKeysToRevalidate
 			});
 
 			showSuccessToast({message: t('updated_successfully')});
@@ -146,11 +141,7 @@ const useLookupItemActions = ({
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 
 			await revalidateLookupsList({
-				lookupType,
-				lookupValue: normalizeValue || lookupValue,
-				listOrder,
-				selectedItemId,
-				queryString
+				matchedKeysToRevalidate
 			});
 
 			showSuccessToast({

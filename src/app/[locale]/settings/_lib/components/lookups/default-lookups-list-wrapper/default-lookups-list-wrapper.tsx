@@ -14,6 +14,7 @@ const DefaultLookupsListWrapper = ({
 	searchParams,
 	icon,
 	requiredPermissions,
+	listOrder,
 	t,
 	onClickAddButton,
 	onClickEditButton,
@@ -24,6 +25,7 @@ const DefaultLookupsListWrapper = ({
 			searchParams,
 			icon,
 			requiredPermissions,
+			listOrder,
 			t,
 			onClickEditButton,
 			onClickDeleteButton
@@ -39,7 +41,7 @@ const DefaultLookupsListWrapper = ({
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				canReset: true
+				keysToRevalidate: [url as string]
 			}}
 			headerSecondaryChildren={
 				<LookupsListHeader

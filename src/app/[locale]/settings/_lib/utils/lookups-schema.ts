@@ -62,13 +62,13 @@ export const getExperienceLevelSchema = ({
 		hint
 	}),
 	{
-		name: 'experienceFrom',
+		name: 'experience_from',
 		label: t('experience_from'),
 		inputType: INPUT_TYPE.NUMBER,
 		validations: [{rule: 'required'}, {rule: 'min', value: 0}]
 	},
 	{
-		name: 'experienceTo',
+		name: 'experience_to',
 		label: t('experience_to'),
 		inputType: INPUT_TYPE.NUMBER,
 		validations: [{rule: 'required'}, {rule: 'min', value: 0}]

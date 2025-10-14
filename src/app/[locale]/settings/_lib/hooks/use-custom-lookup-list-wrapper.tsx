@@ -36,7 +36,7 @@ export const useCustomLookupListWrapper = ({
 
 	// Construct the URL for the countries lookup
 	const url = useMemo(() => {
-		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:desc`;
+		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=created_at:asc`;
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
 	}, [lookupType, queryString]);

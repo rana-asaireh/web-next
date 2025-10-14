@@ -19,9 +19,7 @@ const DefaultEditLookupsItemFormModal = ({
 	opened,
 	item,
 	lookupType,
-	normalizeLookupValue,
-	selectedItemId,
-	searchParams
+	normalizeLookupValue
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
@@ -31,8 +29,6 @@ const DefaultEditLookupsItemFormModal = ({
 		item,
 		schema: schemaForm,
 		normalizeValue: normalizeLookupValue,
-		selectedItemId,
-		searchParams,
 		t,
 		close
 	});
