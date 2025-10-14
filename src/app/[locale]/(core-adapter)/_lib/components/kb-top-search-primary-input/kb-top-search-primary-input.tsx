@@ -18,6 +18,7 @@ import {usePathname, useSearchParams, useRouter} from 'next/navigation';
  * @param {string} props.pathname - The current pathname for redirection.
  * @param {ReadonlyURLSearchParams} props.searchParams - The current search parameters.
  * @param {AppRouterInstance} props.router - The Next.js router instance for navigation.
+ * @param customConfigs - Optional custom configurations for the TopSearchPrimaryInput component.
  * @return {React.ReactElement} The rendered component.
  * @example
  * <KbTopSearchPrimaryInput
@@ -31,8 +32,8 @@ import {usePathname, useSearchParams, useRouter} from 'next/navigation';
 export const KbTopSearchPrimaryInput = ({
 	resetConfig = {canReset: true, resetAdvanceFilter: true},
 	schema,
-	customConfigs,
-	onChange
+	onChange,
+	customConfigs
 }: {
 	resetConfig?: IResetConfig;
 	schema?: InputSchema[];

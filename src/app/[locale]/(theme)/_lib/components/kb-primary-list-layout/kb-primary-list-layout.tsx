@@ -37,7 +37,12 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
  * @param totalDocs - Number of documents/items in the current result set
- * @param searchCustomConfigs - Configuration for the search functionality
+ * @param contentLoading - Custom loading component for the content area
+ * @param numberOfCards - Number of loading cards to display during loading state
+ * @param numberOfRightActions - Number of right-side header actions
+ * @param span - Grid span configuration for loading cards (e.g. {sm: 12, lg: 6})
+ * @param searchResetConfig- Configuration for resetting search parameters
+ * @param searchCustomConfigs - Custom configurations for search functionality
  *
  * example usage:
  * ```tsx
@@ -54,10 +59,6 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
  * ```
- * @param contentLoading
- * @param numberOfCards
- * @param numberOfRightActions
- * @param span
  */
 
 const KbPrimaryListLayout = ({
@@ -104,6 +105,7 @@ const KbPrimaryListLayout = ({
 	return (
 		<Stack
 			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
+			gap="xs"
 		>
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
@@ -121,7 +123,7 @@ const KbPrimaryListLayout = ({
 				</Box>
 			)}
 			{!!pages && !!page && (
-				<Flex justify="flex-end" mt="auto">
+				<Flex justify="flex-end" mt="auto" pt="md">
 					<KbPagination
 						page={page}
 						pages={pages}

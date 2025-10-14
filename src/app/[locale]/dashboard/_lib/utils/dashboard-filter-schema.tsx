@@ -5,11 +5,7 @@ import {infoColorsArray} from '@bloovo/web-core/theme';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
-import {
-	IKbButton,
-	IKbPrimaryFiltersSchema,
-	KbDropdownByApi
-} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 
@@ -62,70 +58,82 @@ export const getDashboardFilterFormBaseSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType: UserType;
-}): IKbPrimaryFiltersSchema[] => {
+}): InputSchema[] => {
 	return [
 		{
 			name: 'date',
-			accordianLabel: 'date',
 			placeholder: t('date'),
 			inputType: INPUT_TYPE.DATE_PICKER,
 			type: 'range',
-			maxDate: todayDate
+			maxDate: todayDate,
+			filterConfig: {
+				accordianLabel: 'date'
+			}
 		},
 		{
 			name: 'country',
-			accordianLabel: 'country',
 			placeholder: t('country'),
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
 			lookup: {
 				key: LOOKUP_LINKS.COUNTRIES,
 				type: lookupType
+			},
+			filterConfig: {
+				accordianLabel: 'country'
 			}
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
 			name: 'city',
-			accordianLabel: 'city',
 			placeholder: t('city'),
 			lookup: {
 				key: LOOKUP_LINKS.CITIES,
 				dependentKey: 'country',
 				type: lookupType
+			},
+			filterConfig: {
+				accordianLabel: 'city'
 			}
 		},
 		{
 			name: 'sector',
-			accordianLabel: 'sector',
 			placeholder: t('sector'),
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
 			lookup: {
 				key: LOOKUP_LINKS.SECTORS,
 				type: lookupType
+			},
+			filterConfig: {
+				accordianLabel: 'sector'
 			}
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
 			name: 'functionalArea',
-			accordianLabel: 'functional_area',
 			placeholder: t('functional_area'),
 			lookup: {
 				key: LOOKUP_LINKS.FUNCTIONAL_AREAS,
 				type: lookupType
+			},
+			filterConfig: {
+				accordianLabel: 'functional_area'
 			}
 		},
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
 			name: 'jobType',
-			accordianLabel: 'job_type',
 			placeholder: t('job_type'),
 			lookup: {
 				key: LOOKUP_LINKS.JOB_TYPES,
 				type: lookupType
+			},
+			filterConfig: {
+				accordianLabel: 'job_type'
 			}
 		}
 	];
@@ -136,18 +144,20 @@ export const getDashboardFilterFormSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType: UserType;
-}): IKbPrimaryFiltersSchema[] => {
+}): InputSchema[] => {
 	return [
 		...getDashboardFilterFormBaseSchema({t, lookupType}),
 		{
 			inputType: INPUT_TYPE.SELECT,
 			SWRConfig,
 			name: 'byUser',
-			accordianLabel: 'by_users',
 			placeholder: t('by_users'),
 			isDebounced: true,
 			component: KbDropdownByApi,
-			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER}
+			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER},
+			filterConfig: {
+				accordianLabel: 'by_users'
+			}
 		}
 	];
 };
@@ -157,7 +167,7 @@ export const getAdminDashboardFilterFormSchema = ({
 }: {
 	t: ITranslateFunction;
 	lookupType: UserType;
-}): IKbPrimaryFiltersSchema[] => {
+}): InputSchema[] => {
 	return [
 		...getDashboardFilterFormBaseSchema({
 			t,
@@ -166,11 +176,13 @@ export const getAdminDashboardFilterFormSchema = ({
 		{
 			inputType: INPUT_TYPE.SELECT,
 			name: 'employer',
-			accordianLabel: 'employer_name',
 			placeholder: t('employer_name_placeholder'),
 			isDebounced: true,
 			component: KbDropdownByApi,
-			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES}
+			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES},
+			filterConfig: {
+				accordianLabel: 'employer_name'
+			}
 		}
 	];
 };
