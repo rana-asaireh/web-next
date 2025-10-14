@@ -129,7 +129,7 @@ export const getBenefitsSchema = ({
 	t: ITranslateFunction;
 	lookupType?: LookupsType;
 }): InputSchema[] => [
-	...getDefaultLookupSchemaBaseForm({t, lookupType, hint: 'alpha_num_hint'}),
+	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
 		label: t('icon'),
