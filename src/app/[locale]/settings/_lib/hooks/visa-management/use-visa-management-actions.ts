@@ -2,7 +2,7 @@
 
 import {useTranslations} from 'next-intl';
 import {IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
-import {ITranslateFunction} from '@bloovo/web-core/models';
+// import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
 import {
 	IUseVisaManagementActionsParams,
@@ -10,7 +10,6 @@ import {
 } from '@settings/_lib/models/visa-management.interface';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@locale/settings/_lib/permissions/settings.visa-management.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-// IKbProtectedItem imported in models file; no direct usage needed here
 
 export function useVisaManagementActions({
 	visaItem
@@ -19,26 +18,9 @@ export function useVisaManagementActions({
 	const {_id, deleted} = visaItem;
 
 	const tVisa = useTranslations('visa_management');
-	const tCore = useTranslations('core');
+	// const tCore = useTranslations('core');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
-
-	const listActionsTranslations: ITranslateFunction = (key, _params) => {
-		switch (key) {
-			case 'delete_title':
-				return tVisa('delete_visa_confirmation_title');
-			case 'delete_content':
-				return tVisa('delete_visa_confirmation');
-			case 'restore_title':
-				return tVisa('restore_visa_confirmation_title');
-			case 'restore_content':
-				return tVisa('restore_visa_confirmation');
-			case 'submit':
-				return tCore('submit');
-			default:
-				return key;
-		}
-	};
 
 	const actionsItem = {
 		_id,
@@ -75,7 +57,7 @@ export function useVisaManagementActions({
 		await deleteVisa({
 			visaId: _id,
 			restore: actionType === 'restore',
-			t: listActionsTranslations
+			t: tVisa
 		});
 	};
 
@@ -88,7 +70,7 @@ export function useVisaManagementActions({
 		allowedUserTypes,
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
-		t: listActionsTranslations,
+		t: tVisa,
 		handleClickEdit,
 		handleClickDeleteOrRestore,
 		showViewButton: !deleted,

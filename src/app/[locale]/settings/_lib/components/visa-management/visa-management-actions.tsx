@@ -57,15 +57,10 @@ const VisaManagementActions = ({
 						/>
 					)
 				}}
-				actionButtonsSchema={{
-					wrapperSize: '35px',
-					iconSize: 17
-				}}
 			/>
 			{showViewButton && (
 				<KbProtected {...viewDetailsPermission}>
 					<KbCardActionButton
-						wrapperSize="35px"
 						color={LAYOUT_COLORS.BLACK}
 						icon={IconEye}
 						onClick={() => openViewDetailsModal(visaItem)}

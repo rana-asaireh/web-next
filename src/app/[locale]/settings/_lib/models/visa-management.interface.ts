@@ -121,14 +121,6 @@ export interface IVisaDetailsModalFooterProps {
 	onClose: () => void;
 }
 
-export interface IVisaManagementModalsProps {
-	showViewDetailsModal: boolean;
-	selectedVisa: IVisaManagementItemGetModel | null;
-	closeViewDetailsModal: () => void;
-	openViewDetailsModal: (visa: IVisaManagementItemGetModel) => void;
-}
-
-// Hook interfaces moved from use-visa-management-actions.ts
 export interface IUseVisaManagementActionsParams {
 	visaItem: IVisaManagementItemGetModel;
 }

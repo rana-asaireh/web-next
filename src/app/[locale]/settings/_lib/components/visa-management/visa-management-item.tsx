@@ -8,8 +8,8 @@ import VisaManagementActions from './visa-management-actions';
 import VisaManagementItemText from './visa-management-item-text';
 import {getVisaBasicInfoSchema} from '@settings/_lib/utils/visa-management-schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import VisaManagementModals from './visa-management-modals';
 import {useVisaManagementModal} from '@settings/_lib/hooks/visa-management/use-visa-management-modal';
+import VisaDetailsModal from './visa-details-modal';
 
 const VisaManagementItem = ({
 	visaItem
@@ -60,11 +60,11 @@ const VisaManagementItem = ({
 				</Flex>
 			</Flex>
 			{selectedVisa?._id === visaItem._id && (
-				<VisaManagementModals
-					showViewDetailsModal={showViewDetailsModal}
-					selectedVisa={selectedVisa}
-					closeViewDetailsModal={closeViewDetailsModal}
-					openViewDetailsModal={openViewDetailsModal}
+				<VisaDetailsModal
+					opened={showViewDetailsModal}
+					onClose={closeViewDetailsModal}
+					visaItem={selectedVisa}
+					setOpened={() => openViewDetailsModal(selectedVisa)}
 				/>
 			)}
 		</KbListPrimaryCard>
