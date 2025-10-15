@@ -120,6 +120,17 @@
                     "name": "Notification"
                 }
             }
+        },
+        {
+            "key": "reminders",
+            "translations": {
+                "AR": {
+                    "name": " المنبهات"
+                },
+                "EN": {
+                    "name": "Reminders"
+                }
+            }
         }
     ]
 }
