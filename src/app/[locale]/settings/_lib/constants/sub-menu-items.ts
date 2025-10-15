@@ -421,7 +421,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('reminders'),
 			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.REMINDERS}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.REMINDERS],
-			...SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings()
+			...SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings({user})
 		},
 		{
 			label: t('extra_fields_menu_item'),

@@ -62,13 +62,13 @@ export const ReminderFormModal = ({
 					<ScrollArea
 						dir="vertical"
 						style={{
-							overflow: 'hidden',
-							maxHeight: '60vh',
-							height: '60vh'
+							overflow: 'hidden'
 						}}
 						m={0}
 						p={0}
 						w="100%"
+						mah="100%"
+						h="60vh"
 					>
 						<Grid p={10} m={0}>
 							{actionSchema?.map(

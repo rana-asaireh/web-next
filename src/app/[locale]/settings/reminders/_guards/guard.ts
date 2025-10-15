@@ -1,5 +1,4 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 
 /**
@@ -14,17 +13,11 @@ export const isAllowedToAccessReminders = ({
 	user: IUserFullData;
 }): boolean => {
 	if (user) {
-		const {permissions} = user;
-		const {requiredPermissions} =
-			SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings() || {};
+		const {isVisible} =
+			SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings({user}) ||
+			{};
 
-		return (
-			!!requiredPermissions &&
-			hasPermissions({
-				userPermissions: permissions,
-				requiredPermissions
-			})
-		);
+		return !!isVisible;
 	}
 
 	return false;
