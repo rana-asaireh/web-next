@@ -1,6 +1,6 @@
 'use client';
 
-import {useMemo, useState, useCallback, useEffect} from 'react';
+import {useMemo, useState, useCallback} from 'react';
 import {useParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
@@ -52,10 +52,6 @@ const useCountryDependentLookups = ({
 
 		return queryString ? `${base}&${queryString.slice(1)}` : base;
 	}, [lookupType, queryString]);
-
-	useEffect(() => {
-		setSelectedCountry({item: null});
-	}, [queryString]);
 
 	const {
 		data: countriesData,

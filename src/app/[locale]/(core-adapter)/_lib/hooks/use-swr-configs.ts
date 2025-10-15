@@ -16,7 +16,7 @@ export const useSwrConfigs = (): {
 	}): string[] => {
 		const matchedKeys: string[] = [];
 
-		for (const key of cache.keys()) {
+		for (const key of Array.from(cache.keys())) {
 			if (
 				typeof key === 'string' &&
 				keysToRevalidate.some((k) => key.includes(k))

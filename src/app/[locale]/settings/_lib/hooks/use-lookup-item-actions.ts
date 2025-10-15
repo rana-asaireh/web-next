@@ -33,13 +33,18 @@ const useLookupItemActions = ({
 	const {lookupType, lookupValue} =
 		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
 		{};
-	const matchedKeysToRevalidate = getMatchedKeys({
-		keysToRevalidate: [
-			`${BASE_LOOKUPS_API_LINK}/${normalizeValue || lookupValue}`
-		]
-	});
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
+
+	const revalidateNow = async () => {
+		const matchedKeys = getMatchedKeys({
+			keysToRevalidate: [
+				`${BASE_LOOKUPS_API_LINK}/${normalizeValue || lookupValue}`
+			]
+		});
+
+		await revalidateLookupsList({matchedKeysToRevalidate: matchedKeys});
+	};
 
 	const addItem = async ({
 		fieldData
@@ -65,9 +70,7 @@ const useLookupItemActions = ({
 				}
 			);
 
-			await revalidateLookupsList({
-				matchedKeysToRevalidate
-			});
+			await revalidateNow();
 
 			showSuccessToast({message: t('added_successfully')});
 			close?.();
@@ -108,9 +111,7 @@ const useLookupItemActions = ({
 				}
 			);
 
-			await revalidateLookupsList({
-				matchedKeysToRevalidate
-			});
+			await revalidateNow();
 
 			showSuccessToast({message: t('updated_successfully')});
 			close?.();
@@ -140,9 +141,7 @@ const useLookupItemActions = ({
 
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 
-			await revalidateLookupsList({
-				matchedKeysToRevalidate
-			});
+			await revalidateNow();
 
 			showSuccessToast({
 				message: restore
