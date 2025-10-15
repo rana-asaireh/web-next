@@ -58,17 +58,14 @@ export const ReminderFormModal = ({
 			opened={opened}
 		>
 			<FormProvider {...methods}>
-				<form
-					onSubmit={methods.handleSubmit(onSubmit)}
-					style={{
-						overflow: 'hidden',
-						maxHeight: '60vh',
-						height: '60vh'
-					}}
-				>
+				<form onSubmit={methods.handleSubmit(onSubmit)}>
 					<ScrollArea
 						dir="vertical"
-						style={{height: '100%'}}
+						style={{
+							overflow: 'hidden',
+							maxHeight: '60vh',
+							height: '60vh'
+						}}
 						m={0}
 						p={0}
 						w="100%"
