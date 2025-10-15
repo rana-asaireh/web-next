@@ -17,6 +17,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessBannedCandidates} from '@settings/banned-candidates/_guards/_guard';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -38,6 +39,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData) =>
-		isAllowedToAccessBannedCandidates({user})
+	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessBannedCandidates({user, websiteSettings})
 };

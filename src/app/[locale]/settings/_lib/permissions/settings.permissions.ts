@@ -32,14 +32,18 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		};
 	},
 	canViewBannedCandidatesSettingsPage: ({
+		user,
 		websiteSettings
 	}: {
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
+		const {type} = user || {};
 		const {enable_banned_candidate_screen} = websiteSettings || {};
 
 		return {
-			isVisible: !!enable_banned_candidate_screen
+			isVisible:
+				type === USER_TYPE.ADMIN && !!enable_banned_candidate_screen
 		};
 	},
 	canViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({

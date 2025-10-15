@@ -195,6 +195,7 @@ export const getSettingsSideMenuLinks = ({
 			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
+				user,
 				websiteSettings
 			})
 		},
