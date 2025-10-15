@@ -60,6 +60,7 @@ const ExperienceLevelsListWrapper = ({
 			totalDocs={lookupDocsList?.length}
 			page={data?.page}
 			pages={data?.pages}
+			numberOfCards={30}
 			span={{base: 12}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],

@@ -112,7 +112,8 @@ export const getSharedLookupItemProps = ({
 	locale,
 	icon,
 	requiredPermissions,
-	withTooltip = true
+	withTooltip = true,
+	lookupValue
 }: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
@@ -130,11 +131,18 @@ export const getSharedLookupItemProps = ({
 			? !!item.deleted
 			: (lookupItemTypeStatus ?? !item.deleted);
 
+	const ageGroupLookupItemSpecialCaseEdit =
+		lookupValue === 'age-groups' &&
+		(item?.job_post === 'Any' || item?.job_post === 'أي');
+
 	return {
 		item: {
 			...item,
 			canDeleted: canDeleteLookupItem,
-			canRestore: !canDeleteLookupItem
+			canRestore: !canDeleteLookupItem,
+			canEdit: ageGroupLookupItemSpecialCaseEdit
+				? !ageGroupLookupItemSpecialCaseEdit
+				: true
 		},
 		icon,
 		iconImageSrc: itemImage,

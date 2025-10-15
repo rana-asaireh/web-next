@@ -44,12 +44,13 @@ export const useLookupListWrapper = ({
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 
-	const {lookupsData, lookupsLoading, url, lookupType} = useLookupValues({
-		t,
-		searchParams,
-		listOrder,
-		shouldHitLookupsListApi: true
-	});
+	const {lookupsData, lookupsLoading, url, lookupType, lookupValue} =
+		useLookupValues({
+			t,
+			searchParams,
+			listOrder,
+			shouldHitLookupsListApi: true
+		});
 	const lookupDocsList = lookupsData?.docs || [];
 
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
@@ -67,7 +68,8 @@ export const useLookupListWrapper = ({
 				lookupType: lookupType as LookupsType,
 				locale,
 				icon,
-				requiredPermissions
+				requiredPermissions,
+				lookupValue
 			}),
 			withBorder: false,
 			actionsModalSchema: {

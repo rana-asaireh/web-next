@@ -274,6 +274,7 @@ export interface ILookupItemSchemaProps {
 export interface ILookupItemSharedProps {
 	item: ILookup;
 	lookupType: LookupsType;
+	lookupValue?: LookupsValues;
 	locale: string;
 	icon?: ReactNode;
 	withTooltip?: boolean;
