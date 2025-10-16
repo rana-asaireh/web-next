@@ -5,11 +5,11 @@ import React from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {useReminders} from '@settings/_lib/hooks/reminders/use-reminders';
 import {IconBell} from '@tabler/icons-react';
-import {formatDate} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {IReminder} from '@settings/_lib/models/reminders.interface';
 import {RemindersHeaderActions} from '@settings/_lib/components/reminders/reminders-header-actions';
 import {ReminderFormModal} from '@settings/_lib/components/reminders/reminder-form-modal';
-import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {TranslationDetails} from '@bloovo/web-core/ui';
 
 export const RemindersList = (): React.ReactElement => {
 	const t = useTranslations('reminders');
@@ -24,12 +24,9 @@ export const RemindersList = (): React.ReactElement => {
 		openModal,
 		isSubmitting,
 		onSubmit,
-		initialValues,
-		getRemindersActionsList,
-		selectedAction
+		initialValues
 	} = useReminders();
 	const locale = useLocale();
-	const lang = locale.toUpperCase() as LanguagesAbbreviations;
 	const {docs: reminders, totalDocs, page, pages} = remindersData || {};
 
 	return (
@@ -48,14 +45,18 @@ export const RemindersList = (): React.ReactElement => {
 					{reminders?.map((item: IReminder) => (
 						<KbListSecondaryCard
 							t={t}
-							title={item.title}
+							title={getFieldTranslation({
+								locale: locale,
+								field: item?.action,
+								translationKey:
+									'action' as keyof TranslationDetails
+							})}
 							subTitle={`${t('created_on')} ${formatDate({dateString: item.created_at, locale})}`}
 							item={{
 								...item,
-								name: item?.action?.translations?.[lang]
-									?.action,
 								canDeleted: !item?.deleted
 							}}
+							withTooltip
 							key={item._id}
 							allowedUserTypes={[]}
 							onClickDeleteButton={() =>
@@ -66,7 +67,7 @@ export const RemindersList = (): React.ReactElement => {
 								closeIcon: true
 							}}
 							onClickEditButton={() =>
-								updateReminder({reminderId: item._id})
+								updateReminder({reminderItem: item})
 							}
 							icon={<IconBell stroke={1.5} size={20} />}
 							requiredPermissions={remindersRequiredPermissions}
@@ -81,8 +82,6 @@ export const RemindersList = (): React.ReactElement => {
 				onSubmit={onSubmit}
 				isSubmitting={isSubmitting}
 				initialValues={initialValues}
-				getRemindersActionsList={getRemindersActionsList}
-				selectedAction={selectedAction}
 			/>
 		</>
 	);

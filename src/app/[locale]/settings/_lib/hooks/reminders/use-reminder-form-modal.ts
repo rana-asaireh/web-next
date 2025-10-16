@@ -8,17 +8,18 @@ import {
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
+	IActionData,
 	IReminder,
 	IReminderFormModal,
 	IReminderFormModalReturns
 } from '@settings/_lib/models/reminders.interface';
-import {useEffect} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {prepareFormData} from '@bloovo/web-core/utils';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {REMINDERS_API_LINKS} from '@settings/_lib/constants/api';
 
 export const useReminderFormModal = ({
 	initialValues,
-	getRemindersActionsList,
-	selectedAction,
 	opened
 }: IReminderFormModal): IReminderFormModalReturns => {
 	const t = useTranslations('reminders');
@@ -41,6 +42,10 @@ export const useReminderFormModal = ({
 	const title = initialValues ? t('update_reminder') : t('set_reminder');
 	const submitLabel = initialValues ? t('save_changes') : t('submit');
 	const selectedActionId = methods.watch('action');
+	const {data: remindersActionList} = useKbFetch<IActionData[]>({
+		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
+	});
+	const [selectedAction, setSelectedAction] = useState<IActionData>();
 
 	useEffect(() => {
 		if (initialValues) {
@@ -51,6 +56,17 @@ export const useReminderFormModal = ({
 			methods.reset({});
 		}
 	}, [initialValues, local, methods, opened]);
+
+	const getRemindersActionsList = useCallback(
+		({actionId}: {actionId: string}) => {
+			setSelectedAction(
+				remindersActionList?.find(
+					(action) => action._id === actionId
+				) || undefined
+			);
+		},
+		[remindersActionList]
+	);
 
 	useEffect(() => {
 		getRemindersActionsList({actionId: String(selectedActionId)});

@@ -44,7 +44,11 @@ export interface IReminderData {
 	isLoading: boolean;
 	isSubmitting: boolean;
 	error: Error | null;
-	updateReminder: ({reminderId}: {reminderId: string}) => Promise<void>;
+	updateReminder: ({
+		reminderItem
+	}: {
+		reminderItem: IReminder;
+	}) => Promise<void>;
 	deleteReminder: ({id}: {id: string}) => Promise<void>;
 	remindersRequiredPermissions: {
 		add: string[];
@@ -56,8 +60,6 @@ export interface IReminderData {
 	openModal: () => void;
 	onSubmit: SubmitHandler<IReminder>;
 	initialValues?: IReminder;
-	getRemindersActionsList: ({actionId}: {actionId: string}) => void;
-	selectedAction?: IActionData;
 }
 
 export interface IReminderFormModalProps {
@@ -66,13 +68,9 @@ export interface IReminderFormModalProps {
 	onSubmit: SubmitHandler<IReminder>;
 	initialValues?: IReminder;
 	isSubmitting: boolean;
-	getRemindersActionsList: ({actionId}: {actionId: string}) => void;
-	selectedAction?: IActionData;
 }
 export interface IReminderFormModal {
 	initialValues?: IReminder;
-	getRemindersActionsList: ({actionId}: {actionId: string}) => void;
-	selectedAction?: IActionData;
 	opened: boolean;
 }
 export interface IReminderFormModalReturns {

@@ -16,9 +16,7 @@ export const ReminderFormModal = ({
 	onClose,
 	onSubmit,
 	initialValues,
-	isSubmitting,
-	getRemindersActionsList,
-	selectedAction
+	isSubmitting
 }: IReminderFormModalProps): React.ReactElement => {
 	const t = useTranslations('reminders');
 	const {
@@ -32,8 +30,6 @@ export const ReminderFormModal = ({
 		startFromSchema
 	} = useReminderFormModal({
 		initialValues,
-		getRemindersActionsList,
-		selectedAction,
 		opened
 	});
 

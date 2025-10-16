@@ -5,7 +5,6 @@ import {useSWRConfig} from 'swr';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {REMINDERS_API_LINKS} from '../../constants/api';
 import {
-	IActionData,
 	IReminder,
 	IReminderData,
 	IReminderReturns
@@ -23,7 +22,6 @@ import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/setting
 
 export const useReminders = (): IReminderData => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [selectedAction, setSelectedAction] = useState<IActionData>();
 	const [initialValues, setInitialValues] = useState<IReminder | undefined>(
 		undefined
 	);
@@ -40,10 +38,6 @@ export const useReminders = (): IReminderData => {
 		error: fetchError
 	} = useKbFetch<IReminderReturns>({
 		url: `${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
-	});
-
-	const {data: remindersActionList} = useKbFetch<IActionData[]>({
-		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
 	});
 
 	const remindersActions = ({id}: {id?: string}) => {
@@ -91,11 +85,13 @@ export const useReminders = (): IReminderData => {
 		}
 	};
 
-	const updateReminder = async ({reminderId}: {reminderId: string}) => {
-		const data: IReminder = await kbFetch(
-			REMINDERS_API_LINKS.REMINDERS_GET_BY_ID_API({reminderId})
-		);
-		setInitialValues(data);
+	const updateReminder = async ({
+		reminderItem
+	}: {
+		reminderItem: IReminder;
+	}) => {
+		const reminderSelectedItem = {...reminderItem};
+		setInitialValues(reminderSelectedItem);
 		openModal();
 	};
 
@@ -116,12 +112,6 @@ export const useReminders = (): IReminderData => {
 		}
 	};
 
-	const getRemindersActionsList = async ({actionId}: {actionId: string}) => {
-		setSelectedAction(
-			remindersActionList?.find((action) => action._id === actionId) ||
-				undefined
-		);
-	};
 	const remindersRequiredPermissions = {
 		add:
 			SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()
@@ -149,8 +139,6 @@ export const useReminders = (): IReminderData => {
 		},
 		openModal,
 		onSubmit,
-		initialValues,
-		getRemindersActionsList,
-		selectedAction
+		initialValues
 	};
 };
