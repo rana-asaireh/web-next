@@ -68,29 +68,38 @@ const buildLookupPermissionMethods = ({lookupKey}: {lookupKey: string}) => ({
 	}: {
 		userPermissions: string[] | null;
 	}): IKbProtectedItem => {
-		const requiredPermissions = [`${lookupKey}_list`];
-
 		return {
-			requiredPermissions,
 			isVisible: hasSuperAdminPermission({userPermissions})
 		};
 	},
 	canAddLookupItem: (): IKbProtectedItem => {
-		const requiredPermissions = [`${lookupKey}_create`];
+		const requiredPermissions = [
+			(USER_PERMISSIONS as Record<string, string>)[
+				`${lookupKey}_create`.toUpperCase()
+			]
+		];
 
 		return {
 			requiredPermissions
 		};
 	},
 	canEditLookupItem: (): IKbProtectedItem => {
-		const requiredPermissions = [`${lookupKey}_update`];
+		const requiredPermissions = [
+			(USER_PERMISSIONS as Record<string, string>)[
+				`${lookupKey}_update`.toUpperCase()
+			]
+		];
 
 		return {
 			requiredPermissions
 		};
 	},
 	canDeleteLookupItem: (): IKbProtectedItem => {
-		const requiredPermissions = [`${lookupKey}_delete`];
+		const requiredPermissions = [
+			(USER_PERMISSIONS as Record<string, string>)[
+				`${lookupKey}_delete`.toUpperCase()
+			]
+		];
 
 		return {
 			requiredPermissions
