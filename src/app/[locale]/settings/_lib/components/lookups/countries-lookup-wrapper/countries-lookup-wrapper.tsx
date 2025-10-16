@@ -14,11 +14,11 @@ import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
 import {
 	CITIES_LOOKUP_KEY,
-	COUNTRIES_LOOKUP_KEY,
-	PERMISSIONS
+	COUNTRIES_LOOKUP_KEY
 } from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-custom-lookup-item';
+import {SETTINGS_LOOKUPS_CRUD_PERMISSIONS} from '@settings/_lib/permissions/settings.lookups.permissions';
 
 const CountriesLookupWrapper = ({
 	searchParams,
@@ -88,6 +88,19 @@ const CountriesLookupWrapper = ({
 		normalizeValue: selectedLookupValue as LookupsValues
 	});
 
+	const requiredPermissions = {
+		add: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
+			selectedLookupValue || lookupValue
+		].canAddLookupItem().requiredPermissions,
+		edit: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
+			selectedLookupValue || lookupValue
+		].canEditLookupItem().requiredPermissions,
+		deleteRestore:
+			SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
+				selectedLookupValue || lookupValue
+			].canDeleteLookupItem().requiredPermissions
+	};
+
 	return (
 		<>
 			<SimpleGrid cols={{base: 1, lg: 2}}>
@@ -95,7 +108,7 @@ const CountriesLookupWrapper = ({
 					title={leftTitle}
 					customSearchKey="term"
 					searchParams={searchParams}
-					requiredPermissions={PERMISSIONS}
+					requiredPermissions={requiredPermissions}
 					withActions={withActions}
 					withTooltip={false}
 					withCreateButton={
@@ -132,7 +145,7 @@ const CountriesLookupWrapper = ({
 						span={2}
 						title={rightTitle}
 						searchParams={searchParams}
-						requiredPermissions={PERMISSIONS}
+						requiredPermissions={requiredPermissions}
 						t={citiesUniversitiesTranslations}
 						items={dependentDocs}
 						isLoading={dependentLoading}

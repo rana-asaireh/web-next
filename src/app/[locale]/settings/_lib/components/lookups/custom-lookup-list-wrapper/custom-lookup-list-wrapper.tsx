@@ -69,6 +69,7 @@ const CustomLookupListWrapper = ({
 					revalidateApiKey={url as string}
 					t={t}
 					withCreateButton={withCreateButton}
+					requiredPermissions={requiredPermissions}
 					onClickAddButton={() => {
 						onClickAddButton();
 						setCreateModalTitle?.(handleCreateLookupTitle());

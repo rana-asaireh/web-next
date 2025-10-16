@@ -6,8 +6,8 @@ import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {ILookup} from '@settings/_lib/models/lookups.interface';
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
-import {PERMISSIONS} from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {SETTINGS_LOOKUPS_CRUD_PERMISSIONS} from '@settings/_lib/permissions/settings.lookups.permissions';
 
 const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -46,11 +46,21 @@ const LookupsPage = (props: {
 		listOrder
 	});
 
+	const requiredPermissions = {
+		add: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[lookupValue].canAddLookupItem()
+			.requiredPermissions,
+		edit: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[lookupValue].canEditLookupItem()
+			.requiredPermissions,
+		deleteRestore:
+			SETTINGS_LOOKUPS_CRUD_PERMISSIONS[lookupValue].canDeleteLookupItem()
+				.requiredPermissions
+	};
+
 	return (
 		<>
 			<LookupListComponentWrapper
 				searchParams={use(props.searchParams)}
-				requiredPermissions={PERMISSIONS}
+				requiredPermissions={requiredPermissions}
 				listOrder={listOrder ?? 'created_at:desc'}
 				t={t}
 				onClickAddButton={() => setShowAddLookupModal(true)}

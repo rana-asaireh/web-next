@@ -15,7 +15,6 @@ import {
 	getStreamableFileUrl,
 	isNullable
 } from '@bloovo/web-core/utils';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {
@@ -158,8 +157,7 @@ export const getSharedLookupItemProps = ({
 			add: requiredPermissions?.add as string[]
 		},
 		withTooltip,
-		//TODO: to be removed in permissions ticket
-		allowedUserTypes: [USER_TYPE.ADMIN]
+		allowedUserTypes: []
 	};
 };
 

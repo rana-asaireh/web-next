@@ -219,10 +219,10 @@ export interface ICountriesLookupWrapperProps extends ILookupSharedProps {
 export interface ILookupsSecondaryHeaderProps {
 	title: string;
 	revalidateApiKey: string;
-	requiredPermissions?: string[];
 	customSearchKey?: string;
 	customStatusKey?: string;
 	withCreateButton?: boolean;
+	requiredPermissions?: ILookupPermissions;
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }

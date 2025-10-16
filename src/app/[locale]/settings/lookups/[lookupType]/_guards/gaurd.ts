@@ -1,21 +1,22 @@
+import {hasSuperAdminPermission} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Checks if the user is allowed to access LookupsSettings page based on path and user details.
- * @param {object} params - The parameters including path and user.
+ * @param {object} user - logged in user.
  * @returns {boolean} - Returns true if the user is allowed to access LookupsSettings.
  */
 
-//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessLookupsSettings = ({
-	user: _user
+	user
 }: {
 	user: IUserFullData;
 }): boolean => {
-	// if (user) {
-	// 	const {type, permissions} = user;
+	if (user) {
+		const {permissions} = user;
 
-	// }
+		return hasSuperAdminPermission({userPermissions: permissions});
+	}
 
-	return true;
+	return false;
 };

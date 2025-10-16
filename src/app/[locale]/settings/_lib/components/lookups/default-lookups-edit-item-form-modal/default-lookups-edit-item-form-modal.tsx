@@ -2,7 +2,6 @@
 
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
 import useLookupItemActions from '@settings/_lib/hooks/use-lookup-item-actions';
@@ -66,7 +65,7 @@ const DefaultEditLookupsItemFormModal = ({
 					handleEditLookupItem,
 					handleFormErrors
 				)}
-				allowedUserTypes={[USER_TYPE.ADMIN]}
+				allowedUserTypes={[]}
 			>
 				<DefaultLookupsSubmitForm
 					schemaForm={schemaForm}

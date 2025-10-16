@@ -4,16 +4,18 @@ import {Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbButton} from '@bloovo/web-core/ui';
+import {ILookupPermissions} from '@settings/_lib/models/lookups.interface';
 
 const LookupsListHeader = ({
 	revalidateApiKey,
+	requiredPermissions,
 	onClickAddButton,
 	t
 }: {
 	revalidateApiKey: string;
+	requiredPermissions?: ILookupPermissions;
 	onClickAddButton?: () => void;
 	t: ITranslateFunction;
 }): React.ReactNode => {
@@ -25,7 +27,7 @@ const LookupsListHeader = ({
 			justify="space-between"
 		>
 			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
-			<KbProtected allowedUserTypes={[USER_TYPE.ADMIN]}>
+			<KbProtected requiredPermissions={requiredPermissions?.add}>
 				<KbButton
 					schema={{
 						label: t('add_new_button'),

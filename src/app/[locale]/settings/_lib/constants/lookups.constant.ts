@@ -19,9 +19,6 @@ import DefaultLookupsSubmitForm from '../components/lookups/lookups-submit-form/
 import {COMMON_LOOKUPS_FIELDS} from './lookups.routes.contstants';
 import {ILookupItemSchemaProps} from '../models/lookups.interface';
 
-// TODO: to be removed in lookups permissions ticket
-export const PERMISSIONS = {add: [], edit: [], deleteRestore: []};
-
 export const SHOW_ON_MAP_KEY = 'show_on_map';
 
 // Base reusable UI config (no schema here)

@@ -4,7 +4,6 @@ import {Box, Flex, Stack, Title} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {KbButton} from '@bloovo/web-core/ui';
 import {ILookupsSecondaryHeaderProps} from '@settings/_lib/models/lookups.interface';
@@ -15,6 +14,7 @@ const LookupsSecondaryListHeader = ({
 	customSearchKey,
 	customStatusKey,
 	withCreateButton = true,
+	requiredPermissions,
 	onClickAddButton,
 	t
 }: ILookupsSecondaryHeaderProps): React.ReactNode => {
@@ -23,7 +23,7 @@ const LookupsSecondaryListHeader = ({
 			<Flex justify="space-between" align="center">
 				<Title order={5}>{title}</Title>
 				{withCreateButton && (
-					<KbProtected allowedUserTypes={[USER_TYPE.ADMIN]}>
+					<KbProtected requiredPermissions={requiredPermissions?.add}>
 						<KbButton
 							schema={{
 								label: t('add_new_button'),
