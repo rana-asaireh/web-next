@@ -85,7 +85,7 @@ export const useReminders = (): IReminderData => {
 		}
 	};
 
-	const updateReminder = async ({
+	const openSelectedRemider = async ({
 		reminderItem
 	}: {
 		reminderItem: IReminder;
@@ -129,7 +129,7 @@ export const useReminders = (): IReminderData => {
 		isLoading,
 		isSubmitting,
 		error: fetchError,
-		updateReminder,
+		openSelectedRemider,
 		deleteReminder,
 		remindersRequiredPermissions,
 		isModalOpened,

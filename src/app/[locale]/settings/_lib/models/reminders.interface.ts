@@ -44,7 +44,7 @@ export interface IReminderData {
 	isLoading: boolean;
 	isSubmitting: boolean;
 	error: Error | null;
-	updateReminder: ({
+	openSelectedRemider: ({
 		reminderItem
 	}: {
 		reminderItem: IReminder;

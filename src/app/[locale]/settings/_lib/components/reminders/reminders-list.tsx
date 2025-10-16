@@ -17,7 +17,7 @@ export const RemindersList = (): React.ReactElement => {
 		isLoading,
 		deleteReminder,
 		remindersData,
-		updateReminder,
+		openSelectedRemider,
 		remindersRequiredPermissions,
 		isModalOpened,
 		closeModal,
@@ -67,7 +67,7 @@ export const RemindersList = (): React.ReactElement => {
 								closeIcon: true
 							}}
 							onClickEditButton={() =>
-								updateReminder({reminderItem: item})
+								openSelectedRemider({reminderItem: item})
 							}
 							icon={<IconBell stroke={1.5} size={20} />}
 							requiredPermissions={remindersRequiredPermissions}
