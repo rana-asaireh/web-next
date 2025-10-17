@@ -3,7 +3,6 @@
 import {use} from 'react';
 import {Flex, Stack} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import VisaManagementForm from '@settings/_lib/components/visa-management/visa-management-form';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -14,6 +13,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const VisaManagementUpdatePage = ({
 	params

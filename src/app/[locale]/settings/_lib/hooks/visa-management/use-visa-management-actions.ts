@@ -2,7 +2,6 @@
 
 import {useTranslations} from 'next-intl';
 import {IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
-// import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
 import {
 	IUseVisaManagementActionsParams,
@@ -18,7 +17,6 @@ export function useVisaManagementActions({
 	const {_id, deleted} = visaItem;
 
 	const tVisa = useTranslations('visa_management');
-	// const tCore = useTranslations('core');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 

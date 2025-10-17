@@ -106,6 +106,11 @@ export interface IVisaDetailItem {
 	value: string;
 }
 
+export interface IVisaDetails {
+	visaDetailsFirstSection: IVisaDetailItem[];
+	visaDetailsSecondSection: IVisaDetailItem[];
+}
+
 export interface IVisaManagementModalContextType {
 	showViewDetailsModal: boolean;
 	selectedVisa: IVisaManagementItemGetModel | null;

@@ -5,11 +5,15 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {LOOKUP_LINKS, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
-import {formatDate} from '@bloovo/web-core/utils';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {
+	formatDate,
+	getFieldTranslation,
+	getLocaleFromCookie
+} from '@bloovo/web-core/utils';
 import {
 	IVisaManagementItemGetModel,
-	IVisaDetailItem
+	IVisaDetailItem,
+	IVisaDetails
 } from '../models/visa-management.interface';
 
 export const getAddNewVisaButtonSchema = ({
@@ -161,7 +165,8 @@ export const getVisaBasicInfoSchema = ({
 		label: t('issue_date'),
 		value: visaItem.visa_issue_date
 			? formatDate({
-				dateString: visaItem.visa_issue_date
+				dateString: visaItem.visa_issue_date,
+				locale: getLocaleFromCookie()
 			})
 			: '-'
 	},
@@ -169,7 +174,8 @@ export const getVisaBasicInfoSchema = ({
 		label: t('end_date'),
 		value: visaItem.visa_end_date
 			? formatDate({
-				dateString: visaItem.visa_end_date
+				dateString: visaItem.visa_end_date,
+				locale: getLocaleFromCookie()
 			})
 			: '-'
 	}
@@ -183,7 +189,7 @@ export const getVisaDetailsSchema = ({
 	t: ITranslateFunction;
 	visaItem: IVisaManagementItemGetModel;
 	locale: string;
-}): IVisaDetailItem[] => {
+}): IVisaDetails => {
 	const {
 		allowed_nationality,
 		deleted,
@@ -194,7 +200,7 @@ export const getVisaDetailsSchema = ({
 		visa_status
 	} = visaItem;
 
-	return [
+	const visaDetailsFirstSection = [
 		{
 			label: t('visa_number'),
 			value: `${visa_number}${deleted ? ` (${t('deleted')})` : ''}`
@@ -204,7 +210,7 @@ export const getVisaDetailsSchema = ({
 			value: getFieldTranslation({
 				field: visa_job,
 				locale,
-				translationKey: 'job_post'
+				translationKey: 'job_title'
 			})
 		},
 		{
@@ -221,20 +227,39 @@ export const getVisaDetailsSchema = ({
 						)
 						.join(', ')
 					: '-'
-		},
+		}
+	];
+	const visaDetailsSecondSection = [
 		{
 			label: t('issue_date'),
 			value: visa_issue_date
-				? formatDate({dateString: visa_issue_date})
+				? formatDate({
+					dateString: visa_issue_date,
+					locale
+				})
 				: '-'
 		},
 		{
 			label: t('end_date'),
-			value: visa_end_date ? formatDate({dateString: visa_end_date}) : '-'
+			value: visa_end_date
+				? formatDate({
+					dateString: visa_end_date,
+					locale
+				})
+				: '-'
 		},
 		{
 			label: t('visa_status'),
 			value: visa_status ? t('visa_status_used') : t('visa_status_unused')
+		},
+		{
+			label: t('notes'),
+			value: visaItem.notes ?? '-'
 		}
 	];
+
+	return {
+		visaDetailsFirstSection,
+		visaDetailsSecondSection
+	};
 };

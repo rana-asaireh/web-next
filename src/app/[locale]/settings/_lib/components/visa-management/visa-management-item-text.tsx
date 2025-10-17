@@ -14,14 +14,23 @@ const VisaManagementItemText = ({
 	return (
 		<Flex
 			direction={isVertical ? 'column' : 'row'}
-			gap="sm"
+			gap={isVertical ? '0' : 'sm'}
 			align={isVertical ? 'flex-start' : 'center'}
+			mb={isVertical ? 'xs' : '0'}
 		>
-			<Text size="md" fw={500} c={LAYOUT_COLORS.HEADING}>
+			<Text
+				size={isVertical ? 'sm' : 'md'}
+				fw={500}
+				c={LAYOUT_COLORS.HEADING}
+			>
 				{label}
 				{!isVertical && ':'}
 			</Text>
-			<Text size="md" c="misc.4">
+			<Text
+				size={isVertical ? 'sm' : 'md'}
+				c="misc.4"
+				className="text-wrap"
+			>
 				{value}
 			</Text>
 		</Flex>

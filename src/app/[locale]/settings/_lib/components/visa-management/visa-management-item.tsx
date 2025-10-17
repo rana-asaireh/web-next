@@ -26,14 +26,16 @@ const VisaManagementItem = ({
 
 	return (
 		<KbListPrimaryCard>
+			{/* Desktop and large screens: keep original layout, adjust Paper width for md */}
 			<Flex
-				direction={{base: 'column', md: 'row'}}
+				display={{base: 'none', sm: 'flex'}}
+				direction={{base: 'column', sm: 'row'}}
 				gap="sm"
 				justify="space-between"
 			>
 				<Paper
-					w={{base: 60, md: 115}}
-					h={{base: 60, md: 125}}
+					w={{base: 60, sm: 115}}
+					h={{base: 60, sm: 125}}
 					bg="primary.1"
 					radius="md"
 				>
@@ -57,6 +59,38 @@ const VisaManagementItem = ({
 						visaItem={visaItem}
 						openViewDetailsModal={openViewDetailsModal}
 					/>
+				</Flex>
+			</Flex>
+
+			{/* Small screens: first row Paper + actions, second row details */}
+			<Flex
+				display={{base: 'flex', sm: 'none'}}
+				direction="column"
+				gap="sm"
+			>
+				<Flex align="center" justify="space-between">
+					<Paper w={60} h={60} bg="primary.1" radius="md">
+						<Center h="100%" w="100%">
+							<IconWorld
+								size={48}
+								color={theme.colors.primary[5]}
+							/>
+						</Center>
+					</Paper>
+					<VisaManagementActions
+						visaItem={visaItem}
+						openViewDetailsModal={openViewDetailsModal}
+					/>
+				</Flex>
+
+				<Flex direction="column">
+					{visaDetailsSchema.map(({label, value}, index) => (
+						<VisaManagementItemText
+							key={index}
+							label={label}
+							value={value}
+						/>
+					))}
 				</Flex>
 			</Flex>
 			{selectedVisa?._id === visaItem._id && (

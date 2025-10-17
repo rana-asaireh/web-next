@@ -1,13 +1,6 @@
 'use client';
 
-import {
-	Stack,
-	Grid,
-	GridCol,
-	Flex,
-	useMantineTheme,
-	Center
-} from '@mantine/core';
+import {Stack, Flex, useMantineTheme, Center} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconWorld} from '@tabler/icons-react';
 import {KbModal} from '@bloovo/web-core/ui';
@@ -27,7 +20,8 @@ const VisaDetailsModal = ({
 	const t = useTranslations('visa_management');
 	const theme = useMantineTheme();
 	const locale = useLocale();
-	const visaDetailsSchema = getVisaDetailsSchema({t, visaItem, locale});
+	const {visaDetailsFirstSection, visaDetailsSecondSection} =
+		getVisaDetailsSchema({t, visaItem, locale});
 
 	return (
 		<KbModal
@@ -45,31 +39,35 @@ const VisaDetailsModal = ({
 			}
 			onCloseModal={onClose}
 		>
-			<Grid>
-				<GridCol span={{base: 12, md: 8}}>
-					<Stack gap="md">
-						{visaDetailsSchema.map(({label, value}, index) => (
-							<VisaManagementItemText
-								key={index}
-								label={label}
-								value={value}
-								isVertical={true}
-							/>
-						))}
-					</Stack>
-				</GridCol>
-
-				<GridCol span={{base: 12, md: 4}}>
-					<Flex w="100%" h="100%" justify="center">
-						<Center bg="primary.1" w={115} h={125} bdrs="md">
-							<IconWorld
-								size={80}
-								color={theme.colors.primary[5]}
-							/>
-						</Center>
-					</Flex>
-				</GridCol>
-			</Grid>
+			<Flex wrap={{base: 'nowrap', md: 'wrap'}} align="stretch" w="100%">
+				<Stack gap="0" w={{base: 'calc(100% - 123px)', md: '50%'}}>
+					{visaDetailsFirstSection.map(({label, value}, index) => (
+						<VisaManagementItemText
+							key={index}
+							label={label}
+							value={value}
+							isVertical={true}
+						/>
+					))}
+				</Stack>
+				<Flex w={{base: 123, md: '50%'}} h="100%" justify="center">
+					<Center bg="primary.1" w={123} h={125} bdrs="md">
+						<IconWorld size={80} color={theme.colors.primary[5]} />
+					</Center>
+				</Flex>
+			</Flex>
+			<Flex>
+				<Stack gap="0" w="100%">
+					{visaDetailsSecondSection.map(({label, value}, index) => (
+						<VisaManagementItemText
+							key={index}
+							label={label}
+							value={value}
+							isVertical={true}
+						/>
+					))}
+				</Stack>
+			</Flex>
 		</KbModal>
 	);
 };
