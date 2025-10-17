@@ -120,6 +120,17 @@
                     "name": "Notification"
                 }
             }
-        }
+        },
+        {
+			"key": "visa_management",
+			"translations": {
+				"AR": {
+					"name": "إدارة التأشيرات"
+				},
+				"EN": {
+					"name": "Visa Management"
+				}
+			}
+		}
     ]
 }
