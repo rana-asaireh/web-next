@@ -6,7 +6,6 @@ import {
 	IKbButton,
 	InputSchema,
 	KbDropdownByApi,
-	IKbPrimaryFiltersSchema,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -90,20 +89,22 @@ export const getDictionaryFilterFormSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IKbPrimaryFiltersSchema[] => {
+}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
 			SWRConfig,
 			name: 'category',
-			accordianLabel: 'category',
 			placeholder: t('select'),
 			isDebounced: true,
 			component: KbDropdownByApi,
 			fetchByApi: {
 				api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 			},
-			multiselect: true
+			multiselect: true,
+			filterConfig: {
+				accordianLabel: 'category'
+			}
 		}
 	];
 };

@@ -2,7 +2,7 @@ import {
 	IKbListSecondaryCardActions,
 	KbListSecondaryCard as KbListSecondaryCardCore
 } from '@bloovo/web-core/ui';
-import {TextProps, TitleProps} from '@mantine/core';
+import {TextProps} from '@mantine/core';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 
@@ -59,7 +59,7 @@ export const KbListSecondaryCard = ({
 	hasPermission,
 	isAllowedUserTypeToPerformAction
 }: IKbListSecondaryCardActions): React.ReactElement => {
-	const titleSchema: TitleProps = {
+	const titleSchema: TextProps = {
 		size: 'md'
 	};
 
@@ -81,7 +81,10 @@ export const KbListSecondaryCard = ({
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
-					<KbModalFooter {...modalProps} {...actionsModalSchema} />
+					<KbModalFooter
+						{...modalProps}
+						modalSchema={{...actionsModalSchema}}
+					/>
 				),
 				size: 'md'
 			}}
@@ -90,6 +93,7 @@ export const KbListSecondaryCard = ({
 			onClickEditButton={onClickEditButton}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
+			wrapperRadius="lg"
 		/>
 	);
 };
