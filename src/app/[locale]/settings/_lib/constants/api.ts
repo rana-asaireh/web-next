@@ -50,3 +50,28 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const LOOKUP_LINKS = {
+	COUNTRIES: 'countries',
+	CITIES: 'cities',
+	SECTORS: 'sectors',
+	COMPANY_CLASSIFICATIONS: 'company-classifications',
+	COMPANY_TYPES: 'company-types',
+	COMPANY_SIZES: 'company-sizes',
+	FUNCTIONAL_AREAS: 'functional-areas',
+	EDUCATIONAL_LEVELS: 'educational-levels',
+	EXPERIENCE_LEVELS: 'experience-levels',
+	SKILLS: 'skills',
+	CERTIFICATES: 'certifications',
+	GENDERS: 'genders',
+	MARITAL_STATUS: 'marital-statuses',
+	VISA_STATUS: 'visa-statuses',
+	LANGUAGES: 'languages',
+	VISA_STATUSES: 'visa-statuses',
+	AGE_GROUP: 'age-groups',
+	LOCATIONS: 'locations',
+	BENEFITS: 'benefits',
+	JOB_TYPES: 'job-types',
+	CURRENCIES: 'currencies',
+	TIME_ZONE: 'time-zone'
+};
