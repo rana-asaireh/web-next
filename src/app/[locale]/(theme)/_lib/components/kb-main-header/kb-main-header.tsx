@@ -22,56 +22,51 @@ const KbMainHeader = ({
 	const accessToken = !!userLightData?.accessToken;
 
 	return (
-		<Flex align="center" mx="0">
-			<Flex
-				justify="space-between"
-				h={HEADER_HEIGHT}
-				align="center"
-				w="100%"
-			>
-				<Group align="center">
-					{toggle && (
-						<ActionIcon
-							hiddenFrom="md"
-							color="misc.2"
-							radius="md"
-							size="sm"
-							variant="outline"
-							component={Box}
-						>
-							<Burger
-								opened={opened}
-								onClick={toggle}
-								size="sm"
-							/>
-						</ActionIcon>
-					)}
-					<KbLink href={ANGULAR_ROUTES.AUTH}>
-						<KbLogo />
-					</KbLink>
-				</Group>
-				{loading ? (
-					accessToken && <KbMainHeaderLoading />
-				) : (
-					<Box>
-						{accessToken ? (
-							<Flex gap="md">
-								<Flex
-									w="100%"
-									justify="space-between"
-									align="center"
-								>
-									<HeaderAuthorizedActionsBar />
-								</Flex>
-							</Flex>
-						) : (
-							<Group>
-								<HeaderUnauthorizedActionBar />
-							</Group>
-						)}
-					</Box>
+		<Flex
+			justify="space-between"
+			h={HEADER_HEIGHT}
+			align="center"
+			w="100%"
+			gap={{base: 'md', md: 'lg'}}
+		>
+			<Flex align="center" wrap="nowrap" gap={{base: 'sm', sm: 'lg'}}>
+				{toggle && (
+					<ActionIcon
+						hiddenFrom="md"
+						color="misc.2"
+						radius="md"
+						size="sm"
+						variant="outline"
+						component={Box}
+					>
+						<Burger opened={opened} onClick={toggle} size="sm" />
+					</ActionIcon>
 				)}
+				<KbLink href={ANGULAR_ROUTES.AUTH}>
+					<KbLogo />
+				</KbLink>
 			</Flex>
+			{loading ? (
+				accessToken && <KbMainHeaderLoading />
+			) : (
+				<Box>
+					{accessToken ? (
+						<Flex gap="md">
+							<Flex
+								w="100%"
+								justify="space-between"
+								align="center"
+							>
+								<HeaderAuthorizedActionsBar />
+							</Flex>
+						</Flex>
+					) : (
+						<Group>
+							<HeaderUnauthorizedActionBar />
+						</Group>
+					)}
+				</Box>
+			)}
 		</Flex>
 	);
 };

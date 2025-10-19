@@ -37,7 +37,8 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 		settings || {};
 
 	const shouldShowSystemExpirationDateBanner =
-		isAdmin({userType: userData.type}) &&
+		user &&
+		isAdmin({userType: user.type}) &&
 		enable_expired_system &&
 		system_remaining_days &&
 		system_remaining_days <= 14;
