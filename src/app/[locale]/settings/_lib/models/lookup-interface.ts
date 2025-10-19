@@ -1,4 +1,4 @@
-import {IPaginationResponse} from '@/app/[locale]/(core-adapter)/_lib/model/general';
+import {IPaginationResponse} from '@core-adapter/_lib/model/general';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {LOOKUP_LINKS} from '../constants/api';
