@@ -60,9 +60,11 @@ export const useLookupDraggableItems = ({
 		const remainingItems = referenceItems.filter(
 			(item) => item._id !== movedId
 		);
+		const isMovingToEnd = newIndex >= remainingItems.length;
+		const isMovingToStart = newIndex <= 0;
 
 		// Dropped to the very end
-		if (newIndex >= remainingItems.length) {
+		if (isMovingToEnd) {
 			const last = remainingItems[remainingItems.length - 1];
 
 			// If list was size 0/1, fallback to 1
@@ -70,7 +72,7 @@ export const useLookupDraggableItems = ({
 		}
 
 		// Dropped to the very start
-		if (newIndex <= 0) {
+		if (isMovingToStart) {
 			const first = remainingItems[0];
 
 			// If your backend accepts negatives/decimals, you could pick first.order - 1
