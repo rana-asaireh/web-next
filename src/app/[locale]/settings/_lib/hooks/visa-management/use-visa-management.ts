@@ -9,7 +9,7 @@ import {
 	IUseVisaManagementProps
 } from '@settings/_lib/models/visa-management.interface';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
-import {mutate} from 'swr';
+import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
 
 export const useVisaManagement = ({
 	closeDeleteModal,
@@ -21,7 +21,6 @@ export const useVisaManagement = ({
 	if (!params.has('status')) {
 		params.set('status', 'active');
 	}
-	const queryString = params.toString();
 	const router = useRouter();
 
 	const deleteVisa = async ({
@@ -51,9 +50,10 @@ export const useVisaManagement = ({
 				title: t('success'),
 				message
 			});
-			await mutate(
-				`${VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}?${queryString}`
-			);
+
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST]
+			});
 
 			closeDeleteModal?.();
 			closeRestoreModal?.();
