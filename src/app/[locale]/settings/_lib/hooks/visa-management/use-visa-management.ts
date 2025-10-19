@@ -18,6 +18,9 @@ export const useVisaManagement = ({
 	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
+	if (!params.has('status')) {
+		params.set('status', 'active');
+	}
 	const queryString = params.toString();
 	const router = useRouter();
 
