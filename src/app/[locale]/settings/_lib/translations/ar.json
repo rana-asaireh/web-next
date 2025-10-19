@@ -135,7 +135,8 @@
 		"country": "الدولة",
 		"city": "المدينة",
 		"university": "الجامعة",
-		"search": "بحث"
+		"search": "بحث",
+		"any": "أي"
 	},
 	"countries_lookups": {
 		"add_new_button": "إنشاء جديد",

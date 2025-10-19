@@ -69,7 +69,8 @@ export const useLookupListWrapper = ({
 				locale,
 				icon,
 				requiredPermissions,
-				lookupValue
+				lookupValue,
+				t
 			}),
 			withBorder: false,
 			actionsModalSchema: {
@@ -95,6 +96,7 @@ export const useLookupListWrapper = ({
 		data: lookupsData,
 		url,
 		lookupType,
+		lookupValue,
 		isLoading: lookupsLoading,
 		lookupDocsList,
 		items,

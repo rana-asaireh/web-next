@@ -92,14 +92,9 @@ export const generateLookupPayload = ({
 	return payload;
 };
 
-export const revalidateLookupsList = async ({
-	matchedKeysToRevalidate = []
-}: {
-	matchedKeysToRevalidate?: string[];
-}): Promise<void> => {
+export const revalidateLookupsList = async (): Promise<void> => {
 	await revalidateByBaseApiKeys({
-		keysToRevalidate: [BASE_LOOKUPS_API_LINK],
-		matchedKeysToRevalidate
+		keysToRevalidate: [BASE_LOOKUPS_API_LINK]
 	});
 };
 
@@ -113,7 +108,8 @@ export const getSharedLookupItemProps = ({
 	icon,
 	requiredPermissions,
 	withTooltip = true,
-	lookupValue
+	lookupValue,
+	t
 }: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
@@ -132,8 +128,7 @@ export const getSharedLookupItemProps = ({
 			: (lookupItemTypeStatus ?? !item.deleted);
 
 	const ageGroupLookupItemSpecialCaseEdit =
-		lookupValue === 'age-groups' &&
-		(item?.job_post === 'Any' || item?.job_post === 'أي');
+		lookupValue === 'age-groups' && item?.job_post === t?.('any');
 
 	return {
 		item: {

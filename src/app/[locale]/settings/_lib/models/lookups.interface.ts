@@ -170,6 +170,7 @@ export interface IUseLookupListWrapperReturn {
 	data?: ILookups;
 	url?: string;
 	lookupType?: LookupsType;
+	lookupValue?: LookupsValues;
 	isLoading: boolean;
 	lookupDocsList: ILookup[] | IKbListCardItem[];
 	items: ILookup[] | IKbListCardItem[];
@@ -283,6 +284,7 @@ export interface ILookupItemSharedProps {
 		deleteRestore?: string[];
 		add?: string[];
 	};
+	t?: ITranslateFunction;
 }
 export interface IDependentLookupUrlGeneratingProps {
 	selectedId?: string;

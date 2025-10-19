@@ -113,7 +113,8 @@
 		"country": "Country",
 		"city": "City",
 		"university": "University",
-		"search": "Search"
+		"search": "Search",
+		"any": "Any"
 	},
 	"countries_lookups": {
 		"add_new_button": "Create New",

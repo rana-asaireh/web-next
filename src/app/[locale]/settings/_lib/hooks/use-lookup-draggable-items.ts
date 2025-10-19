@@ -57,11 +57,13 @@ export const useLookupDraggableItems = ({
 		referenceItems: ILookup[];
 	}): number => {
 		// Remove the moved item to reason about neighbors cleanly
-		const withoutMoved = referenceItems.filter((x) => x._id !== movedId);
+		const remainingItems = referenceItems.filter(
+			(item) => item._id !== movedId
+		);
 
 		// Dropped to the very end
-		if (newIndex >= withoutMoved.length) {
-			const last = withoutMoved[withoutMoved.length - 1];
+		if (newIndex >= remainingItems.length) {
+			const last = remainingItems[remainingItems.length - 1];
 
 			// If list was size 0/1, fallback to 1
 			return (last?.order ?? 0) + 1;
@@ -69,7 +71,7 @@ export const useLookupDraggableItems = ({
 
 		// Dropped to the very start
 		if (newIndex <= 0) {
-			const first = withoutMoved[0];
+			const first = remainingItems[0];
 
 			// If your backend accepts negatives/decimals, you could pick first.order - 1
 			// Otherwise 0 is usually safe if orders start at 1+
@@ -77,7 +79,7 @@ export const useLookupDraggableItems = ({
 		}
 
 		// Middle: choose the item that will be AFTER the dropped item
-		const afterNeighbor = withoutMoved[newIndex];
+		const afterNeighbor = remainingItems[newIndex];
 		if (afterNeighbor?.order != null) {
 			return afterNeighbor.order;
 		}
