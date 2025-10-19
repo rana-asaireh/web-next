@@ -7,7 +7,7 @@ import {useParams} from 'next/navigation';
 import {ILookup} from '@settings/_lib/models/lookups.interface';
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
-import {SETTINGS_LOOKUPS_CRUD_PERMISSIONS} from '@settings/_lib/permissions/settings.lookups.permissions';
+import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 
 const LookupsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;
@@ -24,7 +24,8 @@ const LookupsPage = (props: {
 		SubmitLookupFormComponent,
 		formInputsSchema,
 		translationKey,
-		listOrder
+		listOrder,
+		permissionsKey
 	} =
 		getLookupsItemConfig({
 			lookupType,
@@ -46,14 +47,15 @@ const LookupsPage = (props: {
 		listOrder
 	});
 
+	const lookupPermissions = buildLookupPermissionMethods({
+		lookupKey: permissionsKey ?? lookupValue
+	});
+
 	const requiredPermissions = {
-		add: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[lookupValue].canAddLookupItem()
-			.requiredPermissions,
-		edit: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[lookupValue].canEditLookupItem()
-			.requiredPermissions,
+		add: lookupPermissions.canAddLookupItem().requiredPermissions,
+		edit: lookupPermissions.canEditLookupItem().requiredPermissions,
 		deleteRestore:
-			SETTINGS_LOOKUPS_CRUD_PERMISSIONS[lookupValue].canDeleteLookupItem()
-				.requiredPermissions
+			lookupPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
 	return (

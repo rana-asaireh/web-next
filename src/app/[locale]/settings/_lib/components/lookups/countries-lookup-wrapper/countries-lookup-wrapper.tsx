@@ -18,7 +18,7 @@ import {
 } from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-custom-lookup-item';
-import {SETTINGS_LOOKUPS_CRUD_PERMISSIONS} from '@settings/_lib/permissions/settings.lookups.permissions';
+import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 
 const CountriesLookupWrapper = ({
 	searchParams,
@@ -67,7 +67,8 @@ const CountriesLookupWrapper = ({
 		AddLookupFormComponent,
 		EditLookupFormComponent,
 		SubmitLookupFormComponent,
-		formInputsSchema
+		formInputsSchema,
+		permissionsKey
 	} =
 		getLookupsItemConfig({
 			lookupType,
@@ -88,17 +89,15 @@ const CountriesLookupWrapper = ({
 		normalizeValue: selectedLookupValue as LookupsValues
 	});
 
+	const lookupPermissions = buildLookupPermissionMethods({
+		lookupKey: permissionsKey ?? lookupValue
+	});
+
 	const requiredPermissions = {
-		add: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			selectedLookupValue || lookupValue
-		].canAddLookupItem().requiredPermissions,
-		edit: SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			selectedLookupValue || lookupValue
-		].canEditLookupItem().requiredPermissions,
+		add: lookupPermissions.canAddLookupItem().requiredPermissions,
+		edit: lookupPermissions.canEditLookupItem().requiredPermissions,
 		deleteRestore:
-			SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-				selectedLookupValue || lookupValue
-			].canDeleteLookupItem().requiredPermissions
+			lookupPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
 	return (

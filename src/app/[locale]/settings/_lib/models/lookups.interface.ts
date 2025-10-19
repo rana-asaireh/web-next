@@ -133,6 +133,7 @@ export interface ILookupItemProps {
 	formInputsSchema: (args: ILookupItemSchemaProps) => InputSchema[];
 	translationKey?: string;
 	listOrder?: string;
+	permissionsKey?: string;
 }
 
 export interface ILookupModalDefaultProps {

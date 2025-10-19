@@ -21,10 +21,7 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '../permissions/settings.offers.permis
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '../permissions/settings.stages-builder.permissions';
 import {SETTINGS_NOTIFICATIONS_PERMISSIONS} from '../permissions/settings.notifications.permissions';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hiring-program.permissions';
-import {
-	SETTINGS_LOOKUPS_CRUD_PERMISSIONS,
-	SETTINGS_LOOKUPS_PERMISSIONS
-} from '../permissions/settings.lookups.permissions';
+import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {
@@ -45,7 +42,6 @@ export const getSettingsSideMenuLinks = ({
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	if (!user) return [];
-	const {permissions} = user || {};
 
 	return [
 		{
@@ -145,8 +141,7 @@ export const getSettingsSideMenuLinks = ({
 					subItems: [
 						...getSettingsJobSeekerDropdownRoutes({
 							t,
-							websiteSettings,
-							permissions
+							websiteSettings
 						})
 					]
 				},
@@ -159,8 +154,7 @@ export const getSettingsSideMenuLinks = ({
 					subItems: [
 						...getSettingsJobPostDropdownRoutes({
 							t,
-							websiteSettings,
-							permissions
+							websiteSettings
 						})
 					]
 				},
@@ -486,178 +480,114 @@ export const getSettingsSideMenuLinks = ({
 
 export const getSettingsJobSeekerDropdownRoutes = ({
 	t,
-	websiteSettings,
-	permissions
+	websiteSettings
 }: {
 	t: ITranslateFunction;
 	websiteSettings?: IWebsiteSettings;
-	permissions: string[];
 }): INavItem[] => [
 	{
 		label: t('sectors'),
 		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.SECTORS}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.SECTORS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['sectors'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.SECTORS]
 	},
 	{
 		label: t('functional_area'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.FUNCTIONAL_AREAS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.FUNCTIONAL_AREAS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'functional-areas'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.FUNCTIONAL_AREAS]
 	},
 	{
 		label: t('countries_cities'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['countries'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES]
 	},
 	{
 		label: t('education_level'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.EDUCATION_LEVELS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EDUCATION_LEVELS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'educational-levels'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EDUCATION_LEVELS]
 	},
 	{
 		label: t('universities'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.UNIVERSITIES
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.UNIVERSITIES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['universities'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.UNIVERSITIES]
 	},
 	{
 		label: t('study_major'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.STUDY_MAJORS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.STUDY_MAJORS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['study-majors'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.STUDY_MAJORS]
 	},
 	{
 		label: t('experience_level'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.EXPERIENCE_LEVEL
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EXPERIENCE_LEVEL],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'experience-levels'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EXPERIENCE_LEVEL]
 	},
 	{
 		label: t('gender'),
 		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.GENDERS}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.GENDERS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['genders'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.GENDERS]
 	},
 	{
 		label: t('marital_status'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.MARITAL_STATUS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.MARITAL_STATUS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'marital-statuses'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.MARITAL_STATUS]
 	},
 	{
 		label: t('visa_status'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.VISA_STATUS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.VISA_STATUS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['visa-statuses'].canViewLookupItem(
-			{
-				userPermissions: permissions
-			}
-		)
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.VISA_STATUS]
 	},
 	{
 		label: t('skills'),
 		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.SKILLS}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.SKILLS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['skills'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.SKILLS]
 	},
 	{
 		label: t('languages'),
 		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.LANGUAGES}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.LANGUAGES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['languages'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.LANGUAGES]
 	},
 	{
 		label: t('hiring_sources'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.HIRING_SOURCES
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.HIRING_SOURCES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'hiring-sources'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.HIRING_SOURCES]
 	},
 	{
 		label: t('hiring_types'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.HIRING_TYPES
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.HIRING_TYPES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['hiring-types'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.HIRING_TYPES]
 	},
 	{
 		label: t('locations'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.LOCATIONS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.LOCATIONS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['locations'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.LOCATIONS]
 	},
 	{
 		label: t('notice_periods'),
 		route: getRouteWithLocale({
 			route: JOB_SEEKER_LOOKUPS_ROUTES.NOTICE_PERIODS
 		}),
-		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.NOTICE_PERIODS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'notice-periods'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.NOTICE_PERIODS]
 	},
 	{
 		label: t('expected_monthly_salary_percentage_ranges'),
@@ -667,20 +597,20 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		routesToActivate: [
 			JOB_SEEKER_LOOKUPS_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES
 		],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'expected-salary-percentage-ranges'
-		].canViewLookupItem({websiteSettings})
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage(
+			{
+				websiteSettings
+			}
+		)
 	}
 ];
 
 export const getSettingsJobPostDropdownRoutes = ({
 	t,
-	websiteSettings,
-	permissions
+	websiteSettings
 }: {
 	t: ITranslateFunction;
 	websiteSettings?: IWebsiteSettings;
-	permissions: string[];
 }): INavItem[] => [
 	{
 		label: t('company'),
@@ -695,176 +625,111 @@ export const getSettingsJobPostDropdownRoutes = ({
 	{
 		label: t('sectors'),
 		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.SECTORS}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.SECTORS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['sectors'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.SECTORS]
 	},
 	{
 		label: t('functional_area'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.FUNCTIONAL_AREAS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.FUNCTIONAL_AREAS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'functional-areas'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.FUNCTIONAL_AREAS]
 	},
 	{
 		label: t('departments'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.DEPARTMENTS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.DEPARTMENTS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['departments'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.DEPARTMENTS]
 	},
 	{
 		label: t('countries_cities'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['countries'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES]
 	},
 	{
 		label: t('education_level'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.EDUCATION_LEVELS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.EDUCATION_LEVELS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'educational-levels'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.EDUCATION_LEVELS]
 	},
 	{
 		label: t('experience_level'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.EXPERIENCE_LEVEL
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.EXPERIENCE_LEVEL],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'experience-levels'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.EXPERIENCE_LEVEL]
 	},
 	{
 		label: t('job_types'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.JOB_TYPES
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.JOB_TYPES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['job-types'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.JOB_TYPES]
 	},
 	{
 		label: t('gender'),
 		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.GENDERS}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.GENDERS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['genders'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.GENDERS]
 	},
 	{
 		label: t('marital_status'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.MARITAL_STATUS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.MARITAL_STATUS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'marital-statuses'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.MARITAL_STATUS]
 	},
 	{
 		label: t('visa_status'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.VISA_STATUS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.VISA_STATUS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['visa-statuses'].canViewLookupItem(
-			{
-				userPermissions: permissions
-			}
-		)
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.VISA_STATUS]
 	},
 	{
 		label: t('skills'),
 		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.SKILLS}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.SKILLS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['skills'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.SKILLS]
 	},
 	{
 		label: t('languages'),
 		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.LANGUAGES}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.LANGUAGES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['languages'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.LANGUAGES]
 	},
 	{
 		label: t('benefits'),
 		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.BENEFITS}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.BENEFITS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['benefits'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.BENEFITS]
 	},
 	{
 		label: t('certificates'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.CERTIFICATES
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CERTIFICATES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'certifications'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CERTIFICATES]
 	},
 	{
 		label: t('age_groups'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.AGE_GROUPS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.AGE_GROUPS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['age-groups'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.AGE_GROUPS]
 	},
 	{
 		label: t('notice_periods'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'notice-periods'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS]
 	},
 	{
 		label: t('hospitals'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.HOSPITALS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.HOSPITALS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS['hospitals'].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.HOSPITALS]
 	},
 	{
 		label: t('contract_types'),
@@ -872,9 +737,7 @@ export const getSettingsJobPostDropdownRoutes = ({
 			route: JOB_POST_LOOKUPS_ROUTES.CONTRACT_TYPES
 		}),
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_TYPES],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'contract-types'
-		].canViewLookupItem({
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewContractTypeSettingsPage({
 			websiteSettings
 		})
 	},
@@ -883,12 +746,7 @@ export const getSettingsJobPostDropdownRoutes = ({
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS
 		}),
-		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS],
-		...SETTINGS_LOOKUPS_CRUD_PERMISSIONS[
-			'contract-periods'
-		].canViewLookupItem({
-			userPermissions: permissions
-		})
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS]
 	}
 ];
 
