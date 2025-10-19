@@ -12,6 +12,7 @@ import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrap
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
+import {BASE_LOOKUPS_API_LINK} from '../../../constants/api';
 
 const CustomLookupListWrapper = ({
 	title,
@@ -40,7 +41,7 @@ const CustomLookupListWrapper = ({
 	setCreateModalTitle,
 	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {queryString, url, buildLookupItemSchema} =
+	const {queryString, url, lookupType, lookupValue, buildLookupItemSchema} =
 		useCustomLookupListWrapper({
 			searchParams,
 			icon,
@@ -66,7 +67,10 @@ const CustomLookupListWrapper = ({
 					customSearchKey={customSearchKey}
 					customStatusKey={customStatusKey}
 					title={title as string}
-					revalidateApiKey={url as string}
+					revalidateApiKey={
+						`${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}&sort=created_at:asc` ||
+						(url as string)
+					}
 					t={t}
 					withCreateButton={withCreateButton}
 					onClickAddButton={() => {

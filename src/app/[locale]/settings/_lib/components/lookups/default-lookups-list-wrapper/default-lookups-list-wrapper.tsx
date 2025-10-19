@@ -9,6 +9,7 @@ import {
 import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
+import {BASE_LOOKUPS_API_LINK} from '../../../constants/api';
 
 const DefaultLookupsListWrapper = ({
 	searchParams,
@@ -20,16 +21,23 @@ const DefaultLookupsListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {data, url, isLoading, lookupDocsList, buildLookupItemSchema} =
-		useLookupListWrapper({
-			searchParams,
-			icon,
-			requiredPermissions,
-			listOrder,
-			t,
-			onClickEditButton,
-			onClickDeleteButton
-		});
+	const {
+		data,
+		url,
+		isLoading,
+		lookupDocsList,
+		lookupValue,
+		lookupType,
+		buildLookupItemSchema
+	} = useLookupListWrapper({
+		searchParams,
+		icon,
+		requiredPermissions,
+		listOrder,
+		t,
+		onClickEditButton,
+		onClickDeleteButton
+	});
 
 	return (
 		<KbPrimaryListLayout
@@ -41,7 +49,9 @@ const DefaultLookupsListWrapper = ({
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				keysToRevalidate: [url as string]
+				keysToRevalidate: [
+					`${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}&sort=${listOrder}&limit=50`
+				]
 			}}
 			headerSecondaryChildren={
 				<LookupsListHeader

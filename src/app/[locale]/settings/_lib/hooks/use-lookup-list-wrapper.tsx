@@ -75,12 +75,10 @@ export const useLookupListWrapper = ({
 			withBorder: false,
 			actionsModalSchema: {
 				footer: (props: Partial<IModalProps>) => (
-					<KbModalFooter
-						{...props}
-						modalSchema={{type: 'danger', closeLabel: t('close')}}
-					/>
+					<KbModalFooter {...props} modalSchema={{type: 'danger'}} />
 				),
-				type: 'danger' as TypeModal
+				type: 'danger' as TypeModal,
+				closeLabel: t('close')
 			},
 			t,
 			onClickEditButton,
