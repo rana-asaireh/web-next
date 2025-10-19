@@ -1,8 +1,8 @@
 import React, {ReactNode} from 'react';
 import {Box} from '@mantine/core';
-import {useTranslations} from 'next-intl';
-import {KbButton, KbModal} from '@bloovo/web-core/ui';
+import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 const NotificationsMenuItemContent = ({
 	notification_title,
@@ -15,26 +15,15 @@ const NotificationsMenuItemContent = ({
 	isNotificationModalContentOpened: boolean;
 	closeNotificationModalContent: () => void;
 }): ReactNode => {
-	const t = useTranslations('notifications');
-	const FooterModalButton = () => (
-		<KbButton
-			schema={{
-				label: t('close'),
-				variant: 'linkOutline',
-				fullWidth: false
-			}}
-			onClick={closeNotificationModalContent}
-		></KbButton>
-	);
-
 	return (
 		<KbModal
 			modalSchema={{
 				title: notification_title,
 				closeIcon: true,
-				footer: FooterModalButton,
-				type: 'submit'
+				type: MODAL_TYPE.INFO as TypeModal,
+				size: 'lg'
 			}}
+			onCloseModal={closeNotificationModalContent}
 			opened={isNotificationModalContentOpened}
 			setOpened={closeNotificationModalContent}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
