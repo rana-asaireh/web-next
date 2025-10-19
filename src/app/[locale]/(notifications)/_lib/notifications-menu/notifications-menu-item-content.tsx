@@ -3,6 +3,7 @@ import {Box} from '@mantine/core';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
 const NotificationsMenuItemContent = ({
 	notification_title,
@@ -21,7 +22,12 @@ const NotificationsMenuItemContent = ({
 				title: notification_title,
 				closeIcon: true,
 				type: MODAL_TYPE.INFO as TypeModal,
-				size: 'lg'
+				size: 'lg',
+				footer: () => (
+					<KbModalFooter
+						onCloseModal={closeNotificationModalContent}
+					/>
+				)
 			}}
 			onCloseModal={closeNotificationModalContent}
 			opened={isNotificationModalContentOpened}
