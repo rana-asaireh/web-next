@@ -1,6 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
+	EXPORTABLE_FIELDS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
@@ -15,6 +16,7 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {isAllowedToAccessExportableFieldsSettings} from '../exportable-fields/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -35,5 +37,9 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
-		isAllowedToAccessPasswordAndSecurity({user})
+		isAllowedToAccessPasswordAndSecurity({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user})
 };

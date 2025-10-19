@@ -60,5 +60,9 @@
 		"access_requests": "Admin Access Request",
 		"admin_access_request_accepted": "Admin access request accepted successfully!",
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
+	},
+	"exportable_fields": {
+		"job_post_exportable_fields": "Job Post Exportable Fields",
+		"job_application_exportable_fields": "Job Application Exportable Fields"
 	}
 }

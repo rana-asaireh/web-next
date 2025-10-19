@@ -58,5 +58,9 @@
 		"access_requests": "طلب الوصول الإداري",
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
+	},
+	"exportable_fields": {
+		"job_post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
+		"job_application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل"
 	}
 }

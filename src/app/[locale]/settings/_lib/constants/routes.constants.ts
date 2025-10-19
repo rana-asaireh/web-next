@@ -73,7 +73,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/admin/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
-	EXPORTABLE_FIELDS: '/admin/exportable-fields',
+	EXPORTABLE_FIELDS: '/settings/exportable-fields',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',

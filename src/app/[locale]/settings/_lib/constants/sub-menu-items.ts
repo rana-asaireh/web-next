@@ -29,6 +29,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -439,13 +440,17 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('job-post_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_POST,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_POST
+					}),
 					routesToActivate: [EXPORTABLE_FIELDS_ROUTES.JOB_POST],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewJobPostExportableFieldsPage()
 				},
 				{
 					label: t('job-application_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
+					}),
 					routesToActivate: [
 						EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
 					],
