@@ -29,7 +29,8 @@ const VisaDetailsModal = ({
 				title: t('visa_details'),
 				size: 'md',
 				closeIcon: true,
-				type: MODAL_TYPE.INFO as TypeModal
+				type: MODAL_TYPE.INFO as TypeModal,
+				closeLabel: t('close')
 			}}
 			opened={opened}
 			setOpened={setOpened}
