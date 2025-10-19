@@ -121,6 +121,17 @@
                 }
             }
         },
+      {
+        "key": "banned_candidate",
+        "translations": {
+          "AR": {
+            "name": "المرشحون المحظورون"
+          },
+          "EN": {
+            "name": "Banned Candidates"
+          }
+        }
+      },
         {
 			"key": "visa_management",
 			"translations": {
