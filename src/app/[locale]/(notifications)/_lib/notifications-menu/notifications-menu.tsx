@@ -36,6 +36,7 @@ const NotificationsMenu = (): ReactNode => {
 					}
 					processing={isReceivingNotification}
 					color={COLORS.DANGER}
+					zIndex={0}
 				>
 					<IconBell />
 				</Indicator>
