@@ -9,9 +9,11 @@ import {useTranslations} from 'next-intl';
 import KbPrimaryListLayout from '@/app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import VisaManagementHeaderButtons from '@settings/_lib/components/visa-management/visa-management-header-buttons';
 import VisaManagementListLoading from '@settings/_lib/components/visa-management/visa-management-list-loading';
+import {useEnsurePageParam} from '@core-adapter/_lib/hooks/use-ensure-page-param';
 
 const VisaManagementListPageContent = (): React.ReactNode => {
 	const searchParams = useSearchParams();
+	useEnsurePageParam();
 	useTranslations('visa_management');
 
 	const initialFilter = searchParams.get('filter') || 'active';
