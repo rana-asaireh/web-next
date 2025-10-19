@@ -55,7 +55,8 @@ export const KbListSecondaryCard = ({
 	onClickDeleteButton,
 	onClickEditButton,
 	titleSchema,
-	subTitleSchema
+	subTitleSchema,
+	...rest
 }: Omit<
 	IKbListSecondaryCardActions,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction'
@@ -65,6 +66,7 @@ export const KbListSecondaryCard = ({
 
 	return (
 		<KbListSecondaryCardCore
+			{...rest}
 			item={item}
 			icon={icon}
 			titleSchema={{size: 'md', ...titleSchema}}

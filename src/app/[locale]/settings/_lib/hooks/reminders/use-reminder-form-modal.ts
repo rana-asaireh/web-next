@@ -53,7 +53,9 @@ export const useReminderFormModal = ({
 			methods.reset(initialValues);
 			methods.clearErrors();
 		} else {
-			methods.reset({});
+			methods.reset({
+				enabled: true
+			});
 		}
 	}, [initialValues, local, methods, opened]);
 

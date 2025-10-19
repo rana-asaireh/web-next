@@ -84,9 +84,9 @@
       "repeat": "Repeat",
       "reminders_created_successfully": "New reminder added successfully",
       "reminders_updated_successfully": "Reminders updated successfully",
-      "hour": "Hour",
-      "day": "Day",
-      "month": "Month",
-      "year": "Year"
+      "hour": "Hour/s",
+      "day": "Day/s",
+      "month": "Month/s",
+      "year": "Year/s"
     }
 }

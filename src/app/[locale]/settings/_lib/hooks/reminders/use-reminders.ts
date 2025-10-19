@@ -1,7 +1,6 @@
 'use client';
 
 import {useState} from 'react';
-import {useSWRConfig} from 'swr';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {REMINDERS_API_LINKS} from '../../constants/api';
 import {
@@ -19,6 +18,7 @@ import {useTranslations} from 'next-intl';
 import {Errors} from '@bloovo/web-core/models';
 import {useSearchParams} from 'next/navigation';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useReminders = (): IReminderData => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,7 +28,6 @@ export const useReminders = (): IReminderData => {
 	const t = useTranslations('reminders');
 	const [isModalOpened, {open: openModal, close: closeModal}] =
 		useDisclosure(false);
-	const {mutate} = useSWRConfig();
 	const searchParams = useSearchParams();
 	const queryString = searchParams.toString();
 
@@ -80,7 +79,11 @@ export const useReminders = (): IReminderData => {
 				message: ''
 			});
 		} finally {
-			await mutate(REMINDERS_API_LINKS.REMINDERS_LIST_API);
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					`${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
+				]
+			});
 			setIsSubmitting(false);
 		}
 	};
@@ -100,7 +103,11 @@ export const useReminders = (): IReminderData => {
 			await kbFetch(`${REMINDERS_API_LINKS.REMINDERS_DELETE_API({id})}`, {
 				method: 'DELETE'
 			});
-			await mutate(REMINDERS_API_LINKS.REMINDERS_LIST_API);
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					`${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
+				]
+			});
 			showSuccessToast({
 				message: t('reminder_deleted_successfully')
 			});

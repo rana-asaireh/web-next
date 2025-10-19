@@ -3,7 +3,7 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {Box, Grid, GridCol, ScrollArea} from '@mantine/core';
+import {Grid, GridCol, Typography} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {IReminderFormModalProps} from '@settings/_lib/models/reminders.interface';
@@ -55,64 +55,48 @@ export const ReminderFormModal = ({
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit)}>
-					<ScrollArea
-						dir="vertical"
-						style={{
-							overflow: 'hidden'
-						}}
-						m={0}
-						p={0}
-						w="100%"
-						mah="100%"
-						h="60vh"
-					>
-						<Grid p={10} m={0}>
-							{actionSchema?.map(
-								({
-									component: Component,
-									columnsSpan,
-									...schema
-								}) => (
-									<GridCol
-										key={schema.name}
-										span={columnsSpan}
-									>
-										{Component ? (
-											<Component
-												schema={schema}
-											></Component>
-										) : (
-											<KbInputsRenderer
-												inputSchema={schema}
-											/>
-										)}
-									</GridCol>
-								)
-							)}
-							{renderSchemaGroup(
-								t('will_start_after'),
-								startFromSchema
-							)}
-							{renderSchemaGroup(
-								t('will_repeat_every'),
-								repeatSchema
-							)}
-							{renderSchemaGroup(t('repeat'), limitSchema)}
-							{selectedActionDescription && (
-								<Box
+					<Grid gutter="md" p={0}>
+						{actionSchema?.map(
+							({
+								component: Component,
+								columnsSpan,
+								...schema
+							}) => (
+								<GridCol key={schema.name} span={columnsSpan}>
+									{Component ? (
+										<Component schema={schema}></Component>
+									) : (
+										<KbInputsRenderer
+											inputSchema={schema}
+										/>
+									)}
+								</GridCol>
+							)
+						)}
+						{renderSchemaGroup(
+							t('will_start_after'),
+							startFromSchema
+						)}
+						{renderSchemaGroup(
+							t('will_repeat_every'),
+							repeatSchema
+						)}
+						{renderSchemaGroup(t('repeat'), limitSchema)}
+						{selectedActionDescription && (
+							<GridCol span={12}>
+								<Typography
 									bg="warning.9"
 									p="md"
 									mt="md"
-									me="md"
 									bdrs="md"
 									c="warning.5"
 									fz="sm"
 								>
 									{selectedActionDescription}
-								</Box>
-							)}
-						</Grid>
-					</ScrollArea>
+								</Typography>
+							</GridCol>
+						)}
+					</Grid>
 				</form>
 			</FormProvider>
 		</KbModal>

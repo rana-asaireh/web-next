@@ -32,13 +32,13 @@ export const revalidateByExactMatchApiKeys = ({
 	);
 };
 
-export const revalidateByBaseApiKeys = ({
+export const revalidateByBaseApiKeys = async ({
 	keysToRevalidate,
 	revalidate = false
 }: {
 	keysToRevalidate: string[];
 	revalidate?: boolean;
-}): Promise<undefined[]> => {
+}): Promise<(unknown | undefined)[]> => {
 	return mutate(
 		(key) => {
 			return (
@@ -48,8 +48,7 @@ export const revalidateByBaseApiKeys = ({
 				)
 			);
 		},
-		undefined,
-		{revalidate}
+		...(revalidate ? [undefined, {revalidate: true}] : [])
 	);
 };
 

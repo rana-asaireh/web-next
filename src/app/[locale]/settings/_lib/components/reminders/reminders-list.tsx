@@ -51,12 +51,12 @@ export const RemindersList = (): React.ReactElement => {
 								translationKey:
 									'action' as keyof TranslationDetails
 							})}
-							subTitle={`${t('created_on')} ${formatDate({dateString: item.created_at, locale})}`}
+							subTitle={`${t('created_on')}: ${formatDate({dateString: item.created_at, locale})}`}
 							item={{
 								...item,
-								canDeleted: !item?.deleted
+								canDeleted: !item?.deleted,
+								canRestore: false
 							}}
-							withTooltip
 							key={item._id}
 							allowedUserTypes={[]}
 							onClickDeleteButton={() =>
@@ -71,7 +71,8 @@ export const RemindersList = (): React.ReactElement => {
 							}
 							icon={<IconBell stroke={1.5} size={20} />}
 							requiredPermissions={remindersRequiredPermissions}
-							titleSchema={{fw: 500}}
+							titleSchema={{fw: 500, fz: 'md'}}
+							subTitleSchema={{fw: 400, fz: 'md'}}
 						/>
 					))}
 				</SimpleGrid>
