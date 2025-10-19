@@ -1,15 +1,15 @@
 import {IconCirclePlusFilled, IconFileExcel} from '@tabler/icons-react';
-import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
+import {
+	ITranslateFunction,
+	LANGUAGES_ABBREVIATION,
+	UserType
+} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {LOOKUP_LINKS, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
-import {
-	formatDate,
-	getFieldTranslation,
-	getLocaleFromCookie
-} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IVisaManagementItemGetModel,
 	IVisaDetailItem,
@@ -152,10 +152,12 @@ export const getVisaManagementFormSchema = ({
 
 export const getVisaBasicInfoSchema = ({
 	t,
-	visaItem
+	visaItem,
+	locale
 }: {
 	t: ITranslateFunction;
 	visaItem: IVisaManagementItemGetModel;
+	locale: LANGUAGES_ABBREVIATION;
 }): IVisaDetailItem[] => [
 	{
 		label: t('visa_number'),
@@ -166,7 +168,7 @@ export const getVisaBasicInfoSchema = ({
 		value: visaItem.visa_issue_date
 			? formatDate({
 				dateString: visaItem.visa_issue_date,
-				locale: getLocaleFromCookie()
+				locale
 			})
 			: '-'
 	},
@@ -175,7 +177,7 @@ export const getVisaBasicInfoSchema = ({
 		value: visaItem.visa_end_date
 			? formatDate({
 				dateString: visaItem.visa_end_date,
-				locale: getLocaleFromCookie()
+				locale
 			})
 			: '-'
 	}

@@ -1,7 +1,7 @@
 'use client';
 
 import {Flex, Center, useMantineTheme, Paper} from '@mantine/core';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {IconWorld} from '@tabler/icons-react';
 import {IVisaManagementItemProps} from '@settings/_lib/models/visa-management.interface';
 import VisaManagementActions from './visa-management-actions';
@@ -10,13 +10,53 @@ import {getVisaBasicInfoSchema} from '@settings/_lib/utils/visa-management-schem
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {useVisaManagementModal} from '@settings/_lib/hooks/visa-management/use-visa-management-modal';
 import VisaDetailsModal from './visa-details-modal';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+
+const VisaIconPaper = (): React.ReactNode => {
+	const theme = useMantineTheme();
+
+	return (
+		<Paper
+			w={{base: 60, sm: 115}}
+			h={{base: 60, sm: 125}}
+			bg="primary.1"
+			radius="md"
+		>
+			<Center h="100%" w="100%">
+				<IconWorld size={48} color={theme.colors.primary[5]} />
+			</Center>
+		</Paper>
+	);
+};
+
+const VisaDetailsList = ({
+	schema
+}: {
+	schema: {label: string; value: string}[];
+}): React.ReactNode => {
+	return (
+		<Flex direction="column">
+			{schema.map(({label, value}, index) => (
+				<VisaManagementItemText
+					key={index}
+					label={label}
+					value={value}
+				/>
+			))}
+		</Flex>
+	);
+};
 
 const VisaManagementItem = ({
 	visaItem
 }: IVisaManagementItemProps): React.ReactNode => {
 	const t = useTranslations('visa_management');
-	const theme = useMantineTheme();
-	const visaDetailsSchema = getVisaBasicInfoSchema({t, visaItem});
+	const locale = useLocale();
+	const visaDetailsSchema = getVisaBasicInfoSchema({
+		t,
+		visaItem,
+		locale: locale.toUpperCase() as LANGUAGES_ABBREVIATION
+	});
 	const {
 		showViewDetailsModal,
 		selectedVisa,
@@ -29,31 +69,14 @@ const VisaManagementItem = ({
 			{/* Desktop and large screens: keep original layout, adjust Paper width for md */}
 			<Flex
 				display={{base: 'none', sm: 'flex'}}
-				direction={{base: 'column', sm: 'row'}}
-				gap="sm"
+				direction="row"
+				gap="md"
 				justify="space-between"
 			>
-				<Paper
-					w={{base: 60, sm: 115}}
-					h={{base: 60, sm: 125}}
-					bg="primary.1"
-					radius="md"
-				>
-					<Center h="100%" w="100%">
-						<IconWorld size={48} color={theme.colors.primary[5]} />
-					</Center>
-				</Paper>
+				<VisaIconPaper />
 
 				<Flex direction="column" justify="space-between" flex={1}>
-					<Flex direction="column">
-						{visaDetailsSchema.map(({label, value}, index) => (
-							<VisaManagementItemText
-								key={index}
-								label={label}
-								value={value}
-							/>
-						))}
-					</Flex>
+					<VisaDetailsList schema={visaDetailsSchema} />
 
 					<VisaManagementActions
 						visaItem={visaItem}
@@ -69,29 +92,14 @@ const VisaManagementItem = ({
 				gap="sm"
 			>
 				<Flex align="center" justify="space-between">
-					<Paper w={60} h={60} bg="primary.1" radius="md">
-						<Center h="100%" w="100%">
-							<IconWorld
-								size={48}
-								color={theme.colors.primary[5]}
-							/>
-						</Center>
-					</Paper>
+					<VisaIconPaper />
 					<VisaManagementActions
 						visaItem={visaItem}
 						openViewDetailsModal={openViewDetailsModal}
 					/>
 				</Flex>
 
-				<Flex direction="column">
-					{visaDetailsSchema.map(({label, value}, index) => (
-						<VisaManagementItemText
-							key={index}
-							label={label}
-							value={value}
-						/>
-					))}
-				</Flex>
+				<VisaDetailsList schema={visaDetailsSchema} />
 			</Flex>
 			{selectedVisa?._id === visaItem._id && (
 				<VisaDetailsModal
