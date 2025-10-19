@@ -7,10 +7,7 @@ import {useRouter} from 'next/navigation';
 import {formatOuterStagesStepperList} from '@jobs/[jobId]/applications/stepper-wrapper/utils/stepper-wrapper';
 import {useLocale, useTranslations} from 'next-intl';
 import {Stack} from '@mantine/core';
-import {
-	ALL_APPLICATIONS_STAGE_NAME,
-	JOBS_ROUTES
-} from '@jobs/_lib/constants/constants';
+import {ALL_APPLICATIONS_STAGE_NAME} from '@jobs/_lib/constants/constants';
 import {getAllApplicationsStage} from '@jobs/_lib/utils/applications';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -20,6 +17,7 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {KbStepperTabs} from '@bloovo/web-core/ui';
 import {updateQueryString} from '@bloovo/web-core/utils';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const StepperWrapper = (): React.ReactNode => {
 	const t = useTranslations('jobs');
@@ -31,7 +29,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		jobPostId: params?.['jobId'] as string
 	});
 	const jobPostId = jobPostData?._id;
-	const {userLightData: userData} = useCurrentUserContext();
+	const {userFullData: userData} = useCurrentUserContext();
 
 	const [stage, setStage] = useState<string | null>(null);
 	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
@@ -61,10 +59,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		<>
 			{jobPostData && (
 				<Stack>
-					<KbBack
-						title={jobPostData?.jobInformation?.jobTitle}
-						route={JOBS_ROUTES.JOBS_LIST(userData?.type)}
-					/>
+					<KbBack route={JOBS_ROUTES.JOBS(userData)} />
 					<KbStepperTabs
 						tabsList={[
 							{

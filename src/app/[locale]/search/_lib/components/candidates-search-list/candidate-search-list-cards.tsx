@@ -10,7 +10,7 @@ import {ICandidateSearchList} from '@search/_lib/components/candidates-search-li
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import CandidateSearchListLoading from '@search/candidate-search-list/loading';
 import {getCandidateSearchListActionSchema} from '@search/_lib/components/utils/candidate-search-list-action-schema';
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import CandidateSearchTooltip from '@search/_lib/components/candidate-search/candidate-search-tooltip';

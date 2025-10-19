@@ -10,7 +10,7 @@ import SuggestedCandidateListCards from '@jobs/_lib/components/suggested-candida
 import {ISuggestedCandidates} from '@jobs/_lib/models/suggested-candidates';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {KbPrimaryFilterCardWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-primary-filter-card-wrapper';
-import {JOBS_ROUTES} from '@jobs/_lib/constants/constants';
+import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {
 	updateSearchParamsWithValidLimit,
@@ -39,10 +39,7 @@ const SuggestedCandidates = (props: {
 			<GridCol span={{xs: 5, lg: 3}} pe={0}>
 				<Stack p={0}>
 					<Box pb="xs">
-						<KbBack
-							title={t('suggested_candidates')}
-							route={JOBS_ROUTES.APPLICATIONS(jobId || '')}
-						/>
+						<KbBack route={JOBS_ROUTES.APPLICATIONS(jobId || '')} />
 					</Box>
 
 					<KbPrimaryFilterCardWrapper

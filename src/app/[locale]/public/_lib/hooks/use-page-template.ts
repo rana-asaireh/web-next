@@ -2,7 +2,7 @@ import {IDynamicPageTemplateInterface} from '@public-module/_lib/models/page-tem
 import {DYNAMIC_PAGE_TEMPLATES_API} from '@public-module/_lib/constants/apis';
 import {redirect} from 'next/navigation';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 const usePageTemplate = (): {
 	getPageTemplate: ({

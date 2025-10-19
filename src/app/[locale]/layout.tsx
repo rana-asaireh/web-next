@@ -12,13 +12,12 @@ import {fsAlbert, roboto} from '@public/fonts/fonts';
 import {Notifications} from '@mantine/notifications';
 import {JSX} from 'react';
 import KbToastTrigger from '@auth/_lib/utils/toast-trigger/toast-trigger';
-import {UserProvider} from '@/providers/current-user-provider';
 import FetchAdapters from '@core-adapter/_lib/components/fetch-adapters/fetch-adapters';
 import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
 import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
-import {ThemeProvider} from '@/providers/theme-provider';
+import {SettingsProvider} from '@/providers/settings-provider';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
@@ -61,19 +60,17 @@ export default async function RootLayout(
 					messages={messages}
 					formats={nextIntlFormats}
 				>
-					<ThemeProvider>
-						<FetchAdapters>
+					<FetchAdapters>
+						<SettingsProvider>
 							<DirectionProvider>
-								<UserProvider>
-									<SocketProvider>
-										{children}
-										<Notifications />
-										<KbToastTrigger />
-									</SocketProvider>
-								</UserProvider>
+								<SocketProvider>
+									{children}
+									<Notifications />
+									<KbToastTrigger />
+								</SocketProvider>
 							</DirectionProvider>
-						</FetchAdapters>
-					</ThemeProvider>
+						</SettingsProvider>
+					</FetchAdapters>
 				</NextIntlClientProvider>
 			</body>
 		</html>

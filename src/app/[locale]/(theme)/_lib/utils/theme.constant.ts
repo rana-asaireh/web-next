@@ -2,8 +2,10 @@ import {
 	BREAK_POINTS,
 	IItemVars,
 	IVars,
-	IInputVars
+	IInputVars,
+	createColorShade
 } from '@bloovo/web-core/theme';
+import {MODAL_SIZE} from '@bloovo/web-core/ui';
 import {MantineColorsTuple} from '@mantine/core';
 
 // represents components radius values.
@@ -154,6 +156,46 @@ export const inputVariables: {
 		};
 	}
 };
+
+// represents modal variables.
+export const modalVariables = {
+	[MODAL_SIZE.XS]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '320px'
+			}
+		};
+	},
+	[MODAL_SIZE.SM]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '380px'
+			}
+		};
+	},
+	[MODAL_SIZE.MD]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '500px'
+			}
+		};
+	},
+	[MODAL_SIZE.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '800px'
+			}
+		};
+	},
+	[MODAL_SIZE.XL]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '1140px'
+			}
+		};
+	}
+};
+
 // Misc colors matching with legacy gray colors
 export const miscColors = [
 	'#fcfbfd', //$gray-100
@@ -167,3 +209,15 @@ export const miscColors = [
 	'#e5e5e5', //$gray-light
 	'#837d7d' //$gray-light2
 ] as unknown as MantineColorsTuple;
+
+//  color shades for the warning color
+export const warningColors = (): MantineColorsTuple => {
+	const warningColor = '#f6ab40';
+	const colors = [...createColorShade(warningColor)];
+	colors[0] = '#fdeed9';
+	colors[1] = '#fce7ca';
+
+	return colors as unknown as MantineColorsTuple;
+};
+
+export const PRIMARY_COLOR = '#5696C0';

@@ -1,3 +1,4 @@
+import {PRIMARY_COLOR, warningColors} from './theme.constant';
 import {
 	colorsTuple,
 	MantineColorsTuple,
@@ -5,7 +6,7 @@ import {
 } from '@mantine/core';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
-import {createColorShade} from '@bloovo/web-core/theme';
+import {createColorShade, applyOpacityToColor} from '@bloovo/web-core/theme';
 
 /**
  * Get the system theme colors based on website settings.
@@ -24,8 +25,17 @@ export const getSystemThemeColor = ({
 
 	// Create color shades for the primary color
 	const primaryColors = createColorShade(
-		settings?.primary_color
+		settings?.primary_color || PRIMARY_COLOR
 	) as MantineColorsTuple;
+	const primaryColorsVariables = [...primaryColors];
+	primaryColorsVariables[1] = applyOpacityToColor({
+		color: settings?.primary_color,
+		opacity: 0.1
+	});
+	primaryColorsVariables[3] = applyOpacityToColor({
+		color: settings?.primary_color,
+		opacity: 0.3
+	});
 
 	// Create color shades for the secondary color
 	const secondaryColors = createColorShade(
@@ -33,10 +43,12 @@ export const getSystemThemeColor = ({
 	) as MantineColorsTuple;
 
 	return {
-		primary: primaryColors,
+		primary: primaryColorsVariables as unknown as MantineColorsTuple,
 		info: primaryColors,
 		secondary: secondaryColors,
 		misc: miscColorsVariables as unknown as MantineColorsTuple,
-		body: colorsTuple('#f2f3f9')
+		body: colorsTuple('#f2f3f9'),
+		warning: warningColors(),
+		danger: colorsTuple('#fd6b6d')
 	};
 };

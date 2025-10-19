@@ -1,5 +1,5 @@
 import {Flex, Skeleton} from '@mantine/core';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/constants';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {getTopSearchPrimaryInputSchema} from '@dashboard/_lib/utils/top-keywords-search-schema';
 import {ReactNode} from 'react';
@@ -47,10 +47,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 
 	return (
 		<Flex justify="space-between" align="flex-start">
-			<KbBack
-				title={t('all_vacancies')}
-				route={`${dashboardPage}?${queryString}`}
-			/>
+			<KbBack route={`${dashboardPage}?${queryString}`} />
 			<Flex align="flex-start" gap="sm" justify="end" wrap="wrap">
 				<KbInputsRenderer
 					inputSchema={segmentedSchema}

@@ -10,7 +10,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {useParams} from 'next/navigation';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {CANDIDATE_ROUTES} from '@search/_lib/constants/constants';
+import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {locales} from '@/i18n/i18n-config';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {KbListPrimaryCardActionButtons, KbNoResult} from '@bloovo/web-core/ui';
@@ -32,7 +32,6 @@ const Profile: React.FC = () => {
 	});
 
 	const applicantId = applicantData?.data?._id;
-	const candidateName = applicantData?.data?.fullName;
 	const cachedRouteQueryParams = getRouteFromQueryParamsGlobalState({
 		pagePathname: CANDIDATE_ROUTES.CANDIDATE_SEARCH_LIST,
 		locales
@@ -48,10 +47,7 @@ const Profile: React.FC = () => {
 			{!isLoading && applicantId && (
 				<>
 					<Group justify="space-between">
-						<KbBack
-							title={t('candidate_profile', {candidateName})}
-							route={candidateSearchBackRoute}
-						/>
+						<KbBack route={candidateSearchBackRoute} />
 						<KbListPrimaryCardActionButtons
 							actionsCardSchema={jobseekerProfileActionsSchema}
 							isAllowedUserTypeToPerformAction={

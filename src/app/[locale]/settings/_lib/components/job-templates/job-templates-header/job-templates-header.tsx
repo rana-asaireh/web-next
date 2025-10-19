@@ -3,7 +3,7 @@
 import {Flex, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getAddNewJobTemplateButtonSchema} from '@settings/_lib/utils/job-templates-schema';
-import DropdownStatusSearch from '@settings/_lib/components/dropdown-status-search/dropdown-status-search';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useJobTemplateItem} from '@settings/_lib/components/job-templates/hooks/use-job-template-item';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';

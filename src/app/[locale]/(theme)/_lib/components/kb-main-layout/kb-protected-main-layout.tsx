@@ -8,7 +8,6 @@ import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
 import KbMainLayoutContent from './kb-main-layout-content';
@@ -25,12 +24,13 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 	subItems
 }) => {
 	const t = useTranslations('side_navigation');
-	const {permissions, userLightData} = useCurrentUserContext();
-	const userData = {
-		...userLightData,
-		permissions
-	} as IUserFullData;
-	const sideNavList = getMainSideNavLinks({t, user: userData});
+	const {userFullData: user} = useCurrentUserContext();
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const sideNavList = getMainSideNavLinks({
+		t,
+		user,
+		websiteSettings
+	});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const {settings} = useWebsiteSettings();
 	const {enable_expired_system = false, system_remaining_days} =

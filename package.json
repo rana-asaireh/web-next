@@ -16,7 +16,7 @@
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
-		"@bloovo/web-core": "3.0.0",
+		"@bloovo/web-core": "3.0.2",
 		"@mantine/carousel": "8.2.1",
 		"@mantine/charts": "8.2.1",
 		"@mantine/core": "8.2.1",
@@ -40,24 +40,24 @@
 		"html-react-parser": "~5.2.0",
 		"jspdf": "~3.0.1",
 		"merge-stream": "~2.0.0",
-		"next": "15.4.2",
+		"next": "15.4.7",
 		"next-intl": "~3.26.3",
 		"react": "19.1.0",
 		"react-dom": "19.1.0",
-		"react-hook-form": "^7.61.1",
+		"react-hook-form": "7.61.1",
 		"react-international-phone": "4.4.0",
 		"recharts": "~2.15.0",
 		"sharp": "~0.33.4",
 		"socket.io-client": "~4.8.1",
 		"swr": "~2.3.0",
-		"zod": "^4.0.8"
+		"zod": "4.0.8"
 	},
 	"devDependencies": {
 		"@babel/core": "~7.24.7",
 		"@babel/preset-env": "~7.24.7",
 		"@babel/preset-react": "~7.24.7",
 		"@babel/preset-typescript": "~7.24.7",
-		"@hookform/resolvers": "^5.2.0",
+		"@hookform/resolvers": "5.2.0",
 		"@react-google-maps/api": "~2.20.5",
 		"@tabler/icons-react": "~3.31.0",
 		"@testing-library/jest-dom": "~6.4.6",

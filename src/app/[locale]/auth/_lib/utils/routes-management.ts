@@ -1,4 +1,4 @@
-import {ROUTES} from '@auth/_lib/constants/constants';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {
 	DEFAULT_ROUTES,
@@ -15,6 +15,8 @@ import {
 import {locales} from '@/i18n/i18n-config';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const getDefaultRoute = ({
 	type,
@@ -23,9 +25,10 @@ export const getDefaultRoute = ({
 	type: UserType;
 	permissions?: string[];
 }): string => {
+	//TODO: edit routes when refactor is done
 	const routes: {[key in UserType]?: () => string} = {
-		Admin: () => DEFAULT_ROUTES.ADMIN,
-		Jobseeker: () => DEFAULT_ROUTES.JOBSEEKER
+		Admin: () => ANGULAR_ROUTES.ADMIN_DASHBOARD,
+		Jobseeker: () => ANGULAR_ROUTES.JOB_SEEKER_PROFILE
 	};
 
 	const route = routes[type];
@@ -33,7 +36,7 @@ export const getDefaultRoute = ({
 		return route();
 	}
 
-	return ROUTES.LOGIN;
+	return ANGULAR_ROUTES.AUTH;
 };
 
 //will return if currentPath match a dynamic route from SETTINGS_DYNAMIC_ROUTES,USERS_DYNAMIC_ROUTES,JOBS_DYNAMIC_ROUTES, ..etc
@@ -72,10 +75,12 @@ export const getMatchedDynamicRoutesIndex = ({
  */
 export const isAllowedToAccessProtectedRoute = ({
 	user,
-	pathName
+	pathName,
+	websiteSettings
 }: {
 	user: IUserFullData;
 	pathName: string;
+	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		locales,
@@ -95,7 +100,7 @@ export const isAllowedToAccessProtectedRoute = ({
 
 	// If protectedRoute  is a function, execute it with the user data
 	if (typeof protectedRoute === 'function') {
-		return protectedRoute(user!);
+		return protectedRoute(user!, websiteSettings);
 	}
 
 	// Return true for open pages, false otherwise
@@ -119,7 +124,7 @@ export const redirectToAuthorizedRoute = async ({
 }): Promise<void> => {
 	if (!accessToken) {
 		// If there's no user, no access token, or the token is expired, redirect to the login page
-		handleRouting({targetUrl: ROUTES.LOGIN, router});
+		handleRouting({targetUrl: ANGULAR_ROUTES.AUTH, router});
 
 		return;
 	}
@@ -146,7 +151,7 @@ export const redirectToAuthorizedRoute = async ({
 	}
 };
 
-const handleRouting = ({
+export const handleRouting = ({
 	targetUrl,
 	router
 }: {
@@ -155,4 +160,36 @@ const handleRouting = ({
 }): void => {
 	const route = getRouteWithLocale({route: targetUrl});
 	router.push(route);
+};
+
+/**
+ * Redirects user to their default page based on user type.
+ * This utility function determines the appropriate landing page for different user types
+ * and handles the navigation accordingly using Angular routing.
+ *
+ * @param params.userType - The type of user (admin, jobseeker, etc.)
+ */
+export const redirectToDefaultPage = ({
+	userType,
+	router
+}: {
+	userType: UserType;
+	router: AppRouterInstance;
+}): void => {
+	const defaultRoute = getDefaultRoute({type: userType});
+	handleRouting({targetUrl: defaultRoute, router});
+};
+
+/**
+ * Determines if a given pathname corresponds to a public route that doesn't require authentication.
+ *
+ * @param params.pathname - The pathname to evaluate for public access.
+ * @returns Returns true if the route is public and accessible without authentication, false otherwise.
+ */
+export const isPublicRoute = ({pathname}: {pathname: string}): boolean => {
+	return (
+		pathname === ROUTES.NOT_FOUND ||
+		pathname.startsWith('/public') ||
+		pathname === '/'
+	);
 };
