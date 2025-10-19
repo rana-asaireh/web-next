@@ -112,6 +112,7 @@
     	"validation_error": "Validation error",
 		"visa_number_max_length": "Visa Number Maximum value should be 20 or less",
 		"close": "Close",
-		"field_should_be_later_than_matched_field": "Minimum value should be {field}"
+		"field_should_be_later_than_matched_field": "Minimum value should be {field}",
+		"submit": "Submit"
 	}
 }

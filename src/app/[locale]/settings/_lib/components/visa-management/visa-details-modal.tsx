@@ -3,13 +3,13 @@
 import {Stack, Flex, useMantineTheme, Center, Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconWorld} from '@tabler/icons-react';
-import {KbModal} from '@bloovo/web-core/ui';
 import {IVisaDetailsModalProps} from '@settings/_lib/models/visa-management.interface';
 import VisaManagementItemText from './visa-management-item-text';
 import {getVisaDetailsSchema} from '@settings/_lib/utils/visa-management-schema';
-import VisaDetailsModalFooter from './visa-details-modal-footer';
 import {useLocale} from 'next-intl';
-import {VISA_MANAGEMENT_PERMISSIONS} from '../../permissions/settings.visa-management.permissions';
+import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 
 const VisaDetailsModal = ({
 	opened,
@@ -29,7 +29,7 @@ const VisaDetailsModal = ({
 				title: t('visa_details'),
 				size: 'md',
 				closeIcon: true,
-				footer: () => <VisaDetailsModalFooter onClose={onClose} />
+				type: MODAL_TYPE.INFO as TypeModal
 			}}
 			opened={opened}
 			setOpened={setOpened}
