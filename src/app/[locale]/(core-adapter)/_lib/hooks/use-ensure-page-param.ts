@@ -9,7 +9,7 @@ export const useEnsurePageParam = (): void => {
 	const router = useRouter();
 
 	const ensurePageQueryParam = (
-		params: Readonly<URLSearchParams>,
+		params: URLSearchParams,
 		path: string
 	): void => {
 		const hasPage = params.get('page');
