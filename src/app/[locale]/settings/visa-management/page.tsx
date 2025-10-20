@@ -12,7 +12,6 @@ import VisaManagementListLoading from '@settings/_lib/components/visa-management
 
 const VisaManagementListPageContent = (): React.ReactNode => {
 	const searchParams = useSearchParams();
-
 	useTranslations('visa_management');
 
 	const initialFilter = searchParams.get('filter') || 'active';
