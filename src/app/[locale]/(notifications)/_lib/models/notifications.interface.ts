@@ -4,6 +4,13 @@ export interface INotifications extends IElasticResponse {
 	docs: INotification[];
 }
 
+interface IOnBehalf {
+	first_name?: string;
+	last_name?: string;
+	type?: string;
+	_id?: string;
+	full_name?: string;
+}
 export interface INotification {
 	_id: string;
 	userId: string;
@@ -14,6 +21,7 @@ export interface INotification {
 	notification_title: string;
 	notification_content: string;
 	seen: boolean;
+	on_behalf?: IOnBehalf;
 }
 
 export interface IUseNotificationsItemResponse {

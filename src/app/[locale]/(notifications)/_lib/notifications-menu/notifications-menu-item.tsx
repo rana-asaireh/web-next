@@ -1,7 +1,7 @@
 import React, {ReactNode, useState} from 'react';
 import {Box, Divider, Text, Flex, ThemeIcon, Title} from '@mantine/core';
 import {INotification} from '@notifications/_lib/models/notifications.interface';
-import {useLocale} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getTimeFromNow} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
@@ -27,6 +27,7 @@ const NotificationsMenuItem = ({
 		parentIndex: number;
 	}) => void;
 }): ReactNode => {
+	const t = useTranslations('notifications');
 	const [isHovered, setIsHovered] = useState(false);
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
 	const {
@@ -92,6 +93,14 @@ const NotificationsMenuItem = ({
 									})}
 								</Text>
 							</Title>
+							{notification?.on_behalf?.full_name && (
+								<Text c="warning.5" size="xs">
+									{t('on_behalf_of', {
+										fullName:
+											notification?.on_behalf?.full_name
+									})}
+								</Text>
+							)}
 						</Flex>
 					</Flex>
 				</Flex>
