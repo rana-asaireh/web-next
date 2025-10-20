@@ -15,11 +15,13 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
-	const searchParams = useSearchParams();
 	const {mutate} = useSWRConfig();
 
 	const t = useTranslations('dynamic_document');
-	const queryString = searchParams.toString();
+	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	const queryString = params.toString();
 	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
 		url: `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
 	});

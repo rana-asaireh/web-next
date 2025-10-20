@@ -1,6 +1,6 @@
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
-import {IconCirclePlusFilled} from '@tabler/icons-react';
+import {IconPlus} from '@tabler/icons-react';
 import React from 'react';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {Box} from '@mantine/core';
@@ -33,9 +33,7 @@ export const DynamicDocumentsHeaderActions = ({
 					<KbButton
 						schema={{
 							label: t('create_new'),
-							leftSection: (
-								<IconCirclePlusFilled size={16} stroke={1.5} />
-							),
+							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg',
 							fullWidth: !!isMediumScreen
 						}}
