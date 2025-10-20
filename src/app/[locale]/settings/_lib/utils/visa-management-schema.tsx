@@ -1,4 +1,4 @@
-import {IconCirclePlusFilled, IconFileExcel} from '@tabler/icons-react';
+import {IconPlus, IconFileExcel} from '@tabler/icons-react';
 import {
 	ITranslateFunction,
 	LANGUAGES_ABBREVIATION,
@@ -24,7 +24,7 @@ export const getAddNewVisaButtonSchema = ({
 	return {
 		label: t('create_new_visa_button'),
 		fullWidth: true,
-		leftSection: <IconCirclePlusFilled size={18} />,
+		leftSection: <IconPlus size={20} stroke={2} />,
 		size: 'lg'
 	};
 };
