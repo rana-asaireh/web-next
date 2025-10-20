@@ -172,11 +172,30 @@ export const buildLookupUrl = ({
 	queryString: string;
 	listOrder?: string;
 }): string => {
-	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType: lookupType as LookupsType, lookupValue: lookupValue as LookupsValues})}&sort=${
-		listOrder
-	}&limit=50`;
+	// Base API path
+	const baseLink = SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
+		lookupType: lookupType as LookupsType,
+		lookupValue: lookupValue as LookupsValues
+	});
 
-	return queryString
-		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
-		: baseUrl;
+	// Separate base and existing params (if any)
+	const [basePath, existingParams = ''] = baseLink.split('?');
+
+	// Initialize params with existing ones (like type=job_post)
+	const params = new URLSearchParams(existingParams);
+
+	// Add default parameters
+	params.set('sort', listOrder);
+	params.set('limit', '50');
+	params.set('page', '1');
+
+	// Merge queryString overrides (page=2, filters, etc.)
+	if (queryString) {
+		const query = new URLSearchParams(
+			queryString.startsWith('?') ? queryString.slice(1) : queryString
+		);
+		query.forEach((value, key) => params.set(key, value));
+	}
+
+	return `${basePath}?${params.toString()}`;
 };

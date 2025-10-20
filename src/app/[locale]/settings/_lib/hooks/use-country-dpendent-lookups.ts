@@ -48,9 +48,24 @@ const useCountryDependentLookups = ({
 		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
 	const countriesListUrl = useMemo(() => {
-		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc`;
+		if (!lookupType) return '';
 
-		return queryString ? `${base}&${queryString.slice(1)}` : base;
+		const basePath = `${BASE_LOOKUPS_API_LINK}/countries`;
+		const params = new URLSearchParams({
+			type: lookupType,
+			sort: `${lookupType}:asc`,
+			page: '1'
+		});
+
+		// Merge existing query string if present
+		if (queryString) {
+			const query = new URLSearchParams(
+				queryString.startsWith('?') ? queryString.slice(1) : queryString
+			);
+			query.forEach((value, key) => params.set(key, value));
+		}
+
+		return `${basePath}?${params.toString()}`;
 	}, [lookupType, queryString]);
 
 	const {
@@ -107,32 +122,41 @@ const useCountryDependentLookups = ({
 	}: IDependentLookupUrlGeneratingProps): string => {
 		if (!selectedId) return '';
 
-		const base = `${BASE_LOOKUPS_API_LINK}/${dependentMode}?type=${lookupType}&country=${selectedId}&sort=${lookupType}:asc`;
-
-		if (!queryString) return base;
-
-		const params = new URLSearchParams(queryString);
-
-		// remap customPageKey -> page
-		remapParam({params, key: customPageKey as string, targetKey: 'page'});
-
-		// remap customSearchKey -> search
-		remapParam({
-			params,
-			key: customSearchKey as string,
-			targetKey: 'term'
+		const basePath = `${BASE_LOOKUPS_API_LINK}/${dependentMode}`;
+		const params = new URLSearchParams({
+			type: lookupType,
+			country: selectedId,
+			sort: `${lookupType}:asc`,
+			page: '1'
 		});
 
-		// remap customStatusKey -> record_status
-		remapParam({
-			params,
-			key: customStatusKey as string,
-			targetKey: 'record_status'
-		});
+		if (queryString) {
+			const query = new URLSearchParams(
+				queryString.startsWith('?') ? queryString.slice(1) : queryString
+			);
 
-		const finalQuery = params.toString();
+			// remap keys using your helper
+			remapParam({
+				params: query,
+				key: customPageKey as string,
+				targetKey: 'page'
+			});
+			remapParam({
+				params: query,
+				key: customSearchKey as string,
+				targetKey: 'term'
+			});
+			remapParam({
+				params: query,
+				key: customStatusKey as string,
+				targetKey: 'record_status'
+			});
 
-		return finalQuery ? `${base}&${finalQuery}` : base;
+			// merge into main params
+			query.forEach((value, key) => params.set(key, value));
+		}
+
+		return `${basePath}?${params.toString()}`;
 	};
 
 	// Dependent list (cities/universities) – loaded when a country is selected

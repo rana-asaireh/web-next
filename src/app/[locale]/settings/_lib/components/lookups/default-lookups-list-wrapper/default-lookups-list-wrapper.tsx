@@ -50,7 +50,7 @@ const DefaultLookupsListWrapper = ({
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
 				keysToRevalidate: [
-					`${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}&sort=${listOrder}&limit=50`
+					`${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}&sort=${listOrder}&limit=50&page=1`
 				]
 			}}
 			headerSecondaryChildren={
