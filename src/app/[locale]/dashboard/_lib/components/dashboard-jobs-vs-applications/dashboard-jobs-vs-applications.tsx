@@ -4,7 +4,6 @@ import React from 'react';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import {
 	CardSection,
-	Direction,
 	Divider,
 	Flex,
 	Grid,
@@ -12,9 +11,10 @@ import {
 	Group,
 	ScrollArea,
 	Stack,
-	Text
+	Text,
+	useDirection
 } from '@mantine/core';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {
 	getApplicationsStatsChartData,
 	getApplicationsStatsLegends
@@ -26,7 +26,6 @@ import useDashboardJobsVsApplications from '@dashboard/_lib/components/dashboard
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {DashboardFilterByTimePeriodInputKeyType} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {infoColorsArray} from '@bloovo/web-core/theme';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import {
@@ -35,7 +34,6 @@ import {
 	KbNoResult,
 	KbStatisticCard
 } from '@bloovo/web-core/ui';
-import {getDirection} from '@bloovo/web-core/utils';
 
 const DashboardJobsVsApplications = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -55,8 +53,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 		getApplicationsStatsChartData({
 			chartsData: applicationsStatsData?.stats
 		}) || [];
-	const locale = useLocale() as LANGUAGES_ABBREVIATION;
-	const direction = getDirection({locale}) as Direction;
+	const {dir: direction} = useDirection();
 	const data =
 		direction === DIRECTIONS.LTR ? chartData : chartData?.reverse();
 
