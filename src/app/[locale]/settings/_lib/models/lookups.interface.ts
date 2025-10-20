@@ -168,7 +168,7 @@ export interface IUseLookupListWrapperReturn {
 	locale: string;
 	queryString: string;
 	data?: ILookups;
-	url?: string;
+	url: string;
 	lookupType?: LookupsType;
 	lookupValue?: LookupsValues;
 	isLoading: boolean;
