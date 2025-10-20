@@ -50,3 +50,7 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+
+export const EXPORTABLE_FIELDS_API_LINKS = {
+	GET_EXPORTABLE_FIELDS: '/exportable-fields'
+};

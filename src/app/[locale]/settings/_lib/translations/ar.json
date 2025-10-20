@@ -61,6 +61,9 @@
 	},
 	"exportable_fields": {
 		"job_post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
-		"job_application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل"
+		"job_application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل",
+		"exportable_fields": "الحقول المصّدرة",
+		"excluded_fields": "الحقول المستثناة",
+		"extra_field": "حقل إضافي"
 	}
 }

@@ -63,6 +63,9 @@
 	},
 	"exportable_fields": {
 		"job_post_exportable_fields": "Job Post Exportable Fields",
-		"job_application_exportable_fields": "Job Application Exportable Fields"
+		"job_application_exportable_fields": "Job Application Exportable Fields",
+		"exportable_fields": "Exportable Fields",
+		"excluded_fields": "Excluded Fields",
+		"extra_field": "Extra Field"
 	}
 }
