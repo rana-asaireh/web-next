@@ -2,8 +2,7 @@ import {useTranslations} from 'next-intl';
 import {
 	kbFetch,
 	showSuccessToast,
-	showDangerToast,
-	revalidateByBaseApiKeys
+	showDangerToast
 } from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getDynamicDocumentsSchema} from '@settings/_lib/utils/dynamic-document-form-schema';
@@ -20,6 +19,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {Errors} from '@bloovo/web-core/models';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useDynamicDocumentForm = ({
 	id
