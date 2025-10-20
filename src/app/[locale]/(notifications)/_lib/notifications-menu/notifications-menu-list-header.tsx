@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {ActionIcon, Flex, Text, Title} from '@mantine/core';
+import {Flex, Text, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconX} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -35,14 +35,11 @@ const NotificationsMenuListHeader = ({
 						{t('mark_all_as_read')}
 					</Text>
 				)}
-				<ActionIcon
-					variant="subtle"
-					color={LAYOUT_COLORS.INFO_HEADING}
+				<IconX
+					size={18}
 					onClick={onCloseDrawer}
 					className="cursor-pointer"
-				>
-					<IconX size={18} />
-				</ActionIcon>
+				/>
 			</Flex>
 		</Flex>
 	);
