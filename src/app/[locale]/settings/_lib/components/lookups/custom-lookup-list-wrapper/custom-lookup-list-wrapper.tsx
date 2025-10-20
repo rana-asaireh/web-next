@@ -41,7 +41,7 @@ const CustomLookupListWrapper = ({
 	setCreateModalTitle,
 	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {queryString, url, lookupType, lookupValue, buildLookupItemSchema} =
+	const {queryString, url, lookupType, buildLookupItemSchema} =
 		useCustomLookupListWrapper({
 			searchParams,
 			icon,
@@ -68,7 +68,7 @@ const CustomLookupListWrapper = ({
 					customStatusKey={customStatusKey}
 					title={title as string}
 					revalidateApiKey={
-						`${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}&sort=created_at:asc` ||
+						`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc` ||
 						(url as string)
 					}
 					t={t}

@@ -75,6 +75,7 @@ export const useCustomLookupListWrapper = ({
 		locale,
 		queryString,
 		url,
+		lookupType,
 		buildLookupItemSchema
 	};
 };
