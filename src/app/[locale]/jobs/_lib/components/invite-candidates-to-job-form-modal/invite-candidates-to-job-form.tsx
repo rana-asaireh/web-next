@@ -8,6 +8,7 @@ import useInviteCandidateToJob from '@jobs/_lib/components/invite-candidates-to-
 import {CandidateSourceToApplyInvite} from '@jobs/_lib/models/candidate-source.type';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbInputsRenderer, KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {IKbSelect} from '@bloovo/web-core/inputs';
 
 const InviteCandidatesToJobForm = ({
 	openedInviteCandidatesModal,
@@ -49,7 +50,10 @@ const InviteCandidatesToJobForm = ({
 		<Grid>
 			<GridCol key={inviteCandidatesSchema?.name}>
 				<KbInputsRenderer
-					inputSchema={{...inviteCandidatesSchema, options}}
+					inputSchema={{
+						...(inviteCandidatesSchema as IKbSelect),
+						options
+					}}
 					onSearch={(searchValue) =>
 						handleOnSearch(searchValue as string)
 					}

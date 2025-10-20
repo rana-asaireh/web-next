@@ -131,6 +131,17 @@
                     "name": "Notification"
                 }
             }
+        },
+      {
+        "key": "banned_candidate",
+        "translations": {
+          "AR": {
+            "name": "المرشحون المحظورون"
+          },
+          "EN": {
+            "name": "Banned Candidates"
+          }
         }
+      }
     ]
 }

@@ -37,28 +37,33 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
  * @param totalDocs - Number of documents/items in the current result set
+ * @param contentLoading - Custom loading component for the content area
+ * @param numberOfCards - Number of loading cards to display during loading state
+ * @param numberOfRightActions - Number of right-side header actions
+ * @param span - Grid span configuration for loading cards (e.g. {sm: 12, lg: 6})
+ * @param searchResetConfig- Configuration for resetting search parameters
+ * @param searchCustomConfigs - Custom configurations for search functionality
  *
  * example usage:
  * ```tsx
  * <KbPrimaryListLayout
  *  headerSecondaryChildren={<AddButton />}
- * filterSchemaProps={filterConfig}
- * error={error}
- * page={page}
- * pages={pages}
- * isLoading={loading}
- * totalDocs={docs.length}
+ *  filterSchemaProps={filterConfig}
+ *  error={error}
+ *  page={page}
+ *  pages={pages}
+ *  isLoading={loading}
+ *  totalDocs={docs.length}
+ *  searchCustomConfigs={{ customSearchKey: 'query' }}
  * >
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
  * ```
- * @param contentLoading
- * @param numberOfCards
- * @param numberOfRightActions
  */
 
 const KbPrimaryListLayout = ({
 	headerSecondaryChildren,
+	subHeaderChildren,
 	children,
 	filterSchemaProps,
 	error,
@@ -70,7 +75,9 @@ const KbPrimaryListLayout = ({
 	numberOfCards = 10,
 	numberOfRightActions = 1,
 	span = {sm: 12, lg: 6},
-	searchResetConfig
+	searchResetConfig,
+	searchCustomConfigs,
+	customPageKey = 'page'
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
@@ -90,6 +97,7 @@ const KbPrimaryListLayout = ({
 				numberOfCards={numberOfCards}
 				numberOfRightActions={numberOfRightActions}
 				contentLoading={contentLoading}
+				cardSpan={span}
 			/>
 		);
 	}
@@ -104,6 +112,8 @@ const KbPrimaryListLayout = ({
 				filterSchemaProps={filterSchemaProps}
 				searchParamsUrl={searchParamsUrl}
 				searchResetConfig={searchResetConfig}
+				searchCustomConfigs={searchCustomConfigs}
+				subHeaderChildren={subHeaderChildren}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 
@@ -113,11 +123,12 @@ const KbPrimaryListLayout = ({
 				</Box>
 			)}
 			{!!pages && !!page && (
-				<Flex justify="flex-end" mt="auto">
+				<Flex justify="flex-end" mt="auto" pt="md">
 					<KbPagination
 						page={page}
 						pages={pages}
 						queryString={queryString}
+						customPageKey={customPageKey}
 					/>
 				</Flex>
 			)}

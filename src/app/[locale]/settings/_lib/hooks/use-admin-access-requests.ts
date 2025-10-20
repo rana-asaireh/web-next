@@ -24,7 +24,9 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const [isModalOpened, {open: openModal, close: closeModal}] =
 		useDisclosure(false);
 	const queryParams = new URLSearchParams(searchParams);
-	const queryString = searchParams.toString();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	const queryString = params.toString();
 	const requestStatus = queryParams.get('request_status') || '';
 	const {data: accessRequestsList, isLoading: isLoadingList} =
 		useKbFetch<IAdminAccessRequestList>({
