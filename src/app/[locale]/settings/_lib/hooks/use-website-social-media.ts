@@ -16,20 +16,16 @@ import {IWebsiteSocialMedia} from '@settings/_lib/models/branding-theme.interfac
 
 export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 	const {settings, reValidateWebsiteSettings} = useWebsiteSettings();
+	const {site_keywords: siteKeywordsOptions} = settings || {};
 	const t = useTranslations('branding_theme_settings');
 	const {setErrors, resetErrors} = useError();
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const inputSchema = getWebsiteSocialMediaSchema({t});
+	const inputSchema = getWebsiteSocialMediaSchema({t, siteKeywordsOptions});
 	const methods = useZodForm<IWebsiteSettings>({inputSchema});
 
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (!settings) return;
-		//TODO: will remove it when creatable select component is ready
-
-		// const site_keywords =settings?.site_keywords?.map((item) => ({value: item, label: item}));
-		// const data={...settings,site_keywords}
-
 		prepareFormData(settings, local, '');
 		methods.reset(settings);
 		methods.clearErrors();

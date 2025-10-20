@@ -10,9 +10,11 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getWebsiteSocialMediaSchema = ({
-	t
+	t,
+	siteKeywordsOptions
 }: {
 	t: ITranslateFunction;
+	siteKeywordsOptions?: string[];
 }): InputSchema[] => {
 	return [
 		{
@@ -37,14 +39,23 @@ export const getWebsiteSocialMediaSchema = ({
 			validations: [{rule: 'required'}]
 		},
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
-			name: 'site_keywords123',
+			name: 'site_keywords',
 			label: t('site_keywords'),
 			placeholder: t('select'),
 			searchable: true,
-			multiple: true
-			// validations: [{rule: 'required'}],
+			multiselect: true,
+			creatable: true,
+			options: () => {
+				return (
+					siteKeywordsOptions?.map?.((keyword: string) => ({
+						id: keyword,
+						label: keyword,
+						value: keyword
+					})) || []
+				);
+			}
 		},
 		{
 			name: 'site_description',
