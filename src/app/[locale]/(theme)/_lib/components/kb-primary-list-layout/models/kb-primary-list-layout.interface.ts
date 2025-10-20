@@ -7,6 +7,7 @@ import {ReactNode} from 'react';
 export interface IKbPrimaryListLayoutProps {
 	children: ReactNode;
 	headerSecondaryChildren?: ReactNode;
+	subHeaderChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	error?: Errors | null;
 	isLoading?: boolean;
@@ -19,6 +20,7 @@ export interface IKbPrimaryListLayoutProps {
 	span?: GridColProps['span'];
 	searchResetConfig?: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
+	customPageKey?: string;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;
@@ -26,4 +28,5 @@ export interface IKbPrimaryListLayoutHeaderProps {
 	searchParamsUrl: Record<string, string | string[]>;
 	searchResetConfig?: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
+	subHeaderChildren?: ReactNode;
 }

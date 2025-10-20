@@ -2,7 +2,12 @@
 
 import React from 'react';
 import {Flex} from '@mantine/core';
-import {IKbModalSchema, IModalProps, KbButton} from '@bloovo/web-core/ui';
+import {
+	IKbModalSchema,
+	IModalProps,
+	KbButton,
+	MODAL_TYPE
+} from '@bloovo/web-core/ui';
 import {
 	getCloseButtonProps,
 	getSubmitButtonProps
@@ -38,7 +43,8 @@ export const KbModalFooter = (
 		t,
 		isModalFooterDisabled
 	});
-
+	const {type} = modalSchema as IKbModalSchema;
+	const isInfoTypeModal = type === MODAL_TYPE.INFO;
 	const SubmitButton = (
 		<KbButton
 			schema={{
@@ -53,9 +59,9 @@ export const KbModalFooter = (
 		<Flex
 			justify="flex-end"
 			gap="sm"
-			w="calc(100% + (2 * var(--mantine-spacing-lg)))"
-			px="lg"
-			py="md"
+			w="100%"
+			px="calc(var(--mantine-spacing-lg) + var(--mantine-spacing-xs))"
+			py="calc(var(--mantine-spacing-md) + var(--mantine-spacing-xs))"
 			bg="misc.1"
 			mt="md"
 		>
@@ -68,16 +74,17 @@ export const KbModalFooter = (
 				}}
 				onClick={onCloseModal}
 			/>
-			{hasPermission && isAllowedUserTypeToPerformAction ? (
-				<KbProtected
-					requiredPermissions={requiredPermissions}
-					allowedUserTypes={allowedUserTypes}
-				>
-					{SubmitButton}
-				</KbProtected>
-			) : (
-				<>{SubmitButton}</>
-			)}
+			{!isInfoTypeModal &&
+				(hasPermission && isAllowedUserTypeToPerformAction ? (
+					<KbProtected
+						requiredPermissions={requiredPermissions}
+						allowedUserTypes={allowedUserTypes}
+					>
+						{SubmitButton}
+					</KbProtected>
+				) : (
+					<>{SubmitButton}</>
+				))}
 		</Flex>
 	);
 };

@@ -48,12 +48,13 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * ```tsx
  * <KbPrimaryListLayout
  *  headerSecondaryChildren={<AddButton />}
- * filterSchemaProps={filterConfig}
- * error={error}
- * page={page}
- * pages={pages}
- * isLoading={loading}
- * totalDocs={docs.length}
+ *  filterSchemaProps={filterConfig}
+ *  error={error}
+ *  page={page}
+ *  pages={pages}
+ *  isLoading={loading}
+ *  totalDocs={docs.length}
+ *  searchCustomConfigs={{ customSearchKey: 'query' }}
  * >
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
@@ -62,6 +63,7 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
 
 const KbPrimaryListLayout = ({
 	headerSecondaryChildren,
+	subHeaderChildren,
 	children,
 	filterSchemaProps,
 	error,
@@ -74,7 +76,8 @@ const KbPrimaryListLayout = ({
 	numberOfRightActions = 1,
 	span = {sm: 12, lg: 6},
 	searchResetConfig,
-	searchCustomConfigs
+	searchCustomConfigs,
+	customPageKey = 'page'
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
@@ -102,6 +105,7 @@ const KbPrimaryListLayout = ({
 	return (
 		<Stack
 			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
+			gap="xs"
 		>
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
@@ -109,6 +113,7 @@ const KbPrimaryListLayout = ({
 				searchParamsUrl={searchParamsUrl}
 				searchResetConfig={searchResetConfig}
 				searchCustomConfigs={searchCustomConfigs}
+				subHeaderChildren={subHeaderChildren}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 
@@ -118,11 +123,12 @@ const KbPrimaryListLayout = ({
 				</Box>
 			)}
 			{!!pages && !!page && (
-				<Flex justify="flex-end" mt="auto">
+				<Flex justify="flex-end" mt="auto" pt="md">
 					<KbPagination
 						page={page}
 						pages={pages}
 						queryString={queryString}
+						customPageKey={customPageKey}
 					/>
 				</Flex>
 			)}

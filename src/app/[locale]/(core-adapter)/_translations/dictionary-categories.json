@@ -131,6 +131,17 @@
               "name": " Dynamic Documents"
             }
           }
+        },
+      {
+        "key": "banned_candidate",
+        "translations": {
+          "AR": {
+            "name": "المرشحون المحظورون"
+          },
+          "EN": {
+            "name": "Banned Candidates"
+          }
         }
+      }
     ]
 }
