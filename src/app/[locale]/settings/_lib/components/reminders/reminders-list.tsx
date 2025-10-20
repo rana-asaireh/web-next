@@ -1,4 +1,3 @@
-import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {SimpleGrid} from '@mantine/core';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import React from 'react';
@@ -10,6 +9,7 @@ import {IReminder} from '@settings/_lib/models/reminders.interface';
 import {RemindersHeaderActions} from '@settings/_lib/components/reminders/reminders-header-actions';
 import {ReminderFormModal} from '@settings/_lib/components/reminders/reminder-form-modal';
 import {TranslationDetails} from '@bloovo/web-core/ui';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 
 export const RemindersList = (): React.ReactElement => {
 	const t = useTranslations('reminders');
@@ -27,14 +27,14 @@ export const RemindersList = (): React.ReactElement => {
 		initialValues
 	} = useReminders();
 	const locale = useLocale();
-	const {docs: reminders, totalDocs, page, pages} = remindersData || {};
+	const {docs: reminders, totalDocs, page, totalPages} = remindersData || {};
 
 	return (
 		<>
 			<KbPrimaryListLayout
 				isLoading={isLoading}
 				page={page}
-				pages={pages}
+				pages={totalPages}
 				totalDocs={totalDocs}
 				headerSecondaryChildren={
 					<RemindersHeaderActions handleCreate={openModal} />
