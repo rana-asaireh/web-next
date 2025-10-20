@@ -775,6 +775,14 @@ export const getSettingsJobPostDropdownRoutes = ({
 		isVisible: true
 	},
 	{
+		label: t('rejection_reasons'),
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS],
+		isVisible: true
+	},
+	{
 		label: t('hospitals'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.HOSPITALS

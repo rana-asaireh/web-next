@@ -94,6 +94,7 @@ const CountriesLookupWrapper = ({
 				<CountryLookupList
 					title={leftTitle}
 					customSearchKey="term"
+					customStatusKey="record_status"
 					searchParams={searchParams}
 					requiredPermissions={PERMISSIONS}
 					withActions={withActions}

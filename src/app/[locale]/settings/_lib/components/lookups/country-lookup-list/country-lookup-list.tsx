@@ -68,7 +68,7 @@ const CountryLookupList = ({
 					customStatusKey={customStatusKey}
 					title={title as string}
 					revalidateApiKey={
-						`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc` ||
+						`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc&page=1` ||
 						(url as string)
 					}
 					t={t}
@@ -106,7 +106,7 @@ const CountryLookupList = ({
 												: undefined
 										}
 										style={
-											onItemClick
+											ListItemComponent
 												? {cursor: 'pointer'}
 												: undefined
 										}

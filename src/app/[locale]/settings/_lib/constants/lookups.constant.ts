@@ -181,6 +181,12 @@ const JOB_POST_SPECIAL = {
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
+	'rejection-reasons': {
+		name: 'rejection-reasons',
+		translationKey: 'rejection_reasons',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
 		translationKey: 'languages',

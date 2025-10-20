@@ -23,7 +23,8 @@ export const useLookupDraggableItems = ({
 	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 
 	/**
-	 * Finds which item was moved by comparing new and original arrays.
+	 * Finds which item was moved by comparing old vs new indices.
+	 * (Fixes the "drag first item down sends second" bug.)
 	 */
 	const getMovedItem = ({
 		newItems,
@@ -31,21 +32,23 @@ export const useLookupDraggableItems = ({
 	}: {
 		newItems: ILookup[];
 		originalItems: ILookup[];
-	}): ILookup | undefined =>
-		newItems.find((item, index) => item._id !== originalItems[index]?._id);
+	}): ILookup | undefined => {
+		for (const prev of originalItems) {
+			const oldIndex = originalItems.findIndex((i) => i._id === prev._id);
+			const newIndex = newItems.findIndex((i) => i._id === prev._id);
+			if (oldIndex !== newIndex && newIndex !== -1) {
+				return newItems[newIndex]; // the actually moved item
+			}
+		}
 
-	/**
-	 * Gets the index of a specific item by its id.
-	 */
-	const getIndexById = (items: ILookup[], id: string): number =>
-		items.findIndex((item) => item._id === id);
+		return undefined;
+	};
 
 	/**
 	 * Calculates a correct target `order` for a moved item.
-	 * We pick the order of the item that will be AFTER the dropped item.
-	 * - If dropped at the end → last.order + 1
-	 * - If dropped at the start → make it smaller than the first (first.order - 1)
-	 * - Otherwise → use the "after" neighbor's order (stable & predictable)
+	 * - End   → last.order + 1
+	 * - Start → first.order - 1
+	 * - Middle→ place AFTER the item BEFORE the drop index
 	 */
 	const calculateTargetOrder = ({
 		movedId,
@@ -56,37 +59,33 @@ export const useLookupDraggableItems = ({
 		newIndex: number;
 		referenceItems: ILookup[];
 	}): number => {
-		// Remove the moved item to reason about neighbors cleanly
 		const remainingItems = referenceItems.filter(
 			(item) => item._id !== movedId
 		);
 		const isMovingToEnd = newIndex >= remainingItems.length;
 		const isMovingToStart = newIndex <= 0;
 
-		// Dropped to the very end
+		// End
 		if (isMovingToEnd) {
 			const last = remainingItems[remainingItems.length - 1];
 
-			// If list was size 0/1, fallback to 1
 			return (last?.order ?? 0) + 1;
 		}
 
-		// Dropped to the very start
+		// Start
 		if (isMovingToStart) {
 			const first = remainingItems[0];
 
-			// If your backend accepts negatives/decimals, you could pick first.order - 1
-			// Otherwise 0 is usually safe if orders start at 1+
 			return (first?.order ?? 1) - 1;
 		}
 
-		// Middle: choose the item that will be AFTER the dropped item
-		const afterNeighbor = remainingItems[newIndex];
-		if (afterNeighbor?.order != null) {
-			return afterNeighbor.order;
+		// Middle → anchor to BEFORE neighbor
+		const beforeNeighbor = remainingItems[newIndex - 1];
+		if (beforeNeighbor?.order != null) {
+			return beforeNeighbor.order + 1;
 		}
 
-		// Fallback (should rarely happen)
+		// Fallback
 		return newIndex + 1;
 	};
 
@@ -103,10 +102,9 @@ export const useLookupDraggableItems = ({
 		setDraggableItems(newItems);
 
 		const movedItem = getMovedItem({newItems, originalItems: prevItems});
-
 		if (!movedItem) return;
 
-		const newIndex = getIndexById(newItems, movedItem._id);
+		const newIndex = newItems.findIndex((i) => i._id === movedItem._id);
 
 		const targetOrder = calculateTargetOrder({
 			movedId: movedItem._id,
@@ -130,8 +128,7 @@ export const useLookupDraggableItems = ({
 			);
 		} catch (error) {
 			showDangerToast({message: (error as Error).message});
-			// rollback to previous list
-			setDraggableItems(prevItems);
+			setDraggableItems(prevItems); // rollback
 		}
 	};
 

@@ -197,5 +197,5 @@ export const buildLookupUrl = ({
 		query.forEach((value, key) => params.set(key, value));
 	}
 
-	return `${basePath}?${params.toString()}`;
+	return decodeURIComponent(`${basePath}?${params.toString()}`);
 };
