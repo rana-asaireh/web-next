@@ -12,7 +12,7 @@ import {
 	IUpdateStatus
 } from '../models/admin-access-requests.interface';
 import {generateAccessRequestStatusList} from '@settings/_lib/utils/access-request';
-import {revalidateByBaseApiKeys} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const t = useTranslations('access_requests');
