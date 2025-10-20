@@ -13,7 +13,7 @@ import {
 	IUseUserGroupActionsReturn
 } from '../models/user-group.interface';
 import {USER_GROUPS_APIS} from '../constants/apis';
-import {revalidateUserGroupList} from '../utils/users-group';
+import {revalidateUserGroupList} from '../utils/user-groups';
 
 /**
  * Hook to manage user group CRUD operations and item actions.

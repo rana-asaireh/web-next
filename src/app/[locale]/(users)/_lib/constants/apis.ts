@@ -30,7 +30,7 @@ export const CURRENT_USER_APIS = {
 export const USER_GROUPS_APIS = {
 	CREATE_USER_GROUP: '/admin-groups',
 	GET_USER_GROUPS: ({queryString}: {queryString?: string}): string =>
-		`/admin-groups${queryString ? `${queryString}` : ''}`,
+		`/admin-groups${queryString ? `?${queryString}` : ''}`,
 	UPDATE_USER_GROUP: ({userId}: {userId: string}): string =>
 		`/admin-groups/${userId}`,
 	DELETE_USER_GROUP: ({

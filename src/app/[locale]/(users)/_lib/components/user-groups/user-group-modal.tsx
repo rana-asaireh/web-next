@@ -5,7 +5,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	getUsersGroupInputSchema,
 	getUserGroupModalSchema
-} from '@users/_lib/utils/users-group';
+} from '@users/_lib/utils/user-groups';
 import {useUserGroupForm} from '@users/_lib/hooks/use-user-group-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ReactNode} from 'react';

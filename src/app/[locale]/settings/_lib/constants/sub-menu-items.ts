@@ -86,7 +86,7 @@ export const getSettingsSideMenuLinks = ({
 					{
 						label: t('user_groups'),
 						route: getRouteWithLocale({
-							route: USERS_SETTINGS_ROUTES.USER_GROUPS
+							route: `${USERS_SETTINGS_ROUTES.USER_GROUPS}?page=1`
 						}),
 						routesToActivate: [USERS_SETTINGS_ROUTES.USER_GROUPS],
 						...USER_GROUPS_PERMISSIONS.canViewUserGroupsSettingsPage(

@@ -35,7 +35,6 @@ export function UserGroupItem({
 		})
 		: '';
 
-	//TODO: move to hook
 	const userGroupData = {
 		...userGroup,
 		canDeleted: USER_GROUPS_PERMISSIONS.canDeleteUserGroup({
@@ -46,11 +45,11 @@ export function UserGroupItem({
 			user: userFullData as IUserFullData,
 			userGroup
 		}).isVisible
-	};
+	} as unknown as IKbListCardItem;
 
 	return (
 		<KbListSecondaryCard
-			item={userGroupData as unknown as IKbListCardItem}
+			item={userGroupData}
 			icon={<IconUser size={24} />}
 			title={userGroup.name}
 			actionsModalSchema={{type: 'danger'}}

@@ -1,8 +1,7 @@
 import React, {useMemo} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {KbButton} from '@bloovo/web-core/ui';
-import {IconCirclePlusFilled} from '@tabler/icons-react';
+import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {Box, Flex, SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
@@ -20,11 +19,10 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 const UserGroupsList = (): React.ReactNode => {
 	const t = useTranslations();
 	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.set('page', '1');
+	const queryString = params.toString();
 	const {userFullData} = useCurrentUserContext();
-	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
-	const queryString = convertSearchParamsToQueryString({
-		searchParams: searchParamsUrl
-	});
 
 	const {
 		userGroups,
@@ -53,7 +51,7 @@ const UserGroupsList = (): React.ReactNode => {
 					<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
 						<KbButton
 							schema={{
-								leftSection: <IconCirclePlusFilled size={16} />,
+								leftSection: <IconPlus size={16} />,
 								variant: 'filled',
 								size: 'lg',
 								label: t('settings.create_new')

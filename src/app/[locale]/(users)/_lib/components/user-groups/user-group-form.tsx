@@ -1,6 +1,6 @@
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {FieldValues, FormProvider, UseFormReturn} from 'react-hook-form';
-import {getUsersGroupInputSchema} from '@users/_lib/utils/users-group';
+import {getUsersGroupInputSchema} from '@users/_lib/utils/user-groups';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Grid, GridCol} from '@mantine/core';
 import {ReactNode} from 'react';
@@ -11,20 +11,18 @@ export const UserGroupForm = ({
 	methods: UseFormReturn<FieldValues>;
 }): ReactNode => {
 	const t = useTranslations('settings');
-	const schema = getUsersGroupInputSchema({
-		t
+	const locale = useLocale();
+	const userGroupsSchema = getUsersGroupInputSchema({
+		t,
+		locale
 	});
 
 	return (
 		<FormProvider {...methods}>
 			<Grid gutter="sm" w="100%">
-				{schema?.map(({component: Component, ...schema}) => (
+				{userGroupsSchema?.map((schema) => (
 					<GridCol key={schema.name}>
-						{Component ? (
-							<Component schema={schema} />
-						) : (
-							<KbInputsRenderer inputSchema={schema} />
-						)}
+						<KbInputsRenderer inputSchema={schema} />
 					</GridCol>
 				))}
 			</Grid>

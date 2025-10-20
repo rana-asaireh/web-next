@@ -1,6 +1,5 @@
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {Role} from './user-data.interface';
-import {IPaginationResponse} from '@core-adapter/_lib/model/general';
 import {FieldValues} from 'react-hook-form';
 
 /**
@@ -49,7 +48,7 @@ export interface IUserGroupAdmin {
 /**
  * Paginated response for user groups list
  */
-export interface IUserGroupList extends IPaginationResponse {
+export interface IUserGroupList extends IElasticResponse {
 	docs: IUserGroup[];
 }
 

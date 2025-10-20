@@ -1,10 +1,6 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	InputSchema,
-	KbDropdownByApi,
-	IKbModalSchema
-} from '@bloovo/web-core/ui';
+import {InputSchema, IKbModalSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
 	ADMIN_USERS_APIS,
@@ -12,11 +8,16 @@ import {
 	USER_ROLES_APIS
 } from '../constants/apis';
 import {mutate} from 'swr';
+import {IUserGroupAdmin} from '../models/user-group.interface';
+import {Role} from '../models/user-data.interface';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const getUsersGroupInputSchema = ({
-	t
+	t,
+	locale
 }: {
 	t: ITranslateFunction;
+	locale?: string;
 }): InputSchema[] => {
 	return [
 		{
@@ -27,7 +28,7 @@ export const getUsersGroupInputSchema = ({
 			validations: [{rule: 'required'}]
 		},
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'role',
 			label: t('role'),
@@ -35,14 +36,28 @@ export const getUsersGroupInputSchema = ({
 			validations: [{rule: 'required'}],
 			searchable: false,
 			clearable: true,
-			component: KbDropdownByApi,
 			isDebounced: true,
-			fetchByApi: {
+
+			options: ({data}) => {
+				// if locale isnt passed to schema thats mean it used in zod form only
+				if (!locale) return [];
+				const roles = data as Role[];
+
+				return roles.map((role) => ({
+					label: getFieldTranslation({
+						locale,
+						field: role
+					}),
+					value: role._id,
+					id: role._id
+				}));
+			},
+			dropdownConfig: {
 				api: USER_ROLES_APIS.GET_INTERVIEWER_ROLE
 			}
 		},
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'admins',
 			label: t('user_groups.users_in_group'),
@@ -50,13 +65,20 @@ export const getUsersGroupInputSchema = ({
 			placeholder: t('select'),
 			searchable: true,
 			clearable: true,
-			component: KbDropdownByApi,
 			multiselect: true,
-			fetchByApi: {
+			options: ({data}) => {
+				const users = data as IUserGroupAdmin[];
+
+				return users.map((user) => ({
+					label: user.full_name,
+					value: user._id,
+					id: user._id
+				}));
+			},
+			dropdownConfig: {
 				api: ADMIN_USERS_APIS.GET_USERS_BY_ROLE({}),
-				translationKey: 'full_name',
-				dependentKey: 'role',
-				dependentPreferredKey: 'roles',
+				affectingFieldKey: 'role',
+				affectingFieldQueryParamKey: 'roles',
 				searchTermKey: 'name'
 			}
 		}
