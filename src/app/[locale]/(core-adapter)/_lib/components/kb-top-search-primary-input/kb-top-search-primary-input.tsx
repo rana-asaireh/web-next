@@ -6,7 +6,6 @@ import {
 	TopSearchPrimaryInput
 } from '@bloovo/web-core/ui';
 import {usePathname, useSearchParams, useRouter} from 'next/navigation';
-import {mutate} from 'swr';
 
 /**
  * KbKbTopSearchPrimaryInputWrapper component renders a TopSearchPrimaryInput with reset functionality.
@@ -50,7 +49,6 @@ export const KbTopSearchPrimaryInput = ({
 			pathname={usePathname()}
 			searchParams={useSearchParams()}
 			router={useRouter()}
-			mutate={mutate}
 		/>
 	);
 };
