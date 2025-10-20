@@ -11,11 +11,8 @@ import {FieldValues, UseFormReset, UseFormSetValue} from 'react-hook-form';
 import {IReturnUseRateApplication} from '@jobs/_lib/components/card-actions/models/rate-application.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {
-	kbFetch,
-	showSuccessToast,
-	revalidateByBaseApiKeys
-} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 const useRateApplication = ({
 	applicationId,
