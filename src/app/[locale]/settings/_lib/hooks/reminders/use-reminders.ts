@@ -29,7 +29,9 @@ export const useReminders = (): IReminderData => {
 	const [isModalOpened, {open: openModal, close: closeModal}] =
 		useDisclosure(false);
 	const searchParams = useSearchParams();
-	const queryString = searchParams.toString();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	const queryString = params.toString();
 
 	const {
 		data: remindersData,
