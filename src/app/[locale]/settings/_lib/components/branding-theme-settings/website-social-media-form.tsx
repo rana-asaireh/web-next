@@ -14,12 +14,16 @@ const WebsiteSocialMediaForm = (): React.ReactElement => {
 				<Grid>
 					{inputSchema?.map(
 						({component: Component, columnsSpan, ...schema}) => (
-							<GridCol key={schema.name} span={columnsSpan}>
-								{Component ? (
-									<Component schema={schema}></Component>
-								) : (
-									<KbInputsRenderer inputSchema={schema} />
-								)}
+							<GridCol key={schema.name} span={12}>
+								<GridCol key={schema.name} span={columnsSpan}>
+									{Component ? (
+										<Component schema={schema}></Component>
+									) : (
+										<KbInputsRenderer
+											inputSchema={schema}
+										/>
+									)}
+								</GridCol>
 							</GridCol>
 						)
 					)}

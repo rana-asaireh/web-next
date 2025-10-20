@@ -29,14 +29,16 @@ export const getWebsiteSocialMediaSchema = ({
 			dropzoneProps: {
 				maxSize: 5,
 				deleteOnSubmit: true
-			}
+			},
+			columnsSpan: {base: 12, md: 6}
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'main_site_title',
 			label: t('main_site_title'),
 			placeholder: t('enter'),
-			validations: [{rule: 'required'}]
+			validations: [{rule: 'required'}],
+			columnsSpan: {base: 12, md: 6}
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -55,7 +57,8 @@ export const getWebsiteSocialMediaSchema = ({
 						value: keyword
 					})) || []
 				);
-			}
+			},
+			columnsSpan: {base: 12, md: 6}
 		},
 		{
 			name: 'site_description',
@@ -65,7 +68,8 @@ export const getWebsiteSocialMediaSchema = ({
 			minRows: 5,
 
 			validations: [{rule: 'required'}],
-			resize: 'vertical'
+			resize: 'vertical',
+			columnsSpan: 12
 		}
 	];
 };
