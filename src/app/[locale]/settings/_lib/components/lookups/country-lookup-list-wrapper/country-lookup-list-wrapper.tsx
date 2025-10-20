@@ -14,7 +14,7 @@ import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
 
-const CustomLookupListWrapper = ({
+const CountryLookupListWrapper = ({
 	title,
 	searchParams,
 	icon,
@@ -154,4 +154,4 @@ const CustomLookupListWrapper = ({
 	);
 };
 
-export default CustomLookupListWrapper;
+export default CountryLookupListWrapper;
