@@ -9,7 +9,7 @@ import {
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import {SimpleGrid} from '@mantine/core';
-import CountryLookupListWrapper from '@settings/_lib/components/lookups/country-lookup-list-wrapper/country-lookup-list-wrapper';
+import CountryLookupList from '@settings/_lib/components/lookups/country-lookup-list/country-lookup-list';
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
 import {
@@ -91,7 +91,7 @@ const CountriesLookupWrapper = ({
 	return (
 		<>
 			<SimpleGrid cols={{base: 1, lg: 2}}>
-				<CountryLookupListWrapper
+				<CountryLookupList
 					title={leftTitle}
 					customSearchKey="term"
 					searchParams={searchParams}
@@ -123,7 +123,7 @@ const CountriesLookupWrapper = ({
 				/>
 
 				{!!selectedCountry?.item && (
-					<CountryLookupListWrapper
+					<CountryLookupList
 						background="primary.1"
 						customPageKey={customPageKey}
 						customSearchKey={customSearchKey}
