@@ -8,10 +8,12 @@ import {useScroll} from '@bloovo/web-core/hooks';
 
 const NotificationsMenuListWrapper = ({
 	notificationCounter,
-	revalidateUnseenCounter
+	revalidateUnseenCounter,
+	onCloseDrawer
 }: {
 	notificationCounter: number;
 	revalidateUnseenCounter: () => void;
+	onCloseDrawer: () => void;
 }): ReactNode => {
 	const notificationScrollRef = useRef<HTMLDivElement>(null);
 	const {
@@ -36,6 +38,7 @@ const NotificationsMenuListWrapper = ({
 				notificationCounter={notificationCounter}
 				isMarkAsReadShown={!!notificationsDocs?.length}
 				markAllNotificationsAsRead={markAllNotificationsAsRead}
+				onCloseDrawer={onCloseDrawer}
 			/>
 			<Divider color="misc.1" />
 			<ScrollArea

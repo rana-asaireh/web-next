@@ -51,6 +51,7 @@ const NotificationsMenu = (): ReactNode => {
 				<NotificationsMenuListWrapper
 					notificationCounter={notificationCounter}
 					revalidateUnseenCounter={revalidateUnseenCounter}
+					onCloseDrawer={closeNotificationDrawer}
 				/>
 			</KbDrawer>
 		</>

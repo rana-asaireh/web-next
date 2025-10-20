@@ -1,16 +1,19 @@
 import React, {ReactNode} from 'react';
-import {Flex, Text, Title} from '@mantine/core';
+import {ActionIcon, Flex, Text, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
+import {IconX} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const NotificationsMenuListHeader = ({
 	isMarkAsReadShown,
 	notificationCounter,
-	markAllNotificationsAsRead
+	markAllNotificationsAsRead,
+	onCloseDrawer
 }: {
 	isMarkAsReadShown: boolean;
 	notificationCounter: number;
 	markAllNotificationsAsRead: () => void;
+	onCloseDrawer: () => void;
 }): ReactNode => {
 	const t = useTranslations('notifications');
 
@@ -22,15 +25,25 @@ const NotificationsMenuListHeader = ({
 				</Title>
 			</Flex>
 
-			{isMarkAsReadShown && !!notificationCounter && (
-				<Text
+			<Flex align="center" gap="sm">
+				{isMarkAsReadShown && !!notificationCounter && (
+					<Text
+						className="cursor-pointer"
+						c={LAYOUT_COLORS.INFO_HEADING}
+						onClick={markAllNotificationsAsRead}
+					>
+						{t('mark_all_as_read')}
+					</Text>
+				)}
+				<ActionIcon
+					variant="subtle"
+					color={LAYOUT_COLORS.INFO_HEADING}
+					onClick={onCloseDrawer}
 					className="cursor-pointer"
-					c={LAYOUT_COLORS.INFO_HEADING}
-					onClick={markAllNotificationsAsRead}
 				>
-					{t('mark_all_as_read')}
-				</Text>
-			)}
+					<IconX size={18} />
+				</ActionIcon>
+			</Flex>
 		</Flex>
 	);
 };
