@@ -1,16 +1,11 @@
 'use client';
 
-import {Direction, ScrollArea} from '@mantine/core';
-import {useLocale} from 'next-intl';
+import {ScrollArea, useDirection} from '@mantine/core';
 import {IDashboardByLocations} from '@dashboard/_lib/models/dashboard-jobs-by-locations.interface';
-import {
-	ITranslateFunction,
-	LANGUAGES_ABBREVIATION
-} from '@bloovo/web-core/models';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 import {infoColorsArray} from '@bloovo/web-core/theme';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import {KbBarChart} from '@bloovo/web-core/ui';
-import {getDirection} from '@bloovo/web-core/utils';
 
 const DashboardJobsByLocationsChart = ({
 	t,
@@ -25,8 +20,8 @@ const DashboardJobsByLocationsChart = ({
 		? jobsByLocationData?.country
 		: jobsByLocationData?.city;
 
-	const locale = useLocale() as LANGUAGES_ABBREVIATION;
-	const direction = getDirection({locale}) as Direction;
+	const {dir: direction} = useDirection();
+
 	const data =
 		direction === DIRECTIONS.LTR ? chartData : chartData?.toReversed();
 
