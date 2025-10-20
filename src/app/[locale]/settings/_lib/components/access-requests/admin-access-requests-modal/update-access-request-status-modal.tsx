@@ -1,6 +1,6 @@
 'use client';
 
-import React, {ReactElement} from 'react';
+import React, {ReactElement, useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -41,12 +41,15 @@ export const UpdateAccessRequestStatusModal = ({
 			roles: data?.roles
 		} as IRejectAccessRequestStatusPayload;
 		await onSubmitAcceptRejectStatus({payload, onSuccess});
-		methods?.reset();
+		methods?.reset({});
 	};
 	const methodsOnSubmit = methods.handleSubmit(
 		handleSubmit,
 		handleFormErrors
 	);
+	useEffect(() => {
+		methods?.reset({});
+	}, [opened]);
 
 	return (
 		<KbModal
