@@ -100,6 +100,11 @@ export const useDynamicDocumentForm = ({
 						: 'dynamic_document_created_successfully'
 				)
 			});
+			router.push(
+				getRouteWithLocale({
+					route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
+				})
+			);
 		} catch (error) {
 			showDangerToast({
 				title: (error as Errors)?.message,
@@ -108,11 +113,6 @@ export const useDynamicDocumentForm = ({
 		} finally {
 			await revalidateDynamicDocumentRequestsData();
 			setSubmitIsLoading(false);
-			router.push(
-				getRouteWithLocale({
-					route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
-				})
-			);
 		}
 	}
 	const title = id
