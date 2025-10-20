@@ -12,7 +12,7 @@ import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrap
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
-import {BASE_LOOKUPS_API_LINK} from '../../../constants/api';
+import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
 
 const CustomLookupListWrapper = ({
 	title,
