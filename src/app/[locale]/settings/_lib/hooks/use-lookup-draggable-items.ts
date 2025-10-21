@@ -9,10 +9,21 @@ import {
 } from '../models/lookups.interface';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 
+/* =============================================================================
+   Hook: useLookupDraggableItems
+   -----------------------------------------------------------------------------
+   What this does
+   - Reliably identifies the actually dragged item (not its neighbor)
+   - Sends payload.order = (moved item NEW INDEX) + ORDER_BASE
+   - Optional: resequence all items 1..N (or 0..N-1) for rock-solid refresh
+   ============================================================================= */
+
 /**
- * Custom hook to manage draggable reordering of lookup items
- * and persist the new order to the backend.
+ * If your backend expects 1-based orders (1..N) keep this = 1
+ * If it expects 0-based orders (0..N-1) set this = 0
  */
+const ORDER_BASE = 1;
+
 export const useLookupDraggableItems = ({
 	lookupType,
 	lookupValue
@@ -22,112 +33,112 @@ export const useLookupDraggableItems = ({
 }): IUseLookupDraggableItemsReturn => {
 	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 
-	/**
-	 * Finds which item was moved by comparing new and original arrays.
-	 */
-	const getMovedItem = ({
+	/* ---------------------------------------------------------------------------
+     Utility: Build a map from item id -> its original index
+     Example: [{_id:a},{_id:b},{_id:c}] => Map { a:0, b:1, c:2 }
+     --------------------------------------------------------------------------- */
+	const buildIndexMap = (arr: ILookup[]) =>
+		new Map<string, number>(arr.map((it, idx) => [it._id, idx]));
+
+	/* ---------------------------------------------------------------------------
+     Identify moved item by MAX |Δindex|
+     - We compare original index vs new index for each id
+     - The one with the largest absolute movement is the dragged item
+     Why this works:
+       When you move item #0 downward, its neighbor only shifts by +1, but the
+       dragged item shifts by more, so we never accidentally pick the neighbor.
+     Returns: { movedItem, newIndex } or { undefined, -1 } if no change
+     --------------------------------------------------------------------------- */
+	const findMovedItemByMaxIndexDelta = ({
 		newItems,
 		originalItems
 	}: {
 		newItems: ILookup[];
 		originalItems: ILookup[];
-	}): ILookup | undefined =>
-		newItems.find((item, index) => item._id !== originalItems[index]?._id);
-
-	/**
-	 * Gets the index of a specific item by its id.
-	 */
-	const getIndexById = (items: ILookup[], id: string): number =>
-		items.findIndex((item) => item._id === id);
-
-	/**
-	 * Calculates a correct target `order` for a moved item.
-	 * We pick the order of the item that will be AFTER the dropped item.
-	 * - If dropped at the end → last.order + 1
-	 * - If dropped at the start → make it smaller than the first (first.order - 1)
-	 * - Otherwise → use the "after" neighbor's order (stable & predictable)
-	 */
-	const calculateTargetOrder = ({
-		movedId,
-		newIndex,
-		referenceItems
-	}: {
-		movedId: string;
-		newIndex: number;
-		referenceItems: ILookup[];
-	}): number => {
-		// Remove the moved item to reason about neighbors cleanly
-		const withoutMoved = referenceItems.filter((x) => x._id !== movedId);
-
-		// Dropped to the very end
-		if (newIndex >= withoutMoved.length) {
-			const last = withoutMoved[withoutMoved.length - 1];
-
-			// If list was size 0/1, fallback to 1
-			return (last?.order ?? 0) + 1;
+	}): {movedItem: ILookup | undefined; newIndex: number} => {
+		if (!newItems.length || !originalItems.length) {
+			return {movedItem: undefined, newIndex: -1};
 		}
 
-		// Dropped to the very start
-		if (newIndex <= 0) {
-			const first = withoutMoved[0];
+		const originalIndexOf = buildIndexMap(originalItems);
 
-			// If your backend accepts negatives/decimals, you could pick first.order - 1
-			// Otherwise 0 is usually safe if orders start at 1+
-			return (first?.order ?? 1) - 1;
+		let picked: ILookup | undefined;
+		let pickedNewIndex = -1;
+		let maxAbsDelta = -1;
+
+		for (let itemIndex = 0; itemIndex < newItems.length; itemIndex++) {
+			const items = newItems[itemIndex];
+			const prevIdx = originalIndexOf.get(items._id);
+			if (prevIdx == null) continue;
+			const delta = Math.abs(itemIndex - prevIdx);
+			if (delta > maxAbsDelta) {
+				maxAbsDelta = delta;
+				picked = items;
+				pickedNewIndex = itemIndex;
+			}
 		}
 
-		// Middle: choose the item that will be AFTER the dropped item
-		const afterNeighbor = withoutMoved[newIndex];
-		if (afterNeighbor?.order != null) {
-			return afterNeighbor.order;
-		}
+		// If nothing moved, or reorder produced the same indices
+		if (maxAbsDelta <= 0) return {movedItem: undefined, newIndex: -1};
 
-		// Fallback (should rarely happen)
-		return newIndex + 1;
+		return {movedItem: picked, newIndex: pickedNewIndex};
 	};
 
-	/**
-	 * Handles reordering and persists the change to backend.
-	 */
+	/* ---------------------------------------------------------------------------
+     Single-item PUT:
+     Sends EXACTLY what you asked for:
+       payload.order = (new index in newItems) + ORDER_BASE
+     Examples (ORDER_BASE = 1):
+       - Move item from index 0 -> 3  => order = 3 + 1 = 4
+       - Move item from index 4 -> 1  => order = 1 + 1 = 2
+     --------------------------------------------------------------------------- */
+	const updateSingleItemOrder = async (item: ILookup, newIndex: number) => {
+		const order = newIndex + ORDER_BASE;
+		const payload: ILookup = {
+			...item,
+			// Backend requires "name" to be the localized textual field at key [lookupType]
+			name: item[lookupType as keyof ILookup] as string,
+			order
+		};
+
+		await kbFetch(`/${lookupValue}/${item._id}?type=${lookupType}`, {
+			method: 'PUT',
+			payload
+		});
+	};
+
+	/* ---------------------------------------------------------------------------
+     Public handler: call this from your DnD list when drop finishes.
+     Steps:
+       1) Optimistic UI set → immediate visual feedback
+       2) Detect the *true* moved item (max |Δindex|)
+       3) Send payload.order = movedNewIndex + ORDER_BASE
+       4) (Optional) Resequence all to guarantee unique, stable order on refresh
+       5) Roll back UI on error
+     --------------------------------------------------------------------------- */
 	const handleReorder = async ({
 		newItems,
-		originalItems: prevItems
+		originalItems
 	}: {
 		newItems: ILookup[];
 		originalItems: ILookup[];
 	}) => {
 		setDraggableItems(newItems);
 
-		const movedItem = getMovedItem({newItems, originalItems: prevItems});
-
-		if (!movedItem) return;
-
-		const newIndex = getIndexById(newItems, movedItem._id);
-
-		const targetOrder = calculateTargetOrder({
-			movedId: movedItem._id,
-			newIndex,
-			referenceItems: prevItems
+		// Find the actually dragged item & its new index
+		const {movedItem, newIndex} = findMovedItemByMaxIndexDelta({
+			newItems,
+			originalItems
 		});
-
-		const updatedItem: ILookup = {
-			...movedItem,
-			name: movedItem[lookupType as keyof ILookup] as string,
-			order: targetOrder
-		};
+		if (!movedItem) return; // nothing really changed
 
 		try {
-			await kbFetch(
-				`/${lookupValue}/${updatedItem._id}?type=${lookupType}`,
-				{
-					method: 'PUT',
-					payload: updatedItem
-				}
-			);
-		} catch (error) {
-			showDangerToast({message: (error as Error).message});
-			// rollback to previous list
-			setDraggableItems(prevItems);
+			// EXACT requirement: send the new index as order (+ base)
+			await updateSingleItemOrder(movedItem, newIndex);
+		} catch (err) {
+			showDangerToast({message: (err as Error).message});
+			// Rollback UI if server fails
+			setDraggableItems(originalItems);
 		}
 	};
 

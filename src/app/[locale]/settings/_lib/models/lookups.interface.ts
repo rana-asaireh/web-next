@@ -16,6 +16,22 @@ import {FieldValues} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
+export interface IBaseLookup {
+	_id: string;
+	job_post: string;
+	job_post_enabled: boolean;
+	job_seeker: string;
+	job_seeker_enabled: boolean;
+	translations: ITranslations;
+	deleted?: boolean;
+	order?: number;
+	name?: string;
+}
+
+export interface ILookupPayload<T = IBaseLookup> extends IElasticResponse {
+	docs: T[];
+}
+
 export interface ILookupPermissions {
 	add?: string[];
 	edit?: string[];
@@ -42,7 +58,7 @@ export interface ILookupListWrapperBase {
 }
 
 export interface ILookups extends IElasticResponse {
-	docs: IKbListCardItem[] | ILookup[];
+	docs: ILookup[];
 }
 
 export interface ILookupListWrapperProps
@@ -72,7 +88,6 @@ export interface ILookupListWrapperProps
 
 export interface ILookup extends IKbListCardItem {
 	icon?: string;
-	type: string;
 	address?: string;
 	show_on_map?: boolean;
 	job_post_enabled?: boolean;
@@ -86,14 +101,7 @@ export interface ILookup extends IKbListCardItem {
 	country_id?: string;
 }
 
-export interface ILookupBase {
-	name?: string;
-	translations?: ITranslations;
-	job_post?: string;
-	job_seeker?: string;
-}
-
-export interface IFormattedLookupsFormPayload extends ILookupBase {
+export interface IFormattedLookupsFormPayload extends Partial<IBaseLookup> {
 	[key: string]: unknown;
 	name: string;
 	employer: string;
@@ -169,8 +177,9 @@ export interface IUseLookupListWrapperReturn {
 	locale: string;
 	queryString: string;
 	data?: ILookups;
-	url?: string;
+	url: string;
 	lookupType?: LookupsType;
+	lookupValue?: LookupsValues;
 	isLoading: boolean;
 	lookupDocsList: ILookup[] | IKbListCardItem[];
 	items: ILookup[] | IKbListCardItem[];
@@ -284,6 +293,7 @@ export interface ILookupItemSharedProps {
 		deleteRestore?: string[];
 		add?: string[];
 	};
+	t?: ITranslateFunction;
 }
 export interface IDependentLookupUrlGeneratingProps {
 	selectedId?: string;

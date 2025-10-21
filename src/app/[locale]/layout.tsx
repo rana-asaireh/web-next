@@ -1,6 +1,5 @@
 import '@mantine/carousel/styles.css';
 import '@mantine/charts/styles.css';
-import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import '@mantine/notifications/styles.css';
 import 'react-international-phone/style.css';
@@ -18,13 +17,14 @@ import '@core-adapter/_lib/styles/general.css';
 import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
 import {SettingsProvider} from '@/providers/settings-provider';
+import '@mantine/dates/styles.css';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
 export default async function RootLayout(
 	props: Readonly<{
 		children: React.ReactNode;
-		params: {locale: string};
+		params: Promise<{locale: string}>;
 	}>
 ): Promise<JSX.Element> {
 	const params = await props.params;

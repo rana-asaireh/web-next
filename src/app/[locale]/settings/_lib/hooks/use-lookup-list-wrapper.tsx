@@ -69,17 +69,16 @@ export const useLookupListWrapper = ({
 				locale,
 				icon,
 				requiredPermissions,
-				lookupValue
+				lookupValue,
+				t
 			}),
 			withBorder: false,
 			actionsModalSchema: {
 				footer: (props: Partial<IModalProps>) => (
-					<KbModalFooter
-						{...props}
-						modalSchema={{type: 'danger', closeLabel: t('close')}}
-					/>
+					<KbModalFooter {...props} modalSchema={{type: 'danger'}} />
 				),
-				type: 'danger' as TypeModal
+				type: 'danger' as TypeModal,
+				closeLabel: t('close')
 			},
 			t,
 			onClickEditButton,
@@ -95,6 +94,7 @@ export const useLookupListWrapper = ({
 		data: lookupsData,
 		url,
 		lookupType,
+		lookupValue,
 		isLoading: lookupsLoading,
 		lookupDocsList,
 		items,

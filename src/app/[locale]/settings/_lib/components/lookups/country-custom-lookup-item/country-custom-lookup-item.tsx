@@ -29,6 +29,7 @@ export const CountryCustomLookupItem = ({
 			align="center"
 			justify="space-between"
 			mih="53px"
+			style={{cursor: 'pointer'}}
 		>
 			<KbTruncatedText textSchema={{fw: 500, size: 'sm', h: '100%'}}>
 				{title}

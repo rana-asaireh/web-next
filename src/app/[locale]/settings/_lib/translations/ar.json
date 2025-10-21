@@ -135,7 +135,14 @@
 		"country": "الدولة",
 		"city": "المدينة",
 		"university": "الجامعة",
-		"search": "بحث"
+		"search": "بحث",
+		"any": "أي",
+		"heading_background": "لون خلفية العنوان",
+		"content_background_color": "لون خلفية المحتوى",
+		"content_color": "لون نص المحتوى",
+		"heading_color": "لون العنوان",
+		"logo": "الشعار",
+		"company": "الشركة"
 	},
 	"countries_lookups": {
 		"add_new_button": "إنشاء جديد",

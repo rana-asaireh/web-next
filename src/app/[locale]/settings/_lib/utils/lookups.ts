@@ -1,3 +1,6 @@
+import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
+import {IKbOption} from '@bloovo/web-core/ui';
+import {IBaseLookup} from '../models/lookups.interface';
 import {
 	ILookupItemProps,
 	ILookup,
@@ -23,6 +26,64 @@ import {
 } from '../constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
+/**
+ * Transforms lookup data into dropdown options.
+ * @param {Object} params - The parameters object.
+ * @param {unknown} params.data - The raw data from the API response.
+ * @param {string} [params.lookupType='job_post'] - The type of lookup ('job_seeker' or 'job_post').
+ * @param {string} [params.locale='EN'] - The locale for translations.
+ * @param {IKbOption[]} [params.initialOptions=[]] - Initial static options to include.
+ * @returns {IKbOption[]} An array of dropdown options.
+ *
+ * @example
+ * // Example usage in an input schema:
+ * {
+ *   inputType: INPUT_TYPE.DROPDOWN,
+ *   SWRConfig,
+ *   name: 'country',
+ *   label: t('country'),
+ *   options: ({data}: IOptionsCallbackParams): IKbOption[] => {
+ *     return getLookupOptions({
+ *       data,
+ *       lookupType: 'job_post',
+ *       locale: 'EN'
+ *     });
+ *   },
+ *   placeholder: t('select'),
+ *   validations: [{rule: 'required'}],
+ *   searchable: false,
+ *   clearable: true,
+ *   isDebounced: true,
+ *   dropdownConfig: {
+ *     api: LOOKUP_LINKS.COUNTRIES({lookupType: 'job_post'})
+ *   }
+ * }
+ */
+export const getLookupOptions = ({
+	data,
+	lookupType = 'job_post',
+	locale = 'EN',
+	initialOptions = []
+}: IKbOptionsCallBackParams & {
+	lookupType: LookupsType;
+	locale: string;
+	initialOptions?: IKbOption[];
+}): IKbOption[] => {
+	const lookupData = data ? (data as IBaseLookup[]) : [];
+	const lookupTypeKey = lookupType as keyof TranslationDetails;
+	const lookupOptions = lookupData.map((lookup) => ({
+		id: lookup._id,
+		value: lookup._id,
+		label: getFieldTranslation({
+			field: lookup,
+			locale,
+			translationKey: lookupTypeKey
+		})
+	}));
+
+	return [...lookupOptions, ...initialOptions];
+};
+
 export const getLookupsItemConfig = ({
 	lookupType,
 	lookupValue
@@ -41,37 +102,43 @@ export const getLookupsItemConfig = ({
  */
 export const generateLookupPayload = ({
 	fieldData,
-	schema
+	schema,
+	lookupValue
 }: {
 	fieldData: ILookup;
 	schema?: InputSchema[];
+	lookupValue?: LookupsValues;
 }): IFormattedLookupsFormPayload => {
 	const {translations = {}, name, country_id} = fieldData;
 	const enTranslations = translations?.EN || {};
 	const arTranslations = translations?.AR || {};
+	const enNameTranslations = translations?.EN || {};
 	const {job_post, job_seeker} = enTranslations;
 	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
+
 	// Base translations handling
 	const enJobPost = job_post || job_seeker || name;
 	const enJobSeeker = job_seeker || job_post || name;
 	const arJobPost = ar_JobPost || ar_JobSeeker || name;
 	const arJobSeeker = ar_JobSeeker || ar_JobPost || name;
 
+	// Base payload
 	const payload: IFormattedLookupsFormPayload = {
-		name: enJobPost,
-		translations: {
-			AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-			EN: {job_post: enJobPost, job_seeker: enJobSeeker}
-		},
+		name: enNameTranslations.name || enJobPost,
+		translations:
+			lookupValue === 'rejection-reasons'
+				? translations
+				: {
+					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
+					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+				},
 		job_post: enJobPost,
 		job_seeker: enJobSeeker,
 		employer: enJobPost,
 		...(country_id && {country_id})
 	};
 
-	// Add all schema-defined fields dynamically
-	// attach all additional schema-defined fields dynamically
-	// ex: show_on_map, experienceFrom, address, etc.
+	// Attach all additional schema-defined fields dynamically
 	schema?.forEach(({name}) => {
 		const value = fieldData[name as keyof ILookup];
 		const isArray = Array.isArray(value);
@@ -91,14 +158,9 @@ export const generateLookupPayload = ({
 	return payload;
 };
 
-export const revalidateLookupsList = async ({
-	matchedKeysToRevalidate = []
-}: {
-	matchedKeysToRevalidate?: string[];
-}): Promise<void> => {
+export const revalidateLookupsList = async (): Promise<void> => {
 	await revalidateByBaseApiKeys({
-		keysToRevalidate: [BASE_LOOKUPS_API_LINK],
-		matchedKeysToRevalidate
+		keysToRevalidate: [BASE_LOOKUPS_API_LINK]
 	});
 };
 
@@ -112,7 +174,8 @@ export const getSharedLookupItemProps = ({
 	icon,
 	requiredPermissions,
 	withTooltip = true,
-	lookupValue
+	lookupValue,
+	t
 }: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
@@ -131,8 +194,7 @@ export const getSharedLookupItemProps = ({
 			: (lookupItemTypeStatus ?? !item.deleted);
 
 	const ageGroupLookupItemSpecialCaseEdit =
-		lookupValue === 'age-groups' &&
-		(item?.job_post === 'Any' || item?.job_post === 'أي');
+		lookupValue === 'age-groups' && item?.job_post === t?.('any');
 
 	return {
 		item: {
@@ -148,7 +210,10 @@ export const getSharedLookupItemProps = ({
 		title:
 			getFieldTranslation({
 				field: item,
-				translationKey: lookupType as keyof TranslationDetails,
+				translationKey:
+					lookupValue !== 'rejection-reasons'
+						? (lookupType as keyof TranslationDetails)
+						: 'name',
 				locale
 			}) || item?.name,
 		requiredPermissions: {
@@ -175,11 +240,30 @@ export const buildLookupUrl = ({
 	queryString: string;
 	listOrder?: string;
 }): string => {
-	const baseUrl = `${SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({lookupType: lookupType as LookupsType, lookupValue: lookupValue as LookupsValues})}&sort=${
-		listOrder
-	}&limit=50`;
+	// Base API path
+	const baseLink = SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
+		lookupType: lookupType as LookupsType,
+		lookupValue: lookupValue as LookupsValues
+	});
 
-	return queryString
-		? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${queryString.slice(1)}`
-		: baseUrl;
+	// Separate base and existing params (if any)
+	const [basePath, existingParams = ''] = baseLink.split('?');
+
+	// Initialize params with existing ones (like type=job_post)
+	const params = new URLSearchParams(existingParams);
+
+	// Add default parameters
+	params.set('sort', listOrder);
+	params.set('limit', '50');
+	params.set('page', '1');
+
+	// Merge queryString overrides (page=2, filters, etc.)
+	if (queryString) {
+		const query = new URLSearchParams(
+			queryString.startsWith('?') ? queryString.slice(1) : queryString
+		);
+		query.forEach((value, key) => params.set(key, value));
+	}
+
+	return decodeURIComponent(`${basePath}?${params.toString()}`);
 };

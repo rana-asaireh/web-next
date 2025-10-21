@@ -95,8 +95,7 @@ export const KbListSecondaryCard = ({
 					<KbModalFooter
 						{...modalProps}
 						modalSchema={{
-							...actionsModalSchema,
-							closeLabel: t('close')
+							...actionsModalSchema
 						}}
 					/>
 				),

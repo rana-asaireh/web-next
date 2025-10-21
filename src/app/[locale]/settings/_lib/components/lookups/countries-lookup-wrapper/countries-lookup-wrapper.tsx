@@ -9,7 +9,7 @@ import {
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import {SimpleGrid} from '@mantine/core';
-import CustomLookupListWrapper from '@settings/_lib/components/lookups/custom-lookup-list-wrapper/custom-lookup-list-wrapper';
+import CustomLookupList from '@settings/_lib/components/lookups/custom-lookup-list/custom-lookup-list';
 import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
 import {
@@ -18,6 +18,7 @@ import {
 } from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-custom-lookup-item';
+import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 
 const CountriesLookupWrapper = ({
@@ -103,17 +104,16 @@ const CountriesLookupWrapper = ({
 	return (
 		<>
 			<SimpleGrid cols={{base: 1, lg: 2}}>
-				<CustomLookupListWrapper
+				<CustomLookupList
 					title={leftTitle}
 					customSearchKey="term"
+					customStatusKey="record_status"
 					searchParams={searchParams}
 					requiredPermissions={requiredPermissions}
 					withActions={withActions}
 					withTooltip={false}
 					withCreateButton={
-						customSearchKey?.includes(CITIES_LOOKUP_KEY)
-							? true
-							: false
+						!!customSearchKey?.includes(CITIES_LOOKUP_KEY)
 					}
 					t={countriesTranslations}
 					items={countries}
@@ -135,7 +135,7 @@ const CountriesLookupWrapper = ({
 				/>
 
 				{!!selectedCountry?.item && (
-					<CustomLookupListWrapper
+					<CustomLookupList
 						background="primary.1"
 						customPageKey={customPageKey}
 						customSearchKey={customSearchKey}
@@ -167,6 +167,7 @@ const CountriesLookupWrapper = ({
 							setShowEditLookupModal(true);
 						}}
 						onClickDeleteButton={handleDelete}
+						ListItemComponent={KbListSecondaryCard}
 					/>
 				)}
 			</SimpleGrid>

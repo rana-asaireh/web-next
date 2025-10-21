@@ -47,10 +47,68 @@ const useCountryDependentLookups = ({
 	const [selectedLookupValue, setSelectedLookupValue] =
 		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
-	const countriesListUrl = useMemo(() => {
-		const base = `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc`;
+	/**
+	 * Builds a base lookup URL with standard query parameters.
+	 *
+	 * @param basePath - API base endpoint (e.g. `${BASE_LOOKUPS_API_LINK}/countries`)
+	 * @param lookupType - Lookup type (e.g. 'job_post')
+	 * @param defaultSort - Sort order, defaults to `${lookupType}:asc`
+	 * @param defaultPage - Default page number, defaults to '1'
+	 */
+	const buildLookupUrlBase = ({
+		basePath,
+		lookupType,
+		defaultSort,
+		defaultPage = '1'
+	}: {
+		basePath: string;
+		lookupType: string;
+		defaultSort?: string;
+		defaultPage?: string;
+	}): {basePath: string; params: URLSearchParams} => {
+		const params = new URLSearchParams({
+			type: lookupType,
+			sort: defaultSort ?? `${lookupType}:asc`,
+			page: defaultPage
+		});
 
-		return queryString ? `${base}&${queryString.slice(1)}` : base;
+		return {basePath, params};
+	};
+
+	/**
+	 * Merges an existing query string into URLSearchParams.
+	 *
+	 * - Safely handles query strings with or without a leading '?'
+	 * - Replaces duplicate keys (latest wins)
+	 * - Keeps everything URL-safe
+	 */
+	const mergeQueryStringIntoParams = ({
+		params,
+		queryString
+	}: {
+		params: URLSearchParams;
+		queryString?: string;
+	}) => {
+		if (!queryString) return;
+
+		const query = new URLSearchParams(
+			queryString.startsWith('?') ? queryString.slice(1) : queryString
+		);
+
+		query.forEach((value, key) => params.set(key, value));
+	};
+
+	const countriesListUrl = useMemo(() => {
+		if (!lookupType) return '';
+
+		const {basePath, params} = buildLookupUrlBase({
+			basePath: `${BASE_LOOKUPS_API_LINK}/countries`,
+			lookupType
+		});
+
+		mergeQueryStringIntoParams({params, queryString});
+
+		return decodeURIComponent(`${basePath}?${params.toString()}`);
 	}, [lookupType, queryString]);
 
 	const {
@@ -107,32 +165,43 @@ const useCountryDependentLookups = ({
 	}: IDependentLookupUrlGeneratingProps): string => {
 		if (!selectedId) return '';
 
-		const base = `${BASE_LOOKUPS_API_LINK}/${dependentMode}?type=${lookupType}&country=${selectedId}&sort=${lookupType}:asc`;
-
-		if (!queryString) return base;
-
-		const params = new URLSearchParams(queryString);
-
-		// remap customPageKey -> page
-		remapParam({params, key: customPageKey as string, targetKey: 'page'});
-
-		// remap customSearchKey -> search
-		remapParam({
-			params,
-			key: customSearchKey as string,
-			targetKey: 'term'
+		const {basePath, params} = buildLookupUrlBase({
+			basePath: `${BASE_LOOKUPS_API_LINK}/${dependentMode}`,
+			lookupType
 		});
+		params.set('country', selectedId);
 
-		// remap customStatusKey -> record_status
-		remapParam({
-			params,
-			key: customStatusKey as string,
-			targetKey: 'record_status'
-		});
+		if (queryString) {
+			const query = new URLSearchParams(
+				queryString.startsWith('?') ? queryString.slice(1) : queryString
+			);
 
-		const finalQuery = params.toString();
+			// --- Remove standard keys if they already exist in the query ---
+			['page', 'term', 'record_status'].forEach((key) =>
+				query.delete(key)
+			);
 
-		return finalQuery ? `${base}&${finalQuery}` : base;
+			// --- Remap possible custom keys to the standard ones ---
+			remapParam({
+				params: query,
+				key: customPageKey as string,
+				targetKey: 'page'
+			});
+			remapParam({
+				params: query,
+				key: customSearchKey as string,
+				targetKey: 'term'
+			});
+			remapParam({
+				params: query,
+				key: customStatusKey as string,
+				targetKey: 'record_status'
+			});
+
+			mergeQueryStringIntoParams({params, queryString: query.toString()});
+		}
+
+		return decodeURIComponent(`${basePath}?${params.toString()}`);
 	};
 
 	// Dependent list (cities/universities) – loaded when a country is selected

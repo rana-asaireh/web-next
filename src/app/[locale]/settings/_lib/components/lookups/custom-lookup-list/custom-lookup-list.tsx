@@ -7,13 +7,13 @@ import {
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary-list-header';
-import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
+import {useCountryLookupList} from '@settings/_lib/hooks/use-country-lookup-list';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
-import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
+import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
 
-const CustomLookupListWrapper = ({
+const CustomLookupList = ({
 	title,
 	searchParams,
 	icon,
@@ -40,8 +40,8 @@ const CustomLookupListWrapper = ({
 	setCreateModalTitle,
 	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {queryString, url, buildLookupItemSchema} =
-		useCustomLookupListWrapper({
+	const {queryString, url, lookupType, buildLookupItemSchema} =
+		useCountryLookupList({
 			searchParams,
 			icon,
 			requiredPermissions,
@@ -66,7 +66,10 @@ const CustomLookupListWrapper = ({
 					customSearchKey={customSearchKey}
 					customStatusKey={customStatusKey}
 					title={title as string}
-					revalidateApiKey={url as string}
+					revalidateApiKey={
+						`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc&page=1` ||
+						(url as string)
+					}
 					t={t}
 					withCreateButton={withCreateButton}
 					requiredPermissions={requiredPermissions}
@@ -102,23 +105,14 @@ const CustomLookupListWrapper = ({
 												? () => onItemClick(item)
 												: undefined
 										}
-										style={
-											onItemClick
-												? {cursor: 'pointer'}
-												: undefined
-										}
 									>
-										{ListItemComponent ? (
+										{ListItemComponent && (
 											<ListItemComponent
 												{...itemSchema}
 												selected={
 													selectedItem?._id ===
 													item._id
 												}
-											/>
-										) : (
-											<KbListSecondaryCard
-												{...itemSchema}
 												background={background}
 											/>
 										)}
@@ -151,4 +145,4 @@ const CustomLookupListWrapper = ({
 	);
 };
 
-export default CustomLookupListWrapper;
+export default CustomLookupList;

@@ -113,7 +113,14 @@
 		"country": "Country",
 		"city": "City",
 		"university": "University",
-		"search": "Search"
+		"search": "Search",
+		"any": "Any",
+		"heading_background": "Heading Background",
+		"content_background_color": "Content Background Color",
+		"content_color": "Content Color",
+		"heading_color": "Heading Color",
+		"logo": "Logo",
+		"company": "Company"
 	},
 	"countries_lookups": {
 		"add_new_button": "Create New",

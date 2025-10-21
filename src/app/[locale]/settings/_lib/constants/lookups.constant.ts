@@ -8,7 +8,9 @@ import {
 	getJobPostSectorsSchema,
 	getBenefitsSchema,
 	getHospitalsSchema,
-	getLocationsSchema
+	getLocationsSchema,
+	getJobPostCompanySchema,
+	getRejectionReasonsSchema
 } from '../utils/lookups-schema';
 import DefaultLookupsListWrapper from '../components/lookups/default-lookups-list-wrapper/default-lookups-list-wrapper';
 import EducationalLevelsListWrapper from '../components/lookups/educational-levels-list-wrapper/educational-levels-list-wrapper';
@@ -126,6 +128,12 @@ const SHARED_LOOKUPS = {
 // JOB-POST SPECIAL
 // -------------------------------
 const JOB_POST_SPECIAL = {
+	companies: {
+		name: 'companies',
+		translationKey: 'company',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getJobPostCompanySchema
+	},
 	[COMMON_LOOKUPS_FIELDS.GENDERS]: {
 		name: COMMON_LOOKUPS_FIELDS.GENDERS,
 		translationKey: 'genders',
@@ -198,6 +206,12 @@ const JOB_POST_SPECIAL = {
 		permissionsKey: 'jobTypes',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
+	'rejection-reasons': {
+		name: 'rejection-reasons',
+		translationKey: 'rejection_reasons',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getRejectionReasonsSchema
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,

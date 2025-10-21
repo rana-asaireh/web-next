@@ -15,12 +15,8 @@ import {
 	IUseLookupValuesActionsProps
 } from '../models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
-import {
-	BASE_LOOKUPS_API_LINK,
-	SETTINGS_LOOKUPS_API_LINKS
-} from '@settings/_lib/constants/api';
+import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
-import {useSwrConfigs} from '@core-adapter/_lib/hooks/use-swr-configs';
 
 const useLookupItemActions = ({
 	item,
@@ -29,22 +25,11 @@ const useLookupItemActions = ({
 	t,
 	close
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
-	const {getMatchedKeys} = useSwrConfigs();
 	const {lookupType, lookupValue} =
 		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
 		{};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
-
-	const revalidateNow = async () => {
-		const matchedKeys = getMatchedKeys({
-			keysToRevalidate: [
-				`${BASE_LOOKUPS_API_LINK}/${normalizeValue || lookupValue}`
-			]
-		});
-
-		await revalidateLookupsList({matchedKeysToRevalidate: matchedKeys});
-	};
 
 	const addItem = async ({
 		fieldData
@@ -65,12 +50,13 @@ const useLookupItemActions = ({
 					method: 'POST',
 					payload: generateLookupPayload({
 						fieldData: fieldData as ILookup,
-						schema
+						schema,
+						lookupValue: normalizeValue || lookupValue
 					})
 				}
 			);
 
-			await revalidateNow();
+			await revalidateLookupsList();
 
 			showSuccessToast({message: t('added_successfully')});
 			close?.();
@@ -104,14 +90,15 @@ const useLookupItemActions = ({
 					payload: {
 						...generateLookupPayload({
 							fieldData: fieldData as ILookup,
-							schema
+							schema,
+							lookupValue: normalizeValue || lookupValue
 						}),
 						order: item?.order
 					}
 				}
 			);
 
-			await revalidateNow();
+			await revalidateLookupsList();
 
 			showSuccessToast({message: t('updated_successfully')});
 			close?.();
@@ -141,7 +128,7 @@ const useLookupItemActions = ({
 
 			await kbFetch(deleteUrl, {method: 'DELETE'});
 
-			await revalidateNow();
+			await revalidateLookupsList();
 
 			showSuccessToast({
 				message: restore
