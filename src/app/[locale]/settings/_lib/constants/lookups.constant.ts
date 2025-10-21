@@ -9,7 +9,8 @@ import {
 	getBenefitsSchema,
 	getHospitalsSchema,
 	getLocationsSchema,
-	getJobPostCompanySchema
+	getJobPostCompanySchema,
+	getRejectionReasonsSchema
 } from '../utils/lookups-schema';
 import DefaultLookupsListWrapper from '../components/lookups/default-lookups-list-wrapper/default-lookups-list-wrapper';
 import EducationalLevelsListWrapper from '../components/lookups/educational-levels-list-wrapper/educational-levels-list-wrapper';
@@ -192,7 +193,7 @@ const JOB_POST_SPECIAL = {
 		name: 'rejection-reasons',
 		translationKey: 'rejection_reasons',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getDefaultLookupSchemaBaseForm
+		formInputsSchema: getRejectionReasonsSchema
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
