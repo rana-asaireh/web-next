@@ -1,4 +1,4 @@
-import {LookupsType} from '../models/lookup-interface';
+import {LookupsType} from '../models/lookups.type';
 
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
