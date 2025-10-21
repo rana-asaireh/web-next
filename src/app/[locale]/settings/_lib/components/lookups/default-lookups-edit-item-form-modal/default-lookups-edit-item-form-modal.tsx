@@ -22,7 +22,8 @@ const DefaultEditLookupsItemFormModal = ({
 }: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
-		lookupType: lookupType as LookupsType
+		lookupType: lookupType as LookupsType,
+		ccStackholdersOptions: item?.cc_stakeholders
 	});
 	const {editItem, loading, error} = useLookupItemActions({
 		item,

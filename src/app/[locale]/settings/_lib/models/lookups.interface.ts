@@ -151,6 +151,7 @@ export interface ILookupModalDefaultProps {
 	formInputsSchema: (args: {
 		t: ITranslateFunction;
 		lookupType: LookupsType;
+		ccStackholdersOptions?: string[];
 	}) => InputSchema[];
 	opened: boolean;
 	item?: ILookup;

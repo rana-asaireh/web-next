@@ -47,6 +47,7 @@ const CertificationsLookupsListWrapper = ({
 					t={t}
 					onClickAddButton={onClickAddButton}
 					revalidateApiKey={url as string}
+					requiredPermissions={requiredPermissions}
 				/>
 			}
 			subHeaderChildren={
