@@ -6,10 +6,10 @@ import {useTranslations} from 'next-intl';
 
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IUserRolesHeaderProps} from '@settings/_lib/models/user-roles.interface';
-import {ROLES_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.roles.permissions';
+import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/settings.roles.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
-import {IconCirclePlusFilled} from '@tabler/icons-react';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
+import {IconPlus} from '@tabler/icons-react';
 
 const UserRolesHeaderButtons = ({
 	onClickAddButton,
@@ -43,11 +43,9 @@ const UserRolesHeaderButtons = ({
 						schema={{
 							label: t('add_new_button'),
 							fullWidth: true,
-							leftSection: (
-								<IconCirclePlusFilled size={20} stroke={2} />
-							),
+							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg',
-							disabled: isPending
+							loading: isPending
 						}}
 						onClick={onClickAddButton}
 					/>
