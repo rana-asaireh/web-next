@@ -36,12 +36,12 @@ import {
  * onSinglePermissionCheckboxChange(prev => ({ value: [...prev.value, 'users_read'] }));
  * ```
  */
-export function usePermissionsTabs<
+export const usePermissionsTabs = <
 	TFieldValues extends FieldValues,
 	TName extends FieldPath<TFieldValues>
 >(
-	options: IUsePermissionsTabsOptions<TFieldValues, TName>
-): IUsePermissionsTabsResult {
+		options: IUsePermissionsTabsOptions<TFieldValues, TName>
+	): IUsePermissionsTabsResult => {
 	const {permissions, field} = options;
 
 	const [activeTab, setActiveTab] = useState<string>(
@@ -76,4 +76,4 @@ export function usePermissionsTabs<
 		getActivePermissions,
 		onSinglePermissionCheckboxChange
 	};
-}
+};

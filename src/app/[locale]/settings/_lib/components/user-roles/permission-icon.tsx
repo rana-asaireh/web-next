@@ -13,7 +13,7 @@ import {
 } from '@tabler/icons-react';
 import {useMantineTheme} from '@mantine/core';
 
-const iconsMaper: Record<string, React.ElementType> = {
+const iconsMapper: Record<string, React.ElementType> = {
 	'ri-user-settings-line': IconUserCog,
 	'ri-user-4-line': IconUsers,
 	'ri-database-2-line': IconDatabase,
@@ -24,7 +24,7 @@ const iconsMaper: Record<string, React.ElementType> = {
 };
 
 export const PermissionIcon = ({icon}: {icon: string}): React.ReactElement => {
-	const IconComponent = iconsMaper[icon] || IconKey;
+	const IconComponent = iconsMapper[icon] || IconKey;
 	const theme = useMantineTheme();
 
 	return <IconComponent color={theme.colors.primary[6]} size={22} />;

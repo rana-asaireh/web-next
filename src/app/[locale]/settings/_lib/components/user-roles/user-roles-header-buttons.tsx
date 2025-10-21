@@ -12,8 +12,7 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {IconPlus} from '@tabler/icons-react';
 
 const UserRolesHeaderButtons = ({
-	onClickAddButton,
-	isPending
+	onClickAddButton
 }: IUserRolesHeaderProps): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
 
@@ -44,8 +43,7 @@ const UserRolesHeaderButtons = ({
 							label: t('add_new_button'),
 							fullWidth: true,
 							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg',
-							loading: isPending
+							size: 'lg'
 						}}
 						onClick={onClickAddButton}
 					/>

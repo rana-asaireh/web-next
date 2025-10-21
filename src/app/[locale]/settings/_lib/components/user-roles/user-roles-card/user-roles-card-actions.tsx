@@ -15,8 +15,7 @@ const UserRolesCardActions = ({
 	role,
 	deleted,
 	fixed,
-	onClickEdit,
-	isPending
+	onClickEdit
 }: IUserRolesCardActionsProps): ReactNode => {
 	const {
 		t,
@@ -45,7 +44,6 @@ const UserRolesCardActions = ({
 					handleRoleAction({actionType})
 				}
 				onClickEditButton={({item: _item}) => onClickEdit(role)}
-				isRouteTransitionPending={isPending}
 				hasPermission={hasPermission}
 				isAllowedUserTypeToPerformAction={
 					isAllowedUserTypeToPerformAction

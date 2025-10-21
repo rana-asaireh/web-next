@@ -3,39 +3,37 @@ import {
 	IUserRolesItemGetModel,
 	IUseUserRolesActions
 } from '@settings/_lib/models/user-roles.interface';
-import {useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {mutate} from 'swr';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {ROLES_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.roles.permissions';
+import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/settings.roles.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationFunction} from '@bloovo/web-core/ui';
-import useNavigationTransition from '@/app/[locale]/(core-adapter)/_lib/hooks/use-navigation-transition';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
-	const {isPending, navigate} = useNavigationTransition();
+	const router = useRouter();
 
 	const onClickEdit = (role: IUserRolesItemGetModel) => {
 		const redirectTo = getRouteWithLocale({
 			route: SETTINGS_ROUTES.USER_ROLES_UPDATE
 		}).replace('[id]', role._id);
-		navigate(redirectTo);
+		router.push(redirectTo);
 	};
 
 	const onClickAddButton = () => {
 		const redirectTo = getRouteWithLocale({
 			route: SETTINGS_ROUTES.USER_ROLES_CREATE
 		});
-		navigate(redirectTo);
+		router.push(redirectTo);
 	};
 
 	return {
 		onClickEdit,
-		onClickAddButton,
-		isPending
+		onClickAddButton
 	};
 };
 
@@ -47,9 +45,6 @@ export const useUserRolesCardActions = ({
 	const t = useTranslations('user_roles_settings');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
-	const searchParams = useSearchParams();
-	const params = new URLSearchParams(searchParams);
-	const queryString = params.toString();
 
 	const requiredPermissions = {
 		add: [],
@@ -64,9 +59,10 @@ export const useUserRolesCardActions = ({
 	async function handleRoleAction({actionType}: {actionType: string}) {
 		const actions = userRoleCardActions(role, t);
 		await actions[actionType as keyof typeof actions]();
-		await mutate(
-			`${ROLES_LINKS.GET_ALL_ROLES}?${queryString}&sort=fixed:desc`
-		);
+
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES]
+		});
 	}
 
 	function userRoleCardActions(

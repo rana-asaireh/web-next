@@ -7,9 +7,9 @@ import {
 	IUseUserRolesCardResult
 } from '@settings/_lib/models/user-roles.interface';
 
-export function useUserRolesCard(
+export const useUserRolesCard = (
 	role: IUserRolesItemGetModel
-): IUseUserRolesCardResult {
+): IUseUserRolesCardResult => {
 	const locale = useLocale();
 
 	const localizedName = getFieldTranslation({
@@ -22,4 +22,4 @@ export function useUserRolesCard(
 	const headerBg = isFixed ? 'primary.1' : '';
 
 	return {localizedName, headerBg};
-}
+};

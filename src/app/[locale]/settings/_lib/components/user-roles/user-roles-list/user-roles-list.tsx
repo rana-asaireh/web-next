@@ -6,7 +6,7 @@ import UserRolesCard from '../user-roles-card/user-roles-card';
 import {IUserRolesListProps} from '@settings/_lib/models/user-roles.interface';
 
 const UserRolesList = (props: IUserRolesListProps): ReactNode => {
-	const {userRolesListData, onClickEdit, isPending} = props;
+	const {userRolesListData, onClickEdit} = props;
 	const {docs: roles} = userRolesListData || {
 		docs: [],
 		totalPages: 0,
@@ -20,7 +20,6 @@ const UserRolesList = (props: IUserRolesListProps): ReactNode => {
 				<UserRolesCard
 					role={role}
 					onClickEdit={onClickEdit}
-					isPending={isPending}
 					key={role._id}
 				/>
 			))}

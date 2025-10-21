@@ -11,15 +11,12 @@ const RolesPage = (): React.ReactNode => {
 	const {userRolesListData, isLoadingUserRolesList, userRolesListError} =
 		useUserRolesList();
 
-	const {onClickEdit, onClickAddButton, isPending} = useUserRolesActions();
+	const {onClickEdit, onClickAddButton} = useUserRolesActions();
 
 	return (
 		<KbPrimaryListLayout
 			headerSecondaryChildren={
-				<UserRolesHeaderButtons
-					onClickAddButton={onClickAddButton}
-					isPending={isPending}
-				/>
+				<UserRolesHeaderButtons onClickAddButton={onClickAddButton} />
 			}
 			isLoading={isLoadingUserRolesList}
 			page={userRolesListData?.page}
@@ -33,7 +30,6 @@ const RolesPage = (): React.ReactNode => {
 			<UserRolesList
 				userRolesListData={userRolesListData}
 				onClickEdit={onClickEdit}
-				isPending={isPending}
 			/>
 		</KbPrimaryListLayout>
 	);

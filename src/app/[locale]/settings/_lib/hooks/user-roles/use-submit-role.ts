@@ -7,13 +7,13 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IPermissionsForm} from '@settings/_lib/models/permissions.interface';
 import {
 	kbFetch,
-	revalidateByBaseApiKeys,
 	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useSubmitRole = (
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>,
@@ -77,8 +77,7 @@ export const useSubmitRole = (
 					)
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
-					revalidate: true
+					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES]
 				});
 				router.push(`/${locale}/${SETTINGS_ROUTES.USER_ROLES}`);
 			} catch (_error) {

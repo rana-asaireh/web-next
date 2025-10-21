@@ -59,13 +59,7 @@ export const usePermissionsForm = (props?: {
 		});
 	const t = useTranslations('user_roles_settings');
 
-	const inputSchema: InputSchema[] = [
-		{...getPermissionsFormSchema({t})}
-		// {
-		// 	name: 'permissions',
-		// 	inputType: INPUT_TYPE.CUSTOM
-		// }
-	];
+	const inputSchema: InputSchema[] = [{...getPermissionsFormSchema({t})}];
 
 	const form = useZodForm<IPermissionsForm>({
 		inputSchema,
