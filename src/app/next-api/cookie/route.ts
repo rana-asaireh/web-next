@@ -37,3 +37,31 @@ export async function DELETE(request: NextRequest): Promise<NextResponse> {
 		{status: 400}
 	);
 }
+
+export async function POST(request: NextRequest): Promise<NextResponse> {
+	try {
+		const {cookieName, cookieValue} = await request.json();
+
+		if (!cookieName || typeof cookieValue === 'undefined') {
+			return NextResponse.json(
+				{message: 'Cookie name and value are required.'},
+				{status: 400}
+			);
+		}
+
+		(await cookies()).set(cookieName, cookieValue, {path: '/'});
+
+		return NextResponse.json(
+			{message: 'Cookie set successfully.'},
+			{status: 200}
+		);
+	} catch (error) {
+		return NextResponse.json(
+			{
+				message: 'Failed to set cookie.',
+				error: error instanceof Error ? error.message : String(error)
+			},
+			{status: 500}
+		);
+	}
+}
