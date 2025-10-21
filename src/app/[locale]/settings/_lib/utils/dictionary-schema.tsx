@@ -40,9 +40,11 @@ export const getSyncDictionaryButtonSchema = ({
 };
 export const getDictionaryFormSchema = ({
 	t,
+	tCore,
 	isEditMode = false
 }: {
 	t: ITranslateFunction;
+	tCore: ITranslateFunction;
 	isEditMode?: boolean;
 }): InputSchema[] => [
 	{
@@ -74,7 +76,10 @@ export const getDictionaryFormSchema = ({
 		valuePath: 'translations.AR.value',
 		label: t('name_ar'),
 		placeholder: t('name_ar_placeholder'),
-		validations: [{rule: 'required'}]
+		validations: [
+			{rule: 'required'},
+			{rule: 'regex', value: /\S/, message: tCore('required_validation')}
+		]
 	},
 	{
 		inputType: INPUT_TYPE.TEXT_AREA,
@@ -82,7 +87,10 @@ export const getDictionaryFormSchema = ({
 		valuePath: 'translations.EN.value',
 		label: t('name_en'),
 		placeholder: t('name_en_placeholder'),
-		validations: [{rule: 'required'}]
+		validations: [
+			{rule: 'required'},
+			{rule: 'regex', value: /\S/, message: tCore('required_validation')}
+		]
 	}
 ];
 export const getDictionaryFilterFormSchema = ({

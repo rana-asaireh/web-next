@@ -14,7 +14,8 @@ const AddTranslationDictionaryItemForm = ({
 	closeAddDictionaryModal: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
-	const dictionarySchemaForm = getDictionaryFormSchema({t});
+	const tCore = useTranslations('core');
+	const dictionarySchemaForm = getDictionaryFormSchema({t, tCore});
 	const {
 		isLoadingFormDictionary,
 		errorDictionary,

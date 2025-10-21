@@ -81,8 +81,19 @@ const KbPrimaryListLayout = ({
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
+	// using searchParamsForQueryString insted of searchParamsUrl to fix issue with multi-value params for query string (e.g., ?category=a&category=b)
+	const searchParamsForQueryString = Array.from(searchParams.keys()).reduce(
+		(acc, key) => {
+			const values = searchParams.getAll(key);
+			acc[key] = values.length > 1 ? values : (values[0] ?? '');
+
+			return acc;
+		},
+		{} as Record<string, string | string[]>
+	);
+
 	const queryString = convertSearchParamsToQueryString({
-		searchParams: searchParamsUrl
+		searchParams: searchParamsForQueryString
 	});
 
 	const contentLoadingComponent = contentLoading || (
