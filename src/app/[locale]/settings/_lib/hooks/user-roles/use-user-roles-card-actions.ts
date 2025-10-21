@@ -10,8 +10,7 @@ import {
 import {ROLES_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.roles.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationFunction} from '@bloovo/web-core/ui';
-import {mutate} from 'swr';
-import {useSearchParams} from 'next/navigation';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useUserRolesCardActions = ({
 	role
@@ -21,10 +20,6 @@ export const useUserRolesCardActions = ({
 	const t = useTranslations('user_roles_settings');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
-	const searchParams = useSearchParams();
-	const params = new URLSearchParams(searchParams);
-	const queryString = params.toString();
-
 	const requiredPermissions = {
 		add: [],
 		edit:
@@ -38,9 +33,9 @@ export const useUserRolesCardActions = ({
 	async function handleRoleAction({actionType}: {actionType: string}) {
 		const actions = userRoleCardActions(role, t);
 		await actions[actionType as keyof typeof actions]();
-		await mutate(
-			ROLES_LINKS.GET_ALL_ROLES + '?' + queryString + '&sort=fixed:desc'
-		);
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES]
+		});
 	}
 
 	function userRoleCardActions(
