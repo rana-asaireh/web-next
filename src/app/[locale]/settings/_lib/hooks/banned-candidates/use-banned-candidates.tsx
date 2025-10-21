@@ -9,16 +9,15 @@ import {
 import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
 import {getBannedCandidateTableHeadSchema} from '@settings/_lib/utils/banned-candidates-schema';
 import {useSearchParams} from 'next/navigation';
-import {IKbTableBodyRow, KbCardActionButton} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IconPencilMinus, IconTrash} from '@tabler/icons-react';
-import {Flex} from '@mantine/core';
+
 import {useDisclosure} from '@mantine/hooks';
-import {useState} from 'react';
+import React, {useState} from 'react';
 import {formatDate, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {mutate} from 'swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 export const useBannedCandidates = (): IBannedCandidate => {
 	const t = useTranslations('banned_candidate');
@@ -30,10 +29,14 @@ export const useBannedCandidates = (): IBannedCandidate => {
 	] = useState<boolean>(false);
 	const locale = useLocale();
 	const searchParams = useSearchParams();
-	const queryString = searchParams.toString();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+
+	const queryString = params.toString();
 	const [isModalOpened, {open: openModal, close: closeModal}] =
 		useDisclosure(false);
-
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const [
 		isDeleteBannedCandidatesModalOpen,
 		{
@@ -52,10 +55,6 @@ export const useBannedCandidates = (): IBannedCandidate => {
 	const handleEdit = (item: IBannedCandidateListItem) => {
 		setInitialValues(item);
 		openModal();
-	};
-	const handleDelete = (item: IBannedCandidateListItem) => {
-		setInitialValues(item);
-		openDeleteBannedCandidatesModal();
 	};
 
 	const getDictionaryTableBodyData = (): IKbTableBodyRow =>
@@ -108,20 +107,31 @@ export const useBannedCandidates = (): IBannedCandidate => {
 			{
 				key: 'action',
 				value: (
-					<Flex wrap="nowrap" gap="sm" justify="flex-end">
-						<KbCardActionButton
-							color={LAYOUT_COLORS.HEADING}
-							icon={IconPencilMinus}
-							onClick={() => handleEdit(item)}
-							wrapperSize="35px"
-						/>
-						<KbCardActionButton
-							color={LAYOUT_COLORS.DANGER_4}
-							icon={IconTrash}
-							onClick={() => handleDelete(item)}
-							wrapperSize="35px"
-						/>
-					</Flex>
+					<KbListSecondaryCardActions
+						item={{
+							...item,
+							canDeleted: true,
+							_id: item.candidate_id,
+							name: item.candidate_id,
+							type: '',
+							translations: {}
+						}}
+						allowedUserTypes={[]}
+						requiredPermissions={{
+							deleteRestore: [],
+							edit: [],
+							add: []
+						}}
+						hasPermission={hasPermission}
+						t={t}
+						isAllowedUserTypeToPerformAction={
+							isAllowedUserTypeToPerformAction
+						}
+						onClickDeleteButton={() =>
+							deleteBannedCandidatesItem({candidateId: item?._id})
+						}
+						onClickEditButton={() => handleEdit(item)}
+					/>
 				)
 			}
 		];
@@ -142,9 +152,11 @@ export const useBannedCandidates = (): IBannedCandidate => {
 					method: 'DELETE'
 				}
 			);
-			await mutate(
-				`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}${queryString}`
-			);
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}`
+				]
+			});
 			showSuccessToast({
 				title: t('un_banned_updated_successfully'),
 				message: ''

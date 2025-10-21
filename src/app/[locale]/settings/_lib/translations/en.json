@@ -73,11 +73,12 @@
     "add_banned_candidate": "Add now",
     "save_changes": "Save",
     "add_new": "Add New",
-    "delete_banned_candidate_title": "Delete Ban Record",
-    "delete_banned_candidate_content": "Are You Sure You Want to Delete This Ban?",
+    "delete_title": "Delete Ban Record",
+    "delete_content": "Are You Sure You Want to Delete This Ban?",
     "reminders_created_successfully": "Candidate was successfully banned",
     "banned_updated_successfully": "Ban record updated successfully",
     "un_banned_updated_successfully": "Candidate was successfully unbanned",
-    "close": "Close"
+    "cancel": "Close",
+    "submit": "submit"
   }
 }

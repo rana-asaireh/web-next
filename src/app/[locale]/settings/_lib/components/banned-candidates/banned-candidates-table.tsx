@@ -7,7 +7,6 @@ import {KbTableLoading} from '@bloovo/web-core/ui';
 import {useBannedCandidates} from '@settings/_lib/hooks/banned-candidates/use-banned-candidates';
 import {BannedCandidatesActionHeader} from '@settings/_lib/components/banned-candidates/banned-candidates-action-header';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {BannedCandidateDeleteModal} from '@settings/_lib/components/banned-candidates/banned-candidate-delete-modal';
 
 export const BannedCandidatesTable = (): React.ReactElement => {
 	const {
@@ -18,12 +17,7 @@ export const BannedCandidatesTable = (): React.ReactElement => {
 		tableBody,
 		isModalOpened,
 		closeModal,
-		initialValues,
-		isDeleteBannedCandidatesModalOpen,
-		closeDeleteBannedCandidatesModal,
-		openDeleteBannedCandidatesModal,
-		deleteBannedCandidatesItem,
-		isLoadingDeleteBannedCandidates
+		initialValues
 	} = useBannedCandidates();
 
 	return (
@@ -51,23 +45,6 @@ export const BannedCandidatesTable = (): React.ReactElement => {
 				isModalOpened={isModalOpened}
 				closeModal={closeModal}
 				initialValues={initialValues}
-			/>
-
-			<BannedCandidateDeleteModal
-				isDeleteBannedCandidatesModalOpen={
-					isDeleteBannedCandidatesModalOpen
-				}
-				closeDeleteBannedCandidatesModal={
-					closeDeleteBannedCandidatesModal
-				}
-				openDeleteBannedCandidatesModal={
-					openDeleteBannedCandidatesModal
-				}
-				deleteBannedCandidatesItem={deleteBannedCandidatesItem}
-				isLoadingDeleteBannedCandidates={
-					isLoadingDeleteBannedCandidates
-				}
-				candidateId={initialValues?._id}
 			/>
 		</>
 	);

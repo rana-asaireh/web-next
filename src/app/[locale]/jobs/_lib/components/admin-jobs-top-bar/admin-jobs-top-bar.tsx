@@ -7,7 +7,7 @@ import {getJobsStatusOptions} from '@jobs/_lib/utils/admin-jobs-filter-schema';
 import {useTranslations} from 'next-intl';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
-	IKbPrimaryFiltersSchema,
+	InputSchema,
 	ITranslatedEntity,
 	TopSearchWrapper
 } from '@bloovo/web-core/ui';
@@ -16,7 +16,7 @@ const AdminJobsTopBar = ({
 	filterSchema,
 	searchParams
 }: {
-	filterSchema: IKbPrimaryFiltersSchema[];
+	filterSchema: InputSchema[];
 	searchParams: Record<string, string | string[]>;
 }): React.ReactElement => {
 	const t = useTranslations('jobs');

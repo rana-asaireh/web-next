@@ -1,6 +1,7 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbTableHead, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import dayjs from 'dayjs';
 
 export const getBannedCandidateTableHeadSchema = ({
 	t
@@ -30,7 +31,8 @@ export const getInputSchemaBannedCandidateForm = ({
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'end_date',
 			label: t('end_date'),
-			placeholder: t('select')
+			placeholder: t('select'),
+			minDate: dayjs(new Date()).add(1, 'day').toDate()
 		},
 		{
 			inputType: INPUT_TYPE.TEXT_AREA,

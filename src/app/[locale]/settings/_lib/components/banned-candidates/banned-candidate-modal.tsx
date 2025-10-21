@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {FormProvider} from 'react-hook-form';
@@ -14,7 +13,6 @@ export const BannedCandidateModal = ({
 	closeModal,
 	initialValues
 }: IBannedCandidateModalProps): React.ReactElement => {
-	const t = useTranslations('banned_candidate');
 	const {methods, inputSchema, title, isSubmitting, submitLabel, onSubmit} =
 		useBannedCandidateForm({initialValues, closeModal});
 
@@ -25,7 +23,6 @@ export const BannedCandidateModal = ({
 				closeIcon: true,
 				title,
 				type: 'submit',
-				closeLabel: t('close'),
 				disabled: isSubmitting,
 				submitLabel
 			}}

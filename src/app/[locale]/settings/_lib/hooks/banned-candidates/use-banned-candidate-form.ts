@@ -10,11 +10,11 @@ import {useLocale, useTranslations} from 'next-intl';
 import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {getInputSchemaBannedCandidateForm} from '@settings/_lib/utils/banned-candidates-schema';
 import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
-import {mutate} from 'swr';
 import {
 	IBannedCandidateForm,
 	IBannedCandidateListItem
 } from '@settings/_lib/models/banned-candidates-interface';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useBannedCandidateForm = ({
 	initialValues,
@@ -62,7 +62,7 @@ export const useBannedCandidateForm = ({
 						candidateId
 					}),
 					{
-						method: 'PUT',
+						method: 'PATCH',
 						payload
 					}
 				);
@@ -77,11 +77,18 @@ export const useBannedCandidateForm = ({
 				candidateId: initialValues?._id
 			});
 			const actionType = isUpdateMode ? 'update' : 'create';
+
+			const payload = {
+				_id: values._id,
+				reason: values.reason,
+
+				candidate_id: values.candidate_id
+			} as IBannedCandidateListItem;
 			if (values?.end_date) {
 				const parsedDate = new Date(`${values.end_date}`);
-				values.end_date = parsedDate.toISOString().split('T')[0];
+				payload.end_date = parsedDate.toISOString().split('T')[0];
 			}
-			await actions[actionType](values);
+			await actions[actionType](payload);
 
 			showSuccessToast({
 				message: t(
@@ -90,14 +97,19 @@ export const useBannedCandidateForm = ({
 						: 'reminders_created_successfully'
 				)
 			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}`
+				]
+			});
 			closeModal();
 		} catch (error) {
+			//TODO : show the sub errors if exists in the response
 			showDangerToast({
 				title: (error as Errors)?.message,
 				message: ''
 			});
 		} finally {
-			await mutate(BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST);
 			setIsSubmitting(false);
 		}
 	};

@@ -322,7 +322,10 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('settings'),
 			icon: IconSettings,
 			route: USERS_SETTINGS_ROUTES.USERS,
-			routesToActivate: [SETTINGS_ROUTES.SECURITY],
+			routesToActivate: [
+				SETTINGS_ROUTES.SECURITY,
+				ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
 		}

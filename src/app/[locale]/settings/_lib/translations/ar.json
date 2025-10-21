@@ -71,11 +71,13 @@
     "add_banned_candidate": "إضافة الآن",
     "save_changes": "حفظ",
     "add_new": "أضف جديد",
-    "delete_banned_candidate_title": "حذف سجل الحظر",
-    "delete_banned_candidate_content": "هل أنت متأكد من حذف هذا الحظر؟",
+    "delete_title": "حذف سجل الحظر",
+    "delete_content": "هل أنت متأكد من حذف هذا الحظر؟",
     "reminders_created_successfully": "تم حظر المرشح بنجاح",
     "banned_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
     "un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
-    "close": "إغلاق"
+    "cancel": "إغلاق",
+    "submit": "إضافة الآن"
+
   }
 }
