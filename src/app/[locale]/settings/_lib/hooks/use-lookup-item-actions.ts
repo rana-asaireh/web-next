@@ -50,7 +50,8 @@ const useLookupItemActions = ({
 					method: 'POST',
 					payload: generateLookupPayload({
 						fieldData: fieldData as ILookup,
-						schema
+						schema,
+						lookupValue: normalizeValue || lookupValue
 					})
 				}
 			);
@@ -89,7 +90,8 @@ const useLookupItemActions = ({
 					payload: {
 						...generateLookupPayload({
 							fieldData: fieldData as ILookup,
-							schema
+							schema,
+							lookupValue: normalizeValue || lookupValue
 						}),
 						order: item?.order
 					}

@@ -42,37 +42,43 @@ export const getLookupsItemConfig = ({
  */
 export const generateLookupPayload = ({
 	fieldData,
-	schema
+	schema,
+	lookupValue
 }: {
 	fieldData: ILookup;
 	schema?: InputSchema[];
+	lookupValue?: LookupsValues;
 }): IFormattedLookupsFormPayload => {
 	const {translations = {}, name, country_id} = fieldData;
 	const enTranslations = translations?.EN || {};
 	const arTranslations = translations?.AR || {};
+	const enNameTranslations = translations?.EN || {};
 	const {job_post, job_seeker} = enTranslations;
 	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
+
 	// Base translations handling
 	const enJobPost = job_post || job_seeker || name;
 	const enJobSeeker = job_seeker || job_post || name;
 	const arJobPost = ar_JobPost || ar_JobSeeker || name;
 	const arJobSeeker = ar_JobSeeker || ar_JobPost || name;
 
+	// Base payload
 	const payload: IFormattedLookupsFormPayload = {
-		name: enJobPost,
-		translations: {
-			AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-			EN: {job_post: enJobPost, job_seeker: enJobSeeker}
-		},
+		name: enNameTranslations.name || enJobPost,
+		translations:
+			lookupValue === 'rejection-reasons'
+				? translations
+				: {
+					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
+					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+				},
 		job_post: enJobPost,
 		job_seeker: enJobSeeker,
 		employer: enJobPost,
 		...(country_id && {country_id})
 	};
 
-	// Add all schema-defined fields dynamically
-	// attach all additional schema-defined fields dynamically
-	// ex: show_on_map, experienceFrom, address, etc.
+	// Attach all additional schema-defined fields dynamically
 	schema?.forEach(({name}) => {
 		const value = fieldData[name as keyof ILookup];
 		const isArray = Array.isArray(value);
@@ -144,7 +150,10 @@ export const getSharedLookupItemProps = ({
 		title:
 			getFieldTranslation({
 				field: item,
-				translationKey: lookupType as keyof TranslationDetails,
+				translationKey:
+					lookupValue !== 'rejection-reasons'
+						? (lookupType as keyof TranslationDetails)
+						: 'name',
 				locale
 			}) || item?.name,
 		requiredPermissions: {

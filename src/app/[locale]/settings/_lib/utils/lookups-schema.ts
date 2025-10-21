@@ -253,30 +253,58 @@ export const getJobPostCompanySchema = ({
 		],
 		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
 		multiple: false,
-		fileApiConfig: FILE_API_CONFIG
+		fileApiConfig: FILE_API_CONFIG,
+		validations: [{rule: 'required'}]
 	},
 	{
 		inputType: INPUT_TYPE.COLOR_PICKER,
 		name: 'primary_color',
 		label: t('heading_background'),
-		disallowInput: true
+		disallowInput: true,
+		validations: [{rule: 'required'}]
 	},
 	{
 		inputType: INPUT_TYPE.COLOR_PICKER,
 		name: 'secondary_color',
 		label: t('content_background_color'),
-		disallowInput: true
+		disallowInput: true,
+		validations: [{rule: 'required'}]
 	},
 	{
 		inputType: INPUT_TYPE.COLOR_PICKER,
 		name: 'text_color',
 		label: t('content_color'),
-		disallowInput: true
+		disallowInput: true,
+		validations: [{rule: 'required'}]
 	},
 	{
 		inputType: INPUT_TYPE.COLOR_PICKER,
 		name: 'heading_color',
 		label: t('heading_color'),
-		disallowInput: true
+		disallowInput: true,
+		validations: [{rule: 'required'}]
+	}
+];
+
+export const getRejectionReasonsSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema[] => [
+	{
+		name: `translations.AR.name`,
+		valuePath: `translations.AR.name`,
+		label: t('name_ar'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}]
+	},
+	{
+		name: `translations.EN.name`,
+		valuePath: `translations.EN.name`,
+		label: t('name_en'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}]
 	}
 ];
