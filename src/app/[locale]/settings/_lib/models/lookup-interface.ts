@@ -38,3 +38,7 @@ export interface IBaseLookup {
 }
 
 export type LookupsType = 'job_post' | 'job_seeker' | 'employer';
+
+export interface ILookupPayload<T = IBaseLookup> extends IElasticResponse {
+	docs: T[];
+}
