@@ -34,7 +34,6 @@ export interface IBaseLookup {
 	translations: ITranslation;
 	deleted?: boolean;
 	order?: number;
-	type: string;
 }
 
 export type LookupsType = 'job_post' | 'job_seeker' | 'employer';
