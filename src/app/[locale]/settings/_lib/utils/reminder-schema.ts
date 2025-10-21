@@ -58,8 +58,7 @@ export const getStartFromSchema = ({
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getUnitOptions({t}),
-			validations: [{rule: 'required'}],
-			searchable: false
+			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.SELECT,
@@ -88,8 +87,7 @@ export const getRepeatSchema = ({
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getUnitOptions({t}),
-			validations: [{rule: 'required'}],
-			searchable: false
+			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.SELECT,
