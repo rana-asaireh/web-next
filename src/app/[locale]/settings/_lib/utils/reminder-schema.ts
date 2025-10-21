@@ -1,8 +1,8 @@
-import {InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
-import {REMINDERS_API_LINKS} from '@settings/_lib/constants/api';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IActionData} from '@settings/_lib/models/reminders.interface';
 
 const getUnitOptions = ({t}: {t: ITranslateFunction}) => [
 	{id: 'hour', value: 'hour', label: t('hour')},
@@ -18,24 +18,30 @@ const getValues = (length = 30) => {
 	});
 };
 export const getActionSchema = ({
-	t
+	t,
+	remindersActionList
 }: {
 	t: ITranslateFunction;
+	remindersActionList?: IActionData[];
 }): InputSchema[] => {
+	const options =
+		remindersActionList?.map((action) => ({
+			id: action._id,
+			label: action.action,
+			value: action._id
+		})) || [];
+
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
 			name: 'action',
 			label: t('action'),
 			placeholder: t('select'),
-			component: KbDropdownByApi,
-			fetchByApi: {
-				api: REMINDERS_API_LINKS.REMINDERS_ACTIONS_API,
-				translationKey: 'action'
-			},
 			validations: [{rule: 'required'}],
 			SWRConfig,
-			columnsSpan: 12
+			columnsSpan: 12,
+			searchable: true,
+			options
 		}
 	];
 };
@@ -52,7 +58,8 @@ export const getStartFromSchema = ({
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getUnitOptions({t}),
-			validations: [{rule: 'required'}]
+			validations: [{rule: 'required'}],
+			searchable: false
 		},
 		{
 			inputType: INPUT_TYPE.SELECT,
@@ -81,7 +88,8 @@ export const getRepeatSchema = ({
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
 			options: getUnitOptions({t}),
-			validations: [{rule: 'required'}]
+			validations: [{rule: 'required'}],
+			searchable: false
 		},
 		{
 			inputType: INPUT_TYPE.SELECT,
@@ -99,7 +107,6 @@ export const getLimitSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
-			autosize: true,
 			label: t('limit'),
 			name: 'limit',
 			placeholder: t('select'),

@@ -80,6 +80,7 @@
         "limit": "Limit",
         "enabled": "Enabled",
       "will_start_after": "Will Start After",
+      "will_start_before": "Will Start Before",
       "will_repeat_every": "Will Repeat Every",
       "repeat": "Repeat",
       "reminders_created_successfully": "New reminder added successfully",
@@ -91,5 +92,6 @@
       "restore_content": "",
       "restore_title": "",
       "cancel": ""
+
     }
 }

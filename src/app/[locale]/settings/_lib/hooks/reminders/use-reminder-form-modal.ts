@@ -23,28 +23,29 @@ export const useReminderFormModal = ({
 	opened
 }: IReminderFormModal): IReminderFormModalReturns => {
 	const t = useTranslations('reminders');
-	const actionSchema = getActionSchema({t});
 	const startFromSchema = getStartFromSchema({t});
 	const repeatSchema = getRepeatSchema({t});
 	const limitSchema = getLimitSchema({t});
 
+	const local = useLocale() as LANGUAGES_ABBREVIATION;
+
+	const title = initialValues ? t('update_reminder') : t('set_reminder');
+	const submitLabel = initialValues ? t('save_changes') : t('submit');
+	const {data: remindersActionList} = useKbFetch<IActionData[]>({
+		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
+	});
+	const actionSchema = getActionSchema({t, remindersActionList});
 	const inputSchema = [
 		...actionSchema,
 		...startFromSchema,
 		...repeatSchema,
 		...limitSchema
 	];
-	const local = useLocale() as LANGUAGES_ABBREVIATION;
-	const lang = local.toUpperCase() as LANGUAGES_ABBREVIATION;
 	const methods = useZodForm<IReminder>({
 		inputSchema
 	});
-	const title = initialValues ? t('update_reminder') : t('set_reminder');
-	const submitLabel = initialValues ? t('save_changes') : t('submit');
 	const selectedActionId = methods.watch('action');
-	const {data: remindersActionList} = useKbFetch<IActionData[]>({
-		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
-	});
+
 	const [selectedAction, setSelectedAction] = useState<IActionData>();
 
 	useEffect(() => {
@@ -77,8 +78,7 @@ export const useReminderFormModal = ({
 	return {
 		title,
 		submitLabel,
-		selectedActionDescription:
-			selectedAction?.translations?.[lang]?.description,
+		selectedActionDescription: selectedAction,
 		methods,
 		limitSchema,
 		repeatSchema,

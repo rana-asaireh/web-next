@@ -23,6 +23,7 @@ export interface IReminder extends IKbListCardItem {
 export interface IActionData {
 	_id: string;
 	action: string;
+	when: string;
 	translations: {
 		AR: {
 			action: string;
@@ -76,7 +77,7 @@ export interface IReminderFormModal {
 export interface IReminderFormModalReturns {
 	title: string;
 	submitLabel: string;
-	selectedActionDescription?: string;
+	selectedActionDescription?: IActionData;
 	methods: UseFormReturn<IReminder>;
 	limitSchema: InputSchema[];
 	repeatSchema: InputSchema[];

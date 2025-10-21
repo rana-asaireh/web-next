@@ -78,6 +78,7 @@
         "limit": "الحد",
         "enabled": "فعال",
        "will_start_after": "سوف يبدأ بعد",
+       "will_start_before": "سوف يبدأ قبل",
        "will_repeat_every": "سوف تتكرر كل",
        "repeat": "تتكرر",
        "reminders_created_successfully": "تم اضافة منبه جديد بنجاح",
