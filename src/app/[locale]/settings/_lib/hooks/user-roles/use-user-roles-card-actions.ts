@@ -7,7 +7,7 @@ import {
 	IUserRoleActionsHookResult,
 	IUserRolesItemGetModel
 } from '@settings/_lib/models/user-roles.interface';
-import {ROLES_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.roles.permissions';
+import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/settings.roles.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationFunction} from '@bloovo/web-core/ui';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
