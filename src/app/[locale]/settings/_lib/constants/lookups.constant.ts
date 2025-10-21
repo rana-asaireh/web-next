@@ -131,6 +131,7 @@ const JOB_POST_SPECIAL = {
 	companies: {
 		name: 'companies',
 		translationKey: 'company',
+		permissionsKey: 'company',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getJobPostCompanySchema
 	},

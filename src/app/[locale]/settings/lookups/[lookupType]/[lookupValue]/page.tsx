@@ -48,7 +48,7 @@ const LookupsPage = (props: {
 	});
 
 	const lookupPermissions = buildLookupPermissionMethods({
-		lookupKey: permissionsKey ?? lookupValue
+		lookupKey: permissionsKey
 	});
 
 	const requiredPermissions = {

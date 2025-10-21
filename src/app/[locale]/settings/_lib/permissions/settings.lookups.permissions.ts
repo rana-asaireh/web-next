@@ -87,7 +87,7 @@ export const SETTINGS_LOOKUPS_PERMISSIONS = {
 export const buildLookupPermissionMethods = ({
 	lookupKey
 }: {
-	lookupKey: string;
+	lookupKey?: string;
 }): {
 	canAddLookupItem: () => IKbProtectedItem;
 	canEditLookupItem: () => IKbProtectedItem;
@@ -101,7 +101,9 @@ export const buildLookupPermissionMethods = ({
 		];
 
 		return {
-			requiredPermissions
+			requiredPermissions: lookupKey
+				? requiredPermissions
+				: [USER_PERMISSIONS.SUPER_ADMIN]
 		};
 	},
 	canEditLookupItem: (): IKbProtectedItem => {
@@ -112,7 +114,9 @@ export const buildLookupPermissionMethods = ({
 		];
 
 		return {
-			requiredPermissions
+			requiredPermissions: lookupKey
+				? requiredPermissions
+				: [USER_PERMISSIONS.SUPER_ADMIN]
 		};
 	},
 	canDeleteLookupItem: (): IKbProtectedItem => {
@@ -123,7 +127,9 @@ export const buildLookupPermissionMethods = ({
 		];
 
 		return {
-			requiredPermissions
+			requiredPermissions: lookupKey
+				? requiredPermissions
+				: [USER_PERMISSIONS.SUPER_ADMIN]
 		};
 	}
 });
