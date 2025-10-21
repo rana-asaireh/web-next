@@ -87,6 +87,9 @@
       "hour": "Hour/s",
       "day": "Day/s",
       "month": "Month/s",
-      "year": "Year/s"
+      "year": "Year/s",
+      "restore_content": "",
+      "restore_title": "",
+      "cancel": ""
     }
 }

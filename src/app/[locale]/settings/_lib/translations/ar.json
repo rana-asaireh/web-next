@@ -85,6 +85,9 @@
        "hour": "ساعة",
        "day": "يوم",
        "month": "شهر",
-       "year": "سنة"
+       "year": "سنة",
+       "restore_content": "",
+       "restore_title": "",
+       "cancel": ""
      }
 }
