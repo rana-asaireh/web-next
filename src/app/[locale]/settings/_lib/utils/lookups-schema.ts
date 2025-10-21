@@ -229,3 +229,54 @@ export const getLocationsSchema = ({
 		]
 	}
 ];
+
+// Job Post Company (adds icon upload)
+export const getJobPostCompanySchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
+	...getDefaultLookupSchemaBaseForm({t, lookupType}),
+	{
+		name: 'logo',
+		label: t('logo'),
+		inputType: INPUT_TYPE.FILE_UPLOAD,
+		fileInputType: FILE_INPUT_TYPE.DROPZONE,
+		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+		accept: [
+			MIME_TYPES.jpeg,
+			MIME_TYPES.png,
+			MIME_TYPES.webp,
+			MIME_TYPES.avif
+		],
+		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
+		multiple: false,
+		fileApiConfig: FILE_API_CONFIG
+	},
+	{
+		inputType: INPUT_TYPE.COLOR_PICKER,
+		name: 'primary_color',
+		label: t('heading_background'),
+		disallowInput: true
+	},
+	{
+		inputType: INPUT_TYPE.COLOR_PICKER,
+		name: 'secondary_color',
+		label: t('content_background_color'),
+		disallowInput: true
+	},
+	{
+		inputType: INPUT_TYPE.COLOR_PICKER,
+		name: 'text_color',
+		label: t('content_color'),
+		disallowInput: true
+	},
+	{
+		inputType: INPUT_TYPE.COLOR_PICKER,
+		name: 'heading_color',
+		label: t('heading_color'),
+		disallowInput: true
+	}
+];

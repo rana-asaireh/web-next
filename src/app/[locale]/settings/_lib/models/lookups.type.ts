@@ -52,4 +52,6 @@ export type LookupsValues =
 	| 'hiring-sources'
 	| 'hiring-types'
 	| 'locations'
-	| 'expected-salary-percentage-ranges';
+	| 'expected-salary-percentage-ranges'
+	| 'rejection-reasons'
+	| 'company';

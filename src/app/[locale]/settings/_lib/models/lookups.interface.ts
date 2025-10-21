@@ -42,7 +42,7 @@ export interface ILookupListWrapperBase {
 }
 
 export interface ILookups extends IElasticResponse {
-	docs: IKbListCardItem[] | ILookup[];
+	docs: ILookup[];
 }
 
 export interface ILookupListWrapperProps

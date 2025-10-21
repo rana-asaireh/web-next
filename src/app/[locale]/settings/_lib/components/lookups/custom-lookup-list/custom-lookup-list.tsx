@@ -7,14 +7,13 @@ import {
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary-list-header';
-import {useCustomLookupListWrapper} from '@settings/_lib/hooks/use-custom-lookup-list-wrapper';
+import {useCountryLookupList} from '@settings/_lib/hooks/use-country-lookup-list';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
-import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
 
-const CountryLookupList = ({
+const CustomLookupList = ({
 	title,
 	searchParams,
 	icon,
@@ -42,7 +41,7 @@ const CountryLookupList = ({
 	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
 	const {queryString, url, lookupType, buildLookupItemSchema} =
-		useCustomLookupListWrapper({
+		useCountryLookupList({
 			searchParams,
 			icon,
 			requiredPermissions,
@@ -105,23 +104,14 @@ const CountryLookupList = ({
 												? () => onItemClick(item)
 												: undefined
 										}
-										style={
-											ListItemComponent
-												? {cursor: 'pointer'}
-												: undefined
-										}
 									>
-										{ListItemComponent ? (
+										{ListItemComponent && (
 											<ListItemComponent
 												{...itemSchema}
 												selected={
 													selectedItem?._id ===
 													item._id
 												}
-											/>
-										) : (
-											<KbListSecondaryCard
-												{...itemSchema}
 												background={background}
 											/>
 										)}
@@ -154,4 +144,4 @@ const CountryLookupList = ({
 	);
 };
 
-export default CountryLookupList;
+export default CustomLookupList;

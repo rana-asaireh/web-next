@@ -16,7 +16,7 @@ import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-foo
 import {IModalProps, Size, TypeModal} from '@bloovo/web-core/ui';
 import {BASE_LOOKUPS_API_LINK} from '../constants/api';
 
-export const useCustomLookupListWrapper = ({
+export const useCountryLookupList = ({
 	searchParams,
 	icon,
 	requiredPermissions,
