@@ -1,4 +1,4 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, ITranslation} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 
 export interface IDropdownLookups extends IElasticResponse {
@@ -24,3 +24,17 @@ export interface IDropdownLookupListWrapper {
 	}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 }
+
+export interface IBaseLookup {
+	_id: string;
+	job_post: string;
+	job_post_enabled: boolean;
+	job_seeker: string;
+	job_seeker_enabled: boolean;
+	translations: ITranslation;
+	deleted?: boolean;
+	order?: number;
+	type: string;
+}
+
+export type LookupsType = 'job_post' | 'job_seeker' | 'employer';
