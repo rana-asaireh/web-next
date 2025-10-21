@@ -1,5 +1,6 @@
 {
 	"core": {
+		"create_option":"create {value}",
 		"comma": ",",
 		"access_denied": "Access denied.",
 		"select": "Select",
