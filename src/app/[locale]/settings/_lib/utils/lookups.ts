@@ -50,8 +50,8 @@ export const getLookupOptions = ({
 	const lookupData = data ? (data as IBaseLookup[]) : [];
 	const lookupTypeKey = lookupType as keyof TranslationDetails;
 	const lookupOptions = lookupData.map((lookup) => ({
-		id: lookup._id || '',
-		value: lookup._id || '',
+		id: lookup._id,
+		value: lookup._id,
 		label: getFieldTranslation({
 			field: lookup,
 			locale,
