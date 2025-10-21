@@ -7,6 +7,7 @@ import {
 } from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import PageLoading from '@locale/loading';
 
 const UserContext = createContext<
 	| {
@@ -19,9 +20,11 @@ const UserContext = createContext<
 >(undefined);
 
 export const UserProvider = ({
-	children
+	children,
+	isLoadingSettings
 }: {
 	children: React.ReactNode;
+	isLoadingSettings?: boolean;
 }): JSX.Element => {
 	const {
 		currentUserPermissions: permissions,
@@ -38,6 +41,9 @@ export const UserProvider = ({
 	const shouldRenderChildren =
 		isPermissionCheckComplete && isAllowedToAccessRoute;
 
+	const pageLoading =
+		loading || !isPermissionCheckComplete || isLoadingSettings;
+
 	return (
 		<UserContext.Provider
 			value={{
@@ -47,7 +53,8 @@ export const UserProvider = ({
 				permissions
 			}}
 		>
-			{shouldRenderChildren && children}
+			{pageLoading && <PageLoading />}
+			{!pageLoading && shouldRenderChildren && children}
 		</UserContext.Provider>
 	);
 };

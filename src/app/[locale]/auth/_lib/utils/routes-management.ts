@@ -15,6 +15,7 @@ import {
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const getDefaultRoute = ({
 	type,
@@ -73,10 +74,12 @@ export const getMatchedDynamicRoutesIndex = ({
  */
 export const isAllowedToAccessProtectedRoute = ({
 	user,
-	pathName
+	pathName,
+	websiteSettings
 }: {
 	user: IUserFullData;
 	pathName: string;
+	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		pathname: pathName
@@ -95,7 +98,7 @@ export const isAllowedToAccessProtectedRoute = ({
 
 	// If protectedRoute  is a function, execute it with the user data
 	if (typeof protectedRoute === 'function') {
-		return protectedRoute(user!);
+		return protectedRoute(user!, websiteSettings);
 	}
 
 	// Return true for open pages, false otherwise

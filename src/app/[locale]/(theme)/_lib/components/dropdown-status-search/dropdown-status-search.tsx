@@ -4,21 +4,23 @@ import {useTranslations} from 'next-intl';
 import {FormProvider, useForm} from 'react-hook-form';
 import {useEffect} from 'react';
 import {useDropdownStatusSearch} from './hooks/use-dropdown-status';
-import {getDropdownDynamicStatusSearchSchema} from '@settings/_lib/utils/settings';
+import {getDropdownDynamicStatusSearchSchema} from '@theme/_lib/components/dropdown-status-search/utils/dropdown-status-search';
 import {useGlobalStateQueryParams} from '@bloovo/web-core/hooks';
 import {IKbOption, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {usePathname, useSearchParams} from 'next/navigation';
 
 const DropdownStatusSearch = ({
 	revalidateApiKey,
-	name = 'recordStatus',
+	name = 'status',
 	options,
-	defaultSelectedValue
+	defaultSelectedValue = 'active',
+	clearable = false
 }: {
 	revalidateApiKey: string;
 	name?: string;
 	options?: IKbOption[];
 	defaultSelectedValue?: string;
+	clearable?: boolean;
 }): React.ReactNode => {
 	const {selectedValue, handleUrlQuery} = useDropdownStatusSearch({
 		revalidateApiKey,
@@ -39,7 +41,8 @@ const DropdownStatusSearch = ({
 	const inputSchema = getDropdownDynamicStatusSearchSchema({
 		t,
 		name,
-		options
+		options,
+		clearable
 	});
 	useEffect(() => {
 		methods.setValue(name, selectedValue);

@@ -14,6 +14,7 @@ import {
 } from '../utils/routes-management';
 import {AUTH_ROUTES} from '../route-guard-containers';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
@@ -54,6 +55,8 @@ export const useLayoutGuard = ({
 	isPermissionCheckComplete: boolean;
 } => {
 	const [isAllowedToAccessRoute, setIsAllowedToAccessRoute] = useState(false);
+	const {settings: websiteSettings} = useWebsiteSettings();
+
 	// Track when permission evaluation is complete to prevent content flash
 	const [isPermissionCheckComplete, setIsPermissionCheckComplete] =
 		useState(false);
@@ -97,7 +100,8 @@ export const useLayoutGuard = ({
 		// Perform actual permission check with user data
 		const isAllowed = isAllowedToAccessProtectedRoute({
 			user: userFullData as IUserFullData,
-			pathName: pathname
+			pathName: pathname,
+			websiteSettings
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);

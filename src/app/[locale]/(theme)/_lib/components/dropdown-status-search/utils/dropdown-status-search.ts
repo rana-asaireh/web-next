@@ -6,24 +6,27 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 const getDefaultOptions = ({t}: {t: ITranslateFunction}) => [
 	{id: 'all', value: 'all', label: t('all')},
 	{id: 'active', value: 'active', label: t('active')},
-	{id: 'inactive', value: 'deleted', label: t('inactive')}
+	{id: 'deleted', value: 'deleted', label: t('deleted')}
 ];
 
 export const getDropdownDynamicStatusSearchSchema = ({
 	t,
 	options,
-	name
+	name,
+	clearable
 }: {
 	t: ITranslateFunction;
 	options?: IKbOption[];
 	name: string;
+	clearable?: boolean;
 }): InputSchema => {
 	return {
 		name,
-		clearable: false,
+		clearable,
 		inputType: INPUT_TYPE.SELECT,
 		SWRConfig,
 		placeholder: t('select'),
-		options: options || getDefaultOptions({t})
+		options: options || getDefaultOptions({t}),
+		searchable: false
 	};
 };

@@ -30,6 +30,7 @@ export const useHeaderUserMenu = (): {
 	userMenuItems: IUserMenuItem[];
 } => {
 	const t = useTranslations('auth');
+	const tCore = useTranslations('core');
 	const locale = useLocale();
 	const {settings} = useWebsiteSettings();
 	const pathname = usePathname();
@@ -74,7 +75,7 @@ export const useHeaderUserMenu = (): {
 			roles,
 			userType,
 			locale,
-			t
+			t: tCore
 		})
 		: '';
 
