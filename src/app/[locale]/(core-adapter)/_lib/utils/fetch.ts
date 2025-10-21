@@ -23,7 +23,6 @@ export const fetchServerApi = async <T>({
 				...options?.headers
 			},
 			method: options?.method || 'GET',
-			cache: 'force-cache', // Cache the response to optimize performance
 			...options
 		};
 		const response = await fetch(`${baseApi}${url}`, baseOptions);
