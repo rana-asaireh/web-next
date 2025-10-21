@@ -6,7 +6,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 /**
  * Transforms lookup data into dropdown options.
  * @param {Object} params - The parameters object.
- * @param {any} params.data - The raw data from the API response.
+ * @param {unknown} params.data - The raw data from the API response.
  * @param {string} [params.lookupType='job_post'] - The type of lookup ('job_seeker' or 'job_post').
  * @param {string} [params.locale='EN'] - The locale for translations.
  * @param {IKbOption[]} [params.initialOptions=[]] - Initial static options to include.
