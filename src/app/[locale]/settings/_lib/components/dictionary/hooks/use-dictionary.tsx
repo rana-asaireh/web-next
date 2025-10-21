@@ -36,7 +36,9 @@ const useDictionary = (): IUseDictionary => {
 		useState<boolean>(false);
 	const {error, setErrors, resetErrors} = useError();
 	const searchParams = useSearchParams();
-	const queryString = searchParams.toString();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	const queryString = params.toString();
 	const dictionaryTranslationApi = `${DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS}?${queryString}`;
 
 	const {data: dictionaryData, isLoading: loadingDictionary} =
@@ -126,8 +128,7 @@ const useDictionary = (): IUseDictionary => {
 
 	const revalidateTranslationData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [dictionaryTranslationApi],
-			revalidate: true
+			keysToRevalidate: [dictionaryTranslationApi]
 		});
 	};
 	const getDictionaryTableBodyData = ({
