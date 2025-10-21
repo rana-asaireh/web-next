@@ -1,6 +1,5 @@
 import React, {ReactNode, useEffect} from 'react';
 import {
-	Direction,
 	Divider,
 	Grid,
 	GridCol,
@@ -8,11 +7,12 @@ import {
 	ScrollArea,
 	Skeleton,
 	Stack,
-	Text
+	Text,
+	useDirection
 } from '@mantine/core';
 import {useFormContext} from 'react-hook-form';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -23,7 +23,6 @@ import {
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {infoColorsArray, LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import {
 	KbButton,
@@ -32,12 +31,10 @@ import {
 	KbLegend,
 	KbNoResultWrapper
 } from '@bloovo/web-core/ui';
-import {getDirection} from '@bloovo/web-core/utils';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const DashboardVacanciesAnalytics = (): ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const {watch, setValue} = useFormContext();
 	const {
 		getVacancyYearSchema,
@@ -92,7 +89,8 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 			: []
 	});
 	const searchParams = useSearchParams();
-	const direction = getDirection({locale}) as Direction;
+	const {dir: direction} = useDirection();
+
 	const vacancyAnalysisType = searchParams?.get(
 		'vacancyAnalysisType'
 	) as string;
