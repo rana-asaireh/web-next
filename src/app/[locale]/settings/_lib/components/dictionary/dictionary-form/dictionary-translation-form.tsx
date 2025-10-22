@@ -24,10 +24,8 @@ const DictionaryTranslationForm = ({
 	onClose: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
-	const tCore = useTranslations('core');
 	const dictionaryFormSchema = getDictionaryFormSchema({
 		t,
-		tCore,
 		isEditMode
 	});
 

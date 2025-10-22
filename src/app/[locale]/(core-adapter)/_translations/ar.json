@@ -93,7 +93,8 @@
 		"select_current_page": "اختر الصفحة الحالية",
 		"no_available_data": "لا توجد بيانات متاحة",
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"no_spaces_only": "المسافات فقط غير مسموح بها"
 	},
 	"filter": {
 		"search": "ابحث",
