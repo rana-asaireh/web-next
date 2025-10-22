@@ -1,3 +1,5 @@
+'use client';
+
 import {KbListPrimaryCard as KbListPrimaryCardCore} from '@bloovo/web-core/ui';
 import React, {ReactNode} from 'react';
 
@@ -19,7 +21,13 @@ export const KbListPrimaryCard = ({
 }): React.ReactElement => {
 	return (
 		<KbListPrimaryCardCore
-			schema={{p: 'md', shadow: 'sm', withBorder: false}}
+			schema={{
+				p: 'md',
+				shadow: 'sm',
+				withBorder: false,
+				bdrs: 'lg',
+				h: '100%'
+			}}
 		>
 			{children}
 		</KbListPrimaryCardCore>
