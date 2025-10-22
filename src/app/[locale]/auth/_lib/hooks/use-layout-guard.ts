@@ -12,7 +12,6 @@ import {
 	isAllowedToAccessProtectedRoute,
 	isPublicRoute
 } from '../utils/routes-management';
-import {locales} from '@/i18n/i18n-config';
 import {AUTH_ROUTES} from '../route-guard-containers';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
@@ -64,8 +63,7 @@ export const useLayoutGuard = ({
 	const pathname = usePathname();
 	const router = useRouter();
 	const pathnameWithoutLocale = excludeLocaleFromPath({
-		pathname,
-		locales
+		pathname
 	});
 
 	const isPathInPageList = ({pageList}: {pageList: string[]}): boolean => {
