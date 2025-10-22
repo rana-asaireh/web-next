@@ -68,7 +68,8 @@ export const KbListSecondaryCard = ({
 	isAllowedUserTypeToPerformAction
 }: IKbListSecondaryCardActions): React.ReactElement => {
 	const titleSchema: TextProps = {
-		size: 'md'
+		size: 'md',
+		fz: 16
 	};
 
 	const subTitleSchema: TextProps = {

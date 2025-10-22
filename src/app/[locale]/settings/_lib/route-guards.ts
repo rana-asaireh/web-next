@@ -4,12 +4,12 @@ import {
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
+import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
-import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';
-import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
+import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
+import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessLookupsSettings} from '../lookups/[lookupType]/_guards/gaurd';
+import {isAllowedToAccessLookupsSettings} from '../lookups/[lookupType]/_guards/guard';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 
 export const SETTINGS_GUARDS: IGuards = {
