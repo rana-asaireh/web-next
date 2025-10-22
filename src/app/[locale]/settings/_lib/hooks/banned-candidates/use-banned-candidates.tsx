@@ -18,6 +18,7 @@ import React, {useState} from 'react';
 import {formatDate, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const useBannedCandidates = (): IBannedCandidate => {
 	const t = useTranslations('banned_candidate');
@@ -116,7 +117,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 							type: '',
 							translations: {}
 						}}
-						allowedUserTypes={[]}
+						allowedUserTypes={[USER_TYPE.ADMIN]}
 						requiredPermissions={{
 							deleteRestore: [],
 							edit: [],
