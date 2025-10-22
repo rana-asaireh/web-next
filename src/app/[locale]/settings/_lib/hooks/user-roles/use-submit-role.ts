@@ -77,7 +77,8 @@ export const useSubmitRole = (
 					)
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES]
+					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
+					revalidate: true
 				});
 				router.push(`/${locale}/${SETTINGS_ROUTES.USER_ROLES}`);
 			} catch (_error) {

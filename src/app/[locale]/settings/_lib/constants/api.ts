@@ -150,6 +150,8 @@ export const ROLES_LINKS = {
 	CREATE_ROLE: '/roles',
 	UPDATE_USER_ROLE: (id: string): string => `/roles/${id}`,
 	GET_USER_ROLE: (id: string): string => `/roles/${id}`,
-	DELETE_USER_ROLE: (id: string): string => `/roles/${id}`,
-	RESTORE_USER_ROLE: (id: string): string => `/roles/restore/${id}`
+	DELETE_USER_ROLE: (roleId: string): string =>
+		`/roles/${roleId}?_restore=false`,
+	RESTORE_USER_ROLE: (roleId: string): string =>
+		`/roles/${roleId}?_restore=true`
 };
