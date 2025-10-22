@@ -8,10 +8,11 @@ import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictio
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {getDictionaryFilterFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {KbTableLoading} from '@bloovo/web-core/ui';
 
 const DictionaryPage = (): React.ReactNode => {
+	const locale = useLocale();
 	const [
 		isAddDictionaryModalOpen,
 		{open: openAddDictionaryModal, close: closeAddDictionaryModal}
@@ -39,7 +40,7 @@ const DictionaryPage = (): React.ReactNode => {
 				error={errorDictionary}
 				totalDocs={totalDocs}
 				filterSchemaProps={{
-					filterSchema: getDictionaryFilterFormSchema({t}),
+					filterSchema: getDictionaryFilterFormSchema({t, locale}),
 					apiLink: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 				}}
 				contentLoading={<KbTableLoading />}

@@ -9,6 +9,8 @@ import {
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {ICategory} from '@/app/[locale]/jobs/_lib/models/stages.interface';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const getAddNewDictionaryButtonSchema = ({
 	t,
@@ -86,24 +88,35 @@ export const getDictionaryFormSchema = ({
 	}
 ];
 export const getDictionaryFilterFormSchema = ({
-	t
+	t,
+	locale
 }: {
 	t: ITranslateFunction;
+	locale: string;
 }): InputSchema[] => {
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'category',
 			placeholder: t('select'),
 			isDebounced: true,
-			component: KbDropdownByApi,
-			fetchByApi: {
-				api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
-			},
 			multiselect: true,
 			filterConfig: {
 				accordianLabel: 'category'
+			},
+			dropdownConfig: {
+				api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+			},
+			options: ({data}) => {
+				const list = data as ICategory[];
+
+				return list.map((item) => {
+					const id = item._id;
+					const label = getFieldTranslation({field: item, locale});
+
+					return {id, value: id, label};
+				});
 			}
 		}
 	];
