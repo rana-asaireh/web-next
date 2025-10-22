@@ -69,7 +69,7 @@ export const KbListSecondaryCard = ({
 }: IKbListSecondaryCardActions): React.ReactElement => {
 	const titleSchema: TextProps = {
 		size: 'md',
-		fz: 16
+		fz: 'md'
 	};
 
 	const subTitleSchema: TextProps = {
