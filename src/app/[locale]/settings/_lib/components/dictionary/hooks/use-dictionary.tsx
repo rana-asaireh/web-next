@@ -128,7 +128,7 @@ const useDictionary = (): IUseDictionary => {
 
 	const revalidateTranslationData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [dictionaryTranslationApi]
+			keysToRevalidate: [DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS]
 		});
 	};
 	const getDictionaryTableBodyData = ({

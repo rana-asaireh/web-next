@@ -109,14 +109,11 @@ export const getDictionaryFilterFormSchema = ({
 				api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 			},
 			options: ({data}) => {
-				const list = data as ICategory[];
-
-				return list.map((item) => {
-					const id = item._id;
-					const label = getFieldTranslation({field: item, locale});
-
-					return {id, value: id, label};
-				});
+				return (data as ICategory[]).map((item) => ({
+					id: item._id,
+					value: item._id,
+					label: getFieldTranslation({field: item, locale})
+				}));
 			}
 		}
 	];
