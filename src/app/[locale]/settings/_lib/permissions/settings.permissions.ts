@@ -46,6 +46,11 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				type === USER_TYPE.ADMIN && !!enable_banned_candidate_screen
 		};
 	},
+	canDeleteEditBannedCandidatesSettings: (): {
+		allowedUserTypes: string[];
+	} => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	}),
 	canViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,

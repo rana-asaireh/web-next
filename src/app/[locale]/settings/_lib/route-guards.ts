@@ -16,7 +16,7 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessBannedCandidates} from '@settings/banned-candidates/_guards/_guard';
+import {isAllowedToAccessBannedCandidates} from '@settings/banned-candidates/_guards/guard';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
