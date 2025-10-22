@@ -19,10 +19,20 @@ export interface IExportableField {
 export interface IUseExportableFieldsReturn {
 	includedList: IExportableField[];
 	excludedList: IExportableField[];
+	error: unknown;
 	isLoadingFields: boolean;
-	fieldsError: unknown;
+	setIncludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
+	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
+	handleReorder: (newItems: IExportableField[], isIncluded?: boolean) => void;
 }
 
 export interface IExportableFieldsResponse extends IElasticResponse {
 	docs: IExportableField[];
+}
+
+export interface IUseExportableFieldActionsReturn {
+	moveToFirst: () => void;
+	moveUp: () => void;
+	moveDown: () => void;
+	moveToLast: () => void;
 }

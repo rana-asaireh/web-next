@@ -66,6 +66,11 @@
 		"job_application_exportable_fields": "Job Application Exportable Fields",
 		"exportable_fields": "Exportable Fields",
 		"excluded_fields": "Excluded Fields",
-		"extra_field": "Extra Field"
+		"extra_field": "Extra Field",
+		"move_to_first": "Move To First",
+		"move_up": "Move Up",
+		"move_down": "Move Down",
+		"move_to_last": "Move To Last",
+		"update_changes": "Update Changes"
 	}
 }

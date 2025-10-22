@@ -1,39 +1,74 @@
 import {Card, ScrollArea, Stack, Title} from '@mantine/core';
-import {ReactNode} from 'react';
+import React, {ReactNode, useMemo} from 'react';
 import ExportableField from './exportable-field';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
 import {ExportableFieldsSkeleton} from './exportable-fields-loading';
+import {KbDraggableList} from '@bloovo/web-core/ui';
 
+/**
+ * @description
+ * Displays exportable or excluded fields.
+ * - If withActions = true → allows drag and drop
+ * - If withActions = false → renders static list
+ */
 const ExportableFieldsList = ({
 	title,
 	fields,
-	isLoadingFields
+	isLoadingFields,
+	withActions = true,
+	setFields,
+	onReorder
 }: {
 	title: string;
 	fields: IExportableField[];
 	isLoadingFields?: boolean;
+	withActions?: boolean;
+	setFields?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
+	onReorder?: (items: IExportableField[]) => void;
 }): ReactNode => {
+	const renderedList = useMemo(() => {
+		if (withActions) {
+			return (
+				<KbDraggableList
+					items={fields}
+					getId={(f) => f._id}
+					onReorder={onReorder}
+					dragOnWholeItem={true}
+					renderItem={(field, index, dragHandle) => (
+						<ExportableField
+							key={field._id}
+							field={{...field, index: index + 1}}
+							withActions={withActions}
+							setIncludedList={setFields}
+							dragHandle={dragHandle}
+						/>
+					)}
+				/>
+			);
+		}
+
+		return (
+			<Stack gap="xs">
+				{fields.map((field, index) => (
+					<ExportableField
+						key={field._id}
+						field={{...field, index: index + 1}}
+						withActions={false}
+					/>
+				))}
+			</Stack>
+		);
+	}, [fields, withActions, onReorder, setFields]);
+
+	if (isLoadingFields) return <ExportableFieldsSkeleton />;
+
 	return (
-		<Stack gap="sm" miw="40%">
+		<Stack gap="sm">
 			<Card radius="sm">
 				<Title fz={18}>{title}</Title>
 			</Card>
-			{!isLoadingFields && (
-				<ScrollArea h="80vh">
-					<Stack gap="xs">
-						{fields?.map((field, index) => (
-							<ExportableField
-								key={field._id}
-								field={{
-									...field,
-									index: index + 1
-								}}
-							/>
-						))}
-					</Stack>
-				</ScrollArea>
-			)}
-			{isLoadingFields && <ExportableFieldsSkeleton />}
+
+			<ScrollArea h="80vh">{renderedList}</ScrollArea>
 		</Stack>
 	);
 };

@@ -64,6 +64,11 @@
 		"job_application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل",
 		"exportable_fields": "الحقول المصّدرة",
 		"excluded_fields": "الحقول المستثناة",
-		"extra_field": "حقل إضافي"
+		"extra_field": "حقل إضافي",
+		"move_to_first": "الانتقال إلى البداية",
+		"move_up": "الانتقال للأعلى",
+		"move_down": "الانتقال للأسفل",
+		"move_to_last": "الانتقال إلى الأخير",
+		"update_changes": "تحديث التغييرات"
 	}
 }
