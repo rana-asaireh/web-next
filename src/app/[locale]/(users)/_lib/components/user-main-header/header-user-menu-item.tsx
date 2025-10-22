@@ -33,7 +33,7 @@ const HeaderUserMenuItem: React.FC<IHeaderUserMenuItemProps> = ({
 				) : null
 			}
 			label={
-				<Text {...(isMobile ? {} : {fz: 'md'})} fw="500">
+				<Text {...(isMobile ? {} : {fz: 'md'})} fw="bold">
 					{label}
 				</Text>
 			}
