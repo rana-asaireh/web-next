@@ -74,7 +74,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	REMINDERS: '/admin/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
 	EXPORTABLE_FIELDS: '/admin/exportable-fields',
-	SORTING_CRITERIA: '/admin/sorting-criteria',
+	SORTING_CRITERIA: '/settings/sorting-criteria',
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	AUDIT_LOG: '/admin/audit-log',

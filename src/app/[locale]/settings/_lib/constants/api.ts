@@ -143,3 +143,8 @@ export const LOOKUP_LINKS = {
 		lookupType: LookupsType;
 	}): string => `${SHARED_LOOKUP_PATH}/rejection-reasons?type=${lookupType}}`
 };
+
+export const SORTING_CRITERIA_LINKS = {
+	GET_SORTING_CRITERIA_API: '/scoring-criteria',
+	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
+};
