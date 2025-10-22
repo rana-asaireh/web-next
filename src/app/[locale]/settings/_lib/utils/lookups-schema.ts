@@ -4,12 +4,13 @@ import {
 	INPUT_TYPE
 } from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, stringToKbOption} from '@bloovo/web-core/ui';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {MIME_TYPES} from '@mantine/dropzone';
 import {SHOW_ON_MAP_KEY} from '../constants/lookups.constant';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType} from '../models/lookups.type';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 
 // -------------------------------------
 // BASE DEFAULT LOOKUP SCHEMA
@@ -173,11 +174,9 @@ export const getHospitalsSchema = ({
 		multiselect: true,
 		creatable: true,
 		options: () => {
-			return (
-				ccStackholdersOptions?.map((option) =>
-					stringToKbOption({value: option})
-				) || []
-			);
+			return stringArrayToKbOptions({
+				values: ccStackholdersOptions || []
+			});
 		},
 		SWRConfig,
 		validations: [{rule: 'email'}]
