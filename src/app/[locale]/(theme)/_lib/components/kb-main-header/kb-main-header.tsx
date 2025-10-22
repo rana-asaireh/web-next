@@ -52,6 +52,7 @@ const KbMainHeader = ({
 						component="a"
 						variant="transparent"
 						h="fit-content"
+						p={0}
 						onClick={() => {
 							handleRouting({
 								targetUrl: ANGULAR_ROUTES.HOME_PAGE,
