@@ -1,4 +1,5 @@
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
+import {locales} from '@/i18n/i18n-config';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 
@@ -25,10 +26,8 @@ export const redirectToPage = ({
 
 // Remove the locale from the pathname
 export const excludeLocaleFromPath = ({
-	locales,
 	pathname
 }: {
-	locales: readonly string[];
 	pathname: string;
 }): string => {
 	const localePattern = new RegExp(`^/(${locales.join('|')})`);
