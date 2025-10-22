@@ -11,7 +11,7 @@ export const getBannedCandidateTableHeadSchema = ({
 	{key: 'candidate_id', value: t('candidate_id')},
 	{key: 'ban_end_date', value: t('end_date')},
 	{key: 'ban_reason', value: t('reason')},
-	{key: 'action', value: t('action')}
+	{key: 'actions', value: t('actions')}
 ];
 
 export const getInputSchemaBannedCandidateForm = ({

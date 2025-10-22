@@ -106,7 +106,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 				)
 			},
 			{
-				key: 'action',
+				key: 'actions',
 				value: (
 					<KbListSecondaryCardActions
 						item={{

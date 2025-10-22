@@ -63,7 +63,7 @@
     "candidate_id": "معرف المرشح",
     "end_date": "تاريخ انتهاء الحظر",
     "reason": "سبب الحظر",
-    "action": "الإجراءات",
+    "actions": "الإجراءات",
     "enter": "ادخل",
     "select": "اختار",
     "edit_banned_candidate": "تعديل بيانات المرشح المحظور",

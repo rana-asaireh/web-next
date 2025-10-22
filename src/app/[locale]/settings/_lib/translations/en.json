@@ -67,7 +67,7 @@
     "reason": "Ban Reason",
     "enter": "Enter",
     "select": "Select",
-    "action": "Action",
+    "actions": "Actions",
     "edit_banned_candidate": "Edit Banned Candidate",
     "add_new_banned_candidate": "Add Banned Candidate",
     "add_banned_candidate": "Add now",

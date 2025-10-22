@@ -4,10 +4,12 @@
             var(--mantine-color-primary-5) 10%,
             transparent
     );
+    font-size: 1rem;
 }
 
 .mantineTableTh:first-child {
     border-start-start-radius: var(--mantine-radius-md);
+
 }
 
 .mantineTableTh:last-child {
