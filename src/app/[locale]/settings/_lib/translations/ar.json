@@ -69,6 +69,12 @@
 		"move_up": "الانتقال للأعلى",
 		"move_down": "الانتقال للأسفل",
 		"move_to_last": "الانتقال إلى الأخير",
-		"update_changes": "تحديث التغييرات"
+		"update_changes": "تحديث التغييرات",
+		"exclude_all": "استبعاد الكل",
+		"include_all": "تضمين الكل",
+		"exclude_selected": "استبعاد المحدد",
+		"include_selected": "تضمين المحدد",
+		"updated_successfully_message": "تم التحديث بنجاح",
+		"failed_to_update_message": "فشل التحديث"
 	}
 }

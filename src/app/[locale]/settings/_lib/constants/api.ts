@@ -145,5 +145,6 @@ export const LOOKUP_LINKS = {
 };
 
 export const EXPORTABLE_FIELDS_API_LINKS = {
-	GET_EXPORTABLE_FIELDS: '/exportable-fields'
+	GET_EXPORTABLE_FIELDS: '/exportable-fields',
+	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };

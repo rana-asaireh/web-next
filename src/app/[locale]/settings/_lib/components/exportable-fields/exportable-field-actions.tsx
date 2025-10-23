@@ -2,17 +2,11 @@
 
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {Flex} from '@mantine/core';
-import {
-	IconArrowDown,
-	IconArrowsMove,
-	IconArrowUp,
-	IconChevronsDown,
-	IconChevronsUp
-} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
 import {useExportableFieldActions} from '@settings/_lib/hooks/use-exportable-field-actions';
 import {ReactNode} from 'react';
+import {getExportableFieldActions} from '@settings/_lib/utils/exportable-fields';
 
 const ExportableFieldActions = ({
 	field,
@@ -28,21 +22,13 @@ const ExportableFieldActions = ({
 			setIncludedList
 		});
 
-	const actions = [
-		{
-			icon: IconChevronsUp,
-			tooltip: t('move_to_first'),
-			onClick: moveToFirst
-		},
-		{icon: IconArrowUp, tooltip: t('move_up'), onClick: moveUp},
-		{icon: IconArrowDown, tooltip: t('move_down'), onClick: moveDown},
-		{
-			icon: IconChevronsDown,
-			tooltip: t('move_to_last'),
-			onClick: moveToLast
-		},
-		{icon: IconArrowsMove, onClick: undefined}
-	];
+	const actions = getExportableFieldActions({
+		t,
+		moveToFirst,
+		moveUp,
+		moveDown,
+		moveToLast
+	});
 
 	return (
 		<Flex gap="sm">

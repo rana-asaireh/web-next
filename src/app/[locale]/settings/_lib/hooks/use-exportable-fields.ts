@@ -1,7 +1,12 @@
 'use client';
 
-import {useCallback, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {
+	kbFetch,
+	showSuccessToast,
+	showDangerToast
+} from '@bloovo/web-core/utils';
 import {
 	IExportableField,
 	IExportableFieldsResponse,
@@ -11,21 +16,20 @@ import {EXPORTABLE_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 
 /**
  * @description
- * Enhanced version of useExportableFields:
- * - Fetches data from API (like before)
- * - Manages local states (includedList, excludedList)
- *
- * This makes it easy to:
- *   Reorder fields (handled by other hook)
- *   Move between included/excluded
- *   Save updated state to API later
+ * useExportableFields
+ * - Fetches exportable fields from API
+ * - Manages included/excluded lists
+ * - Supports reordering and saving updates
  */
 export const useExportableFields = ({
 	type
 }: {
 	type: string;
 }): IUseExportableFieldsReturn => {
-	const fieldsApi = `${EXPORTABLE_FIELDS_API_LINKS.GET_EXPORTABLE_FIELDS}?type=${type}&status=active&limit=4000`;
+	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
+	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
+	const [isSavingChanges, setIsSavingChanges] = useState(false);
+	const fieldsApi = `${EXPORTABLE_FIELDS_API_LINKS.GET_EXPORTABLE_FIELDS}?type=${type}&status=active&limit=4000&sort=order:asc`;
 
 	const {
 		data,
@@ -33,11 +37,10 @@ export const useExportableFields = ({
 		error
 	} = useKbFetch<IExportableFieldsResponse>({url: fieldsApi});
 
-	const fetchedIncluded = data?.docs?.filter((f) => f.is_exportable) || [];
-	const fetchedExcluded = data?.docs?.filter((f) => !f.is_exportable) || [];
-
-	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
-	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
+	const fetchedIncluded =
+		data?.docs?.filter((item) => item.is_exportable) || [];
+	const fetchedExcluded =
+		data?.docs?.filter((item) => !item.is_exportable) || [];
 
 	useEffect(() => {
 		if (data?.docs) {
@@ -46,22 +49,45 @@ export const useExportableFields = ({
 		}
 	}, [data]);
 
-	const handleReorder = useCallback(
-		(newItems: IExportableField[], isIncluded = true) => {
-			const reordered = newItems.map((f, i) => ({...f, order: i + 1}));
-			if (isIncluded) setIncludedList(reordered);
-			else setExcludedList(reordered);
-		},
-		[]
-	);
+	const handleReorder = (newItems: IExportableField[], isIncluded = true) => {
+		const reordered = newItems.map((f, i) => ({...f, order: i + 1}));
+		if (isIncluded) setIncludedList(reordered);
+		else setExcludedList(reordered);
+	};
+
+	const updateExportableFields = async () => {
+		try {
+			setIsSavingChanges(true);
+
+			const fields = [...includedList, ...excludedList];
+
+			await kbFetch(
+				EXPORTABLE_FIELDS_API_LINKS.UPDATE_EXPORTABLE_FIELDS,
+				{
+					method: 'PUT',
+					payload: {fields}
+				}
+			);
+
+			showSuccessToast({
+				message: 'Exportable fields updated successfully.'
+			});
+		} catch {
+			showDangerToast({message: 'Failed to update exportable fields.'});
+		} finally {
+			setIsSavingChanges(false);
+		}
+	};
 
 	return {
 		includedList,
 		excludedList,
 		error,
 		isLoadingFields,
+		isSavingChanges,
 		setIncludedList,
 		setExcludedList,
-		handleReorder
+		handleReorder,
+		updateExportableFields
 	};
 };
