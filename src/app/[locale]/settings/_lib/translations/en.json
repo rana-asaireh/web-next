@@ -12,7 +12,7 @@
 		"close": "Close",
 		"enter": "Enter",
 		"role":"Role",
-		"user_groups": {
+		"users_group": {
 			"create": "Create New User Group",
 			"update": "Update User Group",
 			"group_name": "Group Name",
@@ -24,10 +24,10 @@
 			"submit": "Submit",
 			"cancel": "Cancel",
 			"created_on": "Created On {date}",
-			"user_group_deleted": "{groupName} was deleted successfully.",
-			"user_group_restored": "{groupName} was restored successfully.",
-			"created_successfully":"User group created successfully.",
-			"updated_successfully":"User group updated successfully."
+			"users_group_created_successfully": "{groupName} was created successfully.",
+			"users_group_updated_successfully": "{groupName} was updated successfully.",
+			"users_group_deleted_successfully": "{groupName} was deleted successfully.",
+			"users_group_restored_successfully": "{groupName} was restored successfully."
 		}
 	},
 	"settings_dictionary": {

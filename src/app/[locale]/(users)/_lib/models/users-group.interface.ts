@@ -1,6 +1,7 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {Role} from './user-data.interface';
 import {FieldValues} from 'react-hook-form';
+import {ActionsType} from './users-group.types';
 
 /**
  * Interface for useUserGroupForm hook return value
@@ -14,13 +15,14 @@ export interface IUseUseGroupFormReturn {
  * Interface for useUserGroupActions hook return value
  */
 export interface IUseUserGroupActionsReturn {
-	createUserGroup: (data: FieldValues) => Promise<void>;
-	updateUserGroup: (data: FieldValues, userGroupId: string) => Promise<void>;
-	handleDeleteOrRestore: (params: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
 	isSubmittingUserGroup: boolean;
+	onSubmit: ({
+		formValue,
+		actionType
+	}: {
+		formValue: FieldValues;
+		actionType: ActionsType;
+	}) => Promise<void>;
 }
 
 /**
@@ -78,11 +80,11 @@ export interface IUserGroupItemProps {
 	onEditClick: ({item}: {item: IKbListCardItem}) => void;
 }
 
-export interface IUserGroupsListReturn {
-	userGroups?: IUserGroupList;
+export interface IUsersGroupListReturn {
+	usersGroupList?: IUserGroupList;
 	modalState: IUserGroupModalState;
-	isLoadingUserGroups?: boolean;
+	isLoadingUsersGroup?: boolean;
 	openCreateModal: () => void;
-	openEditModal: ({item}: {item: IKbListCardItem}) => void;
+	openEditModal: ({item}: {item: IUserGroup}) => void;
 	closeModal: () => void;
 }

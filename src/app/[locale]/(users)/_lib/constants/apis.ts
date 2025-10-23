@@ -27,13 +27,13 @@ export const CURRENT_USER_APIS = {
 		`/users/${userId}/logout-user-session`
 };
 
-export const USER_GROUPS_APIS = {
-	CREATE_USER_GROUP: '/admin-groups',
-	GET_USER_GROUPS: ({queryString}: {queryString?: string}): string =>
+export const USERS_GROUP_APIS = {
+	CREATE_USERS_GROUP: '/admin-groups',
+	GET_USERS_GROUP: ({queryString}: {queryString?: string}): string =>
 		`/admin-groups${queryString ? `?${queryString}` : ''}`,
-	UPDATE_USER_GROUP: ({userId}: {userId: string}): string =>
+	UPDATE_USERS_GROUP: ({userId}: {userId?: string}): string =>
 		`/admin-groups/${userId}`,
-	DELETE_USER_GROUP: ({
+	DELETE_USERS_GROUP: ({
 		userId,
 		isRestore = false
 	}: {

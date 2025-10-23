@@ -32,7 +32,7 @@ export const USERS_SETTINGS_ROUTES = {
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
-	USER_GROUPS: '/settings/users/user-groups'
+	USERS_GROUP: '/settings/users/users-group'
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
@@ -45,7 +45,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 

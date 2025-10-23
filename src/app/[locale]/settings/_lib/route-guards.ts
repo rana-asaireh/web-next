@@ -15,7 +15,7 @@ import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters
 import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
-import {isAllowedToAccessGroupUsersSettings} from '@settings/users/user-groups/_guards/guard';
+import {isAllowedToAccessUsersGroupSettings} from '@/app/[locale]/settings/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
@@ -38,6 +38,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
-	[USERS_SETTINGS_ROUTES.USER_GROUPS]: (user: IUserFullData) =>
-		isAllowedToAccessGroupUsersSettings({user})
+	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
+		isAllowedToAccessUsersGroupSettings({user})
 };

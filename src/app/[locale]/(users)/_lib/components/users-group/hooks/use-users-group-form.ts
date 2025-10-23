@@ -4,8 +4,8 @@ import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {
 	IUserGroup,
 	IUseUseGroupFormReturn
-} from '../models/user-group.interface';
-import {useUserGroupActions} from './use-user-group-actions';
+} from '@users/_lib/models/users-group.interface';
+import {useUserGroupActions} from './use-users-group-actions';
 
 /**
  * Custom hook to manage user group form logic.
@@ -34,11 +34,10 @@ export const useUserGroupForm = ({
 	const isEditMode = !!userGroup?.name;
 	const locale = useLocale();
 
-	const {createUserGroup, updateUserGroup, isSubmittingUserGroup} =
-		useUserGroupActions({
-			queryString,
-			onClose
-		});
+	const {onSubmit: submitForm, isSubmittingUserGroup} = useUserGroupActions({
+		queryString,
+		closeModal: onClose
+	});
 
 	useEffect(() => {
 		if (!isUserGroupModalOpen) return;
@@ -63,11 +62,10 @@ export const useUserGroupForm = ({
 	 * @param {FieldValues} data - Form data
 	 */
 	const onSubmit = async (data: FieldValues) => {
-		if (isEditMode && userGroup?._id) {
-			await updateUserGroup(data, userGroup._id);
-		} else {
-			await createUserGroup(data);
-		}
+		await submitForm({
+			formValue: {...data, _id: userGroup?._id},
+			actionType: isEditMode ? 'update' : 'create'
+		});
 	};
 
 	return {

@@ -30,7 +30,7 @@ import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.pe
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {USER_GROUPS_PERMISSIONS} from '../permissions/settings.user-groups.permissions';
+import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -55,7 +55,7 @@ export const getSettingsSideMenuLinks = ({
 			routesToActivate: [
 				USERS_SETTINGS_ROUTES.USERS,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.USER_GROUPS
+				USERS_SETTINGS_ROUTES.USERS_GROUP
 			],
 			requiredPermissions:
 				SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
@@ -84,14 +84,14 @@ export const getSettingsSideMenuLinks = ({
 						)
 					},
 					{
-						label: t('user_groups'),
+						label: t('users_group'),
 						route: getRouteWithLocale({
-							route: `${USERS_SETTINGS_ROUTES.USER_GROUPS}?page=1`
+							route: USERS_SETTINGS_ROUTES.USERS_GROUP
 						}),
-						routesToActivate: [USERS_SETTINGS_ROUTES.USER_GROUPS],
-						...USER_GROUPS_PERMISSIONS.canViewUserGroupsSettingsPage(
-							{user}
-						)
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_GROUP],
+						...USERS_GROUP_PERMISSIONS.canViewUsersGroupSettings({
+							user
+						})
 					}
 				]
 			})

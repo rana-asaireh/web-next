@@ -2,15 +2,11 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, IKbModalSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {
-	ADMIN_USERS_APIS,
-	USER_GROUPS_APIS,
-	USER_ROLES_APIS
-} from '../constants/apis';
-import {mutate} from 'swr';
-import {IUserGroupAdmin} from '../models/user-group.interface';
+import {ADMIN_USERS_APIS, USER_ROLES_APIS} from '@users/_lib/constants/apis';
+import {IUserGroupAdmin} from '../models/users-group.interface';
 import {Role} from '../models/user-data.interface';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {Locale} from '@/i18n/i18n-config';
 
 export const getUsersGroupInputSchema = ({
 	t,
@@ -23,7 +19,7 @@ export const getUsersGroupInputSchema = ({
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'name',
-			label: t('user_groups.group_name'),
+			label: t('users_group.group_name'),
 			placeholder: t('enter'),
 			validations: [{rule: 'required'}]
 		},
@@ -32,12 +28,9 @@ export const getUsersGroupInputSchema = ({
 			SWRConfig,
 			name: 'role',
 			label: t('role'),
-			placeholder: t('select'),
 			validations: [{rule: 'required'}],
 			searchable: false,
 			clearable: true,
-			isDebounced: true,
-
 			options: ({data}) => {
 				// if locale isnt passed to schema thats mean it used in zod form only
 				if (!locale) return [];
@@ -60,19 +53,17 @@ export const getUsersGroupInputSchema = ({
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'admins',
-			label: t('user_groups.users_in_group'),
+			label: t('users_group.users_in_group'),
 			validations: [{rule: 'required'}],
-			placeholder: t('select'),
-			searchable: true,
 			clearable: true,
 			multiselect: true,
 			options: ({data}) => {
 				const users = data as IUserGroupAdmin[];
 
-				return users.map((user) => ({
-					label: user.full_name,
-					value: user._id,
-					id: user._id
+				return users.map(({full_name, _id}) => ({
+					label: full_name,
+					value: _id,
+					id: _id
 				}));
 			},
 			dropdownConfig: {
@@ -100,7 +91,7 @@ export const getUserGroupModalSchema = ({
 	isEditMode: boolean;
 	t: ITranslateFunction;
 }): IKbModalSchema => {
-	const title = isEditMode ? 'user_groups.update' : 'user_groups.create';
+	const title = isEditMode ? 'users_group.update' : 'users_group.create';
 	const submitLabel = isEditMode ? 'update' : 'create';
 
 	return {
@@ -113,9 +104,18 @@ export const getUserGroupModalSchema = ({
 	};
 };
 
-export const revalidateUserGroupList = ({
-	queryString
+export const formatCreatedOn = ({
+	date,
+	locale,
+	t
 }: {
-	queryString?: string;
-}): Promise<undefined[] | undefined> =>
-	mutate(USER_GROUPS_APIS.GET_USER_GROUPS({queryString}));
+	date?: Date;
+	locale: Locale;
+	t: ITranslateFunction;
+}): string => {
+	if (!date) return '';
+
+	return t('created_on', {
+		date: formatDate({dateString: date, locale})
+	});
+};

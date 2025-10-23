@@ -12,7 +12,7 @@
 		"close": "إغلاق",
 		"role": "الدور",
 		"enter": "أدخل",
-		"user_groups": {
+		"users_group": {
 			"create": "اضافة مجموعة مستخدمين ",
 			"update": "تحديث مجموعة المستخدمين",
 			"group_name": "اسم المجموعة",
@@ -24,10 +24,10 @@
 			"submit": "تأكيد",
 			"cancel": "إلغاء",
 			"created_on": "انشئ في {date}",
-			"user_group_deleted": "تم حذف {groupName} بنجاح.",
-			"user_group_restored": "تمت استعادة {groupName} بنجاح.",
-			"created_successfully": "تم إنشاء مجموعة المستخدمين بنجاح.",
-			"updated_successfully": "تم تحديث مجموعة المستخدمين بنجاح."
+			"users_group_created_successfully": "تم إنشاء {groupName} بنجاح.",
+			"users_group_updated_successfully": "تم تحديث {groupName} بنجاح.",
+			"users_group_deleted_successfully": "تم حذف {groupName} بنجاح.",
+			"users_group_restored_successfully": "تم استعادة {groupName} بنجاح."
 		}
 	},
 	"settings_dictionary": {
