@@ -44,7 +44,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 						key: 'user_type',
 						value: (
 							<KbTruncatedText
-								tooltipText={type || '--'}
+								tooltipText={type || ''}
 								textSchema={{
 									size: '16px',
 									c: 'misc.4',
@@ -52,7 +52,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 									miw: 150
 								}}
 							>
-								{type || '--'}
+								{type || ''}
 							</KbTruncatedText>
 						)
 					},
@@ -60,7 +60,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 						key: 'user_name',
 						value: (
 							<KbTruncatedText
-								tooltipText={full_name || '--'}
+								tooltipText={full_name || ''}
 								textSchema={{
 									size: '16px',
 									c: 'misc.4',
@@ -68,7 +68,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 									miw: 150
 								}}
 							>
-								{full_name || '--'}
+								{full_name || ''}
 							</KbTruncatedText>
 						)
 					},
@@ -76,7 +76,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 						key: 'email',
 						value: (
 							<KbTruncatedText
-								tooltipText={email || '--'}
+								tooltipText={email || ''}
 								textSchema={{
 									size: '16px',
 									c: 'misc.4',
@@ -84,7 +84,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 									miw: 150
 								}}
 							>
-								{email || '--'}
+								{email || ''}
 							</KbTruncatedText>
 						)
 					},
@@ -92,7 +92,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 						key: 'ip_address',
 						value: (
 							<KbTruncatedText
-								tooltipText={ip || '--'}
+								tooltipText={ip || ''}
 								textSchema={{
 									size: '16px',
 									c: 'misc.4',
@@ -100,7 +100,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 									miw: 150
 								}}
 							>
-								{ip || '--'}
+								{ip || ''}
 							</KbTruncatedText>
 						)
 					},

@@ -23,11 +23,7 @@ const AuditLogPage = (): React.ReactNode => {
 		handlePrevPage,
 		canGoNext,
 		canGoPrev
-	} = useAuditLogs({
-		queryParams: {
-			security_change: false
-		}
-	});
+	} = useAuditLogs();
 
 	const {
 		isModalOpen,
@@ -44,8 +40,6 @@ const AuditLogPage = (): React.ReactNode => {
 		<>
 			<KbPrimaryListLayout
 				isLoading={isLoading}
-				page={1}
-				pages={1}
 				error={error}
 				totalDocs={totalDocs}
 				filterSchemaProps={{
@@ -53,10 +47,13 @@ const AuditLogPage = (): React.ReactNode => {
 						isSecurity: false,
 						t
 					}),
-					apiLink: AUDIT_LOG_LINKS.GET_AUDIT_LOGS
+					apiLink: `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}`
 				}}
 				contentLoading={<KbTableLoading />}
 				numberOfRightActions={0}
+				searchCustomConfigs={{
+					customSearchKey: 'query'
+				}}
 			>
 				<Stack gap="md">
 					{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}

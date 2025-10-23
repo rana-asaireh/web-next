@@ -5,67 +5,24 @@ import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IAuditLog,
-	IAuditLogQueryParams,
-	IUseAuditLogsParams,
 	IUseAuditLogsWithPagination
 } from '@settings/_lib/models/audit-log.interface';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 
-export const useAuditLogs = ({
-	queryParams = {},
-	shouldHitApi = true
-}: IUseAuditLogsParams = {}): IUseAuditLogsWithPagination => {
+export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const [showNextButton, setShowNextButton] = useState(true);
 
 	const nextId = searchParams.get('next_id');
 	const prevId = searchParams.get('prev_id');
+	const params = new URLSearchParams(searchParams);
+	// if (!params.get('security_change')) params.append('security_change', 'false');
+	const queryString = params.toString();
 
-	const searchTerm = searchParams.get('search') || searchParams.get('term');
-	const moduleParam = searchParams.get('module');
-	const dateFrom = searchParams.get('date_from');
-	const dateTo = searchParams.get('date_to');
-	const actionType = searchParams.getAll('action_type');
-	const buildQueryString = (params: IAuditLogQueryParams): string => {
-		const searchParams = new URLSearchParams();
-
-		Object.entries(params).forEach(([key, value]) => {
-			if (value === undefined || value === null || value === '') return;
-			if (key === 'action_type') {
-				const values = Array.isArray(value) ? value : [String(value)];
-				values.forEach((v) => {
-					if (v !== undefined && v !== null && v !== '') {
-						searchParams.append('action_type', String(v));
-					}
-				});
-
-				return;
-			}
-			searchParams.append(key, String(value));
-		});
-
-		const queryString = searchParams.toString();
-
-		return queryString ? `?${queryString}` : '';
-	};
-
-	const mergedQueryParams = {
-		...queryParams,
-		...(searchTerm && {query: searchTerm}),
-		...(moduleParam && {module: moduleParam}),
-		...(dateFrom && {date_from: dateFrom}),
-		...(dateTo && {date_to: dateTo}),
-		...(actionType?.length ? {action_type: actionType} : {}),
-		...(nextId && {next_id: nextId}),
-		...(prevId && {prev_id: prevId})
-	};
-
-	const queryString = buildQueryString(mergedQueryParams);
-	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}${queryString}`;
+	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}?${queryString}`;
 	const fetchResult = useKbFetch<IAuditLog[]>({
-		url,
-		shouldHitApi
+		url
 	});
 
 	const syncPaginationWithData = () => {

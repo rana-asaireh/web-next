@@ -76,11 +76,6 @@ export interface IUseAuditLogTableProps {
 	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
-export interface IUseAuditLogsParams {
-	queryParams?: IAuditLogQueryParams;
-	shouldHitApi?: boolean;
-}
-
 export interface IUseAuditLogsWithPagination
 	extends IUseKbFetchResponse<IAuditLog[]> {
 	handleNextPage: () => void;
