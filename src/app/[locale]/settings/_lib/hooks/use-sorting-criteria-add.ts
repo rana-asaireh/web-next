@@ -10,7 +10,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SORTING_CRITERIA_LINKS} from '@settings/_lib/constants/api';
 
 export const useSortingCriteriaAdd = (): ISortingCriteriaAdd => {
-	const t = useTranslations();
+	const t = useTranslations('sorting_criteria');
 	const locale = useLocale();
 	const {data: selectedSortingCriteria} = useKbFetch<ISortingCriteriaItem[]>({
 		url: SORTING_CRITERIA_LINKS.GET_SORTING_CRITERIA_API

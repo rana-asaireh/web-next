@@ -24,7 +24,7 @@ export const useSortingCriteriaList = ({
 	const [criteriaItems, setCriteriaItems] = useState<ISortingCriteriaItem[]>(
 		[]
 	);
-	const t = useTranslations();
+	const t = useTranslations('sorting_criteria');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const {data: selectedSortingCriteria} = useKbFetch<ISortingCriteriaItem[]>({
 		url: SORTING_CRITERIA_LINKS.GET_SELECTED_SORTING_CRITERIA_API
@@ -34,14 +34,13 @@ export const useSortingCriteriaList = ({
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'percent',
 			placeholder: t('enter'),
-			validations: [
-				{
-					rule: 'required'
-				}
-			],
+			// validations: [
+			// 	{
+			// 		rule: 'required'
+			// 	}
+			// ],
 			max: 100,
-			min: 0,
-			hideControls: true
+			min: 0
 		}
 	] as InputSchema[];
 	useEffect(() => {
@@ -54,18 +53,19 @@ export const useSortingCriteriaList = ({
 		}
 	}, [criteriaItem, selectedSortingCriteria]);
 
-	const listMethods = useZodForm<ISortingCriteriaItem[]>({
+	const methods = useZodForm<ISortingCriteriaItem[]>({
 		inputSchema: inputListSchema
 	});
+
 	useEffect(() => {
 		if (criteriaItems) {
 			prepareFormData(criteriaItems, local, '');
-			listMethods.reset(criteriaItems);
-			listMethods.clearErrors();
+			methods.reset(criteriaItems);
+			methods.clearErrors();
 		} else {
-			listMethods.reset([]);
+			methods.reset([]);
 		}
-	}, [criteriaItems, local, listMethods]);
+	}, [criteriaItems, local, methods]);
 	const onSubmitList = async (data: ISortingCriteriaItem[]) => {
 		try {
 			await kbFetch(SORTING_CRITERIA_LINKS.GET_SORTING_CRITERIA_API, {
@@ -96,7 +96,7 @@ export const useSortingCriteriaList = ({
 	return {
 		criteriaItems,
 		setCriteriaItems,
-		listMethods,
+		methods,
 		inputListSchema,
 		onSubmitList,
 		deleteItem

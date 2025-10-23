@@ -1,7 +1,7 @@
 import React from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Flex, Grid, GridCol, Text} from '@mantine/core';
-import {ISortingCriteriaListReturns} from '@settings/_lib/models/sorting-criteria.interface';
+import {ISortingCriteriaListProps} from '@settings/_lib/models/sorting-criteria.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbButton, KbCardActionButton} from '@bloovo/web-core/ui';
 import {IconTrash} from '@tabler/icons-react';
@@ -9,15 +9,18 @@ import {FormProvider} from 'react-hook-form';
 import {KbNumber} from '@bloovo/web-core/inputs';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
+import {useSortingCriteriaList} from '@settings/_lib/hooks/use-sorting-criteria-list';
 
 export const SelectedCriteriasList = ({
-	criteriaItems,
-	onSubmitList,
-	listMethods,
-	inputListSchema,
-	deleteItem
-}: ISortingCriteriaListReturns): React.ReactElement => {
+	criteriaItem
+}: ISortingCriteriaListProps): React.ReactElement => {
 	const locale = useLocale();
+	const {criteriaItems, deleteItem, onSubmitList, methods, inputListSchema} =
+		useSortingCriteriaList({criteriaItem});
+
+	// const t=useTranslations('sorting_criteria')
+
+	// const values= methods.watch()
 
 	return (
 		<GridCol span={8} h={'100vh'}>
@@ -31,8 +34,8 @@ export const SelectedCriteriasList = ({
 							<Text>Percent</Text>
 						</GridCol>
 					</Grid>
-					<FormProvider {...listMethods}>
-						<form onSubmit={listMethods.handleSubmit(onSubmitList)}>
+					<FormProvider {...methods}>
+						<form onSubmit={methods.handleSubmit(onSubmitList)}>
 							{criteriaItems?.map((item, index) => (
 								<Grid key={index} gutter={'md'}>
 									<GridCol span={9}>
@@ -57,14 +60,16 @@ export const SelectedCriteriasList = ({
 												m={0}
 												p={0}
 											>
+												{/*<KbInputsRenderer inputSchema={{*/}
+												{/*	...schema,*/}
+												{/*	name: `${item.name}`,*/}
+												{/*	value: item.percent,*/}
+												{/*}}/>*/}
 												<KbNumber
 													schema={{
-														label: schema.label,
-														name: `percent_${item._id}`,
-														placeholder:
-															schema.placeholder,
-														validations:
-															schema.validations
+														...schema,
+														name: `${item._id}`,
+														value: item.percent
 													}}
 													value={item.percent}
 												/>
@@ -89,7 +94,9 @@ export const SelectedCriteriasList = ({
 										type: 'submit',
 										fullWidth: false
 									}}
+									// onClick={listMethods.handleSubmit(onSubmitList)}
 								/>
+								{/*<Button type={'submit'}>save</Button>*/}
 							</Flex>
 						</form>
 					</FormProvider>

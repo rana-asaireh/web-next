@@ -1,5 +1,5 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SORTING_CRITERIA_LINKS} from '@settings/_lib/constants/api';
@@ -24,14 +24,16 @@ export const getAddSortingCriteriaFormSchema = ({
 			searchable: false,
 			options: ({data}) => {
 				return (
-					data?.map?.((role: ISortingCriteriaItem) => ({
-						label: getFieldTranslation({
-							field: role,
-							locale
-						}),
-						value: role?._id,
-						id: role?._id
-					})) || []
+					data?.map?.(
+						(criteria: ISortingCriteriaItem): IKbOption[] => ({
+							label: getFieldTranslation({
+								field: criteria,
+								locale
+							}),
+							value: criteria?._id,
+							id: criteria?._id
+						})
+					) || []
 				);
 			},
 			clearable: true,

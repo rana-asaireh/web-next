@@ -58,5 +58,8 @@
 		"access_requests": "طلب الوصول الإداري",
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
-	}
+	},
+  "sorting_criteria": {
+
+  }
 }

@@ -18,12 +18,15 @@ export interface ISortingCriteriaAdd {
 	onSubmit: SubmitHandler<ISortingCriteriaItem>;
 	criteriaItem?: ISortingCriteriaItem;
 }
+export interface ISortingCriteriaListProps {
+	criteriaItem?: ISortingCriteriaItem;
+}
 export interface ISortingCriteriaListReturns {
 	criteriaItems: ISortingCriteriaItem[];
 	setCriteriaItems: (data: ISortingCriteriaItem[]) => void;
 	deleteItem: ({item}: {item: ISortingCriteriaItem}) => void;
 	onSubmitList: SubmitHandler<ISortingCriteriaItem[]>;
 	inputListSchema: InputSchema[];
-	listMethods: UseFormReturn<ISortingCriteriaItem[]>;
+	methods: UseFormReturn<ISortingCriteriaItem[]>;
 	criteriaItem?: ISortingCriteriaItem;
 }

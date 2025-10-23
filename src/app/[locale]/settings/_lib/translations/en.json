@@ -60,5 +60,8 @@
 		"access_requests": "Admin Access Request",
 		"admin_access_request_accepted": "Admin access request accepted successfully!",
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
-	}
+	},
+  "sorting_criteria": {
+
+  }
 }
