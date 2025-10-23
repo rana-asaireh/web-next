@@ -2,7 +2,6 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
 	InputSchema,
-	IKbPrimaryFiltersSchema,
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
@@ -36,18 +35,24 @@ export const getAuditLogFilterSchema = ({
 }: {
 	isSecurity?: boolean;
 	t: ITranslateFunction;
-}): IKbPrimaryFiltersSchema[] => {
-	const baseFilters: IKbPrimaryFiltersSchema[] = [
+}): InputSchema[] => {
+	const baseFilters: InputSchema[] = [
 		{
 			name: 'date_from',
-			accordianLabel: 'date_from',
+			filterConfig: {
+				accordianLabel: 'date_from',
+				isFilterInput: true
+			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD'
 		},
 		{
 			name: 'date_to',
-			accordianLabel: 'date_to',
+			filterConfig: {
+				accordianLabel: 'date_to',
+				isFilterInput: true
+			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD'
@@ -58,7 +63,10 @@ export const getAuditLogFilterSchema = ({
 	if (!isSecurity) {
 		baseFilters.push({
 			name: 'action_type',
-			accordianLabel: 'action_type',
+			filterConfig: {
+				accordianLabel: 'action_type',
+				isFilterInput: true
+			},
 			inputType: INPUT_TYPE.CHECKBOX,
 			isFilterInput: true,
 			size: 'xs',
