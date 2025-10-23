@@ -43,14 +43,14 @@ export const getAuditLogFilterSchema = ({
 			accordianLabel: 'date_from',
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD'
 		},
 		{
 			name: 'date_to',
 			accordianLabel: 'date_to',
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD'
 		}
 	];
 
