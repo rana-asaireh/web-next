@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import {useLocale} from 'next-intl';
-import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
+import useLookupValues from '@settings/_lib/components/lookups/hooks/use-lookup-values';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {IKbListCardItem, IModalProps, TypeModal} from '@bloovo/web-core/ui';
@@ -11,8 +11,8 @@ import {
 	IUseLookupListWrapperProps,
 	IUseLookupListWrapperReturn
 } from '@settings/_lib/models/lookups.interface';
-import {getSharedLookupItemProps} from '../utils/lookups';
-import {LookupsType} from '../models/lookups.type';
+import {getSharedLookupItemProps} from '@settings/_lib/utils/lookups';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
 /**

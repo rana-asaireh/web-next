@@ -9,12 +9,12 @@ import {
 	ILookups,
 	ILookup,
 	IUseLookupValuesReturn
-} from '../models/lookups.interface';
+} from '@settings/_lib/models/lookups.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import useLookupItemActions from './use-lookup-item-actions';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {LookupsType, LookupsValues} from '../models/lookups.type';
-import {buildLookupUrl} from '../utils/lookups';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {buildLookupUrl} from '@settings/_lib/utils/lookups';
 import {useLookupDraggableItems} from './use-lookup-draggable-items';
 
 /**

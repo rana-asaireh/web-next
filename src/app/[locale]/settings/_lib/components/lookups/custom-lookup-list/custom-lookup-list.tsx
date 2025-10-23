@@ -7,7 +7,7 @@ import {
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
 import LookupsSecondaryListHeader from '../lookups-list-header/lookups-secondary-list-header';
-import {useCountryLookupList} from '@settings/_lib/hooks/use-country-lookup-list';
+import {useCountryLookupList} from '@settings/_lib/components/lookups/hooks/use-country-lookup-list';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {CITIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';

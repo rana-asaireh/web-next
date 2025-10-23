@@ -8,15 +8,18 @@ import {
 	removeEmptyFields,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
-import {generateLookupPayload, revalidateLookupsList} from '../utils/lookups';
+import {
+	generateLookupPayload,
+	revalidateLookupsList
+} from '@settings/_lib/utils/lookups';
 import {
 	ILookup,
 	IUseLookupItemActionsReturn,
 	IUseLookupValuesActionsProps
-} from '../models/lookups.interface';
+} from '@settings/_lib/models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
-import {LookupsType, LookupsValues} from '../models/lookups.type';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 
 const useLookupItemActions = ({
 	item,

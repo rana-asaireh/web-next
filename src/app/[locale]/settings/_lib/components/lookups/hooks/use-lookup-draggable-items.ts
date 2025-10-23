@@ -6,8 +6,8 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {
 	ILookup,
 	IUseLookupDraggableItemsReturn
-} from '../models/lookups.interface';
-import {LookupsType, LookupsValues} from '../models/lookups.type';
+} from '@settings/_lib/models/lookups.interface';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 
 /* =============================================================================
    Hook: useLookupDraggableItems

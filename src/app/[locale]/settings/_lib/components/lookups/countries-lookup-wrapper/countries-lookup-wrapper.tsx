@@ -10,8 +10,8 @@ import {
 } from '@settings/_lib/models/lookups.interface';
 import {SimpleGrid} from '@mantine/core';
 import CustomLookupList from '@settings/_lib/components/lookups/custom-lookup-list/custom-lookup-list';
-import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
-import useCountryDependentLookups from '@settings/_lib/hooks/use-country-dpendent-lookups';
+import useLookupValues from '@settings/_lib/components/lookups/hooks/use-lookup-values';
+import useCountryDependentLookups from '@settings/_lib/components/lookups/hooks/use-country-dpendent-lookups';
 import {
 	CITIES_LOOKUP_KEY,
 	COUNTRIES_LOOKUP_KEY

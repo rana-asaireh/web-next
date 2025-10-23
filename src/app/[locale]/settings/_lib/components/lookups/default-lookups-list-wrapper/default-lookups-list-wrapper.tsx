@@ -6,7 +6,7 @@ import {
 	ILookupListWrapperProps,
 	ILookup
 } from '@settings/_lib/models/lookups.interface';
-import {useLookupListWrapper} from '@settings/_lib/hooks/use-lookup-list-wrapper';
+import {useLookupListWrapper} from '@settings/_lib/components/lookups/hooks/use-lookup-list-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';

@@ -10,11 +10,11 @@ import {
 	IUseLookupListWrapperProps
 } from '@settings/_lib/models/lookups.interface';
 import {useParams} from 'next/navigation';
-import {getSharedLookupItemProps} from '../utils/lookups';
-import {LookupsType} from '../models/lookups.type';
+import {getSharedLookupItemProps} from '@settings/_lib/utils/lookups';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IModalProps, Size, TypeModal} from '@bloovo/web-core/ui';
-import {BASE_LOOKUPS_API_LINK} from '../constants/api';
+import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
 
 export const useCountryLookupList = ({
 	searchParams,

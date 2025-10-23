@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
 import {ILookup} from '@settings/_lib/models/lookups.interface';
-import useLookupValues from '@settings/_lib/hooks/use-lookup-values';
+import useLookupValues from '@settings/_lib/components/lookups/hooks/use-lookup-values';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 

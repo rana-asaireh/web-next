@@ -4,7 +4,7 @@ import {FieldValues, FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ILookupModalDefaultProps} from '@settings/_lib/models/lookups.interface';
-import useLookupItemActions from '@settings/_lib/hooks/use-lookup-item-actions';
+import useLookupItemActions from '@settings/_lib/components/lookups/hooks/use-lookup-item-actions';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {LookupsType} from '@settings/_lib/models/lookups.type';

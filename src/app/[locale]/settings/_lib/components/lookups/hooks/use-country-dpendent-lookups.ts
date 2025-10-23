@@ -11,9 +11,9 @@ import {
 	IUseCountryDependentLookupsReturn,
 	IDependentLookupUrlGeneratingProps
 } from '@settings/_lib/models/lookups.interface';
-import {BASE_LOOKUPS_API_LINK} from '../constants/api';
-import {LookupsType, LookupsValues} from '../models/lookups.type';
-import {COUNTRIES_LOOKUP_KEY} from '../constants/lookups.constant';
+import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {COUNTRIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 
 /**
  * `useCountryDependentLookups`
