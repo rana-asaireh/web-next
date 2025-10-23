@@ -60,6 +60,14 @@
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
 	},
   "sorting_criteria": {
-
+    "select": "اختار",
+    "enter": "ادخل",
+    "select_criteria": "اختر معيار",
+    "criteria": "Criteria",
+    "percent": "النسبة المئويه",
+    "add_items": "إضافة عناصر",
+    "selected_criterias": "المعايير المختارة",
+    "add": "اضافة",
+    "save": "حفظ"
   }
 }

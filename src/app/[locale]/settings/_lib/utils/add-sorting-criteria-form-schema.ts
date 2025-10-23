@@ -18,14 +18,14 @@ export const getAddSortingCriteriaFormSchema = ({
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'name',
-			label: 'Select Criteria',
+			label: t('select_criteria'),
 			placeholder: t('select'),
 			validations: [{rule: 'required'}],
 			searchable: false,
 			options: ({data}) => {
 				return (
 					data?.map?.(
-						(criteria: ISortingCriteriaItem): IKbOption[] => ({
+						(criteria: ISortingCriteriaItem): IKbOption => ({
 							label: getFieldTranslation({
 								field: criteria,
 								locale

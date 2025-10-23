@@ -26,7 +26,9 @@ export const useSortingCriteriaList = ({
 	);
 	const t = useTranslations('sorting_criteria');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
-	const {data: selectedSortingCriteria} = useKbFetch<ISortingCriteriaItem[]>({
+	const {data: selectedSortingCriteria, isLoading} = useKbFetch<
+		ISortingCriteriaItem[]
+	>({
 		url: SORTING_CRITERIA_LINKS.GET_SELECTED_SORTING_CRITERIA_API
 	});
 	const inputListSchema = [
@@ -99,6 +101,7 @@ export const useSortingCriteriaList = ({
 		methods,
 		inputListSchema,
 		onSubmitList,
-		deleteItem
+		deleteItem,
+		isLoading
 	};
 };

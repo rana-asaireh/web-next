@@ -1,11 +1,6 @@
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SubmitHandler, UseFormReturn} from 'react-hook-form';
 
-export interface ISortingCriteriaList {
-	criteriaItems: ISortingCriteriaItem[];
-	setCriteriaItems: (data: ISortingCriteriaItem[]) => void;
-}
-
 export interface ISortingCriteriaItem {
 	name: string;
 	percent: number;
@@ -29,4 +24,5 @@ export interface ISortingCriteriaListReturns {
 	inputListSchema: InputSchema[];
 	methods: UseFormReturn<ISortingCriteriaItem[]>;
 	criteriaItem?: ISortingCriteriaItem;
+	isLoading: boolean;
 }

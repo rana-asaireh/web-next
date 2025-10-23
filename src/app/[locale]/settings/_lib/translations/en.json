@@ -62,6 +62,15 @@
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
 	},
   "sorting_criteria": {
+    "select": "Select",
+    "enter": "Enter",
+    "select_criteria": "Select Criteria",
+    "criteria": "Criteria",
+    "percent": "Percent",
+    "add_items": "Add Items",
+    "selected_criterias": "Selected Criterias",
+    "add": "Add",
+    "save": "save"
 
   }
 }
