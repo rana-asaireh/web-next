@@ -24,7 +24,7 @@ const AuditLogPage = (): React.ReactNode => {
 		canGoNext,
 		canGoPrev,
 		totalDocs
-	} = useAuditLogs();
+	} = useAuditLogs({security_change: false});
 
 	const {
 		isModalOpen,
