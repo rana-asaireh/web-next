@@ -2,12 +2,9 @@ import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-
 import {FieldValues} from 'react-hook-form';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {JOB_STATUS} from '@jobs/_lib/constants/constants';
-import {
-	getFieldTranslation,
-	kbFetch,
-	revalidateByBaseApiKeys
-} from '@bloovo/web-core/utils';
+import {getFieldTranslation, kbFetch} from '@bloovo/web-core/utils';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const submitCreateDraftRequest = async ({
 	data,
