@@ -1,29 +1,30 @@
 'use client';
 
-import {useState, useCallback} from 'react';
+import {useCallback, useState} from 'react';
+import {useDisclosure} from '@mantine/hooks';
+import {downloadFile} from '@bloovo/web-core/utils';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import {
 	IAuditLog,
 	IUseAuditLogChanges
 } from '@settings/_lib/models/audit-log.interface';
-import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log-schema';
-import {downloadFile} from '@bloovo/web-core/utils';
 
 export const useAuditLogChanges = (): IUseAuditLogChanges => {
 	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(
 		null
 	);
-	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [opened, {open, close}] = useDisclosure(false);
 
 	const openModal = useCallback((auditLog: IAuditLog) => {
 		setSelectedAuditLog(auditLog);
-		setIsModalOpen(true);
+		open();
 	}, []);
 
 	const closeModal = useCallback(() => {
 		setSelectedAuditLog(null);
-		setIsModalOpen(false);
+		close();
 	}, []);
 
 	const handleExportFile = async (auditLog: IAuditLog) => {
@@ -50,7 +51,7 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 
 	// Fetch audit log with changes when modal opens (except for EXPORT operations)
 	const shouldFetch =
-		isModalOpen &&
+		opened &&
 		selectedAuditLog &&
 		selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT;
 	const url = shouldFetch
@@ -70,7 +71,7 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 
 	return {
 		selectedAuditLog,
-		isModalOpen,
+		isModalOpen: opened,
 		isLoading,
 		openModal,
 		closeModal,

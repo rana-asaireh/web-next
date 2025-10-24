@@ -25,31 +25,27 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		url
 	});
 
-	const syncPaginationWithData = () => {
-		if (fetchResult.data !== undefined) {
-			if (!fetchResult.data.length) {
-				if (prevId) {
-					const params = new URLSearchParams(searchParams);
-					params.delete('next_id');
-					params.delete('prev_id');
-					router.push(`?${params.toString()}`);
+	const syncPaginationWithData = useCallback(() => {
+		if (!fetchResult?.data) return;
+		if (fetchResult?.data?.length) return setShowNextButton(true);
+		if (prevId) {
+			const params = new URLSearchParams(searchParams);
+			params.delete('next_id');
+			params.delete('prev_id');
+			router.push(`?${params.toString()}`);
 
-					return;
-				} else if (nextId) {
-					setShowNextButton(false);
-					router.back();
+			return;
+		} else if (nextId) {
+			setShowNextButton(false);
+			router.back();
 
-					return;
-				}
-			} else {
-				setShowNextButton(true);
-			}
+			return;
 		}
-	};
+	}, [fetchResult.data, nextId, prevId, searchParams, router]);
 
 	useEffect(() => {
 		syncPaginationWithData();
-	}, [fetchResult.data, nextId, prevId, searchParams, router]);
+	}, [syncPaginationWithData]);
 
 	const handleNextPage = useCallback(() => {
 		if (fetchResult.data && fetchResult.data.length > 0) {

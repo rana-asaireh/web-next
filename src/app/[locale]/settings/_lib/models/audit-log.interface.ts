@@ -17,7 +17,7 @@ export interface IAuditLogChanges {
 }
 
 export interface ILogChangeItem {
-	mode: string;
+	mode: 'added' | 'removed' | 'modified';
 	key: string;
 	indexes: string[] | undefined;
 	before: string | Date | boolean | number | undefined | null;
@@ -32,7 +32,7 @@ export interface IAuditLog {
 	report_file?: string;
 	changes: IAuditLogChanges;
 	user: IAuditLogUser;
-	operation: string;
+	operation: 'CREATE' | 'UPDATE' | 'DELETE' | 'RESTORE' | 'EXPORT';
 	ip: string;
 	created_at: Date;
 	summary?: string;
