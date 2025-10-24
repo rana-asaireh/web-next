@@ -33,7 +33,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 					dateString: new Date(last_login_date),
 					locale: 'en'
 				}) as string)
-				: '--';
+				: '';
 
 			const mfaText = multi_factor_authentication_enabled
 				? t('enabled')
@@ -60,7 +60,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 					key: 'user_email',
 					value: (
 						<KbTruncatedText
-							tooltipText={email || '--'}
+							tooltipText={email || ''}
 							textSchema={{
 								size: '16px',
 								c: 'misc.4',
@@ -68,7 +68,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 								miw: 120
 							}}
 						>
-							{email || '--'}
+							{email || ''}
 						</KbTruncatedText>
 					)
 				},
@@ -92,7 +92,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 					key: 'ip_address',
 					value: (
 						<KbTruncatedText
-							tooltipText={ip || '--'}
+							tooltipText={ip || ''}
 							textSchema={{
 								size: '16px',
 								c: 'misc.4',
@@ -100,7 +100,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 								miw: 120
 							}}
 						>
-							{ip || '--'}
+							{ip || ''}
 						</KbTruncatedText>
 					)
 				},
@@ -108,7 +108,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 					key: 'login_count',
 					value: (
 						<KbTruncatedText
-							tooltipText={`${login_count ?? '--'}`}
+							tooltipText={`${login_count ?? ''}`}
 							textSchema={{
 								size: '16px',
 								c: 'misc.4',
@@ -116,7 +116,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 								miw: 120
 							}}
 						>
-							{login_count ?? '--'}
+							{login_count ?? ''}
 						</KbTruncatedText>
 					)
 				},
@@ -156,7 +156,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 					key: 'changes_summary',
 					value: (
 						<KbTruncatedText
-							tooltipText={summary || '--'}
+							tooltipText={summary || ''}
 							textSchema={{
 								size: '16px',
 								c: 'misc.4',
@@ -164,7 +164,7 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 								miw: 120
 							}}
 						>
-							{summary || '--'}
+							{summary || ''}
 						</KbTruncatedText>
 					)
 				},

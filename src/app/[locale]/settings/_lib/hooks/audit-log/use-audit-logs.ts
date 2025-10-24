@@ -5,94 +5,69 @@ import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IAuditLog,
-	IAuditLogQueryParams,
-	IUseAuditLogsParams,
 	IUseAuditLogsWithPagination
 } from '@settings/_lib/models/audit-log.interface';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 
 export const useAuditLogs = ({
-	queryParams = {},
-	shouldHitApi = true
-}: IUseAuditLogsParams = {}): IUseAuditLogsWithPagination => {
+	security_change
+}: {
+	security_change: boolean;
+}): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const [showNextButton, setShowNextButton] = useState(true);
+	const [isSyncingPagination, setIsSyncingPagination] = useState(false);
 
 	const nextId = searchParams.get('next_id');
 	const prevId = searchParams.get('prev_id');
+	const params = new URLSearchParams(searchParams);
+	const queryString = params.toString();
 
-	const searchTerm = searchParams.get('search') || searchParams.get('term');
-	const moduleParam = searchParams.get('module');
-	const dateFrom = searchParams.get('date_from');
-	const dateTo = searchParams.get('date_to');
-	const actionType = searchParams.getAll('action_type');
-	const buildQueryString = (params: IAuditLogQueryParams): string => {
-		const searchParams = new URLSearchParams();
-
-		Object.entries(params).forEach(([key, value]) => {
-			if (value === undefined || value === null || value === '') return;
-			if (key === 'action_type') {
-				const values = Array.isArray(value) ? value : [String(value)];
-				values.forEach((v) => {
-					if (v !== undefined && v !== null && v !== '') {
-						searchParams.append('action_type', String(v));
-					}
-				});
-
-				return;
-			}
-			searchParams.append(key, String(value));
-		});
-
-		const queryString = searchParams.toString();
-
-		return queryString ? `?${queryString}` : '';
-	};
-
-	const mergedQueryParams = {
-		...queryParams,
-		...(searchTerm && {query: searchTerm}),
-		...(moduleParam && {module: moduleParam}),
-		...(dateFrom && {date_from: dateFrom}),
-		...(dateTo && {date_to: dateTo}),
-		...(actionType?.length ? {action_type: actionType} : {}),
-		...(nextId && {next_id: nextId}),
-		...(prevId && {prev_id: prevId})
-	};
-
-	const queryString = buildQueryString(mergedQueryParams);
-	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}${queryString}`;
+	const url = security_change
+		? `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS_SECURITY}?${queryString}`
+		: `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}?${queryString}`;
 	const fetchResult = useKbFetch<IAuditLog[]>({
-		url,
-		shouldHitApi
+		url
 	});
 
-	const syncPaginationWithData = () => {
-		if (fetchResult.data !== undefined) {
-			if (!fetchResult.data.length) {
-				if (prevId) {
-					const params = new URLSearchParams(searchParams);
-					params.delete('next_id');
-					params.delete('prev_id');
-					router.push(`?${params.toString()}`);
+	const syncPaginationWithData = useCallback(() => {
+		if (!fetchResult?.data) return;
+		if (fetchResult?.data?.length) return setShowNextButton(true);
+		if (prevId) {
+			const params = new URLSearchParams(searchParams);
+			params.delete('next_id');
+			params.delete('prev_id');
+			setIsSyncingPagination(true);
+			router.push(`?${params.toString()}`);
 
-					return;
-				} else if (nextId) {
-					setShowNextButton(false);
-					router.back();
+			return;
+		} else if (nextId) {
+			setShowNextButton(false);
+			setIsSyncingPagination(true);
+			router.back();
 
-					return;
-				}
-			} else {
-				setShowNextButton(true);
-			}
+			return;
 		}
-	};
+	}, [fetchResult.data, nextId, prevId, searchParams, router]);
 
 	useEffect(() => {
 		syncPaginationWithData();
-	}, [fetchResult.data, nextId, prevId, searchParams, router]);
+	}, [syncPaginationWithData]);
+
+	// Stop showing empty state flicker while pagination self-corrects
+	useEffect(() => {
+		if (fetchResult?.data && fetchResult.data.length > 0) {
+			setIsSyncingPagination(false);
+		}
+	}, [fetchResult.data]);
+
+	useEffect(() => {
+		// When pagination params are cleared, end syncing state
+		if (!nextId && !prevId) {
+			setIsSyncingPagination(false);
+		}
+	}, [nextId, prevId]);
 
 	const handleNextPage = useCallback(() => {
 		if (fetchResult.data && fetchResult.data.length > 0) {
@@ -129,12 +104,19 @@ export const useAuditLogs = ({
 		Boolean(nextId || prevId) &&
 		Boolean(fetchResult.data && fetchResult.data.length > 0);
 
+	// using next_id and prev_id to handle pagination
+	const totalDocs = fetchResult?.data?.length || 0;
+	// Keep loading state true while adjusting pagination to avoid brief empty state
+	const isLoading = Boolean(fetchResult.isLoading || isSyncingPagination);
+
 	return {
 		...fetchResult,
+		isLoading,
 		handleNextPage,
 		handlePrevPage,
 		canGoNext,
 		canGoPrev,
-		resetPagination
+		resetPagination,
+		totalDocs
 	};
 };

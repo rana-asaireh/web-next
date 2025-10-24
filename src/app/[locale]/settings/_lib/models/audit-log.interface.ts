@@ -17,7 +17,7 @@ export interface IAuditLogChanges {
 }
 
 export interface ILogChangeItem {
-	mode: string;
+	mode: 'added' | 'removed' | 'modified';
 	key: string;
 	indexes: string[] | undefined;
 	before: string | Date | boolean | number | undefined | null;
@@ -32,7 +32,7 @@ export interface IAuditLog {
 	report_file?: string;
 	changes: IAuditLogChanges;
 	user: IAuditLogUser;
-	operation: string;
+	operation: 'CREATE' | 'UPDATE' | 'DELETE' | 'RESTORE' | 'EXPORT';
 	ip: string;
 	created_at: Date;
 	summary?: string;
@@ -76,11 +76,6 @@ export interface IUseAuditLogTableProps {
 	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
-export interface IUseAuditLogsParams {
-	queryParams?: IAuditLogQueryParams;
-	shouldHitApi?: boolean;
-}
-
 export interface IUseAuditLogsWithPagination
 	extends IUseKbFetchResponse<IAuditLog[]> {
 	handleNextPage: () => void;
@@ -88,6 +83,7 @@ export interface IUseAuditLogsWithPagination
 	canGoNext: boolean;
 	canGoPrev: boolean;
 	resetPagination: () => void;
+	totalDocs: number;
 }
 export interface IAuditLogChangesBodyProps {
 	isLoading: boolean;
@@ -124,3 +120,12 @@ export interface IAuditLogTableProps {
 	isLoading?: boolean;
 	onViewChanges?: (auditLog: IAuditLog) => void;
 }
+
+export type BeforeAfter = string | Date | boolean | number | undefined | null;
+
+export type IChangeMaps = {
+	before: {[key: string]: BeforeAfter};
+	after: {[key: string]: BeforeAfter};
+};
+
+export type ChangeMode = 'added' | 'removed' | 'modified' | 'skip';

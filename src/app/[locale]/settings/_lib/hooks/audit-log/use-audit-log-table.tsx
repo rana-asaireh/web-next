@@ -5,7 +5,7 @@ import {
 } from '@settings/_lib/models/audit-log.interface';
 import {IKbTableHead} from '@bloovo/web-core/ui';
 import {formatDate, getMeridiemTime} from '@bloovo/web-core/utils';
-import {getAuditLogTableHeaderSchema} from '../../utils/audit-log-schema';
+import {getAuditLogTableHeaderSchema} from '@settings/_lib/utils/audit-log-schema';
 
 export const useAuditLogTable = ({
 	data,

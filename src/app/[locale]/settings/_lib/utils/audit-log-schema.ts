@@ -2,7 +2,6 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
 	InputSchema,
-	IKbPrimaryFiltersSchema,
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
@@ -15,8 +14,6 @@ export const AUDIT_ACTION_TYPE = {
 	RESTORE: 'RESTORE',
 	EXPORT: 'EXPORT'
 };
-
-// Audit module options will be fetched dynamically from API
 
 export const getAuditLogSearchSchema = ({
 	t
@@ -31,34 +28,37 @@ export const getAuditLogSearchSchema = ({
 };
 
 export const getAuditLogFilterSchema = ({
-	isSecurity = false,
 	t
 }: {
-	isSecurity?: boolean;
 	t: ITranslateFunction;
-}): IKbPrimaryFiltersSchema[] => {
-	const baseFilters: IKbPrimaryFiltersSchema[] = [
+}): InputSchema[] => {
+	return [
 		{
 			name: 'date_from',
-			accordianLabel: 'date_from',
+			filterConfig: {
+				accordianLabel: 'date_from',
+				isFilterInput: true
+			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD'
 		},
 		{
 			name: 'date_to',
-			accordianLabel: 'date_to',
+			filterConfig: {
+				accordianLabel: 'date_to',
+				isFilterInput: true
+			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputFormatPattern: 'YYYY-MM-DD'
-		}
-	];
-
-	// Add action_type filter only if not security variant
-	if (!isSecurity) {
-		baseFilters.push({
+			outputDateFormatPattern: 'YYYY-MM-DD'
+		},
+		{
 			name: 'action_type',
-			accordianLabel: 'action_type',
+			filterConfig: {
+				accordianLabel: 'action_type',
+				isFilterInput: true
+			},
 			inputType: INPUT_TYPE.CHECKBOX,
 			isFilterInput: true,
 			size: 'xs',
@@ -70,10 +70,33 @@ export const getAuditLogFilterSchema = ({
 					value: actionType
 				})
 			)
-		});
-	}
+		}
+	];
+};
 
-	return baseFilters;
+export const getSecurityAuditLogFilterSchema = (): InputSchema[] => {
+	return [
+		{
+			name: 'date_from',
+			filterConfig: {
+				accordianLabel: 'date_from',
+				isFilterInput: true
+			},
+			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD'
+		},
+		{
+			name: 'date_to',
+			filterConfig: {
+				accordianLabel: 'date_to',
+				isFilterInput: true
+			},
+			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD'
+		}
+	];
 };
 
 export const getAuditLogTableHeaderSchema = ({

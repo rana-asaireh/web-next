@@ -16,25 +16,29 @@ const AuditLogPagination: React.FC<IAuditLogPaginationProps> = ({
 
 	return (
 		<Flex justify="flex-end" gap="md">
-			<KbButton
-				schema={{
-					variant: 'light',
-					disabled: !canGoPrev || isLoading,
-					label: t('previous'),
-					fullWidth: false
-				}}
-				onClick={onPrev}
-			/>
+			{canGoPrev && (
+				<KbButton
+					schema={{
+						variant: 'light',
+						disabled: isLoading,
+						label: t('previous'),
+						fullWidth: false
+					}}
+					onClick={onPrev}
+				/>
+			)}
 
-			<KbButton
-				schema={{
-					variant: 'filled',
-					disabled: !canGoNext || isLoading,
-					label: t('next'),
-					fullWidth: false
-				}}
-				onClick={onNext}
-			/>
+			{canGoNext && (
+				<KbButton
+					schema={{
+						variant: 'filled',
+						disabled: isLoading,
+						label: t('next'),
+						fullWidth: false
+					}}
+					onClick={onNext}
+				/>
+			)}
 		</Flex>
 	);
 };

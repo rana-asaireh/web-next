@@ -6,15 +6,13 @@ import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warni
 import AuditLogChangesModal from '@settings/_lib/components/audit-log/audit-log-changes-modal';
 import {KbTableLoading} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
-import {useTranslations} from 'next-intl';
-import {getAuditLogFilterSchema} from '@settings/_lib/utils/audit-log-schema';
+import {getSecurityAuditLogFilterSchema} from '@settings/_lib/utils/audit-log-schema';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
 import SecurityAuditLogTable from '@settings/_lib/components/audit-log/security-audit-log-table';
 import {useAuditLogChanges} from '@settings/_lib/hooks/audit-log/use-audit-log-changes';
 
 const SecurityAuditLogPage = (): React.ReactNode => {
-	const t = useTranslations('audit_log');
 	const {
 		data: auditLogs,
 		isLoading,
@@ -23,11 +21,7 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 		handlePrevPage,
 		canGoNext,
 		canGoPrev
-	} = useAuditLogs({
-		queryParams: {
-			security_change: true
-		}
-	});
+	} = useAuditLogs({security_change: true});
 
 	const {
 		isModalOpen,
@@ -49,11 +43,8 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 				error={error}
 				totalDocs={totalDocs}
 				filterSchemaProps={{
-					filterSchema: getAuditLogFilterSchema({
-						isSecurity: true,
-						t
-					}),
-					apiLink: AUDIT_LOG_LINKS.GET_AUDIT_LOGS
+					filterSchema: getSecurityAuditLogFilterSchema(),
+					apiLink: AUDIT_LOG_LINKS.GET_AUDIT_LOGS_SECURITY
 				}}
 				contentLoading={<KbTableLoading />}
 				numberOfRightActions={0}

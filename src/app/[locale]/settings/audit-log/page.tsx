@@ -1,17 +1,17 @@
 'use client';
 
-import {useAuditLogs} from '../_lib/hooks/audit-log/use-audit-logs';
-import {useAuditLogChanges} from '../_lib/hooks/audit-log/use-audit-log-changes';
+import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
+import {useAuditLogChanges} from '@settings/_lib/hooks/audit-log/use-audit-log-changes';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import AuditLogTable from '../_lib/components/audit-log/audit-log-table';
-import AuditLogWarning from '../_lib/components/audit-log/audit-log-warning';
-import AuditLogChangesModal from '../_lib/components/audit-log/audit-log-changes-modal';
+import AuditLogTable from '@settings/_lib/components/audit-log/audit-log-table';
+import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warning';
+import AuditLogChangesModal from '@settings/_lib/components/audit-log/audit-log-changes-modal';
 import {KbTableLoading} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {getAuditLogFilterSchema} from '../_lib/utils/audit-log-schema';
-import {AUDIT_LOG_LINKS} from '../_lib/constants/api';
-import AuditLogPagination from '../_lib/components/audit-log/audit-log-pagination';
+import {getAuditLogFilterSchema} from '@settings/_lib/utils/audit-log-schema';
+import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
+import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
 
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
@@ -22,12 +22,9 @@ const AuditLogPage = (): React.ReactNode => {
 		handleNextPage,
 		handlePrevPage,
 		canGoNext,
-		canGoPrev
-	} = useAuditLogs({
-		queryParams: {
-			security_change: false
-		}
-	});
+		canGoPrev,
+		totalDocs
+	} = useAuditLogs();
 
 	const {
 		isModalOpen,
@@ -37,26 +34,23 @@ const AuditLogPage = (): React.ReactNode => {
 		handleViewChanges
 	} = useAuditLogChanges();
 
-	// using next_id and prev_id to handle pagination
-	const totalDocs = auditLogs?.length || 0;
-
 	return (
 		<>
 			<KbPrimaryListLayout
 				isLoading={isLoading}
-				page={1}
-				pages={1}
 				error={error}
 				totalDocs={totalDocs}
 				filterSchemaProps={{
 					filterSchema: getAuditLogFilterSchema({
-						isSecurity: false,
 						t
 					}),
-					apiLink: AUDIT_LOG_LINKS.GET_AUDIT_LOGS
+					apiLink: `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}`
 				}}
 				contentLoading={<KbTableLoading />}
 				numberOfRightActions={0}
+				searchCustomConfigs={{
+					customSearchKey: 'query'
+				}}
 			>
 				<Stack gap="md">
 					{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
