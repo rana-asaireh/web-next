@@ -13,11 +13,11 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const [showNextButton, setShowNextButton] = useState(true);
+	const [isSyncingPagination, setIsSyncingPagination] = useState(false);
 
 	const nextId = searchParams.get('next_id');
 	const prevId = searchParams.get('prev_id');
 	const params = new URLSearchParams(searchParams);
-	// if (!params.get('security_change')) params.append('security_change', 'false');
 	const queryString = params.toString();
 
 	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}?${queryString}`;
@@ -32,11 +32,13 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 			const params = new URLSearchParams(searchParams);
 			params.delete('next_id');
 			params.delete('prev_id');
+			setIsSyncingPagination(true);
 			router.push(`?${params.toString()}`);
 
 			return;
 		} else if (nextId) {
 			setShowNextButton(false);
+			setIsSyncingPagination(true);
 			router.back();
 
 			return;
@@ -46,6 +48,20 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	useEffect(() => {
 		syncPaginationWithData();
 	}, [syncPaginationWithData]);
+
+	// Stop showing empty state flicker while pagination self-corrects
+	useEffect(() => {
+		if (fetchResult?.data && fetchResult.data.length > 0) {
+			setIsSyncingPagination(false);
+		}
+	}, [fetchResult.data]);
+
+	useEffect(() => {
+		// When pagination params are cleared, end syncing state
+		if (!nextId && !prevId) {
+			setIsSyncingPagination(false);
+		}
+	}, [nextId, prevId]);
 
 	const handleNextPage = useCallback(() => {
 		if (fetchResult.data && fetchResult.data.length > 0) {
@@ -82,12 +98,19 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		Boolean(nextId || prevId) &&
 		Boolean(fetchResult.data && fetchResult.data.length > 0);
 
+	// using next_id and prev_id to handle pagination
+	const totalDocs = fetchResult?.data?.length || 0;
+	// Keep loading state true while adjusting pagination to avoid brief empty state
+	const isLoading = Boolean(fetchResult.isLoading || isSyncingPagination);
+
 	return {
 		...fetchResult,
+		isLoading,
 		handleNextPage,
 		handlePrevPage,
 		canGoNext,
 		canGoPrev,
-		resetPagination
+		resetPagination,
+		totalDocs
 	};
 };

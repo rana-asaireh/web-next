@@ -2,11 +2,10 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {KbModal} from '@bloovo/web-core/ui';
 import {IAuditLogChangesModalProps} from '@settings/_lib/models/audit-log.interface';
 import {useAuditLogChangesModal} from '@settings/_lib/hooks/audit-log/use-audit-log-changes-modal';
-import AuditLogChangesModalFooter from './audit-log-changes-modal-footer';
 import AuditLogChangesBody from './audit-log-changes-body';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 	opened,
@@ -27,9 +26,7 @@ const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 			modalSchema={{
 				title: t('changes'),
 				size: 'lg',
-				footer: () => (
-					<AuditLogChangesModalFooter onCloseModal={onClose} />
-				)
+				type: 'info'
 			}}
 		>
 			<AuditLogChangesBody

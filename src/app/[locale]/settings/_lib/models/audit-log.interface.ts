@@ -83,6 +83,7 @@ export interface IUseAuditLogsWithPagination
 	canGoNext: boolean;
 	canGoPrev: boolean;
 	resetPagination: () => void;
+	totalDocs: number;
 }
 export interface IAuditLogChangesBodyProps {
 	isLoading: boolean;
@@ -119,3 +120,12 @@ export interface IAuditLogTableProps {
 	isLoading?: boolean;
 	onViewChanges?: (auditLog: IAuditLog) => void;
 }
+
+export type BeforeAfter = string | Date | boolean | number | undefined | null;
+
+export type IChangeMaps = {
+	before: {[key: string]: BeforeAfter};
+	after: {[key: string]: BeforeAfter};
+};
+
+export type ChangeMode = 'added' | 'removed' | 'modified' | 'skip';

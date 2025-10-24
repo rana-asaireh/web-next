@@ -15,8 +15,6 @@ export const AUDIT_ACTION_TYPE = {
 	EXPORT: 'EXPORT'
 };
 
-// Audit module options will be fetched dynamically from API
-
 export const getAuditLogSearchSchema = ({
 	t
 }: {
@@ -30,13 +28,11 @@ export const getAuditLogSearchSchema = ({
 };
 
 export const getAuditLogFilterSchema = ({
-	isSecurity = false,
 	t
 }: {
-	isSecurity?: boolean;
 	t: ITranslateFunction;
 }): InputSchema[] => {
-	const baseFilters: InputSchema[] = [
+	return [
 		{
 			name: 'date_from',
 			filterConfig: {
@@ -56,12 +52,8 @@ export const getAuditLogFilterSchema = ({
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD'
-		}
-	];
-
-	// Add action_type filter only if not security variant
-	if (!isSecurity) {
-		baseFilters.push({
+		},
+		{
 			name: 'action_type',
 			filterConfig: {
 				accordianLabel: 'action_type',
@@ -78,10 +70,8 @@ export const getAuditLogFilterSchema = ({
 					value: actionType
 				})
 			)
-		});
-	}
-
-	return baseFilters;
+		}
+	];
 };
 
 export const getAuditLogTableHeaderSchema = ({

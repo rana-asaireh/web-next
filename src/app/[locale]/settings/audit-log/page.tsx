@@ -22,7 +22,8 @@ const AuditLogPage = (): React.ReactNode => {
 		handleNextPage,
 		handlePrevPage,
 		canGoNext,
-		canGoPrev
+		canGoPrev,
+		totalDocs
 	} = useAuditLogs();
 
 	const {
@@ -33,9 +34,6 @@ const AuditLogPage = (): React.ReactNode => {
 		handleViewChanges
 	} = useAuditLogChanges();
 
-	// using next_id and prev_id to handle pagination
-	const totalDocs = auditLogs?.length || 0;
-
 	return (
 		<>
 			<KbPrimaryListLayout
@@ -44,7 +42,6 @@ const AuditLogPage = (): React.ReactNode => {
 				totalDocs={totalDocs}
 				filterSchemaProps={{
 					filterSchema: getAuditLogFilterSchema({
-						isSecurity: false,
 						t
 					}),
 					apiLink: `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}`
