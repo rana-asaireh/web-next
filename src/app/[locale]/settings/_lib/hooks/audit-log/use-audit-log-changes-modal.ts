@@ -14,15 +14,20 @@ import {buildAuditLogChangeItems} from '@settings/_lib/utils/audit-log-changes-h
  * @returns An object containing the computed modelChanges list.
  */
 export const useAuditLogChangesModal = ({
-	auditLog
+	auditLog,
+	locale
 }: {
 	auditLog: IAuditLog | null;
+	locale: string;
 }): {modelChanges: ILogChangeItem[]} => {
 	const [modelChanges, setModelChanges] = useState<ILogChangeItem[]>([]);
 
 	useEffect(() => {
 		if (auditLog?.changes) {
-			const formatted = buildAuditLogChangeItems(auditLog.changes);
+			const formatted = buildAuditLogChangeItems(
+				auditLog.changes,
+				locale
+			);
 			setModelChanges(formatted);
 		} else {
 			setModelChanges([]);

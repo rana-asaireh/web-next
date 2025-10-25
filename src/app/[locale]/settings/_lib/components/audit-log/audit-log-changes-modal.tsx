@@ -6,6 +6,7 @@ import {IAuditLogChangesModalProps} from '@settings/_lib/models/audit-log.interf
 import {useAuditLogChangesModal} from '@settings/_lib/hooks/audit-log/use-audit-log-changes-modal';
 import AuditLogChangesBody from './audit-log-changes-body';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {useLocale} from 'next-intl';
 
 const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 	opened,
@@ -15,7 +16,8 @@ const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 	allowedUserTypes
 }) => {
 	const t = useTranslations('audit_log');
-	const {modelChanges} = useAuditLogChangesModal({auditLog});
+	const locale = useLocale();
+	const {modelChanges} = useAuditLogChangesModal({auditLog, locale});
 
 	return (
 		<KbModal

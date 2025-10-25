@@ -1,5 +1,5 @@
 import {
-	formatDate,
+	formatDateTime,
 	isNullable,
 	isValidDateString
 } from '@bloovo/web-core/utils';
@@ -60,7 +60,8 @@ const determineChangeMode = (
  * @returns Array of normalized log change items.
  */
 export const buildAuditLogChangeItems = (
-	changeMap: IAuditLogChangeMaps
+	changeMap: IAuditLogChangeMaps,
+	locale: string
 ): ILogChangeItem[] => {
 	const previousState = changeMap.before ?? {};
 	const nextState = changeMap.after ?? {};
@@ -82,8 +83,8 @@ export const buildAuditLogChangeItems = (
 		changeItems.push({
 			mode,
 			key: sanitizeFieldKey(rawFieldKey),
-			before: normalizeDateLikeValue(previousValue),
-			after: normalizeDateLikeValue(nextValue),
+			before: normalizeDateLikeValue(previousValue, locale),
+			after: normalizeDateLikeValue(nextValue, locale),
 			indexes: indices
 		});
 	}
@@ -97,13 +98,22 @@ export const buildAuditLogChangeItems = (
  * @returns Formatted date string or the original value.
  */
 export const normalizeDateLikeValue = (
-	value: AuditLogFieldValue
+	value: AuditLogFieldValue,
+	locale: string
 ): AuditLogFieldValue => {
 	if (typeof value === 'string' && isValidDateString({dateString: value})) {
-		return formatDate({dateString: value, locale: 'en'});
+		const date = new Date(value);
+
+		return formatDateTime({
+			locale: locale.toUpperCase() as 'EN' | 'AR',
+			date
+		});
 	}
 	if (value instanceof Date) {
-		return formatDate({dateString: value, locale: 'en'});
+		return formatDateTime({
+			locale: locale.toUpperCase() as 'EN' | 'AR',
+			date: value
+		});
 	}
 
 	return value;

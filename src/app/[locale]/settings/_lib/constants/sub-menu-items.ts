@@ -484,7 +484,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('audit_log_security_settings'),
-			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY,
+			route: SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditSecuritySettingsPage({
 				user

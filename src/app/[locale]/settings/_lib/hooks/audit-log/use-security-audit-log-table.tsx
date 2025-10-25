@@ -3,9 +3,10 @@ import {
 	IUseAuditLogTable,
 	IUseAuditLogTableProps
 } from '@settings/_lib/models/audit-log.interface';
-import {IKbTableHead} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 import {formatDate, getMeridiemTime} from '@bloovo/web-core/utils';
 import {getSecurityAuditLogTableHeaderSchema} from '../../utils/audit-log-schema';
+import {getSecurityAuditLogTableRowSchema} from '@settings/_lib/utils/security-audit-log-table-row-schema';
 
 export const useSecurityAuditLogTable = ({
 	data,
@@ -46,7 +47,7 @@ export const useSecurityAuditLogTable = ({
 					dateString: auditLog.created_at.toString(),
 					locale
 				})
-				: '--';
+				: '';
 
 			const handleViewChanges = () => {
 				if (onViewChanges) {
@@ -62,9 +63,16 @@ export const useSecurityAuditLogTable = ({
 			};
 		}) || [];
 
+	const tableRows: IKbTableBodyRow = getSecurityAuditLogTableRowSchema({
+		processedData,
+		t,
+		locale
+	});
+
 	return {
 		tableHead,
 		processedData,
+		tableRows,
 		t,
 		locale
 	};
