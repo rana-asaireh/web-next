@@ -1,5 +1,5 @@
 import {ITranslateFunction, IUseKbFetchResponse} from '@bloovo/web-core/models';
-import {IKbTableHead} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 
 export interface IAuditLogUser {
 	_id: string;
@@ -57,6 +57,7 @@ export interface IUseAuditLogTable {
 		moduleName: string;
 		handleViewChanges: () => void;
 	}[];
+	tableRows: IKbTableBodyRow;
 	t: ITranslateFunction;
 	locale: string;
 }
@@ -135,3 +136,10 @@ export interface IAuditLogChangeMaps {
 }
 
 export type AuditLogChangeMode = 'added' | 'removed' | 'modified' | 'skip';
+
+export interface IAuditLogTableRowProcessedData {
+	auditLog: IAuditLog;
+	formattedDate: string;
+	moduleName: string;
+	handleViewChanges: () => void;
+}
