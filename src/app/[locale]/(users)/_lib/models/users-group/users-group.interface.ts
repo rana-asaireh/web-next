@@ -1,7 +1,7 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
-import {Role} from './user-data.interface';
 import {FieldValues} from 'react-hook-form';
 import {ActionsType} from './users-group.types';
+import {Role} from '../user-data.interface';
 
 /**
  * Interface for useUserGroupForm hook return value

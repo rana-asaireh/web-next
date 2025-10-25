@@ -7,10 +7,10 @@ import {
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {IUseUserGroupActionsReturn} from '@users/_lib/models/users-group.interface';
 import {USERS_GROUP_APIS} from '@users/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {ActionsType} from '@users/_lib/models/users-group.types';
+import {IUseUserGroupActionsReturn} from '@users/_lib/models/users-group/users-group.interface';
+import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
 /**
  * Hook for managing user group actions like create, update, delete, and restore.
