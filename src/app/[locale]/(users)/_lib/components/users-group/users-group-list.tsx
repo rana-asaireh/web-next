@@ -2,11 +2,11 @@ import React from 'react';
 import {useSearchParams} from 'next/navigation';
 import {SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {IUserGroup} from '@users/_lib/models/users-group.interface';
 import {UserGroupItem} from './users-group-item';
 import {UserGroupModal} from './users-group-modal';
-import useUsersGroupList from '@/app/[locale]/(users)/_lib/components/users-group/hooks/use-users-group-list';
+import useUsersGroupList from '@users/_lib/hooks/users-group/use-users-group-list';
 import {UsersGroupHeaderSecondaryChildren} from './users-group-header-secoundary-children';
+import {IUserGroup} from '@users/_lib/models/users-group/users-group.interface';
 
 const UsersGroupList = (): React.ReactNode => {
 	const searchParams = useSearchParams();

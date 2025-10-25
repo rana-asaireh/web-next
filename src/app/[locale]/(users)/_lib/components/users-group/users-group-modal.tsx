@@ -1,16 +1,16 @@
 import {useTranslations} from 'next-intl';
-import {IUserGroupModalProps} from '@/app/[locale]/(users)/_lib/models/users-group.interface';
 import {UserGroupForm} from './users-group-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useUserGroupForm} from '@/app/[locale]/(users)/_lib/components/users-group/hooks/use-users-group-form';
+import {useUserGroupForm} from '@users/_lib/hooks/users-group/use-users-group-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ReactNode} from 'react';
 import {
 	getUserGroupModalSchema,
 	getUsersGroupInputSchema
-} from '@users/_lib/utils/users-group';
+} from '@users/_lib/utils/users-group/users-group';
 import {USERS_GROUP_PERMISSIONS} from '@settings/_lib/permissions/settings.users-group.permissions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {IUserGroupModalProps} from '@users/_lib/models/users-group/users-group.interface';
 
 export const UserGroupModal = ({
 	modalState,

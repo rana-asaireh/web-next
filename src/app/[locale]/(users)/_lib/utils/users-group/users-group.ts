@@ -3,10 +3,10 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, IKbModalSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS, USER_ROLES_APIS} from '@users/_lib/constants/apis';
-import {IUserGroupAdmin} from '../models/users-group.interface';
-import {Role} from '../models/user-data.interface';
+import {Role} from '@users/_lib/models/user-data.interface';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {Locale} from '@/i18n/i18n-config';
+import {IUserGroupAdmin} from '@users/_lib/models/users-group/users-group.interface';
 
 export const getUsersGroupInputSchema = ({
 	t,
