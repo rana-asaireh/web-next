@@ -121,11 +121,17 @@ export interface IAuditLogTableProps {
 	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
-export type BeforeAfter = string | Date | boolean | number | undefined | null;
+export type AuditLogFieldValue =
+	| string
+	| Date
+	| boolean
+	| number
+	| undefined
+	| null;
 
-export type IChangeMaps = {
-	before: {[key: string]: BeforeAfter};
-	after: {[key: string]: BeforeAfter};
-};
+export interface IAuditLogChangeMaps {
+	before: {[key: string]: AuditLogFieldValue};
+	after: {[key: string]: AuditLogFieldValue};
+}
 
-export type ChangeMode = 'added' | 'removed' | 'modified' | 'skip';
+export type AuditLogChangeMode = 'added' | 'removed' | 'modified' | 'skip';

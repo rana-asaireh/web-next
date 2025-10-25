@@ -6,9 +6,9 @@ import {
 import {ILogChangeItem} from '@settings/_lib/models/audit-log.interface';
 
 import {
-	IChangeMaps,
-	ChangeMode,
-	BeforeAfter
+	IAuditLogChangeMaps,
+	AuditLogChangeMode,
+	AuditLogFieldValue
 } from '@settings/_lib/models/audit-log.interface';
 
 /**
@@ -36,12 +36,12 @@ const extractNumericSuffixes = (fieldKey: string): string[] | undefined =>
  *
  * @param previousValue - Before value.
  * @param nextValue - After value.
- * @returns ChangeMode classification.
+ * @returns AuditLogChangeMode classification.
  */
 const determineChangeMode = (
-	previousValue: BeforeAfter,
-	nextValue: BeforeAfter
-): ChangeMode => {
+	previousValue: AuditLogFieldValue,
+	nextValue: AuditLogFieldValue
+): AuditLogChangeMode => {
 	const wasNullish = isNullable({value: previousValue});
 	const isNowNullish = isNullable({value: nextValue});
 
@@ -60,7 +60,7 @@ const determineChangeMode = (
  * @returns Array of normalized log change items.
  */
 export const buildAuditLogChangeItems = (
-	changeMap: IChangeMaps
+	changeMap: IAuditLogChangeMaps
 ): ILogChangeItem[] => {
 	const previousState = changeMap.before ?? {};
 	const nextState = changeMap.after ?? {};
@@ -96,7 +96,9 @@ export const buildAuditLogChangeItems = (
  * @param value - Input value to normalize.
  * @returns Formatted date string or the original value.
  */
-export const normalizeDateLikeValue = (value: BeforeAfter): BeforeAfter => {
+export const normalizeDateLikeValue = (
+	value: AuditLogFieldValue
+): AuditLogFieldValue => {
 	if (typeof value === 'string' && isValidDateString({dateString: value})) {
 		return formatDate({dateString: value, locale: 'en'});
 	}
