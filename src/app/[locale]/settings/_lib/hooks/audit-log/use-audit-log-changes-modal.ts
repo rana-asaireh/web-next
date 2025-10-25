@@ -5,8 +5,14 @@ import {
 	IAuditLog,
 	ILogChangeItem
 } from '@settings/_lib/models/audit-log.interface';
-import {buildModelChanges} from '@settings/_lib/utils/audit-log-changes-helpers';
+import {buildAuditLogChangeItems} from '@settings/_lib/utils/audit-log-changes-helpers';
 
+/**
+ * Derives and memoizes formatted change items for a given audit log to be displayed in a modal.
+ *
+ * @param auditLog - The selected audit log entry or null.
+ * @returns An object containing the computed modelChanges list.
+ */
 export const useAuditLogChangesModal = ({
 	auditLog
 }: {
@@ -16,7 +22,7 @@ export const useAuditLogChangesModal = ({
 
 	useEffect(() => {
 		if (auditLog?.changes) {
-			const formatted = buildModelChanges(auditLog.changes);
+			const formatted = buildAuditLogChangeItems(auditLog.changes);
 			setModelChanges(formatted);
 		} else {
 			setModelChanges([]);

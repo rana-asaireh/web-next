@@ -9,6 +9,18 @@ import {
 } from '@settings/_lib/models/audit-log.interface';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 
+/**
+ * React hook to fetch and paginate audit logs using cursor-like params `next_id` and `prev_id`.
+ * It keeps URL search params in sync with the current page and guards against empty states
+ * by self-correcting pagination when reaching list boundaries.
+ *
+ * @returns IUseAuditLogsWithPagination
+ * - data, isLoading, error (from useKbFetch)
+ * - canGoNext, canGoPrev: navigation availability flags
+ * - handleNextPage, handlePrevPage: page navigation handlers
+ * - resetPagination: clears pagination params
+ * - totalDocs: number of records in the current page
+ */
 export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -25,6 +37,11 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		url
 	});
 
+	/**
+	 * Keeps pagination UI and URL params consistent with the fetched page data.
+	 * If a page becomes empty due to boundary navigation, it auto-corrects by
+	 * removing cursor params or navigating back to a valid page.
+	 */
 	const syncPaginationWithData = useCallback(() => {
 		if (!fetchResult?.data) return;
 		if (fetchResult?.data?.length) return setShowNextButton(true);
@@ -63,6 +80,10 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		}
 	}, [nextId, prevId]);
 
+	/**
+	 * Navigate to the next page by setting `next_id` to the last item id
+	 * and clearing `prev_id`.
+	 */
 	const handleNextPage = useCallback(() => {
 		if (fetchResult.data && fetchResult.data.length > 0) {
 			const lastItem = fetchResult.data[fetchResult.data.length - 1];
@@ -73,6 +94,10 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		}
 	}, [fetchResult.data, searchParams, router]);
 
+	/**
+	 * Navigate to the previous page by setting `prev_id` to the first item id
+	 * and clearing `next_id`.
+	 */
 	const handlePrevPage = useCallback(() => {
 		if (fetchResult.data && fetchResult.data.length > 0) {
 			const firstItem = fetchResult.data[0];
@@ -83,6 +108,9 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		}
 	}, [fetchResult.data, searchParams, router]);
 
+	/**
+	 * Clears both `next_id` and `prev_id` and returns to the first page state.
+	 */
 	const resetPagination = useCallback(() => {
 		const params = new URLSearchParams(searchParams);
 		params.delete('next_id');

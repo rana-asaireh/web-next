@@ -11,60 +11,98 @@ import {
 	BeforeAfter
 } from '@settings/_lib/models/audit-log.interface';
 
-const getChangeMode = (
-	beforeVal: BeforeAfter,
-	afterVal: BeforeAfter
+/**
+ * Removes numeric index suffixes (e.g., _0, _1) from a field key.
+ * @param fieldKey - Key possibly containing numeric suffixes.
+ * @returns Key without index suffixes.
+ */
+const sanitizeFieldKey = (fieldKey: string): string =>
+	fieldKey.replace(/_[0-9]+/g, '');
+
+/**
+ * Extracts numeric index suffixes from a field key (e.g., `field_0_2` => ['0','2']).
+ * @param fieldKey - Key possibly containing numeric suffixes.
+ * @returns Array of numeric indices as strings, or undefined when none.
+ */
+const extractNumericSuffixes = (fieldKey: string): string[] | undefined =>
+	fieldKey.match(/_[0-9]+/g)?.map((match) => match.slice(1));
+
+/**
+ * Determines the change mode for a before/after value pair.
+ * - added: previously nullish, now has value
+ * - removed: previously had value, now nullish
+ * - modified: both present and different
+ * - skip: both nullish or equal values
+ *
+ * @param previousValue - Before value.
+ * @param nextValue - After value.
+ * @returns ChangeMode classification.
+ */
+const determineChangeMode = (
+	previousValue: BeforeAfter,
+	nextValue: BeforeAfter
 ): ChangeMode => {
-	const beforeIsNullish = isNullable({value: beforeVal});
-	const afterIsNullish = isNullable({value: afterVal});
+	const wasNullish = isNullable({value: previousValue});
+	const isNowNullish = isNullable({value: nextValue});
 
-	if (beforeIsNullish && afterIsNullish) return 'skip';
-	if (beforeIsNullish && !afterIsNullish) return 'added';
-	if (!beforeIsNullish && afterIsNullish) return 'removed';
+	if (wasNullish && isNowNullish) return 'skip';
+	if (wasNullish && !isNowNullish) return 'added';
+	if (!wasNullish && isNowNullish) return 'removed';
 
-	return beforeVal !== afterVal ? 'modified' : 'skip';
+	return previousValue !== nextValue ? 'modified' : 'skip';
 };
 
-export const buildModelChanges = (changes: IChangeMaps): ILogChangeItem[] => {
-	const before = changes.before ?? {};
-	const after = changes.after ?? {};
-	const formattedChanges: ILogChangeItem[] = [];
+/**
+ * Builds a flat list of change items from before/after maps, normalizing keys and
+ * date-like values for display, and capturing array index context when present.
+ *
+ * @param changeMap - before/after maps describing field-level changes.
+ * @returns Array of normalized log change items.
+ */
+export const buildAuditLogChangeItems = (
+	changeMap: IChangeMaps
+): ILogChangeItem[] => {
+	const previousState = changeMap.before ?? {};
+	const nextState = changeMap.after ?? {};
+	const changeItems: ILogChangeItem[] = [];
 
-	const keys = new Set([...Object.keys(before), ...Object.keys(after)]);
+	const fieldKeys = new Set([
+		...Object.keys(previousState),
+		...Object.keys(nextState)
+	]);
 
-	for (const key of keys) {
-		const indexes = key.match(/_[0-9]+/g)?.map((v) => v.replace('_', ''));
-		const beforeVal = before[key];
-		const afterVal = after[key];
+	for (const rawFieldKey of fieldKeys) {
+		const indices = extractNumericSuffixes(rawFieldKey);
+		const previousValue = previousState[rawFieldKey];
+		const nextValue = nextState[rawFieldKey];
 
-		const mode = getChangeMode(beforeVal, afterVal);
+		const mode = determineChangeMode(previousValue, nextValue);
 		if (mode === 'skip') continue;
 
-		formattedChanges.push({
+		changeItems.push({
 			mode,
-			key: key.replace(/_[0-9]+/g, ''),
-			before: formatDateValue(beforeVal),
-			after: formatDateValue(afterVal),
-			indexes
+			key: sanitizeFieldKey(rawFieldKey),
+			before: normalizeDateLikeValue(previousValue),
+			after: normalizeDateLikeValue(nextValue),
+			indexes: indices
 		});
 	}
 
-	return formattedChanges;
+	return changeItems;
 };
 
-export const formatDateValue = (data: BeforeAfter): BeforeAfter => {
-	if (typeof data === 'string' && isValidDateString({dateString: data})) {
-		return formatDate({
-			dateString: data,
-			locale: 'en'
-		});
+/**
+ * Formats date-like inputs (Date or ISO string) to a readable date string; otherwise returns as-is.
+ * @param value - Input value to normalize.
+ * @returns Formatted date string or the original value.
+ */
+export const normalizeDateLikeValue = (value: BeforeAfter): BeforeAfter => {
+	if (typeof value === 'string' && isValidDateString({dateString: value})) {
+		return formatDate({dateString: value, locale: 'en'});
 	}
-	if (data instanceof Date) {
-		return formatDate({
-			dateString: data,
-			locale: 'en'
-		});
+	if (value instanceof Date) {
+		return formatDate({dateString: value, locale: 'en'});
 	}
 
-	return data;
+	return value;
 };

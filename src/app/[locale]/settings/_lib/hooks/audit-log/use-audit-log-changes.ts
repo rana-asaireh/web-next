@@ -11,22 +11,36 @@ import {
 } from '@settings/_lib/models/audit-log.interface';
 import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log-schema';
 
+/**
+ * Manages audit log change viewing behavior, including modal state and conditional
+ * fetching of detailed changes. For EXPORT operations, triggers file download instead
+ * of opening the modal.
+ *
+ * @returns IUseAuditLogChanges with modal controls, selected log, loading state, and view handler.
+ */
 export const useAuditLogChanges = (): IUseAuditLogChanges => {
 	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(
 		null
 	);
 	const [opened, {open, close}] = useDisclosure(false);
 
+	/** Opens the changes modal and sets the selected log. */
 	const openModal = useCallback((auditLog: IAuditLog) => {
 		setSelectedAuditLog(auditLog);
 		open();
 	}, []);
 
+	/** Closes the modal and clears the selected log. */
 	const closeModal = useCallback(() => {
 		setSelectedAuditLog(null);
 		close();
 	}, []);
 
+	/**
+	 * Downloads the exported report file when present for EXPORT operations.
+	 *
+	 * @param auditLog - The audit log containing file metadata.
+	 */
 	const handleExportFile = async (auditLog: IAuditLog) => {
 		if (auditLog.report_file) {
 			const fileUrl = `${process.env.NEXT_PUBLIC_API_SERVER}/files?fileKey=${auditLog.report_file}`;
@@ -39,6 +53,10 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 		}
 	};
 
+	/**
+	 * If operation is EXPORT, download the file; otherwise open the modal and
+	 * allow fetching detailed change data.
+	 */
 	const handleViewChanges = useCallback((auditLog: IAuditLog) => {
 		if (auditLog.operation === AUDIT_ACTION_TYPE.EXPORT) {
 			// Handle export file download directly
