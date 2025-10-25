@@ -324,6 +324,7 @@ export const mainSideNavLinkAdminUser = ({
 			route: USERS_SETTINGS_ROUTES.USERS,
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
+				SETTINGS_ROUTES.AUDIT_LOG_SETTINGS,
 				SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),

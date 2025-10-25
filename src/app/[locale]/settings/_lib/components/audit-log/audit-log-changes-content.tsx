@@ -2,10 +2,9 @@
 
 import React from 'react';
 import {Text, Group, Badge, Divider, Flex} from '@mantine/core';
-import {capitalizeFirst} from '@core-adapter/_lib/utils/string';
 import {
-	BeforeAfter,
-	ChangeMode,
+	AuditLogFieldValue,
+	AuditLogChangeMode,
 	IAuditLogChangesContentProps
 } from '@settings/_lib/models/audit-log.interface';
 
@@ -54,9 +53,9 @@ const AuditLogChangesContent: React.FC<IAuditLogChangesContentProps> = ({
 		before,
 		after
 	}: {
-		mode: ChangeMode;
-		before: BeforeAfter;
-		after: BeforeAfter;
+		mode: AuditLogChangeMode;
+		before: AuditLogFieldValue;
+		after: AuditLogFieldValue;
 	}) => {
 		const badges = {
 			added: renderAddedValueBadge({after}),
@@ -72,8 +71,8 @@ const AuditLogChangesContent: React.FC<IAuditLogChangesContentProps> = ({
 			{modelChanges.map(({key, mode, before, after, indexes}, index) => (
 				<div key={index}>
 					<Group mb="xs">
-						<Text size="md" c="gray.7">
-							{capitalizeFirst(key)}
+						<Text size="md" c="gray.7" tt="capitalize">
+							{key}
 						</Text>
 						{indexes && indexes.length > 0 && (
 							<Text size="md" c="gray.6">
@@ -83,9 +82,9 @@ const AuditLogChangesContent: React.FC<IAuditLogChangesContentProps> = ({
 					</Group>
 					<Group align="flex-start">
 						{renderBadges({
-							mode: mode as ChangeMode,
-							before: before as BeforeAfter,
-							after: after as BeforeAfter
+							mode: mode as AuditLogChangeMode,
+							before: before as AuditLogFieldValue,
+							after: after as AuditLogFieldValue
 						})}
 					</Group>
 
