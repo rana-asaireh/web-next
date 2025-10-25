@@ -6,7 +6,7 @@ import {
 	IUserGroup,
 	IUserGroupModalState,
 	IUsersGroupListReturn
-} from '@users/_lib/models/users-group.interface';
+} from '@users/_lib/models/users-group/users-group.interface';
 import {USERS_GROUP_PERMISSIONS} from '@settings/_lib/permissions/settings.users-group.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {useCurrentUserContext} from '@/providers/current-user-provider';

@@ -2,7 +2,7 @@ import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface'
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
-import {IUserGroup} from '@/app/[locale]/(users)/_lib/models/users-group.interface';
+import {IUserGroup} from '@users/_lib/models/users-group/users-group.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const USERS_GROUP_PERMISSIONS = {

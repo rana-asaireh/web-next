@@ -4,7 +4,7 @@ import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {
 	IUserGroup,
 	IUseUseGroupFormReturn
-} from '@users/_lib/models/users-group.interface';
+} from '@users/_lib/models/users-group/users-group.interface';
 import {useUserGroupActions} from './use-users-group-actions';
 
 /**
