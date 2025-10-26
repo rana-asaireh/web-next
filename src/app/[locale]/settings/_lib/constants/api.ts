@@ -154,3 +154,9 @@ export const REMINDERS_API_LINKS = {
 		`/sla-reminders/${reminderId}`,
 	REMINDERS_DELETE_API: ({id}: {id: string}): string => `/sla-reminders/${id}`
 };
+
+export const ROLES_LINKS = {
+	GET_ALL_ROLES: '/roles',
+	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
+	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
+};

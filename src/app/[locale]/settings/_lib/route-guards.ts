@@ -17,6 +17,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
+import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -39,5 +40,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
-		isAllowedToAccessReminders({user})
+		isAllowedToAccessReminders({user}),
+	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
+		isAllowedToAccessRoles({user})
 };
