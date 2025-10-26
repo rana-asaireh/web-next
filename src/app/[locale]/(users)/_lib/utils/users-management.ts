@@ -28,7 +28,7 @@ export async function setCurrentUser({
 			secure: true,
 			sameSite: true
 		} // 30 days expiration // TODO: to optimize this
-		: {path: '/', httpOnly: true};
+		: {path: '/', httpOnly: true, secure: true};
 
 	const {
 		_id,

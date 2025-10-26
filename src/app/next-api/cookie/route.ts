@@ -49,11 +49,22 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 			);
 		}
 
-		(await cookies()).set(cookieName, cookieValue, {
-			path: '/',
-			secure: true,
-			httpOnly: true
-		});
+		const rememberMe = !!JSON.parse(cookieValue)?.rememberMe;
+		const cookieOptions = rememberMe
+			? {
+				path: '/',
+				maxAge: 60 * 60 * 24 * 30,
+				httpOnly: true,
+				secure: true,
+				sameSite: true
+			}
+			: {
+				path: '/',
+				secure: true,
+				httpOnly: true
+			};
+
+		(await cookies()).set(cookieName, cookieValue, cookieOptions);
 
 		return NextResponse.json(
 			{message: 'Cookie set successfully.'},
