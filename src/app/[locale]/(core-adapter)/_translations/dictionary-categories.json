@@ -131,6 +131,17 @@
             "name": "Banned Candidates"
           }
         }
+      },
+            {
+        "key": "users_group",
+        "translations": {
+          "AR": {
+            "name": "مجموعة المستخدمين"
+          },
+          "EN": {
+            "name": "Users Group"
+          }
+        }
       }
     ]
 }

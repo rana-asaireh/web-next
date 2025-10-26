@@ -5,30 +5,13 @@
 		"active": "مفعل",
 		"deleted": "تم الحذف",
 		"search": "ابحث",
-		"select":  "اختر",
+		"select": "اختر",
 		"create_new": "إنشاء جديد",
 		"create": "إنشاء",
 		"update": "تحديث",
 		"close": "إغلاق",
 		"role": "الدور",
-		"enter": "أدخل",
-		"users_group": {
-			"create": "اضافة مجموعة مستخدمين ",
-			"update": "تحديث مجموعة المستخدمين",
-			"group_name": "اسم المجموعة",
-			"users_in_group": "المستخدمون في المجموعة",
-			"delete_title": "حذف",
-			"delete_content": "هل أنت متأكد من رغبتك في حذف {name}؟",
-			"restore_title": "استعادة",
-			"restore_content": "هل أنت متأكد من رغبتك في استعادة {name}؟",
-			"submit": "تأكيد",
-			"cancel": "إلغاء",
-			"created_on": "انشئ في {date}",
-			"users_group_created_successfully": "تم إنشاء {groupName} بنجاح.",
-			"users_group_updated_successfully": "تم تحديث {groupName} بنجاح.",
-			"users_group_deleted_successfully": "تم حذف {groupName} بنجاح.",
-			"users_group_restored_successfully": "تم استعادة {groupName} بنجاح."
-		}
+		"enter": "أدخل"
 	},
 	"settings_dictionary": {
 		"title": "القاموس",
@@ -81,5 +64,22 @@
 		"access_requests": "طلب الوصول الإداري",
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
+	},
+	"users_group": {
+		"create": "اضافة مجموعة مستخدمين ",
+		"update": "تحديث مجموعة المستخدمين",
+		"group_name": "اسم المجموعة",
+		"users_in_group": "المستخدمون في المجموعة",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد من رغبتك في حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد من رغبتك في استعادة {name}؟",
+		"submit": "تأكيد",
+		"cancel": "إلغاء",
+		"created_on": "انشئ في {date}",
+		"users_group_created_successfully": "تم إنشاء {groupName} بنجاح.",
+		"users_group_updated_successfully": "تم تحديث {groupName} بنجاح.",
+		"users_group_deleted_successfully": "تم حذف {groupName} بنجاح.",
+		"users_group_restored_successfully": "تم استعادة {groupName} بنجاح."
 	}
 }

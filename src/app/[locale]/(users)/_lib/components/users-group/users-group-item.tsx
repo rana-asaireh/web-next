@@ -18,7 +18,7 @@ export function UserGroupItem({
 	queryString,
 	onEditClick
 }: IUserGroupItemProps): ReactNode {
-	const t = useTranslations('settings.users_group');
+	const t = useTranslations('users_group');
 	const locale = useLocale() as Locale;
 	const {userFullData} = useCurrentUserContext();
 	const {onSubmit} = useUserGroupActions({queryString});

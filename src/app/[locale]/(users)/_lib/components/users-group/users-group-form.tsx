@@ -10,7 +10,7 @@ export const UserGroupForm = ({
 }: {
 	methods: UseFormReturn<FieldValues>;
 }): ReactNode => {
-	const t = useTranslations('settings');
+	const t = useTranslations();
 	const locale = useLocale();
 	const userGroupsSchema = getUsersGroupInputSchema({
 		t,

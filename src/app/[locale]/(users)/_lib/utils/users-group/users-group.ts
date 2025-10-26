@@ -20,14 +20,14 @@ export const getUsersGroupInputSchema = ({
 			inputType: INPUT_TYPE.TEXT,
 			name: 'name',
 			label: t('users_group.group_name'),
-			placeholder: t('enter'),
+			placeholder: t('settings.enter'),
 			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'role',
-			label: t('role'),
+			label: t('settings.role'),
 			validations: [{rule: 'required'}],
 			searchable: false,
 			clearable: true,
@@ -92,14 +92,14 @@ export const getUserGroupModalSchema = ({
 	t: ITranslateFunction;
 }): IKbModalSchema => {
 	const title = isEditMode ? 'users_group.update' : 'users_group.create';
-	const submitLabel = isEditMode ? 'update' : 'create';
+	const submitLabel = isEditMode ? 'settings.update' : 'settings.create';
 
 	return {
 		title: t(title),
 		size: 'md',
 		type: 'submit',
 		closeIcon: true,
-		closeLabel: t('close'),
+		closeLabel: t('settings.close'),
 		submitLabel: t(submitLabel)
 	};
 };

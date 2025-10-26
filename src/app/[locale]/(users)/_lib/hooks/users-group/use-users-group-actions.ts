@@ -27,7 +27,7 @@ export const useUserGroupActions = ({
 	queryString?: string;
 	closeModal?: () => void;
 }): IUseUserGroupActionsReturn => {
-	const t = useTranslations('settings.users_group');
+	const t = useTranslations('users_group');
 	const [isSubmittingUserGroup, setIsSubmittingUserGroup] = useState(false);
 
 	const usersGroupActions = () => {

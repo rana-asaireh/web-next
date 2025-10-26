@@ -17,7 +17,7 @@ export const UserGroupModal = ({
 	queryString,
 	onClose
 }: IUserGroupModalProps): ReactNode => {
-	const t = useTranslations('settings');
+	const t = useTranslations();
 	const {userFullData} = useCurrentUserContext();
 	const methods = useZodForm({
 		inputSchema: getUsersGroupInputSchema({t})

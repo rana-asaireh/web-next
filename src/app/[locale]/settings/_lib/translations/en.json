@@ -11,24 +11,7 @@
 		"update": "Update",
 		"close": "Close",
 		"enter": "Enter",
-		"role":"Role",
-		"users_group": {
-			"create": "Create New User Group",
-			"update": "Update User Group",
-			"group_name": "Group Name",
-			"users_in_group": "Users in Group",
-			"delete_title": "Delete",
-			"delete_content": "Are you sure you want to delete {name}?",
-			"restore_title": "Restore",
-			"restore_content": "Are you sure you want to restore {name}?",
-			"submit": "Submit",
-			"cancel": "Cancel",
-			"created_on": "Created On {date}",
-			"users_group_created_successfully": "{groupName} was created successfully.",
-			"users_group_updated_successfully": "{groupName} was updated successfully.",
-			"users_group_deleted_successfully": "{groupName} was deleted successfully.",
-			"users_group_restored_successfully": "{groupName} was restored successfully."
-		}
+		"role": "Role"
 	},
 	"settings_dictionary": {
 		"title": "Dictionary",
@@ -83,5 +66,22 @@
 		"access_requests": "Admin Access Request",
 		"admin_access_request_accepted": "Admin access request accepted successfully!",
 		"admin_access_request_rejected": "Admin access request rejected successfully!"
+	},
+	"users_group": {
+		"create": "Create New User Group",
+		"update": "Update User Group",
+		"group_name": "Group Name",
+		"users_in_group": "Users in Group",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"submit": "Submit",
+		"cancel": "Cancel",
+		"created_on": "Created On {date}",
+		"users_group_created_successfully": "{groupName} was created successfully.",
+		"users_group_updated_successfully": "{groupName} was updated successfully.",
+		"users_group_deleted_successfully": "{groupName} was deleted successfully.",
+		"users_group_restored_successfully": "{groupName} was restored successfully."
 	}
 }
