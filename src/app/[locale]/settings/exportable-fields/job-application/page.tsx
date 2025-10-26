@@ -8,7 +8,9 @@ const JobApplicationExportableFieldsPage = (): ReactNode => {
 
 	return (
 		<Stack>
-			<Title order={5}>{t('job_application_exportable_fields')}</Title>
+			<Title order={5} fw={500}>
+				{t('job_application_exportable_fields')}
+			</Title>
 			<ExportableFieldsWrapper type="job-application" />
 		</Stack>
 	);

@@ -10,7 +10,9 @@ const JobPostExportableFieldsPage = (): ReactNode => {
 
 	return (
 		<Stack>
-			<Title order={5}>{t('job_post_exportable_fields')}</Title>
+			<Title order={5} fw={500}>
+				{t('job_post_exportable_fields')}
+			</Title>
 			<ExportableFieldsWrapper type="job-post" />
 		</Stack>
 	);

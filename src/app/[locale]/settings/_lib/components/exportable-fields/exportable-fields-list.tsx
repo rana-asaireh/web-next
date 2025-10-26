@@ -65,7 +65,9 @@ const ExportableFieldsList = ({
 	return (
 		<Stack gap="sm">
 			<Card radius="sm">
-				<Title fz={18}>{title}</Title>
+				<Title fz={18} fw={500}>
+					{title}
+				</Title>
 			</Card>
 
 			<ScrollArea h="80vh">{renderedList}</ScrollArea>
