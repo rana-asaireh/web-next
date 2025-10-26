@@ -58,5 +58,37 @@
 		"access_requests": "طلب الوصول الإداري",
 		"admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
 		"admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
-	}
+	},
+     "reminders": {
+        "created_on": "أُنشى في",
+        "create_new": "إنشاء جديد",
+        "delete_title": "حذف",
+        "delete_content": "هل انت متأكد انك تريد حذف هذا المنبه؟",
+        "reminder_deleted_successfully": "تم حذف التنبيه بنجاح",
+        "set_reminder": "اضافة تذكير",
+        "update_reminder": "تحديث التذكير",
+        "save_changes": "حفظ التغييرات",
+        "submit": "إرسال",
+        "close": "اغلاق",
+        "action": "الحدث",
+        "select": "اختر",
+        "hour_day_month": "ساعة / يوم / شهر",
+        "start_from_value": "وقت البدء",
+        "time_value": "المدة الزمنية",
+        "limit": "الحد",
+        "enabled": "فعال",
+       "will_start_after": "سوف يبدأ بعد",
+       "will_start_before": "سوف يبدأ قبل",
+       "will_repeat_every": "سوف تتكرر كل",
+       "repeat": "تتكرر",
+       "reminders_created_successfully": "تم اضافة منبه جديد بنجاح",
+       "reminders_updated_successfully": "تم تحديث التنبيه بنجاح",
+       "hour": "ساعة",
+       "day": "يوم",
+       "month": "شهر",
+       "year": "سنة",
+       "restore_content": "",
+       "restore_title": "",
+       "cancel": ""
+     }
 }

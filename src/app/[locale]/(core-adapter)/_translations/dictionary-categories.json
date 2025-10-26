@@ -121,6 +121,17 @@
                 }
             }
         },
+        {
+            "key": "reminders",
+            "translations": {
+                "AR": {
+                    "name": "المنبهات"
+                },
+                "EN": {
+                    "name": "Reminders"
+                }
+            }
+        },
       {
         "key": "banned_candidate",
         "translations": {

@@ -143,3 +143,14 @@ export const LOOKUP_LINKS = {
 		lookupType: LookupsType;
 	}): string => `${SHARED_LOOKUP_PATH}/rejection-reasons?type=${lookupType}}`
 };
+
+export const REMINDERS_API_LINKS = {
+	REMINDERS_LIST_API: '/sla-reminders?category=General&',
+	REMINDERS_ACTIONS_API: '/sla-reminders/actions?page=1',
+	REMINDERS_CREATE_API: '/sla-reminders',
+	REMINDERS_UPDATE_API: ({id}: {id?: string}): string =>
+		`/sla-reminders/${id}`,
+	REMINDERS_GET_BY_ID_API: ({reminderId}: {reminderId?: string}): string =>
+		`/sla-reminders/${reminderId}`,
+	REMINDERS_DELETE_API: ({id}: {id: string}): string => `/sla-reminders/${id}`
+};
