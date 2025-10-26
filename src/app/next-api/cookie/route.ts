@@ -1,6 +1,7 @@
 import {NextRequest, NextResponse} from 'next/server';
 import {cookies} from 'next/headers';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
+import {CookieSameSite} from '@core-adapter/_lib/model/http.type';
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
 	const cookieName = request.nextUrl.searchParams.get('cookieName');

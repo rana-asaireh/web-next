@@ -1,6 +1,7 @@
 'use server';
 
 import {cookies} from 'next/headers';
+import {CookieSameSite} from '../model/http.type';
 
 /**
  * Sets a cookie with given name and value.
