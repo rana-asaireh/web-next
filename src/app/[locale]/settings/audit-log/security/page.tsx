@@ -21,7 +21,7 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 		handlePrevPage,
 		canGoNext,
 		canGoPrev
-	} = useAuditLogs({security_change: true});
+	} = useAuditLogs({isSecureAuditChanges: true});
 
 	const {
 		isModalOpen,

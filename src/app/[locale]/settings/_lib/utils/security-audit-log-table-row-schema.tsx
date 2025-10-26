@@ -154,7 +154,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 				key: 'changes_summary',
 				value: (
 					<KbTruncatedText
-						tooltipText={summary || ''}
+						tooltipText={t(`${summary}`) || ''}
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
@@ -162,7 +162,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 							miw: 120
 						}}
 					>
-						{summary || ''}
+						{t(`${summary}`) || ''}
 					</KbTruncatedText>
 				)
 			},

@@ -22,9 +22,9 @@ import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
  * - totalDocs: number of records in the current page
  */
 export const useAuditLogs = ({
-	security_change
+	isSecureAuditChanges
 }: {
-	security_change: boolean;
+	isSecureAuditChanges: boolean;
 }): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -36,7 +36,7 @@ export const useAuditLogs = ({
 	const params = new URLSearchParams(searchParams);
 	const queryString = params.toString();
 
-	const url = security_change
+	const url = isSecureAuditChanges
 		? `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS_SECURITY}?${queryString}`
 		: `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}?${queryString}`;
 	const fetchResult = useKbFetch<IAuditLog[]>({

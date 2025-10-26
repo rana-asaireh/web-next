@@ -89,6 +89,10 @@
 		"previous": "السابق",
 		"next": "التالي",
 		"disabled": "غير فعّال",
-		"enabled": "فعّال"
+		"enabled": "فعّال",
+		"login": "تسجيل الدخول",
+        "update_user_settings": "تعديل إعدادات المستخدم",
+        "failed_login": "تسجيل دخول غير ناجح",
+        "update_password": "تحديث كلمة المرور"
 	}
 }

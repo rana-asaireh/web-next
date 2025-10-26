@@ -91,6 +91,10 @@
 		"previous": "Previous",
 		"next": "Next",
 		"disabled": "Disabled",
-		"enabled": "Enabled"
+		"enabled": "Enabled",
+		"login": "Login",
+        "update_user_settings": "Update User Settings",
+        "failed_login": "Failed Login",
+        "update_password": "Update Password"
 	}
 }

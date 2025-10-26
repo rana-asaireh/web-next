@@ -40,7 +40,7 @@ export interface IAuditLog {
 
 export interface IAuditLogQueryParams {
 	query?: string;
-	security_change?: boolean;
+	isSecureAuditChanges?: boolean;
 	next_id?: string;
 	prev_id?: string;
 	module?: string;
