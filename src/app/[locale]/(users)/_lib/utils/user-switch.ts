@@ -50,5 +50,9 @@ export const handleUserStateUpdate = async ({
 	mutate(CURRENT_USER_APIS.ME);
 
 	// Redirect to default page based on user type
-	redirectToDefaultPage({userType: currentUser.type, router});
+	redirectToDefaultPage({
+		userType: currentUser.type,
+		router,
+		withLocale: false
+	});
 };
