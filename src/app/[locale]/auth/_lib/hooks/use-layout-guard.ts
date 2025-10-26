@@ -15,7 +15,7 @@ import {
 import {AUTH_ROUTES} from '../route-guard-containers';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {locales} from '@/i18n/i18n-config';
+
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
  *
@@ -63,7 +63,6 @@ export const useLayoutGuard = ({
 	const pathname = usePathname();
 	const router = useRouter();
 	const pathnameWithoutLocale = excludeLocaleFromPath({
-		locales,
 		pathname
 	});
 
