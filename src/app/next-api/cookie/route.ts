@@ -1,5 +1,6 @@
 import {NextRequest, NextResponse} from 'next/server';
 import {cookies} from 'next/headers';
+import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
 	const cookieName = request.nextUrl.searchParams.get('cookieName');
@@ -54,7 +55,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 		const cookieOptions = {
 			path: '/',
 			...(rememberMe && {
-				maxAge: 60 * 60 * 24 * 30
+				maxAge: LOGIN_COOKIE_EXPIRATION_PERIOD
 			}),
 			httpOnly: true,
 			secure: true,

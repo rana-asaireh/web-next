@@ -20,15 +20,15 @@ export async function setCurrentUser({
 	userData: Partial<IUserFullData & {completed?: boolean}>;
 	remember: boolean;
 }): Promise<void> {
-	const options = remember
-		? {
-			path: '/',
-			maxAge: LOGIN_COOKIE_EXPIRATION_PERIOD,
-			httpOnly: true,
-			secure: true,
-			sameSite: true
-		} // 30 days expiration // TODO: to optimize this
-		: {path: '/', httpOnly: true, secure: true};
+	const options = {
+		path: '/',
+		...(remember && {
+			maxAge: LOGIN_COOKIE_EXPIRATION_PERIOD
+		}),
+		httpOnly: true,
+		secure: true,
+		sameSite: 'strict' as CookieSameSite
+	};
 
 	const {
 		_id,
