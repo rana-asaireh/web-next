@@ -6,6 +6,7 @@ import {
 	ILogChangeItem
 } from '@settings/_lib/models/audit-log.interface';
 import {buildAuditLogChangeItems} from '@settings/_lib/utils/audit-log-changes-helpers';
+import {useLocale} from 'next-intl';
 
 /**
  * Derives and memoizes formatted change items for a given audit log to be displayed in a modal.
@@ -21,12 +22,12 @@ export const useAuditLogChangesModal = ({
 	locale: string;
 }): {modelChanges: ILogChangeItem[]} => {
 	const [modelChanges, setModelChanges] = useState<ILogChangeItem[]>([]);
-
+	const locale = useLocale();
 	useEffect(() => {
 		if (auditLog?.changes) {
 			const formatted = buildAuditLogChangeItems(
 				auditLog.changes,
-				locale
+				locale.toUpperCase() as 'EN' | 'AR'
 			);
 			setModelChanges(formatted);
 		} else {
