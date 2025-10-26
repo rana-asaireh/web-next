@@ -12,10 +12,10 @@ import {
 	excludeLocaleFromPath,
 	getRouteWithLocale
 } from '@core-adapter/_lib/utils/general';
-import {locales} from '@/i18n/i18n-config';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const getDefaultRoute = ({
 	type,
@@ -74,13 +74,14 @@ export const getMatchedDynamicRoutesIndex = ({
  */
 export const isAllowedToAccessProtectedRoute = ({
 	user,
-	pathName
+	pathName,
+	websiteSettings
 }: {
 	user: IUserFullData;
 	pathName: string;
+	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({
-		locales,
 		pathname: pathName
 	});
 	let protectedRoute = PROTECTED_ROUTES[pathnameWithoutLocale];
@@ -97,7 +98,7 @@ export const isAllowedToAccessProtectedRoute = ({
 
 	// If protectedRoute  is a function, execute it with the user data
 	if (typeof protectedRoute === 'function') {
-		return protectedRoute(user!);
+		return protectedRoute(user!, websiteSettings);
 	}
 
 	// Return true for open pages, false otherwise
@@ -120,8 +121,13 @@ export const redirectToAuthorizedRoute = async ({
 	completed?: boolean;
 }): Promise<void> => {
 	if (!accessToken) {
+		//TODO:: will replace it with the refactored login page when done
 		// If there's no user, no access token, or the token is expired, redirect to the login page
-		handleRouting({targetUrl: ANGULAR_ROUTES.AUTH, router});
+		handleRouting({
+			targetUrl: ANGULAR_ROUTES.AUTH,
+			router,
+			withLocale: false
+		});
 
 		return;
 	}
@@ -131,50 +137,68 @@ export const redirectToAuthorizedRoute = async ({
 		case USER_TYPE.ADMIN:
 			handleRouting({
 				targetUrl: DEFAULT_ROUTES?.ADMIN,
-				router
+				router,
+				withLocale: false
 			});
 			break;
 		case USER_TYPE.JOBSEEKER:
 			handleRouting({
 				// TODO:: will replace it with the default jobseeker page
 				targetUrl: DEFAULT_ROUTES?.JOBSEEKER,
-				router
+				router,
+				withLocale: false
 			});
 			break;
 		default:
+			//TODO:: will replace it with the refactored login page when done
 			// If user type is not recognized, redirect to login page
-			handleRouting({targetUrl: ROUTES.LOGIN, router});
+			handleRouting({targetUrl: ROUTES.LOGIN, router, withLocale: false});
 			break;
 	}
 };
 
+// TODO: withLocale will be removed when refactor is done
 export const handleRouting = ({
 	targetUrl,
-	router
+	router,
+	withLocale = true
 }: {
 	targetUrl: string;
 	router: AppRouterInstance;
+	withLocale?: boolean;
 }): void => {
-	const route = getRouteWithLocale({route: targetUrl});
+	const route = withLocale
+		? getRouteWithLocale({route: targetUrl})
+		: targetUrl;
 	router.push(route);
 };
 
 /**
  * Redirects user to their default page based on user type.
  * This utility function determines the appropriate landing page for different user types
- * and handles the navigation accordingly using Angular routing.
+ * and handles the navigation accordingly, using Angular routing for Angular pages.
  *
  * @param params.userType - The type of user (admin, jobseeker, etc.)
+ * @param params.router - Next.js router instance
+ * @param params.withLocale - Whether to add locale prefix to the route (defaults to true)
+ * TODO: withLocale will be removed when refactor is done
  */
 export const redirectToDefaultPage = ({
 	userType,
-	router
+	router,
+	withLocale = true
 }: {
 	userType: UserType;
 	router: AppRouterInstance;
+	withLocale?: boolean;
 }): void => {
 	const defaultRoute = getDefaultRoute({type: userType});
-	handleRouting({targetUrl: defaultRoute, router});
+
+	handleRouting({
+		targetUrl: defaultRoute,
+		router,
+		withLocale
+	});
 };
 
 /**

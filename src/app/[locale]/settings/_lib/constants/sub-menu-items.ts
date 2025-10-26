@@ -13,6 +13,7 @@ import {
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
+	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -31,6 +32,7 @@ import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.pe
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
 
 export const getSettingsSideMenuLinks = ({
@@ -47,8 +49,8 @@ export const getSettingsSideMenuLinks = ({
 	return [
 		{
 			label: t('user_roles'),
-			route: USERS_SETTINGS_ROUTES.USER_ROLES,
-			routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
+			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
+			routesToActivate: [SETTINGS_ROUTES.USER_ROLES],
 			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 		},
 		{
@@ -425,11 +427,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('reminders'),
-			route: ADMIN_SETTINGS_ROUTES.REMINDERS,
+			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.REMINDERS}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.REMINDERS],
-			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewRemindersSettingsPage({
-				user
-			})
+			...SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings({user})
 		},
 		{
 			label: t('extra_fields_menu_item'),

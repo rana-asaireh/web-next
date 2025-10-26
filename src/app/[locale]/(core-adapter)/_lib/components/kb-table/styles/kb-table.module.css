@@ -1,0 +1,16 @@
+. {
+	background-color: color-mix(
+		in srgb,
+		var("--mantine-color-primary-5") 10%,
+		transparent
+	);
+}
+
+.mantineTableTh:first-child {
+	border-start-start-radius: var(--mantine-radius-md);
+}
+
+.mantineTableTh:last-child {
+	border-start-end-radius: var(--mantine-radius-md);
+	text-align: end;
+}

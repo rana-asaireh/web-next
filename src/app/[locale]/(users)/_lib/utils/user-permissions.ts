@@ -1,5 +1,5 @@
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import {Role} from '../models/user-data.interface';
+import {IRole} from '../models/user-data.interface';
 import {permission} from '@auth/_lib/utils/permission';
 import {IPermission} from '../models/permissions.interface';
 
@@ -31,7 +31,11 @@ export const hasPermissions = ({
 };
 
 // Method to get user role keys
-export const getUserRoleKeys = ({userRoles}: {userRoles: Role[]}): string[] => {
+export const getUserRoleKeys = ({
+	userRoles
+}: {
+	userRoles: IRole[];
+}): string[] => {
 	if (!userRoles) return [];
 
 	return userRoles?.map((role) => role?.key || '') || [];
@@ -43,7 +47,7 @@ export const hasRoles = ({
 	userRoles
 }: {
 	requiredRoles: string[];
-	userRoles: Role[];
+	userRoles: IRole[];
 }): boolean => {
 	const roles = getUserRoleKeys({userRoles});
 
@@ -58,7 +62,7 @@ export const extractUserPermissionsKeys = ({
 	return permission({permissionsList: permissions});
 };
 
-export function getAllUserPermissionNames({roles}: {roles: Role[]}): string[] {
+export function getAllUserPermissionNames({roles}: {roles: IRole[]}): string[] {
 	if (!Array.isArray(roles)) return [];
 
 	const allPermissions = roles.flatMap(({permissions}) =>

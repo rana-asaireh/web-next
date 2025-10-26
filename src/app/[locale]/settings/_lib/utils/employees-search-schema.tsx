@@ -1,10 +1,6 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	InputSchema,
-	IKbButton,
-	IKbPrimaryFiltersSchema
-} from '@bloovo/web-core/ui';
+import {InputSchema, IKbButton} from '@bloovo/web-core/ui';
 import {IconFileExcel, IconPlus, IconSearch} from '@tabler/icons-react';
 
 export const getEmployeesSearchSchema = ({
@@ -45,12 +41,14 @@ export const getAddNewEmployeeButtonSchema = ({
 	};
 };
 
-export const getEmployeesFilterSchema = (): IKbPrimaryFiltersSchema[] => {
+export const getEmployeesFilterSchema = (): InputSchema[] => {
 	return [
 		{
-			name: 'role',
-			accordianLabel: 'role',
 			inputType: INPUT_TYPE.CHECKBOX,
+			name: 'role',
+			filterConfig: {
+				accordianLabel: 'role'
+			},
 			isFilterInput: true,
 			size: 'xs',
 			options: []
