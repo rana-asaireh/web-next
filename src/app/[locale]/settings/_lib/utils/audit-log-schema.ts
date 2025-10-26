@@ -5,6 +5,7 @@ import {
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
+import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_LINKS} from '../constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
@@ -46,13 +47,9 @@ export const getAuditLogFilterSchema = ({
 				api: AUDIT_LOG_LINKS.GET_AUDIT_MODULES
 			},
 			options: ({data}) => {
-				const items = Array.isArray(data) ? data : [];
+				const items = (Array.isArray(data) ? data : []).map(String);
 
-				return items.map((mod) => {
-					const value = String(mod);
-
-					return {id: value, label: value, value};
-				});
+				return stringArrayToKbOptions({values: items});
 			}
 		},
 		{
