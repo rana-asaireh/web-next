@@ -114,7 +114,7 @@ export const useUserGroupActions = ({
 		actionType,
 		groupName
 	}: {
-		actionType: 'create' | 'update' | 'delete' | 'restore';
+		actionType: ActionsType;
 		groupName: string;
 	}): string => {
 		switch (actionType) {

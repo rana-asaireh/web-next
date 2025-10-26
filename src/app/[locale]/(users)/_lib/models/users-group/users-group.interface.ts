@@ -28,7 +28,7 @@ export interface IUseUserGroupActionsReturn {
 /**
  * Main User Group interface
  */
-export interface IUserGroup {
+export interface IUserGroup extends IKbListCardItem {
 	_id: string;
 	name: string;
 	role?: Role;

@@ -8,8 +8,6 @@ import {
 	getUserGroupModalSchema,
 	getUsersGroupInputSchema
 } from '@users/_lib/utils/users-group/users-group';
-import {USERS_GROUP_PERMISSIONS} from '@settings/_lib/permissions/settings.users-group.permissions';
-import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserGroupModalProps} from '@users/_lib/models/users-group/users-group.interface';
 
 export const UserGroupModal = ({
@@ -18,7 +16,6 @@ export const UserGroupModal = ({
 	onClose
 }: IUserGroupModalProps): ReactNode => {
 	const t = useTranslations();
-	const {userFullData} = useCurrentUserContext();
 	const methods = useZodForm({
 		inputSchema: getUsersGroupInputSchema({t})
 	});
@@ -35,20 +32,9 @@ export const UserGroupModal = ({
 		onClose
 	});
 
-	const {canCreateUserGroup, canEditUserGroup} = USERS_GROUP_PERMISSIONS;
-
-	const allowedUserTypes = [
-		...canCreateUserGroup({
-			user: userFullData!
-		}).allowedUserTypes!,
-		...canEditUserGroup({
-			user: userFullData!
-		}).allowedUserTypes!
-	];
-
 	return (
 		<KbModal
-			allowedUserTypes={allowedUserTypes}
+			allowedUserTypes={[]}
 			modalSchema={modalSchema}
 			opened={isUserGroupModalOpen}
 			setOpened={onClose}

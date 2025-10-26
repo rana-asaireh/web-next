@@ -6,6 +6,9 @@ import {
 	IUseUseGroupFormReturn
 } from '@users/_lib/models/users-group/users-group.interface';
 import {useUserGroupActions} from './use-users-group-actions';
+import {prepareFormData} from '@bloovo/web-core/utils';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 /**
  * Custom hook to manage user group form logic.
@@ -32,7 +35,7 @@ export const useUserGroupForm = ({
 	isUserGroupModalOpen: boolean;
 }): IUseUseGroupFormReturn => {
 	const isEditMode = !!userGroup?.name;
-	const locale = useLocale();
+	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 
 	const {onSubmit: submitForm, isSubmittingUserGroup} = useUserGroupActions({
 		queryString,
@@ -42,11 +45,8 @@ export const useUserGroupForm = ({
 	useEffect(() => {
 		if (!isUserGroupModalOpen) return;
 		if (isEditMode && userGroup) {
-			const formData = {
-				name: userGroup.name,
-				role: userGroup?.role?._id || '',
-				admins: userGroup?.admins?.map((admin) => admin._id) || []
-			};
+			const formData = {...userGroup};
+			prepareFormData(formData, locale, '' as LookupsType);
 			methods.reset(formData);
 		} else {
 			methods.reset({
