@@ -5,6 +5,8 @@ import {
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
+import {AUDIT_LOG_LINKS} from '../constants/api';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -14,7 +16,6 @@ export const AUDIT_ACTION_TYPE = {
 	RESTORE: 'RESTORE',
 	EXPORT: 'EXPORT'
 };
-
 export const getAuditLogSearchSchema = ({
 	t
 }: {
@@ -33,6 +34,27 @@ export const getAuditLogFilterSchema = ({
 	t: ITranslateFunction;
 }): InputSchema[] => {
 	return [
+		{
+			name: 'module',
+			filterConfig: {
+				accordianLabel: 'module',
+				isFilterInput: true
+			},
+			SWRConfig,
+			inputType: INPUT_TYPE.DROPDOWN,
+			dropdownConfig: {
+				api: AUDIT_LOG_LINKS.GET_AUDIT_MODULES
+			},
+			options: ({data}) => {
+				const items = Array.isArray(data) ? data : [];
+
+				return items.map((mod) => {
+					const value = String(mod);
+
+					return {id: value, label: value, value};
+				});
+			}
+		},
 		{
 			name: 'date_from',
 			filterConfig: {
