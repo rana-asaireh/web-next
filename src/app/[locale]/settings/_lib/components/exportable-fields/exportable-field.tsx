@@ -40,7 +40,10 @@ const ExportableField = ({
 						</Group>
 						<KbTruncatedText
 							tooltipText={`${fieldName}${extra ? ` (${t('extra_field')})` : ''}`}
-							textSchema={{px: is_exportable ? 'lg' : 'sm'}}
+							textSchema={{
+								px: is_exportable ? 'lg' : 'sm',
+								maw: {sm: '300px'}
+							}}
 						>
 							{fieldName}
 							{extra && (
