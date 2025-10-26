@@ -12,7 +12,8 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -475,8 +476,8 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('audit_log_settings'),
-			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG],
+			route: SETTINGS_ROUTES.AUDIT_LOG_SETTINGS,
+			routesToActivate: [SETTINGS_ROUTES.AUDIT_LOG_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
 				user
 			})
