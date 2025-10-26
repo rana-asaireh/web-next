@@ -1,7 +1,8 @@
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption, TranslationDetails} from '@bloovo/web-core/ui';
-import {IBaseLookup, LookupsType} from '../models/lookup-interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {LookupsType} from '../models/lookups.type';
+import {IBaseLookup} from '../models/lookups.interface';
 
 /**
  * Transforms lookup data into dropdown options.
