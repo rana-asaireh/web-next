@@ -1,3 +1,5 @@
+import {LookupsType} from '../models/lookups.type';
+
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
 
@@ -49,6 +51,97 @@ export const DICTIONARY_LINKS = {
 		`${dictionaryId}`,
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
+};
+
+const SHARED_LOOKUP_PATH = '/settings/lookups';
+
+export const LOOKUP_LINKS = {
+	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/countries?type=${lookupType}`,
+	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/cities?type=${lookupType}}`,
+	SECTORS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/sectors?type=${lookupType}}`,
+	COMPANY_CLASSIFICATIONS: ({
+		lookupType
+	}: {
+		lookupType?: LookupsType;
+	}): string =>
+		`${SHARED_LOOKUP_PATH}/company-classifications?type=${lookupType}}`,
+	COMPANY_TYPES: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/company-types?type=${lookupType}}`,
+	COMPANY_SIZES: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/company-sizes?type=${lookupType}}`,
+	FUNCTIONAL_AREAS: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/functional-areas?type=${lookupType}}`,
+	EDUCATIONAL_LEVELS: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string =>
+		`${SHARED_LOOKUP_PATH}/educational-levels?type=${lookupType}}`,
+	EXPERIENCE_LEVELS: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/experience-levels?type=${lookupType}}`,
+	SKILLS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/skills?type=${lookupType}}`,
+	CERTIFICATES: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/certifications?type=${lookupType}}`,
+	GENDERS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/genders?type=${lookupType}}`,
+	MARITAL_STATUS: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/marital-statuses?type=${lookupType}}`,
+	VISA_STATUS: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/visa-statuses?type=${lookupType}}`,
+	LANGUAGES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/languages?type=${lookupType}}`,
+	VISA_STATUSES: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/visa-statuses?type=${lookupType}}`,
+	AGE_GROUP: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/age-groups?type=${lookupType}}`,
+	LOCATIONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/locations?type=${lookupType}}`,
+	BENEFITS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/benefits?type=${lookupType}}`,
+	JOB_TYPES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/job-types?type=${lookupType}}`,
+	CURRENCIES: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/currencies?type=${lookupType}}`,
+	TIME_ZONE: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/time-zone?type=${lookupType}}`,
+	COMPANIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${SHARED_LOOKUP_PATH}/companies?type=${lookupType}}`,
+	REJECTION_REASONS: ({
+		lookupType = 'job_post'
+	}: {
+		lookupType: LookupsType;
+	}): string => `${SHARED_LOOKUP_PATH}/rejection-reasons?type=${lookupType}}`
 };
 
 export const DYNAMIC_DOCUMENTS_API_LINKS = {
