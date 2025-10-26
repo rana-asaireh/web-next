@@ -1,6 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
-
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';
@@ -10,6 +9,7 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents/list/_guards/gaurd';
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
 import {
@@ -42,6 +42,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
+	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
+		isAllowedToAccessReminders({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessDynamicDocumentsList({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>

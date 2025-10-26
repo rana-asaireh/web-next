@@ -11,3 +11,8 @@ export const COMMON_DROPDOWN_FIELDS = {
 	LANGUAGES: 'languages',
 	NOTICE_PERIODS: 'notice-periods'
 };
+
+export const REMINDERS_ACTIONS_WHEN = {
+	BEFORE: 'Before',
+	AFTER: 'After'
+};

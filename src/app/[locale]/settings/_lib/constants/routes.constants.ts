@@ -72,7 +72,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	INVIEWS: '/admin/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
 	VISA_MANAGEMENT: '/admin/visa-management',
-	REMINDERS: '/admin/reminders',
+	REMINDERS: '/settings/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
 	EXPORTABLE_FIELDS: '/admin/exportable-fields',
 	SORTING_CRITERIA: '/admin/sorting-criteria',

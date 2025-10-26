@@ -122,6 +122,17 @@
             }
         },
         {
+            "key": "reminders",
+            "translations": {
+                "AR": {
+                    "name": "المنبهات"
+                },
+                "EN": {
+                    "name": "Reminders"
+                }
+            }
+        },
+        {
           "key": "dynamic_document",
           "translations": {
             "AR": {
