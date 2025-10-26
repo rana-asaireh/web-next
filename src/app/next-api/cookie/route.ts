@@ -50,19 +50,16 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 		}
 
 		const rememberMe = !!JSON.parse(cookieValue)?.rememberMe;
-		const cookieOptions = rememberMe
-			? {
-				path: '/',
-				maxAge: 60 * 60 * 24 * 30,
-				httpOnly: true,
-				secure: true,
-				sameSite: true
-			}
-			: {
-				path: '/',
-				secure: true,
-				httpOnly: true
-			};
+
+		const cookieOptions = {
+			path: '/',
+			...(rememberMe && {
+				maxAge: 60 * 60 * 24 * 30
+			}),
+			httpOnly: true,
+			secure: true,
+			sameSite: 'strict' as CookieSameSite
+		};
 
 		(await cookies()).set(cookieName, cookieValue, cookieOptions);
 
