@@ -20,6 +20,11 @@ export const COMMON_DROPDOWN_FIELDS = {
 	NOTICE_PERIODS: 'notice-periods'
 };
 
+export const REMINDERS_ACTIONS_WHEN = {
+	BEFORE: 'Before',
+	AFTER: 'After'
+};
+
 export const ROLE_ICON_MAP: Record<string, FC> = {
 	'ri-user-2-fill': IconUser,
 	'ri-user-voice-fill': IconUserScreen,

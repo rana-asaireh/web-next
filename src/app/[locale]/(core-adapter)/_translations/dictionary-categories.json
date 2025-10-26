@@ -121,7 +121,18 @@
 				}
 			}
 		},
-		{
+  		{
+            "key": "reminders",
+            "translations": {
+                "AR": {
+                    "name": "المنبهات"
+                },
+                "EN": {
+                    "name": "Reminders"
+                }
+            }
+        },
+      {
 			"key": "user_roles_settings",
 			"translations": {
 				"AR": {
