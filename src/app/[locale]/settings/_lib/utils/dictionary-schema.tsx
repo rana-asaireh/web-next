@@ -9,7 +9,7 @@ import {
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {ICategory} from '@/app/[locale]/jobs/_lib/models/stages.interface';
+import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const getAddNewDictionaryButtonSchema = ({
