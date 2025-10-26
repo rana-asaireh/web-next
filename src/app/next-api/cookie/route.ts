@@ -49,7 +49,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 			);
 		}
 
-		(await cookies()).set(cookieName, cookieValue, {path: '/'});
+		(await cookies()).set(cookieName, cookieValue, {
+			path: '/',
+			secure: true,
+			httpOnly: true
+		});
 
 		return NextResponse.json(
 			{message: 'Cookie set successfully.'},
