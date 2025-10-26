@@ -4,7 +4,6 @@ import {useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {REMINDERS_API_LINKS} from '../../constants/api';
 import {
-	IActionData,
 	IReminder,
 	IReminderData,
 	IReminderReturns
@@ -41,9 +40,7 @@ export const useReminders = (): IReminderData => {
 	} = useKbFetch<IReminderReturns>({
 		url: `${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
 	});
-	useKbFetch<IActionData[]>({
-		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
-	});
+
 	const remindersActions = ({id}: {id?: string}) => {
 		return {
 			create: async ({...payload}: IReminder) => {
@@ -79,14 +76,8 @@ export const useReminders = (): IReminderData => {
 			closeModal();
 			setInitialValues(undefined);
 		} catch (error) {
-			// TODO: handle the error globally later
-			const titleError = (error as Errors)?.message.replace(
-				/\w\S*/g,
-				(word) =>
-					word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-			);
 			showDangerToast({
-				title: titleError,
+				title: (error as Errors)?.message,
 				message: ''
 			});
 		} finally {

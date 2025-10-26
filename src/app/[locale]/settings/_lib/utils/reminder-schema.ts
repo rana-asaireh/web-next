@@ -1,4 +1,4 @@
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -24,16 +24,9 @@ export const getActionSchema = ({
 	t: ITranslateFunction;
 	remindersActionList?: IActionData[];
 }): InputSchema[] => {
-	const options =
-		remindersActionList?.map((action) => ({
-			id: action._id,
-			label: action.action,
-			value: action._id
-		})) || [];
-
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'action',
 			label: t('action'),
 			placeholder: t('select'),
@@ -41,7 +34,14 @@ export const getActionSchema = ({
 			SWRConfig,
 			columnsSpan: 12,
 			searchable: true,
-			options
+			isDebounced: false,
+			options: () => {
+				return remindersActionList?.map(({action, _id}) => ({
+					label: action,
+					value: _id,
+					id: _id
+				})) as IKbOption[];
+			}
 		}
 	];
 };
@@ -52,23 +52,27 @@ export const getStartFromSchema = ({
 }): InputSchema[] => {
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			label: t('hour_day_month'),
 			name: 'start_from.unit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getUnitOptions({t}),
-			validations: [{rule: 'required'}]
+			options: () => getUnitOptions({t}),
+			validations: [{rule: 'required'}],
+			SWRConfig,
+			isDebounced: false
 		},
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			autosize: true,
 			label: t('start_from_value'),
 			name: 'start_from.value',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getValues(),
-			validations: [{rule: 'required'}]
+			validations: [{rule: 'required'}],
+			options: () => getValues(),
+			SWRConfig,
+			isDebounced: false
 		}
 	];
 };
@@ -80,37 +84,43 @@ export const getRepeatSchema = ({
 }): InputSchema[] => {
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			autosize: true,
 			label: t('hour_day_month'),
 			name: 'frequency.unit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getUnitOptions({t}),
-			validations: [{rule: 'required'}]
+			options: () => getUnitOptions({t}),
+			validations: [{rule: 'required'}],
+			SWRConfig,
+			isDebounced: false
 		},
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			autosize: true,
 			label: t('time_value'),
 			name: 'frequency.value',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getValues(),
-			validations: [{rule: 'required'}]
+			options: () => getValues(),
+			validations: [{rule: 'required'}],
+			SWRConfig,
+			isDebounced: false
 		}
 	];
 };
 export const getLimitSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			label: t('limit'),
 			name: 'limit',
 			placeholder: t('select'),
 			columnsSpan: {md: 6, base: 12},
-			options: getValues(5),
-			validations: [{rule: 'required'}]
+			options: () => getValues(5),
+			validations: [{rule: 'required'}],
+			SWRConfig,
+			isDebounced: false
 		},
 		{
 			name: 'enabled',
