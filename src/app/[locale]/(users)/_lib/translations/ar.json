@@ -3,7 +3,8 @@
 		"title": "الإشعارات",
 		"mark_all_as_read": "تحديد الكل كمقروء",
 		"no_notifications_found": "لم يتم العثور على إشعارات",
-		"close": "أغلق"
+		"close": "أغلق",
+		"on_behalf_of":"نيابة عن {fullName}"
 	},
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"

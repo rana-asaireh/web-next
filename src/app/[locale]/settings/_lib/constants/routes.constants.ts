@@ -8,6 +8,7 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
+	USER_ROLES: '/settings/roles',
 	USERS_LIST: '/settings/users/list'
 };
 
@@ -33,7 +34,9 @@ export const USERS_SETTINGS_ROUTES = {
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
-	GROUP_USERS: '/admin/users/group-users'
+	GROUP_USERS: '/admin/users/group-users',
+	USER_ROLES_UPDATE: '/admin/roles/update',
+	USER_ROLES_CREATE: '/admin/roles/create'
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
@@ -72,7 +75,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	INVIEWS: '/admin/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
 	VISA_MANAGEMENT: '/admin/visa-management',
-	REMINDERS: '/admin/reminders',
+	REMINDERS: '/settings/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
 	EXPORTABLE_FIELDS: '/admin/exportable-fields',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
@@ -198,4 +201,11 @@ export const SURVEY_BUILDER_ROUTES = {
 export const EXPORTABLE_FIELDS_ROUTES = {
 	JOB_POST: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-post`,
 	JOB_APPLICATION: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-application`
+};
+
+export const THEME_SETTINGS_ROUTES = {
+	LOGO_AND_THEME: '/settings/branding-theme/logo-and-theme',
+	//TODO: to be changed after implement social media page
+	WEBSITE_SOCIAL_MEDIA:
+		'/admin/settings/theme?selected_tab=website_social_media'
 };
