@@ -154,3 +154,12 @@ export const REMINDERS_API_LINKS = {
 		`/sla-reminders/${reminderId}`,
 	REMINDERS_DELETE_API: ({id}: {id: string}): string => `/sla-reminders/${id}`
 };
+
+export const INVIEWS_API_LINKS = {
+	GET_INVIEWS_TARGET_PROFILES: '/target-profile',
+	DELETE_INVIEWS_TARGET_PROFILE: ({
+		targetProfileId
+	}: {
+		targetProfileId: string;
+	}): string => `/target-profile/${targetProfileId}`
+};

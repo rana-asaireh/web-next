@@ -68,7 +68,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	THEME: '/admin/settings/theme',
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
-	INVIEWS: '/admin/inviews',
+	INVIEWS: '/settings/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
@@ -197,4 +197,9 @@ export const SURVEY_BUILDER_ROUTES = {
 export const EXPORTABLE_FIELDS_ROUTES = {
 	JOB_POST: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-post`,
 	JOB_APPLICATION: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-application`
+};
+
+export const INVIEWS_SETTINGS_ROUTES = {
+	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
+	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
 };

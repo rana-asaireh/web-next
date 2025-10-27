@@ -142,6 +142,17 @@
             "name": "Banned Candidates"
           }
         }
+      },
+      {
+        "key": "inviews",
+        "translations": {
+          "AR": {
+            "name": "انفيوز"
+          },
+          "EN": {
+            "name": "Inviews"
+          }
+        }
       }
     ]
 }
