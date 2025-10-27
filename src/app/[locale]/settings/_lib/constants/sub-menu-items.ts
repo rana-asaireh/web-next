@@ -30,6 +30,7 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
+import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -476,7 +477,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('audit_log_settings'),
-			route: SETTINGS_ROUTES.AUDIT_LOG_SETTINGS,
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.AUDIT_LOG_SETTINGS
+			}),
 			routesToActivate: [SETTINGS_ROUTES.AUDIT_LOG_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
 				user

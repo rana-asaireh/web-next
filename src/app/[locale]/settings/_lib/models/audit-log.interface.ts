@@ -51,12 +51,6 @@ export interface IAuditLogQueryParams {
 
 export interface IUseAuditLogTable {
 	tableHead: IKbTableHead;
-	processedData: {
-		auditLog: IAuditLog;
-		formattedDate: string;
-		moduleName: string;
-		handleViewChanges: () => void;
-	}[];
 	tableRows: IKbTableBodyRow;
 	t: ITranslateFunction;
 	locale: string;
@@ -70,6 +64,7 @@ export interface IUseAuditLogChanges {
 	closeModal: () => void;
 	auditLogWithChanges: IAuditLog | null;
 	handleViewChanges: (auditLog: IAuditLog) => void;
+	setOpened: (opened: boolean) => void;
 }
 
 export interface IUseAuditLogTableProps {
@@ -88,11 +83,10 @@ export interface IUseAuditLogsWithPagination
 }
 export interface IAuditLogChangesBodyProps {
 	isLoading: boolean;
-	auditLog: IAuditLog | null;
 	modelChanges: ILogChangeItem[];
 }
 
-export interface IAuditLogChangesContentProps {
+export interface IAuditLogChangesModalContentProps {
 	modelChanges: ILogChangeItem[];
 }
 
@@ -105,7 +99,7 @@ export interface IAuditLogChangesModalProps {
 	onClose: () => void;
 	auditLog: IAuditLog | null;
 	isLoading?: boolean;
-	allowedUserTypes: string[];
+	setOpened: (opened: boolean) => void;
 }
 
 export interface IAuditLogPaginationProps {
@@ -137,9 +131,9 @@ export interface IAuditLogChangeMaps {
 
 export type AuditLogChangeMode = 'added' | 'removed' | 'modified' | 'skip';
 
-export interface IAuditLogTableRowProcessedData {
-	auditLog: IAuditLog;
-	formattedDate: string;
-	moduleName: string;
-	handleViewChanges: () => void;
+export interface IGetAuditLogTableRowSchemaProps {
+	auditLogs: IAuditLog[];
+	t: ITranslateFunction;
+	locale: string;
+	onViewChanges?: (auditLog: IAuditLog) => void;
 }

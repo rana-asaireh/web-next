@@ -136,9 +136,11 @@ export const useAuditLogs = ({
 	const totalDocs = fetchResult?.data?.length || 0;
 	// Keep loading state true while adjusting pagination to avoid brief empty state
 	const isLoading = Boolean(fetchResult.isLoading || isSyncingPagination);
+	const {data, error} = fetchResult || {data: [], error: null};
 
 	return {
-		...fetchResult,
+		data,
+		error,
 		isLoading,
 		handleNextPage,
 		handlePrevPage,

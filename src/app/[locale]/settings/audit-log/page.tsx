@@ -31,7 +31,8 @@ const AuditLogPage = (): React.ReactNode => {
 		isLoading: isChangesLoading,
 		closeModal,
 		auditLogWithChanges,
-		handleViewChanges
+		handleViewChanges,
+		setOpened
 	} = useAuditLogChanges();
 
 	return (
@@ -78,7 +79,7 @@ const AuditLogPage = (): React.ReactNode => {
 				onClose={closeModal}
 				auditLog={auditLogWithChanges}
 				isLoading={isChangesLoading}
-				allowedUserTypes={[]}
+				setOpened={setOpened}
 			/>
 		</>
 	);

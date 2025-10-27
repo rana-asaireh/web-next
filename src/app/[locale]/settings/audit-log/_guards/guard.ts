@@ -1,6 +1,6 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
-import {IUserData} from '@users/_lib/models/user-data.interface';
-import {AUDIT_LOG_PERMISSIONS} from '@settings/_lib/permissions/settings.audit-log.permissions';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 /**
  * Checks if the user is allowed to access audit log based on path and user type and permission.
  * @param {object} params - The parameters including user.
@@ -10,14 +10,14 @@ import {AUDIT_LOG_PERMISSIONS} from '@settings/_lib/permissions/settings.audit-l
 export const isAllowedToAccessAdminAuditLogListPage = ({
 	user
 }: {
-	user: IUserData;
+	user: IUserFullData;
 }): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 
 	return hasPermissions({
 		requiredPermissions:
-			AUDIT_LOG_PERMISSIONS.canViewAuditLogListPage()
+			ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({user})
 				.requiredPermissions || [],
 		userPermissions: permissions
 	});
