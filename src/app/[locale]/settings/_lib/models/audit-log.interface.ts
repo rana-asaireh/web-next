@@ -56,7 +56,7 @@ export interface IUseAuditLogTable {
 	locale: string;
 }
 
-export interface IUseAuditLogChanges {
+export interface IuseAuditLogModalChanges {
 	selectedAuditLog: IAuditLog | null;
 	isModalOpen: boolean;
 	isLoading: boolean;
@@ -113,7 +113,6 @@ export interface IAuditLogPaginationProps {
 export interface IAuditLogTableProps {
 	data?: IAuditLog[];
 	isLoading?: boolean;
-	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
 export type AuditLogFieldValue =

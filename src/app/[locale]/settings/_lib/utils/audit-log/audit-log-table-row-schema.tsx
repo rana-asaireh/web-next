@@ -74,8 +74,7 @@ export const getAuditLogTableRowSchema = ({
 						textSchema={{
 							size: 'md',
 							c: 'misc.4',
-							maw: 150,
-							miw: 150
+							maw: 150
 						}}
 					>
 						{full_name || ''}
@@ -90,8 +89,7 @@ export const getAuditLogTableRowSchema = ({
 						textSchema={{
 							size: 'md',
 							c: 'misc.4',
-							maw: 150,
-							miw: 150
+							maw: 150
 						}}
 					>
 						{email || ''}
@@ -134,8 +132,7 @@ export const getAuditLogTableRowSchema = ({
 						textSchema={{
 							size: 'md',
 							c: 'misc.4',
-							maw: 150,
-							miw: 150
+							maw: 150
 						}}
 					>
 						{moduleName}

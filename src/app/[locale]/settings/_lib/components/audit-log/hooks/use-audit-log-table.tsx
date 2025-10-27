@@ -1,7 +1,7 @@
 import {useTranslations, useLocale} from 'next-intl';
 import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
-import {getAuditLogTableHeaderSchema} from '@settings/_lib/utils/audit-log-schema';
-import {getAuditLogTableRowSchema} from '@settings/_lib/utils/audit-log-table-row-schema';
+import {getAuditLogTableHeaderSchema} from '@/app/[locale]/settings/_lib/utils/audit-log/audit-log-schema';
+import {getAuditLogTableRowSchema} from '@settings/_lib/utils/audit-log/audit-log-table-row-schema';
 import {
 	IUseAuditLogTable,
 	IUseAuditLogTableProps

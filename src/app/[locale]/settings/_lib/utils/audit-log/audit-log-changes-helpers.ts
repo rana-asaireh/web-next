@@ -59,7 +59,7 @@ const determineChangeMode = (
  * @param changeMap - before/after maps describing field-level changes.
  * @returns Array of normalized log change items.
  */
-export const buildAuditLogChangeItems = (
+export const getAuditLogChangesItems = (
 	changeMap: IAuditLogChangeMaps,
 	locale: string
 ): ILogChangeItem[] => {
