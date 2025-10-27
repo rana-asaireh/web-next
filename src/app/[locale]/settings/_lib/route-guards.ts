@@ -5,7 +5,8 @@ import {
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
+	SETTINGS_ROUTES,
+	THEME_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -15,6 +16,7 @@ import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters
 import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
+import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
 import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
@@ -42,5 +44,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
 		isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
-		isAllowedToAccessRoles({user})
+		isAllowedToAccessRoles({user}),
+	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
+		isAllowedToAccessThemeSettings({user})
 };

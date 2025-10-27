@@ -1,0 +1,51 @@
+import {InputSchema, IKbTab} from '@bloovo/web-core/ui';
+import {FieldErrors, FieldValues, UseFormReturn} from 'react-hook-form';
+import {ILogoTheme, IWebsiteSettings} from './website-settings.interface';
+import {ILanguage} from './language';
+
+export interface ILogoAndThemeFormValues {
+	favicon: string | null;
+	primary_color: string;
+	secondary_color: string;
+	heading_color: string;
+	text_color: string;
+	logo: ILogoTheme;
+}
+export interface ILogoAndThemeFormProps {
+	inputSchema: InputSchema[];
+	isDefaultLanguage?: boolean;
+}
+
+export interface IUseLogoAndTheme {
+	settings: IWebsiteSettings | undefined;
+	isSubmitting: boolean;
+	methods: UseFormReturn<FieldValues>;
+	languages: ILanguage[];
+	defaultLanguage?: ILanguage;
+	isLoadingSettings: boolean;
+	updateTheme: ({data}: {data: FieldValues}) => Promise<void>;
+	onFormSubmitError: ({error}: {error: FieldErrors<FieldValues>}) => void;
+	getLanguageTabs: () => IKbTab[];
+}
+
+export interface IBrandingThemeColorBoxProps {
+	title: string;
+	description: string;
+	value?: string;
+	name: string;
+	handleColorChange?: ({name, color}: {name: string; color: string}) => void;
+}
+
+export interface IUseBrandingThemeColorBox {
+	value: string;
+	popoverOpened: boolean;
+	setPopoverOpened: (opened: boolean) => void;
+	toggleColorPicker: () => void;
+	onColorChange: (color: string) => void;
+}
+
+export interface IBrandingThemeTabsProps {
+	value: string;
+	label: string;
+	path: string;
+}

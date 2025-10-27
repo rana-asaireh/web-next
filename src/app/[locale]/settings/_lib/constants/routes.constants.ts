@@ -201,3 +201,10 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 	JOB_POST: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-post`,
 	JOB_APPLICATION: `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/job-application`
 };
+
+export const THEME_SETTINGS_ROUTES = {
+	LOGO_AND_THEME: '/settings/branding-theme/logo-and-theme',
+	//TODO: to be changed after implement social media page
+	WEBSITE_SOCIAL_MEDIA:
+		'/admin/settings/theme?selected_tab=website_social_media'
+};

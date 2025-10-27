@@ -13,7 +13,8 @@ import {
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
-	SETTINGS_ROUTES
+	SETTINGS_ROUTES,
+	THEME_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -32,6 +33,7 @@ import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organi
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
+import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -335,9 +337,14 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('branding_theme'),
-			route: ADMIN_SETTINGS_ROUTES.THEME,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.THEME],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewBrandingSettingsPage({
+			route: getRouteWithLocale({
+				route: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
+			}),
+			routesToActivate: [
+				THEME_SETTINGS_ROUTES.LOGO_AND_THEME,
+				THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
+			],
+			...BRANDING_THEME_PERMISSIONS.canViewBrandingThemePage({
 				user
 			})
 		},

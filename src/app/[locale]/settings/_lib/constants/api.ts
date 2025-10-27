@@ -2,7 +2,7 @@ import {LookupsType} from '../models/lookups.type';
 
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
-
+	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
 	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
 	ASSESSMENT_INVITATION: ''
@@ -159,4 +159,8 @@ export const ROLES_LINKS = {
 	GET_ALL_ROLES: '/roles',
 	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
 	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
+};
+
+export const THEME_API_URLS = {
+	UPDATE_THEME: '/theme-settings'
 };
