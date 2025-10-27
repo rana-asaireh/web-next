@@ -30,7 +30,7 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 	Button.extend({
 		defaultProps: {
 			size: BREAK_POINTS.LG,
-			radius: radiusValues.MD
+			radius: radiusValues[BREAK_POINTS.MD]
 		},
 		styles: {
 			label: {
