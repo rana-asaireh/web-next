@@ -29,7 +29,8 @@ import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 export const customizeMantineButton = (): MantineThemeComponent =>
 	Button.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG
+			size: BREAK_POINTS.LG,
+			radius: radiusValues.MD
 		},
 		styles: {
 			label: {
