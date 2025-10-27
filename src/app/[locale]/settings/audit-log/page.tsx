@@ -1,7 +1,5 @@
 'use client';
 
-import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
-import {useAuditLogChanges} from '@settings/_lib/hooks/audit-log/use-audit-log-changes';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import AuditLogTable from '@settings/_lib/components/audit-log/audit-log-table';
 import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warning';
@@ -12,6 +10,8 @@ import {useTranslations} from 'next-intl';
 import {getAuditLogFilterSchema} from '@settings/_lib/utils/audit-log-schema';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
+import {useAuditLogs} from '../_lib/components/audit-log/hooks/use-audit-logs';
+import {useAuditLogChanges} from '../_lib/components/audit-log/hooks/use-audit-log-changes';
 
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');

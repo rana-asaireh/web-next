@@ -1,8 +1,8 @@
 'use client';
 
 import {IAuditLogTableProps} from '@settings/_lib/models/audit-log.interface';
-import {useAuditLogTable} from '@settings/_lib/hooks/audit-log/use-audit-log-table';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
+import {useAuditLogTable} from './hooks/use-audit-log-table';
 
 const AuditLogTable: React.FC<IAuditLogTableProps> = ({
 	data,
