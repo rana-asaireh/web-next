@@ -2,7 +2,7 @@
 
 import {useCallback, useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {downloadFile} from '@bloovo/web-core/utils';
+import {downloadFile, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import {
@@ -43,7 +43,12 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 	 */
 	const handleExportFile = async (auditLog: IAuditLog) => {
 		if (auditLog.report_file) {
-			const fileUrl = `${process.env.NEXT_PUBLIC_API_SERVER}/files?fileKey=${auditLog.report_file}`;
+			const fileUrl = getStreamableFileUrl({
+				id: auditLog.report_file,
+				fileApiConfig: {
+					getFileUrl: `/files?fileKey={id}`
+				}
+			});
 			if (fileUrl) {
 				await downloadFile({
 					fileUrl,
@@ -92,6 +97,7 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 		isModalOpen: opened,
 		isLoading,
 		openModal,
+		setOpened: open,
 		closeModal,
 		auditLogWithChanges: finalAuditLog || null,
 		handleViewChanges

@@ -1,37 +1,45 @@
 'use client';
 
 import React from 'react';
-import {useTranslations} from 'next-intl';
-import {IAuditLogChangesModalProps} from '@settings/_lib/models/audit-log.interface';
-import {useAuditLogChangesModal} from '@settings/_lib/hooks/audit-log/use-audit-log-changes-modal';
-import AuditLogChangesBody from './audit-log-changes-body';
+import {useLocale, useTranslations} from 'next-intl';
+import {
+	IAuditLogChangeMaps,
+	IAuditLogChangesModalProps
+} from '@settings/_lib/models/audit-log.interface';
+import AuditLogChangesModalBody from './audit-log-changes-modal-body';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {buildAuditLogChangeItems} from '@settings/_lib/utils/audit-log-changes-helpers';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 	opened,
 	onClose,
 	auditLog,
 	isLoading = false,
-	allowedUserTypes
+	setOpened
 }) => {
+	const locale = useLocale();
 	const t = useTranslations('audit_log');
-	const {modelChanges} = useAuditLogChangesModal({auditLog});
+	const modelChanges = buildAuditLogChangeItems(
+		(auditLog?.changes as IAuditLogChangeMaps) || [],
+		locale.toUpperCase() as LanguagesAbbreviations
+	);
 
 	return (
 		<KbModal
 			opened={opened}
-			setOpened={(opened) => !opened && onClose()}
+			setOpened={setOpened}
 			onCloseModal={onClose}
-			allowedUserTypes={allowedUserTypes}
+			allowedUserTypes={[]}
 			modalSchema={{
 				title: t('changes'),
 				size: 'lg',
-				type: 'info'
+				type: 'info',
+				closeIcon: true
 			}}
 		>
-			<AuditLogChangesBody
+			<AuditLogChangesModalBody
 				isLoading={isLoading}
-				auditLog={auditLog}
 				modelChanges={modelChanges}
 			/>
 		</KbModal>
