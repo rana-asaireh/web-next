@@ -19,8 +19,6 @@ const SecurityAuditLogTable: React.FC<IAuditLogTableProps> = ({
 			tableHead={tableHead}
 			tableRows={tableRows}
 			isLoading={isLoading}
-			striped
-			highlightOnHover
 		/>
 	);
 };

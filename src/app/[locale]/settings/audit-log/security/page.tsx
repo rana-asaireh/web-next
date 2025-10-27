@@ -28,7 +28,8 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 		isLoading: isChangesLoading,
 		closeModal,
 		auditLogWithChanges,
-		handleViewChanges
+		handleViewChanges,
+		setOpened
 	} = useAuditLogChanges();
 
 	// using next_id and prev_id to handle pagination
@@ -75,7 +76,7 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 				onClose={closeModal}
 				auditLog={auditLogWithChanges}
 				isLoading={isChangesLoading}
-				allowedUserTypes={[]}
+				setOpened={setOpened}
 			/>
 		</>
 	);
