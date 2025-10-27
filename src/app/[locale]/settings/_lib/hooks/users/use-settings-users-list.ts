@@ -10,6 +10,7 @@ export const useSettingsUsersList = (): IUseSettingsUsersList => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
+	if (!params.get('status')) params.append('status', 'active');
 	const queryString = params.toString();
 
 	const apiUrl = `${USERS_SETTINGS_LINKS.GET_USERS_LIST}?${queryString}`;

@@ -128,5 +128,14 @@
 		"all": "الجميع",
         "deleted": "تم الحذف",
         "active": "مفعل"
-     }
+     },
+	 "settings_users_list":{
+		"all": "الجميع",
+        "deleted": "تم الحذف",
+        "active": "فعال",
+		"button_import_users": "استيراد المستخدمين",
+		"button_download_template":"تحميل نموذج المستخدمين",
+		"button_export_to_excel":"تصدير إلى اكسل",
+		"button_create_new": "إنشاء جديد"
+	}
 }

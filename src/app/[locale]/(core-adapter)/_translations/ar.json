@@ -103,7 +103,10 @@
 		"reset": "إعادة ضبط",
 		"filter": "تصفية",
 		"category": "الفئة",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"accordion_role": "دور المستخدم",
+		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
+		"accordion_status": "الحالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

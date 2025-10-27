@@ -99,7 +99,10 @@
 		"search": "Search",
 		"reset": "Reset",
 		"filter": "Filter",
-		"category": "Category"
+		"category": "Category",
+		"accordion_role": "Role",
+		"accordion_organization_structure": "Organization Structure",
+		"accordion_status": "Status"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

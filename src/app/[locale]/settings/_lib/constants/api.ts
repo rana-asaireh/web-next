@@ -166,5 +166,7 @@ export const THEME_API_URLS = {
 };
 
 export const USERS_SETTINGS_LINKS = {
-	GET_USERS_LIST: '/admins'
+	GET_USERS_LIST: '/admins',
+	GET_USERS_ROLES_FOR_FILTER: '/roles?sort=fixed:-1',
+	GET_ORG_STRUCTURES_FOR_FILTER: '/org-structures/current-user'
 };

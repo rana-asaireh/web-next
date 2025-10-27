@@ -130,5 +130,14 @@
 		"all": "All",
         "deleted": "Deleted",
         "active": "Active"
-    }
+    },
+	"settings_users_list":{
+		"all": "All",
+        "deleted": "Deleted",
+        "active": "Active",
+		"button_import_users": "Import Users",
+		"button_download_template":"Download Template",
+		"button_export_to_excel":"Export to Excel",
+		"button_create_new": "Create New"
+	}
 }
