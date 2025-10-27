@@ -11,41 +11,24 @@ import {
 const AuditLogChangesModalContent: React.FC<
 	IAuditLogChangesModalContentProps
 > = ({modelChanges}) => {
-	const renderAddedValueBadge = ({
-		after
+	const ValueBadge = ({
+		value,
+		color,
+		strikethrough = false
 	}: {
-		after: string | number | boolean | Date | null | undefined;
+		value: string | number | boolean | Date | null | undefined;
+		color: string;
+		strikethrough?: boolean;
 	}) => (
-		<Badge color="success" variant="light" size="lg" radius="sm">
-			{String(after)}
+		<Badge color={color} variant="light" size="lg" radius="sm">
+			<Text
+				td={strikethrough ? 'line-through' : undefined}
+				tt="none"
+				maw="100%"
+			>
+				{String(value)}
+			</Text>
 		</Badge>
-	);
-
-	const renderRemovedValueBadge = ({
-		before
-	}: {
-		before: string | number | boolean | Date | null | undefined;
-	}) => (
-		<Badge color="red" variant="light" size="lg" radius="sm">
-			<Text td="line-through">{String(before)}</Text>
-		</Badge>
-	);
-
-	const renderBeforeAfterBadges = ({
-		before,
-		after
-	}: {
-		before: string | number | boolean | Date | null | undefined;
-		after: string | number | boolean | Date | null | undefined;
-	}) => (
-		<>
-			<Badge color="red" variant="light" size="lg" radius="sm">
-				<Text td="line-through">{String(before)}</Text>
-			</Badge>
-			<Badge color="green" variant="light" size="lg" radius="sm">
-				{String(after)}
-			</Badge>
-		</>
 	);
 
 	const renderBadges = ({
@@ -58,9 +41,16 @@ const AuditLogChangesModalContent: React.FC<
 		after: AuditLogFieldValue;
 	}) => {
 		const badges = {
-			added: renderAddedValueBadge({after}),
-			removed: renderRemovedValueBadge({before}),
-			modified: renderBeforeAfterBadges({before, after})
+			added: <ValueBadge value={after} color="success" />,
+			removed: (
+				<ValueBadge value={before} color="red" strikethrough={true} />
+			),
+			modified: (
+				<>
+					<ValueBadge value={before} color="red" strikethrough />
+					<ValueBadge value={after} color="success" />
+				</>
+			)
 		};
 
 		return badges[mode as keyof typeof badges];
