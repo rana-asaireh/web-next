@@ -135,5 +135,5 @@ export interface IGetAuditLogTableRowSchemaProps {
 	auditLogs: IAuditLog[];
 	t: ITranslateFunction;
 	locale: string;
-	onViewChanges: (auditLog: IAuditLog) => void;
+	onViewChanges?: (auditLog: IAuditLog) => void;
 }
