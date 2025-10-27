@@ -69,7 +69,7 @@ export interface IUseAuditLogChanges {
 
 export interface IUseAuditLogTableProps {
 	data?: IAuditLog[];
-	onViewChanges: (auditLog: IAuditLog) => void;
+	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
 export interface IUseAuditLogsWithPagination
