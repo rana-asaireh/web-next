@@ -165,6 +165,6 @@ export const THEME_API_URLS = {
 	UPDATE_THEME: '/theme-settings'
 };
 
-export const USERS_LINKS = {
-	GET_USERS_LIST: (queryString: string): string => `/admins${queryString}`
+export const USERS_SETTINGS_LINKS = {
+	GET_USERS_LIST: '/admins'
 };
