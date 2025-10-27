@@ -31,7 +31,6 @@ const UsersListHeaderButtons = ({
 						t,
 						fullWidth: isMediumScreen
 					})}
-					// onClick={() => {}}
 				/>
 			</Box>
 
@@ -40,7 +39,6 @@ const UsersListHeaderButtons = ({
 					t,
 					fullWidth: isMediumScreen
 				})}
-				// onClick={() => {}}
 			/>
 			<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
 				<KbButton
@@ -48,7 +46,6 @@ const UsersListHeaderButtons = ({
 						t,
 						fullWidth: isMediumScreen
 					})}
-					// onClick={() => {}}
 				/>
 			</Box>
 			<KbButton
@@ -56,7 +53,6 @@ const UsersListHeaderButtons = ({
 					t,
 					fullWidth: isMediumScreen
 				})}
-				// onClick={() => {}}
 			/>
 		</Flex>
 	);
