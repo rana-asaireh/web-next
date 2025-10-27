@@ -5,12 +5,12 @@ import {Text, Group, Badge, Divider, Flex} from '@mantine/core';
 import {
 	AuditLogFieldValue,
 	AuditLogChangeMode,
-	IAuditLogChangesContentProps
+	IAuditLogChangesModalContentProps
 } from '@settings/_lib/models/audit-log.interface';
 
-const AuditLogChangesContent: React.FC<IAuditLogChangesContentProps> = ({
-	modelChanges
-}) => {
+const AuditLogChangesModalContent: React.FC<
+	IAuditLogChangesModalContentProps
+> = ({modelChanges}) => {
 	const renderAddedValueBadge = ({
 		after
 	}: {
@@ -95,4 +95,4 @@ const AuditLogChangesContent: React.FC<IAuditLogChangesContentProps> = ({
 	);
 };
 
-export default AuditLogChangesContent;
+export default AuditLogChangesModalContent;

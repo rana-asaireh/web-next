@@ -15,18 +15,6 @@ export const AUDIT_ACTION_TYPE = {
 	EXPORT: 'EXPORT'
 };
 
-export const getAuditLogSearchSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
-	return {
-		inputType: INPUT_TYPE.TEXT,
-		name: 'term',
-		placeholder: t('search')
-	};
-};
-
 export const getAuditLogFilterSchema = ({
 	t
 }: {

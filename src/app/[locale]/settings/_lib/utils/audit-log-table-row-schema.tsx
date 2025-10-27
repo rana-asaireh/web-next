@@ -15,7 +15,7 @@ export const getAuditLogTableRowSchema = ({
 	t: ITranslateFunction;
 }): IKbTableBodyRow =>
 	processedData?.map(
-		({auditLog, formattedDate, moduleName, handleViewChanges}) => {
+		({auditLog, dateToShow, moduleName, handleViewChanges}) => {
 			const {user, ip, operation} = auditLog;
 			const {type, full_name, email} = user ?? {};
 
@@ -24,15 +24,13 @@ export const getAuditLogTableRowSchema = ({
 					key: 'date_time',
 					value: (
 						<KbTruncatedText
-							tooltipText={formattedDate}
+							tooltipText={dateToShow}
 							textSchema={{
-								size: '16px',
-								c: 'misc.4',
-								maw: 150,
-								miw: 150
+								size: 'md',
+								c: 'misc.4'
 							}}
 						>
-							{formattedDate}
+							{dateToShow}
 						</KbTruncatedText>
 					)
 				},
@@ -42,10 +40,8 @@ export const getAuditLogTableRowSchema = ({
 						<KbTruncatedText
 							tooltipText={type || ''}
 							textSchema={{
-								size: '16px',
-								c: 'misc.4',
-								maw: 150,
-								miw: 150
+								size: 'md',
+								c: 'misc.4'
 							}}
 						>
 							{type || ''}
@@ -58,7 +54,7 @@ export const getAuditLogTableRowSchema = ({
 						<KbTruncatedText
 							tooltipText={full_name || ''}
 							textSchema={{
-								size: '16px',
+								size: 'md',
 								c: 'misc.4',
 								maw: 150,
 								miw: 150
@@ -74,7 +70,7 @@ export const getAuditLogTableRowSchema = ({
 						<KbTruncatedText
 							tooltipText={email || ''}
 							textSchema={{
-								size: '16px',
+								size: 'md',
 								c: 'misc.4',
 								maw: 150,
 								miw: 150
@@ -90,10 +86,8 @@ export const getAuditLogTableRowSchema = ({
 						<KbTruncatedText
 							tooltipText={ip || ''}
 							textSchema={{
-								size: '16px',
-								c: 'misc.4',
-								maw: 150,
-								miw: 150
+								size: 'md',
+								c: 'misc.4'
 							}}
 						>
 							{ip || ''}
@@ -106,10 +100,8 @@ export const getAuditLogTableRowSchema = ({
 						<KbTruncatedText
 							tooltipText={t(operation)}
 							textSchema={{
-								size: '16px',
-								c: 'misc.4',
-								maw: 150,
-								miw: 150
+								size: 'md',
+								c: 'misc.4'
 							}}
 						>
 							{t(operation)}
@@ -122,7 +114,7 @@ export const getAuditLogTableRowSchema = ({
 						<KbTruncatedText
 							tooltipText={moduleName}
 							textSchema={{
-								size: '16px',
+								size: 'md',
 								c: 'misc.4',
 								maw: 150,
 								miw: 150
