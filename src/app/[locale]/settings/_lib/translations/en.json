@@ -5,7 +5,10 @@
 		"active": "Active",
 		"deleted": "Deleted",
 		"search": "Search",
-		"select": "Select"
+		"select": "Select",
+		"hide": "Hide",
+		"header_banner_message" : "This is a KABi test environment site and is a pilot site that does not represent the entity",
+		"system_expiration_date_msg":"The system will be expired after {days} days, and you will not be able to log in to your account."
 	},
 	"settings_dictionary": {
 		"title": "Dictionary",

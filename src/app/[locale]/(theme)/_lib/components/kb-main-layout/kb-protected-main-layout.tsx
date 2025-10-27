@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import {AppShell, Container} from '@mantine/core';
-import {useDisclosure} from '@mantine/hooks';
+import {AppShell, Box, Container} from '@mantine/core';
+import {useDisclosure, useElementSize} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import {getMainSideNavLinks} from './utils/main-side-nav-links';
@@ -14,6 +14,10 @@ import KbMainLayoutContent from './kb-main-layout-content';
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import KbSystemBanner from './kb-system-banner';
+import {isAdmin} from '@users/_lib/utils/user-type';
+import KbMaintenanceBanner from './kb-maintenance-banner';
+import KbTestingModeBanner from './kb-testing-mode-banner';
 
 const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 	children,
@@ -28,6 +32,16 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 		websiteSettings
 	});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
+	const {settings} = useWebsiteSettings();
+	const {enable_expired_system = false, system_remaining_days} =
+		settings || {};
+
+	const shouldShowSystemExpirationDateBanner =
+		user &&
+		isAdmin({userType: user.type}) &&
+		enable_expired_system &&
+		system_remaining_days &&
+		system_remaining_days <= 14;
 
 	const navbarConfiguration = {
 		width: 84,
@@ -35,16 +49,27 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({
 		collapsed: {mobile: !isNavbarOpened}
 	};
 
+	const {ref: bannersRef, height: bannersHeight} = useElementSize();
+
 	return (
 		<>
 			<AppShell
 				bg={LAYOUT_COLORS.BODY_BG}
-				header={{height: HEADER_HEIGHT}}
+				header={{height: HEADER_HEIGHT + bannersHeight}}
 				navbar={navbarConfiguration}
 				transitionDuration={500}
 				transitionTimingFunction="ease-in-out"
 			>
 				<AppShell.Header>
+					<Box ref={bannersRef}>
+						<KbMaintenanceBanner />
+						{<KbTestingModeBanner />}
+						{shouldShowSystemExpirationDateBanner && (
+							<KbSystemBanner
+								remainingDays={system_remaining_days}
+							/>
+						)}
+					</Box>
 					<Container fluid>
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>

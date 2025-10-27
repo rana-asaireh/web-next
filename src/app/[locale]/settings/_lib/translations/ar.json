@@ -5,7 +5,10 @@
 		"active": "مفعل",
 		"deleted": "تم الحذف",
 		"search": "ابحث",
-		"select": "اختر"
+		"select": "اختر",
+		"hide": "إخفاء",
+		"header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
+		"system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {days} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك."
 	},
 	"settings_dictionary": {
 		"title": "القاموس",
