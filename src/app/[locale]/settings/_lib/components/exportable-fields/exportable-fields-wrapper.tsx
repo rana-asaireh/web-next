@@ -6,10 +6,10 @@ import {ReactNode} from 'react';
 import ExportableFieldsList from '@settings/_lib/components/exportable-fields/exportable-fields-list';
 import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useExportableFields} from '@settings/_lib/hooks/use-exportable-fields';
+import {useExportableFields} from '@settings/_lib/hooks/exportable-fields/use-exportable-fields';
 import {KbButton} from '@bloovo/web-core/ui';
 import ExportableFieldsListActions from '@settings/_lib/components/exportable-fields/exportable-fields-list-actions';
-import {useExportableFieldsListActions} from '@settings/_lib/hooks/use-exportable-fields-list-actions';
+import {useExportableFieldsListActions} from '@settings/_lib/hooks/exportable-fields/use-exportable-fields-list-actions';
 
 const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 	const t = useTranslations('exportable_fields');
@@ -24,17 +24,23 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 		setExcludedList,
 		handleReorder,
 		updateExportableFields
-	} = useExportableFields({type});
+	} = useExportableFields({type, t});
 
-	const {excludeAll, excludeSelected, includeSelected, includeAll} =
-		useExportableFieldsListActions({
-			includedList,
-			excludedList,
-			setIncludedList,
-			setExcludedList,
-			getValues: methods.getValues,
-			setValue: methods.setValue
-		});
+	const {
+		excludeAll,
+		excludeSelected,
+		includeSelected,
+		includeAll,
+		canExcludeSelected,
+		canIncludeSelected
+	} = useExportableFieldsListActions({
+		includedList,
+		excludedList,
+		setIncludedList,
+		setExcludedList,
+		watch: methods.watch,
+		setValue: methods.setValue
+	});
 
 	const handleSave = async () => {
 		await updateExportableFields();
@@ -48,7 +54,7 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 						title={t('exportable_fields')}
 						fields={includedList}
 						isLoadingFields={isLoadingFields}
-						withActions
+						withActions={true}
 						setFields={setIncludedList}
 						onReorder={(list) => handleReorder(list, true)}
 					/>
@@ -59,6 +65,8 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 						onExcludeSelected={excludeSelected}
 						onIncludeSelected={includeSelected}
 						onIncludeAll={includeAll}
+						canExcludeSelected={canExcludeSelected}
+						canIncludeSelected={canIncludeSelected}
 					/>
 				</GridCol>
 				<GridCol span={{sm: 5}}>
@@ -66,7 +74,6 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 						title={t('excluded_fields')}
 						fields={excludedList}
 						isLoadingFields={isLoadingFields}
-						withActions={false}
 						setFields={setExcludedList}
 					/>
 				</GridCol>

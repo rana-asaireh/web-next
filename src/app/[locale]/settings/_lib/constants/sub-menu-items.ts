@@ -436,7 +436,7 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
 				`${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFieldsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFields(),
 			subItems: [
 				{
 					label: t('job-post_exportable_fields'),

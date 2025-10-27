@@ -63,7 +63,9 @@ export const getExportableFieldActions = ({
 	},
 	{
 		icon: IconArrowsMove,
-		onClick: undefined
+		onClick: () => {
+			return;
+		}
 	}
 ];
 
@@ -74,31 +76,39 @@ export const getExportableFieldsListActions = (
 		onExcludeSelected,
 		onIncludeSelected,
 		onIncludeAll,
-		isStacked
+		isStacked,
+		canExcludeSelected,
+		canIncludeSelected
 	}: IExportableFieldsListActionsProps
 ): IExportableFieldAction[] => {
 	// When stacked: “exclude” means move DOWN; “include” means move UP
-	const ExAllIcon = isStacked ? IconChevronsDown : IconChevronsRight;
-	const ExSelIcon = isStacked ? IconChevronDown : IconChevronRight;
-	const InSelIcon = isStacked ? IconChevronUp : IconChevronLeft;
-	const InAllIcon = isStacked ? IconChevronsUp : IconChevronsLeft;
+	const ExcludeAllIcon = isStacked ? IconChevronsDown : IconChevronsRight;
+	const ExcludeSelectedIcon = isStacked ? IconChevronDown : IconChevronRight;
+	const IncludeSelectedIcon = isStacked ? IconChevronUp : IconChevronLeft;
+	const IncludeAllIcon = isStacked ? IconChevronsUp : IconChevronsLeft;
 
 	return [
-		{icon: ExAllIcon, tooltip: t('exclude_all'), onClick: onExcludeAll},
 		{
-			icon: ExSelIcon,
+			icon: ExcludeAllIcon,
+			tooltip: t('exclude_all'),
+			onClick: onExcludeAll
+		},
+		{
+			icon: ExcludeSelectedIcon,
 			tooltip: t('exclude_selected'),
 			variant: 'filled' as Variant,
 			color: '#fff',
+			disabled: !canExcludeSelected,
 			onClick: onExcludeSelected
 		},
 		{
-			icon: InSelIcon,
+			icon: IncludeSelectedIcon,
 			tooltip: t('include_selected'),
 			variant: 'filled' as Variant,
 			color: '#fff',
+			disabled: !canIncludeSelected,
 			onClick: onIncludeSelected
 		},
-		{icon: InAllIcon, tooltip: t('include_all'), onClick: onIncludeAll}
+		{icon: IncludeAllIcon, tooltip: t('include_all'), onClick: onIncludeAll}
 	];
 };

@@ -13,6 +13,7 @@ import {
 	IUseExportableFieldsReturn
 } from '@settings/_lib/models/exportable-fields.interface';
 import {EXPORTABLE_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 /**
  * @description
@@ -22,9 +23,11 @@ import {EXPORTABLE_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
  * - Supports reordering and saving updates
  */
 export const useExportableFields = ({
-	type
+	type,
+	t
 }: {
 	type: string;
+	t: ITranslateFunction;
 }): IUseExportableFieldsReturn => {
 	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
 	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
@@ -70,10 +73,10 @@ export const useExportableFields = ({
 			);
 
 			showSuccessToast({
-				message: 'Exportable fields updated successfully.'
+				message: t('updated_successfully_message')
 			});
 		} catch {
-			showDangerToast({message: 'Failed to update exportable fields.'});
+			showDangerToast({message: t('failed_to_update_message')});
 		} finally {
 			setIsSavingChanges(false);
 		}

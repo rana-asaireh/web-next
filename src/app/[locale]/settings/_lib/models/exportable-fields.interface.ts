@@ -1,7 +1,7 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IElasticResponse, ITranslations, Variant} from '@bloovo/web-core/ui';
 import {Icon, IconProps} from '@tabler/icons-react';
-import {ForwardRefExoticComponent, RefAttributes} from 'react';
+import {ForwardRefExoticComponent, ReactNode, RefAttributes} from 'react';
 
 export interface IExportableField {
 	_id: string;
@@ -39,12 +39,16 @@ export interface IUseExportableFieldActionsReturn {
 	moveUp: () => void;
 	moveDown: () => void;
 	moveToLast: () => void;
+	isFirstField: boolean;
+	isLastField: boolean;
 }
 export interface IUseExportableFieldsListActionsReturn {
 	excludeAll: () => void;
 	excludeSelected: () => void;
 	includeSelected: () => void;
 	includeAll: () => void;
+	canExcludeSelected: boolean;
+	canIncludeSelected: boolean;
 }
 
 export interface IExportableFieldsListActionsProps {
@@ -53,6 +57,8 @@ export interface IExportableFieldsListActionsProps {
 	onIncludeSelected: () => void;
 	onIncludeAll: () => void;
 	isStacked?: boolean;
+	canExcludeSelected?: boolean;
+	canIncludeSelected?: boolean;
 }
 
 export interface IGetExportableFieldActionsProps {
@@ -68,5 +74,14 @@ export interface IExportableFieldAction {
 	tooltip?: string;
 	variant?: Variant;
 	color?: string;
-	onClick?: () => void;
+	disabled?: boolean;
+	onClick: () => void;
+}
+
+export interface IExportableFieldProps {
+	field: IExportableField;
+	withActions?: boolean;
+	dragHandle?: ReactNode;
+	includedCount?: number;
+	setIncludedList?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 }

@@ -15,7 +15,7 @@ const ExportableFieldsList = ({
 	title,
 	fields,
 	isLoadingFields,
-	withActions = true,
+	withActions,
 	setFields,
 	onReorder
 }: {
@@ -26,12 +26,12 @@ const ExportableFieldsList = ({
 	setFields?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	onReorder?: (items: IExportableField[]) => void;
 }): ReactNode => {
-	const renderedList = useMemo(() => {
+	const renderedFieldsList = useMemo(() => {
 		if (withActions) {
 			return (
 				<KbDraggableList
 					items={fields}
-					getId={(f) => f._id}
+					getId={(field) => field._id}
 					onReorder={onReorder}
 					dragOnWholeItem={true}
 					renderItem={(field, index, dragHandle) => (
@@ -39,8 +39,9 @@ const ExportableFieldsList = ({
 							key={field._id}
 							field={{...field, index: index + 1}}
 							withActions={withActions}
-							setIncludedList={setFields}
 							dragHandle={dragHandle}
+							includedCount={fields.length}
+							setIncludedList={setFields}
 						/>
 					)}
 				/>
@@ -70,7 +71,7 @@ const ExportableFieldsList = ({
 				</Title>
 			</Card>
 
-			<ScrollArea h="80vh">{renderedList}</ScrollArea>
+			<ScrollArea h="80vh">{renderedFieldsList}</ScrollArea>
 		</Stack>
 	);
 };

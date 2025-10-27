@@ -1,7 +1,7 @@
 import {KbInputsRenderer, KbTruncatedText} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {Card, Flex, Grid, GridCol, Group, Text} from '@mantine/core';
-import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
+import {IExportableFieldProps} from '@settings/_lib/models/exportable-fields.interface';
 import {getExportableFieldSchema} from '@settings/_lib/utils/exportable-fields';
 import {useLocale, useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
@@ -9,20 +9,16 @@ import ExportableFieldActions from './exportable-field-actions';
 
 const ExportableField = ({
 	field,
-	withActions,
+	withActions = false,
 	dragHandle,
+	includedCount,
 	setIncludedList
-}: {
-	field: IExportableField;
-	withActions: boolean;
-	dragHandle?: ReactNode;
-	setIncludedList?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
-}): ReactNode => {
+}: IExportableFieldProps): ReactNode => {
 	const t = useTranslations('exportable_fields');
 	const locale = useLocale();
 	const {_id, name, is_exportable, extra, index} = field;
 	const exportableFieldSchema = getExportableFieldSchema({fieldId: _id});
-	const fieldName = extra ? name : getFieldTranslation({field, locale});
+	const fieldName = getFieldTranslation({field, locale}) || name;
 
 	return (
 		<Card radius="sm" px="lg" mih="52px">
@@ -64,6 +60,7 @@ const ExportableField = ({
 						<Flex align="center" gap="sm" justify="flex-end">
 							<ExportableFieldActions
 								field={field}
+								includedCount={includedCount}
 								setIncludedList={setIncludedList}
 							/>
 
