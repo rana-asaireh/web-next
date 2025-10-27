@@ -6,7 +6,7 @@ import InviewsTargetProfileListHeader from './inview-target-profile-list-header'
 import {useLocale, useTranslations} from 'next-intl';
 import {SimpleGrid} from '@mantine/core';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import useInviewsTargetProfile from '@settings/_lib/hooks/use-inviews-target-profile';
+import useInviewsTargetProfile from '@settings/_lib/hooks/inviews/use-inviews-target-profile';
 import {IInviewsTargetProfile} from '@settings/_lib/models/inviews.interface';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IModalProps, TypeModal} from '@bloovo/web-core/ui';

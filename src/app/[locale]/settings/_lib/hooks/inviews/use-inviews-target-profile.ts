@@ -11,7 +11,7 @@ import {
 	convertSearchParamsToQueryString,
 	kbFetch
 } from '@bloovo/web-core/utils';
-import {INVIEWS_SETTINGS_ROUTES} from '../constants/routes.constants';
+import {INVIEWS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
