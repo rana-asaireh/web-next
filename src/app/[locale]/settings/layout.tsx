@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import {Container} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
 import {useCurrentUserContext} from '@providers/current-user-provider';
@@ -21,9 +20,7 @@ const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 
 	return (
 		<KbProtectedMainLayout subItems={settingsSideMenuLinks}>
-			<Container fluid px="xs">
-				{children}
-			</Container>
+			{children}
 		</KbProtectedMainLayout>
 	);
 };
