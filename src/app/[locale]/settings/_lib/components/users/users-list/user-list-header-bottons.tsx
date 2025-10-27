@@ -28,7 +28,8 @@ const UsersListHeaderButtons = ({
 			<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
 				<KbButton
 					schema={getImportUsersButtonSchema({
-						t
+						t,
+						fullWidth: isMediumScreen
 					})}
 					// onClick={() => {}}
 				/>
@@ -36,21 +37,24 @@ const UsersListHeaderButtons = ({
 
 			<KbButton
 				schema={getDownloadTemplateButtonSchema({
-					t
+					t,
+					fullWidth: isMediumScreen
 				})}
 				// onClick={() => {}}
 			/>
 			<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
 				<KbButton
 					schema={getExportToExcelButtonSchema({
-						t
+						t,
+						fullWidth: isMediumScreen
 					})}
 					// onClick={() => {}}
 				/>
 			</Box>
 			<KbButton
 				schema={getAddNewUsersListButtonSchema({
-					t
+					t,
+					fullWidth: isMediumScreen
 				})}
 				// onClick={() => {}}
 			/>
