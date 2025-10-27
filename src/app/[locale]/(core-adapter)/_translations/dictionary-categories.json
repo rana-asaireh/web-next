@@ -132,6 +132,17 @@
                 }
             }
         },
+        {
+          "key": "dynamic_document",
+          "translations": {
+            "AR": {
+              "name": " المستند الديناميكي"
+            },
+            "EN": {
+              "name": " Dynamic Documents"
+            }
+          }
+        },
       {
 			"key": "user_roles_settings",
 			"translations": {

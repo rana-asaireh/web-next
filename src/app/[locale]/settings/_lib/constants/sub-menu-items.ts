@@ -14,7 +14,8 @@ import {
 	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
-	THEME_SETTINGS_ROUTES
+	THEME_SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -321,8 +322,14 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('dynamic_documents'),
-			route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS],
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
+			}),
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
+				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
+			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{

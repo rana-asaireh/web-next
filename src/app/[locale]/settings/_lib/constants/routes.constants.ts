@@ -22,10 +22,8 @@ export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 		'/settings/job-templates/edit-job-template/[jobTemplateId]'
 };
 
-export const EMPLOYEES_SETTINGS_ROUTES = {
-	EMPLOYEES: '/settings/employees',
-	NEW_EMPLOYEE: '/settings/employees/add-employee',
-	EDIT_EMPLOYEE: '/settings/employees/edit-employee/[employeeId]'
+export const DYNAMIC_DOCUMENTS_ROUTES = {
+	DYNAMIC_DOCUMENTS_UPDATE: `/settings/dynamic-documents/update/[dynamicDocumentId]`
 };
 
 export const USERS_SETTINGS_ROUTES = {
@@ -66,7 +64,10 @@ export const ADMIN_SETTINGS_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	ALERT_TEMPLATES: '/admin/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
-	DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
+	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
+	DYNAMIC_DOCUMENTS_UPDATE: (docId: string): string =>
+		`/settings/dynamic-documents/update/${docId}`,
+	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
 	STAGES_BUILDER: '/admin/stages-builder',
 	THEME: '/admin/settings/theme',
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
