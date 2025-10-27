@@ -1,5 +1,5 @@
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {Role} from '../models/user-data.interface';
+import {IRole} from '../models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const getUserRoles = ({
@@ -8,14 +8,14 @@ export const getUserRoles = ({
 	locale,
 	t
 }: {
-	roles: Role[];
+	roles: IRole[];
 	userType?: string;
 	locale: string;
 	t: ITranslateFunction;
 }): string => {
 	return roles?.length
-		? (roles as Role[])
-			.map((role: Role) => {
+		? (roles as IRole[])
+			.map((role: IRole) => {
 				const translation = getFieldTranslation({
 					locale,
 					field: role
@@ -27,6 +27,6 @@ export const getUserRoles = ({
 		: t(userType?.toLowerCase() || '');
 };
 
-export const getUserFixedRoles = ({roles}: {roles: Role[]}): Role[] => {
-	return roles?.length ? roles.filter((role: Role) => role.fixed) : [];
+export const getUserFixedRoles = ({roles}: {roles: IRole[]}): IRole[] => {
+	return roles?.length ? roles.filter((role: IRole) => role.fixed) : [];
 };

@@ -1,3 +1,11 @@
+import {FC} from 'react';
+import {
+	IconUser,
+	IconUserScreen,
+	IconUserQuestion,
+	IconUserPlus
+} from '@tabler/icons-react';
+
 export const COMMON_DROPDOWN_FIELDS = {
 	SECTORS: 'sectors',
 	FUNCTIONAL_AREAS: 'functional-areas',
@@ -15,4 +23,11 @@ export const COMMON_DROPDOWN_FIELDS = {
 export const REMINDERS_ACTIONS_WHEN = {
 	BEFORE: 'Before',
 	AFTER: 'After'
+};
+
+export const ROLE_ICON_MAP: Record<string, FC> = {
+	'ri-user-2-fill': IconUser,
+	'ri-user-voice-fill': IconUserScreen,
+	'ri-user-received-2-fill': IconUserQuestion,
+	'ri-user-add-fill': IconUserPlus
 };

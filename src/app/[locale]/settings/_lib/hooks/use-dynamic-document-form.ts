@@ -14,7 +14,7 @@ import {
 	IVariablesItem
 } from '@settings/_lib/models/dynamic-documents-interface';
 import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
-import {useRouter} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
@@ -28,6 +28,11 @@ export const useDynamicDocumentForm = ({
 	const router = useRouter();
 	const isUpdateMode = !!id;
 	const inputSchema = getDynamicDocumentsSchema({t});
+	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	const queryString = params.toString();
+	const revalidateDynamicList = `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}${queryString}`;
+
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 	const {data: selectedDoc} = useKbFetch<IDocument>({
 		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_GET_BY_ID({id}),
@@ -44,9 +49,7 @@ export const useDynamicDocumentForm = ({
 
 	const revalidateDynamicDocumentRequestsData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [
-				DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST
-			]
+			keysToRevalidate: [revalidateDynamicList]
 		});
 	};
 
@@ -105,13 +108,13 @@ export const useDynamicDocumentForm = ({
 					route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
 				})
 			);
+			await revalidateDynamicDocumentRequestsData();
 		} catch (error) {
 			showDangerToast({
 				title: (error as Errors)?.message,
 				message: ''
 			});
 		} finally {
-			await revalidateDynamicDocumentRequestsData();
 			setSubmitIsLoading(false);
 		}
 	}
