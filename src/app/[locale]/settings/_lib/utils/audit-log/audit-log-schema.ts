@@ -6,7 +6,7 @@ import {
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {AUDIT_LOG_LINKS} from '../constants/api';
+import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 // Audit action types matching Angular constants
