@@ -2,27 +2,23 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {Box, Flex} from '@mantine/core';
 import {ISettingsUser} from '@settings/_lib/models/settings.users.interface';
 
-import UsersSettingsListCardInfo from './user-card/users-settings-list-card-info';
-import UsersSettingsListCardActions from './user-card/users-settings-list-card-actions';
-import UsersSettingsRolesTags from './user-card/users-settings-roles-tags';
+import UserListContactInfo from './user-card/users-list-contact-info';
+import UsersListCardActions from './user-card/users-list-card-actions';
+import UsersListBadgesSection from './user-card/users-list-badges-section';
 import {useTranslations} from 'next-intl';
 
-const SettingsUsersListCard = ({
-	user
-}: {
-	user: ISettingsUser;
-}): React.ReactNode => {
+const UsersListCard = ({user}: {user: ISettingsUser}): React.ReactNode => {
 	const t = useTranslations('settings_users_list');
 
 	return (
 		<KbListPrimaryCard>
 			<Flex justify="space-between" direction="column" gap="sm">
 				<Flex justify="space-between">
-					<UsersSettingsListCardInfo user={user} />
-					<UsersSettingsListCardActions user={user} />
+					<UserListContactInfo user={user} />
+					<UsersListCardActions user={user} />
 				</Flex>
 				<Box w="100%">
-					<UsersSettingsRolesTags
+					<UsersListBadgesSection
 						title={t('user_roles_title')}
 						data={user.roles}
 						variant="roles"
@@ -31,7 +27,7 @@ const SettingsUsersListCard = ({
 					/>
 				</Box>
 				<Box w="100%">
-					<UsersSettingsRolesTags
+					<UsersListBadgesSection
 						title={t('org_structures_title')}
 						data={user.admin_org_structures}
 						variant="org_structures"
@@ -46,4 +42,4 @@ const SettingsUsersListCard = ({
 	);
 };
 
-export default SettingsUsersListCard;
+export default UsersListCard;

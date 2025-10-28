@@ -5,7 +5,7 @@ import {
 	ISettingsUser,
 	ISettingsUsersListResponse
 } from '@settings/_lib/models/settings.users.interface';
-import SettingsUsersListCard from './users-list-card';
+import UsersListCard from './users-list-card';
 
 const UsersListWrapper = ({
 	usersListData
@@ -22,7 +22,7 @@ const UsersListWrapper = ({
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 			{usersDocs?.map((user: ISettingsUser) => (
-				<SettingsUsersListCard user={user} key={user?._id} />
+				<UsersListCard user={user} key={user?._id} />
 			))}
 		</SimpleGrid>
 	);

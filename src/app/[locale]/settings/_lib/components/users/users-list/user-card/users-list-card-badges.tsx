@@ -2,20 +2,14 @@ import React from 'react';
 import {Alert, Center, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
 import {useUsersListCardBadges} from '../../hooks/use-users-list-card-badges';
-import {
-	IUserBadgeItem,
-	TUsersListBadgesVariant
-} from '@settings/_lib/models/settings.users.interface';
-import UsersSettingsListBadgesModal from './users-settings-list-badges-modal';
-import UsersSettingsListBadgeItem from './users-settings-list-badge-item';
+import {IUsersListBadgesProps} from '@settings/_lib/models/settings.users.interface';
+import UsersListBadgesModal from './users-list-badges-modal';
+import UsersListBadgeItem from './users-list-badge-item';
 
-const UserSettingsListBadgesList = ({
+const UsersListBadges = ({
 	data,
 	variant
-}: {
-	data: IUserBadgeItem[];
-	variant: TUsersListBadgesVariant;
-}): React.ReactElement => {
+}: IUsersListBadgesProps): React.ReactElement => {
 	const theme = useMantineTheme();
 	const {
 		dataToDisplay,
@@ -46,7 +40,7 @@ const UserSettingsListBadgesList = ({
 		<>
 			<Flex gap="xs" w="100%" wrap="nowrap">
 				{dataToDisplay.map((item) => (
-					<UsersSettingsListBadgeItem
+					<UsersListBadgeItem
 						key={item._id ?? item.id ?? getChipTitle(item)}
 						item={item}
 						getChipTitle={getChipTitle}
@@ -54,7 +48,7 @@ const UserSettingsListBadgesList = ({
 				))}
 				{moreButton}
 			</Flex>
-			<UsersSettingsListBadgesModal
+			<UsersListBadgesModal
 				opened={showViewDetailsModal}
 				setOpened={setShowViewDetailsModal}
 				onClose={closeViewDetails}
@@ -66,4 +60,4 @@ const UserSettingsListBadgesList = ({
 	);
 };
 
-export default UserSettingsListBadgesList;
+export default UsersListBadges;

@@ -94,3 +94,31 @@ export interface IUseUsersListCardBadgesReturn {
 	getChipTitle: (chipData: IUserBadgeItem) => string;
 	modalTitle: string;
 }
+
+export interface IUserBadgeItemProps {
+	item: IUserBadgeItem;
+	getChipTitle: (chipData: IUserBadgeItem) => string;
+}
+
+export interface IUsersListBadgesModalProps {
+	opened: boolean;
+	onClose: () => void;
+	setOpened: (opened: boolean) => void;
+	title: string;
+	data: IUserBadgeItem[];
+	getChipTitle: (chipData: IUserBadgeItem) => string;
+}
+
+export interface IUsersListBadgesProps {
+	data: IUserBadgeItem[];
+	variant: TUsersListBadgesVariant;
+}
+
+export interface IUsersListBadgesSectionProps {
+	title: string;
+	data: IUserBadgeItem[];
+	variant: TUsersListBadgesVariant;
+	noDataAvailableMessage: string;
+	allowBadgeClick: boolean;
+	onClickRole?: (roleId: string) => void;
+}

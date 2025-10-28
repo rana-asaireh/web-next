@@ -1,27 +1,17 @@
 import React, {ReactNode} from 'react';
 import {Alert, Box, Stack, Text} from '@mantine/core';
 
-import {
-	IUserBadgeItem,
-	TUsersListBadgesVariant
-} from '@settings/_lib/models/settings.users.interface';
-import UserSettingsListBadgesList from './users-settings-list-card-badges';
+import {IUsersListBadgesSectionProps} from '@settings/_lib/models/settings.users.interface';
+import UsersListBadges from './users-list-card-badges';
 
-const UsersSettingsRolesTags = ({
+const UsersListBadgesSection = ({
 	title,
 	data,
 	variant,
 	noDataAvailableMessage,
 	allowBadgeClick: _allowBadgeClick,
 	onClickRole: _onClickRole
-}: {
-	title: string;
-	data: IUserBadgeItem[];
-	variant: TUsersListBadgesVariant;
-	noDataAvailableMessage: string;
-	allowBadgeClick: boolean;
-	onClickRole?: (roleId: string) => void;
-}): ReactNode => {
+}: IUsersListBadgesSectionProps): ReactNode => {
 	const NoContentAvailable = () => (
 		<Alert
 			color="warning"
@@ -45,11 +35,11 @@ const UsersSettingsRolesTags = ({
 				{!data?.length ? (
 					<NoContentAvailable />
 				) : (
-					<UserSettingsListBadgesList data={data} variant={variant} />
+					<UsersListBadges data={data} variant={variant} />
 				)}
 			</Box>
 		</Stack>
 	);
 };
 
-export default UsersSettingsRolesTags;
+export default UsersListBadgesSection;

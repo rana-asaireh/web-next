@@ -6,11 +6,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
-const UsersSettingsListCardActions = ({
-	user
-}: {
-	user: ISettingsUser;
-}): ReactNode => {
+const UsersListCardActions = ({user}: {user: ISettingsUser}): ReactNode => {
 	const t = useTranslations('settings_users_list');
 	const {
 		requiredPermissions,
@@ -63,4 +59,4 @@ const UsersSettingsListCardActions = ({
 	);
 };
 
-export default UsersSettingsListCardActions;
+export default UsersListCardActions;

@@ -3,24 +3,17 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {Flex} from '@mantine/core';
-import UsersSettingsListBadgeItem from './users-settings-list-badge-item';
-import {IUserBadgeItem} from '@settings/_lib/models/settings.users.interface';
+import UsersListBadgeItem from './users-list-badge-item';
+import {IUsersListBadgesModalProps} from '@settings/_lib/models/settings.users.interface';
 
-const UsersSettingsListBadgesModal = ({
+const UsersListBadgesModal = ({
 	opened,
 	onClose,
 	setOpened,
 	title,
 	data,
 	getChipTitle
-}: {
-	opened: boolean;
-	onClose: () => void;
-	setOpened: (opened: boolean) => void;
-	title: string;
-	data: IUserBadgeItem[];
-	getChipTitle: (chipData: IUserBadgeItem) => string;
-}): React.ReactElement => {
+}: IUsersListBadgesModalProps): React.ReactElement => {
 	const t = useTranslations('settings_users_list');
 
 	return (
@@ -39,7 +32,7 @@ const UsersSettingsListBadgesModal = ({
 		>
 			<Flex gap="xs" w="100%" wrap="wrap">
 				{data.map((item) => (
-					<UsersSettingsListBadgeItem
+					<UsersListBadgeItem
 						key={item.id}
 						item={item}
 						getChipTitle={getChipTitle}
@@ -50,4 +43,4 @@ const UsersSettingsListBadgesModal = ({
 	);
 };
 
-export default UsersSettingsListBadgesModal;
+export default UsersListBadgesModal;

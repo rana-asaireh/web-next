@@ -1,14 +1,9 @@
 import React from 'react';
 import {Alert, Center} from '@mantine/core';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
-import {IUserBadgeItem} from '@settings/_lib/models/settings.users.interface';
+import {IUserBadgeItemProps} from '@settings/_lib/models/settings.users.interface';
 
-interface IUserBadgeItemProps {
-	item: IUserBadgeItem;
-	getChipTitle: (chipData: IUserBadgeItem) => string;
-}
-
-const UsersSettingsListBadgeItem = ({
+const UsersListBadgeItem = ({
 	item,
 	getChipTitle
 }: IUserBadgeItemProps): React.ReactElement => {
@@ -32,4 +27,4 @@ const UsersSettingsListBadgeItem = ({
 	);
 };
 
-export default UsersSettingsListBadgeItem;
+export default UsersListBadgeItem;

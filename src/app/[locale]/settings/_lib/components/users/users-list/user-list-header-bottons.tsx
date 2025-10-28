@@ -7,15 +7,12 @@ import {
 	getExportToExcelButtonSchema,
 	getImportUsersButtonSchema
 } from '@settings/_lib/utils/users/users-list/user-lists-headers-buttons.schema';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useScreen} from '@bloovo/web-core/hooks';
+import {useTranslations} from 'next-intl';
 
-const UsersListHeaderButtons = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): React.ReactNode => {
+const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
+	const t = useTranslations('settings_users_list');
 
 	return (
 		<Flex

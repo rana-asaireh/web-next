@@ -5,11 +5,7 @@ import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {ISettingsUser} from '@settings/_lib/models/settings.users.interface';
 
-const UsersSettingsListCardInfo = ({
-	user
-}: {
-	user: ISettingsUser;
-}): ReactNode => {
+const UserListContactInfo = ({user}: {user: ISettingsUser}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
 	const t = useTranslations('settings_users_list');
 	const {isSmallScreen} = useScreen();
@@ -51,4 +47,4 @@ const UsersSettingsListCardInfo = ({
 	);
 };
 
-export default UsersSettingsListCardInfo;
+export default UserListContactInfo;

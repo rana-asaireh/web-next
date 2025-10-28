@@ -3,7 +3,7 @@ import {SimpleGrid} from '@mantine/core';
 import {Box, Center, Flex, Group, Skeleton, Stack} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
-const UsersListContentLoading = (): React.ReactNode => {
+const UsersListSkeleton = (): React.ReactNode => {
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 			{Array.from({length: 10}, (_, index) => (
@@ -64,4 +64,4 @@ const UsersListContentLoading = (): React.ReactNode => {
 	);
 };
 
-export default UsersListContentLoading;
+export default UsersListSkeleton;

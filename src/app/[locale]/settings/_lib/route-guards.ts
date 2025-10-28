@@ -20,7 +20,7 @@ import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
 import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
-import {isAllowedToAccessUserList} from '@/app/[locale]/settings/users/list/_guards/guard';
+import {isAllowedToAccessUserList} from '@settings/users/list/_guards/guard';
 import {IWebsiteSettings} from './models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {

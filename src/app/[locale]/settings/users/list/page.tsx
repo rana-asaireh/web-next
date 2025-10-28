@@ -8,7 +8,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {getUsersListSettingsSchema} from '@settings/_lib/utils/users/users-list/users-list.settings.schema';
 import UsersListWrapper from '@settings/_lib/components/users/users-list/users-list-wrapper';
 import UsersListHeaderButtons from '@settings/_lib/components/users/users-list/user-list-header-bottons';
-import UsersListContentLoading from '../../_lib/components/users/users-list/user-list-content';
+import UsersListSkeleton from '@/app/[locale]/settings/_lib/components/users/users-list/user-list-skeleton';
 
 const UsersListPage = (): React.ReactNode => {
 	const t = useTranslations('settings_users_list');
@@ -21,8 +21,7 @@ const UsersListPage = (): React.ReactNode => {
 
 	return (
 		<KbPrimaryListLayout
-			headerSecondaryChildren={<UsersListHeaderButtons t={t} />}
-			// isLoading={false}
+			headerSecondaryChildren={<UsersListHeaderButtons />}
 			isLoading={isLoadingSettingsUsersList}
 			page={settingsUsersListData?.page}
 			pages={settingsUsersListData?.totalPages}
@@ -34,7 +33,7 @@ const UsersListPage = (): React.ReactNode => {
 				apiLink: USERS_SETTINGS_LINKS.GET_USERS_LIST
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
-			contentLoading={<UsersListContentLoading />}
+			contentLoading={<UsersListSkeleton />}
 		>
 			<UsersListWrapper usersListData={settingsUsersListData} />
 		</KbPrimaryListLayout>
