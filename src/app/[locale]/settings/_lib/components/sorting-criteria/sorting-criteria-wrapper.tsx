@@ -34,6 +34,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	useEffect(() => {
 		const values =
 			(methodsListForm.watch('criteria') as ISortingCriteriaItem[]) || [];
+		setTotalPercentages(0);
 		values?.map?.((item) => {
 			if (item?.percent) {
 				setTotalPercentages((prev) => prev + item?.percent);
@@ -46,6 +47,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 			<AddCriteriaItem
 				appendItem={append}
 				totalPercentages={totalPercentages}
+				fields={fields}
 			/>
 
 			<SelectedCriteriasList

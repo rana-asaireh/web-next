@@ -39,23 +39,21 @@ export const SelectedCriteriasList = ({
 	const inputSchema = getInputSchemaListItem({t});
 
 	return (
-		<GridCol span={8} h={'100vh'}>
+		<GridCol span={8} h="100vh">
 			<KbListPrimaryCard>
 				{isLoading ? (
 					<SkeletonList />
 				) : (
-					<Flex direction={'column'} gap={'md'} justify={'center'}>
-						<Grid gutter={'md'}>
+					<Flex direction="column" gap="md" justify="center">
+						<Grid gutter="md">
 							<GridCol span={9}>
-								<Text fw={'bold'}>
-									{t('selected_criterias')}
-								</Text>
+								<Text fw="400">{t('selected_criterias')}</Text>
 							</GridCol>
 							<GridCol span={2}>
 								<Text fw={'bold'}>{t('percent')}</Text>
 							</GridCol>
 						</Grid>
-						<ScrollArea type={'auto'} h={'70vh'} scrollbars={'y'}>
+						<ScrollArea type="auto" h="70vh" scrollbars="y">
 							<FormProvider {...methodsListForm}>
 								<form
 									onSubmit={methodsListForm.handleSubmit(
@@ -64,13 +62,14 @@ export const SelectedCriteriasList = ({
 								>
 									{fields?.map((item, index) => {
 										return (
-											<Grid key={item.id} gutter={'md'}>
+											<Grid key={item.id} gutter="md">
 												<GridCol span={9}>
 													<Flex
-														align={'center'}
-														p={'sm'}
-														bg={'primary.3'}
-														bdrs={'sm'}
+														align="center"
+														px="md"
+														bg="primary.3"
+														bdrs="sm"
+														mih={43}
 													>
 														<Text>
 															{t(item?.name) ||
@@ -78,7 +77,7 @@ export const SelectedCriteriasList = ({
 														</Text>
 													</Flex>
 												</GridCol>
-												<GridCol span={2}>
+												<GridCol span={2} mih={43}>
 													{inputSchema.map(
 														(schema) => {
 															return (
@@ -125,7 +124,7 @@ export const SelectedCriteriasList = ({
 											</Grid>
 										);
 									})}
-									<Flex justify={'end'} mt={'lg'}>
+									<Flex justify="end" mt="lg">
 										<KbButton
 											schema={{
 												label: t('save'),
