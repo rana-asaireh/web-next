@@ -2,7 +2,7 @@
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {ReactNode} from 'react';
-import InviewsTargetProfileListHeader from './inview-target-profile-list-header';
+import InviewsTargetProfileListHeader from './inviews-target-profile-list-header';
 import {useLocale, useTranslations} from 'next-intl';
 import {SimpleGrid} from '@mantine/core';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
