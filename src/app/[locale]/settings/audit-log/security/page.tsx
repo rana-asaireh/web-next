@@ -1,16 +1,14 @@
 'use client';
 
-import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
+import {useAuditLogs} from '@settings/_lib/components/audit-log/hooks/use-audit-logs';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warning';
-import AuditLogChangesModal from '@settings/_lib/components/audit-log/audit-log-changes-modal';
 import {KbTableLoading} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
-import {getSecurityAuditLogFilterSchema} from '@settings/_lib/utils/audit-log-schema';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
 import SecurityAuditLogTable from '@settings/_lib/components/audit-log/security-audit-log-table';
-import {useAuditLogChanges} from '@settings/_lib/hooks/audit-log/use-audit-log-changes';
+import {getSecurityAuditLogFilterSchema} from '@settings/_lib/utils/audit-log/audit-log-schema';
 
 const SecurityAuditLogPage = (): React.ReactNode => {
 	const {
@@ -22,15 +20,6 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 		canGoNext,
 		canGoPrev
 	} = useAuditLogs({isSecureAuditChanges: true});
-
-	const {
-		isModalOpen,
-		isLoading: isChangesLoading,
-		closeModal,
-		auditLogWithChanges,
-		handleViewChanges,
-		setOpened
-	} = useAuditLogChanges();
 
 	// using next_id and prev_id to handle pagination
 	const totalDocs = auditLogs?.length || 0;
@@ -55,7 +44,6 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 					<SecurityAuditLogTable
 						data={auditLogs}
 						isLoading={isLoading}
-						onViewChanges={handleViewChanges}
 					/>
 
 					{/* Pagination Buttons */}
@@ -70,14 +58,6 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 					)}
 				</Stack>
 			</KbPrimaryListLayout>
-
-			<AuditLogChangesModal
-				opened={isModalOpen}
-				onClose={closeModal}
-				auditLog={auditLogWithChanges}
-				isLoading={isChangesLoading}
-				setOpened={setOpened}
-			/>
 		</>
 	);
 };

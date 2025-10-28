@@ -4,8 +4,8 @@ import {
 	IUseAuditLogTableProps
 } from '@settings/_lib/models/audit-log.interface';
 import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
-import {getSecurityAuditLogTableHeaderSchema} from '../../utils/audit-log-schema';
 import {getSecurityAuditLogTableRowSchema} from '@settings/_lib/utils/security-audit-log-table-row-schema';
+import {getSecurityAuditLogTableHeaderSchema} from '@settings/_lib/utils/audit-log/audit-log-schema';
 
 export const useSecurityAuditLogTable = ({
 	data,
