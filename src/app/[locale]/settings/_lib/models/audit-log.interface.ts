@@ -78,7 +78,6 @@ export interface IUseAuditLogsWithPagination
 	handlePrevPage: () => void;
 	canGoNext: boolean;
 	canGoPrev: boolean;
-	resetPagination: () => void;
 	totalDocs: number;
 }
 export interface IAuditLogChangesBodyProps {

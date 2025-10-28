@@ -12,11 +12,12 @@ import {
 } from '@settings/_lib/models/audit-log.interface';
 
 /**
- * Removes numeric index suffixes (e.g., _0, _1) from a field key.
- * @param fieldKey - Key possibly containing numeric suffixes.
- * @returns Key without index suffixes.
+ * Remove "_0", "_1"  from a field key.
+ @example
+ * removeArrayIndices("approvers_0_name") // → "approvers_name"
+  * @returns Key without index suffixes.
  */
-const sanitizeFieldKey = (fieldKey: string): string =>
+const removeArrayIndices = (fieldKey: string): string =>
 	fieldKey.replace(/_[0-9]+/g, '');
 
 /**
@@ -24,8 +25,8 @@ const sanitizeFieldKey = (fieldKey: string): string =>
  * @param fieldKey - Key possibly containing numeric suffixes.
  * @returns Array of numeric indices as strings, or undefined when none.
  */
-const extractNumericSuffixes = (fieldKey: string): string[] | undefined =>
-	fieldKey.match(/_[0-9]+/g)?.map((match) => match.slice(1));
+const extractArrayIndices = (fieldKey: string): string[] | undefined =>
+	fieldKey.match(/_\d+/g)?.map((match) => match.slice(1));
 
 /**
  * Determines the change mode for a before/after value pair.
@@ -38,18 +39,19 @@ const extractNumericSuffixes = (fieldKey: string): string[] | undefined =>
  * @param nextValue - After value.
  * @returns AuditLogChangeMode classification.
  */
-const determineChangeMode = (
+const getChangeType = (
 	previousValue: AuditLogFieldValue,
 	nextValue: AuditLogFieldValue
 ): AuditLogChangeMode => {
-	const wasNullish = isNullable({value: previousValue});
-	const isNowNullish = isNullable({value: nextValue});
+	const wasEmpty = isNullable({value: previousValue});
+	const isEmpty = isNullable({value: nextValue});
 
-	if (wasNullish && isNowNullish) return 'skip';
-	if (wasNullish && !isNowNullish) return 'added';
-	if (!wasNullish && isNowNullish) return 'removed';
+	if (wasEmpty && isEmpty) return 'skip';
+	if (wasEmpty) return 'added';
+	if (isEmpty) return 'removed';
+	if (previousValue !== nextValue) return 'modified';
 
-	return previousValue !== nextValue ? 'modified' : 'skip';
+	return 'skip';
 };
 
 /**
@@ -73,18 +75,18 @@ export const getAuditLogChangesItems = (
 	]);
 
 	for (const rawFieldKey of fieldKeys) {
-		const indices = extractNumericSuffixes(rawFieldKey);
+		const indices = extractArrayIndices(rawFieldKey);
 		const previousValue = previousState[rawFieldKey];
 		const nextValue = nextState[rawFieldKey];
 
-		const mode = determineChangeMode(previousValue, nextValue);
+		const mode = getChangeType(previousValue, nextValue);
 		if (mode === 'skip') continue;
 
 		changeItems.push({
 			mode,
-			key: sanitizeFieldKey(rawFieldKey),
-			before: normalizeDateLikeValue(previousValue, locale),
-			after: normalizeDateLikeValue(nextValue, locale),
+			key: removeArrayIndices(rawFieldKey),
+			before: formatValue(previousValue, locale),
+			after: formatValue(nextValue, locale),
 			indexes: indices
 		});
 	}
@@ -97,22 +99,17 @@ export const getAuditLogChangesItems = (
  * @param value - Input value to normalize.
  * @returns Formatted date string or the original value.
  */
-export const normalizeDateLikeValue = (
+export const formatValue = (
 	value: AuditLogFieldValue,
 	locale: string
 ): AuditLogFieldValue => {
-	if (typeof value === 'string' && isValidDateString({dateString: value})) {
-		const date = new Date(value);
-
+	if (
+		(typeof value === 'string' && isValidDateString({dateString: value})) ||
+		value instanceof Date
+	) {
 		return formatDateTime({
 			locale: locale.toUpperCase() as 'EN' | 'AR',
-			date
-		});
-	}
-	if (value instanceof Date) {
-		return formatDateTime({
-			locale: locale.toUpperCase() as 'EN' | 'AR',
-			date: value
+			date: value instanceof Date ? value : new Date(value)
 		});
 	}
 
