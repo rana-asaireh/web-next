@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useState, useEffect} from 'react';
+import {useCallback, useState, useEffect, useRef} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
@@ -18,7 +18,6 @@ import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
  * - data, isLoading, error (from useKbFetch)
  * - canGoNext, canGoPrev: navigation availability flags
  * - handleNextPage, handlePrevPage: page navigation handlers
- * - resetPagination: clears pagination params
  * - totalDocs: number of records in the current page
  */
 export const useAuditLogs = ({
@@ -28,8 +27,9 @@ export const useAuditLogs = ({
 }): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
-	const [showNextButton, setShowNextButton] = useState(true);
 	const [isSyncingPagination, setIsSyncingPagination] = useState(false);
+	const [hasReachedEnd, setHasReachedEnd] = useState(false);
+	const lastPageIdsRef = useRef<string[] | null>(null);
 
 	const nextId = searchParams.get('next_id');
 	const prevId = searchParams.get('prev_id');
@@ -39,9 +39,34 @@ export const useAuditLogs = ({
 	const url = isSecureAuditChanges
 		? `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS_SECURITY}?${queryString}`
 		: `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}?${queryString}`;
-	const fetchResult = useKbFetch<IAuditLog[]>({
+
+	const {data, error, isLoading} = useKbFetch<IAuditLog[]>({
 		url
 	});
+
+	const hasData = Boolean(data?.length);
+	useEffect(() => {
+		if (!data) return;
+
+		if (hasData) {
+			const currentIds = data.map((item) => item._id);
+			const prevIds = lastPageIdsRef.current;
+			const isSameAsPrevious =
+				Array.isArray(prevIds) &&
+				prevIds.length === currentIds.length &&
+				prevIds.every((id, index) => id === currentIds[index]);
+
+			// If moving forward yields the same data, consider it the end
+			setHasReachedEnd(Boolean(nextId) && isSameAsPrevious);
+			lastPageIdsRef.current = currentIds;
+			setIsSyncingPagination(false);
+
+			return;
+		}
+		// Empty page detected
+		setIsSyncingPagination(true);
+		syncPaginationWithData();
+	}, [data, nextId, prevId, searchParams, router, hasData]);
 
 	/**
 	 * Keeps pagination UI and URL params consistent with the fetched page data.
@@ -49,104 +74,55 @@ export const useAuditLogs = ({
 	 * removing cursor params or navigating back to a valid page.
 	 */
 	const syncPaginationWithData = useCallback(() => {
-		if (!fetchResult?.data) return;
-		if (fetchResult?.data?.length) return setShowNextButton(true);
 		if (prevId) {
+			// Going back hit empty page - reset to first page
 			const params = new URLSearchParams(searchParams);
 			params.delete('next_id');
 			params.delete('prev_id');
-			setIsSyncingPagination(true);
 			router.push(`?${params.toString()}`);
-
-			return;
 		} else if (nextId) {
-			setShowNextButton(false);
-			setIsSyncingPagination(true);
+			// Going forward hit empty page - mark end and go back
+			setHasReachedEnd(true);
 			router.back();
-
-			return;
 		}
-	}, [fetchResult.data, nextId, prevId, searchParams, router]);
-
-	useEffect(() => {
-		syncPaginationWithData();
-	}, [syncPaginationWithData]);
-
-	// Stop showing empty state flicker while pagination self-corrects
-	useEffect(() => {
-		if (fetchResult?.data && fetchResult.data.length > 0) {
-			setIsSyncingPagination(false);
-		}
-	}, [fetchResult.data]);
-
-	useEffect(() => {
-		// When pagination params are cleared, end syncing state
-		if (!nextId && !prevId) {
-			setIsSyncingPagination(false);
-		}
-	}, [nextId, prevId]);
+	}, [data, nextId, prevId, searchParams, router]);
 
 	/**
 	 * Navigate to the next page by setting `next_id` to the last item id
 	 * and clearing `prev_id`.
 	 */
 	const handleNextPage = useCallback(() => {
-		if (fetchResult.data && fetchResult.data.length > 0) {
-			const lastItem = fetchResult.data[fetchResult.data.length - 1];
+		if (data && data.length > 0) {
+			const lastItem = data[data.length - 1];
 			const params = new URLSearchParams(searchParams);
 			params.set('next_id', lastItem._id);
 			params.delete('prev_id');
 			router.push(`?${params.toString()}`);
 		}
-	}, [fetchResult.data, searchParams, router]);
+	}, [data, searchParams, router]);
 
 	/**
 	 * Navigate to the previous page by setting `prev_id` to the first item id
 	 * and clearing `next_id`.
 	 */
 	const handlePrevPage = useCallback(() => {
-		if (fetchResult.data && fetchResult.data.length > 0) {
-			const firstItem = fetchResult.data[0];
+		if (data && data.length > 0) {
+			const firstItem = data[0];
 			const params = new URLSearchParams(searchParams);
 			params.set('prev_id', firstItem._id);
 			params.delete('next_id');
 			router.push(`?${params.toString()}`);
 		}
-	}, [fetchResult.data, searchParams, router]);
-
-	/**
-	 * Clears both `next_id` and `prev_id` and returns to the first page state.
-	 */
-	const resetPagination = useCallback(() => {
-		const params = new URLSearchParams(searchParams);
-		params.delete('next_id');
-		params.delete('prev_id');
-		setShowNextButton(true);
-		router.push(`?${params.toString()}`);
-	}, [searchParams, router]);
-
-	const canGoNext =
-		showNextButton &&
-		Boolean(fetchResult.data && fetchResult.data.length > 0);
-	const canGoPrev =
-		Boolean(nextId || prevId) &&
-		Boolean(fetchResult.data && fetchResult.data.length > 0);
-
-	// using next_id and prev_id to handle pagination
-	const totalDocs = fetchResult?.data?.length || 0;
-	// Keep loading state true while adjusting pagination to avoid brief empty state
-	const isLoading = Boolean(fetchResult.isLoading || isSyncingPagination);
-	const {data, error} = fetchResult || {data: [], error: null};
+	}, [data, searchParams, router]);
 
 	return {
 		data,
 		error,
-		isLoading,
+		isLoading: isLoading || isSyncingPagination,
 		handleNextPage,
 		handlePrevPage,
-		canGoNext,
-		canGoPrev,
-		resetPagination,
-		totalDocs
+		canGoNext: !hasReachedEnd && hasData,
+		canGoPrev: Boolean(nextId || prevId) && hasData,
+		totalDocs: data?.length || 0
 	};
 };

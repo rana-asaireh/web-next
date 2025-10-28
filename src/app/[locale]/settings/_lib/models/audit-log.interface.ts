@@ -38,17 +38,6 @@ export interface IAuditLog {
 	summary?: string;
 }
 
-export interface IAuditLogQueryParams {
-	query?: string;
-	isSecureAuditChanges?: boolean;
-	next_id?: string;
-	prev_id?: string;
-	module?: string;
-	action_type?: string | string[];
-	date_from?: string;
-	date_to?: string;
-}
-
 export interface IUseAuditLogTable {
 	tableHead: IKbTableHead;
 	tableRows: IKbTableBodyRow;
@@ -56,7 +45,7 @@ export interface IUseAuditLogTable {
 	locale: string;
 }
 
-export interface IUseAuditLogChanges {
+export interface IuseAuditLogModalChanges {
 	selectedAuditLog: IAuditLog | null;
 	isModalOpen: boolean;
 	isLoading: boolean;
@@ -78,7 +67,6 @@ export interface IUseAuditLogsWithPagination
 	handlePrevPage: () => void;
 	canGoNext: boolean;
 	canGoPrev: boolean;
-	resetPagination: () => void;
 	totalDocs: number;
 }
 export interface IAuditLogChangesBodyProps {
@@ -88,10 +76,6 @@ export interface IAuditLogChangesBodyProps {
 
 export interface IAuditLogChangesModalContentProps {
 	modelChanges: ILogChangeItem[];
-}
-
-export interface IAuditLogChangesModalFooterProps {
-	onCloseModal: () => void;
 }
 
 export interface IAuditLogChangesModalProps {
@@ -113,7 +97,6 @@ export interface IAuditLogPaginationProps {
 export interface IAuditLogTableProps {
 	data?: IAuditLog[];
 	isLoading?: boolean;
-	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
 export type AuditLogFieldValue =
