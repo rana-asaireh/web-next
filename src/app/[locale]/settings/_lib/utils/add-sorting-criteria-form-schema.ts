@@ -30,8 +30,8 @@ export const getAddSortingCriteriaFormSchema = ({
 								field: criteria,
 								locale
 							}),
-							value: criteria?._id,
-							id: criteria?._id
+							value: criteria?.name,
+							id: criteria?.name
 						})
 					) || []
 				);
@@ -56,3 +56,16 @@ export const getAddSortingCriteriaFormSchema = ({
 		}
 	];
 };
+export const getInputSchemaListItem = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema[] => [
+	{
+		inputType: INPUT_TYPE.NUMBER,
+		name: 'percent',
+		placeholder: t('enter'),
+		max: 100,
+		min: 0
+	}
+];
