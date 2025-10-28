@@ -31,7 +31,7 @@ const ExportableFieldsList = ({
 			return (
 				<KbDraggableList
 					items={fields}
-					getId={(field) => field._id}
+					getId={({_id}) => _id}
 					onReorder={onReorder}
 					dragOnWholeItem={true}
 					renderItem={(field, index, dragHandle) => (
