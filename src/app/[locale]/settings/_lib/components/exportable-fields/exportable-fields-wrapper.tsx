@@ -36,9 +36,9 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 	} = useExportableFieldsListActions({
 		includedList,
 		excludedList,
+		control: methods.control,
 		setIncludedList,
 		setExcludedList,
-		watch: methods.watch,
 		setValue: methods.setValue
 	});
 

@@ -32,28 +32,31 @@ export const useExportableFields = ({
 	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
 	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
 	const [isSavingChanges, setIsSavingChanges] = useState(false);
-	const fieldsApi = `${EXPORTABLE_FIELDS_API_LINKS.GET_EXPORTABLE_FIELDS}?type=${type}&status=active&limit=4000&sort=order:asc`;
+	const exportableFieldsApi = `${EXPORTABLE_FIELDS_API_LINKS.GET_EXPORTABLE_FIELDS}?type=${type}&status=active&limit=4000&sort=order:asc`;
 
 	const {
 		data,
 		isLoading: isLoadingFields,
 		error
-	} = useKbFetch<IExportableFieldsResponse>({url: fieldsApi});
+	} = useKbFetch<IExportableFieldsResponse>({url: exportableFieldsApi});
 
-	const fetchedIncluded =
+	const fetchedIncludedFields =
 		data?.docs?.filter((item) => item.is_exportable) || [];
-	const fetchedExcluded =
+	const fetchedExcludedFields =
 		data?.docs?.filter((item) => !item.is_exportable) || [];
 
 	useEffect(() => {
 		if (data?.docs) {
-			setIncludedList(fetchedIncluded);
-			setExcludedList(fetchedExcluded);
+			setIncludedList(fetchedIncludedFields);
+			setExcludedList(fetchedExcludedFields);
 		}
 	}, [data]);
 
 	const handleReorder = (newItems: IExportableField[], isIncluded = true) => {
-		const reordered = newItems.map((f, i) => ({...f, order: i + 1}));
+		const reordered = newItems.map((field, index) => ({
+			...field,
+			order: index + 1
+		}));
 		if (isIncluded) setIncludedList(reordered);
 		else setExcludedList(reordered);
 	};

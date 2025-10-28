@@ -1,5 +1,5 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {InputSchema, Variant} from '@bloovo/web-core/ui';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {
 	IconArrowDown,
 	IconArrowsMove,
@@ -91,12 +91,13 @@ export const getExportableFieldsListActions = (
 		{
 			icon: ExcludeAllIcon,
 			tooltip: t('exclude_all'),
+			variant: 'light',
 			onClick: onExcludeAll
 		},
 		{
 			icon: ExcludeSelectedIcon,
 			tooltip: t('exclude_selected'),
-			variant: 'filled' as Variant,
+			variant: 'filled',
 			color: '#fff',
 			disabled: !canExcludeSelected,
 			onClick: onExcludeSelected
@@ -104,11 +105,16 @@ export const getExportableFieldsListActions = (
 		{
 			icon: IncludeSelectedIcon,
 			tooltip: t('include_selected'),
-			variant: 'filled' as Variant,
+			variant: 'filled',
 			color: '#fff',
 			disabled: !canIncludeSelected,
 			onClick: onIncludeSelected
 		},
-		{icon: IncludeAllIcon, tooltip: t('include_all'), onClick: onIncludeAll}
+		{
+			icon: IncludeAllIcon,
+			tooltip: t('include_all'),
+			variant: 'light',
+			onClick: onIncludeAll
+		}
 	];
 };

@@ -1,5 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
+import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/guard';
 import {
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
@@ -16,7 +16,7 @@ import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/lis
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessExportableFieldsSettings} from '../exportable-fields/_guards/_guard';
+import {isAllowedToAccessExportableFieldsSettings} from '../exportable-fields/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>

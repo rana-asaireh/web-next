@@ -54,7 +54,6 @@ const ExportableFieldsList = ({
 					<ExportableField
 						key={field._id}
 						field={{...field, index: index + 1}}
-						withActions={false}
 					/>
 				))}
 			</Stack>

@@ -1,7 +1,7 @@
 'use client';
 
 import {useCallback, useMemo} from 'react';
-import {FieldValues, UseFormSetValue, UseFormWatch} from 'react-hook-form';
+import {Control, FieldValues, UseFormSetValue, useWatch} from 'react-hook-form';
 import {
 	IExportableField,
 	IUseExportableFieldsListActionsReturn
@@ -15,19 +15,20 @@ import {
 export const useExportableFieldsListActions = ({
 	includedList,
 	excludedList,
+	control,
 	setIncludedList,
 	setExcludedList,
-	watch,
 	setValue
 }: {
 	includedList: IExportableField[];
 	excludedList: IExportableField[];
+	control: Control<FieldValues, unknown, FieldValues>;
 	setIncludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
-	watch: UseFormWatch<FieldValues>;
 	setValue: UseFormSetValue<FieldValues>;
 }): IUseExportableFieldsListActionsReturn => {
-	const selectedIds: string[] = watch('exportable_field') || [];
+	const selectedIds: string[] =
+		useWatch<FieldValues>({control, name: 'exportable_field'}) || [];
 	const selected = useMemo(() => new Set(selectedIds), [selectedIds]);
 
 	// Disabled logic:
