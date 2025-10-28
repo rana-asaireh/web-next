@@ -2,23 +2,24 @@
 
 import {useCallback, useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {downloadFile, getStreamableFileUrl} from '@bloovo/web-core/utils';
+import {downloadFile} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
 import {
 	IAuditLog,
-	IUseAuditLogChanges
+	IuseAuditLogModalChanges
 } from '@settings/_lib/models/audit-log.interface';
-import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log-schema';
+import {AUDIT_ACTION_TYPE} from '@/app/[locale]/settings/_lib/utils/audit-log/audit-log-schema';
+import {getStreamableFileUrl} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 /**
  * Manages audit log change viewing behavior, including modal state and conditional
  * fetching of detailed changes. For EXPORT operations, triggers file download instead
  * of opening the modal.
  *
- * @returns IUseAuditLogChanges with modal controls, selected log, loading state, and view handler.
+ * @returns IuseAuditLogModalChanges with modal controls, selected log, loading state, and view handler.
  */
-export const useAuditLogChanges = (): IUseAuditLogChanges => {
+export const useAuditLogModalChanges = (): IuseAuditLogModalChanges => {
 	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(
 		null
 	);
@@ -43,12 +44,7 @@ export const useAuditLogChanges = (): IUseAuditLogChanges => {
 	 */
 	const handleExportFile = async (auditLog: IAuditLog) => {
 		if (auditLog.report_file) {
-			const fileUrl = getStreamableFileUrl({
-				id: auditLog.report_file,
-				fileApiConfig: {
-					getFileUrl: `/files?fileKey={id}`
-				}
-			});
+			const fileUrl = getStreamableFileUrl({id: auditLog.report_file});
 			if (fileUrl) {
 				await downloadFile({
 					fileUrl,

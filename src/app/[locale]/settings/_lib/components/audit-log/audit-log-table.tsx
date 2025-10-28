@@ -1,25 +1,40 @@
 'use client';
 
 import {IAuditLogTableProps} from '@settings/_lib/models/audit-log.interface';
-import {useAuditLogTable} from '@settings/_lib/hooks/audit-log/use-audit-log-table';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
+import {useAuditLogTable} from './hooks/use-audit-log-table';
+import {useAuditLogModalChanges} from './hooks/use-audit-log-modal-changes';
+import AuditLogChangesModal from './audit-log-changes-modal';
 
-const AuditLogTable: React.FC<IAuditLogTableProps> = ({
-	data,
-	isLoading,
-	onViewChanges
-}) => {
+const AuditLogTable: React.FC<IAuditLogTableProps> = ({data, isLoading}) => {
+	const {
+		isModalOpen,
+		isLoading: isChangesLoading,
+		closeModal,
+		auditLogWithChanges,
+		handleViewChanges,
+		setOpened
+	} = useAuditLogModalChanges();
 	const {tableHead, tableRows} = useAuditLogTable({
 		data,
-		onViewChanges
+		onViewChanges: handleViewChanges
 	});
 
 	return (
-		<KbTable
-			tableHead={tableHead}
-			tableRows={tableRows}
-			isLoading={isLoading}
-		/>
+		<>
+			<KbTable
+				tableHead={tableHead}
+				tableRows={tableRows}
+				isLoading={isLoading}
+			/>
+			<AuditLogChangesModal
+				opened={isModalOpen}
+				onClose={closeModal}
+				auditLog={auditLogWithChanges}
+				isLoading={isChangesLoading}
+				setOpened={setOpened}
+			/>
+		</>
 	);
 };
 

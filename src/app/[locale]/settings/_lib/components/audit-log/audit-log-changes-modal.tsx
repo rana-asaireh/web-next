@@ -8,7 +8,7 @@ import {
 } from '@settings/_lib/models/audit-log.interface';
 import AuditLogChangesModalBody from './audit-log-changes-modal-body';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {buildAuditLogChangeItems} from '@settings/_lib/utils/audit-log-changes-helpers';
+import {getAuditLogChangesItems} from '@settings/_lib/utils/audit-log/audit-log-changes-helpers';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
@@ -20,7 +20,7 @@ const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 }) => {
 	const locale = useLocale();
 	const t = useTranslations('audit_log');
-	const modelChanges = buildAuditLogChangeItems(
+	const modelChanges = getAuditLogChangesItems(
 		(auditLog?.changes as IAuditLogChangeMaps) || [],
 		locale.toUpperCase() as LanguagesAbbreviations
 	);
