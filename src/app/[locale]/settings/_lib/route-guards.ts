@@ -6,6 +6,7 @@ import {
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
@@ -19,6 +20,9 @@ import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/g
 import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
+import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents/list/_guards/gaurd';
+import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
+import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
 import {isAllowedToAccessUserList} from '@settings/users/list/_guards/guard';
 import {IWebsiteSettings} from './models/website-settings.interface';
@@ -49,6 +53,13 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoles({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessDynamicDocumentsList({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateDynamicDocument({user}),
+	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
+		user: IUserFullData
+	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[SETTINGS_ROUTES.USERS_LIST]: (
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings

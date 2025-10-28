@@ -5,7 +5,10 @@
 		"active": "مفعل",
 		"deleted": "تم الحذف",
 		"search": "ابحث",
-		"select": "اختر"
+		"select": "اختر",
+		"hide": "إخفاء",
+		"header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
+		"system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {days} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك."
 	},
 	"settings_dictionary": {
 		"title": "القاموس",
@@ -129,6 +132,31 @@
         "deleted": "تم الحذف",
         "active": "مفعل"
      },
+  "dynamic_document": {
+    "delete_title": "حذف",
+    "delete_content": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
+    "cancel": "اغلاق",
+    "submit": "إرسال",
+    "active": " مفعل ",
+    "deleted": " تم الحذف ",
+    "all": " الجميع ",
+    "create_new": "إنشاء جديد",
+    "dynamic_document_deleted_successfully": "تم حذف المستند الديناميكي بنجاح!",
+    "dynamic_document_restored_successfully": "تم إستعادة المستند الديناميكي بنجاح!",
+    "restore_title": "استرجاع",
+    "restore_content": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
+    "created_on": "أُنشى في",
+    "dynamic_document_title": "إنشاء مستند جديد",
+    "name": "إسم المستند",
+    "list_of_variables": "قائمة المتغيرات",
+    "enter": "ادخل",
+    "save": "حفظ",
+    "update": "تحديث",
+    "dynamic_document_updated_successfully": "تم تعديل المستند ديناميكي بنجاح",
+    "dynamic_document_created_successfully": "تم إنشاء مستند ديناميكي بنجاح!",
+    "dynamic_document_title_create": "إنشاء مستند جديد",
+    "dynamic_document_title_update": "تحديث المستند"
+  },
 	 "settings_users_list":{
 		"all": "الجميع",
         "deleted": "تم الحذف",

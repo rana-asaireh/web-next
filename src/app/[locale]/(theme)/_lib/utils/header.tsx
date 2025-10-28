@@ -126,8 +126,7 @@ export const getMainHeaderUserMenuItems = ({
 		!isJobseeker &&
 		(!!delegationUsers?.length || isDelegated) &&
 		isDelegationFeatureEnabled;
-	const showGoToSystem =
-		((isJobseeker && isProfileCompleted) || isAdminUser) && isPublicPage;
+	const showGoToSystem = isAdminUser && isPublicPage;
 	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
