@@ -38,17 +38,6 @@ export interface IAuditLog {
 	summary?: string;
 }
 
-export interface IAuditLogQueryParams {
-	query?: string;
-	security_change?: boolean;
-	next_id?: string;
-	prev_id?: string;
-	module?: string;
-	action_type?: string | string[];
-	date_from?: string;
-	date_to?: string;
-}
-
 export interface IUseAuditLogTable {
 	tableHead: IKbTableHead;
 	tableRows: IKbTableBodyRow;
@@ -87,10 +76,6 @@ export interface IAuditLogChangesBodyProps {
 
 export interface IAuditLogChangesModalContentProps {
 	modelChanges: ILogChangeItem[];
-}
-
-export interface IAuditLogChangesModalFooterProps {
-	onCloseModal: () => void;
 }
 
 export interface IAuditLogChangesModalProps {
