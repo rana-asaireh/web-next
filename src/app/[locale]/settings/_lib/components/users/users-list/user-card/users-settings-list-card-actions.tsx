@@ -23,11 +23,17 @@ const UsersSettingsListCardActions = ({
 	return (
 		<KbListSecondaryCardActions
 			requiredPermissions={requiredPermissions}
+			allowedUserTypes={[]}
 			item={{
 				...user,
 				canDeleted: !user?.deleted,
 				canRestore: user?.deleted,
-				type: 'User'
+				type: 'User',
+				name: user.full_name,
+				translations: {
+					EN: {name: user.full_name},
+					AR: {name: user.full_name}
+				}
 			}}
 			t={getModalTranslations as ITranslateFunction}
 			onClickDeleteButton={({actionType, item: _item}) =>
