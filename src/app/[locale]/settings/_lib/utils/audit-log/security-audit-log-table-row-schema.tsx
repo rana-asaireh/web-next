@@ -63,8 +63,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{dateToShow}
@@ -79,8 +78,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{email || ''}
@@ -95,8 +93,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{t(operation)}
@@ -111,8 +108,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{ip || ''}
@@ -127,8 +123,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{login_count ?? ''}
@@ -143,8 +138,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{lastLoginFormatted}
@@ -159,8 +153,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{mfaText}
@@ -175,8 +168,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						textSchema={{
 							size: '16px',
 							c: 'misc.4',
-							maw: 150,
-							miw: 120
+							maw: 150
 						}}
 					>
 						{t(`${summary}`) || ''}
