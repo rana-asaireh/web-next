@@ -136,6 +136,12 @@
 		"button_import_users": "استيراد المستخدمين",
 		"button_download_template":"تحميل نموذج المستخدمين",
 		"button_export_to_excel":"تصدير إلى اكسل",
-		"button_create_new": "إنشاء جديد"
+		"button_create_new": "إنشاء جديد",
+		"delete_title":"حذف",
+		"delete_content":"هل أنت متأكد أنك تريد حذف {fullName}؟",
+		"restore_title":"استرجاع",
+		"restore_content":"هل أنت متأكد أنك تريد استعادة {fullName}؟",
+		"submit":"إرسال",
+		"close":"اغلاق"
 	}
 }

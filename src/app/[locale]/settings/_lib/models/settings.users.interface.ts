@@ -1,5 +1,6 @@
 import {Errors} from '@bloovo/web-core/models';
 import {ITranslations} from '@bloovo/web-core/ui';
+import {TranslationValues} from 'next-intl';
 
 export interface ISettingsUserRole {
 	_id: string;
@@ -44,4 +45,24 @@ export interface IUseSettingsUsersList {
 	settingsUsersListData: ISettingsUsersListResponse | undefined;
 	isLoadingSettingsUsersList: boolean;
 	settingsUsersListError: Errors | null;
+}
+
+export interface ISettingsUserActionsHookResult {
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	hasPermission: ({
+		requiredPermissions
+	}: {
+		requiredPermissions: string[];
+	}) => boolean;
+	isAllowedUserTypeToPerformAction: ({
+		userTypes
+	}: {
+		userTypes: string[];
+	}) => boolean;
+	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }

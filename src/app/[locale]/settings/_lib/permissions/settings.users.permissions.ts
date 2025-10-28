@@ -40,5 +40,18 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	},
 	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
+	}),
+	//users list permissions
+	canViewUsersListPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
+	}),
+	canUpdateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
+	}),
+	canDeleteAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_DELETE]
+	}),
+	canCreateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
 	})
 };
