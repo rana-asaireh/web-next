@@ -66,3 +66,31 @@ export interface ISettingsUserActionsHookResult {
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
+
+// Badges list shared interfaces
+export type TUsersListBadgesVariant = 'roles' | 'org_structures';
+
+export interface IUserBadgeItem {
+	_id?: string | number;
+	id?: string | number;
+	name?: string;
+	fixed?: boolean;
+	translations?: ITranslations;
+}
+
+export interface IUseUsersListCardBadgesOptions {
+	data: IUserBadgeItem[];
+	variant: TUsersListBadgesVariant;
+}
+
+export interface IUseUsersListCardBadgesReturn {
+	showViewDetailsModal: boolean;
+	setShowViewDetailsModal: (opened: boolean) => void;
+	openViewDetails: () => void;
+	closeViewDetails: () => void;
+	data: IUserBadgeItem[];
+	dataToDisplay: IUserBadgeItem[];
+	hasMore: boolean;
+	getChipTitle: (chipData: IUserBadgeItem) => string;
+	modalTitle: string;
+}

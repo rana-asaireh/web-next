@@ -144,6 +144,13 @@
 		"restore_title":"Restore",
 		"restore_content":"Are you sure you want to restore {fullName}?",
 		"submit":"Submit",
-		"close":"Close"
+		"close":"Close",
+		"job_title":"Job Title: {jobTitle}",
+		"email":"Email: {email}",
+		"phone_number":"Phone Number: {phoneNumber}",
+		"not_available":"N/A",
+		"user_roles_title":"User Roles Title",
+		"org_structures_title":"Organization Structures",
+		"no_organization_structure_assigned":"No organization structure assigned"
 	}
 }

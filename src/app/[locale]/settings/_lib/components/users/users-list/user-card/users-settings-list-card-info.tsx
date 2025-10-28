@@ -2,18 +2,16 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {Box, Center, Flex, Text, useMantineTheme} from '@mantine/core';
 import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
+import {useTranslations} from 'next-intl';
+import {ISettingsUser} from '@settings/_lib/models/settings.users.interface';
 
 const UsersSettingsListCardInfo = ({
-	fullName,
-	jobTitle,
-	email,
-	phoneNumber
+	user
 }: {
-	fullName: string;
-	jobTitle?: string;
-	email?: string;
-	phoneNumber?: string;
+	user: ISettingsUser;
 }): ReactNode => {
+	const {full_name, job_title, email, phone_number} = user;
+	const t = useTranslations('settings_users_list');
 	const {isSmallScreen} = useScreen();
 	const theme = useMantineTheme();
 
@@ -33,16 +31,20 @@ const UsersSettingsListCardInfo = ({
 			</Center>
 			<Box>
 				<Text size="md" fw={500} h="18">
-					{fullName}
+					{full_name}
 				</Text>
 				<Text size="sm" h="18">
-					Job Title: {jobTitle}
+					{t('job_title', {
+						jobTitle: job_title || t('not_available')
+					})}
 				</Text>
 				<Text size="sm" h="18">
-					Email: {email}
+					{t('email', {email: email || t('not_available')})}
 				</Text>
 				<Text size="sm" h="18">
-					Phone Number: {phoneNumber}
+					{t('phone_number', {
+						phoneNumber: phone_number || t('not_available')
+					})}
 				</Text>
 			</Box>
 		</Flex>

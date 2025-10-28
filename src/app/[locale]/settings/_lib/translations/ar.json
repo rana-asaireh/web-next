@@ -142,6 +142,13 @@
 		"restore_title":"استرجاع",
 		"restore_content":"هل أنت متأكد أنك تريد استعادة {fullName}؟",
 		"submit":"إرسال",
-		"close":"اغلاق"
+		"close":"اغلاق",
+		"job_title":"المسمى الوظيفي: {jobTitle}",
+		"email":"الإيميل: {email}",
+		"phone_number":"رقم الهاتف: {phoneNumber}",
+		"not_available":"غير متاح",
+		"user_roles_title":"أدوار المستخدم",
+		"org_structures_title":"الهياكل التنظيمية",
+		"no_organization_structure_assigned":"لا يوجد هيكل تنظيمي"
 	}
 }
