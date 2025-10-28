@@ -1,5 +1,3 @@
-'use client';
-
 import {useCallback, useMemo} from 'react';
 import {Control, FieldValues, UseFormSetValue, useWatch} from 'react-hook-form';
 import {
