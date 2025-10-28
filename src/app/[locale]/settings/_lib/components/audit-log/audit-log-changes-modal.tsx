@@ -35,7 +35,8 @@ const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 				title: t('changes'),
 				size: 'lg',
 				type: 'info',
-				closeIcon: true
+				closeIcon: true,
+				closeLabel: t('close')
 			}}
 		>
 			<AuditLogChangesModalBody
