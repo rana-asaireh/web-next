@@ -17,8 +17,9 @@ import {
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import dayjs from 'dayjs';
+import {useValidationToastError} from '@/app/[locale]/(errors)/_lib/hooks/use-toast-message-api-errors';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -31,6 +32,7 @@ export const useVisaManagementForm = ({
 	const t = useTranslations('visa_management');
 	const [isLoading, setIsLoading] = useState(false);
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
+	const {showErrorToast} = useValidationToastError();
 
 	const visaManagementFormSchema = getVisaManagementFormSchema({t});
 	const todayDate = new Date();
@@ -115,15 +117,21 @@ export const useVisaManagementForm = ({
 		async (data: IVisaFormData): Promise<void> => {
 			setIsLoading(true);
 			try {
-				const {create, update} = visaActions({id: visaId});
-				await (visaId ? update : create)(data);
+				try {
+					const {create, update} = visaActions({id: visaId});
+					await (visaId ? update : create)(data);
 
-				// Revalidate data
-				await revalidateByBaseApiKeys({
-					keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST]
-				});
+					// Revalidate data
+					await revalidateByBaseApiKeys({
+						keysToRevalidate: [
+							VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST
+						]
+					});
 
-				redirectToVisaManagementList();
+					redirectToVisaManagementList();
+				} catch (error) {
+					showErrorToast(error as Errors);
+				}
 			} finally {
 				setIsLoading(false);
 			}
