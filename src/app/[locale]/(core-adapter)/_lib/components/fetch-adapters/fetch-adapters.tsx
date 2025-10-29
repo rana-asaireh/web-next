@@ -14,8 +14,8 @@ import {
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
 import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
-import {convertApiErrorToInputError} from '@/app/[locale]/(errors)/_lib/utils/convert-api-error-to-input-error
-import {IFieldError} from '@core-adapter/_lib/model/general';
+import {convertApiErrorToInputError} from '@errors/_lib/utils/general';
+import {IFieldError} from '@errors/_lib/model/general';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	useEffect(() => {
