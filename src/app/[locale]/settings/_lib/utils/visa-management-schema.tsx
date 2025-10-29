@@ -57,7 +57,7 @@ export const getVisaManagementFormSchema = ({
 			{rule: 'required'},
 			{rule: 'max', value: 20, message: t('visa_number_max_length')}
 		],
-		columnsSpan: {sm: 12, md: 6}
+		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6}
 	},
 	{
 		inputType: INPUT_TYPE.SELECT,
@@ -66,7 +66,7 @@ export const getVisaManagementFormSchema = ({
 		placeholder: t('visa_job'),
 		validations: [{rule: 'required'}],
 		searchable: true,
-		columnsSpan: {sm: 12, md: 6},
+		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
 		component: KbDropdownByApi,
 		SWRConfig,
 		fetchByApi: {
@@ -83,7 +83,7 @@ export const getVisaManagementFormSchema = ({
 		multiselect: true,
 		searchable: true,
 		component: KbDropdownByApi,
-		columnsSpan: {sm: 12, md: 6},
+		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
 		SWRConfig,
 		fetchByApi: {
 			api: LOOKUP_LINKS.COUNTRIES + '?type=job_post',
@@ -95,7 +95,7 @@ export const getVisaManagementFormSchema = ({
 		name: 'visa_issue_date',
 		label: t('issue_date'),
 		validations: [{rule: 'required', message: t('is_required')}],
-		columnsSpan: {sm: 12, md: 6},
+		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
 		maxDate: new Date()
 	},
 	{
@@ -113,7 +113,7 @@ export const getVisaManagementFormSchema = ({
 				})
 			}
 		],
-		columnsSpan: {sm: 12, md: 6}
+		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6}
 	},
 	{
 		inputType: INPUT_TYPE.LOOKUP,
@@ -122,7 +122,7 @@ export const getVisaManagementFormSchema = ({
 		placeholder: t('country'),
 		validations: [{rule: 'required', message: t('is_required')}],
 		searchable: true,
-		columnsSpan: {sm: 12, md: 6},
+		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
 		SWRConfig,
 		lookup: {
 			key: LOOKUP_LINKS.COUNTRIES,
@@ -146,7 +146,8 @@ export const getVisaManagementFormSchema = ({
 		name: 'notes',
 		label: t('notes'),
 		columnsSpan: 12,
-		direction: 'column'
+		direction: 'column',
+		resize: 'vertical'
 	}
 ];
 
