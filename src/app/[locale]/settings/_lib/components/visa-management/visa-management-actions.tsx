@@ -30,7 +30,7 @@ const VisaManagementActions = ({
 	} = useVisaManagementActions({visaItem});
 
 	return (
-		<Flex gap="xs" justify="flex-start">
+		<Flex gap="sm" justify="flex-start">
 			<KbListSecondaryCardActions
 				requiredPermissions={requiredPermissions}
 				allowedUserTypes={allowedUserTypes}
