@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Stack} from '@mantine/core';
+import {Flex, Box} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import VisaManagementForm from '@settings/_lib/components/visa-management/visa-management-form';
 import {FormProvider} from 'react-hook-form';
@@ -24,7 +24,7 @@ const VisaManagementCreatePage = (): React.ReactNode => {
 	});
 
 	return (
-		<Stack>
+		<Box>
 			<KbBackWithTitle
 				title={t('create_new_visa')}
 				withBack={true}
@@ -58,7 +58,7 @@ const VisaManagementCreatePage = (): React.ReactNode => {
 					</KbProtected>
 				</form>
 			</FormProvider>
-		</Stack>
+		</Box>
 	);
 };
 
