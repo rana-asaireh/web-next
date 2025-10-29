@@ -14,6 +14,7 @@ import {
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {logout} from '@auth/_lib/utils/authorization-managment';
 import {IErrorDataResponse} from '@core-adapter/_lib/model/fetch.interface';
+import {formatToWebCoreError} from '@/app/[locale]/(errors)/_lib/utils/formate-to-web-core-error';
 
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	useEffect(() => {
@@ -52,6 +53,10 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						await logout();
 					}
 					throw '';
+				} else if (message === 'validation_error') {
+					const errors = (formatToWebCoreError(errorData) as Errors)
+						.errors;
+					throw new Errors({errors});
 				} else if (Array.isArray(message)) {
 					throw new Errors({errors: message});
 				} else {

@@ -17,9 +17,10 @@ import {
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
-import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {useError} from '@bloovo/web-core/hooks';
 import dayjs from 'dayjs';
-import {useValidationToastError} from '@/app/[locale]/(errors)/_lib/hooks/use-toast-message-api-errors';
+// import { formatToWebCoreError } from '@/app/[locale]/(errors)/_lib/utils/formate-to-web-core-error';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -32,7 +33,7 @@ export const useVisaManagementForm = ({
 	const t = useTranslations('visa_management');
 	const [isLoading, setIsLoading] = useState(false);
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
-	const {showErrorToast} = useValidationToastError();
+	const {setErrors, resetErrors} = useError();
 
 	const visaManagementFormSchema = getVisaManagementFormSchema({t});
 	const todayDate = new Date();
@@ -106,17 +107,18 @@ export const useVisaManagementForm = ({
 		[t]
 	);
 
-	const redirectToVisaManagementList = () => {
+	const redirectToVisaManagementList = useCallback(() => {
 		const redirectUrl = getRouteWithLocale({
 			route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
 		});
 		router.push(redirectUrl);
-	};
+	}, [router]);
 
 	const onSubmit = useCallback(
 		async (data: IVisaFormData): Promise<void> => {
 			setIsLoading(true);
 			try {
+				resetErrors();
 				try {
 					const {create, update} = visaActions({id: visaId});
 					await (visaId ? update : create)(data);
@@ -131,13 +133,19 @@ export const useVisaManagementForm = ({
 
 					redirectToVisaManagementList();
 				} catch (error) {
-					showErrorToast(error as Errors);
+					setErrors(error as Error);
 				}
 			} finally {
 				setIsLoading(false);
 			}
 		},
-		[visaId, router, visaActions]
+		[
+			visaId,
+			visaActions,
+			setErrors,
+			resetErrors,
+			redirectToVisaManagementList
+		]
 	);
 
 	return {
