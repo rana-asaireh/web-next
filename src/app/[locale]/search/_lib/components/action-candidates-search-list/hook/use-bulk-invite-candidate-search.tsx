@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {useWatch} from 'react-hook-form';
+import {useForm, useWatch} from 'react-hook-form';
 import {IBulkInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useParams, useSearchParams} from 'next/navigation';
@@ -40,8 +40,10 @@ const useBulkInviteCandidatesSearch = (): {
 	const jobId = params?.['jobId'] as string;
 
 	const {error, setErrors, resetErrors} = useError();
+	const {control} = useForm();
 	const watchedListCheckboxCards = useWatch({
-		name: 'listCheckboxCards'
+		name: 'listCheckboxCards',
+		control
 	}) as string[];
 	const searchParams = useSearchParams();
 

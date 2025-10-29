@@ -1,5 +1,6 @@
 {
 	"core": {
+		"create_option":"إنشاء {value}",
 		"comma": "،",
 		"select": "اختر",
 		"access_denied": "تم رفض الوصول.",
@@ -91,13 +92,18 @@
 		"arabic": "العربية",
 		"select_current_page": "اختر الصفحة الحالية",
 		"no_available_data": "لا توجد بيانات متاحة",
-		"video_support_error": "متصفحك لا يدعم الفيديو."
+		"video_support_error": "متصفحك لا يدعم الفيديو.",
+		"all": "الكل",
+		"active": "نشط",
+		"deleted": "محذوف",
+		"close": "اغلاق"
 	},
 	"filter": {
 		"search": "ابحث",
 		"reset": "إعادة ضبط",
 		"filter": "تصفية",
-		"category": "الفئة"
+		"category": "الفئة",
+		"close": "اغلاق"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

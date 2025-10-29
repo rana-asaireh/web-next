@@ -6,6 +6,7 @@ import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {IGuards} from './models/guard.interface';
 import {
+	DYNAMIC_DOCUMENTS_ROUTES,
 	SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
@@ -38,6 +39,7 @@ export const JOBS_DYNAMIC_ROUTES = [
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
