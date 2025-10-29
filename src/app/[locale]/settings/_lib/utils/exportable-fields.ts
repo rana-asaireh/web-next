@@ -27,7 +27,7 @@ export const getExportableFieldSchema = ({
 }): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.CHECKBOX,
-		name: 'exportable_field',
+		name: `exportable_field_${fieldId}`,
 		size: 'xs',
 		radius: 'sm',
 		options: [{label: '', value: fieldId, id: fieldId}]
