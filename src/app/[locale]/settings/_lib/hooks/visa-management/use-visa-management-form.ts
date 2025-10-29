@@ -125,7 +125,8 @@ export const useVisaManagementForm = ({
 					await revalidateByBaseApiKeys({
 						keysToRevalidate: [
 							VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST
-						]
+						],
+						revalidate: true
 					});
 
 					redirectToVisaManagementList();
