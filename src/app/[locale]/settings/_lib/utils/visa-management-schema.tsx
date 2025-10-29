@@ -1,20 +1,22 @@
 import {IconPlus, IconFileExcel} from '@tabler/icons-react';
 import {
 	ITranslateFunction,
-	LANGUAGES_ABBREVIATION,
-	UserType
+	LANGUAGES_ABBREVIATION
 } from '@bloovo/web-core/models';
-import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
+import {IKbButton, IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
+import {JOB_TEMPLATES_LINKS, LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {LOOKUP_LINKS, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IVisaManagementItemGetModel,
 	IVisaDetailItem,
 	IVisaDetails
 } from '../models/visa-management.interface';
+import {LookupsType} from '../models/lookups.type';
+import {getLookupOptions} from './lookups';
+import {IBaseLookup} from '../models/lookups.interface';
 
 export const getAddNewVisaButtonSchema = ({
 	t
@@ -44,9 +46,11 @@ export const getExportToExcelButtonSchema = ({
 };
 
 export const getVisaManagementFormSchema = ({
-	t
+	t,
+	locale
 }: {
 	t: ITranslateFunction;
+	locale: LANGUAGES_ABBREVIATION;
 }): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
@@ -60,34 +64,49 @@ export const getVisaManagementFormSchema = ({
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6}
 	},
 	{
-		inputType: INPUT_TYPE.SELECT,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'visa_job',
 		label: t('visa_job'),
 		placeholder: t('visa_job'),
 		validations: [{rule: 'required'}],
 		searchable: true,
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
-		component: KbDropdownByApi,
 		SWRConfig,
-		fetchByApi: {
-			api: JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST,
-			translationKey: 'job_title'
-		}
+		dropdownConfig: {
+			api: JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST
+		},
+		options: ({data}): IKbOption[] =>
+			(data as IBaseLookup[]).map((item) => ({
+				id: item._id,
+				value: item._id,
+				label: getFieldTranslation({
+					field: item,
+					locale,
+					translationKey: 'job_title'
+				})
+			}))
 	},
 	{
-		inputType: INPUT_TYPE.SELECT,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'allowed_nationality',
 		label: t('allowed_nationalities'),
 		placeholder: t('allowed_nationalities'),
 		validations: [{rule: 'required', message: t('is_required')}],
 		multiselect: true,
 		searchable: true,
-		component: KbDropdownByApi,
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
 		SWRConfig,
-		fetchByApi: {
-			api: LOOKUP_LINKS.COUNTRIES + '?type=job_post',
-			translationKey: 'job_post'
+		dropdownConfig: {
+			api: LOOKUP_LINKS.COUNTRIES({
+				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+			})
+		},
+		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+			return getLookupOptions({
+				data,
+				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+				locale: locale
+			});
 		}
 	},
 	{
@@ -116,7 +135,7 @@ export const getVisaManagementFormSchema = ({
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6}
 	},
 	{
-		inputType: INPUT_TYPE.LOOKUP,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'allowed_country',
 		label: t('country'),
 		placeholder: t('country'),
@@ -124,9 +143,17 @@ export const getVisaManagementFormSchema = ({
 		searchable: true,
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
 		SWRConfig,
-		lookup: {
-			key: LOOKUP_LINKS.COUNTRIES,
-			type: LOOKUP_TYPES.JOB_POST as UserType
+		dropdownConfig: {
+			api: LOOKUP_LINKS.COUNTRIES({
+				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+			})
+		},
+		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+			return getLookupOptions({
+				data,
+				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+				locale: locale
+			});
 		}
 	},
 	{

@@ -1,12 +1,13 @@
 import {Grid, Stack, GridCol} from '@mantine/core';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-schema';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 const VisaManagementForm = (): React.ReactNode => {
 	const t = useTranslations('visa_management');
-
-	const visaManagementFormSchema = getVisaManagementFormSchema({t});
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
+	const visaManagementFormSchema = getVisaManagementFormSchema({t, locale});
 
 	return (
 		<Stack>

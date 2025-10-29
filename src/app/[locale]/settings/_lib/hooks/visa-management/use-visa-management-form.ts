@@ -20,7 +20,7 @@ import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import dayjs from 'dayjs';
-// import { formatToWebCoreError } from '@/app/[locale]/(errors)/_lib/utils/formate-to-web-core-error';
+// import { convertApiErrorToInputError } from '@/app/[locale]/(errors)/_lib/utils/formate-to-web-core-error';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -35,7 +35,7 @@ export const useVisaManagementForm = ({
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const {setErrors, resetErrors} = useError();
 
-	const visaManagementFormSchema = getVisaManagementFormSchema({t});
+	const visaManagementFormSchema = getVisaManagementFormSchema({t, locale});
 	const todayDate = new Date();
 	const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
 	const form = useZodForm<IVisaFormData>({
