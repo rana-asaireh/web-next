@@ -47,13 +47,16 @@ const VisaManagementActions = ({
 					)
 				}
 				actionsModalSchema={{
+					closeIcon: true,
 					size: 'md',
 					footer: (modalProps) => (
 						<KbModalFooter
 							{...modalProps}
 							modalSchema={{
 								...modalProps.modalSchema,
-								type: 'danger'
+								type: 'danger',
+								closeLabel: t('close'),
+								submitLabel: t('submit')
 							}}
 						/>
 					)
