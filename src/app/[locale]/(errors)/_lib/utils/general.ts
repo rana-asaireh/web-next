@@ -9,6 +9,7 @@ export const isErrorExceptionApiPath = ({
 }): boolean =>
 	ERROR_EXCEPTION_API_PATHS.some((api) => pathname?.split('?')[0] === api);
 
+// adapt api error shape to core error shape
 export const convertApiErrorToInputError = (error: IFieldError): Error => {
 	if (!error?.errors) return new Error(error.message);
 	const newErrors: IErrorMessage[] = error.errors.map(
