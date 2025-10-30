@@ -2,9 +2,9 @@
 
 import {IAuditLogTableProps} from '@settings/_lib/models/audit-log.interface';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
-import {useAuditLogTable} from './hooks/use-audit-log-table';
-import {useAuditLogModalChanges} from './hooks/use-audit-log-modal-changes';
-import AuditLogChangesModal from './audit-log-changes-modal';
+import {useAuditLogTable} from '@settings/_lib/hooks/audit-log/use-audit-log-table';
+import AuditLogChangesModal from '@settings/_lib/components/audit-log/audit-log-changes-modal';
+import {useAuditLogModalChanges} from '@settings/_lib/hooks/audit-log/use-audit-log-modal-changes';
 
 const AuditLogTable: React.FC<IAuditLogTableProps> = ({data, isLoading}) => {
 	const {
@@ -15,6 +15,7 @@ const AuditLogTable: React.FC<IAuditLogTableProps> = ({data, isLoading}) => {
 		handleViewChanges,
 		setOpened
 	} = useAuditLogModalChanges();
+
 	const {tableHead, tableRows} = useAuditLogTable({
 		data,
 		onViewChanges: handleViewChanges

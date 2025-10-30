@@ -144,7 +144,7 @@ export const LOOKUP_LINKS = {
 	}): string => `${SHARED_LOOKUP_PATH}/rejection-reasons?type=${lookupType}}`
 };
 
-export const AUDIT_LOG_LINKS = {
+export const AUDIT_LOG_API_LINKS = {
 	GET_AUDIT_LOGS: '/audit/general',
 	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
 	GET_AUDIT_MODULES: '/audit/modules'

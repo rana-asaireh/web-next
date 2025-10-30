@@ -1,5 +1,3 @@
-'use client';
-
 import {useCallback, useState, useEffect, useRef} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -7,7 +5,7 @@ import {
 	IAuditLog,
 	IUseAuditLogsWithPagination
 } from '@settings/_lib/models/audit-log.interface';
-import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
+import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 
 /**
  * React hook to fetch and paginate audit logs using cursor-like params `next_id` and `prev_id`.
@@ -32,26 +30,41 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	const params = new URLSearchParams(searchParams);
 	const queryString = params.toString();
 
-	const url = `${AUDIT_LOG_LINKS.GET_AUDIT_LOGS}?${queryString}`;
 	const {data, error, isLoading} = useKbFetch<IAuditLog[]>({
-		url
+		url: `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS}?${queryString}`
 	});
 
 	const hasData = Boolean(data?.length);
-	useEffect(() => {
+
+	const isCurrentPageSameAsPreviousPage = ({
+		prevAuditLogListIds,
+		currentAuditLogListIds
+	}: {
+		prevAuditLogListIds: string[];
+		currentAuditLogListIds: string[];
+	}) => {
+		return (
+			Array.isArray(prevAuditLogListIds) &&
+			prevAuditLogListIds.length === currentAuditLogListIds.length &&
+			prevAuditLogListIds.every(
+				(id, index) => id === currentAuditLogListIds[index]
+			)
+		);
+	};
+
+	const processCurrentPageData = () => {
 		if (!data) return;
 
 		if (hasData) {
-			const currentIds = data.map((item) => item._id);
-			const prevIds = lastPageIdsRef.current;
-			const isSameAsPrevious =
-				Array.isArray(prevIds) &&
-				prevIds.length === currentIds.length &&
-				prevIds.every((id, index) => id === currentIds[index]);
-
-			// If moving forward yields the same data, consider it the end
+			const currentAuditLogListIds = data.map((item) => item._id);
+			const prevAuditLogListIds = lastPageIdsRef.current;
+			const isSameAsPrevious = isCurrentPageSameAsPreviousPage({
+				prevAuditLogListIds: prevAuditLogListIds || [],
+				currentAuditLogListIds
+			});
+			// If moving forward give us  the same data, this means we reach the end
 			setHasReachedEnd(Boolean(nextId) && isSameAsPrevious);
-			lastPageIdsRef.current = currentIds;
+			lastPageIdsRef.current = currentAuditLogListIds;
 			setIsSyncingPagination(false);
 
 			return;
@@ -59,6 +72,10 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 		// Empty page detected
 		setIsSyncingPagination(true);
 		syncPaginationWithData();
+	};
+
+	useEffect(() => {
+		processCurrentPageData();
 	}, [data, nextId, prevId, searchParams, router, hasData]);
 
 	/**

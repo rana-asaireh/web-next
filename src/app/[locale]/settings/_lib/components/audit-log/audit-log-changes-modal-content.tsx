@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Text, Group, Badge, Divider, Flex} from '@mantine/core';
+import {Text, Group, Badge, Divider, Flex, Box} from '@mantine/core';
 import {
 	AuditLogFieldValue,
 	AuditLogChangeMode,
@@ -31,7 +31,7 @@ const AuditLogChangesModalContent: React.FC<
 		</Badge>
 	);
 
-	const renderBadges = ({
+	const renderLogBadges = ({
 		mode,
 		before,
 		after
@@ -53,13 +53,13 @@ const AuditLogChangesModalContent: React.FC<
 			)
 		};
 
-		return badges[mode as keyof typeof badges];
+		return badges[mode as keyof typeof badges] ?? null;
 	};
 
 	return (
 		<Flex direction="column" gap="sm">
 			{modelChanges.map(({key, mode, before, after, indexes}, index) => (
-				<div key={index}>
+				<Box key={index}>
 					<Group mb="xs">
 						<Text size="md" c="gray.7" tt="capitalize">
 							{key}
@@ -71,15 +71,15 @@ const AuditLogChangesModalContent: React.FC<
 						)}
 					</Group>
 					<Group align="flex-start">
-						{renderBadges({
-							mode: mode as AuditLogChangeMode,
-							before: before as AuditLogFieldValue,
-							after: after as AuditLogFieldValue
+						{renderLogBadges({
+							mode: mode,
+							before: before,
+							after: after
 						})}
 					</Group>
 
 					{index < modelChanges.length - 1 && <Divider my="sm" />}
-				</div>
+				</Box>
 			))}
 		</Flex>
 	);

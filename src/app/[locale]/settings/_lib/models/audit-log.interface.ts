@@ -45,7 +45,7 @@ export interface IUseAuditLogTable {
 	locale: string;
 }
 
-export interface IuseAuditLogModalChanges {
+export interface IUseAuditLogModalChanges {
 	selectedAuditLog: IAuditLog | null;
 	isModalOpen: boolean;
 	isLoading: boolean;

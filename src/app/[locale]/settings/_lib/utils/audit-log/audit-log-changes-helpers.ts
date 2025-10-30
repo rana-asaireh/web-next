@@ -59,6 +59,7 @@ const getChangeType = (
  * date-like values for display, and capturing array index context when present.
  *
  * @param changeMap - before/after maps describing field-level changes.
+ * @param locale - The locale 'en' or 'ar'.
  * @returns Array of normalized log change items.
  */
 export const getAuditLogChangesItems = (
@@ -97,6 +98,7 @@ export const getAuditLogChangesItems = (
 /**
  * Formats date-like inputs (Date or ISO string) to a readable date string; otherwise returns as-is.
  * @param value - Input value to normalize.
+ * @param locale - The locale 'en' or 'ar'.
  * @returns Formatted date string or the original value.
  */
 export const formatValue = (
