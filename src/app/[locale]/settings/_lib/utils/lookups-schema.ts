@@ -67,13 +67,37 @@ export const getExperienceLevelSchema = ({
 		name: 'experience_from',
 		label: t('experience_from'),
 		inputType: INPUT_TYPE.NUMBER,
-		validations: [{rule: 'required'}, {rule: 'min', value: 0}]
+		validations: [
+			{rule: 'required'},
+			{
+				rule: 'lessThanField',
+				message: t('this_value_must_be_less_than', {
+					value: ''
+				}),
+				matchField: 'experience_to',
+				isWithValue: true
+			}
+		],
+		min: 0,
+		max: 59
 	},
 	{
 		name: 'experience_to',
 		label: t('experience_to'),
 		inputType: INPUT_TYPE.NUMBER,
-		validations: [{rule: 'required'}, {rule: 'min', value: 0}]
+		validations: [
+			{rule: 'required'},
+			{
+				rule: 'greaterThanField',
+				message: t('this_value_must_be_more_than', {
+					value: ''
+				}),
+				matchField: 'experience_from',
+				isWithValue: true
+			}
+		],
+		min: 0,
+		max: 60
 	}
 ];
 
@@ -87,13 +111,37 @@ export const getAgeGroupSchema = ({
 		name: 'min',
 		label: t('min'),
 		inputType: INPUT_TYPE.NUMBER,
-		validations: [{rule: 'required'}]
+		validations: [
+			{rule: 'required'},
+			{
+				rule: 'lessThanField',
+				message: t('this_value_must_be_less_than', {
+					value: ''
+				}),
+				matchField: 'max',
+				isWithValue: true
+			}
+		],
+		min: 0,
+		max: 100
 	},
 	{
 		name: 'max',
 		label: t('max'),
 		inputType: INPUT_TYPE.NUMBER,
-		validations: [{rule: 'required'}]
+		validations: [
+			{rule: 'required'},
+			{
+				rule: 'greaterThanField',
+				message: t('this_value_must_be_more_than', {
+					value: ''
+				}),
+				matchField: 'min',
+				isWithValue: true
+			}
+		],
+		min: 0,
+		max: 100
 	}
 ];
 

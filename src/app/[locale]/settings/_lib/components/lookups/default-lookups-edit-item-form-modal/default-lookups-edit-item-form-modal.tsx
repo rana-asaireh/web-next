@@ -39,7 +39,8 @@ const DefaultEditLookupsItemFormModal = ({
 			...item,
 			_id: item?._id,
 			show_on_map: item?.show_on_map ? [SHOW_ON_MAP_KEY] : []
-		}
+		},
+		validateDependencyFields: true
 	});
 
 	const handleEditLookupItem = async (

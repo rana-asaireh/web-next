@@ -120,7 +120,9 @@
 		"content_color": "Content Color",
 		"heading_color": "Heading Color",
 		"logo": "Logo",
-		"company": "Company"
+		"company": "Company",
+		"this_value_must_be_less_than": "This value must be less than {value}",
+		"this_value_must_be_more_than": "This value must be more than {value}"
 	},
 	"countries_lookups": {
 		"add_new_button": "Create New",

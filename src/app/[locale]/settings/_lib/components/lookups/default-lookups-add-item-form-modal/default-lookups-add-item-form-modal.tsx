@@ -33,7 +33,8 @@ const DefaultAddLookupsItemFormModal = ({
 	});
 
 	const methods = useZodForm({
-		inputSchema: schemaForm
+		inputSchema: schemaForm,
+		validateDependencyFields: true
 	});
 
 	const handleAddLookupItem = async (

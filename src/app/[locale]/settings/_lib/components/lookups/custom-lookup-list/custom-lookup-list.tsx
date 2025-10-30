@@ -40,18 +40,17 @@ const CustomLookupList = ({
 	setCreateModalTitle,
 	ListItemComponent
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {queryString, url, lookupType, buildLookupItemSchema} =
-		useCountryLookupList({
-			searchParams,
-			icon,
-			requiredPermissions,
-			withActions,
-			withBorder,
-			withTooltip,
-			t,
-			onClickEditButton,
-			onClickDeleteButton
-		});
+	const {queryString, buildLookupItemSchema} = useCountryLookupList({
+		searchParams,
+		icon,
+		requiredPermissions,
+		withActions,
+		withBorder,
+		withTooltip,
+		t,
+		onClickEditButton,
+		onClickDeleteButton
+	});
 
 	const handleCreateLookupTitle = (): string => {
 		return customPageKey?.includes(CITIES_LOOKUP_KEY)
@@ -66,10 +65,7 @@ const CustomLookupList = ({
 					customSearchKey={customSearchKey}
 					customStatusKey={customStatusKey}
 					title={title as string}
-					revalidateApiKey={
-						`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc&page=1` ||
-						(url as string)
-					}
+					revalidateApiKey={BASE_LOOKUPS_API_LINK}
 					t={t}
 					withCreateButton={withCreateButton}
 					requiredPermissions={requiredPermissions}

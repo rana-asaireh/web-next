@@ -142,7 +142,9 @@
 		"content_color": "لون نص المحتوى",
 		"heading_color": "لون العنوان",
 		"logo": "الشعار",
-		"company": "الشركة"
+		"company": "الشركة",
+		"this_value_must_be_less_than": "يجب ان تكون هذه القيمة اقل من {value}",
+		"this_value_must_be_more_than": "يجب ان تكون هذه القيمة اكبر من {value}"
 	},
 	"countries_lookups": {
 		"add_new_button": "إنشاء جديد",

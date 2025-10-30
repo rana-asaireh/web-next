@@ -1,5 +1,5 @@
-import {hasSuperAdminPermission} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {SETTINGS_LOOKUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.lookups.permissions';
 
 /**
  * Checks if the user is allowed to access LookupsSettings page based on path and user details.
@@ -13,9 +13,9 @@ export const isAllowedToAccessLookupsSettings = ({
 	user: IUserFullData;
 }): boolean => {
 	if (user) {
-		const {permissions} = user;
-
-		return hasSuperAdminPermission({userPermissions: permissions});
+		return !!SETTINGS_LOOKUPS_PERMISSIONS.canViewLookupsValuesPage({
+			user
+		}).isVisible;
 	}
 
 	return false;
