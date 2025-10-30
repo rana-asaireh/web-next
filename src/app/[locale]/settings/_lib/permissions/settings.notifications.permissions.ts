@@ -39,20 +39,5 @@ export const SETTINGS_NOTIFICATIONS_PERMISSIONS = {
 					userPermissions
 				}) && !isSiteMangerSystem({user})
 		};
-	},
-	canViewRemindersSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
-		const {permissions: userPermissions} = user || {};
-
-		return {
-			isVisible:
-				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.SLA_REMINDER_LIST],
-					userPermissions
-				}) && !isEmployerSystem({user})
-		};
 	}
 };

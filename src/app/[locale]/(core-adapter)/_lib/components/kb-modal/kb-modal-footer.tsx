@@ -66,7 +66,6 @@ export const KbModalFooter = (
 			px="calc(var(--mantine-spacing-lg) + var(--mantine-spacing-xs))"
 			py="calc(var(--mantine-spacing-md) + var(--mantine-spacing-xs))"
 			bg="misc.1"
-			mt="md"
 		>
 			{additionalFooterChildren}
 			<KbButton

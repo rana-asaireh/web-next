@@ -42,7 +42,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
  *   SWRConfig,
  *   name: 'country',
  *   label: t('country'),
- *   options: ({data}: IOptionsCallbackParams): IKbOption[] => {
+ *   options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
  *     return getLookupOptions({
  *       data,
  *       lookupType: 'job_post',

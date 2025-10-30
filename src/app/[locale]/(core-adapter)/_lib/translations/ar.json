@@ -93,13 +93,17 @@
 		"select_current_page": "اختر الصفحة الحالية",
 		"no_available_data": "لا توجد بيانات متاحة",
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
-		"close": "إغلاق"
+		"all": "الكل",
+		"active": "نشط",
+		"deleted": "محذوف",
+		"close": "اغلاق"
 	},
 	"filter": {
 		"search": "ابحث",
 		"reset": "إعادة ضبط",
 		"filter": "تصفية",
-		"category": "الفئة"
+		"category": "الفئة",
+		"close": "اغلاق"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

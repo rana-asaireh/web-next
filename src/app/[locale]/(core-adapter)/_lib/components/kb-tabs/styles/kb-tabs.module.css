@@ -1,0 +1,20 @@
+/* these styles need for main KbTabs (Hyrdd tabs) */
+
+.tab {
+  transition: color 150ms ease;
+  padding-inline: 0 1.5rem;
+
+  &:hover {
+    color: var(--mantine-color-black);
+  }
+
+  &[data-active] {
+    background-color: transparent;
+    color: var(--mantine-primary-color-filled);
+    font-weight: 700;
+
+    &:hover {
+      color: var(--mantine-primary-color-filled);
+    }
+  }
+}

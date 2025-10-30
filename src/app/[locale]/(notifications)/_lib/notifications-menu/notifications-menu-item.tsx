@@ -1,8 +1,7 @@
-import React, {ReactNode} from 'react';
+import React, {ReactNode, useState} from 'react';
 import {Box, Divider, Text, Flex, ThemeIcon, Title} from '@mantine/core';
 import {INotification} from '@notifications/_lib/models/notifications.interface';
-import {IconBell} from '@tabler/icons-react';
-import {useLocale} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getTimeFromNow} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
@@ -13,25 +12,35 @@ const NotificationsMenuItem = ({
 	notification,
 	itemIndex,
 	parentIndex,
-	setNotificationModalContentOpened
+	readNotification
 }: {
 	notification: INotification;
 	itemIndex: number;
 	parentIndex: number;
-	setNotificationModalContentOpened: (opened: boolean) => void;
+	readNotification: ({
+		notificationId,
+		itemIndex,
+		parentIndex
+	}: {
+		notificationId: string;
+		itemIndex: number;
+		parentIndex: number;
+	}) => void;
 }): ReactNode => {
+	const t = useTranslations('notifications');
+	const [isHovered, setIsHovered] = useState(false);
 	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
-
 	const {
 		openNotificationItem,
 		isNotificationModalContentOpened,
 		closeNotificationModalContent,
-		content,
-		subject
+		notification_content,
+		notification_title,
+		seen,
+		created_at
 	} = useNotificationsItem({
 		notification,
-		locale,
-		setNotificationModalContentOpened
+		readNotification
 	});
 
 	const openNotificationHandler = async () => {
@@ -39,7 +48,6 @@ const NotificationsMenuItem = ({
 	};
 	const closeNotificationHandler = async () => {
 		closeNotificationModalContent();
-		setNotificationModalContentOpened(false);
 	};
 
 	return (
@@ -47,42 +55,63 @@ const NotificationsMenuItem = ({
 			<Box
 				className="cursor-pointer"
 				p="md"
-				bg={
-					notification.isRead
-						? ''
-						: LAYOUT_COLORS?.LIGHT_COLOR_INFO_BG
-				}
+				bg={isHovered ? 'gray.1' : ''}
 				onClick={openNotificationHandler}
+				onMouseEnter={() => setIsHovered(true)}
+				onMouseLeave={() => setIsHovered(false)}
 			>
-				<Flex gap="sm">
-					<ThemeIcon
-						radius="xl"
-						size="md"
-						bg={LAYOUT_COLORS?.LIGHT_COLOR_INFO_BG}
-					>
-						<IconBell
-							size={20}
-							color="var(--mantine-color-info-5)"
-						/>
-					</ThemeIcon>
-					<Title>
-						<Text c={LAYOUT_COLORS.HEADING}>{subject}</Text>
-						<Text mt="xs" c={LAYOUT_COLORS.HEADING} opacity={0.4}>
-							{getTimeFromNow({
-								date: notification?.createdAt,
-								locale
-							})}
-						</Text>
-					</Title>
+				<Flex gap="sm" direction="column">
+					<Flex align="start">
+						<Box w={24} h={24}>
+							<ThemeIcon
+								size={8}
+								color={
+									!seen
+										? LAYOUT_COLORS.SUCCESS_COLOR
+										: 'misc.2'
+								}
+							/>
+						</Box>
+						<Flex direction="column">
+							<Text
+								c={!seen ? 'misc.6' : 'misc.3'}
+								fw={!seen ? 'bold' : 'normal'}
+								size="sm"
+							>
+								{notification_title}
+							</Text>
+							<Title>
+								<Text
+									mt="xs"
+									c={!seen ? 'misc.6' : 'misc.3'}
+									fw="normal"
+									size="sm"
+								>
+									{getTimeFromNow({
+										date: created_at,
+										locale
+									})}
+								</Text>
+							</Title>
+							{notification?.on_behalf?.full_name && (
+								<Text c="warning.5" size="xs">
+									{t('on_behalf_of', {
+										fullName:
+											notification?.on_behalf?.full_name
+									})}
+								</Text>
+							)}
+						</Flex>
+					</Flex>
 				</Flex>
 			</Box>
-			{isNotificationModalContentOpened && content && (
+			{isNotificationModalContentOpened && notification_content && (
 				<NotificationsMenuItemContent
 					isNotificationModalContentOpened={
 						isNotificationModalContentOpened
 					}
-					content={content}
-					subject={subject}
+					notification_content={notification_content}
+					notification_title={notification_title}
 					closeNotificationModalContent={closeNotificationHandler}
 				/>
 			)}
