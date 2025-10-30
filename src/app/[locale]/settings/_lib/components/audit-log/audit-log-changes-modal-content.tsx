@@ -51,9 +51,7 @@ const AuditLogChangesModalContent: React.FC<
 	}) => {
 		const badges = {
 			added: <ValueBadge value={after} color="success" />,
-			removed: (
-				<ValueBadge value={before} color="red" strikethrough={true} />
-			),
+			removed: <ValueBadge value={before} color="red" strikethrough />,
 			modified: (
 				<>
 					<ValueBadge value={before} color="red" strikethrough />

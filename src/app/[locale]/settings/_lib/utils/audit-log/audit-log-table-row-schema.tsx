@@ -5,7 +5,7 @@ import {
 	IGetAuditLogTableRowSchemaProps
 } from '@settings/_lib/models/audit-log.interface';
 import {formatDateTime} from '@bloovo/web-core/utils';
-import AuditLogChangesCell from '@settings/_lib/components/audit-log/audit-log-changes-cell';
+import AuditLogDetailsModal from '@settings/_lib/components/audit-log/audit-log-details-modal';
 
 export const getAuditLogTableRowSchema = ({
 	auditLogs,
@@ -131,7 +131,7 @@ export const getAuditLogTableRowSchema = ({
 			},
 			{
 				key: 'changes',
-				value: <AuditLogChangesCell auditLog={auditLog} />
+				value: <AuditLogDetailsModal auditLog={auditLog} />
 			}
 		];
 	}) || [];

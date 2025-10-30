@@ -18,7 +18,7 @@ import {
   * @returns Key without index suffixes.
  */
 const removeArrayIndices = (fieldKey: string): string =>
-	fieldKey.replace(/_[0-9]+/g, '');
+	fieldKey.replace(/_\d+/g, '');
 
 /**
  * Extracts numeric index suffixes from a field key (e.g., `field_0_2` => ['0','2']).

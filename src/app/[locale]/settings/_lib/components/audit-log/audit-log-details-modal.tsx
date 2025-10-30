@@ -5,7 +5,7 @@ import {IAuditLog} from '@settings/_lib/models/audit-log.interface';
 import {useAuditLogModalChanges} from '@settings/_lib/hooks/audit-log/use-audit-log-modal-changes';
 import AuditLogChangesModal from './audit-log-changes-modal';
 
-const AuditLogChangesCell: React.FC<{auditLog: IAuditLog}> = ({auditLog}) => {
+const AuditLogDetailsModal: React.FC<{auditLog: IAuditLog}> = ({auditLog}) => {
 	const {
 		isModalOpen,
 		isLoading,
@@ -33,4 +33,4 @@ const AuditLogChangesCell: React.FC<{auditLog: IAuditLog}> = ({auditLog}) => {
 	);
 };
 
-export default AuditLogChangesCell;
+export default AuditLogDetailsModal;
