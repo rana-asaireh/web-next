@@ -4,7 +4,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {IVisaManagementItemGetModel} from '@settings/_lib/models/visa-management.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useTranslations} from 'next-intl';
 import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-schema';
 import {useRouter} from 'next/navigation';
@@ -123,10 +123,11 @@ export const useVisaManagementForm = ({
 					await (visaId ? update : create)(data);
 
 					// Revalidate data
-					await revalidateByExactMatchApiKeys({
+					await revalidateByBaseApiKeys({
 						keysToRevalidate: [
 							VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST
-						]
+						],
+						revalidate: true
 					});
 
 					redirectToVisaManagementList();
