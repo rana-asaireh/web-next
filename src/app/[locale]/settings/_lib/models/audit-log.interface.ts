@@ -58,7 +58,6 @@ export interface IUseAuditLogModalChanges {
 
 export interface IUseAuditLogTableProps {
 	data?: IAuditLog[];
-	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
 export interface IUseAuditLogsWithPagination
@@ -118,5 +117,4 @@ export interface IGetAuditLogTableRowSchemaProps {
 	auditLogs: IAuditLog[];
 	t: ITranslateFunction;
 	locale: string;
-	onViewChanges?: (auditLog: IAuditLog) => void;
 }

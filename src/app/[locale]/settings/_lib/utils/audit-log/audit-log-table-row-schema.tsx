@@ -1,21 +1,16 @@
-import {IconEye} from '@tabler/icons-react';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {
-	IKbTableBodyRow,
-	KbCardActionButton,
-	KbTruncatedText
-} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, KbTruncatedText} from '@bloovo/web-core/ui';
 import {
 	IAuditLog,
 	IGetAuditLogTableRowSchemaProps
 } from '@settings/_lib/models/audit-log.interface';
 import {formatDateTime} from '@bloovo/web-core/utils';
+import AuditLogChangesCell from '@settings/_lib/components/audit-log/audit-log-changes-cell';
 
 export const getAuditLogTableRowSchema = ({
 	auditLogs,
 	t,
-	locale,
-	onViewChanges
+	locale
 }: IGetAuditLogTableRowSchemaProps): IKbTableBodyRow =>
 	auditLogs?.map((auditLog: IAuditLog) => {
 		const {user, ip, operation, created_at, report_name, object_name} =
@@ -30,11 +25,6 @@ export const getAuditLogTableRowSchema = ({
 			? `${object_name} - ${t(report_name)}`
 			: object_name;
 
-		const handleViewChanges = () => {
-			if (onViewChanges) {
-				onViewChanges(auditLog);
-			}
-		};
 		const {type, full_name, email} = user ?? {};
 
 		return [
@@ -141,13 +131,7 @@ export const getAuditLogTableRowSchema = ({
 			},
 			{
 				key: 'changes',
-				value: (
-					<KbCardActionButton
-						icon={IconEye}
-						color="primary"
-						onClick={handleViewChanges}
-					/>
-				)
+				value: <AuditLogChangesCell auditLog={auditLog} />
 			}
 		];
 	}) || [];

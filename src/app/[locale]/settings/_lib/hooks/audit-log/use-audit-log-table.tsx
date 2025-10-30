@@ -12,12 +12,10 @@ import {
  * Formats date/time for display and wires row-level action handlers.
  *
  * @param data - Raw audit log records used to render rows.
- * @param onViewChanges - Callback to preview a record's detailed changes.
  * @returns IUseAuditLogTable containing tableHead, processedData, and i18n helpers.
  */
 export const useAuditLogTable = ({
-	data,
-	onViewChanges
+	data
 }: IUseAuditLogTableProps): IUseAuditLogTable => {
 	const t = useTranslations('audit_log');
 	const locale = useLocale();
@@ -35,8 +33,7 @@ export const useAuditLogTable = ({
 	const tableRows: IKbTableBodyRow = getAuditLogTableRowSchema({
 		auditLogs: data || [],
 		t,
-		locale,
-		onViewChanges
+		locale
 	});
 
 	return {
