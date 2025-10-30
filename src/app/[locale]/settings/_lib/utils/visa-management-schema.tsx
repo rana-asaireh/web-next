@@ -91,7 +91,7 @@ export const getVisaManagementFormSchema = ({
 		name: 'allowed_nationality',
 		label: t('allowed_nationalities'),
 		placeholder: t('allowed_nationalities'),
-		validations: [{rule: 'required', message: t('is_required')}],
+		validations: [{rule: 'required'}],
 		multiselect: true,
 		searchable: true,
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6},
@@ -105,7 +105,7 @@ export const getVisaManagementFormSchema = ({
 			return getLookupOptions({
 				data,
 				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
-				locale: locale
+				locale
 			});
 		}
 	},
@@ -152,7 +152,7 @@ export const getVisaManagementFormSchema = ({
 			return getLookupOptions({
 				data,
 				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
-				locale: locale
+				locale
 			});
 		}
 	},
@@ -160,7 +160,7 @@ export const getVisaManagementFormSchema = ({
 		inputType: INPUT_TYPE.RADIO,
 		name: 'visa_status',
 		label: t('visa_status'),
-		validations: [{rule: 'required', message: t('is_required')}],
+		validations: [{rule: 'required'}],
 		options: [
 			{id: 'true', value: 'true', label: t('visa_status_used')},
 			{id: 'false', value: 'false', label: t('visa_status_unused')}
