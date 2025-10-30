@@ -231,9 +231,7 @@ const useCountryDependentLookups = ({
 			url: dependentLookupUrl,
 			shouldHitApi: !!selectedId,
 			swrOptions: {
-				revalidateOnMount: true,
-				revalidateIfStale: true,
-				dedupingInterval: 0
+				revalidateIfStale: true
 			}
 		});
 
