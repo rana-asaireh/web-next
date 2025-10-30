@@ -6,6 +6,7 @@ import {FieldValues} from 'react-hook-form';
 import {
 	kbFetch,
 	removeEmptyFields,
+	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {
@@ -20,6 +21,7 @@ import {
 import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {Errors} from '@bloovo/web-core/models';
 
 const useLookupItemActions = ({
 	item,
@@ -139,7 +141,9 @@ const useLookupItemActions = ({
 					: t('deleted_successfully')
 			});
 		} catch (err) {
-			setErrors(err as Error);
+			showDangerToast({
+				message: (err as Errors)?.errors[0]?.error?.message
+			});
 		} finally {
 			setLoading(false);
 		}

@@ -96,7 +96,8 @@
 		"all": "الكل",
 		"active": "نشط",
 		"deleted": "محذوف",
-		"close": "اغلاق"
+		"close": "إغلاق",
+		"no_spaces_only": "لا مسافات فقط"
 	},
 	"filter": {
 		"search": "ابحث",

@@ -96,7 +96,7 @@ export const getExperienceLevelSchema = ({
 				isWithValue: true
 			}
 		],
-		min: 0,
+		min: 1,
 		max: 60
 	}
 ];
@@ -123,7 +123,7 @@ export const getAgeGroupSchema = ({
 			}
 		],
 		min: 0,
-		max: 100
+		max: 99
 	},
 	{
 		name: 'max',
@@ -140,7 +140,7 @@ export const getAgeGroupSchema = ({
 				isWithValue: true
 			}
 		],
-		min: 0,
+		min: 1,
 		max: 100
 	}
 ];
