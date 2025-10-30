@@ -20,7 +20,6 @@ import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import dayjs from 'dayjs';
-// import { convertApiErrorToInputError } from '@/app/[locale]/(errors)/_lib/utils/formate-to-web-core-error';
 
 export const useVisaManagementForm = ({
 	visaId
