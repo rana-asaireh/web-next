@@ -8,7 +8,8 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	USER_ROLES: '/settings/roles'
+	USER_ROLES: '/settings/roles',
+	INPUT_BUILDER: '/settings/input-builder' //TODO: to be removed
 };
 
 export const LOOKUPS = {
