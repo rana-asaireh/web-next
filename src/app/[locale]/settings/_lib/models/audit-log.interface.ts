@@ -41,8 +41,6 @@ export interface IAuditLog {
 export interface IUseAuditLogTable {
 	tableHead: IKbTableHead;
 	tableRows: IKbTableBodyRow;
-	t: ITranslateFunction;
-	locale: string;
 }
 
 export interface IUseAuditLogModalChanges {

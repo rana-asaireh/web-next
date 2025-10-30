@@ -12,21 +12,13 @@ import {
  * Formats date/time for display and wires row-level action handlers.
  *
  * @param data - Raw audit log records used to render rows.
- * @returns IUseAuditLogTable containing tableHead, processedData, and i18n helpers.
+ * @returns IUseAuditLogTable containing tableHead, tableRows.
  */
 export const useAuditLogTable = ({
 	data
 }: IUseAuditLogTableProps): IUseAuditLogTable => {
 	const t = useTranslations('audit_log');
 	const locale = useLocale();
-
-	/**
-	 * Formats a date-like input into localized date and meridiem time text.
-	 *
-	 * @param dateString - Input date/time value.
-	 * @param locale - BCP-47 locale string used for formatting.
-	 * @returns Localized date-time label.
-	 */
 
 	const tableHead: IKbTableHead = getAuditLogTableHeaderSchema({t});
 
@@ -38,8 +30,6 @@ export const useAuditLogTable = ({
 
 	return {
 		tableHead,
-		tableRows,
-		t,
-		locale
+		tableRows
 	};
 };
