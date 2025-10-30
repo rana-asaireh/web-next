@@ -229,7 +229,12 @@ const useCountryDependentLookups = ({
 	const {data: dependentData, isLoading: dependentLoading} =
 		useKbFetch<ILookups>({
 			url: dependentLookupUrl,
-			shouldHitApi: !!selectedId
+			shouldHitApi: !!selectedId,
+			swrOptions: {
+				revalidateOnMount: true,
+				revalidateIfStale: true,
+				dedupingInterval: 0
+			}
 		});
 
 	const dependentDocs = dependentData?.docs ?? [];
