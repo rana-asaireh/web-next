@@ -6,7 +6,6 @@ import {useTranslations} from 'next-intl';
 import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {useHideSubSidebar} from '@settings/_lib/hooks/use-hide-sub-sidebar';
 import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
 const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
@@ -20,12 +19,8 @@ const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 		websiteSettings
 	});
 
-	const shouldHideSubSidebar = useHideSubSidebar();
-
 	return (
-		<KbProtectedMainLayout
-			subItems={shouldHideSubSidebar ? [] : settingsSideMenuLinks}
-		>
+		<KbProtectedMainLayout subItems={settingsSideMenuLinks}>
 			<Container fluid px="xs">
 				{children}
 			</Container>

@@ -86,7 +86,6 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	const syncPaginationWithData = useCallback(() => {
 		if (prevId) {
 			// Going back hit empty page - reset to first page
-			const params = new URLSearchParams(searchParams);
 			params.delete('next_id');
 			params.delete('prev_id');
 			router.push(`?${params.toString()}`);
