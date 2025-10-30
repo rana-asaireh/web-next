@@ -20,11 +20,20 @@ const AuditLogChangesModalContent: React.FC<
 		color: string;
 		strikethrough?: boolean;
 	}) => (
-		<Badge color={color} variant="light" size="lg" radius="sm">
+		<Badge
+			color={color}
+			variant="light"
+			size="lg"
+			radius="sm"
+			maw="50%"
+			h="fit-content"
+		>
 			<Text
 				td={strikethrough ? 'line-through' : undefined}
 				tt="none"
 				maw="100%"
+				ta="left"
+				className="pre-wrap text-ellipsis break-word "
 			>
 				{String(value)}
 			</Text>
