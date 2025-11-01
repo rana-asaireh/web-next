@@ -2,10 +2,12 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
 	ADMIN_SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
-	SETTINGS_ROUTES
+	SETTINGS_ROUTES,
+	THEME_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -22,6 +24,7 @@ import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-document
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
 import {isAllowedToAccessInviewsTargetProfiles} from '@settings/inviews/_guards/_guard';
+import {isAllowedToAccessThemeSettings} from '../branding-theme/logo-and-theme/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
