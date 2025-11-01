@@ -24,68 +24,63 @@ const KbMainHeader = ({
 	const router = useRouter();
 
 	return (
-		<Flex align="center" mx="0">
-			<Flex
-				justify="space-between"
-				h={HEADER_HEIGHT}
-				align="center"
-				w="100%"
-			>
-				<Group align="center">
-					{toggle && (
-						<ActionIcon
-							hiddenFrom="md"
-							color="misc.2"
-							radius="md"
-							size="sm"
-							variant="outline"
-							component={Box}
-						>
-							<Burger
-								opened={opened}
-								onClick={toggle}
-								size="sm"
-							/>
-						</ActionIcon>
-					)}
-					<Button
-						component="a"
-						variant="transparent"
-						h="fit-content"
-						p={0}
-						onClick={() => {
-							handleRouting({
-								targetUrl: ANGULAR_ROUTES.HOME_PAGE,
-								router,
-								withLocale: false
-							});
-						}}
+		<Flex
+			justify="space-between"
+			h={HEADER_HEIGHT}
+			align="center"
+			w="100%"
+			gap={{base: 'md', md: 'lg'}}
+		>
+			<Flex align="center" wrap="nowrap" gap={{base: 'sm', sm: 'lg'}}>
+				{toggle && (
+					<ActionIcon
+						hiddenFrom="md"
+						color="misc.2"
+						radius="md"
+						size="sm"
+						variant="outline"
+						component={Box}
 					>
-						<KbLogo />
-					</Button>
-				</Group>
-				{loading ? (
-					accessToken && <KbMainHeaderLoading />
-				) : (
-					<Box>
-						{accessToken ? (
-							<Flex gap="md">
-								<Flex
-									w="100%"
-									justify="space-between"
-									align="center"
-								>
-									<HeaderAuthorizedActionsBar />
-								</Flex>
-							</Flex>
-						) : (
-							<Group>
-								<HeaderUnauthorizedActionBar />
-							</Group>
-						)}
-					</Box>
+						<Burger opened={opened} onClick={toggle} size="sm" />
+					</ActionIcon>
 				)}
+				<Button
+					component="a"
+					variant="transparent"
+					h="fit-content"
+					p={0}
+					onClick={() => {
+						handleRouting({
+							targetUrl: ANGULAR_ROUTES.HOME_PAGE,
+							router,
+							withLocale: false
+						});
+					}}
+				>
+					<KbLogo />
+				</Button>
 			</Flex>
+			{loading ? (
+				accessToken && <KbMainHeaderLoading />
+			) : (
+				<Box>
+					{accessToken ? (
+						<Flex gap="md">
+							<Flex
+								w="100%"
+								justify="space-between"
+								align="center"
+							>
+								<HeaderAuthorizedActionsBar />
+							</Flex>
+						</Flex>
+					) : (
+						<Group>
+							<HeaderUnauthorizedActionBar />
+						</Group>
+					)}
+				</Box>
+			)}
 		</Flex>
 	);
 };

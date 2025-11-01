@@ -17,6 +17,10 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
+import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents/list/_guards/gaurd';
+import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
+import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
+import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
 import {isAllowedToAccessInviewsTargetProfiles} from '@settings/inviews/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
@@ -41,6 +45,17 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessPasswordAndSecurity({user}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
 		isAllowedToAccessReminders({user}),
+	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
+		isAllowedToAccessRoles({user}),
+	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
+		isAllowedToAccessThemeSettings({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessDynamicDocumentsList({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateDynamicDocument({user}),
+	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
+		user: IUserFullData
+	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.INVIEWS]: (user: IUserFullData) =>
 		isAllowedToAccessInviewsTargetProfiles({user})
 };

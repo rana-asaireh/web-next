@@ -89,7 +89,11 @@
 		"arabic": "العربية",
 		"select_current_page": "Select Current Page",
 		"no_available_data": "No Data Available",
-		"video_support_error": "Your browser does not support the video."
+		"video_support_error": "Your browser does not support the video.",
+		"all": "All",
+		"active": "Active",
+		"deleted": "Deleted",
+		"close": "Close"
 	},
 	"filter": {
 		"search": "Search",
