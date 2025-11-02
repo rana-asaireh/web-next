@@ -20,7 +20,7 @@ import {IBaseLookup} from '../models/lookups.interface';
  *   SWRConfig,
  *   name: 'country',
  *   label: t('country'),
- *   options: ({data}: IOptionsCallbackParams): IKbOption[] => {
+ *   options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
  *     return getLookupOptions({
  *       data,
  *       lookupType: 'job_post',

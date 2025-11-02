@@ -47,7 +47,7 @@ export const handleUserStateUpdate = async ({
 	});
 
 	// Revalidate user-related data
-	mutate(CURRENT_USER_APIS.ME);
+	await mutate(CURRENT_USER_APIS.ME);
 
 	// Redirect to default page based on user type
 	redirectToDefaultPage({

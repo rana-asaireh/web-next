@@ -1,10 +1,13 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
 import {
+	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES,
+	THEME_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
@@ -15,8 +18,14 @@ import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters
 import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
 import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
+import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
 import {isAllowedToAccessUsersGroupSettings} from '@/app/[locale]/settings/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
+import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents/list/_guards/gaurd';
+import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
+import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
+import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -38,6 +47,19 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
+	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
+		isAllowedToAccessReminders({user}),
+	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
+		isAllowedToAccessRoles({user}),
+	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
+		isAllowedToAccessThemeSettings({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessDynamicDocumentsList({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateDynamicDocument({user}),
+	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
+		user: IUserFullData
+	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
 		isAllowedToAccessUsersGroupSettings({user})
 };
