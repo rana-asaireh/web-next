@@ -7,6 +7,7 @@ import {
 import {zodResolver} from '@hookform/resolvers/zod';
 import {ICreateZodSchema} from '@bloovo/web-core/ui';
 import {createZodSchema} from '@bloovo/web-core/utils';
+import {useTranslations} from 'next-intl';
 
 export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 	inputSchema,
@@ -19,11 +20,13 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 		UseFormProps<TFieldValues>,
 		'resolver'
 	>): UseFormReturn<TFieldValues> => {
+	const t = useTranslations('core');
 	const schema = createZodSchema({
 		inputSchema,
 		validateDependencyFields,
 		ignoredValidationRules,
-		fieldsToPreserveValidation
+		fieldsToPreserveValidation,
+		t
 	});
 
 	return useForm<TFieldValues>({

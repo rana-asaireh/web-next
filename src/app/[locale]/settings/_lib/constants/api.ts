@@ -2,7 +2,7 @@ import {LookupsType} from '../models/lookups.type';
 
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
-
+	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
 	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
 	ASSESSMENT_INVITATION: ''
@@ -147,4 +147,43 @@ export const LOOKUP_LINKS = {
 export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
+};
+export const REMINDERS_API_LINKS = {
+	REMINDERS_LIST_API: '/sla-reminders?category=General&',
+	REMINDERS_ACTIONS_API: '/sla-reminders/actions?page=1',
+	REMINDERS_CREATE_API: '/sla-reminders',
+	REMINDERS_UPDATE_API: ({id}: {id?: string}): string =>
+		`/sla-reminders/${id}`,
+	REMINDERS_GET_BY_ID_API: ({reminderId}: {reminderId?: string}): string =>
+		`/sla-reminders/${reminderId}`,
+	REMINDERS_DELETE_API: ({id}: {id: string}): string => `/sla-reminders/${id}`
+};
+
+export const ROLES_LINKS = {
+	GET_ALL_ROLES: '/roles',
+	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
+	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
+};
+
+export const THEME_API_URLS = {
+	UPDATE_THEME: '/theme-settings'
+};
+
+export const DYNAMIC_DOCUMENTS_API_LINKS = {
+	DYNAMIC_DOCUMENTS_LIST: '/dynamic-documents',
+	DYNAMIC_DOCUMENTS_DELETE: ({
+		_id,
+		deleted
+	}: {
+		_id: string;
+		deleted: boolean;
+	}): string => `/dynamic-documents/${_id}?_restore=${deleted}`,
+	DYNAMIC_DOCUMENTS_VARIABLES: '/dynamic-documents/variables',
+	DYNAMIC_DOCUMENTS_APPLICATION_STAGES_VARIABLES:
+		'/application-stages/checklist/variables',
+	DYNAMIC_DOCUMENTS_CREATE: '/dynamic-documents',
+	DYNAMIC_DOCUMENTS_UPDATE: ({id}: {id?: string}): string =>
+		`/dynamic-documents/${id}`,
+	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
+		`/dynamic-documents/${id}`
 };

@@ -1,60 +1,60 @@
-import React, {ReactNode, useState} from 'react';
-import {
-	Indicator,
-	Menu,
-	MenuDropdown,
-	MenuTarget,
-	ThemeIcon
-} from '@mantine/core';
+import React, {ReactNode} from 'react';
+import {Indicator, ThemeIcon} from '@mantine/core';
 import {IconBell} from '@tabler/icons-react';
 import {COLORS} from '@bloovo/web-core/theme';
 import NotificationsMenuListWrapper from './notifications-menu-list-wrapper';
 import useNotifications from '@notifications/_lib/notifications-menu/hooks/use-notifications';
+import {KbDrawer} from '@bloovo/web-core/ui';
+import {useDisclosure} from '@mantine/hooks';
 
 const NotificationsMenu = (): ReactNode => {
-	const {notificationCounter, isReceivingNotification} = useNotifications();
-
+	const {
+		notificationCounter,
+		isReceivingNotification,
+		revalidateUnseenCounter
+	} = useNotifications();
 	const [
-		isNotificationModalContentOpened,
-		setNotificationModalContentOpened
-	] = useState(false);
+		isNotificationDrawerOpened,
+		{open: openNotificationDrawer, close: closeNotificationDrawer}
+	] = useDisclosure(false);
 
 	return (
-		<Menu
-			withArrow
-			zIndex={120}
-			closeOnClickOutside={!isNotificationModalContentOpened}
-		>
-			<MenuTarget>
-				<ThemeIcon
-					radius="xl"
-					size={35}
-					bg="misc.0"
-					c="black"
-					className="cursor-pointer"
-					mt="xs"
+		<>
+			<ThemeIcon
+				radius="xl"
+				size={35}
+				bg="misc.0"
+				c="black"
+				onClick={openNotificationDrawer}
+				className="cursor-pointer"
+			>
+				<Indicator
+					offset={4}
+					size={12}
+					disabled={
+						!notificationCounter || isNotificationDrawerOpened
+					}
+					processing={isReceivingNotification}
+					color={COLORS.DANGER}
+					zIndex={0}
 				>
-					<Indicator
-						label={notificationCounter}
-						offset={4}
-						size={12}
-						disabled={!notificationCounter}
-						processing={isReceivingNotification}
-						color={COLORS.DANGER}
-					>
-						<IconBell size={23} />
-					</Indicator>
-				</ThemeIcon>
-			</MenuTarget>
-			<MenuDropdown p="0">
+					<IconBell />
+				</Indicator>
+			</ThemeIcon>
+			<KbDrawer
+				opened={isNotificationDrawerOpened}
+				onClose={closeNotificationDrawer}
+				withHeader={false}
+				position="right"
+				size="sm"
+			>
 				<NotificationsMenuListWrapper
 					notificationCounter={notificationCounter}
-					setNotificationModalContentOpened={
-						setNotificationModalContentOpened
-					}
+					revalidateUnseenCounter={revalidateUnseenCounter}
+					onCloseDrawer={closeNotificationDrawer}
 				/>
-			</MenuDropdown>
-		</Menu>
+			</KbDrawer>
+		</>
 	);
 };
 

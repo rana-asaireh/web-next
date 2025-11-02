@@ -38,7 +38,7 @@ const HeaderUserMenu = (): ReactNode => {
 					/>
 				</Group>
 			</MenuTarget>
-			<MenuDropdown top="83px" p="0" miw={230}>
+			<MenuDropdown p="0" miw={230}>
 				<HeaderUserMenuList
 					menuItems={userMenuItems}
 					onItemClick={(action) => handleMenuItemClick(action, close)}

@@ -1,39 +1,47 @@
 import {useSocket} from '@providers/socket-provider';
-import {useEffect, useState} from 'react';
+import {useEffect, useState, useCallback} from 'react';
+
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
-import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const useNotifications = (): {
 	isReceivingNotification: boolean;
 	notificationCounter: number;
+	revalidateUnseenCounter: () => void;
 } => {
 	const {socket} = useSocket();
-	const {userLightData} = useCurrentUserContext();
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
 	const [isReceivingNotification, setReceivingNotification] =
 		useState<boolean>(false);
-	const {data} = useKbFetch<number>({
+
+	const {data} = useKbFetch<{unseen_count: number}>({
 		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
 	});
-	const streamCounterNotification = () => {
-		setNotificationCounter((prev: number) => +prev + 1);
-		processingReceiveNotification();
-	};
+
+	const revalidateUnseenCounter = useCallback(() => {
+		revalidateByBaseApiKeys({
+			keysToRevalidate: [NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS],
+			revalidate: true
+		});
+	}, []);
 
 	useEffect(() => {
-		const userId = userLightData?._id;
-		if (!socket || !userId) return;
-		socket?.on(userId, streamCounterNotification);
+		const streamCounterNotification = () => {
+			setNotificationCounter((prev: number) => +prev + 1);
+			processingReceiveNotification();
+		};
+
+		socket?.on('notification', () => streamCounterNotification());
 
 		return () => {
-			socket?.off(userId, streamCounterNotification);
+			socket?.off('notification', () => streamCounterNotification());
 		};
 	}, [socket]);
 
 	useEffect(() => {
 		if (data) {
-			setNotificationCounter(+data);
+			setNotificationCounter(data?.unseen_count);
 			processingReceiveNotification();
 		}
 	}, [data]);
@@ -48,7 +56,8 @@ const useNotifications = (): {
 
 	return {
 		notificationCounter,
-		isReceivingNotification
+		isReceivingNotification,
+		revalidateUnseenCounter
 	};
 };
 
