@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {usePermissionsForm} from '@settings/_lib/hooks/user-roles/use-permissions-form';
 import {PermissionsForm} from '@settings/_lib/components/user-roles/permissions-form';
 import {useParams} from 'next/navigation';
-import {KbBackWithTitle} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back-with-title/kb-back-with-title';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
