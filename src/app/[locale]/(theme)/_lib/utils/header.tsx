@@ -117,11 +117,16 @@ export const getMainHeaderUserMenuItems = ({
 	// Filter out current user from delegations list
 	const delegationUsers = filterDelegationUsers(delegationUsersList, userId);
 
+	// Show delegation menu when:
+	// 1. User is NOT a jobseeker (admin/employer users only)
+	// 2. Either has available delegation users OR is currently delegated to another user
+	// 3. Delegation feature is enabled
+	// Note: If user is delegated, menu shows "back to my account" option even with no other delegations
 	const showDelegationMenu =
-		!isJobseeker && !!delegationUsers?.length && isDelegationFeatureEnabled;
-
-	const showGoToSystem =
-		((isJobseeker && isProfileCompleted) || isAdminUser) && isPublicPage;
+		!isJobseeker &&
+		(!!delegationUsers?.length || isDelegated) &&
+		isDelegationFeatureEnabled;
+	const showGoToSystem = isAdminUser && isPublicPage;
 	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
@@ -184,7 +189,8 @@ export const getMainHeaderUserMenuItems = ({
 					onClick: () =>
 						redirectToDefaultPage({
 							userType,
-							router
+							router,
+							withLocale: false
 						})
 				}
 			]
@@ -202,7 +208,8 @@ export const getMainHeaderUserMenuItems = ({
 					onClick: () => {
 						redirectToDefaultPage({
 							userType: USER_TYPE.JOBSEEKER,
-							router
+							router,
+							withLocale: false
 						});
 					}
 				}
@@ -221,7 +228,8 @@ export const getMainHeaderUserMenuItems = ({
 					onClick() {
 						handleRouting({
 							targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
-							router
+							router,
+							withLocale: false
 						});
 					}
 				}

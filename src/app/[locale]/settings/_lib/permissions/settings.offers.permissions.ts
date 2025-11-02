@@ -39,5 +39,14 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
+	}),
+	canCreateDynamicDocumentsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canUpdateDynamicDocumentsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE]
+	}),
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
 	})
 };

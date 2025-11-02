@@ -1,5 +1,4 @@
 import {usePathname, useRouter} from 'next/navigation';
-import {locales} from '@/i18n/i18n-config';
 import {useToggle} from '@mantine/hooks';
 import {useCallback, useEffect} from 'react';
 import {findMatchedDynamicRoute} from '@auth/_lib/utils/routes-management';
@@ -7,7 +6,8 @@ import {
 	INavItem,
 	IUseKbMainLayoutNavigation
 } from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {excludeLocaleFromPath, isClient} from '@bloovo/web-core/utils';
+import {isClient} from '@bloovo/web-core/utils';
+import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
 
 const useKbMainLayoutNavigation = ({
 	subItems,
@@ -32,7 +32,6 @@ const useKbMainLayoutNavigation = ({
 		route?: string;
 	}): boolean => {
 		const pathWithoutLocale = excludeLocaleFromPath({
-			locales,
 			pathname
 		});
 

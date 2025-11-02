@@ -90,8 +90,11 @@
 		"select_current_page": "Select Current Page",
 		"no_available_data": "No Data Available",
 		"video_support_error": "Your browser does not support the video.",
-		"close": "Close",
-		"no_spaces_only": "Spaces Only Not Allowed"
+		"no_spaces_only": "Spaces Only Not Allowed",
+		"all": "All",
+		"active": "Active",
+		"deleted": "Deleted",
+		"close": "Close"
 	},
 	"filter": {
 		"search": "Search",
