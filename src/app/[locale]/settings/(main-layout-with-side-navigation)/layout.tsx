@@ -1,14 +1,15 @@
 'use client';
 
 import React from 'react';
-import {Container} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
-const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
+const SettingsMainLayout: React.FC<{children: React.ReactNode}> = ({
+	children
+}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
 
@@ -21,11 +22,9 @@ const RootLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 
 	return (
 		<KbProtectedMainLayout subItems={settingsSideMenuLinks}>
-			<Container fluid px="xs">
-				{children}
-			</Container>
+			{children}
 		</KbProtectedMainLayout>
 	);
 };
 
-export default RootLayout;
+export default SettingsMainLayout;

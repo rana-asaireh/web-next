@@ -43,7 +43,7 @@ export const useDropdownStatusSearch = ({
 		const query = existingParams.toString();
 		router.push(`${pathname}?${query}`);
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [`${revalidateApiKey}?${query}`]
+			keysToRevalidate: [revalidateApiKey]
 		});
 	};
 
