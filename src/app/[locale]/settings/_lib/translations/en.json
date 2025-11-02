@@ -197,6 +197,7 @@
     "study_major": "Study Major",
     "driving_license": "Driving Licence",
     "age": "Age",
-    "add_items":"Add Items"
+    "add_items":"Add Items",
+    "delete": "Delete"
    }
 }

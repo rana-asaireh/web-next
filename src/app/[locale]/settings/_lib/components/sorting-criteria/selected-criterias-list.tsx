@@ -25,6 +25,7 @@ import {
 } from '@settings/_lib/models/sorting-criteria.interface';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 export const SelectedCriteriasList = ({
 	fields,
@@ -39,23 +40,28 @@ export const SelectedCriteriasList = ({
 	const t = useTranslations('sorting_criteria');
 	const {getFieldArray} = useSubmitCreiterisItem();
 	const inputSchema = getInputSchemaListItem({t});
+	const {isMediumScreen} = useScreen();
 
 	return (
-		<GridCol span={8} h="100vh">
+		<GridCol span={{base: 12, lg: 8}} h={{base: '100%', lg: '100vh'}}>
 			<KbListPrimaryCard>
 				{isLoading ? (
 					<SkeletonList />
 				) : (
 					<Flex direction="column" gap="md" justify="center">
-						<Grid gutter="md">
-							<GridCol span={9}>
-								<Text fw={500}>{t('selected_criterias')}</Text>
-							</GridCol>
-							<GridCol span={2}>
-								<Text fw={500}>{t('percent')}</Text>
-							</GridCol>
-						</Grid>
-						<ScrollArea type="auto" h="70vh" scrollbars="y">
+						{!isMediumScreen && (
+							<Grid gutter="md">
+								<GridCol span={{base: 9, md: 7.5, lg: 8.5}}>
+									<Text fw={500}>
+										{t('selected_criterias')}
+									</Text>
+								</GridCol>
+								<GridCol span={{base: 2, md: 4.5, lg: 2}}>
+									<Text fw={500}>{t('percent')}</Text>
+								</GridCol>
+							</Grid>
+						)}
+						<ScrollArea type="auto" h="50vh" scrollbars="y">
 							<FormProvider {...methodsListForm}>
 								<form
 									onSubmit={methodsListForm.handleSubmit(
@@ -69,7 +75,36 @@ export const SelectedCriteriasList = ({
 												gutter="md"
 												mt={index == 0 ? '' : 'sm'}
 											>
-												<GridCol span={9}>
+												{isMediumScreen && (
+													<GridCol
+														span={
+															isMediumScreen
+																? {base: 12}
+																: {
+																	base: 9,
+																	md: 7.5,
+																	lg: 8.5
+																}
+														}
+													>
+														<Text fw={500}>
+															{t(
+																'selected_criterias'
+															)}
+														</Text>
+													</GridCol>
+												)}
+												<GridCol
+													span={
+														isMediumScreen
+															? {base: 12}
+															: {
+																base: 9,
+																md: 7.5,
+																lg: 8.5
+															}
+													}
+												>
 													<Flex
 														align="center"
 														px="md"
@@ -83,7 +118,18 @@ export const SelectedCriteriasList = ({
 														</Text>
 													</Flex>
 												</GridCol>
-												<GridCol span={2} mih={43}>
+												<GridCol
+													span={
+														isMediumScreen
+															? {base: 6}
+															: {
+																base: 2,
+																md: 3,
+																lg: 2.5
+															}
+													}
+													mih={43}
+												>
 													{inputSchema.map(
 														(schema) => {
 															return (
@@ -91,14 +137,21 @@ export const SelectedCriteriasList = ({
 																	key={
 																		schema.name
 																	}
-																	inputSchema={getFieldArray(
-																		{
-																			schema,
-																			index,
-																			key: `${schema.name}`,
-																			t
-																		}
-																	)}
+																	inputSchema={{
+																		...getFieldArray(
+																			{
+																				schema,
+																				index,
+																				key: `${schema.name}`,
+																				t
+																			}
+																		),
+																		label: isMediumScreen
+																			? t(
+																				'percent'
+																			)
+																			: undefined
+																	}}
 																	onInputChange={() => {
 																		const keyValue =
 																			methodsListForm.getValues(
@@ -115,17 +168,57 @@ export const SelectedCriteriasList = ({
 														}
 													)}
 												</GridCol>
-												<GridCol span={1}>
-													<KbCardActionButton
-														color={
-															LAYOUT_COLORS.DANGER_4
-														}
-														icon={IconTrash}
-														onClick={() =>
-															remove(index)
-														}
-														wrapperSize="43px"
-													/>
+												<GridCol
+													span={
+														isMediumScreen
+															? {base: 6}
+															: {base: 1}
+													}
+												>
+													{isMediumScreen ? (
+														<Flex
+															align="end"
+															justify="center"
+															h="100%"
+														>
+															<KbButton
+																schema={{
+																	type: 'button',
+																	label: t(
+																		'delete'
+																	),
+																	color: LAYOUT_COLORS.DANGER_4,
+																	leftSection:
+																		(
+																			<IconTrash
+																				size={
+																					16
+																				}
+																			/>
+																		),
+																	height: '43px',
+																	variant:
+																		'outline'
+																}}
+																onClick={() =>
+																	remove(
+																		index
+																	)
+																}
+															/>
+														</Flex>
+													) : (
+														<KbCardActionButton
+															color={
+																LAYOUT_COLORS.DANGER_4
+															}
+															icon={IconTrash}
+															onClick={() =>
+																remove(index)
+															}
+															wrapperSize="43px"
+														/>
+													)}
 												</GridCol>
 											</Grid>
 										);
@@ -138,7 +231,7 @@ export const SelectedCriteriasList = ({
 												schema={{
 													label: t('save'),
 													type: 'submit',
-													fullWidth: false
+													fullWidth: !!isMediumScreen
 												}}
 											/>
 										</KbProtected>

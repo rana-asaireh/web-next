@@ -60,12 +60,13 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 				fields={fields}
 				sortingCriteria={sortingCriteria}
 			/>
-
-			<SelectedCriteriasList
-				fields={fields}
-				methodsListForm={methodsListForm}
-				remove={remove}
-			/>
+			{fields.length > 0 && (
+				<SelectedCriteriasList
+					fields={fields}
+					methodsListForm={methodsListForm}
+					remove={remove}
+				/>
+			)}
 		</Grid>
 	);
 };

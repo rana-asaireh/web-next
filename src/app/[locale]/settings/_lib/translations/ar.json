@@ -195,8 +195,8 @@
     "study_major": "التخصص الدراسي",
     "driving_license": "رخصة القيادة",
     "age": "العمر",
-    "add_items": "إضافة عناصر"
-
+    "add_items": "إضافة عناصر",
+"delete": "حذف"
 
   }
 }

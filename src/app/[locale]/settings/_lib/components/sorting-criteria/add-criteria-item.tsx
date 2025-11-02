@@ -49,7 +49,7 @@ export const AddCriteriaItem = ({
 	};
 
 	return (
-		<GridCol span={4} h="100vh">
+		<GridCol span={{base: 12, lg: 4}} h={{base: '100%', lg: '100vh'}}>
 			<KbListPrimaryCard>
 				<Text mb="md" fw={500}>
 					{t('add_items')}
