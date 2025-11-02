@@ -56,7 +56,7 @@ export const useVisaManagementForm = ({
 		const cloneDataToView = {
 			...JSON.parse(JSON.stringify(visa)),
 			visa_status: JSON.stringify(visa.visa_status),
-			allowed_nationality: visa.allowed_nationality.map(
+			allowed_nationality: visa?.allowed_nationality?.map(
 				(nationality) => nationality._id
 			)
 		};
