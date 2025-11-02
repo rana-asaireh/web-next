@@ -6,7 +6,6 @@ import {
 	redirectToPage
 } from '@core-adapter/_lib/utils/general';
 import {getRouting} from '@/i18n/routing';
-import {locales} from '@/i18n/i18n-config';
 import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
 import {
 	AUTH_ROUTES,
@@ -65,7 +64,7 @@ const middleware = async (
 	}
 
 	// Remove the locale from the pathname
-	pathname = excludeLocaleFromPath({locales, pathname});
+	pathname = excludeLocaleFromPath({pathname});
 
 	// Check if the user is authenticated and the cookie is not expired
 	const isAuthenticated = !!currentUser?.accessToken;
