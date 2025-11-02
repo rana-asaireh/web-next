@@ -51,8 +51,10 @@ export const AdminAccessRequestsList: FC = () => {
 						}
 						name="request_status"
 						defaultSelectedValue=""
+						clearable
 					/>
 				}
+				searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			>
 				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 					{accessRequestsDocs?.map(

@@ -12,7 +12,7 @@ import {
 	IUpdateStatus
 } from '../models/admin-access-requests.interface';
 import {generateAccessRequestStatusList} from '@settings/_lib/utils/access-request';
-import {revalidateByBaseApiKeys} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const t = useTranslations('access_requests');
@@ -24,7 +24,9 @@ export const useAdminAccessRequests = (): IAdminAccessRequestsReturn => {
 	const [isModalOpened, {open: openModal, close: closeModal}] =
 		useDisclosure(false);
 	const queryParams = new URLSearchParams(searchParams);
-	const queryString = searchParams.toString();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	const queryString = params.toString();
 	const requestStatus = queryParams.get('request_status') || '';
 	const {data: accessRequestsList, isLoading: isLoadingList} =
 		useKbFetch<IAdminAccessRequestList>({
