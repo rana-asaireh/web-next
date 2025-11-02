@@ -76,7 +76,7 @@ export const getVisaManagementFormSchema = ({
 			api: JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST
 		},
 		options: ({data}): IKbOption[] =>
-			(data as IBaseLookup[]).map((item) => ({
+			(data as IBaseLookup[])?.map((item) => ({
 				id: item._id,
 				value: item._id,
 				label: getFieldTranslation({
@@ -248,7 +248,7 @@ export const getVisaDetailsSchema = ({
 			value:
 				allowed_nationality && allowed_nationality.length > 0
 					? allowed_nationality
-						.map((nat) =>
+						?.map((nat) =>
 							getFieldTranslation({
 								field: nat,
 								locale,
