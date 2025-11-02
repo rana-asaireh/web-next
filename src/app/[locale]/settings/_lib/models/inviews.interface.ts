@@ -3,6 +3,7 @@ import {
 	IKbListCardItem,
 	ITranslations
 } from '@bloovo/web-core/ui';
+import {INVIEWS_LEVEL} from '../constants/constants';
 
 export interface IInviewsTargetProfiles extends IElasticResponse {
 	docs: IInviewsTargetProfile[];
@@ -75,4 +76,42 @@ export interface IUseInviewsTargetProfileReturn {
 		actionType: string;
 		item: IKbListCardItem;
 	}) => Promise<void>;
+}
+
+export interface IPersonalityLevels {
+	level_1: string;
+	level_2: string;
+	level_3: string;
+}
+
+export interface IPersonalityLevelPercentages {
+	level_1: number;
+	level_2: number;
+	level_3: number;
+}
+
+export interface ITargetProfilePersonality {
+	levels?: IPersonalityLevels;
+	percentages_for_level?: IPersonalityLevelPercentages;
+	name?: string;
+	key?: string;
+	label?: string;
+}
+export interface ICultureFitResult {
+	value?: number;
+	level?: INVIEWS_LEVEL;
+	name?: string;
+	description?: string;
+	keyword?: string;
+}
+
+export interface IInviewsTargetProfileTypes extends IElasticResponse {
+	docs: ITargetProfileType[];
+}
+
+export interface IUseInviewsTargetProfilesActionsReturn {
+	targetProfilePersonalities?: ITargetProfilePersonality[];
+	personalityValues: Record<string, number>;
+	cultureFitResults: Record<string, ICultureFitResult>;
+	handleValueChange: (traitKey: string, value: number) => void;
 }

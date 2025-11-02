@@ -1,7 +1,8 @@
 import {ReactNode} from 'react';
+import InviewsTargetProfilesFormWrapper from '@settings/_lib/components/inviews/inviews-target-profile-form-wrapper';
 
 const InviewsADDTargetProfilesPage = (): ReactNode => {
-	return <div>Add Target Profile Page</div>;
+	return <InviewsTargetProfilesFormWrapper />;
 };
 
 export default InviewsADDTargetProfilesPage;

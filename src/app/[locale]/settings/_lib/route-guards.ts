@@ -3,6 +3,7 @@ import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_gu
 import {
 	ADMIN_SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
+	INVIEWS_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
@@ -25,6 +26,8 @@ import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-document
 import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
 import {isAllowedToAccessInviewsTargetProfiles} from '@settings/inviews/_guards/_guard';
 import {isAllowedToAccessThemeSettings} from '../branding-theme/logo-and-theme/_guards/guard';
+import {isAllowedToAccessInviewsAddTargetProfiles} from '../inviews/add/_guards/_guard';
+import {isAllowedToAccessInviewsEditTargetProfiles} from '../inviews/edit/[targetProfileId]/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -60,5 +63,11 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.INVIEWS]: (user: IUserFullData) =>
-		isAllowedToAccessInviewsTargetProfiles({user})
+		isAllowedToAccessInviewsTargetProfiles({user}),
+	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (
+		user: IUserFullData
+	) => isAllowedToAccessInviewsAddTargetProfiles({user}),
+	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (
+		user: IUserFullData
+	) => isAllowedToAccessInviewsEditTargetProfiles({user})
 };
