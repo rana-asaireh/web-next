@@ -12,12 +12,12 @@ import {useLocale, useTranslations} from 'next-intl';
 import {
 	getAuditLogFilterSchema,
 	getAuditLogTableHeaderSchema
-} from '@/app/[locale]/settings/_lib/utils/audit-log/audit-log-schema';
+} from '@settings/_lib/utils/audit-log/audit-log-schema';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
 import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
-import {getAuditLogTableRowSchema} from '../_lib/utils/audit-log/audit-log-table-row-schema';
+import {getAuditLogTableRowSchema} from '@settings/_lib/utils/audit-log/audit-log-table-row-schema';
 
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
