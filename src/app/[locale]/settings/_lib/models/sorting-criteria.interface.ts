@@ -12,8 +12,8 @@ export interface ISortingCriteriaSubmitData {
 	criteria: ISortingCriteriaItem[];
 }
 export interface ISortingCriteriaListReturns {
-	setTotalPercentages: Dispatch<SetStateAction<number>>;
-	totalPercentages: number;
+	setShowTotalMessage: Dispatch<SetStateAction<boolean>>;
+	showTotalMessage: boolean;
 	onSubmitList: SubmitHandler<ISortingCriteriaSubmitData>;
 	isLoading: boolean;
 	selectedSortingCriteria?: ISortingCriteriaItem[];

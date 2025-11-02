@@ -16,7 +16,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useState} from 'react';
 
 export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
-	const [totalPercentages, setTotalPercentages] = useState<number>(0);
+	const [showTotalMessage, setShowTotalMessage] = useState<boolean>(false);
 	const t = useTranslations('sorting_criteria');
 	const {data: selectedSortingCriteria, isLoading} = useKbFetch<
 		ISortingCriteriaItem[]
@@ -50,7 +50,7 @@ export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 		onSubmitList,
 		isLoading,
 		selectedSortingCriteria,
-		totalPercentages,
-		setTotalPercentages
+		showTotalMessage,
+		setShowTotalMessage
 	};
 };

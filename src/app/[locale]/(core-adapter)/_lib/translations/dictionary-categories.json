@@ -175,6 +175,17 @@
                     "name": "Branding Theme Settings"
                 }
             }
+        },
+      {
+        "key": "sorting_criteria",
+        "translations": {
+          "AR": {
+            "name": "معيار الترتيب"
+          },
+          "EN": {
+            "name": "Sorting Criteria"
+          }
         }
+      }
 	]
 }

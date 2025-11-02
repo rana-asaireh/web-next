@@ -10,15 +10,14 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 export const AddCriteriaItem = ({
 	appendItem,
-	totalPercentages,
+	showTotalMessage,
 	fields
 }: {
 	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
-	totalPercentages: number;
+	showTotalMessage: boolean;
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
 }): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
-
 	const locale = useLocale();
 	const inputSchema = getAddSortingCriteriaFormSchema({t, locale, fields});
 	const methods = useZodForm<ISortingCriteriaItem>({
@@ -32,7 +31,9 @@ export const AddCriteriaItem = ({
 	return (
 		<GridCol span={4} h="100vh">
 			<KbListPrimaryCard>
-				<Text mb="md">{t('add_items')}</Text>
+				<Text mb="md" fw={500}>
+					{t('add_items')}
+				</Text>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(handleSubmit)}>
 						<Flex gap="md" direction="column">
@@ -49,7 +50,7 @@ export const AddCriteriaItem = ({
 									</GridCol>
 								)
 							)}
-							{totalPercentages > 100 && (
+							{showTotalMessage && (
 								<Typography
 									bg="warning.9"
 									p="md"
@@ -58,7 +59,7 @@ export const AddCriteriaItem = ({
 									c="warning.5"
 									fz="sm"
 								>
-									Total Percentage Should Equal 100
+									{t('total_percentage_should_equal_100')}
 								</Typography>
 							)}
 							<KbButton
@@ -66,9 +67,7 @@ export const AddCriteriaItem = ({
 									label: t('add'),
 									type: 'submit',
 									fullWidth: true,
-									disabled:
-										!methods.formState.isValid ||
-										totalPercentages > 100
+									disabled: !methods.formState.isValid
 								}}
 							/>
 						</Flex>

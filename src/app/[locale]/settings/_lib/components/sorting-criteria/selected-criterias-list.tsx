@@ -47,10 +47,10 @@ export const SelectedCriteriasList = ({
 					<Flex direction="column" gap="md" justify="center">
 						<Grid gutter="md">
 							<GridCol span={9}>
-								<Text fw="400">{t('selected_criterias')}</Text>
+								<Text fw={500}>{t('selected_criterias')}</Text>
 							</GridCol>
 							<GridCol span={2}>
-								<Text fw={'bold'}>{t('percent')}</Text>
+								<Text fw={500}>{t('percent')}</Text>
 							</GridCol>
 						</Grid>
 						<ScrollArea type="auto" h="70vh" scrollbars="y">
@@ -62,7 +62,11 @@ export const SelectedCriteriasList = ({
 								>
 									{fields?.map((item, index) => {
 										return (
-											<Grid key={item.id} gutter="md">
+											<Grid
+												key={item.id}
+												gutter="md"
+												mt={index == 0 ? '' : 'sm'}
+											>
 												<GridCol span={9}>
 													<Flex
 														align="center"
