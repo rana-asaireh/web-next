@@ -175,7 +175,7 @@
 		"restore_title": "Restore",
 		"restore_content": "Are you sure you want to restore {name}?",
 		"submit": "Submit",
-		"cancel": "Cancel",
+		"close": "Close",
 		"created_on": "Created On {date}",
 		"users_group_created_successfully": "{groupName} was created successfully.",
 		"users_group_updated_successfully": "{groupName} was updated successfully.",

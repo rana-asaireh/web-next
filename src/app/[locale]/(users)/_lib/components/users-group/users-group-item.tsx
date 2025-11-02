@@ -1,7 +1,6 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {IconUser} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {useUserGroupActions} from '@users/_lib/hooks/users-group/use-users-group-actions';
 import {ReactNode} from 'react';
 import {formatCreatedOn} from '@users/_lib/utils/users-group/users-group';
@@ -18,8 +17,6 @@ export function UserGroupItem({
 	const t = useTranslations('users_group');
 	const locale = useLocale() as Locale;
 	const {onSubmit} = useUserGroupActions({queryString});
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
 
 	return (
 		<KbListSecondaryCard
@@ -30,7 +27,11 @@ export function UserGroupItem({
 			}}
 			icon={<IconUser size={24} />}
 			title={userGroup.name}
-			actionsModalSchema={{type: 'danger'}}
+			actionsModalSchema={{
+				type: 'danger',
+				closeLabel: t('close'),
+				submitLabel: t('submit')
+			}}
 			subTitle={formatCreatedOn({
 				date: userGroup?.created_at,
 				locale,
@@ -45,8 +46,6 @@ export function UserGroupItem({
 					actionType: actionType as ActionsType
 				})
 			}
-			hasPermission={hasPermission}
-			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 			requiredPermissions={{
 				add: [],
 				edit: USERS_GROUP_PERMISSIONS.canEditUserGroup()
