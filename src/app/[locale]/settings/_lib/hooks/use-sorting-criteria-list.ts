@@ -23,6 +23,9 @@ export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 	>({
 		url: SORTING_CRITERIA_LINKS.GET_SELECTED_SORTING_CRITERIA_API
 	});
+	const {data: sortingCriteria} = useKbFetch<ISortingCriteriaItem[]>({
+		url: SORTING_CRITERIA_LINKS.GET_SORTING_CRITERIA_API
+	});
 
 	const onSubmitList = async (data: ISortingCriteriaSubmitData) => {
 		try {
@@ -31,7 +34,7 @@ export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 				payload: data?.criteria
 			});
 			showSuccessToast({
-				message: t('reminders_created_successfully')
+				message: t('scoring_criterias_successfully_updated')
 			});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
@@ -51,6 +54,7 @@ export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 		isLoading,
 		selectedSortingCriteria,
 		showTotalMessage,
-		setShowTotalMessage
+		setShowTotalMessage,
+		sortingCriteria
 	};
 };

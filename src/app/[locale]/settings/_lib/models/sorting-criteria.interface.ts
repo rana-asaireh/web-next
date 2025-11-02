@@ -2,12 +2,10 @@ import {SubmitHandler} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
 
 export interface ISortingCriteriaItem {
-	name: string;
-	percent: number;
+	name: string | null;
+	percent: number | string;
 }
-export interface ISortingCriteriaAdd {
-	onSubmit: SubmitHandler<ISortingCriteriaItem>;
-}
+
 export interface ISortingCriteriaSubmitData {
 	criteria: ISortingCriteriaItem[];
 }
@@ -17,4 +15,5 @@ export interface ISortingCriteriaListReturns {
 	onSubmitList: SubmitHandler<ISortingCriteriaSubmitData>;
 	isLoading: boolean;
 	selectedSortingCriteria?: ISortingCriteriaItem[];
+	sortingCriteria?: ISortingCriteriaItem[];
 }

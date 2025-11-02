@@ -35,6 +35,7 @@ import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.perm
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -474,7 +475,9 @@ export const getSettingsSideMenuLinks = ({
 				route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA
 			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewSortingCriteriaSettingsPage()
+			...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage(
+				{user}
+			)
 		},
 		{
 			label: t('dictionary'),

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Flex, GridCol, Text, Typography} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -7,24 +7,44 @@ import {ISortingCriteriaItem} from '@settings/_lib/models/sorting-criteria.inter
 import {useLocale, useTranslations} from 'next-intl';
 import {getAddSortingCriteriaFormSchema} from '@settings/_lib/utils/add-sorting-criteria-form-schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 export const AddCriteriaItem = ({
 	appendItem,
 	showTotalMessage,
-	fields
+	fields,
+	sortingCriteria
 }: {
 	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
 	showTotalMessage: boolean;
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
+	sortingCriteria?: ISortingCriteriaItem[];
 }): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const locale = useLocale();
-	const inputSchema = getAddSortingCriteriaFormSchema({t, locale, fields});
+	const inputSchema = useMemo(
+		() =>
+			getAddSortingCriteriaFormSchema({
+				t,
+				locale,
+				fields,
+				sortingCriteria
+			}),
+		[t, locale, fields, sortingCriteria]
+	);
 	const methods = useZodForm<ISortingCriteriaItem>({
-		inputSchema
+		inputSchema,
+		defaultValues: {
+			name: '',
+			percent: ''
+		}
 	});
 	const handleSubmit = (data: ISortingCriteriaItem) => {
-		methods.reset({});
+		methods.reset({
+			name: '',
+			percent: ''
+		});
 		appendItem(data);
 	};
 
@@ -62,14 +82,18 @@ export const AddCriteriaItem = ({
 									{t('total_percentage_should_equal_100')}
 								</Typography>
 							)}
-							<KbButton
-								schema={{
-									label: t('add'),
-									type: 'submit',
-									fullWidth: true,
-									disabled: !methods.formState.isValid
-								}}
-							/>
+							<KbProtected
+								{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}
+							>
+								<KbButton
+									schema={{
+										label: t('add'),
+										type: 'submit',
+										fullWidth: true,
+										disabled: !methods.formState.isValid
+									}}
+								/>
+							</KbProtected>
 						</Flex>
 					</form>
 				</FormProvider>

@@ -15,8 +15,12 @@ import {
 export const SortingCriteriaWrapper = (): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const inputSchema = getInputSchemaListItem({t});
-	const {selectedSortingCriteria, showTotalMessage, setShowTotalMessage} =
-		useSortingCriteriaList();
+	const {
+		selectedSortingCriteria,
+		showTotalMessage,
+		setShowTotalMessage,
+		sortingCriteria
+	} = useSortingCriteriaList();
 	const methodsListForm = useZodForm<ISortingCriteriaSubmitData>({
 		inputSchema
 	});
@@ -37,7 +41,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 		let total = 0;
 		values?.map?.((item) => {
 			if (item?.percent) {
-				total += item?.percent;
+				total += Number(item?.percent);
 			}
 		});
 
@@ -54,6 +58,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 				appendItem={append}
 				showTotalMessage={showTotalMessage}
 				fields={fields}
+				sortingCriteria={sortingCriteria}
 			/>
 
 			<SelectedCriteriasList

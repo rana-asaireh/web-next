@@ -23,6 +23,8 @@ import {
 	ISortingCriteriaItem,
 	ISortingCriteriaSubmitData
 } from '@settings/_lib/models/sorting-criteria.interface';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
 
 export const SelectedCriteriasList = ({
 	fields,
@@ -129,13 +131,17 @@ export const SelectedCriteriasList = ({
 										);
 									})}
 									<Flex justify="end" mt="lg">
-										<KbButton
-											schema={{
-												label: t('save'),
-												type: 'submit',
-												fullWidth: false
-											}}
-										/>
+										<KbProtected
+											{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}
+										>
+											<KbButton
+												schema={{
+													label: t('save'),
+													type: 'submit',
+													fullWidth: false
+												}}
+											/>
+										</KbProtected>
 									</Flex>
 								</form>
 							</FormProvider>

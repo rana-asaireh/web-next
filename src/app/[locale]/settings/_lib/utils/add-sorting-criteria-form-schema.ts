@@ -2,20 +2,20 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {SORTING_CRITERIA_LINKS} from '@settings/_lib/constants/api';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ISortingCriteriaItem} from '@settings/_lib/models/sorting-criteria.interface';
-import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {FieldArrayWithId} from 'react-hook-form';
 
 export const getAddSortingCriteriaFormSchema = ({
 	t,
 	locale,
-	fields
+	fields,
+	sortingCriteria
 }: {
 	t: ITranslateFunction;
 	locale: string;
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
+	sortingCriteria?: ISortingCriteriaItem[];
 }): InputSchema[] => {
 	const selectedNames = fields.map((field) => field.name);
 
@@ -28,15 +28,16 @@ export const getAddSortingCriteriaFormSchema = ({
 			placeholder: t('select'),
 			validations: [{rule: 'required'}],
 			searchable: true,
-			options: ({data}: IKbOptionsCallBackParams) => {
+			options: () => {
 				return (
-					data?.map?.((criteria, _index) => ({
-						label: getFieldTranslation({
-							field: criteria as ISortingCriteriaItem,
-							locale
-						}),
-						value: (criteria as ISortingCriteriaItem)?.name,
-						id: (criteria as ISortingCriteriaItem)?.name,
+					sortingCriteria?.map?.((criteria, _index) => ({
+						label:
+							getFieldTranslation({
+								field: criteria as ISortingCriteriaItem,
+								locale
+							}) || '',
+						value: (criteria as ISortingCriteriaItem)?.name || '',
+						id: (criteria as ISortingCriteriaItem)?.name || '',
 						disabled: selectedNames.includes(
 							(criteria as ISortingCriteriaItem)?.name
 						)
@@ -44,10 +45,7 @@ export const getAddSortingCriteriaFormSchema = ({
 				);
 			},
 			clearable: true,
-			isDebounced: true,
-			dropdownConfig: {
-				api: SORTING_CRITERIA_LINKS.GET_SORTING_CRITERIA_API
-			}
+			isDebounced: true
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
