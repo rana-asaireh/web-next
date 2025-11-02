@@ -1,133 +1,161 @@
 import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbPrimaryFiltersSchema} from '@bloovo/web-core/ui';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getCandidateListFilterSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
-}): IKbPrimaryFiltersSchema[] => {
+}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'country',
-			accordianLabel: 'country',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'country'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'city',
-			accordianLabel: 'city',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'city'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'companyName',
-			accordianLabel: 'company_name',
 			placeholder: t('enter_company_name'),
-			isDebounced: true
+			isDebounced: true,
+			filterConfig: {
+				accordianLabel: 'company_name'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'sector',
-			accordianLabel: 'sector',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'sector'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'functionalArea',
-			accordianLabel: 'functional_area',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'functional_area'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'experienceLevel',
-			accordianLabel: 'experience_level',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'experience_level'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'highestEducation',
-			accordianLabel: 'highest_education',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'highest_education'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'language',
-			accordianLabel: 'languages',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'languages'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.RADIO,
 			name: 'gradingSystem',
-			accordianLabel: 'grading_system',
 			options: [],
-			affectedFields: [{key: 'grade', index: 9}]
+			filterConfig: {
+				accordianLabel: 'grading_system',
+				affectedFields: [{key: 'grade', index: 9}]
+			}
 		},
 		{
 			inputType: INPUT_TYPE.RANGE_SLIDER,
 			name: 'grade',
-			accordianLabel: 'grading_system_range',
 			min: 0,
 			max: 100,
 			disabled: true,
 			showRangeNumberInput: true,
-			actions: [
-				{
-					name: PRIMARY_FILTER_ACTIONS.ENABLE_AND_SET_MAX_MIN,
-					params: {affectingField: 'gradingSystem'}
-				},
-				{
-					name: PRIMARY_FILTER_ACTIONS.RESET_FIELD,
-					params: {affectingField: 'gradingSystem'}
-				}
-			]
+			filterConfig: {
+				accordianLabel: 'grading_system_range',
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.ENABLE_AND_SET_MAX_MIN,
+						params: {affectingField: 'gradingSystem'}
+					},
+					{
+						name: PRIMARY_FILTER_ACTIONS.RESET_FIELD,
+						params: {affectingField: 'gradingSystem'}
+					}
+				]
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'nationality',
-			accordianLabel: 'nationality',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'nationality'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'gender',
-			accordianLabel: 'gender',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'gender'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.RANGE_SLIDER,
 			name: 'age',
-			accordianLabel: 'age',
 			min: 0,
 			max: 100,
-			showRangeNumberInput: true
+			showRangeNumberInput: true,
+			filterConfig: {
+				accordianLabel: 'age'
+			}
 		},
 		{
 			inputType: INPUT_TYPE.CHECKBOX,
 			name: 'maritalStatus',
-			accordianLabel: 'marital_status',
 			options: [],
 			size: 'xs',
-			isFilterInput: true
+			isFilterInput: true,
+			filterConfig: {
+				accordianLabel: 'marital_status'
+			}
 		}
 	];
 };

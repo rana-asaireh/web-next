@@ -18,7 +18,7 @@ export const getActiveSideMenuLink = ({
 	const activeStyles = {
 		activeColor: 'primary',
 		activeFontWeight: 'bolder',
-		activeBackground: 'primary.1',
+		activeBackground: 'primary.3',
 		subMenuActiveColor: 'white',
 		subMenuActiveBackground: 'primary',
 		subMenuItemsActiveBackground: 'primary.3'

@@ -14,7 +14,6 @@ import {
 import {getCheckListValidations} from '@jobs/_lib/components/hiring-process/pre-offer/utils/file-upload-validations';
 import {IKbStepperTab} from '@bloovo/web-core/ui';
 import {isRequiredField} from '@bloovo/web-core/utils';
-import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 const PreOfferStage = ({
 	viewOnlyStage,
@@ -96,8 +95,7 @@ const PreOfferStage = ({
 												.validations,
 										inputType:
 											checklist.inputDefinition.inputType
-									}),
-									SWRConfig
+									})
 								}}
 							/>
 

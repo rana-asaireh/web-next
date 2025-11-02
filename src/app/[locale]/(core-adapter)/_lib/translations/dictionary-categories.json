@@ -1,0 +1,191 @@
+{
+	"categories": [
+		{
+			"key": "auth",
+			"translations": {
+				"AR": {
+					"name": "المصادقة"
+				},
+				"EN": {
+					"name": "Authentication"
+				}
+			}
+		},
+		{
+			"key": "core",
+			"translations": {
+				"AR": {
+					"name": "النظام الأساسي"
+				},
+				"EN": {
+					"name": "Core"
+				}
+			}
+		},
+		{
+			"key": "dashboard",
+			"translations": {
+				"AR": {
+					"name": "لوحة التحكم"
+				},
+				"EN": {
+					"name": "Dashboard"
+				}
+			}
+		},
+		{
+			"key": "errors",
+			"translations": {
+				"AR": {
+					"name": "الأخطاء"
+				},
+				"EN": {
+					"name": "Errors"
+				}
+			}
+		},
+		{
+			"key": "filter",
+			"translations": {
+				"AR": {
+					"name": "التصفية"
+				},
+				"EN": {
+					"name": "Filter"
+				}
+			}
+		},
+		{
+			"key": "hiring_process",
+			"translations": {
+				"AR": {
+					"name": "عملية التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Process"
+				}
+			}
+		},
+		{
+			"key": "jobs",
+			"translations": {
+				"AR": {
+					"name": "الوظائف"
+				},
+				"EN": {
+					"name": "Jobs"
+				}
+			}
+		},
+		{
+			"key": "search",
+			"translations": {
+				"AR": {
+					"name": "البحث"
+				},
+				"EN": {
+					"name": "Search"
+				}
+			}
+		},
+		{
+			"key": "settings_dictionary",
+			"translations": {
+				"AR": {
+					"name": "قاموس الإعدادات"
+				},
+				"EN": {
+					"name": "Settings Dictionary"
+				}
+			}
+		},
+		{
+			"key": "side_navigation",
+			"translations": {
+				"AR": {
+					"name": "القائمة الجانبية"
+				},
+				"EN": {
+					"name": "Side Navigation"
+				}
+			}
+		},
+		{
+			"key": "notifications",
+			"translations": {
+				"AR": {
+					"name": "الإشعارات"
+				},
+				"EN": {
+					"name": "Notification"
+				}
+			}
+		},
+		{
+			"key": "reminders",
+			"translations": {
+				"AR": {
+					"name": "المنبهات"
+				},
+				"EN": {
+					"name": "Reminders"
+				}
+			}
+		},
+		{
+			"key": "dynamic_document",
+			"translations": {
+				"AR": {
+					"name": " المستند الديناميكي"
+				},
+				"EN": {
+					"name": " Dynamic Documents"
+				}
+			}
+		},
+		{
+			"key": "user_roles_settings",
+			"translations": {
+				"AR": {
+					"name": "أدوار المستخدمين"
+				},
+				"EN": {
+					"name": "User Roles"
+				}
+			}
+		},
+		{
+			"key": "dynamic_document",
+			"translations": {
+				"AR": {
+					"name": " المستند الديناميكي"
+				},
+				"EN": {
+					"name": " Dynamic Documents"
+				}
+			}
+		},
+		{
+			"key": "branding_theme_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات العلامة التجارية"
+				},
+				"EN": {
+					"name": "Branding Theme Settings"
+				}
+			}
+		},
+		{
+			"key": "access_requests",
+			"translations": {
+				"AR": {
+					"name": "طلبات الوصول"
+				},
+				"EN": {
+					"name": "Access Requests"
+				}
+			}
+		}
+	]
+}

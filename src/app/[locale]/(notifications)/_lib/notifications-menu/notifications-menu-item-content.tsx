@@ -1,45 +1,40 @@
 import React, {ReactNode} from 'react';
 import {Box} from '@mantine/core';
-import {useTranslations} from 'next-intl';
-import {KbButton, KbModal} from '@bloovo/web-core/ui';
+import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
 const NotificationsMenuItemContent = ({
-	subject,
-	content,
+	notification_title,
+	notification_content,
 	isNotificationModalContentOpened,
 	closeNotificationModalContent
 }: {
-	subject: string;
-	content: string;
+	notification_title: string;
+	notification_content: string;
 	isNotificationModalContentOpened: boolean;
 	closeNotificationModalContent: () => void;
 }): ReactNode => {
-	const t = useTranslations('notifications');
-	const FooterModalButton = () => (
-		<KbButton
-			schema={{
-				label: t('close'),
-				variant: 'linkOutline',
-				fullWidth: false
-			}}
-			onClick={closeNotificationModalContent}
-		></KbButton>
-	);
-
 	return (
 		<KbModal
 			modalSchema={{
-				title: subject,
+				title: notification_title,
 				closeIcon: true,
-				footer: FooterModalButton,
-				type: 'submit'
+				type: MODAL_TYPE.INFO as TypeModal,
+				size: 'lg',
+				footer: () => (
+					<KbModalFooter
+						onCloseModal={closeNotificationModalContent}
+					/>
+				)
 			}}
+			onCloseModal={closeNotificationModalContent}
 			opened={isNotificationModalContentOpened}
 			setOpened={closeNotificationModalContent}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
-			<Box dangerouslySetInnerHTML={{__html: content}}></Box>
+			<Box dangerouslySetInnerHTML={{__html: notification_content}}></Box>
 		</KbModal>
 	);
 };

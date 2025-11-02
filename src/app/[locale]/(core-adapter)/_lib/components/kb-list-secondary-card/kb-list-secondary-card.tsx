@@ -2,9 +2,9 @@ import {
 	IKbListSecondaryCardActions,
 	KbListSecondaryCard as KbListSecondaryCardCore
 } from '@bloovo/web-core/ui';
-import {TextProps, TitleProps} from '@mantine/core';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 /**
  * KbListSecondaryCard component renders a secondary card for knowledge base list items.
@@ -40,8 +40,6 @@ import {KbModalFooter} from '../kb-modal/kb-modal-footer';
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
  * @param {Function} [props.onClickEditButton] - Callback function when edit button is clicked
- * @param {Function} props.hasPermission - Function to check if user has specific permissions
- * @param {Function} props.isAllowedUserTypeToPerformAction - Function to check if user type is allowed to perform actions
  *
  * @returns {React.ReactElement} The rendered KbListSecondaryCard component
  */
@@ -56,23 +54,21 @@ export const KbListSecondaryCard = ({
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
-	hasPermission,
-	isAllowedUserTypeToPerformAction
-}: IKbListSecondaryCardActions): React.ReactElement => {
-	const titleSchema: TitleProps = {
-		size: 'md'
-	};
-
-	const subTitleSchema: TextProps = {
-		color: 'misc.4'
-	};
+	titleSchema,
+	subTitleSchema
+}: Omit<
+	IKbListSecondaryCardActions,
+	'hasPermission' | 'isAllowedUserTypeToPerformAction'
+>): React.ReactElement => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 
 	return (
 		<KbListSecondaryCardCore
 			item={item}
 			icon={icon}
-			titleSchema={titleSchema}
-			subTitleSchema={subTitleSchema}
+			titleSchema={{size: 'md', ...titleSchema}}
+			subTitleSchema={{c: 'misc.4', ...subTitleSchema}}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={allowedUserTypes}
 			title={title}
@@ -81,7 +77,10 @@ export const KbListSecondaryCard = ({
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
-					<KbModalFooter {...modalProps} {...actionsModalSchema} />
+					<KbModalFooter
+						{...modalProps}
+						modalSchema={{...actionsModalSchema}}
+					/>
 				),
 				size: 'md'
 			}}
@@ -90,6 +89,7 @@ export const KbListSecondaryCard = ({
 			onClickEditButton={onClickEditButton}
 			hasPermission={hasPermission}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
+			wrapperRadius="lg"
 		/>
 	);
 };

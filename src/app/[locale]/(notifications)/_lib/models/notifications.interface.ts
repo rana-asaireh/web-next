@@ -4,31 +4,30 @@ export interface INotifications extends IElasticResponse {
 	docs: INotification[];
 }
 
+interface IOnBehalf {
+	first_name?: string;
+	last_name?: string;
+	type?: string;
+	_id?: string;
+	full_name?: string;
+}
 export interface INotification {
 	_id: string;
 	userId: string;
-	isRead: boolean;
 	link?: string;
-	template: ITemplateTranslations;
 	senderName: string;
 	image?: string;
-	createdAt: string;
-}
-export interface ITemplateTranslations {
-	EN: ITemplateTranslationsEntity;
-	AR: ITemplateTranslationsEntity;
-}
-
-export interface ITemplateTranslationsEntity {
-	name: string;
-	subject: string;
-	content?: string;
+	created_at: string;
+	notification_title: string;
+	notification_content: string;
+	seen: boolean;
+	on_behalf?: IOnBehalf;
 }
 
 export interface IUseNotificationsItemResponse {
 	isNotificationModalContentOpened: boolean;
-	content?: string;
-	subject: string;
+	notification_content?: string;
+	notification_title: string;
 	openNotificationItem: ({
 		itemIndex,
 		parentIndex
@@ -37,6 +36,8 @@ export interface IUseNotificationsItemResponse {
 		parentIndex: number;
 	}) => Promise<void>;
 	closeNotificationModalContent: () => void;
+	seen: boolean;
+	created_at: string;
 }
 export interface IUseNotificationsListResponse {
 	notificationsDocs?: IInfiniteDataResponse<INotification>[];
@@ -53,4 +54,5 @@ export interface IUseNotificationsListResponse {
 	}) => Promise<void>;
 	markAllNotificationsAsRead: () => Promise<void>;
 	loadMoreData: () => void;
+	hasNotifications: boolean;
 }

@@ -9,12 +9,21 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {useRouter} from 'next/navigation';
 import {getSystemThemeColor} from '@theme/_lib/utils/theme';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
+import {UserProvider} from '@/providers/current-user-provider';
+import {setLocalStorage} from '@bloovo/web-core/utils';
+import {useLocale} from 'next-intl';
 
 /**
- * ThemeProvider component that wraps the application and provides Mantine theme
+ * SettingsProvider component that wraps the application and provides Mantine theme
  */
-export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
+export const SettingsProvider = ({
+	children
+}: {
+	children: ReactNode;
+}): ReactNode => {
 	const router = useRouter();
+	const locale = useLocale();
+
 	const {settings, isLoadingSettings, settingsError} = useWebsiteSettings();
 
 	// Redirect to 404 if settings are not available
@@ -39,9 +48,18 @@ export const ThemeProvider = ({children}: {children: ReactNode}): ReactNode => {
 		}
 	}, [settings]);
 
+	// Store the selected language in local storage
+	setLocalStorage({
+		name: 'language',
+		value: locale,
+		withStringify: false
+	});
+
 	return (
 		<MantineProvider theme={mergedTheme} forceColorScheme="light">
-			{!isLoadingSettings && children}
+			<UserProvider isLoadingSettings={isLoadingSettings}>
+				{children}
+			</UserProvider>
 		</MantineProvider>
 	);
 };

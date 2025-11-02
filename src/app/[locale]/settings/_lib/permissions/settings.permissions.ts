@@ -83,24 +83,6 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !!job_vacancy_approver_cycle_enabled
 		};
 	},
-	canViewBrandingSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
-		const {permissions: userPermissions} = user || {};
-
-		return {
-			isVisible:
-				hasPermissions({
-					requiredPermissions: [
-						USER_PERMISSIONS.THEME_SETTINGS_LIST,
-						USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST
-					],
-					userPermissions
-				}) && !isEmployerSystem({user})
-		};
-	},
 	canViewInviewsSettingsPage: ({
 		user,
 		websiteSettings
