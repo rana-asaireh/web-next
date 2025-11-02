@@ -1,5 +1,4 @@
-import {ITranslation} from '@bloovo/web-core/models';
-import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IElasticResponse, ITranslations} from '@bloovo/web-core/ui';
 
 export interface IBaseLookup {
 	_id: string;
@@ -7,7 +6,7 @@ export interface IBaseLookup {
 	job_post_enabled: boolean;
 	job_seeker: string;
 	job_seeker_enabled: boolean;
-	translations: ITranslation;
+	translations: ITranslations;
 	deleted?: boolean;
 	order?: number;
 }

@@ -121,7 +121,29 @@
 				}
 			}
 		},
-		{
+  		{
+            "key": "reminders",
+            "translations": {
+                "AR": {
+                    "name": "المنبهات"
+                },
+                "EN": {
+                    "name": "Reminders"
+                }
+            }
+        },
+        {
+          "key": "dynamic_document",
+          "translations": {
+            "AR": {
+              "name": " المستند الديناميكي"
+            },
+            "EN": {
+              "name": " Dynamic Documents"
+            }
+          }
+        },
+      {
 			"key": "user_roles_settings",
 			"translations": {
 				"AR": {
@@ -142,6 +164,17 @@
 					"name": " Dynamic Documents"
 				}
 			}
-		}
+		},
+        {
+            "key": "branding_theme_settings",
+            "translations": {
+                "AR": {
+                    "name": "إعدادات العلامة التجارية"
+                },
+                "EN": {
+                    "name": "Branding Theme Settings"
+                }
+            }
+        }
 	]
 }

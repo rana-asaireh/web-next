@@ -4,5 +4,6 @@ export const ANGULAR_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
 	JOB_SEEKER_PROFILE: '/job-seeker/profile',
 	AUTH: '/auth',
-	SIGN_UP: '/auth/jobseeker/signup'
+	SIGN_UP: '/auth/jobseeker/signup',
+	HOME_PAGE: '/'
 };
