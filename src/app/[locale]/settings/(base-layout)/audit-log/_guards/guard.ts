@@ -1,4 +1,3 @@
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 /**
@@ -12,13 +11,10 @@ export const isAllowedToAccessAdminAuditLogListPage = ({
 }: {
 	user: IUserFullData;
 }): boolean => {
-	if (!user || !user?.permissions) return false;
-	const {permissions} = user;
-
-	return hasPermissions({
-		requiredPermissions:
-			ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({user})
-				.requiredPermissions || [],
-		userPermissions: permissions
+	if (!user) return false;
+	const {isVisible} = ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
+		user
 	});
+
+	return isVisible!;
 };
