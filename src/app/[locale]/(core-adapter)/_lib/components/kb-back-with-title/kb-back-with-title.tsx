@@ -1,5 +1,5 @@
 import React from 'react';
-import {Flex, Typography} from '@mantine/core';
+import {Flex, Text} from '@mantine/core';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 
 export const KbBackWithTitle = ({
@@ -12,10 +12,15 @@ export const KbBackWithTitle = ({
 	route?: string;
 }): React.ReactElement => {
 	return (
-		<Flex w="100%" justify="space-between" mb="md">
-			<Typography fw={600} fz="lg">
+		<Flex
+			w="100%"
+			justify="space-between"
+			align="center"
+			mb={{base: 'sm', sm: 'md'}}
+		>
+			<Text fw={600} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
-			</Typography>
+			</Text>
 			{withBack && <KbBack route={route} />}
 		</Flex>
 	);

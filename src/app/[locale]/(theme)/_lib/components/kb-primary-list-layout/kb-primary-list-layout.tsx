@@ -81,11 +81,17 @@ const KbPrimaryListLayout = ({
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
-	const searchParamsUrl: Record<string, string | string[]> = {};
+	const searchParamsUrl: Record<string, string[]> = {};
 
-	searchParams?.forEach((_, key) => {
-		searchParamsUrl[key] = searchParams.getAll(key) as string[];
-	});
+	if (searchParams) {
+		for (const [key, value] of searchParams.entries()) {
+			if (searchParamsUrl[key]) {
+				searchParamsUrl[key].push(value);
+			} else {
+				searchParamsUrl[key] = [value];
+			}
+		}
+	}
 
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl

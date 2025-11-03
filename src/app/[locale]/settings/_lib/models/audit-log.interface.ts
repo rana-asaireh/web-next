@@ -41,11 +41,9 @@ export interface IAuditLog {
 export interface IUseAuditLogTable {
 	tableHead: IKbTableHead;
 	tableRows: IKbTableBodyRow;
-	t: ITranslateFunction;
-	locale: string;
 }
 
-export interface IuseAuditLogModalChanges {
+export interface IUseAuditLogModalChanges {
 	selectedAuditLog: IAuditLog | null;
 	isModalOpen: boolean;
 	isLoading: boolean;
@@ -58,7 +56,6 @@ export interface IuseAuditLogModalChanges {
 
 export interface IUseAuditLogTableProps {
 	data?: IAuditLog[];
-	onViewChanges?: (auditLog: IAuditLog) => void;
 }
 
 export interface IUseAuditLogsWithPagination
@@ -118,5 +115,4 @@ export interface IGetAuditLogTableRowSchemaProps {
 	auditLogs: IAuditLog[];
 	t: ITranslateFunction;
 	locale: string;
-	onViewChanges?: (auditLog: IAuditLog) => void;
 }

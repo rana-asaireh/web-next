@@ -1,21 +1,16 @@
-import {IconEye} from '@tabler/icons-react';
 import {
 	ITranslateFunction,
 	LanguagesAbbreviations
 } from '@bloovo/web-core/models';
-import {
-	IKbTableBodyRow,
-	KbCardActionButton,
-	KbTruncatedText
-} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, KbTruncatedText} from '@bloovo/web-core/ui';
 import {formatDateTime} from '@bloovo/web-core/utils';
 import {IAuditLog} from '@settings/_lib/models/audit-log.interface';
+import AuditLogDetailsModal from '../../components/audit-log/audit-log-details-modal';
 
 export const getSecurityAuditLogTableRowSchema = ({
 	auditLogs,
 	t,
-	locale,
-	onViewChanges
+	locale
 }: {
 	auditLogs: IAuditLog[];
 	t: ITranslateFunction;
@@ -43,12 +38,6 @@ export const getSecurityAuditLogTableRowSchema = ({
 				date: new Date(last_login_date)
 			}) as string)
 			: '';
-
-		const handleViewChanges = () => {
-			if (onViewChanges) {
-				onViewChanges(auditLog);
-			}
-		};
 
 		const mfaText = multi_factor_authentication_enabled
 			? t('enabled')
@@ -177,13 +166,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 			},
 			{
 				key: 'changes',
-				value: (
-					<KbCardActionButton
-						icon={IconEye}
-						color="primary"
-						onClick={handleViewChanges}
-					/>
-				)
+				value: <AuditLogDetailsModal auditLog={auditLog} />
 			}
 		];
 	}) || [];
