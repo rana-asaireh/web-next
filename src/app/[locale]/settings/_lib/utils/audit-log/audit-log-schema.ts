@@ -36,9 +36,7 @@ export const getAuditLogFilterSchema = ({
 				api: AUDIT_LOG_API_LINKS.GET_AUDIT_MODULES
 			},
 			options: ({data}) => {
-				const items = (Array.isArray(data) ? data : []).map(String);
-
-				return stringArrayToKbOptions({values: items});
+				return stringArrayToKbOptions({values: data as string[]});
 			}
 		},
 		{
