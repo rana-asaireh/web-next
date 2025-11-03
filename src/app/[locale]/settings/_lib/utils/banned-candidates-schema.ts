@@ -40,7 +40,7 @@ export const getInputSchemaBannedCandidateForm = ({
 			placeholder: t('enter'),
 			label: t('reason'),
 			size: 'md',
-			minRows: 3,
+			minRows: 5,
 			validations: [{rule: 'required'}, {rule: 'min', value: 10}]
 		}
 	];
