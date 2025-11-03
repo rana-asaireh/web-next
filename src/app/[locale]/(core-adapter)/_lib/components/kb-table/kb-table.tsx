@@ -9,6 +9,8 @@ type KbTableProps = React.ComponentProps<typeof KbTableCore>;
 export const KbTable = ({
 	striped = true,
 	stripedColor = 'body',
+	horizontalSpacing = 'md',
+	verticalSpacing = 'sm',
 	...restProps
 }: KbTableProps): React.ReactElement => {
 	return (
@@ -21,6 +23,8 @@ export const KbTable = ({
 			classNames={{
 				th: css.mantineTableTh
 			}}
+			horizontalSpacing={horizontalSpacing}
+			verticalSpacing={verticalSpacing}
 			{...restProps}
 		/>
 	);
