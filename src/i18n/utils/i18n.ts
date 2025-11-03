@@ -32,7 +32,7 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		import(`@errors/_lib/translations/${locale}.json`),
 		import(`@jobs/_lib/translations/${locale}.json`),
 		import(`@search/_lib/translations/${locale}.json`),
-		import(`@core-adapter/_translations/${locale}.json`),
+		import(`@core-adapter/_lib/translations/${locale}.json`),
 		import(`@settings/_lib/translations/${locale}.json`),
 		import(`@dashboard/_lib/translations/${locale}.json`),
 		import(`@public-module/_lib/translations/${locale}.json`)
@@ -63,7 +63,7 @@ export const getCategoriesTranslation = async (): Promise<
 > => {
 	// SETUP:: This file is used to define the dictionary categories translation for the application when sync.
 	const categories = await import(
-		`@core-adapter/_translations/dictionary-categories.json`
+		`@core-adapter/_lib/translations/dictionary-categories.json`
 	);
 
 	return categories.categories;

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Text, Group, Badge, Divider, Flex} from '@mantine/core';
+import {Text, Group, Badge, Divider, Flex, Box} from '@mantine/core';
 import {
 	AuditLogFieldValue,
 	AuditLogChangeMode,
@@ -20,18 +20,27 @@ const AuditLogChangesModalContent: React.FC<
 		color: string;
 		strikethrough?: boolean;
 	}) => (
-		<Badge color={color} variant="light" size="lg" radius="sm">
+		<Badge
+			color={color}
+			variant="light"
+			size="lg"
+			radius="sm"
+			maw="50%"
+			h="fit-content"
+		>
 			<Text
 				td={strikethrough ? 'line-through' : undefined}
 				tt="none"
 				maw="100%"
+				ta="left"
+				className="pre-wrap text-ellipsis break-word "
 			>
 				{String(value)}
 			</Text>
 		</Badge>
 	);
 
-	const renderBadges = ({
+	const renderLogBadges = ({
 		mode,
 		before,
 		after
@@ -42,9 +51,7 @@ const AuditLogChangesModalContent: React.FC<
 	}) => {
 		const badges = {
 			added: <ValueBadge value={after} color="success" />,
-			removed: (
-				<ValueBadge value={before} color="red" strikethrough={true} />
-			),
+			removed: <ValueBadge value={before} color="red" strikethrough />,
 			modified: (
 				<>
 					<ValueBadge value={before} color="red" strikethrough />
@@ -53,13 +60,13 @@ const AuditLogChangesModalContent: React.FC<
 			)
 		};
 
-		return badges[mode as keyof typeof badges];
+		return badges[mode as keyof typeof badges] ?? null;
 	};
 
 	return (
 		<Flex direction="column" gap="sm">
 			{modelChanges.map(({key, mode, before, after, indexes}, index) => (
-				<div key={index}>
+				<Box key={index}>
 					<Group mb="xs">
 						<Text size="md" c="gray.7" tt="capitalize">
 							{key}
@@ -71,15 +78,15 @@ const AuditLogChangesModalContent: React.FC<
 						)}
 					</Group>
 					<Group align="flex-start">
-						{renderBadges({
-							mode: mode as AuditLogChangeMode,
-							before: before as AuditLogFieldValue,
-							after: after as AuditLogFieldValue
+						{renderLogBadges({
+							mode: mode,
+							before: before,
+							after: after
 						})}
 					</Group>
 
 					{index < modelChanges.length - 1 && <Divider my="sm" />}
-				</div>
+				</Box>
 			))}
 		</Flex>
 	);

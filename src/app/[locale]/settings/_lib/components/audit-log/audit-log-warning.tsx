@@ -1,5 +1,3 @@
-'use client';
-
 import {Alert, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconExclamationCircle} from '@tabler/icons-react';

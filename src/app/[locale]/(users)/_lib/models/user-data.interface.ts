@@ -20,7 +20,7 @@ export interface IUserData {
 	accessToken: string;
 	refreshToken: string;
 	permissions: string[];
-	roles: Role[];
+	roles: IRole[];
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -69,7 +69,7 @@ export interface IRegistrationForm {
 	name: string;
 	dynamic_registration_form: boolean;
 }
-export interface Role {
+export interface IRole {
 	_id: string;
 	name: string;
 	icon?: string;

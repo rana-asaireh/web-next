@@ -3,8 +3,10 @@
 import React from 'react';
 import {useRouter} from 'next/navigation';
 import {KbBack as KbBackCore} from '@bloovo/web-core/ui';
+import {useScreen} from '@bloovo/web-core/hooks';
 import {IconArrowLeft} from '@tabler/icons-react';
-import {Flex} from '@mantine/core';
+import {Flex, Text} from '@mantine/core';
+import {useTranslations} from 'next-intl';
 
 /**
  * KbBackWrapper is a React component that provides a back navigation button.
@@ -19,18 +21,23 @@ import {Flex} from '@mantine/core';
  */
 
 export const KbBack = ({route}: {route?: string}): React.ReactElement => {
+	const t = useTranslations('core');
+	const {isMediumScreen} = useScreen();
+	const iconSize = isMediumScreen ? 20 : 22;
+
 	return (
 		<KbBackCore route={route} router={useRouter()}>
 			<Flex
 				bg="white"
-				h="35"
-				w="40"
+				h={{base: '30', md: '40'}}
+				w={{base: '70', md: '40'}}
 				align="center"
 				justify="center"
 				bd="1px solid misc.2"
 				bdrs="md"
 			>
-				<IconArrowLeft />
+				<IconArrowLeft size={iconSize} />
+				{isMediumScreen && <Text size="sm">{t('back')}</Text>}
 			</Flex>
 		</KbBackCore>
 	);
