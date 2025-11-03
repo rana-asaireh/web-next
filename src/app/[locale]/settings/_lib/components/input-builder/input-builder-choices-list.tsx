@@ -3,7 +3,7 @@ import {useFieldArray, useFormContext} from 'react-hook-form';
 import {
 	getChoicesListSchema,
 	getVerticalSchema
-} from '@settings/_lib/utils/input-builder.utils';
+} from '@settings/_lib/utils/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {ActionIcon, Box, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';

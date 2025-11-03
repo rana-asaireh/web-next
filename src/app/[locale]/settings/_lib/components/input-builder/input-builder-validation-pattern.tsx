@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {getPatternSchema} from '@settings/_lib/utils/input-builder.utils';
+import {getPatternSchema} from '@settings/_lib/utils/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useFormContext} from 'react-hook-form';

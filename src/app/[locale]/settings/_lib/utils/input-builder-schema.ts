@@ -201,7 +201,7 @@ export const getSliderInputSchema = ({
 }): InputSchema => {
 	return {
 		label: t('length_min_max'),
-		name: 'lengthMinMaxslider',
+		name: 'lengthMinMaxSlider',
 		inputType: INPUT_TYPE.RANGE_SLIDER,
 		showRangeNumberInput: true
 	};

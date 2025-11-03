@@ -7,8 +7,8 @@ import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbButton} from '@bloovo/web-core/ui';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
-import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder.utils';
-import {getInputBuilderSchemasThatNeedValidations} from '@settings/_lib/utils/input-builder.utils';
+import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder-schema';
+import {getInputBuilderSchemasThatNeedValidations} from '@settings/_lib/utils/input-builder-schema';
 
 const InputBuilderPage = (): ReactNode => {
 	const t = useTranslations('input_builder');

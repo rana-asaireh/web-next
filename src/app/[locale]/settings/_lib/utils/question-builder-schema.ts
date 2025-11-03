@@ -10,7 +10,7 @@ import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-bui
 import {
 	getInputBuilderLabelInputSchema,
 	getPlaceholderSchema
-} from '@settings/_lib/utils/input-builder.utils';
+} from '@settings/_lib/utils/input-builder-schema';
 
 /**
  * Provides a schema mapping for the Question Builder, defining the components and inputs
