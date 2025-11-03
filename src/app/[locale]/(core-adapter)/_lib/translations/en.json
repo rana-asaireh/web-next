@@ -1,5 +1,6 @@
 {
 	"core": {
+		"create_option":"create {value}",
 		"comma": ",",
 		"access_denied": "Access denied.",
 		"select": "Select",
@@ -89,7 +90,10 @@
 		"select_current_page": "Select Current Page",
 		"no_available_data": "No Data Available",
 		"video_support_error": "Your browser does not support the video.",
-      "create_option": "Press Enter To Add Value"
+		"all": "All",
+		"active": "Active",
+		"deleted": "Deleted",
+		"close": "Close"
 	},
 	"filter": {
 		"search": "Search",
