@@ -6,7 +6,7 @@ import {
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {AUDIT_LOG_LINKS} from '@settings/_lib/constants/api';
+import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 // Audit action types matching Angular constants
@@ -33,7 +33,7 @@ export const getAuditLogFilterSchema = ({
 			SWRConfig,
 			inputType: INPUT_TYPE.DROPDOWN,
 			dropdownConfig: {
-				api: AUDIT_LOG_LINKS.GET_AUDIT_MODULES
+				api: AUDIT_LOG_API_LINKS.GET_AUDIT_MODULES
 			},
 			options: ({data}) => {
 				const items = (Array.isArray(data) ? data : []).map(String);
