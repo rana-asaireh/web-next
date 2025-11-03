@@ -2,11 +2,7 @@
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warning';
-import {
-	IKbTableBodyRow,
-	IKbTableHead,
-	KbTableLoading
-} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {
@@ -18,6 +14,7 @@ import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pa
 import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 import {getAuditLogTableRowSchema} from '@settings/_lib/utils/audit-log/audit-log-table-row-schema';
+import AuditLogLoading from '@settings/_lib/components/audit-log/audit-log-loading';
 
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
@@ -52,7 +49,7 @@ const AuditLogPage = (): React.ReactNode => {
 				}),
 				apiLink: `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS}`
 			}}
-			contentLoading={<KbTableLoading />}
+			contentLoading={<AuditLogLoading />}
 			numberOfRightActions={0}
 			searchCustomConfigs={{
 				customSearchKey: 'query'
