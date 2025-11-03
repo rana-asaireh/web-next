@@ -29,9 +29,10 @@ const useInviewsTargetProfilesActions = ({
 		Record<string, ICultureFitResult>
 	>(INITIAL_CULTURE_FIT_RESULTS);
 
-	const {data: targetProfilePersonalities} = useKbFetch<
-		ITargetProfilePersonality[]
-	>({
+	const {
+		data: targetProfilePersonalities,
+		isLoading: isLoadingPersonalities
+	} = useKbFetch<ITargetProfilePersonality[]>({
 		url: INVIEWS_API_LINKS.GET_TARGET_PROFILE_POST_DESCRIPTIONS({
 			targetProfileType: selectedProfileType || 'PROFESSIONALS'
 		}),
@@ -103,7 +104,7 @@ const useInviewsTargetProfilesActions = ({
 	const handleValueChange = useCallback(
 		(traitKey: string, value: number) => {
 			setPersonalityValues((prev) => {
-				// ✅ Only keep existing keys that belong to backend personalities
+				// Only keep existing keys that belong to backend personalities
 				const validKeys = new Set(
 					(targetProfilePersonalities || []).map((item) => item.key)
 				);
@@ -127,6 +128,7 @@ const useInviewsTargetProfilesActions = ({
 		targetProfilePersonalities,
 		personalityValues,
 		cultureFitResults: displayedCultureFits,
+		isLoadingPersonalities,
 		handleValueChange
 	};
 };

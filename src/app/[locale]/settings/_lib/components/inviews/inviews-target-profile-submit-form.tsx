@@ -10,7 +10,7 @@ const InviewsTargetProfileSubmitForm = ({
 	inviewsTargetProfileSchema: InputSchema[];
 }): ReactNode => {
 	return (
-		<SimpleGrid cols={{base: 1, sm: 2}}>
+		<SimpleGrid cols={{base: 1, sm: 2}} px="lg" pt="lg">
 			{inviewsTargetProfileSchema.map((schema) => {
 				return (
 					<KbInputsRenderer key={schema.name} inputSchema={schema} />

@@ -30,7 +30,9 @@ const InviewsTargetProfilePersonalityItem = ({
 		<Card withBorder shadow="sm">
 			<Stack gap="sm">
 				<Title order={6}>{personality.name}</Title>
-				<Text size="sm">{personality?.levels?.[level]}</Text>
+				<Text size="sm" mih={105}>
+					{personality?.levels?.[level]}
+				</Text>
 				<Grid align="center">
 					<GridCol span={{xs: withWeight ? 8 : 12}}>
 						<Slider

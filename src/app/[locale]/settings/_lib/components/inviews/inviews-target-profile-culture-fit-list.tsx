@@ -8,11 +8,14 @@ import {
 	INVIEWS_LEVEL
 } from '@settings/_lib/constants/constants';
 import {ReactNode} from 'react';
+import InviewsTargetProfilePersonalityListSkeleton from './inviews-target-profile-personality-list-skeleton';
 
 const InviewsTargetProfileCultureFitList = ({
-	cultureFitResults
+	cultureFitResults,
+	isLoadingPersonalities
 }: {
 	cultureFitResults: Record<string, ICultureFitResult>;
+	isLoadingPersonalities?: boolean;
 }): ReactNode => {
 	/**
 	 * Angular always renders a fixed list of traits,
@@ -22,20 +25,28 @@ const InviewsTargetProfileCultureFitList = ({
 	const displayKeys = CULTURE_FIT_TRAITS;
 
 	return (
-		<SimpleGrid cols={{base: 1, md: 2}}>
-			{displayKeys.map((key) => {
-				const result = cultureFitResults?.[key];
+		<>
+			{isLoadingPersonalities && (
+				<InviewsTargetProfilePersonalityListSkeleton />
+			)}
 
-				return (
-					<InviewsTargetProfileCultureFitItem
-						key={key}
-						name={key}
-						value={result?.value ?? 35}
-						level={result?.level ?? INVIEWS_LEVEL.LOW}
-					/>
-				);
-			})}
-		</SimpleGrid>
+			{!isLoadingPersonalities && (
+				<SimpleGrid cols={{base: 1, md: 2}}>
+					{displayKeys.map((key) => {
+						const result = cultureFitResults?.[key];
+
+						return (
+							<InviewsTargetProfileCultureFitItem
+								key={key}
+								name={key}
+								value={result?.value ?? 35}
+								level={result?.level ?? INVIEWS_LEVEL.LOW}
+							/>
+						);
+					})}
+				</SimpleGrid>
+			)}
+		</>
 	);
 };
 

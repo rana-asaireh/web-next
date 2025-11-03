@@ -110,6 +110,7 @@ export interface IUseInviewsTargetProfilesActionsReturn {
 	targetProfilePersonalities?: ITargetProfilePersonality[];
 	personalityValues: Record<string, number>;
 	cultureFitResults: Record<string, ICultureFitResult>;
+	isLoadingPersonalities?: boolean;
 	handleValueChange: (traitKey: string, value: number) => void;
 }
 

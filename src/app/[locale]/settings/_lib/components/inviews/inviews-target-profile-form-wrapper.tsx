@@ -2,7 +2,7 @@
 
 import {ReactNode, useEffect, useMemo} from 'react';
 import InviewsTargetProfilePersonalityList from '@settings/_lib/components/inviews/inviews-target-profile-personality-list';
-import {Card, Divider, Flex, Stack, Text, Title} from '@mantine/core';
+import {Box, Card, Divider, Flex, Stack, Text, Title} from '@mantine/core';
 import InviewsTargetProfileCultureFitList from '@settings/_lib/components/inviews/inviews-target-profile-culture-fit-list';
 import InviewsTargetProfileSubmitForm from '@settings/_lib/components/inviews/inviews-target-profile-submit-form';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
@@ -87,6 +87,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 		targetProfilePersonalities,
 		personalityValues,
 		cultureFitResults,
+		isLoadingPersonalities,
 		handleValueChange
 	} = useInviewsTargetProfilesActions({
 		selectedProfileType: selectedTypeKey,
@@ -127,7 +128,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 				<KbBack />
 			</Flex>
 
-			<Card>
+			<Card p={0}>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(handleSubmit)}>
 						<Stack>
@@ -135,21 +136,26 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 								inviewsTargetProfileSchema={dynamicSchema}
 							/>
 							<Divider mt="md" />
-							<Title order={6}>
-								{t('create_inviews_targeted_profile')}
-							</Title>
-							<Title order={6} fw={500}>
-								{t('personality')}
-							</Title>
-							<Text fz="sm">{t('you_are_looking_for')}</Text>
-							<InviewsTargetProfilePersonalityList
-								targetProfilePersonalities={
-									targetProfilePersonalities
-								}
-								withWeight={selectedTypeKey === 'MILITARY'}
-								personalityValues={personalityValues}
-								handleValueChange={handleValueChange}
-							/>
+							<Stack px="lg">
+								<Title order={6}>
+									{t('create_inviews_targeted_profile')}
+								</Title>
+								<Title order={6} fw={500}>
+									{t('personality')}
+								</Title>
+								<Text fz="sm">{t('you_are_looking_for')}</Text>
+								<InviewsTargetProfilePersonalityList
+									targetProfilePersonalities={
+										targetProfilePersonalities
+									}
+									isLoadingPersonalities={
+										isLoadingPersonalities
+									}
+									withWeight={selectedTypeKey === 'MILITARY'}
+									personalityValues={personalityValues}
+									handleValueChange={handleValueChange}
+								/>
+							</Stack>
 							{selectedTypeKey === 'PROFESSIONALS' && (
 								<>
 									<Stack justify="align" mt="xl" mb="sm">
@@ -165,13 +171,20 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 											}}
 										/>
 									</Stack>
-									<InviewsTargetProfileCultureFitList
-										cultureFitResults={cultureFitResults}
-									/>
+									<Box px="lg">
+										<InviewsTargetProfileCultureFitList
+											cultureFitResults={
+												cultureFitResults
+											}
+											isLoadingPersonalities={
+												isLoadingPersonalities
+											}
+										/>
+									</Box>
 								</>
 							)}
 
-							<Flex justify="flex-end">
+							<Flex justify="flex-end" p="lg">
 								<KbButton
 									schema={{
 										label: targetProfileData
