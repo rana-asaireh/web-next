@@ -121,7 +121,8 @@ const InterviewStage = ({
 			createZodSchemaForVisibleFields({
 				inputSchema: interviewHiringProcessSchema,
 				visibleFields, // Dynamically apply validations only on visible fields
-				validateDependencyFields: true
+				validateDependencyFields: true,
+				t
 			})
 		),
 		defaultValues: {

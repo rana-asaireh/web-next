@@ -4,17 +4,21 @@ import {
 } from '@notifications/_lib/models/notifications.interface';
 import {useDisclosure} from '@mantine/hooks';
 import {useRouter} from 'next/navigation';
-import useNotificationsList from '@notifications/_lib/notifications-menu/hooks/use-notifications-list';
-import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 const useNotificationsItem = ({
 	notification,
-	locale,
-	setNotificationModalContentOpened
+	readNotification
 }: {
 	notification: INotification;
-	locale: LanguagesAbbreviations;
-	setNotificationModalContentOpened: (opened: boolean) => void;
+	readNotification: ({
+		notificationId,
+		itemIndex,
+		parentIndex
+	}: {
+		notificationId: string;
+		itemIndex: number;
+		parentIndex: number;
+	}) => void;
 }): IUseNotificationsItemResponse => {
 	const router = useRouter();
 
@@ -26,9 +30,14 @@ const useNotificationsItem = ({
 		}
 	] = useDisclosure(false);
 
-	const {isRead, _id, link, template} = notification || {};
-	const {subject, content} = template?.[locale] || {};
-	const {readNotification} = useNotificationsList();
+	const {
+		seen,
+		_id,
+		link,
+		notification_content,
+		notification_title,
+		created_at
+	} = notification || {};
 
 	const openNotificationItem = async ({
 		itemIndex,
@@ -37,10 +46,9 @@ const useNotificationsItem = ({
 		itemIndex: number;
 		parentIndex: number;
 	}) => {
-		if (content) {
-			setNotificationModalContentOpened(true);
+		if (notification_content) {
 			openNotificationModalContent();
-			if (!isRead)
+			if (!seen)
 				await readNotification({
 					notificationId: _id,
 					parentIndex,
@@ -53,10 +61,12 @@ const useNotificationsItem = ({
 
 	return {
 		isNotificationModalContentOpened,
-		content,
-		subject,
+		notification_content,
+		notification_title,
 		openNotificationItem,
-		closeNotificationModalContent
+		closeNotificationModalContent,
+		seen,
+		created_at
 	};
 };
 

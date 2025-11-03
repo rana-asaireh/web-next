@@ -43,7 +43,7 @@ const HeaderHelpMessages = (): ReactNode => {
 									</Text>
 									<Text
 										size="sm"
-										{...(listItems && {pb: 'md'})}
+										{...(!listItems && {pb: 'md'})}
 									>
 										{t(descriptionKey)}
 									</Text>
