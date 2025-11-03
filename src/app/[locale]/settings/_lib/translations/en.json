@@ -181,6 +181,11 @@
 		"you_are_looking_for": "Here you can determine which kind of personality profile you are looking for. Please think about a character in your head and how you would describe it. For example: I’m looking for a person who is…",
 		"based_on_your_target": "Based On Your Target Profile, You Would Expect The Following Cultural Fit Traits",
 		"test_pass_percentage" :"Test Pass Percentage (%)",
+		"update_targeted_profile" : "Update Targeted Profile",
+		"update": "Update",
+		"weight": "Weight (%)",
+		"targeted_profile_created_successfully" : "Targeted profile created successfully",
+        "targeted_profile_updated_successfully" : "Targeted profile updated successfully",
 		"agreeableness": {
 			"agreeableness": "Agreeableness",
 			"level_1": "This candidate is stubborn, finds it difficult to forgive mistakes, self-centered, and has less compassion for others. They also lack empathy and display a harsh, callous demeanor. They may come across as blunt, critical, and unwilling to compromise, sometimes leading to conflict in relationships.",

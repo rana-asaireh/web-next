@@ -1,5 +1,6 @@
 'use client';
 
+import {useState, useMemo, useCallback, useEffect} from 'react';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
@@ -14,28 +15,63 @@ import {IKbOption} from '@bloovo/web-core/ui';
  * @description
  * Fetches all available Target Profile Types
  * (e.g. PROFESSIONALS, MILITARY, SCHOOL_STUDENTS)
+ * and provides a selected option state with backend key tracking.
  */
-export const useTargetProfileTypes = (): {
+export const useTargetProfileTypes = ({
+	initialTypeId
+}: {
+	initialTypeId?: string;
+}): {
 	targetProfileTypesOptions: IKbOption[];
 	isLoading: boolean;
+	selectedTypeKey: string;
+	handleSelectType: ({value}: {value: string}) => void;
 } => {
 	const locale = useLocale();
 	const {data, isLoading} = useKbFetch<IInviewsTargetProfileTypes>({
 		url: INVIEWS_API_LINKS.GET_TARGET_PROFILE_TYPES
 	});
 
-	const formatTypesAsOptions = ({types}: {types: ITargetProfileType[]}) => {
-		return types?.map((type) => ({
-			label: getFieldTranslation({field: type, locale}) || type.name,
-			value: type.key,
-			id: type._id
-		}));
-	};
+	const [selectedTypeKey, setSelectedTypeKey] =
+		useState<string>('PROFESSIONALS');
+
+	useEffect(() => {
+		const matchedType = data?.docs?.find(
+			(type) => type._id === initialTypeId || type.key === initialTypeId
+		);
+		if (matchedType?.key) {
+			setSelectedTypeKey(matchedType.key);
+		}
+	}, [data, initialTypeId]);
+
+	const formatTypesAsOptions = useCallback(
+		({types}: {types: ITargetProfileType[]}) =>
+			types?.map((type) => ({
+				label: getFieldTranslation({field: type, locale}) || type.name,
+				value: type._id,
+				id: type._id
+			})),
+		[locale]
+	);
+
+	const targetProfileTypesOptions = useMemo(
+		() => formatTypesAsOptions({types: data?.docs || []}),
+		[data, formatTypesAsOptions]
+	);
+
+	const handleSelectType = useCallback(
+		({value}: {value: string}) => {
+			if (!data?.docs?.length) return;
+			const selectedType = data.docs.find((item) => item._id === value);
+			setSelectedTypeKey(selectedType?.key || 'PROFESSIONALS');
+		},
+		[data]
+	);
 
 	return {
-		targetProfileTypesOptions: formatTypesAsOptions({
-			types: data?.docs || []
-		}),
-		isLoading
+		targetProfileTypesOptions,
+		isLoading,
+		selectedTypeKey,
+		handleSelectType
 	};
 };

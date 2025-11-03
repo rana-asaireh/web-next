@@ -29,10 +29,11 @@ export interface ITargetProfileType extends ITargetProfileBaseEntity {
 /** Inviews Target Profile definition */
 export interface IInviewsTargetProfile extends ITargetProfileBaseEntity {
 	name: string;
-	target_profile_type: ITargetProfileType;
+	target_profile_type: ITargetProfileType | string;
 	items: ITargetProfileItems;
 	is_ai_technical: boolean;
 	deleted: boolean;
+	test_pass_percentage: number | null;
 }
 
 export interface IPreferences {
@@ -41,11 +42,7 @@ export interface IPreferences {
 }
 
 export interface ITargetProfileItems {
-	agreeableness: ITargetProfileItemValue;
-	conscientiousness: ITargetProfileItemValue;
-	extroversion: ITargetProfileItemValue;
-	neuroticism: ITargetProfileItemValue;
-	openness: ITargetProfileItemValue;
+	[key: string]: {value: number; weight?: number};
 }
 
 export interface ITargetProfileItemValue {
@@ -114,4 +111,21 @@ export interface IUseInviewsTargetProfilesActionsReturn {
 	personalityValues: Record<string, number>;
 	cultureFitResults: Record<string, ICultureFitResult>;
 	handleValueChange: (traitKey: string, value: number) => void;
+}
+
+export interface IUseInviewsTargetProfileSubmissionReturn {
+	targetProfileData: IInviewsTargetProfile | undefined;
+	submitLoading: boolean;
+	submitTargetProfile: (params: {
+		payload: {
+			name: string;
+			target_profile_type: string;
+			test_pass_percentage?: number;
+			items: Record<string, {value: number; weight?: number}>;
+		};
+	}) => Promise<void>;
+	buildItemsPayload: (params: {
+		personalityValues: Record<string, number>;
+		formValues: Record<string, unknown>;
+	}) => Record<string, {value: number; weight?: number}>;
 }

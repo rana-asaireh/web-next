@@ -29,6 +29,7 @@ export const getInviewTargetProfileForm = ({
 		}
 	];
 };
+
 export const getInviewTargetProfileTestPassSchema = ({
 	t
 }: {
@@ -37,6 +38,24 @@ export const getInviewTargetProfileTestPassSchema = ({
 	return {
 		name: 'test_pass_percentage',
 		label: t('test_pass_percentage'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.NUMBER,
+		validations: [{rule: 'required'}],
+		min: 0,
+		max: 100
+	};
+};
+
+export const getInviewTargetProfilePersonalityWeightSchema = ({
+	t,
+	personalityName
+}: {
+	t: ITranslateFunction;
+	personalityName: string;
+}): InputSchema => {
+	return {
+		name: `${personalityName}_weight`,
+		label: t('weight'),
 		placeholder: t('enter'),
 		inputType: INPUT_TYPE.NUMBER,
 		validations: [{rule: 'required'}],

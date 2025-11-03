@@ -1,4 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {SETTINGS_INVIEWS_PERMISSIONS} from '@settings/_lib/permissions/settings.inviews.permissions';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 /**
  * Checks if the user is allowed to access inviews add target profiles based on user permission.
@@ -6,16 +8,17 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
  * @returns {boolean} - Returns true if the user is allowed to access inviews add target profiles.
  */
 
-//TODO:: to implement guard depending on the user later in add pr
 export const isAllowedToAccessInviewsAddTargetProfiles = ({
-	user: _user
+	user
 }: {
 	user: IUserFullData;
 }): boolean => {
-	// if (user) {
-	// 	const {type} = user;
+	const {permissions} = user;
 
-	// }
-
-	return true;
+	return hasPermissions({
+		userPermissions: permissions,
+		requiredPermissions:
+			SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
+				.requiredPermissions as string[]
+	});
 };

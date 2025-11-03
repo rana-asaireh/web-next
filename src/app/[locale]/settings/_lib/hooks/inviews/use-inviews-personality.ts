@@ -7,17 +7,23 @@ import {InviewsPersonalityLevel} from '@settings/_lib/models/inviews.type';
 
 const useInviewsPersonality = ({
 	personality,
+	initialValue = 50,
 	onValueChange
 }: {
 	personality: ITargetProfilePersonality;
+	initialValue?: number;
 	onValueChange?: (key: string, value: number) => void;
 }): {
 	value: number;
 	level: InviewsPersonalityLevel;
 	handleValueChange: (newValue: number) => void;
 } => {
-	const [value, setValue] = useState<number>(50);
+	const [value, setValue] = useState<number>(initialValue);
 	const [level, setLevel] = useState<InviewsPersonalityLevel>('level_2');
+
+	useEffect(() => {
+		setValue(initialValue);
+	}, [initialValue]);
 
 	const getInviewsPersonalityDynamicLevels = ({
 		value,
@@ -45,9 +51,7 @@ const useInviewsPersonality = ({
 	const handleValueChange = useCallback(
 		(newValue: number) => {
 			setValue(newValue);
-			if (onValueChange) {
-				onValueChange(personality.key as string, newValue);
-			}
+			onValueChange?.(personality.key as string, newValue);
 		},
 		[onValueChange, personality.key]
 	);

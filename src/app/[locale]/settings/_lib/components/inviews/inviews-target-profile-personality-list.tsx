@@ -7,9 +7,13 @@ import {ReactNode} from 'react';
 
 const InviewsTargetProfilePersonalityList = ({
 	targetProfilePersonalities = [],
+	withWeight = false,
+	personalityValues = {},
 	handleValueChange
 }: {
 	targetProfilePersonalities?: ITargetProfilePersonality[];
+	withWeight?: boolean;
+	personalityValues?: Record<string, number>;
 	handleValueChange: (key: string, value: number) => void;
 }): ReactNode => {
 	return (
@@ -18,6 +22,10 @@ const InviewsTargetProfilePersonalityList = ({
 				<InviewsTargetProfilePersonalityItem
 					key={personality.key}
 					personality={personality}
+					withWeight={withWeight}
+					initialValue={
+						personalityValues?.[personality.key as string] ?? 50
+					}
 					onValueChange={handleValueChange}
 				/>
 			))}

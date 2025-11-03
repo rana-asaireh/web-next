@@ -139,7 +139,7 @@ const useCultureFitCalculation = ({
 				openness = 0
 			} = traitsValues;
 
-			// Angular multiplies values under 1 by 100
+			// multiplies values under 1 by 100
 			if (agreeableness < 1) agreeableness *= 100;
 			if (conscientiousness < 1) conscientiousness *= 100;
 			if (extroversion < 1) extroversion *= 100;

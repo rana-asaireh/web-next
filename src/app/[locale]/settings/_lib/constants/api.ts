@@ -196,5 +196,10 @@ export const INVIEWS_API_LINKS = {
 	}: {
 		targetProfileType: string;
 	}): string => `/integrations/inviews/${targetProfileType}/post-description`,
-	GET_TARGET_PROFILE_TYPES: '/target-profile/types'
+	GET_TARGET_PROFILE_TYPES: '/target-profile/types',
+	GET_TARGET_PROFILE_BY_ID: ({id}: {id: string}): string =>
+		`/target-profile/${id}`,
+	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
+	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string =>
+		`/target-profile/${id}`
 };
