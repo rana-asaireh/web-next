@@ -8,26 +8,18 @@ import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbButton} from '@bloovo/web-core/ui';
 import InputBuilderForm from '../_lib/components/input-builder/input-builder-form';
-import {
-	getInputBuilderdDropDownOptionsForQuestionBuilder,
-	getInputBuilderSchemaFormQuestionBuilder,
-	getInputBuilderSchemasThatNeedValidations
-} from '../_lib/utils/input-builder/input-builder.utils';
+import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder.utils';
+import {getInputBuilderSchemasThatNeedValidations} from '@settings/_lib/utils/input-builder.utils';
 
 const InputBuilderPage = (): ReactNode => {
 	const t = useTranslations('input_builder');
 
 	const inputBuilderSchema = getInputBuilderSchemaFormQuestionBuilder({t});
-
-	const inputTypesOptions = getInputBuilderdDropDownOptionsForQuestionBuilder(
-		{t}
-	);
-
 	const methods = useZodForm({
 		inputSchema: getInputBuilderSchemasThatNeedValidations({t}),
 		shouldUnregister: true,
 		defaultValues: {
-			choicesList: [{label: '', withComment: false}]
+			options: [{option: '', with_comment: false}]
 		}
 	});
 
@@ -42,7 +34,6 @@ const InputBuilderPage = (): ReactNode => {
 					<Stack gap="md">
 						<InputBuilderForm
 							inputBuilderSchema={inputBuilderSchema}
-							inputTypesOptions={inputTypesOptions}
 						/>
 						<KbButton
 							schema={{

@@ -24,7 +24,7 @@ import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
-import {isAllowedToAccessInputBuilder} from '../input-builder/_guard/guard';
+import {isAllowedToAccessCreateQuestionBuilder} from '@settings/question-builder/_guard/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -59,6 +59,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
-	[SETTINGS_ROUTES.INPUT_BUILDER]: (user: IUserFullData) =>
-		isAllowedToAccessInputBuilder({user})
+	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessCreateQuestionBuilder({user})
 };

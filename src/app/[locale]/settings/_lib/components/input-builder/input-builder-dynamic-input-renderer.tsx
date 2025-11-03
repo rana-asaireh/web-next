@@ -1,42 +1,51 @@
 import {ReactNode} from 'react';
-import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {
+	IInputBuilderSchema,
+	InputBuilderValue
+} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
+/**
+ * Dynamically renders form inputs based on the selected input type from the form context.
+ *
+ * This component listens for changes to the 'inputType' field in the form. When the
+ * input type changes, it looks up the corresponding configuration in the `inputBuilderSchema`
+ * and renders the appropriate components.
+ *
+ * The rendering logic supports two main structures for each configuration:
+ * 1.  **With `baseComponent`**: A wrapper component that contains a list of child components.
+ *     The `componentList` is rendered inside this `baseComponent`.
+ * 2.  **Without `baseComponent`**: A flat list of components that are rendered directly.
+ *
+ * Each item in the `componentList` can be either a custom React component or an input
+ * schema to be rendered by `KbInputsRenderer`.
+ *
+ * @param {object} props - The component props.
+ * @param {IInputBuilderSchema} props.inputBuilderSchema - The schema defining the dynamic inputs for different input types.
+ * @returns {ReactNode} The rendered dynamic inputs, or `null` if no input type is selected.
+ */
 const InputBuilderDynamicInputRenderer = ({
 	inputBuilderSchema
 }: {
 	inputBuilderSchema: IInputBuilderSchema;
 }): ReactNode => {
-	const {control} = useFormContext();
+	const {control} = useFormContext<{type: InputBuilderValue}>();
 	const selectedInputType = useWatch({
 		control,
-		name: 'inputType'
+		name: 'type'
 	});
-	const inputTypeConfig = inputBuilderSchema?.[selectedInputType]?.();
 
-	/**
-	 * The `inputTypeConfig` can have two possible structures:
-	 *
-	 * 1. **With a `baseComponent`**:
-	 *    Each item in the array includes:
-	 *      - `baseComponent`: a wrapper React component
-	 *      - `componentList`: an array of child components or input schemas
-	 *    → In this case, we render the `componentList` inside the `baseComponent`.
-	 *
-	 * 2. **Without a `baseComponent`**:
-	 *    Each item contains only a `componentList` (array of components or input schemas)
-	 *    → Here, we render all components directly without wrapping them in a base component.
-	 *
-	 * For each component:
-	 *    - If it defines a `component`, render it directly.
-	 *    - If it defines an `inputSchema`, render it using `KbInputsRenderer`.
-	 */
+	if (!selectedInputType) {
+		return null;
+	}
+
+	const inputTypeConfig = inputBuilderSchema?.[selectedInputType]?.();
 
 	return inputTypeConfig?.map(
 		({componentList, baseComponent: BaseComponent}, index) => {
 			const renderedComponentList = componentList?.map(
-				(component, idx) => {
+				(component, subIndex) => {
 					const {
 						inputSchema,
 						component: DynamicComponent,
@@ -44,13 +53,16 @@ const InputBuilderDynamicInputRenderer = ({
 					} = component;
 					if (DynamicComponent) {
 						return (
-							<DynamicComponent key={`sub-${idx}`} {...props} />
+							<DynamicComponent
+								key={`sub-${subIndex}`}
+								{...props}
+							/>
 						);
 					}
 					if (inputSchema) {
 						return (
 							<KbInputsRenderer
-								key={`sub-${idx}`}
+								key={`sub-${subIndex}`}
 								inputSchema={inputSchema}
 							/>
 						);

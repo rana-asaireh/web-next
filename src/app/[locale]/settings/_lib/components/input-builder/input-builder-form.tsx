@@ -1,21 +1,18 @@
 import React, {ReactNode} from 'react';
 import {Stack} from '@mantine/core';
-import {IKbOption} from '@bloovo/web-core/ui';
-import InputBuilderInputTypeDropdown from './input-builder-input-type-dropdown';
+import InputBuilderInputTypeDropdown from '@settings/_lib/components/input-builder/input-builder-input-type-dropdown';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
-import InputBuilderDynamicInputRenderer from './input-builder-dynamic-input-renderer';
+import InputBuilderDynamicInputRenderer from '@settings/_lib/components/input-builder/input-builder-dynamic-input-renderer';
 
 const InputBuilderForm = ({
-	inputBuilderSchema,
-	inputTypesOptions
+	inputBuilderSchema
 }: {
 	inputBuilderSchema: IInputBuilderSchema;
-	inputTypesOptions?: IKbOption[];
 }): ReactNode => {
 	return (
 		<Stack>
 			<InputBuilderInputTypeDropdown
-				inputTypesOptions={inputTypesOptions}
+				inputBuilderSchema={inputBuilderSchema}
 			/>
 			<InputBuilderDynamicInputRenderer
 				inputBuilderSchema={inputBuilderSchema}

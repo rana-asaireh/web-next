@@ -2,10 +2,9 @@ import React, {ReactNode} from 'react';
 import {useFieldArray, useFormContext} from 'react-hook-form';
 import {
 	getChoicesListSchema,
-	getInputSchema
-} from '@settings/_lib/utils/input-builder/input-builder.utils';
+	getVerticalSchema
+} from '@settings/_lib/utils/input-builder.utils';
 import {useTranslations} from 'next-intl';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ActionIcon, Box, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -16,14 +15,12 @@ const InputBuilderChoicesList = (): ReactNode => {
 	const {control} = useFormContext();
 	const choicesSchema = getChoicesListSchema({t});
 	const {children} = choicesSchema;
-	const verticalSchema = getInputSchema({
-		name: 'vertical',
-		label: t('vertical'),
-		inputType: INPUT_TYPE.SWITCH
-	});
+	const choiceOptionLabelSchema = {...children?.[0]};
+	const choiceOptionWithCommentSchema = {...children?.[1]};
+	const verticalSchema = getVerticalSchema({t});
 	const {fields, append, remove} = useFieldArray({
 		control,
-		name: 'choicesList'
+		name: 'options'
 	});
 
 	return (
@@ -32,16 +29,16 @@ const InputBuilderChoicesList = (): ReactNode => {
 			<KbInputsRenderer inputSchema={verticalSchema} />
 			<Stack gap="lg">
 				{fields.map((field, index) => {
-					const labelInputName = `choicesList.${index}.label`;
-					const withCommentInputName = `choicesList.${index}.withComment`;
+					const optionInputName = `options.${index}.option`;
+					const withCommentInputName = `options.${index}.with_comment`;
 
 					return (
 						<Grid key={field.id} align="center" gutter="sm">
 							<GridCol span="auto">
 								<KbInputsRenderer
 									inputSchema={{
-										...children?.[0],
-										name: labelInputName
+										...choiceOptionLabelSchema,
+										name: optionInputName
 									}}
 								/>
 							</GridCol>
@@ -61,7 +58,7 @@ const InputBuilderChoicesList = (): ReactNode => {
 							<GridCol span={12}>
 								<KbInputsRenderer
 									inputSchema={{
-										...children?.[1],
+										...choiceOptionWithCommentSchema,
 										name: withCommentInputName
 									}}
 								/>
@@ -72,7 +69,7 @@ const InputBuilderChoicesList = (): ReactNode => {
 			</Stack>
 			<Box mt="lg">
 				<KbButton
-					onClick={() => append({label: '', withComment: false})}
+					onClick={() => append({option: '', with_comment: false})}
 					schema={{
 						label: t('insert_choice'),
 						fullWidth: false,
