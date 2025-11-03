@@ -49,7 +49,9 @@ export const getAuditLogFilterSchema = ({
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
 		},
 		{
 			name: 'date_to',
@@ -59,7 +61,9 @@ export const getAuditLogFilterSchema = ({
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
 		},
 		{
 			name: 'action_type',
