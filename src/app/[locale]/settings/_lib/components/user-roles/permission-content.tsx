@@ -1,12 +1,11 @@
 'use client';
 
 import React from 'react';
-import {Box, Checkbox, Divider, Flex, Stack} from '@mantine/core';
+import {Box, Divider, Flex, Stack} from '@mantine/core';
 import {KbCheckbox} from '@bloovo/web-core/inputs';
-import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
-import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
+import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 
 export const PermissionContent = ({
 	permissions,
@@ -37,12 +36,24 @@ export const PermissionContent = ({
 									align="center"
 									justify="space-between"
 								>
-									<Checkbox
-										label={t(group.groupName)}
-										checked={group.isAllSelected}
-										onChange={group.onToggleGroup}
-										c={LAYOUT_COLORS.HEADING}
-										fw={600}
+									<KbCheckbox
+										schema={{
+											type: 'checkbox',
+											name: `${group.groupName}-select-all`,
+											options: [
+												{
+													id: `${group.groupName}-all`,
+													value: `${group.groupName}-all`,
+													label: t(group.groupName)
+												}
+											]
+										}}
+										value={
+											group.isAllSelected
+												? [`${group.groupName}-all`]
+												: []
+										}
+										onChange={() => group.onToggleGroup()}
 									/>
 								</Flex>
 								<KbCheckbox
