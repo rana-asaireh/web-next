@@ -1,13 +1,12 @@
 'use client';
 
-//TODO: this is demo page for input builder, remove it later
 import {ReactNode} from 'react';
 import {Box, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbButton} from '@bloovo/web-core/ui';
-import InputBuilderForm from '../_lib/components/input-builder/input-builder-form';
+import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder.utils';
 import {getInputBuilderSchemasThatNeedValidations} from '@settings/_lib/utils/input-builder.utils';
 
