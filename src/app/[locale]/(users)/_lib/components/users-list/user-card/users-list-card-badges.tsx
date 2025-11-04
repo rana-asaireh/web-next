@@ -39,10 +39,10 @@ const UsersListBadges = ({
 	return (
 		<>
 			<Flex gap="xs" w="100%" wrap="nowrap">
-				{dataToDisplay.map((item) => (
+				{dataToDisplay.map(({_id, id, ...badgeItem}) => (
 					<UsersListBadgeItem
-						key={item._id ?? item.id ?? getChipTitle(item)}
-						item={item}
+						key={_id ?? id ?? getChipTitle(badgeItem)}
+						item={badgeItem}
 						getChipTitle={getChipTitle}
 					/>
 				))}

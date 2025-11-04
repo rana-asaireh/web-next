@@ -2,7 +2,7 @@
 
 import {SimpleGrid} from '@mantine/core';
 import {
-	ISettingsUser,
+	IUser,
 	ISettingsUsersListResponse
 } from '@settings/_lib/models/settings.users.interface';
 import UsersListCard from './users-list-card';
@@ -21,7 +21,7 @@ const UsersListWrapper = ({
 
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-			{usersDocs?.map((user: ISettingsUser) => (
+			{usersDocs?.map((user: IUser) => (
 				<UsersListCard user={user} key={user?._id} />
 			))}
 		</SimpleGrid>

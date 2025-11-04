@@ -1,5 +1,5 @@
-import {getDefaultOptions} from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/utils/dropdown-status-search';
-import {ICategory} from '@/app/[locale]/jobs/_lib/models/stages.interface';
+import {getDefaultOptions} from '@theme/_lib/components/dropdown-status-search/utils/dropdown-status-search';
+import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
@@ -26,10 +26,10 @@ export const getUsersListSettingsSchema = ({
 				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER
 			},
 			options: ({data}) => {
-				return (data as ICategory[]).map((item) => ({
-					id: item._id,
-					value: item._id,
-					label: getFieldTranslation({field: item, locale})
+				return (data as ICategory[]).map(({_id, ...category}) => ({
+					id: _id,
+					value: _id,
+					label: getFieldTranslation({field: category, locale})
 				}));
 			}
 		},
@@ -45,10 +45,10 @@ export const getUsersListSettingsSchema = ({
 			},
 			multiselect: true,
 			options: ({data}) => {
-				return (data as ICategory[]).map((item) => ({
-					id: item._id,
-					value: item._id,
-					label: getFieldTranslation({field: item, locale})
+				return (data as ICategory[]).map(({_id, ...category}) => ({
+					id: _id,
+					value: _id,
+					label: getFieldTranslation({field: category, locale})
 				}));
 			}
 		},

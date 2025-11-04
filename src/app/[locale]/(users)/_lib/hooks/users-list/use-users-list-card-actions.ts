@@ -1,16 +1,16 @@
-import {SETTINGS_USERS_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.users.permissions';
+import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 import {
-	ISettingsUser,
-	ISettingsUserActionsHookResult
+	IUser,
+	IUserActionsHookResult
 } from '@settings/_lib/models/settings.users.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationValues, useTranslations} from 'next-intl';
 
-export const useSettingsUsersListCardActions = ({
+export const useUsersListCardActions = ({
 	user
 }: {
-	user: ISettingsUser;
-}): ISettingsUserActionsHookResult => {
+	user: IUser;
+}): IUserActionsHookResult => {
 	const t = useTranslations('settings_users_list');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();

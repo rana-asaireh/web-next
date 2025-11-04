@@ -14,7 +14,7 @@ export interface ISettingsUserOrgStructure {
 	translations?: ITranslations;
 }
 
-export interface ISettingsUser {
+export interface IUser {
 	_id: string;
 	full_name: string;
 	first_name: string;
@@ -30,7 +30,7 @@ export interface ISettingsUser {
 }
 
 export interface ISettingsUsersListResponse {
-	docs: ISettingsUser[];
+	docs: IUser[];
 	hasNextPage: boolean;
 	hasPrevPage: boolean;
 	limit: number;
@@ -41,13 +41,13 @@ export interface ISettingsUsersListResponse {
 	totalDocs: number;
 }
 
-export interface IUseSettingsUsersList {
+export interface IUseUsersList {
 	settingsUsersListData: ISettingsUsersListResponse | undefined;
 	isLoadingSettingsUsersList: boolean;
 	settingsUsersListError: Errors | null;
 }
 
-export interface ISettingsUserActionsHookResult {
+export interface IUserActionsHookResult {
 	requiredPermissions: {
 		add: string[];
 		edit: string[];

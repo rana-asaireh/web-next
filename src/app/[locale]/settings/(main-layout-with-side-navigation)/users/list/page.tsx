@@ -1,7 +1,7 @@
 'use client';
 
 import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
-import {useUsersList} from '@/app/[locale]/(users)/_lib/hooks/users-list/use-users-list';
+import {useUsersList} from '@users/_lib/hooks/users-list/use-users-list';
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';

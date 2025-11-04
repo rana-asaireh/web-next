@@ -10,6 +10,7 @@ const UsersListBadgesSection = ({
 	data,
 	variant,
 	noDataAvailableMessage,
+	// TODO add functionality to handle badge click(will used in action ticket feature)
 	allowBadgeClick: _allowBadgeClick,
 	onClickRole: _onClickRole
 }: IUsersListBadgesSectionProps): ReactNode => {
