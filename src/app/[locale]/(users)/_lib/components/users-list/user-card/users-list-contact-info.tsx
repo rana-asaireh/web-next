@@ -13,7 +13,11 @@ const UserListContactInfo = ({user}: {user: ISettingsUser}): ReactNode => {
 	const theme = useMantineTheme();
 
 	return (
-		<Flex gap="sm" align="center" direction={{base: 'column', sm: 'row'}}>
+		<Flex
+			gap="sm"
+			align={{base: 'flex-start', sm: 'center'}}
+			direction={{base: 'column', sm: 'row'}}
+		>
 			<Center
 				w={isSmallScreen ? '50px' : '70px'}
 				h={isSmallScreen ? '50px' : '70px'}
