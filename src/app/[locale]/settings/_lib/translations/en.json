@@ -143,6 +143,7 @@
 		"failed_login": "Failed Login",
 		"update_password": "Update Password",
 		"addres_ip": "IP address",
+		"select_placeholder":"Select",
 		"disabled": "Disabled",
 		"enabled": "Enabled"
 	  },

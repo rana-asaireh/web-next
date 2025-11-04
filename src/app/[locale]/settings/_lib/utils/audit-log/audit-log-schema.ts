@@ -5,6 +5,9 @@ import {
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
+import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
+import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -22,6 +25,21 @@ export const getAuditLogFilterSchema = ({
 }): InputSchema[] => {
 	return [
 		{
+			name: 'module',
+			filterConfig: {
+				accordianLabel: 'module',
+				isFilterInput: true
+			},
+			SWRConfig,
+			inputType: INPUT_TYPE.DROPDOWN,
+			dropdownConfig: {
+				api: AUDIT_LOG_API_LINKS.GET_AUDIT_MODULES
+			},
+			options: ({data}) => {
+				return stringArrayToKbOptions({values: data as string[]});
+			}
+		},
+		{
 			name: 'date_from',
 			filterConfig: {
 				accordianLabel: 'date_from',
@@ -29,7 +47,9 @@ export const getAuditLogFilterSchema = ({
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
 		},
 		{
 			name: 'date_to',
@@ -39,7 +59,9 @@ export const getAuditLogFilterSchema = ({
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
 		},
 		{
 			name: 'action_type',
