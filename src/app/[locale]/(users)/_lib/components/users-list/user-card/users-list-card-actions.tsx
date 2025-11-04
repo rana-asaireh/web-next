@@ -1,10 +1,10 @@
 import React, {ReactNode} from 'react';
-import {useSettingsUsersListCardActions} from '../../hooks/use-users-list-card-actions';
 import {ISettingsUser} from '@settings/_lib/models/settings.users.interface';
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
+import {useSettingsUsersListCardActions} from '../../../hooks/users-list/use-users-list-card-actions';
 
 const UsersListCardActions = ({user}: {user: ISettingsUser}): ReactNode => {
 	const t = useTranslations('settings_users_list');

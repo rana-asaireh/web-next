@@ -6,7 +6,7 @@ import {
 	IUseSettingsUsersList
 } from '@settings/_lib/models/settings.users.interface';
 
-export const useSettingsUsersList = (): IUseSettingsUsersList => {
+export const useUsersList = (): IUseSettingsUsersList => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');

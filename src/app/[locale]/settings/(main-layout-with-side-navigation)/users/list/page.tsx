@@ -1,14 +1,14 @@
 'use client';
 
 import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
-import {useSettingsUsersList} from '@settings/_lib/hooks/users/use-settings-users-list';
+import {useUsersList} from '@/app/[locale]/(users)/_lib/hooks/users-list/use-users-list';
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
 import {getUsersListSettingsSchema} from '@settings/_lib/utils/users/users-list/users-list.settings.schema';
-import UsersListWrapper from '@settings/_lib/components/users/users-list/users-list-wrapper';
-import UsersListHeaderButtons from '@settings/_lib/components/users/users-list/user-list-header-bottons';
-import UsersListSkeleton from '@/app/[locale]/settings/_lib/components/users/users-list/user-list-skeleton';
+import UsersListHeaderButtons from '@users/_lib/components/users-list/user-list-header-buttons';
+import UsersListSkeleton from '@users/_lib/components/users-list/user-list-skeleton';
+import UsersListWrapper from '@users/_lib/components/users-list/users-list-wrapper';
 
 const UsersListPage = (): React.ReactNode => {
 	const t = useTranslations('settings_users_list');
@@ -17,7 +17,7 @@ const UsersListPage = (): React.ReactNode => {
 		settingsUsersListData,
 		isLoadingSettingsUsersList,
 		settingsUsersListError
-	} = useSettingsUsersList();
+	} = useUsersList();
 
 	return (
 		<KbPrimaryListLayout
