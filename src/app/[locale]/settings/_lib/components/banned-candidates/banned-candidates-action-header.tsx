@@ -1,7 +1,7 @@
 import React from 'react';
 import {Box} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
-import {IconCirclePlusFilled} from '@tabler/icons-react';
+import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
 
@@ -18,9 +18,7 @@ export const BannedCandidatesActionHeader = ({
 			<KbButton
 				schema={{
 					label: t('add_new'),
-					leftSection: (
-						<IconCirclePlusFilled size={16} stroke={1.5} />
-					),
+					leftSection: <IconPlus size={20} stroke={2} />,
 					size: 'lg',
 					fullWidth: !!isMediumScreen
 				}}
