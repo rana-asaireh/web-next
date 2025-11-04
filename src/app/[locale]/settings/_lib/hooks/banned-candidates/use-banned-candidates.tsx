@@ -19,6 +19,7 @@ import {formatDate, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
+import {Box} from '@mantine/core';
 
 export const useBannedCandidates = (): IBannedCandidate => {
 	const t = useTranslations('banned_candidate');
@@ -98,7 +99,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 				key: 'reason',
 				value: (
 					<KbTruncatedText
-						textSchema={{maw: 240}}
+						textSchema={{maw: 400}}
 						tooltipText={item?.reason}
 					>
 						{item?.reason}
@@ -108,31 +109,35 @@ export const useBannedCandidates = (): IBannedCandidate => {
 			{
 				key: 'actions',
 				value: (
-					<KbListSecondaryCardActions
-						item={{
-							...item,
-							canDeleted: true,
-							_id: item.candidate_id,
-							name: item.candidate_id,
-							type: '',
-							translations: {}
-						}}
-						{...ADMIN_SETTINGS_PERMISSIONS.canDeleteEditBannedCandidatesSettings()}
-						requiredPermissions={{
-							deleteRestore: [],
-							edit: [],
-							add: []
-						}}
-						hasPermission={hasPermission}
-						t={t}
-						isAllowedUserTypeToPerformAction={
-							isAllowedUserTypeToPerformAction
-						}
-						onClickDeleteButton={() =>
-							deleteBannedCandidatesItem({candidateId: item?._id})
-						}
-						onClickEditButton={() => handleEdit(item)}
-					/>
+					<Box maw={90}>
+						<KbListSecondaryCardActions
+							item={{
+								...item,
+								canDeleted: true,
+								_id: item.candidate_id,
+								name: item.candidate_id,
+								type: '',
+								translations: {}
+							}}
+							{...ADMIN_SETTINGS_PERMISSIONS.canDeleteEditBannedCandidatesSettings()}
+							requiredPermissions={{
+								deleteRestore: [],
+								edit: [],
+								add: []
+							}}
+							hasPermission={hasPermission}
+							t={t}
+							isAllowedUserTypeToPerformAction={
+								isAllowedUserTypeToPerformAction
+							}
+							onClickDeleteButton={() =>
+								deleteBannedCandidatesItem({
+									candidateId: item?._id
+								})
+							}
+							onClickEditButton={() => handleEdit(item)}
+						/>
+					</Box>
 				)
 			}
 		];
