@@ -5,7 +5,6 @@ import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warni
 import {
 	IKbTableBodyRow,
 	IKbTableHead,
-	KbTable,
 	KbTableLoading
 } from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
@@ -18,6 +17,7 @@ import {
 import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
 import {getSecurityAuditLogTableRowSchema} from '@settings/_lib/utils/audit-log/security-audit-log-table-row-schema';
 import {useLocale, useTranslations} from 'next-intl';
+import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 
 const SecurityAuditLogPage = (): React.ReactNode => {
 	const {
