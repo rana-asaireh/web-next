@@ -7,7 +7,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
-const removeUserCookie = async () => {
+export const removeUserCookie = async (): Promise<void> => {
 	await fetchServerApi({
 		url: CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA,
 		options: {
