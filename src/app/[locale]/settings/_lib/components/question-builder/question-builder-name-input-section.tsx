@@ -1,0 +1,26 @@
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {Stack, Title} from '@mantine/core';
+import {useTranslations} from 'next-intl';
+import React from 'react';
+import {getNameInputSchema} from '@settings/_lib/utils/question-builder-schema';
+import { KbListPrimaryCard } from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+
+const QuestionBuilderNameInputSection: React.FC<{editMode?: boolean}> = ({
+	editMode = false
+}) => {
+	const t = useTranslations('question_builder');
+	const title = editMode
+		? t('edit_question_builder')
+		: t('create_question_builder');
+	const nameSchema = getNameInputSchema({t});
+	return (
+		<KbListPrimaryCard>
+			<Stack>
+				<Title order={6}>{title}</Title>
+				<KbInputsRenderer inputSchema={nameSchema} />
+			</Stack>
+		</KbListPrimaryCard>
+	);
+};
+
+export default QuestionBuilderNameInputSection;

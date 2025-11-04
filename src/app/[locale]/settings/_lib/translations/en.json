@@ -193,5 +193,12 @@
 		"insert_choice": "Insert Choice",
 		"enter": "Enter",
 		"submit": "Submit"
-	}
+	},
+	"question_builder": {
+		"edit_question_builder":"Edit Job Questionnaire",
+		"create_question_builder":"Create New Job Questionnaire",
+		"questions":"Questions",
+		"number_of_questions":"Number of Questions",
+		"question_no":"Question {number}",
+		"name":"Name"	}
 }

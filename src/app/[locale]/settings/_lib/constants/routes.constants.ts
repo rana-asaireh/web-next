@@ -210,3 +210,9 @@ export const THEME_SETTINGS_ROUTES = {
 	WEBSITE_SOCIAL_MEDIA:
 		'/admin/settings/theme?selected_tab=website_social_media'
 };
+
+export const QUESTION_BUILDER_ROUTES = {
+	QUESTION_BUILDER_LIST: '/settings/question-builder/list',
+	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
+	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
+};

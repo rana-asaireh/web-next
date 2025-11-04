@@ -7,7 +7,8 @@ import {
 	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
-	THEME_SETTINGS_ROUTES
+	THEME_SETTINGS_ROUTES,
+	QUESTION_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -59,6 +60,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
-	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
+	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessCreateQuestionBuilder({user})
 };

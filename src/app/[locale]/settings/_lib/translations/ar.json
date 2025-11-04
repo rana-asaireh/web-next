@@ -189,5 +189,13 @@
 		"insert_choice": "إدراج خيار",
 		"enter": "ادخل",
 		"submit": "إرسال"
+	},
+	"question_builder": {
+		"edit_question_builder":"تحديث الاسئلة",
+		"create_question_builder":"إنشاء مجموعة اسئلة جديدة",
+		"questions":"الأسئلة",
+		"number_of_questions":"عدد الأسئلة",
+		"question_no":"السؤال {number}",
+		"name":"الاسم"
 	}
 }
