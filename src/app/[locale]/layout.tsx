@@ -65,7 +65,9 @@ export default async function RootLayout(
 							<DirectionProvider>
 								<SocketProvider>
 									{children}
-									<Notifications />
+									<Notifications
+										w={{base: 300, sm: 360, lg: 440}}
+									/>
 									<KbToastTrigger />
 								</SocketProvider>
 							</DirectionProvider>
