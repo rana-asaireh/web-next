@@ -30,12 +30,13 @@ const UsersListBadgesModal = ({
 			allowedUserTypes={[]}
 			onCloseModal={onClose}
 		>
-			<Flex gap="xs" w="100%" wrap="wrap">
+			<Flex gap="sm" w="100%" wrap="wrap">
 				{data.map((item) => (
 					<UsersListBadgeItem
 						key={item.id}
 						item={item}
 						getChipTitle={getChipTitle}
+						isRenderedInModal={true}
 					/>
 				))}
 			</Flex>

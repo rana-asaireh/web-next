@@ -5,10 +5,17 @@ import {IUserBadgeItemProps} from '@settings/_lib/models/settings.users.interfac
 
 const UsersListBadgeItem = ({
 	item,
-	getChipTitle
+	getChipTitle,
+	isRenderedInModal = false
 }: IUserBadgeItemProps): React.ReactElement => {
 	return (
-		<Alert color="success" bg="success.0" p="xs" miw="25%">
+		<Alert
+			color="primary"
+			bg="primary.1"
+			p="sm"
+			px={isRenderedInModal ? 'md' : 'sm'}
+			miw={isRenderedInModal ? 'auto' : '25%'}
+		>
 			<Center w="100%">
 				<KbTruncatedText
 					tooltipText={getChipTitle(item)}
@@ -16,7 +23,7 @@ const UsersListBadgeItem = ({
 						fw: 500,
 						fz: 'sm',
 						ta: 'center',
-						c: 'success',
+						c: 'primary',
 						maw: 95
 					}}
 				>

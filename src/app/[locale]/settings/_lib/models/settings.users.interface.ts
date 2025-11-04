@@ -67,7 +67,6 @@ export interface ISettingsUserActionsHookResult {
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
 
-// Badges list shared interfaces
 export type TUsersListBadgesVariant = 'roles' | 'org_structures';
 
 export interface IUserBadgeItem {
@@ -98,6 +97,7 @@ export interface IUseUsersListCardBadgesReturn {
 export interface IUserBadgeItemProps {
 	item: IUserBadgeItem;
 	getChipTitle: (chipData: IUserBadgeItem) => string;
+	isRenderedInModal?: boolean;
 }
 
 export interface IUsersListBadgesModalProps {

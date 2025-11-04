@@ -4,6 +4,7 @@ import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {ISettingsUser} from '@settings/_lib/models/settings.users.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const UserListContactInfo = ({user}: {user: ISettingsUser}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
@@ -12,7 +13,7 @@ const UserListContactInfo = ({user}: {user: ISettingsUser}): ReactNode => {
 	const theme = useMantineTheme();
 
 	return (
-		<Flex gap="sm" align="center">
+		<Flex gap="sm" align="center" direction={{base: 'column', sm: 'row'}}>
 			<Center
 				w={isSmallScreen ? '50px' : '70px'}
 				h={isSmallScreen ? '50px' : '70px'}
@@ -26,22 +27,33 @@ const UserListContactInfo = ({user}: {user: ISettingsUser}): ReactNode => {
 				/>
 			</Center>
 			<Box>
-				<Text size="md" fw={500} h="18">
+				<Text size="md" fw={500} h="18" c={LAYOUT_COLORS.HEADING}>
 					{full_name}
 				</Text>
-				<Text size="sm" h="18">
-					{t('job_title', {
-						jobTitle: job_title || t('not_available')
-					})}
-				</Text>
-				<Text size="sm" h="18">
-					{t('email', {email: email || t('not_available')})}
-				</Text>
-				<Text size="sm" h="18">
-					{t('phone_number', {
-						phoneNumber: phone_number || t('not_available')
-					})}
-				</Text>
+				<Flex gap="xs" h="18">
+					<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+						{t('job_title')}
+					</Text>
+					<Text size="sm" c="misc.4">
+						{job_title || t('not_available')}
+					</Text>
+				</Flex>
+				<Flex gap="xs" h="18">
+					<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+						{t('email')}
+					</Text>
+					<Text size="sm" c="misc.4">
+						{email || t('not_available')}
+					</Text>
+				</Flex>
+				<Flex gap="xs" h="18">
+					<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+						{t('phone_number')}
+					</Text>
+					<Text size="sm" c="misc.4">
+						{phone_number || t('not_available')}
+					</Text>
+				</Flex>
 			</Box>
 		</Flex>
 	);

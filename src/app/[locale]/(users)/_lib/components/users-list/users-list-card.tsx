@@ -13,7 +13,7 @@ const UsersListCard = ({user}: {user: ISettingsUser}): React.ReactNode => {
 	return (
 		<KbListPrimaryCard>
 			<Flex justify="space-between" direction="column" gap="sm">
-				<Flex justify="space-between">
+				<Flex justify="space-between" align="flex-start">
 					<UserListContactInfo user={user} />
 					<UsersListCardActions user={user} />
 				</Flex>

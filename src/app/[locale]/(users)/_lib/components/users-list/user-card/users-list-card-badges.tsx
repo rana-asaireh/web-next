@@ -24,14 +24,14 @@ const UsersListBadges = ({
 
 	const moreButton = hasMore && (
 		<Alert
-			color="success"
-			bg="success.0"
+			color="primary"
+			bg="primary.1"
 			p="xs"
 			miw="25%"
 			onClick={openViewDetails}
 		>
 			<Center w="100%">
-				<IconDots color={theme.colors.success[6]} size={20} />
+				<IconDots color={theme.colors.primary[6]} size={20} />
 			</Center>
 		</Alert>
 	);
