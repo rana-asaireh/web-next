@@ -13,7 +13,11 @@ import {
 	showDangerToast,
 	showWarningToast
 } from '@bloovo/web-core/utils';
-import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
+import {
+	Errors,
+	HttpResponseStatus,
+	IErrorMessage
+} from '@bloovo/web-core/models';
 import {
 	logout,
 	removeUserCookie
@@ -28,11 +32,67 @@ import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 
+/**
+ * Handles session/authentication-related errors (e.g., session interrupted, banned, expired).
+ * Clears local data and redirects user to login with appropriate query params.
+ */
+const handleSessionError = async ({
+	message,
+	router,
+	removeUserCookieFn
+}: {
+	message: string;
+	router: ReturnType<typeof useRouter>;
+	removeUserCookieFn: () => Promise<void>;
+}): Promise<void> => {
+	sessionStorage.setItem(
+		'routeToRedirect',
+		`${window.location.pathname}${window.location.search}`
+	);
+
+	await removeUserCookieFn();
+	removeUserDataFromStorage();
+
+	window.addEventListener('unload', () => clearGlobalSwrCache());
+
+	const params = new URLSearchParams();
+	if (message === 'session_interrupted')
+		params.set('isSessionInterrupted', 'true');
+	if (message === 'account_banned') params.set('isAccountBanned', 'true');
+
+	router.push(`${ROUTES.LOGIN}?${params.toString()}`);
+};
+
+/**
+ * Handles array-based validation errors and displays them as a combined message toast.
+ */
+const handleArrayValidationError = (
+	message: string[],
+	title?: string,
+	shouldShowError?: (msg: string) => boolean
+): never => {
+	const joined = message.map((m) => (m as string) ?? '').join('<br />');
+	if (shouldShowError && shouldShowError(joined)) {
+		showDangerToast({
+			title: title || 'Validation Error',
+			message: joined
+		});
+	}
+	const formattedErrors: IErrorMessage[] = message.map((msg) => ({
+		property: 'general',
+		error: {message: msg, rule: ''}
+	}));
+	throw new Errors({errors: formattedErrors});
+};
+
+/**
+ * Global Fetch Error Adapter
+ * Centralized handler for API fetch failures and response errors.
+ */
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	const router = useRouter();
 
 	useEffect(() => {
-		// Prevent duplicate toasts for the same message within a short time window
 		const showErrors = new Map<string, number>();
 		const DEDUPLICATION_WINDOW = 5000;
 
@@ -46,7 +106,6 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 			return true;
 		};
 
-		// Used to prevent repeated session redirects when multiple requests fail
 		let isHandlingSessionError = false;
 
 		setGlobalErrorHandler(
@@ -74,7 +133,6 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						} catch {
 							message = 'others.api_error';
 						}
-
 						if (shouldShowError(message)) {
 							showDangerToast({title: title || 'Error', message});
 						}
@@ -82,7 +140,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						return Promise.reject(errorData);
 					}
 
-					// 2. Handle offline errors (no network)
+					// 2. Handle offline errors
 					if (!navigator.onLine) {
 						showWarningToast({
 							title: 'Network Error',
@@ -102,7 +160,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 					message = errMessage || 'others.api_error';
 					title = errTitle;
 
-					// 3. Handle unauthorized responses (401) by attempting token refresh
+					// 3. Handle unauthorized (401)
 					if (
 						statusCode === HttpResponseStatus.NOT_AUTHORIZED &&
 						!apiPrefix
@@ -113,16 +171,14 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						}) as Promise<never>;
 					}
 
-					// 4. Handle 404 errors by redirecting to error page
+					// 4. Handle 404 not found
 					if (
 						statusCode === HttpResponseStatus.NOT_FOUND &&
 						isClient &&
 						!isErrorExceptionApiPath({pathname: url})
 					) {
 						redirectToErrorPage({
-							errorData: errorData as {
-								statusCode: number;
-							},
+							errorData: errorData as {statusCode: number},
 							url
 						});
 
@@ -141,8 +197,8 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						return Promise.reject(errorData);
 					}
 
-					// 6. Handle session-related or authentication errors
-					const sessionErrors: string[] = [
+					// 6. Handle session/authentication related errors
+					const sessionErrors = [
 						'session_interrupted',
 						'expired_system',
 						'login.needed',
@@ -155,29 +211,16 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 							return Promise.reject(errorData);
 						isHandlingSessionError = true;
 
-						sessionStorage.setItem(
-							'routeToRedirect',
-							`${window.location.pathname}${window.location.search}`
-						);
-
-						await removeUserCookie();
-						removeUserDataFromStorage();
-						window.addEventListener('unload', () =>
-							clearGlobalSwrCache()
-						);
-
-						const params = new URLSearchParams();
-						if (message === 'session_interrupted')
-							params.set('isSessionInterrupted', 'true');
-						if (message === 'account_banned')
-							params.set('isAccountBanned', 'true');
-
-						router.push(`${ROUTES.LOGIN}?${params.toString()}`);
+						await handleSessionError({
+							message: message as string,
+							router,
+							removeUserCookieFn: removeUserCookie
+						});
 
 						return Promise.reject(errorData);
 					}
 
-					// 7. Handle structured validation errors (Zod-like or backend validation errors)
+					// 7. Handle structured validation errors
 					if (
 						statusCode === HttpResponseStatus.INPUT_VALIDATION_ERROR
 					) {
@@ -190,20 +233,14 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					// 8. Handle validation errors returned as arrays
 					if (Array.isArray(message)) {
-						const joined = message
-							.map((m) => (m as string) ?? '')
-							.join('<br />');
-						if (shouldShowError(joined)) {
-							showDangerToast({
-								title: title || 'Validation Error',
-								message: joined
-							});
-						}
-
-						return Promise.reject(new Errors({errors: message}));
+						return handleArrayValidationError(
+							message,
+							title,
+							shouldShowError
+						);
 					}
 
-					// 9. Handle general fallback API errors
+					// 9. General fallback API error
 					if (shouldShowError(message as string)) {
 						showDangerToast({
 							title: title || 'Error',
