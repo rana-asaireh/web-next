@@ -9,6 +9,7 @@ export const SETTINGS_ROUTES = {
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
 	USER_ROLES: '/settings/roles',
+	QUESTION_BUILDER: '/settings/question-builder',
 	USERS_LIST: '/settings/users/list'
 };
 

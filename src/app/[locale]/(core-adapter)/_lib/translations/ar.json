@@ -1,6 +1,6 @@
 {
 	"core": {
-		"create_option":"إنشاء {value}",
+		"create_option": "إنشاء {value}",
 		"comma": "،",
 		"select": "اختر",
 		"access_denied": "تم رفض الوصول.",
@@ -94,6 +94,7 @@
 		"no_available_data": "لا توجد بيانات متاحة",
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
 		"all": "الكل",
+		"no_spaces_only": "المسافات فقط غير مسموح بها",
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "اغلاق"

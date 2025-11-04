@@ -24,6 +24,7 @@ import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/create/_guards/gaurd';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
+import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {isAllowedToAccessUserList} from '@settings/users/list/_guards/guard';
 import {IWebsiteSettings} from './models/website-settings.interface';
 
@@ -60,6 +61,8 @@ export const SETTINGS_GUARDS: IGuards = {
 	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
+	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessCreateQuestionBuilder({user}),
 	[SETTINGS_ROUTES.USERS_LIST]: (
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings

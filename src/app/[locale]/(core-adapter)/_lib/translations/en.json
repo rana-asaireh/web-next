@@ -91,6 +91,7 @@
 		"no_available_data": "No Data Available",
 		"video_support_error": "Your browser does not support the video.",
 		"all": "All",
+		"no_spaces_only": "Spaces Only Not Allowed",
 		"active": "Active",
 		"deleted": "Deleted",
 		"close": "Close"
