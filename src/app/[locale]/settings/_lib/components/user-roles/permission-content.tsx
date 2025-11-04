@@ -75,14 +75,15 @@ export const PermissionContent = ({
 														tt="capitalize"
 													>
 														<KbTruncatedText
-															// capitalize each word in the tooltip text
 															tooltipText={t(
 																name || ''
-															)?.replace(
-																/\b\w/g,
-																(c) =>
-																	c.toUpperCase()
 															)}
+															tooltipSchema={{
+																style: {
+																	textTransform:
+																		'capitalize'
+																}
+															}}
 														>
 															{t(name || '')}
 														</KbTruncatedText>
