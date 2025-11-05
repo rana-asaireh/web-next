@@ -7,8 +7,7 @@ import {
 
 /**
  * @description
- * High-performance movement logic (complexity reduced).
- * Only one loop per list for selective movement.
+ * Handles inclusion/exclusion logic for exportable fields with full reactivity.
  */
 export const useExportableFieldsListActions = ({
 	includedList,
@@ -25,22 +24,28 @@ export const useExportableFieldsListActions = ({
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	setValue: UseFormSetValue<FieldValues>;
 }): IUseExportableFieldsListActionsReturn => {
-	const selectedIds: string[] =
-		useWatch<FieldValues>({control, name: 'exportable_field'}) || [];
-	const selected = useMemo(() => new Set(selectedIds), [selectedIds]);
+	const allFields = [...includedList, ...excludedList];
 
-	// Disabled logic:
-	// - Exclude Selected should be enabled only if some selected are in INCLUDED
-	// - Include Selected should be enabled only if some selected are in EXCLUDED
-	const canExcludeSelected = useMemo(
-		() => includedList.some((item) => selected.has(item._id)),
-		[includedList, selected]
-	);
+	/**
+	 * Watch every checkbox field individually
+	 * This ensures component re-renders when any checkbox changes.
+	 */
+	const watchedValues = useWatch({
+		control,
+		name: allFields.map((field) => `exportable_field_${field._id}`)
+	});
 
-	const canIncludeSelected = useMemo(
-		() => excludedList.some((item) => selected.has(item._id)),
-		[excludedList, selected]
-	);
+	/**
+	 * Build a Set of all selected field IDs (flattened in one line)
+	 */
+	const selectedIds = useMemo(() => {
+		// Flatten all watched arrays and remove falsy values
+		return new Set(
+			watchedValues
+				?.flatMap((value) => (Array.isArray(value) ? value : [])) // only arrays contain checked IDs
+				.filter(Boolean) // remove undefined/null
+		);
+	}, [watchedValues]);
 
 	const move = useCallback(
 		(
@@ -55,7 +60,6 @@ export const useExportableFieldsListActions = ({
 
 			const pushInc = (item: IExportableField) =>
 				nextIncluded.push({...item, is_exportable: true});
-
 			const pushExc = (item: IExportableField) =>
 				nextExcluded.push({...item, is_exportable: false});
 
@@ -79,25 +83,24 @@ export const useExportableFieldsListActions = ({
 					break;
 
 				case 'EXCLUDE_SELECTED':
-					// guard: nothing to do if no eligible selection in INCLUDED
-					if (!canExcludeSelected) return;
 					includedList.forEach((item) =>
-						selected.has(item._id) ? pushExc(item) : pushInc(item)
+						selectedIds.has(item._id)
+							? pushExc(item)
+							: pushInc(item)
 					);
 					nextExcluded.push(...excludedList);
 					break;
 
 				case 'INCLUDE_SELECTED':
-					// guard: nothing to do if no eligible selection in EXCLUDED
-					if (!canIncludeSelected) return;
 					excludedList.forEach((item) =>
-						selected.has(item._id) ? pushInc(item) : pushExc(item)
+						selectedIds.has(item._id)
+							? pushInc(item)
+							: pushExc(item)
 					);
 					nextIncluded.push(...includedList);
 					break;
 			}
 
-			// Only reorder included fields
 			nextIncluded = nextIncluded.map((item, idx) => ({
 				...item,
 				order: idx + 1
@@ -106,27 +109,18 @@ export const useExportableFieldsListActions = ({
 			setIncludedList(nextIncluded);
 			setExcludedList(nextExcluded);
 
-			// reset form selection state
-			setValue('exportable_field', []);
+			// Uncheck all moved (selected) checkboxes
+			selectedIds.forEach((id) =>
+				setValue(`exportable_field_${id}`, undefined)
+			);
 		},
-		[
-			includedList,
-			excludedList,
-			selected,
-			canExcludeSelected,
-			canIncludeSelected,
-			setIncludedList,
-			setExcludedList,
-			setValue
-		]
+		[includedList, excludedList, selectedIds]
 	);
 
 	return {
 		excludeAll: useCallback(() => move('EXCLUDE_ALL'), [move]),
 		excludeSelected: useCallback(() => move('EXCLUDE_SELECTED'), [move]),
 		includeSelected: useCallback(() => move('INCLUDE_SELECTED'), [move]),
-		includeAll: useCallback(() => move('INCLUDE_ALL'), [move]),
-		canExcludeSelected,
-		canIncludeSelected
+		includeAll: useCallback(() => move('INCLUDE_ALL'), [move])
 	};
 };

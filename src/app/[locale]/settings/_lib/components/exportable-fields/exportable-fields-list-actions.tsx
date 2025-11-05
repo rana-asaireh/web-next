@@ -13,9 +13,7 @@ const ExportableFieldsListActions = ({
 	onExcludeAll,
 	onExcludeSelected,
 	onIncludeSelected,
-	onIncludeAll,
-	canExcludeSelected,
-	canIncludeSelected
+	onIncludeAll
 }: IExportableFieldsListActionsProps): ReactNode => {
 	const t = useTranslations('exportable_fields');
 	const isStacked = useMediaQuery(`(max-width: ${SCREEN_BREAK_POINTS.sm})`);
@@ -25,9 +23,7 @@ const ExportableFieldsListActions = ({
 		onExcludeSelected,
 		onIncludeSelected,
 		onIncludeAll,
-		isStacked,
-		canExcludeSelected,
-		canIncludeSelected
+		isStacked
 	});
 
 	return (
@@ -38,21 +34,18 @@ const ExportableFieldsListActions = ({
 			justify="center"
 			h={{sm: '100%'}}
 		>
-			{actions.map(
-				({icon, variant, color, tooltip, disabled, onClick}, i) => (
-					<KbCardActionButton
-						key={i}
-						icon={icon}
-						disabled={disabled}
-						color={color || 'var(--mantine-primary-color-filled)'}
-						variant={variant}
-						tooltipTitle={tooltip}
-						wrapperSize="35px"
-						radius="md"
-						onClick={onClick}
-					/>
-				)
-			)}
+			{actions.map(({icon, variant, color, tooltip, onClick}, i) => (
+				<KbCardActionButton
+					key={i}
+					icon={icon}
+					color={color || 'var(--mantine-primary-color-filled)'}
+					variant={variant}
+					tooltipTitle={tooltip}
+					wrapperSize="35px"
+					radius="md"
+					onClick={onClick}
+				/>
+			))}
 		</Flex>
 	);
 };

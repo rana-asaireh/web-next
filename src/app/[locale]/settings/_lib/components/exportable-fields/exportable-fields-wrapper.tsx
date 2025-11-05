@@ -10,6 +10,8 @@ import {useExportableFields} from '@settings/_lib/hooks/exportable-fields/use-ex
 import {KbButton} from '@bloovo/web-core/ui';
 import ExportableFieldsListActions from '@settings/_lib/components/exportable-fields/exportable-fields-list-actions';
 import {useExportableFieldsListActions} from '@settings/_lib/hooks/exportable-fields/use-exportable-fields-list-actions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {SETTINGS_EXPORTABLE_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.exportable-fields.permissions';
 
 const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 	const t = useTranslations('exportable_fields');
@@ -26,21 +28,15 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 		updateExportableFields
 	} = useExportableFields({type, t});
 
-	const {
-		excludeAll,
-		excludeSelected,
-		includeSelected,
-		includeAll,
-		canExcludeSelected,
-		canIncludeSelected
-	} = useExportableFieldsListActions({
-		includedList,
-		excludedList,
-		control: methods.control,
-		setIncludedList,
-		setExcludedList,
-		setValue: methods.setValue
-	});
+	const {excludeAll, excludeSelected, includeSelected, includeAll} =
+		useExportableFieldsListActions({
+			includedList,
+			excludedList,
+			control: methods.control,
+			setIncludedList,
+			setExcludedList,
+			setValue: methods.setValue
+		});
 
 	const handleSave = async () => {
 		await updateExportableFields();
@@ -65,8 +61,6 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 						onExcludeSelected={excludeSelected}
 						onIncludeSelected={includeSelected}
 						onIncludeAll={includeAll}
-						canExcludeSelected={canExcludeSelected}
-						canIncludeSelected={canIncludeSelected}
 					/>
 				</GridCol>
 				<GridCol span={{sm: 5}}>
@@ -80,14 +74,21 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 			</Grid>
 
 			<Flex mt="lg" justify="flex-end">
-				<KbButton
-					schema={{
-						fullWidth: false,
-						label: t('update_changes'),
-						loading: isSavingChanges
-					}}
-					onClick={handleSave}
-				/>
+				<KbProtected
+					requiredPermissions={
+						SETTINGS_EXPORTABLE_FIELDS_PERMISSIONS.canUpdateExportableFieldsSettings()
+							.requiredPermissions
+					}
+				>
+					<KbButton
+						schema={{
+							fullWidth: false,
+							label: t('update_changes'),
+							loading: isSavingChanges
+						}}
+						onClick={handleSave}
+					/>
+				</KbProtected>
 			</Flex>
 		</FormProvider>
 	);

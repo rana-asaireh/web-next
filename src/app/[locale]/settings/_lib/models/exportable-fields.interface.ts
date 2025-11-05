@@ -47,8 +47,6 @@ export interface IUseExportableFieldsListActionsReturn {
 	excludeSelected: () => void;
 	includeSelected: () => void;
 	includeAll: () => void;
-	canExcludeSelected: boolean;
-	canIncludeSelected: boolean;
 }
 
 export interface IExportableFieldsListActionsProps {
