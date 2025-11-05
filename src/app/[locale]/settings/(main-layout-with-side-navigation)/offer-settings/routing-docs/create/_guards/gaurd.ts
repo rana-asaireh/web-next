@@ -16,7 +16,7 @@ export const isAllowedToAccessRoutingDocsCreate = ({
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	const {isVisible} =
-		SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
+		SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettingsPage({
 			user,
 			websiteSettings
 		});

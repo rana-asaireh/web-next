@@ -15,6 +15,8 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useDisclosure} from '@mantine/hooks';
 import {useState} from 'react';
+import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useRoutingDocs = (): IRoutingDocs => {
 	const router = useRouter();
@@ -36,11 +38,19 @@ export const useRoutingDocs = (): IRoutingDocs => {
 	});
 
 	const handleEdit = ({docId}: {docId: string}) => {
-		router.push(`settings/routing-docs/update/${docId}`);
+		router.push(
+			getRouteWithLocale({
+				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE(docId)
+			})
+		);
 	};
 
 	const handleCreateDoc = () => {
-		router.push(`settings/routing-docs/create`);
+		router.push(
+			getRouteWithLocale({
+				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE
+			})
+		);
 	};
 
 	const routingDocsRequiredPermissions = {

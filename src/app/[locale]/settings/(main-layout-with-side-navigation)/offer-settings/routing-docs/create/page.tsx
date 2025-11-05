@@ -1,8 +1,10 @@
+'use client';
+
 import React from 'react';
-import {Box} from '@mantine/core'; // Assuming you have a schema file for validation
+import {CreateRoutingDocumentForm} from '@settings/_lib/components/routing-docs/create-routing-document-form'; // Assuming you have a schema file for validation
 
 const CreateRoutingDocPage = (): React.ReactElement => {
-	return <Box>create page</Box>;
+	return <CreateRoutingDocumentForm />;
 };
 
 export default CreateRoutingDocPage;

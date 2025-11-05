@@ -34,6 +34,40 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 				}) && !!show_routing_docs
 		};
 	},
+	canUpdateRoutingDocsSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {show_routing_docs} = websiteSettings || {};
+
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_UPDATE],
+					userPermissions: user?.permissions
+				}) && !!show_routing_docs
+		};
+	},
+	canCreateRoutingDocsSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {show_routing_docs} = websiteSettings || {};
+
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_CREATE],
+					userPermissions: user?.permissions
+				}) && !!show_routing_docs
+		};
+	},
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
