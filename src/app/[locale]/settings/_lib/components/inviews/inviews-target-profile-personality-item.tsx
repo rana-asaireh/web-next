@@ -30,7 +30,7 @@ const InviewsTargetProfilePersonalityItem = ({
 		<Card withBorder shadow="sm">
 			<Stack gap="sm">
 				<Title order={6}>{personality.name}</Title>
-				<Text size="sm" mih={105}>
+				<Text size="sm" mih={140}>
 					{personality?.levels?.[level]}
 				</Text>
 				<Grid align="center">
