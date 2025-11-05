@@ -138,7 +138,9 @@ export const useLookupDraggableItems = ({
 			await updateSingleItemOrder(movedItem, newIndex);
 		} catch (err) {
 			showDangerToast({
-				message: (err as Errors).errors[0]?.error.message
+				message:
+					(err as Errors).errors[0]?.error.message ||
+					(err as Error).message
 			});
 			// Rollback UI if server fails
 			setDraggableItems(originalItems);
