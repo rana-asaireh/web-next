@@ -174,7 +174,8 @@ export const getVisaManagementFormSchema = ({
 		label: t('notes'),
 		columnsSpan: 12,
 		direction: 'column',
-		resize: 'vertical'
+		resize: 'vertical',
+		autosize: true
 	}
 ];
 

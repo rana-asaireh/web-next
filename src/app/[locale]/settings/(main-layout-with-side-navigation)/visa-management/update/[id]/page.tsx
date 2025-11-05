@@ -1,7 +1,7 @@
 'use client';
 
 import {use} from 'react';
-import {Flex, Stack} from '@mantine/core';
+import {Box, Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import VisaManagementForm from '@settings/_lib/components/visa-management/visa-management-form';
 import {FormProvider} from 'react-hook-form';
@@ -28,7 +28,7 @@ const VisaManagementUpdatePage = ({
 	});
 
 	return (
-		<Stack>
+		<Box>
 			<KbBackWithTitle
 				title={t('update_visa')}
 				withBack={true}
@@ -61,7 +61,7 @@ const VisaManagementUpdatePage = ({
 					</KbProtected>
 				</form>
 			</FormProvider>
-		</Stack>
+		</Box>
 	);
 };
 
