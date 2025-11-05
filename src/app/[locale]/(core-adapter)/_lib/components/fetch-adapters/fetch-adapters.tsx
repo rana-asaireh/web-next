@@ -10,8 +10,7 @@ import {
 import {
 	isClient,
 	setGlobalErrorHandler,
-	showDangerToast,
-	showWarningToast
+	showDangerToast
 } from '@bloovo/web-core/utils';
 import {
 	Errors,
@@ -31,6 +30,7 @@ import {IFieldError} from '@errors/_lib/model/general';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
+import {useTranslations} from 'next-intl';
 
 /**
  * Handles session/authentication-related errors (e.g., session interrupted, banned, expired).
@@ -66,15 +66,16 @@ const handleSessionError = async ({
 /**
  * Handles array-based validation errors and displays them as a combined message toast.
  */
-const handleArrayValidationError = (
-	message: string[],
-	title?: string,
-	shouldShowError?: (msg: string) => boolean
-): never => {
-	const joined = message.map((m) => (m as string) ?? '').join('<br />');
+const handleArrayValidationError = ({
+	message,
+	shouldShowError
+}: {
+	message: string[];
+	shouldShowError?: (msg: string) => boolean;
+}): never => {
+	const joined = message.map((msg) => (msg as string) ?? '').join('<br />');
 	if (shouldShowError && shouldShowError(joined)) {
 		showDangerToast({
-			title: title || 'Validation Error',
 			message: joined
 		});
 	}
@@ -91,6 +92,7 @@ const handleArrayValidationError = (
  */
 const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	const router = useRouter();
+	const t = useTranslations('others');
 
 	useEffect(() => {
 		const showErrors = new Map<string, number>();
@@ -118,33 +120,29 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 			}: IGlobalErrorHandlerParams): Promise<never> => {
 				try {
 					let message: string | string[];
-					let title: string | undefined;
 
 					// 1. Handle Blob responses (e.g., file downloads returning errors)
 					if (errorData instanceof Blob) {
 						try {
 							const text = await errorData.text();
-							const parsed = JSON.parse(text) as {
+							const parsedMessage = JSON.parse(text) as {
 								message?: string;
-								title?: string;
 							};
-							message = parsed?.message ?? 'others.api_error';
-							title = parsed?.title;
+							message = parsedMessage?.message ?? t('api_error');
 						} catch {
-							message = 'others.api_error';
+							message = t('api_error');
 						}
 						if (shouldShowError(message)) {
-							showDangerToast({title: title || 'Error', message});
+							showDangerToast({message});
 						}
 
 						return Promise.reject(errorData);
 					}
 
 					// 2. Handle offline errors
-					if (!navigator.onLine) {
-						showWarningToast({
-							title: 'Network Error',
-							message: 'others.offline_error'
+					if ((errorData as Error)?.message === 'offline_error') {
+						showDangerToast({
+							message: t('offline_error')
 						});
 
 						return Promise.reject(new Error('Offline'));
@@ -153,12 +151,10 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 					const {
 						status,
 						status_code,
-						title: errTitle,
 						message: errMessage
 					} = (errorData as IErrorDataResponse) || {};
 					const statusCode = status_code || status;
-					message = errMessage || 'others.api_error';
-					title = errTitle;
+					message = errMessage || t('api_error');
 
 					// 3. Handle unauthorized (401)
 					if (
@@ -171,33 +167,19 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 						}) as Promise<never>;
 					}
 
-					// 4. Handle 404 not found
-					if (
-						statusCode === HttpResponseStatus.NOT_FOUND &&
-						isClient &&
-						!isErrorExceptionApiPath({pathname: url})
-					) {
-						redirectToErrorPage({
-							errorData: errorData as {statusCode: number},
-							url
-						});
-
-						return Promise.reject(errorData);
-					}
-
-					// 5. Handle inactive or deleted users
+					// 4. Handle inactive or deleted users
 					const inactiveUser =
 						statusCode === HttpResponseStatus.INACTIVE_USER;
 					const deletedUser =
 						statusCode === HttpResponseStatus.DELETED_USER;
 					if (deletedUser || inactiveUser) {
-						showDangerToast({title, message});
+						showDangerToast({message});
 						if (inactiveUser) await logout();
 
 						return Promise.reject(errorData);
 					}
 
-					// 6. Handle session/authentication related errors
+					// 5. Handle session/authentication related errors
 					const sessionErrors = [
 						'session_interrupted',
 						'expired_system',
@@ -211,10 +193,30 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 							return Promise.reject(errorData);
 						isHandlingSessionError = true;
 
-						await handleSessionError({
-							message: message as string,
-							router,
-							removeUserCookieFn: removeUserCookie
+						showDangerToast({
+							message: t(message as string) || t('api_error')
+						});
+
+						setTimeout(async () => {
+							await handleSessionError({
+								message: message as string,
+								router,
+								removeUserCookieFn: removeUserCookie
+							});
+						}, 1500);
+
+						return Promise.reject(errorData);
+					}
+
+					// 6. Handle 404 not found
+					if (
+						statusCode === HttpResponseStatus.NOT_FOUND &&
+						isClient &&
+						!isErrorExceptionApiPath({pathname: url})
+					) {
+						redirectToErrorPage({
+							errorData: errorData as {statusCode: number},
+							url
 						});
 
 						return Promise.reject(errorData);
@@ -233,17 +235,15 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					// 8. Handle validation errors returned as arrays
 					if (Array.isArray(message)) {
-						return handleArrayValidationError(
+						return handleArrayValidationError({
 							message,
-							title,
 							shouldShowError
-						);
+						});
 					}
 
 					// 9. General fallback API error
 					if (shouldShowError(message as string)) {
 						showDangerToast({
-							title: title || 'Error',
 							message: message as string
 						});
 					}
