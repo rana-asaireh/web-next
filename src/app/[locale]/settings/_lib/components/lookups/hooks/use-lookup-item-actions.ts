@@ -35,6 +35,7 @@ const useLookupItemActions = ({
 		{};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
+	const isJobPostLookup = lookupType === 'job_post';
 
 	const addItem = async ({
 		fieldData
@@ -56,7 +57,8 @@ const useLookupItemActions = ({
 					payload: generateLookupPayload({
 						fieldData: fieldData as ILookup,
 						schema,
-						lookupValue: normalizeValue || lookupValue
+						lookupValue: normalizeValue || lookupValue,
+						isJobPostLookup
 					})
 				}
 			);
@@ -96,7 +98,8 @@ const useLookupItemActions = ({
 						...generateLookupPayload({
 							fieldData: fieldData as ILookup,
 							schema,
-							lookupValue: normalizeValue || lookupValue
+							lookupValue: normalizeValue || lookupValue,
+							isJobPostLookup
 						}),
 						order: item?.order
 					}

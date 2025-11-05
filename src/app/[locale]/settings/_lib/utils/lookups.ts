@@ -103,11 +103,13 @@ export const getLookupsItemConfig = ({
 export const generateLookupPayload = ({
 	fieldData,
 	schema,
-	lookupValue
+	lookupValue,
+	isJobPostLookup = false
 }: {
 	fieldData: ILookup;
 	schema?: InputSchema[];
 	lookupValue?: LookupsValues;
+	isJobPostLookup?: boolean;
 }): IFormattedLookupsFormPayload => {
 	const {translations = {}, name, country_id} = fieldData;
 	const enTranslations = translations?.EN || {};
@@ -134,7 +136,10 @@ export const generateLookupPayload = ({
 				},
 		job_post: enJobPost,
 		job_seeker: enJobSeeker,
+		job_post_enabled: isJobPostLookup,
+		job_seeker_enabled: !isJobPostLookup,
 		employer: enJobPost,
+		order: 0,
 		...(country_id && {country_id})
 	};
 
