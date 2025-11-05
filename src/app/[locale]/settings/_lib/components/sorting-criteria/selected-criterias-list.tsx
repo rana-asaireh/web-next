@@ -61,7 +61,11 @@ export const SelectedCriteriasList = ({
 								</GridCol>
 							</Grid>
 						)}
-						<ScrollArea type="auto" h="50vh" scrollbars="y">
+						<ScrollArea
+							type="auto"
+							h={{base: '50vh', lg: '100vh'}}
+							scrollbars="y"
+						>
 							<FormProvider {...methodsListForm}>
 								<form
 									onSubmit={methodsListForm.handleSubmit(
