@@ -19,7 +19,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
 import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessSortingCriteria} from '@settings/sorting-criteria/_guards/_guard';
+import {isAllowedToAccessSortingCriteria} from '@settings/sorting-criteria/_guards/guard';
 import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents/list/_guards/gaurd';
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';

@@ -5,7 +5,7 @@ import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {FieldArrayWithId, FormProvider} from 'react-hook-form';
 import {ISortingCriteriaItem} from '@settings/_lib/models/sorting-criteria.interface';
 import {useLocale, useTranslations} from 'next-intl';
-import {getAddSortingCriteriaFormSchema} from '@settings/_lib/utils/add-sorting-criteria-form-schema';
+import {getAddSortingCriteriaFormSchema} from '@settings/_lib/utils/sorting-criteria/add-sorting-criteria-form-schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';

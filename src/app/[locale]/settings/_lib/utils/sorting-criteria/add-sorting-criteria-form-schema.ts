@@ -25,7 +25,6 @@ export const getAddSortingCriteriaFormSchema = ({
 			SWRConfig,
 			name: 'name',
 			label: t('select_criteria'),
-			placeholder: t('select'),
 			validations: [{rule: 'required'}],
 			searchable: true,
 			options: () => {
@@ -44,8 +43,7 @@ export const getAddSortingCriteriaFormSchema = ({
 					})) || []
 				);
 			},
-			clearable: true,
-			isDebounced: true
+			clearable: true
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,

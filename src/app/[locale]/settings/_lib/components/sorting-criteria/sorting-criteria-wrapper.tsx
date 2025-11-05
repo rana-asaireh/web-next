@@ -4,8 +4,8 @@ import {SelectedCriteriasList} from '@settings/_lib/components/sorting-criteria/
 import React, {useEffect} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useFieldArray} from 'react-hook-form';
-import {useSortingCriteriaList} from '@settings/_lib/hooks/use-sorting-criteria-list';
-import {getInputSchemaListItem} from '@settings/_lib/utils/add-sorting-criteria-form-schema';
+import {useSortingCriteriaList} from '@settings/_lib/hooks/sorting-criteria/use-sorting-criteria-list';
+import {getInputSchemaListItem} from '@settings/_lib/utils/sorting-criteria/add-sorting-criteria-form-schema';
 import {useTranslations} from 'next-intl';
 import {
 	ISortingCriteriaItem,
@@ -37,7 +37,8 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 
 	useEffect(() => {
 		const values =
-			(methodsListForm.watch('criteria') as ISortingCriteriaItem[]) || [];
+			(methodsListForm.getValues('criteria') as ISortingCriteriaItem[]) ||
+			[];
 		let total = 0;
 		values?.map?.((item) => {
 			if (item?.percent) {

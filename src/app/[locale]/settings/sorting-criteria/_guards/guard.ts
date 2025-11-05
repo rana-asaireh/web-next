@@ -7,7 +7,6 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
  * @returns {boolean} - Returns true if the user is allowed to access dictionary.
  */
 
-//TODO:: to implement guard depending on the user later
 export const isAllowedToAccessSortingCriteria = ({
 	user
 }: {

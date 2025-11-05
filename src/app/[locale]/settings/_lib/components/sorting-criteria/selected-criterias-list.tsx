@@ -15,10 +15,10 @@ import {
 	UseFormReturn
 } from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {useSortingCriteriaList} from '@settings/_lib/hooks/use-sorting-criteria-list';
+import {useSortingCriteriaList} from '@settings/_lib/hooks/sorting-criteria/use-sorting-criteria-list';
 import {SkeletonList} from '@settings/_lib/components/sorting-criteria/skeleton-list';
-import {useSubmitCreiterisItem} from '@settings/_lib/hooks/use-submit-creiteris-item';
-import {getInputSchemaListItem} from '@settings/_lib/utils/add-sorting-criteria-form-schema';
+import {useSubmitCreiterisItem} from '@settings/_lib/hooks/sorting-criteria/use-submit-creiteris-item';
+import {getInputSchemaListItem} from '@settings/_lib/utils/sorting-criteria/add-sorting-criteria-form-schema';
 import {
 	ISortingCriteriaItem,
 	ISortingCriteriaSubmitData
