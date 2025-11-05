@@ -3,7 +3,8 @@
 		"title": "Notifications",
 		"mark_all_as_read": "Mark All As Read",
 		"no_notifications_found": "No Notifications Found",
-		"close": "Close"
+		"close": "Close",
+		"on_behalf_of": "on Behalf of {fullName}"
 	},
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
