@@ -51,7 +51,7 @@ export interface IBrandingThemeTabsProps {
 }
 
 export interface IWebsiteSocialMedia {
-	inputSchema: InputSchema[];
+	websiteSocialMediaSchema: InputSchema[];
 	methods: UseFormReturn<IWebsiteSettings>;
 	onSubmit: (data: IWebsiteSettings) => void;
 	isSubmitting: boolean;

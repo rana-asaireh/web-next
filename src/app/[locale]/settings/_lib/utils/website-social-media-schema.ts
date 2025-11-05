@@ -8,6 +8,7 @@ import {
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 
 export const getWebsiteSocialMediaSchema = ({
 	t,
@@ -27,8 +28,7 @@ export const getWebsiteSocialMediaSchema = ({
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 			validations: [{rule: 'required'}],
 			dropzoneProps: {
-				maxSize: 5,
-				deleteOnSubmit: true
+				maxSize: 5
 			},
 			columnsSpan: {base: 12, md: 6}
 		},
@@ -50,13 +50,9 @@ export const getWebsiteSocialMediaSchema = ({
 			multiselect: true,
 			creatable: true,
 			options: () => {
-				return (
-					siteKeywordsOptions?.map?.((keyword: string) => ({
-						id: keyword,
-						label: keyword,
-						value: keyword
-					})) || []
-				);
+				return stringArrayToKbOptions({
+					values: siteKeywordsOptions || []
+				});
 			},
 			columnsSpan: {base: 12, md: 6}
 		},

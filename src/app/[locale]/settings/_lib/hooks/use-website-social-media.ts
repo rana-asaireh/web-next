@@ -1,6 +1,4 @@
-import {getWebsiteSocialMediaSchema} from '../utils/website-social-media-schema';
 import {useWebsiteSettings} from './use-website-settings';
-import {useZodForm} from '@/app/[locale]/(core-adapter)/_lib/hooks/use-zod-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {useEffect, useState} from 'react';
 import {
@@ -13,6 +11,8 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {THEME_API_URLS} from '@settings/_lib/constants/api';
 import {useError} from '@bloovo/web-core/hooks';
 import {IWebsiteSocialMedia} from '@settings/_lib/models/branding-theme.interface';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {getWebsiteSocialMediaSchema} from '@settings/_lib/utils/website-social-media-schema';
 
 export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 	const {settings, reValidateWebsiteSettings} = useWebsiteSettings();
@@ -20,36 +20,41 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 	const t = useTranslations('branding_theme_settings');
 	const {setErrors, resetErrors} = useError();
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const inputSchema = getWebsiteSocialMediaSchema({t, siteKeywordsOptions});
-	const methods = useZodForm<IWebsiteSettings>({inputSchema});
+	const websiteSocialMediaSchema = getWebsiteSocialMediaSchema({
+		t,
+		siteKeywordsOptions
+	});
+	const methods = useZodForm<IWebsiteSettings>({
+		inputSchema: websiteSocialMediaSchema
+	});
 
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (!settings) return;
-		prepareFormData(settings, local, '');
-		methods.reset(settings);
-		methods.clearErrors();
-	}, [settings]);
-	const onSubmit = async (data: IWebsiteSettings) => {
-		setIsSubmitting(true);
-		resetErrors();
 		const {
 			default_social_sharing_image,
 			main_site_title,
 			site_description,
 			site_keywords
-		} = data;
-		const payload = {
-			site_keywords,
+		} = settings;
+		const settingsData = {
 			default_social_sharing_image,
 			main_site_title,
-			site_description
+			site_description,
+			site_keywords
 		};
+		prepareFormData(settingsData, local, '');
+		methods.reset(settingsData);
+		methods.clearErrors();
+	}, [settings]);
+	const onSubmit = async (data: IWebsiteSettings) => {
+		setIsSubmitting(true);
+		resetErrors();
 
 		try {
 			await kbFetch(THEME_API_URLS.UPDATE_WEBSITE_SOCIAL_MEDIA, {
 				method: 'PUT',
-				payload
+				payload: data
 			});
 			reValidateWebsiteSettings();
 			showSuccessToast({
@@ -66,7 +71,7 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 
 	return {
 		methods,
-		inputSchema,
+		websiteSocialMediaSchema,
 		onSubmit,
 		isSubmitting
 	};
