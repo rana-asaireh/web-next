@@ -183,3 +183,11 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`
 };
+export const ROUTING_DOCS_API = {
+	LIST: '/routing-docs?limit=12&sort=created_at:desc&',
+	get: 'admin/offer-settings/routing-docs/{id}',
+	create: 'admin/offer-settings/routing-docs',
+	update: 'admin/offer-settings/routing-docs/{id}',
+	DELETE_DOC: ({docId, deleted}: {docId: string; deleted: boolean}): string =>
+		`/routing-docs/${docId}?_restore=${deleted}`
+};

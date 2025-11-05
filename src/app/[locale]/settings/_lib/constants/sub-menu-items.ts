@@ -15,7 +15,8 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES
+	DYNAMIC_DOCUMENTS_ROUTES,
+	ROUTING_DOCS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -217,8 +218,14 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('routing_docs'),
-					route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.ROUTING_DOCS],
+					route: getRouteWithLocale({
+						route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+					}),
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+						ROUTING_DOCS_ROUTES.ROUTING_DOCS_UPDATE
+					],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage(
 						{
 							user,

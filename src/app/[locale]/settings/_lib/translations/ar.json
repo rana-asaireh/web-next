@@ -189,5 +189,19 @@
 		"insert_choice": "إدراج خيار",
 		"enter": "ادخل",
 		"submit": "إرسال"
-	}
+	},
+  "offer_letter": {
+    "routing_docs": {
+      "created_on": "أُنشى في ",
+      "create_new": "إنشاء جديد",
+      "delete_title": "حذف",
+      "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+      "deleted_doc_success_body": "تم حذف {docName} بنجاح",
+      "preview": "معاينة",
+      "close": "إغلاق",
+      "restore_title": "استرجاع",
+        "restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
+      "restored_doc_success_body": "تم استرجاع {docName} بنجاح"
+    }
+  }
 }
