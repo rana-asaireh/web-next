@@ -1,8 +1,8 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/guard';
 import {
-	ADMIN_SETTINGS_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
+	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	LOOKUPS,
 	OFFER_SETTINGS_ROUTES,
