@@ -214,6 +214,8 @@
 		"not_available":"N/A",
 		"user_roles_title":"User Roles Title",
 		"org_structures_title":"Organization Structures",
-		"no_organization_structure_assigned":"No organization structure assigned"
+		"no_organization_structure_assigned":"No organization structure assigned",
+		"no_roles_assigned":"No Roles Assigned.",
+		"cancel":"Cancel"
 	}
 }
