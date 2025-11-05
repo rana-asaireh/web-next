@@ -175,6 +175,17 @@
                     "name": "Branding Theme Settings"
                 }
             }
+        },
+        {
+            "key": "inviews",
+            "translations": {
+                "AR": {
+                    "name": "إنفيوز"
+                },
+                "EN": {
+                    "name": "Inviews"
+                }
+            }
         }
 	]
 }
