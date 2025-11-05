@@ -8,6 +8,7 @@ import {
 	IUseLookupDraggableItemsReturn
 } from '@settings/_lib/models/lookups.interface';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {Errors} from '@bloovo/web-core/models';
 
 /* =============================================================================
    Hook: useLookupDraggableItems
@@ -136,7 +137,9 @@ export const useLookupDraggableItems = ({
 			// EXACT requirement: send the new index as order (+ base)
 			await updateSingleItemOrder(movedItem, newIndex);
 		} catch (err) {
-			showDangerToast({message: (err as Error).message});
+			showDangerToast({
+				message: (err as Errors).errors[0]?.error.message
+			});
 			// Rollback UI if server fails
 			setDraggableItems(originalItems);
 		}
