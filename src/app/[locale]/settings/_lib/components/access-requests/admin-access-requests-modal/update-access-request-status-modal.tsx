@@ -2,7 +2,7 @@
 
 import React, {ReactElement, useEffect} from 'react';
 import {useTranslations} from 'next-intl';
-import {Box, Text} from '@mantine/core';
+import {Box, Grid, GridCol, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {
 	IRejectAccessRequestStatus,
@@ -74,15 +74,21 @@ export const UpdateAccessRequestStatusModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={methodsOnSubmit}>
 					<Text>{t(modalTitle)}</Text>
-					{inputSchema?.map(({component: Component, ...schema}) => (
-						<Box key={schema.name}>
-							{Component ? (
-								<Component schema={schema}></Component>
-							) : (
-								<KbInputsRenderer inputSchema={schema} />
-							)}
-						</Box>
-					))}
+					<Grid gutter="md" mt="md">
+						{inputSchema?.map(
+							({component: Component, ...schema}) => (
+								<GridCol key={schema.name}>
+									{Component ? (
+										<Component schema={schema}></Component>
+									) : (
+										<KbInputsRenderer
+											inputSchema={schema}
+										/>
+									)}
+								</GridCol>
+							)
+						)}
+					</Grid>
 					{error?.message && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
