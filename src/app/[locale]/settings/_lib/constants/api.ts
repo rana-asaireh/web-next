@@ -53,6 +53,12 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: ''
 };
 
+export const ADMIN_ACCESS_REQUESTS_API = {
+	ACCESS_REQUESTS_LIST: '/admin-access-requests',
+	ACCESS_REQUESTS_ROLES: '/roles?name=&sort=fixed',
+	UPDATE_STATUS_ACCESS_REQUESTS: (requestId: string): string =>
+		`/admin-access-requests/${requestId}/status`
+};
 const SHARED_LOOKUP_PATH = '/settings/lookups';
 
 export const LOOKUP_LINKS = {
@@ -182,10 +188,4 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 		`/dynamic-documents/${id}`,
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`
-};
-export const ADMIN_ACCESS_REQUESTS_API = {
-	ACCESS_REQUESTS_LIST: '/admin-access-requests',
-	ACCESS_REQUESTS_ROLES: '/roles?&sort=fixed',
-	UPDATE_STATUS_ACCESS_REQUESTS: (requestId: string): string =>
-		`/admin-access-requests/${requestId}/status`
 };

@@ -19,6 +19,7 @@ import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/list/_guards/gaurd';
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/create/_guards/gaurd';
@@ -26,7 +27,6 @@ import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-wit
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -48,6 +48,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
+	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
 		isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
@@ -62,9 +66,5 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
-		isAllowedToAccessCreateQuestionBuilder({user}),
-	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (
-		user: IUserFullData,
-		websiteSettings?: IWebsiteSettings
-	) => isAllowedToAccessAdminAccessRequests({user, websiteSettings})
+		isAllowedToAccessCreateQuestionBuilder({user})
 };
