@@ -71,7 +71,8 @@ export const getAuditLogFilterSchema = ({
 			},
 			inputType: INPUT_TYPE.CHECKBOX,
 			isFilterInput: true,
-			size: 'xs',
+			size: 'sm',
+			radius: 'sm',
 			multiple: true,
 			options: Object.values(AUDIT_ACTION_TYPE).map(
 				(actionType: string) => ({
