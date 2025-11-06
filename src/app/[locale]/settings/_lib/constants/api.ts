@@ -184,7 +184,7 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 		`/dynamic-documents/${id}`
 };
 
-export const SORTING_CRITERIA_LINKS = {
+export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
 };

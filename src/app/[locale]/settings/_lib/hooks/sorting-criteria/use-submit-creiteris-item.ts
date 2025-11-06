@@ -1,29 +1,15 @@
 import {InputSchema} from '@bloovo/web-core/ui';
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	ISortingCriteriaGetFieldsProps,
+	ISortingCriteriaSubmitProps
+} from '@settings/_lib/models/sorting-criteria.interface';
 
-export const useSubmitCreiterisItem = (): {
-	getFieldArray: ({
-		schema,
-		index,
-		key,
-		t
-	}: {
-		schema?: InputSchema;
-		index: number;
-		key: string;
-		t: ITranslateFunction;
-	}) => InputSchema;
-} => {
+export const useSubmitCreiterisItem = (): ISortingCriteriaSubmitProps => {
 	const getFieldArray = ({
 		schema,
 		index,
 		key
-	}: {
-		schema?: InputSchema;
-		index: number;
-		key: string;
-		t: ITranslateFunction;
-	}): InputSchema => {
+	}: ISortingCriteriaGetFieldsProps): InputSchema => {
 		const keyName = `criteria.${index}.${key}`;
 
 		return {

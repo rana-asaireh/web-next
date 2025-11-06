@@ -8,35 +8,25 @@ import {
 	KbInputsRenderer
 } from '@bloovo/web-core/ui';
 import {IconTrash} from '@tabler/icons-react';
-import {
-	FieldArrayWithId,
-	FormProvider,
-	UseFieldArrayRemove,
-	UseFormReturn
-} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useSortingCriteriaList} from '@settings/_lib/hooks/sorting-criteria/use-sorting-criteria-list';
 import {SkeletonList} from '@settings/_lib/components/sorting-criteria/skeleton-list';
 import {useSubmitCreiterisItem} from '@settings/_lib/hooks/sorting-criteria/use-submit-creiteris-item';
-import {getInputSchemaListItem} from '@settings/_lib/utils/sorting-criteria/add-sorting-criteria-form-schema';
-import {
-	ISortingCriteriaItem,
-	ISortingCriteriaSubmitData
-} from '@settings/_lib/models/sorting-criteria.interface';
+import {getInputSchemaListItem} from '@settings/_lib/utils/sorting-criteria/sorting-criteria-form-schema';
+import {ISelectedSortingCriteriasListProps} from '@settings/_lib/models/sorting-criteria.interface';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {useScreen} from '@bloovo/web-core/hooks';
 
-export const SelectedCriteriasList = ({
+export const SelectedSortingCriteriasList = ({
 	fields,
 	methodsListForm,
 	remove
-}: {
-	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
-	remove: UseFieldArrayRemove;
-	methodsListForm: UseFormReturn<ISortingCriteriaSubmitData>;
-}): React.ReactElement => {
+}: ISelectedSortingCriteriasListProps): React.ReactElement => {
 	const {onSubmitList, isLoading} = useSortingCriteriaList();
+	// const message=(error as Error &{errors:IErrorMessage[]})?.errors?.[0]?.error?.message
+	// const message=error?.error?.message
 	const t = useTranslations('sorting_criteria');
 	const {getFieldArray} = useSubmitCreiterisItem();
 	const inputSchema = getInputSchemaListItem({t});
@@ -227,6 +217,23 @@ export const SelectedCriteriasList = ({
 											</Grid>
 										);
 									})}
+									{/*
+									map ,
+									check !errors[0].property
+
+									*/}
+									{/*<KbErrorMessage*/}
+									{/*error={error}*/}
+
+									{/*/>*/}
+
+									{/*{message  && (*/}
+									{/*	<Box mt="lg">*/}
+									{/*		<KbBlockquoteMessage>*/}
+									{/*			<Text c="danger.5">{message}</Text>*/}
+									{/*		</KbBlockquoteMessage>*/}
+									{/*	</Box>*/}
+									{/*)}*/}
 									<Flex justify="end" mt="lg">
 										<KbProtected
 											{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}

@@ -2,12 +2,15 @@ import React, {useMemo} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Flex, GridCol, Text, Typography} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {FieldArrayWithId, FormProvider} from 'react-hook-form';
-import {ISortingCriteriaItem} from '@settings/_lib/models/sorting-criteria.interface';
+import {FormProvider} from 'react-hook-form';
+import {
+	ISortingCriteriaItem,
+	ISortingCriteriaItemProps
+} from '@settings/_lib/models/sorting-criteria.interface';
 import {useLocale, useTranslations} from 'next-intl';
-import {getAddSortingCriteriaFormSchema} from '@settings/_lib/utils/sorting-criteria/add-sorting-criteria-form-schema';
+import {getSortingCriteriaFormSchema} from '@settings/_lib/utils/sorting-criteria/sorting-criteria-form-schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 export const AddCriteriaItem = ({
@@ -15,17 +18,12 @@ export const AddCriteriaItem = ({
 	showTotalMessage,
 	fields,
 	sortingCriteria
-}: {
-	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
-	showTotalMessage: boolean;
-	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
-	sortingCriteria?: ISortingCriteriaItem[];
-}): React.ReactElement => {
+}: ISortingCriteriaItemProps): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const locale = useLocale();
 	const inputSchema = useMemo(
 		() =>
-			getAddSortingCriteriaFormSchema({
+			getSortingCriteriaFormSchema({
 				t,
 				locale,
 				fields,

@@ -60,7 +60,11 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 					const {errors} = convertApiErrorToInputError(
 						errorData as IFieldError
 					) as Errors;
-					throw new Errors({errors});
+					if (!errors[0].property) {
+						throw errors[0];
+					} else {
+						throw new Errors({errors});
+					}
 				} else if (Array.isArray(message)) {
 					throw new Errors({errors: message});
 				} else {

@@ -1,16 +1,13 @@
 import {Grid} from '@mantine/core';
 import {AddCriteriaItem} from '@settings/_lib/components/sorting-criteria/add-criteria-item';
-import {SelectedCriteriasList} from '@settings/_lib/components/sorting-criteria/selected-criterias-list';
+import {SelectedSortingCriteriasList} from '@settings/_lib/components/sorting-criteria/selected-sorting-criterias-list';
 import React, {useEffect} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useFieldArray} from 'react-hook-form';
 import {useSortingCriteriaList} from '@settings/_lib/hooks/sorting-criteria/use-sorting-criteria-list';
-import {getInputSchemaListItem} from '@settings/_lib/utils/sorting-criteria/add-sorting-criteria-form-schema';
+import {getInputSchemaListItem} from '@settings/_lib/utils/sorting-criteria/sorting-criteria-form-schema';
 import {useTranslations} from 'next-intl';
-import {
-	ISortingCriteriaItem,
-	ISortingCriteriaSubmitData
-} from '@settings/_lib/models/sorting-criteria.interface';
+import {ISortingCriteriaSubmitData} from '@settings/_lib/models/sorting-criteria.interface';
 
 export const SortingCriteriaWrapper = (): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
@@ -36,11 +33,9 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	}, [append, methodsListForm, selectedSortingCriteria]);
 
 	useEffect(() => {
-		const values =
-			(methodsListForm.getValues('criteria') as ISortingCriteriaItem[]) ||
-			[];
+		const values = methodsListForm.getValues('criteria') || [];
 		let total = 0;
-		values?.map?.((item) => {
+		values?.forEach?.((item) => {
 			if (item?.percent) {
 				total += Number(item?.percent);
 			}
@@ -62,7 +57,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 				sortingCriteria={sortingCriteria}
 			/>
 			{fields.length > 0 && (
-				<SelectedCriteriasList
+				<SelectedSortingCriteriasList
 					fields={fields}
 					methodsListForm={methodsListForm}
 					remove={remove}

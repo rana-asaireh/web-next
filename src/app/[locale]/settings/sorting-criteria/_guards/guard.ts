@@ -1,10 +1,10 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting.criteria.permissions';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 
 /**
- * Checks if the user is allowed to access dictionary based on path and user type and permission.
+ * Checks if the user is allowed to sorting criteria based on path and user type and permission.
  * @param {object} params - The parameters including user.
- * @returns {boolean} - Returns true if the user is allowed to access dictionary.
+ * @returns {boolean} - Returns true if the user is allowed to sorting criteria.
  */
 
 export const isAllowedToAccessSortingCriteria = ({

@@ -6,7 +6,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ISortingCriteriaItem} from '@settings/_lib/models/sorting-criteria.interface';
 import {FieldArrayWithId} from 'react-hook-form';
 
-export const getAddSortingCriteriaFormSchema = ({
+export const getSortingCriteriaFormSchema = ({
 	t,
 	locale,
 	fields,
@@ -29,17 +29,15 @@ export const getAddSortingCriteriaFormSchema = ({
 			searchable: true,
 			options: () => {
 				return (
-					sortingCriteria?.map?.((criteria, _index) => ({
+					sortingCriteria?.map?.((criteria) => ({
 						label:
 							getFieldTranslation({
-								field: criteria as ISortingCriteriaItem,
+								field: criteria,
 								locale
 							}) || '',
-						value: (criteria as ISortingCriteriaItem)?.name || '',
-						id: (criteria as ISortingCriteriaItem)?.name || '',
-						disabled: selectedNames.includes(
-							(criteria as ISortingCriteriaItem)?.name
-						)
+						value: criteria.name || '',
+						id: criteria.name || '',
+						disabled: selectedNames.includes(criteria.name)
 					})) || []
 				);
 			},
@@ -55,7 +53,8 @@ export const getAddSortingCriteriaFormSchema = ({
 					rule: 'required'
 				}
 			],
-			max: 100
+			max: 100,
+			min: 0
 		}
 	];
 };
