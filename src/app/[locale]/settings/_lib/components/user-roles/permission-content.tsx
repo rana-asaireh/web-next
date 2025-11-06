@@ -44,7 +44,27 @@ export const PermissionContent = ({
 												{
 													id: `${group.groupName}-all`,
 													value: `${group.groupName}-all`,
-													label: t(group.groupName)
+													label: (
+														<Box tt="capitalize">
+															<KbTruncatedText
+																tooltipText={t(
+																	group.groupName ||
+																		''
+																)}
+																tooltipSchema={{
+																	style: {
+																		textTransform:
+																			'capitalize'
+																	}
+																}}
+															>
+																{t(
+																	group.groupName ||
+																		''
+																)}
+															</KbTruncatedText>
+														</Box>
+													)
 												}
 											]
 										}}
