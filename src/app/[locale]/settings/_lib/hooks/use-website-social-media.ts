@@ -13,12 +13,15 @@ import {useError} from '@bloovo/web-core/hooks';
 import {IWebsiteSocialMedia} from '@settings/_lib/models/branding-theme.interface';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {getWebsiteSocialMediaSchema} from '@settings/_lib/utils/website-social-media-schema';
+import {useRouter} from 'next/navigation';
 
 export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 	const {settings, reValidateWebsiteSettings} = useWebsiteSettings();
 	const {site_keywords: siteKeywordsOptions} = settings || {};
 	const t = useTranslations('branding_theme_settings');
 	const {setErrors, resetErrors} = useError();
+	const router = useRouter();
+
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const websiteSocialMediaSchema = getWebsiteSocialMediaSchema({
 		t,
@@ -62,6 +65,7 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 				title: t('updated_successfully'),
 				message: ''
 			});
+			router.refresh();
 		} catch (error) {
 			setErrors(error as Error);
 		} finally {
