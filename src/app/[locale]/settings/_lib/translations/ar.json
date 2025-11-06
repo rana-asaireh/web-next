@@ -201,7 +201,11 @@
       "close": "إغلاق",
       "restore_title": "استرجاع",
         "restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
-      "restored_doc_success_body": "تم استرجاع {docName} بنجاح"
+      "restored_doc_success_body": "تم استرجاع {docName} بنجاح",
+      "cancel": "إلغاء",
+      "submit": "إرسال",
+      "save": "حفظ",
+      "update": "تحديث"
     }
   }
 }

@@ -8,4 +8,8 @@ export interface IRoutingDocumentFormReturn {
 	isSubmitLoading: boolean;
 	submitLabel: string;
 	selectedDoc?: IRoutingDocItem;
+	goBack: () => void;
+	openPreviewModalContent: () => void;
+	closePreviewModalContent: () => void;
+	isPreviewModalContentOpened: boolean;
 }

@@ -14,10 +14,11 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {Errors} from '@bloovo/web-core/models';
 import {useState} from 'react';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useRouter} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {IRoutingDocumentFormReturn} from '@settings/_lib/models/routing-document.interface';
+import {useDisclosure} from '@mantine/hooks';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const UseCreateRoutingDocument = ({
 	id
@@ -27,8 +28,17 @@ export const UseCreateRoutingDocument = ({
 	const isUpdateMode = !!id;
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 	const router = useRouter();
-	const t = useTranslations('offer_letter.routing_docs');
+	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	if (!params.get('status')) params.append('status', 'active');
+	const queryString = params.toString();
 
+	const t = useTranslations('offer_letter.routing_docs');
+	const [
+		isPreviewModalContentOpened,
+		{open: openPreviewModalContent, close: closePreviewModalContent}
+	] = useDisclosure(false);
 	const {data: variables} = useKbFetch<string[]>({
 		url: ROUTING_DOCS_API.ROUTING_DOCS_VARIABLES
 	});
@@ -92,7 +102,8 @@ export const UseCreateRoutingDocument = ({
 				})
 			);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [ROUTING_DOCS_API.LIST]
+				keysToRevalidate: [`${ROUTING_DOCS_API.LIST}${queryString}`],
+				revalidate: true
 			});
 		} catch (error) {
 			showDangerToast({
@@ -104,6 +115,12 @@ export const UseCreateRoutingDocument = ({
 		}
 	}
 	const submitLabel = isUpdateMode ? t('update') : t('save');
+	const goBack = () =>
+		router.push(
+			getRouteWithLocale({
+				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+			})
+		);
 
 	return {
 		variables: [
@@ -115,6 +132,10 @@ export const UseCreateRoutingDocument = ({
 		selectedDoc,
 		onSubmit,
 		isSubmitLoading,
-		submitLabel
+		submitLabel,
+		goBack,
+		isPreviewModalContentOpened,
+		closePreviewModalContent,
+		openPreviewModalContent
 	};
 };

@@ -187,7 +187,7 @@ export const ROUTING_DOCS_API = {
 	LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/routing-docs/${id}`,
-	ROUTING_DOCS_CREATE: 'admin/offer-settings/routing-docs',
+	ROUTING_DOCS_CREATE: '/routing-docs',
 	ROUTING_DOCS_UPDATE: ({id}: {id?: string}): string => `/routing-docs/${id}`,
 	DELETE_DOC: ({docId, deleted}: {docId: string; deleted: boolean}): string =>
 		`/routing-docs/${docId}?_restore=${deleted}`,
