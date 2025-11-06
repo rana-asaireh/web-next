@@ -49,7 +49,7 @@ export const KbTopSearchPrimaryInput = ({
 			pathname={usePathname()}
 			searchParams={useSearchParams()}
 			router={useRouter()}
-			customConfigs={customConfigs}
+			customConfigs={{...customConfigs, customButtonSize: 'lg'}}
 			mutate={mutate}
 		/>
 	);
