@@ -76,7 +76,9 @@ export const getExportableFieldsListActions = (
 		onExcludeSelected,
 		onIncludeSelected,
 		onIncludeAll,
-		isStacked
+		isStacked,
+		disabledExcludeSelected,
+		disabledIncludeSelected
 	}: IExportableFieldsListActionsProps
 ): IExportableFieldAction[] => {
 	// When stacked: “exclude” means move DOWN; “include” means move UP
@@ -97,6 +99,7 @@ export const getExportableFieldsListActions = (
 			tooltip: t('exclude_selected'),
 			variant: 'filled',
 			color: '#fff',
+			disabled: disabledExcludeSelected,
 			onClick: onExcludeSelected
 		},
 		{
@@ -104,6 +107,7 @@ export const getExportableFieldsListActions = (
 			tooltip: t('include_selected'),
 			variant: 'filled',
 			color: '#fff',
+			disabled: disabledIncludeSelected,
 			onClick: onIncludeSelected
 		},
 		{

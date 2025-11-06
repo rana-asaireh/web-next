@@ -47,6 +47,8 @@ export interface IUseExportableFieldsListActionsReturn {
 	excludeSelected: () => void;
 	includeSelected: () => void;
 	includeAll: () => void;
+	hasSelectedIncluded?: boolean;
+	hasSelectedExcluded?: boolean;
 }
 
 export interface IExportableFieldsListActionsProps {
@@ -55,8 +57,8 @@ export interface IExportableFieldsListActionsProps {
 	onIncludeSelected: () => void;
 	onIncludeAll: () => void;
 	isStacked?: boolean;
-	canExcludeSelected?: boolean;
-	canIncludeSelected?: boolean;
+	disabledExcludeSelected?: boolean;
+	disabledIncludeSelected?: boolean;
 }
 
 export interface IGetExportableFieldActionsProps {
@@ -81,5 +83,6 @@ export interface IExportableFieldProps {
 	withActions?: boolean;
 	dragHandle?: ReactNode;
 	includedCount?: number;
+	isDragging?: boolean;
 	setIncludedList?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 }

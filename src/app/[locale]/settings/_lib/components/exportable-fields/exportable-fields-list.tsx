@@ -34,13 +34,14 @@ const ExportableFieldsList = ({
 					getId={({_id}) => _id}
 					onReorder={onReorder}
 					dragOnWholeItem={true}
-					renderItem={(field, index, dragHandle) => (
+					renderItem={(field, index, dragHandle, isDragging) => (
 						<ExportableField
 							key={field._id}
 							field={{...field, index: index + 1}}
 							withActions={withActions}
 							dragHandle={dragHandle}
 							includedCount={fields.length}
+							isDragging={isDragging}
 							setIncludedList={setFields}
 						/>
 					)}

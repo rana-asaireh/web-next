@@ -39,13 +39,22 @@ export const useExportableFieldsListActions = ({
 	 * Build a Set of all selected field IDs (flattened in one line)
 	 */
 	const selectedIds = useMemo(() => {
-		// Flatten all watched arrays and remove falsy values
 		return new Set(
 			watchedValues
-				?.flatMap((value) => (Array.isArray(value) ? value : [])) // only arrays contain checked IDs
-				.filter(Boolean) // remove undefined/null
+				?.flatMap((value) => (Array.isArray(value) ? value : []))
+				.filter(Boolean)
 		);
 	}, [watchedValues]);
+
+	/** Separate counts for each side */
+	const hasSelectedIncluded = useMemo(
+		() => includedList.some((item) => selectedIds.has(item._id)),
+		[selectedIds, includedList]
+	);
+	const hasSelectedExcluded = useMemo(
+		() => excludedList.some((item) => selectedIds.has(item._id)),
+		[selectedIds, excludedList]
+	);
 
 	const move = useCallback(
 		(
@@ -66,8 +75,8 @@ export const useExportableFieldsListActions = ({
 			switch (type) {
 				case 'EXCLUDE_ALL':
 					nextExcluded = [...includedList, ...excludedList].map(
-						(item) => ({
-							...item,
+						(i) => ({
+							...i,
 							is_exportable: false
 						})
 					);
@@ -75,8 +84,8 @@ export const useExportableFieldsListActions = ({
 
 				case 'INCLUDE_ALL':
 					nextIncluded = [...includedList, ...excludedList].map(
-						(item) => ({
-							...item,
+						(i) => ({
+							...i,
 							is_exportable: true
 						})
 					);
@@ -109,7 +118,7 @@ export const useExportableFieldsListActions = ({
 			setIncludedList(nextIncluded);
 			setExcludedList(nextExcluded);
 
-			// Uncheck all moved (selected) checkboxes
+			// Uncheck moved fields
 			selectedIds.forEach((id) =>
 				setValue(`exportable_field_${id}`, undefined)
 			);
@@ -121,6 +130,8 @@ export const useExportableFieldsListActions = ({
 		excludeAll: useCallback(() => move('EXCLUDE_ALL'), [move]),
 		excludeSelected: useCallback(() => move('EXCLUDE_SELECTED'), [move]),
 		includeSelected: useCallback(() => move('INCLUDE_SELECTED'), [move]),
-		includeAll: useCallback(() => move('INCLUDE_ALL'), [move])
+		includeAll: useCallback(() => move('INCLUDE_ALL'), [move]),
+		hasSelectedIncluded,
+		hasSelectedExcluded
 	};
 };
