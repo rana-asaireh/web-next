@@ -41,7 +41,7 @@ const VisaManagementHeaderButtons = ({
 				/>
 			</Box>
 
-			<Box flex={{base: 1, lg: 'initial'}}>
+			<Box flex={{base: 1, md: 'initial'}}>
 				<KbButton
 					schema={{
 						...getExportToExcelButtonSchema({t}),
@@ -55,7 +55,7 @@ const VisaManagementHeaderButtons = ({
 			<KbProtected
 				{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}
 			>
-				<Box flex={{base: 1, lg: 'initial'}}>
+				<Box flex={{base: 1, md: 'initial'}}>
 					<KbButton
 						schema={{
 							...getAddNewVisaButtonSchema({t}),
