@@ -55,7 +55,7 @@ export const DICTIONARY_LINKS = {
 
 export const ADMIN_ACCESS_REQUESTS_API = {
 	ACCESS_REQUESTS_LIST: '/admin-access-requests',
-	ACCESS_REQUESTS_ROLES: '/roles?name=&sort=fixed',
+	ACCESS_REQUESTS_ROLES: '/roles?sort=fixed',
 	UPDATE_STATUS_ACCESS_REQUESTS: (requestId: string): string =>
 		`/admin-access-requests/${requestId}/status`
 };
