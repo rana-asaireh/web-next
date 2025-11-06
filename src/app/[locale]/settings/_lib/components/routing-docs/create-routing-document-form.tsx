@@ -106,9 +106,7 @@ export const CreateRoutingDocumentForm = ({
 										label: t('preview'),
 										type: 'button',
 										fullWidth: isMediumScreen,
-										disabled:
-											!methods.formState.isValid ||
-											!methods.formState.isDirty
+										disabled: !methods.formState.isValid
 									}}
 									onClick={openPreviewModalContent}
 								/>

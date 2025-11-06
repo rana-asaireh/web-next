@@ -205,7 +205,13 @@
       "cancel": "إلغاء",
       "submit": "إرسال",
       "save": "حفظ",
-      "update": "تحديث"
+      "update": "تحديث",
+      "list_of_variables": "قائمة المتغيرات",
+      "name": "اسم مستند التوجيه",
+      "enter": "ادخل",
+      "doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
+      "doc_created_successfully": "تم اضافة مستند توجيه بنجاح"
+
     }
   }
 }

@@ -8,7 +8,7 @@ import {
 	SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	ROUTING_DOCS_ROUTES
+	DYNAMIC_ROUTING_DOCS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -74,7 +74,7 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
-	[ROUTING_DOCS_ROUTES.ROUTING_DOCS_UPDATE]: (
+	[DYNAMIC_ROUTING_DOCS_ROUTES.ROUTING_DOCS_UPDATE]: (
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessRoutingDocsUpdate({user, websiteSettings})

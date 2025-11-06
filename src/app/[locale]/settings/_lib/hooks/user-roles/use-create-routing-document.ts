@@ -92,8 +92,8 @@ export const UseCreateRoutingDocument = ({
 			showSuccessToast({
 				message: t(
 					isUpdateMode
-						? 'dynamic_document_updated_successfully'
-						: 'dynamic_document_created_successfully'
+						? 'doc_updated_successfully'
+						: 'doc_created_successfully'
 				)
 			});
 			router.push(

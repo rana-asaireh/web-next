@@ -213,6 +213,6 @@ export const THEME_SETTINGS_ROUTES = {
 	WEBSITE_SOCIAL_MEDIA:
 		'/admin/settings/theme?selected_tab=website_social_media'
 };
-export const ROUTING_DOCS_ROUTES = {
-	ROUTING_DOCS_UPDATE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/routing-docs/[routingDocId]`
+export const DYNAMIC_ROUTING_DOCS_ROUTES = {
+	ROUTING_DOCS_UPDATE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/routing-docs/update/[routingDocId]`
 };

@@ -208,7 +208,13 @@
       "restored_doc_success_body": "{docName} was restored successfully",
    "cancel": "Cancel",
    "save": "save",
-"update": "update"
+"update": "update",
+   "name": "Name of Routing Doc",
+   "list_of_variables": "List of Variables",
+   "enter": "Enter",
+   "submit": "Submit",
+   "doc_updated_successfully": "Routing Doc updated successfully",
+   "doc_created_successfully": "Routing Doc created successfully"
  }
   }
 }
