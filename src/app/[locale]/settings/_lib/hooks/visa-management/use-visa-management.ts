@@ -47,7 +47,6 @@ export const useVisaManagement = ({
 				: t('visa_deleted_successfully');
 
 			showSuccessToast({
-				title: t('success'),
 				message
 			});
 
