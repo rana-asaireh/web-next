@@ -16,10 +16,14 @@ export const getAcceptAccessStatusInputSchema = ({
 			label: t('roles'),
 			placeholder: t('select'),
 			component: KbDropdownByApi,
-			fetchByApi: {api: ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_ROLES},
+			fetchByApi: {
+				api: ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_ROLES,
+				searchTermKey: 'name'
+			},
 			validations: [{rule: 'required'}],
 			SWRConfig,
-			multiselect: true
+			multiselect: true,
+			isDebounced: true
 		},
 		{
 			inputType: INPUT_TYPE.TEXT_AREA,
