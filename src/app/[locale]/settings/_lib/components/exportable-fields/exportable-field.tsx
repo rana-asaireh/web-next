@@ -48,7 +48,7 @@ const ExportableField = ({
 				>
 					<Flex wrap="nowrap" align="center">
 						<Group gap="sm" wrap="nowrap">
-							{/* ⛔ Skip rendering heavy inputs while dragging */}
+							{/* Skip rendering heavy inputs while dragging */}
 							{!isDragging && (
 								<KbInputsRenderer
 									inputSchema={exportableFieldSchema}
@@ -57,7 +57,7 @@ const ExportableField = ({
 							{is_exportable && <Text>{index}</Text>}
 						</Group>
 
-						{/* ⛔ Replace heavy tooltip text with plain text while dragging */}
+						{/* Replace heavy tooltip text with plain text while dragging */}
 						{!isDragging ? (
 							<KbTruncatedText
 								tooltipText={`${fieldName}${
@@ -82,8 +82,6 @@ const ExportableField = ({
 							</KbTruncatedText>
 						) : (
 							<Text
-								size="sm"
-								c="dimmed"
 								style={{paddingLeft: '8px', userSelect: 'none'}}
 							>
 								{fieldName}
@@ -92,7 +90,7 @@ const ExportableField = ({
 					</Flex>
 				</GridCol>
 
-				{/* ⛔ Skip buttons/actions while dragging */}
+				{/* Skip buttons/actions while dragging */}
 				{withActions && !isDragging && (
 					<GridCol span={{xs: 6, sm: 12, lg: 6}} py={{lg: 0}}>
 						<Flex align="center" gap="sm" justify="flex-end">
