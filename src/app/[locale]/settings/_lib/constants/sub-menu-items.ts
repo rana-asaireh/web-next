@@ -12,7 +12,10 @@ import {
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
-	EXPORTABLE_FIELDS_ROUTES
+	EXPORTABLE_FIELDS_ROUTES,
+	SETTINGS_ROUTES,
+	THEME_SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -30,6 +33,8 @@ import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.pe
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
+import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -45,8 +50,8 @@ export const getSettingsSideMenuLinks = ({
 	return [
 		{
 			label: t('user_roles'),
-			route: USERS_SETTINGS_ROUTES.USER_ROLES,
-			routesToActivate: [USERS_SETTINGS_ROUTES.USER_ROLES],
+			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
+			routesToActivate: [SETTINGS_ROUTES.USER_ROLES],
 			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 		},
 		{
@@ -319,8 +324,14 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('dynamic_documents'),
-			route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS],
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
+			}),
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
+				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
+			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
@@ -335,9 +346,14 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('branding_theme'),
-			route: ADMIN_SETTINGS_ROUTES.THEME,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.THEME],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewBrandingSettingsPage({
+			route: getRouteWithLocale({
+				route: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
+			}),
+			routesToActivate: [
+				THEME_SETTINGS_ROUTES.LOGO_AND_THEME,
+				THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
+			],
+			...BRANDING_THEME_PERMISSIONS.canViewBrandingThemePage({
 				user
 			})
 		},
@@ -420,11 +436,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('reminders'),
-			route: ADMIN_SETTINGS_ROUTES.REMINDERS,
+			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.REMINDERS}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.REMINDERS],
-			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewRemindersSettingsPage({
-				user
-			})
+			...SETTINGS_REMINDERS_PERMISSIONS.canViewRemindersSettings({user})
 		},
 		{
 			label: t('extra_fields_menu_item'),

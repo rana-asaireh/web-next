@@ -1,5 +1,6 @@
 {
 	"core": {
+		"create_option":"create {value}",
 		"comma": ",",
 		"access_denied": "Access denied.",
 		"select": "Select",
@@ -88,7 +89,12 @@
 		"arabic": "العربية",
 		"select_current_page": "Select Current Page",
 		"no_available_data": "No Data Available",
-		"video_support_error": "Your browser does not support the video."
+		"video_support_error": "Your browser does not support the video.",
+		"all": "All",
+		"no_spaces_only": "Spaces Only Not Allowed",
+		"active": "Active",
+		"deleted": "Deleted",
+		"close": "Close"
 	},
 	"filter": {
 		"search": "Search",

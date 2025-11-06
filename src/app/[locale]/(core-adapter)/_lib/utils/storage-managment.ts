@@ -1,6 +1,7 @@
 'use server';
 
 import {cookies} from 'next/headers';
+import {CookieSameSite} from '../model/http.type';
 
 /**
  * Sets a cookie with given name and value.
@@ -21,7 +22,7 @@ export async function setCookie({
 		maxAge?: number;
 		httpOnly?: boolean;
 		secure?: boolean;
-		sameSite?: boolean;
+		sameSite?: CookieSameSite;
 	};
 }): Promise<void> {
 	const {
