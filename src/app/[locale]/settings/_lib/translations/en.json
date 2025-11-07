@@ -200,5 +200,7 @@
 		"questions":"Questions",
 		"number_of_questions":"Number of Questions",
 		"question_no":"Question {number}",
-		"name":"Name"	}
+		"name":"Name",
+		"submit":"Submit Question Builder"
+	}
 }

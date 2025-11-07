@@ -8,9 +8,11 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 
 const InputBuilderInputTypeDropdown = ({
-	inputBuilderSchema
+	inputBuilderSchema,
+	fieldNamePrefix
 }: {
 	inputBuilderSchema: IInputBuilderSchema;
+	fieldNamePrefix?: string;
 }): ReactNode => {
 	const t = useTranslations('input_builder');
 	const inputTypesOptions = getOptionsFromInputBuilderSchema({
@@ -19,7 +21,8 @@ const InputBuilderInputTypeDropdown = ({
 	});
 	const inputSchema = getInputTypeDropdownSchema({
 		t,
-		defaultOptions: [...inputTypesOptions]
+		defaultOptions: [...inputTypesOptions],
+		fieldNamePrefix
 	});
 
 	return <KbInputsRenderer inputSchema={inputSchema} />;

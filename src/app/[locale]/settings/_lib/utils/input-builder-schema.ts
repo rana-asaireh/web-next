@@ -3,6 +3,7 @@ import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IInputBuilderSchema} from '../models/input-builder/input-builder.interface';
+import {getPrefixedFieldName} from './question-builder-schema';
 
 /**
  * Creates and returns an `InputSchema` for a dropdown component that allows selecting an input type.
@@ -13,15 +14,17 @@ import {IInputBuilderSchema} from '../models/input-builder/input-builder.interfa
  */
 export const getInputTypeDropdownSchema = ({
 	t,
-	defaultOptions
+	defaultOptions,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
 	defaultOptions: IKbOption[];
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('input_type'),
-		name: 'type',
+		name: getPrefixedFieldName('type', fieldNamePrefix),
 		searchable: false,
 		SWRConfig,
 		validations: [{rule: 'required'}],
@@ -131,86 +134,114 @@ export const getInputBuilderSchemasThatNeedValidations = ({
 };
 
 export const getIsRequiredSchema = ({
-	t
+	t,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name: 'validations.exists',
+		name: getPrefixedFieldName('validations.exists', fieldNamePrefix),
 		label: t('is_required'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
-export const getNumberSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getNumberSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
-		name: 'validations.isFloat',
+		name: getPrefixedFieldName('validations.isFloat', fieldNamePrefix),
 		label: t('number'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
 export const getIsUniqueSchema = ({
-	t
+	t,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name: 'validations.isUnique',
+		name: getPrefixedFieldName('validations.isUnique', fieldNamePrefix),
 		label: t('is_unique'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
-export const getIsEmailSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getIsEmailSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
-		name: 'validations.isEmail',
+		name: getPrefixedFieldName('validations.isEmail', fieldNamePrefix),
 		label: t('email'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
 export const getVerticalSchema = ({
-	t
+	t,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name: 'vertical',
+		name: getPrefixedFieldName('vertical', fieldNamePrefix),
 		label: t('vertical'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
 export const getMinMaxLengthSchema = ({
-	t
+	t,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
 		label: t('length_min_max'),
-		name: 'lengthMinMax',
+		name: getPrefixedFieldName('lengthMinMax', fieldNamePrefix),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
 export const getSliderInputSchema = ({
-	t
+	t,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
 		label: t('length_min_max'),
-		name: 'lengthMinMaxSlider',
+		name: getPrefixedFieldName('lengthMinMaxSlider', fieldNamePrefix),
 		inputType: INPUT_TYPE.RANGE_SLIDER,
 		showRangeNumberInput: true
 	};
 };
 
-export const getPatternSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getPatternSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		label: t('pattern'),
-		name: 'validations.pattern',
+		name: getPrefixedFieldName('validations.pattern', fieldNamePrefix),
 		inputType: INPUT_TYPE.TEXT
 	};
 };

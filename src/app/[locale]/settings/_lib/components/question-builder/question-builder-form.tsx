@@ -1,30 +1,39 @@
-import {Box, Grid, Stack, Title} from '@mantine/core';
+import {Flex, Grid} from '@mantine/core';
 import React from 'react';
 import QuestionBuilderNameInputSection from '@settings/_lib/components/question-builder/question-builder-name-input-section';
 import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
-import {InputBuilderTypes} from '../../constants/input-builder/input-builder.constants';
-import QuestionBuilderCounterSection from './question-builder-counter-section';
 import {useTranslations} from 'next-intl';
-import {useQuestionBuilderForm} from '../../hooks/question-builder/use-question-builder-form';
 import QuestionBuilderQuestionsSection from './question-builder-questions-section';
+import {IQuestionBuilderFormData} from '@settings/_lib/models/question-builder/question-builder.interface';
+import {getNameInputSchema} from '@settings/_lib/utils/question-builder-schema';
+import {KbButton} from '@bloovo/web-core/ui';
+import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 
 const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 	editMode = false
 }) => {
-	const t = useTranslations('question_builder');
-	const {handleSubmit, onIncrement, onDecrement} = useQuestionBuilderForm();
-	const methods = useZodForm({
-		inputSchema: [],
+	const t = useTranslations();
+
+	// Create form schema for name validation only
+	const nameSchema = getNameInputSchema({t});
+
+	const methods = useZodForm<IQuestionBuilderFormData>({
+		inputSchema: [nameSchema],
 		defaultValues: {
-			type: InputBuilderTypes.TEXT_INPUT
+			name: '',
+			questions: [DEFAULT_QUESTION]
 		},
 		shouldUnregister: true
 	});
+
+	const onSubmit = (data: IQuestionBuilderFormData) => {
+		alert(JSON.stringify(data, null, 2));
+	};
+
 	return (
 		<FormProvider {...methods}>
-			<form>
+			<form onSubmit={methods.handleSubmit(onSubmit)}>
 				<Grid>
 					<Grid.Col
 						span={{base: 12, md: 4}}
@@ -34,6 +43,15 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 					</Grid.Col>
 					<Grid.Col span={{base: 12, md: 8}}>
 						<QuestionBuilderQuestionsSection />
+						<Flex mt="md" justify="flex-end">
+							<KbButton
+								schema={{
+									label: t('question_builder.submit'),
+									type: 'submit',
+									fullWidth: false
+								}}
+							/>
+						</Flex>
 					</Grid.Col>
 				</Grid>
 			</form>

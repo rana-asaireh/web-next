@@ -1,10 +1,11 @@
 import {ComponentType, ReactNode} from 'react';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {InputBuilderPropsType} from './input-builder.type';
-import {InputBuilderTypes} from '../../constants/input-builder/input-builder.constants';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 export interface IInputBuilderBaseComponentProps {
 	children?: ReactNode;
+	fieldNamePrefix?: string;
 }
 
 /**
@@ -28,6 +29,7 @@ type IInputBuilderComponent =
  */
 export interface IInputBuilderItem {
 	baseComponent?: ComponentType<IInputBuilderBaseComponentProps>;
+	baseComponentProps?: IInputBuilderBaseComponentProps;
 	componentList?: IInputBuilderComponent[];
 }
 

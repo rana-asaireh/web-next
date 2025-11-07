@@ -196,6 +196,7 @@
 		"questions":"الأسئلة",
 		"number_of_questions":"عدد الأسئلة",
 		"question_no":"السؤال {number}",
-		"name":"الاسم"
+		"name":"الاسم",
+		"submit":"إرسال الاستبيان"
 	}
 }

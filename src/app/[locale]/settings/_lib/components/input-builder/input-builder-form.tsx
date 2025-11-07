@@ -5,17 +5,21 @@ import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-bui
 import InputBuilderDynamicInputRenderer from '@settings/_lib/components/input-builder/input-builder-dynamic-input-renderer';
 
 const InputBuilderForm = ({
-	inputBuilderSchema
+	inputBuilderSchema,
+	fieldNamePrefix
 }: {
 	inputBuilderSchema: IInputBuilderSchema;
+	fieldNamePrefix?: string;
 }): ReactNode => {
 	return (
 		<Stack>
 			<InputBuilderInputTypeDropdown
 				inputBuilderSchema={inputBuilderSchema}
+				fieldNamePrefix={fieldNamePrefix}
 			/>
 			<InputBuilderDynamicInputRenderer
 				inputBuilderSchema={inputBuilderSchema}
+				fieldNamePrefix={fieldNamePrefix}
 			/>
 		</Stack>
 	);

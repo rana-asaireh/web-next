@@ -5,15 +5,22 @@ import {
 } from '@settings/_lib/utils/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {useFormContext} from 'react-hook-form';
+import {useFormContext, useWatch} from 'react-hook-form';
 import {Stack} from '@mantine/core';
+import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {getPrefixedFieldName} from '@settings/_lib/utils/question-builder-schema';
 
-const InputBuilderValidationLengthMinMax = (): ReactNode => {
+const InputBuilderValidationLengthMinMax = ({
+	fieldNamePrefix
+}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const lengthMinMaxSchema = getMinMaxLengthSchema({t});
-	const sliderSchema = getSliderInputSchema({t});
-	const {watch} = useFormContext();
-	const lengthMinMax = watch('lengthMinMax');
+	const {control} = useFormContext();
+	const lengthMinMaxSchema = getMinMaxLengthSchema({t, fieldNamePrefix});
+	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
+	const lengthMinMax = useWatch({
+		control,
+		name: getPrefixedFieldName('lengthMinMax', fieldNamePrefix)
+	});
 
 	return (
 		<Stack>

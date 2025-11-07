@@ -9,18 +9,22 @@ import {ActionIcon, Box, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
+import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {getPrefixedFieldName} from '@settings/_lib/utils/question-builder-schema';
 
-const InputBuilderChoicesList = (): ReactNode => {
+const InputBuilderChoicesList = ({
+	fieldNamePrefix
+}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const choicesSchema = getChoicesListSchema({t});
 	const {children} = choicesSchema;
 	const choiceOptionLabelSchema = {...children?.[0]};
 	const choiceOptionWithCommentSchema = {...children?.[1]};
-	const verticalSchema = getVerticalSchema({t});
+	const verticalSchema = getVerticalSchema({t, fieldNamePrefix});
 	const {fields, append, remove} = useFieldArray({
 		control,
-		name: 'options'
+		name: getPrefixedFieldName('options', fieldNamePrefix)
 	});
 
 	return (
@@ -29,8 +33,8 @@ const InputBuilderChoicesList = (): ReactNode => {
 			<KbInputsRenderer inputSchema={verticalSchema} />
 			<Stack gap="lg">
 				{fields.map((field, index) => {
-					const optionInputName = `options.${index}.option`;
-					const withCommentInputName = `options.${index}.with_comment`;
+					const optionInputName = `${getPrefixedFieldName('options', fieldNamePrefix)}.${index}.option`;
+					const withCommentInputName = `${getPrefixedFieldName('options', fieldNamePrefix)}.${index}.with_comment`;
 
 					return (
 						<Grid key={field.id} align="center" gutter="sm">

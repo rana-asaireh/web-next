@@ -3,20 +3,28 @@ import {useTranslations} from 'next-intl';
 import React from 'react';
 import QuestionBuilderCounterSection from './question-builder-counter-section';
 import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
-import {useQuestionBuilderForm} from '../../hooks/question-builder/use-question-builder-form';
+import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 
 const QuestionBuilderQuestionsSection: React.FC = () => {
 	const t = useTranslations();
-	const {onIncrement, onDecrement} = useQuestionBuilderForm();
+	const {onIncrement, onDecrement, questionsFields, questionsCount} =
+		useQuestionBuilderForm();
+
 	return (
 		<Stack>
 			<Title order={6}>{t('questions')}</Title>
 			<QuestionBuilderCounterSection
-				initialCount={1}
+				initialCount={questionsCount}
 				onDecrement={onDecrement}
 				onIncrement={onIncrement}
 			/>
-			<QuestionBuilderInputBuilderSection questionBuilderIndex={0} />
+			{questionsFields.map((field, index) => (
+				<QuestionBuilderInputBuilderSection
+					key={field.id}
+					questionBuilderIndex={index}
+					fieldNamePrefix={`questions.${index}`}
+				/>
+			))}
 		</Stack>
 	);
 };

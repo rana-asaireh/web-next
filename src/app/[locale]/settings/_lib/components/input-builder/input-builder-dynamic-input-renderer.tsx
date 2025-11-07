@@ -5,6 +5,8 @@ import {
 } from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {getPrefixedFieldName} from '@settings/_lib/utils/question-builder-schema';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 /**
  * Dynamically renders form inputs based on the selected input type from the form context.
@@ -23,17 +25,23 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
  *
  * @param {object} props - The component props.
  * @param {IInputBuilderSchema} props.inputBuilderSchema - The schema defining the dynamic inputs for different input types.
+ * @param {string} [props.fieldNamePrefix] - An optional prefix for field names to support nested forms.
  * @returns {ReactNode} The rendered dynamic inputs, or `null` if no input type is selected.
  */
 const InputBuilderDynamicInputRenderer = ({
-	inputBuilderSchema
+	inputBuilderSchema,
+	fieldNamePrefix
 }: {
 	inputBuilderSchema: IInputBuilderSchema;
+	fieldNamePrefix?: string;
 }): ReactNode => {
-	const {control} = useFormContext<{type: InputBuilderValue}>();
+	const typeFieldPrefix = getPrefixedFieldName('type', fieldNamePrefix);
+	const {control} = useFormContext<{[typeFieldPrefix]: InputBuilderValue}>();
+	const typeFieldName = getPrefixedFieldName('type', fieldNamePrefix);
 	const selectedInputType = useWatch({
 		control,
-		name: 'type'
+		name: typeFieldName,
+		defaultValue: InputBuilderTypes.TEXT_INPUT
 	});
 
 	if (!selectedInputType) {
@@ -43,7 +51,10 @@ const InputBuilderDynamicInputRenderer = ({
 	const inputTypeConfig = inputBuilderSchema?.[selectedInputType]?.();
 
 	return inputTypeConfig?.map(
-		({componentList, baseComponent: BaseComponent}, index) => {
+		(
+			{componentList, baseComponent: BaseComponent, baseComponentProps},
+			index
+		) => {
 			const renderedComponentList = componentList?.map(
 				(component, subIndex) => {
 					const {
@@ -54,7 +65,7 @@ const InputBuilderDynamicInputRenderer = ({
 					if (DynamicComponent) {
 						return (
 							<DynamicComponent
-								key={`sub-${subIndex}`}
+								key={`sub-${subIndex}-${fieldNamePrefix}`}
 								{...props}
 							/>
 						);
@@ -62,7 +73,7 @@ const InputBuilderDynamicInputRenderer = ({
 					if (inputSchema) {
 						return (
 							<KbInputsRenderer
-								key={`sub-${subIndex}`}
+								key={`sub-${subIndex}-${fieldNamePrefix}`}
 								inputSchema={inputSchema}
 							/>
 						);
@@ -74,7 +85,10 @@ const InputBuilderDynamicInputRenderer = ({
 
 			if (BaseComponent) {
 				return (
-					<BaseComponent key={`base-${index}`}>
+					<BaseComponent
+						key={`base-${index}-${fieldNamePrefix}`}
+						{...baseComponentProps}
+					>
 						{renderedComponentList}
 					</BaseComponent>
 				);

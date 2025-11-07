@@ -6,10 +6,11 @@ import {Stack, Title} from '@mantine/core';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
 const InputBuilderValidations = ({
-	children
+	children,
+	fieldNamePrefix
 }: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const isRequiredSchema = getIsRequiredSchema({t});
+	const isRequiredSchema = getIsRequiredSchema({t, fieldNamePrefix});
 
 	return (
 		<Stack gap="sm">
