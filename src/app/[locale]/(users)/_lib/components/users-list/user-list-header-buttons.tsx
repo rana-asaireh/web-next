@@ -9,12 +9,12 @@ import {
 } from '@settings/_lib/utils/users/users-list/user-lists-headers-buttons.schema';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
-// import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
+import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
 
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('settings_users_list');
-	// const {handleExportUsersListToExcel} = useUsersListActions();
+	const {handleExportUsersListToExcel} = useUsersListActions();
 
 	return (
 		<Flex
@@ -45,7 +45,7 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 						t,
 						fullWidth: isMediumScreen
 					})}
-					// onClick={handleExportUsersListToExcel}
+					onClick={handleExportUsersListToExcel}
 				/>
 			</Box>
 			<KbButton
