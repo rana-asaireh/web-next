@@ -1,6 +1,8 @@
 import {Errors} from '@bloovo/web-core/models';
-import {ITranslations} from '@bloovo/web-core/ui';
+import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
+import {UseFormReturn} from 'react-hook-form';
+import type {BaseSyntheticEvent} from 'react';
 
 export interface ISettingsUserRole {
 	_id: string;
@@ -123,4 +125,49 @@ export interface IUsersListBadgesSectionProps {
 	noDataAvailableMessage: string;
 	allowBadgeClick: boolean;
 	onClickRole?: (roleId: string) => void;
+}
+
+export interface IUserModalFormValues {
+	first_name: string;
+	last_name: string;
+	email: string;
+	employee_number?: string;
+	phone_number?: string;
+	job_title?: string;
+	roles: string[];
+	admin_org_structures?: string[];
+	can_request_job?: boolean;
+	can_receive_applicant?: boolean;
+	convert_internal_candidate?: boolean;
+	is_delegated?: boolean;
+	delegation_roles?: string[];
+	delegation_delegatee?: string;
+	delegation_from?: string;
+	delegation_to?: string;
+	delegation_not_specified?: boolean;
+}
+
+export interface IRoleDoc {
+	_id: string;
+	fixed?: boolean;
+	name?: string;
+}
+
+export interface IRolesResponse {
+	docs?: IRoleDoc[];
+}
+
+export interface IUseUserModalReturn {
+	methods: UseFormReturn<IUserModalFormValues>;
+	baseSchema: InputSchema[];
+	hiringManagerSchema: InputSchema[];
+	convertToAdminSchema: InputSchema;
+	delegationSchema: InputSchema;
+	delegationFormSchema: InputSchema[];
+	isDelegated: boolean;
+	isSubmitting: boolean;
+	error: Error | null;
+	isHiringManagerSelected: boolean;
+	isInternalCandidate: boolean;
+	onSubmit: (e?: BaseSyntheticEvent) => Promise<void>;
 }

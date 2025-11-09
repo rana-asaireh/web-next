@@ -1,5 +1,5 @@
-import {useEffect, useMemo, useState, type BaseSyntheticEvent} from 'react';
-import {useWatch, type UseFormReturn} from 'react-hook-form';
+import {useEffect, useMemo, useState} from 'react';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -14,52 +14,11 @@ import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
-
-export interface IUserModalFormValues {
-	first_name: string;
-	last_name: string;
-	email: string;
-	employee_number?: string;
-	phone_number?: string;
-	job_title?: string;
-	roles: string[];
-	admin_org_structures?: string[];
-	can_request_job?: boolean;
-	can_receive_applicant?: boolean;
-	convert_internal_candidate?: boolean;
-	is_delegated?: boolean;
-	delegation_roles?: string[];
-	delegation_delegatee?: string;
-	delegation_from?: string;
-	delegation_to?: string;
-	delegation_not_specified?: boolean;
-}
-
-interface IRoleDoc {
-	_id: string;
-	fixed?: boolean;
-	name?: string;
-}
-
-interface IRolesResponse {
-	docs?: IRoleDoc[];
-}
-
-type OnSubmitHandler = (e?: BaseSyntheticEvent) => Promise<void>;
-interface IUseUserModalReturn {
-	methods: UseFormReturn<IUserModalFormValues>;
-	baseSchema: ReturnType<typeof getUserModalBaseSchema>;
-	hiringManagerSchema: ReturnType<typeof getHiringManagerConfigSchema>;
-	convertToAdminSchema: ReturnType<typeof getConvertToAdminSchema>;
-	delegationSchema: ReturnType<typeof getDelegationSchema>;
-	delegationFormSchema: ReturnType<typeof getDelegationFormSchema>;
-	isDelegated: boolean;
-	isHiringManagerSelected: boolean;
-	isInternalCandidate: boolean;
-	isSubmitting: boolean;
-	error: Error | null;
-	onSubmit: OnSubmitHandler;
-}
+import {
+	IRolesResponse,
+	IUserModalFormValues,
+	IUseUserModalReturn
+} from '../models/settings.users.interface';
 
 export const useUserModal = ({
 	userId,
