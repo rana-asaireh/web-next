@@ -11,7 +11,10 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			USER_PERMISSIONS.OFFER_REQUISITION_CREATE,
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
 			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
-			USER_PERMISSIONS.SALARY_BENEFITS_LIST
+			USER_PERMISSIONS.SALARY_BENEFITS_LIST,
+			USER_PERMISSIONS.ROUTING_DOC_CREATE,
+			USER_PERMISSIONS.ROUTING_DOC_UPDATE,
+			USER_PERMISSIONS.ROUTING_DOC_LIST
 		]
 	}),
 	canViewOfferLetterSettingsPage: (): IKbProtectedItem => ({
@@ -68,6 +71,12 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 				}) && !!show_routing_docs
 		};
 	},
+	canCreateRoutingDocsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_CREATE]
+	}),
+	canUpdateRoutingDocsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_UPDATE]
+	}),
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
