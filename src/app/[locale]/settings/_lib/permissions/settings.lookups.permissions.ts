@@ -40,10 +40,10 @@ export const SETTINGS_LOOKUPS_PERMISSIONS = {
 	}: {
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
-		const {ENABLE_SHARE_WTIH_CLIENT_KEY} = websiteSettings || {};
+		const {enable_share_with_client} = websiteSettings || {};
 
 		return {
-			isVisible: !!ENABLE_SHARE_WTIH_CLIENT_KEY
+			isVisible: !!enable_share_with_client
 		};
 	},
 

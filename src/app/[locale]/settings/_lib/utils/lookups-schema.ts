@@ -237,7 +237,8 @@ export const getHospitalsSchema = ({
 	{
 		name: 'coordinator_phone_number',
 		label: t('coordinator_phone'),
-		inputType: INPUT_TYPE.PHONE
+		inputType: INPUT_TYPE.PHONE,
+		size: 'lg'
 	},
 	{
 		name: 'address',
@@ -319,6 +320,7 @@ export const getJobPostCompanySchema = ({
 		name: 'primary_color',
 		label: t('heading_background'),
 		disallowInput: true,
+		size: 'lg',
 		validations: [{rule: 'required'}]
 	},
 	{
@@ -326,6 +328,7 @@ export const getJobPostCompanySchema = ({
 		name: 'secondary_color',
 		label: t('content_background_color'),
 		disallowInput: true,
+		size: 'lg',
 		validations: [{rule: 'required'}]
 	},
 	{
@@ -333,6 +336,7 @@ export const getJobPostCompanySchema = ({
 		name: 'text_color',
 		label: t('content_color'),
 		disallowInput: true,
+		size: 'lg',
 		validations: [{rule: 'required'}]
 	},
 	{
@@ -340,6 +344,7 @@ export const getJobPostCompanySchema = ({
 		name: 'heading_color',
 		label: t('heading_color'),
 		disallowInput: true,
+		size: 'lg',
 		validations: [{rule: 'required'}]
 	}
 ];

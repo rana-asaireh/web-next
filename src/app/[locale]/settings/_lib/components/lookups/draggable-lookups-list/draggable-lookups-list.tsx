@@ -22,16 +22,18 @@ const DraggableLookupsList = ({
 }: IDraggableLookupsListProps): ReactNode => {
 	return (
 		<Stack>
-			<DraggableLookupHint
-				icon={
-					<IconArrowsMove
-						size={20}
-						color="var(--mantine-primary-color-filled)"
-					/>
-				}
-				message="lookup_levels_hint"
-				translationNamespace="lookups"
-			/>
+			{!!items?.length && (
+				<DraggableLookupHint
+					icon={
+						<IconArrowsMove
+							size={20}
+							color="var(--mantine-primary-color-filled)"
+						/>
+					}
+					message="lookup_levels_hint"
+					translationNamespace="lookups"
+				/>
+			)}
 
 			{isLoading && <LookupsCustomItemCardLoading />}
 
