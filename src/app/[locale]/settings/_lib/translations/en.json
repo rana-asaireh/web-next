@@ -214,6 +214,27 @@
 		"not_available":"N/A",
 		"user_roles_title":"User Roles Title",
 		"org_structures_title":"Organization Structures",
-		"no_organization_structure_assigned":"No organization structure assigned"
+		"no_organization_structure_assigned":"No organization structure assigned",
+		"modal_first_name_label":"First Name",
+		"modal_last_name_label":"Last Name",
+		"modal_email_id_label":"Email ID",
+		"modal_employee_number_label":"Employee Number",
+		"modal_phone_number_label":"Phone Number",
+		"modal_job_title_label":"Job Title",
+		"modal_select_role_label":"Select Role",
+		"modal_request_job_label":"Request Job",
+		"modal_receive_applicant_label":"Receive Applicant",
+		"modal_select_organization_label":"Select Organization",
+		"modal_delegate_label":"Delegate",
+		"modal_enter_placeholder":"Enter",
+		"modal_select_placeholder":"Select",
+		"convert_to_admin":"Convert to Admin",
+		"this_candidate_already_exists":"This candidate already exists as an internal user",
+		"create_new_user":"Create New User",
+		"update_user_details":"Update User Details",
+		"modal_delegate_to_label":"Delegate to",
+		"modal_from_label":"From",
+		"modal_to_label":"To",
+		"modal_delegate_period_label":"Delegate period not specified"
 	}
 }

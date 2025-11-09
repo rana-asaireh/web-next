@@ -65,6 +65,8 @@ export interface IUserActionsHookResult {
 	}) => boolean;
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
+	isEditModalOpen: boolean;
+	closeEditModal: () => void;
 }
 
 export type TUsersListBadgesVariant = 'roles' | 'org_structures';

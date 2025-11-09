@@ -5,6 +5,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {useUsersListCardActions} from '../../../hooks/users-list/use-users-list-card-actions';
+import UserModal from '../user-modal';
 
 const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 	const t = useTranslations('settings_users_list');
@@ -13,49 +14,60 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
 		handleUserListAction,
-		getModalTranslations
+		getModalTranslations,
+		isEditModalOpen,
+		closeEditModal
 	} = useUsersListCardActions({user});
 
 	return (
-		<KbListSecondaryCardActions
-			requiredPermissions={requiredPermissions}
-			allowedUserTypes={[]}
-			item={{
-				...user,
-				canDeleted: !user?.deleted,
-				canRestore: user?.deleted,
-				type: 'User',
-				name: user.full_name,
-				translations: {
-					EN: {name: user.full_name},
-					AR: {name: user.full_name}
+		<>
+			<KbListSecondaryCardActions
+				requiredPermissions={requiredPermissions}
+				allowedUserTypes={[]}
+				item={{
+					...user,
+					canDeleted: !user?.deleted,
+					canRestore: user?.deleted,
+					type: 'User',
+					name: user.full_name,
+					translations: {
+						EN: {name: user.full_name},
+						AR: {name: user.full_name}
+					}
+				}}
+				t={getModalTranslations as ITranslateFunction}
+				onClickDeleteButton={({actionType, item: _item}) =>
+					handleUserListAction({actionType})
 				}
-			}}
-			t={getModalTranslations as ITranslateFunction}
-			onClickDeleteButton={({actionType, item: _item}) =>
-				handleUserListAction({actionType})
-			}
-			onClickEditButton={({item: _item}) =>
-				handleUserListAction({actionType: 'edit'})
-			}
-			hasPermission={hasPermission}
-			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
-			actionsModalSchema={{
-				closeIcon: true,
-				footer: (props) => (
-					<KbModalFooter
-						{...props}
-						modalSchema={{
-							...props.modalSchema,
-							submitLabel: t('submit'),
-							closeLabel: t('close'),
-							type: 'danger'
-						}}
-					/>
-				),
-				size: 'md'
-			}}
-		/>
+				onClickEditButton={({item: _item}) =>
+					handleUserListAction({actionType: 'edit'})
+				}
+				hasPermission={hasPermission}
+				isAllowedUserTypeToPerformAction={
+					isAllowedUserTypeToPerformAction
+				}
+				actionsModalSchema={{
+					closeIcon: true,
+					footer: (props) => (
+						<KbModalFooter
+							{...props}
+							modalSchema={{
+								...props.modalSchema,
+								submitLabel: t('submit'),
+								closeLabel: t('close'),
+								type: 'danger'
+							}}
+						/>
+					),
+					size: 'md'
+				}}
+			/>
+			<UserModal
+				opened={isEditModalOpen}
+				onClose={closeEditModal}
+				userId={user._id}
+			/>
+		</>
 	);
 };
 

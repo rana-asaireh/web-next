@@ -5,6 +5,7 @@ import {
 } from '@settings/_lib/models/settings.users.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationValues, useTranslations} from 'next-intl';
+import {useDisclosure} from '@mantine/hooks';
 
 export const useUsersListCardActions = ({
 	user
@@ -14,6 +15,8 @@ export const useUsersListCardActions = ({
 	const t = useTranslations('settings_users_list');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
+	const [isEditModalOpen, {open: openEditModal, close: closeEditModal}] =
+		useDisclosure(false);
 
 	const requiredPermissions = {
 		add:
@@ -32,7 +35,11 @@ export const useUsersListCardActions = ({
 	}: {
 		actionType: string;
 	}) => {
-		// TODO: Implement the action
+		if (_actionType === 'edit') {
+			openEditModal();
+
+			return;
+		}
 	};
 
 	const getModalTranslations = (key: string, values?: TranslationValues) => {
@@ -54,6 +61,8 @@ export const useUsersListCardActions = ({
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
 		handleUserListAction,
-		getModalTranslations
+		getModalTranslations,
+		isEditModalOpen,
+		closeEditModal
 	};
 };

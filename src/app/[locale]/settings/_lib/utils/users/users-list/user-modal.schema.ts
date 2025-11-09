@@ -1,0 +1,224 @@
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
+
+export const getUserModalBaseSchema = ({
+	t,
+	isEditMode,
+	isSiteManager
+}: {
+	t: ITranslateFunction;
+	isEditMode?: boolean;
+	isSiteManager?: boolean;
+}): InputSchema[] => {
+	type IOptionItem = {_id: string; name?: string};
+	const base: InputSchema[] = [
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'first_name',
+			label: t('modal_first_name_label'),
+			placeholder: t('modal_enter_placeholder'),
+			validations: [{rule: 'required'}],
+			columnsSpan: {base: 12, md: 6}
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'last_name',
+			label: t('modal_last_name_label'),
+			placeholder: t('modal_enter_placeholder'),
+			validations: [{rule: 'required'}],
+			columnsSpan: {base: 12, md: 6}
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'email',
+			label: t('modal_email_id_label'),
+			placeholder: t('modal_enter_placeholder'),
+			disabled: !!isEditMode,
+			validations: [{rule: 'required'}, {rule: 'email'}]
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'employee_number',
+			label: t('modal_employee_number_label'),
+			placeholder: t('modal_enter_placeholder')
+		},
+		{
+			inputType: INPUT_TYPE.PHONE,
+			name: 'phone_number',
+			label: t('modal_phone_number_label'),
+			placeholder: '+971'
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'job_title',
+			label: t('modal_job_title_label'),
+			placeholder: t('modal_enter_placeholder')
+		},
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'roles',
+			label: t('modal_select_role_label'),
+			placeholder: t('modal_select_placeholder'),
+			searchable: true,
+			multiselect: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER,
+				searchTermKey: 'name'
+			},
+			options: ({data}) =>
+				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
+					(item: IOptionItem) => ({
+						id: item?._id,
+						value: item?._id,
+						label: item?.name || item?._id
+					})
+				)
+		}
+	];
+
+	// Only show org structures when current user is not site manager
+	if (!isSiteManager) {
+		base.push({
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'admin_org_structures',
+			label: t('modal_select_organization_label'),
+			placeholder: t('modal_select_placeholder'),
+			searchable: true,
+			multiselect: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: USERS_SETTINGS_LINKS.GET_ORG_STRUCTURES_FOR_FILTER,
+				searchTermKey: 'name'
+			},
+			options: ({data}) =>
+				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
+					(item: IOptionItem) => ({
+						id: item?._id,
+						value: item?._id,
+						label: item?.name || item?._id
+					})
+				)
+		});
+	}
+
+	return base;
+};
+
+export const getHiringManagerConfigSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema[] => [
+	{
+		inputType: INPUT_TYPE.SWITCH,
+		name: 'can_request_job',
+		label: t('modal_request_job_label')
+	},
+	{
+		inputType: INPUT_TYPE.SWITCH,
+		name: 'can_receive_applicant',
+		label: t('modal_receive_applicant_label')
+	}
+];
+
+export const getConvertToAdminSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema => ({
+	inputType: INPUT_TYPE.SWITCH,
+	name: 'convert_internal_candidate',
+	label: t('convert_to_admin')
+});
+
+export const getDelegationSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema => ({
+	inputType: INPUT_TYPE.SWITCH,
+	name: 'is_delegated',
+	label: t('modal_delegate_label')
+});
+
+export const getDelegationFormSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema[] => {
+	type IOptionItem = {_id: string; name?: string; full_name?: string};
+
+	return [
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'delegation_roles',
+			label: t('modal_select_role_label'),
+			placeholder: t('modal_select_placeholder'),
+			searchable: true,
+			multiselect: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER,
+				searchTermKey: 'name'
+			},
+			options: ({data}) =>
+				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
+					(item: IOptionItem) => ({
+						id: item?._id,
+						value: item?._id,
+						label: item?.name || item?.full_name || item?._id
+					})
+				),
+			columnsSpan: {base: 12, md: 6}
+		},
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'delegation_delegatee',
+			label: t('modal_delegate_to_label'),
+			placeholder: t('modal_enter_placeholder'),
+			searchable: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: `${USERS_SETTINGS_LINKS.GET_USERS_LIST}?status=active`,
+				searchTermKey: 'name'
+			},
+			options: ({data}) =>
+				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
+					(item: IOptionItem) => ({
+						id: item?._id,
+						value: item?._id,
+						label: item?.full_name || item?.name || item?._id
+					})
+				),
+			columnsSpan: {base: 12, md: 6}
+		},
+		{
+			inputType: INPUT_TYPE.DATE_PICKER,
+			name: 'delegation_from',
+			label: t('modal_from_label'),
+			placeholder: t('modal_select_placeholder'),
+			columnsSpan: {base: 12, md: 6}
+		},
+		{
+			inputType: INPUT_TYPE.DATE_PICKER,
+			name: 'delegation_to',
+			label: t('modal_to_label'),
+			placeholder: t('modal_select_placeholder'),
+			columnsSpan: {base: 12, md: 6}
+		},
+		{
+			inputType: INPUT_TYPE.SWITCH,
+			name: 'delegation_not_specified',
+			label: t('modal_delegate_period_label'),
+			columnsSpan: {base: 12, md: 6}
+		}
+	];
+};

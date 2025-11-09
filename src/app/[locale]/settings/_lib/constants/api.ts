@@ -187,5 +187,8 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 export const USERS_SETTINGS_LINKS = {
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES_FOR_FILTER: '/roles?sort=fixed:-1',
-	GET_ORG_STRUCTURES_FOR_FILTER: '/org-structures/current-user'
+	GET_ORG_STRUCTURES_FOR_FILTER: '/org-structures/current-user',
+	CREATE_USER: '/admins',
+	UPDATE_USER: ({id}: {id: string}): string => `/admins/${id}`,
+	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate'
 };
