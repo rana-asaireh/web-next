@@ -9,7 +9,10 @@
 
 }
 .mantineTableThead{
-    height:50px ;
+    td{
+     padding-inline-start:0 ;
+
+    }
 }
 .mantineTableTh:first-child {
 	border-start-start-radius: var(--mantine-radius-md);
