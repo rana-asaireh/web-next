@@ -5,11 +5,15 @@ import {
 	IFetchOptions,
 	ITranslateFunction
 } from '@bloovo/web-core/models';
-import {isClient, setSessionStorage} from '@bloovo/web-core/utils';
+import {
+	isClient,
+	setSessionStorage,
+	showDangerToast
+} from '@bloovo/web-core/utils';
 import {isErrorExceptionApiPath} from '@errors/_lib/utils/general';
-import {removeUserDataFromStorage} from './client-storage-managment';
 import {useRouter} from 'next/navigation';
-import {clearGlobalSwrCache} from './swr';
+import {clearLoggedInUserData} from '@auth/_lib/utils/authorization-managment';
+import {getRouteWithLocale} from './general';
 
 export const redirectToErrorPage = ({
 	errorData,
@@ -24,7 +28,7 @@ export const redirectToErrorPage = ({
 		!isErrorExceptionApiPath({pathname: url}) &&
 		window.location.href !== ROUTES.NOT_FOUND;
 	if (shouldRedirectTo404) {
-		window.location.href = ROUTES.NOT_FOUND;
+		window.location.href = getRouteWithLocale({route: ROUTES.NOT_FOUND});
 	}
 };
 
@@ -56,7 +60,9 @@ export const handleBlobErrorResponse = async ({
 	const parsedMessage = JSON.parse(text) as {message?: string};
 	const message = parsedMessage?.message ?? t('api_error');
 
-	return message;
+	showDangerToast({message});
+
+	return Promise.reject(errorData);
 };
 
 /**
@@ -67,27 +73,30 @@ export const handleSessionError = async ({
 	message,
 	router,
 	pathname,
-	removeUserCookieFn
+	t
 }: {
 	message: string;
 	router: ReturnType<typeof useRouter>;
 	pathname: string;
-	removeUserCookieFn: () => Promise<void>;
+	t: ITranslateFunction;
 }): Promise<void> => {
 	setSessionStorage({
 		name: 'routeToRedirect',
 		value: `${pathname}${window.location.search}`
 	});
 
-	await removeUserCookieFn();
-	removeUserDataFromStorage();
-
-	window.addEventListener('unload', () => clearGlobalSwrCache());
+	await clearLoggedInUserData();
 
 	const params = new URLSearchParams();
 	if (message === 'session_interrupted')
 		params.set('isSessionInterrupted', 'true');
 	if (message === 'account_banned') params.set('isAccountBanned', 'true');
 
-	router.push(`${ROUTES.LOGIN}?${params.toString()}`);
+	showDangerToast({
+		message: t(message as string) || t('api_error')
+	});
+
+	setTimeout(async () => {
+		router.push(`${ROUTES.LOGIN}?${params.toString()}`);
+	}, 1500);
 };

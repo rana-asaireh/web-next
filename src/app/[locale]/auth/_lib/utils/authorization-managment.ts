@@ -34,11 +34,7 @@ export const logout = async (): Promise<void> => {
 	const {refreshToken, _id: userId} =
 		(await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({userId, refreshToken});
-	await removeUserCookie();
-	removeUserDataFromStorage();
-	window.addEventListener('unload', () => {
-		clearGlobalSwrCache();
-	});
+	await clearLoggedInUserData();
 	location.href = ANGULAR_ROUTES.AUTH;
 };
 
@@ -50,4 +46,12 @@ export const isAuthenticatedUser = ({
 	refreshToken?: string;
 }): boolean => {
 	return !!accessToken && !!refreshToken;
+};
+
+export const clearLoggedInUserData = async (): Promise<void> => {
+	await removeUserCookie();
+	removeUserDataFromStorage();
+	window.addEventListener('unload', () => {
+		clearGlobalSwrCache();
+	});
 };
