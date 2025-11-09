@@ -5,9 +5,12 @@ import {
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
+import {FunctionComponent} from 'react';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import AuditLogDateToFilter from '../../components/audit-log/audit-log-date-to-filter';
+import AuditLogDateFromFilter from '@settings/_lib/components/audit-log/audit-log-date-From-filter';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -49,6 +52,9 @@ export const getAuditLogFilterSchema = ({
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
 			placeholder: t('select_placeholder'),
+			component: AuditLogDateFromFilter as FunctionComponent<{
+				schema: InputSchema;
+			}>,
 			maxDate: new Date()
 		},
 		{
@@ -57,6 +63,9 @@ export const getAuditLogFilterSchema = ({
 				accordianLabel: 'date_to',
 				isFilterInput: true
 			},
+			component: AuditLogDateToFilter as FunctionComponent<{
+				schema: InputSchema;
+			}>,
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
@@ -71,7 +80,8 @@ export const getAuditLogFilterSchema = ({
 			},
 			inputType: INPUT_TYPE.CHECKBOX,
 			isFilterInput: true,
-			size: 'xs',
+			size: 'sm',
+			radius: 'sm',
 			multiple: true,
 			options: Object.values(AUDIT_ACTION_TYPE).map(
 				(actionType: string) => ({
