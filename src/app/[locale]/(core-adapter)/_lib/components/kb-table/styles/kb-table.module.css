@@ -6,8 +6,11 @@
 	);
 	font-size: var(--mantine-font-size-md);
 	font-weight: var(--mantine-font-weight-bold);
-}
 
+}
+.mantineTableThead{
+    height:50px ;
+}
 .mantineTableTh:first-child {
 	border-start-start-radius: var(--mantine-radius-md);
 }
