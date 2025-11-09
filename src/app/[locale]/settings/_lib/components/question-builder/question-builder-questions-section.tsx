@@ -1,32 +1,53 @@
 import {Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import React from 'react';
+import React, {memo} from 'react';
+import {Controller} from 'react-hook-form';
+import {
+	IQuestionBuilderQuestionsSectionProps,
+	IQuestionData
+} from '@settings/_lib/models/question-builder/question-builder.interface';
 import QuestionBuilderCounterSection from './question-builder-counter-section';
 import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
-import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 
-const QuestionBuilderQuestionsSection: React.FC = () => {
-	const t = useTranslations();
-	const {onIncrement, onDecrement, questionsFields, questionsCount} =
-		useQuestionBuilderForm();
+const QuestionBuilderQuestionsSection = ({
+	onIncrement,
+	onDecrement,
+	questionsFields,
+	initialQuestionsCount,
+	control
+}: IQuestionBuilderQuestionsSectionProps) => {
+	const t = useTranslations('question_builder');
 
 	return (
 		<Stack>
 			<Title order={6}>{t('questions')}</Title>
 			<QuestionBuilderCounterSection
-				initialCount={questionsCount}
+				initialCount={initialQuestionsCount}
 				onDecrement={onDecrement}
 				onIncrement={onIncrement}
 			/>
-			{questionsFields.map((field, index) => (
-				<QuestionBuilderInputBuilderSection
-					key={field.id}
-					questionBuilderIndex={index}
-					fieldNamePrefix={`questions.${index}`}
-				/>
-			))}
+			{questionsFields.map((field, index) => {
+				const {id, ...restField} = field as IQuestionData & {
+					id: string;
+				};
+
+				return (
+					<Controller
+						key={id}
+						name={`questions.${index}`}
+						control={control}
+						defaultValue={restField}
+						render={() => (
+							<QuestionBuilderInputBuilderSection
+								questionBuilderIndex={index}
+								fieldNamePrefix={`questions.${index}`}
+							/>
+						)}
+					/>
+				);
+			})}
 		</Stack>
 	);
 };
 
-export default QuestionBuilderQuestionsSection;
+export default memo(QuestionBuilderQuestionsSection);

@@ -72,27 +72,31 @@ export const getChoicesListSchema = ({
  */
 export const getInputBuilderLabelInputSchema = ({
 	name = 'label',
-	t
+	t,
+	fieldNamePrefix
 }: {
 	name?: string;
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name,
-		label: t('label'),
+		name: getPrefixedFieldName(name, fieldNamePrefix),
+		label: t('input_builder.label'),
 		inputType: INPUT_TYPE.TEXT_AREA,
 		validations: [{rule: 'required'}]
 	};
 };
 
 export const getPlaceholderSchema = ({
-	t
+	t,
+	fieldNamePrefix
 }: {
 	t: ITranslateFunction;
+	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name: 'placeholder',
-		label: t('placeholder'),
+		name: getPrefixedFieldName('placeholder', fieldNamePrefix),
+		label: t('input_builder.placeholder'),
 		inputType: INPUT_TYPE.TEXT
 	};
 };

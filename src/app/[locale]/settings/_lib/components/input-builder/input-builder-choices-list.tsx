@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, {ReactNode, useEffect} from 'react';
 import {useFieldArray, useFormContext} from 'react-hook-form';
 import {
 	getChoicesListSchema,
@@ -21,11 +21,19 @@ const InputBuilderChoicesList = ({
 	const {children} = choicesSchema;
 	const choiceOptionLabelSchema = {...children?.[0]};
 	const choiceOptionWithCommentSchema = {...children?.[1]};
+	const prefixedFieldName = getPrefixedFieldName('options', fieldNamePrefix);
 	const verticalSchema = getVerticalSchema({t, fieldNamePrefix});
 	const {fields, append, remove} = useFieldArray({
 		control,
-		name: getPrefixedFieldName('options', fieldNamePrefix)
+		name: prefixedFieldName
 	});
+
+	// if theres no default from API, append one empty choice by default
+	useEffect(() => {
+		if (fields.length === 0) {
+			append({option: '', with_comment: false});
+		}
+	}, [append, fields.length]);
 
 	return (
 		<Stack>
@@ -33,11 +41,11 @@ const InputBuilderChoicesList = ({
 			<KbInputsRenderer inputSchema={verticalSchema} />
 			<Stack gap="lg">
 				{fields.map((field, index) => {
-					const optionInputName = `${getPrefixedFieldName('options', fieldNamePrefix)}.${index}.option`;
-					const withCommentInputName = `${getPrefixedFieldName('options', fieldNamePrefix)}.${index}.with_comment`;
+					const optionInputName = `${prefixedFieldName}.${index}.option`;
+					const withCommentInputName = `${prefixedFieldName}.${index}.with_comment`;
 
 					return (
-						<Grid key={field.id} align="center" gutter="sm">
+						<Grid key={field.id} align="flex-start" gutter="sm">
 							<GridCol span="auto">
 								<KbInputsRenderer
 									inputSchema={{

@@ -100,16 +100,13 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputSchemaWithPrefix(
-							getInputBuilderLabelInputSchema({t}),
+						inputSchema: getInputBuilderLabelInputSchema({
+							t,
 							fieldNamePrefix
-						)
+						})
 					},
 					{
-						inputSchema: getInputSchemaWithPrefix(
-							getPlaceholderSchema({t}),
-							fieldNamePrefix
-						)
+						inputSchema: getPlaceholderSchema({t, fieldNamePrefix})
 					}
 				]
 			}
@@ -124,16 +121,16 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputSchemaWithPrefix(
-							getInputBuilderLabelInputSchema({t}),
+						inputSchema: getInputBuilderLabelInputSchema({
+							t,
 							fieldNamePrefix
-						)
+						})
 					}
 				]
 			},
 			{
 				baseComponent: InputBuilderChoicesList,
-				props: {
+				baseComponentProps: {
 					fieldNamePrefix
 				}
 			}
@@ -148,16 +145,16 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputSchemaWithPrefix(
-							getInputBuilderLabelInputSchema({t}),
+						inputSchema: getInputBuilderLabelInputSchema({
+							t,
 							fieldNamePrefix
-						)
+						})
 					}
 				]
 			},
 			{
 				baseComponent: InputBuilderChoicesList,
-				props: {
+				baseComponentProps: {
 					fieldNamePrefix
 				}
 			}

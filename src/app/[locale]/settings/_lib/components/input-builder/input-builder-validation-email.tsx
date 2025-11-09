@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, {memo, ReactNode} from 'react';
 import {
 	getIsEmailSchema,
 	getIsUniqueSchema
@@ -42,4 +42,4 @@ const InputBuilderValidationEmail = ({
 	);
 };
 
-export default InputBuilderValidationEmail;
+export default memo(InputBuilderValidationEmail);

@@ -9,11 +9,12 @@ import {IQuestionBuilderFormData} from '@settings/_lib/models/question-builder/q
 import {getNameInputSchema} from '@settings/_lib/utils/question-builder-schema';
 import {KbButton} from '@bloovo/web-core/ui';
 import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
+import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 
 const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 	editMode = false
 }) => {
-	const t = useTranslations();
+	const t = useTranslations('question_builder');
 
 	// Create form schema for name validation only
 	const nameSchema = getNameInputSchema({t});
@@ -27,8 +28,11 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 		shouldUnregister: true
 	});
 
+	const {onIncrement, onDecrement, questionsFields, initialQuestionsCount} =
+		useQuestionBuilderForm({control: methods.control});
+
 	const onSubmit = (data: IQuestionBuilderFormData) => {
-		alert(JSON.stringify(data, null, 2));
+		alert('Submitted Data: ' + JSON.stringify(data, null, 2));
 	};
 
 	return (
@@ -42,11 +46,17 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 						<QuestionBuilderNameInputSection editMode={editMode} />
 					</Grid.Col>
 					<Grid.Col span={{base: 12, md: 8}}>
-						<QuestionBuilderQuestionsSection />
+						<QuestionBuilderQuestionsSection
+							control={methods.control}
+							onIncrement={onIncrement}
+							onDecrement={onDecrement}
+							questionsFields={questionsFields}
+							initialQuestionsCount={initialQuestionsCount}
+						/>
 						<Flex mt="md" justify="flex-end">
 							<KbButton
 								schema={{
-									label: t('question_builder.submit'),
+									label: t('submit'),
 									type: 'submit',
 									fullWidth: false
 								}}

@@ -1,9 +1,9 @@
 import {Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import React from 'react';
+import React, {memo} from 'react';
 import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder-schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import InputBuilderForm from '../input-builder/input-builder-form';
+import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {IQuestionBuilderInputBuilderSectionProps} from '@settings/_lib/models/question-builder/question-builder.interface';
 
 const QuestionBuilderInputBuilderSection: React.FC<
@@ -30,4 +30,4 @@ const QuestionBuilderInputBuilderSection: React.FC<
 	);
 };
 
-export default QuestionBuilderInputBuilderSection;
+export default memo(QuestionBuilderInputBuilderSection);

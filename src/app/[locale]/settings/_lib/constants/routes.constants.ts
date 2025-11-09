@@ -212,7 +212,7 @@ export const THEME_SETTINGS_ROUTES = {
 };
 
 export const QUESTION_BUILDER_ROUTES = {
-	QUESTION_BUILDER_LIST: '/settings/question-builder/list',
+	QUESTION_BUILDER_LIST: '/settings/question-builder',
 	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
 	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
 };

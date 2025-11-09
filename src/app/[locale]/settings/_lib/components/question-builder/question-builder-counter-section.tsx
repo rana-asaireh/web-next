@@ -8,17 +8,28 @@ import {
 	useMantineTheme
 } from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import React from 'react';
+import React, {memo} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
 
 const QuestionBuilderCounterSection: React.FC<{
 	initialCount: number;
-	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
-	onDecrement: ({decrementHandler}: {decrementHandler: () => void}) => void;
+	onIncrement: ({
+		value,
+		incrementHandler
+	}: {
+		value: number;
+		incrementHandler: () => void;
+	}) => void;
+	onDecrement: ({
+		value,
+		decrementHandler
+	}: {
+		value: number;
+		decrementHandler: () => void;
+	}) => void;
 }> = ({initialCount, onIncrement, onDecrement}) => {
 	const t = useTranslations('question_builder');
-
 	const theme = useMantineTheme();
 	const {dir} = useDirection();
 	const isRTL = dir === 'rtl';
@@ -49,4 +60,4 @@ const QuestionBuilderCounterSection: React.FC<{
 	);
 };
 
-export default QuestionBuilderCounterSection;
+export default memo(QuestionBuilderCounterSection);

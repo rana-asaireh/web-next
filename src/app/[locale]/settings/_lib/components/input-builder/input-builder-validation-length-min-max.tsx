@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, {memo, ReactNode} from 'react';
 import {
 	getMinMaxLengthSchema,
 	getSliderInputSchema
@@ -30,4 +30,4 @@ const InputBuilderValidationLengthMinMax = ({
 	);
 };
 
-export default InputBuilderValidationLengthMinMax;
+export default memo(InputBuilderValidationLengthMinMax);

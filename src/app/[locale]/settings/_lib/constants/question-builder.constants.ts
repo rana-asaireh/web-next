@@ -6,13 +6,6 @@ export const DEFAULT_QUESTION: IQuestionData = {
 	label: '',
 	placeholder: '',
 	validations: {
-		exists: false,
-		isEmail: false,
-		isFloat: false,
-		isUnique: false,
-		pattern: '',
-		min: 0,
-		max: 0
-	},
-	options: [{option: '', with_comment: false}]
+		exists: false
+	}
 };

@@ -1,4 +1,5 @@
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {Control} from 'react-hook-form';
 
 /**
  * Interface for validation options within a question
@@ -45,11 +46,30 @@ export interface IQuestionBuilderFormData {
  * Interface for the question builder form hook return type
  */
 export interface IUseQuestionBuilderFormReturn {
-	handleSubmit: (data: IQuestionBuilderFormData) => void;
 	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
-	onDecrement: ({decrementHandler}: {decrementHandler: () => void}) => void;
+	onDecrement: ({
+		value,
+		decrementHandler
+	}: {
+		value: number;
+		decrementHandler: () => void;
+	}) => void;
 	questionsFields: Array<{id: string}>;
-	questionsCount: number;
+	initialQuestionsCount: number;
+}
+
+export interface IQuestionBuilderQuestionsSectionProps {
+	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
+	onDecrement: ({
+		value,
+		decrementHandler
+	}: {
+		value: number;
+		decrementHandler: () => void;
+	}) => void;
+	questionsFields: Array<{id: string}>;
+	initialQuestionsCount: number;
+	control: Control<IQuestionBuilderFormData>;
 }
 
 /**

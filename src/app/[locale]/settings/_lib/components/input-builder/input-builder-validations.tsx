@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, {ReactNode, useMemo} from 'react';
 import {getIsRequiredSchema} from '@settings/_lib/utils/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -10,7 +10,10 @@ const InputBuilderValidations = ({
 	fieldNamePrefix
 }: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const isRequiredSchema = getIsRequiredSchema({t, fieldNamePrefix});
+	const isRequiredSchema = useMemo(
+		() => getIsRequiredSchema({t, fieldNamePrefix}),
+		[t, fieldNamePrefix]
+	);
 
 	return (
 		<Stack gap="sm">
