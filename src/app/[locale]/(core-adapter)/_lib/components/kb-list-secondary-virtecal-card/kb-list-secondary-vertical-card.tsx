@@ -1,5 +1,5 @@
 import {
-	IKbListSecondaryVerticalCardActions,
+	IKbListSecondaryVerticalCard,
 	KbListSecondaryVerticalCard as KbListSecondaryVerticalCardCore
 } from '@bloovo/web-core/ui';
 import React from 'react';
@@ -59,7 +59,7 @@ export const KbListSecondaryVerticalCard = ({
 	onClickPreviewButton,
 	itemTitle
 }: Omit<
-	IKbListSecondaryVerticalCardActions,
+	IKbListSecondaryVerticalCard,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction'
 >): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} =

@@ -54,7 +54,8 @@ export const RoutingDocsList = (): React.ReactElement => {
 							item={{
 								...doc,
 								canDeleted: !doc?.deleted,
-								canRestore: doc?.deleted
+								canRestore: doc?.deleted,
+								canPreview: true
 							}}
 							key={doc._id}
 							allowedUserTypes={[]}
