@@ -42,7 +42,7 @@ export const getInputTypeDropdownSchema = ({
 export const getChoicesListSchema = ({
 	t
 }: {
-	t: ITranslateFunction;
+	t?: ITranslateFunction;
 }): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.COMPOSITE,
@@ -55,7 +55,7 @@ export const getChoicesListSchema = ({
 			},
 			{
 				name: 'with_comment',
-				label: t('with_comment'),
+				...(t && {label: t('with_comment')}),
 				inputType: INPUT_TYPE.SWITCH,
 				size: 'xs'
 			}
@@ -262,4 +262,30 @@ export const getOptionsFromInputBuilderSchema = ({
 		value: key,
 		label: t(key)
 	}));
+};
+
+export const getQuestionsBuilderValidationsSchema = (): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.COMPOSITE,
+			name: 'questions',
+			children: [
+				{
+					name: 'label',
+					validations: [{rule: 'required'}]
+				},
+				{
+					name: 'type',
+					validations: [{rule: 'required'}]
+				},
+				{
+					...getChoicesListSchema({})
+				}
+			]
+		},
+		{
+			name: 'name',
+			validations: [{rule: 'required'}]
+		}
+	];
 };

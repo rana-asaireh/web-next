@@ -54,8 +54,14 @@ export interface IUseQuestionBuilderFormReturn {
 		value: number;
 		decrementHandler: () => void;
 	}) => void;
+	createNewQuestion: ({
+		formValues
+	}: {
+		formValues: IQuestionBuilderFormData;
+	}) => Promise<void>;
 	questionsFields: Array<{id: string}>;
 	initialQuestionsCount: number;
+	loading: boolean;
 }
 
 export interface IQuestionBuilderQuestionsSectionProps {

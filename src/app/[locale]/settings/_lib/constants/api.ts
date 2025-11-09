@@ -183,3 +183,11 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`
 };
+
+export const QUESTION_BUILDER_API = {
+	GET_ALL: '/questionnaires',
+	CREATE: '/questionnaires',
+	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
+	UPDATE: (id: string): string => `/questionnaires/${id}`,
+	DELETE: (id: string): string => `/questionnaires/${id}`
+};

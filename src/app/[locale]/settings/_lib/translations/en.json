@@ -201,6 +201,8 @@
 		"number_of_questions":"Number of Questions",
 		"question_no":"Question {number}",
 		"name":"Name",
-		"submit":"Submit Question Builder"
+		"submit":"Submit",
+		"questionnaire_added_successfully": "New Questionnaire Added Successfully",
+        "questionnaire_updated_successfully": "Questionnaire Updated Successfully"
 	}
 }

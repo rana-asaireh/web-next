@@ -191,12 +191,15 @@
 		"submit": "إرسال"
 	},
 	"question_builder": {
-		"edit_question_builder":"تحديث الاسئلة",
-		"create_question_builder":"إنشاء مجموعة اسئلة جديدة",
-		"questions":"الأسئلة",
-		"number_of_questions":"عدد الأسئلة",
-		"question_no":"السؤال {number}",
-		"name":"الاسم",
-		"submit":"إرسال الاستبيان"
+		"edit_question_builder": "تحديث الاسئلة",
+		"create_question_builder": "إنشاء مجموعة اسئلة جديدة",
+		"questions": "الأسئلة",
+		"number_of_questions": "عدد الأسئلة",
+		"question_no": "السؤال {number}",
+		"name": "الاسم",
+		"submit": "انشاء",
+		"update_question": "تحديث",
+		"questionnaire_added_successfully": "تم اضافة مجموعة اسئلة بنجاح!",
+		"questionnaire_updated_successfully": "تم تحديث مجموعة الاسئلة بنجاح!"
 	}
 }

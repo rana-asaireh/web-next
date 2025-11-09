@@ -6,21 +6,18 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import QuestionBuilderQuestionsSection from './question-builder-questions-section';
 import {IQuestionBuilderFormData} from '@settings/_lib/models/question-builder/question-builder.interface';
-import {getNameInputSchema} from '@settings/_lib/utils/question-builder-schema';
 import {KbButton} from '@bloovo/web-core/ui';
 import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/input-builder-schema';
 
 const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 	editMode = false
 }) => {
 	const t = useTranslations('question_builder');
-
-	// Create form schema for name validation only
-	const nameSchema = getNameInputSchema({t});
-
 	const methods = useZodForm<IQuestionBuilderFormData>({
-		inputSchema: [nameSchema],
+		inputSchema: [...getQuestionsBuilderValidationsSchema()],
 		defaultValues: {
 			name: '',
 			questions: [DEFAULT_QUESTION]
@@ -28,16 +25,22 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 		shouldUnregister: true
 	});
 
-	const {onIncrement, onDecrement, questionsFields, initialQuestionsCount} =
-		useQuestionBuilderForm({control: methods.control});
+	const {
+		onIncrement,
+		onDecrement,
+		createNewQuestion,
+		questionsFields,
+		initialQuestionsCount,
+		loading
+	} = useQuestionBuilderForm({control: methods.control});
 
-	const onSubmit = (data: IQuestionBuilderFormData) => {
-		alert('Submitted Data: ' + JSON.stringify(data, null, 2));
+	const onSubmit = async (data: IQuestionBuilderFormData) => {
+		await createNewQuestion({formValues: data});
 	};
 
 	return (
 		<FormProvider {...methods}>
-			<form onSubmit={methods.handleSubmit(onSubmit)}>
+			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Grid>
 					<Grid.Col
 						span={{base: 12, md: 4}}
@@ -58,7 +61,8 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 								schema={{
 									label: t('submit'),
 									type: 'submit',
-									fullWidth: false
+									fullWidth: false,
+									loading
 								}}
 							/>
 						</Flex>

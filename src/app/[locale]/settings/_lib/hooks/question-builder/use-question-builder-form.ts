@@ -1,4 +1,4 @@
-import {useMemo} from 'react';
+import {useMemo, useState} from 'react';
 import {Control, useFieldArray} from 'react-hook-form';
 import {useDebouncedCallback} from '@mantine/hooks';
 import {
@@ -6,7 +6,11 @@ import {
 	IUseQuestionBuilderFormReturn
 } from '@settings/_lib/models/question-builder/question-builder.interface';
 import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
-import {DEBOUNCE_TIME_VALUE} from '@bloovo/web-core/constants';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {QUESTION_BUILDER_API} from '@settings/_lib/constants/api';
+import {Errors} from '@bloovo/web-core/models';
+import {useError} from '@bloovo/web-core/hooks';
+import {useTranslations} from 'next-intl';
 
 /**
  * useQuestionBuilderForm
@@ -21,15 +25,41 @@ export const useQuestionBuilderForm = ({
 		control,
 		name: 'questions'
 	});
+	const [loading, setLoading] = useState(false);
+	const t = useTranslations('question_builder');
 
+	const {setErrors} = useError();
 	// Handle incrementing questions count
 	const onIncrement = useDebouncedCallback(
 		({incrementHandler}: {incrementHandler: () => void}) => {
 			append(DEFAULT_QUESTION);
 			incrementHandler();
 		},
-		DEBOUNCE_TIME_VALUE
+		250
 	);
+
+	const createNewQuestion = async ({
+		formValues
+	}: {
+		formValues: IQuestionBuilderFormData;
+	}) => {
+		try {
+			setLoading(true);
+			await kbFetch(QUESTION_BUILDER_API.CREATE, {
+				method: 'POST',
+				body: JSON.stringify(formValues)
+			});
+
+			//TODO: Do revalidation for the list and then Redirect to question list
+			showSuccessToast({
+				message: t('questionnaire_added_successfully')
+			});
+		} catch (error) {
+			setErrors(error as Errors);
+		} finally {
+			setLoading(false);
+		}
+	};
 
 	// Handle decrementing questions count
 	const onDecrement = useDebouncedCallback(
@@ -46,7 +76,7 @@ export const useQuestionBuilderForm = ({
 				decrementHandler();
 			}
 		},
-		DEBOUNCE_TIME_VALUE
+		250
 	);
 
 	// we only need initialQuestionsCount one time here
@@ -57,6 +87,8 @@ export const useQuestionBuilderForm = ({
 		onIncrement,
 		onDecrement,
 		questionsFields: fields,
-		initialQuestionsCount
+		initialQuestionsCount,
+		loading,
+		createNewQuestion
 	};
 };
