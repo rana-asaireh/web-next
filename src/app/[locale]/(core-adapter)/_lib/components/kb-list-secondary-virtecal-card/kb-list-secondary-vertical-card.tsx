@@ -1,5 +1,5 @@
 import {
-	IKbListSecondaryVerticalCardActions,
+	IKbListSecondaryVerticalCard,
 	KbListSecondaryVerticalCard as KbListSecondaryVerticalCardCore
 } from '@bloovo/web-core/ui';
 import React from 'react';
@@ -8,7 +8,7 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
 import imageSrc from '@public/images/offer-letter.png';
 
 /**
- * KbListSecondaryCard component renders a secondary card for knowledge base list items.
+ * KbListSecondaryVerticalCard component renders a secondary card as vertical  for knowledge base list items.
  * This component wraps the core KbListSecondaryCard component with custom styling and configuration.
  *
  * @component
@@ -57,7 +57,7 @@ export const KbListSecondaryVerticalCard = ({
 	titleSchema,
 	subTitleSchema
 }: Omit<
-	IKbListSecondaryVerticalCardActions,
+	IKbListSecondaryVerticalCard,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction'
 >): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
