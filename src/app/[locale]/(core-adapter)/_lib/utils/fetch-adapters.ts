@@ -32,17 +32,17 @@ export const redirectToErrorPage = ({
 	}
 };
 
-export const handleUnauthorizedResponse = async <T>({
+export const handleUnauthorizedResponse = async ({
 	fetchUrl,
 	fetchOptions
 }: {
 	fetchUrl: string;
 	fetchOptions: IFetchOptions;
-}): Promise<T> => {
+}): Promise<never> => {
 	return (await refreshTokenSendFetchRequest({
 		fetchUrl,
 		fetchOptions
-	})) as T;
+	})) as never;
 };
 
 /**
@@ -87,16 +87,14 @@ export const handleSessionError = async ({
 
 	await clearLoggedInUserData();
 
+	showDangerToast({
+		message: t(message) || t('api_error')
+	});
+
 	const params = new URLSearchParams();
 	if (message === 'session_interrupted')
 		params.set('isSessionInterrupted', 'true');
 	if (message === 'account_banned') params.set('isAccountBanned', 'true');
 
-	showDangerToast({
-		message: t(message as string) || t('api_error')
-	});
-
-	setTimeout(async () => {
-		router.push(`${ROUTES.LOGIN}?${params.toString()}`);
-	}, 1500);
+	router.push(`${ROUTES.LOGIN}?${params.toString()}`);
 };

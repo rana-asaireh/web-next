@@ -51,39 +51,37 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 				} = (errorData as IErrorDataResponse) || {};
 				const statusCode = status_code || status;
 				const message = errMessage || t('api_error');
+				const isGeneralError = GENERAL_ERRORS.includes(
+					message as string
+				);
 
 				// 1. Handle Blob responses (e.g., file downloads returning errors)
 				if (errorData instanceof Blob) {
 					await handleBlobErrorResponse({errorData, t});
 				}
-
 				// 2. Handle offline errors
-				if (!navigator.onLine) {
+				else if (!navigator.onLine) {
 					showDangerToast({
 						message: t('offline_error')
 					});
 
 					return Promise.reject(errorData);
 				}
-
 				// 3. Handle unauthorized (401)
-				if (
+				else if (
 					statusCode === HttpResponseStatus.NOT_AUTHORIZED &&
 					!apiPrefix
 				) {
-					return handleUnauthorizedResponse({
+					return await handleUnauthorizedResponse({
 						fetchUrl,
 						fetchOptions
-					}) as Promise<never>;
+					});
 				}
-
 				// 4. Handle session/authentication related errors
-				const isGeneralError = GENERAL_ERRORS.includes(
-					message as string
-				);
-				if (isGeneralError) {
-					if (isHandlingSessionError)
+				else if (isGeneralError) {
+					if (isHandlingSessionError) {
 						return Promise.reject(errorData);
+					}
 					isHandlingSessionError = true;
 
 					await handleSessionError({
@@ -95,9 +93,8 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					return Promise.reject(errorData);
 				}
-
 				// 5. Handle 404 not found
-				if (
+				else if (
 					statusCode === HttpResponseStatus.NOT_FOUND &&
 					isClient &&
 					!isErrorExceptionApiPath({pathname: url})
@@ -109,21 +106,26 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					return Promise.reject(errorData);
 				}
-
 				// 6. Handle structured validation errors
-				if (statusCode === HttpResponseStatus.INPUT_VALIDATION_ERROR) {
+				else if (
+					statusCode === HttpResponseStatus.INPUT_VALIDATION_ERROR
+				) {
 					const {errors} = convertApiErrorToInputError(
 						errorData as IFieldError
 					) as Errors;
 
 					return Promise.reject(new Errors({errors}));
 				}
-
 				// 7. General fallback API error
-				showDangerToast({
-					message: message as string
-				});
+				else {
+					showDangerToast({
+						message: message as string
+					});
 
+					return Promise.reject(errorData);
+				}
+
+				// 8. (Failsafe for TypeScript) — should never actually run
 				return Promise.reject(errorData);
 			}
 		);
