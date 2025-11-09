@@ -214,6 +214,7 @@
 		"not_available":"N/A",
 		"user_roles_title":"User Roles Title",
 		"org_structures_title":"Organization Structures",
-		"no_organization_structure_assigned":"No organization structure assigned"
+		"no_organization_structure_assigned":"No organization structure assigned",
+		"export_to_excel_success_message":"Generating report is in progress, It will be send to your email"
 	}
 }

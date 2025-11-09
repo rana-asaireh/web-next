@@ -5,12 +5,13 @@ import {
 } from '@bloovo/web-core/utils';
 import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
+import {useTranslations} from 'next-intl';
 
 export const useUsersListActions = (): {
 	handleExportUsersListToExcel: () => void;
 } => {
 	const searchParams = useSearchParams();
-
+	const t = useTranslations('settings_users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
 
 	if (searchParams) {
@@ -40,7 +41,8 @@ export const useUsersListActions = (): {
 			method: 'GET'
 		});
 
-		if (message) showSuccessToast({message});
+		if (message)
+			showSuccessToast({message: t('export_to_excel_success_message')});
 	};
 
 	return {
