@@ -12,7 +12,6 @@ import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {CURRENT_USER_APIS} from '../constants/apis';
 import {IUseCurrentUserReturn} from '../models/user.interface';
 import {usePathname} from 'next/navigation';
-import {ROUTES} from '@/app/[locale]/auth/_lib/constants/routes.constants';
 
 /**
  * WARNING: This hook Should only use in current-user-provider
@@ -75,12 +74,6 @@ export const useCurrentUser = (): IUseCurrentUserReturn => {
 	}, [currentUser?.user]);
 
 	useEffect(() => {
-		if (pathname.includes(ROUTES.LOGIN)) {
-			setUserLightData(undefined);
-			setLoadingLightData(false);
-
-			return;
-		}
 		if (!userLightData?.accessToken) fetchUserLightData();
 	}, [pathname, userLightData?.accessToken]);
 

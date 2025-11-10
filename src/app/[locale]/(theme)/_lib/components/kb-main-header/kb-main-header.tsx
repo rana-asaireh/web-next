@@ -19,8 +19,8 @@ const KbMainHeader = ({
 	opened?: boolean;
 	toggle?: () => void;
 }): ReactNode => {
-	const {userLightData, loading} = useCurrentUserContext();
-	const accessToken = !!userLightData?.accessToken;
+	const {userFullData, loading} = useCurrentUserContext();
+	const accessToken = !!userFullData?.accessToken;
 	const router = useRouter();
 
 	return (
