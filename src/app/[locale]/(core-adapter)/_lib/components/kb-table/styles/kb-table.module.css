@@ -8,12 +8,7 @@
     font-weight: var(--mantine-font-weight-bold);
     padding: 15px;
 }
-.mantineTableThead{
-    td{
-        padding-inline-start:0 ;
 
-    }
-}
 .mantineTableTh:first-child {
     border-start-start-radius: var(--mantine-radius-md);
 }
