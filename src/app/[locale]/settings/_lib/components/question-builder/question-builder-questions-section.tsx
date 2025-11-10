@@ -1,4 +1,4 @@
-import {Stack, Title} from '@mantine/core';
+import {Box, Flex, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {Controller} from 'react-hook-form';
@@ -6,6 +6,7 @@ import {IQuestionBuilderQuestionsSectionProps} from '@settings/_lib/models/quest
 import QuestionBuilderCounterSection from './question-builder-counter-section';
 import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {KbBack} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back/kb-back';
 
 const QuestionBuilderQuestionsSection = ({
 	onIncrement,
@@ -18,7 +19,13 @@ const QuestionBuilderQuestionsSection = ({
 
 	return (
 		<Stack>
-			<Title order={6}>{t('questions')}</Title>
+			<Flex align="center" justify="space-between">
+				<Title order={6}>{t('questions')}</Title>
+				{/* TODO: TO BE CHANGE PATH  */}
+				<Box visibleFrom="md">
+					<KbBack route="/admin/job-question-builder/" />
+				</Box>
+			</Flex>
 			<QuestionBuilderCounterSection
 				initialCount={initialQuestionsCount}
 				onDecrement={onDecrement}
