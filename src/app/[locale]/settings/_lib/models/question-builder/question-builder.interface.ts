@@ -110,3 +110,21 @@ export interface IQuestionBuilderFormPayload {
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IQuestionBuilderFormFormattedPayload
 	extends Pick<IQuestionBuilder, 'name' | 'questions'> {}
+
+export interface IQuestionBuilderCounterSectionProps {
+	initialCount: number;
+	onIncrement: ({
+		value,
+		incrementHandler
+	}: {
+		value: number;
+		incrementHandler: () => void;
+	}) => void;
+	onDecrement: ({
+		value,
+		decrementHandler
+	}: {
+		value: number;
+		decrementHandler: () => void;
+	}) => void;
+}
