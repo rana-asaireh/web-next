@@ -1,16 +1,14 @@
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
 	InputSchema,
 	TranslationFunction,
 	IKbTableHead
 } from '@bloovo/web-core/ui';
-import {FunctionComponent} from 'react';
+
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import AuditLogDateToFilter from '../../components/audit-log/audit-log-date-to-filter';
-import AuditLogDateFromFilter from '@settings/_lib/components/audit-log/audit-log-date-From-filter';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -46,26 +44,32 @@ export const getAuditLogFilterSchema = ({
 			name: 'date_from',
 			filterConfig: {
 				accordianLabel: 'date_from',
-				isFilterInput: true
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'date_to'}
+					}
+				]
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
 			placeholder: t('select_placeholder'),
-			component: AuditLogDateFromFilter as FunctionComponent<{
-				schema: InputSchema;
-			}>,
 			maxDate: new Date()
 		},
 		{
 			name: 'date_to',
 			filterConfig: {
 				accordianLabel: 'date_to',
-				isFilterInput: true
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'date_from'}
+					}
+				]
 			},
-			component: AuditLogDateToFilter as FunctionComponent<{
-				schema: InputSchema;
-			}>,
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
