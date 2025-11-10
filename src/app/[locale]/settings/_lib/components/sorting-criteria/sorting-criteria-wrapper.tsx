@@ -14,8 +14,8 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	const inputSchema = getInputSchemaListItem({t});
 	const {
 		selectedSortingCriteria,
-		showTotalMessage,
-		setShowTotalMessage,
+		setShowTotalPercentMessage,
+		showTotalPercentMessage,
 		sortingCriteria
 	} = useSortingCriteriaList();
 	const methodsListForm = useZodForm<ISortingCriteriaSubmitData>({
@@ -27,7 +27,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	});
 	useEffect(() => {
 		methodsListForm.reset({});
-		selectedSortingCriteria?.map((item) => {
+		selectedSortingCriteria?.forEach((item) => {
 			append({name: item.name, percent: item.percent});
 		});
 	}, [append, methodsListForm, selectedSortingCriteria]);
@@ -42,17 +42,17 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 		});
 
 		if (total != 100) {
-			setShowTotalMessage(true);
+			setShowTotalPercentMessage(true);
 		} else {
-			setShowTotalMessage(false);
+			setShowTotalPercentMessage(false);
 		}
-	}, [methodsListForm, fields, setShowTotalMessage]);
+	}, [methodsListForm, fields, setShowTotalPercentMessage]);
 
 	return (
 		<Grid gutter="lg" h="100vh">
 			<AddCriteriaItem
 				appendItem={append}
-				showTotalMessage={showTotalMessage}
+				showTotalPercentMessage={showTotalPercentMessage}
 				fields={fields}
 				sortingCriteria={sortingCriteria}
 			/>
@@ -61,6 +61,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 					fields={fields}
 					methodsListForm={methodsListForm}
 					remove={remove}
+					showTotalPercentMessage={showTotalPercentMessage}
 				/>
 			)}
 		</Grid>

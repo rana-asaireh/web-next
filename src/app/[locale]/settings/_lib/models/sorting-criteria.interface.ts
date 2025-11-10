@@ -17,17 +17,16 @@ export interface ISortingCriteriaSubmitData {
 	criteria: ISortingCriteriaItem[];
 }
 export interface ISortingCriteriaListReturns {
-	setShowTotalMessage: Dispatch<SetStateAction<boolean>>;
-	showTotalMessage: boolean;
+	setShowTotalPercentMessage: Dispatch<SetStateAction<boolean>>;
+	showTotalPercentMessage: boolean;
 	onSubmitList: SubmitHandler<ISortingCriteriaSubmitData>;
 	isLoading: boolean;
 	selectedSortingCriteria?: ISortingCriteriaItem[];
 	sortingCriteria?: ISortingCriteriaItem[];
-	error: Error | null;
 }
 export interface ISortingCriteriaItemProps {
 	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
-	showTotalMessage: boolean;
+	showTotalPercentMessage: boolean;
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
 	sortingCriteria?: ISortingCriteriaItem[];
 }
@@ -50,4 +49,5 @@ export interface ISelectedSortingCriteriasListProps {
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
 	remove: UseFieldArrayRemove;
 	methodsListForm: UseFormReturn<ISortingCriteriaSubmitData>;
+	showTotalPercentMessage: boolean;
 }

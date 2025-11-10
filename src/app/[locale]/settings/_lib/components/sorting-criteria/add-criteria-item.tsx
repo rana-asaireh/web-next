@@ -15,7 +15,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 
 export const AddCriteriaItem = ({
 	appendItem,
-	showTotalMessage,
+	showTotalPercentMessage,
 	fields,
 	sortingCriteria
 }: ISortingCriteriaItemProps): React.ReactElement => {
@@ -55,27 +55,19 @@ export const AddCriteriaItem = ({
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(handleSubmit)}>
 						<Flex gap="md" direction="column">
-							{inputSchema?.map(
-								({component: Component, ...schema}) => (
-									<GridCol key={schema.name} m={0} p={0}>
-										{Component ? (
-											<Component schema={schema} />
-										) : (
-											<KbInputsRenderer
-												inputSchema={schema}
-											/>
-										)}
-									</GridCol>
-								)
-							)}
-							{showTotalMessage && (
+							{inputSchema?.map(({...schema}) => (
+								<GridCol key={schema.name} m={0} p={0}>
+									<KbInputsRenderer inputSchema={schema} />
+								</GridCol>
+							))}
+							{showTotalPercentMessage && (
 								<Typography
 									bg="warning.9"
 									p="md"
 									mt="md"
 									bdrs="md"
 									c="warning.5"
-									fz="sm"
+									fz="md"
 								>
 									{t('total_percentage_should_equal_100')}
 								</Typography>
@@ -87,8 +79,9 @@ export const AddCriteriaItem = ({
 									schema={{
 										label: t('add'),
 										type: 'submit',
-										fullWidth: true,
-										disabled: !methods.formState.isValid
+										disabled:
+											!methods.formState.isValid ||
+											showTotalPercentMessage
 									}}
 								/>
 							</KbProtected>

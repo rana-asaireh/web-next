@@ -13,12 +13,9 @@ export const isAllowedToAccessSortingCriteria = ({
 	user: IUserFullData;
 }): boolean => {
 	if (user) {
-		const {isVisible} =
-			SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage(
-				{user}
-			) || {};
-
-		return !!isVisible;
+		return SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage(
+			{user}
+		);
 	}
 
 	return false;
