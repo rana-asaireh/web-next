@@ -211,6 +211,7 @@
 		"user_roles_title":"أدوار المستخدم",
 		"org_structures_title":"الهياكل التنظيمية",
 		"no_organization_structure_assigned":"لا يوجد هيكل تنظيمي",
+		"export_to_excel_success_message":"جاري إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
 		"modal_first_name_label":"الاسم الأول",
 		"modal_last_name_label":"اسم العائلة",
 		"modal_email_id_label":"البريد الإلكتروني",

@@ -10,11 +10,13 @@ import {
 } from '@settings/_lib/utils/users/users-list/user-lists-headers-buttons.schema';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
+import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
 import UserModal from '@users/_lib/components/users-list/user-modal';
 
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('settings_users_list');
+	const {handleExportUsersListToExcel} = useUsersListActions();
 	const [opened, {open, close}] = useDisclosure(false);
 
 	return (
@@ -48,6 +50,7 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 							fullWidth: isMediumScreen
 						})}
 					/>
+					onClick={handleExportUsersListToExcel}
 				</Box>
 				<KbButton
 					schema={getAddNewUsersListButtonSchema({
