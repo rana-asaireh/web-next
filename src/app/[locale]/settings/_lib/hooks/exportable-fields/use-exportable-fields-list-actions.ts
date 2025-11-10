@@ -46,7 +46,7 @@ export const useExportableFieldsListActions = ({
 		);
 	}, [watchedValues]);
 
-	/** Separate counts for each side */
+	/** set boolean flags for selected items in the included list & excluded list */
 	const hasSelectedIncluded = useMemo(
 		() => includedList.some((item) => selectedIds.has(item._id)),
 		[selectedIds, includedList]
@@ -75,8 +75,8 @@ export const useExportableFieldsListActions = ({
 			switch (type) {
 				case 'EXCLUDE_ALL':
 					nextExcluded = [...includedList, ...excludedList].map(
-						(i) => ({
-							...i,
+						(item) => ({
+							...item,
 							is_exportable: false
 						})
 					);
@@ -84,8 +84,8 @@ export const useExportableFieldsListActions = ({
 
 				case 'INCLUDE_ALL':
 					nextIncluded = [...includedList, ...excludedList].map(
-						(i) => ({
-							...i,
+						(item) => ({
+							...item,
 							is_exportable: true
 						})
 					);
