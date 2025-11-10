@@ -16,12 +16,16 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/input-builder-schema';
 import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder.util';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 	questionsData
 }) => {
 	const isEditMode = !!questionsData?._id;
 	const t = useTranslations('question_builder');
+	const {userFullData} = useCurrentUserContext();
 	const methods = useZodForm<IQuestionBuilderFormData>({
 		inputSchema: [...getQuestionsBuilderValidationsSchema()],
 		defaultValues: questionsData
@@ -65,16 +69,26 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 							initialQuestionsCount={initialQuestionsCount}
 						/>
 						<Flex mt="md" justify="flex-end">
-							<KbButton
-								schema={{
-									label: isEditMode
-										? t('update')
-										: t('submit'),
-									type: 'submit',
-									fullWidth: false,
-									loading: isLoading
-								}}
-							/>
+							<KbProtected
+								{...(isEditMode
+									? QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder(
+										{user: userFullData!}
+									)
+									: QUESTIONS_BUILDER_PERMISSIONS.canCreateQuestionsBuilder(
+										{user: userFullData!}
+									))}
+							>
+								<KbButton
+									schema={{
+										label: isEditMode
+											? t('update')
+											: t('submit'),
+										type: 'submit',
+										fullWidth: false,
+										loading: isLoading
+									}}
+								/>
+							</KbProtected>
 						</Flex>
 					</Grid.Col>
 				</Grid>
