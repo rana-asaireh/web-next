@@ -5,7 +5,7 @@ import {Grid} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useUserModal} from '@settings/_lib/hooks/use-user-modal';
+import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {IUseUserModalReturn} from '@/app/[locale]/settings/_lib/models/settings.users.interface';
 import {BaseFields} from './base-fields';
