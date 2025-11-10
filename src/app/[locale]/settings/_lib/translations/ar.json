@@ -189,5 +189,15 @@
 		"insert_choice": "إدراج خيار",
 		"enter": "ادخل",
 		"submit": "إرسال"
+	},
+	"job_vacancy_requisition": {
+		"job_vacancy_requisition": "طلب شاغر وظيفي",
+		"org_structure_based": "الهيكل التنظيمي",
+		"fixed_based": "هيكل ثابت",
+		"job_requisition_modal_content": "هل تريد إضافة اعتماد نهائي على الهيكل المحدد مسبقًا؟",
+		"confirmation": "تأكيد",
+		"yes": "نعم",
+		"no": "لا",
+		"update_msg": "تم تحديث الطلب بنجاح!"
 	}
 }

@@ -7,7 +7,8 @@ import {
 	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
-	THEME_SETTINGS_ROUTES
+	THEME_SETTINGS_ROUTES,
+	JOB_VACANCY_REQUISITION_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -25,6 +26,7 @@ import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-wit
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
+import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -60,5 +62,11 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
-		isAllowedToAccessCreateQuestionBuilder({user})
+		isAllowedToAccessCreateQuestionBuilder({user}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (
+		user: IUserFullData
+	) => isAllowedToAccessJobVacancyRequisition({user}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (
+		user: IUserFullData
+	) => isAllowedToAccessJobVacancyRequisition({user})
 };

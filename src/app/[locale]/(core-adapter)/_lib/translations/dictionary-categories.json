@@ -175,6 +175,17 @@
                     "name": "Branding Theme Settings"
                 }
             }
+        },
+        {
+            "key": "job_vacancy_requisition",
+            "translations": {
+                "AR": {
+                    "name": "طلب شاغر وظيفي"
+                },
+                "EN": {
+                    "name": "Job Vacancy Requisition"
+                }
+            }
         }
 	]
 }

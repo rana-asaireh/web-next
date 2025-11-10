@@ -31,3 +31,8 @@ export const ROLE_ICON_MAP: Record<string, FC> = {
 	'ri-user-received-2-fill': IconUserQuestion,
 	'ri-user-add-fill': IconUserPlus
 };
+
+export const REQUISITION_SETTINGS_STRUCTURE_TYPE = [
+	{type: 'org', translationKey: 'org_structure_based'},
+	{type: 'fixed', translationKey: 'fixed_based'}
+];

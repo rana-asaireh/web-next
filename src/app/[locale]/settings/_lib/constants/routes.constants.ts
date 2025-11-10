@@ -9,7 +9,8 @@ export const SETTINGS_ROUTES = {
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
 	USER_ROLES: '/settings/roles',
-	QUESTION_BUILDER: '/settings/question-builder'
+	QUESTION_BUILDER: '/settings/question-builder',
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition'
 };
 
 export const LOOKUPS = {
@@ -209,4 +210,10 @@ export const THEME_SETTINGS_ROUTES = {
 	//TODO: to be changed after implement social media page
 	WEBSITE_SOCIAL_MEDIA:
 		'/admin/settings/theme?selected_tab=website_social_media'
+};
+
+export const JOB_VACANCY_REQUISITION_ROUTES = {
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_APPROVERS:
+		'/settings/job-vacancy-requisition/[structureType]'
 };

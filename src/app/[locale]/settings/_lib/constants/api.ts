@@ -183,3 +183,7 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`
 };
+
+export const JOB_VACANCY_REQUISITION_API_LINKS = {
+	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy'
+};
