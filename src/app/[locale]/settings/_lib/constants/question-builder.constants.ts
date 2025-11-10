@@ -1,9 +1,6 @@
-import {IQuestionData} from '@settings/_lib/models/question-builder/question-builder.interface';
+import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from './input-builder/input-builder.constants';
 
-export const DEFAULT_QUESTION: IQuestionData = {
-	type: InputBuilderTypes.TEXT_INPUT,
-	validations: {
-		exists: false
-	}
-} as IQuestionData;
+export const DEFAULT_QUESTION: IInputBuilderData = {
+	type: InputBuilderTypes.TEXT_INPUT
+} as IInputBuilderData;

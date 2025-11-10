@@ -5,37 +5,43 @@ import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import QuestionBuilderQuestionsSection from './question-builder-questions-section';
-import {IQuestionBuilderFormData} from '@settings/_lib/models/question-builder/question-builder.interface';
+import {
+	IQuestionBuilder,
+	IQuestionBuilderFormData,
+	IQuestionBuilderFormPayload
+} from '@settings/_lib/models/question-builder/question-builder.interface';
 import {KbButton} from '@bloovo/web-core/ui';
-import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/input-builder-schema';
+import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
+import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder.util';
 
-const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
-	editMode = false
+const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
+	questionsData
 }) => {
+	const isEditMode = !!questionsData?._id;
 	const t = useTranslations('question_builder');
 	const methods = useZodForm<IQuestionBuilderFormData>({
 		inputSchema: [...getQuestionsBuilderValidationsSchema()],
-		defaultValues: {
-			name: '',
-			questions: [DEFAULT_QUESTION]
-		},
+		defaultValues: questionsData
+			? questionsData
+			: {questions: [DEFAULT_QUESTION]}, // Use loaded data or default
 		shouldUnregister: true
 	});
 
 	const {
 		onIncrement,
 		onDecrement,
-		createNewQuestion,
+		handleSubmit,
 		questionsFields,
 		initialQuestionsCount,
-		loading
-	} = useQuestionBuilderForm({control: methods.control});
+		isLoading
+	} = useQuestionBuilderForm({methods, questionsGroupId: questionsData?._id});
 
-	const onSubmit = async (data: IQuestionBuilderFormData) => {
-		await createNewQuestion({formValues: data});
+	const onSubmit = async (data: IQuestionBuilderFormPayload) => {
+		const formattedData = formatQuestionBuilderFormPayload({data});
+		await handleSubmit({formValues: {...formattedData}});
 	};
 
 	return (
@@ -46,7 +52,9 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 						span={{base: 12, md: 4}}
 						h={{base: 'auto', md: '100vh'}}
 					>
-						<QuestionBuilderNameInputSection editMode={editMode} />
+						<QuestionBuilderNameInputSection
+							editMode={isEditMode}
+						/>
 					</Grid.Col>
 					<Grid.Col span={{base: 12, md: 8}}>
 						<QuestionBuilderQuestionsSection
@@ -59,10 +67,12 @@ const QuestionBuilderForm: React.FC<{editMode?: boolean}> = ({
 						<Flex mt="md" justify="flex-end">
 							<KbButton
 								schema={{
-									label: t('submit'),
+									label: isEditMode
+										? t('update')
+										: t('submit'),
 									type: 'submit',
 									fullWidth: false,
-									loading
+									loading: isLoading
 								}}
 							/>
 						</Flex>

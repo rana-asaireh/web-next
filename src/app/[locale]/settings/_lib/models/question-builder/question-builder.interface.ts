@@ -1,45 +1,16 @@
-import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
-import {Control} from 'react-hook-form';
-
-/**
- * Interface for validation options within a question
- */
-export interface IQuestionValidations {
-	exists?: boolean; // Required field
-	isEmail?: boolean; // Email validation
-	isFloat?: boolean; // Number validation
-	isUnique?: boolean; // Unique validation
-	pattern?: string; // Regex pattern
-	min?: number; // Minimum length/value
-	max?: number; // Maximum length/value
-}
-
-/**
- * Interface for choice options in single/multiple choice questions
- */
-export interface IChoiceOption {
-	option: string;
-	with_comment: boolean;
-}
-
-/**
- * Interface representing a single question in the question builder
- */
-export interface IQuestionData {
-	type: InputBuilderTypes;
-	label: string;
-	placeholder?: string;
-	validations: IQuestionValidations;
-	options?: IChoiceOption[]; // For single/multiple choice questions
-	vertical?: boolean; // Layout option for choices
-}
+import {InputSchema} from '@bloovo/web-core/ui';
+import {Control, FieldValues} from 'react-hook-form';
+import {
+	IInputBuilderData,
+	IInputBuilderFormValidationsPayload
+} from '../input-builder/input-builder.interface';
 
 /**
  * Interface for the complete question builder form data
  */
 export interface IQuestionBuilderFormData {
 	name: string;
-	questions: IQuestionData[];
+	questions: IInputBuilderData[];
 }
 
 /**
@@ -54,14 +25,10 @@ export interface IUseQuestionBuilderFormReturn {
 		value: number;
 		decrementHandler: () => void;
 	}) => void;
-	createNewQuestion: ({
-		formValues
-	}: {
-		formValues: IQuestionBuilderFormData;
-	}) => Promise<void>;
+	handleSubmit: ({formValues}: {formValues: FieldValues}) => Promise<void>;
 	questionsFields: Array<{id: string}>;
 	initialQuestionsCount: number;
-	loading: boolean;
+	isLoading: boolean;
 }
 
 export interface IQuestionBuilderQuestionsSectionProps {
@@ -85,3 +52,61 @@ export interface IQuestionBuilderInputBuilderSectionProps {
 	questionBuilderIndex: number;
 	fieldNamePrefix?: string;
 }
+
+export interface ICreatedBy {
+	_id: string;
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+	full_name: string;
+	type: string;
+	at: string; // ISO date string
+}
+
+export interface IUpdatedBy {
+	at: string; // ISO date string
+}
+
+export interface IQuestionBuilder {
+	created_by: ICreatedBy;
+	updated_by: IUpdatedBy;
+	_id: string;
+	name: string;
+	questions: IInputBuilderData[];
+	deleted: boolean;
+	created_at: string; // ISO date string
+	updated_at: string; // ISO date string
+}
+
+export interface IInputBuilderChoicesListProps {
+	fields: Record<'id', string>[];
+	prefixedFieldName: string;
+	choiceOptionLabelSchema: InputSchema;
+	choiceOptionWithCommentSchema: InputSchema;
+	remove: (index: number) => void;
+}
+
+export interface IInputBuilderChoicesItemProps {
+	field: {
+		id: string;
+		option?: string;
+		with_comment?: boolean;
+	};
+	fieldPrefix: string;
+	choiceOptionLabelSchema: InputSchema;
+	choiceOptionWithCommentSchema: InputSchema;
+	onRemove: () => void;
+}
+
+export interface IInputBuilderFormQuestionsPayLoad extends IInputBuilderData {
+	validations: IInputBuilderFormValidationsPayload;
+}
+
+export interface IQuestionBuilderFormPayload {
+	name: string;
+	questions: IInputBuilderFormQuestionsPayLoad[];
+}
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface IQuestionBuilderFormFormattedPayload
+	extends Pick<IQuestionBuilder, 'name' | 'questions'> {}

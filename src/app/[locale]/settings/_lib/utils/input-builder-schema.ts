@@ -42,7 +42,7 @@ export const getInputTypeDropdownSchema = ({
 export const getChoicesListSchema = ({
 	t
 }: {
-	t?: ITranslateFunction;
+	t: ITranslateFunction;
 }): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.COMPOSITE,
@@ -55,7 +55,7 @@ export const getChoicesListSchema = ({
 			},
 			{
 				name: 'with_comment',
-				...(t && {label: t('with_comment')}),
+				label: t('with_comment'),
 				inputType: INPUT_TYPE.SWITCH,
 				size: 'xs'
 			}
@@ -216,7 +216,7 @@ export const getMinMaxLengthSchema = ({
 }): InputSchema => {
 	return {
 		label: t('length_min_max'),
-		name: getPrefixedFieldName('lengthMinMax', fieldNamePrefix),
+		name: getPrefixedFieldName('validations.lengthMinMax', fieldNamePrefix),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
@@ -230,7 +230,10 @@ export const getSliderInputSchema = ({
 }): InputSchema => {
 	return {
 		label: t('length_min_max'),
-		name: getPrefixedFieldName('lengthMinMaxSlider', fieldNamePrefix),
+		name: getPrefixedFieldName(
+			'validations.lengthMinMaxSlider',
+			fieldNamePrefix
+		),
 		inputType: INPUT_TYPE.RANGE_SLIDER,
 		showRangeNumberInput: true
 	};
@@ -279,7 +282,15 @@ export const getQuestionsBuilderValidationsSchema = (): InputSchema[] => {
 					validations: [{rule: 'required'}]
 				},
 				{
-					...getChoicesListSchema({})
+					inputType: INPUT_TYPE.COMPOSITE,
+					name: 'options',
+					children: [
+						{
+							name: 'option',
+							inputType: INPUT_TYPE.TEXT_AREA,
+							validations: [{rule: 'required'}]
+						}
+					]
 				}
 			]
 		},

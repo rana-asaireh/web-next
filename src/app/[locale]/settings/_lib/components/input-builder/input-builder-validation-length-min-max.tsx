@@ -8,7 +8,6 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {Stack} from '@mantine/core';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {getPrefixedFieldName} from '@settings/_lib/utils/question-builder-schema';
 
 const InputBuilderValidationLengthMinMax = ({
 	fieldNamePrefix
@@ -19,7 +18,8 @@ const InputBuilderValidationLengthMinMax = ({
 	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
 	const lengthMinMax = useWatch({
 		control,
-		name: getPrefixedFieldName('lengthMinMax', fieldNamePrefix)
+		name: lengthMinMaxSchema.name,
+		exact: true
 	});
 
 	return (

@@ -198,7 +198,7 @@
 		"question_no": "السؤال {number}",
 		"name": "الاسم",
 		"submit": "انشاء",
-		"update_question": "تحديث",
+		"update": "تحديث",
 		"questionnaire_added_successfully": "تم اضافة مجموعة اسئلة بنجاح!",
 		"questionnaire_updated_successfully": "تم تحديث مجموعة الاسئلة بنجاح!"
 	}

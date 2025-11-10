@@ -1,11 +1,9 @@
 'use client';
 
-import QuestionBuilderForm from "@settings/_lib/components/question-builder/question-builder-form";
+import QuestionBuilderForm from '@settings/_lib/components/question-builder/question-builder-form';
 
 const QuestionBuilderCreatePage: React.FC = () => {
-    return (
-        <QuestionBuilderForm editMode={false} />
-    );
+	return <QuestionBuilderForm />;
 };
 
 export default QuestionBuilderCreatePage;

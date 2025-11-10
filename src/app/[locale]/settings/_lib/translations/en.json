@@ -202,6 +202,7 @@
 		"question_no":"Question {number}",
 		"name":"Name",
 		"submit":"Submit",
+		"update":"Update",
 		"questionnaire_added_successfully": "New Questionnaire Added Successfully",
         "questionnaire_updated_successfully": "Questionnaire Updated Successfully"
 	}

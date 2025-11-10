@@ -1,6 +1,5 @@
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import InputBuilderChoicesList from '@settings/_lib/components/input-builder/input-builder-choices-list';
 import InputBuilderValidations from '@settings/_lib/components/input-builder/input-builder-validations';
 import InputBuilderValidationLengthMinMax from '@settings/_lib/components/input-builder/input-builder-validation-length-min-max';
 import InputBuilderValidationPattern from '@settings/_lib/components/input-builder/input-builder-validation-pattern';
@@ -13,6 +12,7 @@ import {
 } from '@settings/_lib/utils/input-builder-schema';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import InputBuilderChoicesForm from '../components/input-builder/input-builder-choices-form';
 
 /**
  * Generates prefixed field name for dynamic questions
@@ -129,7 +129,7 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 				]
 			},
 			{
-				baseComponent: InputBuilderChoicesList,
+				baseComponent: InputBuilderChoicesForm,
 				baseComponentProps: {
 					fieldNamePrefix
 				}
@@ -153,7 +153,7 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 				]
 			},
 			{
-				baseComponent: InputBuilderChoicesList,
+				baseComponent: InputBuilderChoicesForm,
 				baseComponentProps: {
 					fieldNamePrefix
 				}

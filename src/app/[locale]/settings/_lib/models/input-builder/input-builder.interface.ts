@@ -46,3 +46,39 @@ export type InputBuilderValue = `${InputBuilderTypes}`;
 export type IInputBuilderSchema = Partial<
 	Record<InputBuilderValue, () => IInputBuilderItem[]>
 >;
+// Interfaces for input builder data and validations for api
+export interface IInputBuilderValidations {
+	exists?: boolean; // Required field
+	isEmail?: boolean; // Email validation
+	isFloat?: boolean; // Number validation
+	isUnique?: boolean; // Unique validation
+	pattern?: string; // Regex pattern
+	min?: number; // Minimum length/value
+	max?: number; // Maximum length/value
+}
+
+export interface IChoiceOption {
+	option: string;
+	with_comment: boolean;
+}
+
+export interface IInputBuilderData {
+	key: string;
+	type: InputBuilderTypes;
+	label: string;
+	placeholder?: string;
+	validations: IInputBuilderValidations;
+	options?: IChoiceOption[]; // For single/multiple choice questions
+	vertical?: boolean; // Layout option for choices
+}
+
+// Additional interfaces for form payloads
+export interface IInputBuilderFormValidationsPayload
+	extends IInputBuilderValidations {
+	lengthMinMaxSlider?: number[];
+	lengthMinMax?: boolean;
+}
+// Additional interfaces for form payloads
+export interface IInputBuilderFormPayload extends IInputBuilderData {
+	validations: IInputBuilderFormValidationsPayload;
+}
