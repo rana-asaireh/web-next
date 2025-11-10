@@ -54,7 +54,7 @@ export const KbCounterWithConfirmation: React.FC<
 				onDecrement={handleDecrement}
 			/>
 
-			{isModalOpen && decrementModalSchema && (
+			{decrementModalSchema && (
 				<KbModal
 					opened={isModalOpen}
 					setOpened={handleCancel}
