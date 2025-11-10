@@ -1,16 +1,19 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Grid, GridCol} from '@mantine/core';
+import {Flex, Grid, GridCol, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {KbInputsRenderer, KbBlockquoteMessage} from '@bloovo/web-core/ui';
-import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {
-	UseUserModalReturn,
-	useUserModal
-} from '@settings/_lib/hooks/use-user-modal';
+	KbInputsRenderer,
+	KbBlockquoteMessage,
+	InputSchema
+} from '@bloovo/web-core/ui';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {useUserModal} from '@settings/_lib/hooks/use-user-modal';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {IUseUserModalReturn} from '@/app/[locale]/settings/_lib/models/settings.users.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
 const UserModal = ({
 	opened,
@@ -41,7 +44,7 @@ const UserModal = ({
 		isSubmitting,
 		error,
 		onSubmit
-	}: UseUserModalReturn = useUserModal({
+	}: IUseUserModalReturn = useUserModal({
 		userId,
 		websiteSettings,
 		onSuccess: onClose
@@ -59,8 +62,11 @@ const UserModal = ({
 			modalSchema={{
 				title,
 				type: 'submit',
-				submitLabel: t('submit')
+				submitLabel: t('create_button_label'),
+				closeLabel: t('close_button_label'),
+				closeIcon: true
 			}}
+			onCloseModal={onClose}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={onSubmit}>
@@ -114,9 +120,25 @@ const UserModal = ({
 										key={schema.name}
 										span={schema.columnsSpan ?? 12}
 									>
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
+										{schema.inputType ===
+										INPUT_TYPE.TEXT ? (
+												<GridCol
+													span={schema.columnsSpan}
+													p="0"
+												>
+													<Flex align="center" p="0">
+														<Text p="0">
+															{schema.label}
+														</Text>
+													</Flex>
+												</GridCol>
+											) : (
+												<KbInputsRenderer
+													inputSchema={
+													schema as InputSchema
+													}
+												/>
+											)}
 									</GridCol>
 								))}
 							</>

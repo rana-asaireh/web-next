@@ -231,6 +231,8 @@
 		"modal_delegate_to_label":"تفويض إلى",
 		"modal_from_label":"من",
 		"modal_to_label":"إلى",
-		"modal_delegate_period_label":"فترة التفويض غير محددة"
+		"modal_delegate_period_label":"فترة التفويض غير محددة",
+		"create_button_label":"إنشاء",
+		"close_button_label":"اغلاق"
 	}
 }

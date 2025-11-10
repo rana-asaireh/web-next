@@ -137,24 +137,48 @@ export const getConvertToAdminSchema = ({
 	label: t('convert_to_admin')
 });
 
-export const getDelegationSchema = ({
+export const getDelegationToggleSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
 }): InputSchema => ({
 	inputType: INPUT_TYPE.SWITCH,
 	name: 'is_delegated',
-	label: t('modal_delegate_label')
+	label: t('modal_delegate_label'),
+	size: 'sm'
 });
 
 export const getDelegationFormSchema = ({
-	t
+	t,
+	isNotSpecified = false
 }: {
 	t: ITranslateFunction;
+	isNotSpecified?: boolean;
 }): InputSchema[] => {
 	type IOptionItem = {_id: string; name?: string; full_name?: string};
 
 	return [
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'delegation_delegatee',
+			label: t('modal_delegate_to_label'),
+			placeholder: t('modal_enter_placeholder'),
+			searchable: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: `${USERS_SETTINGS_LINKS.GET_USERS_LIST}?status=active`,
+				searchTermKey: 'name'
+			},
+			options: ({data}: {data?: unknown}) =>
+				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
+					(item: IOptionItem) => ({
+						id: item?._id,
+						value: item?._id,
+						label: item?.full_name || item?.name || item?._id
+					})
+				)
+		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
@@ -168,7 +192,7 @@ export const getDelegationFormSchema = ({
 				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER,
 				searchTermKey: 'name'
 			},
-			options: ({data}) =>
+			options: ({data}: {data?: unknown}) =>
 				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
 					(item: IOptionItem) => ({
 						id: item?._id,
@@ -176,49 +200,35 @@ export const getDelegationFormSchema = ({
 						label: item?.name || item?.full_name || item?._id
 					})
 				)
-			// columnsSpan: {base: 12, md: 6}
 		},
 		{
-			inputType: INPUT_TYPE.DROPDOWN,
-			SWRConfig,
-			name: 'delegation_delegatee',
-			label: t('modal_delegate_to_label'),
-			placeholder: t('modal_enter_placeholder'),
-			searchable: true,
-			isDebounced: true,
-			dropdownConfig: {
-				api: `${USERS_SETTINGS_LINKS.GET_USERS_LIST}?status=active`,
-				searchTermKey: 'name'
-			},
-			options: ({data}) =>
-				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(item: IOptionItem) => ({
-						id: item?._id,
-						value: item?._id,
-						label: item?.full_name || item?.name || item?._id
-					})
-				)
-			// columnsSpan: {base: 12, md: 6}
+			inputType: INPUT_TYPE.TEXT,
+			name: 'delegation_period_label',
+			label: t('modal_delegate_period_label'),
+			columnsSpan: 8
+		},
+		{
+			inputType: INPUT_TYPE.SWITCH,
+			name: 'delegation_not_specified',
+			label: t('modal_delegate_period_label_not_specified'),
+			columnsSpan: 4
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'delegation_from',
 			label: t('modal_from_label'),
 			placeholder: t('modal_select_placeholder'),
-			columnsSpan: {base: 12, md: 6}
+			columnsSpan: {base: 12, md: 6},
+			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'delegation_to',
 			label: t('modal_to_label'),
 			placeholder: t('modal_select_placeholder'),
-			columnsSpan: {base: 12, md: 6}
-		},
-		{
-			inputType: INPUT_TYPE.SWITCH,
-			name: 'delegation_not_specified',
-			label: t('modal_delegate_period_label'),
-			columnsSpan: {base: 12, md: 6}
+			columnsSpan: {base: 12, md: 6},
+			disabled: isNotSpecified,
+			validations: isNotSpecified ? [] : [{rule: 'required'}]
 		}
 	];
 };

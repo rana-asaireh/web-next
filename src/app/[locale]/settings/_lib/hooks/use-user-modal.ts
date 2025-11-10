@@ -1,11 +1,12 @@
 import {useEffect, useMemo, useState} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
+import {useDebouncedValue} from '@mantine/hooks';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	getConvertToAdminSchema,
-	getDelegationSchema,
+	getDelegationToggleSchema,
 	getDelegationFormSchema,
 	getHiringManagerConfigSchema,
 	getUserModalBaseSchema
@@ -17,6 +18,7 @@ import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
 import {
 	IRolesResponse,
 	IUserModalFormValues,
+	IUseUserModal,
 	IUseUserModalReturn
 } from '../models/settings.users.interface';
 
@@ -24,14 +26,7 @@ export const useUserModal = ({
 	userId,
 	websiteSettings,
 	onSuccess
-}: {
-	userId?: string;
-	websiteSettings?: {
-		enable_internal_data_hub?: boolean;
-		internal_candidates_as_admin_users?: boolean;
-	};
-	onSuccess?: () => void;
-}): IUseUserModalReturn => {
+}: IUseUserModal): IUseUserModalReturn => {
 	const t = useTranslations('settings_users_list');
 	const isEditMode = !!userId;
 
@@ -42,29 +37,48 @@ export const useUserModal = ({
 		[userFullData]
 	);
 
-	const baseSchema = useMemo(
-		() => getUserModalBaseSchema({t, isEditMode, isSiteManager}),
-		[t, isEditMode, isSiteManager]
-	);
+	// form schemas
+	const baseSchema = getUserModalBaseSchema({t, isEditMode, isSiteManager});
+	const hiringManagerSchema = getHiringManagerConfigSchema({t});
+	const convertToAdminSchema = getConvertToAdminSchema({t});
+	const delegationToggleSchema = getDelegationToggleSchema({t});
+	// const baseSchema = useMemo(
+	// 	() => getUserModalBaseSchema({t, isEditMode, isSiteManager}),
+	// 	[t, isEditMode, isSiteManager]
+	// );
 
-	const hiringManagerSchema = useMemo(
-		() => getHiringManagerConfigSchema({t}),
-		[t]
-	);
-	const convertToAdminSchema = useMemo(
-		() => getConvertToAdminSchema({t}),
-		[t]
-	);
-	const delegationToggleSchema = useMemo(() => getDelegationSchema({t}), [t]);
-	const delegationFormSchema = useMemo(
-		() => getDelegationFormSchema({t}),
-		[t]
-	);
+	// const hiringManagerSchema = useMemo(
+	// 	() => getHiringManagerConfigSchema({t}),
+	// 	[t]
+	// );
+	// const convertToAdminSchema = useMemo(
+	// 	() => getConvertToAdminSchema({t}),
+	// 	[t]
+	// );
+	// const delegationToggleSchema = useMemo(() => getDelegationToggleSchema({t}), [t]);
+	// const delegationFormSchema = useMemo(
+	// 	() => getDelegationFormSchema({t}),
+	// 	[t]
+	// );
 
 	const methods = useZodForm<IUserModalFormValues>({
-		inputSchema: baseSchema,
-		shouldUnregister: true
+		inputSchema: baseSchema
+		// shouldUnregister: true
 	});
+
+	// watch 'delegation_not_specified' to drive schema
+	const isDelegationNotSpecified = !!useWatch({
+		control: methods.control,
+		name: 'delegation_not_specified'
+	});
+	const delegationFormSchema = useMemo(
+		() =>
+			getDelegationFormSchema({
+				t,
+				isNotSpecified: isDelegationNotSpecified
+			}),
+		[t, isDelegationNotSpecified]
+	);
 
 	// state
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,21 +90,24 @@ export const useUserModal = ({
 
 	// detect email changes and check if candidate exists (when settings allow)
 	const emailValue = useWatch({control: methods.control, name: 'email'});
+	const [debouncedEmail] = useDebouncedValue(emailValue, 400);
 	useEffect(() => {
-		if (!emailValue) return;
+		if (!debouncedEmail) return;
 		const canCheck =
 			websiteSettings?.enable_internal_data_hub ||
 			websiteSettings?.internal_candidates_as_admin_users;
 		if (!canCheck) return;
 
-		const timeout = setTimeout(async () => {
+		let cancelled = false;
+		const checkInternalCandidate = async () => {
 			try {
 				const {is_internal_candidate} = await kbFetch<{
 					is_internal_candidate: boolean;
 				}>(USERS_SETTINGS_LINKS.IS_INTERNAL_CANDIDATE, {
 					method: 'POST',
-					payload: {email: emailValue}
+					payload: {email: debouncedEmail}
 				});
+				if (cancelled) return;
 				setIsInternalCandidate(!!is_internal_candidate);
 				if (is_internal_candidate) {
 					methods.setValue('convert_internal_candidate', true, {
@@ -100,11 +117,14 @@ export const useUserModal = ({
 			} catch {
 				// ignore
 			}
-		}, 400);
+		};
+		void checkInternalCandidate();
 
-		return () => clearTimeout(timeout);
+		return () => {
+			cancelled = true;
+		};
 	}, [
-		emailValue,
+		debouncedEmail,
 		websiteSettings?.enable_internal_data_hub,
 		websiteSettings?.internal_candidates_as_admin_users,
 		methods
@@ -304,5 +324,3 @@ export const useUserModal = ({
 		onSubmit
 	};
 };
-
-export type UseUserModalReturn = ReturnType<typeof useUserModal>;

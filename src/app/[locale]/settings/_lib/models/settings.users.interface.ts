@@ -157,6 +157,15 @@ export interface IRolesResponse {
 	docs?: IRoleDoc[];
 }
 
+export interface IUseUserModal {
+	userId?: string;
+	websiteSettings?: {
+		enable_internal_data_hub?: boolean;
+		internal_candidates_as_admin_users?: boolean;
+	};
+	onSuccess?: () => void;
+}
+
 export interface IUseUserModalReturn {
 	methods: UseFormReturn<IUserModalFormValues>;
 	baseSchema: InputSchema[];
