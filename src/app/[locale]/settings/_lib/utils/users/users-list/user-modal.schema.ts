@@ -175,8 +175,8 @@ export const getDelegationFormSchema = ({
 						value: item?._id,
 						label: item?.name || item?.full_name || item?._id
 					})
-				),
-			columnsSpan: {base: 12, md: 6}
+				)
+			// columnsSpan: {base: 12, md: 6}
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -197,8 +197,8 @@ export const getDelegationFormSchema = ({
 						value: item?._id,
 						label: item?.full_name || item?.name || item?._id
 					})
-				),
-			columnsSpan: {base: 12, md: 6}
+				)
+			// columnsSpan: {base: 12, md: 6}
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
