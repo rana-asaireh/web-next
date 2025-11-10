@@ -238,7 +238,8 @@ export const getHospitalsSchema = ({
 		name: 'coordinator_phone_number',
 		label: t('coordinator_phone'),
 		inputType: INPUT_TYPE.PHONE,
-		size: 'lg'
+		size: 'lg',
+		radius: 'md'
 	},
 	{
 		name: 'address',
