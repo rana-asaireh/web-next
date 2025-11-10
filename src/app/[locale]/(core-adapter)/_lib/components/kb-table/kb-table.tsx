@@ -21,7 +21,8 @@ export const KbTable = ({
 			borderColor="transparent"
 			stripedColor={stripedColor}
 			classNames={{
-				th: css.mantineTableTh
+				th: css.mantineTableTh,
+				thead: css.mantineTableThead
 			}}
 			horizontalSpacing={horizontalSpacing}
 			verticalSpacing={verticalSpacing}
