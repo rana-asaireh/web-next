@@ -48,8 +48,7 @@ export const getUserModalBaseSchema = ({
 		{
 			inputType: INPUT_TYPE.PHONE,
 			name: 'phone_number',
-			label: t('modal_phone_number_label'),
-			placeholder: '+971'
+			label: t('modal_phone_number_label')
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
@@ -77,7 +76,8 @@ export const getUserModalBaseSchema = ({
 						value: item?._id,
 						label: item?.name || item?._id
 					})
-				)
+				),
+			validations: [{rule: 'required'}]
 		}
 	];
 
@@ -177,7 +177,8 @@ export const getDelegationFormSchema = ({
 						value: item?._id,
 						label: item?.full_name || item?.name || item?._id
 					})
-				)
+				),
+			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -199,7 +200,8 @@ export const getDelegationFormSchema = ({
 						value: item?._id,
 						label: item?.name || item?.full_name || item?._id
 					})
-				)
+				),
+			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,

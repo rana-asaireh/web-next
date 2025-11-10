@@ -42,31 +42,18 @@ export const useUserModal = ({
 	const hiringManagerSchema = getHiringManagerConfigSchema({t});
 	const convertToAdminSchema = getConvertToAdminSchema({t});
 	const delegationToggleSchema = getDelegationToggleSchema({t});
-	// const baseSchema = useMemo(
-	// 	() => getUserModalBaseSchema({t, isEditMode, isSiteManager}),
-	// 	[t, isEditMode, isSiteManager]
-	// );
-
-	// const hiringManagerSchema = useMemo(
-	// 	() => getHiringManagerConfigSchema({t}),
-	// 	[t]
-	// );
-	// const convertToAdminSchema = useMemo(
-	// 	() => getConvertToAdminSchema({t}),
-	// 	[t]
-	// );
-	// const delegationToggleSchema = useMemo(() => getDelegationToggleSchema({t}), [t]);
-	// const delegationFormSchema = useMemo(
-	// 	() => getDelegationFormSchema({t}),
-	// 	[t]
-	// );
 
 	const methods = useZodForm<IUserModalFormValues>({
-		inputSchema: baseSchema
-		// shouldUnregister: true
+		inputSchema: [
+			...baseSchema,
+			convertToAdminSchema,
+			...hiringManagerSchema,
+			delegationToggleSchema,
+			...getDelegationFormSchema({t, isNotSpecified: false})
+		],
+		shouldUnregister: true
 	});
 
-	// watch 'delegation_not_specified' to drive schema
 	const isDelegationNotSpecified = !!useWatch({
 		control: methods.control,
 		name: 'delegation_not_specified'
@@ -79,6 +66,13 @@ export const useUserModal = ({
 			}),
 		[t, isDelegationNotSpecified]
 	);
+
+	// ensure disabled/hidden delegation fields don't validate
+	useEffect(() => {
+		if (isDelegationNotSpecified) {
+			methods.unregister('delegation_to');
+		}
+	}, [isDelegationNotSpecified, methods]);
 
 	// state
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -235,6 +229,19 @@ export const useUserModal = ({
 			methods.setValue('can_request_job', true, {shouldValidate: false});
 		}
 	}, [isHiringManagerSelected, methods]);
+
+	// when delegation is turned off, unregister all delegation fields
+	useEffect(() => {
+		if (!isDelegated) {
+			methods.unregister([
+				'delegation_delegatee',
+				'delegation_roles',
+				'delegation_from',
+				'delegation_to',
+				'delegation_not_specified'
+			]);
+		}
+	}, [isDelegated, methods]);
 
 	const onSubmit = methods.handleSubmit(async (data) => {
 		setIsSubmitting(true);
