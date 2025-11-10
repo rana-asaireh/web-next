@@ -17,7 +17,8 @@ export const AddCriteriaItem = ({
 	appendItem,
 	showTotalPercentMessage,
 	fields,
-	sortingCriteria
+	sortingCriteria,
+	isLoading
 }: ISortingCriteriaItemProps): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const locale = useLocale();
@@ -60,7 +61,7 @@ export const AddCriteriaItem = ({
 									<KbInputsRenderer inputSchema={schema} />
 								</GridCol>
 							))}
-							{showTotalPercentMessage && (
+							{showTotalPercentMessage && !isLoading && (
 								<Typography
 									bg="warning.9"
 									p="md"

@@ -16,7 +16,8 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 		selectedSortingCriteria,
 		setShowTotalPercentMessage,
 		showTotalPercentMessage,
-		sortingCriteria
+		sortingCriteria,
+		isLoading
 	} = useSortingCriteriaList();
 	const methodsListForm = useZodForm<ISortingCriteriaSubmitData>({
 		inputSchema
@@ -55,6 +56,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 				showTotalPercentMessage={showTotalPercentMessage}
 				fields={fields}
 				sortingCriteria={sortingCriteria}
+				isLoading={isLoading}
 			/>
 			{fields.length > 0 && (
 				<SelectedSortingCriteriasList

@@ -29,6 +29,7 @@ export interface ISortingCriteriaItemProps {
 	showTotalPercentMessage: boolean;
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];
 	sortingCriteria?: ISortingCriteriaItem[];
+	isLoading: boolean;
 }
 
 export interface ISortingCriteriaGetFieldsProps {
