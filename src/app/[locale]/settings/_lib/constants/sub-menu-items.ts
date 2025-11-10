@@ -475,9 +475,7 @@ export const getSettingsSideMenuLinks = ({
 				route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA
 			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA],
-			...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage(
-				{user}
-			)
+			...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage()
 		},
 		{
 			label: t('dictionary'),
