@@ -40,11 +40,14 @@ export const formatInputBuilderItemPayload = ({
 	const {lengthMinMax, lengthMinMaxSlider} = validations || {};
 	let minMaxData = {};
 	if (lengthMinMax) {
-		const [min, max] = lengthMinMaxSlider || [];
+		const [min, max] = lengthMinMaxSlider || [0, 100];
 		minMaxData = {min, max};
-		delete inputBuilderItem.validations.lengthMinMax;
-		delete inputBuilderItem.validations.lengthMinMaxSlider;
+	} else {
+		delete validations.min;
+		delete validations.max;
 	}
+	delete validations.lengthMinMax;
+	delete validations.lengthMinMaxSlider;
 
 	return {
 		...inputBuilderItem,

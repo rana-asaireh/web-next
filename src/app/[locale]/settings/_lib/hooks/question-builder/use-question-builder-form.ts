@@ -34,6 +34,27 @@ export const useQuestionBuilderForm = ({
 	const {setErrors} = useError();
 	const router = useRouter();
 
+	const questionBuilderActions = ({
+		questionsGroupId
+	}: {
+		questionsGroupId?: string;
+	}) => {
+		return {
+			create: async ({...payload}: FieldValues) => {
+				await kbFetch(QUESTION_BUILDER_API.CREATE, {
+					method: 'POST',
+					payload
+				});
+			},
+			update: async ({...payload}: FieldValues) => {
+				await kbFetch(QUESTION_BUILDER_API.UPDATE(questionsGroupId!), {
+					method: 'PUT',
+					payload
+				});
+			}
+		};
+	};
+
 	// Handle incrementing questions count
 	const onIncrement = useDebouncedCallback(
 		({incrementHandler}: {incrementHandler: () => void}) => {
@@ -63,21 +84,16 @@ export const useQuestionBuilderForm = ({
 	);
 
 	const handleSubmit = async ({formValues}: {formValues: FieldValues}) => {
+		setIsLoading(true);
+		const isUpdateMode = !!questionsGroupId;
 		try {
-			setIsLoading(true);
-			const isUpdate = !!questionsGroupId;
-			const endpoint = isUpdate
-				? QUESTION_BUILDER_API.UPDATE(questionsGroupId)
-				: QUESTION_BUILDER_API.CREATE;
-			const method = isUpdate ? 'PUT' : 'POST';
-			const successMessageKey = isUpdate
+			const actions = questionBuilderActions({questionsGroupId});
+			const actionType = isUpdateMode ? 'update' : 'create';
+			await actions[actionType](formValues);
+
+			const successMessageKey = isUpdateMode
 				? 'questionnaire_updated_successfully'
 				: 'questionnaire_added_successfully';
-
-			await kbFetch(endpoint, {
-				method,
-				payload: formValues
-			});
 
 			//TODO: Do revalidation for the list and then Redirect to question list
 			//TODO: will be changed when refactor list page
