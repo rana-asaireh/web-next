@@ -25,7 +25,7 @@ export const SelectedSortingCriteriasList = ({
 	remove,
 	showTotalPercentMessage
 }: ISelectedSortingCriteriasListProps): React.ReactElement => {
-	const {onSubmitList, isLoading} = useSortingCriteriaList();
+	const {onSubmitList, isLoading, submitLoading} = useSortingCriteriaList();
 	const t = useTranslations('sorting_criteria');
 	const {getFieldArray} = useSubmitCreiterisItem();
 	const inputSchema = getInputSchemaListItem({t});
@@ -257,8 +257,8 @@ export const SelectedSortingCriteriasList = ({
 														type: 'submit',
 														disabled:
 															showTotalPercentMessage ||
-															isLoading,
-														loading: isLoading
+															submitLoading,
+														loading: submitLoading
 													}}
 												/>
 											</Box>

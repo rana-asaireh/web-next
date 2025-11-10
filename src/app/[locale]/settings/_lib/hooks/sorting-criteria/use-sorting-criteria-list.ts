@@ -13,6 +13,7 @@ import {useState} from 'react';
 export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 	const [showTotalPercentMessage, setShowTotalPercentMessage] =
 		useState<boolean>(false);
+	const [submitLoading, setSubmitLoading] = useState<boolean>(false);
 	const t = useTranslations('sorting_criteria');
 	const {data: selectedSortingCriteria, isLoading} = useKbFetch<
 		ISortingCriteriaItem[]
@@ -24,18 +25,25 @@ export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 	});
 
 	const onSubmitList = async (data: ISortingCriteriaSubmitData) => {
-		await kbFetch(SORTING_CRITERIA_API_LINKS.GET_SORTING_CRITERIA_API, {
-			method: 'PUT',
-			payload: data?.criteria
-		});
-		showSuccessToast({
-			message: t('scoring_criterias_successfully_updated')
-		});
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [
-				`${SORTING_CRITERIA_API_LINKS.GET_SELECTED_SORTING_CRITERIA_API}`
-			]
-		});
+		setSubmitLoading(true);
+		try {
+			await kbFetch(SORTING_CRITERIA_API_LINKS.GET_SORTING_CRITERIA_API, {
+				method: 'PUT',
+				payload: data?.criteria
+			});
+			showSuccessToast({
+				message: t('scoring_criterias_successfully_updated')
+			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					`${SORTING_CRITERIA_API_LINKS.GET_SELECTED_SORTING_CRITERIA_API}`
+				]
+			});
+		} catch {
+			setSubmitLoading(false);
+		} finally {
+			setSubmitLoading(false);
+		}
 	};
 
 	return {
@@ -44,6 +52,7 @@ export const useSortingCriteriaList = (): ISortingCriteriaListReturns => {
 		selectedSortingCriteria,
 		showTotalPercentMessage,
 		setShowTotalPercentMessage,
-		sortingCriteria
+		sortingCriteria,
+		submitLoading
 	};
 };

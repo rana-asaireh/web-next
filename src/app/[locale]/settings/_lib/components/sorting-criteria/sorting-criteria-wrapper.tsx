@@ -41,7 +41,6 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 				total += Number(item?.percent);
 			}
 		});
-
 		if (total != 100) {
 			setShowTotalPercentMessage(true);
 		} else {

@@ -23,6 +23,7 @@ export interface ISortingCriteriaListReturns {
 	isLoading: boolean;
 	selectedSortingCriteria?: ISortingCriteriaItem[];
 	sortingCriteria?: ISortingCriteriaItem[];
+	submitLoading: boolean;
 }
 export interface ISortingCriteriaItemProps {
 	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
