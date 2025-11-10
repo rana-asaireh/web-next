@@ -35,8 +35,7 @@ const InputBuilderDynamicInputRenderer = ({
 	inputBuilderSchema: IInputBuilderSchema;
 	fieldNamePrefix?: string;
 }): ReactNode => {
-	const typeFieldPrefix = getPrefixedFieldName('type', fieldNamePrefix);
-	const {control} = useFormContext<{[typeFieldPrefix]: InputBuilderValue}>();
+	const {control} = useFormContext<{[key: string]: InputBuilderValue}>();
 	const typeFieldName = getPrefixedFieldName('type', fieldNamePrefix);
 	const selectedInputType = useWatch({
 		control,
