@@ -20,7 +20,7 @@ const KbMainHeader = ({
 	toggle?: () => void;
 }): ReactNode => {
 	const {userFullData, loading} = useCurrentUserContext();
-	const accessToken = !!userFullData?.accessToken;
+	const isLogged = !!userFullData?._id;
 	const router = useRouter();
 
 	return (
@@ -61,10 +61,10 @@ const KbMainHeader = ({
 				</Button>
 			</Flex>
 			{loading ? (
-				accessToken && <KbMainHeaderLoading />
+				isLogged && <KbMainHeaderLoading />
 			) : (
 				<Box>
-					{accessToken ? (
+					{isLogged ? (
 						<Flex gap="md">
 							<Flex
 								w="100%"
