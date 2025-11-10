@@ -200,6 +200,9 @@
 		"submit": "انشاء",
 		"update": "تحديث",
 		"questionnaire_added_successfully": "تم اضافة مجموعة اسئلة بنجاح!",
-		"questionnaire_updated_successfully": "تم تحديث مجموعة الاسئلة بنجاح!"
+		"questionnaire_updated_successfully": "تم تحديث مجموعة الاسئلة بنجاح!",
+		"decrement_title": "حذف",
+		"decrement_confirmation_message":"هل انت متأكد من حذف هذا السؤال؟",
+		"close":"اغلاق"
 	}
 }

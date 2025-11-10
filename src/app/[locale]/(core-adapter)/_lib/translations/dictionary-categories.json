@@ -175,6 +175,17 @@
                     "name": "Branding Theme Settings"
                 }
             }
-        }
+        },
+		{
+			"key": "question_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الأسئلة"
+				},
+				"EN": {
+					"name": "Question Builder"
+				}
+			}
+		}
 	]
 }
