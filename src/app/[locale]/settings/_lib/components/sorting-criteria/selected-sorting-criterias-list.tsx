@@ -256,7 +256,9 @@ export const SelectedSortingCriteriasList = ({
 														label: t('save'),
 														type: 'submit',
 														disabled:
-															showTotalPercentMessage
+															showTotalPercentMessage ||
+															isLoading,
+														loading: isLoading
 													}}
 												/>
 											</Box>

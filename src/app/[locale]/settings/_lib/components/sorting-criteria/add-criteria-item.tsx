@@ -80,9 +80,7 @@ export const AddCriteriaItem = ({
 									schema={{
 										label: t('add'),
 										type: 'submit',
-										disabled:
-											!methods.formState.isValid ||
-											showTotalPercentMessage
+										disabled: !methods.formState.isValid
 									}}
 								/>
 							</KbProtected>
