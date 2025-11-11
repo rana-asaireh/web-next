@@ -97,7 +97,8 @@ export const useQuestionBuilderForm = ({
 				? 'questionnaire_updated_successfully'
 				: 'questionnaire_added_successfully';
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [QUESTION_BUILDER_API.LIST]
+				keysToRevalidate: [QUESTION_BUILDER_API.LIST],
+				revalidate: true
 			});
 			handleRouting({
 				targetUrl: QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST,
