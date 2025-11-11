@@ -30,6 +30,7 @@ export interface IPermissionContentProps {
 		val: React.SetStateAction<{value: string[]}>
 	) => void;
 	t: (key: string) => string;
+	disabled?: boolean;
 }
 
 export interface IPermissionsFormProps {
@@ -44,12 +45,15 @@ export interface IPermissionsFormProps {
 	role?: IUserRolesItemGetModel;
 	isSubmitDisabled: boolean;
 	handleSubmit: () => void;
+	disabled?: boolean;
+	hideSubmitButton?: boolean;
 }
 
 export interface IPermissionsTabsProps {
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	permissions: IPermissionCategory[];
 	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
+	disabled?: boolean;
 }
 
 export interface IPermissionsForm {
