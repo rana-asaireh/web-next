@@ -121,14 +121,7 @@ export const SelectedSortingCriteriasList = ({
 																>
 																	<KbInputsRenderer
 																		inputSchema={{
-																			...getFieldArray(
-																				{
-																					schema,
-																					index,
-																					key: `${schema.name}`,
-																					t
-																				}
-																			),
+																			...getFieldArray({schema, index, key: `${schema.name}`, t}),
 																			label: isMediumScreen
 																				? t(
 																					'percent'
