@@ -108,6 +108,9 @@ export const SelectedSortingCriteriasList = ({
 														bg="primary.0"
 														bdrs="sm"
 														mih={43}
+														c={
+															'var(--mantine-color-gray-9)'
+														}
 													>
 														<Text>
 															{t(item?.name) ||
