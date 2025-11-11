@@ -3,23 +3,14 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {Flex, GridCol, Text, Typography} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {FormProvider} from 'react-hook-form';
-import {
-	ISortingCriteriaItem,
-	ISortingCriteriaItemProps
-} from '@settings/_lib/models/sorting-criteria.interface';
+import {ISortingCriteriaItem, ISortingCriteriaItemProps} from '@settings/_lib/models/sorting-criteria.interface';
 import {useLocale, useTranslations} from 'next-intl';
 import {getSortingCriteriaFormSchema} from '@settings/_lib/utils/sorting-criteria/sorting-criteria-form-schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
-export const AddCriteriaItem = ({
-	appendItem,
-	showTotalPercentMessage,
-	fields,
-	sortingCriteria,
-	isLoading
-}: ISortingCriteriaItemProps): React.ReactElement => {
+export const AddCriteriaItem = ({appendItem, showTotalPercentMessage, fields, sortingCriteria, isLoading}: ISortingCriteriaItemProps): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const locale = useLocale();
 	const inputSchema = useMemo(
@@ -62,20 +53,11 @@ export const AddCriteriaItem = ({
 								</GridCol>
 							))}
 							{showTotalPercentMessage && !isLoading && (
-								<Typography
-									bg="warning.9"
-									p="md"
-									mt="md"
-									bdrs="md"
-									c="warning.5"
-									fz="md"
-								>
+								<Typography bg="warning.9" p="md" mt="md" c="warning.5" bdrs="md" fz="md">
 									{t('total_percentage_should_equal_100')}
 								</Typography>
 							)}
-							<KbProtected
-								{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}
-							>
+							<KbProtected {...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}>
 								<KbButton
 									schema={{
 										label: t('add'),
