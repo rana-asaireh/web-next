@@ -4,7 +4,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {isEmployerSystem} from '@users/_lib/utils/user-type';
+import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewAdminSettingsPage: (): IKbProtectedItem => ({
@@ -38,12 +38,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
-		const {type} = user || {};
+		const {permissions: userPermissions} = user || {};
 		const {enable_banned_candidate_screen} = websiteSettings || {};
 
 		return {
 			isVisible:
-				type === USER_TYPE.ADMIN && !!enable_banned_candidate_screen
+				isSuperAdmin({userPermissions}) &&
+				!!enable_banned_candidate_screen
 		};
 	},
 	canDeleteEditBannedCandidatesSettings: (): {
