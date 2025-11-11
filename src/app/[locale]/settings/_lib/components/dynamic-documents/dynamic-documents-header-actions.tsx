@@ -20,8 +20,8 @@ export const DynamicDocumentsHeaderActions = ({
 			<Box
 				w={{
 					base: '100%',
-					sm: '50%',
 					xs: '50%',
+					sm: '50%',
 					xl: '50%',
 					md: 166,
 					lg: 166
