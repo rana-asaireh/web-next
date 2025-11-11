@@ -98,27 +98,47 @@ export const getAuditLogFilterSchema = ({
 	];
 };
 
-export const getSecurityAuditLogFilterSchema = (): InputSchema[] => {
+export const getSecurityAuditLogFilterSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema[] => {
 	return [
 		{
 			name: 'date_from',
 			filterConfig: {
 				accordianLabel: 'date_from',
-				isFilterInput: true
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'date_to'}
+					}
+				]
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
 		},
 		{
 			name: 'date_to',
 			filterConfig: {
 				accordianLabel: 'date_to',
-				isFilterInput: true
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'date_from'}
+					}
+				]
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
 		}
 	];
 };

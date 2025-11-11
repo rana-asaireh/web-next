@@ -48,11 +48,14 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 			error={error}
 			totalDocs={totalDocs}
 			filterSchemaProps={{
-				filterSchema: getSecurityAuditLogFilterSchema(),
+				filterSchema: getSecurityAuditLogFilterSchema({t}),
 				apiLink: AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS_SECURITY
 			}}
 			contentLoading={<KbTableLoading />}
 			numberOfRightActions={0}
+			searchCustomConfigs={{
+				customSearchKey: 'query'
+			}}
 		>
 			<Stack gap="md">
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
