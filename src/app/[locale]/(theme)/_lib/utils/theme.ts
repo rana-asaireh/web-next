@@ -28,6 +28,10 @@ export const getSystemThemeColor = ({
 		settings?.primary_color || PRIMARY_COLOR
 	) as MantineColorsTuple;
 	const primaryColorsVariables = [...primaryColors];
+	primaryColorsVariables[0] = applyOpacityToColor({
+		color: settings?.primary_color,
+		opacity: 0.2
+	});
 	primaryColorsVariables[1] = applyOpacityToColor({
 		color: settings?.primary_color,
 		opacity: 0.1

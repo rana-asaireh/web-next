@@ -105,7 +105,7 @@ export const SelectedSortingCriteriasList = ({
 													<Flex
 														align="center"
 														px="md"
-														bg="primary.3"
+														bg="primary.0"
 														bdrs="sm"
 														mih={43}
 													>
