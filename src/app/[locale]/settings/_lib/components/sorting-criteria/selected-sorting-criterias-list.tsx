@@ -90,12 +90,12 @@ export const SelectedSortingCriteriasList = ({
 												}
 											>
 												<Flex
-													align="center"
-													px="md"
 													bg="primary.0"
+													px="md"
+													align="center"
 													bdrs="sm"
-													mih={43}
 													c="var(--mantine-color-gray-9)"
+													mih={43}
 												>
 													<Text>
 														{t(item?.name) || ''}
