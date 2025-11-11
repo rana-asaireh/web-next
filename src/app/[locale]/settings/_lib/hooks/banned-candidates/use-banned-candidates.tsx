@@ -87,7 +87,10 @@ export const useBannedCandidates = (): IBannedCandidate => {
 				value: (
 					<KbTruncatedText
 						textSchema={{maw: 240}}
-						tooltipText={item?.end_date}
+						tooltipText={formatDate({
+							dateString: item?.end_date,
+							locale
+						})}
 					>
 						{item?.end_date
 							? formatDate({dateString: item?.end_date, locale})
