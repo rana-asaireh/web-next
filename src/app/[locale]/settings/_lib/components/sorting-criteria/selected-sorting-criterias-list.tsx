@@ -55,12 +55,6 @@ export const SelectedSortingCriteriasList = ({
 							</Grid>
 						)}
 						<ScrollArea
-							// h={{
-							// 	sm: '50vh',
-							// 	lg: '88.6vh',
-							// 	md: '45.5vh',
-							// 	xl: '88.6vh'
-							// }}
 							h={{base: '38vh', lg: '90vh'}}
 							type="auto"
 							scrollbars="y"
