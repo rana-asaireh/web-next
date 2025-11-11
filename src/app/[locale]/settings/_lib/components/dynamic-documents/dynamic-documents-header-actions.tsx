@@ -37,7 +37,6 @@ export const DynamicDocumentsHeaderActions = ({
 				{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
 			>
 				<Box
-					x
 					w={{
 						base: '100%',
 						xs: '50%',
