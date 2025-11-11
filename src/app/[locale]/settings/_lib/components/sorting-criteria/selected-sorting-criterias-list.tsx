@@ -32,7 +32,7 @@ export const SelectedSortingCriteriasList = ({
 	const {isMediumScreen} = useScreen();
 
 	return (
-		<GridCol span={{base: 12, lg: 8}} h={{base: '100%', lg: '100vh'}}>
+		<GridCol span={{base: 12, lg: 8}} h={'100%'}>
 			<KbListPrimaryCard>
 				{isLoading ? (
 					<SkeletonList />
@@ -51,8 +51,13 @@ export const SelectedSortingCriteriasList = ({
 							</Grid>
 						)}
 						<ScrollArea
+							h={{
+								sm: '50vh',
+								lg: '88.6vh',
+								md: '45.5vh',
+								xl: '88.6vh'
+							}}
 							type="auto"
-							h={{base: '50vh', lg: '100vh'}}
 							scrollbars="y"
 						>
 							<FormProvider {...methodsListForm}>
