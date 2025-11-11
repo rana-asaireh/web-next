@@ -26,8 +26,8 @@ export const SelectedSortingCriteriasList = ({
 	showTotalPercentMessage
 }: ISelectedSortingCriteriasListProps): React.ReactElement => {
 	const {onSubmitList, isLoading, submitLoading} = useSortingCriteriaList();
-	const t = useTranslations('sorting_criteria');
 	const {getFieldArray} = useSubmitCreiterisItem();
+	const t = useTranslations('sorting_criteria');
 	const inputSchema = getInputSchemaListItem({t});
 	const {isMediumScreen} = useScreen();
 
@@ -37,7 +37,7 @@ export const SelectedSortingCriteriasList = ({
 				{isLoading ? (
 					<SkeletonList />
 				) : (
-					<Flex direction="column" gap="md" justify="center">
+					<Flex direction="column" justify="center" gap="md">
 						{!isMediumScreen && (
 							<Grid gutter="md">
 								<GridCol span={{xxl: 9, md: 9, lg: 8}}>
