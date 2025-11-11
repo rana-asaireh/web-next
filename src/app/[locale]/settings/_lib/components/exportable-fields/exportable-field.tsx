@@ -109,7 +109,7 @@ const ExportableField = ({
 };
 
 /**
- * ✅ Memoize to prevent unnecessary re-renders.
+ * Memoize to prevent unnecessary re-renders.
  * Only re-render if:
  * - The field ID changes
  * - The dragging state changes
@@ -119,5 +119,6 @@ export default memo(
 	(prev, next) =>
 		prev.field._id === next.field._id &&
 		prev.isDragging === next.isDragging &&
-		prev.withActions === next.withActions
+		prev.withActions === next.withActions &&
+		prev.field.index === next.field.index
 );

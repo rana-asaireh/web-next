@@ -66,6 +66,7 @@ export const useExportableFieldsListActions = ({
 		) => {
 			let nextIncluded: IExportableField[] = [];
 			let nextExcluded: IExportableField[] = [];
+			const movedIds: string[] = [];
 
 			const pushInc = (item: IExportableField) =>
 				nextIncluded.push({...item, is_exportable: true});
@@ -92,20 +93,26 @@ export const useExportableFieldsListActions = ({
 					break;
 
 				case 'EXCLUDE_SELECTED':
-					includedList.forEach((item) =>
-						selectedIds.has(item._id)
-							? pushExc(item)
-							: pushInc(item)
-					);
+					includedList.forEach((item) => {
+						if (selectedIds.has(item._id)) {
+							pushExc(item);
+							movedIds.push(item._id);
+						} else {
+							pushInc(item);
+						}
+					});
 					nextExcluded.push(...excludedList);
 					break;
 
 				case 'INCLUDE_SELECTED':
-					excludedList.forEach((item) =>
-						selectedIds.has(item._id)
-							? pushInc(item)
-							: pushExc(item)
-					);
+					excludedList.forEach((item) => {
+						if (selectedIds.has(item._id)) {
+							pushInc(item);
+							movedIds.push(item._id);
+						} else {
+							pushExc(item);
+						}
+					});
 					nextIncluded.push(...includedList);
 					break;
 			}
@@ -119,7 +126,7 @@ export const useExportableFieldsListActions = ({
 			setExcludedList(nextExcluded);
 
 			// Uncheck moved fields
-			selectedIds.forEach((id) =>
+			movedIds.forEach((id) =>
 				setValue(`exportable_field_${id}`, undefined)
 			);
 		},
