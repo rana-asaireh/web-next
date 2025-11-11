@@ -116,8 +116,9 @@ export const useAuditLogs = ({
 	}, [data, searchParams, router]);
 
 	const canGoNext =
-		lastPageIdsRef.current !== currentAuditLogListId &&
-		currentAuditLogListId !== null;
+		(lastPageIdsRef.current !== currentAuditLogListId &&
+			currentAuditLogListId !== null) ||
+		!nextId;
 
 	return {
 		data,
