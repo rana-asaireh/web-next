@@ -71,6 +71,18 @@ export const generateMetadata = async ({
 			process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE == 'false'
 				? 'noindex, nofollow'
 				: 'index, follow';
+		const searchEnable = process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE;
+		// eslint-disable-next-line no-console
+		console.log(
+			'check condition ',
+			searchEnable == 'false',
+			'length of env',
+			searchEnable?.length,
+			'type of env',
+			typeof searchEnable,
+			'robots result',
+			robots
+		);
 
 		return {
 			title: titleResult,
