@@ -49,7 +49,7 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	}, [methodsListForm, fields, setShowTotalPercentMessage]);
 
 	return (
-		<Grid gutter="lg" h="100vh">
+		<Grid gutter="lg">
 			<AddCriteriaItem
 				appendItem={append}
 				showTotalPercentMessage={showTotalPercentMessage}

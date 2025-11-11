@@ -1,6 +1,6 @@
 import React from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {Box, Flex, Grid, GridCol, ScrollArea, Text} from '@mantine/core';
+import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {
 	KbButton,
@@ -32,11 +32,7 @@ export const SelectedSortingCriteriasList = ({
 	const {isMediumScreen} = useScreen();
 
 	return (
-		<GridCol
-			pb={0}
-			span={{base: 12, lg: 8}}
-			h={{base: '50vh', lg: '100vh'}}
-		>
+		<GridCol span={{base: 12, lg: 8}}>
 			<KbListPrimaryCard>
 				{isLoading ? (
 					<SkeletonList />
@@ -54,226 +50,202 @@ export const SelectedSortingCriteriasList = ({
 								</GridCol>
 							</Grid>
 						)}
-						<ScrollArea
-							h={{base: '38vh', lg: '90vh'}}
-							type="auto"
-							scrollbars="y"
-						>
-							<FormProvider {...methodsListForm}>
-								<form
-									onSubmit={methodsListForm.handleSubmit(
-										onSubmitList
-									)}
-								>
-									{fields?.map((item, index) => {
-										return (
-											<Grid
-												key={item.id}
-												gutter="md"
-												mt={index == 0 ? '' : 'sm'}
-											>
-												{isMediumScreen && (
-													<GridCol
-														span={
-															isMediumScreen
-																? 12
-																: {
-																	base: 9,
-																	md: 7.5,
-																	lg: 8
-																}
-														}
-													>
-														<Text fw={500}>
-															{t(
-																'selected_criterias'
-															)}
-														</Text>
-													</GridCol>
-												)}
+						<FormProvider {...methodsListForm}>
+							<form
+								onSubmit={methodsListForm.handleSubmit(
+									onSubmitList
+								)}
+							>
+								{fields?.map((item, index) => {
+									return (
+										<Grid
+											key={item.id}
+											gutter="md"
+											mt={index == 0 ? '' : 'sm'}
+										>
+											{isMediumScreen && (
 												<GridCol
 													span={
 														isMediumScreen
 															? 12
 															: {
-																xxl: 9,
-																md: 9,
+																base: 9,
+																md: 7.5,
 																lg: 8
 															}
 													}
 												>
-													<Flex
-														align="center"
-														px="md"
-														bg="primary.0"
-														bdrs="sm"
-														mih={43}
-														c={
-															'var(--mantine-color-gray-9)'
-														}
-													>
-														<Text>
-															{t(item?.name) ||
-																''}
-														</Text>
-													</Flex>
+													<Text fw={500}>
+														{t(
+															'selected_criterias'
+														)}
+													</Text>
 												</GridCol>
-												<GridCol
-													span={
-														isMediumScreen
-															? 6
-															: {
-																lg: 4,
-																xxl: 3,
-																md: 3
-															}
+											)}
+											<GridCol
+												span={
+													isMediumScreen
+														? 12
+														: {
+															xxl: 9,
+															md: 9,
+															lg: 8
+														}
+												}
+											>
+												<Flex
+													align="center"
+													px="md"
+													bg="primary.0"
+													bdrs="sm"
+													mih={43}
+													c={
+														'var(--mantine-color-gray-9)'
 													}
 												>
-													<Flex gap="md" w={'100%'}>
-														{inputSchema.map(
-															(schema) => {
-																return (
-																	<Box
+													<Text>
+														{t(item?.name) || ''}
+													</Text>
+												</Flex>
+											</GridCol>
+											<GridCol
+												span={
+													isMediumScreen
+														? {xs: 6, base: 12}
+														: {
+															lg: 4,
+															xxl: 3,
+															md: 3
+														}
+												}
+											>
+												<Flex gap="md" w={'100%'}>
+													{inputSchema.map(
+														(schema) => {
+															return (
+																<Box
+																	key={
+																		schema.name
+																	}
+																	w={'100%'}
+																>
+																	<KbInputsRenderer
 																		key={
 																			schema.name
 																		}
-																		w={
-																			'100%'
-																		}
-																	>
-																		<KbInputsRenderer
-																			key={
-																				schema.name
-																			}
-																			inputSchema={{
-																				...getFieldArray(
-																					{
-																						schema,
-																						index,
-																						key: `${schema.name}`,
-																						t
-																					}
-																				),
-																				label: isMediumScreen
-																					? t(
-																						'percent'
-																					)
-																					: undefined
-																			}}
-																			onInputChange={() => {
-																				const keyValue =
-																					methodsListForm.getValues(
-																						'criteria'
-																					) ||
-																					'';
-																				methodsListForm.setValue(
-																					'criteria',
-																					keyValue
-																				);
-																			}}
-																		></KbInputsRenderer>
-																	</Box>
-																);
+																		inputSchema={{
+																			...getFieldArray(
+																				{
+																					schema,
+																					index,
+																					key: `${schema.name}`,
+																					t
+																				}
+																			),
+																			label: isMediumScreen
+																				? t(
+																					'percent'
+																				)
+																				: undefined
+																		}}
+																		onInputChange={() => {
+																			const keyValue =
+																				methodsListForm.getValues(
+																					'criteria'
+																				) ||
+																				'';
+																			methodsListForm.setValue(
+																				'criteria',
+																				keyValue
+																			);
+																		}}
+																	></KbInputsRenderer>
+																</Box>
+															);
+														}
+													)}
+													{!isMediumScreen && (
+														<KbCardActionButton
+															color={
+																LAYOUT_COLORS.DANGER_4
 															}
-														)}
-														{!isMediumScreen && (
-															<KbCardActionButton
-																color={
-																	LAYOUT_COLORS.DANGER_4
-																}
-																icon={IconTrash}
-																onClick={() =>
-																	remove(
-																		index
-																	)
-																}
-																wrapperSize="43px"
-															/>
-														)}
+															icon={IconTrash}
+															onClick={() =>
+																remove(index)
+															}
+															wrapperSize="43px"
+														/>
+													)}
+												</Flex>
+											</GridCol>
+											{isMediumScreen && (
+												<GridCol
+													span={{xs: 6, base: 12}}
+												>
+													<Flex
+														align="end"
+														justify="center"
+														h="100%"
+													>
+														<KbButton
+															schema={{
+																type: 'button',
+																label: t(
+																	'delete'
+																),
+																color: LAYOUT_COLORS.DANGER_4,
+																leftSection: (
+																	<IconTrash
+																		size={
+																			16
+																		}
+																	/>
+																),
+																height: '43px',
+																variant:
+																	'outline'
+															}}
+															onClick={() =>
+																remove(index)
+															}
+														/>
 													</Flex>
 												</GridCol>
-												{isMediumScreen && (
-													<GridCol
-														span={
-															isMediumScreen
-																? {base: 6}
-																: {base: 1}
-														}
-													>
-														<Flex
-															align="end"
-															justify="center"
-															h="100%"
-														>
-															<KbButton
-																schema={{
-																	type: 'button',
-																	label: t(
-																		'delete'
-																	),
-																	color: LAYOUT_COLORS.DANGER_4,
-																	leftSection:
-																		(
-																			<IconTrash
-																				size={
-																					16
-																				}
-																			/>
-																		),
-																	height: '43px',
-																	variant:
-																		'outline'
-																}}
-																onClick={() =>
-																	remove(
-																		index
-																	)
-																}
-															/>
-														</Flex>
-													</GridCol>
-												)}
-											</Grid>
-										);
-									})}
-									<Flex
-										justify={
-											isMediumScreen ? 'center' : 'end'
-										}
-										mt="lg"
+											)}
+										</Grid>
+									);
+								})}
+								<Flex
+									justify={isMediumScreen ? 'center' : 'end'}
+									mt="lg"
+								>
+									<KbProtected
+										{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}
 									>
-										<KbProtected
-											{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}
+										<Box
+											w={isMediumScreen ? '100%' : '20%'}
+											style={{
+												height: 43,
+												alignSelf: isMediumScreen
+													? 'center'
+													: 'flex-end'
+											}}
 										>
-											<Box
-												w={
-													isMediumScreen
-														? '100%'
-														: '20%'
-												}
-												style={{
-													height: 43,
-													alignSelf: isMediumScreen
-														? 'center'
-														: 'flex-end'
+											<KbButton
+												schema={{
+													label: t('save'),
+													type: 'submit',
+													disabled:
+														showTotalPercentMessage ||
+														submitLoading,
+													loading: submitLoading
 												}}
-											>
-												<KbButton
-													schema={{
-														label: t('save'),
-														type: 'submit',
-														disabled:
-															showTotalPercentMessage ||
-															submitLoading,
-														loading: submitLoading
-													}}
-												/>
-											</Box>
-										</KbProtected>
-									</Flex>
-								</form>
-							</FormProvider>
-						</ScrollArea>
+											/>
+										</Box>
+									</KbProtected>
+								</Flex>
+							</form>
+						</FormProvider>
 					</Flex>
 				)}
 			</KbListPrimaryCard>
