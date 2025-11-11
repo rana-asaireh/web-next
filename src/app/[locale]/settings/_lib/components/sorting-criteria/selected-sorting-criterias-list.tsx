@@ -120,9 +120,6 @@ export const SelectedSortingCriteriasList = ({
 																	w="100%"
 																>
 																	<KbInputsRenderer
-																		key={
-																			schema.name
-																		}
 																		inputSchema={{
 																			...getFieldArray(
 																				{
@@ -214,8 +211,8 @@ export const SelectedSortingCriteriasList = ({
 									>
 										<Box
 											w={isMediumScreen ? '100%' : '20%'}
+											h={43}
 											style={{
-												height: 43,
 												alignSelf: isMediumScreen
 													? 'center'
 													: 'flex-end'
