@@ -51,8 +51,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={dateToShow}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{dateToShow}
@@ -66,8 +65,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={email || ''}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{email || ''}
@@ -81,8 +79,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={t(operation)}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{t(operation)}
@@ -96,8 +93,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={ip || ''}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{ip || ''}
@@ -111,8 +107,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={`${login_count ?? ''}`}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{login_count ?? ''}
@@ -126,8 +121,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={lastLoginFormatted}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{lastLoginFormatted}
@@ -141,8 +135,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={mfaText}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{mfaText}
@@ -156,8 +149,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 						tooltipText={t(`${summary}`) || ''}
 						textSchema={{
 							size: 'md',
-							c: 'misc.4',
-							maw: 150
+							c: 'misc.4'
 						}}
 					>
 						{t(`${summary}`) || ''}
