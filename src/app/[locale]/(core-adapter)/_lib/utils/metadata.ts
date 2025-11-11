@@ -68,7 +68,7 @@ export const generateMetadata = async ({
 			template: `%s - ${title}`
 		};
 		const robots =
-			process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE === 'false'
+			process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE == 'false'
 				? 'noindex, nofollow'
 				: 'index, follow';
 
