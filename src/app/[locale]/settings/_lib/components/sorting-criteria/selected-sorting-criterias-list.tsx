@@ -86,11 +86,7 @@ export const SelectedSortingCriteriasList = ({
 												span={
 													isMediumScreen
 														? 12
-														: {
-															xxl: 9,
-															md: 9,
-															lg: 8
-														}
+														: {xxl: 9, md: 9, lg: 8}
 												}
 											>
 												<Flex
@@ -112,14 +108,10 @@ export const SelectedSortingCriteriasList = ({
 												span={
 													isMediumScreen
 														? {xs: 6, base: 12}
-														: {
-															lg: 4,
-															xxl: 3,
-															md: 3
-														}
+														: {lg: 4, xxl: 3, md: 3}
 												}
 											>
-												<Flex gap="md" w={'100%'}>
+												<Flex gap="md" w="100%">
 													{inputSchema.map(
 														(schema) => {
 															return (
@@ -127,7 +119,7 @@ export const SelectedSortingCriteriasList = ({
 																	key={
 																		schema.name
 																	}
-																	w={'100%'}
+																	w="100%"
 																>
 																	<KbInputsRenderer
 																		key={
