@@ -175,6 +175,17 @@
                     "name": "Branding Theme Settings"
                 }
             }
-        }
+        },
+		{
+			"key": "input_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الإدخال"
+				},
+				"EN": {
+					"name": "Input Builder"
+				}
+			}
+		}
 	]
 }
