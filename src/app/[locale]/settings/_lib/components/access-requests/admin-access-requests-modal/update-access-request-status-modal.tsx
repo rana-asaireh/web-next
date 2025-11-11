@@ -75,19 +75,11 @@ export const UpdateAccessRequestStatusModal = ({
 				<form onSubmit={methodsOnSubmit}>
 					<Text>{t(modalTitle)}</Text>
 					<Grid gutter="md" mt="md">
-						{inputSchema?.map(
-							({component: Component, ...schema}) => (
-								<GridCol key={schema.name}>
-									{Component ? (
-										<Component schema={schema}></Component>
-									) : (
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
-									)}
-								</GridCol>
-							)
-						)}
+						{inputSchema?.map((schema) => (
+							<GridCol key={schema.name}>
+								<KbInputsRenderer inputSchema={schema} />
+							</GridCol>
+						))}
 					</Grid>
 					{error?.message && (
 						<Box mt="lg">

@@ -10,7 +10,7 @@ import {
 	AccessRequestStatusEnum,
 	IAdminAccessRequestItem
 } from '@settings/_lib/models/admin-access-requests.interface';
-import {SimpleGrid} from '@mantine/core';
+import {Box, SimpleGrid} from '@mantine/core';
 import {AcceptAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/accept-access-request-modal';
 import {RejectAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/reject-access-request-modal';
 import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema';
@@ -44,15 +44,17 @@ export const AdminAccessRequestsList: FC = () => {
 				pages={totalPages}
 				totalDocs={totalDocs}
 				headerSecondaryChildren={
-					<DropdownStatusSearch
-						options={statusOptions}
-						revalidateApiKey={
-							ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST
-						}
-						name="request_status"
-						defaultSelectedValue=""
-						clearable
-					/>
+					<Box w={160}>
+						<DropdownStatusSearch
+							options={statusOptions}
+							revalidateApiKey={
+								ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST
+							}
+							name="request_status"
+							defaultSelectedValue=""
+							clearable
+						/>
+					</Box>
 				}
 				searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			>

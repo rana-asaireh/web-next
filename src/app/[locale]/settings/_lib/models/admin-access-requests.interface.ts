@@ -92,3 +92,7 @@ export interface IUpdateStatus {
 	status: AccessRequestStatusEnum;
 	accessRequestItem: IAdminAccessRequestItem;
 }
+export interface IRoleOption {
+	_id: string;
+	name: string;
+}

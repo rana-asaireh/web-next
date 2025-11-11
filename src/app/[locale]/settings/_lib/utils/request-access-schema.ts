@@ -1,8 +1,10 @@
-import {IKbOption, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
+import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE, TEXT_LIMIT} from '@bloovo/web-core/constants';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
+import {IRoleOption} from '@settings/_lib/models/admin-access-requests.interface';
 
 export const getAcceptAccessStatusInputSchema = ({
 	t
@@ -11,14 +13,24 @@ export const getAcceptAccessStatusInputSchema = ({
 }): InputSchema[] => {
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'roles',
 			label: t('roles'),
 			placeholder: t('select'),
-			component: KbDropdownByApi,
-			fetchByApi: {
+			dropdownConfig: {
 				api: ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_ROLES,
 				searchTermKey: 'name'
+			},
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+				return (
+					(data as IRoleOption[])?.map(
+						({name, _id}: IRoleOption): IKbOption => ({
+							id: _id,
+							value: _id,
+							label: name
+						})
+					) || []
+				);
 			},
 			validations: [{rule: 'required'}],
 			SWRConfig,
