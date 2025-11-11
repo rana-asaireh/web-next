@@ -24,6 +24,8 @@ import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/create/_guards/gaurd';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
+import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
+import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {isAllowedToAccessUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 import {IWebsiteSettings} from './models/website-settings.interface';
@@ -52,6 +54,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
 		isAllowedToAccessRoles({user}),
+	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateRolePage({user}),
+	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
