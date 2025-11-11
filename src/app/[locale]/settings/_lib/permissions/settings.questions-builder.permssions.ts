@@ -47,5 +47,10 @@ export const QUESTIONS_BUILDER_PERMISSIONS = {
 			}),
 			requiredPermissions: [USER_PERMISSIONS.QUESTIONNAIRE_UPDATE]
 		};
+	},
+	canDeleteQuestionsBuilder: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.QUESTIONNAIRE_DELETE]
+		};
 	}
 };

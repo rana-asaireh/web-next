@@ -20,6 +20,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 	questionsData
@@ -54,11 +55,13 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Grid>
 					<Grid.Col hiddenFrom="md" span={12}>
-						{/* TODO: TO BE CHANGE PATH  */}
 						<KbBackWithTitle
 							withBack
+							withLocale
 							title=""
-							route="/admin/job-question-builder/"
+							route={
+								QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST
+							}
 						/>
 					</Grid.Col>
 					<Grid.Col

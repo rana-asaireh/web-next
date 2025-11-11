@@ -7,6 +7,7 @@ import QuestionBuilderCounterSection from './question-builder-counter-section';
 import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {KbBack} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back/kb-back';
+import {QUESTION_BUILDER_ROUTES} from '../../constants/routes.constants';
 
 const QuestionBuilderQuestionsSection = ({
 	onIncrement,
@@ -21,9 +22,11 @@ const QuestionBuilderQuestionsSection = ({
 		<Stack>
 			<Flex align="center" justify="space-between">
 				<Title order={6}>{t('questions')}</Title>
-				{/* TODO: TO BE CHANGE PATH  */}
 				<Box visibleFrom="md">
-					<KbBack route="/admin/job-question-builder/" />
+					<KbBack
+						withLocale
+						route={QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST}
+					/>
 				</Box>
 			</Flex>
 			<QuestionBuilderCounterSection

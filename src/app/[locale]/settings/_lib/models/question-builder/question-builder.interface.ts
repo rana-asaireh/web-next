@@ -1,4 +1,5 @@
 import {InputSchema} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
 import {Control, FieldValues} from 'react-hook-form';
 import {
 	IInputBuilderData,
@@ -126,5 +127,96 @@ export interface IQuestionBuilderCounterSectionProps {
 	}: {
 		value: number;
 		decrementHandler: () => void;
+	}) => void;
+}
+
+export interface IQuestionBuilderListQuestionCardProps {
+	questionBuilderData: IQuestionBuilder;
+}
+
+/**
+ * Interface for paginated question builder list response
+ */
+export interface IQuestionBuilderList {
+	docs: IQuestionBuilder[];
+	page: number;
+	totalPages: number;
+	totalDocs: number;
+	limit: number;
+	hasNextPage: boolean;
+	hasPrevPage: boolean;
+}
+
+/**
+ * Interface for question builder list hook return type
+ */
+export interface IUseQuestionBuilderList {
+	questionBuilderListData?: IQuestionBuilderList;
+	isLoadingQuestionBuilderList: boolean;
+	questionBuilderListError: Errors | null;
+}
+
+/**
+ * Interface for question builder actions hook return type
+ */
+export interface IUseQuestionBuilderActions {
+	onClickEdit: ({id}: {id: string}) => void;
+	onClickDelete: ({
+		id,
+		restore,
+		questionBuilderName
+	}: {
+		id: string;
+		restore: boolean;
+		questionBuilderName: string;
+	}) => void;
+	onClickAddButton: () => void;
+	isLoading: boolean;
+}
+
+export interface IQuestionBuilderHeaderButtonsProps {
+	onClickAddButton: () => void;
+}
+
+export interface IQuestionBuilderDeleteRestoreModalProps {
+	opened: boolean;
+	onClose: () => void;
+	onConfirm: ({
+		id,
+		restore,
+		questionBuilderName
+	}: {
+		id: string;
+		restore: boolean;
+		questionBuilderName: string;
+	}) => void;
+	questionBuilderData: IQuestionBuilder;
+	isLoading: boolean;
+}
+
+export interface IUseQuestionBuilderDeleteRestoreModalProps {
+	onConfirm: ({
+		id,
+		restore,
+		questionBuilderName
+	}: {
+		id: string;
+		restore: boolean;
+		questionBuilderName: string;
+	}) => void;
+}
+
+export interface IUseQuestionBuilderDeleteRestoreModalReturn {
+	isOpen: boolean;
+	openModal: () => void;
+	closeModal: () => void;
+	handleConfirm: ({
+		id,
+		restore,
+		questionBuilderName
+	}: {
+		id: string;
+		restore: boolean;
+		questionBuilderName: string;
 	}) => void;
 }

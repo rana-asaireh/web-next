@@ -15,7 +15,8 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES
+	DYNAMIC_DOCUMENTS_ROUTES,
+	QUESTION_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -35,6 +36,7 @@ import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.perm
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
+import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -357,9 +359,11 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('questions_builder'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_QUESTION_BUILDER,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_QUESTION_BUILDER],
-			...SETTINGS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage()
+			route: getRouteWithLocale({
+				route: QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST
+			}),
+			routesToActivate: [QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST],
+			...QUESTIONS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage({user})
 		},
 		{
 			label: t('evaluation_forms_new'),

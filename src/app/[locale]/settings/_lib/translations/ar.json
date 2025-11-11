@@ -203,6 +203,16 @@
 		"questionnaire_updated_successfully": "تم تحديث مجموعة الاسئلة بنجاح!",
 		"decrement_title": "حذف",
 		"decrement_confirmation_message":"هل انت متأكد من حذف هذا السؤال؟",
-		"close":"اغلاق"
+		"close":"اغلاق",
+		"no_of_questions":"عدد الاسئلة",
+		"created_on":"أُنشى في {date}",
+		"add_new_button":"إنشاء جديد",
+		"delete": "حذف",
+		"restore": "استعادة",
+		"delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {value}؟",
+		"restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {value}؟",
+		"cancel": "إلغاء",
+        "delete_value_success": "تم حذف {value} بنجاح",
+        "restore_value_success": "تمت استعادة {value} بنجاح"
 	}
 }

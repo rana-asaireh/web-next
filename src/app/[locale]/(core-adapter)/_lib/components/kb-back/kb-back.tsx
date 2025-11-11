@@ -6,7 +6,7 @@ import {KbBack as KbBackCore} from '@bloovo/web-core/ui';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {IconArrowLeft} from '@tabler/icons-react';
 import {Flex, Text} from '@mantine/core';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 
 /**
  * KbBackWrapper is a React component that provides a back navigation button.
@@ -20,13 +20,21 @@ import {useTranslations} from 'next-intl';
  * <KbBack />
  */
 
-export const KbBack = ({route}: {route?: string}): React.ReactElement => {
+export const KbBack = ({
+	route,
+	withLocale = false
+}: {
+	route?: string;
+	withLocale?: boolean;
+}): React.ReactElement => {
 	const t = useTranslations('core');
 	const {isMediumScreen} = useScreen();
 	const iconSize = isMediumScreen ? 20 : 22;
+	const locale = useLocale();
+	const redirectTo = withLocale && route ? `/${locale}${route}` : route;
 
 	return (
-		<KbBackCore route={route} router={useRouter()}>
+		<KbBackCore route={redirectTo} router={useRouter()}>
 			<Flex
 				bg="white"
 				h={{base: '30', md: '40'}}

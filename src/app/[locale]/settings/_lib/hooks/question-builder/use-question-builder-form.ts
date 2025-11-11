@@ -13,6 +13,8 @@ import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
+import {QUESTION_BUILDER_ROUTES} from '../../constants/routes.constants';
+import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
 
 /**
  * useQuestionBuilderForm
@@ -94,13 +96,12 @@ export const useQuestionBuilderForm = ({
 			const successMessageKey = isUpdateMode
 				? 'questionnaire_updated_successfully'
 				: 'questionnaire_added_successfully';
-
-			//TODO: Do revalidation for the list and then Redirect to question list
-			//TODO: will be changed when refactor list page
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [QUESTION_BUILDER_API.LIST]
+			});
 			handleRouting({
-				targetUrl: '/admin/job-question-builder',
-				router,
-				withLocale: false
+				targetUrl: QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST,
+				router
 			});
 			showSuccessToast({
 				message: t(successMessageKey)
