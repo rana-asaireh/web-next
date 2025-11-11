@@ -6,6 +6,9 @@ import {
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
+import {USERS_SETTINGS_LINKS} from '@/app/[locale]/settings/_lib/constants/api';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
 
 export const useUsersListCardActions = ({
 	user
@@ -30,12 +33,32 @@ export const useUsersListCardActions = ({
 				.requiredPermissions as string[]) ?? []
 	};
 
-	const handleUserListAction = async ({
-		actionType: _actionType
+	const handleClickDeleteOrRestore = async ({
+		actionType
 	}: {
 		actionType: string;
 	}) => {
-		if (_actionType === 'edit') {
+		const restore = actionType === 'restore';
+		const url = USERS_SETTINGS_LINKS.DELETE_RESTORE_USER({
+			id: user?._id,
+			restore
+		});
+		await kbFetch(url, {method: 'DELETE'});
+		const message = restore
+			? t('user_restored_successfully', {name: user.full_name})
+			: t('user_deleted_successfully', {name: user.full_name});
+
+		showSuccessToast({
+			message
+		});
+
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [USERS_SETTINGS_LINKS.GET_USERS_LIST]
+		});
+	};
+
+	const handleUserListAction = async ({actionType}: {actionType: string}) => {
+		if (actionType === 'edit') {
 			openEditModal();
 
 			return;
@@ -63,6 +86,7 @@ export const useUsersListCardActions = ({
 		handleUserListAction,
 		getModalTranslations,
 		isEditModalOpen,
-		closeEditModal
+		closeEditModal,
+		handleClickDeleteOrRestore
 	};
 };

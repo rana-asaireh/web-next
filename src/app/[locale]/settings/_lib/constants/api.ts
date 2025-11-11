@@ -191,5 +191,12 @@ export const USERS_SETTINGS_LINKS = {
 	EXPORT_USERS_LIST_TO_EXCEL: '/admins/export',
 	CREATE_USER: '/admins',
 	UPDATE_USER: ({id}: {id: string}): string => `/admins/${id}`,
+	DELETE_RESTORE_USER: ({
+		id,
+		restore
+	}: {
+		id: string;
+		restore: boolean;
+	}): string => `/admins/${id}?_restore=${restore}`,
 	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate'
 };

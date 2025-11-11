@@ -16,7 +16,8 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 		handleUserListAction,
 		getModalTranslations,
 		isEditModalOpen,
-		closeEditModal
+		closeEditModal,
+		handleClickDeleteOrRestore
 	} = useUsersListCardActions({user});
 
 	return (
@@ -37,7 +38,7 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 				}}
 				t={getModalTranslations as ITranslateFunction}
 				onClickDeleteButton={({actionType, item: _item}) =>
-					handleUserListAction({actionType})
+					handleClickDeleteOrRestore({actionType})
 				}
 				onClickEditButton={({item: _item}) =>
 					handleUserListAction({actionType: 'edit'})

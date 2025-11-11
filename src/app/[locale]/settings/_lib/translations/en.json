@@ -239,6 +239,8 @@
 		"modal_delegate_period_label_not_specified":"Not Specified",
 		"create_button_label":"Create",
 		"close_button_label":"Close",
-		"export_to_excel_success_message":"Generating report is in progress, It will be send to your email"
+		"export_to_excel_success_message":"Generating report is in progress, It will be send to your email",
+		"user_deleted_successfully":"{name} Was Deleted Successfully",
+		"user_restored_successfully":"{name} Was Restored Successfully"
 	}
 }

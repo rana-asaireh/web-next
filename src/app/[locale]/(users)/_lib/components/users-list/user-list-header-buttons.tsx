@@ -49,8 +49,8 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 							t,
 							fullWidth: isMediumScreen
 						})}
+						onClick={handleExportUsersListToExcel}
 					/>
-					onClick={handleExportUsersListToExcel}
 				</Box>
 				<KbButton
 					schema={getAddNewUsersListButtonSchema({
