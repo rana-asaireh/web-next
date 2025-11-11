@@ -50,7 +50,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={dateToShow}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -65,7 +65,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={email || ''}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -80,7 +80,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={t(operation)}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -95,7 +95,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={ip || ''}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -110,7 +110,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={`${login_count ?? ''}`}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -125,7 +125,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={lastLoginFormatted}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -140,7 +140,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={mfaText}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
@@ -155,7 +155,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 					<KbTruncatedText
 						tooltipText={t(`${summary}`) || ''}
 						textSchema={{
-							size: '16px',
+							size: 'md',
 							c: 'misc.4',
 							maw: 150
 						}}
