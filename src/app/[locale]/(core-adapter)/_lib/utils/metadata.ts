@@ -67,20 +67,23 @@ export const generateMetadata = async ({
 			default: title,
 			template: `%s - ${title}`
 		};
+
+		const searchEnable =
+			process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE?.trim();
+
 		const robots =
-			process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE == 'false'
-				? 'noindex, nofollow'
-				: 'index, follow';
-		const searchEnable = process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE;
+			searchEnable == 'false' ? 'noindex, nofollow' : 'index, follow';
 		// eslint-disable-next-line no-console
 		console.log(
-			'check condition ',
+			'searchEnable=>',
+			searchEnable,
+			'searchEnable == false=>',
 			searchEnable == 'false',
-			'length of env',
+			'searchEnable?.length=>',
 			searchEnable?.length,
-			'type of env',
+			'typeof searchEnable=>',
 			typeof searchEnable,
-			'robots result',
+			'robots result=>',
 			robots
 		);
 
