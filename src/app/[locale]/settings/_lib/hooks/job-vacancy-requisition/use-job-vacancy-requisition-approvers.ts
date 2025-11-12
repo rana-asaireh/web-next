@@ -17,7 +17,6 @@ const useJobVacancyRequisitionApprovers = (): {
 	/**
 	 *  Populate approvers and counter from API data
 	 */
-	// const initializeApproversData = () => {
 	const approvers = approversData?.final_approvers.map((group) => ({
 		approver_id: group.approvers.map((approver) => approver._id)
 	}));

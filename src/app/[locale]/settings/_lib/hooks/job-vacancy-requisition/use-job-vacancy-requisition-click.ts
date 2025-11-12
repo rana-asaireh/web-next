@@ -1,5 +1,3 @@
-'use client';
-
 import {useCallback, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {useDisclosure} from '@mantine/hooks';
@@ -9,11 +7,13 @@ import {IKbModalSchema, TypeModal} from '@bloovo/web-core/ui';
 import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUseJobVacancyRequisitionModal} from '@settings/_lib/models/job-vacancy-requisition.interface';
+import {JOB_VACANCY_REQUISITION_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {JobVacancyRequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
 
 /**
  * Manages modal state and click logic for Job Vacancy Requisition cards.
  */
-export const useJobVacancyRequisitionModal = ({
+export const useJobVacancyRequisitionClick = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -23,10 +23,16 @@ export const useJobVacancyRequisitionModal = ({
 	const [loading, setLoading] = useState(false);
 
 	const handleCardClick = useCallback(
-		({type}: {type: string}) => {
-			if (type === REQUISITION_SETTINGS_STRUCTURE_TYPE[1].type) {
+		({type}: {type: JobVacancyRequisitionStructureType}) => {
+			const isJobVacancyRequisitionFixedType =
+				REQUISITION_SETTINGS_STRUCTURE_TYPE[1]
+					.jobVacancyRequisitionType;
+
+			if (isJobVacancyRequisitionFixedType) {
 				// fixed based → navigate directly
-				router.push(`/settings/job-vacancy-requisition/${type}`);
+				router.push(
+					`${JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION}/${type}`
+				);
 			} else {
 				// org based → open modal
 				open();
@@ -37,7 +43,9 @@ export const useJobVacancyRequisitionModal = ({
 
 	const handleConfirm = useCallback(() => {
 		close();
-		router.push(`/settings/job-vacancy-requisition/org`);
+		router.push(
+			`${JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION}/org`
+		);
 	}, [router, close]);
 
 	const handleCancel = useCallback(async () => {
@@ -49,7 +57,7 @@ export const useJobVacancyRequisitionModal = ({
 			}
 		});
 		showSuccessToast({
-			message: t('update_msg')
+			message: t('job_vacancy_requisition_approvers_update_message')
 		});
 	}, [close]);
 
@@ -72,7 +80,7 @@ export const useJobVacancyRequisitionModal = ({
 		}
 	};
 
-	const modalSchema: IKbModalSchema = {
+	const jobVacancyRequisitionOrgStructureTypeModalSchema: IKbModalSchema = {
 		title: t('confirmation'),
 		type: 'submit' as TypeModal,
 		submitLabel: t('yes'),
@@ -81,7 +89,7 @@ export const useJobVacancyRequisitionModal = ({
 
 	return {
 		opened,
-		modalSchema,
+		jobVacancyRequisitionOrgStructureTypeModalSchema,
 		loading,
 		open,
 		close,

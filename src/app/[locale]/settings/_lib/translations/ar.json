@@ -198,7 +198,7 @@
 		"confirmation": "تأكيد",
 		"yes": "نعم",
 		"no": "لا",
-		"update_msg": "تم تحديث الطلب بنجاح!",
+		"job_vacancy_requisition_approvers_update_message": "تم تحديث الطلب بنجاح!",
 		"number_of_approvers": "عدد المعتمدين",
 		"approvers_list": "قائمة المعتمدين",
 		"approver_with_count": "المعتمد {count}",

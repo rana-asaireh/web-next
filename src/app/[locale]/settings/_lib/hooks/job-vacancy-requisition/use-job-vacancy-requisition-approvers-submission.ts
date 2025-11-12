@@ -43,7 +43,7 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		[approvers]
 	);
 
-	// Hide approver list title if counter = 0
+	// Hide approvers list title & approvers list if counter = 0
 	const shouldShowApproversListTitle = approversCount > 0;
 
 	// Disable Update button if counter 0 or any field empty
@@ -66,7 +66,7 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		};
 	};
 
-	const onSubmitApprovers = useCallback(
+	const onSubmitJobRequestionApprovers = useCallback(
 		async (data: FieldValues) => {
 			const payload = formatApproversSubmissionPayload({data});
 			setLoading(true);
@@ -80,7 +80,9 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 					}
 				);
 				showSuccessToast({
-					message: t('update_msg')
+					message: t(
+						'job_vacancy_requisition_approvers_update_message'
+					)
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [
@@ -101,6 +103,6 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		shouldShowApproversListTitle,
 		isUpdateDisabled,
 		isLoading,
-		onSubmitApprovers
+		onSubmitJobRequestionApprovers
 	};
 };

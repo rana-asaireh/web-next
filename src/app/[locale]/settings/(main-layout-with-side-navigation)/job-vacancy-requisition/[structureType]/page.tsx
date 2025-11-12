@@ -1,13 +1,13 @@
 'use client';
 
-import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
-import {Card, Flex, Stack, Title} from '@mantine/core';
+import {Paper, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {JOB_VACANCY_REQUISITION_ROUTES} from '@settings/_lib/constants/routes.constants';
 import JobVacancyRequisitionApproversForm from '@settings/_lib/components/job-vacancy-requisition/job-vacancy-requisition-approvers-form';
 import useJobVacancyRequisitionApprovers from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers';
 import JobVacancyRequisitionSkeleton from '@settings/_lib/components/job-vacancy-requisition/job-vacancy-requisition-skeleton';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const JobVacancyRequisitionApproversPage = (): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
@@ -16,18 +16,16 @@ const JobVacancyRequisitionApproversPage = (): ReactNode => {
 	if (isLoading) return <JobVacancyRequisitionSkeleton />;
 
 	return (
-		<Card>
-			<Stack>
-				<Flex justify="space-between" align="center">
-					<Title fz="18px" fw={500}>
-						{t('job_vacancy_requisition')}
-					</Title>
-					<KbBack
-						route={
-							JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
-						}
-					/>
-				</Flex>
+		<Paper p="md">
+			<Stack gap="0">
+				<KbBackWithTitle
+					title={t('job_vacancy_requisition')}
+					withBack={true}
+					route={
+						JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
+					}
+					fw={500}
+				/>
 
 				<JobVacancyRequisitionApproversForm
 					approversData={{
@@ -36,7 +34,7 @@ const JobVacancyRequisitionApproversPage = (): ReactNode => {
 					}}
 				/>
 			</Stack>
-		</Card>
+		</Paper>
 	);
 };
 

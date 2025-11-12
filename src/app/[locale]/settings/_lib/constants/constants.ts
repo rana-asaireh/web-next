@@ -5,6 +5,7 @@ import {
 	IconUserQuestion,
 	IconUserPlus
 } from '@tabler/icons-react';
+import {JobVacancyRequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
 
 export const COMMON_DROPDOWN_FIELDS = {
 	SECTORS: 'sectors',
@@ -33,6 +34,13 @@ export const ROLE_ICON_MAP: Record<string, FC> = {
 };
 
 export const REQUISITION_SETTINGS_STRUCTURE_TYPE = [
-	{type: 'org', translationKey: 'org_structure_based'},
-	{type: 'fixed', translationKey: 'fixed_based'}
+	{
+		jobVacancyRequisitionType: 'org' as JobVacancyRequisitionStructureType,
+		translationKey: 'org_structure_based'
+	},
+	{
+		jobVacancyRequisitionType:
+			'fixed' as JobVacancyRequisitionStructureType,
+		translationKey: 'fixed_based'
+	}
 ];

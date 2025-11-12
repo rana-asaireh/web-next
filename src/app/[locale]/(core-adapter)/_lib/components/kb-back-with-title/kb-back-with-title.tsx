@@ -5,11 +5,13 @@ import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 export const KbBackWithTitle = ({
 	title,
 	withBack,
-	route
+	route,
+	fw = 600
 }: {
 	withBack?: boolean;
 	title: string;
 	route?: string;
+	fw?: number;
 }): React.ReactElement => {
 	return (
 		<Flex
@@ -18,7 +20,7 @@ export const KbBackWithTitle = ({
 			align="center"
 			mb={{base: 'sm', sm: 'md'}}
 		>
-			<Text fw={600} fz={{base: 'md', sm: '18'}} mb={0}>
+			<Text fw={fw} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
 			</Text>
 			{withBack && <KbBack route={route} />}

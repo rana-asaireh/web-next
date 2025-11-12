@@ -13,6 +13,6 @@ export const isAllowedToAccessJobVacancyRequisition = ({
 		userPermissions: permissions,
 		requiredPermissions:
 			JOB_VACANCY_REQUISITION_PERMISSIONS.canViewJobVacancySettings()
-				.requiredPermissions as string[]
+				.requiredPermissions || []
 	});
 };

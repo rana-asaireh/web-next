@@ -15,11 +15,13 @@ const JobVacancyRequisitionApproversWrapper = ({
 		<Stack gap="lg">
 			<JobVacancyRequisitionApproversCounter />
 			{shouldShowApproversListTitle && (
-				<Title order={6} fw={500}>
-					{t('approvers_list')}
-				</Title>
+				<>
+					<Title order={6} fw={500}>
+						{t('approvers_list')}
+					</Title>
+					<JobVacancyRequisitionApproversList />
+				</>
 			)}
-			<JobVacancyRequisitionApproversList />
 		</Stack>
 	);
 };

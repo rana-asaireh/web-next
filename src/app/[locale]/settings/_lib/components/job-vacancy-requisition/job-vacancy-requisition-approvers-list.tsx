@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, SimpleGrid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getJobVacancyRequisitionApproverSchema} from '@settings/_lib/utils/job-vacancy-requisition-schema';

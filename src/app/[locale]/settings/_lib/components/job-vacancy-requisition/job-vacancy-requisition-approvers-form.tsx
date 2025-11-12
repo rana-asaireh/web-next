@@ -1,5 +1,3 @@
-'use client';
-
 import {Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
@@ -27,7 +25,7 @@ const JobVacancyRequisitionApproversForm = ({
 	});
 
 	const {
-		onSubmitApprovers,
+		onSubmitJobRequestionApprovers,
 		shouldShowApproversListTitle,
 		isUpdateDisabled,
 		isLoading
@@ -38,7 +36,9 @@ const JobVacancyRequisitionApproversForm = ({
 
 	return (
 		<FormProvider {...methods}>
-			<form onSubmit={methods.handleSubmit(onSubmitApprovers)}>
+			<form
+				onSubmit={methods.handleSubmit(onSubmitJobRequestionApprovers)}
+			>
 				<JobVacancyRequisitionApproversWrapper
 					shouldShowApproversListTitle={shouldShowApproversListTitle}
 				/>
