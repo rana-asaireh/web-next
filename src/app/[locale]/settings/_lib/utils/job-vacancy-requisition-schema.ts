@@ -1,7 +1,9 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {JOB_VACANCY_REQUISITION_API_LINKS} from '../constants/api';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 
 export const getJobVacancyRequisitionApproversCounterSchema = ({
 	t
@@ -19,18 +21,27 @@ export const getJobVacancyRequisitionApproversCounterSchema = ({
 
 export const getJobVacancyRequisitionApproverSchema = ({
 	t,
-	index,
-	approversList
+	index
 }: {
 	t: ITranslateFunction;
 	index: number;
-	approversList: IKbOption[];
 }): InputSchema => ({
 	name: `approvers.${index}.approver_id`,
 	label: t('approver_with_count', {count: index + 1}),
 	inputType: INPUT_TYPE.DROPDOWN,
 	multiselect: true,
-	searchable: true,
-	options: () => approversList,
+	dropdownConfig: {
+		api: `${JOB_VACANCY_REQUISITION_API_LINKS.APPROVERS}?status=active`,
+		searchTermKey: 'name'
+	},
+	options: ({data}) => {
+		return (
+			data?.map((approver) => ({
+				label: (approver as IAdminUserData).full_name,
+				value: (approver as IAdminUserData)._id,
+				id: (approver as IAdminUserData)._id
+			})) || []
+		);
+	},
 	SWRConfig
 });

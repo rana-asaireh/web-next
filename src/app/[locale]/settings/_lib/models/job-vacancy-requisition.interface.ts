@@ -30,3 +30,8 @@ export interface IUseJobVacancyRequisitionApproversCounterReturn {
 		decrementHandler: () => void;
 	}) => void;
 }
+
+export interface IUseJobVacancyRequisitionApproversListReturn {
+	fields: Record<'id', string>[];
+	approversCount: number;
+}

@@ -13,7 +13,7 @@ import {ReactNode} from 'react';
  */
 const JobVacancyRequisitionApproversList = (): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
-	const {fields, approversList} = useJobVacancyRequisitionApproversList();
+	const {fields} = useJobVacancyRequisitionApproversList();
 
 	return (
 		<SimpleGrid cols={{base: 1, sm: 2}}>
@@ -22,8 +22,7 @@ const JobVacancyRequisitionApproversList = (): ReactNode => {
 					<KbInputsRenderer
 						inputSchema={getJobVacancyRequisitionApproverSchema({
 							t,
-							index,
-							approversList
+							index
 						})}
 					/>
 				</Box>
