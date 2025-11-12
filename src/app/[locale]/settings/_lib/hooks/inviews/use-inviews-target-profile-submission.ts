@@ -122,6 +122,7 @@ const useInviewsTargetProfileSubmission = ({
 	return {
 		targetProfileData: data,
 		submitLoading,
+		targetProfileId,
 		submitTargetProfile,
 		buildItemsPayload
 	};

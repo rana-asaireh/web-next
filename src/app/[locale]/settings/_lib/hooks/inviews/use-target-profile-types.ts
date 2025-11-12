@@ -35,11 +35,11 @@ export const useTargetProfileTypes = ({
 		useState<string>('PROFESSIONALS');
 
 	useEffect(() => {
-		const matchedType = data?.docs?.find(
+		const matchedTargetProfileType = data?.docs?.find(
 			(type) => type._id === initialTypeId || type.key === initialTypeId
 		);
-		if (matchedType?.key) {
-			setSelectedTypeKey(matchedType.key);
+		if (matchedTargetProfileType?.key) {
+			setSelectedTypeKey(matchedTargetProfileType.key);
 		}
 	}, [data, initialTypeId]);
 

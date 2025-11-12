@@ -25,6 +25,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const {
 		targetProfileData,
 		submitLoading,
+		targetProfileId,
 		submitTargetProfile,
 		buildItemsPayload
 	} = useInviewsTargetProfileSubmission({t});
@@ -45,6 +46,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 			targetProfileTypesOptions,
 			selectedTypeKey,
 			visibleFields,
+			targetProfileId,
 			handleSelectedTargetProfileType
 		});
 

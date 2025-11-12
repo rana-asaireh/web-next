@@ -21,6 +21,7 @@ export const useInviewsTargetProfilesForm = ({
 	targetProfileTypesOptions,
 	selectedTypeKey,
 	visibleFields,
+	targetProfileId,
 	handleSelectedTargetProfileType
 }: IUseInviewsTargetProfilesFormProps): {
 	methods: ReturnType<typeof useForm>;
@@ -52,19 +53,12 @@ export const useInviewsTargetProfilesForm = ({
 		control: methods.control
 	});
 
-	// Reset target profile data with api data
-	useEffect(() => {
-		if (!targetProfileData) return;
-		prepareFormData(targetProfileData, locale, '');
-		methods.reset(targetProfileData);
-	}, [targetProfileData]);
-
 	// Initial default target profile type
 	useEffect(() => {
-		if (!targetProfileData || !targetProfileTypesOptions.length) return;
+		if (targetProfileId || !targetProfileTypesOptions.length) return;
 		methods.setValue(
 			'target_profile_type',
-			targetProfileTypesOptions[0].value
+			targetProfileTypesOptions?.[0]?.value
 		);
 	}, [targetProfileTypesOptions]);
 
@@ -78,6 +72,14 @@ export const useInviewsTargetProfilesForm = ({
 				: null
 		);
 	}, [selectedProfileType, selectedTypeKey]);
+
+	// Reset form when targetProfileData is loaded from API
+	useEffect(() => {
+		if (targetProfileData) {
+			prepareFormData(targetProfileData, locale, '');
+			methods.reset(targetProfileData);
+		}
+	}, [targetProfileData]);
 
 	return {methods, allSchemas, targetProfileFormSchema};
 };

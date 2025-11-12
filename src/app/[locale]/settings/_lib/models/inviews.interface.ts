@@ -119,6 +119,7 @@ export interface IUseInviewsTargetProfilesActionsReturn {
 export interface IUseInviewsTargetProfileSubmissionReturn {
 	targetProfileData: IInviewsTargetProfile | undefined;
 	submitLoading: boolean;
+	targetProfileId?: string;
 	submitTargetProfile: (params: {
 		payload: {
 			name: string;
@@ -139,5 +140,6 @@ export interface IUseInviewsTargetProfilesFormProps {
 	targetProfileTypesOptions: IKbOption[];
 	selectedTypeKey: string;
 	visibleFields: string[];
+	targetProfileId?: string;
 	handleSelectedTargetProfileType: ({value}: {value: string}) => void;
 }
