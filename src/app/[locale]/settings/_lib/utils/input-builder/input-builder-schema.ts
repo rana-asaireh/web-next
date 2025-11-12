@@ -267,37 +267,3 @@ export const getOptionsFromInputBuilderSchema = ({
 		label: t(key)
 	}));
 };
-
-export const getQuestionsBuilderValidationsSchema = (): InputSchema[] => {
-	return [
-		{
-			inputType: INPUT_TYPE.COMPOSITE,
-			name: 'questions',
-			children: [
-				{
-					name: 'label',
-					validations: [{rule: 'required'}]
-				},
-				{
-					name: 'type',
-					validations: [{rule: 'required'}]
-				},
-				{
-					inputType: INPUT_TYPE.COMPOSITE,
-					name: 'options',
-					children: [
-						{
-							name: 'option',
-							inputType: INPUT_TYPE.TEXT_AREA,
-							validations: [{rule: 'required'}]
-						}
-					]
-				}
-			]
-		},
-		{
-			name: 'name',
-			validations: [{rule: 'required'}]
-		}
-	];
-};

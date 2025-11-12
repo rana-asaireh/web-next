@@ -18,8 +18,7 @@ const InputBuilderValidationLengthMinMax = ({
 	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
 	const lengthMinMax = useWatch({
 		control,
-		name: lengthMinMaxSchema.name,
-		exact: true
+		name: lengthMinMaxSchema.name
 	});
 
 	return (

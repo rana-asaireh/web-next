@@ -6,8 +6,6 @@ import {IInputBuilderChoicesListProps} from '@settings/_lib/models/input-builder
 const InputBuilderChoicesList = ({
 	fields,
 	prefixedFieldName,
-	choiceOptionLabelSchema,
-	choiceOptionWithCommentSchema,
 	remove
 }: IInputBuilderChoicesListProps): ReactNode => {
 	return (
@@ -17,10 +15,6 @@ const InputBuilderChoicesList = ({
 					key={field.id}
 					field={field}
 					fieldPrefix={`${prefixedFieldName}.${index}`}
-					choiceOptionLabelSchema={choiceOptionLabelSchema}
-					choiceOptionWithCommentSchema={
-						choiceOptionWithCommentSchema
-					}
 					onRemove={() => remove(index)}
 					showRemoveButton={fields.length > 1}
 				/>
