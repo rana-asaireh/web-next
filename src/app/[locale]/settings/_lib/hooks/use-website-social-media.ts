@@ -30,7 +30,6 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 	const methods = useZodForm<IWebsiteSettings>({
 		inputSchema: websiteSocialMediaSchema
 	});
-
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (!settings) return;
@@ -50,6 +49,7 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 		methods.reset(settingsData);
 		methods.clearErrors();
 	}, [settings]);
+
 	const onSubmit = async (data: IWebsiteSettings) => {
 		setIsSubmitting(true);
 		resetErrors();

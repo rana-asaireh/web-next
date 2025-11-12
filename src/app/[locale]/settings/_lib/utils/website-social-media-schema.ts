@@ -64,7 +64,6 @@ export const getWebsiteSocialMediaSchema = ({
 			inputType: INPUT_TYPE.TEXT_AREA,
 			placeholder: t('enter'),
 			minRows: 5,
-
 			validations: [{rule: 'required'}],
 			resize: 'vertical',
 			columnsSpan: 12

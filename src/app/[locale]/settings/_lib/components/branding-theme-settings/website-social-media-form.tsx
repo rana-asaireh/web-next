@@ -17,21 +17,16 @@ const WebsiteSocialMediaForm = (): React.ReactElement => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Grid>
-					{websiteSocialMediaSchema?.map(
-						({component: Component, columnsSpan, ...schema}) => (
-							<GridCol key={schema.name} span={12}>
-								<GridCol key={schema.name} span={columnsSpan}>
-									{Component ? (
-										<Component schema={schema}></Component>
-									) : (
-										<KbInputsRenderer
-											inputSchema={schema}
-										/>
-									)}
-								</GridCol>
+					{websiteSocialMediaSchema?.map((schema) => (
+						<GridCol key={schema.name} span={12}>
+							<GridCol
+								key={schema.name}
+								span={schema.columnsSpan}
+							>
+								<KbInputsRenderer inputSchema={schema} />
 							</GridCol>
-						)
-					)}
+						</GridCol>
+					))}
 				</Grid>
 				<KbProtected
 					{...BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()}
