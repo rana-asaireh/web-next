@@ -17,7 +17,9 @@ const InputBuilderValidations = ({
 
 	return (
 		<Stack gap="sm">
-			<Title order={6}>{t('input_validation')}</Title>
+			<Title c="black" order={6}>
+				{t('input_validation')}
+			</Title>
 			<Stack gap="sm">
 				<KbInputsRenderer inputSchema={isRequiredSchema} />
 				{children}

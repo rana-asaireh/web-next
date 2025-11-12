@@ -36,7 +36,9 @@ const InputBuilderChoicesForm = ({
 
 	return (
 		<Stack>
-			<Title order={6}>{t('choices_list')}</Title>
+			<Title c="black" order={6}>
+				{t('choices_list')}
+			</Title>
 			<KbInputsRenderer inputSchema={verticalSchema} />
 			<InputBuilderChoicesList
 				fields={fields}

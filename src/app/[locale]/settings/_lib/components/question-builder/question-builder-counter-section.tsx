@@ -1,4 +1,4 @@
-import {Stack, Title} from '@mantine/core';
+import {Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
@@ -17,8 +17,9 @@ const QuestionBuilderCounterSection: React.FC<
 		<KbListPrimaryCard>
 			<KbGradientCard>
 				<Stack gap="sm" maw="60%">
-					<Title order={6}>{t('number_of_questions')}</Title>
 					<KbCounter
+						label={t('number_of_questions')}
+						labelSchema={{fw: 'bold', c: 'black'}}
 						value={value}
 						onIncrement={onIncrement}
 						onDecrement={open}

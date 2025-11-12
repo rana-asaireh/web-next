@@ -58,6 +58,7 @@ const QuestionBuilderListQuestionCard: React.FC<
 							>
 								<KbCardActionButton
 									icon={IconPencilMinus}
+									radius="md"
 									wrapperSize="2.2rem"
 									color={LAYOUT_COLORS.HEADING}
 									onClick={() => onClickEdit({id: _id})}
@@ -70,6 +71,7 @@ const QuestionBuilderListQuestionCard: React.FC<
 							<KbCardActionButton
 								icon={deleted ? IconRestore : IconTrash}
 								wrapperSize="2.2rem"
+								radius="md"
 								color={
 									deleted
 										? LAYOUT_COLORS.HEADING

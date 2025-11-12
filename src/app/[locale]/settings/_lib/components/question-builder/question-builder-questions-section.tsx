@@ -21,7 +21,9 @@ const QuestionBuilderQuestionsSection = ({
 	return (
 		<Stack>
 			<Flex align="center" justify="space-between">
-				<Title order={6}>{t('questions')}</Title>
+				<Title c="black" order={5}>
+					{t('questions')}
+				</Title>
 				<Box visibleFrom="md">
 					<KbBack
 						withLocale

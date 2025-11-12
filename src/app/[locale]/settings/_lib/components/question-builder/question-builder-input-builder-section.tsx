@@ -29,7 +29,9 @@ const QuestionBuilderInputBuilderSection: React.FC<
 		<Stack>
 			<Flex justify="space-between" align="center">
 				<Title c="black" order={6}>
-					{t('question_builder.questions')} {questionBuilderIndex + 1}
+					{t('question_builder.question_no', {
+						number: questionBuilderIndex + 1
+					})}
 				</Title>
 				{showRemoveButton && (
 					<ActionIcon
