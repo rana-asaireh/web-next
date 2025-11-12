@@ -1,4 +1,4 @@
-import {Flex, Grid} from '@mantine/core';
+import {Box, Flex, Grid} from '@mantine/core';
 import React from 'react';
 import QuestionBuilderNameInputSection from '@settings/_lib/components/question-builder/question-builder-name-input-section';
 import {FormProvider} from 'react-hook-form';
@@ -90,16 +90,17 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 										{user: userFullData!}
 									))}
 							>
-								<KbButton
-									schema={{
-										label: isEditMode
-											? t('update')
-											: t('submit'),
-										type: 'submit',
-										fullWidth: false,
-										loading: isLoading
-									}}
-								/>
+								<Box w={{xs: '100%', md: '20%'}}>
+									<KbButton
+										schema={{
+											label: isEditMode
+												? t('update')
+												: t('submit'),
+											type: 'submit',
+											loading: isLoading
+										}}
+									/>
+								</Box>
 							</KbProtected>
 						</Flex>
 					</Grid.Col>
