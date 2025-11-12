@@ -17,8 +17,6 @@ RUN npm run lint
 # RUN npm run test 
 RUN npm run build 
 
-RUN npm run experimental
-
 FROM node:18.20.2-slim AS Production
 
 RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list

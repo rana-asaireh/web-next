@@ -12,7 +12,6 @@
 		"test": "jest --passWithNoTests",
 		"test:watch": "jest --watch",
 		"format": "prettier --write",
-		"experimental": "next build --experimental-debug-memory-usage",
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
