@@ -19,7 +19,7 @@ export const isAllowedToAccessInviewsTargetProfiles = ({
 		return hasPermissions({
 			requiredPermissions:
 				SETTINGS_INVIEWS_PERMISSIONS.canViewInviewTargetProfiles()
-					.requiredPermissions as string[],
+					.requiredPermissions || [],
 			userPermissions: permissions
 		});
 	}

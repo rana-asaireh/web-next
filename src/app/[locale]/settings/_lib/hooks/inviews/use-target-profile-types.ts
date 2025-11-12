@@ -1,5 +1,3 @@
-'use client';
-
 import {useState, useMemo, useCallback, useEffect} from 'react';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';

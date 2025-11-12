@@ -18,7 +18,7 @@ const InviewsTargetProfileCultureFitList = ({
 	isLoadingPersonalities?: boolean;
 }): ReactNode => {
 	/**
-	 * Angular always renders a fixed list of traits,
+	 * renders a fixed list of traits,
 	 * even before results exist. If no calculated result
 	 * is available for a trait, show its initial default (35% / LOW).
 	 */

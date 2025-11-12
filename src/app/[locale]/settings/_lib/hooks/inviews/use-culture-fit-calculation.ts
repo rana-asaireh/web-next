@@ -8,7 +8,6 @@ import {
 /**
  * @description
  * Custom React hook that calculates culture-fit results based on personality traits.
- * It replicates the Angular implementation, preserving identical logic and randomization behavior.
  */
 const useCultureFitCalculation = ({
 	postDescriptions

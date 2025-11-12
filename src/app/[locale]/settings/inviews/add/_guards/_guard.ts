@@ -19,6 +19,6 @@ export const isAllowedToAccessInviewsAddTargetProfiles = ({
 		userPermissions: permissions,
 		requiredPermissions:
 			SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-				.requiredPermissions as string[]
+				.requiredPermissions || []
 	});
 };

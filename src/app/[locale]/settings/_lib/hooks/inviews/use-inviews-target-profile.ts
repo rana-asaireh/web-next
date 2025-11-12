@@ -1,5 +1,3 @@
-'use client';
-
 import {useRouter} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
