@@ -11,6 +11,7 @@ const InputBuilderChoicesItem = ({
 	fieldPrefix,
 	choiceOptionLabelSchema,
 	choiceOptionWithCommentSchema,
+	showRemoveButton,
 	onRemove
 }: IInputBuilderChoicesItemProps): ReactNode => {
 	const {control} = useFormContext();
@@ -33,17 +34,19 @@ const InputBuilderChoicesItem = ({
 							}}
 						/>
 					</GridCol>
-					<GridCol span="content">
-						<ActionIcon
-							variant="outline"
-							c={LAYOUT_COLORS.DANGER_COLOR}
-							color={LAYOUT_COLORS.DANGER_COLOR}
-							onClick={() => onRemove()}
-							size="md"
-						>
-							<IconTrash />
-						</ActionIcon>
-					</GridCol>
+					{showRemoveButton && (
+						<GridCol span="content">
+							<ActionIcon
+								variant="outline"
+								c={LAYOUT_COLORS.DANGER_COLOR}
+								color={LAYOUT_COLORS.DANGER_COLOR}
+								onClick={() => onRemove()}
+								size="md"
+							>
+								<IconTrash />
+							</ActionIcon>
+						</GridCol>
+					)}
 					<GridCol span={12}>
 						<KbInputsRenderer
 							inputSchema={{

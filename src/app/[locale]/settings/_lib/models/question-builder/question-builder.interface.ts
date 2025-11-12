@@ -96,6 +96,7 @@ export interface IInputBuilderChoicesItemProps {
 	fieldPrefix: string;
 	choiceOptionLabelSchema: InputSchema;
 	choiceOptionWithCommentSchema: InputSchema;
+	showRemoveButton: boolean;
 	onRemove: () => void;
 }
 

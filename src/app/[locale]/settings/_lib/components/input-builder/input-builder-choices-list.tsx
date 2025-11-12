@@ -22,6 +22,7 @@ const InputBuilderChoicesList = ({
 						choiceOptionWithCommentSchema
 					}
 					onRemove={() => remove(index)}
+					showRemoveButton={fields.length > 1}
 				/>
 			))}
 		</Stack>
