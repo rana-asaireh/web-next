@@ -185,5 +185,7 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 };
 
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
-	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy'
+	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
+	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
+	APPROVERS: '/admins'
 };

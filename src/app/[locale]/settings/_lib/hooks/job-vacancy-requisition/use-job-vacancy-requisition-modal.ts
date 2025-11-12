@@ -49,7 +49,7 @@ export const useJobVacancyRequisitionModal = ({
 			}
 		});
 		showSuccessToast({
-			message: 'Requisition structure updated successfully'
+			message: t('update_msg')
 		});
 	}, [close]);
 

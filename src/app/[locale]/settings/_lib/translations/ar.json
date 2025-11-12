@@ -198,6 +198,10 @@
 		"confirmation": "تأكيد",
 		"yes": "نعم",
 		"no": "لا",
-		"update_msg": "تم تحديث الطلب بنجاح!"
+		"update_msg": "تم تحديث الطلب بنجاح!",
+		"number_of_approvers": "عدد المعتمدين",
+		"approvers_list": "قائمة المعتمدين",
+		"approver_with_count": "المعتمد {count}",
+		"update": "تحديث"
 	}
 }

@@ -202,6 +202,10 @@
 		"confirmation": "Confirmation",
 		"yes": "Yes",
 		"no": "No",
-		"update_msg": "Requisition was updated successfully!"
+		"update_msg": "Requisition was updated successfully!",
+		"number_of_approvers": "Number of Approvers",
+		"approvers_list": "Approvers List",
+		"approver_with_count": "Approver {count}",
+		"update": "Update"
 	}
 }
