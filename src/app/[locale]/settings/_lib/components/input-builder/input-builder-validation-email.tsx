@@ -16,7 +16,7 @@ const InputBuilderValidationEmail = ({
 	const {control} = useFormContext();
 	const emailSchema = getIsEmailSchema({t, fieldNamePrefix});
 	const isUniqueSchema = getIsUniqueSchema({t, fieldNamePrefix});
-	const emailprefix = getPrefixedFieldName(
+	const emailPrefix = getPrefixedFieldName(
 		'validations.isEmail',
 		fieldNamePrefix
 	);
@@ -27,14 +27,14 @@ const InputBuilderValidationEmail = ({
 
 	const email = useWatch({
 		control,
-		name: emailprefix
+		name: emailPrefix
 	});
 	const isNumber = useWatch({
 		control,
 		name: numberFieldName
 	});
 
-	return isNumber === true ? null : (
+	return isNumber ? null : (
 		<>
 			<KbInputsRenderer inputSchema={emailSchema} />
 			{email && <KbInputsRenderer inputSchema={isUniqueSchema} />}

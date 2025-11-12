@@ -1,19 +1,24 @@
 import React, {ReactNode, memo} from 'react';
 import {Controller, useFormContext} from 'react-hook-form';
 import {ActionIcon, Grid, GridCol} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
 import {IInputBuilderChoicesItemProps} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {getChoicesListSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {useTranslations} from 'next-intl';
 
 const InputBuilderChoicesItem = ({
 	field,
 	fieldPrefix,
-	choiceOptionLabelSchema,
-	choiceOptionWithCommentSchema,
 	showRemoveButton,
 	onRemove
 }: IInputBuilderChoicesItemProps): ReactNode => {
+	const t = useTranslations('input_builder');
+	const choicesSchema = getChoicesListSchema({t});
+	const {children} = choicesSchema;
+	const choiceOptionLabelSchema = {...children?.[0]} as InputSchema;
+	const choiceOptionWithCommentSchema = {...children?.[1]} as InputSchema;
 	const {control} = useFormContext();
 	const optionInputName = `${fieldPrefix}.option`;
 	const withCommentInputName = `${fieldPrefix}.with_comment`;
