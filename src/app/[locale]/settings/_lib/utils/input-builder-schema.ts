@@ -235,7 +235,8 @@ export const getSliderInputSchema = ({
 			fieldNamePrefix
 		),
 		inputType: INPUT_TYPE.RANGE_SLIDER,
-		showRangeNumberInput: true
+		showRangeNumberInput: true,
+		max: 1000
 	};
 };
 

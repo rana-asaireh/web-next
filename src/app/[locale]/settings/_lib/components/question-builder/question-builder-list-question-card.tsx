@@ -1,9 +1,12 @@
 import {Flex, SimpleGrid, Stack, Text} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {KbCardActionButton, KbTruncatedText} from '@bloovo/web-core/ui';
+import {
+	KbCardActionButton,
+	KbGradientCard,
+	KbTruncatedText
+} from '@bloovo/web-core/ui';
 import {IconPencilMinus, IconTrash, IconRestore} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import GradientBox from '@theme/_lib/components/gradient-box/gradient-box';
 import {useLocale, useTranslations} from 'next-intl';
 import {IQuestionBuilderListQuestionCardProps} from '@settings/_lib/models/question-builder/question-builder.interface';
 import {formatDate} from '@bloovo/web-core/utils';
@@ -79,11 +82,11 @@ const QuestionBuilderListQuestionCard: React.FC<
 				</Stack>
 				<Flex justify="flex-end">
 					<Stack gap="xs" maw="120px">
-						<GradientBox>
+						<KbGradientCard>
 							<Text size="xl" px="24px" py="7px">
 								{questionsCount}
 							</Text>
-						</GradientBox>
+						</KbGradientCard>
 						<Text size="xs">{t('no_of_questions')}</Text>
 					</Stack>
 				</Flex>
