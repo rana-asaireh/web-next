@@ -6,13 +6,11 @@
 		"dev": "next dev --turbopack",
 		"build": "npm run sync-translations && next build",
 		"start": "next start",
-		"lint": "eslint . --ext .js,.jsx,.ts,.tsx",
 		"prepare": "husky install",
 		"pre-commit": "lint-staged",
 		"test": "jest --passWithNoTests",
 		"test:watch": "jest --watch",
 		"format": "prettier --write",
-		"experimental": "next build --experimental-debug-memory-usage",
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
