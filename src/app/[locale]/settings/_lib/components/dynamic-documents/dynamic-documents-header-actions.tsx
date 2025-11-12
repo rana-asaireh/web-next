@@ -20,11 +20,9 @@ export const DynamicDocumentsHeaderActions = ({
 			<Box
 				w={{
 					base: '100%',
-					xs: '50%',
 					sm: '50%',
 					xl: '50%',
-					md: 166,
-					lg: 166
+					md: 166
 				}}
 			>
 				<DropdownStatusSearch
@@ -39,11 +37,9 @@ export const DynamicDocumentsHeaderActions = ({
 				<Box
 					w={{
 						base: '100%',
-						xs: '50%',
 						sm: '50%',
 						xl: '50%',
-						md: 166,
-						lg: 166
+						md: 166
 					}}
 				>
 					<KbButton
