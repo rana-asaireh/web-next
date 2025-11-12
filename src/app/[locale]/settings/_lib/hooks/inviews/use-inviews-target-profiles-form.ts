@@ -52,21 +52,21 @@ export const useInviewsTargetProfilesForm = ({
 		control: methods.control
 	});
 
-	// Initial default target profile type
-	useEffect(() => {
-		if (!!targetProfileData || !targetProfileTypesOptions.length) return;
-		methods.setValue(
-			'target_profile_type',
-			targetProfileTypesOptions[0].value
-		);
-	}, [targetProfileTypesOptions]);
-
 	// Reset target profile data with api data
 	useEffect(() => {
 		if (!targetProfileData) return;
 		prepareFormData(targetProfileData, locale, '');
 		methods.reset(targetProfileData);
 	}, [targetProfileData]);
+
+	// Initial default target profile type
+	useEffect(() => {
+		if (!targetProfileData || !targetProfileTypesOptions.length) return;
+		methods.setValue(
+			'target_profile_type',
+			targetProfileTypesOptions[0].value
+		);
+	}, [targetProfileTypesOptions]);
 
 	// React to target profile type changes
 	useEffect(() => {
