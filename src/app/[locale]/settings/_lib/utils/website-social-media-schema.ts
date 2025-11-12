@@ -54,7 +54,8 @@ export const getWebsiteSocialMediaSchema = ({
 					values: siteKeywordsOptions || []
 				});
 			},
-			columnsSpan: {base: 12, md: 6}
+			columnsSpan: {base: 12, md: 6},
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: 'site_description',
