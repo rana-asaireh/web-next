@@ -13,7 +13,7 @@ import {
 import {KbButton} from '@bloovo/web-core/ui';
 import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/input-builder-schema';
+import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/question-builder-schema';
 import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder.util';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';

@@ -2,8 +2,8 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {IInputBuilderSchema} from '../models/input-builder/input-builder.interface';
-import {getPrefixedFieldName} from './question-builder-schema';
+import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 
 /**
  * Creates and returns an `InputSchema` for a dropdown component that allows selecting an input type.
@@ -266,38 +266,4 @@ export const getOptionsFromInputBuilderSchema = ({
 		value: key,
 		label: t(key)
 	}));
-};
-
-export const getQuestionsBuilderValidationsSchema = (): InputSchema[] => {
-	return [
-		{
-			inputType: INPUT_TYPE.COMPOSITE,
-			name: 'questions',
-			children: [
-				{
-					name: 'label',
-					validations: [{rule: 'required'}]
-				},
-				{
-					name: 'type',
-					validations: [{rule: 'required'}]
-				},
-				{
-					inputType: INPUT_TYPE.COMPOSITE,
-					name: 'options',
-					children: [
-						{
-							name: 'option',
-							inputType: INPUT_TYPE.TEXT_AREA,
-							validations: [{rule: 'required'}]
-						}
-					]
-				}
-			]
-		},
-		{
-			name: 'name',
-			validations: [{rule: 'required'}]
-		}
-	];
 };

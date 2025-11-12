@@ -2,7 +2,7 @@ import React, {ReactNode} from 'react';
 import {
 	getInputTypeDropdownSchema,
 	getOptionsFromInputBuilderSchema
-} from '@settings/_lib/utils/input-builder-schema';
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';

@@ -1,7 +1,7 @@
 import React, {memo, ReactNode} from 'react';
 import {Stack} from '@mantine/core';
 import InputBuilderChoicesItem from './input-builder-choices-item';
-import {IInputBuilderChoicesListProps} from '@settings/_lib/models/question-builder/question-builder.interface';
+import {IInputBuilderChoicesListProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
 const InputBuilderChoicesList = ({
 	fields,

@@ -4,7 +4,7 @@ import {ActionIcon, Grid, GridCol} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
-import {IInputBuilderChoicesItemProps} from '@settings/_lib/models/question-builder/question-builder.interface';
+import {IInputBuilderChoicesItemProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
 const InputBuilderChoicesItem = ({
 	field,

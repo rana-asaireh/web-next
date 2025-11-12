@@ -82,3 +82,24 @@ export interface IInputBuilderFormValidationsPayload
 export interface IInputBuilderFormPayload extends IInputBuilderData {
 	validations: IInputBuilderFormValidationsPayload;
 }
+
+export interface IInputBuilderChoicesItemProps {
+	field: {
+		id: string;
+		option?: string;
+		with_comment?: boolean;
+	};
+	fieldPrefix: string;
+	choiceOptionLabelSchema: InputSchema;
+	choiceOptionWithCommentSchema: InputSchema;
+	showRemoveButton: boolean;
+	onRemove: () => void;
+}
+
+export interface IInputBuilderChoicesListProps {
+	fields: Record<'id', string>[];
+	prefixedFieldName: string;
+	choiceOptionLabelSchema: InputSchema;
+	choiceOptionWithCommentSchema: InputSchema;
+	remove: (index: number) => void;
+}

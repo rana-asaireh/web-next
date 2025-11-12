@@ -5,8 +5,7 @@ import {
 } from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getPrefixedFieldName} from '@settings/_lib/utils/question-builder-schema';
-import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 
 /**
  * Dynamically renders form inputs based on the selected input type from the form context.
@@ -39,8 +38,7 @@ const InputBuilderDynamicInputRenderer = ({
 	const typeFieldName = getPrefixedFieldName('type', fieldNamePrefix);
 	const selectedInputType = useWatch({
 		control,
-		name: typeFieldName,
-		defaultValue: InputBuilderTypes.TEXT_INPUT
+		name: typeFieldName
 	});
 
 	if (!selectedInputType) {

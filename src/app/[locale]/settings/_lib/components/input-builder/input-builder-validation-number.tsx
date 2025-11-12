@@ -1,10 +1,10 @@
 import React, {ReactNode} from 'react';
-import {getNumberSchema} from '@settings/_lib/utils/input-builder-schema';
+import {getNumberSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {getPrefixedFieldName} from '@settings/_lib/utils/question-builder-schema';
+import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 
 const InputBuilderValidationNumber = ({
 	fieldNamePrefix
