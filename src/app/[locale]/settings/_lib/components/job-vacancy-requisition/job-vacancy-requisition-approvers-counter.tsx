@@ -30,7 +30,6 @@ const JobVacancyRequisitionApproversCounter = (): ReactNode => {
 								{...field}
 								value={field.value ?? 0}
 								min={0}
-								size="lg"
 								onIncrement={handleIncrement}
 								onDecrement={handleDecrement}
 							/>
