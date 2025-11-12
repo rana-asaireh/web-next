@@ -1,0 +1,80 @@
+import React from 'react';
+import {Text} from '@mantine/core';
+import {FormProvider} from 'react-hook-form';
+import {useTranslations} from 'next-intl';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {
+	KbBlockquoteMessage,
+	KbInputsRenderer,
+	KbModal,
+	MODAL_SIZE,
+	Size
+} from '@bloovo/web-core/ui';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {useImportUsersModal} from '@users/_lib/hooks/users-list/use-import-users-modal';
+
+interface IImportUsersModalProps {
+	opened: boolean;
+	onClose: () => void;
+}
+
+const ImportUsersModal = ({
+	opened,
+	onClose
+}: IImportUsersModalProps): React.ReactNode => {
+	const t = useTranslations('settings_users_list');
+	const {
+		methods,
+		inputsSchema,
+		isLoading,
+		errorsList,
+		onSubmit,
+		getFormattedErrorMessage,
+		clearErrors
+	} = useImportUsersModal();
+
+	return (
+		<KbModal
+			modalSchema={{
+				size: MODAL_SIZE.MD as Size,
+				title: t('button_import_users'),
+				submitLabel: t('submit'),
+				type: 'submit',
+				disabled: isLoading
+			}}
+			isModalFooterDisabled={isLoading}
+			opened={opened}
+			onCloseModal={onClose}
+			onSubmitClick={methods.handleSubmit(
+				(values) => onSubmit(values, {onClose}),
+				handleFormErrors
+			)}
+			setOpened={onClose}
+			allowedUserTypes={[]}
+		>
+			<FormProvider {...methods}>
+				{inputsSchema.map((schema) => (
+					<KbInputsRenderer
+						inputSchema={schema}
+						key={schema.name}
+						onFileUploadStart={clearErrors}
+						onFileDeleted={clearErrors}
+					/>
+				))}
+				{errorsList?.length ? (
+					<KbBlockquoteMessage>
+						<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+							{errorsList.map((error, idx) => (
+								<div key={`${error.line}-${idx}`}>
+									{getFormattedErrorMessage({error})}
+								</div>
+							))}
+						</Text>
+					</KbBlockquoteMessage>
+				) : null}
+			</FormProvider>
+		</KbModal>
+	);
+};
+
+export default ImportUsersModal;

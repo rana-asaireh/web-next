@@ -1,6 +1,8 @@
 import {USERS_SETTINGS_LINKS} from '@/app/[locale]/settings/_lib/constants/api';
 import {
 	convertSearchParamsToQueryString,
+	downloadFile,
+	getStreamableFileUrl,
 	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
@@ -8,9 +10,16 @@ import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 
-export const useUsersListActions = (): {
+interface IUseUsersListActionsOptions {
+	onOpenImportModal?: () => void;
+}
+
+export const useUsersListActions = (
+	options?: IUseUsersListActionsOptions
+): {
 	handleExportUsersListToExcel: () => void;
 	handleDownloadTemplate: () => void;
+	handleImportUsers: () => void;
 } => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('settings_users_list');
@@ -50,9 +59,20 @@ export const useUsersListActions = (): {
 	const handleDownloadTemplate = async () => {
 		const fileUrl = '/admins/bulk-users-template';
 		try {
-			await kbFetch<{file_key: string}>(fileUrl, {
+			const {file_key}: {file_key: string} = await kbFetch<{
+				file_key: string;
+			}>(fileUrl, {
 				method: 'GET'
 			});
+			if (file_key) {
+				const fileUrl = getStreamableFileUrl({
+					id: file_key,
+					fileApiConfig: {getFileUrl: '/files?fileKey={id}'}
+				});
+				if (fileUrl) {
+					await downloadFile({fileUrl});
+				}
+			}
 		} catch (error) {
 			const {message} = error as {message: string};
 			showDangerToast({
@@ -61,8 +81,13 @@ export const useUsersListActions = (): {
 		}
 	};
 
+	const handleImportUsers = (): void => {
+		options?.onOpenImportModal?.();
+	};
+
 	return {
 		handleExportUsersListToExcel,
-		handleDownloadTemplate
+		handleDownloadTemplate,
+		handleImportUsers
 	};
 };

@@ -12,13 +12,21 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
 import UserModal from '@users/_lib/components/users-list/user-modal';
+import ImportUsersModal from '@users/_lib/components/users-list/import-users-modal';
 
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('settings_users_list');
-	const {handleExportUsersListToExcel, handleDownloadTemplate} =
-		useUsersListActions();
 	const [opened, {open, close}] = useDisclosure(false);
+	const [
+		isImportModalOpened,
+		{open: openImportModal, close: closeImportModal}
+	] = useDisclosure(false);
+	const {
+		handleExportUsersListToExcel,
+		handleDownloadTemplate,
+		handleImportUsers
+	} = useUsersListActions({onOpenImportModal: openImportModal});
 
 	return (
 		<>
@@ -35,6 +43,7 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 							t,
 							fullWidth: isMediumScreen
 						})}
+						onClick={handleImportUsers}
 					/>
 				</Box>
 
@@ -63,6 +72,10 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 				/>
 			</Flex>
 			<UserModal opened={opened} onClose={close} />
+			<ImportUsersModal
+				opened={isImportModalOpened}
+				onClose={closeImportModal}
+			/>
 		</>
 	);
 };
