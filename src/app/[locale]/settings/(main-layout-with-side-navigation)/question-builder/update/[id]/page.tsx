@@ -5,8 +5,8 @@ import QuestionBuilderFormLoading from '@settings/_lib/components/question-build
 import {QUESTION_BUILDER_API} from '@settings/_lib/constants/api';
 import {IQuestionBuilder} from '@settings/_lib/models/question-builder/question-builder.interface';
 import QuestionBuilderForm from '@settings/_lib/components/question-builder/question-builder-form';
+import {formatQuestionBuilderFormDefaultData} from '@settings/_lib/utils/question-builder/question-builder.util';
 import {use} from 'react';
-import {formatQuestionBuilderFormDefaultData} from '@/app/[locale]/settings/_lib/utils/question-builder.util';
 
 const QuestionBuilderUpdatePage: React.FC<{params: Promise<{id: string}>}> = ({
 	params
@@ -17,12 +17,12 @@ const QuestionBuilderUpdatePage: React.FC<{params: Promise<{id: string}>}> = ({
 		shouldHitApi: !!id
 	});
 
-	const formatedQuestionsData = formatQuestionBuilderFormDefaultData({
+	const formattedQuestionsData = formatQuestionBuilderFormDefaultData({
 		data: questionsData
 	});
 
-	return formatedQuestionsData ? (
-		<QuestionBuilderForm questionsData={formatedQuestionsData} />
+	return formattedQuestionsData ? (
+		<QuestionBuilderForm questionsData={formattedQuestionsData} />
 	) : (
 		<QuestionBuilderFormLoading />
 	);

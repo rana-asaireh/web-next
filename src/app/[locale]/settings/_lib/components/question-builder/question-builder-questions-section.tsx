@@ -1,4 +1,4 @@
-import {Box, Flex, Stack, Title} from '@mantine/core';
+import {Box, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {Controller} from 'react-hook-form';
@@ -6,8 +6,8 @@ import {IQuestionBuilderQuestionsSectionProps} from '@settings/_lib/models/quest
 import QuestionBuilderCounterSection from './question-builder-counter-section';
 import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const QuestionBuilderQuestionsSection = ({
 	onIncrement,
@@ -20,17 +20,14 @@ const QuestionBuilderQuestionsSection = ({
 
 	return (
 		<Stack>
-			<Flex align="center" justify="space-between">
-				<Title c="black" order={5}>
-					{t('questions')}
-				</Title>
-				<Box visibleFrom="md">
-					<KbBack
-						withLocale
-						route={QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST}
-					/>
-				</Box>
-			</Flex>
+			<Box visibleFrom="md">
+				<KbBackWithTitle
+					withBack
+					withLocale
+					title={t('questions')}
+					route={QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST}
+				/>
+			</Box>
 			<QuestionBuilderCounterSection
 				value={questionsFields.length}
 				onIncrement={onIncrement}

@@ -2,7 +2,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo, ReactNode} from 'react';
-import {getNameInputSchema} from '@settings/_lib/utils/question-builder-schema';
+import {getNameInputSchema} from '@settings/_lib/utils/question-builder/question-builder-schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const QuestionBuilderNameInputSection = ({

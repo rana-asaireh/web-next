@@ -2,11 +2,11 @@ import {
 	IQuestionBuilder,
 	IQuestionBuilderFormFormattedPayload,
 	IQuestionBuilderFormPayload
-} from '../models/question-builder/question-builder.interface';
+} from '@settings/_lib/models/question-builder/question-builder.interface';
 import {
 	formatInputBuilderItemFormDefaultValue,
 	formatInputBuilderItemPayload
-} from './input-builder.utils';
+} from '@settings/_lib/utils/input-builder/input-builder.utils';
 
 // data comes from API to format for react-hook-form default values
 export const formatQuestionBuilderFormDefaultData = ({
