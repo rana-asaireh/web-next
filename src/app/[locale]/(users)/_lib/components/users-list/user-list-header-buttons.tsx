@@ -16,7 +16,8 @@ import UserModal from '@users/_lib/components/users-list/user-modal';
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('settings_users_list');
-	const {handleExportUsersListToExcel} = useUsersListActions();
+	const {handleExportUsersListToExcel, handleDownloadTemplate} =
+		useUsersListActions();
 	const [opened, {open, close}] = useDisclosure(false);
 
 	return (
@@ -42,6 +43,7 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 						t,
 						fullWidth: isMediumScreen
 					})}
+					onClick={handleDownloadTemplate}
 				/>
 				<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
 					<KbButton

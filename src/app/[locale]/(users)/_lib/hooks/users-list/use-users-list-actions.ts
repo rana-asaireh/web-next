@@ -1,6 +1,7 @@
 import {USERS_SETTINGS_LINKS} from '@/app/[locale]/settings/_lib/constants/api';
 import {
 	convertSearchParamsToQueryString,
+	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {useSearchParams} from 'next/navigation';
@@ -9,6 +10,7 @@ import {useTranslations} from 'next-intl';
 
 export const useUsersListActions = (): {
 	handleExportUsersListToExcel: () => void;
+	handleDownloadTemplate: () => void;
 } => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('settings_users_list');
@@ -45,7 +47,22 @@ export const useUsersListActions = (): {
 			showSuccessToast({message: t('export_to_excel_success_message')});
 	};
 
+	const handleDownloadTemplate = async () => {
+		const fileUrl = '/admins/bulk-users-template';
+		try {
+			await kbFetch<{file_key: string}>(fileUrl, {
+				method: 'GET'
+			});
+		} catch (error) {
+			const {message} = error as {message: string};
+			showDangerToast({
+				message
+			});
+		}
+	};
+
 	return {
-		handleExportUsersListToExcel
+		handleExportUsersListToExcel,
+		handleDownloadTemplate
 	};
 };
