@@ -6,7 +6,7 @@ import {ICultureFitResult} from '@settings/_lib/models/inviews.interface';
 import {
 	CULTURE_FIT_TRAITS,
 	INVIEWS_LEVEL
-} from '@settings/_lib/constants/constants';
+} from '@settings/_lib/constants/inviews.constant';
 import {ReactNode} from 'react';
 import InviewsTargetProfilePersonalityListSkeleton from './inviews-target-profile-personality-list-skeleton';
 

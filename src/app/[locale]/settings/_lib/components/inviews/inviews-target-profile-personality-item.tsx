@@ -5,7 +5,7 @@ import {ITargetProfilePersonality} from '@settings/_lib/models/inviews.interface
 import useInviewsPersonality from '@settings/_lib/hooks/inviews/use-inviews-personality';
 import {ReactNode} from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getInviewTargetProfilePersonalityWeightSchema} from '../../utils/inviews';
+import {getInviewTargetProfilePersonalityWeightSchema} from '@settings/_lib/utils/inviews-schema';
 import {useTranslations} from 'next-intl';
 
 const InviewsTargetProfilePersonalityItem = ({

@@ -1,6 +1,5 @@
-'use client';
-
 import {ReactNode} from 'react';
+import {Box, Flex, Text} from '@mantine/core';
 import classes from './styles/culture-fit-custom-slider.module.css';
 
 const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
@@ -8,20 +7,45 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 	const sliderValue = Math.max(0, Math.min(value, 100));
 
 	return (
-		<div className={classes.wrapper}>
-			<span className={classes.min}>0%</span>
+		<Flex
+			w="100%"
+			h={120}
+			align="center"
+			justify="center"
+			gap={12}
+			m="0 auto"
+		>
+			<Text>0%</Text>
 
-			<div className={classes.container}>
+			<Box
+				h={30}
+				pos="relative"
+				w="100%"
+				bg="linear-gradient(270deg, #4fa98a 1.41%, #f38484 100%)"
+				bdrs={35}
+				className={classes.container}
+			>
 				{/* White cut line (indicator) */}
-				<div
+				<Box
 					className={classes.cut}
+					pos="absolute"
+					w={3}
+					h={30}
+					top={0}
+					bottom={0}
+					bg="#fff"
 					style={{left: `${sliderValue}%`}}
 				/>
 
 				{/* Arrow marker + percentage label */}
-				<div
+				<Flex
 					className={classes.marker}
+					pos="absolute"
+					top={30}
+					ta="center"
 					style={{left: `${sliderValue}%`}}
+					direction="column"
+					align="center"
 				>
 					<svg
 						className={classes.arrow}
@@ -35,14 +59,12 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 							fill="#FDBA2C"
 						/>
 					</svg>
-					<span className={classes.label}>
-						{Math.round(sliderValue)}%
-					</span>
-				</div>
-			</div>
+					<Text>{Math.round(sliderValue)}%</Text>
+				</Flex>
+			</Box>
 
-			<span className={classes.max}>100%</span>
-		</div>
+			<Text>100%</Text>
+		</Flex>
 	);
 };
 

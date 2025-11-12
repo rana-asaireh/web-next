@@ -1,9 +1,11 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
 	IElasticResponse,
 	IKbListCardItem,
+	IKbOption,
 	ITranslations
 } from '@bloovo/web-core/ui';
-import {INVIEWS_LEVEL} from '../constants/constants';
+import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
 
 export interface IInviewsTargetProfiles extends IElasticResponse {
 	docs: IInviewsTargetProfile[];
@@ -129,4 +131,13 @@ export interface IUseInviewsTargetProfileSubmissionReturn {
 		personalityValues: Record<string, number>;
 		formValues: Record<string, unknown>;
 	}) => Record<string, {value: number; weight?: number}>;
+}
+
+export interface IUseInviewsTargetProfilesFormProps {
+	t: ITranslateFunction;
+	targetProfileData?: IInviewsTargetProfile;
+	targetProfileTypesOptions: IKbOption[];
+	selectedTypeKey: string;
+	visibleFields: string[];
+	handleSelectedTargetProfileType: ({value}: {value: string}) => void;
 }

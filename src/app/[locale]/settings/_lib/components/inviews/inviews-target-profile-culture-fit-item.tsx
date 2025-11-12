@@ -2,10 +2,10 @@
 
 import {Stack, Text, Title, Card} from '@mantine/core';
 import InviewsCultureFitCustomSlider from './inviews-culture-fit-custom-slider';
-import {INVIEWS_LEVEL} from '@settings/_lib/constants/constants';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
 
 const InviewsTargetProfileCultureFitItem = ({
 	name,

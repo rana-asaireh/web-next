@@ -1,15 +1,14 @@
-'use client';
-
 import {useCallback, useState} from 'react';
-import {INVIEWS_LEVEL} from '@settings/_lib/constants/constants';
+import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
 import {
 	ITargetProfilePersonality,
 	ICultureFitResult
 } from '@settings/_lib/models/inviews.interface';
 
 /**
- * - Replicates randomization and level logic exactly
- * - Preserves Angular’s high/low seeding behavior
+ * @description
+ * Custom React hook that calculates culture-fit results based on personality traits.
+ * It replicates the Angular implementation, preserving identical logic and randomization behavior.
  */
 const useCultureFitCalculation = ({
 	postDescriptions
@@ -17,19 +16,19 @@ const useCultureFitCalculation = ({
 	postDescriptions: ITargetProfilePersonality[];
 }): {
 	cultureFitResults: Record<string, ICultureFitResult>;
-	calculateCultureFits: ({
-		traitsValues
-	}: {
+	calculateCultureFits: (params: {
 		traitsValues: Record<string, number>;
 	}) => Record<string, ICultureFitResult> | undefined;
 } => {
+	// State to store calculated results
 	const [cultureFitResults, setCultureFitResults] = useState<
 		Record<string, ICultureFitResult>
 	>({});
 
 	/**
-	 * Internal helper
-	 * Produces small, predictable variation based on the input value.
+	 * @description
+	 * Produces a deterministic pseudo-random seed based on input value.
+	 * Simulates Angular’s “seeder()” logic for predictable variation.
 	 */
 	const seeder = useCallback((value: number): number => {
 		const lookup: Record<number, [number, number]> = {
@@ -53,7 +52,8 @@ const useCultureFitCalculation = ({
 	}, []);
 
 	/**
-	 * Randomization methods replicating randomLow() and randomHigh()
+	 * @description
+	 * Produces a lower randomized value based on input and total sum.
 	 */
 	const randomLow = useCallback(
 		(value: number, total: number) => {
@@ -67,6 +67,10 @@ const useCultureFitCalculation = ({
 		[seeder]
 	);
 
+	/**
+	 * @description
+	 * Produces a higher randomized value based on input and total sum.
+	 */
 	const randomHigh = useCallback(
 		(value: number, total: number) => {
 			const result =
@@ -80,7 +84,9 @@ const useCultureFitCalculation = ({
 	);
 
 	/**
-	 * Helper matching getLevels() + levelComparison()
+	 * @description
+	 * Determines the level category (LOW, MID, HIGH, VERY_HIGH)
+	 * for a given trait value using threshold levels.
 	 */
 	const levelComparison = useCallback(
 		({
@@ -106,6 +112,10 @@ const useCultureFitCalculation = ({
 		[]
 	);
 
+	/**
+	 * @description
+	 * Calculates the level (LOW–VERY_HIGH) for each personality trait.
+	 */
 	const getLevels = useCallback(
 		(traits: Record<string, number>) => {
 			const levels: Record<string, INVIEWS_LEVEL> = {};
@@ -125,12 +135,36 @@ const useCultureFitCalculation = ({
 	);
 
 	/**
-	 * Main calculation — reproduces calculateCultureFits()
+	 * @description
+	 * Unified helper to compute a single culture-fit result.
+	 * Reduces duplication across all dimensions.
+	 */
+	const computeFit = useCallback(
+		({
+			condition,
+			value,
+			sum
+		}: {
+			condition: boolean;
+			value: number;
+			sum: number;
+		}): ICultureFitResult => ({
+			value: condition ? randomHigh(value, sum) : randomLow(value, sum),
+			level: condition ? INVIEWS_LEVEL.HIGH : INVIEWS_LEVEL.LOW
+		}),
+		[randomHigh, randomLow]
+	);
+
+	/**
+	 * @description
+	 * Main method to calculate all culture-fit traits based on personality scores.
+	 * Returns seven culture-fit results derived from five personality inputs.
 	 */
 	const calculateCultureFits = useCallback(
 		({traitsValues}: {traitsValues: Record<string, number>}) => {
 			if (!postDescriptions?.length) return;
 
+			// Extract personality scores (0–100 range)
 			let {
 				agreeableness = 0,
 				conscientiousness = 0,
@@ -139,7 +173,7 @@ const useCultureFitCalculation = ({
 				openness = 0
 			} = traitsValues;
 
-			// multiplies values under 1 by 100
+			// Scale fractional values (e.g., 0.73 → 73)
 			if (agreeableness < 1) agreeableness *= 100;
 			if (conscientiousness < 1) conscientiousness *= 100;
 			if (extroversion < 1) extroversion *= 100;
@@ -157,88 +191,67 @@ const useCultureFitCalculation = ({
 			const sum =
 				agreeableness + conscientiousness + extroversion + openness;
 
+			// Build final culture-fit results using unified computeFit()
 			const results: Record<string, ICultureFitResult> = {
-				team_orientation: {
-					value:
-						levels.extroversion === INVIEWS_LEVEL.HIGH
-							? randomHigh(extroversion, sum)
-							: randomLow(extroversion, sum),
-					level:
-						levels.extroversion === INVIEWS_LEVEL.HIGH
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				},
-				stability: {
-					value:
+				// If extroversion is high → team-oriented (collaborative)
+				team_orientation: computeFit({
+					condition: levels.extroversion === INVIEWS_LEVEL.HIGH,
+					value: extroversion,
+					sum
+				}),
+
+				// If openness is low/mid → prefers stability and predictability
+				stability: computeFit({
+					condition:
 						levels.openness === INVIEWS_LEVEL.MID ||
-						levels.openness === INVIEWS_LEVEL.LOW
-							? randomHigh(openness, sum)
-							: randomLow(openness, sum),
-					level:
-						levels.openness === INVIEWS_LEVEL.MID ||
-						levels.openness === INVIEWS_LEVEL.LOW
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				},
-				supportiveness: {
-					value:
-						levels.agreeableness === INVIEWS_LEVEL.HIGH
-							? randomHigh(agreeableness, sum)
-							: randomLow(agreeableness, sum),
-					level:
-						levels.agreeableness === INVIEWS_LEVEL.HIGH
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				},
-				innovation: {
-					value:
-						levels.openness === INVIEWS_LEVEL.HIGH
-							? randomHigh(openness, sum)
-							: randomLow(openness, sum),
-					level:
-						levels.openness === INVIEWS_LEVEL.HIGH
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				},
-				competition: {
-					value:
+						levels.openness === INVIEWS_LEVEL.LOW,
+					value: openness,
+					sum
+				}),
+
+				// If agreeableness is high → supportive and empathetic
+				supportiveness: computeFit({
+					condition: levels.agreeableness === INVIEWS_LEVEL.HIGH,
+					value: agreeableness,
+					sum
+				}),
+
+				// If openness is high → innovative and creative
+				innovation: computeFit({
+					condition: levels.openness === INVIEWS_LEVEL.HIGH,
+					value: openness,
+					sum
+				}),
+
+				// If agreeableness is mid/low → competitive and assertive
+				competition: computeFit({
+					condition:
 						levels.agreeableness === INVIEWS_LEVEL.MID ||
-						levels.agreeableness === INVIEWS_LEVEL.LOW
-							? randomHigh(agreeableness, sum)
-							: randomLow(agreeableness, sum),
-					level:
-						levels.agreeableness === INVIEWS_LEVEL.MID ||
-						levels.agreeableness === INVIEWS_LEVEL.LOW
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				},
-				attention_for_detail: {
-					value:
-						levels.conscientiousness === INVIEWS_LEVEL.HIGH
-							? randomHigh(conscientiousness, sum)
-							: randomLow(conscientiousness, sum),
-					level:
-						levels.conscientiousness === INVIEWS_LEVEL.HIGH
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				},
-				outcome_orientation: {
-					value:
-						levels.conscientiousness === INVIEWS_LEVEL.HIGH
-							? randomHigh(conscientiousness, sum)
-							: randomLow(conscientiousness, sum),
-					level:
-						levels.conscientiousness === INVIEWS_LEVEL.HIGH
-							? INVIEWS_LEVEL.HIGH
-							: INVIEWS_LEVEL.LOW
-				}
+						levels.agreeableness === INVIEWS_LEVEL.LOW,
+					value: agreeableness,
+					sum
+				}),
+
+				// If conscientiousness is high → detail-oriented
+				attention_for_detail: computeFit({
+					condition: levels.conscientiousness === INVIEWS_LEVEL.HIGH,
+					value: conscientiousness,
+					sum
+				}),
+
+				// If conscientiousness is high → outcome-focused
+				outcome_orientation: computeFit({
+					condition: levels.conscientiousness === INVIEWS_LEVEL.HIGH,
+					value: conscientiousness,
+					sum
+				})
 			};
 
 			setCultureFitResults(results);
 
 			return results;
 		},
-		[postDescriptions, getLevels, randomHigh, randomLow]
+		[postDescriptions, getLevels, computeFit]
 	);
 
 	return {cultureFitResults, calculateCultureFits};

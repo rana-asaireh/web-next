@@ -47,11 +47,11 @@ const useInviewsTargetProfileSubmission = ({
 				// Ensure we never process accidental "_weight" keys
 				.filter(([key]) => !key.endsWith('_weight'))
 				.reduce(
-					(acc, [key, value]) => {
+					(item, [key, value]) => {
 						const weightKey = `${key}_weight`;
 						const weightValue = formValues?.[weightKey];
 
-						acc[key] = {
+						item[key] = {
 							value,
 							...(weightValue !== undefined &&
 								weightValue !== null &&
@@ -60,7 +60,7 @@ const useInviewsTargetProfileSubmission = ({
 							})
 						};
 
-						return acc;
+						return item;
 					},
 					{} as Record<string, {value: number; weight?: number}>
 				)

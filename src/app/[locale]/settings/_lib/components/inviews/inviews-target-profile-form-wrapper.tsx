@@ -1,28 +1,27 @@
 'use client';
 
-import {ReactNode, useEffect, useMemo} from 'react';
+import {ReactNode} from 'react';
 import InviewsTargetProfilePersonalityList from '@settings/_lib/components/inviews/inviews-target-profile-personality-list';
-import {Box, Card, Divider, Flex, Stack, Text, Title} from '@mantine/core';
+import {Box, Card, Divider, Flex, Stack, Title} from '@mantine/core';
 import InviewsTargetProfileCultureFitList from '@settings/_lib/components/inviews/inviews-target-profile-culture-fit-list';
 import InviewsTargetProfileSubmitForm from '@settings/_lib/components/inviews/inviews-target-profile-submit-form';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
-import {useLocale, useTranslations} from 'next-intl';
-import {KbButton, KbImage} from '@bloovo/web-core/ui';
+import {useTranslations} from 'next-intl';
+import {KbButton} from '@bloovo/web-core/ui';
 import useInviewsTargetProfilesActions from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-actions';
-import {FieldValues, FormProvider, useWatch} from 'react-hook-form';
-import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {FormProvider} from 'react-hook-form';
 import {useTargetProfileTypes} from '@settings/_lib/hooks/inviews/use-target-profile-types';
-import {
-	getInviewTargetProfileForm,
-	getInviewTargetProfileTestPassSchema
-} from '@settings/_lib/utils/inviews';
 import useInviewsTargetProfileSubmission from '@settings/_lib/hooks/inviews/use-inviews-target-profile-submission';
-import {prepareFormData} from '@bloovo/web-core/utils';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {SETTINGS_INVIEWS_PERMISSIONS} from '@settings/_lib/permissions/settings.inviews.permissions';
+import InviewsTargetProfileCultureFitNote from './inviews-target-profile-culture-fit-note';
+import InviewsTargetProfilePersonalityNote from './inviews-target-profile-personality-note';
+import {useInviewsTargetProfilesSync} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-personalities-sync';
+import {useInviewsTargetProfilesForm} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-form';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
-	const locale = useLocale() as LANGUAGES_ABBREVIATION;
+
 	const {
 		targetProfileData,
 		submitLoading,
@@ -30,58 +29,24 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 		buildItemsPayload
 	} = useInviewsTargetProfileSubmission({t});
 
-	const {targetProfileTypesOptions, selectedTypeKey, handleSelectType} =
-		useTargetProfileTypes({
-			initialTypeId: targetProfileData?.target_profile_type as string
+	const {
+		targetProfileTypesOptions,
+		selectedTypeKey,
+		visibleFields,
+		handleSelectedTargetProfileType
+	} = useTargetProfileTypes({
+		initialTypeId: targetProfileData?.target_profile_type as string
+	});
+
+	const {methods, allSchemas, targetProfileFormSchema} =
+		useInviewsTargetProfilesForm({
+			t,
+			targetProfileData,
+			targetProfileTypesOptions,
+			selectedTypeKey,
+			visibleFields,
+			handleSelectedTargetProfileType
 		});
-
-	const baseSchema = useMemo(
-		() =>
-			getInviewTargetProfileForm({t, options: targetProfileTypesOptions}),
-		[t, targetProfileTypesOptions]
-	);
-
-	const methods = useZodForm({
-		inputSchema: baseSchema
-	});
-
-	const selectedProfileType = useWatch({
-		name: 'target_profile_type',
-		control: methods.control
-	});
-
-	useEffect(() => {
-		if (!!targetProfileData || !targetProfileTypesOptions.length) return;
-		methods.setValue(
-			'target_profile_type',
-			targetProfileTypesOptions[0].value
-		);
-	}, [targetProfileTypesOptions]);
-
-	useEffect(() => {
-		if (!targetProfileData) return;
-		prepareFormData(targetProfileData, locale, '');
-		methods.reset(targetProfileData);
-	}, [targetProfileData]);
-
-	// Update form schema on type change
-	useEffect(() => {
-		handleSelectType({value: selectedProfileType});
-
-		methods.setValue(
-			'test_pass_percentage',
-			selectedTypeKey === 'MILITARY' ? 70 : null
-		);
-	}, [selectedProfileType, selectedTypeKey]);
-
-	// Compute full schema dynamically (with MILITARY-specific field)
-	const dynamicSchema = useMemo(() => {
-		if (selectedTypeKey === 'MILITARY') {
-			return [...baseSchema, getInviewTargetProfileTestPassSchema({t})];
-		}
-
-		return baseSchema;
-	}, [selectedTypeKey, baseSchema]);
 
 	const {
 		targetProfilePersonalities,
@@ -94,17 +59,10 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 		targetProfileData
 	});
 
-	useEffect(() => {
-		// Sync personality + weights defaults (especially for MILITARY)
-		if (Object.keys(personalityValues || {}).length > 0) {
-			Object.entries(personalityValues).forEach(([key, value]) => {
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
-				methods.setValue(key as any, value);
-			});
-		}
-	}, [personalityValues]);
+	useInviewsTargetProfilesSync({methods, personalityValues});
 
-	const handleSubmit = async (data: FieldValues) => {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const handleSubmit = async (data: any) => {
 		await submitTargetProfile({
 			payload: {
 				name: data.name,
@@ -133,17 +91,15 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 					<form onSubmit={methods.handleSubmit(handleSubmit)}>
 						<Stack>
 							<InviewsTargetProfileSubmitForm
-								inviewsTargetProfileSchema={dynamicSchema}
+								inviewsTargetProfileSchema={
+									selectedTypeKey === 'MILITARY'
+										? allSchemas
+										: targetProfileFormSchema
+								}
 							/>
 							<Divider mt="md" />
 							<Stack px="lg">
-								<Title order={6}>
-									{t('create_inviews_targeted_profile')}
-								</Title>
-								<Title order={6} fw={500}>
-									{t('personality')}
-								</Title>
-								<Text fz="sm">{t('you_are_looking_for')}</Text>
+								<InviewsTargetProfilePersonalityNote />
 								<InviewsTargetProfilePersonalityList
 									targetProfilePersonalities={
 										targetProfilePersonalities
@@ -158,19 +114,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 							</Stack>
 							{selectedTypeKey === 'PROFESSIONALS' && (
 								<>
-									<Stack justify="align" mt="xl" mb="sm">
-										<Title order={6} ta="center" w="100%">
-											{t('based_on_your_target')}
-										</Title>
-										<KbImage
-											schema={{
-												src: '/svg/arrow-d.svg',
-												alt: t('based_on_your_target'),
-												width: 75,
-												height: 89
-											}}
-										/>
-									</Stack>
+									<InviewsTargetProfileCultureFitNote />
 									<Box px="lg">
 										<InviewsTargetProfileCultureFitList
 											cultureFitResults={
@@ -185,16 +129,26 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 							)}
 
 							<Flex justify="flex-end" p="lg">
-								<KbButton
-									schema={{
-										label: targetProfileData
-											? t('update')
-											: t('submit'),
-										fullWidth: false,
-										type: 'submit',
-										loading: submitLoading
-									}}
-								/>
+								<KbProtected
+									requiredPermissions={
+										targetProfileData
+											? SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
+												.requiredPermissions
+											: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
+												.requiredPermissions
+									}
+								>
+									<KbButton
+										schema={{
+											label: targetProfileData
+												? t('update')
+												: t('submit'),
+											fullWidth: false,
+											type: 'submit',
+											loading: submitLoading
+										}}
+									/>
+								</KbProtected>
 							</Flex>
 						</Stack>
 					</form>

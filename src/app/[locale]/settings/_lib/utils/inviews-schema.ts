@@ -3,7 +3,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
-export const getInviewTargetProfileForm = ({
+export const getInviewTargetProfileFormSchema = ({
 	t,
 	options
 }: {

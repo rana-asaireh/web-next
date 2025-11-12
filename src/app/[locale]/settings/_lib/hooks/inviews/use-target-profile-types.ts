@@ -25,7 +25,8 @@ export const useTargetProfileTypes = ({
 	targetProfileTypesOptions: IKbOption[];
 	isLoading: boolean;
 	selectedTypeKey: string;
-	handleSelectType: ({value}: {value: string}) => void;
+	visibleFields: string[];
+	handleSelectedTargetProfileType: ({value}: {value: string}) => void;
 } => {
 	const locale = useLocale();
 	const {data, isLoading} = useKbFetch<IInviewsTargetProfileTypes>({
@@ -59,7 +60,7 @@ export const useTargetProfileTypes = ({
 		[data, formatTypesAsOptions]
 	);
 
-	const handleSelectType = useCallback(
+	const handleSelectedTargetProfileType = useCallback(
 		({value}: {value: string}) => {
 			if (!data?.docs?.length) return;
 			const selectedType = data.docs.find((item) => item._id === value);
@@ -68,10 +69,21 @@ export const useTargetProfileTypes = ({
 		[data]
 	);
 
+	// Determine visible fields based on selected type
+	const visibleFields = useMemo(() => {
+		const baseFields = ['name', 'target_profile_type'];
+		if (selectedTypeKey === 'MILITARY') {
+			return [...baseFields, 'test_pass_percentage'];
+		}
+
+		return baseFields;
+	}, [selectedTypeKey]);
+
 	return {
 		targetProfileTypesOptions,
 		isLoading,
 		selectedTypeKey,
-		handleSelectType
+		visibleFields,
+		handleSelectedTargetProfileType
 	};
 };
