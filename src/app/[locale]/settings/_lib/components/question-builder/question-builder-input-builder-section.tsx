@@ -1,31 +1,62 @@
-import {Stack, Title} from '@mantine/core';
+import {ActionIcon, Flex, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder-schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {IQuestionBuilderInputBuilderSectionProps} from '@settings/_lib/models/question-builder/question-builder.interface';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {IconTrash} from '@tabler/icons-react';
+import {useDisclosure} from '@mantine/hooks';
+import QuestionBuilderDeleteInputBuilderModal from './question-builder-delete-input-builder-modal';
 
 const QuestionBuilderInputBuilderSection: React.FC<
 	IQuestionBuilderInputBuilderSectionProps
-> = ({questionBuilderIndex, fieldNamePrefix = ''}) => {
+> = ({
+	questionBuilderIndex,
+	fieldNamePrefix = '',
+	showRemoveButton,
+	removeForm
+}) => {
 	const t = useTranslations();
 	const inputBuilderSchema = getInputBuilderSchemaFormQuestionBuilder({
 		t,
 		fieldNamePrefix
 	});
+	const [opened, {open, close}] = useDisclosure(false);
 
 	return (
 		<Stack>
-			<Title order={6}>
-				{t('question_builder.questions')} {questionBuilderIndex + 1}
-			</Title>
+			<Flex justify="space-between" align="center">
+				<Title c="black" order={6}>
+					{t('question_builder.questions')} {questionBuilderIndex + 1}
+				</Title>
+				{showRemoveButton && (
+					<ActionIcon
+						variant="outline"
+						c={LAYOUT_COLORS.DANGER_COLOR}
+						color={LAYOUT_COLORS.DANGER_COLOR}
+						onClick={open}
+						size="md"
+					>
+						<IconTrash />
+					</ActionIcon>
+				)}
+			</Flex>
 			<KbListPrimaryCard>
 				<InputBuilderForm
 					inputBuilderSchema={inputBuilderSchema}
 					fieldNamePrefix={fieldNamePrefix}
 				/>
 			</KbListPrimaryCard>
+			<QuestionBuilderDeleteInputBuilderModal
+				opened={opened}
+				onClose={close}
+				onSubmit={() => {
+					removeForm();
+					close();
+				}}
+			/>
 		</Stack>
 	);
 };

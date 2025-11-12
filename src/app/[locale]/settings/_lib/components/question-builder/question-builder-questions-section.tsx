@@ -6,15 +6,15 @@ import {IQuestionBuilderQuestionsSectionProps} from '@settings/_lib/models/quest
 import QuestionBuilderCounterSection from './question-builder-counter-section';
 import QuestionBuilderInputBuilderSection from './question-builder-input-builder-section';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {KbBack} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back/kb-back';
-import {QUESTION_BUILDER_ROUTES} from '../../constants/routes.constants';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 const QuestionBuilderQuestionsSection = ({
 	onIncrement,
-	onDecrement,
+	removeForm,
 	questionsFields,
-	initialQuestionsCount,
-	control
+	control,
+	onDecrement
 }: IQuestionBuilderQuestionsSectionProps) => {
 	const t = useTranslations('question_builder');
 
@@ -30,9 +30,9 @@ const QuestionBuilderQuestionsSection = ({
 				</Box>
 			</Flex>
 			<QuestionBuilderCounterSection
-				initialCount={initialQuestionsCount}
-				onDecrement={onDecrement}
+				value={questionsFields.length}
 				onIncrement={onIncrement}
+				onDecrement={onDecrement}
 			/>
 			{questionsFields.map((field, index) => {
 				const {id, ...restField} = field as IInputBuilderData & {
@@ -49,6 +49,8 @@ const QuestionBuilderQuestionsSection = ({
 							<QuestionBuilderInputBuilderSection
 								questionBuilderIndex={index}
 								fieldNamePrefix={`questions.${index}`}
+								removeForm={() => removeForm(index)}
+								showRemoveButton={questionsFields.length > 1}
 							/>
 						)}
 					/>

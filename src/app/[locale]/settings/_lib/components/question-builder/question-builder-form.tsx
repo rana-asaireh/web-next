@@ -38,10 +38,10 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 
 	const {
 		onIncrement,
-		onDecrement,
 		handleSubmit,
+		removeForm,
+		onDecrement,
 		questionsFields,
-		initialQuestionsCount,
 		isLoading
 	} = useQuestionBuilderForm({methods, questionsGroupId: questionsData?._id});
 
@@ -76,9 +76,9 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 						<QuestionBuilderQuestionsSection
 							control={methods.control}
 							onIncrement={onIncrement}
+							removeForm={removeForm}
 							onDecrement={onDecrement}
 							questionsFields={questionsFields}
-							initialQuestionsCount={initialQuestionsCount}
 						/>
 						<Flex mt="md" justify="flex-end">
 							<KbProtected

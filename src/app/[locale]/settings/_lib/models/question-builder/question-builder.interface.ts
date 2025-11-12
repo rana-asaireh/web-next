@@ -1,6 +1,6 @@
 import {InputSchema} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
-import {Control, FieldValues} from 'react-hook-form';
+import {Control, FieldValues, UseFieldArrayRemove} from 'react-hook-form';
 import {
 	IInputBuilderData,
 	IInputBuilderFormValidationsPayload
@@ -19,30 +19,18 @@ export interface IQuestionBuilderFormData {
  */
 export interface IUseQuestionBuilderFormReturn {
 	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
-	onDecrement: ({
-		value,
-		decrementHandler
-	}: {
-		value: number;
-		decrementHandler: () => void;
-	}) => void;
+	onDecrement: () => void;
 	handleSubmit: ({formValues}: {formValues: FieldValues}) => Promise<void>;
+	removeForm: UseFieldArrayRemove;
 	questionsFields: Array<{id: string}>;
-	initialQuestionsCount: number;
 	isLoading: boolean;
 }
 
 export interface IQuestionBuilderQuestionsSectionProps {
 	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
-	onDecrement: ({
-		value,
-		decrementHandler
-	}: {
-		value: number;
-		decrementHandler: () => void;
-	}) => void;
+	onDecrement: () => void;
+	removeForm: UseFieldArrayRemove;
 	questionsFields: Array<{id: string}>;
-	initialQuestionsCount: number;
 	control: Control<IQuestionBuilderFormData>;
 }
 
@@ -50,6 +38,8 @@ export interface IQuestionBuilderQuestionsSectionProps {
  * Interface for props passed to QuestionBuilderInputBuilderSection
  */
 export interface IQuestionBuilderInputBuilderSectionProps {
+	removeForm: () => void;
+	showRemoveButton: boolean;
 	questionBuilderIndex: number;
 	fieldNamePrefix?: string;
 }
@@ -114,7 +104,7 @@ export interface IQuestionBuilderFormFormattedPayload
 	extends Pick<IQuestionBuilder, 'name' | 'questions'> {}
 
 export interface IQuestionBuilderCounterSectionProps {
-	initialCount: number;
+	value: number;
 	onIncrement: ({
 		value,
 		incrementHandler
@@ -122,13 +112,7 @@ export interface IQuestionBuilderCounterSectionProps {
 		value: number;
 		incrementHandler: () => void;
 	}) => void;
-	onDecrement: ({
-		value,
-		decrementHandler
-	}: {
-		value: number;
-		decrementHandler: () => void;
-	}) => void;
+	onDecrement: () => void;
 }
 
 export interface IQuestionBuilderListQuestionCardProps {
@@ -220,4 +204,10 @@ export interface IUseQuestionBuilderDeleteRestoreModalReturn {
 		restore: boolean;
 		questionBuilderName: string;
 	}) => void;
+}
+
+export interface IQuestionBuilderDeleteInputBuilderModalProps {
+	opened: boolean;
+	onClose: () => void;
+	onSubmit: () => void;
 }

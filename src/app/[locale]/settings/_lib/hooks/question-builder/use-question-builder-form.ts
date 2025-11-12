@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useState} from 'react';
 import {FieldValues, useFieldArray, UseFormReturn} from 'react-hook-form';
 import {useDebouncedCallback} from '@mantine/hooks';
 import {
@@ -67,23 +67,11 @@ export const useQuestionBuilderForm = ({
 	);
 
 	// Handle decrementing questions count
-	const onDecrement = useDebouncedCallback(
-		({
-			value,
-			decrementHandler
-		}: {
-			value: number;
-			decrementHandler: () => void;
-		}) => {
-			// Only remove if there's more than one question
-			if (value) {
-				//TODO show modal
-				remove(value);
-				decrementHandler();
-			}
-		},
-		200
-	);
+	const onDecrement = useDebouncedCallback(() => {
+		if (fields.length > 1) {
+			remove(fields.length - 1);
+		}
+	}, 200);
 
 	const handleSubmit = async ({formValues}: {formValues: FieldValues}) => {
 		setIsLoading(true);
@@ -114,16 +102,12 @@ export const useQuestionBuilderForm = ({
 		}
 	};
 
-	// we only need initialQuestionsCount one time here
-	// to avoid re-render for counter section component
-	const initialQuestionsCount = useMemo(() => fields.length, []);
-
 	return {
 		onIncrement,
 		onDecrement,
 		questionsFields: fields,
-		initialQuestionsCount,
 		isLoading,
-		handleSubmit
+		handleSubmit,
+		removeForm: remove
 	};
 };
