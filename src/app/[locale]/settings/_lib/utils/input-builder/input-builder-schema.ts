@@ -81,7 +81,7 @@ export const getInputBuilderLabelInputSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName(name, fieldNamePrefix),
-		label: t('input_builder.label'),
+		label: t('label'),
 		inputType: INPUT_TYPE.TEXT_AREA,
 		validations: [{rule: 'required'}]
 	};
@@ -96,7 +96,7 @@ export const getPlaceholderSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName('placeholder', fieldNamePrefix),
-		label: t('input_builder.placeholder'),
+		label: t('placeholder'),
 		inputType: INPUT_TYPE.TEXT
 	};
 };
