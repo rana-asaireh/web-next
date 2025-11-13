@@ -19,8 +19,7 @@ const InputBuilderValidationNumber = ({
 
 	const email = useWatch({
 		control,
-		name: isEmailFieldName,
-		exact: true
+		name: isEmailFieldName
 	});
 
 	return email ? null : <KbInputsRenderer inputSchema={numberSchema} />;

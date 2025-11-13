@@ -45,7 +45,7 @@ const InputBuilderDynamicInputRenderer = ({
 		return null;
 	}
 
-	const inputTypeConfig = inputBuilderSchema?.[selectedInputType]?.();
+	const inputTypeConfig = inputBuilderSchema[selectedInputType]?.();
 
 	return inputTypeConfig?.map(
 		(
@@ -53,16 +53,14 @@ const InputBuilderDynamicInputRenderer = ({
 			index
 		) => {
 			const renderedComponentList = componentList?.map(
-				(component, subIndex) => {
-					const {
-						inputSchema,
-						component: DynamicComponent,
-						props
-					} = component;
+				(
+					{inputSchema, component: DynamicComponent, props},
+					subIndex
+				) => {
 					if (DynamicComponent) {
 						return (
 							<DynamicComponent
-								key={`sub-${subIndex}-${fieldNamePrefix}`}
+								key={`sub-${subIndex}-${typeFieldName}`}
 								{...props}
 							/>
 						);
@@ -70,7 +68,7 @@ const InputBuilderDynamicInputRenderer = ({
 					if (inputSchema) {
 						return (
 							<KbInputsRenderer
-								key={`sub-${subIndex}-${fieldNamePrefix}`}
+								key={`sub-${subIndex}-${typeFieldName}`}
 								inputSchema={inputSchema}
 							/>
 						);
@@ -83,7 +81,7 @@ const InputBuilderDynamicInputRenderer = ({
 			if (BaseComponent) {
 				return (
 					<BaseComponent
-						key={`base-${index}-${fieldNamePrefix}`}
+						key={`base-${index}-${typeFieldName}`}
 						{...baseComponentProps}
 					>
 						{renderedComponentList}

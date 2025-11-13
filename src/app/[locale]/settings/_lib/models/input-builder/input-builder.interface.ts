@@ -48,13 +48,13 @@ export type IInputBuilderSchema = Partial<
 >;
 // Interfaces for input builder data and validations for api
 export interface IInputBuilderValidations {
-	exists?: boolean; // Required field
-	isEmail?: boolean; // Email validation
-	isFloat?: boolean; // Number validation
-	isUnique?: boolean; // Unique validation
-	pattern?: string; // Regex pattern
-	min?: number; // Minimum length/value
-	max?: number; // Maximum length/value
+	exists?: boolean;
+	isEmail?: boolean;
+	isFloat?: boolean;
+	isUnique?: boolean;
+	pattern?: string;
+	min?: number;
+	max?: number;
 }
 
 export interface IChoiceOption {
@@ -90,8 +90,6 @@ export interface IInputBuilderChoicesItemProps {
 		with_comment?: boolean;
 	};
 	fieldPrefix: string;
-	choiceOptionLabelSchema: InputSchema;
-	choiceOptionWithCommentSchema: InputSchema;
 	showRemoveButton: boolean;
 	onRemove: () => void;
 }
@@ -99,7 +97,5 @@ export interface IInputBuilderChoicesItemProps {
 export interface IInputBuilderChoicesListProps {
 	fields: Record<'id', string>[];
 	prefixedFieldName: string;
-	choiceOptionLabelSchema: InputSchema;
-	choiceOptionWithCommentSchema: InputSchema;
 	remove: (index: number) => void;
 }
