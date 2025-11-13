@@ -9,21 +9,28 @@ import {
 import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
+import {useDisclosure} from '@mantine/hooks';
 
-interface IUseUsersListActionsOptions {
-	onOpenImportModal?: () => void;
-}
-
-export const useUsersListActions = (
-	options?: IUseUsersListActionsOptions
-): {
+export const useUsersListActions = (): {
 	handleExportUsersListToExcel: () => void;
 	handleDownloadTemplate: () => void;
-	handleImportUsers: () => void;
+	openUserModal: () => void;
+	closeUserModal: () => void;
+	isUserModalOpened: boolean;
+	openImportModal: () => void;
+	closeImportModal: () => void;
+	isImportModalOpened: boolean;
 } => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('settings_users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
+
+	const [isUserModalOpened, {open: openUserModal, close: closeUserModal}] =
+		useDisclosure(false);
+	const [
+		isImportModalOpened,
+		{open: openImportModal, close: closeImportModal}
+	] = useDisclosure(false);
 
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
@@ -81,13 +88,14 @@ export const useUsersListActions = (
 		}
 	};
 
-	const handleImportUsers = (): void => {
-		options?.onOpenImportModal?.();
-	};
-
 	return {
 		handleExportUsersListToExcel,
 		handleDownloadTemplate,
-		handleImportUsers
+		openUserModal,
+		closeUserModal,
+		isUserModalOpened,
+		openImportModal,
+		closeImportModal,
+		isImportModalOpened
 	};
 };

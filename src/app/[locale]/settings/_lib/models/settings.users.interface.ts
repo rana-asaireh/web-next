@@ -1,8 +1,9 @@
 import {Errors} from '@bloovo/web-core/models';
 import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
-import {UseFormReturn} from 'react-hook-form';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
 import type {BaseSyntheticEvent} from 'react';
+import {IImportUserError} from '@/app/[locale]/(users)/_lib/models/import-users.interface';
 
 export interface ISettingsUserRole {
 	_id: string;
@@ -184,4 +185,17 @@ export interface IUseUserModalReturn {
 	isHiringManagerSelected: boolean;
 	isInternalCandidate: boolean;
 	onSubmit: (e?: BaseSyntheticEvent) => Promise<void>;
+}
+
+export interface IUseImportUsersModal {
+	methods: UseFormReturn<FieldValues>;
+	inputsSchema: InputSchema[];
+	isLoading: boolean;
+	errorsList: IImportUserError[];
+	onSubmit: (
+		fieldData: FieldValues,
+		args: {onClose: () => void}
+	) => Promise<void>;
+	getFormattedErrorMessage: ({error}: {error: IImportUserError}) => string;
+	clearErrors: () => void;
 }

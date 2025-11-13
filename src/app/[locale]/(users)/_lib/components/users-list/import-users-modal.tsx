@@ -1,17 +1,17 @@
 import React from 'react';
-import {Text} from '@mantine/core';
+import {Box, Divider, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {
 	KbBlockquoteMessage,
 	KbInputsRenderer,
-	KbModal,
 	MODAL_SIZE,
 	Size
 } from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useImportUsersModal} from '@users/_lib/hooks/users-list/use-import-users-modal';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 interface IImportUsersModalProps {
 	opened: boolean;
@@ -37,10 +37,12 @@ const ImportUsersModal = ({
 		<KbModal
 			modalSchema={{
 				size: MODAL_SIZE.MD as Size,
-				title: t('button_import_users'),
-				submitLabel: t('submit'),
+				title: t('import_users_modal_header'),
+				submitLabel: t('done_button_label'),
+				closeLabel: t('close_button_label'),
 				type: 'submit',
-				disabled: isLoading
+				disabled: isLoading,
+				closeIcon: true
 			}}
 			isModalFooterDisabled={isLoading}
 			opened={opened}
@@ -52,6 +54,7 @@ const ImportUsersModal = ({
 			setOpened={onClose}
 			allowedUserTypes={[]}
 		>
+			<Divider mb="lg" />
 			<FormProvider {...methods}>
 				{inputsSchema.map((schema) => (
 					<KbInputsRenderer
@@ -62,15 +65,17 @@ const ImportUsersModal = ({
 					/>
 				))}
 				{errorsList?.length ? (
-					<KbBlockquoteMessage>
-						<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-							{errorsList.map((error, idx) => (
-								<div key={`${error.line}-${idx}`}>
-									{getFormattedErrorMessage({error})}
-								</div>
-							))}
-						</Text>
-					</KbBlockquoteMessage>
+					<Box mt="md">
+						<KbBlockquoteMessage>
+							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+								{errorsList.map((error, idx) => (
+									<Box key={`${error.line}-${idx}`}>
+										{getFormattedErrorMessage({error})}
+									</Box>
+								))}
+							</Text>
+						</KbBlockquoteMessage>
+					</Box>
 				) : null}
 			</FormProvider>
 		</KbModal>

@@ -1,4 +1,8 @@
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {
+	FILE_UPLOAD_CATEGORY,
+	FILE_UPLOAD_PREVIEW_ACTIONS,
+	INPUT_TYPE
+} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -234,3 +238,29 @@ export const getDelegationFormSchema = ({
 		}
 	];
 };
+
+export const getImportUsersModalSchema = (): InputSchema[] => [
+	{
+		name: 'usersFile',
+		inputType: INPUT_TYPE.FILE_UPLOAD,
+		label: '',
+		fileInputType: 'DROPZONE',
+		fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
+		accept: ['.xlsx', '.xls'],
+		variant: 'outline',
+		validations: [{rule: 'required'}],
+		dropzoneProps: {
+			maxFiles: 1,
+			maxSize: 10
+		},
+		fileApiConfig: {
+			uploadFileUrl: '/files?public=true',
+			uploadedFileIdKey: 'file_key',
+			getFileUrl: '/files?fileKey={id}'
+		},
+		fileUploadPreviewActions: [
+			FILE_UPLOAD_PREVIEW_ACTIONS.DELETE,
+			FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD
+		]
+	}
+];

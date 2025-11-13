@@ -1,6 +1,5 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import {Box, Flex} from '@mantine/core';
-import {useDisclosure} from '@mantine/hooks';
 import React from 'react';
 import {
 	getAddNewUsersListButtonSchema,
@@ -17,16 +16,17 @@ import ImportUsersModal from '@users/_lib/components/users-list/import-users-mod
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('settings_users_list');
-	const [opened, {open, close}] = useDisclosure(false);
-	const [
-		isImportModalOpened,
-		{open: openImportModal, close: closeImportModal}
-	] = useDisclosure(false);
+
 	const {
 		handleExportUsersListToExcel,
 		handleDownloadTemplate,
-		handleImportUsers
-	} = useUsersListActions({onOpenImportModal: openImportModal});
+		openUserModal,
+		closeUserModal,
+		isUserModalOpened,
+		openImportModal,
+		closeImportModal,
+		isImportModalOpened
+	} = useUsersListActions();
 
 	return (
 		<>
@@ -43,7 +43,7 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 							t,
 							fullWidth: isMediumScreen
 						})}
-						onClick={handleImportUsers}
+						onClick={openImportModal}
 					/>
 				</Box>
 
@@ -68,10 +68,10 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 						t,
 						fullWidth: isMediumScreen
 					})}
-					onClick={open}
+					onClick={openUserModal}
 				/>
 			</Flex>
-			<UserModal opened={opened} onClose={close} />
+			<UserModal opened={isUserModalOpened} onClose={closeUserModal} />
 			<ImportUsersModal
 				opened={isImportModalOpened}
 				onClose={closeImportModal}
