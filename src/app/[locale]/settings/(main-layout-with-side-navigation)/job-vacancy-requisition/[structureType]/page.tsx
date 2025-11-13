@@ -24,7 +24,6 @@ const JobVacancyRequisitionApproversPage = (): ReactNode => {
 					route={
 						JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
 					}
-					fw={500}
 				/>
 
 				<JobVacancyRequisitionApproversForm

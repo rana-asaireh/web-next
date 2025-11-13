@@ -5,8 +5,7 @@ import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 export const KbBackWithTitle = ({
 	title,
 	withBack,
-	route,
-	fw = 600
+	route
 }: {
 	withBack?: boolean;
 	title: string;
@@ -20,7 +19,7 @@ export const KbBackWithTitle = ({
 			align="center"
 			mb={{base: 'sm', sm: 'md'}}
 		>
-			<Text fw={fw} fz={{base: 'md', sm: '18'}} mb={0}>
+			<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
 			</Text>
 			{withBack && <KbBack route={route} />}
