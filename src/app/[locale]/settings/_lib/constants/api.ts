@@ -9,7 +9,7 @@ export const SETTINGS_API_LINKS = {
 };
 
 export const JOB_TEMPLATES_LINKS = {
-	JOB_TEMPLATES_LIST: '',
+	JOB_TEMPLATES_LIST: '/job-templates',
 	CREATE_JOB_TEMPLATE: '',
 	DELETE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`,
 	GET_JOB_TEMPLATE_DATA: (jobTemplateId: string): string =>
@@ -223,4 +223,13 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 		`/dynamic-documents/${id}`,
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/dynamic-documents/${id}`
+};
+
+export const VISA_MANAGEMENT_LINKS = {
+	GET_ALL_VISA_LIST: '/visa-management',
+	CREATE_VISA: '/visa-management',
+	GET_VISA: (visaId: string): string => `/visa-management/${visaId}`,
+	UPDATE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
+	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
+	EXPORT_VISA: '/visa-management/export'
 };

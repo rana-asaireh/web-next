@@ -138,3 +138,9 @@ export const THEME_SETTINGS_ROUTES = {
 	WEBSITE_SOCIAL_MEDIA:
 		'/admin/settings/theme?selected_tab=website_social_media'
 };
+
+export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
+	VISA_MANAGEMENT: `/settings/visa-management`,
+	CREATE_VISA: `/settings/visa-management/create`,
+	UPDATE_VISA: `/settings/visa-management/update/[id]`
+};

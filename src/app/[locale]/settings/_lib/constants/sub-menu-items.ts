@@ -10,7 +10,8 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES
+	DYNAMIC_DOCUMENTS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -36,6 +37,7 @@ import {
 	LOOKUPS_VALUES_ROUTES,
 	MULTI_EMPLOYER_LOOKUPS_ROUTES
 } from './lookups.routes.contstants';
+import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -413,9 +415,15 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('visa_management'),
-			route: ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewVisaManagementSettingsPage()
+			route: getRouteWithLocale({
+				route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
+			}),
+			routesToActivate: [
+				VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
+			],
+			...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()
 		},
 		{
 			label: t('reminders'),
