@@ -2,12 +2,7 @@ import {IconPlus, IconRefresh} from '@tabler/icons-react';
 import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	IKbButton,
-	InputSchema,
-	KbDropdownByApi,
-	IKbTableHead
-} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema, IKbTableHead} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -48,17 +43,23 @@ export const getDictionaryFormSchema = ({
 	isEditMode?: boolean;
 }): InputSchema[] => [
 	{
-		inputType: INPUT_TYPE.SELECT,
+		inputType: INPUT_TYPE.DROPDOWN,
 		SWRConfig,
 		name: 'category',
 		label: t('category'),
 		placeholder: t('select'),
 		validations: [{rule: 'required'}],
 		isDebounced: true,
-		component: KbDropdownByApi,
-		options: [],
-		fetchByApi: {
-			api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+		dropdownConfig: {
+			api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
+			searchTermKey: 'name'
+		},
+		options: ({data}) => {
+			return (data as ICategory[]).map((item) => ({
+				id: item._id,
+				value: item._id,
+				label: getFieldTranslation({field: item, locale: 'EN'})
+			}));
 		},
 		disabled: isEditMode
 	},
