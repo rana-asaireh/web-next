@@ -10,6 +10,7 @@ import {
 	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 // those are routes that can be accessed without authentication
 // also if the user is authenticated and try to access those routes we will redirect them to their default route
@@ -38,7 +39,8 @@ export const JOBS_DYNAMIC_ROUTES = [
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
-	DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
+	DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
+	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
