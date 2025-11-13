@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Card, Container, Flex} from '@mantine/core';
+import {Box, Card, Flex} from '@mantine/core';
 import KbSubSideNavigationLinks from './kb-sub-side-navigation-links/kb-sub-side-navigation-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import {
@@ -15,7 +15,7 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({
 	subItems
 }) => {
 	return (
-		<Container fluid m="0" p="md">
+		<>
 			{subItems?.length ? (
 				<Flex gap="md" align="flex-start">
 					<Card
@@ -34,7 +34,7 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({
 			) : (
 				children
 			)}
-		</Container>
+		</>
 	);
 };
 
