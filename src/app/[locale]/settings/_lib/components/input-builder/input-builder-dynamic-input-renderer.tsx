@@ -45,7 +45,7 @@ const InputBuilderDynamicInputRenderer = ({
 		return null;
 	}
 
-	const inputTypeConfig = inputBuilderSchema?.[selectedInputType]?.();
+	const inputTypeConfig = inputBuilderSchema[selectedInputType]?.();
 
 	return inputTypeConfig?.map(
 		(
@@ -53,12 +53,10 @@ const InputBuilderDynamicInputRenderer = ({
 			index
 		) => {
 			const renderedComponentList = componentList?.map(
-				(component, subIndex) => {
-					const {
-						inputSchema,
-						component: DynamicComponent,
-						props
-					} = component;
+				(
+					{inputSchema, component: DynamicComponent, props},
+					subIndex
+				) => {
 					if (DynamicComponent) {
 						return (
 							<DynamicComponent
