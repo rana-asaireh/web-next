@@ -258,9 +258,6 @@ export const getImportUsersModalSchema = (): InputSchema[] => [
 			uploadedFileIdKey: 'file_key',
 			getFileUrl: '/files?fileKey={id}'
 		},
-		fileUploadPreviewActions: [
-			FILE_UPLOAD_PREVIEW_ACTIONS.DELETE,
-			FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD
-		]
+		fileUploadPreviewActions: [FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD]
 	}
 ];

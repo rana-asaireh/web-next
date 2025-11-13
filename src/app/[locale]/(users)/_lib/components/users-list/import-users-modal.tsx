@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Divider, Text} from '@mantine/core';
+import {Box, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -30,7 +30,8 @@ const ImportUsersModal = ({
 		errorsList,
 		onSubmit,
 		getFormattedErrorMessage,
-		clearErrors
+		clearErrors,
+		disableDoneButton
 	} = useImportUsersModal();
 
 	return (
@@ -45,6 +46,7 @@ const ImportUsersModal = ({
 				closeIcon: true
 			}}
 			isModalFooterDisabled={isLoading}
+			isSubmitButtonDisabled={disableDoneButton}
 			opened={opened}
 			onCloseModal={onClose}
 			onSubmitClick={methods.handleSubmit(
@@ -54,30 +56,31 @@ const ImportUsersModal = ({
 			setOpened={onClose}
 			allowedUserTypes={[]}
 		>
-			<Divider mb="lg" />
-			<FormProvider {...methods}>
-				{inputsSchema.map((schema) => (
-					<KbInputsRenderer
-						inputSchema={schema}
-						key={schema.name}
-						onFileUploadStart={clearErrors}
-						onFileDeleted={clearErrors}
-					/>
-				))}
-				{errorsList?.length ? (
-					<Box mt="md">
-						<KbBlockquoteMessage>
-							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-								{errorsList.map((error, idx) => (
-									<Box key={`${error.line}-${idx}`}>
-										{getFormattedErrorMessage({error})}
-									</Box>
-								))}
-							</Text>
-						</KbBlockquoteMessage>
-					</Box>
-				) : null}
-			</FormProvider>
+			<Box h="250">
+				<FormProvider {...methods}>
+					{inputsSchema.map((schema) => (
+						<KbInputsRenderer
+							inputSchema={schema}
+							key={schema.name}
+							onFileUploadStart={clearErrors}
+							onFileDeleted={clearErrors}
+						/>
+					))}
+					{errorsList?.length ? (
+						<Box mt="md">
+							<KbBlockquoteMessage>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+									{errorsList.map((error, idx) => (
+										<Box key={`${error.line}-${idx}`}>
+											{getFormattedErrorMessage({error})}
+										</Box>
+									))}
+								</Text>
+							</KbBlockquoteMessage>
+						</Box>
+					) : null}
+				</FormProvider>
+			</Box>
 		</KbModal>
 	);
 };

@@ -23,6 +23,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('settings_users_list');
 	const [isLoading, setIsLoading] = useState(false);
 	const [errorsList, setErrorsList] = useState<IImportUserError[]>([]);
+	const [disableDoneButton, setDisableDoneButton] = useState(false);
 
 	const inputsSchema: InputSchema[] = getImportUsersModalSchema();
 
@@ -35,6 +36,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		{onClose}: {onClose: () => void}
 	) => {
 		try {
+			setDisableDoneButton(true);
 			setIsLoading(true);
 			setErrorsList([]);
 			const file = fieldData?.usersFile as
@@ -79,6 +81,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			}
 		} finally {
 			setIsLoading(false);
+			setDisableDoneButton(false);
 		}
 	};
 
@@ -100,6 +103,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		errorsList,
 		onSubmit,
 		getFormattedErrorMessage,
-		clearErrors: () => setErrorsList([])
+		clearErrors: () => setErrorsList([]),
+		disableDoneButton
 	};
 };
