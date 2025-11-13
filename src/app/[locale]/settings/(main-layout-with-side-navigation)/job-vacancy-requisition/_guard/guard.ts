@@ -1,6 +1,6 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {JOB_VACANCY_REQUISITION_PERMISSIONS} from '@settings/_lib/permissions/settings.job_vacancy_requisition.permissions';
+import {JOB_VACANCY_REQUISITION_PERMISSIONS} from '@settings/_lib/permissions/settings.job-vacancy-requisition.permissions';
 
 export const isAllowedToAccessJobVacancyRequisition = ({
 	user

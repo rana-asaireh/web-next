@@ -8,7 +8,7 @@ import {getJobVacancyRequisitionApproversCounterSchema} from '@settings/_lib/uti
 import {KbButton} from '@bloovo/web-core/ui';
 import {useJobVacancyRequisitionApproversSubmission} from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers-submission';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {JOB_VACANCY_REQUISITION_PERMISSIONS} from '@settings/_lib/permissions/settings.job_vacancy_requisition.permissions';
+import {JOB_VACANCY_REQUISITION_PERMISSIONS} from '@settings/_lib/permissions/settings.job-vacancy-requisition.permissions';
 
 const JobVacancyRequisitionApproversForm = ({
 	approversData
