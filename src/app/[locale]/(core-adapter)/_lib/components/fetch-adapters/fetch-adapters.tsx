@@ -117,10 +117,16 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 					return Promise.reject(new Errors({errors}));
 				}
 				// 7. General fallback API error
-				else {
-					showDangerToast({
-						message: message as string
-					});
+				else if (
+					statusCode &&
+					![
+						HttpResponseStatus.INPUT_VALIDATION_ERROR,
+						HttpResponseStatus.NOT_FOUND,
+						HttpResponseStatus.NOT_AUTHORIZED
+					].includes(statusCode) &&
+					!isGeneralError
+				) {
+					showDangerToast({message: message as string});
 
 					return Promise.reject(errorData);
 				}
