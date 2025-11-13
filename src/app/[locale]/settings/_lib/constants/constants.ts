@@ -33,14 +33,16 @@ export const ROLE_ICON_MAP: Record<string, FC> = {
 	'ri-user-add-fill': IconUserPlus
 };
 
-export const REQUISITION_SETTINGS_STRUCTURE_TYPE = [
+export const REQUISITION_SETTINGS_STRUCTURE_TYPE: {
+	jobVacancyRequisitionType: JobVacancyRequisitionStructureType;
+	translationKey: string;
+}[] = [
 	{
-		jobVacancyRequisitionType: 'org' as JobVacancyRequisitionStructureType,
+		jobVacancyRequisitionType: 'org',
 		translationKey: 'org_structure_based'
 	},
 	{
-		jobVacancyRequisitionType:
-			'fixed' as JobVacancyRequisitionStructureType,
+		jobVacancyRequisitionType: 'fixed',
 		translationKey: 'fixed_based'
 	}
 ];
