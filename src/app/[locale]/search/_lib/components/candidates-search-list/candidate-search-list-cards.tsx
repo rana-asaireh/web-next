@@ -48,7 +48,8 @@ const CandidateSearchListCards = ({
 						}}
 						schema={getTopSearchPrimaryInputSchema({
 							t,
-							rightSection: <CandidateSearchTooltip />
+							rightSection: <CandidateSearchTooltip />,
+							customSearchKey: 'search'
 						})}
 					/>
 				</GridCol>

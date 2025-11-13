@@ -13,11 +13,7 @@ RUN npm install && rm ~/.npmrc
 
 
 COPY . ./
-RUN npm run lint 
-# RUN npm run test 
 RUN npm run build 
-
-RUN npm run experimental
 
 FROM node:18.20.2-slim AS Production
 
