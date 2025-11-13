@@ -1,0 +1,32 @@
+import React, {memo, ReactNode} from 'react';
+import {
+	getMinMaxLengthSchema,
+	getSliderInputSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {useTranslations} from 'next-intl';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {useFormContext, useWatch} from 'react-hook-form';
+import {Stack} from '@mantine/core';
+import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
+
+const InputBuilderValidationLengthMinMax = ({
+	fieldNamePrefix
+}: IInputBuilderBaseComponentProps): ReactNode => {
+	const t = useTranslations('input_builder');
+	const {control} = useFormContext();
+	const lengthMinMaxSchema = getMinMaxLengthSchema({t, fieldNamePrefix});
+	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
+	const lengthMinMax = useWatch({
+		control,
+		name: lengthMinMaxSchema.name
+	});
+
+	return (
+		<Stack>
+			<KbInputsRenderer inputSchema={lengthMinMaxSchema} />
+			{lengthMinMax && <KbInputsRenderer inputSchema={sliderSchema} />}
+		</Stack>
+	);
+};
+
+export default memo(InputBuilderValidationLengthMinMax);

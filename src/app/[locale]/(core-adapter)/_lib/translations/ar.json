@@ -1,6 +1,6 @@
 {
 	"core": {
-		"create_option":"إنشاء {value}",
+		"create_option": "إنشاء {value}",
 		"comma": "،",
 		"select": "اختر",
 		"access_denied": "تم رفض الوصول.",
@@ -95,9 +95,11 @@
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
 		"no_spaces_only": "المسافات فقط غير مسموح بها",
 		"all": "الكل",
+		"no_spaces_only": "المسافات فقط غير مسموح بها",
 		"active": "نشط",
 		"deleted": "محذوف",
-		"close": "اغلاق"
+		"close": "إغلاق",
+		"no_spaces_only": "لا مسافات فقط"
 	},
 	"filter": {
 		"search": "ابحث",

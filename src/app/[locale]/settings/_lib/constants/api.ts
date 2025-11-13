@@ -1,4 +1,4 @@
-import {LookupsType} from '../models/lookups.type';
+import {LookupsType, LookupsValues} from '../models/lookups.type';
 
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
@@ -53,95 +53,136 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 
-const SHARED_LOOKUP_PATH = '/settings/lookups';
+export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 
 export const LOOKUP_LINKS = {
 	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/countries?type=${lookupType}`,
+		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
 	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/cities?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}}`,
 	SECTORS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/sectors?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/sectors?type=${lookupType}}`,
 	COMPANY_CLASSIFICATIONS: ({
 		lookupType
 	}: {
 		lookupType?: LookupsType;
 	}): string =>
-		`${SHARED_LOOKUP_PATH}/company-classifications?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/company-classifications?type=${lookupType}}`,
 	COMPANY_TYPES: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/company-types?type=${lookupType}}`,
+	}): string => `${BASE_LOOKUPS_API_LINK}/company-types?type=${lookupType}}`,
 	COMPANY_SIZES: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/company-sizes?type=${lookupType}}`,
+	}): string => `${BASE_LOOKUPS_API_LINK}/company-sizes?type=${lookupType}}`,
 	FUNCTIONAL_AREAS: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/functional-areas?type=${lookupType}}`,
+	}): string =>
+		`${BASE_LOOKUPS_API_LINK}/functional-areas?type=${lookupType}}`,
 	EDUCATIONAL_LEVELS: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
 	}): string =>
-		`${SHARED_LOOKUP_PATH}/educational-levels?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/educational-levels?type=${lookupType}}`,
 	EXPERIENCE_LEVELS: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/experience-levels?type=${lookupType}}`,
+	}): string =>
+		`${BASE_LOOKUPS_API_LINK}/experience-levels?type=${lookupType}}`,
 	SKILLS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/skills?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/skills?type=${lookupType}}`,
 	CERTIFICATES: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/certifications?type=${lookupType}}`,
+	}): string => `${BASE_LOOKUPS_API_LINK}/certifications?type=${lookupType}}`,
 	GENDERS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/genders?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/genders?type=${lookupType}}`,
 	MARITAL_STATUS: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/marital-statuses?type=${lookupType}}`,
+	}): string =>
+		`${BASE_LOOKUPS_API_LINK}/marital-statuses?type=${lookupType}}`,
 	VISA_STATUS: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/visa-statuses?type=${lookupType}}`,
+	}): string => `${BASE_LOOKUPS_API_LINK}/visa-statuses?type=${lookupType}}`,
 	LANGUAGES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/languages?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/languages?type=${lookupType}}`,
 	VISA_STATUSES: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/visa-statuses?type=${lookupType}}`,
+	}): string => `${BASE_LOOKUPS_API_LINK}/visa-statuses?type=${lookupType}}`,
 	AGE_GROUP: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/age-groups?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/age-groups?type=${lookupType}}`,
 	LOCATIONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/locations?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/locations?type=${lookupType}}`,
 	BENEFITS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/benefits?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/benefits?type=${lookupType}}`,
 	JOB_TYPES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/job-types?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/job-types?type=${lookupType}}`,
 	CURRENCIES: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/currencies?type=${lookupType}}`,
+	}): string => `${BASE_LOOKUPS_API_LINK}/currencies?type=${lookupType}}`,
 	TIME_ZONE: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/time-zone?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/time-zone?type=${lookupType}}`,
 	COMPANIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${SHARED_LOOKUP_PATH}/companies?type=${lookupType}}`,
+		`${BASE_LOOKUPS_API_LINK}/companies?type=${lookupType}}`,
 	REJECTION_REASONS: ({
 		lookupType = 'job_post'
 	}: {
 		lookupType: LookupsType;
-	}): string => `${SHARED_LOOKUP_PATH}/rejection-reasons?type=${lookupType}}`
+	}): string =>
+		`${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}}`
+};
+
+export const SETTINGS_LOOKUPS_API_LINKS = {
+	GET_LOOKUPS: ({
+		lookupType,
+		lookupValue
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+	}): string => `${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}`,
+	ADD_LOOKUP: ({
+		lookupType,
+		lookupValue
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+	}): string => `/${lookupValue}?type=${lookupType}`,
+	EDIT_LOOKUP: ({
+		lookupType,
+		lookupValue,
+		id
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+		id: string;
+	}): string => `/${lookupValue}/${id}?type=${lookupType}`,
+	DELETE_LOOKUP: ({
+		lookupType,
+		lookupValue,
+		id,
+		restore = false
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+		id: string;
+		restore?: boolean;
+	}): string => `/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
 };
 
 export const REMINDERS_API_LINKS = {
