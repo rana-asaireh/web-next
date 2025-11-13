@@ -19,8 +19,9 @@ const QuestionBuilderInputBuilderSection: React.FC<
 	removeForm
 }) => {
 	const t = useTranslations();
+	const tInputBuilder = useTranslations('input_builder');
 	const inputBuilderSchema = getInputBuilderSchemaFormQuestionBuilder({
-		t,
+		t: tInputBuilder,
 		fieldNamePrefix
 	});
 	const [opened, {open, close}] = useDisclosure(false);
