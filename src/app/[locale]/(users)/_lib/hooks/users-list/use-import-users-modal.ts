@@ -1,6 +1,6 @@
 import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
 import {
 	kbFetch,
 	showDangerToast,
@@ -23,7 +23,6 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('settings_users_list');
 	const [isLoading, setIsLoading] = useState(false);
 	const [errorsList, setErrorsList] = useState<IImportUserError[]>([]);
-	const [disableDoneButton, setDisableDoneButton] = useState(false);
 
 	const inputsSchema: InputSchema[] = getImportUsersModalSchema();
 
@@ -31,12 +30,15 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		inputSchema: inputsSchema
 	});
 
+	const usersFile = methods.watch('usersFile');
+	const isSubmitButtonDisabled = !usersFile;
+
 	const onSubmit = async (
 		fieldData: FieldValues,
 		{onClose}: {onClose: () => void}
 	) => {
 		try {
-			setDisableDoneButton(true);
+			// setDisableDoneButton(true);
 			setIsLoading(true);
 			setErrorsList([]);
 			const file = fieldData?.usersFile as
@@ -81,7 +83,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			}
 		} finally {
 			setIsLoading(false);
-			setDisableDoneButton(false);
+			// setDisableDoneButton(false);
 		}
 	};
 
@@ -96,6 +98,11 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		return `${linePrefix}${error.message || error.msg || ''}`;
 	};
 
+	const resetForm = useCallback(() => {
+		methods.reset();
+		setErrorsList([]);
+	}, [methods]);
+
 	return {
 		methods,
 		inputsSchema,
@@ -104,6 +111,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		onSubmit,
 		getFormattedErrorMessage,
 		clearErrors: () => setErrorsList([]),
-		disableDoneButton
+		isSubmitButtonDisabled,
+		resetForm
 	};
 };

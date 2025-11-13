@@ -31,8 +31,14 @@ const ImportUsersModal = ({
 		onSubmit,
 		getFormattedErrorMessage,
 		clearErrors,
-		disableDoneButton
+		isSubmitButtonDisabled,
+		resetForm
 	} = useImportUsersModal();
+
+	const handleModalClose = () => {
+		resetForm();
+		onClose();
+	};
 
 	return (
 		<KbModal
@@ -46,9 +52,9 @@ const ImportUsersModal = ({
 				closeIcon: true
 			}}
 			isModalFooterDisabled={isLoading}
-			isSubmitButtonDisabled={disableDoneButton}
+			isSubmitButtonDisabled={isSubmitButtonDisabled}
 			opened={opened}
-			onCloseModal={onClose}
+			onCloseModal={handleModalClose}
 			onSubmitClick={methods.handleSubmit(
 				(values) => onSubmit(values, {onClose}),
 				handleFormErrors

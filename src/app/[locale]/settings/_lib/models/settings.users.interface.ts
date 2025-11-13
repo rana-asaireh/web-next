@@ -198,5 +198,6 @@ export interface IUseImportUsersModal {
 	) => Promise<void>;
 	getFormattedErrorMessage: ({error}: {error: IImportUserError}) => string;
 	clearErrors: () => void;
-	disableDoneButton: boolean;
+	isSubmitButtonDisabled: boolean;
+	resetForm: () => void;
 }
