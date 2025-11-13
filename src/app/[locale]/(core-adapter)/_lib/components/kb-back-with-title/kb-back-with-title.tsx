@@ -10,7 +10,6 @@ export const KbBackWithTitle = ({
 	withBack?: boolean;
 	title: string;
 	route?: string;
-	fw?: number;
 }): React.ReactElement => {
 	return (
 		<Flex
