@@ -12,7 +12,7 @@ import {useTranslations} from 'next-intl';
 
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 
 	return (
 		<Flex

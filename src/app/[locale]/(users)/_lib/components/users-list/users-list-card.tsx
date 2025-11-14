@@ -1,6 +1,6 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Box, Flex} from '@mantine/core';
-import {IUser} from '@settings/_lib/models/settings.users.interface';
+import {IUser} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 
 import UserListContactInfo from './user-card/users-list-contact-info';
 import UsersListCardActions from './user-card/users-list-card-actions';
@@ -8,7 +8,7 @@ import UsersListBadgesSection from './user-card/users-list-badges-section';
 import {useTranslations} from 'next-intl';
 
 const UsersListCard = ({user}: {user: IUser}): React.ReactNode => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 
 	return (
 		<KbListPrimaryCard>

@@ -1,6 +1,6 @@
 'use client';
 
-import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
 import {useUsersList} from '@users/_lib/hooks/users-list/use-users-list';
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
@@ -11,7 +11,7 @@ import UsersListSkeleton from '@users/_lib/components/users-list/user-list-skele
 import UsersListWrapper from '@users/_lib/components/users-list/users-list-wrapper';
 
 const UsersListPage = (): React.ReactNode => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const locale = useLocale();
 	const {
 		settingsUsersListData,

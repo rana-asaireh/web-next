@@ -26,3 +26,9 @@ export const CURRENT_USER_APIS = {
 	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string =>
 		`/users/${userId}/logout-user-session`
 };
+
+export const USERS_SETTINGS_LINKS = {
+	GET_USERS_LIST: '/admins',
+	GET_USERS_ROLES_FOR_FILTER: '/roles?sort=fixed:-1',
+	GET_ORG_STRUCTURES_FOR_FILTER: '/org-structures/current-user'
+};

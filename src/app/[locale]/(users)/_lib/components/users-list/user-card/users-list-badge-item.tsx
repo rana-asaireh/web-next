@@ -1,7 +1,7 @@
 import React from 'react';
 import {Alert, Center} from '@mantine/core';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
-import {IUserBadgeItemProps} from '@settings/_lib/models/settings.users.interface';
+import {IUserBadgeItemProps} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 
 const UsersListBadgeItem = ({
 	item,

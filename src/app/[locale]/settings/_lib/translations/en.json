@@ -193,29 +193,5 @@
 		"insert_choice": "Insert Choice",
 		"enter": "Enter",
 		"submit": "Submit"
-	},
-	"settings_users_list":{
-		"all": "All",
-        "deleted": "Deleted",
-        "active": "Active",
-		"button_import_users": "Import Users",
-		"button_download_template":"Download Template",
-		"button_export_to_excel":"Export to Excel",
-		"button_create_new": "Create New",
-		"delete_title":"Delete",
-		"delete_content":"Are you sure you want to delete {fullName}?",
-		"restore_title":"Restore",
-		"restore_content":"Are you sure you want to restore {fullName}?",
-		"submit":"Submit",
-		"close":"Close",
-		"job_title":"Job Title:",
-		"email":"Email:",
-		"phone_number":"Phone Number:",
-		"not_available":"N/A",
-		"user_roles_title":"User Roles Title",
-		"org_structures_title":"Organization Structures",
-		"no_organization_structure_assigned":"No organization structure assigned",
-		"no_roles_assigned":"No Roles Assigned.",
-		"cancel":"Cancel"
 	}
 }

@@ -5,7 +5,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
 
 export const getUsersListSettingsSchema = ({
 	t,

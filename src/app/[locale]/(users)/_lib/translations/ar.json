@@ -8,5 +8,29 @@
 	},
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
+	},
+	"users_list":{
+		"all": "الجميع",
+        "deleted": "تم الحذف",
+        "active": "فعال",
+		"button_import_users": "استيراد المستخدمين",
+		"button_download_template":"تحميل نموذج المستخدمين",
+		"button_export_to_excel":"تصدير إلى اكسل",
+		"button_create_new": "إنشاء جديد",
+		"delete_title":"حذف",
+		"delete_content":"هل أنت متأكد أنك تريد حذف {fullName}؟",
+		"restore_title":"استرجاع",
+		"restore_content":"هل أنت متأكد أنك تريد استعادة {fullName}؟",
+		"submit":"إرسال",
+		"close":"اغلاق",
+		"job_title":"المسمى الوظيفي:",
+		"email":"الإيميل:",
+		"phone_number":"رقم الهاتف:",
+		"not_available":"غير متاح",
+		"user_roles_title":"أدوار المستخدم",
+		"org_structures_title":"الهياكل التنظيمية",
+		"no_organization_structure_assigned":"لا يوجد هيكل تنظيمي",
+        "no_roles_assigned": "لا يوجد ادوار.",
+		"cancel": "الغاء"
 	}
 }
