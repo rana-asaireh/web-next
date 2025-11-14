@@ -6,7 +6,7 @@ import {
 	getDownloadTemplateButtonSchema,
 	getExportToExcelButtonSchema,
 	getImportUsersButtonSchema
-} from '@settings/_lib/utils/users/users-list/user-lists-headers-buttons.schema';
+} from '@/app/[locale]/(users)/_lib/utils/users-list/user-lists-headers-buttons.schema';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 

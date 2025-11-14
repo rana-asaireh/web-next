@@ -5,7 +5,7 @@ import {useUsersList} from '@users/_lib/hooks/users-list/use-users-list';
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {getUsersListSettingsSchema} from '@settings/_lib/utils/users/users-list/users-list.settings.schema';
+import {getUsersListSettingsSchema} from '@/app/[locale]/(users)/_lib/utils/users-list/users-list.settings.schema';
 import UsersListHeaderButtons from '@users/_lib/components/users-list/user-list-header-buttons';
 import UsersListSkeleton from '@users/_lib/components/users-list/user-list-skeleton';
 import UsersListWrapper from '@users/_lib/components/users-list/users-list-wrapper';
