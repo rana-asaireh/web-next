@@ -7,7 +7,7 @@ import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {IUseUserModalReturn} from '@/app/[locale]/settings/_lib/models/settings.users.interface';
+import {IUseUserModalReturn} from '../../../models/users-list.interface';
 import {BaseFields} from './base-fields';
 import {ConvertInternalCandidate} from './convert-internal-candidate';
 import {HiringManagerToggles} from './hiring-manager-toggles';
@@ -28,7 +28,7 @@ const UserModal = ({
 	websiteSettings?: IWebsiteSettings;
 	isGrantedUsersListType?: boolean;
 }): ReactNode => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const isEditMode = !!userId;
 
 	const {

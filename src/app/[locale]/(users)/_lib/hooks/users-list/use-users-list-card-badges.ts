@@ -6,7 +6,7 @@ import {
 	IUseUsersListCardBadgesOptions,
 	IUseUsersListCardBadgesReturn,
 	IUserBadgeItem
-} from '@settings/_lib/models/settings.users.interface';
+} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 
 /**
  * Composes UI state and helpers for displaying user badges on list cards.
@@ -17,7 +17,7 @@ import {
  * - Slices the input data for inline display (first 3 items) and flags when more items exist.
  * - Resolves each chip title with locale when the badge is marked as fixed; otherwise falls back to name.
  *
- * i18n: Uses the `settings_users_list` namespace for translations.
+ * i18n: Uses the `users_list` namespace for translations.
  *
  * @param options - Hook options.
  * @param options.data - Full list of badge items to render.
@@ -29,7 +29,7 @@ export const useUsersListCardBadges = ({
 	variant
 }: IUseUsersListCardBadgesOptions): IUseUsersListCardBadgesReturn => {
 	const locale = useLocale();
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const [
 		showViewDetailsModal,
 		{open: openViewDetails, close: closeViewDetails}

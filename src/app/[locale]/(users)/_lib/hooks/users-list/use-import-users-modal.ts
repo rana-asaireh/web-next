@@ -12,15 +12,15 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {USERS_ADMIN_LINKS} from '@users/_lib/constants/api';
 import {IImportUserError} from '@users/_lib/models/import-users.interface';
 
-import {IUseImportUsersModal} from '@settings/_lib/models/settings.users.interface';
-import {getImportUsersModalSchema} from '@/app/[locale]/settings/_lib/utils/users/users-list/user-modal.schema';
 import {
 	getErrorMessages,
 	parseExcelFile
-} from '@/app/[locale]/settings/_lib/utils/users/users-list/user-list-import.settings';
+} from '../../utils/users-list/user-list-import.settings';
+import {getImportUsersModalSchema} from '../../utils/users-list/user-modal.schema';
+import {IUseImportUsersModal} from '../../models/users-list.interface';
 
 export const useImportUsersModal = (): IUseImportUsersModal => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const [isLoading, setIsLoading] = useState(false);
 	const [errorsList, setErrorsList] = useState<IImportUserError[]>([]);
 
@@ -38,7 +38,6 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		{onClose}: {onClose: () => void}
 	) => {
 		try {
-			// setDisableDoneButton(true);
 			setIsLoading(true);
 			setErrorsList([]);
 			const file = fieldData?.usersFile as
@@ -83,7 +82,6 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			}
 		} finally {
 			setIsLoading(false);
-			// setDisableDoneButton(false);
 		}
 	};
 

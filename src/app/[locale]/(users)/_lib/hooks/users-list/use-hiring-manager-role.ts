@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
-import {IRolesResponse} from '@settings/_lib/models/settings.users.interface';
+import {USERS_SETTINGS_LINKS} from '../../constants/apis';
+import {IRolesResponse} from '../../models/users-list.interface';
 
 export const useHiringManagerRole = (): {
 	hiringManagerRoleId: string | undefined;

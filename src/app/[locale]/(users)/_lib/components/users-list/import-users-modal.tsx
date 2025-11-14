@@ -22,7 +22,7 @@ const ImportUsersModal = ({
 	opened,
 	onClose
 }: IImportUsersModalProps): React.ReactNode => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const {
 		methods,
 		inputsSchema,

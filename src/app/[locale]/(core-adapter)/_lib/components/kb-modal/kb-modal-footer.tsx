@@ -58,6 +58,9 @@ export const KbModalFooter = (
 						: submitButtonProps.disabled
 			}}
 			onClick={onSubmitClick}
+			onMouseDown={(e) => {
+				e.preventDefault();
+			}}
 		/>
 	);
 

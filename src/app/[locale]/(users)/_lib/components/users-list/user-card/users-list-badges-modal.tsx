@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {Flex} from '@mantine/core';
 import UsersListBadgeItem from './users-list-badge-item';
-import {IUsersListBadgesModalProps} from '@settings/_lib/models/settings.users.interface';
+import {IUsersListBadgesModalProps} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 
 const UsersListBadgesModal = ({
 	opened,
@@ -14,7 +14,7 @@ const UsersListBadgesModal = ({
 	data,
 	getChipTitle
 }: IUsersListBadgesModalProps): React.ReactElement => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 
 	return (
 		<KbModal

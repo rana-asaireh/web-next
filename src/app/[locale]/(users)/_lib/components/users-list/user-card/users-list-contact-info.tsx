@@ -3,12 +3,12 @@ import {Box, Center, Flex, Text, useMantineTheme} from '@mantine/core';
 import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {IUser} from '@settings/_lib/models/settings.users.interface';
+import {IUser} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const {isSmallScreen} = useScreen();
 	const theme = useMantineTheme();
 

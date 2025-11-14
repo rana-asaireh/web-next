@@ -1,10 +1,10 @@
 import {useEffect, useMemo} from 'react';
 import {UseFormReturn, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getDelegationFormSchema} from '@settings/_lib/utils/users/users-list/user-modal.schema';
-import {IUserModalFormValues} from '@settings/_lib/models/settings.users.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
+import {getDelegationFormSchema} from '../../utils/users-list/user-modal.schema';
+import {IUserModalFormValues} from '../../models/users-list.interface';
 
 export const useUserModalForm = ({
 	t,

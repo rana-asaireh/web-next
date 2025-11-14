@@ -2,20 +2,20 @@ import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.us
 import {
 	IUser,
 	IUserActionsHookResult
-} from '@settings/_lib/models/settings.users.interface';
+} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
-import {USERS_SETTINGS_LINKS} from '@/app/[locale]/settings/_lib/constants/api';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
+import {USERS_SETTINGS_LINKS} from '../../constants/apis';
 
 export const useUsersListCardActions = ({
 	user
 }: {
 	user: IUser;
 }): IUserActionsHookResult => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 	const [isEditModalOpen, {open: openEditModal, close: closeEditModal}] =

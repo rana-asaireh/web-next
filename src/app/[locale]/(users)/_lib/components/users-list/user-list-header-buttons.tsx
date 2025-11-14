@@ -6,7 +6,7 @@ import {
 	getDownloadTemplateButtonSchema,
 	getExportToExcelButtonSchema,
 	getImportUsersButtonSchema
-} from '@settings/_lib/utils/users/users-list/user-lists-headers-buttons.schema';
+} from '@/app/[locale]/(users)/_lib/utils/users-list/user-lists-headers-buttons.schema';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
@@ -15,7 +15,7 @@ import ImportUsersModal from '@users/_lib/components/users-list/import-users-mod
 
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 
 	const {
 		handleExportUsersListToExcel,

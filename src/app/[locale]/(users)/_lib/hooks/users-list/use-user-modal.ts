@@ -1,34 +1,35 @@
 import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useWatch} from 'react-hook-form';
-import {
-	getConvertToAdminSchema,
-	getDelegationToggleSchema,
-	getHiringManagerConfigSchema,
-	getUserModalBaseSchema
-} from '@settings/_lib/utils/users/users-list/user-modal.schema';
 import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
+import {USERS_SETTINGS_LINKS} from '../../constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
-import {
-	IUserModalFormValues,
-	IUseUserModal,
-	IUseUserModalReturn
-} from '@settings/_lib/models/settings.users.interface';
+
 import {useUserModalForm} from './use-user-modal-form';
 import {useInternalCandidate} from './use-internal-candidate';
 import {useHiringManagerRole} from './use-hiring-manager-role';
 import {useEditUserLoader} from './use-edit-user-loader';
 import {useHmToggleGuard} from './use-hm-toggle-guard';
+import {
+	getConvertToAdminSchema,
+	getDelegationToggleSchema,
+	getHiringManagerConfigSchema,
+	getUserModalBaseSchema
+} from '../../utils/users-list/user-modal.schema';
+import {
+	IUserModalFormValues,
+	IUseUserModal,
+	IUseUserModalReturn
+} from '../../models/users-list.interface';
 
 export const useUserModal = ({
 	userId,
 	websiteSettings,
 	onSuccess
 }: IUseUserModal): IUseUserModalReturn => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const isEditMode = !!userId;
 
 	const {userFullData} = useCurrentUser();

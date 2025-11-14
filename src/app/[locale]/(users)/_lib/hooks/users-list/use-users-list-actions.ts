@@ -1,4 +1,3 @@
-import {USERS_SETTINGS_LINKS} from '@/app/[locale]/settings/_lib/constants/api';
 import {
 	convertSearchParamsToQueryString,
 	downloadFile,
@@ -10,6 +9,7 @@ import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
+import {USERS_SETTINGS_LINKS} from '../../constants/apis';
 
 export const useUsersListActions = (): {
 	handleExportUsersListToExcel: () => void;
@@ -22,7 +22,7 @@ export const useUsersListActions = (): {
 	isImportModalOpened: boolean;
 } => {
 	const searchParams = useSearchParams();
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
 
 	const [isUserModalOpened, {open: openUserModal, close: closeUserModal}] =

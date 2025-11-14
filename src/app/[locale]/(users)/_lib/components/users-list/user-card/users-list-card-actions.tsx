@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {IUser} from '@settings/_lib/models/settings.users.interface';
+import {IUser} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useTranslations} from 'next-intl';
@@ -8,7 +8,7 @@ import {useUsersListCardActions} from '../../../hooks/users-list/use-users-list-
 import UserModal from '../user-modal';
 
 const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
-	const t = useTranslations('settings_users_list');
+	const t = useTranslations('users_list');
 	const {
 		requiredPermissions,
 		hasPermission,

@@ -1,8 +1,8 @@
 import {useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {USERS_SETTINGS_LINKS} from '@settings/_lib/constants/api';
 import {UseFormReturn} from 'react-hook-form';
-import {IUserModalFormValues} from '@settings/_lib/models/settings.users.interface';
+import {USERS_SETTINGS_LINKS} from '../../constants/apis';
+import {IUserModalFormValues} from '../../models/users-list.interface';
 
 export const useEditUserLoader = ({
 	isEditMode,

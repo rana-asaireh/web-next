@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react';
 import {Alert, Box, Stack, Text} from '@mantine/core';
 
-import {IUsersListBadgesSectionProps} from '@settings/_lib/models/settings.users.interface';
+import {IUsersListBadgesSectionProps} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 import UsersListBadges from './users-list-card-badges';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
