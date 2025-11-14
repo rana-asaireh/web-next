@@ -1,4 +1,4 @@
-'use clint';
+'use client';
 
 import React, {useEffect} from 'react';
 import {Box, Grid, GridCol, Text} from '@mantine/core';
