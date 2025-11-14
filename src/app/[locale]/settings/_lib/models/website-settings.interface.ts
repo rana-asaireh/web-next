@@ -273,7 +273,7 @@ export interface IGeneralSettings {
 	delegation_feature: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
 	disable_skills_validation: boolean;
-	ENABLE_SHARE_WTIH_CLIENT_KEY: boolean;
+	enable_share_with_client: boolean;
 	maintenance_details: IMaintenanceDetails;
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;

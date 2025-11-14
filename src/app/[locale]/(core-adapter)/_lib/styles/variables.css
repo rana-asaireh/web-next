@@ -9,5 +9,9 @@
 	--mantine-border-danger: #f9afa9;
 	--mantine-color-blue-0: #e6f1ff80;
 	--input-error-size: var(--mantine-font-size-xs);
-
+    --mantine-input-height-xs: 1.63rem;
+	--mantine-input-height-sm: 1.7rem;
+	--mantine-input-height-md: 2.2rem;
+	--mantine-input-height-lg: 2.7rem;
+	--mantine-input-height-xl: 3rem;
 }

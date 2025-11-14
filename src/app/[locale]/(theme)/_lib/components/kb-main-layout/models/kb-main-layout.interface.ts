@@ -36,6 +36,7 @@ export interface NavLinkItemProps {
 	allowedUserTypes?: string[];
 	isVisible?: boolean;
 	requiredRoles?: string[];
+	depth?: number;
 }
 
 export interface IUseKbMainLayoutNavigation {

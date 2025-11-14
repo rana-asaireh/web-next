@@ -66,7 +66,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 								canReset: true,
 								redirectionPath: vacanciesAnalyticsDetailsPage
 							}}
-							schema={getTopSearchPrimaryInputSchema({t: t})}
+							schema={getTopSearchPrimaryInputSchema({t})}
 						/>
 					</Flex>
 				</TopSearchWrapper>
