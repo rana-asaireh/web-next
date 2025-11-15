@@ -16,7 +16,7 @@ const InputBuilderValidationLengthMinMax = ({
 	fieldNamePrefix
 }: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const {control, setValue, getValues} = useFormContext();
+	const {control, setValue} = useFormContext();
 	const lengthMinMaxSchema = getMinMaxLengthSchema({t, fieldNamePrefix});
 	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
 	const minInputName = getPrefixedFieldName(
@@ -68,24 +68,6 @@ const InputBuilderValidationLengthMinMax = ({
 			resetMinMax();
 		}
 	}, [lengthMinMaxSlider, lengthMinMax]);
-
-	// this useEffect runs once on mount to sync initial values
-	// because in API payload,  it returns min/max
-	// but in form, we use lengthMinMaxSliderwhich is value is [min, max]
-	// so we need to set lengthMinMax and lengthMinMaxSlider based on min/max
-	useEffect(() => {
-		const minValue = getValues(minInputName);
-		const maxValue = getValues(maxInputName);
-		// no need to set again if there's already a value in lengthMinMax
-		if (lengthMinMax) return;
-		if (maxValue) {
-			setValue(lengthMinMaxSchema.name, true);
-			setValue(minMaxSliderInputName, [minValue, maxValue]);
-		} else {
-			setValue(lengthMinMaxSchema.name, false);
-			setValue(minMaxSliderInputName, undefined);
-		}
-	}, []);
 
 	return (
 		<Stack>

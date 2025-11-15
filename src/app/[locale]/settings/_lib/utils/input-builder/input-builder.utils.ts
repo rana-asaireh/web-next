@@ -3,6 +3,34 @@ import {
 	IInputBuilderFormPayload
 } from '@settings/_lib/models/input-builder/input-builder.interface';
 
+/**
+ * Formats an input builder item to be compatible with react-hook-form default values.
+ *
+ * @param inputBuilderItem - The input builder data object, usually from the API.
+ * @returns Formated input builder item with additional properties for form handling.
+ */
+export const formatInputBuilderItemFormDefaultValue = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderData;
+}): IInputBuilderFormPayload => {
+	const {validations} = inputBuilderItem;
+	const {min, max} = validations || {};
+	const lengthMinMax = !!(min || max);
+	const lengthMinMaxSlider = lengthMinMax
+		? [min || 0, max || 1000]
+		: undefined;
+
+	return {
+		...inputBuilderItem,
+		validations: {
+			...validations,
+			lengthMinMax,
+			...(lengthMinMaxSlider ? {lengthMinMaxSlider} : {})
+		}
+	};
+};
+
 // format data from react-hook-form to API payload
 // removes unnecessary fields used only for form handling
 export const formatInputBuilderItemPayload = ({
