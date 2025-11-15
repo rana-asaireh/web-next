@@ -55,6 +55,14 @@ export interface IInputBuilderValidations {
 	pattern?: string;
 	min?: number;
 	max?: number;
+	isIn?: string[];
+	minAge?: number;
+	isInteger?: boolean;
+	isPassword?: boolean;
+	number_of_characters?: number;
+	min_date?: 'now' | string;
+	max_date?: 'now' | string;
+	maxNumberLength?: number;
 }
 
 export interface IChoiceOption {
@@ -63,13 +71,21 @@ export interface IChoiceOption {
 }
 
 export interface IInputBuilderData {
-	key: string;
+	_id?: string;
+	key?: string;
 	type: InputBuilderTypes;
 	label: string;
 	placeholder?: string;
 	validations: IInputBuilderValidations;
 	options?: IChoiceOption[]; // For single/multiple choice questions
 	vertical?: boolean; // Layout option for choices
+	is_exportable?: boolean;
+	is_importable?: boolean;
+	visible_to_jobseeker?: boolean;
+	deleted?: boolean;
+	multi_select?: boolean;
+	multiple?: boolean;
+	config?: Record<string, unknown>;
 }
 
 // Additional interfaces for form payloads

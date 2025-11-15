@@ -408,5 +408,23 @@
 		"max_date": "Max Date",
 		"min_date": "Min Date",
 		"minimum_age": "Minimum Age"
+	},
+	"job_post_extra_fields": {
+		"job_post_extra_fields": "Job Post Extra Fields",
+		"create_new_job_post_extra_field": "Create New Job Post Extra Field",
+		"update_job_post_extra_field": "Update Job Post Extra Field",
+		"add_new_field": "Add New Field",
+		"create": "Create",
+		"update": "Update",
+		"edit_field": "Edit Field",
+		"delete_field": "Delete Field",
+		"delete_field_content": "Are you sure you want to delete this job post extra field?",
+		"field_deleted_successfully": "Job post extra field deleted successfully",
+		"field_added_successfully": "Job post extra field added successfully",
+		"field_updated_successfully": "Job post extra field updated successfully",
+		"job_post_extra_field_created_successfully": "Job post extra field created successfully",
+		"job_post_extra_field_updated_successfully": "Job post extra field updated successfully",
+		"restore_value_success": "{value} restored successfully",
+		"delete_value_success": "{value} deleted successfully"
 	}
 }

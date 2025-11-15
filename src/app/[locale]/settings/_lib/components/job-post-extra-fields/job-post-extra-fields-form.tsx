@@ -1,0 +1,78 @@
+'use client';
+
+import {ReactNode} from 'react';
+import {Box, Flex, Stack} from '@mantine/core';
+import {useTranslations} from 'next-intl';
+import {FormProvider} from 'react-hook-form';
+import {KbButton} from '@bloovo/web-core/ui';
+import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
+import {getInputBuilderSchemaFormJobPostExtraFields} from '@settings/_lib/utils/job-post-extra-fields/job-post-extra-fields.schema';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {useJobPostExtraFieldsForm} from '@settings/_lib/hooks/job-post-extra-fields/use-job-post-extra-fields-form';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {getInputBuilderSchemasThatNeedValidations} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/job-post-extra-fields.constant';
+
+const JobPostExtraFieldsForm = ({
+	extraFieldData
+}: {
+	extraFieldData?: IInputBuilderData;
+}): ReactNode => {
+	const tInputBuilder = useTranslations('input_builder');
+
+	// Initialize form with validation schema
+	const inputSchema = getInputBuilderSchemasThatNeedValidations({
+		t: tInputBuilder
+	});
+
+	const form = useZodForm<IInputBuilderData>({
+		inputSchema,
+		shouldUnregister: true,
+		defaultValues: extraFieldData || DEFAULT_NEW_EXTRA_FIELD_FORM_DATA
+	});
+
+	const {isLoading, onSubmit, isUpdateMode, submitLabel} =
+		useJobPostExtraFieldsForm({extraFieldData});
+
+	const inputBuilderSchema = getInputBuilderSchemaFormJobPostExtraFields({
+		t: tInputBuilder
+	});
+
+	const permissionToCheck = isUpdateMode
+		? JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsUpdate()
+		: JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate();
+
+	return (
+		<FormProvider {...form}>
+			<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
+				<Stack gap="md">
+					<KbListPrimaryCard>
+						<InputBuilderForm
+							inputBuilderSchema={inputBuilderSchema}
+						/>
+					</KbListPrimaryCard>
+					<KbProtected {...permissionToCheck}>
+						<Flex justify="flex-end">
+							<Box w={{xs: '100%', md: '20%'}}>
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										isLoading:
+											isLoading ||
+											form.formState.isSubmitting
+									}}
+								/>
+							</Box>
+						</Flex>
+					</KbProtected>
+				</Stack>
+			</form>
+		</FormProvider>
+	);
+};
+export default JobPostExtraFieldsForm;

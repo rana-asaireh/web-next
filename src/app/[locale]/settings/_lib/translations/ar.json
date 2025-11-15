@@ -431,5 +431,23 @@
 		"close": "اغلاق",
 		"field_should_be_later_than_matched_field": "يجب أن تكون القيمة الدنيا {field}",
 		"submit": "إرسال"
+	},
+	"job_post_extra_fields": {
+		"job_post_extra_fields": "الحقول الإضافية للوظائف",
+		"create_new_job_post_extra_field": "إنشاء حقل إضافي جديد للوظيفة",
+		"update_job_post_extra_field": "تحديث الحقل الإضافي للوظيفة",
+		"add_new_field": "إضافة حقل جديد",
+		"create": "إنشاء",
+		"update": "تحديث",
+		"edit_field": "تعديل الحقل",
+		"delete_field": "حذف الحقل",
+		"delete_field_content": "هل أنت متأكد أنك تريد حذف هذا الحقل الإضافي للوظيفة؟",
+		"field_deleted_successfully": "تم حذف الحقل الإضافي للوظيفة بنجاح",
+		"field_added_successfully": "تمت إضافة الحقل الإضافي للوظيفة بنجاح",
+		"field_updated_successfully": "تم تحديث الحقل الإضافي للوظيفة بنجاح",
+		"job_post_extra_field_created_successfully": "تم إنشاء الحقل الإضافي للوظيفة بنجاح",
+		"job_post_extra_field_updated_successfully": "تم تحديث الحقل الإضافي للوظيفة بنجاح",
+		"restore_value_success": "تم استرجاع {value} بنجاح",
+		"delete_value_success": "تم حذف {value} بنجاح"
 	}
 }

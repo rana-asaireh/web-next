@@ -233,3 +233,12 @@ export const VISA_MANAGEMENT_LINKS = {
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	EXPORT_VISA: '/visa-management/export'
 };
+
+export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/job-extra-fields',
+	GET_ALL: '/job-extra-fields',
+	GET_BY_ID: (id: string): string => `/job-extra-fields/${id}`,
+	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
+	DELETE: (id: string, restore = false): string =>
+		`/job-extra-fields/${id}?_restore=${restore}`
+};
