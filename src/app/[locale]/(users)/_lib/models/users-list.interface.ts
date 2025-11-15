@@ -201,3 +201,16 @@ export interface IUseImportUsersModal {
 	isSubmitButtonDisabled: boolean;
 	resetForm: () => void;
 }
+
+export interface IUseUsersListActions {
+	handleExportUsersListToExcel: () => void;
+	handleDownloadTemplate: () => void;
+	openUserModal: () => void;
+	closeUserModal: () => void;
+	isUserModalOpened: boolean;
+	openImportModal: () => void;
+	closeImportModal: () => void;
+	isImportModalOpened: boolean;
+	isDownloadTemplateLoading: boolean;
+	isExportUsersListToExcelLoading: boolean;
+}

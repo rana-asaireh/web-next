@@ -25,7 +25,9 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 		isUserModalOpened,
 		openImportModal,
 		closeImportModal,
-		isImportModalOpened
+		isImportModalOpened,
+		isDownloadTemplateLoading,
+		isExportUsersListToExcelLoading
 	} = useUsersListActions();
 
 	return (
@@ -50,7 +52,8 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 				<KbButton
 					schema={getDownloadTemplateButtonSchema({
 						t,
-						fullWidth: isMediumScreen
+						fullWidth: isMediumScreen,
+						loading: isDownloadTemplateLoading
 					})}
 					onClick={handleDownloadTemplate}
 				/>
@@ -58,7 +61,8 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 					<KbButton
 						schema={getExportToExcelButtonSchema({
 							t,
-							fullWidth: isMediumScreen
+							fullWidth: isMediumScreen,
+							loading: isExportUsersListToExcelLoading
 						})}
 						onClick={handleExportUsersListToExcel}
 					/>

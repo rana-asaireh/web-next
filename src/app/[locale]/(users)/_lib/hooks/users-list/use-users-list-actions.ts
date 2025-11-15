@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {
 	convertSearchParamsToQueryString,
 	downloadFile,
@@ -10,20 +11,18 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {USERS_SETTINGS_LINKS} from '../../constants/apis';
+import {IUseUsersListActions} from '../../models/users-list.interface';
 
-export const useUsersListActions = (): {
-	handleExportUsersListToExcel: () => void;
-	handleDownloadTemplate: () => void;
-	openUserModal: () => void;
-	closeUserModal: () => void;
-	isUserModalOpened: boolean;
-	openImportModal: () => void;
-	closeImportModal: () => void;
-	isImportModalOpened: boolean;
-} => {
+export const useUsersListActions = (): IUseUsersListActions => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
+	const [isDownloadTemplateLoading, setIsDownloadTemplateLoading] =
+		useState(false);
+	const [
+		isExportUsersListToExcelLoading,
+		setIsExportUsersListToExcelLoading
+	] = useState(false);
 
 	const [isUserModalOpened, {open: openUserModal, close: closeUserModal}] =
 		useDisclosure(false);
@@ -52,6 +51,7 @@ export const useUsersListActions = (): {
 	});
 
 	const handleExportUsersListToExcel = async () => {
+		setIsExportUsersListToExcelLoading(true);
 		//TODO: Implement export to excel
 		const url = `${USERS_SETTINGS_LINKS.EXPORT_USERS_LIST_TO_EXCEL}?${queryString.replace(/name=/g, 'term=')}`;
 
@@ -61,9 +61,12 @@ export const useUsersListActions = (): {
 
 		if (message)
 			showSuccessToast({message: t('export_to_excel_success_message')});
+
+		setIsExportUsersListToExcelLoading(false);
 	};
 
 	const handleDownloadTemplate = async () => {
+		setIsDownloadTemplateLoading(true);
 		const fileUrl = '/admins/bulk-users-template';
 		try {
 			const {file_key}: {file_key: string} = await kbFetch<{
@@ -85,6 +88,8 @@ export const useUsersListActions = (): {
 			showDangerToast({
 				message
 			});
+		} finally {
+			setIsDownloadTemplateLoading(false);
 		}
 	};
 
@@ -96,6 +101,8 @@ export const useUsersListActions = (): {
 		isUserModalOpened,
 		openImportModal,
 		closeImportModal,
-		isImportModalOpened
+		isImportModalOpened,
+		isDownloadTemplateLoading,
+		isExportUsersListToExcelLoading
 	};
 };
