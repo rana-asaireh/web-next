@@ -13,7 +13,10 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getInputBuilderSchemasThatNeedValidations} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {
+	getInputBuilderSchemasThatNeedValidations,
+	getMinimumAgeSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/job-post-extra-fields.constant';
 
@@ -26,16 +29,17 @@ const JobPostExtraFieldsForm = ({
 
 	// Initialize form with validation schema
 	const inputSchema = getInputBuilderSchemasThatNeedValidations({
-		t: tInputBuilder
+		t: tInputBuilder,
+		schemas: [getMinimumAgeSchema({t: tInputBuilder})]
 	});
 
-	const form = useZodForm<IInputBuilderData>({
+	const methods = useZodForm<IInputBuilderData>({
 		inputSchema,
 		shouldUnregister: true,
 		defaultValues: extraFieldData || DEFAULT_NEW_EXTRA_FIELD_FORM_DATA
 	});
 
-	const {isLoading, onSubmit, isUpdateMode, submitLabel} =
+	const {isLoading, isUpdateMode, submitLabel, onSubmit} =
 		useJobPostExtraFieldsForm({extraFieldData});
 
 	const inputBuilderSchema = getInputBuilderSchemaFormJobPostExtraFields({
@@ -47,8 +51,8 @@ const JobPostExtraFieldsForm = ({
 		: JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate();
 
 	return (
-		<FormProvider {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
+		<FormProvider {...methods}>
+			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
 					<KbListPrimaryCard>
 						<InputBuilderForm
@@ -62,9 +66,7 @@ const JobPostExtraFieldsForm = ({
 									schema={{
 										label: submitLabel,
 										type: 'submit',
-										isLoading:
-											isLoading ||
-											form.formState.isSubmitting
+										loading: isLoading
 									}}
 								/>
 							</Box>

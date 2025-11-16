@@ -373,6 +373,21 @@ export const getMinimumAgeSchema = ({
 		name: getPrefixedFieldName('validations.minAge', fieldNamePrefix),
 		label: t('minimum_age'),
 		inputType: INPUT_TYPE.NUMBER,
-		min: 0
+		min: 0,
+		validations: [{rule: 'required'}]
+	};
+};
+
+export const getMultipleSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('multiple', fieldNamePrefix),
+		label: t('multiple'),
+		inputType: INPUT_TYPE.SWITCH
 	};
 };

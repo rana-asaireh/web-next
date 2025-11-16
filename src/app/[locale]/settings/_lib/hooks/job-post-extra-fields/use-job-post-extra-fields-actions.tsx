@@ -6,6 +6,8 @@ import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {JOB_POST_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {JOB_EXTRA_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {handleRouting} from '@/app/[locale]/auth/_lib/utils/routes-management';
 
 export const useJobPostExtraFieldsActions = (): {
 	jobPostExtraFieldsActions: ({id}: {id?: string}) => {
@@ -14,15 +16,13 @@ export const useJobPostExtraFieldsActions = (): {
 		delete: ({...payload}: FieldValues) => Promise<void>;
 		restore: ({...payload}: FieldValues) => Promise<void>;
 	};
-	onClickEdit: ({id}: {id: string}) => void;
-	onClickDelete: ({
-		id,
-		restore,
-		fieldName
+	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
+	onClickDeleteButton: ({
+		actionType,
+		item
 	}: {
-		id: string;
-		restore: boolean;
-		fieldName: string;
+		actionType: string;
+		item: IKbListCardItem;
 	}) => Promise<void>;
 	onClickAddButton: () => void;
 	isLoading: boolean;
@@ -66,35 +66,37 @@ export const useJobPostExtraFieldsActions = (): {
 		};
 	};
 
-	const onClickEdit = ({id}: {id: string}) => {
-		const editRoute =
-			JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS.replace('[id]', id);
-		router.push(editRoute);
+	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
+		handleRouting({
+			targetUrl: JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS.replace(
+				'[id]',
+				item._id
+			),
+			router
+		});
 	};
 
-	const onClickDelete = async ({
-		id,
-		restore,
-		fieldName
+	const onClickDeleteButton = async ({
+		actionType,
+		item
 	}: {
-		id: string;
-		restore: boolean;
-		fieldName: string;
+		actionType: string;
+		item: IKbListCardItem;
 	}) => {
 		try {
 			setIsLoading(true);
-			const actions = jobPostExtraFieldsActions({id});
-			const actionType = restore ? 'restore' : 'delete';
-			await actions[actionType]({});
+			const actions = jobPostExtraFieldsActions({id: item._id});
+			await actions[actionType as 'delete' | 'restore']({...item});
 
-			const successMessageKey = restore
-				? 'restore_value_success'
-				: 'delete_value_success';
+			const successMessageKey =
+				actionType === 'restore'
+					? 'restore_value_success'
+					: 'delete_value_success';
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL]
 			});
 			showSuccessToast({
-				message: t(successMessageKey, {value: fieldName})
+				message: t(successMessageKey, {value: item.name})
 			});
 		} finally {
 			setIsLoading(false);
@@ -102,13 +104,16 @@ export const useJobPostExtraFieldsActions = (): {
 	};
 
 	const onClickAddButton = () => {
-		router.push(JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS);
+		handleRouting({
+			targetUrl: JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS,
+			router
+		});
 	};
 
 	return {
 		jobPostExtraFieldsActions,
-		onClickEdit,
-		onClickDelete,
+		onClickEditButton,
+		onClickDeleteButton,
 		onClickAddButton,
 		isLoading
 	};

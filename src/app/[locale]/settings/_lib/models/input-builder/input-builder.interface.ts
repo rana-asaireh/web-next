@@ -8,6 +8,11 @@ export interface IInputBuilderBaseComponentProps {
 	fieldNamePrefix?: string;
 }
 
+export interface IInputBuilderChoicesFormProps
+	extends IInputBuilderBaseComponentProps {
+	showVerticalInput?: boolean;
+}
+
 /**
  * @description Represents a component within the componentList array.
  * It can either be a component with props or an input schema.
@@ -28,8 +33,12 @@ type IInputBuilderComponent =
  * @description Represents a configuration item for a specific input builder type.
  */
 export interface IInputBuilderItem {
-	baseComponent?: ComponentType<IInputBuilderBaseComponentProps>;
-	baseComponentProps?: IInputBuilderBaseComponentProps;
+	baseComponent?: ComponentType<
+		IInputBuilderBaseComponentProps | IInputBuilderChoicesFormProps
+	>;
+	baseComponentProps?:
+		| IInputBuilderBaseComponentProps
+		| IInputBuilderChoicesFormProps;
 	componentList?: IInputBuilderComponent[];
 }
 
@@ -60,8 +69,8 @@ export interface IInputBuilderValidations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	number_of_characters?: number;
-	min_date?: 'now' | string;
-	max_date?: 'now' | string;
+	min_date?: 'now' | string | boolean;
+	max_date?: 'now' | string | boolean;
 	maxNumberLength?: number;
 }
 

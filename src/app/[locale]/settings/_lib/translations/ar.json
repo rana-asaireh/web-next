@@ -219,7 +219,9 @@
 		"is_birth_date": "هل هو تاريخ ميلاد",
 		"max_date": "أقصى تاريخ",
 		"min_date": "أدنى تاريخ",
-		"minimum_age": "الحد الأدنى للعمر"
+		"minimum_age": "الحد الأدنى للعمر",
+		"input_type_key": "نوع المدخل: {type}",
+		"multiple": "متعدد"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
@@ -439,15 +441,18 @@
 		"add_new_field": "إضافة حقل جديد",
 		"create": "إنشاء",
 		"update": "تحديث",
-		"edit_field": "تعديل الحقل",
-		"delete_field": "حذف الحقل",
-		"delete_field_content": "هل أنت متأكد أنك تريد حذف هذا الحقل الإضافي للوظيفة؟",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"field_restored_successfully": "تم استرجاع الحقل الإضافي للوظيفة بنجاح",
 		"field_deleted_successfully": "تم حذف الحقل الإضافي للوظيفة بنجاح",
 		"field_added_successfully": "تمت إضافة الحقل الإضافي للوظيفة بنجاح",
 		"field_updated_successfully": "تم تحديث الحقل الإضافي للوظيفة بنجاح",
 		"job_post_extra_field_created_successfully": "تم إنشاء الحقل الإضافي للوظيفة بنجاح",
 		"job_post_extra_field_updated_successfully": "تم تحديث الحقل الإضافي للوظيفة بنجاح",
 		"restore_value_success": "تم استرجاع {value} بنجاح",
-		"delete_value_success": "تم حذف {value} بنجاح"
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"add_new_button": "إنشاء جديد"
 	}
 }

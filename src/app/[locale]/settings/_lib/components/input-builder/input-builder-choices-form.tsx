@@ -4,13 +4,14 @@ import {getVerticalSchema} from '@settings/_lib/utils/input-builder/input-builde
 import {useTranslations} from 'next-intl';
 import {Box, InputError, Stack, Title} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {IInputBuilderChoicesFormProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import InputBuilderChoicesList from './input-builder-choices-list';
 
 const InputBuilderChoicesForm = ({
-	fieldNamePrefix
-}: IInputBuilderBaseComponentProps): ReactNode => {
+	fieldNamePrefix,
+	showVerticalInput = true
+}: IInputBuilderChoicesFormProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const prefixedFieldName = getPrefixedFieldName('options', fieldNamePrefix);
@@ -32,7 +33,9 @@ const InputBuilderChoicesForm = ({
 			<Title c="black" order={6}>
 				{t('choices_list')}
 			</Title>
-			<KbInputsRenderer inputSchema={verticalSchema} />
+			{showVerticalInput && (
+				<KbInputsRenderer inputSchema={verticalSchema} />
+			)}
 			<InputBuilderChoicesList
 				fields={fields}
 				prefixedFieldName={prefixedFieldName}

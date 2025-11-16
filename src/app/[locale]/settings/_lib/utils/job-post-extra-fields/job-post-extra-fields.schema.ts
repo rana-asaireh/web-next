@@ -11,6 +11,7 @@ import {
 	getAcceptedFilesDropdownSchema,
 	getDropdownValuesSchema,
 	getInputBuilderLabelInputSchema,
+	getMultipleSchema,
 	getPlaceholderSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
@@ -164,11 +165,17 @@ export const getInputBuilderSchemaFormJobPostExtraFields = ({
 					},
 					{
 						inputSchema: getPlaceholderSchema({t})
+					},
+					{
+						inputSchema: getMultipleSchema({t})
 					}
 				]
 			},
 			{
-				baseComponent: InputBuilderChoicesForm
+				baseComponent: InputBuilderChoicesForm,
+				baseComponentProps: {
+					showVerticalInput: false
+				}
 			},
 			{
 				baseComponent: JobPostExtraFieldsBaseFields
