@@ -7,6 +7,7 @@ import {useParams, useRouter} from 'next/navigation';
 import {JOB_VACANCY_REQUISITION_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {IUseJobVacancyRequisitionApproversSubmissionReturn} from '@settings/_lib/models/job-vacancy-requisition.interface';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * useJobVacancyRequisitionApproversSubmission
@@ -93,7 +94,9 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 					]
 				});
 				router.push(
-					JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
+					getRouteWithLocale({
+						route: JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
+					})
 				);
 			} finally {
 				setLoading(false);

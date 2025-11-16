@@ -8,6 +8,7 @@ import JobVacancyRequisitionApproversForm from '@settings/_lib/components/job-va
 import useJobVacancyRequisitionApprovers from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers';
 import JobVacancyRequisitionSkeleton from '@settings/_lib/components/job-vacancy-requisition/job-vacancy-requisition-skeleton';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const JobVacancyRequisitionApproversPage = (): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
@@ -21,9 +22,9 @@ const JobVacancyRequisitionApproversPage = (): ReactNode => {
 				<KbBackWithTitle
 					title={t('job_vacancy_requisition')}
 					withBack={true}
-					route={
-						JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
-					}
+					route={getRouteWithLocale({
+						route: JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
+					})}
 				/>
 
 				<JobVacancyRequisitionApproversForm
