@@ -3,7 +3,8 @@ import {headers} from 'next/headers';
 import {StaticImageData} from 'next/image';
 import {getStreamableFileUrl} from './general';
 import {fetchServerApi} from './fetch';
-import {IMetadataResponse} from '../model/general';
+import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 //function to get the Base URL from header
 /**
@@ -35,34 +36,27 @@ export const getServerBaseUrl = async (): Promise<string> => {
  * The function fetches SEO settings from the server, processes them, and constructs a metadata object that can be used
  * to enhance the SEO and social sharing properties of a webpage.
  */
-export const generateMetadata = async ({
-	defaultLogo,
-	defaultTitle
-}: {
-	defaultLogo: StaticImageData;
-	defaultTitle: string;
-}): Promise<Metadata> => {
+export const generateMetadata = async ({defaultLogo, defaultTitle}: {defaultLogo: StaticImageData; defaultTitle: string}): Promise<Metadata> => {
 	try {
 		const baseUrl = await getServerBaseUrl();
-
-		const metaDataResponse = await fetchServerApi<IMetadataResponse>({
-			url: `/settings/seo`
+		const metaDataResponse = await fetchServerApi<IWebsiteSettings>({
+			url: SETTINGS_API_LINKS.SETTINGS
 		});
-		const {logo, openGraphImage, mainTitle, description, keywords} =
-			metaDataResponse;
+		const {default_social_sharing_image, main_site_title, site_description: description, site_keywords: keywords, favicon, company_name} = metaDataResponse || {};
+		const logoUrl = favicon ? getStreamableFileUrl({id: favicon}) : new URL(defaultLogo.src, baseUrl).toString();
+		const openGraphUrl = default_social_sharing_image ? getStreamableFileUrl({id: default_social_sharing_image}) : logoUrl; // Use logo as fallback for OG image
+		const title = main_site_title || company_name || defaultTitle;
+		const titleResult = {
+			default: title,
+			template: `%s - ${title}`
+		};
 
-		const logoUrl = logo
-			? getStreamableFileUrl({id: logo})
-			: new URL(defaultLogo.src, baseUrl).toString();
+		const searchEngineEnable = process.env.NEXT_PUBLIC_ENABLE_SEARCH_ENGINE?.trim();
 
-		const openGraphUrl = openGraphImage
-			? getStreamableFileUrl({id: openGraphImage})
-			: logoUrl; // Use logo as fallback for OG image
-
-		const title = mainTitle || defaultTitle;
+		const robots = searchEngineEnable == 'false' ? 'noindex, nofollow' : 'index, follow';
 
 		return {
-			title,
+			title: titleResult,
 			description,
 			metadataBase: new URL(baseUrl),
 			icons: {
@@ -78,7 +72,7 @@ export const generateMetadata = async ({
 				siteName: title
 			},
 			keywords,
-			robots: 'index, follow' // Improve SEO control  Allows search engines to index the page to appear in search result
+			robots // Improve SEO control Allows search engines to index the page to appear in search result
 		};
 	} catch {
 		return {

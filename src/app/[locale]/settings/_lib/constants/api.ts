@@ -103,7 +103,8 @@ export const ROLES_LINKS = {
 };
 
 export const THEME_API_URLS = {
-	UPDATE_THEME: '/theme-settings'
+	UPDATE_THEME: '/theme-settings',
+	UPDATE_WEBSITE_SOCIAL_MEDIA: '/website-settings/site-settings'
 };
 
 export const DYNAMIC_DOCUMENTS_API_LINKS = {
