@@ -62,7 +62,7 @@ const ImportUsersModal = ({
 			setOpened={onClose}
 			allowedUserTypes={[]}
 		>
-			<Box h="250">
+			<Box>
 				<FormProvider {...methods}>
 					{inputsSchema.map((schema) => (
 						<KbInputsRenderer
