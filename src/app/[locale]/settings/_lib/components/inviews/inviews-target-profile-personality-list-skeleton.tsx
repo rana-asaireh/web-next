@@ -6,7 +6,7 @@ import {ReactNode} from 'react';
 const InviewsTargetProfilePersonalityListSkeleton = (): ReactNode => {
 	return (
 		<SimpleGrid cols={{base: 1, md: 2}} spacing="lg">
-			{Array.from({length: 8}).map((_, index) => (
+			{Array.from({length: 10}).map((_, index) => (
 				<Card key={index} withBorder shadow="sm">
 					<Stack gap="sm">
 						<Skeleton height={20} width="60%" radius="sm" />

@@ -1,7 +1,7 @@
 import {KbImage} from '@bloovo/web-core/ui';
 import {Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ReactNode} from 'react';
+import {memo, ReactNode} from 'react';
 
 const InviewsTargetProfileCultureFitNote = (): ReactNode => {
 	const t = useTranslations('inviews');
@@ -23,4 +23,4 @@ const InviewsTargetProfileCultureFitNote = (): ReactNode => {
 	);
 };
 
-export default InviewsTargetProfileCultureFitNote;
+export default memo(InviewsTargetProfileCultureFitNote);

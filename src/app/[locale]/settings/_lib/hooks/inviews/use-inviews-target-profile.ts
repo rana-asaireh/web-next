@@ -12,6 +12,7 @@ import {
 import {INVIEWS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useInviewsTargetProfile = ({
 	searchParams
@@ -29,15 +30,21 @@ const useInviewsTargetProfile = ({
 	const targetProfiles = data?.docs || [];
 
 	const onClickAddButton = () => {
-		router.push(INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE);
+		router.push(
+			getRouteWithLocale({
+				route: INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE
+			})
+		);
 	};
 
 	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
 		router.push(
-			INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE.replace(
-				'[targetProfileId]',
-				item._id
-			)
+			getRouteWithLocale({
+				route: INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE.replace(
+					'[targetProfileId]',
+					item._id
+				)
+			})
 		);
 	};
 

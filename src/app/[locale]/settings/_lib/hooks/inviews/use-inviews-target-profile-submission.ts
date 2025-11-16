@@ -5,11 +5,7 @@ import {
 	IInviewsTargetProfile,
 	IUseInviewsTargetProfileSubmissionReturn
 } from '@settings/_lib/models/inviews.interface';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {useState} from 'react';
@@ -18,6 +14,7 @@ import {
 	revalidateByBaseApiKeys,
 	revalidateByExactMatchApiKeys
 } from '@core-adapter/_lib/utils/swr';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useInviewsTargetProfileSubmission = ({
 	t
@@ -25,7 +22,7 @@ const useInviewsTargetProfileSubmission = ({
 	t: ITranslateFunction;
 }): IUseInviewsTargetProfileSubmissionReturn => {
 	const params = useParams();
-	const {resetErrors} = useError();
+	const {resetErrors, setErrors, error} = useError();
 	const router = useRouter();
 	const [submitLoading, setSubmitLoading] = useState(false);
 	const targetProfileId = params?.targetProfileId as string;
@@ -53,10 +50,8 @@ const useInviewsTargetProfileSubmission = ({
 
 						item[key] = {
 							value,
-							...(weightValue !== undefined &&
-								weightValue !== null &&
-								!isNaN(Number(weightValue)) && {
-								weight: Number(weightValue)
+							...(Number.isFinite(weightValue) && {
+								weight: weightValue as number
 							})
 						};
 
@@ -65,6 +60,31 @@ const useInviewsTargetProfileSubmission = ({
 					{} as Record<string, {value: number; weight?: number}>
 				)
 		);
+	};
+
+	const inviewsTargetProfileActions = ({id}: {id?: string}) => {
+		return {
+			create: async (payload: unknown) => {
+				return await kbFetch(
+					INVIEWS_API_LINKS.CREATE_INVIEWS_TARGET_PROFILE,
+					{
+						method: 'POST',
+						payload
+					}
+				);
+			},
+			update: async (payload: unknown) => {
+				if (!id) return;
+
+				return await kbFetch(
+					INVIEWS_API_LINKS.UPDATE_INVIEWS_TARGET_PROFILE({id}),
+					{
+						method: 'PUT',
+						payload
+					}
+				);
+			}
+		};
 	};
 
 	const submitTargetProfile = async ({
@@ -78,19 +98,17 @@ const useInviewsTargetProfileSubmission = ({
 		};
 	}) => {
 		resetErrors();
+		const actions = inviewsTargetProfileActions({id: targetProfileId});
+
 		try {
 			setSubmitLoading(true);
 			const editUrl = INVIEWS_API_LINKS.UPDATE_INVIEWS_TARGET_PROFILE({
 				id: targetProfileId
 			});
 			const createUrl = INVIEWS_API_LINKS.CREATE_INVIEWS_TARGET_PROFILE;
-			const response = await kbFetch(
-				targetProfileId ? editUrl : createUrl,
-				{
-					method: targetProfileId ? 'PUT' : 'POST',
-					payload
-				}
-			);
+			const response = targetProfileId
+				? await actions.update(payload)
+				: await actions.create(payload);
 
 			if (response) {
 				showSuccessToast({
@@ -106,14 +124,12 @@ const useInviewsTargetProfileSubmission = ({
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [editUrl, createUrl]
 				});
-				router.push(ADMIN_SETTINGS_ROUTES.INVIEWS);
+				router.push(
+					getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.INVIEWS})
+				);
 			}
 		} catch (error) {
-			showDangerToast({
-				message:
-					(error as Errors)?.errors?.[0]?.error.message ||
-					(error as Error).message
-			});
+			setErrors(error as Errors);
 		} finally {
 			setSubmitLoading(false);
 		}
@@ -123,6 +139,7 @@ const useInviewsTargetProfileSubmission = ({
 		targetProfileData: data,
 		submitLoading,
 		targetProfileId,
+		error,
 		submitTargetProfile,
 		buildItemsPayload
 	};

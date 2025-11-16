@@ -24,29 +24,23 @@ const InviewsTargetProfileCultureFitList = ({
 	 */
 	const displayKeys = CULTURE_FIT_TRAITS;
 
-	return (
-		<>
-			{isLoadingPersonalities && (
-				<InviewsTargetProfilePersonalityListSkeleton />
-			)}
+	return isLoadingPersonalities ? (
+		<InviewsTargetProfilePersonalityListSkeleton />
+	) : (
+		<SimpleGrid cols={{base: 1, md: 2}}>
+			{displayKeys.map((key) => {
+				const result = cultureFitResults?.[key];
 
-			{!isLoadingPersonalities && (
-				<SimpleGrid cols={{base: 1, md: 2}}>
-					{displayKeys.map((key) => {
-						const result = cultureFitResults?.[key];
-
-						return (
-							<InviewsTargetProfileCultureFitItem
-								key={key}
-								name={key}
-								value={result?.value ?? 35}
-								level={result?.level ?? INVIEWS_LEVEL.LOW}
-							/>
-						);
-					})}
-				</SimpleGrid>
-			)}
-		</>
+				return (
+					<InviewsTargetProfileCultureFitItem
+						key={key}
+						name={key}
+						value={result?.value ?? 35}
+						level={result?.level ?? INVIEWS_LEVEL.LOW}
+					/>
+				);
+			})}
+		</SimpleGrid>
 	);
 };
 

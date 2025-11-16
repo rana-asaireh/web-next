@@ -3,7 +3,7 @@
 import {Stack, Text, Title, Slider, Card, Grid, GridCol} from '@mantine/core';
 import {ITargetProfilePersonality} from '@settings/_lib/models/inviews.interface';
 import useInviewsPersonality from '@settings/_lib/hooks/inviews/use-inviews-personality';
-import {ReactNode} from 'react';
+import {memo, ReactNode} from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getInviewTargetProfilePersonalityWeightSchema} from '@settings/_lib/utils/inviews-schema';
 import {useTranslations} from 'next-intl';
@@ -25,13 +25,14 @@ const InviewsTargetProfilePersonalityItem = ({
 		initialValue,
 		onValueChange
 	});
+	const {name, key, levels} = personality || {};
 
 	return (
 		<Card withBorder shadow="sm">
 			<Stack gap="sm">
-				<Title order={6}>{personality.name}</Title>
+				<Title order={6}>{name}</Title>
 				<Text size="sm" mih={140}>
-					{personality?.levels?.[level]}
+					{levels?.[level]}
 				</Text>
 				<Grid align="center">
 					<GridCol span={{xs: withWeight ? 8 : 12}}>
@@ -52,8 +53,7 @@ const InviewsTargetProfilePersonalityItem = ({
 								inputSchema={getInviewTargetProfilePersonalityWeightSchema(
 									{
 										t,
-										personalityName:
-											personality.key?.toLowerCase() as string
+										personalityName: key?.toLowerCase()
 									}
 								)}
 							/>
@@ -65,4 +65,4 @@ const InviewsTargetProfilePersonalityItem = ({
 	);
 };
 
-export default InviewsTargetProfilePersonalityItem;
+export default memo(InviewsTargetProfilePersonalityItem);

@@ -1,4 +1,4 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {
 	IElasticResponse,
 	IKbListCardItem,
@@ -93,7 +93,7 @@ export interface ITargetProfilePersonality {
 	levels?: IPersonalityLevels;
 	percentages_for_level?: IPersonalityLevelPercentages;
 	name?: string;
-	key?: string;
+	key: string;
 	label?: string;
 }
 export interface ICultureFitResult {
@@ -120,6 +120,7 @@ export interface IUseInviewsTargetProfileSubmissionReturn {
 	targetProfileData: IInviewsTargetProfile | undefined;
 	submitLoading: boolean;
 	targetProfileId?: string;
+	error: Errors | null;
 	submitTargetProfile: (params: {
 		payload: {
 			name: string;

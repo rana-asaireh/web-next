@@ -129,7 +129,7 @@ const useInviewsTargetProfilesActions = ({
 
 			if (
 				targetProfileData?.items &&
-				Object.keys(targetProfileData.items).length > 0
+				!!Object.keys(targetProfileData.items).length
 			) {
 				values = loadExistingProfileValues(targetProfileData.items);
 			} else if (selectedProfileType === 'MILITARY') {

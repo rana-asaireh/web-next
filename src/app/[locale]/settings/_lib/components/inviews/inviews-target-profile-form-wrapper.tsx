@@ -2,12 +2,11 @@
 
 import {ReactNode} from 'react';
 import InviewsTargetProfilePersonalityList from '@settings/_lib/components/inviews/inviews-target-profile-personality-list';
-import {Box, Card, Divider, Flex, Stack, Title} from '@mantine/core';
+import {Box, Card, Divider, Flex, Stack, Text} from '@mantine/core';
 import InviewsTargetProfileCultureFitList from '@settings/_lib/components/inviews/inviews-target-profile-culture-fit-list';
 import InviewsTargetProfileSubmitForm from '@settings/_lib/components/inviews/inviews-target-profile-submit-form';
-import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {useTranslations} from 'next-intl';
-import {KbButton} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
 import useInviewsTargetProfilesActions from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-actions';
 import {FormProvider} from 'react-hook-form';
 import {useTargetProfileTypes} from '@settings/_lib/hooks/inviews/use-target-profile-types';
@@ -18,6 +17,8 @@ import InviewsTargetProfileCultureFitNote from './inviews-target-profile-culture
 import InviewsTargetProfilePersonalityNote from './inviews-target-profile-personality-note';
 import {useInviewsTargetProfilesSync} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-personalities-sync';
 import {useInviewsTargetProfilesForm} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-form';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
@@ -26,6 +27,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 		targetProfileData,
 		submitLoading,
 		targetProfileId,
+		error,
 		submitTargetProfile,
 		buildItemsPayload
 	} = useInviewsTargetProfileSubmission({t});
@@ -79,14 +81,13 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 
 	return (
 		<Stack>
-			<Flex justify="space-between" align="center">
-				<Title order={5}>
-					{targetProfileData
+			<KbBackWithTitle
+				title={
+					targetProfileData
 						? t('update_targeted_profile')
-						: t('create_targeted_profile')}
-				</Title>
-				<KbBack />
-			</Flex>
+						: t('create_targeted_profile')
+				}
+			/>
 
 			<Card p={0}>
 				<FormProvider {...methods}>
@@ -130,27 +131,39 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 								</>
 							)}
 
+							{error?.message && (
+								<Box mt="lg">
+									<KbBlockquoteMessage>
+										<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+											{error?.message}
+										</Text>
+									</KbBlockquoteMessage>
+								</Box>
+							)}
+
 							<Flex justify="flex-end" p="lg">
-								<KbProtected
-									requiredPermissions={
-										targetProfileData
-											? SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
-												.requiredPermissions
-											: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-												.requiredPermissions
-									}
-								>
-									<KbButton
-										schema={{
-											label: targetProfileData
-												? t('update')
-												: t('submit'),
-											fullWidth: false,
-											type: 'submit',
-											loading: submitLoading
-										}}
-									/>
-								</KbProtected>
+								<Box w="13%">
+									<KbProtected
+										requiredPermissions={
+											targetProfileData
+												? SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
+													.requiredPermissions
+												: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
+													.requiredPermissions
+										}
+									>
+										<KbButton
+											schema={{
+												label: targetProfileData
+													? t('update')
+													: t('submit'),
+												type: 'submit',
+												radius: 'md',
+												loading: submitLoading
+											}}
+										/>
+									</KbProtected>
+								</Box>
 							</Flex>
 						</Stack>
 					</form>

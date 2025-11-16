@@ -19,29 +19,22 @@ const InviewsTargetProfilePersonalityList = ({
 	isLoadingPersonalities?: boolean;
 	handleValueChange: (key: string, value: number) => void;
 }): ReactNode => {
-	return (
-		<>
-			{isLoadingPersonalities && (
-				<InviewsTargetProfilePersonalityListSkeleton />
-			)}
-			{!isLoadingPersonalities && (
-				<SimpleGrid cols={{base: 1, md: 2}}>
-					{targetProfilePersonalities?.map((personality) => (
-						<InviewsTargetProfilePersonalityItem
-							key={personality.key}
-							personality={personality}
-							withWeight={withWeight}
-							initialValue={
-								personalityValues?.[
-									personality.key as string
-								] ?? 50
-							}
-							onValueChange={handleValueChange}
-						/>
-					))}
-				</SimpleGrid>
-			)}
-		</>
+	return isLoadingPersonalities ? (
+		<InviewsTargetProfilePersonalityListSkeleton />
+	) : (
+		<SimpleGrid cols={{base: 1, md: 2}}>
+			{targetProfilePersonalities?.map((personality) => (
+				<InviewsTargetProfilePersonalityItem
+					key={personality.key}
+					personality={personality}
+					withWeight={withWeight}
+					initialValue={
+						personalityValues?.[personality.key as string] ?? 50
+					}
+					onValueChange={handleValueChange}
+				/>
+			))}
+		</SimpleGrid>
 	);
 };
 
