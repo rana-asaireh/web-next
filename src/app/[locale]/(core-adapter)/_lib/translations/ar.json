@@ -5,7 +5,7 @@
 		"select": "اختر",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
-		"required_validation": "هذا الحقل مطلوب",
+		"required_validation": "حقل إجباري",
 		"length_validation": "طول غير صالح، المتوقع {value}",
 		"email_validation": "عنوان البريد الإلكتروني غير صالح",
 		"url_validation": "عنوان الرابط غير صالح",
@@ -97,8 +97,7 @@
 		"no_spaces_only": "المسافات فقط غير مسموح بها",
 		"active": "نشط",
 		"deleted": "محذوف",
-		"close": "إغلاق",
-		"no_spaces_only": "لا مسافات فقط"
+		"close": "إغلاق"
 	},
 	"filter": {
 		"search": "ابحث",

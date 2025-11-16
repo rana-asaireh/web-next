@@ -341,7 +341,7 @@
 		"job_template": "Job Template",
 		"create": "Create",
 		"update": "Update",
-		"is_required": "This field is required",
+		"is_required": "Required Field",
     	"validation_error": "Validation error",
 		"visa_number_max_length": "Visa Number Maximum value should be 20 or less",
 		"close": "Close",

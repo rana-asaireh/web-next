@@ -5,7 +5,7 @@
 		"access_denied": "Access denied.",
 		"select": "Select",
 		"invalid_type_validation": "Invalid type",
-		"required_validation": "This field is required",
+		"required_validation": "Required Field",
 		"length_validation": "Invalid length, expected {value}",
 		"email_validation": "Invalid email address",
 		"url_validation": "Invalid URL",
@@ -94,8 +94,7 @@
 		"no_spaces_only": "Spaces Only Not Allowed",
 		"active": "Active",
 		"deleted": "Deleted",
-		"close": "Close",
-		"no_spaces_only": "No spaces only"
+		"close": "Close"
 	},
 	"filter": {
 		"search": "Search",
