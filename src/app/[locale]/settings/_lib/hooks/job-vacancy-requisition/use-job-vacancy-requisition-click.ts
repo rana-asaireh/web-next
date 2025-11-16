@@ -9,6 +9,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUseJobVacancyRequisitionModal} from '@settings/_lib/models/job-vacancy-requisition.interface';
 import {JOB_VACANCY_REQUISITION_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JobVacancyRequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * Manages modal state and click logic for Job Vacancy Requisition cards.
@@ -31,7 +32,9 @@ export const useJobVacancyRequisitionClick = ({
 			if (isJobVacancyRequisitionFixedType) {
 				// fixed based → navigate directly
 				router.push(
-					`${JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION}/${type}`
+					getRouteWithLocale({
+						route: `${JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION}/${type}`
+					})
 				);
 			} else {
 				// org based → open modal
@@ -44,7 +47,9 @@ export const useJobVacancyRequisitionClick = ({
 	const handleConfirm = useCallback(() => {
 		close();
 		router.push(
-			`${JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION}/org`
+			getRouteWithLocale({
+				route: `${JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION}/org`
+			})
 		);
 	}, [router, close]);
 
