@@ -1,4 +1,4 @@
-import React, {memo, ReactNode} from 'react';
+import React, {memo, ReactNode, useEffect} from 'react';
 import {useFieldArray, useFormContext, useWatch} from 'react-hook-form';
 import {getVerticalSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
@@ -25,6 +25,13 @@ const InputBuilderChoicesForm = ({
 		control,
 		name: typeInputFieldName
 	});
+
+	// Ensure at least one choice exists by default
+	useEffect(() => {
+		if (fields.length === 0) {
+			append({option: '', with_comment: false});
+		}
+	}, [append, fields.length]);
 
 	return (
 		<Stack>
