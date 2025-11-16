@@ -12,29 +12,6 @@ export enum InputBuilderTypes {
 	EDITOR = 'editor'
 }
 
-export enum DROPDOWN_VALUES_INPUTS {
-	SECTORS = 'sectors',
-	FUNCTIONAL_AREAS = 'functionalAreas',
-	COUNTRIES = 'countries',
-	CITIES = 'cities',
-	UNIVERSITIES = 'universities',
-	EDUCATION_LEVELS = 'educationLevels',
-	STUDY_MAJORS = 'studyMajors',
-	EXPERIENCE_LEVELS = 'experienceLevels',
-	GENDERS = 'genders',
-	MARITAL_STATUSES = 'maritalStatuses',
-	VISA_STATUSES = 'visaStatuses',
-	SKILLS = 'skills',
-	HIRING_TYPES = 'hiringTypes',
-	LOCATIONS = 'locations',
-	HIRING_SOURCES = 'hiringSources',
-	LANGUAGES = 'languages',
-	DEPARTMENTS = 'departments',
-	NOTICE_PERIODS = 'noticePeriods',
-	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
-	CURRENCIES = 'currencies'
-}
-
 export const INPUT_BUILDER_UPLOAD_ACCEPTED_FILES = [
 	'Xlsx',
 	'Xls',

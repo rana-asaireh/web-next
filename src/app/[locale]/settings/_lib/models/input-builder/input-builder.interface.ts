@@ -8,11 +8,6 @@ export interface IInputBuilderBaseComponentProps {
 	fieldNamePrefix?: string;
 }
 
-export interface IInputBuilderChoicesFormProps
-	extends IInputBuilderBaseComponentProps {
-	showVerticalInput?: boolean;
-}
-
 /**
  * @description Represents a component within the componentList array.
  * It can either be a component with props or an input schema.
@@ -33,12 +28,8 @@ type IInputBuilderComponent =
  * @description Represents a configuration item for a specific input builder type.
  */
 export interface IInputBuilderItem {
-	baseComponent?: ComponentType<
-		IInputBuilderBaseComponentProps | IInputBuilderChoicesFormProps
-	>;
-	baseComponentProps?:
-		| IInputBuilderBaseComponentProps
-		| IInputBuilderChoicesFormProps;
+	baseComponent?: ComponentType<IInputBuilderBaseComponentProps>;
+	baseComponentProps?: IInputBuilderBaseComponentProps;
 	componentList?: IInputBuilderComponent[];
 }
 
