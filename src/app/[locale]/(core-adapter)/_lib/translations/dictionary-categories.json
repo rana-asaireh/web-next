@@ -230,6 +230,17 @@
 					"name": "Visa Management"
 				}
 			}
+		},
+				{
+			"key": "job_post_extra_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول الاضافية للوظائف"
+				},
+				"EN": {
+					"name": "Job Post Extra Fields"
+				}
+			}
 		}
 	]
 }
