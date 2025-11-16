@@ -21,7 +21,6 @@ export const DynamicDocumentsHeaderActions = ({
 				w={{
 					base: '100%',
 					sm: '50%',
-					xl: '50%',
 					md: 166
 				}}
 			>
@@ -38,7 +37,6 @@ export const DynamicDocumentsHeaderActions = ({
 					w={{
 						base: '100%',
 						sm: '50%',
-						xl: '50%',
 						md: 166
 					}}
 				>
