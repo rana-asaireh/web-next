@@ -14,7 +14,8 @@ export const convertApiErrorToInputError = (error: IFieldError): Error => {
 	if (!error?.errors) return new Error(error.message);
 	const newErrors: IErrorMessage[] = error.errors.map(
 		({param, msg, message}) => ({
-			property: param ?? 'general',
+			//  if array field (e.g. questions[0].title) convert to dot notation (e.g. questions.0.title)
+			property: param?.replace(/\[(\d+)\]/g, '.$1') ?? 'general',
 			error: {message: msg ?? message ?? '', rule: 'server'}
 		})
 	);
