@@ -172,10 +172,7 @@ export const getInputBuilderSchemaFormJobPostExtraFields = ({
 				]
 			},
 			{
-				baseComponent: InputBuilderChoicesForm,
-				baseComponentProps: {
-					showVerticalInput: false
-				}
+				baseComponent: InputBuilderChoicesForm
 			},
 			{
 				baseComponent: JobPostExtraFieldsBaseFields
