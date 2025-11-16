@@ -1,8 +1,8 @@
 import {useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {UseFormReturn} from 'react-hook-form';
-import {USERS_SETTINGS_LINKS} from '../../constants/apis';
-import {IUserModalFormValues} from '../../models/users-list.interface';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {IUserModalFormValues} from '@users/_lib/models/users-list.interface';
 
 export const useEditUserLoader = ({
 	isEditMode,
@@ -38,7 +38,7 @@ export const useEditUserLoader = ({
 						not_specified?: boolean;
 					};
 				}>(`${USERS_SETTINGS_LINKS.GET_USERS_LIST}/${userId}`);
-				const mapIds = (
+				const extractIdsFromArray = (
 					arr?: Array<{_id: string} | string>
 				): string[] =>
 					Array.isArray(arr)
@@ -56,12 +56,14 @@ export const useEditUserLoader = ({
 					employee_number: user.employee_number,
 					phone_number: user.phone_number,
 					job_title: user.job_title,
-					roles: mapIds(user.roles),
-					admin_org_structures: mapIds(user.admin_org_structures),
+					roles: extractIdsFromArray(user.roles),
+					admin_org_structures: extractIdsFromArray(
+						user.admin_org_structures
+					),
 					can_request_job: user.can_request_job ?? true,
 					can_receive_applicant: user.can_receive_applicant ?? true,
 					is_delegated: !!user.is_delegated,
-					delegation_roles: mapIds(granted?.roles),
+					delegation_roles: extractIdsFromArray(granted?.roles),
 					delegation_delegatee:
 						typeof granted?.delegatee === 'string'
 							? granted?.delegatee

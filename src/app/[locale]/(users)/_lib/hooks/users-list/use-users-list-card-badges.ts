@@ -6,7 +6,7 @@ import {
 	IUseUsersListCardBadgesOptions,
 	IUseUsersListCardBadgesReturn,
 	IUserBadgeItem
-} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+} from '@users/_lib/models/users-list.interface';
 
 /**
  * Composes UI state and helpers for displaying user badges on list cards.

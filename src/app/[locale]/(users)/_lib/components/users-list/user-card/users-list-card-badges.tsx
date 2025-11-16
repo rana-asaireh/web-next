@@ -1,10 +1,10 @@
 import React from 'react';
 import {Alert, Center, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
-import {IUsersListBadgesProps} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+import {IUsersListBadgesProps} from '@users/_lib/models/users-list.interface';
 import UsersListBadgesModal from './users-list-badges-modal';
 import UsersListBadgeItem from './users-list-badge-item';
-import {useUsersListCardBadges} from '../../../hooks/users-list/use-users-list-card-badges';
+import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
 
 const UsersListBadges = ({
 	data,

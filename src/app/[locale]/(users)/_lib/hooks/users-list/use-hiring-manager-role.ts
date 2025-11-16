@@ -11,18 +11,14 @@ export const useHiringManagerRole = (): {
 	>(undefined);
 
 	useEffect(() => {
-		const load = async () => {
-			try {
-				const result = await kbFetch<IRolesResponse>(
-					USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER
-				);
-				const hm = result?.docs?.find((r) => r.fixed);
-				setHiringManagerRoleId(hm?._id);
-			} catch {
-				// ignore
-			}
+		const loadHiringManagerRole = async () => {
+			const result = await kbFetch<IRolesResponse>(
+				USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER
+			);
+			const hm = result?.docs?.find((r) => r.fixed);
+			setHiringManagerRoleId(hm?._id);
 		};
-		load();
+		loadHiringManagerRole();
 	}, []);
 
 	return {hiringManagerRoleId};

@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {Flex} from '@mantine/core';
 import UsersListBadgeItem from './users-list-badge-item';
-import {IUsersListBadgesModalProps} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+import {IUsersListBadgesModalProps} from '@users/_lib/models/users-list.interface';
 
 const UsersListBadgesModal = ({
 	opened,

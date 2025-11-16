@@ -3,14 +3,14 @@
 import {SimpleGrid} from '@mantine/core';
 import {
 	IUser,
-	ISettingsUsersListResponse
-} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+	IUsersListResponse
+} from '@users/_lib/models/users-list.interface';
 import UsersListCard from './users-list-card';
 
 const UsersListWrapper = ({
 	usersListData
 }: {
-	usersListData?: ISettingsUsersListResponse;
+	usersListData?: IUsersListResponse;
 }): React.ReactNode => {
 	const {docs: usersDocs} = usersListData || {
 		docs: [],

@@ -1,6 +1,6 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Box, Flex} from '@mantine/core';
-import {IUser} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+import {IUser} from '@users/_lib/models/users-list.interface';
 
 import UserListContactInfo from './user-card/users-list-contact-info';
 import UsersListCardActions from './user-card/users-list-card-actions';

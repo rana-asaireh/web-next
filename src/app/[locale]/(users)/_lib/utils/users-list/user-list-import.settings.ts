@@ -1,8 +1,8 @@
-import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {
 	IBulkUserPayload,
 	IImportUserError
-} from '@/app/[locale]/(users)/_lib/models/import-users.interface';
+} from '@users/_lib/models/import-users.interface';
 import {IErrorMessage} from '@bloovo/web-core/models';
 import {getStreamableFileUrl, kbFetch} from '@bloovo/web-core/utils';
 

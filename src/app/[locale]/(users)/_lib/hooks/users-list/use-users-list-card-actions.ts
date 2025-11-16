@@ -2,13 +2,13 @@ import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.us
 import {
 	IUser,
 	IUserActionsHookResult
-} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+} from '@users/_lib/models/users-list.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '../../constants/apis';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
 
 export const useUsersListCardActions = ({
 	user

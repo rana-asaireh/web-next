@@ -3,7 +3,7 @@ import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import type {BaseSyntheticEvent} from 'react';
-import {IImportUserError} from '@/app/[locale]/(users)/_lib/models/import-users.interface';
+import {IImportUserError} from '@users/_lib/models/import-users.interface';
 
 export interface ISettingsUserRole {
 	_id: string;
@@ -32,7 +32,7 @@ export interface IUser {
 	is_delegated: boolean;
 }
 
-export interface ISettingsUsersListResponse {
+export interface IUsersListResponse {
 	docs: IUser[];
 	hasNextPage: boolean;
 	hasPrevPage: boolean;
@@ -45,7 +45,7 @@ export interface ISettingsUsersListResponse {
 }
 
 export interface IUseUsersList {
-	settingsUsersListData: ISettingsUsersListResponse | undefined;
+	settingsUsersListData: IUsersListResponse | undefined;
 	isLoadingSettingsUsersList: boolean;
 	settingsUsersListError: Errors | null;
 }
