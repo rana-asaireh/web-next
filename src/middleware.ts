@@ -67,7 +67,7 @@ const middleware = async (
 	pathname = excludeLocaleFromPath({pathname});
 
 	// Check if the user is authenticated and the cookie is not expired
-	const isAuthenticated = !!currentUser?.accessToken;
+	const isAuthenticated = setTimeout(() => !!currentUser?.accessToken, 300);
 
 	const isAuthPage = isPageInList({
 		pagesList: AUTH_ROUTES,
