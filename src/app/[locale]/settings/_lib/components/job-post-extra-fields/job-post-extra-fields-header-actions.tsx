@@ -4,31 +4,16 @@ import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {Box, Flex} from '@mantine/core';
-import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
-import {JOB_POST_EXTRA_FIELDS_API_LINKS} from '../../constants/api';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
+import {JOB_POST_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
-
-interface JobPostExtraFieldsHeaderActionsProps {
-	handleCreate: () => void;
-}
 
 export const JobPostExtraFieldsHeaderActions = ({
 	handleCreate
-}: JobPostExtraFieldsHeaderActionsProps): React.ReactElement => {
+}: {
+	handleCreate: () => void;
+}): React.ReactElement => {
 	const t = useTranslations('job_post_extra_fields');
-
-	// return (
-	// <KbProtected
-	// 	{...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate()}
-	// >
-	// 	<KbButton
-	// 		schema={{
-	// 			label: t('add_new_field'),
-	// 			onClick: handleCreate
-	// 		}}
-	// 	/>
-	// </KbProtected>
-	// );
 
 	return (
 		<Flex

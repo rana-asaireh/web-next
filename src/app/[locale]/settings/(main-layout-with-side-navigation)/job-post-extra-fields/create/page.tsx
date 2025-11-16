@@ -3,7 +3,7 @@
 import React, {ReactNode} from 'react';
 import JobPostExtraFieldsForm from '@settings/_lib/components/job-post-extra-fields/job-post-extra-fields-form';
 import {Stack} from '@mantine/core';
-import {KbBackWithTitle} from '@/app/[locale]/(core-adapter)/_lib/components/kb-back-with-title/kb-back-with-title';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {useTranslations} from 'next-intl';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {JOB_EXTRA_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
