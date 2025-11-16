@@ -206,7 +206,7 @@ export const getVerticalSchema = ({
 	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name: getPrefixedFieldName('vertical', fieldNamePrefix),
+		name: getPrefixedFieldName('config.vertical', fieldNamePrefix),
 		label: t('vertical'),
 		inputType: INPUT_TYPE.SWITCH
 	};
