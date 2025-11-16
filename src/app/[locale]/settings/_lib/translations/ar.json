@@ -219,7 +219,9 @@
 		"is_birth_date": "هل هو تاريخ ميلاد",
 		"max_date": "أقصى تاريخ",
 		"min_date": "أدنى تاريخ",
-		"minimum_age": "الحد الأدنى للعمر"
+		"minimum_age": "الحد الأدنى للعمر",
+		"input_type_key": "نوع المدخل: {type}",
+		"multiple": "متعدد"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
