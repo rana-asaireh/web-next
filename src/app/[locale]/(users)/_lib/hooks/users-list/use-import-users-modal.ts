@@ -65,6 +65,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			showSuccessToast({
 				message: t('import_users_modal_success_message')
 			});
+			resetForm();
 			onClose();
 		} catch (error) {
 			const globalErrors =
