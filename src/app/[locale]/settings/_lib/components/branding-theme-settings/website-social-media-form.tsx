@@ -7,10 +7,12 @@ import {BRANDING_THEME_PERMISSIONS} from '@settings/_lib/permissions/settings.br
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 const WebsiteSocialMediaForm = (): React.ReactElement => {
 	const {methods, websiteSocialMediaSchema, onSubmit, isSubmitting} =
 		useWebsiteSocialMedia();
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const t = useTranslations('branding_theme_settings');
 
 	return (
@@ -23,7 +25,11 @@ const WebsiteSocialMediaForm = (): React.ReactElement => {
 								key={schema.name}
 								span={schema.columnsSpan}
 							>
-								<KbInputsRenderer inputSchema={schema} />
+								<KbInputsRenderer
+									inputSchema={schema}
+									onFileUploadStart={onFileUploadStart}
+									onFileUploadEnd={onFileUploadEnd}
+								/>
 							</GridCol>
 						</GridCol>
 					))}
@@ -37,7 +43,7 @@ const WebsiteSocialMediaForm = (): React.ReactElement => {
 								type: 'submit',
 								label: t('update'),
 								loading: isSubmitting,
-								disabled: isSubmitting,
+								disabled: isSubmitting || isUploading,
 								size: 'lg',
 								fullWidth: false
 							}}

@@ -28,7 +28,8 @@ export const getWebsiteSocialMediaSchema = ({
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 			validations: [{rule: 'required'}],
 			dropzoneProps: {
-				maxSize: 5
+				maxSize: 5,
+				deleteOnSubmit: true
 			},
 			columnsSpan: {base: 12, md: 6}
 		},
@@ -54,7 +55,8 @@ export const getWebsiteSocialMediaSchema = ({
 					values: siteKeywordsOptions || []
 				});
 			},
-			columnsSpan: {base: 12, md: 6}
+			columnsSpan: {base: 12, md: 6},
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: 'site_description',
