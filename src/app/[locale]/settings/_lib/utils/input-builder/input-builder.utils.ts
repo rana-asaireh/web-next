@@ -4,54 +4,160 @@ import {
 } from '@settings/_lib/models/input-builder/input-builder.interface';
 
 /**
- * Formats an input builder item to be compatible with react-hook-form default values.
- *
- * @param inputBuilderItem - The input builder data object, usually from the API.
- * @returns Formatted input builder item with additional properties for form handling.
+ * Build lengthMinMax + lengthMinMaxSlider from min/max values
+ */
+const formatLengthMinMaxDefaultValues = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderData;
+}) => {
+	const {min, max} = inputBuilderItem.validations || {};
+	const lengthMinMax = !!(min || max);
+	const lengthMinMaxSlider = lengthMinMax
+		? [min || 0, max || 1000]
+		: undefined;
+
+	return {lengthMinMax, lengthMinMaxSlider};
+};
+
+/**
+ * Convert date validations where "now" becomes boolean true
+ */
+const formatDateValidationsDefaultValues = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderData;
+}) => {
+	let {min_date, max_date} = inputBuilderItem.validations || {};
+
+	if (min_date === 'now') min_date = true;
+	if (max_date === 'now') max_date = true;
+
+	return {min_date, max_date};
+};
+
+/**
+ * Format input builder item default values for the form
  */
 export const formatInputBuilderItemFormDefaultValue = ({
 	inputBuilderItem
 }: {
 	inputBuilderItem: IInputBuilderData;
 }): IInputBuilderFormPayload => {
-	const {validations} = inputBuilderItem;
-	const {min, max} = validations || {};
-	const lengthMinMax = !!(min || max);
-	const lengthMinMaxSlider = lengthMinMax
-		? [min || 0, max || 1000]
-		: undefined;
-	// format 'now' date validations to boolean for form handling
-	let {min_date, max_date} = validations || {};
-	if (min_date === 'now') min_date = true;
-	if (max_date === 'now') max_date = true;
+	const {lengthMinMax, lengthMinMaxSlider} = formatLengthMinMaxDefaultValues({
+		inputBuilderItem
+	});
+
+	const {min_date, max_date} = formatDateValidationsDefaultValues({
+		inputBuilderItem
+	});
 
 	return {
 		...inputBuilderItem,
 		validations: {
-			...validations,
+			...inputBuilderItem.validations,
 			lengthMinMax,
-			...(lengthMinMaxSlider ? {lengthMinMaxSlider} : {})
+			...(lengthMinMaxSlider ? {lengthMinMaxSlider} : {}),
+			min_date,
+			max_date
+		}
+	};
+};
+/**
+ * Generate API key from label + type
+ */
+const generateInputKey = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderFormPayload;
+}) => {
+	const {label, type} = inputBuilderItem;
+
+	return `_${label.toLowerCase()}_${type}`;
+};
+
+/**
+ * Convert lengthMinMax form fields back into { min, max } for the API
+ */
+const formatLengthMinMaxPayload = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderFormPayload;
+}) => {
+	const validations = inputBuilderItem.validations || {};
+	const result = {...validations};
+
+	if (validations.lengthMinMax) {
+		const [min, max] = validations.lengthMinMaxSlider || [0, 1000];
+		result.min = min;
+		result.max = max;
+	} else {
+		delete result.min;
+		delete result.max;
+	}
+
+	delete result.lengthMinMax;
+	delete result.lengthMinMaxSlider;
+
+	return result;
+};
+
+/**
+ * Convert boolean date fields back to "now" and handle custom_hint for birth date fields
+ */
+const formatDateValidationsPayload = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderFormPayload;
+}) => {
+	const config = inputBuilderItem.config || {};
+	const validations = inputBuilderItem.validations || {};
+	const is_birth_date = config.is_birth_date || false;
+	const {min_date, max_date, minAge} = validations;
+
+	return {
+		dateConfig: {
+			...config,
+			is_birth_date,
+			...(is_birth_date
+				? {
+					custom_hint: 'fields_list.hint.minimum_age_is',
+					custom_hint_variable: minAge || null
+				}
+				: {custom_hint: undefined, custom_hint_variable: undefined})
+		},
+		dateValidations: {
+			min_date: min_date ? 'now' : undefined,
+			max_date: max_date ? 'now' : undefined
 		}
 	};
 };
 
-// format data from react-hook-form to API payload
-// removes unnecessary fields used only for form handling
+/**
+ * Format data from react-hook-form into API payload
+ */
 export const formatInputBuilderItemPayload = ({
 	inputBuilderItem
 }: {
 	inputBuilderItem: IInputBuilderFormPayload;
 }): IInputBuilderData => {
-	const {validations} = inputBuilderItem;
-	delete validations.lengthMinMax;
-	delete validations.lengthMinMaxSlider;
-	let {min_date, max_date} = validations;
-	if (min_date) min_date = 'now';
-	if (max_date) max_date = 'now';
+	const lengthMinMax = formatLengthMinMaxPayload({inputBuilderItem});
+	const {dateConfig, dateValidations} = formatDateValidationsPayload({
+		inputBuilderItem
+	});
 
 	return {
 		...inputBuilderItem,
-		validations: {...validations, min_date, max_date}
+		config: {
+			...inputBuilderItem.config,
+			...dateConfig
+		},
+		key: generateInputKey({inputBuilderItem}),
+		validations: {
+			...inputBuilderItem.validations,
+			...lengthMinMax,
+			...dateValidations
+		}
 	};
 };
 
