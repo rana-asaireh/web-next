@@ -12,6 +12,8 @@ import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
 import UserModal from '@users/_lib/components/users-list/user-modal';
 import ImportUsersModal from '@users/_lib/components/users-list/import-users-modal';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 
 const UsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
@@ -39,41 +41,55 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 				justify="space-between"
 				w="100%"
 			>
-				<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportUsers()}>
+					<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+						<KbButton
+							schema={getImportUsersButtonSchema({
+								t,
+								fullWidth: isMediumScreen
+							})}
+							onClick={openImportModal}
+						/>
+					</Box>
+				</KbProtected>
+
+				<KbProtected
+					{...SETTINGS_USERS_PERMISSIONS.canDownloadUsersTemplate()}
+				>
 					<KbButton
-						schema={getImportUsersButtonSchema({
+						schema={getDownloadTemplateButtonSchema({
+							t,
+							fullWidth: isMediumScreen,
+							loading: isDownloadTemplateLoading
+						})}
+						onClick={handleDownloadTemplate}
+					/>
+				</KbProtected>
+				<KbProtected
+					{...SETTINGS_USERS_PERMISSIONS.canExportUsersToExcel()}
+				>
+					<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+						<KbButton
+							schema={getExportToExcelButtonSchema({
+								t,
+								fullWidth: isMediumScreen,
+								loading: isExportUsersListToExcelLoading
+							})}
+							onClick={handleExportUsersListToExcel}
+						/>
+					</Box>
+				</KbProtected>
+				<KbProtected
+					{...SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()}
+				>
+					<KbButton
+						schema={getAddNewUsersListButtonSchema({
 							t,
 							fullWidth: isMediumScreen
 						})}
-						onClick={openImportModal}
+						onClick={openUserModal}
 					/>
-				</Box>
-
-				<KbButton
-					schema={getDownloadTemplateButtonSchema({
-						t,
-						fullWidth: isMediumScreen,
-						loading: isDownloadTemplateLoading
-					})}
-					onClick={handleDownloadTemplate}
-				/>
-				<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
-					<KbButton
-						schema={getExportToExcelButtonSchema({
-							t,
-							fullWidth: isMediumScreen,
-							loading: isExportUsersListToExcelLoading
-						})}
-						onClick={handleExportUsersListToExcel}
-					/>
-				</Box>
-				<KbButton
-					schema={getAddNewUsersListButtonSchema({
-						t,
-						fullWidth: isMediumScreen
-					})}
-					onClick={openUserModal}
-				/>
+				</KbProtected>
 			</Flex>
 			<UserModal opened={isUserModalOpened} onClose={closeUserModal} />
 			<ImportUsersModal
