@@ -18,6 +18,7 @@ export const getDynamicDocumentsSchema = ({
 		},
 		{
 			name: 'content',
+			validations: [{rule: 'required'}],
 			inputType: INPUT_TYPE.TEXT_EDITOR,
 			component: KbEditor as FunctionComponent<{schema: InputSchema}>,
 			columnsSpan: 12,
