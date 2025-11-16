@@ -15,8 +15,8 @@ export const useHiringManagerRole = (): {
 			const result = await kbFetch<IRolesResponse>(
 				USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER
 			);
-			const hm = result?.docs?.find((r) => r.fixed);
-			setHiringManagerRoleId(hm?._id);
+			const hiringManagerRole = result?.docs?.find((role) => role.fixed);
+			setHiringManagerRoleId(hiringManagerRole?._id);
 		};
 		loadHiringManagerRole();
 	}, []);

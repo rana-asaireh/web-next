@@ -25,15 +25,15 @@ const splitAndDeduplicateInput = ({
 }: {
 	input: unknown;
 }): string[] | undefined => {
-	const raw =
+	const rawInput =
 		typeof input === 'object' &&
 		input &&
 		'text' in (input as Record<string, unknown>)
 			? ((input as Record<string, unknown>)?.text as string)
 			: (input as string | undefined);
-	if (!raw) return;
+	if (!rawInput) return;
 
-	return raw
+	return rawInput
 		.toString()
 		.split(',')
 		.map((item: string) => item.trim())
@@ -72,9 +72,9 @@ export const parseExcelFile = async ({
 	const users: IBulkUserPayload[] = [];
 
 	sheet.eachRow((row: unknown, index: number) => {
-		const r = row as unknown as import('exceljs').Row;
+		const excelRow = row as unknown as import('exceljs').Row;
 		if (index === 1) return; // skip header
-		const values = (r.values || []) as unknown[];
+		const values = (excelRow.values || []) as unknown[];
 
 		const [
 			,
@@ -120,24 +120,22 @@ export const parseExcelFile = async ({
 			delegate_period_to: getValueFromCell({cell: delegate_period_to})
 		};
 
-		// remove empty keys
-		const sanitized = Object.entries(user).reduce<IBulkUserPayload>(
-			(acc, [key, value]) => {
-				if (
-					value !== undefined &&
-					value !== null &&
-					!(Array.isArray(value) && value.length === 0) &&
-					value !== ''
-				) {
-					acc[key as keyof IBulkUserPayload] = value;
-				}
+		const cleanedUserPayload = Object.entries(
+			user
+		).reduce<IBulkUserPayload>((acc, [key, value]) => {
+			if (
+				value !== undefined &&
+				value !== null &&
+				!(Array.isArray(value) && value.length === 0) &&
+				value !== ''
+			) {
+				acc[key as keyof IBulkUserPayload] = value;
+			}
 
-				return acc;
-			},
-			{}
-		) as IBulkUserPayload;
+			return acc;
+		}, {}) as IBulkUserPayload;
 
-		users.push(sanitized);
+		users.push(cleanedUserPayload);
 	});
 
 	return users;

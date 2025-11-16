@@ -63,7 +63,6 @@ export const useUserModal = ({
 		if (!Array.isArray(selectedRoles) || !hiringManagerRoleId) return false;
 
 		return selectedRoles.includes(hiringManagerRoleId);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [JSON.stringify(selectedRoles), hiringManagerRoleId]);
 
 	useHmToggleGuard({isHiringManagerSelected, methods});

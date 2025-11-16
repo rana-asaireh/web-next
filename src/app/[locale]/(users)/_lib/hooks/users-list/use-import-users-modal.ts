@@ -98,7 +98,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 	};
 
 	const resetForm = useCallback(() => {
-		methods.reset();
+		methods.reset({usersFile: undefined});
 		setErrorsList([]);
 	}, [methods]);
 
