@@ -51,26 +51,15 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		!approversCount || approversCount === 0 || hasEmptyApprovers;
 
 	const formatApproversSubmissionPayload = ({data}: {data: FieldValues}) => {
-		const approversArray = Array.isArray(data.approvers)
-			? data.approvers
-			: [];
-
-		// Map valid approvers only
-		let formattedLevels = approversArray
+		const formattedLevels = (data.approvers ?? [])
 			.filter(
 				(level: {approver_id: string[]}) =>
-					Array.isArray(level.approver_id) &&
-					!!level.approver_id.length
+					Array.isArray(level.approver_id) && level.approver_id.length
 			)
 			.map((level: {approver_id: string[]}, index: number) => ({
 				approvers: level.approver_id,
 				order: index
 			}));
-
-		// If no valid approvers → assign empty array
-		if (!formattedLevels.length) {
-			formattedLevels = [];
-		}
 
 		return {
 			approversLevelsCounter: data.approversLevelsCounter,
