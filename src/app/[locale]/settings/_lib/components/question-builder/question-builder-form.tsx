@@ -66,7 +66,12 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 					</Grid.Col>
 					<Grid.Col
 						span={{base: 12, md: 4}}
-						h={{base: 'auto', md: '100dvh'}}
+						pos={{base: 'inherit', md: 'sticky'}}
+						top="var(--app-shell-header-height)"
+						h={{
+							base: 'auto',
+							md: 'calc(100vh - var(--app-shell-header-height) - var(--app-shell-header-offset))'
+						}}
 					>
 						<QuestionBuilderNameInputSection
 							editMode={isEditMode}
@@ -90,7 +95,7 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 										{user: userFullData!}
 									))}
 							>
-								<Box w={{xs: '100%', md: '20%'}}>
+								<Box w={{base: '100%', md: '20%'}}>
 									<KbButton
 										schema={{
 											label: isEditMode
