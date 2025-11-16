@@ -94,8 +94,7 @@
 		"no_spaces_only": "Spaces Only Not Allowed",
 		"active": "Active",
 		"deleted": "Deleted",
-		"close": "Close",
-		"no_spaces_only": "No spaces only"
+		"close": "Close"
 	},
 	"filter": {
 		"search": "Search",
@@ -200,8 +199,8 @@
 		"assessment_builder": "Assessment Builder",
 		"audit_log_settings": "Audit Log",
 		"audit_log_security_settings": "Security Audit Log",
-		"budget_vacancies": "Budget Vacancies",
-		"budget_vacancy_approval": "Budget Vacancy Approval",
+		"budget_vacancies": "Budgeted Vacancies",
+		"budget_vacancy_approval": "Budgeted Vacancy Approval",
 		"jobs_requisitions": "Job Requisitions",
 		"published_jobs": "Published Jobs",
 		"interviews": "Interviews",
