@@ -94,9 +94,8 @@
 		"no_spaces_only": "Spaces Only Not Allowed",
 		"active": "Active",
 		"deleted": "Deleted",
-		"close": "Close",
-		"no_spaces_only": "No spaces only"
-	},
+		"close": "Close"
+ 	},
 	"filter": {
 		"search": "Search",
 		"reset": "Reset",
