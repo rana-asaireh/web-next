@@ -19,6 +19,9 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  *   title="Knowledge Base Item"
  *   subTitle="Additional information"
  *   actionsModalSchema={modalSchema}
+ *   iconImageSrc="/path/to/icon.png"
+ *   withTooltip={true}
+ *   background="white"
  *   t={translateFunction}
  *   onClickEditButton={handleEdit}
  *   onClickDeleteButton={handleDelete}
@@ -36,6 +39,8 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  * @param {string[]} [props.allowedUserTypes] - Array of allowed user types for actions
  * @param {string} props.title - Primary title text for the card
  * @param {string} [props.subTitle] - Secondary subtitle text for the card
+ * @param {string} [props.withTooltip] - Tooltip text for the card title
+ * @param {string} [props.iconImageSrc] - Image source for the card icon
  * @param {string} [props.actionsModalSchema] - Schema for the actions modal
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
@@ -51,6 +56,9 @@ export const KbListSecondaryCard = ({
 	title,
 	subTitle,
 	actionsModalSchema,
+	withTooltip = true,
+	iconImageSrc,
+	background,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -67,22 +75,28 @@ export const KbListSecondaryCard = ({
 		<KbListSecondaryCardCore
 			item={item}
 			icon={icon}
-			titleSchema={{size: 'md', ...titleSchema}}
+			titleSchema={{size: 'md', fz: 'md', ...titleSchema}}
 			subTitleSchema={{c: 'misc.4', ...subTitleSchema}}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={allowedUserTypes}
 			title={title}
 			subTitle={subTitle}
 			withBorder={false}
+			withTooltip={withTooltip}
+			iconImageSrc={iconImageSrc}
+			background={background}
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
 					<KbModalFooter
 						{...modalProps}
-						modalSchema={{...actionsModalSchema}}
+						modalSchema={{
+							...actionsModalSchema
+						}}
 					/>
 				),
-				size: 'md'
+				size: 'md',
+				titleSize: 'lg'
 			}}
 			t={t}
 			onClickDeleteButton={onClickDeleteButton}
