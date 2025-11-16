@@ -3,11 +3,6 @@
 import {
 	USERS_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
-	DROPDOWN_VALUES_ROUTES,
-	JOB_SEEKER_DROPDOWN_ROUTES,
-	JOB_POST_DROPDOWN_ROUTES,
-	INTERNAL_DATABASE_DROPDOWN_ROUTES,
-	MULTI_EMPLOYER_DROPDOWN_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
@@ -15,7 +10,8 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES
+	DYNAMIC_DOCUMENTS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -29,23 +25,17 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '../permissions/settings.offers.permis
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '../permissions/settings.stages-builder.permissions';
 import {SETTINGS_NOTIFICATIONS_PERMISSIONS} from '../permissions/settings.notifications.permissions';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hiring-program.permissions';
-import {SETTINGS_DROPDOWN_PERMISSIONS} from '../permissions/settings.loopkups.permissions';
+import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
+import {JOB_POST_LOOKUPS_ROUTES, JOB_SEEKER_LOOKUPS_ROUTES, LOOKUPS_VALUES_ROUTES, MULTI_EMPLOYER_LOOKUPS_ROUTES} from './lookups.routes.contstants';
+import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 
-export const getSettingsSideMenuLinks = ({
-	t,
-	user,
-	websiteSettings
-}: {
-	t: ITranslateFunction;
-	user?: IUserFullData;
-	websiteSettings?: IWebsiteSettings;
-}): INavItem[] => {
+export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITranslateFunction; user?: IUserFullData; websiteSettings?: IWebsiteSettings}): INavItem[] => {
 	if (!user) return [];
 
 	return [
@@ -57,16 +47,11 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('users'),
-			routesToActivate: [
-				USERS_SETTINGS_ROUTES.USERS,
-				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.GROUP_USERS
-			],
-			requiredPermissions:
-				SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-					user,
-					websiteSettings
-				}).requiredPermissions,
+			routesToActivate: [USERS_SETTINGS_ROUTES.USERS, USERS_SETTINGS_ROUTES.GRANTED_USERS, USERS_SETTINGS_ROUTES.GROUP_USERS],
+			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
+				user,
+				websiteSettings
+			}).requiredPermissions,
 			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
 				user,
 				websiteSettings
@@ -82,11 +67,9 @@ export const getSettingsSideMenuLinks = ({
 						label: t('granted_delegation'),
 						route: USERS_SETTINGS_ROUTES.GRANTED_USERS,
 						routesToActivate: [],
-						...SETTINGS_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage(
-							{
-								websiteSettings
-							}
-						)
+						...SETTINGS_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage({
+							websiteSettings
+						})
 					},
 					{
 						label: t('users_group'),
@@ -110,12 +93,10 @@ export const getSettingsSideMenuLinks = ({
 			label: t('hiring_programs'),
 			route: ADMIN_SETTINGS_ROUTES.HIRING_PROGRAM,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.HIRING_PROGRAM],
-			...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage(
-				{
-					user,
-					websiteSettings
-				}
-			)
+			...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({
+				user,
+				websiteSettings
+			})
 		},
 		{
 			label: t('organization_settings'),
@@ -126,24 +107,21 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('dropdown_values'),
 			routesToActivate: [
-				DROPDOWN_VALUES_ROUTES.JOB_SEEKER,
-				DROPDOWN_VALUES_ROUTES.JOB_POST,
-				DROPDOWN_VALUES_ROUTES.INTERNAL_DATABASE,
-				DROPDOWN_VALUES_ROUTES.MULTI_EMPLOYER
+				LOOKUPS_VALUES_ROUTES.JOB_SEEKER,
+				LOOKUPS_VALUES_ROUTES.JOB_POST,
+				LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER,
+				`${LOOKUPS_VALUES_ROUTES.JOB_POST}/*`,
+				`${LOOKUPS_VALUES_ROUTES.JOB_SEEKER}/*`
 			],
-			...SETTINGS_DROPDOWN_PERMISSIONS.canViewDropdownValuesPage({
+			...SETTINGS_LOOKUPS_PERMISSIONS.canViewLookupsValuesPage({
 				user,
 				websiteSettings
 			}),
 			subItems: [
 				{
 					label: t('job_seeker'),
-					routesToActivate: [
-						`${DROPDOWN_VALUES_ROUTES.JOB_SEEKER}/*`
-					],
-					requiredPermissions: [
-						USER_PERMISSIONS.DROPDOWN_VALUES_LIST
-					],
+					routesToActivate: [`${LOOKUPS_VALUES_ROUTES.JOB_SEEKER}/*`],
+					requiredPermissions: [USER_PERMISSIONS.DROPDOWN_VALUES_LIST],
 					subItems: [
 						...getSettingsJobSeekerDropdownRoutes({
 							t,
@@ -153,10 +131,8 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('job_post'),
-					routesToActivate: [`${DROPDOWN_VALUES_ROUTES.JOB_POST}/*`],
-					requiredPermissions: [
-						USER_PERMISSIONS.DROPDOWN_VALUES_LIST
-					],
+					routesToActivate: [`${LOOKUPS_VALUES_ROUTES.JOB_POST}/*`],
+					requiredPermissions: [USER_PERMISSIONS.DROPDOWN_VALUES_LIST],
 					subItems: [
 						...getSettingsJobPostDropdownRoutes({
 							t,
@@ -165,31 +141,12 @@ export const getSettingsSideMenuLinks = ({
 					]
 				},
 				{
-					label: t('internal_database'),
-					routesToActivate: [
-						`${DROPDOWN_VALUES_ROUTES.INTERNAL_DATABASE}/*`
-					],
-					...SETTINGS_DROPDOWN_PERMISSIONS.canViewInternalDatabasePage(
-						{
-							user,
-							websiteSettings
-						}
-					),
-					subItems: [
-						...getSettingsInternalDatabaseDropdownRoutes({t})
-					]
-				},
-				{
 					label: t('multi_employer'),
-					routesToActivate: [
-						`${DROPDOWN_VALUES_ROUTES.MULTI_EMPLOYER}/*`
-					],
+					routesToActivate: [`${LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER}/*`],
 
-					...SETTINGS_DROPDOWN_PERMISSIONS.canViewMultiEmployerSettingsPage(
-						{
-							user
-						}
-					),
+					...SETTINGS_LOOKUPS_PERMISSIONS.canViewMultiEmployerSettingsPage({
+						user
+					}),
 					subItems: [...getSettingsMultiEmployerDropdownRoutes({t})]
 				}
 			]
@@ -204,10 +161,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('offer_settings'),
-			routesToActivate: [
-				ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS,
-				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`
-			],
+			routesToActivate: [ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS, `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
 				{
@@ -220,12 +174,10 @@ export const getSettingsSideMenuLinks = ({
 					label: t('routing_docs'),
 					route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS,
 					routesToActivate: [OFFER_SETTINGS_ROUTES.ROUTING_DOCS],
-					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage(
-						{
-							user,
-							websiteSettings
-						}
-					)
+					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
+						user,
+						websiteSettings
+					})
 				},
 				{
 					label: t('offer_requisition_settings'),
@@ -236,26 +188,19 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('salary_scale'),
 					route: OFFER_SETTINGS_ROUTES.SALARY_SCALE,
-					routesToActivate: [
-						OFFER_SETTINGS_ROUTES.SALARY_SCALE,
-						`${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`
-					],
+					routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE, `${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleSettingsPage(),
 					subItems: [
 						{
 							label: t('salary_scale_structure'),
 							route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
-							routesToActivate: [
-								OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
-							],
+							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE],
 							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleStructureSettingsPage()
 						},
 						{
 							label: t('salary_range'),
 							route: OFFER_SETTINGS_ROUTES.SALARY_RANGE,
-							routesToActivate: [
-								OFFER_SETTINGS_ROUTES.SALARY_RANGE
-							],
+							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_RANGE],
 							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage()
 						},
 						{
@@ -270,10 +215,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('interview_settings'),
-			routesToActivate: [
-				ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS,
-				`${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/*`
-			],
+			routesToActivate: [ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS, `${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/*`],
 			...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewSettingsPage(),
 			subItems: [
 				{
@@ -285,9 +227,7 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('face_to_face_interview'),
 					route: EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW,
-					routesToActivate: [
-						EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW
-					],
+					routesToActivate: [EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW],
 					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFaceToFaceSettingsPage()
 				}
 			]
@@ -305,53 +245,40 @@ export const getSettingsSideMenuLinks = ({
 			label: t('alert_templates'),
 			route: ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES],
-			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewAlertTemplatesSettingsPage(
-				{
-					user
-				}
-			)
+			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewAlertTemplatesSettingsPage({
+				user
+			})
 		},
 		{
 			label: t('job_templates'),
 			route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES],
-			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewJobTemplatesSettingsPage(
-				{
-					user
-				}
-			)
+			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewJobTemplatesSettingsPage({
+				user
+			})
 		},
 		{
 			label: t('dynamic_documents'),
 			route: getRouteWithLocale({
 				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
 			}),
-			routesToActivate: [
-				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
-				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
-				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
-			],
+			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST, ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE, DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
 			label: t('stages_builder'),
 			route: ADMIN_SETTINGS_ROUTES.STAGES_BUILDER,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.STAGES_BUILDER],
-			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage(
-				{
-					user
-				}
-			)
+			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({
+				user
+			})
 		},
 		{
 			label: t('branding_theme'),
 			route: getRouteWithLocale({
 				route: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
 			}),
-			routesToActivate: [
-				THEME_SETTINGS_ROUTES.LOGO_AND_THEME,
-				THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
-			],
+			routesToActivate: [THEME_SETTINGS_ROUTES.LOGO_AND_THEME, THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA],
 			...BRANDING_THEME_PERMISSIONS.canViewBrandingThemePage({
 				user
 			})
@@ -364,10 +291,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('evaluation_forms_new'),
-			routesToActivate: [
-				ADMIN_SETTINGS_ROUTES.EVALUATION_FORM,
-				`${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/*`
-			],
+			routesToActivate: [ADMIN_SETTINGS_ROUTES.EVALUATION_FORM, `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/*`],
 			...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage(),
 			subItems: [
 				{
@@ -401,10 +325,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('survey_builder'),
-			routesToActivate: [
-				ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER,
-				`${ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER}/*`
-			],
+			routesToActivate: [ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER, `${ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER}/*`],
 			...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderPage(),
 			subItems: [
 				{
@@ -429,9 +350,11 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('visa_management'),
-			route: ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.VISA_MANAGEMENT],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewVisaManagementSettingsPage()
+			route: getRouteWithLocale({
+				route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
+			}),
+			routesToActivate: [VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT, VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA, VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA],
+			...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()
 		},
 		{
 			label: t('reminders'),
@@ -447,10 +370,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('exportable_fields_menu_item'),
-			routesToActivate: [
-				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
-				`${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`
-			],
+			routesToActivate: [ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS, `${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFieldsPage(),
 			subItems: [
 				{
@@ -462,18 +382,14 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('job-application_exportable_fields'),
 					route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
-					routesToActivate: [
-						EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
-					],
+					routesToActivate: [EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewJobApplicationExportableFieldsPage()
 				}
 			]
 		},
 		{
 			label: t('sorting_criteria'),
-			route: getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA
-			}),
+			route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA],
 			...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage()
 		},
@@ -510,362 +426,321 @@ export const getSettingsSideMenuLinks = ({
 	];
 };
 
-export const getSettingsJobSeekerDropdownRoutes = ({
-	t,
-	websiteSettings
-}: {
-	t: ITranslateFunction;
-	websiteSettings?: IWebsiteSettings;
-}): INavItem[] => [
+export const getSettingsJobSeekerDropdownRoutes = ({t, websiteSettings}: {t: ITranslateFunction; websiteSettings?: IWebsiteSettings}): INavItem[] => [
 	{
 		label: t('sectors'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.SECTORS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.SECTORS],
+		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.SECTORS}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.SECTORS],
 		isVisible: true
 	},
 	{
 		label: t('functional_area'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.FUNCTIONAL_AREAS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.FUNCTIONAL_AREAS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.FUNCTIONAL_AREAS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.FUNCTIONAL_AREAS],
 		isVisible: true
 	},
 	{
 		label: t('countries_cities'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.COUNTRIES_AND_CITIES,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.COUNTRIES_AND_CITIES],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES],
 		isVisible: true
 	},
 	{
 		label: t('education_level'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.EDUCATION_LEVELS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.EDUCATION_LEVELS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.EDUCATION_LEVELS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EDUCATION_LEVELS],
 		isVisible: true
 	},
 	{
 		label: t('universities'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.UNIVERSITIES,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.UNIVERSITIES],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.UNIVERSITIES
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.UNIVERSITIES],
 		isVisible: true
 	},
 	{
 		label: t('study_major'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.STUDY_MAJORS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.STUDY_MAJORS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.STUDY_MAJORS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.STUDY_MAJORS],
 		isVisible: true
 	},
 	{
 		label: t('experience_level'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.EXPERIENCE_LEVEL,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.EXPERIENCE_LEVEL],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.EXPERIENCE_LEVEL
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EXPERIENCE_LEVEL],
 		isVisible: true
 	},
 	{
 		label: t('gender'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.GENDERS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.GENDERS],
+		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.GENDERS}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.GENDERS],
 		isVisible: true
 	},
 	{
 		label: t('marital_status'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.MARITAL_STATUS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.MARITAL_STATUS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.MARITAL_STATUS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.MARITAL_STATUS],
 		isVisible: true
 	},
 	{
 		label: t('visa_status'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.VISA_STATUS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.VISA_STATUS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.VISA_STATUS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.VISA_STATUS],
 		isVisible: true
 	},
 	{
 		label: t('skills'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.SKILLS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.SKILLS],
+		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.SKILLS}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.SKILLS],
 		isVisible: true
 	},
 	{
 		label: t('languages'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.LANGUAGES,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.LANGUAGES],
+		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.LANGUAGES}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.LANGUAGES],
 		isVisible: true
 	},
 	{
 		label: t('hiring_sources'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.HIRING_SOURCES,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.HIRING_SOURCES],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.HIRING_SOURCES
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.HIRING_SOURCES],
 		isVisible: true
 	},
 	{
 		label: t('hiring_types'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.HIRING_TYPES,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.HIRING_TYPES],
-		isVisible: true
-	},
-	{
-		label: t('visa_management'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.VISA_MANAGEMENT,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.VISA_MANAGEMENT],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.HIRING_TYPES
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.HIRING_TYPES],
 		isVisible: true
 	},
 	{
 		label: t('locations'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.LOCATIONS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.LOCATIONS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.LOCATIONS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.LOCATIONS],
 		isVisible: true
 	},
 	{
 		label: t('notice_periods'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.NOTICE_PERIODS,
-		routesToActivate: [JOB_SEEKER_DROPDOWN_ROUTES.NOTICE_PERIODS],
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.NOTICE_PERIODS
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.NOTICE_PERIODS],
 		isVisible: true
 	},
 	{
 		label: t('expected_monthly_salary_percentage_ranges'),
-		route: JOB_SEEKER_DROPDOWN_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES,
-		routesToActivate: [
-			JOB_SEEKER_DROPDOWN_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES
-		],
-		...SETTINGS_DROPDOWN_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage(
-			{
-				websiteSettings
-			}
-		)
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage({
+			websiteSettings
+		})
 	}
 ];
 
-export const getSettingsJobPostDropdownRoutes = ({
-	t,
-	websiteSettings
-}: {
-	t: ITranslateFunction;
-	websiteSettings?: IWebsiteSettings;
-}): INavItem[] => [
+export const getSettingsJobPostDropdownRoutes = ({t, websiteSettings}: {t: ITranslateFunction; websiteSettings?: IWebsiteSettings}): INavItem[] => [
 	{
 		label: t('company'),
-		route: JOB_POST_DROPDOWN_ROUTES.COMPANIES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.COMPANIES],
-		...SETTINGS_DROPDOWN_PERMISSIONS.canViewCompaniesSettingsPage({
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.COMPANIES
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.COMPANIES],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewCompaniesSettingsPage({
 			websiteSettings
 		})
 	},
 	{
 		label: t('sectors'),
-		route: JOB_POST_DROPDOWN_ROUTES.SECTORS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.SECTORS],
+		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.SECTORS}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.SECTORS],
 		isVisible: true
 	},
 	{
 		label: t('functional_area'),
-		route: JOB_POST_DROPDOWN_ROUTES.FUNCTIONAL_AREAS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.FUNCTIONAL_AREAS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.FUNCTIONAL_AREAS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.FUNCTIONAL_AREAS],
 		isVisible: true
 	},
 	{
 		label: t('departments'),
-		route: JOB_POST_DROPDOWN_ROUTES.DEPARTMENTS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.DEPARTMENTS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.DEPARTMENTS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.DEPARTMENTS],
 		isVisible: true
 	},
 	{
 		label: t('countries_cities'),
-		route: JOB_POST_DROPDOWN_ROUTES.COUNTRIES_AND_CITIES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.COUNTRIES_AND_CITIES],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.COUNTRIES_AND_CITIES],
 		isVisible: true
 	},
 	{
 		label: t('education_level'),
-		route: JOB_POST_DROPDOWN_ROUTES.EDUCATION_LEVELS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.EDUCATION_LEVELS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.EDUCATION_LEVELS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.EDUCATION_LEVELS],
 		isVisible: true
 	},
 	{
 		label: t('experience_level'),
-		route: JOB_POST_DROPDOWN_ROUTES.EXPERIENCE_LEVEL,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.EXPERIENCE_LEVEL],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.EXPERIENCE_LEVEL
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.EXPERIENCE_LEVEL],
 		isVisible: true
 	},
 	{
 		label: t('job_types'),
-		route: JOB_POST_DROPDOWN_ROUTES.JOB_TYPES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.JOB_TYPES],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.JOB_TYPES
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.JOB_TYPES],
 		isVisible: true
 	},
 	{
 		label: t('gender'),
-		route: JOB_POST_DROPDOWN_ROUTES.GENDERS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.GENDERS],
+		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.GENDERS}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.GENDERS],
 		isVisible: true
 	},
 	{
 		label: t('marital_status'),
-		route: JOB_POST_DROPDOWN_ROUTES.MARITAL_STATUS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.MARITAL_STATUS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.MARITAL_STATUS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.MARITAL_STATUS],
 		isVisible: true
 	},
 	{
 		label: t('visa_status'),
-		route: JOB_POST_DROPDOWN_ROUTES.VISA_STATUS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.VISA_STATUS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.VISA_STATUS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.VISA_STATUS],
 		isVisible: true
 	},
 	{
 		label: t('skills'),
-		route: JOB_POST_DROPDOWN_ROUTES.SKILLS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.SKILLS],
+		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.SKILLS}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.SKILLS],
 		isVisible: true
 	},
 	{
 		label: t('languages'),
-		route: JOB_POST_DROPDOWN_ROUTES.LANGUAGES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.LANGUAGES],
+		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.LANGUAGES}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.LANGUAGES],
 		isVisible: true
 	},
 	{
 		label: t('benefits'),
-		route: JOB_POST_DROPDOWN_ROUTES.BENEFITS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.BENEFITS],
+		route: getRouteWithLocale({route: JOB_POST_LOOKUPS_ROUTES.BENEFITS}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.BENEFITS],
 		isVisible: true
 	},
 	{
 		label: t('certificates'),
-		route: JOB_POST_DROPDOWN_ROUTES.CERTIFICATES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.CERTIFICATES],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CERTIFICATES
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CERTIFICATES],
 		isVisible: true
 	},
 	{
 		label: t('age_groups'),
-		route: JOB_POST_DROPDOWN_ROUTES.AGE_GROUPS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.AGE_GROUPS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.AGE_GROUPS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.AGE_GROUPS],
 		isVisible: true
 	},
 	{
 		label: t('notice_periods'),
-		route: JOB_POST_DROPDOWN_ROUTES.NOTICE_PERIODS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.NOTICE_PERIODS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.NOTICE_PERIODS],
 		isVisible: true
 	},
 	{
 		label: t('rejection_reasons'),
-		route: JOB_POST_DROPDOWN_ROUTES.REJECTION_REASONS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.REJECTION_REASONS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS],
 		isVisible: true
 	},
 	{
 		label: t('hospitals'),
-		route: JOB_POST_DROPDOWN_ROUTES.HOSPITALS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.HOSPITALS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.HOSPITALS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.HOSPITALS],
 		isVisible: true
 	},
 	{
 		label: t('contract_types'),
-		route: JOB_POST_DROPDOWN_ROUTES.CONTRACT_TYPES,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.CONTRACT_TYPES],
-		...SETTINGS_DROPDOWN_PERMISSIONS.canViewContractTypeSettingsPage({
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CONTRACT_TYPES
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_TYPES],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewContractTypeSettingsPage({
 			websiteSettings
 		})
 	},
 	{
 		label: t('contract_periods'),
-		route: JOB_POST_DROPDOWN_ROUTES.CONTRACT_PERIODS,
-		routesToActivate: [JOB_POST_DROPDOWN_ROUTES.CONTRACT_PERIODS],
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS],
 		isVisible: true
 	}
 ];
 
-export const getSettingsInternalDatabaseDropdownRoutes = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): INavItem[] => [
-	{
-		label: t('current_statuses'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.CURRENT_STATUSES,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.CURRENT_STATUSES],
-		isVisible: true
-	},
-	{
-		label: t('performance_results'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.PERFORMANCE_RESULTS,
-		routesToActivate: [
-			INTERNAL_DATABASE_DROPDOWN_ROUTES.PERFORMANCE_RESULTS
-		],
-		isVisible: true
-	},
-	{
-		label: t('key_talents'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.KEY_TALENTS,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.KEY_TALENTS],
-		isVisible: true
-	},
-	{
-		label: t('categories'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.CATEGORIES,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.CATEGORIES],
-		isVisible: true
-	},
-	{
-		label: t('products'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.PRODUCTS,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.PRODUCTS],
-		isVisible: true
-	},
-	{
-		label: t('specialties'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.SPECIALTIES,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.SPECIALTIES],
-		isVisible: true
-	},
-	{
-		label: t('project_fields'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.PROJECT_FIELDS,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.PROJECT_FIELDS],
-		isVisible: true
-	},
-	{
-		label: t('project_subfields'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.PROJECT_SUBFIELDS,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.PROJECT_SUBFIELDS],
-		isVisible: true
-	},
-	{
-		label: t('specialties-types'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.SPECIALTIES_TYPES,
-		routesToActivate: [INTERNAL_DATABASE_DROPDOWN_ROUTES.SPECIALTIES_TYPES],
-		isVisible: true
-	},
-	{
-		label: t('specialties-levels'),
-		route: INTERNAL_DATABASE_DROPDOWN_ROUTES.SPECIALTIES_LEVELS,
-		routesToActivate: [
-			INTERNAL_DATABASE_DROPDOWN_ROUTES.SPECIALTIES_LEVELS
-		],
-		isVisible: true
-	}
-];
-
-export const getSettingsMultiEmployerDropdownRoutes = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): INavItem[] => [
+export const getSettingsMultiEmployerDropdownRoutes = ({t}: {t: ITranslateFunction}): INavItem[] => [
 	{
 		label: t('company_sizes'),
-		route: MULTI_EMPLOYER_DROPDOWN_ROUTES.COMPANY_SIZES,
-		routesToActivate: [MULTI_EMPLOYER_DROPDOWN_ROUTES.COMPANY_SIZES],
+		route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_SIZES,
+		routesToActivate: [MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_SIZES],
 		isVisible: true
 	},
 	{
 		label: t('company_classifications'),
-		route: MULTI_EMPLOYER_DROPDOWN_ROUTES.COMPANY_CLASSIFICATIONS,
-		routesToActivate: [
-			MULTI_EMPLOYER_DROPDOWN_ROUTES.COMPANY_CLASSIFICATIONS
-		],
+		route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_CLASSIFICATIONS,
+		routesToActivate: [MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_CLASSIFICATIONS],
 		isVisible: true
 	},
 	{
 		label: t('company_types'),
-		route: MULTI_EMPLOYER_DROPDOWN_ROUTES.COMPANY_TYPES,
-		routesToActivate: [MULTI_EMPLOYER_DROPDOWN_ROUTES.COMPANY_TYPES],
+		route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_TYPES,
+		routesToActivate: [MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_TYPES],
 		isVisible: true
 	}
 ];

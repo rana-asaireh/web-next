@@ -1,4 +1,4 @@
-'use clint';
+'use client';
 
 import React, {useEffect} from 'react';
 import {Box, Grid, GridCol, Text} from '@mantine/core';
@@ -54,17 +54,13 @@ const InviteCandidatesToJobForm = ({
 						...(inviteCandidatesSchema as IKbSelect),
 						options
 					}}
-					onSearch={(searchValue) =>
-						handleOnSearch(searchValue as string)
-					}
+					onSearch={(searchValue) => handleOnSearch(searchValue as string)}
 				/>
 			</GridCol>
 			{error?.message && (
 				<Box mt="lg">
 					<KbBlockquoteMessage>
-						<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-							{error?.message}
-						</Text>
+						<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 					</KbBlockquoteMessage>
 				</Box>
 			)}

@@ -1,30 +1,17 @@
 /* eslint-disable max-lines */
-import {
-	INPUT_TYPE,
-	MAXIMUM_VACANCY,
-	EXPERIENCE_LIMIT,
-	VALIDATION_RULES,
-	MIN_SALARY_LIMIT,
-	SALARY_LIMIT
-} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, MAXIMUM_VACANCY, EXPERIENCE_LIMIT, VALIDATION_RULES, MIN_SALARY_LIMIT, SALARY_LIMIT} from '@bloovo/web-core/constants';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {KbFieldWithCheckbox} from '@bloovo/web-core/ui';
 import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
 import JobTemplateDropdown from '@settings/_lib/components/job-templates/job-template-dropdown/job-template-dropdown';
-import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import dayjs from 'dayjs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 
 const todayDate = dayjs(new Date()).toDate();
 const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
-export const getJobInformationSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): IJobSubmitSchema => {
+export const getJobInformationSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): IJobSubmitSchema => {
 	return {
 		title: t('job_information'),
 		fields: [
@@ -118,13 +105,7 @@ export const getJobInformationSchema = ({
 		]
 	};
 };
-export const getJobAdditionalInformationSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): IJobSubmitSchema => {
+export const getJobAdditionalInformationSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): IJobSubmitSchema => {
 	return {
 		title: '',
 		fields: [
@@ -136,10 +117,7 @@ export const getJobAdditionalInformationSchema = ({
 				columnsSpan: {lg: 6},
 				min: 1,
 				max: MAXIMUM_VACANCY,
-				validations: [
-					{rule: 'required'},
-					{rule: 'min', value: 1, message: t('minimum_value_is_one')}
-				]
+				validations: [{rule: 'required'}, {rule: 'min', value: 1, message: t('minimum_value_is_one')}]
 			},
 			{
 				name: 'jobInformation.minimumEducation',
@@ -175,8 +153,7 @@ export const getJobAdditionalInformationSchema = ({
 								message: t('this_value_must_be_less_than', {
 									value: ''
 								}),
-								matchField:
-									'jobInformation.yearsOfExperienceTo',
+								matchField: 'jobInformation.yearsOfExperienceTo',
 								isWithValue: true
 							},
 							{
@@ -200,8 +177,7 @@ export const getJobAdditionalInformationSchema = ({
 								message: t('this_value_must_be_more_than', {
 									value: ''
 								}),
-								matchField:
-									'jobInformation.yearsOfExperienceFrom',
+								matchField: 'jobInformation.yearsOfExperienceFrom',
 								isWithValue: true
 							},
 							{
@@ -214,8 +190,7 @@ export const getJobAdditionalInformationSchema = ({
 							{
 								rule: 'dependentFieldRequired',
 								message: t('required_validation'),
-								matchField:
-									'jobInformation.yearsOfExperienceFrom'
+								matchField: 'jobInformation.yearsOfExperienceFrom'
 							}
 						]
 					}
@@ -244,8 +219,7 @@ export const getJobAdditionalInformationSchema = ({
 				children: [
 					{
 						name: 'jobInformation.expectedMonthlySalary.expectedSalaryFrom',
-						valuePath:
-							'jobInformation.expectedMonthlySalary.expectedSalaryFrom',
+						valuePath: 'jobInformation.expectedMonthlySalary.expectedSalaryFrom',
 						placeholder: t('from'),
 						inputType: INPUT_TYPE.NUMBER,
 						min: MIN_SALARY_LIMIT,
@@ -257,29 +231,25 @@ export const getJobAdditionalInformationSchema = ({
 								message: t('this_value_must_be_less_than', {
 									value: ''
 								}),
-								matchField:
-									'jobInformation.expectedMonthlySalary.expectedSalaryTo',
+								matchField: 'jobInformation.expectedMonthlySalary.expectedSalaryTo',
 								isWithValue: true
 							},
 							{
 								rule: 'dependentFieldRequired',
 								message: t('required_validation'),
-								matchField:
-									'jobInformation.expectedMonthlySalary.expectedSalaryTo'
+								matchField: 'jobInformation.expectedMonthlySalary.expectedSalaryTo'
 							},
 							{
 								rule: 'dependentFieldRequired',
 								message: t('required_validation'),
-								matchField:
-									'jobInformation.expectedMonthlySalary.currency'
+								matchField: 'jobInformation.expectedMonthlySalary.currency'
 							}
 						]
 					},
 					{
 						name: 'jobInformation.expectedMonthlySalary.expectedSalaryTo',
 						placeholder: t('to'),
-						valuePath:
-							'jobInformation.expectedMonthlySalary.expectedSalaryTo',
+						valuePath: 'jobInformation.expectedMonthlySalary.expectedSalaryTo',
 						inputType: INPUT_TYPE.NUMBER,
 						min: MIN_SALARY_LIMIT,
 						max: SALARY_LIMIT,
@@ -290,21 +260,18 @@ export const getJobAdditionalInformationSchema = ({
 								message: t('this_value_must_be_more_than', {
 									value: ''
 								}),
-								matchField:
-									'jobInformation.expectedMonthlySalary.expectedSalaryFrom',
+								matchField: 'jobInformation.expectedMonthlySalary.expectedSalaryFrom',
 								isWithValue: true
 							},
 							{
 								rule: 'dependentFieldRequired',
 								message: t('required_validation'),
-								matchField:
-									'jobInformation.expectedMonthlySalary.expectedSalaryFrom'
+								matchField: 'jobInformation.expectedMonthlySalary.expectedSalaryFrom'
 							},
 							{
 								rule: 'dependentFieldRequired',
 								message: t('required_validation'),
-								matchField:
-									'jobInformation.expectedMonthlySalary.currency'
+								matchField: 'jobInformation.expectedMonthlySalary.currency'
 							}
 						]
 					}
@@ -325,14 +292,12 @@ export const getJobAdditionalInformationSchema = ({
 					{
 						rule: 'dependentFieldRequired',
 						message: t('required_validation'),
-						matchField:
-							'jobInformation.expectedMonthlySalary.expectedSalaryTo'
+						matchField: 'jobInformation.expectedMonthlySalary.expectedSalaryTo'
 					},
 					{
 						rule: 'dependentFieldRequired',
 						message: t('required_validation'),
-						matchField:
-							'jobInformation.expectedMonthlySalary.expectedSalaryFrom'
+						matchField: 'jobInformation.expectedMonthlySalary.expectedSalaryFrom'
 					}
 				]
 			},
@@ -367,13 +332,10 @@ export const getJobAdditionalInformationSchema = ({
 							},
 							{
 								rule: 'dateEarlierThan',
-								message: t(
-									'field_should_be_earlier_than_matched_field',
-									{
-										field: t('start_date'),
-										matchedField: t('joining_date')
-									}
-								),
+								message: t('field_should_be_earlier_than_matched_field', {
+									field: t('start_date'),
+									matchedField: t('joining_date')
+								}),
 								matchField: 'jobInformation.joiningDate'
 							}
 						]
@@ -427,13 +389,10 @@ export const getJobAdditionalInformationSchema = ({
 							},
 							{
 								rule: 'dateLaterThan',
-								message: t(
-									'field_should_be_later_than_matched_field',
-									{
-										field: t('joining_date'),
-										matchedField: t('start_date')
-									}
-								),
+								message: t('field_should_be_later_than_matched_field', {
+									field: t('joining_date'),
+									matchedField: t('start_date')
+								}),
 								matchField: 'jobInformation.startDate'
 							}
 						]

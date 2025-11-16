@@ -6,13 +6,7 @@ import css from './styles/kb-table.module.css';
 
 type KbTableProps = React.ComponentProps<typeof KbTableCore>;
 
-export const KbTable = ({
-	striped = true,
-	stripedColor = 'body',
-	horizontalSpacing = 'md',
-	verticalSpacing = 'sm',
-	...restProps
-}: KbTableProps): React.ReactElement => {
+export const KbTable = ({striped = true, stripedColor = 'body', horizontalSpacing = 'md', verticalSpacing = 'sm', ...restProps}: KbTableProps): React.ReactElement => {
 	return (
 		<KbTableCore
 			withColumnBorders={false}
@@ -21,7 +15,8 @@ export const KbTable = ({
 			borderColor="transparent"
 			stripedColor={stripedColor}
 			classNames={{
-				th: css.mantineTableTh
+				th: css.mantineTableTh,
+				thead: css.mantineTableThead
 			}}
 			horizontalSpacing={horizontalSpacing}
 			verticalSpacing={verticalSpacing}

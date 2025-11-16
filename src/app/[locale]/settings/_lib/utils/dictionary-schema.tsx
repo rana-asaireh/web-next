@@ -1,31 +1,18 @@
 import {IconPlus, IconRefresh} from '@tabler/icons-react';
-import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	IKbButton,
-	InputSchema,
-	KbDropdownByApi,
-	IKbTableHead
-} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema, KbDropdownByApi, IKbTableHead} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {DICTIONARY_LINKS} from '../constants/api';
 
-export const getAddNewDictionaryButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbButton => {
+export const getAddNewDictionaryButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('add_new_button'),
 		fullWidth: false,
 		leftSection: <IconPlus size={20} stroke={2} />
 	};
 };
-export const getSyncDictionaryButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbButton => {
+export const getSyncDictionaryButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('sync_button'),
 		fullWidth: true,
@@ -33,13 +20,7 @@ export const getSyncDictionaryButtonSchema = ({
 		leftSection: <IconRefresh size={20} stroke={2} />
 	};
 };
-export const getDictionaryFormSchema = ({
-	t,
-	isEditMode = false
-}: {
-	t: ITranslateFunction;
-	isEditMode?: boolean;
-}): InputSchema[] => [
+export const getDictionaryFormSchema = ({t, isEditMode = false}: {t: ITranslateFunction; isEditMode?: boolean}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.SELECT,
 		SWRConfig,
@@ -78,11 +59,7 @@ export const getDictionaryFormSchema = ({
 		validations: [{rule: 'required'}]
 	}
 ];
-export const getDictionaryFilterFormSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getDictionaryFilterFormSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,
@@ -99,11 +76,7 @@ export const getDictionaryFilterFormSchema = ({
 	];
 };
 
-export const getDictionaryTableHeadSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbTableHead => [
+export const getDictionaryTableHeadSchema = ({t}: {t: ITranslateFunction}): IKbTableHead => [
 	{key: 'category', value: t('category')},
 	{key: 'key', value: t('key')},
 	{key: 'arabic', value: t('arabic')},

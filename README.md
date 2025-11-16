@@ -372,7 +372,6 @@ The application uses different environment files:
 | `npm run dev`   | Start development server |
 | `npm run build` | Build for production     |
 | `npm start`     | Start production server  |
-| `npm run lint`  | Run code linting         |
 
 ## 🚢 Building for Production
 

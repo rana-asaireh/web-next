@@ -14,13 +14,10 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
-	const {getVacancyYearSchema, getSegmentedCountryCitySchema} =
-		useDashboardVacancyAnalyticsDetails();
+	const {getVacancyYearSchema, getSegmentedCountryCitySchema} = useDashboardVacancyAnalyticsDetails();
 	const t = useTranslations('dashboard');
 	const segmentedSchema = getSegmentedCountryCitySchema({t});
-	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<
-		string[]
-	>({
+	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<string[]>({
 		url: API_LINKS.VACANCIES_YEARS,
 		swrOptions: {
 			revalidateOnMount: true
@@ -38,26 +35,17 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	}).toString();
 
 	const {userLightData} = useCurrentUserContext();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(
-		userLightData as IUserFullData
-	);
+	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userLightData as IUserFullData);
 
-	const vacanciesAnalyticsDetailsPage =
-		DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
+	const vacanciesAnalyticsDetailsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (
 		<Flex justify="space-between" align="flex-start">
 			<KbBack route={`${dashboardPage}?${queryString}`} />
 			<Flex align="flex-start" gap="sm" justify="end" wrap="wrap">
-				<KbInputsRenderer
-					inputSchema={segmentedSchema}
-				></KbInputsRenderer>
+				<KbInputsRenderer inputSchema={segmentedSchema}></KbInputsRenderer>
 
-				{!isVacancyYearLoading && (
-					<KbInputsRenderer
-						inputSchema={vacancyYearSchema}
-					></KbInputsRenderer>
-				)}
+				{!isVacancyYearLoading && <KbInputsRenderer inputSchema={vacancyYearSchema}></KbInputsRenderer>}
 				{isVacancyYearLoading && <Skeleton w={200} h={40} />}
 				<TopSearchWrapper>
 					<Flex justify={{md: 'flex-end'}} gap="sm">
@@ -66,7 +54,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 								canReset: true,
 								redirectionPath: vacanciesAnalyticsDetailsPage
 							}}
-							schema={getTopSearchPrimaryInputSchema({t: t})}
+							schema={getTopSearchPrimaryInputSchema({t})}
 						/>
 					</Flex>
 				</TopSearchWrapper>

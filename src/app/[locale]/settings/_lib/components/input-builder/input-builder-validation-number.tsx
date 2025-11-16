@@ -1,14 +1,21 @@
 import React, {ReactNode} from 'react';
-import {getNumberSchema} from '@settings/_lib/utils/input-builder-schema';
+import {getNumberSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {useFormContext} from 'react-hook-form';
+import {useFormContext, useWatch} from 'react-hook-form';
+import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 
-const InputBuilderValidationNumber = (): ReactNode => {
+const InputBuilderValidationNumber = ({fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const numberSchema = getNumberSchema({t});
-	const {watch} = useFormContext();
-	const email = watch('validations.isEmail');
+	const {control} = useFormContext();
+	const numberSchema = getNumberSchema({t, fieldNamePrefix});
+	const isEmailFieldName = getPrefixedFieldName('validations.isEmail', fieldNamePrefix);
+
+	const email = useWatch({
+		control,
+		name: isEmailFieldName
+	});
 
 	return email ? null : <KbInputsRenderer inputSchema={numberSchema} />;
 };

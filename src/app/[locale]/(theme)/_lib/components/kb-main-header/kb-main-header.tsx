@@ -12,35 +12,16 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
 
-const KbMainHeader = ({
-	opened,
-	toggle
-}: {
-	opened?: boolean;
-	toggle?: () => void;
-}): ReactNode => {
-	const {userLightData, loading} = useCurrentUserContext();
-	const accessToken = !!userLightData?.accessToken;
+const KbMainHeader = ({opened, toggle}: {opened?: boolean; toggle?: () => void}): ReactNode => {
+	const {userFullData, loading} = useCurrentUserContext();
+	const isLogged = !!userFullData?._id;
 	const router = useRouter();
 
 	return (
-		<Flex
-			justify="space-between"
-			h={HEADER_HEIGHT}
-			align="center"
-			w="100%"
-			gap={{base: 'md', md: 'lg'}}
-		>
+		<Flex justify="space-between" h={HEADER_HEIGHT} align="center" w="100%" gap={{base: 'md', md: 'lg'}}>
 			<Flex align="center" wrap="nowrap" gap={{base: 'sm', sm: 'lg'}}>
 				{toggle && (
-					<ActionIcon
-						hiddenFrom="md"
-						color="misc.2"
-						radius="md"
-						size="sm"
-						variant="outline"
-						component={Box}
-					>
+					<ActionIcon hiddenFrom="md" color="misc.2" radius="md" size="sm" variant="outline" component={Box}>
 						<Burger opened={opened} onClick={toggle} size="sm" />
 					</ActionIcon>
 				)}
@@ -61,16 +42,12 @@ const KbMainHeader = ({
 				</Button>
 			</Flex>
 			{loading ? (
-				accessToken && <KbMainHeaderLoading />
+				isLogged && <KbMainHeaderLoading />
 			) : (
 				<Box>
-					{accessToken ? (
+					{isLogged ? (
 						<Flex gap="md">
-							<Flex
-								w="100%"
-								justify="space-between"
-								align="center"
-							>
+							<Flex w="100%" justify="space-between" align="center">
 								<HeaderAuthorizedActionsBar />
 							</Flex>
 						</Flex>

@@ -2,16 +2,8 @@
 
 import React from 'react';
 import {Flex} from '@mantine/core';
-import {
-	IKbModalSchema,
-	IModalProps,
-	KbButton,
-	MODAL_TYPE
-} from '@bloovo/web-core/ui';
-import {
-	getCloseButtonProps,
-	getSubmitButtonProps
-} from '@bloovo/web-core/utils';
+import {IKbModalSchema, IModalProps, KbButton, MODAL_TYPE} from '@bloovo/web-core/ui';
+import {getCloseButtonProps, getSubmitButtonProps} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import KbProtected from '../kb-protected/kb-protected';
 
@@ -22,17 +14,8 @@ export const KbModalFooter = (
 ): React.ReactNode => {
 	const t = useTranslations('core');
 
-	const {
-		modalSchema,
-		additionalFooterChildren,
-		isModalFooterDisabled,
-		requiredPermissions,
-		allowedUserTypes,
-		onCloseModal,
-		onSubmitClick,
-		isAllowedUserTypeToPerformAction,
-		hasPermission
-	} = modalProps || {};
+	const {modalSchema, additionalFooterChildren, isModalFooterDisabled, requiredPermissions, allowedUserTypes, onCloseModal, onSubmitClick, isAllowedUserTypeToPerformAction, hasPermission} =
+		modalProps || {};
 	const closeButtonProps = getCloseButtonProps({
 		modalSchema: modalSchema as IKbModalSchema,
 		t,
@@ -52,18 +35,14 @@ export const KbModalFooter = (
 				radius: 'md'
 			}}
 			onClick={onSubmitClick}
+			onMouseDown={(e) => {
+				e.preventDefault();
+			}}
 		/>
 	);
 
 	return (
-		<Flex
-			justify="flex-end"
-			gap="sm"
-			w="100%"
-			px="calc(var(--mantine-spacing-lg) + var(--mantine-spacing-xs))"
-			py="calc(var(--mantine-spacing-md) + var(--mantine-spacing-xs))"
-			bg="misc.1"
-		>
+		<Flex justify="flex-end" gap="sm" w="100%" px="calc(var(--mantine-spacing-lg) + var(--mantine-spacing-xs))" py="calc(var(--mantine-spacing-md) + var(--mantine-spacing-xs))" bg="misc.1">
 			{additionalFooterChildren}
 			<KbButton
 				schema={{
@@ -75,10 +54,7 @@ export const KbModalFooter = (
 			/>
 			{!isInfoTypeModal &&
 				(hasPermission && isAllowedUserTypeToPerformAction ? (
-					<KbProtected
-						requiredPermissions={requiredPermissions}
-						allowedUserTypes={allowedUserTypes}
-					>
+					<KbProtected requiredPermissions={requiredPermissions} allowedUserTypes={allowedUserTypes}>
 						{SubmitButton}
 					</KbProtected>
 				) : (
