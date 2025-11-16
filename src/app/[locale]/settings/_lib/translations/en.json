@@ -407,8 +407,10 @@
 		"is_birth_date": "Is Birth Date",
 		"max_date": "Max Date",
 		"min_date": "Min Date",
-		"minimum_age": "Minimum Age"
-	},
+		"minimum_age": "Minimum Age",
+		"input_type_key": "Input Type: {type}",
+		"multiple": "Multiple"
+  },
 	"question_builder": {
 		"edit_question_builder":"Edit Job Questionnaire",
 		"create_question_builder":"Create New Job Questionnaire",
@@ -433,5 +435,5 @@
 		"cancel": "Cancel",
 		"delete_value_success": "{value} was deleted successfully",
 		"restore_value_success": "{value} was restored successfully"
-  }
+	}
 }

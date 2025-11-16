@@ -7,7 +7,7 @@ import {
  * Formats an input builder item to be compatible with react-hook-form default values.
  *
  * @param inputBuilderItem - The input builder data object, usually from the API.
- * @returns Formated input builder item with additional properties for form handling.
+ * @returns Formatted input builder item with additional properties for form handling.
  */
 export const formatInputBuilderItemFormDefaultValue = ({
 	inputBuilderItem
@@ -20,6 +20,10 @@ export const formatInputBuilderItemFormDefaultValue = ({
 	const lengthMinMaxSlider = lengthMinMax
 		? [min || 0, max || 1000]
 		: undefined;
+	// format 'now' date validations to boolean for form handling
+	let {min_date, max_date} = validations || {};
+	if (min_date === 'now') min_date = true;
+	if (max_date === 'now') max_date = true;
 
 	return {
 		...inputBuilderItem,
@@ -41,10 +45,13 @@ export const formatInputBuilderItemPayload = ({
 	const {validations} = inputBuilderItem;
 	delete validations.lengthMinMax;
 	delete validations.lengthMinMaxSlider;
+	let {min_date, max_date} = validations;
+	if (min_date) min_date = 'now';
+	if (max_date) max_date = 'now';
 
 	return {
 		...inputBuilderItem,
-		validations: {...validations}
+		validations: {...validations, min_date, max_date}
 	};
 };
 
