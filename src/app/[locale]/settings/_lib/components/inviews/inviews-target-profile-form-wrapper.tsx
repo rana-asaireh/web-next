@@ -74,13 +74,17 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 				...(data.test_pass_percentage && {
 					test_pass_percentage: data.test_pass_percentage
 				}),
-				items: buildItemsPayload({personalityValues, formValues: data})
+				items: buildItemsPayload({
+					personalityValues,
+					formValues: data,
+					currentPersonalities: targetProfilePersonalities
+				})
 			}
 		});
 	};
 
 	return (
-		<Stack>
+		<Stack gap={0}>
 			<KbBackWithTitle
 				title={
 					targetProfileData

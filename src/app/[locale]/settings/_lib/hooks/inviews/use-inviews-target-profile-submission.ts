@@ -3,6 +3,7 @@ import {useParams, useRouter} from 'next/navigation';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IInviewsTargetProfile,
+	ITargetProfilePersonality,
 	IUseInviewsTargetProfileSubmissionReturn
 } from '@settings/_lib/models/inviews.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -34,32 +35,32 @@ const useInviewsTargetProfileSubmission = ({
 
 	const buildItemsPayload = ({
 		personalityValues,
-		formValues
+		formValues,
+		currentPersonalities
 	}: {
 		personalityValues: Record<string, number>;
 		formValues: Record<string, unknown>;
+		currentPersonalities?: ITargetProfilePersonality[];
 	}): Record<string, {value: number; weight?: number}> => {
-		return (
-			Object.entries(personalityValues)
-				// Ensure we never process accidental "_weight" keys
-				.filter(([key]) => !key.endsWith('_weight'))
-				.reduce(
-					(item, [key, value]) => {
-						const weightKey = `${key}_weight`;
-						const weightValue = formValues?.[weightKey];
+		const validKeys = new Set(currentPersonalities?.map((p) => p.key));
 
-						item[key] = {
-							value,
-							...(Number.isFinite(weightValue) && {
-								weight: weightValue as number
-							})
-						};
+		return Object.entries(personalityValues)
+			.filter(([key]) => validKeys.has(key))
+			.reduce(
+				(item, [key, value]) => {
+					const weightKey = `${key}_weight`;
+					const weightValue = formValues?.[weightKey];
+					item[key] = {
+						value,
+						...(Number.isFinite(weightValue) && {
+							weight: weightValue as number
+						})
+					};
 
-						return item;
-					},
-					{} as Record<string, {value: number; weight?: number}>
-				)
-		);
+					return item;
+				},
+				{} as Record<string, {value: number; weight?: number}>
+			);
 	};
 
 	const inviewsTargetProfileActions = ({id}: {id?: string}) => {

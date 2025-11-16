@@ -132,6 +132,7 @@ export interface IUseInviewsTargetProfileSubmissionReturn {
 	buildItemsPayload: (params: {
 		personalityValues: Record<string, number>;
 		formValues: Record<string, unknown>;
+		currentPersonalities?: ITargetProfilePersonality[];
 	}) => Record<string, {value: number; weight?: number}>;
 }
 
