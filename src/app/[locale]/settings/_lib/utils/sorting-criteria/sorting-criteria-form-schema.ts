@@ -24,7 +24,7 @@ export const getSortingCriteriaFormSchema = ({
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'name',
-			label: t('select'),
+			label: t('select_criteria'),
 			validations: [{rule: 'required'}],
 			searchable: true,
 			options: () => {
