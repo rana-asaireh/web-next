@@ -30,6 +30,7 @@ export const AddCriteriaItem = ({appendItem, showTotalPercentMessage, fields, so
 			percent: ''
 		}
 	});
+
 	const handleSubmit = (data: ISortingCriteriaItem) => {
 		methods.reset({
 			name: '',

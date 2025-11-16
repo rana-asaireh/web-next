@@ -54,20 +54,16 @@ export const getSortingCriteriaFormSchema = ({
 				}
 			],
 			max: 100,
-			min: 0
+			min: 1
 		}
 	];
 };
-export const getInputSchemaListItem = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => [
+export const getInputSchemaListItem = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.NUMBER,
 		name: 'percent',
 		placeholder: t('enter'),
 		max: 100,
-		min: 0
+		min: 1
 	}
 ];

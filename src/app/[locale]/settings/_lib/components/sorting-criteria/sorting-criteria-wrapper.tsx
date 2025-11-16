@@ -12,16 +12,10 @@ import {ISortingCriteriaSubmitData} from '@settings/_lib/models/sorting-criteria
 export const SortingCriteriaWrapper = (): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const inputSchema = getInputSchemaListItem({t});
-	const {
-		selectedSortingCriteria,
-		setShowTotalPercentMessage,
-		showTotalPercentMessage,
-		sortingCriteria,
-		isLoading
-	} = useSortingCriteriaList();
 	const methodsListForm = useZodForm<ISortingCriteriaSubmitData>({
 		inputSchema
 	});
+	const {selectedSortingCriteria, setShowTotalPercentMessage, showTotalPercentMessage, sortingCriteria, isLoading} = useSortingCriteriaList({methodsListForm});
 	const {append, fields, remove} = useFieldArray({
 		control: methodsListForm.control,
 		name: 'criteria'
@@ -50,21 +44,8 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 
 	return (
 		<Grid gutter="lg">
-			<AddCriteriaItem
-				appendItem={append}
-				showTotalPercentMessage={showTotalPercentMessage}
-				fields={fields}
-				sortingCriteria={sortingCriteria}
-				isLoading={isLoading}
-			/>
-			{fields.length > 0 && (
-				<SelectedSortingCriteriasList
-					fields={fields}
-					methodsListForm={methodsListForm}
-					remove={remove}
-					showTotalPercentMessage={showTotalPercentMessage}
-				/>
-			)}
+			<AddCriteriaItem appendItem={append} showTotalPercentMessage={showTotalPercentMessage} fields={fields} sortingCriteria={sortingCriteria} isLoading={isLoading} />
+			{fields.length > 0 && <SelectedSortingCriteriasList fields={fields} methodsListForm={methodsListForm} remove={remove} showTotalPercentMessage={showTotalPercentMessage} />}
 		</Grid>
 	);
 };

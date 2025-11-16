@@ -1,9 +1,4 @@
-import {
-	FieldArrayWithId,
-	SubmitHandler,
-	UseFieldArrayRemove,
-	UseFormReturn
-} from 'react-hook-form';
+import {FieldArrayWithId, SubmitHandler, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -24,6 +19,7 @@ export interface ISortingCriteriaListReturns {
 	selectedSortingCriteria?: ISortingCriteriaItem[];
 	sortingCriteria?: ISortingCriteriaItem[];
 	submitLoading: boolean;
+	onInputChange: () => void;
 }
 export interface ISortingCriteriaItemProps {
 	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
@@ -40,12 +36,7 @@ export interface ISortingCriteriaGetFieldsProps {
 	t: ITranslateFunction;
 }
 export interface ISortingCriteriaSubmitProps {
-	getFieldArray: ({
-		schema,
-		index,
-		key,
-		t
-	}: ISortingCriteriaGetFieldsProps) => InputSchema;
+	getFieldArray: ({schema, index, key, t}: ISortingCriteriaGetFieldsProps) => InputSchema;
 }
 export interface ISelectedSortingCriteriasListProps {
 	fields: FieldArrayWithId<{criteria: ISortingCriteriaItem[]}>[];

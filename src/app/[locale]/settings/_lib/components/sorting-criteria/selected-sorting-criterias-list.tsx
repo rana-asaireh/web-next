@@ -16,7 +16,7 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {useScreen} from '@bloovo/web-core/hooks';
 
 export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, showTotalPercentMessage}: ISelectedSortingCriteriasListProps): React.ReactElement => {
-	const {onSubmitList, isLoading, submitLoading} = useSortingCriteriaList();
+	const {onSubmitList, isLoading, submitLoading, onInputChange} = useSortingCriteriaList({methodsListForm});
 	const {getFieldArray} = useSubmitCreiterisItem();
 	const t = useTranslations('sorting_criteria');
 	const inputSchema = getInputSchemaListItem({t});
@@ -59,12 +59,12 @@ export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, s
 													<Text fw={500}>{t('selected_criterias')}</Text>
 												</GridCol>
 											)}
-											<GridCol span={isMediumScreen ? 12 : {xxl: 9, md: 9, lg: 8}}>
+											<GridCol span={isMediumScreen ? 12 : {xxl: 9, md: 8.9, lg: 8}}>
 												<Flex bg="primary.0" px="md" align="center" bdrs="sm" c="var(--mantine-color-gray-9)" mih={43}>
 													<Text>{t(item?.name) || ''}</Text>
 												</Flex>
 											</GridCol>
-											<GridCol span={isMediumScreen ? {xs: 6, base: 12} : {lg: 4, xxl: 3, md: 3}}>
+											<GridCol span={isMediumScreen ? {xs: 6, base: 12} : {lg: 4, xxl: 3, md: 3.1}}>
 												<Flex gap="md" w="100%">
 													{inputSchema.map((schema) => {
 														return (
@@ -79,10 +79,7 @@ export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, s
 																		}),
 																		label: isMediumScreen ? t('percent') : undefined
 																	}}
-																	onInputChange={() => {
-																		const keyValue = methodsListForm.getValues('criteria') || '';
-																		methodsListForm.setValue('criteria', keyValue);
-																	}}
+																	onInputChange={onInputChange}
 																></KbInputsRenderer>
 															</Box>
 														);
