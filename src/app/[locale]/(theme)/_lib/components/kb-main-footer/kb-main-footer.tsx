@@ -10,9 +10,9 @@ const KbMainFooter = (): ReactNode => {
 	const t = useTranslations('auth');
 
 	return (
-		<Grid py="md">
+		<Grid py={{base: 'xs', sm: 'sm', md: 'md'}} gutter="none">
 			<GridCol span={{base: 12, sm: 7}}>
-				<KbCopyRight schema={{fz: 'md'}} />
+				<KbCopyRight schema={{fz: {base: 'sm', sm: 'md'}}} />
 			</GridCol>
 			<GridCol span={{base: 12, sm: 5}}>
 				<Flex
@@ -20,13 +20,19 @@ const KbMainFooter = (): ReactNode => {
 					justify={{base: 'flex-start', sm: 'flex-end'}}
 				>
 					<KbLink
-						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
+						styleProps={{
+							fz: {base: 'xs', sm: 'sm'},
+							c: LAYOUT_COLORS.HEADING
+						}}
 						href={ROUTES.TERMS_AND_CONDITIONS}
 					>
 						{t('terms_and_conditions')}
 					</KbLink>
 					<KbLink
-						styleProps={{fz: 'sm', c: LAYOUT_COLORS.HEADING}}
+						styleProps={{
+							fz: {base: 'xs', sm: 'sm'},
+							c: LAYOUT_COLORS.HEADING
+						}}
 						href={ROUTES.PRIVACY}
 					>
 						{t('privacy')}
