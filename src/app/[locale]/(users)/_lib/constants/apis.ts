@@ -41,5 +41,7 @@ export const USERS_SETTINGS_LINKS = {
 		id: string;
 		restore: boolean;
 	}): string => `/admins/${id}?_restore=${restore}`,
-	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate'
+	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate',
+	IMPORT_USERS: '/admins/bulk-users-update',
+	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template'
 };

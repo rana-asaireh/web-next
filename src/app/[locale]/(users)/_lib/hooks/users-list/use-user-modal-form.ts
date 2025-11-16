@@ -1,10 +1,12 @@
 import {useEffect, useMemo} from 'react';
-import {UseFormReturn, useWatch} from 'react-hook-form';
+import {useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {getDelegationFormSchema} from '../../utils/users-list/user-modal.schema';
-import {IUserModalFormValues} from '../../models/users-list.interface';
+import {getDelegationFormSchema} from '@users/_lib/utils/users-list/user-modal.schema';
+import {
+	IUserModalFormValues,
+	IUseUserModalFormParams,
+	IUseUserModalFormReturn
+} from '@users/_lib/models/users-list.interface';
 
 export const useUserModalForm = ({
 	t,
@@ -12,16 +14,7 @@ export const useUserModalForm = ({
 	hiringManagerSchema,
 	convertToAdminSchema,
 	delegationToggleSchema
-}: {
-	t: ITranslateFunction;
-	baseSchema: InputSchema[];
-	hiringManagerSchema: InputSchema[];
-	convertToAdminSchema: InputSchema;
-	delegationToggleSchema: InputSchema;
-}): {
-	methods: UseFormReturn<IUserModalFormValues>;
-	delegationFormSchema: InputSchema[];
-} => {
+}: IUseUserModalFormParams): IUseUserModalFormReturn => {
 	const methods = useZodForm<IUserModalFormValues>({
 		inputSchema: [
 			...baseSchema,

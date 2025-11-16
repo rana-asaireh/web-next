@@ -261,6 +261,7 @@ export const getImportUsersModalSchema = (): InputSchema[] => [
 		fileUploadPreviewActions: [FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD],
 		progressConfig: {
 			show: true
-		}
+		},
+		multiple: false
 	}
 ];

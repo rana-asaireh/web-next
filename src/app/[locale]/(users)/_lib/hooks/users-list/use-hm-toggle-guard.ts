@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {UseFormReturn} from 'react-hook-form';
-import {IUserModalFormValues} from '@settings/_lib/models/settings.users.interface';
+import {IUserModalFormValues} from '@users/_lib/models/users-list.interface';
 
 export const useHmToggleGuard = ({
 	isHiringManagerSelected,

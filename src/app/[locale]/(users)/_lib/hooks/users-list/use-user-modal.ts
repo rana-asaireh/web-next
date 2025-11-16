@@ -1,8 +1,8 @@
 import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useWatch} from 'react-hook-form';
-import {revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '../../constants/apis';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
@@ -17,12 +17,13 @@ import {
 	getDelegationToggleSchema,
 	getHiringManagerConfigSchema,
 	getUserModalBaseSchema
-} from '../../utils/users-list/user-modal.schema';
+} from '@users/_lib/utils/users-list/user-modal.schema';
 import {
 	IUserModalFormValues,
 	IUseUserModal,
-	IUseUserModalReturn
-} from '../../models/users-list.interface';
+	IUseUserModalReturn,
+	IUserGrantedRolesPayload
+} from '@users/_lib/models/users-list.interface';
 
 export const useUserModal = ({
 	userId,
@@ -82,13 +83,7 @@ export const useUserModal = ({
 		setError(null);
 		try {
 			const payload: IUserModalFormValues & {
-				granted_roles?: {
-					roles: string[];
-					delegation_from?: string;
-					delegation_to?: string;
-					delegatee?: string;
-					not_specified?: boolean;
-				};
+				granted_roles?: IUserGrantedRolesPayload;
 			} = {
 				...data,
 				can_request_job: data.can_request_job ?? true,
@@ -106,13 +101,7 @@ export const useUserModal = ({
 				const delegationRoles =
 					methods.getValues('delegation_roles') || [];
 				const delegatee = methods.getValues('delegation_delegatee');
-				const granted: {
-					roles: string[];
-					delegation_from?: string;
-					delegation_to?: string;
-					delegatee?: string;
-					not_specified: boolean;
-				} = {
+				const granted: IUserGrantedRolesPayload = {
 					roles: Array.isArray(delegationRoles)
 						? delegationRoles
 						: [],
@@ -138,9 +127,8 @@ export const useUserModal = ({
 				});
 			}
 
-			await revalidateByExactMatchApiKeys({
-				keysToRevalidate: [USERS_SETTINGS_LINKS.GET_USERS_LIST],
-				revalidate: true
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [USERS_SETTINGS_LINKS.GET_USERS_LIST]
 			});
 			onSuccess?.();
 		} catch (e) {

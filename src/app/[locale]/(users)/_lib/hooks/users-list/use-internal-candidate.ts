@@ -2,20 +2,13 @@ import {useEffect, useState} from 'react';
 import {useDebouncedValue} from '@mantine/hooks';
 import {useWatch} from 'react-hook-form';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {UseFormReturn} from 'react-hook-form';
-import {USERS_SETTINGS_LINKS} from '../../constants/apis';
-import {IUserModalFormValues} from '../../models/users-list.interface';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {IUseInternalCandidateParams} from '@users/_lib/models/users-list.interface';
 
 export const useInternalCandidate = ({
 	methods,
 	websiteSettings
-}: {
-	methods: UseFormReturn<IUserModalFormValues>;
-	websiteSettings?: {
-		enable_internal_data_hub?: boolean;
-		internal_candidates_as_admin_users?: boolean;
-	};
-}): {
+}: IUseInternalCandidateParams): {
 	isInternalCandidate: boolean;
 } => {
 	const [isInternalCandidate, setIsInternalCandidate] = useState(false);
@@ -32,22 +25,18 @@ export const useInternalCandidate = ({
 
 		let cancelled = false;
 		const checkInternalCandidate = async () => {
-			try {
-				const {is_internal_candidate} = await kbFetch<{
-					is_internal_candidate: boolean;
-				}>(USERS_SETTINGS_LINKS.IS_INTERNAL_CANDIDATE, {
-					method: 'POST',
-					payload: {email: debouncedEmail}
+			const {is_internal_candidate} = await kbFetch<{
+				is_internal_candidate: boolean;
+			}>(USERS_SETTINGS_LINKS.IS_INTERNAL_CANDIDATE, {
+				method: 'POST',
+				payload: {email: debouncedEmail}
+			});
+			if (cancelled) return;
+			setIsInternalCandidate(!!is_internal_candidate);
+			if (is_internal_candidate) {
+				methods.setValue('convert_internal_candidate', true, {
+					shouldValidate: false
 				});
-				if (cancelled) return;
-				setIsInternalCandidate(!!is_internal_candidate);
-				if (is_internal_candidate) {
-					methods.setValue('convert_internal_candidate', true, {
-						shouldValidate: false
-					});
-				}
-			} catch {
-				// ignore
 			}
 		};
 		void checkInternalCandidate();

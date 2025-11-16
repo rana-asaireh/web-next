@@ -1,4 +1,4 @@
-import {Errors} from '@bloovo/web-core/models';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
@@ -187,6 +187,27 @@ export interface IUseUserModalReturn {
 	onSubmit: (e?: BaseSyntheticEvent) => Promise<void>;
 }
 
+export interface IUseInternalCandidateParams {
+	methods: UseFormReturn<IUserModalFormValues>;
+	websiteSettings?: {
+		enable_internal_data_hub?: boolean;
+		internal_candidates_as_admin_users?: boolean;
+	};
+}
+
+export interface IUseUserModalFormParams {
+	t: ITranslateFunction;
+	baseSchema: InputSchema[];
+	hiringManagerSchema: InputSchema[];
+	convertToAdminSchema: InputSchema;
+	delegationToggleSchema: InputSchema;
+}
+
+export interface IUseUserModalFormReturn {
+	methods: UseFormReturn<IUserModalFormValues>;
+	delegationFormSchema: InputSchema[];
+}
+
 export interface IUseImportUsersModal {
 	methods: UseFormReturn<FieldValues>;
 	inputsSchema: InputSchema[];
@@ -213,4 +234,36 @@ export interface IUseUsersListActions {
 	isImportModalOpened: boolean;
 	isDownloadTemplateLoading: boolean;
 	isExportUsersListToExcelLoading: boolean;
+}
+
+export interface IUserDetailsGrantedRoles {
+	roles?: Array<{_id: string} | string>;
+	delegatee?: {_id: string} | string;
+	delegation_from?: string;
+	delegation_to?: string;
+	not_specified?: boolean;
+}
+
+export interface IUserGrantedRolesPayload {
+	roles: string[];
+	delegation_from?: string;
+	delegation_to?: string;
+	delegatee?: string;
+	not_specified: boolean;
+}
+
+export interface IUserDetailsApiResponse {
+	_id: string;
+	first_name: string;
+	last_name: string;
+	email: string;
+	employee_number?: string;
+	phone_number?: string;
+	job_title?: string;
+	roles: Array<{_id: string} | string>;
+	admin_org_structures?: Array<{_id: string} | string>;
+	can_request_job?: boolean;
+	can_receive_applicant?: boolean;
+	is_delegated?: boolean;
+	granted_roles?: IUserDetailsGrantedRoles;
 }

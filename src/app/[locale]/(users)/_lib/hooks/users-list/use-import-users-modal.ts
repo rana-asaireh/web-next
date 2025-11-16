@@ -6,18 +6,18 @@ import {
 	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
-import {Errors} from '@bloovo/web-core/models';
+import {Errors, IErrorMessage} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {USERS_ADMIN_LINKS} from '@users/_lib/constants/api';
 import {IImportUserError} from '@users/_lib/models/import-users.interface';
 
 import {
 	getErrorMessages,
 	parseExcelFile
-} from '../../utils/users-list/user-list-import.settings';
-import {getImportUsersModalSchema} from '../../utils/users-list/user-modal.schema';
-import {IUseImportUsersModal} from '../../models/users-list.interface';
+} from '@users/_lib/utils/users-list/user-list-import.settings';
+import {getImportUsersModalSchema} from '@users/_lib/utils/users-list/user-modal.schema';
+import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
 
 export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('users_list');
@@ -40,28 +40,20 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		try {
 			setIsLoading(true);
 			setErrorsList([]);
-			const file = fieldData?.usersFile as
-				| string
-				| string[]
-				| File
-				| File[];
-			const selected = Array.isArray(file) ? file[0] : file;
-
-			const usersList = await parseExcelFile({file: selected});
+			const file = fieldData?.usersFile;
+			const usersList = await parseExcelFile({file});
 			const {errors} = await kbFetch<{errors?: IImportUserError[]}>(
-				USERS_ADMIN_LINKS.IMPORT_USERS,
+				USERS_SETTINGS_LINKS.IMPORT_USERS,
 				{
 					method: 'POST',
 					payload: usersList
 				}
 			);
-
 			if (errors && errors.length) {
 				setErrorsList(errors);
 
 				return;
 			}
-
 			showSuccessToast({
 				message: t('import_users_modal_success_message')
 			});
@@ -70,7 +62,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		} catch (error) {
 			const globalErrors =
 				(error as Errors)?.errors ||
-				(error as {errors?: Array<unknown>})?.errors ||
+				(error as {errors?: IErrorMessage[]})?.errors ||
 				[];
 
 			if (Array.isArray(globalErrors) && globalErrors.length) {

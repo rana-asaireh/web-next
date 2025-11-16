@@ -2,7 +2,6 @@ import {useState} from 'react';
 import {
 	convertSearchParamsToQueryString,
 	downloadFile,
-	getStreamableFileUrl,
 	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
@@ -10,8 +9,9 @@ import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
-import {USERS_SETTINGS_LINKS} from '../../constants/apis';
-import {IUseUsersListActions} from '../../models/users-list.interface';
+import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {IUseUsersListActions} from '@users/_lib/models/users-list.interface';
+import {getStreamableFileUrl} from '@core-adapter/_lib/utils/general';
 
 export const useUsersListActions = (): IUseUsersListActions => {
 	const searchParams = useSearchParams();
@@ -41,7 +41,6 @@ export const useUsersListActions = (): IUseUsersListActions => {
 		}
 	}
 
-	// default status=active if not provided
 	if (!searchParamsUrl.status || searchParamsUrl.status.length === 0) {
 		searchParamsUrl.status = ['active'];
 	}
@@ -52,7 +51,7 @@ export const useUsersListActions = (): IUseUsersListActions => {
 
 	const handleExportUsersListToExcel = async () => {
 		setIsExportUsersListToExcelLoading(true);
-		//TODO: Implement export to excel
+		// the export api expects term instead of name which is used in the search params
 		const url = `${USERS_SETTINGS_LINKS.EXPORT_USERS_LIST_TO_EXCEL}?${queryString.replace(/name=/g, 'term=')}`;
 
 		const {message} = await kbFetch<{message: string}>(url, {
@@ -67,7 +66,7 @@ export const useUsersListActions = (): IUseUsersListActions => {
 
 	const handleDownloadTemplate = async () => {
 		setIsDownloadTemplateLoading(true);
-		const fileUrl = '/admins/bulk-users-template';
+		const fileUrl = USERS_SETTINGS_LINKS.DOWNLOAD_USERS_TEMPLATE;
 		try {
 			const {file_key}: {file_key: string} = await kbFetch<{
 				file_key: string;
@@ -75,10 +74,7 @@ export const useUsersListActions = (): IUseUsersListActions => {
 				method: 'GET'
 			});
 			if (file_key) {
-				const fileUrl = getStreamableFileUrl({
-					id: file_key,
-					fileApiConfig: {getFileUrl: '/files?fileKey={id}'}
-				});
+				const fileUrl = getStreamableFileUrl({id: file_key});
 				if (fileUrl) {
 					await downloadFile({fileUrl});
 				}
