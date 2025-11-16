@@ -5,10 +5,8 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {
-	DROPDOWN_VALUES_INPUTS,
-	INPUT_BUILDER_UPLOAD_ACCEPTED_FILES
-} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {INPUT_BUILDER_UPLOAD_ACCEPTED_FILES} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 /**
  * Creates and returns an `InputSchema` for a dropdown component that allows selecting an input type.
@@ -285,7 +283,7 @@ export const getDropdownValuesSchema = ({
 		label: t('dropdown_values'),
 		inputType: INPUT_TYPE.DROPDOWN,
 		options: () => {
-			const dropDownList = Object.values(DROPDOWN_VALUES_INPUTS);
+			const dropDownList = Object.values(LOOKUPS);
 
 			return dropDownList.map((item) => ({
 				id: item,
