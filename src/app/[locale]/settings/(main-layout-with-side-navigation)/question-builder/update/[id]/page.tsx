@@ -13,8 +13,7 @@ const QuestionBuilderUpdatePage: React.FC<{params: Promise<{id: string}>}> = ({
 }) => {
 	const {id} = use(params);
 	const {data: questionsData} = useKbFetch<IQuestionBuilder>({
-		url: QUESTION_BUILDER_API.GET_BY_ID(id),
-		shouldHitApi: !!id
+		url: QUESTION_BUILDER_API.GET_BY_ID(id)
 	});
 
 	const formattedQuestionsData = formatQuestionBuilderFormDefaultData({

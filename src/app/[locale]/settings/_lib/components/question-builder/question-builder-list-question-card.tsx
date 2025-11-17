@@ -15,15 +15,12 @@ import {useQuestionBuilderDeleteRestoreModal} from '@settings/_lib/hooks/questio
 import {useQuestionBuilderCardActions} from '@settings/_lib/hooks/question-builder/use-question-builder-actions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
-import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const QuestionBuilderListQuestionCard: React.FC<
 	IQuestionBuilderListQuestionCardProps
 > = ({questionBuilderData}) => {
 	const t = useTranslations('question_builder');
 	const locale = useLocale();
-	const {userFullData} = useCurrentUserContext();
-
 	const {created_at, questions, _id, name, deleted} = questionBuilderData;
 	const questionsCount = questions.length;
 	const formattedCreatedAt = formatDate({dateString: created_at, locale});
@@ -52,9 +49,7 @@ const QuestionBuilderListQuestionCard: React.FC<
 					<Flex gap="sm">
 						{!deleted && (
 							<KbProtected
-								{...QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder(
-									{user: userFullData!}
-								)}
+								{...QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder()}
 							>
 								<KbCardActionButton
 									icon={IconPencilMinus}

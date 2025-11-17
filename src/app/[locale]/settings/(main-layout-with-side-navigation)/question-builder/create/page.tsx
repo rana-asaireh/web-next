@@ -1,5 +1,3 @@
-'use client';
-
 import QuestionBuilderForm from '@settings/_lib/components/question-builder/question-builder-form';
 
 const QuestionBuilderCreatePage: React.FC = () => {

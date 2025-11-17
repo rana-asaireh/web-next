@@ -1,3 +1,5 @@
+'use client';
+
 import {Box, Flex, Grid} from '@mantine/core';
 import React from 'react';
 import QuestionBuilderNameInputSection from '@settings/_lib/components/question-builder/question-builder-name-input-section';
@@ -18,7 +20,6 @@ import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.consta
 import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder/question-builder.util';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
-import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 
@@ -27,7 +28,6 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 }) => {
 	const isEditMode = !!questionsData?._id;
 	const t = useTranslations('question_builder');
-	const {userFullData} = useCurrentUserContext();
 	const methods = useZodForm<IQuestionBuilderFormData>({
 		inputSchema: [...getQuestionsBuilderValidationsSchema()],
 		defaultValues: questionsData
@@ -70,7 +70,7 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 						top="var(--app-shell-header-height)"
 						h={{
 							base: 'auto',
-							md: 'calc(100vh - var(--app-shell-header-height) - var(--app-shell-header-offset))'
+							md: 'calc(100vh - var(--app-shell-header-height) - var(--app-shell-header-offset) - 66px)'
 						}}
 					>
 						<QuestionBuilderNameInputSection
@@ -88,12 +88,8 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 						<Flex mt="md" justify="flex-end">
 							<KbProtected
 								{...(isEditMode
-									? QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder(
-										{user: userFullData!}
-									)
-									: QUESTIONS_BUILDER_PERMISSIONS.canCreateQuestionsBuilder(
-										{user: userFullData!}
-									))}
+									? QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder()
+									: QUESTIONS_BUILDER_PERMISSIONS.canCreateQuestionsBuilder())}
 							>
 								<Box w={{base: '100%', md: '20%'}}>
 									<KbButton
