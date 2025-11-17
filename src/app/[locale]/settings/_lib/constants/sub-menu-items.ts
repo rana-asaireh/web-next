@@ -350,7 +350,7 @@ export const getSettingsSideMenuLinks = ({
 				route: QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST
 			}),
 			routesToActivate: [QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST],
-			...QUESTIONS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage({user})
+			...QUESTIONS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage()
 		},
 		{
 			label: t('evaluation_forms_new'),
