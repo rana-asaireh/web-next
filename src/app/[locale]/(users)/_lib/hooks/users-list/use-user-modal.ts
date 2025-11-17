@@ -52,8 +52,7 @@ export const useUserModal = ({
 		delegationToggleSchema
 	});
 
-	const selectedRoles =
-		useWatch({control: methods.control, name: 'roles'}) || [];
+	const selectedRoles = useWatch({control: methods.control, name: 'roles'});
 	const isDelegated = !!useWatch({
 		control: methods.control,
 		name: 'is_delegated'
@@ -61,10 +60,11 @@ export const useUserModal = ({
 
 	const {hiringManagerRoleId} = useHiringManagerRole();
 	const isHiringManagerSelected = useMemo(() => {
-		if (!Array.isArray(selectedRoles) || !hiringManagerRoleId) return false;
+		const roles = Array.isArray(selectedRoles) ? selectedRoles : [];
+		if (!hiringManagerRoleId) return false;
 
-		return selectedRoles.includes(hiringManagerRoleId);
-	}, [JSON.stringify(selectedRoles), hiringManagerRoleId]);
+		return roles.includes(hiringManagerRoleId);
+	}, [selectedRoles, hiringManagerRoleId]);
 
 	useHmToggleGuard({isHiringManagerSelected, methods});
 

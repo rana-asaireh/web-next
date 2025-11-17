@@ -122,12 +122,14 @@ export const getHiringManagerConfigSchema = ({
 	{
 		inputType: INPUT_TYPE.SWITCH,
 		name: 'can_request_job',
-		label: t('modal_request_job_label')
+		label: t('modal_request_job_label'),
+		columnsSpan: 6
 	},
 	{
 		inputType: INPUT_TYPE.SWITCH,
 		name: 'can_receive_applicant',
-		label: t('modal_receive_applicant_label')
+		label: t('modal_receive_applicant_label'),
+		columnsSpan: 6
 	}
 ];
 

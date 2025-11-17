@@ -13,7 +13,7 @@ export const useHiringManagerRole = (): {
 	useEffect(() => {
 		const loadHiringManagerRole = async () => {
 			const result = await kbFetch<IRolesResponse>(
-				USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER
+				`${USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER}&name=Hiring Manager`
 			);
 			const hiringManagerRole = result?.docs?.find((role) => role.fixed);
 			setHiringManagerRoleId(hiringManagerRole?._id);

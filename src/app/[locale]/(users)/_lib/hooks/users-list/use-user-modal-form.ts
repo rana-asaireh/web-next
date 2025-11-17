@@ -42,7 +42,12 @@ export const useUserModalForm = ({
 
 	useEffect(() => {
 		if (isDelegationNotSpecified) {
-			methods.unregister('delegation_to');
+			methods.clearErrors('delegation_to');
+			// methods.setValue('delegation_to', undefined, {
+			// 	shouldValidate: false,
+			// 	shouldDirty: false
+			// });
+			methods.unregister('delegation_to', {keepValue: false});
 		}
 	}, [isDelegationNotSpecified, methods]);
 

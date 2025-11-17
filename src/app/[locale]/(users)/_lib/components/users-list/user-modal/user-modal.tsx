@@ -10,7 +10,6 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {IUseUserModalReturn} from '../../../models/users-list.interface';
 import {BaseFields} from './base-fields';
 import {ConvertInternalCandidate} from './convert-internal-candidate';
-import {HiringManagerToggles} from './hiring-manager-toggles';
 import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
 import {ErrorMessage} from './error-message';
@@ -71,16 +70,15 @@ const UserModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={onSubmit}>
 					<Grid>
-						<BaseFields baseSchema={baseSchema} />
+						<BaseFields
+							baseSchema={baseSchema}
+							hiringManagerSchema={hiringManagerSchema}
+							isHiringManagerSelected={isHiringManagerSelected}
+						/>
 
 						<ConvertInternalCandidate
 							isInternalCandidate={isInternalCandidate}
 							convertToAdminSchema={convertToAdminSchema}
-						/>
-
-						<HiringManagerToggles
-							isHiringManagerSelected={isHiringManagerSelected}
-							hiringManagerSchema={hiringManagerSchema}
 						/>
 
 						<DelegationToggle

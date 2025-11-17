@@ -51,6 +51,14 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 		// this used to validate only visible fields in the form
 		if (shouldUnregister) {
 			filteredSchemas = filteredSchemas.filter((input) => {
+				// Exclude delegation_to from validation if delegation_not_specified is true
+				if (
+					input.name === 'delegation_to' &&
+					data.delegation_not_specified === true
+				) {
+					return false;
+				}
+
 				return Object.keys(data).includes(input.name);
 			});
 		}
