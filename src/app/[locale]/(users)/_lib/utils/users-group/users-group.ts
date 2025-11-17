@@ -29,6 +29,7 @@ export const getUsersGroupInputSchema = ({
 			name: 'role',
 			label: t('settings.role'),
 			validations: [{rule: 'required'}],
+			placeholder: t('core.select'),
 			searchable: false,
 			clearable: true,
 			options: ({data}) => {
@@ -55,6 +56,7 @@ export const getUsersGroupInputSchema = ({
 			name: 'admins',
 			label: t('users_group.users_in_group'),
 			validations: [{rule: 'required'}],
+			placeholder: t('core.select'),
 			clearable: true,
 			multiselect: true,
 			options: ({data}) => {
