@@ -63,7 +63,7 @@ export const getSettingsSideMenuLinks = ({
 				USERS_SETTINGS_ROUTES.USERS,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
 				USERS_SETTINGS_ROUTES.GROUP_USERS,
-				SETTINGS_ROUTES.USERS_LIST
+				USERS_SETTINGS_ROUTES.USERS_LIST
 			],
 			requiredPermissions:
 				SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
@@ -77,8 +77,8 @@ export const getSettingsSideMenuLinks = ({
 				subItems: [
 					{
 						label: t('users'),
-						route: SETTINGS_ROUTES.USERS_LIST,
-						routesToActivate: [SETTINGS_ROUTES.USERS_LIST],
+						route: USERS_SETTINGS_ROUTES.USERS_LIST,
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
 						isVisible: true
 					},
 					{
