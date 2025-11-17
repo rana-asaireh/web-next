@@ -1,6 +1,7 @@
 import {Errors} from '@bloovo/web-core/models';
 import {
 	IElasticResponse,
+	IKbListCardItem,
 	ITranslatedEntity,
 	ITranslations
 } from '@bloovo/web-core/ui';
@@ -10,8 +11,7 @@ export interface ISettingsUserOrgStructure {
 	translations?: ITranslations;
 }
 
-export interface IUser {
-	_id: string;
+export interface IUser extends IKbListCardItem {
 	full_name: string;
 	first_name: string;
 	last_name: string;
@@ -41,25 +41,12 @@ export interface IUserActionsHookResult {
 		edit: string[];
 		deleteRestore: string[];
 	};
-	hasPermission: ({
-		requiredPermissions
-	}: {
-		requiredPermissions: string[];
-	}) => boolean;
-	isAllowedUserTypeToPerformAction: ({
-		userTypes
-	}: {
-		userTypes: string[];
-	}) => boolean;
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 }
 
-export interface IUserBadgeItem {
-	_id?: string | number;
+export interface IUserBadgeItem extends ITranslatedEntity {
 	id?: string | number;
-	name?: string;
 	fixed?: boolean;
-	translations?: ITranslations;
 }
 
 export interface IUseUsersListCardBadgesOptions {
@@ -99,6 +86,4 @@ export interface IUsersListBadgesSectionProps {
 	data: IUserBadgeItem[];
 	modalTitle: string;
 	noDataAvailableMessage: string;
-	allowBadgeClick: boolean;
-	onClickRole?: (roleId: string) => void;
 }

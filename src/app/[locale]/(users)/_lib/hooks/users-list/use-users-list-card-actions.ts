@@ -3,16 +3,12 @@ import {
 	IUser,
 	IUserActionsHookResult
 } from '@users/_lib/models/users-list.interface';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 export const useUsersListCardActions = ({
 	user: _user
 }: {
 	user: IUser;
 }): IUserActionsHookResult => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
-
 	const requiredPermissions = {
 		add:
 			(SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()
@@ -35,8 +31,6 @@ export const useUsersListCardActions = ({
 
 	return {
 		requiredPermissions,
-		hasPermission,
-		isAllowedUserTypeToPerformAction,
 		handleUserListAction
 	};
 };

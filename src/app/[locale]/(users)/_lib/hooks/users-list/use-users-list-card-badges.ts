@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 import {useLocale} from 'next-intl';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
 import {
 	IUseUsersListCardBadgesOptions,
@@ -42,9 +42,12 @@ export const useUsersListCardBadges = ({
 		const {fixed, name} = chipData;
 
 		return fixed
-			? (getFieldTranslation({field: chipData, locale}) as string) ||
-					name ||
-					''
+			? (getDataTranslation({
+				field: chipData,
+				locale,
+				defaultValue: name || '',
+				translationName: 'name'
+			}) as string)
 			: name || '';
 	};
 

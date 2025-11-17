@@ -1,6 +1,6 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Box, Flex, Stack} from '@mantine/core';
-import {IUser} from '@users/_lib/models/users-list.interface';
+import {IUser, IUserBadgeItem} from '@users/_lib/models/users-list.interface';
 
 import UserListContactInfo from '@users/_lib/components/users-list/user-card/users-list-contact-info';
 import UsersListCardActions from '@users/_lib/components/users-list/user-card/users-list-card-actions';
@@ -24,18 +24,16 @@ const UsersListCard = ({user}: {user: IUser}): React.ReactNode => {
 						data={roles}
 						modalTitle={t('user_roles_title')}
 						noDataAvailableMessage={t('no_roles_assigned')}
-						allowBadgeClick={true}
 					/>
 				</Box>
 				<Box w="100%">
 					<UsersListBadgesSection
 						title={t('org_structures_title')}
-						data={admin_org_structures}
+						data={admin_org_structures as IUserBadgeItem[]}
 						modalTitle={t('org_structures_title')}
 						noDataAvailableMessage={t(
 							'no_organization_structure_assigned'
 						)}
-						allowBadgeClick={false}
 					/>
 				</Box>
 			</Stack>

@@ -4,15 +4,16 @@ import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {useUsersListCardActions} from '@users/_lib/hooks/users-list/use-users-list-card-actions';
+import useLoggedInUserPermissions from '../../../hooks/use-logged-in-user-permissions';
 
 const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 	const t = useTranslations('users_list');
-	const {
-		requiredPermissions,
-		hasPermission,
-		isAllowedUserTypeToPerformAction,
-		handleUserListAction
-	} = useUsersListCardActions({user});
+	const {requiredPermissions, handleUserListAction} = useUsersListCardActions(
+		{user}
+	);
+
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 
 	return (
 		<KbListSecondaryCardActions
@@ -21,13 +22,7 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 			item={{
 				...user,
 				canDeleted: !user?.deleted,
-				canRestore: user?.deleted,
-				type: 'User',
-				name: user.full_name,
-				translations: {
-					EN: {name: user.full_name},
-					AR: {name: user.full_name}
-				}
+				canRestore: user?.deleted
 			}}
 			itemTitle={user.full_name}
 			t={t}
