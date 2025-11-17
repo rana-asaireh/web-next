@@ -6,12 +6,14 @@ import {KbBack as KbBackCore} from '@bloovo/web-core/ui';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {IconArrowLeft} from '@tabler/icons-react';
 import {Flex, Text} from '@mantine/core';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * KbBackWrapper is a React component that provides a back navigation button.
  *
  * @param {object} props - The properties for the component.
+ * @param {boolean} [props.withLocale=false] - A flag indicating whether to include the locale in the route.
  * @param {string} [props.route] - The specific route to navigate to when the back arrow is clicked. If not provided, it navigates to the previous page in the browser history.
  * @returns {ReactNode} The `KbBack` component.
  *
@@ -30,8 +32,8 @@ export const KbBack = ({
 	const t = useTranslations('core');
 	const {isMediumScreen} = useScreen();
 	const iconSize = isMediumScreen ? 20 : 22;
-	const locale = useLocale();
-	const redirectTo = withLocale && route ? `/${locale}${route}` : route;
+	const redirectTo =
+		withLocale && route ? getRouteWithLocale({route}) : route;
 
 	return (
 		<KbBackCore route={redirectTo} router={useRouter()}>
