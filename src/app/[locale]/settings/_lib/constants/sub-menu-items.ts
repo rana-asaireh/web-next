@@ -439,9 +439,7 @@ export const getSettingsSideMenuLinks = ({
 				route: JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS
 			}),
 			routesToActivate: [JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS],
-			...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsList({
-				user
-			})
+			...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsList()
 		},
 		{
 			label: t('exportable_fields_menu_item'),
