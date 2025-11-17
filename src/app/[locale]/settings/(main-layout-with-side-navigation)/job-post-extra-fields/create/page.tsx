@@ -5,21 +5,18 @@ import JobPostExtraFieldsForm from '@settings/_lib/components/job-post-extra-fie
 import {Stack} from '@mantine/core';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {useTranslations} from 'next-intl';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {JOB_EXTRA_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 const JobPostExtraFieldsCreatePage = (): ReactNode => {
 	const t = useTranslations('job_post_extra_fields');
-	const backRoute = getRouteWithLocale({
-		route: JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS
-	});
 
 	return (
 		<Stack>
 			<KbBackWithTitle
 				withBack
 				title={t('create_new_job_post_extra_field')}
-				route={backRoute}
+				route={JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS}
+				withLocale
 			/>
 			<JobPostExtraFieldsForm />
 		</Stack>

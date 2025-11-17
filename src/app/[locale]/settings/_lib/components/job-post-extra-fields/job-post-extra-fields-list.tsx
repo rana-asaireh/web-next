@@ -1,3 +1,5 @@
+'use client';
+
 import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
