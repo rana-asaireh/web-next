@@ -24,7 +24,7 @@ const UsersListBadges = ({
 		<Alert
 			color="primary"
 			bg="primary.1"
-			p="xs"
+			p="sm"
 			miw="25%"
 			onClick={openViewDetails}
 			className="cursor-pointer"

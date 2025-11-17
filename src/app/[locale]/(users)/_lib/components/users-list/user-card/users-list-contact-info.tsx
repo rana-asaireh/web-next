@@ -31,30 +31,30 @@ const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
 				/>
 			</Center>
 			<Box>
-				<Text size="md" fw={500} h="18" c="misc.5">
+				<Text size="md" fw={500} lh="1.2" c="misc.5">
 					{full_name}
 				</Text>
-				<Flex gap="xs" h="18">
-					<Text size="sm" c="misc.5">
+				<Flex gap="xs" lh="1.2">
+					<Text lh="1.2" size="sm" c="misc.5">
 						{t('job_title')}
 					</Text>
-					<Text size="sm" c="misc.4">
+					<Text lh="1.2" size="sm" c="misc.4">
 						{job_title || t('not_available')}
 					</Text>
 				</Flex>
-				<Flex gap="xs" h="18">
-					<Text size="sm" c="misc.5">
+				<Flex gap="xs" lh="1.2">
+					<Text lh="1.2" size="sm" c="misc.5">
 						{t('email')}
 					</Text>
-					<Text size="sm" c="misc.4">
+					<Text lh="1.2" size="sm" c="misc.4">
 						{email || t('not_available')}
 					</Text>
 				</Flex>
-				<Flex gap="xs" h="18">
-					<Text size="sm" c="misc.5">
+				<Flex gap="xs" lh="1.2">
+					<Text lh="1.2" size="sm" c="misc.5">
 						{t('phone_number')}
 					</Text>
-					<Text size="sm" c="misc.4">
+					<Text lh="1.2" size="sm" c="misc.4">
 						{phone_number || t('not_available')}
 					</Text>
 				</Flex>
