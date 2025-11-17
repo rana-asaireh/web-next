@@ -73,7 +73,11 @@ export const useUserModal = ({
 		websiteSettings
 	});
 
-	useEditUserLoader({isEditMode, userId, methods});
+	const {isLoadingUserData} = useEditUserLoader({
+		isEditMode,
+		userId,
+		methods
+	});
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -149,6 +153,7 @@ export const useUserModal = ({
 		isHiringManagerSelected,
 		isInternalCandidate,
 		isSubmitting,
+		isLoadingUserData,
 		error,
 		onSubmit
 	};

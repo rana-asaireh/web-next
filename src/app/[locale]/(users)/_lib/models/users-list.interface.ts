@@ -160,6 +160,7 @@ export interface IUseUserModalReturn {
 	delegationFormSchema: InputSchema[];
 	isDelegated: boolean;
 	isSubmitting: boolean;
+	isLoadingUserData: boolean;
 	error: Error | null;
 	isHiringManagerSelected: boolean;
 	isInternalCandidate: boolean;

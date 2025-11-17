@@ -1,7 +1,7 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Grid} from '@mantine/core';
+import {Flex, Grid, Loader} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -41,6 +41,7 @@ const UserModal = ({
 		isHiringManagerSelected,
 		isInternalCandidate,
 		isSubmitting,
+		isLoadingUserData,
 		error,
 		onSubmit
 	}: IUseUserModalReturn = useUserModal({
@@ -57,7 +58,7 @@ const UserModal = ({
 			opened={opened}
 			setOpened={onClose}
 			onSubmitClick={onSubmit}
-			isModalFooterDisabled={isSubmitting}
+			isModalFooterDisabled={isSubmitting || isLoadingUserData}
 			modalSchema={{
 				title,
 				type: 'submit',
@@ -67,35 +68,43 @@ const UserModal = ({
 			}}
 			onCloseModal={onClose}
 		>
-			<FormProvider {...methods}>
-				<form onSubmit={onSubmit}>
-					<Grid>
-						<BaseFields
-							baseSchema={baseSchema}
-							hiringManagerSchema={hiringManagerSchema}
-							isHiringManagerSelected={isHiringManagerSelected}
-						/>
+			{isLoadingUserData ? (
+				<Flex justify="center" align="center" mih={200}>
+					<Loader color="primary" size="lg" />
+				</Flex>
+			) : (
+				<FormProvider {...methods}>
+					<form onSubmit={onSubmit}>
+						<Grid>
+							<BaseFields
+								baseSchema={baseSchema}
+								hiringManagerSchema={hiringManagerSchema}
+								isHiringManagerSelected={
+									isHiringManagerSelected
+								}
+							/>
 
-						<ConvertInternalCandidate
-							isInternalCandidate={isInternalCandidate}
-							convertToAdminSchema={convertToAdminSchema}
-						/>
+							<ConvertInternalCandidate
+								isInternalCandidate={isInternalCandidate}
+								convertToAdminSchema={convertToAdminSchema}
+							/>
 
-						<DelegationToggle
-							isGrantedUsersListType={isGrantedUsersListType}
-							delegationSchema={delegationSchema}
-						/>
+							<DelegationToggle
+								isGrantedUsersListType={isGrantedUsersListType}
+								delegationSchema={delegationSchema}
+							/>
 
-						<DelegationForm
-							isDelegated={isDelegated}
-							isGrantedUsersListType={isGrantedUsersListType}
-							delegationFormSchema={delegationFormSchema}
-						/>
+							<DelegationForm
+								isDelegated={isDelegated}
+								isGrantedUsersListType={isGrantedUsersListType}
+								delegationFormSchema={delegationFormSchema}
+							/>
 
-						<ErrorMessage message={error?.message} />
-					</Grid>
-				</form>
-			</FormProvider>
+							<ErrorMessage message={error?.message} />
+						</Grid>
+					</form>
+				</FormProvider>
+			)}
 		</KbModal>
 	);
 };
