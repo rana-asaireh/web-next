@@ -4,8 +4,7 @@ import {
 	ITranslations,
 	IElasticResponse,
 	IKbListCardItem,
-	ITranslatedEntity,
-	IKbListCardItem
+	ITranslatedEntity
 } from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
@@ -72,6 +71,7 @@ export interface IUserBadgeItem extends ITranslatedEntity {
 
 export interface IUseUsersListCardBadgesOptions {
 	data: IUserBadgeItem[];
+	clickable?: boolean;
 }
 
 export interface IUseUsersListCardBadgesReturn {
@@ -82,11 +82,14 @@ export interface IUseUsersListCardBadgesReturn {
 	dataToDisplay: IUserBadgeItem[];
 	hasMore: boolean;
 	getChipTitle: (chipData: IUserBadgeItem) => string;
+	handleRedirectToRoleView: (item: IUserBadgeItem) => void;
+	isRedirecting: boolean;
 }
 
 export interface IUserBadgeItemProps {
 	item: IUserBadgeItem;
 	isRenderedInModal?: boolean;
+	clickable?: boolean;
 }
 
 export interface IUsersListBadgesModalProps {

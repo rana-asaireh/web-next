@@ -8,11 +8,13 @@ import {
 import UsersListBadgesModal from '@users/_lib/components/users-list/user-card/users-list-badges-modal';
 import UsersListBadgeItem from '@users/_lib/components/users-list/user-card/users-list-badge-item';
 import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
+import {useTranslations} from 'next-intl';
 
 const UsersListBadges = ({
 	data,
 	modalTitle
 }: IUsersListBadgesProps): React.ReactElement => {
+	const t = useTranslations('users_list');
 	const theme = useMantineTheme();
 	const {
 		dataToDisplay,
@@ -41,14 +43,18 @@ const UsersListBadges = ({
 	return (
 		<>
 			<Flex gap="xs" w="100%" wrap="nowrap">
-				{dataToDisplay.map(({_id, id, ...badgeItem}) => (
+				{dataToDisplay.map((badgeItem) => (
 					<UsersListBadgeItem
 						key={
-							_id ??
-							id ??
-							getChipTitle(badgeItem as IUserBadgeItem)
+							badgeItem?._id ??
+							badgeItem?.id ??
+							getChipTitle(badgeItem)
 						}
 						item={badgeItem as IUserBadgeItem}
+						clickable={
+							modalTitle === t('user_roles_title') &&
+							!badgeItem?.fixed
+						}
 					/>
 				))}
 				{moreButton}

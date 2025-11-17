@@ -6,7 +6,7 @@ import {usePermissionsForm} from '@settings/_lib/hooks/user-roles/use-permission
 import {PermissionsForm} from '@settings/_lib/components/user-roles/permissions-form';
 import {useParams} from 'next/navigation';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {USERS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const ViewRolePage = (): ReactNode => {
@@ -25,7 +25,7 @@ const ViewRolePage = (): ReactNode => {
 	});
 
 	const backRoute = getRouteWithLocale({
-		route: SETTINGS_ROUTES.USER_ROLES
+		route: USERS_SETTINGS_ROUTES.USERS_LIST
 	});
 
 	return (

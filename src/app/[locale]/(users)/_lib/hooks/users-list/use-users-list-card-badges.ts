@@ -1,12 +1,15 @@
-import {useMemo} from 'react';
+import {useMemo, useTransition} from 'react';
 import {useLocale} from 'next-intl';
+import {useRouter} from 'next/navigation';
 import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {
 	IUseUsersListCardBadgesOptions,
 	IUseUsersListCardBadgesReturn,
 	IUserBadgeItem
 } from '@users/_lib/models/users-list.interface';
+import {SETTINGS_ROUTES} from '@/app/[locale]/settings/_lib/constants/routes.constants';
 
 /**
  * Composes UI state and helpers for displaying user badges on list cards.
@@ -21,13 +24,16 @@ import {
  * @returns Render-ready state and callbacks for the badges section on user list cards.
  */
 export const useUsersListCardBadges = ({
-	data
+	data,
+	clickable = false
 }: IUseUsersListCardBadgesOptions): IUseUsersListCardBadgesReturn => {
 	const locale = useLocale();
+	const router = useRouter();
 	const [
 		showViewDetailsModal,
 		{open: openViewDetails, close: closeViewDetails}
 	] = useDisclosure(false);
+	const [isRedirecting, startTransition] = useTransition();
 
 	/**
 	 * Derives a display title for a badge chip with locale awareness.
@@ -54,6 +60,29 @@ export const useUsersListCardBadges = ({
 	const dataToDisplay = useMemo(() => data.slice(0, 3), [data]);
 	const hasMore = useMemo(() => data.length > 3, [data.length]);
 
+	/**
+	 * Redirects to the role view page if the badge item is not fixed.
+	 *
+	 * @param item - The badge item to redirect to.
+	 */
+	const handleRedirectToRoleView = (item: IUserBadgeItem) => {
+		if (clickable && !isRedirecting) {
+			const roleId = item._id || item.id;
+			if (roleId) {
+				startTransition(() => {
+					const url = SETTINGS_ROUTES.USER_ROLES_VIEW.replace(
+						'[id]',
+						roleId as string
+					);
+					const redirectTo = getRouteWithLocale({
+						route: url
+					});
+					router.push(redirectTo);
+				});
+			}
+		}
+	};
+
 	return {
 		showViewDetailsModal,
 		openViewDetails,
@@ -61,6 +90,8 @@ export const useUsersListCardBadges = ({
 		data,
 		dataToDisplay,
 		hasMore,
-		getChipTitle
+		getChipTitle,
+		handleRedirectToRoleView,
+		isRedirecting
 	};
 };

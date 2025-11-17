@@ -6,9 +6,20 @@ import {IUserBadgeItemProps} from '@users/_lib/models/users-list.interface';
 
 const UsersListBadgeItem = ({
 	item,
-	isRenderedInModal = false
+	isRenderedInModal = false,
+	clickable = false
 }: IUserBadgeItemProps): React.ReactElement => {
-	const {getChipTitle} = useUsersListCardBadges({data: [item]});
+	const {getChipTitle, handleRedirectToRoleView, isRedirecting} =
+		useUsersListCardBadges({
+			data: [item],
+			clickable
+		});
+
+	const handleAlertClick = () => {
+		handleRedirectToRoleView(item);
+	};
+
+	const isClickable = clickable && !isRedirecting;
 
 	return (
 		<Alert
@@ -17,6 +28,8 @@ const UsersListBadgeItem = ({
 			p="sm"
 			px={isRenderedInModal ? 'md' : 'sm'}
 			miw={isRenderedInModal ? 'auto' : '25%'}
+			onClick={isClickable ? handleAlertClick : undefined}
+			className={isClickable ? 'cursor-pointer' : undefined}
 		>
 			<Center w="100%">
 				<KbTruncatedText

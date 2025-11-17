@@ -10,7 +10,8 @@ export const SETTINGS_ROUTES = {
 	USER_ROLES: '/settings/roles',
 	USER_ROLES_CREATE: '/settings/roles/create',
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
-	QUESTION_BUILDER: '/settings/question-builder'
+	QUESTION_BUILDER: '/settings/question-builder',
+	USER_ROLES_VIEW: '/settings/roles/view/[id]'
 };
 
 export const LOOKUPS = {

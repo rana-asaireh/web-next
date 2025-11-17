@@ -34,6 +34,9 @@ const UsersListBadgesModal = ({
 						key={item.id}
 						item={item}
 						isRenderedInModal={true}
+						clickable={
+							title === t('user_roles_title') && !item?.fixed
+						}
 					/>
 				))}
 			</Flex>
