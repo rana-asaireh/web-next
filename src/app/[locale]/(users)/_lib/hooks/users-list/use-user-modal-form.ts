@@ -27,7 +27,7 @@ export const useUserModalForm = ({
 				selectedUserRoles: []
 			})
 		],
-		shouldUnregister: true
+		shouldUnregister: false
 	});
 
 	const selectedUserRoles = useWatch({
@@ -80,12 +80,33 @@ export const useUserModalForm = ({
 		}
 	}, [selectedUserRoles, delegationRoles, methods]);
 
+	const isDelegated = !!useWatch({
+		control: methods.control,
+		name: 'is_delegated'
+	});
+
 	useEffect(() => {
 		if (isDelegationNotSpecified) {
 			methods.clearErrors('delegation_to');
-			methods.unregister('delegation_to', {keepValue: false});
+			// Set value to undefined to prevent validation
+			methods.setValue('delegation_to', undefined, {
+				shouldValidate: false
+			});
 		}
 	}, [isDelegationNotSpecified, methods]);
+
+	// Clear delegation field errors when delegation is disabled
+	useEffect(() => {
+		if (!isDelegated) {
+			methods.clearErrors([
+				'delegation_delegatee',
+				'delegation_roles',
+				'delegation_from',
+				'delegation_to',
+				'delegation_not_specified'
+			]);
+		}
+	}, [isDelegated, methods]);
 
 	return {
 		methods,

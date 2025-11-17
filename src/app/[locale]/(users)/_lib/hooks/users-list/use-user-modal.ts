@@ -58,6 +58,28 @@ export const useUserModal = ({
 		name: 'is_delegated'
 	});
 
+	// Watch delegation fields to ensure they're always available
+	const delegationNotSpecified = useWatch({
+		control: methods.control,
+		name: 'delegation_not_specified'
+	});
+	const delegationFrom = useWatch({
+		control: methods.control,
+		name: 'delegation_from'
+	});
+	const delegationTo = useWatch({
+		control: methods.control,
+		name: 'delegation_to'
+	});
+	const delegationRoles = useWatch({
+		control: methods.control,
+		name: 'delegation_roles'
+	}) as string[] | undefined;
+	const delegationDelegatee = useWatch({
+		control: methods.control,
+		name: 'delegation_delegatee'
+	});
+
 	const {hiringManagerRoleId} = useHiringManagerRole();
 	const isHiringManagerSelected = useMemo(() => {
 		const roles = Array.isArray(selectedRoles) ? selectedRoles : [];
@@ -82,7 +104,15 @@ export const useUserModal = ({
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const onSubmit = methods.handleSubmit(async (data) => {
+	const handleFormSubmit = async (data: IUserModalFormValues) => {
+		// Clear delegation_to error and value if delegation_not_specified is true
+		if (data.delegation_not_specified) {
+			methods.clearErrors('delegation_to');
+			methods.setValue('delegation_to', undefined, {
+				shouldValidate: false
+			});
+		}
+
 		setIsSubmitting(true);
 		setError(null);
 		try {
@@ -97,25 +127,23 @@ export const useUserModal = ({
 			};
 
 			if (payload.is_delegated) {
-				const notSpecified = methods.getValues(
-					'delegation_not_specified'
-				);
-				const delegationFrom = methods.getValues('delegation_from');
-				const delegationTo = methods.getValues('delegation_to');
-				const delegationRoles =
-					methods.getValues('delegation_roles') || [];
-				const delegatee = methods.getValues('delegation_delegatee');
+				const notSpecified =
+					delegationNotSpecified ?? data.delegation_not_specified;
+				const fromValue = delegationFrom ?? data.delegation_from;
+				const toValue = delegationTo ?? data.delegation_to;
+				const rolesValue =
+					delegationRoles ?? data.delegation_roles ?? [];
+				const delegateeValue =
+					delegationDelegatee ?? data.delegation_delegatee;
+
 				const granted: IUserGrantedRolesPayload = {
-					roles: Array.isArray(delegationRoles)
-						? delegationRoles
-						: [],
+					roles: Array.isArray(rolesValue) ? rolesValue : [],
 					not_specified: !!notSpecified
 				};
-				if (delegatee) granted.delegatee = delegatee;
-				if (delegationFrom)
-					granted.delegation_from = String(delegationFrom);
-				if (!notSpecified && delegationTo)
-					granted.delegation_to = String(delegationTo);
+				if (delegateeValue) granted.delegatee = delegateeValue;
+				if (fromValue) granted.delegation_from = String(fromValue);
+				if (!notSpecified && toValue)
+					granted.delegation_to = String(toValue);
 				payload.granted_roles = granted;
 			}
 
@@ -140,7 +168,50 @@ export const useUserModal = ({
 		} finally {
 			setIsSubmitting(false);
 		}
-	});
+	};
+
+	const onSubmit = async (e?: React.BaseSyntheticEvent) => {
+		// Clear delegation_to error and value before validation if delegation_not_specified is true
+		const currentNotSpecified = methods.getValues(
+			'delegation_not_specified'
+		);
+		if (currentNotSpecified) {
+			methods.clearErrors('delegation_to');
+			methods.setValue('delegation_to', undefined, {
+				shouldValidate: false
+			});
+		}
+
+		// Clear delegation field errors if is_delegated is false
+		const currentIsDelegated = methods.getValues('is_delegated');
+		if (!currentIsDelegated) {
+			methods.clearErrors([
+				'delegation_delegatee',
+				'delegation_roles',
+				'delegation_from',
+				'delegation_to',
+				'delegation_not_specified'
+			]);
+		}
+
+		// Manually validate all fields except delegation_to if delegation_not_specified is true
+		if (currentNotSpecified) {
+			const allFields = methods.getValues();
+			const fieldsToValidate = Object.keys(allFields).filter(
+				(key) => key !== 'delegation_to'
+			);
+			const isValid = await methods.trigger(
+				fieldsToValidate as Array<keyof IUserModalFormValues>
+			);
+			if (isValid) {
+				await handleFormSubmit(allFields);
+			}
+
+			return;
+		}
+
+		return methods.handleSubmit(handleFormSubmit)(e);
+	};
 
 	return {
 		methods,
