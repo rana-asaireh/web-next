@@ -5,7 +5,8 @@ export const SETTINGS_API_LINKS = {
 	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
 	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
-	ASSESSMENT_INVITATION: ''
+	ASSESSMENT_INVITATION: '',
+	IP_INFO: '/ipinfo'
 };
 
 export const JOB_TEMPLATES_LINKS = {

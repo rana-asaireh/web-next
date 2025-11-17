@@ -4,6 +4,7 @@ export interface IDropdownListItem {
 	_id: string;
 	name: string;
 	value?: string;
+	iso_code?: string;
 }
 
 export interface IActiveService {
@@ -303,4 +304,13 @@ export interface IUseWebsiteSettings {
 	isLoadingSettings: boolean;
 	settingsError: Error | null;
 	reValidateWebsiteSettings: () => void;
+}
+
+export interface IIpInfoData {
+	city: string;
+	country: string;
+	country_name: string;
+	loc: string;
+	org: string;
+	timezone: string;
 }
