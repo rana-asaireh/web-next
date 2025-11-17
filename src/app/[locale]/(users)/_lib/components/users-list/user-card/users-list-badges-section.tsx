@@ -9,9 +9,7 @@ const UsersListBadgesSection = ({
 	title,
 	data,
 	modalTitle,
-	noDataAvailableMessage,
-	allowBadgeClick: _allowBadgeClick,
-	onClickRole: _onClickRole
+	noDataAvailableMessage
 }: IUsersListBadgesSectionProps): ReactNode => {
 	const NoContentAvailable = () => (
 		<Alert

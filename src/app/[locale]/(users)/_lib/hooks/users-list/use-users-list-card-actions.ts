@@ -3,7 +3,6 @@ import {
 	IUser,
 	IUserActionsHookResult
 } from '@users/_lib/models/users-list.interface';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -16,8 +15,7 @@ export const useUsersListCardActions = ({
 	user: IUser;
 }): IUserActionsHookResult => {
 	const t = useTranslations('users_list');
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+
 	const [isEditModalOpen, {open: openEditModal, close: closeEditModal}] =
 		useDisclosure(false);
 
@@ -81,8 +79,6 @@ export const useUsersListCardActions = ({
 
 	return {
 		requiredPermissions,
-		hasPermission,
-		isAllowedUserTypeToPerformAction,
 		handleUserListAction,
 		getModalTranslations,
 		isEditModalOpen,

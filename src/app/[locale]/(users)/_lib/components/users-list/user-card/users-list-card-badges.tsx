@@ -1,7 +1,10 @@
 import React from 'react';
 import {Alert, Center, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
-import {IUsersListBadgesProps} from '@users/_lib/models/users-list.interface';
+import {
+	IUserBadgeItem,
+	IUsersListBadgesProps
+} from '@users/_lib/models/users-list.interface';
 import UsersListBadgesModal from '@users/_lib/components/users-list/user-card/users-list-badges-modal';
 import UsersListBadgeItem from '@users/_lib/components/users-list/user-card/users-list-badge-item';
 import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
@@ -40,8 +43,12 @@ const UsersListBadges = ({
 			<Flex gap="xs" w="100%" wrap="nowrap">
 				{dataToDisplay.map(({_id, id, ...badgeItem}) => (
 					<UsersListBadgeItem
-						key={_id ?? id ?? getChipTitle(badgeItem)}
-						item={badgeItem}
+						key={
+							_id ??
+							id ??
+							getChipTitle(badgeItem as IUserBadgeItem)
+						}
+						item={badgeItem as IUserBadgeItem}
 					/>
 				))}
 				{moreButton}

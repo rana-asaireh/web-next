@@ -4,14 +4,15 @@ import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {useUsersListCardActions} from '@users/_lib/hooks/users-list/use-users-list-card-actions';
+import useLoggedInUserPermissions from '../../../hooks/use-logged-in-user-permissions';
 import UserModal from '../user-modal';
 
 const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 	const t = useTranslations('users_list');
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const {
 		requiredPermissions,
-		hasPermission,
-		isAllowedUserTypeToPerformAction,
 		handleUserListAction,
 		isEditModalOpen,
 		closeEditModal,

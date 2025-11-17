@@ -3,6 +3,7 @@ import {
 	InputSchema,
 	ITranslations,
 	IElasticResponse,
+	IKbListCardItem,
 	ITranslatedEntity,
 	IKbListCardItem
 } from '@bloovo/web-core/ui';
@@ -53,16 +54,6 @@ export interface IUserActionsHookResult {
 		edit: string[];
 		deleteRestore: string[];
 	};
-	hasPermission: ({
-		requiredPermissions
-	}: {
-		requiredPermissions: string[];
-	}) => boolean;
-	isAllowedUserTypeToPerformAction: ({
-		userTypes
-	}: {
-		userTypes: string[];
-	}) => boolean;
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
 	isEditModalOpen: boolean;
@@ -74,12 +65,9 @@ export interface IUserActionsHookResult {
 	}) => Promise<void>;
 }
 
-export interface IUserBadgeItem {
-	_id?: string | number;
+export interface IUserBadgeItem extends ITranslatedEntity {
 	id?: string | number;
-	name?: string;
 	fixed?: boolean;
-	translations?: ITranslations;
 }
 
 export interface IUseUsersListCardBadgesOptions {
@@ -119,8 +107,6 @@ export interface IUsersListBadgesSectionProps {
 	data: IUserBadgeItem[];
 	modalTitle: string;
 	noDataAvailableMessage: string;
-	allowBadgeClick: boolean;
-	onClickRole?: (roleId: string) => void;
 }
 
 export interface IUserModalFormValues {
