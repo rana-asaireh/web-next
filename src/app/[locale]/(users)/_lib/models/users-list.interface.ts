@@ -3,7 +3,8 @@ import {
 	InputSchema,
 	ITranslations,
 	IElasticResponse,
-	ITranslatedEntity
+	ITranslatedEntity,
+	IKbListCardItem
 } from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
@@ -22,8 +23,7 @@ export interface ISettingsUserOrgStructure {
 	translations?: ITranslations;
 }
 
-export interface IUser {
-	_id: string;
+export interface IUser extends IKbListCardItem {
 	full_name: string;
 	first_name: string;
 	last_name: string;

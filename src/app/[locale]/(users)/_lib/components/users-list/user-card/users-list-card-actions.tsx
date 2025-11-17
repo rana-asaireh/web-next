@@ -26,13 +26,7 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 				item={{
 					...user,
 					canDeleted: !user?.deleted,
-					canRestore: user?.deleted,
-					type: 'User',
-					name: user.full_name,
-					translations: {
-						EN: {name: user.full_name},
-						AR: {name: user.full_name}
-					}
+					canRestore: user?.deleted
 				}}
 				itemTitle={user.full_name}
 				t={t}
