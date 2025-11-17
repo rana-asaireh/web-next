@@ -5,9 +5,9 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 
-export const getUsersListSettingsSchema = ({
+export const getUsersListFilterSettingsSchema = ({
 	t,
 	locale
 }: {
@@ -23,7 +23,7 @@ export const getUsersListSettingsSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER
+				api: USERS_APIS.GET_USERS_ROLES
 			},
 			options: ({data}) => {
 				return (data as ICategory[]).map(({_id, ...category}) => ({
@@ -41,7 +41,7 @@ export const getUsersListSettingsSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: USERS_SETTINGS_LINKS.GET_ORG_STRUCTURES_FOR_FILTER
+				api: USERS_APIS.GET_ORG_STRUCTURES
 			},
 			multiselect: true,
 			options: ({data}) => {
@@ -59,11 +59,7 @@ export const getUsersListSettingsSchema = ({
 				accordianLabel: 'accordion_status'
 			},
 			SWRConfig,
-			options: () => {
-				const statusOptions = getDefaultOptions({t});
-
-				return statusOptions;
-			}
+			options: () => getDefaultOptions({t})
 		}
 	];
 };

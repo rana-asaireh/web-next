@@ -4,7 +4,6 @@ import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {IUser} from '@users/_lib/models/users-list.interface';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
@@ -32,11 +31,11 @@ const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
 				/>
 			</Center>
 			<Box>
-				<Text size="md" fw={500} h="18" c={LAYOUT_COLORS.HEADING}>
+				<Text size="md" fw={500} h="18" c="misc.5">
 					{full_name}
 				</Text>
 				<Flex gap="xs" h="18">
-					<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+					<Text size="sm" c="misc.5">
 						{t('job_title')}
 					</Text>
 					<Text size="sm" c="misc.4">
@@ -44,7 +43,7 @@ const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
 					</Text>
 				</Flex>
 				<Flex gap="xs" h="18">
-					<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+					<Text size="sm" c="misc.5">
 						{t('email')}
 					</Text>
 					<Text size="sm" c="misc.4">
@@ -52,7 +51,7 @@ const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
 					</Text>
 				</Flex>
 				<Flex gap="xs" h="18">
-					<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+					<Text size="sm" c="misc.5">
 						{t('phone_number')}
 					</Text>
 					<Text size="sm" c="misc.4">

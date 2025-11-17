@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {useDebouncedValue} from '@mantine/hooks';
 import {useWatch} from 'react-hook-form';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseInternalCandidateParams} from '@users/_lib/models/users-list.interface';
 
 export const useInternalCandidate = ({
@@ -27,7 +27,7 @@ export const useInternalCandidate = ({
 		const checkInternalCandidate = async () => {
 			const {is_internal_candidate} = await kbFetch<{
 				is_internal_candidate: boolean;
-			}>(USERS_SETTINGS_LINKS.IS_INTERNAL_CANDIDATE, {
+			}>(USERS_APIS.IS_INTERNAL_CANDIDATE, {
 				method: 'POST',
 				payload: {email: debouncedEmail}
 			});

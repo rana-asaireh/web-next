@@ -29,7 +29,6 @@ import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
-import {IWebsiteSettings} from './models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -71,8 +70,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessVisaManagementCreate({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
 		isAllowedToAccessVisaManagementUpdate({user}),
-	[SETTINGS_ROUTES.USERS_LIST]: (
-		user: IUserFullData,
-		websiteSettings?: IWebsiteSettings
-	) => isAllowedToAccessUserList({user, websiteSettings})
+	[SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessUserList({user})
 };

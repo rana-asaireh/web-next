@@ -1,11 +1,10 @@
 'use client';
 
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 import {useUsersList} from '@users/_lib/hooks/users-list/use-users-list';
-
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {getUsersListSettingsSchema} from '@/app/[locale]/(users)/_lib/utils/users-list/users-list.settings.schema';
+import {getUsersListFilterSettingsSchema} from '@/app/[locale]/(users)/_lib/utils/users-list/users-list.schema';
 import UsersListHeaderButtons from '@users/_lib/components/users-list/user-list-header-buttons';
 import UsersListSkeleton from '@users/_lib/components/users-list/user-list-skeleton';
 import UsersListWrapper from '@users/_lib/components/users-list/users-list-wrapper';
@@ -19,18 +18,20 @@ const UsersListPage = (): React.ReactNode => {
 		settingsUsersListError
 	} = useUsersList();
 
+	const {page, totalPages, totalDocs} = settingsUsersListData || {};
+
 	return (
 		<KbPrimaryListLayout
 			headerSecondaryChildren={<UsersListHeaderButtons />}
 			isLoading={isLoadingSettingsUsersList}
-			page={settingsUsersListData?.page}
-			pages={settingsUsersListData?.totalPages}
+			page={page}
+			pages={totalPages}
 			error={settingsUsersListError}
-			totalDocs={settingsUsersListData?.totalDocs}
+			totalDocs={totalDocs}
 			numberOfRightActions={4}
 			filterSchemaProps={{
-				filterSchema: getUsersListSettingsSchema({locale, t}),
-				apiLink: USERS_SETTINGS_LINKS.GET_USERS_LIST
+				filterSchema: getUsersListFilterSettingsSchema({locale, t}),
+				apiLink: USERS_APIS.GET_USERS_LIST
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			contentLoading={<UsersListSkeleton />}

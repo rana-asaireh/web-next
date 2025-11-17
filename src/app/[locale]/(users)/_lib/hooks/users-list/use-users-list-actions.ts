@@ -9,7 +9,7 @@ import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseUsersListActions} from '@users/_lib/models/users-list.interface';
 import {getStreamableFileUrl} from '@core-adapter/_lib/utils/general';
 
@@ -52,7 +52,7 @@ export const useUsersListActions = (): IUseUsersListActions => {
 	const handleExportUsersListToExcel = async () => {
 		setIsExportUsersListToExcelLoading(true);
 		// the export api expects term instead of name which is used in the search params
-		const url = `${USERS_SETTINGS_LINKS.EXPORT_USERS_LIST_TO_EXCEL}?${queryString.replace(/name=/g, 'term=')}`;
+		const url = `${USERS_APIS.EXPORT_USERS_LIST_TO_EXCEL}?${queryString.replace(/name=/g, 'term=')}`;
 
 		const {message} = await kbFetch<{message: string}>(url, {
 			method: 'GET'
@@ -66,7 +66,7 @@ export const useUsersListActions = (): IUseUsersListActions => {
 
 	const handleDownloadTemplate = async () => {
 		setIsDownloadTemplateLoading(true);
-		const fileUrl = USERS_SETTINGS_LINKS.DOWNLOAD_USERS_TEMPLATE;
+		const fileUrl = USERS_APIS.DOWNLOAD_USERS_TEMPLATE;
 		try {
 			const {file_key}: {file_key: string} = await kbFetch<{
 				file_key: string;

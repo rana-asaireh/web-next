@@ -1,7 +1,7 @@
 import {useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {UseFormReturn} from 'react-hook-form';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 import {
 	IUserModalFormValues,
 	IUserDetailsApiResponse
@@ -20,7 +20,7 @@ export const useEditUserLoader = ({
 		const fetchUser = async () => {
 			if (!isEditMode || !userId) return;
 			const user = await kbFetch<IUserDetailsApiResponse>(
-				`${USERS_SETTINGS_LINKS.GET_USERS_LIST}/${userId}`
+				`${USERS_APIS.GET_USERS_LIST}/${userId}`
 			);
 			const extractIds = (
 				arr?: Array<{_id: string} | string>

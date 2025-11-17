@@ -8,7 +8,7 @@ import {TranslationValues, useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 
 export const useUsersListCardActions = ({
 	user
@@ -39,7 +39,7 @@ export const useUsersListCardActions = ({
 		actionType: string;
 	}) => {
 		const restore = actionType === 'restore';
-		const url = USERS_SETTINGS_LINKS.DELETE_RESTORE_USER({
+		const url = USERS_APIS.DELETE_RESTORE_USER({
 			id: user?._id,
 			restore
 		});
@@ -53,7 +53,7 @@ export const useUsersListCardActions = ({
 		});
 
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [USERS_SETTINGS_LINKS.GET_USERS_LIST]
+			keysToRevalidate: [USERS_APIS.GET_USERS_LIST]
 		});
 	};
 

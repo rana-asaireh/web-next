@@ -17,7 +17,7 @@ import {
 } from '@users/_lib/utils/users-list/user-list-import.settings';
 import {getImportUsersModalSchema} from '@users/_lib/utils/users-list/user-modal.schema';
 import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 
 export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('users_list');
@@ -43,7 +43,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			const file = fieldData?.usersFile;
 			const usersList = await parseExcelFile({file});
 			const {errors} = await kbFetch<{errors?: IImportUserError[]}>(
-				USERS_SETTINGS_LINKS.IMPORT_USERS,
+				USERS_APIS.IMPORT_USERS,
 				{
 					method: 'POST',
 					payload: usersList

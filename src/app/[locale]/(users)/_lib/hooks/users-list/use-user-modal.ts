@@ -2,7 +2,7 @@ import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useWatch} from 'react-hook-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '@users/_lib/constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
@@ -116,19 +116,19 @@ export const useUserModal = ({
 			}
 
 			if (isEditMode && userId) {
-				await kbFetch(USERS_SETTINGS_LINKS.UPDATE_USER({id: userId}), {
+				await kbFetch(USERS_APIS.UPDATE_USER({id: userId}), {
 					method: 'PUT',
 					payload
 				});
 			} else {
-				await kbFetch(USERS_SETTINGS_LINKS.CREATE_USER, {
+				await kbFetch(USERS_APIS.CREATE_USER, {
 					method: 'POST',
 					payload
 				});
 			}
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [USERS_SETTINGS_LINKS.GET_USERS_LIST]
+				keysToRevalidate: [USERS_APIS.GET_USERS_LIST]
 			});
 			onSuccess?.();
 		} catch (e) {

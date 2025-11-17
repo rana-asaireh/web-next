@@ -6,7 +6,7 @@ import {
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {USERS_SETTINGS_LINKS} from '../../constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 
 export const getUserModalBaseSchema = ({
 	t,
@@ -70,7 +70,7 @@ export const getUserModalBaseSchema = ({
 			multiselect: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER,
+				api: USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
 			options: ({data}) =>
@@ -97,7 +97,7 @@ export const getUserModalBaseSchema = ({
 			multiselect: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: USERS_SETTINGS_LINKS.GET_ORG_STRUCTURES_FOR_FILTER,
+				api: USERS_APIS.GET_ORG_STRUCTURES,
 				searchTermKey: 'name'
 			},
 			options: ({data}) =>
@@ -173,7 +173,7 @@ export const getDelegationFormSchema = ({
 			searchable: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: `${USERS_SETTINGS_LINKS.GET_USERS_LIST}?status=active`,
+				api: `${USERS_APIS.GET_USERS_LIST}?status=active`,
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>
@@ -196,7 +196,7 @@ export const getDelegationFormSchema = ({
 			multiselect: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: USERS_SETTINGS_LINKS.GET_USERS_ROLES_FOR_FILTER,
+				api: USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>

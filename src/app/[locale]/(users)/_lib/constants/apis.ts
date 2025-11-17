@@ -27,10 +27,10 @@ export const CURRENT_USER_APIS = {
 		`/users/${userId}/logout-user-session`
 };
 
-export const USERS_SETTINGS_LINKS = {
+export const USERS_APIS = {
 	GET_USERS_LIST: '/admins',
-	GET_USERS_ROLES_FOR_FILTER: '/roles?sort=fixed:-1',
-	GET_ORG_STRUCTURES_FOR_FILTER: '/org-structures/current-user',
+	GET_USERS_ROLES: '/roles?sort=fixed:-1',
+	GET_ORG_STRUCTURES: '/org-structures/current-user',
 	EXPORT_USERS_LIST_TO_EXCEL: '/admins/export',
 	CREATE_USER: '/admins',
 	UPDATE_USER: ({id}: {id: string}): string => `/admins/${id}`,

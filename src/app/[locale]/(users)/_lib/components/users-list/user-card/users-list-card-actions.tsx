@@ -1,7 +1,6 @@
 import React, {ReactNode} from 'react';
 import {IUser} from '@users/_lib/models/users-list.interface';
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {useUsersListCardActions} from '@users/_lib/hooks/users-list/use-users-list-card-actions';
@@ -14,7 +13,6 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
 		handleUserListAction,
-		getModalTranslations,
 		isEditModalOpen,
 		closeEditModal,
 		handleClickDeleteOrRestore
@@ -36,7 +34,8 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 						AR: {name: user.full_name}
 					}
 				}}
-				t={getModalTranslations as ITranslateFunction}
+				itemTitle={user.full_name}
+				t={t}
 				onClickDeleteButton={({actionType, item: _item}) =>
 					handleClickDeleteOrRestore({actionType})
 				}
@@ -48,7 +47,6 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 					isAllowedUserTypeToPerformAction
 				}
 				actionsModalSchema={{
-					closeIcon: true,
 					footer: (props) => (
 						<KbModalFooter
 							{...props}

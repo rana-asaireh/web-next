@@ -8,9 +8,8 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 const UsersListBadgesSection = ({
 	title,
 	data,
-	variant,
+	modalTitle,
 	noDataAvailableMessage,
-	// TODO add functionality to handle badge click(will used in action ticket feature)
 	allowBadgeClick: _allowBadgeClick,
 	onClickRole: _onClickRole
 }: IUsersListBadgesSectionProps): ReactNode => {
@@ -37,7 +36,7 @@ const UsersListBadgesSection = ({
 				{!data?.length ? (
 					<NoContentAvailable />
 				) : (
-					<UsersListBadges data={data} variant={variant} />
+					<UsersListBadges data={data} modalTitle={modalTitle} />
 				)}
 			</Box>
 		</Stack>

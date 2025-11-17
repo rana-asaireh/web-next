@@ -1,13 +1,15 @@
 import React from 'react';
 import {Alert, Center} from '@mantine/core';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
 import {IUserBadgeItemProps} from '@users/_lib/models/users-list.interface';
 
 const UsersListBadgeItem = ({
 	item,
-	getChipTitle,
 	isRenderedInModal = false
 }: IUserBadgeItemProps): React.ReactElement => {
+	const {getChipTitle} = useUsersListCardBadges({data: [item]});
+
 	return (
 		<Alert
 			color="primary"
