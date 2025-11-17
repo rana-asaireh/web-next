@@ -36,7 +36,6 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 		subMenuActiveColor
 	} = getActiveSideMenuLink({
 		isActive: isActive,
-		isOpenNav: isDropdownOpen,
 		depth,
 		primaryColor
 	});
@@ -60,7 +59,7 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 					</Text>
 				}
 				disableRightSectionRotation
-				active={isDropdownOpen || isActive}
+				active={subItems?.length ? false : isDropdownOpen || isActive}
 				c={subMenuActiveColor}
 				className={classes.subLink}
 				fw={activeFontWeight}
