@@ -165,14 +165,69 @@
 				}
 			}
 		},
-		{
-			"key": "branding_theme_settings",
+        {
+            "key": "branding_theme_settings",
+            "translations": {
+                "AR": {
+                    "name": "إعدادات العلامة التجارية"
+                },
+                "EN": {
+                    "name": "Branding Theme Settings"
+                }
+            }
+        },
+			{
+			"key": "input_builder",
 			"translations": {
 				"AR": {
-					"name": "إعدادات العلامة التجارية"
+					"name": "منشئ الإدخال"
 				},
 				"EN": {
-					"name": "Branding Theme Settings"
+					"name": "Input Builder"
+				}
+			}
+		},
+         {
+            "key": "lookups",
+            "translations": {
+                "AR": {
+                    "name": "القيم المنسدلة"
+                },
+                "EN": {
+                    "name": "Lookups"
+                }
+            }
+        },
+        {
+            "key": "countries_lookups",
+            "translations": {
+                "AR": {
+                    "name": "قيم الدولة المنسدلة"
+                },
+                "EN": {
+                    "name": "Countries Lookups"
+                }
+            }
+        },
+        {
+            "key": "cities_universities_lookups",
+            "translations": {
+                "AR": {
+                    "name": "قيم المدن والجامعات المنسدلة"
+                },
+                "EN": {
+                    "name": "Cities & Universities Lookups"
+                }
+            }
+      },
+		{
+			"key": "visa_management",
+			"translations": {
+				"AR": {
+					"name": "إدارة التأشيرات"
+				},
+				"EN": {
+					"name": "Visa Management"
 				}
 			}
 		},

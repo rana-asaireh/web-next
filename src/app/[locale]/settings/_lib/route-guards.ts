@@ -3,29 +3,31 @@ import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_gu
 import {
 	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
-	LOOKUPS,
-	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/gaurd';
+import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
-import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/gaurd';
-import {isAllowedToAccessLocationsSettings} from '@settings/locations/list/_guards/gaurd';
-import {isAllowedToAccessEditOfferLettersSettings} from '@settings/offer-letters/edit-offer-letter/[offerLetterId]/_guards/gaurd';
-import {isAllowedToAccessOfferLettersSettings} from '@settings/offer-letters/list/_guards/gaurd';
-import {isAllowedToAccessAddOfferLettersSettings} from '@settings/offer-letters/add-offer-letter/_guards/gaurd';
-import {isAllowedToAccessPasswordAndSecurity} from '@settings/security/_guards/gaurd';
-import {isAllowedToAccessThemeSettings} from '@settings/branding-theme/logo-and-theme/_guards/guard';
+import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
+import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
 import {isAllowedToAccessUsersGroupSettings} from '@/app/[locale]/settings/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessReminders} from '@settings/reminders/_guards/guard';
-import {isAllowedToAccessDynamicDocumentsList} from '@settings/dynamic-documents/list/_guards/gaurd';
-import {isAllowedToAccessCreateDynamicDocument} from '@settings/dynamic-documents/create/_guards/gaurd';
-import {isAllowedToAccessUpdateDynamicDocument} from '@settings/dynamic-documents/update/_guards/gaurd';
-import {isAllowedToAccessRoles} from '@settings/roles/_guards/guard';
+import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
+import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/list/_guards/gaurd';
+import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/create/_guards/gaurd';
+import {isAllowedToAccessVisaManagementList} from '@settings/(main-layout-with-side-navigation)/visa-management/_guards/guard';
+import {isAllowedToAccessVisaManagementCreate} from '@settings/(main-layout-with-side-navigation)/visa-management/create/_guards/guard';
+import {isAllowedToAccessVisaManagementUpdate} from '@settings/(main-layout-with-side-navigation)/visa-management/update/[id]/_guards/guard';
+import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
+import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
+import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
+import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
+import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
+import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
+import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -36,15 +38,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessEditJobTemplateSettings({user}),
 	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) =>
 		isAllowedToAccessNewJobTemplateSettings({user}),
-	[LOOKUPS.LOCATIONS]: (user: IUserFullData) =>
-		isAllowedToAccessLocationsSettings({user}),
-	'/settings/offer-letters/edit-offer-letter/[offerLetterId]': (
-		user: IUserFullData
-	) => isAllowedToAccessEditOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS]: (user: IUserFullData) =>
-		isAllowedToAccessOfferLettersSettings({user}),
-	[OFFER_SETTINGS_ROUTES.ADD_OFFER_LETTER]: (user: IUserFullData) =>
-		isAllowedToAccessAddOfferLettersSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
@@ -53,6 +46,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoles({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
+	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
+		isAllowedToAccessWebsiteSocialMediaSettings({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessDynamicDocumentsList({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
@@ -60,6 +55,16 @@ export const SETTINGS_GUARDS: IGuards = {
 	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
+	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessCreateQuestionBuilder({user}),
+	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
+		isAllowedToAccessLookupsSettings({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementList({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementCreate({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementUpdate({user}),
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
 		isAllowedToAccessUsersGroupSettings({user})
 };
