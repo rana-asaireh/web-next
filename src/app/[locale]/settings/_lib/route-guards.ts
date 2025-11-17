@@ -13,7 +13,7 @@ import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/lis
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
 import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
-import {isAllowedToAccessUsersGroupSettings} from '@/app/[locale]/settings/users/users-group/_guards/guard';
+import {isAllowedToAccessUsersGroupSettings} from '@settings/(main-layout-with-side-navigation)/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/list/_guards/gaurd';
