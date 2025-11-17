@@ -22,6 +22,7 @@ import {isAllowedToAccessVisaManagementCreate} from '@settings/(main-layout-with
 import {isAllowedToAccessVisaManagementUpdate} from '@settings/(main-layout-with-side-navigation)/visa-management/update/[id]/_guards/guard';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
+import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
@@ -47,6 +48,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoles({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
+	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
+		isAllowedToAccessWebsiteSocialMediaSettings({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessDynamicDocumentsList({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
