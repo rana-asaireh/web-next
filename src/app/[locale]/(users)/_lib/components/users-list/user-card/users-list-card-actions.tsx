@@ -56,11 +56,13 @@ const UsersListCardActions = ({user}: {user: IUser}): ReactNode => {
 					size: 'md'
 				}}
 			/>
-			<UserModal
-				opened={isEditModalOpen}
-				onClose={closeEditModal}
-				userId={user._id}
-			/>
+			{isEditModalOpen && (
+				<UserModal
+					opened={isEditModalOpen}
+					onClose={closeEditModal}
+					userId={user._id}
+				/>
+			)}
 		</>
 	);
 };

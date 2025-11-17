@@ -91,11 +91,18 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 					/>
 				</KbProtected>
 			</Flex>
-			<UserModal opened={isUserModalOpened} onClose={closeUserModal} />
-			<ImportUsersModal
-				opened={isImportModalOpened}
-				onClose={closeImportModal}
-			/>
+			{isUserModalOpened && (
+				<UserModal
+					opened={isUserModalOpened}
+					onClose={closeUserModal}
+				/>
+			)}
+			{isImportModalOpened && (
+				<ImportUsersModal
+					opened={isImportModalOpened}
+					onClose={closeImportModal}
+				/>
+			)}
 		</>
 	);
 };
