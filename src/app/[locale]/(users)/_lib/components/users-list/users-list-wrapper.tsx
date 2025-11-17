@@ -4,7 +4,7 @@ import {SimpleGrid} from '@mantine/core';
 import {
 	IUser,
 	ISettingsUsersListResponse
-} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+} from '@users/_lib/models/users-list.interface';
 import UsersListCard from './users-list-card';
 
 const UsersListWrapper = ({
@@ -12,12 +12,7 @@ const UsersListWrapper = ({
 }: {
 	usersListData?: ISettingsUsersListResponse;
 }): React.ReactNode => {
-	const {docs: usersDocs} = usersListData || {
-		docs: [],
-		totalPages: 0,
-		page: 1,
-		totalDocs: 0
-	};
+	const {docs: usersDocs} = usersListData || {};
 
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">

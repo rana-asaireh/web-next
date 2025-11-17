@@ -1,14 +1,14 @@
 import React from 'react';
 import {Alert, Center, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
-import {IUsersListBadgesProps} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
-import UsersListBadgesModal from './users-list-badges-modal';
-import UsersListBadgeItem from './users-list-badge-item';
-import {useUsersListCardBadges} from '../../../hooks/users-list/use-users-list-card-badges';
+import {IUsersListBadgesProps} from '@users/_lib/models/users-list.interface';
+import UsersListBadgesModal from '@users/_lib/components/users-list/user-card/users-list-badges-modal';
+import UsersListBadgeItem from '@users/_lib/components/users-list/user-card/users-list-badge-item';
+import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
 
 const UsersListBadges = ({
 	data,
-	variant
+	modalTitle
 }: IUsersListBadgesProps): React.ReactElement => {
 	const theme = useMantineTheme();
 	const {
@@ -16,11 +16,9 @@ const UsersListBadges = ({
 		hasMore,
 		getChipTitle,
 		showViewDetailsModal,
-		setShowViewDetailsModal,
 		openViewDetails,
-		closeViewDetails,
-		modalTitle
-	} = useUsersListCardBadges({data, variant});
+		closeViewDetails
+	} = useUsersListCardBadges({data});
 
 	const moreButton = hasMore && (
 		<Alert
@@ -29,6 +27,7 @@ const UsersListBadges = ({
 			p="xs"
 			miw="25%"
 			onClick={openViewDetails}
+			className="cursor-pointer"
 		>
 			<Center w="100%">
 				<IconDots color={theme.colors.primary[6]} size={20} />
@@ -43,18 +42,16 @@ const UsersListBadges = ({
 					<UsersListBadgeItem
 						key={_id ?? id ?? getChipTitle(badgeItem)}
 						item={badgeItem}
-						getChipTitle={getChipTitle}
 					/>
 				))}
 				{moreButton}
 			</Flex>
 			<UsersListBadgesModal
 				opened={showViewDetailsModal}
-				setOpened={setShowViewDetailsModal}
+				setOpened={openViewDetails}
 				onClose={closeViewDetails}
 				title={modalTitle}
 				data={data}
-				getChipTitle={getChipTitle}
 			/>
 		</>
 	);

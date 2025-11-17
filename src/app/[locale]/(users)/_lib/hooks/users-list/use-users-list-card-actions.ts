@@ -2,7 +2,7 @@ import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.us
 import {
 	IUser,
 	IUserActionsHookResult
-} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+} from '@users/_lib/models/users-list.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 export const useUsersListCardActions = ({
