@@ -51,6 +51,9 @@ const UserModal = ({
 	});
 
 	const title = isEditMode ? t('update_user_details') : t('create_new_user');
+	const submitLabel = isEditMode
+		? t('update_button_label')
+		: t('create_button_label');
 
 	return (
 		<KbModal
@@ -62,7 +65,7 @@ const UserModal = ({
 			modalSchema={{
 				title,
 				type: 'submit',
-				submitLabel: t('create_button_label'),
+				submitLabel,
 				closeLabel: t('close_button_label'),
 				closeIcon: true
 			}}
