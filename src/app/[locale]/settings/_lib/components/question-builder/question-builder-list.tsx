@@ -16,13 +16,13 @@ const QuestionBuilderList = (): React.ReactElement => {
 		questionBuilderListError
 	} = useQuestionBuilderList();
 
-	const {onClickAddButton} = useQuestionBuilderCardActions();
+	const {onClickCreateButton} = useQuestionBuilderCardActions();
 
 	return (
 		<KbPrimaryListLayout
 			headerSecondaryChildren={
 				<QuestionBuilderHeaderButtons
-					onClickAddButton={onClickAddButton}
+					onClickCreateButton={onClickCreateButton}
 				/>
 			}
 			isLoading={isLoadingQuestionBuilderList}

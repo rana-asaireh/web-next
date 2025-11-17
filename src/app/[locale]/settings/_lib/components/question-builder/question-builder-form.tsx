@@ -16,12 +16,12 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/question-builder/question-builder-schema';
-import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder/question-builder.util';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 	questionsData
@@ -32,15 +32,14 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 		inputSchema: [...getQuestionsBuilderValidationsSchema()],
 		defaultValues: questionsData
 			? questionsData
-			: {questions: [DEFAULT_QUESTION]}, // Use loaded data or default
+			: {questions: [{type: InputBuilderTypes.TEXT_INPUT}]}, // Use loaded data or default
 		shouldUnregister: true
 	});
 
 	const {
-		onIncrement,
+		addNewQuestion,
 		handleSubmit,
 		removeForm,
-		onDecrement,
 		questionsFields,
 		isLoading
 	} = useQuestionBuilderForm({methods, questionsGroupId: questionsData?._id});
@@ -70,7 +69,7 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 						top="var(--app-shell-header-height)"
 						h={{
 							base: 'auto',
-							md: 'calc(100vh - var(--app-shell-header-height) - var(--app-shell-header-offset) - 66px)'
+							md: 'calc(100dvh - var(--app-shell-header-height) * 2 -  var(--app-shell-header-offset)* 2)'
 						}}
 					>
 						<QuestionBuilderNameInputSection
@@ -80,9 +79,8 @@ const QuestionBuilderForm: React.FC<{questionsData?: IQuestionBuilder}> = ({
 					<Grid.Col span={{base: 12, md: 8}}>
 						<QuestionBuilderQuestionsSection
 							control={methods.control}
-							onIncrement={onIncrement}
+							addNewQuestion={addNewQuestion}
 							removeForm={removeForm}
-							onDecrement={onDecrement}
 							questionsFields={questionsFields}
 						/>
 						<Flex mt="md" justify="flex-end">

@@ -9,7 +9,7 @@ import {IconPlus} from '@tabler/icons-react';
 import {IQuestionBuilderHeaderButtonsProps} from '@settings/_lib/models/question-builder/question-builder.interface';
 
 const QuestionBuilderHeaderButtons = ({
-	onClickAddButton
+	onClickCreateButton
 }: IQuestionBuilderHeaderButtonsProps): React.ReactNode => {
 	const t = useTranslations('question_builder');
 
@@ -32,11 +32,10 @@ const QuestionBuilderHeaderButtons = ({
 				<KbButton
 					schema={{
 						label: t('add_new_button'),
-						fullWidth: true,
 						leftSection: <IconPlus size={20} stroke={2} />,
 						size: 'lg'
 					}}
-					onClick={onClickAddButton}
+					onClick={onClickCreateButton}
 				/>
 			</Box>
 		</Flex>

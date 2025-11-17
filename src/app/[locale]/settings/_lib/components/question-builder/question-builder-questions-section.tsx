@@ -10,11 +10,10 @@ import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const QuestionBuilderQuestionsSection = ({
-	onIncrement,
+	addNewQuestion,
 	removeForm,
 	questionsFields,
-	control,
-	onDecrement
+	control
 }: IQuestionBuilderQuestionsSectionProps) => {
 	const t = useTranslations('question_builder');
 
@@ -30,8 +29,8 @@ const QuestionBuilderQuestionsSection = ({
 			</Box>
 			<QuestionBuilderCounterSection
 				value={questionsFields.length}
-				onIncrement={onIncrement}
-				onDecrement={onDecrement}
+				addNewQuestion={addNewQuestion}
+				removeForm={removeForm}
 			/>
 			{questionsFields.map((field, index) => {
 				const {id, ...restField} = field as IInputBuilderData & {

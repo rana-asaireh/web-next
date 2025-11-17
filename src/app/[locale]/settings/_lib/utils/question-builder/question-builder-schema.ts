@@ -128,7 +128,7 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 	};
 };
 
-export const getNameInputSchema = ({
+export const getQuestionBuilderNameInputSchema = ({
 	t
 }: {
 	t: ITranslateFunction;

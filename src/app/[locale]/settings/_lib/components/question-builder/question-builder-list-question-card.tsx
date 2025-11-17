@@ -1,35 +1,32 @@
 import {Flex, SimpleGrid, Stack, Text} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {
-	KbCardActionButton,
-	KbGradientCard,
-	KbTruncatedText
-} from '@bloovo/web-core/ui';
-import {IconPencilMinus, IconTrash, IconRestore} from '@tabler/icons-react';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbGradientCard, KbTruncatedText} from '@bloovo/web-core/ui';
 import {useLocale, useTranslations} from 'next-intl';
 import {IQuestionBuilderListQuestionCardProps} from '@settings/_lib/models/question-builder/question-builder.interface';
 import {formatDate} from '@bloovo/web-core/utils';
-import QuestionBuilderDeleteRestoreModal from './question-builder-delete-restore-modal';
-import {useQuestionBuilderDeleteRestoreModal} from '@settings/_lib/hooks/question-builder/use-question-builder-delete-restore-modal';
-import {useQuestionBuilderCardActions} from '@settings/_lib/hooks/question-builder/use-question-builder-actions';
-import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
+import {useQuestionBuilderCardActions} from '@settings/_lib/hooks/question-builder/use-question-builder-actions';
+import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
 const QuestionBuilderListQuestionCard: React.FC<
 	IQuestionBuilderListQuestionCardProps
 > = ({questionBuilderData}) => {
 	const t = useTranslations('question_builder');
 	const locale = useLocale();
-	const {created_at, questions, _id, name, deleted} = questionBuilderData;
+	const {created_at, questions, name, deleted} = questionBuilderData;
 	const questionsCount = questions.length;
 	const formattedCreatedAt = formatDate({dateString: created_at, locale});
-	const {onClickDelete, onClickEdit, isLoading} =
-		useQuestionBuilderCardActions();
-	const {openModal, closeModal, handleConfirm, isOpen} =
-		useQuestionBuilderDeleteRestoreModal({
-			onConfirm: onClickDelete
-		});
+	const {onClickDelete, onClickEdit} = useQuestionBuilderCardActions();
+
+	const requiredPermissions = {
+		add: [],
+		edit:
+			QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder()
+				.requiredPermissions || [],
+		deleteRestore:
+			QUESTIONS_BUILDER_PERMISSIONS.canDeleteQuestionsBuilder()
+				.requiredPermissions || []
+	};
 
 	return (
 		<KbListPrimaryCard>
@@ -46,35 +43,25 @@ const QuestionBuilderListQuestionCard: React.FC<
 					<Text size="xs">
 						{t('created_on', {date: formattedCreatedAt})}
 					</Text>
-					<Flex gap="sm">
-						{!deleted && (
-							<KbProtected
-								{...QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder()}
-							>
-								<KbCardActionButton
-									icon={IconPencilMinus}
-									radius="md"
-									wrapperSize="2.2rem"
-									color={LAYOUT_COLORS.HEADING}
-									onClick={() => onClickEdit({id: _id})}
-								/>
-							</KbProtected>
-						)}
-						<KbProtected
-							{...QUESTIONS_BUILDER_PERMISSIONS.canDeleteQuestionsBuilder()}
-						>
-							<KbCardActionButton
-								icon={deleted ? IconRestore : IconTrash}
-								wrapperSize="2.2rem"
-								radius="md"
-								color={
-									deleted
-										? LAYOUT_COLORS.HEADING
-										: LAYOUT_COLORS.DANGER_COLOR
-								}
-								onClick={openModal}
-							/>
-						</KbProtected>
+					<Flex>
+						<KbListSecondaryCardActions
+							requiredPermissions={requiredPermissions}
+							item={{
+								...questionBuilderData,
+								canDeleted: !deleted,
+								canRestore: !!deleted,
+								canEdit: true,
+								translations: {},
+								type: ''
+							}}
+							itemTitle={name}
+							allowedUserTypes={[]}
+							t={t}
+							onClickDeleteButton={onClickDelete}
+							onClickEditButton={({item}) =>
+								onClickEdit({id: item._id})
+							}
+						/>
 					</Flex>
 				</Stack>
 				<Flex justify="flex-end">
@@ -88,14 +75,6 @@ const QuestionBuilderListQuestionCard: React.FC<
 					</Stack>
 				</Flex>
 			</SimpleGrid>
-
-			<QuestionBuilderDeleteRestoreModal
-				opened={isOpen}
-				isLoading={isLoading}
-				onClose={closeModal}
-				onConfirm={handleConfirm}
-				questionBuilderData={questionBuilderData}
-			/>
 		</KbListPrimaryCard>
 	);
 };

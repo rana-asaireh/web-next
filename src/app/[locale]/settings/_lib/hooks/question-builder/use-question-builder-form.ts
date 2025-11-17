@@ -5,7 +5,6 @@ import {
 	IQuestionBuilderFormData,
 	IUseQuestionBuilderFormReturn
 } from '@settings/_lib/models/question-builder/question-builder.interface';
-import {DEFAULT_QUESTION} from '@settings/_lib/constants/question-builder.constants';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {QUESTION_BUILDER_API} from '@settings/_lib/constants/api';
 import {Errors} from '@bloovo/web-core/models';
@@ -13,8 +12,10 @@ import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
-import {QUESTION_BUILDER_ROUTES} from '../../constants/routes.constants';
-import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
+import {QUESTION_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 
 /**
  * useQuestionBuilderForm
@@ -58,19 +59,8 @@ export const useQuestionBuilderForm = ({
 	};
 
 	// Handle incrementing questions count
-	const onIncrement = useDebouncedCallback(
-		({incrementHandler}: {incrementHandler: () => void}) => {
-			append(DEFAULT_QUESTION);
-			incrementHandler();
-		},
-		200
-	);
-
-	// Handle decrementing questions count
-	const onDecrement = useDebouncedCallback(() => {
-		if (fields.length > 1) {
-			remove(fields.length - 1);
-		}
+	const addNewQuestion = useDebouncedCallback(() => {
+		append({type: InputBuilderTypes.TEXT_INPUT} as IInputBuilderData);
 	}, 200);
 
 	const handleSubmit = async ({formValues}: {formValues: FieldValues}) => {
@@ -103,8 +93,7 @@ export const useQuestionBuilderForm = ({
 	};
 
 	return {
-		onIncrement,
-		onDecrement,
+		addNewQuestion,
 		questionsFields: fields,
 		isLoading,
 		handleSubmit,

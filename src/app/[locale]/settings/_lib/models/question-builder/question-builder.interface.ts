@@ -1,4 +1,4 @@
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {Control, FieldValues, UseFieldArrayRemove} from 'react-hook-form';
 import {
@@ -18,8 +18,7 @@ export interface IQuestionBuilderFormData {
  * Interface for the question builder form hook return type
  */
 export interface IUseQuestionBuilderFormReturn {
-	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
-	onDecrement: () => void;
+	addNewQuestion: () => void;
 	handleSubmit: ({formValues}: {formValues: FieldValues}) => Promise<void>;
 	removeForm: UseFieldArrayRemove;
 	questionsFields: Array<{id: string}>;
@@ -27,8 +26,7 @@ export interface IUseQuestionBuilderFormReturn {
 }
 
 export interface IQuestionBuilderQuestionsSectionProps {
-	onIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
-	onDecrement: () => void;
+	addNewQuestion: () => void;
 	removeForm: UseFieldArrayRemove;
 	questionsFields: Array<{id: string}>;
 	control: Control<IQuestionBuilderFormData>;
@@ -105,14 +103,8 @@ export interface IQuestionBuilderFormFormattedPayload
 
 export interface IQuestionBuilderCounterSectionProps {
 	value: number;
-	onIncrement: ({
-		value,
-		incrementHandler
-	}: {
-		value: number;
-		incrementHandler: () => void;
-	}) => void;
-	onDecrement: () => void;
+	addNewQuestion: () => void;
+	removeForm: UseFieldArrayRemove;
 }
 
 export interface IQuestionBuilderListQuestionCardProps {
@@ -147,63 +139,18 @@ export interface IUseQuestionBuilderList {
 export interface IUseQuestionBuilderActions {
 	onClickEdit: ({id}: {id: string}) => void;
 	onClickDelete: ({
-		id,
-		restore,
-		questionBuilderName
+		actionType,
+		item
 	}: {
-		id: string;
-		restore: boolean;
-		questionBuilderName: string;
-	}) => void;
-	onClickAddButton: () => void;
+		actionType: string;
+		item: IKbListCardItem;
+	}) => Promise<void>;
+	onClickCreateButton: () => void;
 	isLoading: boolean;
 }
 
 export interface IQuestionBuilderHeaderButtonsProps {
-	onClickAddButton: () => void;
-}
-
-export interface IQuestionBuilderDeleteRestoreModalProps {
-	opened: boolean;
-	onClose: () => void;
-	onConfirm: ({
-		id,
-		restore,
-		questionBuilderName
-	}: {
-		id: string;
-		restore: boolean;
-		questionBuilderName: string;
-	}) => void;
-	questionBuilderData: IQuestionBuilder;
-	isLoading: boolean;
-}
-
-export interface IUseQuestionBuilderDeleteRestoreModalProps {
-	onConfirm: ({
-		id,
-		restore,
-		questionBuilderName
-	}: {
-		id: string;
-		restore: boolean;
-		questionBuilderName: string;
-	}) => void;
-}
-
-export interface IUseQuestionBuilderDeleteRestoreModalReturn {
-	isOpen: boolean;
-	openModal: () => void;
-	closeModal: () => void;
-	handleConfirm: ({
-		id,
-		restore,
-		questionBuilderName
-	}: {
-		id: string;
-		restore: boolean;
-		questionBuilderName: string;
-	}) => void;
+	onClickCreateButton: () => void;
 }
 
 export interface IQuestionBuilderDeleteInputBuilderModalProps {
