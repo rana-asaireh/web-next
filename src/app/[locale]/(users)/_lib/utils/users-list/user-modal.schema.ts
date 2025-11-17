@@ -156,10 +156,12 @@ export const getDelegationToggleSchema = ({
 
 export const getDelegationFormSchema = ({
 	t,
-	isNotSpecified = false
+	isNotSpecified = false,
+	selectedUserRoles = []
 }: {
 	t: ITranslateFunction;
 	isNotSpecified?: boolean;
+	selectedUserRoles?: string[];
 }): InputSchema[] => {
 	type IOptionItem = {_id: string; name?: string; full_name?: string};
 
@@ -199,14 +201,24 @@ export const getDelegationFormSchema = ({
 				api: USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
-			options: ({data}: {data?: unknown}) =>
-				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(item: IOptionItem) => ({
-						id: item?._id,
-						value: item?._id,
-						label: item?.name || item?.full_name || item?._id
-					})
-				),
+			options: ({data}: {data?: unknown}) => {
+				const allRoles = Array.isArray(data)
+					? (data as IOptionItem[])
+					: [];
+				// Filter roles to only include those selected by the user
+				const filteredRoles =
+					selectedUserRoles.length > 0
+						? allRoles.filter((item) =>
+							selectedUserRoles.includes(item._id)
+						)
+						: allRoles;
+
+				return filteredRoles.map((item: IOptionItem) => ({
+					id: item?._id,
+					value: item?._id,
+					label: item?.name || item?.full_name || item?._id
+				}));
+			},
 			validations: [{rule: 'required'}]
 		},
 		{

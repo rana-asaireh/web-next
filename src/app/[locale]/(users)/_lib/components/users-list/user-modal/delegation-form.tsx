@@ -12,7 +12,13 @@ export function DelegationForm({
 	isGrantedUsersListType?: boolean;
 	delegationFormSchema: InputSchema[];
 }): ReactNode {
-	if (!isDelegated || isGrantedUsersListType) return null;
+	if (!isDelegated || isGrantedUsersListType) {
+		return null;
+	}
+
+	if (!delegationFormSchema || delegationFormSchema.length === 0) {
+		return null;
+	}
 
 	return (
 		<>
