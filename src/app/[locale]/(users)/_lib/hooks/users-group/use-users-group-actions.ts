@@ -1,16 +1,13 @@
 import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {USERS_GROUP_APIS} from '@users/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {IUseUserGroupActionsReturn} from '@users/_lib/models/users-group/users-group.interface';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {useError} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing user group actions like create, update, delete, and restore.
@@ -29,6 +26,7 @@ export const useUserGroupActions = ({
 }): IUseUserGroupActionsReturn => {
 	const t = useTranslations('users_group');
 	const [isSubmittingUserGroup, setIsSubmittingUserGroup] = useState(false);
+	const {setErrors} = useError();
 
 	const usersGroupActions = () => {
 		return {
@@ -101,10 +99,7 @@ export const useUserGroupActions = ({
 			// optional because on edit/delete theres inner modal in webcore
 			closeModal?.();
 		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
+			setErrors(error as Errors);
 		} finally {
 			setIsSubmittingUserGroup(false);
 		}

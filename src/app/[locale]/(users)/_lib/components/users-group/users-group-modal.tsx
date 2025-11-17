@@ -9,6 +9,7 @@ import {
 	getUsersGroupInputSchema
 } from '@users/_lib/utils/users-group/users-group';
 import {IUserGroupModalProps} from '@users/_lib/models/users-group/users-group.interface';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 export const UserGroupModal = ({
 	modalState,
@@ -39,7 +40,7 @@ export const UserGroupModal = ({
 			opened={isUserGroupModalOpen}
 			setOpened={onClose}
 			onCloseModal={onClose}
-			onSubmitClick={methods.handleSubmit(onSubmit)}
+			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoading}
 		>
 			<UserGroupForm methods={methods} />
