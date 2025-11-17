@@ -1,7 +1,6 @@
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 /**
  * Checks if the user is allowed to access user list page based on path and user type and permission.
@@ -10,19 +9,14 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
  */
 
 export const isAllowedToAccessUserList = ({
-	user,
-	websiteSettings
+	user
 }: {
 	user: IUserFullData;
-	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 	const {isVisible, requiredPermissions} =
-		SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-			user,
-			websiteSettings: websiteSettings ?? ({} as IWebsiteSettings)
-		});
+		SETTINGS_USERS_PERMISSIONS.canViewUsersListPage();
 
 	return (
 		isVisible ||

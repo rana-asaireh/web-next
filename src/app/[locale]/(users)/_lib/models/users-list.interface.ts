@@ -1,6 +1,5 @@
 import {Errors} from '@bloovo/web-core/models';
 import {ITranslations} from '@bloovo/web-core/ui';
-import {TranslationValues} from 'next-intl';
 
 export interface ISettingsUserRole {
 	_id: string;
@@ -64,7 +63,6 @@ export interface IUserActionsHookResult {
 		userTypes: string[];
 	}) => boolean;
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
 
 export type TUsersListBadgesVariant = 'roles' | 'org_structures';

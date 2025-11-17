@@ -4,14 +4,12 @@ import {
 	IUserActionsHookResult
 } from '@/app/[locale]/(users)/_lib/models/users-list.interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {TranslationValues, useTranslations} from 'next-intl';
 
 export const useUsersListCardActions = ({
-	user
+	user: _user
 }: {
 	user: IUser;
 }): IUserActionsHookResult => {
-	const t = useTranslations('users_list');
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
@@ -35,25 +33,10 @@ export const useUsersListCardActions = ({
 		// TODO: Implement the action
 	};
 
-	const getModalTranslations = (key: string, values?: TranslationValues) => {
-		const overrides: Record<string, () => string> = {
-			delete_content: () =>
-				t('delete_content', {fullName: user.full_name}),
-			restore_content: () =>
-				t('restore_content', {fullName: user.full_name})
-		};
-
-		return (
-			overrides[key]?.() ??
-			t(key as never, values as {[key: string]: string})
-		);
-	};
-
 	return {
 		requiredPermissions,
 		hasPermission,
 		isAllowedUserTypeToPerformAction,
-		handleUserListAction,
-		getModalTranslations
+		handleUserListAction
 	};
 };
