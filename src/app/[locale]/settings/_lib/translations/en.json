@@ -712,7 +712,8 @@
 		"update_role": "Update User Role",
 		"jobApplication_can_manage_on_hold": "Job Application - Can Manage On Hold",
 		"jobPost_cancel_job_during_approval": "Job Post - Cancel Job During Approval",
-		"jobPost_eligible_candidates": "Job Post - Eligible Candidates"
+		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
+		"jobOffer_show_selected_documents":"Job Offer - Show Selected Documents"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
