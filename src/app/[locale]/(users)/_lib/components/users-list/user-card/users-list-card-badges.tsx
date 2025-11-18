@@ -21,7 +21,6 @@ const UsersListBadges = ({
 					<KbBadge
 						key={_id}
 						title={getChipTitle(badgeItem as IRole)}
-						px="sm"
 						miw="25%"
 						type="primary"
 					/>

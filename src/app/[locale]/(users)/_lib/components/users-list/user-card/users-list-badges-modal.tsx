@@ -1,5 +1,5 @@
 import React from 'react';
-import {Flex, useMantineTheme} from '@mantine/core';
+import {Box, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
@@ -37,15 +37,23 @@ const UsersListMoreButton = ({
 			>
 				<Flex gap="sm" w="100%" wrap="wrap">
 					{data.map((item) => (
-						<KbBadge
+						<Box
 							key={item._id}
-							title={getChipTitle(item)}
-							type="primary"
-						/>
+							maw="100%"
+							style={{
+								flexGrow: 1
+							}}
+						>
+							<KbBadge
+								title={getChipTitle(item)}
+								type="primary"
+								w="100%"
+							/>
+						</Box>
 					))}
 				</Flex>
 			</KbModal>
-			<KbBadge type="primary" px="xs" miw="25%" onClick={openViewDetails}>
+			<KbBadge type="primary" miw="25%" onClick={openViewDetails}>
 				<IconDots color={theme.colors.primary[6]} size={20} />
 			</KbBadge>
 		</>

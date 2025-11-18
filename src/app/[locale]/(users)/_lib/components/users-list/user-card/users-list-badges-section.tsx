@@ -19,11 +19,7 @@ const UsersListBadgesSection = ({
 			</Text>
 			<Box w="100%">
 				{!data?.length ? (
-					<KbBadge
-						title={noDataAvailableMessage}
-						type="warning"
-						px="xs"
-					/>
+					<KbBadge title={noDataAvailableMessage} type="warning" />
 				) : (
 					<UsersListBadges data={data} modalTitle={modalTitle} />
 				)}

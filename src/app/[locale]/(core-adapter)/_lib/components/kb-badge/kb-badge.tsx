@@ -12,7 +12,6 @@ import {IKbBadgeProps} from '@core-adapter/_lib/model/kb-badge.interface';
  * @param {IKbBadgeProps} props - The component props.
  * @param {string} [props.title] - The text to display in the badge.
  * @param {React.ReactNode} [props.children] - Custom content to display in the badge (e.g., icons).
- * @param {string | number} [props.px] - Horizontal padding for the badge.
  * @param {string | number} [props.miw] - Minimum width for the badge.
  * @param {string} props.type - The type/color variant for the badge (e.g., 'primary', 'success').
  * @param {() => void} [props.onClick] - Callback function called when the badge is clicked.
