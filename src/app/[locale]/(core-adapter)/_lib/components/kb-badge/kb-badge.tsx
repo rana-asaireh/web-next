@@ -14,9 +14,7 @@ import {IKbBadgeProps} from '@core-adapter/_lib/model/kb-badge.interface';
  * @param {React.ReactNode} [props.children] - Custom content to display in the badge (e.g., icons).
  * @param {string | number} [props.px] - Horizontal padding for the badge.
  * @param {string | number} [props.miw] - Minimum width for the badge.
- * @param {string} [props.tt] - Text transform for the badge (e.g., 'none', 'uppercase').
  * @param {string} props.type - The type/color variant for the badge (e.g., 'primary', 'success').
- * @param {boolean} [props.clickable] - Whether the badge is clickable.
  * @param {() => void} [props.onClick] - Callback function called when the badge is clicked.
  * @param {string | number} [props.w] - Width of the badge.
  *
@@ -25,11 +23,8 @@ import {IKbBadgeProps} from '@core-adapter/_lib/model/kb-badge.interface';
 export const KbBadge = ({
 	title,
 	children,
-	px,
 	miw,
-	tt,
 	type,
-	clickable = false,
 	onClick,
 	w
 }: IKbBadgeProps): React.ReactElement => {
@@ -37,13 +32,13 @@ export const KbBadge = ({
 		<Badge
 			color={`${type}`}
 			bg={`${type}.1`}
-			px={px || 'sm'}
+			px="sm"
 			py="md"
 			miw={miw}
-			onClick={clickable ? onClick : undefined}
-			className={clickable ? 'cursor-pointer' : undefined}
+			onClick={onClick || undefined}
+			className={onClick ? 'cursor-pointer' : undefined}
 			radius="sm"
-			tt={tt || 'none'}
+			tt="capitalize"
 			w={w || 'fit-content'}
 		>
 			<Center w="100%">
@@ -54,10 +49,11 @@ export const KbBadge = ({
 						tooltipText={title}
 						textSchema={{
 							fw: 500,
-							fz: 'sm',
+							// fz: 'md',
 							ta: 'center',
 							c: type,
-							maw: 'fit-content'
+							maw: 'fit-content',
+							tt: 'capitalize'
 						}}
 					>
 						{title}

@@ -1,4 +1,4 @@
-import {USER_TYPE} from '@/app/[locale]/(users)/_lib/models/user.enum';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 

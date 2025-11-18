@@ -1,11 +1,11 @@
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
-import {IUser} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {IUserActionsHookResult} from '@users/_lib/models/users-list.interface';
 
 export const useUsersListCardActions = ({
 	user: _user
 }: {
-	user: IUser;
+	user: IAdminUserData;
 }): IUserActionsHookResult => {
 	const requiredPermissions = {
 		add:

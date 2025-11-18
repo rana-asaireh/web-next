@@ -1,14 +1,12 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Box, Flex, Stack} from '@mantine/core';
-import {IUser} from '@users/_lib/models/user-data.interface';
-import {IUserBadgeItem} from '@users/_lib/models/users-list.interface';
-
+import {IAdminUserData, IRole} from '@users/_lib/models/user-data.interface';
 import UserListContactInfo from '@users/_lib/components/users-list/user-card/users-list-contact-info';
 import UsersListCardActions from '@users/_lib/components/users-list/user-card/users-list-card-actions';
 import UsersListBadgesSection from '@users/_lib/components/users-list/user-card/users-list-badges-section';
 import {useTranslations} from 'next-intl';
 
-const UsersListCard = ({user}: {user: IUser}): React.ReactNode => {
+const UsersListCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 	const t = useTranslations('users_list');
 	const {roles, admin_org_structures} = user;
 
@@ -30,7 +28,7 @@ const UsersListCard = ({user}: {user: IUser}): React.ReactNode => {
 				<Box w="100%">
 					<UsersListBadgesSection
 						title={t('org_structures_title')}
-						data={admin_org_structures as IUserBadgeItem[]}
+						data={admin_org_structures as IRole[]}
 						modalTitle={t('org_structures_title')}
 						noDataAvailableMessage={t(
 							'no_organization_structure_assigned'

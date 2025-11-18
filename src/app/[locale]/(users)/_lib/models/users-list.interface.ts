@@ -1,9 +1,9 @@
 import {Errors} from '@bloovo/web-core/models';
-import {IElasticResponse, ITranslatedEntity} from '@bloovo/web-core/ui';
-import {IUser} from './user-data.interface';
+import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IAdminUserData, IRole} from './user-data.interface';
 
 export interface ISettingsUsersListResponse extends IElasticResponse {
-	docs: IUser[];
+	docs: IAdminUserData[];
 }
 
 export interface IUseUsersList {
@@ -21,43 +21,38 @@ export interface IUserActionsHookResult {
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 }
 
-export interface IUserBadgeItem extends ITranslatedEntity {
-	id?: string | number;
-	fixed?: boolean;
-}
-
 export interface IUseUsersListCardBadgesOptions {
-	data: IUserBadgeItem[];
+	data: IRole[];
 }
 
 export interface IUseUsersListCardBadgesReturn {
 	showViewDetailsModal: boolean;
 	openViewDetails: () => void;
 	closeViewDetails: () => void;
-	data: IUserBadgeItem[];
-	dataToDisplay: IUserBadgeItem[];
+	data: IRole[];
+	dataToDisplay: IRole[];
 	hasMore: boolean;
-	getChipTitle: (chipData: IUserBadgeItem) => string;
+	getChipTitle: (chipData: IRole) => string;
 }
 
 export interface IUserBadgeItemProps {
-	item: IUserBadgeItem;
+	item: IRole;
 	isRenderedInModal?: boolean;
 }
 
 export interface IUsersListMoreButtonProps {
 	title: string;
-	data: IUserBadgeItem[];
+	data: IRole[];
 }
 
 export interface IUsersListBadgesProps {
-	data: IUserBadgeItem[];
+	data: IRole[];
 	modalTitle: string;
 }
 
 export interface IUsersListBadgesSectionProps {
 	title: string;
-	data: IUserBadgeItem[];
+	data: IRole[];
 	modalTitle: string;
 	noDataAvailableMessage: string;
 }

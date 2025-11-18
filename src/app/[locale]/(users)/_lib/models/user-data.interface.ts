@@ -37,10 +37,12 @@ export interface IJobseekerUserData extends IUserData {
 	confirmation_date: string;
 	is_user_switched: boolean;
 }
-export interface IAdminUserData extends IUserData {
+export interface IAdminUserData
+	extends IUserData,
+		Omit<IKbListCardItem, 'type'> {
 	phone_number: string;
 	full_name: string;
-	admin_org_structures: string[];
+	admin_org_structures: ITranslatedEntity[];
 	multi_factor_authentication_enabled: boolean;
 	job_title: string;
 	is_site_manager: boolean;
@@ -84,6 +86,7 @@ export interface IRole {
 	translations: ITranslations;
 	is_super?: boolean;
 	hidden: boolean;
+	type?: string;
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
@@ -103,23 +106,4 @@ export interface IUserLightData
 	> {
 	completed?: boolean;
 	rememberMe?: boolean;
-}
-
-export interface ISettingsUserOrgStructure {
-	name?: string;
-	translations?: ITranslations;
-}
-
-export interface IUser extends IKbListCardItem {
-	full_name: string;
-	first_name: string;
-	last_name: string;
-	fixed_user: boolean;
-	email: string;
-	job_title?: string;
-	phone_number?: string;
-	deleted: boolean;
-	roles: ITranslatedEntity[];
-	admin_org_structures: ISettingsUserOrgStructure[];
-	is_delegated: boolean;
 }

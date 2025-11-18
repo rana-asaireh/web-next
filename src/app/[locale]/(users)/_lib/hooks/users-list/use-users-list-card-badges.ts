@@ -4,9 +4,10 @@ import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
 import {
 	IUseUsersListCardBadgesOptions,
-	IUseUsersListCardBadgesReturn,
-	IUserBadgeItem
-} from '@/app/[locale]/(users)/_lib/models/users-list.interface';
+	IUseUsersListCardBadgesReturn
+} from '@users/_lib/models/users-list.interface';
+import {IRole} from '../../models/user-data.interface';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 /**
  * Composes UI state and helpers for displaying user badges on list cards.
@@ -38,12 +39,12 @@ export const useUsersListCardBadges = ({
 	 * @param chipData - The badge item to resolve a title for.
 	 * @returns Localized or fallback badge title.
 	 */
-	const getChipTitle = (chipData: IUserBadgeItem) => {
+	const getChipTitle = (chipData: IRole) => {
 		const {fixed, name} = chipData;
 
 		return fixed
 			? (getDataTranslation({
-				field: chipData,
+				field: chipData as ITranslatedEntity,
 				locale,
 				defaultValue: name || '',
 				translationName: 'name'
