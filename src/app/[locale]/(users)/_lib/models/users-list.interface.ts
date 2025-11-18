@@ -1,44 +1,12 @@
+import {IAdminUserData, IRole} from './user-data.interface';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	InputSchema,
-	ITranslations,
-	IElasticResponse,
-	IKbListCardItem,
-	ITranslatedEntity
-} from '@bloovo/web-core/ui';
-import {TranslationValues} from 'next-intl';
+import {InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import type {BaseSyntheticEvent} from 'react';
 import {IImportUserError} from '@users/_lib/models/import-users.interface';
 
-export interface ISettingsUserRole {
-	_id: string;
-	name: string;
-	fixed: boolean;
-	translations?: ITranslations;
-}
-
-export interface ISettingsUserOrgStructure {
-	name?: string;
-	translations?: ITranslations;
-}
-
-export interface IUser extends IKbListCardItem {
-	full_name: string;
-	first_name: string;
-	last_name: string;
-	fixed_user: boolean;
-	email: string;
-	job_title?: string;
-	phone_number?: string;
-	deleted: boolean;
-	roles: ITranslatedEntity[];
-	admin_org_structures: ISettingsUserOrgStructure[];
-	is_delegated: boolean;
-}
-
 export interface ISettingsUsersListResponse extends IElasticResponse {
-	docs: IUser[];
+	docs: IAdminUserData[];
 }
 
 export interface IUseUsersList {
@@ -54,60 +22,43 @@ export interface IUserActionsHookResult {
 		deleteRestore: string[];
 	};
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
-	isEditModalOpen: boolean;
-	closeEditModal: () => void;
-	handleClickDeleteOrRestore: ({
-		actionType
-	}: {
-		actionType: string;
-	}) => Promise<void>;
-}
-
-export interface IUserBadgeItem extends ITranslatedEntity {
-	id?: string | number;
-	fixed?: boolean;
 }
 
 export interface IUseUsersListCardBadgesOptions {
-	data: IUserBadgeItem[];
-	clickable?: boolean;
+	data: IRole[];
 }
 
 export interface IUseUsersListCardBadgesReturn {
 	showViewDetailsModal: boolean;
 	openViewDetails: () => void;
 	closeViewDetails: () => void;
-	data: IUserBadgeItem[];
-	dataToDisplay: IUserBadgeItem[];
+	data: IRole[];
+	dataToDisplay: IRole[];
 	hasMore: boolean;
-	getChipTitle: (chipData: IUserBadgeItem) => string;
-	handleRedirectToRoleView: (item: IUserBadgeItem) => void;
+	getChipTitle: (chipData: IRole) => string;
+	handleRedirectToRoleView: (item: IRole) => void;
 	isRedirecting: boolean;
 }
 
 export interface IUserBadgeItemProps {
-	item: IUserBadgeItem;
+	item: IRole;
 	isRenderedInModal?: boolean;
 	clickable?: boolean;
 }
 
-export interface IUsersListBadgesModalProps {
-	opened: boolean;
-	onClose: () => void;
-	setOpened: (opened: boolean) => void;
+export interface IUsersListMoreButtonProps {
 	title: string;
-	data: IUserBadgeItem[];
+	data: IRole[];
 }
 
 export interface IUsersListBadgesProps {
-	data: IUserBadgeItem[];
+	data: IRole[];
 	modalTitle: string;
 }
 
 export interface IUsersListBadgesSectionProps {
 	title: string;
-	data: IUserBadgeItem[];
+	data: IRole[];
 	modalTitle: string;
 	noDataAvailableMessage: string;
 }

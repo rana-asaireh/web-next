@@ -10,8 +10,7 @@ export const SETTINGS_ROUTES = {
 	USER_ROLES: '/settings/roles',
 	USER_ROLES_CREATE: '/settings/roles/create',
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
-	QUESTION_BUILDER: '/settings/question-builder',
-	USER_ROLES_VIEW: '/settings/roles/view/[id]'
+	QUESTION_BUILDER: '/settings/question-builder'
 };
 
 export const LOOKUPS = {
@@ -61,7 +60,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',
-	BANNED_CANDIDATES: '/admin/banned-candidates',
+	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	EXTRA_FIELDS: '/admin/extra-fields',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
@@ -137,9 +136,7 @@ export const EXPORTABLE_FIELDS_ROUTES = {
 
 export const THEME_SETTINGS_ROUTES = {
 	LOGO_AND_THEME: '/settings/branding-theme/logo-and-theme',
-	//TODO: to be changed after implement social media page
-	WEBSITE_SOCIAL_MEDIA:
-		'/admin/settings/theme?selected_tab=website_social_media'
+	WEBSITE_SOCIAL_MEDIA: '/settings/branding-theme/website-social-media'
 };
 
 export const VISA_MANAGEMENT_SETTINGS_ROUTES = {

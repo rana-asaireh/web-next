@@ -24,8 +24,11 @@ import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-wit
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
 import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
 import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
+import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
 import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
+import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
@@ -54,6 +57,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessViewRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
+	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
+		isAllowedToAccessWebsiteSocialMediaSettings({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessDynamicDocumentsList({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
@@ -63,6 +68,10 @@ export const SETTINGS_GUARDS: IGuards = {
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessCreateQuestionBuilder({user}),
+	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessBannedCandidates({user, websiteSettings}),
 	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
 		isAllowedToAccessLookupsSettings({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) =>

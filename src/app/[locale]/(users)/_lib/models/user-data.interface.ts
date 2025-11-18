@@ -1,4 +1,8 @@
-import {ITranslations} from '@bloovo/web-core/ui';
+import {
+	IKbListCardItem,
+	ITranslatedEntity,
+	ITranslations
+} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 
@@ -33,10 +37,12 @@ export interface IJobseekerUserData extends IUserData {
 	confirmation_date: string;
 	is_user_switched: boolean;
 }
-export interface IAdminUserData extends IUserData {
+export interface IAdminUserData
+	extends IUserData,
+		Omit<IKbListCardItem, 'type'> {
 	phone_number: string;
 	full_name: string;
-	admin_org_structures: string[];
+	admin_org_structures: ITranslatedEntity[];
 	multi_factor_authentication_enabled: boolean;
 	job_title: string;
 	is_site_manager: boolean;
@@ -80,6 +86,7 @@ export interface IRole {
 	translations: ITranslations;
 	is_super?: boolean;
 	hidden: boolean;
+	type?: string;
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;

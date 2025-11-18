@@ -3,9 +3,9 @@ import {Box, Center, Flex, Text, useMantineTheme} from '@mantine/core';
 import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {IUser} from '@users/_lib/models/users-list.interface';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 
-const UserListContactInfo = ({user}: {user: IUser}): ReactNode => {
+const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
 	const t = useTranslations('users_list');
 	const {isSmallScreen} = useScreen();

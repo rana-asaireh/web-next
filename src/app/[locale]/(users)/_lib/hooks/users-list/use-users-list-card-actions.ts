@@ -1,18 +1,16 @@
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
-import {
-	IUser,
-	IUserActionsHookResult
-} from '@users/_lib/models/users-list.interface';
+import {IUserActionsHookResult} from '@users/_lib/models/users-list.interface';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USERS_APIS} from '@users/_lib/constants/apis';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 
 export const useUsersListCardActions = ({
 	user
 }: {
-	user: IUser;
+	user: IAdminUserData;
 }): IUserActionsHookResult => {
 	const t = useTranslations('users_list');
 
@@ -21,14 +19,14 @@ export const useUsersListCardActions = ({
 
 	const requiredPermissions = {
 		add:
-			(SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()
-				.requiredPermissions as string[]) ?? [],
+			SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()
+				.requiredPermissions ?? [],
 		edit:
-			(SETTINGS_USERS_PERMISSIONS.canUpdateAdminUser()
-				.requiredPermissions as string[]) ?? [],
+			SETTINGS_USERS_PERMISSIONS.canUpdateAdminUser()
+				.requiredPermissions ?? [],
 		deleteRestore:
-			(SETTINGS_USERS_PERMISSIONS.canDeleteAdminUser()
-				.requiredPermissions as string[]) ?? []
+			SETTINGS_USERS_PERMISSIONS.canDeleteAdminUser()
+				.requiredPermissions ?? []
 	};
 
 	const handleClickDeleteOrRestore = async ({

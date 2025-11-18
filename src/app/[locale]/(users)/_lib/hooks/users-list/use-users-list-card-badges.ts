@@ -6,10 +6,11 @@ import {useDisclosure} from '@mantine/hooks';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {
 	IUseUsersListCardBadgesOptions,
-	IUseUsersListCardBadgesReturn,
-	IUserBadgeItem
+	IUseUsersListCardBadgesReturn
 } from '@users/_lib/models/users-list.interface';
-import {SETTINGS_ROUTES} from '@/app/[locale]/settings/_lib/constants/routes.constants';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {IRole} from '@users/_lib/models/user-data.interface';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 /**
  * Composes UI state and helpers for displaying user badges on list cards.
@@ -44,12 +45,12 @@ export const useUsersListCardBadges = ({
 	 * @param chipData - The badge item to resolve a title for.
 	 * @returns Localized or fallback badge title.
 	 */
-	const getChipTitle = (chipData: IUserBadgeItem) => {
+	const getChipTitle = (chipData: IRole) => {
 		const {fixed, name} = chipData;
 
 		return fixed
 			? (getDataTranslation({
-				field: chipData,
+				field: chipData as ITranslatedEntity,
 				locale,
 				defaultValue: name || '',
 				translationName: 'name'
@@ -65,9 +66,9 @@ export const useUsersListCardBadges = ({
 	 *
 	 * @param item - The badge item to redirect to.
 	 */
-	const handleRedirectToRoleView = (item: IUserBadgeItem) => {
+	const handleRedirectToRoleView = (item: IRole) => {
 		if (clickable && !isRedirecting) {
-			const roleId = item._id || item.id;
+			const roleId = item._id;
 			if (roleId) {
 				startTransition(() => {
 					const url = SETTINGS_ROUTES.USER_ROLES_VIEW.replace(

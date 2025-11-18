@@ -187,9 +187,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('banned_candidates'),
-			route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
+				user,
 				websiteSettings
 			})
 		},
