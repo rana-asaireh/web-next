@@ -397,13 +397,13 @@ export const getInputBuilderTranslatedLabelInputSchema = ({
 	fieldNamePrefix
 }: {
 	name: string;
-	label: string;
+	label?: string;
 	required: boolean;
 	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName(name, fieldNamePrefix),
-		label: label,
+		...(label && {label: label}),
 		inputType: INPUT_TYPE.TEXT,
 		...(required && {validations: [{rule: 'required'}]})
 	};

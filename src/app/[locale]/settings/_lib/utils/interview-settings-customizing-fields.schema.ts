@@ -10,7 +10,6 @@ import InputBuilderChoicesForm from '@settings/_lib/components/input-builder/inp
 import {
 	getAcceptedFilesDropdownSchema,
 	getDropdownValuesSchema,
-	getInputBuilderLabelInputSchema,
 	getMultipleSchema,
 	getPlaceholderSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
@@ -71,9 +70,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					},
 					{
 						inputSchema: getPlaceholderSchema({t})
@@ -88,9 +85,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			},
@@ -105,9 +100,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			},
@@ -122,9 +115,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			},
@@ -139,9 +130,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					},
 					{
 						inputSchema: getPlaceholderSchema({t})
@@ -162,9 +151,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					},
 					{
 						inputSchema: getAcceptedFilesDropdownSchema({
@@ -186,9 +173,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			}
@@ -200,9 +185,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			}
@@ -214,9 +197,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			}
@@ -228,9 +209,7 @@ export const getInputBuilderSchemaFormInterviewSettingsCustomizingFields = ({
 			{
 				componentList: [
 					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
+						component: InputBuilderTranslatedLabels
 					}
 				]
 			}

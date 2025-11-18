@@ -15,10 +15,12 @@ import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '@settings/_lib/
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	getInputBuilderSchemasThatNeedValidations,
+	getInputBuilderTranslatedLabelInputSchema,
 	getMinimumAgeSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/interview-settings-customizing-fields';
+import {useLanguages} from '@settings/_lib/hooks/use-languages';
 
 const InterviewSettingsCustomizingFieldsForm = ({
 	customiziedFieldData
@@ -26,11 +28,18 @@ const InterviewSettingsCustomizingFieldsForm = ({
 	customiziedFieldData?: IInputBuilderData;
 }): ReactNode => {
 	const tInputBuilder = useTranslations('input_builder');
-
+	const {defaultLanguage} = useLanguages();
 	// Initialize form with validation schema
 	const inputSchema = getInputBuilderSchemasThatNeedValidations({
 		t: tInputBuilder,
-		schemas: [getMinimumAgeSchema({t: tInputBuilder})]
+		schemas: [
+			getMinimumAgeSchema({t: tInputBuilder}),
+			getInputBuilderTranslatedLabelInputSchema({
+				name: `translations.${defaultLanguage?.abbreviation}.label`,
+				label: 'label',
+				required: true
+			})
+		]
 	});
 
 	const methods = useZodForm<IInputBuilderData>({
