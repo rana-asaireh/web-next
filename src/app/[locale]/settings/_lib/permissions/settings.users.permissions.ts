@@ -42,7 +42,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
 	}),
 	//users list permissions
-	canViewUsersListPage: (): IKbProtectedItem => ({
+	canViewAdminUsersListPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
 	}),
 	canUpdateAdminUser: (): IKbProtectedItem => ({

@@ -15,14 +15,11 @@ export const isAllowedToAccessUserList = ({
 }): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
-	const {isVisible, requiredPermissions} =
-		SETTINGS_USERS_PERMISSIONS.canViewUsersListPage();
+	const {requiredPermissions} =
+		SETTINGS_USERS_PERMISSIONS.canViewAdminUsersListPage();
 
-	return (
-		isVisible ||
-		hasPermissions({
-			requiredPermissions: requiredPermissions ?? [],
-			userPermissions: permissions
-		})
-	);
+	return hasPermissions({
+		requiredPermissions: requiredPermissions ?? [],
+		userPermissions: permissions
+	});
 };
