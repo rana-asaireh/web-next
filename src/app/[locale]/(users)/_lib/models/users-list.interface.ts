@@ -45,10 +45,7 @@ export interface IUserBadgeItemProps {
 	isRenderedInModal?: boolean;
 }
 
-export interface IUsersListBadgesModalProps {
-	opened: boolean;
-	onClose: () => void;
-	setOpened: (opened: boolean) => void;
+export interface IUsersListMoreButtonProps {
 	title: string;
 	data: IUserBadgeItem[];
 }
