@@ -5,7 +5,7 @@ import QuestionBuilderFormLoading from '@settings/_lib/components/question-build
 import {QUESTION_BUILDER_API} from '@settings/_lib/constants/api';
 import {IQuestionBuilder} from '@settings/_lib/models/question-builder/question-builder.interface';
 import QuestionBuilderForm from '@settings/_lib/components/question-builder/question-builder-form';
-import {formatQuestionBuilderFormDefaultData} from '@settings/_lib/utils/question-builder/question-builder.util';
+import {formatQuestionBuilderFormDefaultData} from '@settings/_lib/utils/question-builder/question-builder';
 import {use} from 'react';
 
 const QuestionBuilderUpdatePage: React.FC<{params: Promise<{id: string}>}> = ({

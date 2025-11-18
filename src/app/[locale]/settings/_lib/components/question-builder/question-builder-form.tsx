@@ -16,7 +16,7 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {useQuestionBuilderForm} from '@settings/_lib/hooks/question-builder/use-question-builder-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {getQuestionsBuilderValidationsSchema} from '@settings/_lib/utils/question-builder/question-builder-schema';
-import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder/question-builder.util';
+import {formatQuestionBuilderFormPayload} from '@settings/_lib/utils/question-builder/question-builder';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
