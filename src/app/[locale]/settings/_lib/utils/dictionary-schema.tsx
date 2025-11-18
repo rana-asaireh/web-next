@@ -51,8 +51,7 @@ export const getDictionaryFormSchema = ({
 		validations: [{rule: 'required'}],
 		isDebounced: true,
 		dropdownConfig: {
-			api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES,
-			searchTermKey: 'name'
+			api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 		},
 		options: ({data}) => {
 			return (data as ICategory[]).map((item) => ({
