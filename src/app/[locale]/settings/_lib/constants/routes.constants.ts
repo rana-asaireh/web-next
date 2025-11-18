@@ -147,9 +147,9 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 
 export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
 	CREATE_INTERVIEW_EXTRA_FIELDS:
-		'/settings/extra-fields/customizing-interview-fields/create',
+		'/settings/interview-settings/customizing-interview-fields/create',
 	UPDATE_INTERVIEW_EXTRA_FIELDS:
-		'/settings/extra-fields/customizing-interview-fields/update/[id]',
+		'/settings/interview-settings/customizing-interview-fields/update/[id]',
 	LIST_INTERVIEW_EXTRA_FIELDS:
-		'/settings/extra-fields/customizing-interview-fields'
+		'/settings/interview-settings/customizing-interview-fields'
 };
