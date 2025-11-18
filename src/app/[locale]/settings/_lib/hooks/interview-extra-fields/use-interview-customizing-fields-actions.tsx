@@ -7,10 +7,10 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
-import {handleRouting} from '@/app/[locale]/auth/_lib/utils/routes-management';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
 
-export const useInterviewExtraFieldsActions = (): {
-	interviewExtraFieldsActions: ({id}: {id?: string}) => {
+export const useInterviewCustomizingFieldsActions = (): {
+	interviewCustomizingActions: ({id}: {id?: string}) => {
 		create: ({...payload}: FieldValues) => Promise<void>;
 		update: ({...payload}: FieldValues) => Promise<void>;
 		delete: ({...payload}: FieldValues) => Promise<void>;
@@ -29,9 +29,9 @@ export const useInterviewExtraFieldsActions = (): {
 } => {
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
-	const t = useTranslations('interview_extra_fields');
+	const t = useTranslations('interview_customizing_fields');
 
-	const interviewExtraFieldsActions = ({id}: {id?: string}) => {
+	const interviewCustomizingActions = ({id}: {id?: string}) => {
 		return {
 			create: async ({...payload}: FieldValues) => {
 				await kbFetch(INTERVIEW_EXTRA_FIELDS_API_LINKS.CREATE, {
@@ -86,7 +86,7 @@ export const useInterviewExtraFieldsActions = (): {
 	}) => {
 		try {
 			setIsLoading(true);
-			const actions = interviewExtraFieldsActions({id: item._id});
+			const actions = interviewCustomizingActions({id: item._id});
 			await actions[actionType as 'delete' | 'restore']({...item});
 
 			const successMessageKey =
@@ -113,7 +113,7 @@ export const useInterviewExtraFieldsActions = (): {
 	};
 
 	return {
-		interviewExtraFieldsActions,
+		interviewCustomizingActions,
 		onClickEditButton,
 		onClickDeleteButton,
 		onClickAddButton,

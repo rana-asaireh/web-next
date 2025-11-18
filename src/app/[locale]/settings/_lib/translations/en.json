@@ -1020,8 +1020,8 @@
       "cancel": "Close",
       "submit": "submit"
     },
-		"interview_extra_fields": {
-		"interview_extra_fields": "Interview Extra Fields",
+		"interview_customizing_fields": {
+		"interview_customizing_fields": "Interview Extra Fields",
 		"create_new_interview_extra_field": "Create New Interview Extra Field",
 		"update_interview_extra_field": "Update Interview Extra Field",
 		"add_new_field": "Add New Field",

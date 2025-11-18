@@ -6,9 +6,9 @@ import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {KbButton} from '@bloovo/web-core/ui';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
-import {getInputBuilderSchemaFormInterviewSettingsCustomizingFields} from '@settings/_lib/utils/interview-extra-fields/interview-extra-fields.schema';
+import {getInputBuilderSchemaFormInterviewSettingsCustomizingFields} from '@settings/_lib/utils/interview-settings-customizing-fields.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {useInterviewExtraFieldsForm} from '@settings/_lib/hooks/interview-extra-fields/use-interview-extra-fields-form';
+import {useInterviewCustomizingFieldsForm} from '@settings/_lib/hooks/interview-extra-fields/use-interview-customizing-fields-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.interview-extra-fields.permissions';
@@ -18,12 +18,12 @@ import {
 	getMinimumAgeSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/interview-extra-fields.constant';
+import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/interview-settings-customizing-fields';
 
-const InterviewExtraFieldsForm = ({
-	extraFieldData
+const InterviewSettingsCustomizingFieldsForm = ({
+	customiziedFieldData
 }: {
-	extraFieldData?: IInputBuilderData;
+	customiziedFieldData?: IInputBuilderData;
 }): ReactNode => {
 	const tInputBuilder = useTranslations('input_builder');
 
@@ -36,11 +36,11 @@ const InterviewExtraFieldsForm = ({
 	const methods = useZodForm<IInputBuilderData>({
 		inputSchema,
 		shouldUnregister: true,
-		defaultValues: extraFieldData || DEFAULT_NEW_EXTRA_FIELD_FORM_DATA
+		defaultValues: customiziedFieldData || DEFAULT_NEW_EXTRA_FIELD_FORM_DATA
 	});
 
 	const {isLoading, isUpdateMode, submitLabel, onSubmit} =
-		useInterviewExtraFieldsForm({extraFieldData});
+		useInterviewCustomizingFieldsForm({customiziedFieldData});
 
 	const inputBuilderSchema =
 		getInputBuilderSchemaFormInterviewSettingsCustomizingFields({
@@ -78,4 +78,4 @@ const InterviewExtraFieldsForm = ({
 		</FormProvider>
 	);
 };
-export default InterviewExtraFieldsForm;
+export default InterviewSettingsCustomizingFieldsForm;

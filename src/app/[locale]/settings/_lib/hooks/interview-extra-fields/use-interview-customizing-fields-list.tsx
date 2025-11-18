@@ -3,7 +3,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {IInterviewExtraFieldsResponse} from '../interview-extra-fields.interface';
 
-export const useInterviewExtraFieldsList = (): {
+export const useInterviewCustomizingFieldsList = (): {
 	extraFieldsData?: IInterviewExtraFieldsResponse;
 	isLoading: boolean;
 } => {

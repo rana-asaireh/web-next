@@ -1,9 +1,9 @@
 'use client';
 
-import {InterviewExtraFieldsList} from '@settings/_lib/components/interview-extra-fields/interview-extra-fields-list';
+import {InterviewSettingsCustomizingFieldsList} from '@settings/_lib/components/interview-settings-customizing-fields/interview-settings-customizing-fields-list';
 import React from 'react';
 
-const InterviewExtraFieldsListPage = (): React.ReactElement => {
-	return <InterviewExtraFieldsList />;
+const InterviewSettingsCustomizingFieldsListPage = (): React.ReactElement => {
+	return <InterviewSettingsCustomizingFieldsList />;
 };
-export default InterviewExtraFieldsListPage;
+export default InterviewSettingsCustomizingFieldsListPage;

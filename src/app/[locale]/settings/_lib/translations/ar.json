@@ -1050,8 +1050,8 @@
       "cancel": "إغلاق",
       "submit": "إضافة الآن"
     },
-	"interview_extra_fields": {
-		"interview_extra_fields": "الحقول الإضافية للمقابلات",
+	"interview_customizing_fields": {
+		"interview_customizing_fields": "الحقول الإضافية للمقابلات",
 		"create_new_interview_extra_field": "إنشاء حقل إضافي جديد للمقابلة",
 		"update_interview_extra_field": "تحديث الحقل الإضافي للمقابلة",
 		"add_new_field": "إضافة حقل جديد",

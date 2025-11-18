@@ -2,7 +2,7 @@
 
 import {use} from 'react';
 import {Stack} from '@mantine/core';
-import InterviewExtraFieldsForm from '@settings/_lib/components/interview-extra-fields/interview-extra-fields-form';
+import InterviewSettingsCustomizingFieldsForm from '@settings/_lib/components/interview-settings-customizing-fields/interview-settings-customizing-fields-form';
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
@@ -12,25 +12,25 @@ import {formatInputBuilderItemFormDefaultValue} from '@settings/_lib/utils/input
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import InputBuilderFormLoading from '@settings/_lib/components/input-builder/input-builder-form-loading';
 
-const InterviewExtraFieldsUpdatePage = ({
+const InterviewSettingsCustomizingFieldsUpdatePage = ({
 	params
 }: {
 	params: Promise<{id: string}>;
 }): React.ReactNode => {
 	const {id} = use(params);
-	const t = useTranslations('interview_extra_fields');
+	const t = useTranslations('interview_customizing_fields');
 
 	// Fetch extra field data
-	const {data: extraFieldData} = useKbFetch<IInputBuilderData>({
+	const {data: customiziedFieldData} = useKbFetch<IInputBuilderData>({
 		url: INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_BY_ID(id)
 	});
 
-	if (!extraFieldData) {
+	if (!customiziedFieldData) {
 		return <InputBuilderFormLoading />;
 	}
 
 	const formattedData = formatInputBuilderItemFormDefaultValue({
-		inputBuilderItem: extraFieldData
+		inputBuilderItem: customiziedFieldData
 	});
 
 	return (
@@ -44,9 +44,11 @@ const InterviewExtraFieldsUpdatePage = ({
 				withLocale
 			/>
 
-			<InterviewExtraFieldsForm extraFieldData={formattedData} />
+			<InterviewSettingsCustomizingFieldsForm
+				customiziedFieldData={formattedData}
+			/>
 		</Stack>
 	);
 };
 
-export default InterviewExtraFieldsUpdatePage;
+export default InterviewSettingsCustomizingFieldsUpdatePage;

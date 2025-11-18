@@ -1,14 +1,14 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import InterviewExtraFieldsForm from '@settings/_lib/components/interview-extra-fields/interview-extra-fields-form';
+import InterviewSettingsCustomizingFieldsForm from '@settings/_lib/components/interview-settings-customizing-fields/interview-settings-customizing-fields-form';
 import {Stack} from '@mantine/core';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {useTranslations} from 'next-intl';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
-const InterviewExtraFieldsCreatePage = (): ReactNode => {
-	const t = useTranslations('interview_extra_fields');
+const InterviewSettingsCustomizingFieldsCreatePage = (): ReactNode => {
+	const t = useTranslations('interview_customizing_fields');
 
 	return (
 		<Stack>
@@ -20,9 +20,9 @@ const InterviewExtraFieldsCreatePage = (): ReactNode => {
 				}
 				withLocale
 			/>
-			<InterviewExtraFieldsForm />
+			<InterviewSettingsCustomizingFieldsForm />
 		</Stack>
 	);
 };
 
-export default InterviewExtraFieldsCreatePage;
+export default InterviewSettingsCustomizingFieldsCreatePage;

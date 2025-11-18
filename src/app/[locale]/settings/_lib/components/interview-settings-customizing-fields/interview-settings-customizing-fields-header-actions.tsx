@@ -8,12 +8,12 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
 
-export const InterviewExtraFieldsHeaderActions = ({
+export const InterviewSettingsCustomizingFieldsHeaderActions = ({
 	handleCreate
 }: {
 	handleCreate: () => void;
 }): React.ReactElement => {
-	const t = useTranslations('interview_extra_fields');
+	const t = useTranslations('interview_customizing_fields');
 
 	return (
 		<Flex
