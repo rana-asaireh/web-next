@@ -1028,5 +1028,26 @@
 		"close": "اغلاق",
 		"field_should_be_later_than_matched_field": "يجب أن تكون القيمة الدنيا {field}",
 		"submit": "إرسال"
-	}
+	},
+    "banned_candidate": {
+      "candidate_id": "معرف المرشح",
+      "end_date": "تاريخ انتهاء الحظر",
+      "reason": "سبب الحظر",
+      "actions": "الإجراءات",
+      "enter": "ادخل",
+      "select": "اختار",
+      "edit_banned_candidate": "تعديل بيانات المرشح المحظور",
+      "add_new_banned_candidate": "إضافة مرشح محظور",
+      "add_banned_candidate": "إضافة الآن",
+      "save_changes": "حفظ",
+      "add_new": "أضف جديد",
+      "delete_title": "حذف سجل الحظر",
+      "delete_content": "هل أنت متأكد من حذف هذا الحظر؟",
+      "reminders_created_successfully": "تم حظر المرشح بنجاح",
+      "banned_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
+      "un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
+      "cancel": "إغلاق",
+      "submit": "إضافة الآن"
+
+    }
 }

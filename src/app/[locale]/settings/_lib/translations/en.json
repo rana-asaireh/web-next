@@ -998,5 +998,25 @@
 		"minimum_age": "Minimum Age",
 		"input_type_key": "Input Type: {type}",
 		"multiple": "Multiple"
-	}
+	},
+	  "banned_candidate": {
+      "candidate_id": "Candidate ID",
+      "end_date": "Ban End Date",
+      "reason": "Ban Reason",
+      "enter": "Enter",
+      "select": "Select",
+      "actions": "Actions",
+      "edit_banned_candidate": "Edit Banned Candidate",
+      "add_new_banned_candidate": "Add Banned Candidate",
+      "add_banned_candidate": "Add now",
+      "save_changes": "Save",
+      "add_new": "Add New",
+      "delete_title": "Delete Ban Record",
+      "delete_content": "Are You Sure You Want to Delete This Ban?",
+      "reminders_created_successfully": "Candidate was successfully banned",
+      "banned_updated_successfully": "Ban record updated successfully",
+      "un_banned_updated_successfully": "Candidate was successfully unbanned",
+      "cancel": "Close",
+      "submit": "submit"
+    }
 }
