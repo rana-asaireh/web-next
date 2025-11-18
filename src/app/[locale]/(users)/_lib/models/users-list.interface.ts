@@ -1,29 +1,6 @@
 import {Errors} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	ITranslatedEntity,
-	ITranslations
-} from '@bloovo/web-core/ui';
-
-export interface ISettingsUserOrgStructure {
-	name?: string;
-	translations?: ITranslations;
-}
-
-export interface IUser extends IKbListCardItem {
-	full_name: string;
-	first_name: string;
-	last_name: string;
-	fixed_user: boolean;
-	email: string;
-	job_title?: string;
-	phone_number?: string;
-	deleted: boolean;
-	roles: ITranslatedEntity[];
-	admin_org_structures: ISettingsUserOrgStructure[];
-	is_delegated: boolean;
-}
+import {IElasticResponse, ITranslatedEntity} from '@bloovo/web-core/ui';
+import {IUser} from './user-data.interface';
 
 export interface ISettingsUsersListResponse extends IElasticResponse {
 	docs: IUser[];

@@ -1,4 +1,8 @@
-import {ITranslations} from '@bloovo/web-core/ui';
+import {
+	IKbListCardItem,
+	ITranslatedEntity,
+	ITranslations
+} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 
@@ -99,4 +103,23 @@ export interface IUserLightData
 	> {
 	completed?: boolean;
 	rememberMe?: boolean;
+}
+
+export interface ISettingsUserOrgStructure {
+	name?: string;
+	translations?: ITranslations;
+}
+
+export interface IUser extends IKbListCardItem {
+	full_name: string;
+	first_name: string;
+	last_name: string;
+	fixed_user: boolean;
+	email: string;
+	job_title?: string;
+	phone_number?: string;
+	deleted: boolean;
+	roles: ITranslatedEntity[];
+	admin_org_structures: ISettingsUserOrgStructure[];
+	is_delegated: boolean;
 }

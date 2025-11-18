@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {IUser} from '@users/_lib/models/users-list.interface';
+import {IUser} from '@users/_lib/models/user-data.interface';
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';

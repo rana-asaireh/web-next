@@ -1,10 +1,8 @@
 'use client';
 
 import {SimpleGrid} from '@mantine/core';
-import {
-	IUser,
-	ISettingsUsersListResponse
-} from '@users/_lib/models/users-list.interface';
+import {ISettingsUsersListResponse} from '@users/_lib/models/users-list.interface';
+import {IUser} from '@users/_lib/models/user-data.interface';
 import UsersListCard from './users-list-card';
 
 const UsersListWrapper = ({
