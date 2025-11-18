@@ -10,7 +10,8 @@ import {
 	getHospitalsSchema,
 	getLocationsSchema,
 	getJobPostCompanySchema,
-	getRejectionReasonsSchema
+	getRejectionReasonsSchema,
+	getCountriesSchema
 } from '../utils/lookups-schema';
 import DefaultLookupsListWrapper from '../components/lookups/default-lookups-list-wrapper/default-lookups-list-wrapper';
 import EducationalLevelsListWrapper from '../components/lookups/educational-levels-list-wrapper/educational-levels-list-wrapper';
@@ -54,7 +55,7 @@ const SHARED_LOOKUPS = {
 		translationKey: 'country',
 		permissionsKey: 'countries',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getDefaultLookupSchemaBaseForm
+		formInputsSchema: getCountriesSchema
 	},
 	[COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS]: {
 		name: COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS,

@@ -191,7 +191,9 @@
 		"city": "City",
 		"university": "University",
 		"search": "Search",
-		"alpha_num_space_hint": "Value can only contain letters, numbers, and one space between each two words."
+		"alpha_num_space_hint": "Value can only contain letters, numbers, and one space between each two words.",
+		"nationality_ar": "Nationality (Arabic)",
+		"nationality_en": "Nationality (English)"
 	},
 	"cities_universities_lookups": {
 		"add_new_button": "Create New",
