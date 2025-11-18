@@ -56,8 +56,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (
 		user: IUserFullData
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
-	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
-		isAllowedToAccessCreateQuestionBuilder({user}),
 	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
 		isAllowedToAccessLookupsSettings({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) =>
