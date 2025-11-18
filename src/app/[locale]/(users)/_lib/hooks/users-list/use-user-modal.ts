@@ -17,7 +17,7 @@ import {
 	getDelegationToggleSchema,
 	getHiringManagerConfigSchema,
 	getUserModalBaseSchema
-} from '@users/_lib/utils/users-list/user-modal.schema';
+} from '@users/_lib/utils/admin-users-list-settings.schema';
 import {
 	IUserModalFormValues,
 	IUseUserModal,

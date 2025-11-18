@@ -15,7 +15,7 @@ import {
 	getErrorMessages,
 	parseExcelFile
 } from '@users/_lib/utils/users-list/user-list-import.settings';
-import {getImportUsersModalSchema} from '@users/_lib/utils/users-list/user-modal.schema';
+import {getImportUsersModalSchema} from '@users/_lib/utils/admin-users-list-settings.schema';
 import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 

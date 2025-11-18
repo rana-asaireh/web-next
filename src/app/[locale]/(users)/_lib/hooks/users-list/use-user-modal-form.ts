@@ -1,7 +1,7 @@
 import {useEffect, useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getDelegationFormSchema} from '@users/_lib/utils/users-list/user-modal.schema';
+import {getDelegationFormSchema} from '@users/_lib/utils/admin-users-list-settings.schema';
 import {
 	IUserModalFormValues,
 	IUseUserModalFormParams,
