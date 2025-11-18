@@ -41,7 +41,8 @@ import {
 	ADMIN_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES
+	DYNAMIC_DOCUMENTS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -57,6 +58,7 @@ import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -332,7 +334,15 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
 				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 				SETTINGS_ROUTES.USER_ROLES_CREATE,
-				SETTINGS_ROUTES.USER_ROLES_UPDATE
+				SETTINGS_ROUTES.USER_ROLES_UPDATE,
+				LOOKUPS_VALUES_ROUTES.JOB_SEEKER,
+				LOOKUPS_VALUES_ROUTES.JOB_POST,
+				LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER,
+				`${LOOKUPS_VALUES_ROUTES.JOB_POST}/[*]`,
+				`${LOOKUPS_VALUES_ROUTES.JOB_SEEKER}/[*]`,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []

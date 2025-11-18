@@ -9,6 +9,7 @@ import {IBrandingThemeTabsProps} from '../models/branding-theme.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {THEME_SETTINGS_ROUTES} from '../constants/routes.constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getLogoAndThemeInputEnSchema = ({
 	t
@@ -89,12 +90,16 @@ export const getBrandingAndThemeTabs = ({
 		{
 			value: 'logo-and-theme',
 			label: t('branding_theme_settings.logo_and_theme'),
-			path: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
+			path: getRouteWithLocale({
+				route: THEME_SETTINGS_ROUTES.LOGO_AND_THEME
+			})
 		},
 		{
 			value: 'website-social-media',
 			label: t('branding_theme_settings.website_social_media'),
-			path: THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
+			path: getRouteWithLocale({
+				route: THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA
+			})
 		}
 	];
 };

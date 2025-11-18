@@ -1,6 +1,6 @@
 {
 	"core": {
-		"create_option":"إنشاء {value}",
+		"create_option": "إنشاء {value}",
 		"comma": "،",
 		"select": "اختر",
 		"access_denied": "تم رفض الوصول.",
@@ -93,7 +93,11 @@
 		"select_current_page": "اختر الصفحة الحالية",
 		"no_available_data": "لا توجد بيانات متاحة",
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
-		"close": "اغلاق"
+		"all": "الكل",
+		"no_spaces_only": "المسافات فقط غير مسموح بها",
+		"active": "نشط",
+		"deleted": "محذوف",
+		"close": "إغلاق"
 	},
 	"filter": {
 		"search": "ابحث",
@@ -242,5 +246,13 @@
 		"sms_settings": "إعدادات الرسائل",
 		"login_providers": "مزودات تسجيل الدخول",
 		"customization": "المخصص"
+	},
+	"others": {
+		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
+		"api_error": "حدث خطأ API",
+		"user_not_found": "لم يتم العثور على المستخدم",
+		"expired_system": "انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام",
+		"account_banned": "تم تقييد هذا الملف الشخصي. يرجى التواصل مع الدعم لمزيد من المعلومات.",
+		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول"
 	}
 }
