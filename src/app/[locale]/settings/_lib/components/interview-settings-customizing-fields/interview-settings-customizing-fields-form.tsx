@@ -19,8 +19,8 @@ import {
 	getMinimumAgeSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/interview-settings-customizing-fields';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 const InterviewSettingsCustomizingFieldsForm = ({
 	customiziedFieldData
@@ -45,7 +45,10 @@ const InterviewSettingsCustomizingFieldsForm = ({
 	const methods = useZodForm<IInputBuilderData>({
 		inputSchema,
 		shouldUnregister: true,
-		defaultValues: customiziedFieldData || DEFAULT_NEW_EXTRA_FIELD_FORM_DATA
+		defaultValues: customiziedFieldData || {
+			type: InputBuilderTypes.TEXT_INPUT,
+			validations: {exists: true}
+		}
 	});
 
 	const {isLoading, isUpdateMode, submitLabel, onSubmit} =
