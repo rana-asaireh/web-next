@@ -52,6 +52,20 @@ export const DICTIONARY_LINKS = {
 	GET_TRANSLATION_BY_LANG: '',
 	SYNC_TRANSLATION: ''
 };
+export const BANNED_CANDIDATES_API = {
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
+	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
+	UPDATE_BANNED_CANDIDATES_ITEM: ({
+		candidateId
+	}: {
+		candidateId?: string;
+	}): string => `/banned-candidates/${candidateId}`,
+	DELETE_BANNED_CANDIDATES_ITEM: ({
+		candidateId
+	}: {
+		candidateId?: string;
+	}): string => `/banned-candidates/${candidateId}`
+};
 
 export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 
@@ -198,8 +212,14 @@ export const REMINDERS_API_LINKS = {
 
 export const ROLES_LINKS = {
 	GET_ALL_ROLES: '/roles',
-	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
-	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
+	GET_PERMISSIONS: '/permissions',
+	CREATE_ROLE: '/roles',
+	UPDATE_USER_ROLE: (id: string): string => `/roles/${id}`,
+	GET_USER_ROLE: (id: string): string => `/roles/${id}`,
+	DELETE_USER_ROLE: (roleId: string): string =>
+		`/roles/${roleId}?_restore=false`,
+	RESTORE_USER_ROLE: (roleId: string): string =>
+		`/roles/${roleId}?_restore=true`
 };
 
 export const THEME_API_URLS = {

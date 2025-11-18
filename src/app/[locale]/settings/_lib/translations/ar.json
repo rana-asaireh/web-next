@@ -129,6 +129,7 @@
 	"user_roles_settings": {
 		"title": "أدوار المستخدمين",
 		"add_new_button": "إنشاء جديد",
+		"add_new_button": "إنشاء جديد",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {roleName}؟",
 		"delete_title": "حذف الدور",
 		"restore_content": "هل أنت متأكد من رغبتك في استعادة {roleName}؟",
@@ -726,7 +727,7 @@
 		"jobApplication_can_manage_on_hold": "إدارة طلبات التوظيف المعلّقة",
 		"jobPost_cancel_job_during_approval": "إلغاء الوظيفة أثناء الموافقة",
 		"jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
-		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي"
+		"jobOffer_show_selected_documents":"عرض المستندات المختارة في العرض الوظيفي"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -1028,27 +1029,28 @@
 		"field_should_be_later_than_matched_field": "يجب أن تكون القيمة الدنيا {field}",
 		"submit": "إرسال"
 	},
-	"banned_candidate": {
-		"candidate_id": "معرف المرشح",
-		"end_date": "تاريخ انتهاء الحظر",
-		"reason": "سبب الحظر",
-		"actions": "الإجراءات",
-		"enter": "ادخل",
-		"select": "اختار",
-		"edit_banned_candidate": "تعديل بيانات المرشح المحظور",
-		"add_new_banned_candidate": "إضافة مرشح محظور",
-		"add_banned_candidate": "إضافة الآن",
-		"save_changes": "حفظ",
-		"add_new": "أضف جديد",
-		"delete_title": "حذف سجل الحظر",
-		"delete_content": "هل أنت متأكد من حذف هذا الحظر؟",
-		"reminders_created_successfully": "تم حظر المرشح بنجاح",
-		"banned_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
-		"un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
-		"cancel": "إغلاق",
-		"submit": "إضافة الآن"
-	},
-	"question_builder": {
+    "banned_candidate": {
+      "candidate_id": "معرف المرشح",
+      "end_date": "تاريخ انتهاء الحظر",
+      "reason": "سبب الحظر",
+      "actions": "الإجراءات",
+      "enter": "ادخل",
+      "select": "اختار",
+      "edit_banned_candidate": "تعديل بيانات المرشح المحظور",
+      "add_new_banned_candidate": "إضافة مرشح محظور",
+      "add_banned_candidate": "إضافة الآن",
+      "save_changes": "حفظ",
+      "add_new": "أضف جديد",
+      "delete_title": "حذف سجل الحظر",
+      "delete_content": "هل أنت متأكد من حذف هذا الحظر؟",
+      "reminders_created_successfully": "تم حظر المرشح بنجاح",
+      "banned_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
+      "un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
+      "cancel": "إغلاق",
+      "submit": "إضافة الآن"
+
+    },
+		"question_builder": {
 		"edit_question_builder": "تحديث الاسئلة",
 		"create_question_builder": "إنشاء مجموعة اسئلة جديدة",
 		"questions": "الأسئلة",
