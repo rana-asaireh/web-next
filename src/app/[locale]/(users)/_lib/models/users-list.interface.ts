@@ -22,6 +22,13 @@ export interface IUserActionsHookResult {
 		deleteRestore: string[];
 	};
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
+	isEditModalOpen: boolean;
+	closeEditModal: () => void;
+	handleClickDeleteOrRestore: ({
+		actionType
+	}: {
+		actionType: string;
+	}) => Promise<void>;
 }
 
 export interface IUseUsersListCardBadgesOptions {
@@ -49,11 +56,13 @@ export interface IUserBadgeItemProps {
 export interface IUsersListMoreButtonProps {
 	title: string;
 	data: IRole[];
+	isRoles?: boolean;
 }
 
 export interface IUsersListBadgesProps {
 	data: IRole[];
 	modalTitle: string;
+	isRoles?: boolean;
 }
 
 export interface IUsersListBadgesSectionProps {
@@ -61,6 +70,7 @@ export interface IUsersListBadgesSectionProps {
 	data: IRole[];
 	modalTitle: string;
 	noDataAvailableMessage: string;
+	isRoles?: boolean;
 }
 
 export interface IUserModalFormValues {

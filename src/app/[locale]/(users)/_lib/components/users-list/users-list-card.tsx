@@ -23,6 +23,7 @@ const UsersListCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 						data={roles}
 						modalTitle={t('user_roles_title')}
 						noDataAvailableMessage={t('no_roles_assigned')}
+						isRoles={true}
 					/>
 				</Box>
 				<Box w="100%">

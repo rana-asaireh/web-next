@@ -25,8 +25,7 @@ import {ITranslatedEntity} from '@bloovo/web-core/ui';
  * @returns Render-ready state and callbacks for the badges section on user list cards.
  */
 export const useUsersListCardBadges = ({
-	data,
-	clickable = false
+	data
 }: IUseUsersListCardBadgesOptions): IUseUsersListCardBadgesReturn => {
 	const locale = useLocale();
 	const router = useRouter();
@@ -67,7 +66,7 @@ export const useUsersListCardBadges = ({
 	 * @param item - The badge item to redirect to.
 	 */
 	const handleRedirectToRoleView = (item: IRole) => {
-		if (clickable && !isRedirecting) {
+		if (!isRedirecting) {
 			const roleId = item._id;
 			if (roleId) {
 				startTransition(() => {

@@ -10,14 +10,13 @@ import {Errors, IErrorMessage} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {IImportUserError} from '@users/_lib/models/import-users.interface';
-
-import {
-	getErrorMessages,
-	parseExcelFile
-} from '@users/_lib/utils/users-list/user-list-import.settings';
 import {getImportUsersModalSchema} from '@users/_lib/utils/admin-users-list-settings.schema';
 import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
 import {USERS_APIS} from '@users/_lib/constants/apis';
+import {
+	getErrorMessages,
+	parseExcelFile
+} from '@users/_lib/utils/user-list-import.settings';
 
 export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('users_list');

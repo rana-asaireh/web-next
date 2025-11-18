@@ -10,7 +10,8 @@ const UsersListBadgesSection = ({
 	title,
 	data,
 	modalTitle,
-	noDataAvailableMessage
+	noDataAvailableMessage,
+	isRoles
 }: IUsersListBadgesSectionProps): ReactNode => {
 	return (
 		<Stack gap={4}>
@@ -21,7 +22,11 @@ const UsersListBadgesSection = ({
 				{!data?.length ? (
 					<KbBadge title={noDataAvailableMessage} type="warning" />
 				) : (
-					<UsersListBadges data={data} modalTitle={modalTitle} />
+					<UsersListBadges
+						data={data}
+						modalTitle={modalTitle}
+						isRoles={isRoles}
+					/>
 				)}
 			</Box>
 		</Stack>

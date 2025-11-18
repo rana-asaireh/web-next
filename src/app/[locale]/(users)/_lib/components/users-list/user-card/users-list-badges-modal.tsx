@@ -7,10 +7,12 @@ import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {IUsersListMoreButtonProps} from '@users/_lib/models/users-list.interface';
 import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
+import {IRole} from '../../../models/user-data.interface';
 
 const UsersListMoreButton = ({
 	title,
-	data
+	data,
+	isRoles
 }: IUsersListMoreButtonProps): React.ReactElement => {
 	const t = useTranslations('users_list');
 	const theme = useMantineTheme();
@@ -18,7 +20,8 @@ const UsersListMoreButton = ({
 		getChipTitle,
 		openViewDetails,
 		closeViewDetails,
-		showViewDetailsModal
+		showViewDetailsModal,
+		handleRedirectToRoleView
 	} = useUsersListCardBadges({data});
 
 	return (
@@ -36,18 +39,26 @@ const UsersListMoreButton = ({
 				onCloseModal={closeViewDetails}
 			>
 				<Flex gap="sm" w="100%" wrap="wrap">
-					{data.map((item) => (
+					{data.map((badgeItem) => (
 						<Box
-							key={item._id}
+							key={badgeItem._id}
 							maw="100%"
 							style={{
 								flexGrow: 1
 							}}
 						>
 							<KbBadge
-								title={getChipTitle(item)}
+								title={getChipTitle(badgeItem)}
 								type="primary"
 								w="100%"
+								onClick={
+									isRoles && !badgeItem?.fixed
+										? () =>
+											handleRedirectToRoleView(
+													badgeItem as IRole
+											)
+										: undefined
+								}
 							/>
 						</Box>
 					))}

@@ -8,11 +8,13 @@ import {IRole} from '@users/_lib/models/user-data.interface';
 
 const UsersListBadges = ({
 	data,
-	modalTitle
+	modalTitle,
+	isRoles
 }: IUsersListBadgesProps): React.ReactElement => {
-	const {dataToDisplay, hasMore, getChipTitle} = useUsersListCardBadges({
-		data
-	});
+	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} =
+		useUsersListCardBadges({
+			data
+		});
 
 	return (
 		<>
@@ -23,10 +25,22 @@ const UsersListBadges = ({
 						title={getChipTitle(badgeItem as IRole)}
 						miw="25%"
 						type="primary"
+						onClick={
+							isRoles && !badgeItem?.fixed
+								? () =>
+									handleRedirectToRoleView(
+											badgeItem as IRole
+									)
+								: undefined
+						}
 					/>
 				))}
 				{hasMore && (
-					<UsersListMoreButton title={modalTitle} data={data} />
+					<UsersListMoreButton
+						title={modalTitle}
+						data={data}
+						isRoles={isRoles}
+					/>
 				)}
 			</Flex>
 		</>
