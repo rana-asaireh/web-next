@@ -1,4 +1,8 @@
-import {IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {
+	IElasticResponse,
+	IKbListCardItem,
+	InputSchema
+} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {Control, FieldValues, UseFieldArrayRemove} from 'react-hook-form';
 import {
@@ -114,14 +118,8 @@ export interface IQuestionBuilderListQuestionCardProps {
 /**
  * Interface for paginated question builder list response
  */
-export interface IQuestionBuilderList {
+export interface IQuestionBuilderList extends IElasticResponse {
 	docs: IQuestionBuilder[];
-	page: number;
-	totalPages: number;
-	totalDocs: number;
-	limit: number;
-	hasNextPage: boolean;
-	hasPrevPage: boolean;
 }
 
 /**
