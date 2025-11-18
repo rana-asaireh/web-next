@@ -21,8 +21,12 @@ import {isAllowedToAccessVisaManagementCreate} from '@settings/(main-layout-with
 import {isAllowedToAccessVisaManagementUpdate} from '@settings/(main-layout-with-side-navigation)/visa-management/update/[id]/_guards/guard';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
+import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
+import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
 import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
+import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
@@ -42,6 +46,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
 		isAllowedToAccessRoles({user}),
+	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateRolePage({user}),
+	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
 	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
@@ -55,6 +63,10 @@ export const SETTINGS_GUARDS: IGuards = {
 	) => isAllowedToAccessUpdateDynamicDocument({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessCreateQuestionBuilder({user}),
+	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessBannedCandidates({user, websiteSettings}),
 	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) =>
 		isAllowedToAccessLookupsSettings({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) =>
