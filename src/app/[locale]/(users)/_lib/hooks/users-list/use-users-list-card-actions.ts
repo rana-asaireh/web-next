@@ -11,14 +11,14 @@ export const useUsersListCardActions = ({
 }): IUserActionsHookResult => {
 	const requiredPermissions = {
 		add:
-			(SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()
-				.requiredPermissions as string[]) ?? [],
+			SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()
+				.requiredPermissions ?? [],
 		edit:
-			(SETTINGS_USERS_PERMISSIONS.canUpdateAdminUser()
-				.requiredPermissions as string[]) ?? [],
+			SETTINGS_USERS_PERMISSIONS.canUpdateAdminUser()
+				.requiredPermissions ?? [],
 		deleteRestore:
-			(SETTINGS_USERS_PERMISSIONS.canDeleteAdminUser()
-				.requiredPermissions as string[]) ?? []
+			SETTINGS_USERS_PERMISSIONS.canDeleteAdminUser()
+				.requiredPermissions ?? []
 	};
 
 	const handleUserListAction = async ({
