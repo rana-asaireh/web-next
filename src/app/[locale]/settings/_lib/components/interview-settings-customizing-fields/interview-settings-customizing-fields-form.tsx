@@ -8,7 +8,7 @@ import {KbButton} from '@bloovo/web-core/ui';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {getInputBuilderSchemaFormInterviewSettingsCustomizingFields} from '@settings/_lib/utils/interview-settings-customizing-fields.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {useInterviewCustomizingFieldsForm} from '@settings/_lib/hooks/interview-extra-fields/use-interview-customizing-fields-form';
+import {useInterviewCustomizingFieldsForm} from '@settings/_lib/hooks/interview-settings-customizing-fields/use-interview-customizing-fields-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.interview-extra-fields.permissions';

@@ -70,11 +70,15 @@ export interface IChoiceOption {
 	with_comment: boolean;
 }
 
+export interface IInputBuilderTranslation {
+	[key: string]: {label: string};
+}
 export interface IInputBuilderData {
 	_id?: string;
 	key?: string;
 	type: InputBuilderTypes;
 	label: string;
+	translations: IInputBuilderTranslation;
 	placeholder?: string;
 	validations: IInputBuilderValidations;
 	options?: IChoiceOption[]; // For single/multiple choice questions

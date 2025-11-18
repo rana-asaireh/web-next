@@ -4,7 +4,7 @@ import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {IInterviewExtraFieldsResponse} from '../interview-extra-fields.interface';
 
 export const useInterviewCustomizingFieldsList = (): {
-	extraFieldsData?: IInterviewExtraFieldsResponse;
+	inputFieldsData?: IInterviewExtraFieldsResponse;
 	isLoading: boolean;
 } => {
 	const searchParams = useSearchParams();
@@ -12,13 +12,13 @@ export const useInterviewCustomizingFieldsList = (): {
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
 
-	const {data: extraFieldsData, isLoading} =
+	const {data: inputFieldsData, isLoading} =
 		useKbFetch<IInterviewExtraFieldsResponse>({
 			url: `${INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL}?${queryString}`
 		});
 
 	return {
-		extraFieldsData,
+		inputFieldsData,
 		isLoading
 	};
 };

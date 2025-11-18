@@ -24,7 +24,7 @@ export const useInterviewCustomizingFieldsActions = (): {
 		actionType: string;
 		item: IKbListCardItem;
 	}) => Promise<void>;
-	onClickAddButton: () => void;
+	onClickCreateButton: () => void;
 	isLoading: boolean;
 } => {
 	const router = useRouter();
@@ -104,7 +104,7 @@ export const useInterviewCustomizingFieldsActions = (): {
 		}
 	};
 
-	const onClickAddButton = () => {
+	const onClickCreateButton = () => {
 		handleRouting({
 			targetUrl:
 				INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS,
@@ -116,7 +116,7 @@ export const useInterviewCustomizingFieldsActions = (): {
 		interviewCustomizingActions,
 		onClickEditButton,
 		onClickDeleteButton,
-		onClickAddButton,
+		onClickCreateButton,
 		isLoading
 	};
 };
