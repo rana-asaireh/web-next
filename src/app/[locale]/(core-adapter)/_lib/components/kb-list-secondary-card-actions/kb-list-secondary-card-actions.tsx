@@ -33,6 +33,7 @@ export const KbListSecondaryCardActions = ({
 					<KbModalFooter
 						{...modalProps}
 						modalSchema={{
+							type: 'danger',
 							...actionsModalSchema
 						}}
 					/>
