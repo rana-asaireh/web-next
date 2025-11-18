@@ -230,6 +230,17 @@
 					"name": "Visa Management"
 				}
 			}
+		},
+		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "Users List"
+				},
+				"EN": {
+					"name": "قائمة المستخدمين"
+				}
+			}
 		}
 	]
 }
