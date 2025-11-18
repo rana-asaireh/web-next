@@ -110,7 +110,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	canViewVisaManagementSettingsPage: (): IKbProtectedItem => ({
+	canViewVisaManagementSettingsDetails: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST]
 	}),
 	canViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({

@@ -75,7 +75,8 @@ export const buttonVariables: IVars = {
 		};
 	}
 };
-// represents  action icon variables.
+
+// represents action icon button variables.
 export const actionIconVariables: IVars = {
 	[BREAK_POINTS.SM]: (): IItemVars => {
 		return {
@@ -85,18 +86,18 @@ export const actionIconVariables: IVars = {
 			}
 		};
 	},
-	[BREAK_POINTS.LG]: (): IItemVars => {
-		return {
-			root: {
-				'--ai-size': '2.2rem',
-				'--ai-radius': radiusValues[BREAK_POINTS.LG]
-			}
-		};
-	},
 	[BREAK_POINTS.MD]: (): IItemVars => {
 		return {
 			root: {
 				'--ai-size': '2.7rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.MD]
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '2.85rem',
 				'--ai-radius': radiusValues[BREAK_POINTS.MD]
 			}
 		};
