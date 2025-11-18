@@ -20,6 +20,7 @@ import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-custom-lookup-item';
 import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
+import {getDefaultLookupSchemaBaseForm} from '@settings/_lib/utils/lookups-schema';
 
 const CountriesLookupWrapper = ({
 	searchParams,
@@ -101,6 +102,11 @@ const CountriesLookupWrapper = ({
 			lookupPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
+	const formInuputSchema =
+		selectedLookupValue === CITIES_LOOKUP_KEY
+			? getDefaultLookupSchemaBaseForm
+			: formInputsSchema;
+
 	return (
 		<>
 			<SimpleGrid cols={{base: 1, lg: 2}}>
@@ -180,7 +186,7 @@ const CountriesLookupWrapper = ({
 					normalizeLookupValue={selectedLookupValue || lookupValue}
 					title={createModalTitle}
 					close={() => setShowAddLookupModal(false)}
-					formInputsSchema={formInputsSchema}
+					formInputsSchema={formInuputSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
 					selectedItemId={selectedCountry?.item?._id}
 				/>
@@ -194,7 +200,7 @@ const CountriesLookupWrapper = ({
 					item={selectedItem as ILookup}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
-					formInputsSchema={formInputsSchema}
+					formInputsSchema={formInuputSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
 					selectedItemId={selectedCountry?.item?._id}
 				/>
