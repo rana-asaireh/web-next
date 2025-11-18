@@ -1,13 +1,13 @@
 import {
 	IKbListSecondaryCardActions,
-	KbListSecondaryCardActions as KbListSecondaryCardActionsBase
+	KbListSecondaryCardActions as KbListSecondaryCardActionsCore
 } from '@bloovo/web-core/ui';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 /**
- * `KbListSecondaryCardActions` is a wrapper component for the base `KbListSecondaryCardActionsBase`.
+ * `KbListSecondaryCardActions` is a wrapper component for the base `KbListSecondaryCardActionsCore`.
  * It integrates with `useLoggedInUserPermissions` to automatically handle permissions and user type checks for actions on a secondary card.
  * This component simplifies the process of displaying actions like edit or delete by abstracting away the permission logic.
 
@@ -26,7 +26,7 @@ export const KbListSecondaryCardActions = ({
 		useLoggedInUserPermissions();
 
 	return (
-		<KbListSecondaryCardActionsBase
+		<KbListSecondaryCardActionsCore
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (
