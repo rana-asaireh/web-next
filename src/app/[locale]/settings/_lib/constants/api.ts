@@ -254,3 +254,12 @@ export const VISA_MANAGEMENT_LINKS = {
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	EXPORT_VISA: '/visa-management/export'
 };
+
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string =>
+		`/extra-fields/interview-form/${id}?_restore=${restore}`
+};

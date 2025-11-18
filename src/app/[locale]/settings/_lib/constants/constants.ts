@@ -31,3 +31,8 @@ export const ROLE_ICON_MAP: Record<string, FC> = {
 	'ri-user-received-2-fill': IconUserQuestion,
 	'ri-user-add-fill': IconUserPlus
 };
+
+export const EXTRA_FIELD_GROUPS = {
+	INTERVIEW_FORM: 'interview-form',
+	FACE_TO_FACE_INTERVIEW: 'face-to-face-interview'
+};

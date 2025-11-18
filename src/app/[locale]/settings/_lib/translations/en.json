@@ -997,7 +997,8 @@
 		"min_date": "Min Date",
 		"minimum_age": "Minimum Age",
 		"input_type_key": "Input Type: {type}",
-		"multiple": "Multiple"
+		"multiple": "Multiple",
+		"label_in_language": "Label in {language}"
 	},
 	  "banned_candidate": {
       "candidate_id": "Candidate ID",
@@ -1018,5 +1019,26 @@
       "un_banned_updated_successfully": "Candidate was successfully unbanned",
       "cancel": "Close",
       "submit": "submit"
-    }
+    },
+		"interview_extra_fields": {
+		"interview_extra_fields": "Interview Extra Fields",
+		"create_new_interview_extra_field": "Create New Interview Extra Field",
+		"update_interview_extra_field": "Update Interview Extra Field",
+		"add_new_field": "Add New Field",
+		"create": "Create",
+		"update": "Update",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"field_restored_successfully": "Interview extra field restored successfully",
+		"field_deleted_successfully": "Interview extra field deleted successfully",
+		"field_added_successfully": "Interview extra field added successfully",
+		"field_updated_successfully": "Interview extra field updated successfully",
+		"interview_extra_field_created_successfully": "Interview extra field created successfully",
+		"interview_extra_field_updated_successfully": "Interview extra field updated successfully",
+		"restore_value_success": "{value} restored successfully",
+		"delete_value_success": "{value} deleted successfully",
+		"add_new_button": "Create New"
+	}
 }

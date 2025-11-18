@@ -144,3 +144,12 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
+
+export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
+	CREATE_INTERVIEW_EXTRA_FIELDS:
+		'/settings/extra-fields/customizing-interview-fields/create',
+	UPDATE_INTERVIEW_EXTRA_FIELDS:
+		'/settings/extra-fields/customizing-interview-fields/update/[id]',
+	LIST_INTERVIEW_EXTRA_FIELDS:
+		'/settings/extra-fields/customizing-interview-fields'
+};

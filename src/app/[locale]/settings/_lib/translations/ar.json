@@ -816,7 +816,8 @@
 		"min_date": "أدنى تاريخ",
 		"minimum_age": "الحد الأدنى للعمر",
 		"input_type_key": "نوع المدخل: {type}",
-		"multiple": "متعدد"
+		"multiple": "متعدد",
+		"label_in_language":"التسمية باللغة {language}"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
@@ -1048,6 +1049,26 @@
       "un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
       "cancel": "إغلاق",
       "submit": "إضافة الآن"
-
-    }
+    },
+	"interview_extra_fields": {
+		"interview_extra_fields": "الحقول الإضافية للمقابلات",
+		"create_new_interview_extra_field": "إنشاء حقل إضافي جديد للمقابلة",
+		"update_interview_extra_field": "تحديث الحقل الإضافي للمقابلة",
+		"add_new_field": "إضافة حقل جديد",
+		"create": "إنشاء",
+		"update": "تحديث",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"field_restored_successfully": "تم استرجاع الحقل الإضافي للمقابلة بنجاح",
+		"field_deleted_successfully": "تم حذف الحقل الإضافي للمقابلة بنجاح",
+		"field_added_successfully": "تمت إضافة الحقل الإضافي للمقابلة بنجاح",
+		"field_updated_successfully": "تم تحديث الحقل الإضافي للمقابلة بنجاح",
+		"interview_extra_field_created_successfully": "تم إنشاء الحقل الإضافي للمقابلة بنجاح",
+		"interview_extra_field_updated_successfully": "تم تحديث الحقل الإضافي للمقابلة بنجاح",
+		"restore_value_success": "تم استرجاع {value} بنجاح",
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"add_new_button": "إنشاء جديد"
+	}
 }
