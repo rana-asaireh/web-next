@@ -198,8 +198,14 @@ export const REMINDERS_API_LINKS = {
 
 export const ROLES_LINKS = {
 	GET_ALL_ROLES: '/roles',
-	DELETE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=false`,
-	RESTORE_ROLE: (roleId: string): string => `/roles/${roleId}?_restore=true`
+	GET_PERMISSIONS: '/permissions',
+	CREATE_ROLE: '/roles',
+	UPDATE_USER_ROLE: (id: string): string => `/roles/${id}`,
+	GET_USER_ROLE: (id: string): string => `/roles/${id}`,
+	DELETE_USER_ROLE: (roleId: string): string =>
+		`/roles/${roleId}?_restore=false`,
+	RESTORE_USER_ROLE: (roleId: string): string =>
+		`/roles/${roleId}?_restore=true`
 };
 
 export const THEME_API_URLS = {
