@@ -1020,7 +1020,7 @@
       "cancel": "Close",
       "submit": "submit"
     },
-		"face_to_face_interview": {
+	"face_to_face_interview": {
 		"face_to_face_interview": "Face to Face Interview Extra Fields",
 		"create_new_field": "Create New Face to Face Interview Field",
 		"update_field": "Update Face to Face Interview Field",

@@ -43,9 +43,6 @@ export const FaceToFaceInterviewCard = ({
 			}}
 			key={inputField._id}
 			allowedUserTypes={[]}
-			actionsModalSchema={{
-				type: 'danger'
-			}}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
 			icon={getInputBuilderIcon(inputField.type)}
