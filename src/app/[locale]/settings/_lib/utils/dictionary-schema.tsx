@@ -1,5 +1,4 @@
 import {IconPlus, IconRefresh} from '@tabler/icons-react';
-import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {
@@ -9,6 +8,7 @@ import {
 	IKbTableHead
 } from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {DICTIONARY_LINKS} from '../constants/api';
 
 export const getAddNewDictionaryButtonSchema = ({
 	t

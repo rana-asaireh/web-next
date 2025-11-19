@@ -5,11 +5,13 @@ import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 export const KbBackWithTitle = ({
 	title,
 	withBack,
-	route
+	route,
+	withLocale = false
 }: {
 	withBack?: boolean;
 	title: string;
 	route?: string;
+	withLocale?: boolean;
 }): React.ReactElement => {
 	return (
 		<Flex
@@ -21,7 +23,7 @@ export const KbBackWithTitle = ({
 			<Text fw={600} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
 			</Text>
-			{withBack && <KbBack route={route} />}
+			{withBack && <KbBack route={route} withLocale={withLocale} />}
 		</Flex>
 	);
 };

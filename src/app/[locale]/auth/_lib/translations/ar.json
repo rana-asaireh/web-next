@@ -28,6 +28,7 @@
 		"admin": "مسؤول",
 		"agency": "وكالة",
 		"system": "النظام",
-		"back_to_my_account": "العودة إلى حسابي"
+		"back_to_my_account": "العودة إلى حسابي",
+		"comma": "، "
 	}
 }
