@@ -37,7 +37,6 @@ export const InterviewSettingsCustomizingFieldsHeaderActions = ({
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							fullWidth: true,
 							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg'
 						}}

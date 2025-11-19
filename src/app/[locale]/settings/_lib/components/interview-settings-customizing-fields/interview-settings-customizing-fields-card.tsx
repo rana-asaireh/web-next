@@ -42,11 +42,6 @@ export const InterviewSettingsCustomizingFieldsCard = ({
 				canRestore: !!inputField.deleted
 			}}
 			key={inputField._id}
-			allowedUserTypes={[]}
-			actionsModalSchema={{
-				type: 'danger',
-				closeIcon: true
-			}}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
 			icon={getInputBuilderIcon(inputField.type)}
