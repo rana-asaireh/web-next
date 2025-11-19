@@ -11,7 +11,8 @@ import {
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -38,6 +39,7 @@ import {
 	MULTI_EMPLOYER_LOOKUPS_ROUTES
 } from './lookups.routes.contstants';
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
+import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -279,11 +281,13 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('face_to_face_interview'),
-					route: EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW,
+					route: getRouteWithLocale({
+						route: INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
+					}),
 					routesToActivate: [
-						EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
 					],
-					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFaceToFaceSettingsPage()
+					...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewList()
 				}
 			]
 		},

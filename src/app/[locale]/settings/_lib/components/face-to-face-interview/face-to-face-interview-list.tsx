@@ -1,0 +1,44 @@
+import {SimpleGrid} from '@mantine/core';
+import React from 'react';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {useFaceToFaceInterviewList} from '@settings/_lib/hooks/face-to-face-interview/use-face-to-face-interview-list';
+import {FaceToFaceInterviewCard} from './face-to-face-interview-card';
+import {FaceToFaceInterviewHeaderActions} from './face-to-face-interview-header-actions';
+import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {useFaceToFaceInterviewActions} from '@settings/_lib/hooks/face-to-face-interview/use-face-to-face-interview-actions';
+
+export const FaceToFaceInterviewList = (): React.ReactElement => {
+	const {isLoading, inputFieldsData} = useFaceToFaceInterviewList();
+
+	const {
+		docs: inputFields,
+		totalDocs,
+		page,
+		totalPages
+	} = inputFieldsData || {};
+	const {onClickCreateButton} = useFaceToFaceInterviewActions();
+
+	return (
+		<KbPrimaryListLayout
+			isLoading={isLoading}
+			page={page}
+			pages={totalPages}
+			totalDocs={totalDocs}
+			headerSecondaryChildren={
+				<FaceToFaceInterviewHeaderActions
+					handleCreate={onClickCreateButton}
+				/>
+			}
+			numberOfRightActions={2}
+		>
+			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+				{inputFields?.map((inputField: IInputBuilderData) => (
+					<FaceToFaceInterviewCard
+						key={inputField._id}
+						inputField={inputField}
+					/>
+				))}
+			</SimpleGrid>
+		</KbPrimaryListLayout>
+	);
+};

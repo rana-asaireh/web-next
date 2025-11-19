@@ -144,3 +144,8 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
+export const INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES = {
+	LIST: '/settings/interview-settings/face-to-face-interview',
+	CREATE: '/settings/interview-settings/face-to-face-interview/create',
+	UPDATE: '/settings/interview-settings/face-to-face-interview/update/[id]'
+};

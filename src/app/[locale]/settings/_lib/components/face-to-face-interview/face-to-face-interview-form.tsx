@@ -1,0 +1,92 @@
+'use client';
+
+import {ReactNode} from 'react';
+import {Box, Flex, Stack} from '@mantine/core';
+import {useTranslations} from 'next-intl';
+import {FormProvider} from 'react-hook-form';
+import {KbButton} from '@bloovo/web-core/ui';
+import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
+import {getInputBuilderSchemaFormFaceToFaceInterview} from '@settings/_lib/utils/face-to-face-interview.schema';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {useFaceToFaceInterviewForm} from '@settings/_lib/hooks/face-to-face-interview/use-face-to-face-interview-form';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '@settings/_lib/permissions/settings.face-to-face-interview.permissions';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {
+	getInputBuilderSchemasThatNeedValidations,
+	getInputBuilderTranslatedLabelInputSchema,
+	getMinimumAgeSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {useLanguages} from '@settings/_lib/hooks/use-languages';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
+
+const FaceToFaceInterviewForm = ({
+	faceToFaceFieldData
+}: {
+	faceToFaceFieldData?: IInputBuilderData;
+}): ReactNode => {
+	const tInputBuilder = useTranslations('input_builder');
+	const {defaultLanguage} = useLanguages();
+	// Initialize form with validation schema
+	const inputSchema = getInputBuilderSchemasThatNeedValidations({
+		t: tInputBuilder,
+		schemas: [
+			getMinimumAgeSchema({t: tInputBuilder}),
+			getInputBuilderTranslatedLabelInputSchema({
+				name: `translations.${defaultLanguage?.abbreviation}.label`,
+				label: 'label',
+				required: true
+			})
+		]
+	});
+
+	const methods = useZodForm<IInputBuilderData>({
+		inputSchema,
+		shouldUnregister: true,
+		defaultValues: faceToFaceFieldData || {
+			type: InputBuilderTypes.TEXT_INPUT,
+			validations: {exists: true}
+		}
+	});
+
+	const {isLoading, isUpdateMode, submitLabel, onSubmit} =
+		useFaceToFaceInterviewForm({faceToFaceFieldData});
+
+	const inputBuilderSchema = getInputBuilderSchemaFormFaceToFaceInterview({
+		t: tInputBuilder
+	});
+
+	const permissionToCheck = isUpdateMode
+		? INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewUpdate()
+		: INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewCreate();
+
+	return (
+		<FormProvider {...methods}>
+			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
+				<Stack gap="md">
+					<KbListPrimaryCard>
+						<InputBuilderForm
+							inputBuilderSchema={inputBuilderSchema}
+						/>
+					</KbListPrimaryCard>
+					<KbProtected {...permissionToCheck}>
+						<Flex justify="flex-end">
+							<Box w={{xs: '100%', md: '20%'}}>
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										loading: isLoading
+									}}
+								/>
+							</Box>
+						</Flex>
+					</KbProtected>
+				</Stack>
+			</form>
+		</FormProvider>
+	);
+};
+export default FaceToFaceInterviewForm;
