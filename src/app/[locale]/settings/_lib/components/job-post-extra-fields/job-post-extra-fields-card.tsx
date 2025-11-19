@@ -32,11 +32,6 @@ export const JobPostExtraFieldsCard = ({
 				canRestore: !!extraField.deleted
 			}}
 			key={extraField._id}
-			allowedUserTypes={[]}
-			actionsModalSchema={{
-				type: 'danger',
-				closeIcon: true
-			}}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
 			icon={getInputBuilderIcon(extraField.type)}
