@@ -107,7 +107,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('access_requests'),
-			route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestSettingsPage({
 				user,

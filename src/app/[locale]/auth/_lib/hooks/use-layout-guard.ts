@@ -111,7 +111,7 @@ export const useLayoutGuard = ({
 		if (!isAllowed) {
 			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
 		}
-	}, [userFullData, pathname, isPublic, isAuthPage]);
+	}, [userFullData, pathname, isPublic, isAuthPage, websiteSettings]);
 
 	return {
 		isAllowedToAccessRoute,

@@ -31,6 +31,11 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
+	canEditAccessRequestStatusItem: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_UPDATE_STATUS
+		]
+	}),
 	canViewBannedCandidatesSettingsPage: ({
 		user,
 		websiteSettings
@@ -174,5 +179,8 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 					userPermissions
 				}) && !isEmployerSystem({user})
 		};
-	}
+	},
+	canViewAccessRequestModal: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	})
 };

@@ -2,6 +2,7 @@ import {
 	IInputBuilderData,
 	IInputBuilderFormPayload
 } from '@settings/_lib/models/input-builder/input-builder.interface';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 /**
  * Build lengthMinMax + lengthMinMaxSlider from min/max values
@@ -63,17 +64,47 @@ export const formatInputBuilderItemFormDefaultValue = ({
 		}
 	};
 };
+
 /**
- * Generate API key from label + type
+ * Generates a unique key for the input builder item based on its label, type, and configuration.
+ *
+ * The generation logic handles the following specific cases:
+ * 1. **Standard Case**: Combines Label + Type.
+ *    - Example: Label "User Name", Type "text_input" -> `_user_name_text_input`
+ * 2. **Float Number Case**: If Type is `text_input` AND `isFloat` is true, appends `_float`.
+ *    - Example: Label "Salary", Type "text_input", isFloat=true -> `_salary_text_input_float`
+ * 3. **Multiple Dropdown Case**: If Type is `dropdown_list` AND `multiple` is true, appends `_multiple`.
+ *    - Example: Label "Skills", Type "dropdown_list", multiple=true -> `_skills_dropdown_list_multiple`
+ * 4. **Cleanup**: Removes any characters that are NOT Arabic letters, English letters, numbers, or underscores.
+ *
+ * @param {Object} params - The parameters object.
+ * @param {IInputBuilderFormPayload} params.inputBuilderItem - The payload containing input configuration.
+ * @returns {string} The generated snake_case key.
  */
 const generateInputKey = ({
 	inputBuilderItem
 }: {
 	inputBuilderItem: IInputBuilderFormPayload;
 }) => {
-	const {label, type} = inputBuilderItem;
+	const {label, type, multiple} = inputBuilderItem;
+	const {isFloat} = inputBuilderItem.validations || {};
 
-	return `_${label.toLowerCase()}_${type}`;
+	// 1. Construct the raw string
+	// Starts with a space so the final key starts with an underscore (e.g., "_label...")
+	let rawString = ` ${label} ${type}`;
+
+	// 2. Append modifiers based on specific cases
+	if (type === InputBuilderTypes.TEXT_INPUT && isFloat) {
+		rawString += ' float';
+	} else if (type === InputBuilderTypes.DROPDOWN_LIST && multiple) {
+		rawString += ' multiple';
+	}
+
+	// 3. Convert to snake_case: Replace spaces with underscores and convert to lowercase
+	const snakeCased = rawString.replace(/\s+/g, '_').toLowerCase();
+
+	// 4. Apply Regex Cleanup: Keep only Arabic chars, English chars, Numbers, and Underscores
+	return snakeCased.replace(/[^أ-يa-zA-Z0-9_]/g, '');
 };
 
 /**
@@ -121,7 +152,7 @@ const formatDateValidationsPayload = ({
 			is_birth_date,
 			...(is_birth_date
 				? {
-					custom_hint: 'fields_list.hint.minimum_age_is',
+					custom_hint: 'fields_list.minimum_age_is',
 					custom_hint_variable: minAge || null
 				}
 				: {custom_hint: undefined, custom_hint_variable: undefined})
