@@ -8,7 +8,7 @@ import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
-import {IUseInterviewCustomizingFieldsActionsReturn} from '../interview-settings-cutomizing-fields.interface';
+import {IUseInterviewCustomizingFieldsActionsReturn} from '@settings/_lib/models/interview-settings-cutomizing-fields.interface';
 
 export const useInterviewCustomizingFieldsActions =
 	(): IUseInterviewCustomizingFieldsActionsReturn => {
