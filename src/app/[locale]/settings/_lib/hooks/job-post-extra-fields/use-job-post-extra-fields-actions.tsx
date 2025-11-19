@@ -9,7 +9,7 @@ import {JOB_EXTRA_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@/app/[locale]/auth/_lib/utils/routes-management';
 import {IUseJobPostExtraFieldsActionsReturn} from '@settings/_lib/models/job-post-extra-fields.interface';
-import {FormActionHandlers} from '@settings/_lib/models/form.type';
+import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export const useJobPostExtraFieldsActions =
 	(): IUseJobPostExtraFieldsActionsReturn => {

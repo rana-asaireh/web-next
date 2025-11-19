@@ -1,6 +1,6 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {IInputBuilderData} from './input-builder/input-builder.interface';
-import {FormActionHandlers} from './form.type';
+import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export interface IJobPostExtraFieldsResponse extends IElasticResponse {
 	docs: IInputBuilderData[];
