@@ -362,12 +362,25 @@ export const AR_ALPHABET = 'ابتثجحخدذرزسشصضطظعغفقكلمنه
 export const UNIVERSITIES_LOOKUP_KEY = 'universities';
 export const COUNTRIES_LOOKUP_KEY = 'countries';
 export const CITIES_LOOKUP_KEY = 'cities';
-
-export const LOOKUPS_QUERY_REPLACEMENT_KEYS: Record<string, string> = {
-	universities_page: 'page',
-	universities_search: 'term',
-	universities_status: 'record_status',
-	cities_page: 'page',
-	cities_search: 'term',
-	cities_status: 'record_status'
-};
+export enum LOOKUPS {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	HIRING_TYPES = 'hiringTypes',
+	LOCATIONS = 'locations',
+	HIRING_SOURCES = 'hiringSources',
+	LANGUAGES = 'languages',
+	DEPARTMENTS = 'departments',
+	NOTICE_PERIODS = 'noticePeriods',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
+	CURRENCIES = 'currencies'
+}

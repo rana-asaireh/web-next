@@ -55,7 +55,11 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('user_roles'),
 			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
-			routesToActivate: [SETTINGS_ROUTES.USER_ROLES],
+			routesToActivate: [
+				SETTINGS_ROUTES.USER_ROLES,
+				SETTINGS_ROUTES.USER_ROLES_CREATE,
+				SETTINGS_ROUTES.USER_ROLES_UPDATE
+			],
 			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 		},
 		{
@@ -106,7 +110,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('access_requests'),
-			route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestSettingsPage({
 				user,
@@ -187,9 +193,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('banned_candidates'),
-			route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
+				user,
 				websiteSettings
 			})
 		},
