@@ -182,7 +182,7 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
-			label: {fontWeight: 'normal', fontSize: fontSizes.md},
+			label: {fontWeight: '500', fontSize: fontSizes.md},
 			error: {
 				fontSize: fontSizes.xs
 			}
