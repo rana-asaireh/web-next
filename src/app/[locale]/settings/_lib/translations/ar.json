@@ -1061,7 +1061,7 @@
 		"create": "اضافة مجموعة مستخدمين ",
 		"update": "تحديث مجموعة المستخدمين",
 		"group_name": "اسم المجموعة",
-		"users_in_group": "المستخدمون في المجموعة",
+		"users_in_group": "أعضاء المجموعة",
 		"delete_title": "حذف",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {name}؟",
 		"restore_title": "استعادة",
