@@ -1,7 +1,7 @@
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOB_POST_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
-import {IJobPostExtraFieldsResponse} from '../job-post-extra-fields.interface';
+import {IJobPostExtraFieldsResponse} from '@settings/_lib/models/job-post-extra-fields.interface';
 
 export const useJobPostExtraFieldsList = (): {
 	extraFieldsData?: IJobPostExtraFieldsResponse;
