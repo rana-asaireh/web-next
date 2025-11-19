@@ -60,6 +60,8 @@
 		"user_deleted_successfully":"تم حذف {name} بنجاح",
 		"user_restored_successfully":"تم استعادة {name} بنجاح",
 		"import_users_modal_header":"استيراد المستخدمين",
-		"import_users_modal_success_message":"تم استيراد بيانات المستخدمين بنجاح"
+		"import_users_modal_success_message":"تم استيراد بيانات المستخدمين بنجاح",
+		"user_created_successfully":"تم إنشاء المستخدم بنجاح",
+		"user_updated_successfully":"تم تحديث المستخدم بنجاح"
 	}
 }

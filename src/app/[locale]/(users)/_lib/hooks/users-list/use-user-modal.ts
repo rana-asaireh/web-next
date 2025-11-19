@@ -3,7 +3,7 @@ import {useTranslations} from 'next-intl';
 import {useWatch} from 'react-hook-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USERS_APIS} from '@users/_lib/constants/apis';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
 
@@ -152,10 +152,16 @@ export const useUserModal = ({
 					method: 'PUT',
 					payload
 				});
+				showSuccessToast({
+					message: t('user_updated_successfully')
+				});
 			} else {
 				await kbFetch(USERS_APIS.CREATE_USER, {
 					method: 'POST',
 					payload
+				});
+				showSuccessToast({
+					message: t('user_created_successfully')
 				});
 			}
 
@@ -172,7 +178,7 @@ export const useUserModal = ({
 
 	const onSubmit = async (e?: React.BaseSyntheticEvent) => {
 		// Clear delegation_to error and value before validation if delegation_not_specified is true
-		const currentNotSpecified = methods.getValues(
+		const currentNotSpecified = !!methods.getValues(
 			'delegation_not_specified'
 		);
 		if (currentNotSpecified) {
@@ -183,26 +189,43 @@ export const useUserModal = ({
 		}
 
 		// Clear delegation field errors if is_delegated is false
-		const currentIsDelegated = methods.getValues('is_delegated');
+		const currentIsDelegated = !!methods.getValues('is_delegated');
+		const delegationFields: Array<keyof IUserModalFormValues> = [
+			'delegation_delegatee',
+			'delegation_roles',
+			'delegation_from',
+			'delegation_to',
+			'delegation_not_specified'
+		];
+
 		if (!currentIsDelegated) {
-			methods.clearErrors([
-				'delegation_delegatee',
-				'delegation_roles',
-				'delegation_from',
-				'delegation_to',
-				'delegation_not_specified'
-			]);
+			methods.clearErrors(delegationFields);
+			// Set delegation fields to undefined to prevent validation
+			delegationFields.forEach((field) => {
+				methods.setValue(field, undefined, {
+					shouldValidate: false
+				});
+			});
 		}
 
-		// Manually validate all fields except delegation_to if delegation_not_specified is true
-		if (currentNotSpecified) {
+		// Manually validate fields based on delegation state
+		if (currentNotSpecified || !currentIsDelegated) {
 			const allFields = methods.getValues();
-			const fieldsToValidate = Object.keys(allFields).filter(
-				(key) => key !== 'delegation_to'
-			);
+			const fieldsToValidate = Object.keys(allFields).filter((key) => {
+				if (!currentIsDelegated) {
+					// Exclude all delegation fields when is_delegated is false
+					return !delegationFields.includes(
+						key as keyof IUserModalFormValues
+					);
+				}
+
+				// Exclude only delegation_to when not_specified is true
+				return key !== 'delegation_to';
+			});
 			const isValid = await methods.trigger(
 				fieldsToValidate as Array<keyof IUserModalFormValues>
 			);
+
 			if (isValid) {
 				await handleFormSubmit(allFields);
 			}

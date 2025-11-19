@@ -49,7 +49,6 @@ const UserModal = ({
 		websiteSettings,
 		onSuccess: onClose
 	});
-
 	const title = isEditMode ? t('update_user_details') : t('create_new_user');
 	const submitLabel = isEditMode
 		? t('update_button_label')

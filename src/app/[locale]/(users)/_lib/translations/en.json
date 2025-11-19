@@ -60,6 +60,8 @@
 		"user_deleted_successfully":"{name} Was Deleted Successfully",
 		"user_restored_successfully":"{name} Was Restored Successfully",
 		"import_users_modal_header":"Import Users",
-		"import_users_modal_success_message":"Users have been imported successfully"
+		"import_users_modal_success_message":"Users have been imported successfully",
+		"user_created_successfully":"User created successfully",
+		"user_updated_successfully":"User updated successfully"
 	}
 }
