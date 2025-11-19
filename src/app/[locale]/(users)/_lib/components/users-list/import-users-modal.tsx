@@ -13,15 +13,13 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {useImportUsersModal} from '@users/_lib/hooks/users-list/use-import-users-modal';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
-interface IImportUsersModalProps {
-	opened: boolean;
-	onClose: () => void;
-}
-
 const ImportUsersModal = ({
 	opened,
 	onClose
-}: IImportUsersModalProps): React.ReactNode => {
+}: {
+	opened: boolean;
+	onClose: () => void;
+}): React.ReactNode => {
 	const t = useTranslations('users_list');
 	const {
 		methods,

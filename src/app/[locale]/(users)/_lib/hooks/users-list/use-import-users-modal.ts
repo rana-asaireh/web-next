@@ -14,9 +14,9 @@ import {getImportUsersModalSchema} from '@users/_lib/utils/admin-users-list-sett
 import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 import {
-	getErrorMessages,
-	parseExcelFile
-} from '@users/_lib/utils/user-list-import.settings';
+	getErrorMessagesForUsersImport,
+	getDataFromExcelFileForUsersImport
+} from '@users/_lib/utils/admin-users-list-settings';
 
 export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('users_list');
@@ -40,7 +40,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			setIsLoading(true);
 			setErrorsList([]);
 			const file = fieldData?.usersFile;
-			const usersList = await parseExcelFile({file});
+			const usersList = await getDataFromExcelFileForUsersImport({file});
 			const {errors} = await kbFetch<{errors?: IImportUserError[]}>(
 				USERS_APIS.IMPORT_USERS,
 				{
@@ -65,7 +65,8 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 				[];
 
 			if (Array.isArray(globalErrors) && globalErrors.length) {
-				const mappedErrors = getErrorMessages(globalErrors);
+				const mappedErrors =
+					getErrorMessagesForUsersImport(globalErrors);
 				setErrorsList(mappedErrors);
 			} else {
 				const message =

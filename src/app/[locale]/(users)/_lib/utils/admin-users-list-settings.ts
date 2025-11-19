@@ -58,7 +58,7 @@ const toArrayBuffer = async ({
 	return input.arrayBuffer();
 };
 
-export const parseExcelFile = async ({
+export const getDataFromExcelFileForUsersImport = async ({
 	file
 }: {
 	file: File | string;
@@ -141,7 +141,7 @@ export const parseExcelFile = async ({
 	return users;
 };
 
-export const getErrorMessages = (
+export const getErrorMessagesForUsersImport = (
 	errors: IErrorMessage[]
 ): IImportUserError[] => {
 	const mappedErrors: IImportUserError[] = errors.map((err) => {
