@@ -816,7 +816,8 @@
 		"min_date": "أدنى تاريخ",
 		"minimum_age": "الحد الأدنى للعمر",
 		"input_type_key": "نوع المدخل: {type}",
-		"multiple": "متعدد"
+		"multiple": "متعدد",
+		"label_in_language":"التسمية باللغة {language}"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
