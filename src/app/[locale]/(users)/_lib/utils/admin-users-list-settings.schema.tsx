@@ -36,32 +36,38 @@ export const getImportUsersButtonSchema = ({
 
 export const getDownloadTemplateButtonSchema = ({
 	t,
-	fullWidth = false
+	fullWidth = false,
+	loading = false
 }: {
 	t: ITranslateFunction;
 	fullWidth?: boolean;
+	loading?: boolean;
 }): IKbButton => {
 	return {
 		label: t('button_download_template'),
 		fullWidth,
 		rightSection: <IconDownload size={20} stroke={2} />,
-		size: 'lg'
+		size: 'lg',
+		loading
 	};
 };
 
 export const getExportToExcelButtonSchema = ({
 	t,
-	fullWidth = false
+	fullWidth = false,
+	loading = false
 }: {
 	t: ITranslateFunction;
 	fullWidth?: boolean;
+	loading?: boolean;
 }): IKbButton => {
 	return {
 		label: t('button_export_to_excel'),
 		fullWidth,
 		leftSection: <IconFileExcel size={20} stroke={2} />,
 		size: 'lg',
-		variant: 'outline'
+		variant: 'outline',
+		loading
 	};
 };
 
