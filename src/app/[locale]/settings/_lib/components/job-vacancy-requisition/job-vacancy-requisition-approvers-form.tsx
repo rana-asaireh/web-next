@@ -23,7 +23,7 @@ const JobVacancyRequisitionApproversForm = ({
 		inputSchema: [getJobVacancyRequisitionApproversCounterSchema({t})],
 		defaultValues: approversData as FieldValues
 	});
-
+	const approversDataLength = approversData?.approvers?.length || 0;
 	const {
 		onSubmitJobRequestionApprovers,
 		shouldShowApproversListTitle,
@@ -31,6 +31,7 @@ const JobVacancyRequisitionApproversForm = ({
 		isLoading
 	} = useJobVacancyRequisitionApproversSubmission({
 		control: methods.control,
+		approversDataLength,
 		t
 	});
 
@@ -54,9 +55,7 @@ const JobVacancyRequisitionApproversForm = ({
 								label: t('update'),
 								fullWidth: false,
 								type: 'submit',
-								disabled:
-									isUpdateDisabled &&
-									!approversData?.approvers?.length,
+								disabled: isUpdateDisabled,
 								loading: isLoading
 							}}
 						/>

@@ -19,9 +19,11 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  */
 export const useJobVacancyRequisitionApproversSubmission = ({
 	control,
+	approversDataLength,
 	t
 }: {
 	control: Control<FieldValues>;
+	approversDataLength: number;
 	t: ITranslateFunction;
 }): IUseJobVacancyRequisitionApproversSubmissionReturn => {
 	const params = useParams();
@@ -34,22 +36,28 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 	const isOrgStructureType = params.structureType === 'org';
 
 	// Determine if any approver field is empty
-	const hasEmptyApprovers = useMemo(
-		() =>
-			Array.isArray(approvers) &&
-			approvers.some(
-				(approver) =>
-					!approver?.approver_id || !approver.approver_id.length
-			),
-		[approvers]
-	);
+	const hasAnyEmptyRow = useMemo(() => {
+		if (!Array.isArray(approvers)) return false;
+
+		return approvers.some((level) => {
+			const value = level?.approver_id;
+
+			// If approver_id is an array → must have values
+			if (Array.isArray(value)) {
+				return value.length === 0;
+			}
+
+			// Anything else (string, null, undefined) is EMPTY
+			return true;
+		});
+	}, [approvers]);
 
 	// Hide approvers list title & approvers list if counter = 0
 	const shouldShowApproversListTitle = approversCount > 0;
 
 	// Disable Update button if counter 0 or any field empty
 	const isUpdateDisabled =
-		!approversCount || approversCount === 0 || hasEmptyApprovers;
+		(approversCount === 0 && !approversDataLength) || hasAnyEmptyRow;
 
 	const formatApproversSubmissionPayload = ({data}: {data: FieldValues}) => {
 		const formattedLevels = (data.approvers ?? [])
@@ -109,6 +117,7 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		shouldShowApproversListTitle,
 		isUpdateDisabled,
 		isLoading,
+		approvers,
 		onSubmitJobRequestionApprovers
 	};
 };

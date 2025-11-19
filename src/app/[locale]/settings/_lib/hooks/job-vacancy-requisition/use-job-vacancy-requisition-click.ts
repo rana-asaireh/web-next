@@ -26,6 +26,7 @@ export const useJobVacancyRequisitionClick = ({
 	const handleCardClick = useCallback(
 		({type}: {type: JobVacancyRequisitionStructureType}) => {
 			const isJobVacancyRequisitionFixedType =
+				type ===
 				REQUISITION_SETTINGS_STRUCTURE_TYPE[1]
 					.jobVacancyRequisitionType;
 
