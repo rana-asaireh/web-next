@@ -152,7 +152,7 @@ const formatDateValidationsPayload = ({
 			is_birth_date,
 			...(is_birth_date
 				? {
-					custom_hint: 'fields_list.hint.minimum_age_is',
+					custom_hint: 'fields_list.minimum_age_is',
 					custom_hint_variable: minAge || null
 				}
 				: {custom_hint: undefined, custom_hint_variable: undefined})
