@@ -6,7 +6,7 @@ import {
 	IUseUsersList
 } from '@users/_lib/models/users-list.interface';
 
-export const useUsersList = (): IUseUsersList => {
+export const useAdminUsersList = (): IUseUsersList => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');

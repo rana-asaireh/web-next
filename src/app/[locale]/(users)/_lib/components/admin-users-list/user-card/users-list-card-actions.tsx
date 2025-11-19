@@ -17,7 +17,6 @@ const UsersListCardActions = ({
 	return (
 		<KbListSecondaryCardActions
 			requiredPermissions={requiredPermissions}
-			allowedUserTypes={[]}
 			item={{
 				...user,
 				canDeleted: !user?.deleted,
@@ -31,11 +30,6 @@ const UsersListCardActions = ({
 			onClickEditButton={({item: _item}) =>
 				handleUserListAction({actionType: 'edit'})
 			}
-			actionsModalSchema={{
-				closeLabel: t('close'),
-				submitLabel: t('submit'),
-				type: 'danger'
-			}}
 		/>
 	);
 };

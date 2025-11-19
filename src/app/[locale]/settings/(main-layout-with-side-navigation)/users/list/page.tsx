@@ -1,13 +1,13 @@
 'use client';
 
 import {USERS_APIS} from '@users/_lib/constants/apis';
-import {useUsersList} from '@users/_lib/hooks/users-list/use-users-list';
+import {useAdminUsersList} from '@/app/[locale]/(users)/_lib/hooks/users-list/use-admin-users-list';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {getUsersListFilterSettingsSchema} from '@users/_lib/utils/admin-users-list-settings.schema';
-import UsersListHeaderButtons from '@users/_lib/components/users-list/user-list-header-buttons';
-import UsersListSkeleton from '@users/_lib/components/users-list/user-list-skeleton';
-import UsersListWrapper from '@users/_lib/components/users-list/users-list-wrapper';
+import {getUsersListFilterSettingsSchema} from '@/app/[locale]/(users)/_lib/utils/admin-users-list-settings-schema';
+import UsersListHeaderButtons from '@users/_lib/components/admin-users-list/user-list-header-buttons';
+import UsersListSkeleton from '@users/_lib/components/admin-users-list/user-list-skeleton';
+import AdminUsersListWrapper from '@users/_lib/components/admin-users-list/admin-users-list-wrapper';
 
 const UsersListPage = (): React.ReactNode => {
 	const t = useTranslations('users_list');
@@ -16,7 +16,7 @@ const UsersListPage = (): React.ReactNode => {
 		settingsUsersListData,
 		isLoadingSettingsUsersList,
 		settingsUsersListError
-	} = useUsersList();
+	} = useAdminUsersList();
 
 	const {page, totalPages, totalDocs} = settingsUsersListData || {};
 
@@ -36,7 +36,7 @@ const UsersListPage = (): React.ReactNode => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			contentLoading={<UsersListSkeleton />}
 		>
-			<UsersListWrapper usersListData={settingsUsersListData} />
+			<AdminUsersListWrapper usersListData={settingsUsersListData} />
 		</KbPrimaryListLayout>
 	);
 };

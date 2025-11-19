@@ -1,11 +1,11 @@
-import {useScreen} from '@bloovo/web-core/hooks';
 import {Box, Center, Flex, Text, useMantineTheme} from '@mantine/core';
 import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import {useScreen} from '@bloovo/web-core/hooks';
 
-const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
+const AdminUserBasicInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
 	const t = useTranslations('users_list');
 	const {isSmallScreen} = useScreen();
@@ -16,11 +16,11 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 			gap="sm"
 			align={{base: 'flex-start', sm: 'center'}}
 			direction={{base: 'column', sm: 'row'}}
-			{...(isSmallScreen ? {maw: '50%'} : {})}
+			maw={{base: '50%', sm: 'auto'}}
 		>
 			<Center
-				w={isSmallScreen ? '50px' : '70px'}
-				h={isSmallScreen ? '50px' : '70px'}
+				w={{base: '50px', sm: '70px'}}
+				h={{base: '50px', sm: '70px'}}
 				bg="primary.1"
 				bdrs="md"
 			>
@@ -63,4 +63,4 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 	);
 };
 
-export default UserListContactInfo;
+export default AdminUserBasicInfo;
