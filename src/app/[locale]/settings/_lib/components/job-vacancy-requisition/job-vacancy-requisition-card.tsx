@@ -3,6 +3,7 @@ import {IconTransformPoint} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {REQUISITION_SETTINGS_STRUCTURE_TYPE} from '@settings/_lib/constants/constants';
+import useJobVacancyRequisitionApprovers from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers';
 
 const JobVacancyRequisitionCard = ({
 	item,
@@ -16,15 +17,19 @@ const JobVacancyRequisitionCard = ({
 	const isOrgStructureJobVacancyRequisition =
 		jobVacancyRequisitionType ===
 		REQUISITION_SETTINGS_STRUCTURE_TYPE[0].jobVacancyRequisitionType;
+	const {isOrgStructure} = useJobVacancyRequisitionApprovers();
+	const shouldHighlightBorder =
+		(isOrgStructure && isOrgStructureJobVacancyRequisition) ||
+		(!isOrgStructure && !isOrgStructureJobVacancyRequisition);
 
 	return (
 		<Card
 			radius="lg"
 			shadow="xs"
 			mih={200}
-			withBorder={isOrgStructureJobVacancyRequisition}
+			withBorder={shouldHighlightBorder}
 			style={{
-				borderColor: isOrgStructureJobVacancyRequisition
+				borderColor: shouldHighlightBorder
 					? 'var(--mantine-primary-color-filled)'
 					: undefined,
 				cursor: 'pointer'

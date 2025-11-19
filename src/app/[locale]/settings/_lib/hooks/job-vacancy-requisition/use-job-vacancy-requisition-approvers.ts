@@ -4,12 +4,14 @@ import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
 
 const useJobVacancyRequisitionApprovers = (): {
 	approvers?: {approver_id: string[]}[];
+	isOrgStructure?: boolean;
 	isLoading?: boolean;
 } => {
 	const {data: approversData, isLoading} = useKbFetch<{
 		final_approvers: {
 			approvers: IAdminUserData[];
 		}[];
+		org_structure?: boolean;
 	}>({
 		url: JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_CREATE
 	});
@@ -23,6 +25,7 @@ const useJobVacancyRequisitionApprovers = (): {
 
 	return {
 		approvers,
+		isOrgStructure: approversData?.org_structure,
 		isLoading
 	};
 };
