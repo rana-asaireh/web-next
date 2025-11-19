@@ -48,7 +48,6 @@ export const KbBadge = ({
 						tooltipText={title}
 						textSchema={{
 							fw: 500,
-							// fz: 'md',
 							ta: 'center',
 							c: type,
 							maw: 'fit-content',
