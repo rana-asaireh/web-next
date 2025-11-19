@@ -997,7 +997,8 @@
 		"min_date": "Min Date",
 		"minimum_age": "Minimum Age",
 		"input_type_key": "Input Type: {type}",
-		"multiple": "Multiple"
+		"multiple": "Multiple",
+		"label_in_language": "Label in {language}"
 	},
 	  "banned_candidate": {
       "candidate_id": "Candidate ID",

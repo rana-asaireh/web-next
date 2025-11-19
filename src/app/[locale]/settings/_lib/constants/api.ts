@@ -67,6 +67,12 @@ export const BANNED_CANDIDATES_API = {
 	}): string => `/banned-candidates/${candidateId}`
 };
 
+export const ADMIN_ACCESS_REQUESTS_API = {
+	ACCESS_REQUESTS_LIST: '/admin-access-requests',
+	ACCESS_REQUESTS_ROLES: '/roles?sort=fixed',
+	UPDATE_STATUS_ACCESS_REQUESTS: (requestId: string): string =>
+		`/admin-access-requests/${requestId}/status`
+};
 export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 
 export const LOOKUP_LINKS = {
