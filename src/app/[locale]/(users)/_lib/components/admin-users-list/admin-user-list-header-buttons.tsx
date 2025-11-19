@@ -10,7 +10,7 @@ import {
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 
-const UsersListHeaderButtons = (): React.ReactNode => {
+const AdminUsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('users_list');
 
@@ -55,4 +55,4 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 	);
 };
 
-export default UsersListHeaderButtons;
+export default AdminUsersListHeaderButtons;
