@@ -4,6 +4,7 @@ import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {useScreen} from '@bloovo/web-core/hooks';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 const AdminUserBasicInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
@@ -19,7 +20,7 @@ const AdminUserBasicInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 			maw={{base: '50%', sm: 'auto'}}
 		>
 			<Center
-				w={{base: '50px', sm: '70px'}}
+				miw={{base: '50px', sm: '70px'}}
 				h={{base: '50px', sm: '70px'}}
 				bg="primary.1"
 				bdrs="md"
@@ -31,16 +32,36 @@ const AdminUserBasicInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 				/>
 			</Center>
 			<Box>
-				<Text size="md" fw={500} lh="1.2" c="misc.5">
-					{full_name}
-				</Text>
+				<Box>
+					<KbTruncatedText
+						textSchema={{
+							size: 'md',
+							fw: 500,
+							lh: '1.2',
+							c: 'misc.5',
+							maw: {base: '250', sm: '300'}
+						}}
+						tooltipText={full_name}
+					>
+						{full_name}
+					</KbTruncatedText>
+				</Box>
+
 				<Flex gap="xs" lh="1.2">
 					<Text lh="1.2" size="sm" c="misc.5">
 						{t('job_title')}
 					</Text>
-					<Text lh="1.2" size="sm" c="misc.4">
+					<KbTruncatedText
+						textSchema={{
+							size: 'sm',
+							lh: '1.2',
+							c: 'misc.4',
+							maw: {base: '200', sm: '250'}
+						}}
+						tooltipText={job_title || t('not_available')}
+					>
 						{job_title || t('not_available')}
-					</Text>
+					</KbTruncatedText>
 				</Flex>
 				<Flex gap="xs" lh="1.2">
 					<Text lh="1.2" size="sm" c="misc.5">
@@ -51,12 +72,19 @@ const AdminUserBasicInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 					</Text>
 				</Flex>
 				<Flex gap="xs" lh="1.2">
-					<Text lh="1.2" size="sm" c="misc.5">
+					<Text lh="1.2" size="sm" c="misc.5" w="97">
 						{t('phone_number')}
 					</Text>
-					<Text lh="1.2" size="sm" c="misc.4">
+					<KbTruncatedText
+						textSchema={{
+							size: 'sm',
+							lh: '1.2',
+							c: 'misc.4'
+						}}
+						tooltipText={phone_number || t('not_available')}
+					>
 						{phone_number || t('not_available')}
-					</Text>
+					</KbTruncatedText>
 				</Flex>
 			</Box>
 		</Flex>
