@@ -17,11 +17,13 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  */
 export const KbListSecondaryCardActions = ({
 	actionsModalSchema,
+	t,
+	allowedUserTypes,
 	...props
 }: Omit<
 	IKbListSecondaryCardActions,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction'
->): React.ReactElement => {
+> & {allowedUserTypes?: string[]}): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 
@@ -33,6 +35,8 @@ export const KbListSecondaryCardActions = ({
 					<KbModalFooter
 						{...modalProps}
 						modalSchema={{
+							submitLabel: t('confirm'),
+							closeLabel: t('close'),
 							type: 'danger',
 							...actionsModalSchema
 						}}
@@ -42,6 +46,8 @@ export const KbListSecondaryCardActions = ({
 				titleSize: 'lg'
 			}}
 			hasPermission={hasPermission}
+			allowedUserTypes={allowedUserTypes || []}
+			t={t}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 			wrapperRadius="lg"
 			{...props}
