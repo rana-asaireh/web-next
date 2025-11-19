@@ -10,14 +10,15 @@ export const useHiringManagerRole = (): {
 		string | undefined
 	>(undefined);
 
+	const loadHiringManagerRole = async () => {
+		const result = await kbFetch<IRolesResponse>(
+			`${USERS_APIS.GET_USERS_ROLES}&name=Hiring Manager`
+		);
+		const hiringManagerRole = result?.docs?.find((role) => role.fixed);
+		setHiringManagerRoleId(hiringManagerRole?._id);
+	};
+
 	useEffect(() => {
-		const loadHiringManagerRole = async () => {
-			const result = await kbFetch<IRolesResponse>(
-				`${USERS_APIS.GET_USERS_ROLES}&name=Hiring Manager`
-			);
-			const hiringManagerRole = result?.docs?.find((role) => role.fixed);
-			setHiringManagerRoleId(hiringManagerRole?._id);
-		};
 		loadHiringManagerRole();
 	}, []);
 

@@ -2,13 +2,13 @@ import {GridCol} from '@mantine/core';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
 
-export function DelegationToggle({
+export const DelegationToggle = ({
 	isGrantedUsersListType,
 	delegationSchema
 }: {
 	isGrantedUsersListType?: boolean;
 	delegationSchema: InputSchema;
-}): ReactNode {
+}): ReactNode => {
 	if (isGrantedUsersListType) return null;
 
 	return (
@@ -16,4 +16,4 @@ export function DelegationToggle({
 			<KbInputsRenderer inputSchema={delegationSchema} />
 		</GridCol>
 	);
-}
+};

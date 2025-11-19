@@ -2,13 +2,13 @@ import {GridCol} from '@mantine/core';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
 
-export function ConvertInternalCandidate({
+export const ConvertInternalCandidate = ({
 	isInternalCandidate,
 	convertToAdminSchema
 }: {
 	isInternalCandidate: boolean;
 	convertToAdminSchema: InputSchema;
-}): ReactNode {
+}): ReactNode => {
 	if (!isInternalCandidate) return null;
 
 	return (
@@ -16,4 +16,4 @@ export function ConvertInternalCandidate({
 			<KbInputsRenderer inputSchema={convertToAdminSchema} />
 		</GridCol>
 	);
-}
+};

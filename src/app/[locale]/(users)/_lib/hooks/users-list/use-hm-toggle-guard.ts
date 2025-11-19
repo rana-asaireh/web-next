@@ -9,12 +9,16 @@ export const useHmToggleGuard = ({
 	isHiringManagerSelected: boolean;
 	methods: UseFormReturn<IUserModalFormValues>;
 }): void => {
-	useEffect(() => {
-		if (!isHiringManagerSelected) return;
+	const validateHiringManagerToggles = () => {
 		const canRequest = methods.getValues('can_request_job');
 		const canReceive = methods.getValues('can_receive_applicant');
 		if (!canRequest && !canReceive) {
 			methods.setValue('can_request_job', true, {shouldValidate: false});
 		}
+	};
+
+	useEffect(() => {
+		if (!isHiringManagerSelected) return;
+		validateHiringManagerToggles();
 	}, [isHiringManagerSelected, methods]);
 };

@@ -2,7 +2,7 @@ import {GridCol} from '@mantine/core';
 import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
 
-export function ErrorMessage({message}: {message?: string}): ReactNode {
+export const ErrorMessage = ({message}: {message?: string}): ReactNode => {
 	if (!message) return null;
 
 	return (
@@ -10,4 +10,4 @@ export function ErrorMessage({message}: {message?: string}): ReactNode {
 			<KbBlockquoteMessage>{message}</KbBlockquoteMessage>
 		</GridCol>
 	);
-}
+};

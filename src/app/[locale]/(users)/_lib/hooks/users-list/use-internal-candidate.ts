@@ -16,30 +16,36 @@ export const useInternalCandidate = ({
 	const emailValue = useWatch({control: methods.control, name: 'email'});
 	const [debouncedEmail] = useDebouncedValue(emailValue, 400);
 
+	const checkInternalCandidate = async ({
+		cancelled,
+		email
+	}: {
+		cancelled: boolean;
+		email: string;
+	}) => {
+		const {is_internal_candidate} = await kbFetch<{
+			is_internal_candidate: boolean;
+		}>(USERS_APIS.IS_INTERNAL_CANDIDATE, {
+			method: 'POST',
+			payload: {email}
+		});
+		if (cancelled) return;
+		setIsInternalCandidate(!!is_internal_candidate);
+		if (is_internal_candidate) {
+			methods.setValue('convert_internal_candidate', true, {
+				shouldValidate: false
+			});
+		}
+	};
+
 	useEffect(() => {
 		if (!debouncedEmail) return;
 		const canCheck =
 			websiteSettings?.enable_internal_data_hub ||
 			websiteSettings?.internal_candidates_as_admin_users;
 		if (!canCheck) return;
-
 		let cancelled = false;
-		const checkInternalCandidate = async () => {
-			const {is_internal_candidate} = await kbFetch<{
-				is_internal_candidate: boolean;
-			}>(USERS_APIS.IS_INTERNAL_CANDIDATE, {
-				method: 'POST',
-				payload: {email: debouncedEmail}
-			});
-			if (cancelled) return;
-			setIsInternalCandidate(!!is_internal_candidate);
-			if (is_internal_candidate) {
-				methods.setValue('convert_internal_candidate', true, {
-					shouldValidate: false
-				});
-			}
-		};
-		void checkInternalCandidate();
+		checkInternalCandidate({cancelled, email: debouncedEmail});
 
 		return () => {
 			cancelled = true;

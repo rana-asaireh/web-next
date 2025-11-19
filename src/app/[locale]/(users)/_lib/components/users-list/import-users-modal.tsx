@@ -76,8 +76,10 @@ const ImportUsersModal = ({
 						<Box mt="md">
 							<KbBlockquoteMessage>
 								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-									{errorsList.map((error, idx) => (
-										<Box key={`${error.line}-${idx}`}>
+									{errorsList.map((error, errorIndex) => (
+										<Box
+											key={`${error.line}-${errorIndex}`}
+										>
 											{getFormattedErrorMessage({error})}
 										</Box>
 									))}

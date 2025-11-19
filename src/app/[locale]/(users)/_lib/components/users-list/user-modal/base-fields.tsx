@@ -2,7 +2,7 @@ import {GridCol} from '@mantine/core';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {Fragment, ReactNode} from 'react';
 
-export function BaseFields({
+export const BaseFields = ({
 	baseSchema,
 	hiringManagerSchema,
 	isHiringManagerSelected
@@ -10,7 +10,7 @@ export function BaseFields({
 	baseSchema: InputSchema[];
 	hiringManagerSchema?: InputSchema[];
 	isHiringManagerSelected?: boolean;
-}): ReactNode {
+}): ReactNode => {
 	return (
 		<>
 			{baseSchema.map((schema) => (
@@ -33,4 +33,4 @@ export function BaseFields({
 			))}
 		</>
 	);
-}
+};

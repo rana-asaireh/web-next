@@ -2,13 +2,13 @@ import {GridCol} from '@mantine/core';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
 
-export function HiringManagerToggles({
+export const HiringManagerToggles = ({
 	isHiringManagerSelected,
 	hiringManagerSchema
 }: {
 	isHiringManagerSelected: boolean;
 	hiringManagerSchema: InputSchema[];
-}): ReactNode {
+}): ReactNode => {
 	if (!isHiringManagerSelected) return null;
 
 	return (
@@ -20,4 +20,4 @@ export function HiringManagerToggles({
 			))}
 		</>
 	);
-}
+};

@@ -7,7 +7,7 @@ import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {IUsersListMoreButtonProps} from '@users/_lib/models/users-list.interface';
 import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
-import {IRole} from '../../../models/user-data.interface';
+import {IRole} from '@users/_lib/models/user-data.interface';
 
 const UsersListMoreButton = ({
 	title,
@@ -39,23 +39,23 @@ const UsersListMoreButton = ({
 				onCloseModal={closeViewDetails}
 			>
 				<Flex gap="sm" w="100%" wrap="wrap">
-					{data.map((badgeItem) => (
+					{data.map((badgeData) => (
 						<Box
-							key={badgeItem._id}
+							key={badgeData._id}
 							maw="100%"
 							style={{
 								flexGrow: 1
 							}}
 						>
 							<KbBadge
-								title={getChipTitle(badgeItem)}
+								title={getChipTitle(badgeData)}
 								type="primary"
 								w="100%"
 								onClick={
-									isRoles && !badgeItem?.fixed
+									isRoles && !badgeData?.fixed
 										? () =>
 											handleRedirectToRoleView(
-													badgeItem as IRole
+													badgeData as IRole
 											)
 										: undefined
 								}

@@ -19,17 +19,17 @@ const UsersListBadges = ({
 	return (
 		<>
 			<Flex gap="xs" w="100%" wrap="nowrap">
-				{dataToDisplay.map(({_id, ...badgeItem}) => (
+				{dataToDisplay.map(({_id, ...badgeData}) => (
 					<KbBadge
 						key={_id}
-						title={getChipTitle(badgeItem as IRole)}
+						title={getChipTitle(badgeData as IRole)}
 						miw="25%"
 						type="primary"
 						onClick={
-							isRoles && !badgeItem?.fixed
+							isRoles && !badgeData?.fixed
 								? () =>
 									handleRedirectToRoleView(
-											badgeItem as IRole
+											badgeData as IRole
 									)
 								: undefined
 						}

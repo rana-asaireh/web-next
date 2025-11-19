@@ -210,10 +210,10 @@ export const getUserModalBaseSchema = ({
 			},
 			options: ({data}) =>
 				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(item: IOptionItem) => ({
-						id: item?._id,
-						value: item?._id,
-						label: item?.name || item?._id
+					(role: IOptionItem) => ({
+						id: role?._id,
+						value: role?._id,
+						label: role?.name || role?._id
 					})
 				),
 			validations: [{rule: 'required'}]
@@ -237,10 +237,10 @@ export const getUserModalBaseSchema = ({
 			},
 			options: ({data}) =>
 				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(item: IOptionItem) => ({
-						id: item?._id,
-						value: item?._id,
-						label: item?.name || item?._id
+					(orgStructure: IOptionItem) => ({
+						id: orgStructure?._id,
+						value: orgStructure?._id,
+						label: orgStructure?.name || orgStructure?._id
 					})
 				)
 		});

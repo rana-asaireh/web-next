@@ -3,7 +3,7 @@ import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ReactNode} from 'react';
 
-export function DelegationForm({
+export const DelegationForm = ({
 	isDelegated,
 	isGrantedUsersListType,
 	delegationFormSchema
@@ -11,7 +11,7 @@ export function DelegationForm({
 	isDelegated: boolean;
 	isGrantedUsersListType?: boolean;
 	delegationFormSchema: InputSchema[];
-}): ReactNode {
+}): ReactNode => {
 	if (!isDelegated || isGrantedUsersListType) {
 		return null;
 	}
@@ -37,4 +37,4 @@ export function DelegationForm({
 			))}
 		</>
 	);
-}
+};
