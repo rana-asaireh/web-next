@@ -27,6 +27,7 @@ import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-wit
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {IWebsiteSettings} from './models/website-settings.interface';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -64,9 +65,11 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessCreateQuestionBuilder({user}),
 	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (
-		user: IUserFullData
-	) => isAllowedToAccessJobVacancyRequisition({user}),
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
 	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (
-		user: IUserFullData
-	) => isAllowedToAccessJobVacancyRequisition({user})
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings})
 };

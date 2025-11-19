@@ -1,18 +1,19 @@
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {JOB_VACANCY_REQUISITION_PERMISSIONS} from '@settings/_lib/permissions/settings.job-vacancy-requisition.permissions';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 
 export const isAllowedToAccessJobVacancyRequisition = ({
-	user
+	user,
+	websiteSettings
 }: {
 	user: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {permissions} = user || {};
+	const {isVisible} =
+		ADMIN_SETTINGS_PERMISSIONS.canViewJobVacancySettingsPage({
+			user,
+			websiteSettings
+		});
 
-	return hasPermissions({
-		userPermissions: permissions,
-		requiredPermissions:
-			JOB_VACANCY_REQUISITION_PERMISSIONS.canViewJobVacancySettings()
-				.requiredPermissions || []
-	});
+	return !!isVisible;
 };
