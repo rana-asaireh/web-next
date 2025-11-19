@@ -5,13 +5,13 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
-import {IUsersListMoreButtonProps} from '@users/_lib/models/users-list.interface';
-import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
+import {IUsersBadgesModalProps} from '@users/_lib/models/users-list.interface';
+import {useAdminUserListCardBadges} from '@users/_lib/hooks/use-admin-user-card-badge';
 
-const UsersListMoreButton = ({
+const UsersBadgesModal = ({
 	title,
 	data
-}: IUsersListMoreButtonProps): React.ReactElement => {
+}: IUsersBadgesModalProps): React.ReactElement => {
 	const t = useTranslations('users_list');
 	const theme = useMantineTheme();
 	const {
@@ -19,7 +19,7 @@ const UsersListMoreButton = ({
 		openViewDetails,
 		closeViewDetails,
 		showViewDetailsModal
-	} = useUsersListCardBadges({data});
+	} = useAdminUserListCardBadges({data});
 
 	return (
 		<>
@@ -60,4 +60,4 @@ const UsersListMoreButton = ({
 	);
 };
 
-export default UsersListMoreButton;
+export default UsersBadgesModal;

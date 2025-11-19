@@ -40,7 +40,7 @@ export interface IUserBadgeItemProps {
 	isRenderedInModal?: boolean;
 }
 
-export interface IUsersListMoreButtonProps {
+export interface IUsersBadgesModalProps {
 	title: string;
 	data: IRole[];
 }
