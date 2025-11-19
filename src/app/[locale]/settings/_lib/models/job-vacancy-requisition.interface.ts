@@ -20,9 +20,6 @@ export interface IUseJobVacancyRequisitionApproversSubmissionReturn {
 	shouldShowApproversListTitle: boolean;
 	isUpdateDisabled: boolean;
 	isLoading: boolean;
-	approvers?: {
-		approver_id: string[];
-	}[];
 	onSubmitJobRequestionApprovers: (data: FieldValues) => Promise<void>;
 }
 export interface IUseJobVacancyRequisitionApproversCounterReturn {

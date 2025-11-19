@@ -117,7 +117,6 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		shouldShowApproversListTitle,
 		isUpdateDisabled,
 		isLoading,
-		approvers,
 		onSubmitJobRequestionApprovers
 	};
 };
