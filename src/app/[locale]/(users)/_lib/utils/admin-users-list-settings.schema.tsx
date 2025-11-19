@@ -17,6 +17,7 @@ import {
 } from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {USERS_APIS} from '@users/_lib/constants/apis';
+import dayjs from 'dayjs';
 
 export const getImportUsersButtonSchema = ({
 	t,
@@ -292,11 +293,13 @@ export const getDelegationToggleSchema = ({
 export const getDelegationFormSchema = ({
 	t,
 	isNotSpecified = false,
-	selectedUserRoles = []
+	selectedUserRoles = [],
+	delegationFrom
 }: {
 	t: ITranslateFunction;
 	isNotSpecified?: boolean;
 	selectedUserRoles?: string[];
+	delegationFrom?: string | Date;
 }): InputSchema[] => {
 	type IOptionItem = {_id: string; name?: string; full_name?: string};
 
@@ -374,7 +377,8 @@ export const getDelegationFormSchema = ({
 			label: t('modal_from_label'),
 			placeholder: t('modal_select_placeholder'),
 			columnsSpan: {base: 12, md: 6},
-			validations: [{rule: 'required'}]
+			validations: [{rule: 'required'}],
+			minDate: new Date()
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
@@ -383,7 +387,10 @@ export const getDelegationFormSchema = ({
 			placeholder: t('modal_select_placeholder'),
 			columnsSpan: {base: 12, md: 6},
 			disabled: isNotSpecified,
-			validations: isNotSpecified ? [] : [{rule: 'required'}]
+			validations: isNotSpecified ? [] : [{rule: 'required'}],
+			minDate: delegationFrom
+				? dayjs(delegationFrom).toDate()
+				: new Date()
 		}
 	];
 };

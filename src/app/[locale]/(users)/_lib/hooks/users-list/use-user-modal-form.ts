@@ -7,6 +7,7 @@ import {
 	IUseUserModalFormParams,
 	IUseUserModalFormReturn
 } from '@users/_lib/models/users-list.interface';
+import dayjs from 'dayjs';
 
 export const useUserModalForm = ({
 	t,
@@ -45,6 +46,11 @@ export const useUserModalForm = ({
 		name: 'delegation_roles'
 	}) as string[] | undefined;
 
+	const delegationFrom = useWatch({
+		control: methods.control,
+		name: 'delegation_from'
+	});
+
 	const delegationFormSchema = useMemo(
 		() =>
 			getDelegationFormSchema({
@@ -52,9 +58,10 @@ export const useUserModalForm = ({
 				isNotSpecified: isDelegationNotSpecified,
 				selectedUserRoles: Array.isArray(selectedUserRoles)
 					? selectedUserRoles
-					: []
+					: [],
+				delegationFrom
 			}),
-		[t, isDelegationNotSpecified, selectedUserRoles]
+		[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
 	);
 
 	// Filter out invalid delegation roles when user roles change
@@ -94,6 +101,28 @@ export const useUserModalForm = ({
 			});
 		}
 	}, [isDelegationNotSpecified, methods]);
+
+	// Clear delegation_to if delegation_from becomes greater than delegation_to
+	useEffect(() => {
+		if (!delegationFrom) {
+			return;
+		}
+
+		const currentDelegationTo = methods.getValues('delegation_to');
+		if (!currentDelegationTo) {
+			return;
+		}
+
+		const fromDate = dayjs(delegationFrom);
+		const toDate = dayjs(currentDelegationTo);
+
+		if (fromDate.isAfter(toDate) || fromDate.isSame(toDate)) {
+			methods.clearErrors('delegation_to');
+			methods.setValue('delegation_to', '', {
+				shouldValidate: false
+			});
+		}
+	}, [delegationFrom, methods]);
 
 	// Clear delegation field errors when delegation is disabled
 	useEffect(() => {
