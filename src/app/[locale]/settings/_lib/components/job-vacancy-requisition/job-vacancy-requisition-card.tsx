@@ -4,6 +4,7 @@ import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {REQUISITION_SETTINGS_STRUCTURE_TYPE} from '@settings/_lib/constants/constants';
 import useJobVacancyRequisitionApprovers from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const JobVacancyRequisitionCard = ({
 	item,
@@ -38,7 +39,7 @@ const JobVacancyRequisitionCard = ({
 		>
 			<Stack justify="center" align="center" h="100%">
 				<IconTransformPoint />
-				<Title order={6} fw={500}>
+				<Title order={6} fw={500} c={LAYOUT_COLORS.BLACK}>
 					{t(translationKey)}
 				</Title>
 			</Stack>
