@@ -4,6 +4,7 @@ import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
@@ -31,16 +32,39 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 				/>
 			</Center>
 			<Box>
-				<Text size="md" fw={500} lh="1.2" c="misc.5">
+				<KbTruncatedText
+					textSchema={{
+						size: 'md',
+						fw: 500,
+						lh: '1.2',
+						c: 'misc.5',
+						maw: {
+							base: '320',
+							sm: '500',
+							md: '420',
+							lg: '310'
+						}
+					}}
+					tooltipText={full_name}
+				>
 					{full_name}
-				</Text>
+				</KbTruncatedText>
+
 				<Flex gap="xs" lh="1.2">
 					<Text lh="1.2" size="sm" c="misc.5">
 						{t('job_title')}
 					</Text>
-					<Text lh="1.2" size="sm" c="misc.4">
+					<KbTruncatedText
+						textSchema={{
+							size: 'sm',
+							lh: '1.2',
+							c: 'misc.4',
+							maw: {base: '250', sm: '400', md: '300', lg: '220'}
+						}}
+						tooltipText={job_title || t('not_available')}
+					>
 						{job_title || t('not_available')}
-					</Text>
+					</KbTruncatedText>
 				</Flex>
 				<Flex gap="xs" lh="1.2">
 					<Text lh="1.2" size="sm" c="misc.5">
@@ -54,9 +78,17 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 					<Text lh="1.2" size="sm" c="misc.5">
 						{t('phone_number')}
 					</Text>
-					<Text lh="1.2" size="sm" c="misc.4">
+					<KbTruncatedText
+						textSchema={{
+							size: 'sm',
+							lh: '1.2',
+							c: 'misc.4',
+							maw: {base: '300', sm: '400', md: '300', lg: '220'}
+						}}
+						tooltipText={phone_number || t('not_available')}
+					>
 						{phone_number || t('not_available')}
-					</Text>
+					</KbTruncatedText>
 				</Flex>
 			</Box>
 		</Flex>
