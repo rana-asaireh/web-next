@@ -49,6 +49,7 @@ export const getSystemThemeColor = ({
 		misc: miscColorsVariables as unknown as MantineColorsTuple,
 		body: colorsTuple('#f2f3f9'),
 		warning: warningColors(),
-		danger: colorsTuple('#fd6b6d')
+		danger: colorsTuple('#fd6b6d'),
+		success: colorsTuple('#5bc039')
 	};
 };
