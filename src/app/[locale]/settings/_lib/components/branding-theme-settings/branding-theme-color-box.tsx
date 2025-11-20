@@ -61,7 +61,7 @@ const BrandingThemeColorBox = ({
 							className="cursor-pointer"
 						/>
 					</PopoverTarget>
-					<PopoverDropdown>
+					<PopoverDropdown onMouseDown={(e) => e.stopPropagation()}>
 						<KbInputsRenderer
 							inputSchema={{
 								inputType: INPUT_TYPE.COLOR_PICKER,
