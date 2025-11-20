@@ -461,17 +461,21 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
 				`${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFieldsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFields(),
 			subItems: [
 				{
 					label: t('job-post_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_POST,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_POST
+					}),
 					routesToActivate: [EXPORTABLE_FIELDS_ROUTES.JOB_POST],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewJobPostExportableFieldsPage()
 				},
 				{
 					label: t('job-application_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
+					}),
 					routesToActivate: [
 						EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
 					],
@@ -503,16 +507,20 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('audit_log_settings'),
-			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.AUDIT_LOG_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.AUDIT_LOG_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
 				user
 			})
 		},
 		{
 			label: t('audit_log_security_settings'),
-			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditSecuritySettingsPage({
 				user
 			})

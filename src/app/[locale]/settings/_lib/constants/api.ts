@@ -205,6 +205,12 @@ export const SETTINGS_LOOKUPS_API_LINKS = {
 	}): string => `/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
 };
 
+export const AUDIT_LOG_API_LINKS = {
+	GET_AUDIT_LOGS: '/audit/general',
+	GET_AUDIT_LOGS_SECURITY: '/audit/security',
+	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
+	GET_AUDIT_MODULES: '/v2/audit/modules'
+};
 export const REMINDERS_API_LINKS = {
 	REMINDERS_LIST_API: '/sla-reminders?category=General&',
 	REMINDERS_ACTIONS_API: '/sla-reminders/actions?page=1',
@@ -259,6 +265,11 @@ export const VISA_MANAGEMENT_LINKS = {
 	UPDATE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	EXPORT_VISA: '/visa-management/export'
+};
+
+export const EXPORTABLE_FIELDS_API_LINKS = {
+	GET_EXPORTABLE_FIELDS: '/exportable-fields',
+	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
 export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
 	CREATE: '/extra-fields/face-to-face-interview',

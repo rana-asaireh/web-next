@@ -1,6 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/_guard';
 import {
+	EXPORTABLE_FIELDS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
@@ -34,6 +35,9 @@ import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
+import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
+import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
+import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessFaceToFaceInterviewList} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/_guard/guard';
 import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/update/[id]/_guard/guard';
 import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
@@ -53,6 +57,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
+	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user: IUserFullData) =>
+		isAllowedToAccessAdminAuditLogListPage({user}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
 		isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
@@ -88,6 +94,12 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessVisaManagementUpdate({user}),
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
 		isAllowedToAccessUsersGroupSettings({user}),
+	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>
+		isAllowedToAccessSecurityAuditLogListPage({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
 	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (
 		user: IUserFullData
 	) => isAllowedToAccessFaceToFaceInterviewList({user}),

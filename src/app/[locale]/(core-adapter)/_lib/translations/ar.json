@@ -102,10 +102,14 @@
 		"confirm": "تأكيد"
 	},
 	"filter": {
-		"search": "ابحث",
+		"search": "بحث",
 		"reset": "إعادة ضبط",
 		"filter": "تصفية",
 		"category": "الفئة",
+		"module": "الوحدة",
+		"date_from": "من تاريخ",
+		"date_to": "إلى تاريخ",
+		"action_type": "نوع الإجراء",
 		"close": "اغلاق"
 	},
 	"side_navigation": {

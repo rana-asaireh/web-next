@@ -7,10 +7,12 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	USER_ROLES: '/settings/roles',
 	USER_ROLES_CREATE: '/settings/roles/create',
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
-	QUESTION_BUILDER: '/settings/question-builder'
+	QUESTION_BUILDER: '/settings/question-builder',
+	AUDIT_LOG_SETTINGS: '/settings/audit-log',
+	USER_ROLES: '/settings/roles',
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security'
 };
 
 export const LOOKUPS = {
@@ -79,7 +81,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
-	EXPORTABLE_FIELDS: '/admin/exportable-fields',
+	EXPORTABLE_FIELDS: '/settings/exportable-fields',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
