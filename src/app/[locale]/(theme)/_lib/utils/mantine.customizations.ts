@@ -31,11 +31,9 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 		defaultProps: {
 			size: BREAK_POINTS.LG
 		},
-		styles: {
-			label: {
-				fontWeight: 'normal'
-			}
-		},
+		styles: () => ({
+			label: {fontWeight: 'normal', fontSize: fontSizes.md}
+		}),
 		vars: (_, props) => {
 			if (
 				props.size &&
@@ -114,7 +112,8 @@ export const customizeMantinePillsInput = (): MantineThemeComponent =>
 export const customizeMantineActionButton = (): MantineThemeComponent =>
 	ActionIcon.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG
+			size: BREAK_POINTS.LG,
+			radius: BREAK_POINTS.MD
 		},
 		vars: (_, props) => {
 			if (
@@ -141,14 +140,14 @@ export const customizeMantineModalBase = (): MantineThemeComponent =>
 export const customizeMantineDatePicker = (): MantineThemeComponent =>
 	DatePickerInput.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG as MantineSize
+			size: BREAK_POINTS.SM as MantineSize
 		},
 		vars: (_, props) => {
 			if (
 				props.size &&
 				Object.values(BREAK_POINTS).includes(props.size)
 			) {
-				return inputVariables[props.size]();
+				return inputVariables[BREAK_POINTS.LG]();
 			}
 
 			return {wrapper: {}};

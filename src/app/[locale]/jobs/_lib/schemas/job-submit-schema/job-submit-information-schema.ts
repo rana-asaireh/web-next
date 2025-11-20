@@ -12,9 +12,9 @@ import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {KbFieldWithCheckbox} from '@bloovo/web-core/ui';
 import {IJobSubmitSchema} from '@jobs/_lib/models/job-submit-schema.type';
 import JobTemplateDropdown from '@settings/_lib/components/job-templates/job-template-dropdown/job-template-dropdown';
-import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import dayjs from 'dayjs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 
 const todayDate = dayjs(new Date()).toDate();
 const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();

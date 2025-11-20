@@ -38,8 +38,8 @@ export const KbTopSearchPrimaryInput = ({
 }: {
 	resetConfig?: IResetConfig;
 	schema?: InputSchema[];
-	onChange?: () => void;
 	customConfigs?: ITopSearchPrimaryConfigs;
+	onChange?: () => void;
 }): React.ReactElement => {
 	return (
 		<TopSearchPrimaryInput

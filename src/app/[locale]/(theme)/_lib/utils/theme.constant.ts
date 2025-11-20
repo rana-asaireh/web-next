@@ -75,7 +75,8 @@ export const buttonVariables: IVars = {
 		};
 	}
 };
-// represents  action icon variables.
+
+// represents action icon button variables.
 export const actionIconVariables: IVars = {
 	[BREAK_POINTS.SM]: (): IItemVars => {
 		return {
