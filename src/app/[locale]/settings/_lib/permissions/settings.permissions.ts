@@ -118,7 +118,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_EXTRA_FIELDS_LIST]
 	}),
-	canViewExportableFieldsPage: (): IKbProtectedItem => ({
+	canViewExportableFields: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
 	}),
 	canViewJobPostExportableFieldsPage: (): IKbProtectedItem => ({

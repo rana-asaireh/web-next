@@ -457,17 +457,21 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
 				`${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFieldsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFields(),
 			subItems: [
 				{
 					label: t('job-post_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_POST,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_POST
+					}),
 					routesToActivate: [EXPORTABLE_FIELDS_ROUTES.JOB_POST],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewJobPostExportableFieldsPage()
 				},
 				{
 					label: t('job-application_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
+					}),
 					routesToActivate: [
 						EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
 					],
