@@ -56,8 +56,7 @@ export const KbListSecondaryVerticalCard = ({
 	onClickEditButton,
 	titleSchema,
 	subTitleSchema,
-	onClickPreviewButton,
-	itemTitle
+	onClickPreviewButton
 }: Omit<
 	IKbListSecondaryVerticalCard,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction'
@@ -77,7 +76,7 @@ export const KbListSecondaryVerticalCard = ({
 				...subTitleSchema
 			}}
 			requiredPermissions={requiredPermissions}
-			allowedUserTypes={allowedUserTypes}
+			allowedUserTypes={allowedUserTypes || []}
 			title={title}
 			subTitle={subTitle}
 			withBorder={false}
@@ -100,7 +99,6 @@ export const KbListSecondaryVerticalCard = ({
 			imageSrc={imageSrc.src}
 			withActions={true}
 			onClickPreviewButton={onClickPreviewButton}
-			itemTitle={itemTitle}
 		/>
 	);
 };

@@ -1,13 +1,11 @@
 import React, {ReactNode} from 'react';
 import {Box, Text} from '@mantine/core';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {useTranslations} from 'next-intl';
 
-const PreviewModalContentModal = ({
+const PreviewContentModal = ({
 	previewTitle,
 	previewContent,
 	isPreviewModalContentOpened,
@@ -20,7 +18,7 @@ const PreviewModalContentModal = ({
 	closePreviewModalContent: () => void;
 	previewDocName: string;
 }): ReactNode => {
-	const t = useTranslations('offer_letter.routing_docs');
+	const t = useTranslations('routing_docs');
 
 	return (
 		<KbModal
@@ -29,15 +27,12 @@ const PreviewModalContentModal = ({
 				closeIcon: true,
 				type: MODAL_TYPE.INFO as TypeModal,
 				size: 'xl',
-				footer: () => (
-					<KbModalFooter onCloseModal={closePreviewModalContent} />
-				),
 				closeLabel: t('close')
 			}}
 			onCloseModal={closePreviewModalContent}
 			opened={isPreviewModalContentOpened}
 			setOpened={closePreviewModalContent}
-			allowedUserTypes={[USER_TYPE.ADMIN]}
+			allowedUserTypes={[]}
 		>
 			<Box bd={'1px solid misc.8'} bdrs={'md'} p={'md'}>
 				<Box h={'60px'} w={'140px'}>
@@ -52,4 +47,4 @@ const PreviewModalContentModal = ({
 	);
 };
 
-export default PreviewModalContentModal;
+export default PreviewContentModal;

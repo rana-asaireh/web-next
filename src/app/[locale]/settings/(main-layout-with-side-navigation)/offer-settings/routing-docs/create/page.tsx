@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import {CreateRoutingDocumentForm} from '@settings/_lib/components/routing-docs/create-routing-document-form'; // Assuming you have a schema file for validation
+import {RoutingDocumentForm} from '@settings/_lib/components/offer-settings/routing-docs/routing-document-form';
 
 const CreateRoutingDocPage = (): React.ReactElement => {
-	return <CreateRoutingDocumentForm />;
+	return <RoutingDocumentForm />;
 };
 
 export default CreateRoutingDocPage;

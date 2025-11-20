@@ -184,7 +184,7 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 		`/dynamic-documents/${id}`
 };
 export const ROUTING_DOCS_API = {
-	LIST: '/routing-docs?limit=12&sort=created_at:desc&',
+	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string =>
 		`/routing-docs/${id}`,
 	ROUTING_DOCS_CREATE: '/routing-docs',

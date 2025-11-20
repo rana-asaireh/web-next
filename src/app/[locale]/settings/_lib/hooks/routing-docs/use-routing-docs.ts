@@ -1,8 +1,5 @@
-'use client';
-
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
 import {
@@ -22,22 +19,21 @@ export const useRoutingDocs = (): IRoutingDocs => {
 	const router = useRouter();
 	const [selectedPreviewDoc, setSelectedPreviewDoc] =
 		useState<IRoutingDocItem | null>(null);
-	const t = useTranslations('offer_letter.routing_docs');
+	const t = useTranslations('routing_docs');
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	if (!params.get('status')) params.append('status', 'active');
-
 	const queryString = params.toString();
 	const [
 		isPreviewModalContentOpened,
 		{open: openPreviewModalContent, close: closePreviewModalContent}
 	] = useDisclosure(false);
 	const {data: documentsData, isLoading} = useKbFetch<IRoutingDoc>({
-		url: `${ROUTING_DOCS_API.LIST}${queryString}`
+		url: `${ROUTING_DOCS_API.ROUTING_DOCS_LIST}${queryString}`
 	});
 
-	const handleEdit = ({docId}: {docId: string}) => {
+	const onClickEditButton = ({docId}: {docId: string}) => {
 		router.push(
 			getRouteWithLocale({
 				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE(docId)
@@ -68,7 +64,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 		setSelectedPreviewDoc(doc);
 		openPreviewModalContent();
 	};
-	const handleDeleteConfirm = async ({
+	const onClickDeleteButton = async ({
 		docId,
 		docName,
 		deleted
@@ -83,7 +79,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 			method: 'DELETE'
 		});
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [`${ROUTING_DOCS_API.LIST}`]
+			keysToRevalidate: [`${ROUTING_DOCS_API.ROUTING_DOCS_LIST}`]
 		});
 		showSuccessToast({
 			message: t(
@@ -98,13 +94,13 @@ export const useRoutingDocs = (): IRoutingDocs => {
 	return {
 		isLoading,
 		documentsData,
-		handleDeleteConfirm,
-		handleEdit,
 		handleCreateDoc,
 		routingDocsRequiredPermissions,
 		onClickPreviewButton,
 		closePreviewModalContent,
 		isPreviewModalContentOpened,
-		selectedPreviewDoc
+		selectedPreviewDoc,
+		onClickDeleteButton,
+		onClickEditButton
 	};
 };

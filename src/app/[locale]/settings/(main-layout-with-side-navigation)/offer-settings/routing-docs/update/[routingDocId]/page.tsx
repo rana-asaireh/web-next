@@ -1,15 +1,15 @@
 'use client';
 
 import React, {use} from 'react';
-import {CreateRoutingDocumentForm} from '@settings/_lib/components/routing-docs/create-routing-document-form';
+import {RoutingDocumentForm} from '@settings/_lib/components/offer-settings/routing-docs/routing-document-form';
 
-const UpdateRoutingDoc = (props: {
+const RoutingDocsUpdatePage = (props: {
 	params: Promise<{routingDocId: string}>;
 }): React.ReactElement => {
 	const params = use(props.params);
 	const id = params['routingDocId'];
 
-	return <CreateRoutingDocumentForm id={id} />;
+	return <RoutingDocumentForm id={id} />;
 };
 
-export default UpdateRoutingDoc;
+export default RoutingDocsUpdatePage;

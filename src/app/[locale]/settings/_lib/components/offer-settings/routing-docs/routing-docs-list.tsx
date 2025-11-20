@@ -5,18 +5,18 @@ import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import {formatDate} from '@bloovo/web-core/utils';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {RoutingDocsHeaderActions} from '@settings/_lib/components/routing-docs/routing-docs-header-actions';
+import {RoutingDocsHeaderActions} from '@settings/_lib/components/offer-settings/routing-docs/routing-docs-header-actions';
 import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs';
 import {KbListSecondaryVerticalCard} from '@core-adapter/_lib/components/kb-list-secondary-virtecal-card/kb-list-secondary-vertical-card';
 import {KbListSecondaryVerticalCardLoading} from '@bloovo/web-core/ui';
-import PreviewModalContentModal from '@settings/_lib/components/routing-docs/preview-modal-content-modal';
+import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 
 export const RoutingDocsList = (): React.ReactElement => {
-	const t = useTranslations('offer_letter.routing_docs');
+	const t = useTranslations('routing_docs');
 	const {
 		isLoading,
-		handleDeleteConfirm,
-		handleEdit,
+		onClickEditButton,
+		onClickDeleteButton,
 		routingDocsRequiredPermissions,
 		documentsData,
 		handleCreateDoc,
@@ -41,15 +41,14 @@ export const RoutingDocsList = (): React.ReactElement => {
 						handleCreateDoc={handleCreateDoc}
 					/>
 				}
-				searchResetConfig={{keepQueryParams: ['status', 'term']}}
+				searchResetConfig={{keepQueryParams: ['status', 'name']}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<KbListSecondaryVerticalCardLoading />}
 			>
-				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="md">
+				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
 					{documents?.map((doc) => (
 						<KbListSecondaryVerticalCard
 							t={t}
-							title={doc.name}
 							subTitle={`${t('created_on')} ${formatDate({dateString: doc.created_at, locale})}`}
 							item={{
 								...doc,
@@ -60,7 +59,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 							key={doc._id}
 							allowedUserTypes={[]}
 							onClickDeleteButton={() =>
-								handleDeleteConfirm({
+								onClickDeleteButton({
 									docId: doc._id,
 									docName: doc.name,
 									deleted: !!doc.deleted
@@ -72,18 +71,17 @@ export const RoutingDocsList = (): React.ReactElement => {
 								closeLabel: t('close')
 							}}
 							onClickEditButton={() =>
-								handleEdit({docId: doc._id})
+								onClickEditButton({docId: doc._id})
 							}
 							requiredPermissions={routingDocsRequiredPermissions}
 							onClickPreviewButton={() =>
 								onClickPreviewButton({doc})
 							}
-							itemTitle={doc.name}
 						/>
 					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
-			<PreviewModalContentModal
+			<PreviewContentModal
 				previewTitle={t('preview')}
 				previewContent={selectedPreviewDoc?.content || ''}
 				isPreviewModalContentOpened={isPreviewModalContentOpened}

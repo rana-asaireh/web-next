@@ -1,5 +1,5 @@
 import {InputSchema} from '@bloovo/web-core/ui';
-import {fontSizeControlItems, INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
 import {FunctionComponent} from 'react';
 
@@ -21,8 +21,7 @@ export const getRoutingDocumentFormSchema = ({
 			validations: [{rule: 'required'}],
 			inputType: INPUT_TYPE.TEXT_EDITOR,
 			component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-			columnsSpan: 12,
-			excludedToolbarItems: [fontSizeControlItems]
+			columnsSpan: 12
 		}
 	];
 };

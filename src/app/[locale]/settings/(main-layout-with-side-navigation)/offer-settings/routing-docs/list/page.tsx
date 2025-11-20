@@ -1,4 +1,4 @@
-import {RoutingDocsList} from '@settings/_lib/components/routing-docs/routing-docs-list';
+import {RoutingDocsList} from '@settings/_lib/components/offer-settings/routing-docs/routing-docs-list';
 import React from 'react';
 
 const RoutingDocsListPage = (): React.ReactElement => {

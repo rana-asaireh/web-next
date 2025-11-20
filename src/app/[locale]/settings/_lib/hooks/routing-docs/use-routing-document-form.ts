@@ -4,7 +4,10 @@ import {
 	IVariablesItem
 } from '@settings/_lib/models/dynamic-documents-interface';
 import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
-import {IRoutingDocItem} from '@settings/_lib/models/routing-docs.interface';
+import {
+	IRoutingDocItem,
+	IRoutingDocumentFormReturn
+} from '@settings/_lib/models/routing-docs.interface';
 import {
 	kbFetch,
 	showDangerToast,
@@ -16,11 +19,10 @@ import {Errors} from '@bloovo/web-core/models';
 import {useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {IRoutingDocumentFormReturn} from '@settings/_lib/models/routing-document.interface';
 import {useDisclosure} from '@mantine/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
-export const UseCreateRoutingDocument = ({
+export const UseRoutingDocumentForm = ({
 	id
 }: {
 	id?: string;
@@ -34,7 +36,7 @@ export const UseCreateRoutingDocument = ({
 	if (!params.get('status')) params.append('status', 'active');
 	const queryString = params.toString();
 
-	const t = useTranslations('offer_letter.routing_docs');
+	const t = useTranslations('routing_docs');
 	const [
 		isPreviewModalContentOpened,
 		{open: openPreviewModalContent, close: closePreviewModalContent}
@@ -47,9 +49,7 @@ export const UseCreateRoutingDocument = ({
 	});
 	const {data: selectedDoc} = useKbFetch<IRoutingDocItem>({
 		url: ROUTING_DOCS_API.ROUTING_DOCS_GET_BY_ID({id}),
-		swrOptions: {
-			revalidateOnMount: isUpdateMode
-		}
+		shouldHitApi: isUpdateMode
 	});
 
 	function routingDocumentActions({id}: {id?: string}) {
@@ -102,7 +102,9 @@ export const UseCreateRoutingDocument = ({
 				})
 			);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`${ROUTING_DOCS_API.LIST}${queryString}`],
+				keysToRevalidate: [
+					`${ROUTING_DOCS_API.ROUTING_DOCS_LIST}${queryString}`
+				],
 				revalidate: true
 			});
 		} catch (error) {

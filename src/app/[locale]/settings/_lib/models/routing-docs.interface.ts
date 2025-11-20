@@ -1,4 +1,5 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
 
 export interface IRoutingDocItem extends IKbListCardItem {
 	_id: string;
@@ -13,7 +14,7 @@ export interface IRoutingDoc extends IElasticResponse {
 export interface IRoutingDocs {
 	isLoading: boolean;
 	documentsData?: IRoutingDoc;
-	handleDeleteConfirm: ({
+	onClickDeleteButton: ({
 		docId,
 		docName,
 		deleted
@@ -22,7 +23,7 @@ export interface IRoutingDocs {
 		docName: string;
 		deleted: boolean;
 	}) => Promise<void>;
-	handleEdit: ({docId}: {docId: string}) => void;
+	onClickEditButton: ({docId}: {docId: string}) => void;
 	onClickPreviewButton: ({doc}: {doc: IRoutingDocItem}) => void;
 	routingDocsRequiredPermissions: {
 		add: string[];
@@ -33,4 +34,16 @@ export interface IRoutingDocs {
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	selectedPreviewDoc: IRoutingDocItem | null;
+}
+export interface IRoutingDocumentFormReturn {
+	variables?: string[];
+	isUpdateMode: boolean;
+	onSubmit: (values: IDynamicDocumentForm) => void;
+	isSubmitLoading: boolean;
+	submitLabel: string;
+	selectedDoc?: IRoutingDocItem;
+	goBack: () => void;
+	openPreviewModalContent: () => void;
+	closePreviewModalContent: () => void;
+	isPreviewModalContentOpened: boolean;
 }

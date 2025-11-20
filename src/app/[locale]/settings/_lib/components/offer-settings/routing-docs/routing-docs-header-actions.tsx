@@ -14,14 +14,14 @@ export const RoutingDocsHeaderActions = ({
 }: {
 	handleCreateDoc: () => void;
 }): React.ReactElement => {
-	const t = useTranslations('offer_letter.routing_docs');
+	const t = useTranslations('routing_docs');
 	const {isMediumScreen} = useScreen();
 
 	return (
 		<>
 			<Box w="100%">
 				<DropdownStatusSearch
-					revalidateApiKey={ROUTING_DOCS_API.LIST}
+					revalidateApiKey={ROUTING_DOCS_API.ROUTING_DOCS_LIST}
 				/>
 			</Box>
 			<Box w={{base: '100%', md: 'auto'}}>
