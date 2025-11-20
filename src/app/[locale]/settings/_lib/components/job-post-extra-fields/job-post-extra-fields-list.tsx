@@ -10,7 +10,7 @@ import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-build
 import {useJobPostExtraFieldsActions} from '@settings/_lib/hooks/job-post-extra-fields/use-job-post-extra-fields-actions';
 
 export const JobPostExtraFieldsList = (): React.ReactElement => {
-	const {isLoading, extraFieldsData} = useJobPostExtraFieldsList();
+	const {isLoading, extraFieldsData, errors} = useJobPostExtraFieldsList();
 
 	const {
 		docs: extraFields,
@@ -24,6 +24,7 @@ export const JobPostExtraFieldsList = (): React.ReactElement => {
 		<KbPrimaryListLayout
 			isLoading={isLoading}
 			page={page}
+			error={errors}
 			pages={totalPages}
 			totalDocs={totalDocs}
 			headerSecondaryChildren={

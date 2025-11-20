@@ -32,9 +32,9 @@ import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
-import {isAllowedToAccessJobPostExtraFields} from '../(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
-import {isAllowedToAccessCreateJobExtraFields} from '../(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
-import {isAllowedToAccessUpdateJobExtraFields} from '../(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
+import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
+import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
+import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
