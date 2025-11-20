@@ -1,10 +1,9 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Box, Flex, Stack} from '@mantine/core';
+import {Flex, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
-import {KbButton} from '@bloovo/web-core/ui';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {getInputBuilderSchemaFormFaceToFaceInterview} from '@settings/_lib/utils/face-to-face-interview.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
@@ -21,6 +20,7 @@ import {
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 const FaceToFaceInterviewForm = ({
 	faceToFaceFieldData
@@ -73,15 +73,13 @@ const FaceToFaceInterviewForm = ({
 					</KbListPrimaryCard>
 					<KbProtected {...permissionToCheck}>
 						<Flex justify="flex-end">
-							<Box w={{xs: '100%', md: '20%'}}>
-								<KbButton
-									schema={{
-										label: submitLabel,
-										type: 'submit',
-										loading: isLoading
-									}}
-								/>
-							</Box>
+							<KbSubmitFormButton
+								buttonSchema={{
+									label: submitLabel,
+									type: 'submit',
+									loading: isLoading
+								}}
+							/>
 						</Flex>
 					</KbProtected>
 				</Stack>
