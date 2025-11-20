@@ -1123,6 +1123,26 @@
 		"updated_successfully_message": "Updated Successfully!",
 		"failed_to_update_message": "Update Failed"
 	},
+	"face_to_face_interview": {
+		"face_to_face_interview": "Face to Face Interview Extra Fields",
+		"create_new_field": "Create New Face to Face Interview Field",
+		"update_field": "Update Face to Face Interview Field",
+		"add_new_field": "Add New Field",
+		"create": "Create",
+		"update": "Update",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"field_restored_successfully": "Face to face interview field restored successfully",
+		"field_deleted_successfully": "Face to face interview field deleted successfully",
+		"field_added_successfully": "Face to face interview field added successfully",
+		"field_updated_successfully": "Face to face interview field updated successfully",
+		"field_created_successfully": "Face to face interview field created successfully",
+		"restore_value_success": "{value} restored successfully",
+		"delete_value_success": "{value} deleted successfully",
+		"add_new_button": "Create New"
+	},
 	"job_post_extra_fields": {
 		"job_post_extra_fields": "Job Post Extra Fields",
 		"create_new_job_post_extra_field": "Create New Job Post Extra Field",

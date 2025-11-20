@@ -713,6 +713,17 @@
 					"name": "المصادقة"
 				}
 			}
-		}
+		},
+		{
+			"key": "face_to_face_interview",
+			"translations": {
+				"AR": {
+					"name": "أسئلة المقابلة الوجاهية"
+				},
+				"EN": {
+					"name": "Face to Face Interview Questions"
+				}
+			}
+        }
 	]
 }

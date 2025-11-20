@@ -1154,6 +1154,26 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
+    },
+	"face_to_face_interview": {
+		"face_to_face_interview": "الحقول الإضافية للمقابلات الوجاهية",
+		"create_new_field": "إنشاء حقل إضافي جديد للمقابلة الوجاهية",
+		"update_field": "تحديث حقل المقابلة الوجاهية",
+		"add_new_field": "إضافة حقل جديد",
+		"create": "إنشاء",
+		"update": "تحديث",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"field_restored_successfully": "تم استرجاع حقل المقابلة الوجاهية بنجاح",
+		"field_deleted_successfully": "تم حذف حقل المقابلة الوجاهية بنجاح",
+		"field_added_successfully": "تمت إضافة حقل المقابلة الوجاهية بنجاح",
+		"field_updated_successfully": "تم تحديث حقل المقابلة الوجاهية بنجاح",
+		"field_created_successfully": "تم إنشاء حقل المقابلة الوجاهية بنجاح",
+		"restore_value_success": "تم استرجاع {value} بنجاح",
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"add_new_button": "إنشاء جديد"
 	},
 	"job_post_extra_fields": {
 		"job_post_extra_fields": "الحقول الإضافية للوظائف",
@@ -1175,5 +1195,5 @@
 		"restore_value_success": "تم استرجاع {value} بنجاح",
 		"delete_value_success": "تم حذف {value} بنجاح",
 		"add_new_button": "إنشاء جديد"
-    }
+	}
 }

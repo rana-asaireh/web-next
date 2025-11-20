@@ -152,3 +152,9 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
+
+export const INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES = {
+	LIST: '/settings/interview-settings/face-to-face-interview',
+	CREATE: '/settings/interview-settings/face-to-face-interview/create',
+	UPDATE: '/settings/interview-settings/face-to-face-interview/update/[id]'
+};
