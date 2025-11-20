@@ -21,16 +21,16 @@ const InterviewSettingsCustomizingFieldsUpdatePage = ({
 	const t = useTranslations('interview_customizing_fields');
 
 	// Fetch extra field data
-	const {data: customiziedFieldData} = useKbFetch<IInputBuilderData>({
+	const {data: customizedFieldData} = useKbFetch<IInputBuilderData>({
 		url: INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_BY_ID(id)
 	});
 
-	if (!customiziedFieldData) {
+	if (!customizedFieldData) {
 		return <InputBuilderFormLoading />;
 	}
 
 	const formattedData = formatInputBuilderItemFormDefaultValue({
-		inputBuilderItem: customiziedFieldData
+		inputBuilderItem: customizedFieldData
 	});
 
 	return (
@@ -45,7 +45,7 @@ const InterviewSettingsCustomizingFieldsUpdatePage = ({
 			/>
 
 			<InterviewSettingsCustomizingFieldsForm
-				customiziedFieldData={formattedData}
+				customizedFieldData={formattedData}
 			/>
 		</Stack>
 	);

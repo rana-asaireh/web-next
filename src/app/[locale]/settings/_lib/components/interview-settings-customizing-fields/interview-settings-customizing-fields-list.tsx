@@ -13,7 +13,6 @@ export const InterviewSettingsCustomizingFieldsList =
 	(): React.ReactElement => {
 		const {isLoading, inputFieldsData, errors} =
 			useInterviewCustomizingFieldsList();
-
 		const {
 			docs: inputFields,
 			totalDocs,

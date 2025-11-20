@@ -1174,5 +1174,5 @@
 		"restore_value_success": "تم استرجاع {value} بنجاح",
 		"delete_value_success": "تم حذف {value} بنجاح",
 		"add_new_button": "إنشاء جديد"
-	},
+	}
 }

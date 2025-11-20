@@ -3,7 +3,16 @@ import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {useInterviewCustomizingFieldsActions} from './use-interview-customizing-fields-actions';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {IUseInterviewCustomizingFieldsFormReturn} from '@settings/_lib/models/interview-settings-cutomizing-fields.interface';
 import {useRouter} from 'next/navigation';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {useLanguages} from '@settings/_lib/hooks/use-languages';
+import {
+	getInputBuilderSchemasThatNeedValidations,
+	getInputBuilderTranslatedLabelInputSchema,
+	getMinimumAgeSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {formatInputBuilderItemPayload} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
@@ -12,24 +21,42 @@ import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES} from '@settings/_lib/const
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useInterviewCustomizingFieldsForm = ({
-	customiziedFieldData
+	customizedFieldData
 }: {
-	customiziedFieldData?: IInputBuilderData;
-}): {
-	isLoading: boolean;
-	isUpdateMode: boolean;
-	title: string;
-	submitLabel: string;
-	onSubmit: (data: IInputBuilderData) => Promise<void>;
-} => {
+	customizedFieldData?: IInputBuilderData;
+}): IUseInterviewCustomizingFieldsFormReturn => {
 	const t = useTranslations('interview_customizing_fields');
+	const tInputBuilder = useTranslations('input_builder');
 	const [isLoading, setIsLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
-	const isUpdateMode = !!customiziedFieldData;
+	const isUpdateMode = !!customizedFieldData;
 
 	const {interviewCustomizingActions} =
 		useInterviewCustomizingFieldsActions();
+
+	const {defaultLanguage} = useLanguages();
+	// Initialize form with validation schema
+	const inputSchema = getInputBuilderSchemasThatNeedValidations({
+		t: tInputBuilder,
+		schemas: [
+			getMinimumAgeSchema({t: tInputBuilder}),
+			getInputBuilderTranslatedLabelInputSchema({
+				name: `translations.${defaultLanguage?.abbreviation}.label`,
+				label: 'label',
+				required: true
+			})
+		]
+	});
+
+	const methods = useZodForm<IInputBuilderData>({
+		inputSchema,
+		shouldUnregister: true,
+		defaultValues: customizedFieldData || {
+			type: InputBuilderTypes.TEXT_INPUT,
+			validations: {exists: true}
+		}
+	});
 
 	const onSubmit = async (data: IInputBuilderData): Promise<void> => {
 		setIsLoading(true);
@@ -37,15 +64,15 @@ export const useInterviewCustomizingFieldsForm = ({
 			resetErrors();
 			try {
 				const {create, update} = interviewCustomizingActions({
-					id: customiziedFieldData?._id
+					id: customizedFieldData?._id
 				});
 				const payload = formatInputBuilderItemPayload({
 					inputBuilderItem: data
 				});
-				await (customiziedFieldData ? update : create)(payload);
+				await (customizedFieldData ? update : create)(payload);
 
 				showSuccessToast({
-					message: customiziedFieldData
+					message: customizedFieldData
 						? t('interview_extra_field_updated_successfully')
 						: t('interview_extra_field_created_successfully')
 				});
@@ -68,7 +95,7 @@ export const useInterviewCustomizingFieldsForm = ({
 		}
 	};
 
-	const title = customiziedFieldData
+	const title = customizedFieldData
 		? t('update_interview_extra_field')
 		: t('create_new_interview_extra_field');
 	const submitLabel = isUpdateMode ? t('update') : t('create');
@@ -78,6 +105,7 @@ export const useInterviewCustomizingFieldsForm = ({
 		isUpdateMode,
 		title,
 		submitLabel,
+		methods,
 		onSubmit
 	};
 };

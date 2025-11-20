@@ -22,7 +22,6 @@ export const InterviewSettingsCustomizingFieldsHeaderActions = ({
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
 			mb="sm"
-			w="100%"
 		>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
 				<DropdownStatusSearch
