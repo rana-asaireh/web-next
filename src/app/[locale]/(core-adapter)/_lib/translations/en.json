@@ -5,7 +5,7 @@
 		"access_denied": "Access denied.",
 		"select": "Select",
 		"invalid_type_validation": "Invalid type",
-		"required_validation": "This field is required",
+		"required_validation": "Required Field",
 		"length_validation": "Invalid length, expected {value}",
 		"email_validation": "Invalid email address",
 		"url_validation": "Invalid URL",
