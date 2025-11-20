@@ -7,7 +7,6 @@ import {IVisaDetailsModalProps} from '@settings/_lib/models/visa-management.inte
 import VisaManagementItemText from './visa-management-item-text';
 import {getVisaDetailsSchema} from '@settings/_lib/utils/visa-management-schema';
 import {useLocale} from 'next-intl';
-import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 
@@ -34,10 +33,7 @@ const VisaDetailsModal = ({
 			}}
 			opened={opened}
 			setOpened={setOpened}
-			allowedUserTypes={
-				VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()
-					.allowedUserTypes ?? []
-			}
+			allowedUserTypes={[]}
 			onCloseModal={onClose}
 		>
 			<Grid gutter="md" align="stretch">

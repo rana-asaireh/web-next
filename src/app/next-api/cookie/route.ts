@@ -60,7 +60,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 			}),
 			httpOnly: true,
 			secure: true,
-			sameSite: 'strict' as CookieSameSite
+			sameSite: 'lax' as CookieSameSite
 		};
 
 		(await cookies()).set(cookieName, cookieValue, cookieOptions);
