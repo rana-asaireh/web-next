@@ -1,5 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
+import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/_guard';
 import {
 	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
@@ -7,12 +7,14 @@ import {
 	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
 import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
+import {isAllowedToAccessUsersGroupSettings} from '@settings/(main-layout-with-side-navigation)/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
@@ -84,6 +86,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessVisaManagementCreate({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
 		isAllowedToAccessVisaManagementUpdate({user}),
+	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
+		isAllowedToAccessUsersGroupSettings({user}),
 	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (
 		user: IUserFullData
 	) => isAllowedToAccessFaceToFaceInterviewList({user}),

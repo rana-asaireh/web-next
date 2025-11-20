@@ -243,6 +243,17 @@
 			}
 		},
 		{
+			"key": "users_group",
+			"translations": {
+				"AR": {
+					"name": "مجموعة المستخدمين"
+				},
+				"EN": {
+					"name": "Users Group"
+				}
+			}
+		},
+		{
 			"key": "face_to_face_interview",
 			"translations": {
 				"AR": {
