@@ -263,6 +263,17 @@
 					"name": "Audit Log"
 				}
 			}
-		}
+		},
+        {
+            "key": "exportable_fields",
+            "translations": {
+                "AR": {
+                    "name": "الحقول القابلة للتصدير"
+                },
+                "EN": {
+                    "name": "Exportable Fields"
+                }
+            }
+        }
 	]
 }

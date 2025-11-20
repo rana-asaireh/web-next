@@ -1104,5 +1104,23 @@
 		"un_banned_updated_successfully": "Candidate was successfully unbanned",
 		"cancel": "Close",
 		"submit": "submit"
+    },
+	"exportable_fields": {
+		"job_post_exportable_fields": "Job Post Exportable Fields",
+		"job_application_exportable_fields": "Job Application Exportable Fields",
+		"exportable_fields": "Exportable Fields",
+		"excluded_fields": "Excluded Fields",
+		"extra_field": "Extra Field",
+		"move_to_first": "Move To First",
+		"move_up": "Move Up",
+		"move_down": "Move Down",
+		"move_to_last": "Move To Last",
+		"update_changes": "Update Changes",
+		"exclude_all": "Exclude All",
+		"include_all": "Include All",
+		"exclude_selected": "Exclude Selected",
+		"include_selected": "Include Selected",
+		"updated_successfully_message": "Updated Successfully!",
+		"failed_to_update_message": "Update Failed"
 	}
 }

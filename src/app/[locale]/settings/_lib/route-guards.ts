@@ -1,6 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/_guard';
 import {
+	EXPORTABLE_FIELDS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
@@ -35,6 +36,7 @@ import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
+import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -89,5 +91,9 @@ export const SETTINGS_GUARDS: IGuards = {
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
 		isAllowedToAccessUsersGroupSettings({user}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>
-		isAllowedToAccessSecurityAuditLogListPage({user})
+		isAllowedToAccessSecurityAuditLogListPage({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user})
 };

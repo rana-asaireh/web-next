@@ -266,3 +266,8 @@ export const VISA_MANAGEMENT_LINKS = {
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	EXPORT_VISA: '/visa-management/export'
 };
+
+export const EXPORTABLE_FIELDS_API_LINKS = {
+	GET_EXPORTABLE_FIELDS: '/exportable-fields',
+	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
+};
