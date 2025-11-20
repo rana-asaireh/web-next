@@ -389,7 +389,7 @@ export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITransl
 		},
 		{
 			label: t('sorting_criteria'),
-			route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
+			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA],
 			...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage()
 		},
