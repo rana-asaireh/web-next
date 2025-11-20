@@ -18,7 +18,11 @@ import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
  * - handleNextPage, handlePrevPage: page navigation handlers
  * - totalDocs: number of records in the current page
  */
-export const useAuditLogs = (): IUseAuditLogsWithPagination => {
+export const useAuditLogs = ({
+	isSecureAuditChanges
+}: {
+	isSecureAuditChanges: boolean;
+}): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const [isSyncingPagination, setIsSyncingPagination] = useState(false);
@@ -31,8 +35,12 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	);
 	const queryString = params.toString();
 
+	const url = isSecureAuditChanges
+		? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS_SECURITY}?${queryString}`
+		: `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS}?${queryString}`;
+
 	const {data, error, isLoading} = useKbFetch<IAuditLog[]>({
-		url: `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS}?${queryString}`
+		url: url
 	});
 	const hasData = Boolean(data?.length);
 	const currentAuditLogListId = data?.[data?.length - 1]?._id || null;
@@ -108,8 +116,9 @@ export const useAuditLogs = (): IUseAuditLogsWithPagination => {
 	}, [data, searchParams, router]);
 
 	const canGoNext =
-		lastPageIdsRef.current !== currentAuditLogListId &&
-		currentAuditLogListId !== null;
+		(lastPageIdsRef.current !== currentAuditLogListId &&
+			currentAuditLogListId !== null) ||
+		!nextId;
 
 	return {
 		data,

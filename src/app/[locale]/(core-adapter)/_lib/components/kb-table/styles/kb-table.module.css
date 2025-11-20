@@ -1,16 +1,17 @@
-.mantineTableTh{
-    background-color: color-mix(
-            in srgb,
-            var(--mantine-color-primary-5) 10%,
-            transparent
-    );
-    font-size: var(--mantine-font-size-md);
-    font-weight: var(--mantine-font-weight-bold);
-    padding: 15px;
+.mantineTableTh {
+	background-color: color-mix(
+		in srgb,
+		var(--mantine-color-primary-5) 10%,
+		transparent
+	);
+	font-size: var(--mantine-font-size-md);
+	font-weight: var(--mantine-font-weight-bold);
+	padding: 15px;
+	color: black;
 }
 
 .mantineTableTh:first-child {
-    border-start-start-radius: var(--mantine-radius-md);
+	border-start-start-radius: var(--mantine-radius-md);
 }
 
 .mantineTableTh:last-child {

@@ -28,7 +28,7 @@ const AuditLogPage = (): React.ReactNode => {
 		canGoNext,
 		canGoPrev,
 		totalDocs
-	} = useAuditLogs();
+	} = useAuditLogs({isSecureAuditChanges: false});
 
 	const tableHead: IKbTableHead = getAuditLogTableHeaderSchema({t});
 

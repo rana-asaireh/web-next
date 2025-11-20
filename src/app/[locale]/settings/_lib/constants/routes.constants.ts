@@ -11,7 +11,8 @@ export const SETTINGS_ROUTES = {
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
 	QUESTION_BUILDER: '/settings/question-builder',
 	AUDIT_LOG_SETTINGS: '/settings/audit-log',
-	USER_ROLES: '/settings/roles'
+	USER_ROLES: '/settings/roles',
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security'
 };
 
 export const LOOKUPS = {

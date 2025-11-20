@@ -158,7 +158,9 @@
 		"update_user_settings": "تعديل إعدادات المستخدم",
 		"failed_login": "تسجيل دخول غير ناجح",
 		"update_password": "تحديث كلمة المرور",
-		"select_placeholder":"اختر"
+		"select_placeholder":"اختر",
+		"disabled": "غير فعّال",
+		"enabled": "فعّال"
 	},
 	"reminders": {
 		"created_on": "أُنشى في",

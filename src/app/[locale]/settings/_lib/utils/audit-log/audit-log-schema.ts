@@ -98,6 +98,51 @@ export const getAuditLogFilterSchema = ({
 	];
 };
 
+export const getSecurityAuditLogFilterSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): InputSchema[] => {
+	return [
+		{
+			name: 'date_from',
+			filterConfig: {
+				accordianLabel: 'date_from',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'date_to'}
+					}
+				]
+			},
+			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
+		},
+		{
+			name: 'date_to',
+			filterConfig: {
+				accordianLabel: 'date_to',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'date_from'}
+					}
+				]
+			},
+			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			placeholder: t('select_placeholder'),
+			maxDate: new Date()
+		}
+	];
+};
+
 export const getAuditLogTableHeaderSchema = ({
 	t
 }: {
@@ -111,6 +156,24 @@ export const getAuditLogTableHeaderSchema = ({
 		{key: 'ip_address', value: t('ip_address')},
 		{key: 'action_type', value: t('action_type')},
 		{key: 'module', value: t('module')},
+		{key: 'changes', value: t('changes')}
+	];
+};
+
+export const getSecurityAuditLogTableHeaderSchema = ({
+	t
+}: {
+	t: TranslationFunction;
+}): IKbTableHead => {
+	return [
+		{key: 'date_time', value: t('date_and_time')},
+		{key: 'user_email', value: t('email_user')},
+		{key: 'action_type', value: t('action_type')},
+		{key: 'ip_address', value: t('ip_address')},
+		{key: 'login_count', value: t('login_count')},
+		{key: 'last_login_date', value: t('last_login_date')},
+		{key: 'mfa_status', value: t('mfa_status')},
+		{key: 'changes_summary', value: t('changes_summary')},
 		{key: 'changes', value: t('changes')}
 	];
 };

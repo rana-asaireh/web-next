@@ -207,6 +207,7 @@ export const SETTINGS_LOOKUPS_API_LINKS = {
 
 export const AUDIT_LOG_API_LINKS = {
 	GET_AUDIT_LOGS: '/audit/general',
+	GET_AUDIT_LOGS_SECURITY: '/audit/security',
 	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
 	GET_AUDIT_MODULES: '/v2/audit/modules'
 };
