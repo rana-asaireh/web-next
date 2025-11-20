@@ -29,7 +29,9 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({
 					>
 						<KbSubSideNavigationLinks navList={subItems} />
 					</Card>
-					<Box w="100%">{children}</Box>
+					<Box flex={1} miw={0}>
+						{children}
+					</Box>
 				</Flex>
 			) : (
 				children

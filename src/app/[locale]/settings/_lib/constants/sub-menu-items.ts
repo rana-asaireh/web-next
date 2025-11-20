@@ -483,8 +483,10 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('dictionary'),
-			route: ADMIN_SETTINGS_ROUTES.DICTIONARY,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DICTIONARY],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.DICTIONARY_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.DICTIONARY_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewDictionarySettingsPage({
 				user
 			})
