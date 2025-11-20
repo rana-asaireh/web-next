@@ -99,6 +99,7 @@ export interface ILookup extends IKbListCardItem {
 	cc_stakeholders?: string[];
 	deleted?: boolean;
 	country_id?: string;
+	nationality_translations?: ITranslations;
 }
 
 export interface IFormattedLookupsFormPayload extends Partial<IBaseLookup> {

@@ -75,11 +75,6 @@ export const useReminders = (): IReminderData => {
 			});
 			closeModal();
 			setInitialValues(undefined);
-		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
 		} finally {
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [

@@ -243,6 +243,39 @@
 			}
 		},
 		{
+			"key": "users_group",
+			"translations": {
+				"AR": {
+					"name": "مجموعة المستخدمين"
+				},
+				"EN": {
+					"name": "Users Group"
+				}
+			}
+		},
+		{
+			"key": "audit_log",
+			"translations": {
+				"AR": {
+					"name": "رسائل أخطاء سجل التّعديلات"
+				},
+				"EN": {
+					"name": "Audit Log"
+				}
+			}
+		},
+        {
+            "key": "exportable_fields",
+            "translations": {
+                "AR": {
+                    "name": "الحقول القابلة للتصدير"
+                },
+                "EN": {
+                    "name": "Exportable Fields"
+                }
+            }
+		},
+		{
 			"key": "interview_customizing_fields",
 			"translations": {
 				"AR": {
@@ -252,6 +285,6 @@
 					"name": "Customizing Interview Fields"
 				}
 			}
-		}
+        }
 	]
 }
