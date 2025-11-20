@@ -1,3 +1,5 @@
+'use client';
+
 import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
@@ -9,7 +11,7 @@ import {useInterviewCustomizingFieldsActions} from '@settings/_lib/hooks/intervi
 
 export const InterviewSettingsCustomizingFieldsList =
 	(): React.ReactElement => {
-		const {isLoading, inputFieldsData} =
+		const {isLoading, inputFieldsData, errors} =
 			useInterviewCustomizingFieldsList();
 
 		const {
@@ -26,6 +28,7 @@ export const InterviewSettingsCustomizingFieldsList =
 				page={page}
 				pages={totalPages}
 				totalDocs={totalDocs}
+				error={errors}
 				headerSecondaryChildren={
 					<InterviewSettingsCustomizingFieldsHeaderActions
 						handleCreate={onClickCreateButton}

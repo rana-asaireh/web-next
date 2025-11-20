@@ -1,5 +1,3 @@
-'use client';
-
 import React, {ReactNode} from 'react';
 import InterviewSettingsCustomizingFieldsForm from '@settings/_lib/components/interview-settings-customizing-fields/interview-settings-customizing-fields-form';
 import {Stack} from '@mantine/core';
