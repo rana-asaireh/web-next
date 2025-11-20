@@ -18,7 +18,7 @@ import {
 	getMinimumAgeSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {DEFAULT_NEW_EXTRA_FIELD_FORM_DATA} from '@settings/_lib/constants/job-post-extra-fields.constant';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 const JobPostExtraFieldsForm = ({
 	extraFieldData
@@ -36,7 +36,7 @@ const JobPostExtraFieldsForm = ({
 	const methods = useZodForm<IInputBuilderData>({
 		inputSchema,
 		shouldUnregister: true,
-		defaultValues: extraFieldData || DEFAULT_NEW_EXTRA_FIELD_FORM_DATA
+		defaultValues: extraFieldData || {type: InputBuilderTypes.TEXT_INPUT}
 	});
 
 	const {isLoading, isUpdateMode, submitLabel, onSubmit} =
