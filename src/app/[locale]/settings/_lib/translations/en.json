@@ -1123,6 +1123,20 @@
 		"updated_successfully_message": "Updated Successfully!",
 		"failed_to_update_message": "Update Failed"
 	},
+	"job_vacancy_requisition": {
+		"job_vacancy_requisition": "Job Vacancy Requisition",
+		"org_structure_based": "org-structure based",
+		"fixed_based": "fixed based",
+		"job_requisition_modal_content": "Do you want to add a final approver on the pre-determined structure?",
+		"confirmation": "Confirmation",
+		"yes": "Yes",
+		"no": "No",
+		"job_vacancy_requisition_approvers_update_message": "Requisition was updated successfully!",
+		"number_of_approvers": "Number of Approvers",
+		"approvers_list": "Approvers List",
+		"approver_with_count": "Approver {count}",
+		"update": "Update"
+	},
 	"face_to_face_interview": {
 		"face_to_face_interview": "Face to Face Interview Extra Fields",
 		"create_new_field": "Create New Face to Face Interview Field",

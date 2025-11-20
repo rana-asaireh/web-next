@@ -13,7 +13,8 @@ import {
 	DYNAMIC_DOCUMENTS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
-	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
+	JOB_VACANCY_REQUISITION_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -300,8 +301,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('job_vacancy'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_VACANCY_REQUISITION,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_VACANCY_REQUISITION],
+			route: getRouteWithLocale({
+				route: JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
+			}),
+			routesToActivate: [
+				JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewJobVacancySettingsPage({
 				user,
 				websiteSettings

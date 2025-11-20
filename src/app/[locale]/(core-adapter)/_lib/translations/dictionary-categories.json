@@ -724,6 +724,17 @@
 					"name": "Face to Face Interview Questions"
 				}
 			}
+        },
+        {
+            "key": "job_vacancy_requisition",
+            "translations": {
+                "AR": {
+                    "name": "طلب شاغر وظيفي"
+                },
+                "EN": {
+                    "name": "Job Vacancy Requisition"
+                }
+            }
         }
 	]
 }
