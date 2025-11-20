@@ -1,5 +1,3 @@
-'use client';
-
 import {FaceToFaceInterviewList} from '@settings/_lib/components/face-to-face-interview/face-to-face-interview-list';
 import React from 'react';
 

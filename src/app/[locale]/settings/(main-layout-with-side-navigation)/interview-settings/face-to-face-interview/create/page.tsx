@@ -1,5 +1,3 @@
-'use client';
-
 import React, {ReactNode} from 'react';
 import FaceToFaceInterviewForm from '@settings/_lib/components/face-to-face-interview/face-to-face-interview-form';
 import {Stack} from '@mantine/core';

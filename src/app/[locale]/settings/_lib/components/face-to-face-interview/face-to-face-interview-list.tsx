@@ -1,3 +1,5 @@
+'use client';
+
 import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
@@ -8,7 +10,7 @@ import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-build
 import {useFaceToFaceInterviewActions} from '@settings/_lib/hooks/face-to-face-interview/use-face-to-face-interview-actions';
 
 export const FaceToFaceInterviewList = (): React.ReactElement => {
-	const {isLoading, inputFieldsData} = useFaceToFaceInterviewList();
+	const {isLoading, inputFieldsData, error} = useFaceToFaceInterviewList();
 
 	const {
 		docs: inputFields,
@@ -24,6 +26,7 @@ export const FaceToFaceInterviewList = (): React.ReactElement => {
 			page={page}
 			pages={totalPages}
 			totalDocs={totalDocs}
+			error={error}
 			headerSecondaryChildren={
 				<FaceToFaceInterviewHeaderActions
 					handleCreate={onClickCreateButton}
