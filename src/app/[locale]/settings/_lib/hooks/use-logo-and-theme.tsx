@@ -26,12 +26,14 @@ import {
 import {FieldErrors, FieldValues} from 'react-hook-form';
 import {useLanguages} from '../hooks/use-languages';
 import {ILanguage} from '@settings/_lib/models/language';
+import {useRouter} from 'next/navigation';
 
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors, resetErrors} = useError();
 	const {settings, isLoadingSettings, reValidateWebsiteSettings} =
 		useWebsiteSettings();
+	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
 	const t = useTranslations();
 	const methods = useZodForm({
@@ -87,6 +89,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 				title: t('branding_theme_settings.theme_updated_successfully'),
 				message: ''
 			});
+			router.refresh();
 		} catch (error) {
 			setErrors(error as Error);
 		} finally {

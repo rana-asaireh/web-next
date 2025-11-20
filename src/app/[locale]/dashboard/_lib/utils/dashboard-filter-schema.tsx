@@ -1,13 +1,13 @@
 import {Text, ThemeIcon} from '@mantine/core';
 import {IconAdjustmentsHorizontal, IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
-import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 import {infoColorsArray} from '@bloovo/web-core/theme';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 
 export const getDashboardReportButtonSchema = ({
 	t
