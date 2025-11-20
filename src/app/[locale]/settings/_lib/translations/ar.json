@@ -938,8 +938,8 @@
 		"university": "الجامعة",
 		"search": "بحث",
 		"alpha_num_space_hint": "لا يمكن أن تحتوي القيمة فقط إﻻ على أحرف وأرقام ومسافة واحدة بين كل كلمتين",
-		"nationality_en": "الجنسية (العربية)",
-		"nationality_ar": "الجنسية (الإنجليزية)"
+		"nationality_en": "الجنسية باللغة الإنجليزية",
+		"nationality_ar": "الجنسية باللغة العربية"
 	},
 	"cities_universities_lookups": {
 		"add_new_button": "إنشاء جديد",
