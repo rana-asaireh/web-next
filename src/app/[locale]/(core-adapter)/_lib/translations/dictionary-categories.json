@@ -264,16 +264,82 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
-        }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
+		},
+		{
+			"key": "banned_candidate",
+			"translations": {
+				"AR": {
+					"name": "المرشحون المحظورون"
+				},
+				"EN": {
+					"name": "Banned Candidates"
+				}
+			}
+		},
+		{
+			"key": "help",
+			"translations": {
+				"AR": {
+					"name": "المساعدة"
+				},
+				"EN": {
+					"name": "Help"
+				}
+			}
+		},
+		{
+			"key": "navbar",
+			"translations": {
+				"AR": {
+					"name": "القائمة العليا"
+				},
+				"EN": {
+					"name": "Navbar"
+				}
+			}
+		},
+		{
+			"key": "others",
+			"translations": {
+				"EN": {
+					"name": "others"
+				},
+				"AR": {
+					"name": "آخرون"
+				}
+			}
+		},
+			{
+			"key": "settings",
+			"translations": {
+				"AR": {
+					"name": "الإعدادات"
+				},
+				"EN": {
+					"name": "Settings"
+				}
+			}
+		},
+			{
+			"key": "settings_dictionary",
+			"translations": {
+				"AR": {
+					"name": "قاموس الإعدادات"
+				},
+				"EN": {
+					"name": "Settings Dictionary"
+				}
+			}
+		}
 	]
 }
