@@ -1,5 +1,5 @@
 import {FieldArrayWithId, SubmitHandler, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
-import React, {Dispatch, SetStateAction} from 'react';
+import React from 'react';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
@@ -12,8 +12,6 @@ export interface ISortingCriteriaSubmitData {
 	criteria: ISortingCriteriaItem[];
 }
 export interface ISortingCriteriaListReturns {
-	setShowTotalPercentMessage: Dispatch<SetStateAction<boolean>>;
-	showTotalPercentMessage: boolean;
 	onSubmitList: SubmitHandler<ISortingCriteriaSubmitData>;
 	isLoading: boolean;
 	selectedSortingCriteria?: ISortingCriteriaItem[];
