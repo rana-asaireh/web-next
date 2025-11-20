@@ -205,6 +205,11 @@ export const SETTINGS_LOOKUPS_API_LINKS = {
 	}): string => `/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
 };
 
+export const AUDIT_LOG_API_LINKS = {
+	GET_AUDIT_LOGS: '/audit/general',
+	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
+	GET_AUDIT_MODULES: '/v2/audit/modules'
+};
 export const REMINDERS_API_LINKS = {
 	REMINDERS_LIST_API: '/sla-reminders?category=General&',
 	REMINDERS_ACTIONS_API: '/sla-reminders/actions?page=1',

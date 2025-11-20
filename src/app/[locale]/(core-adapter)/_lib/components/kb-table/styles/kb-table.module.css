@@ -14,5 +14,5 @@
 }
 
 .mantineTableTh:last-child {
-    border-start-end-radius: var(--mantine-radius-md);
+	border-start-end-radius: var(--mantine-radius-md);
 }

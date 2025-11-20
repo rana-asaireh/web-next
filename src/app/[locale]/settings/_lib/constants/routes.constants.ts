@@ -7,10 +7,11 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	USER_ROLES: '/settings/roles',
 	USER_ROLES_CREATE: '/settings/roles/create',
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
-	QUESTION_BUILDER: '/settings/question-builder'
+	QUESTION_BUILDER: '/settings/question-builder',
+	AUDIT_LOG_SETTINGS: '/settings/audit-log',
+	USER_ROLES: '/settings/roles'
 };
 
 export const LOOKUPS = {

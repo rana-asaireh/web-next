@@ -102,7 +102,11 @@
 		"search": "Search",
 		"reset": "Reset",
 		"filter": "Filter",
-		"category": "Category"
+		"category": "Category",
+		"module": "Module",
+		"date_from": "Date from",
+		"date_to": "Date to",
+		"action_type": "Action Type"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
