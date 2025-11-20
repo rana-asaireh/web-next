@@ -197,6 +197,7 @@ const JOB_POST_SPECIAL = {
 	'contract-periods': {
 		name: 'contract-periods',
 		translationKey: 'contract_periods',
+		permissionsKey: 'contract_period',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},

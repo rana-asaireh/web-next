@@ -350,6 +350,9 @@ export const USER_PERMISSIONS = {
 	CONTRACT_TYPE_CREATE: 'contractType_create',
 	CONTRACT_TYPE_UPDATE: 'contractType_update',
 	CONTRACT_TYPE_DELETE: 'contractType_delete',
+	CONTRACT_PERIOD_CREATE: 'contractPeriod_create',
+	CONTRACT_PERIOD_UPDATE: 'contractPeriod_update',
+	CONTRACT_PERIOD_DELETE: 'contractPeriod_delete',
 	JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM:
 		'jobPost_shared_applicants_view_evaluation_form',
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
