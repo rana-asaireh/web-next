@@ -10,7 +10,13 @@
 		"select": "Select",
 		"hide": "Hide",
 		"header_banner_message": "This is a KABi test environment site and is a pilot site that does not represent the entity",
-		"system_expiration_date_msg": "The system will be expired after {days} days, and you will not be able to log in to your account."
+		"system_expiration_date_msg": "The system will be expired after {days} days, and you will not be able to log in to your account.",
+		"create_new": "Create New",
+		"create": "Create",
+		"update": "Update",
+		"close": "Close",
+		"enter": "Enter",
+		"role": "Role"
 	},
 	"settings_dictionary": {
 		"title": "Dictionary",
@@ -881,6 +887,23 @@
 		"update": "Update",
 		"dynamic_document_updated_successfully": "Dynamic document updated successfully",
 		"dynamic_document_created_successfully": "Dynamic document created successfully"
+	},
+	"users_group": {
+		"create": "Create New User Group",
+		"update": "Update User Group",
+		"group_name": "Group Name",
+		"users_in_group": "Users in Group",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"submit": "Submit",
+		"close": "Close",
+		"created_on": "Created On {date}",
+		"users_group_created_successfully": "{groupName} was created successfully.",
+		"users_group_updated_successfully": "{groupName} was updated successfully.",
+		"users_group_deleted_successfully": "{groupName} was deleted successfully.",
+		"users_group_restored_successfully": "{groupName} was restored successfully."
 	},
 	"visa_management": {
 		"title": "Visa Management",

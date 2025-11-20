@@ -10,7 +10,13 @@
 		"select": "اختر",
 		"hide": "إخفاء",
 		"header_banner_message": "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
-		"system_expiration_date_msg": "ستنتهي صلاحية النظام بعد {days} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك."
+		"system_expiration_date_msg": "ستنتهي صلاحية النظام بعد {days} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
+		"create_new": "إنشاء جديد",
+		"create": "إنشاء",
+		"update": "تحديث",
+		"close": "إغلاق",
+		"role": "الدور",
+		"enter": "أدخل"
 	},
 	"settings_dictionary": {
 		"title": "القاموس",
@@ -1050,5 +1056,22 @@
       "cancel": "إغلاق",
       "submit": "إضافة الآن"
 
+	},
+	"users_group": {
+		"create": "اضافة مجموعة مستخدمين ",
+		"update": "تحديث مجموعة المستخدمين",
+		"group_name": "اسم المجموعة",
+		"users_in_group": "أعضاء المجموعة",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد من رغبتك في حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد من رغبتك في استعادة {name}؟",
+		"submit": "إرسال",
+		"close": "إغلاق",
+		"created_on": "انشئ في {date}",
+		"users_group_created_successfully": "تم إنشاء {groupName} بنجاح.",
+		"users_group_updated_successfully": "تم تحديث {groupName} بنجاح.",
+		"users_group_deleted_successfully": "تم حذف {groupName} بنجاح.",
+		"users_group_restored_successfully": "تم استعادة {groupName} بنجاح."
     }
 }

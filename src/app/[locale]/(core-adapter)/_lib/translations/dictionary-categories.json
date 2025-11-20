@@ -241,6 +241,17 @@
 					"name": "Access Requests"
 				}
 			}
+		},
+		{
+			"key": "users_group",
+			"translations": {
+				"AR": {
+					"name": "مجموعة المستخدمين"
+				},
+				"EN": {
+					"name": "Users Group"
+				}
+			}
 		}
 	]
 }

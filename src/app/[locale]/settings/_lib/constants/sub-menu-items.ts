@@ -28,7 +28,6 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
 import {
@@ -38,6 +37,8 @@ import {
 	MULTI_EMPLOYER_LOOKUPS_ROUTES
 } from './lookups.routes.contstants';
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -66,7 +67,7 @@ export const getSettingsSideMenuLinks = ({
 			routesToActivate: [
 				USERS_SETTINGS_ROUTES.USERS,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.GROUP_USERS
+				USERS_SETTINGS_ROUTES.USERS_GROUP
 			],
 			requiredPermissions:
 				SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
@@ -96,9 +97,13 @@ export const getSettingsSideMenuLinks = ({
 					},
 					{
 						label: t('users_group'),
-						route: USERS_SETTINGS_ROUTES.GROUP_USERS,
-						routesToActivate: [],
-						...SETTINGS_USERS_PERMISSIONS.canViewUserGroupsSettingsPage()
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.USERS_GROUP
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_GROUP],
+						...USERS_GROUP_PERMISSIONS.canViewUsersGroupSettings({
+							user
+						})
 					}
 				]
 			})
