@@ -15,8 +15,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {useScreen} from '@bloovo/web-core/hooks';
 
-export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, showTotalPercentMessage}: ISelectedSortingCriteriasListProps): React.ReactElement => {
-	const {onSubmitList, isLoading, submitLoading, onInputChange} = useSortingCriteriaList({methodsListForm});
+export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, showTotalPercentMessage, setShowTotalPercentMessage}: ISelectedSortingCriteriasListProps): React.ReactElement => {
+	const {onSubmitList, isLoading, submitLoading, handleSetShowTotalPercentMessage} = useSortingCriteriaList({methodsListForm, setShowTotalPercentMessage});
 	const {getFieldArray} = useSubmitCreiterisItem();
 	const t = useTranslations('sorting_criteria');
 	const inputSchema = getInputSchemaListItem({t});
@@ -79,7 +79,7 @@ export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, s
 																		}),
 																		label: isMediumScreen ? t('percent') : undefined
 																	}}
-																	onInputChange={onInputChange}
+																	onInputChange={handleSetShowTotalPercentMessage}
 																></KbInputsRenderer>
 															</Box>
 														);

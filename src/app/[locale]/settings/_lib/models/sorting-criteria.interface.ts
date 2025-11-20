@@ -1,5 +1,5 @@
 import {FieldArrayWithId, SubmitHandler, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
-import {Dispatch, SetStateAction} from 'react';
+import React, {Dispatch, SetStateAction} from 'react';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
@@ -19,7 +19,7 @@ export interface ISortingCriteriaListReturns {
 	selectedSortingCriteria?: ISortingCriteriaItem[];
 	sortingCriteria?: ISortingCriteriaItem[];
 	submitLoading: boolean;
-	onInputChange: () => void;
+	handleSetShowTotalPercentMessage: () => void;
 }
 export interface ISortingCriteriaItemProps {
 	appendItem: ({name, percent}: ISortingCriteriaItem) => void;
@@ -43,4 +43,5 @@ export interface ISelectedSortingCriteriasListProps {
 	remove: UseFieldArrayRemove;
 	methodsListForm: UseFormReturn<ISortingCriteriaSubmitData>;
 	showTotalPercentMessage: boolean;
+	setShowTotalPercentMessage: React.Dispatch<React.SetStateAction<boolean>>;
 }
