@@ -1,7 +1,5 @@
-'use client';
-
 import React from 'react';
-import {Flex, Grid, Text} from '@mantine/core';
+import {Flex, Grid, GridCol, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, FormProvider} from 'react-hook-form';
 import {IPermissionsFormProps} from '@settings/_lib/models/permissions.interface';
@@ -10,7 +8,7 @@ import {PermissionsTabs} from './permissions-tabs';
 import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
+import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
 
 export const PermissionsForm = ({
 	form,
@@ -34,9 +32,9 @@ export const PermissionsForm = ({
 			<form onSubmit={handleSubmit}>
 				<KbListPrimaryCard>
 					<Grid>
-						<Grid.Col span={inputSchema.columnsSpan}>
+						<GridCol span={inputSchema.columnsSpan}>
 							<KbInputsRenderer inputSchema={inputSchema} />
-						</Grid.Col>
+						</GridCol>
 					</Grid>
 
 					<Text size="md" fw={600} my="lg" c={LAYOUT_COLORS.HEADING}>

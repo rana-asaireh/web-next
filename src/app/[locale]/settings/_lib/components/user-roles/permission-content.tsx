@@ -66,7 +66,9 @@ export const PermissionContent = ({
 														</Box>
 													)
 												}
-											]
+											],
+											size: 'xs',
+											isMainOption: true
 										}}
 										value={
 											group.isAllSelected
@@ -76,51 +78,54 @@ export const PermissionContent = ({
 										onChange={() => group.onToggleGroup()}
 									/>
 								</Flex>
-								<KbCheckbox
-									schema={{
-										type: 'checkbox',
-										name: group.groupName,
-										options: group.perms.map(
-											({_id, name}) => ({
-												id: _id,
-												value: _id,
-												label: (
-													<Box
-														w={{
-															base: 300,
-															sm: 300,
-															md: 160,
-															lg: 205
-														}}
-														tt="capitalize"
-													>
-														<KbTruncatedText
-															tooltipText={t(
-																name || ''
-															)}
-															tooltipSchema={{
-																style: {
-																	textTransform:
-																		'capitalize'
-																}
+								<Box px="md">
+									<KbCheckbox
+										schema={{
+											type: 'checkbox',
+											name: group.groupName,
+											options: group.perms.map(
+												({_id, name}) => ({
+													id: _id,
+													value: _id,
+													label: (
+														<Box
+															w={{
+																base: 300,
+																sm: 300,
+																md: 160,
+																lg: 205
 															}}
+															tt="capitalize"
 														>
-															{t(name || '')}
-														</KbTruncatedText>
-													</Box>
-												)
-											})
-										),
-										checkboxSpan: {
-											base: 12,
-											sm: 6,
-											md: 4,
-											lg: 3
-										}
-									}}
-									value={field.value}
-									onChange={handleCheckboxChange}
-								/>
+															<KbTruncatedText
+																tooltipText={t(
+																	name || ''
+																)}
+																tooltipSchema={{
+																	style: {
+																		textTransform:
+																			'capitalize'
+																	}
+																}}
+															>
+																{t(name || '')}
+															</KbTruncatedText>
+														</Box>
+													)
+												})
+											),
+											checkboxSpan: {
+												base: 12,
+												sm: 6,
+												md: 4,
+												lg: 3
+											},
+											size: 'xs'
+										}}
+										value={field.value}
+										onChange={handleCheckboxChange}
+									/>
+								</Box>
 								<Divider my="md" color="misc.2" />
 							</Box>
 						))}

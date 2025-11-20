@@ -1,5 +1,3 @@
-'use client';
-
 import {SimpleGrid} from '@mantine/core';
 import {ReactNode} from 'react';
 import UserRolesCard from '../user-roles-card/user-roles-card';
