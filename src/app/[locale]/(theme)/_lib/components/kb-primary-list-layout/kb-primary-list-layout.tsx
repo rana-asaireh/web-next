@@ -80,7 +80,13 @@ const KbPrimaryListLayout = ({
 	customPageKey = 'page'
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
-	const searchParamsUrl = Object.fromEntries(searchParams?.entries());
+
+	const searchParamsUrl: Record<string, string | string[]> = {};
+
+	searchParams?.forEach((_, key) => {
+		searchParamsUrl[key] = searchParams.getAll(key) as string[];
+	});
+
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
@@ -90,7 +96,9 @@ const KbPrimaryListLayout = ({
 	);
 
 	// Determine if a search is being performed based on the presence of search parameters
-	const isSearching = !!searchParamsUrl.term;
+	const isSearching = !!searchParams.get(
+		searchCustomConfigs?.customSearchKey || 'term'
+	);
 	if (isLoading && !totalDocs) {
 		return (
 			<KbPrimaryListPageLoading

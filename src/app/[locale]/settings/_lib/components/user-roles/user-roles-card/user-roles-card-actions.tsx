@@ -7,7 +7,7 @@ import {Flex} from '@mantine/core';
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 
 import {IUserRolesCardActionsProps} from '@settings/_lib/models/user-roles.interface';
-import {useUserRolesCardActions} from '@settings/_lib/hooks/user-roles/use-user-roles-card-actions';
+import {useUserRolesCardActions} from '@settings/_lib/hooks/user-roles/use-user-roles-actions';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
