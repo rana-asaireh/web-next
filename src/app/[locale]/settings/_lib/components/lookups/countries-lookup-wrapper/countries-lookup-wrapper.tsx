@@ -192,7 +192,7 @@ const CountriesLookupWrapper = ({
 				)}
 			</SimpleGrid>
 
-			{AddLookupFormComponent && isAddLookupModalShown && (
+			{AddLookupFormComponent && (
 				<AddLookupFormComponent
 					t={countriesTranslations}
 					opened={isAddLookupModalShown}
@@ -206,7 +206,7 @@ const CountriesLookupWrapper = ({
 				/>
 			)}
 
-			{EditLookupFormComponent && isEditLookupModalShown && (
+			{EditLookupFormComponent && (
 				<EditLookupFormComponent
 					t={countriesTranslations}
 					opened={isEditLookupModalShown}

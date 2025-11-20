@@ -61,7 +61,7 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 				disableRightSectionRotation
 				active={subItems?.length ? false : isDropdownOpen || isActive}
 				c={subMenuActiveColor}
-				className={`${classes.subLink} break-word `}
+				className={`${!subItems?.length ? classes.subLink : ''} break-word `}
 				fw={activeFontWeight}
 				bg={
 					isSubMenu
