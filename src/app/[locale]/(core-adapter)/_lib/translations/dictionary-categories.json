@@ -165,18 +165,18 @@
 				}
 			}
 		},
-        {
-            "key": "branding_theme_settings",
-            "translations": {
-                "AR": {
-                    "name": "إعدادات العلامة التجارية"
-                },
-                "EN": {
-                    "name": "Branding Theme Settings"
-                }
-            }
-        },
-			{
+		{
+			"key": "branding_theme_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات العلامة التجارية"
+				},
+				"EN": {
+					"name": "Branding Theme Settings"
+				}
+			}
+		},
+		{
 			"key": "input_builder",
 			"translations": {
 				"AR": {
@@ -187,39 +187,39 @@
 				}
 			}
 		},
-         {
-            "key": "lookups",
-            "translations": {
-                "AR": {
-                    "name": "القيم المنسدلة"
-                },
-                "EN": {
-                    "name": "Lookups"
-                }
-            }
-        },
-        {
-            "key": "countries_lookups",
-            "translations": {
-                "AR": {
-                    "name": "قيم الدولة المنسدلة"
-                },
-                "EN": {
-                    "name": "Countries Lookups"
-                }
-            }
-        },
-        {
-            "key": "cities_universities_lookups",
-            "translations": {
-                "AR": {
-                    "name": "قيم المدن والجامعات المنسدلة"
-                },
-                "EN": {
-                    "name": "Cities & Universities Lookups"
-                }
-            }
-      },
+		{
+			"key": "lookups",
+			"translations": {
+				"AR": {
+					"name": "القيم المنسدلة"
+				},
+				"EN": {
+					"name": "Lookups"
+				}
+			}
+		},
+		{
+			"key": "countries_lookups",
+			"translations": {
+				"AR": {
+					"name": "قيم الدولة المنسدلة"
+				},
+				"EN": {
+					"name": "Countries Lookups"
+				}
+			}
+		},
+		{
+			"key": "cities_universities_lookups",
+			"translations": {
+				"AR": {
+					"name": "قيم المدن والجامعات المنسدلة"
+				},
+				"EN": {
+					"name": "Cities & Universities Lookups"
+				}
+			}
+		},
 		{
 			"key": "visa_management",
 			"translations": {
@@ -232,6 +232,50 @@
 			}
 		},
 		{
+			"key": "access_requests",
+			"translations": {
+				"AR": {
+					"name": "طلبات الوصول"
+				},
+				"EN": {
+					"name": "Access Requests"
+				}
+			}
+		},
+		{
+			"key": "users_group",
+			"translations": {
+				"AR": {
+					"name": "مجموعة المستخدمين"
+				},
+				"EN": {
+					"name": "Users Group"
+				}
+			}
+		},
+		{
+			"key": "audit_log",
+			"translations": {
+				"AR": {
+					"name": "رسائل أخطاء سجل التّعديلات"
+				},
+				"EN": {
+					"name": "Audit Log"
+				}
+			}
+		},
+        {
+            "key": "exportable_fields",
+            "translations": {
+                "AR": {
+                    "name": "الحقول القابلة للتصدير"
+                },
+                "EN": {
+                    "name": "Exportable Fields"
+                }
+            }
+		},
+		{
 			"key": "question_builder",
 			"translations": {
 				"AR": {
@@ -241,6 +285,6 @@
 					"name": "Question Builder"
 				}
 			}
-		}
+        }
 	]
 }

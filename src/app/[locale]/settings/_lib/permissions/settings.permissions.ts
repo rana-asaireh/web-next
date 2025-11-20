@@ -31,6 +31,11 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
+	canEditAccessRequestStatusItem: (): IKbProtectedItem => ({
+		requiredPermissions: [
+			USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_UPDATE_STATUS
+		]
+	}),
 	canViewBannedCandidatesSettingsPage: ({
 		user,
 		websiteSettings
@@ -110,13 +115,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	canViewVisaManagementSettingsDetails: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST]
-	}),
 	canViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_EXTRA_FIELDS_LIST]
 	}),
-	canViewExportableFieldsPage: (): IKbProtectedItem => ({
+	canViewExportableFields: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
 	}),
 	canViewJobPostExportableFieldsPage: (): IKbProtectedItem => ({
@@ -174,5 +176,8 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 					userPermissions
 				}) && !isEmployerSystem({user})
 		};
-	}
+	},
+	canViewAccessRequestModal: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	})
 };

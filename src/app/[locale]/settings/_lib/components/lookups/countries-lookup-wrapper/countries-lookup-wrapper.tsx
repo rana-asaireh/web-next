@@ -73,7 +73,10 @@ const CountriesLookupWrapper = ({
 	} =
 		getLookupsItemConfig({
 			lookupType,
-			lookupValue
+			lookupValue:
+				selectedLookupValue == dependentMode
+					? dependentMode
+					: lookupValue
 		}) || {};
 
 	const {
@@ -94,11 +97,21 @@ const CountriesLookupWrapper = ({
 		lookupKey: permissionsKey ?? lookupValue
 	});
 
+	const cityPermissions = buildLookupPermissionMethods({
+		lookupKey: CITIES_LOOKUP_KEY
+	});
+
 	const requiredPermissions = {
 		add: lookupPermissions.canAddLookupItem().requiredPermissions,
 		edit: lookupPermissions.canEditLookupItem().requiredPermissions,
 		deleteRestore:
 			lookupPermissions.canDeleteLookupItem().requiredPermissions
+	};
+
+	const citiesRequiredPermissions = {
+		add: cityPermissions.canAddLookupItem().requiredPermissions,
+		edit: cityPermissions.canEditLookupItem().requiredPermissions,
+		deleteRestore: cityPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
 	return (
@@ -125,7 +138,10 @@ const CountriesLookupWrapper = ({
 						onSelectCountry({item});
 						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
 					}}
-					onClickAddButton={() => setShowAddLookupModal(true)}
+					onClickAddButton={() => {
+						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
+						setShowAddLookupModal(true);
+					}}
 					onClickEditButton={({item}) => {
 						setSelectedItem(item as ILookup);
 						setShowEditLookupModal(true);
@@ -144,7 +160,11 @@ const CountriesLookupWrapper = ({
 						span={2}
 						title={rightTitle}
 						searchParams={searchParams}
-						requiredPermissions={requiredPermissions}
+						requiredPermissions={
+							lookupValue === COUNTRIES_LOOKUP_KEY
+								? citiesRequiredPermissions
+								: requiredPermissions
+						}
 						t={citiesUniversitiesTranslations}
 						items={dependentDocs}
 						isLoading={dependentLoading}

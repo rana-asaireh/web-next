@@ -3,8 +3,8 @@ export const ROUTES = {
 	LOGIN: '/auth/login',
 	SIGN_UP: '/auth/signup-type',
 	FORGET_PASSWORD: '/auth/forget-password',
-	TERMS_AND_CONDITIONS: '/public/terms',
-	PRIVACY: '/public/privacy-policy',
+	TERMS_AND_CONDITIONS: '/terms-and-conditions',
+	PRIVACY: '/privacy',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST:
 		'/email-checkpoint/password-change-request',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGED: '/email-checkpoint/password-changed',

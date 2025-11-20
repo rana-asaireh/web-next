@@ -389,3 +389,22 @@ export const getMultipleSchema = ({
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
+
+export const getInputBuilderTranslatedLabelInputSchema = ({
+	name,
+	label,
+	required,
+	fieldNamePrefix
+}: {
+	name: string;
+	label?: string;
+	required: boolean;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName(name, fieldNamePrefix),
+		...(label && {label: label}),
+		inputType: INPUT_TYPE.TEXT,
+		...(required && {validations: [{rule: 'required'}]})
+	};
+};

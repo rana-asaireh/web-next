@@ -29,7 +29,8 @@ import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 export const customizeMantineButton = (): MantineThemeComponent =>
 	Button.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG
+			size: BREAK_POINTS.LG,
+			radius: radiusValues[BREAK_POINTS.MD]
 		},
 		styles: () => ({
 			label: {fontWeight: 'normal', fontSize: fontSizes.md}
@@ -140,14 +141,14 @@ export const customizeMantineModalBase = (): MantineThemeComponent =>
 export const customizeMantineDatePicker = (): MantineThemeComponent =>
 	DatePickerInput.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG as MantineSize
+			size: BREAK_POINTS.SM as MantineSize
 		},
 		vars: (_, props) => {
 			if (
 				props.size &&
 				Object.values(BREAK_POINTS).includes(props.size)
 			) {
-				return inputVariables[props.size]();
+				return inputVariables[BREAK_POINTS.LG]();
 			}
 
 			return {wrapper: {}};
@@ -182,7 +183,11 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
-			label: {fontWeight: 'normal', fontSize: fontSizes.md},
+			label: {
+				fontWeight: 'normal',
+				fontSize: fontSizes.md,
+				color: '#000'
+			},
 			error: {
 				fontSize: fontSizes.xs
 			}
