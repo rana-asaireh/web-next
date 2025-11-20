@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import {Flex, Text} from '@mantine/core';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
