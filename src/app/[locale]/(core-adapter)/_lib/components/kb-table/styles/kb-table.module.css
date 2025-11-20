@@ -1,11 +1,13 @@
-.mantineTableTh{
+.mantineTableTh {
 	background-color: color-mix(
 		in srgb,
-		var("--mantine-color-primary-5") 10%,
+		var(--mantine-color-primary-5) 10%,
 		transparent
 	);
 	font-size: var(--mantine-font-size-md);
 	font-weight: var(--mantine-font-weight-bold);
+	padding: 15px;
+	color: black;
 }
 
 .mantineTableTh:first-child {
