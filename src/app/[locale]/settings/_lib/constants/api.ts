@@ -272,6 +272,15 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
 
+export const QUESTION_BUILDER_API = {
+	LIST: '/questionnaires',
+	CREATE: '/questionnaires',
+	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
+	UPDATE: (id: string): string => `/questionnaires/${id}`,
+	DELETE: (id: string, restore: boolean): string =>
+		`/questionnaires/${id}?_restore=${restore}`
+};
+
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',

@@ -12,7 +12,7 @@ const InputBuilderForm = ({
 	fieldNamePrefix?: string;
 }): ReactNode => {
 	return (
-		<Stack>
+		<Stack h="100%">
 			<InputBuilderInputTypeDropdown
 				inputBuilderSchema={inputBuilderSchema}
 				fieldNamePrefix={fieldNamePrefix}

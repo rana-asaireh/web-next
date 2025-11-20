@@ -14,7 +14,8 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
-	JOB_VACANCY_REQUISITION_ROUTES
+	JOB_VACANCY_REQUISITION_ROUTES,
+	QUESTION_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -44,6 +45,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '../permissions/settings.job-post-extra-fields.permissions';
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
+import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -369,9 +371,11 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('questions_builder'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_QUESTION_BUILDER,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_QUESTION_BUILDER],
-			...SETTINGS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage()
+			route: getRouteWithLocale({
+				route: QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST
+			}),
+			routesToActivate: [QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST],
+			...QUESTIONS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage()
 		},
 		{
 			label: t('evaluation_forms_new'),

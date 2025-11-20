@@ -71,15 +71,14 @@
 		"upload_high_quality_photo": "قم بتحميل صورة عالية الجودة",
 		"upload_square_photo": "قم بتحميل صورة مربعة",
 		"fav_icon": "الايقونة الرئيسية",
-      "main_site_title": "العنوان الرئيسي للموقع",
-      "site_keywords": "الكلمات المفتاحية للموقع",
-      "site_description": "وصف الموقع",
-      "select": "اختر",
-      "sharing_image": "صورة مشاركة الروابط الافتراضية",
-      "enter": "ادخل",
-      "updated_successfully": "تم التحديث بنجاح"
-
-    },
+		"main_site_title": "العنوان الرئيسي للموقع",
+		"site_keywords": "الكلمات المفتاحية للموقع",
+		"site_description": "وصف الموقع",
+		"select": "اختر",
+		"sharing_image": "صورة مشاركة الروابط الافتراضية",
+		"enter": "ادخل",
+		"updated_successfully": "تم التحديث بنجاح"
+	},
 	"access_requests": {
 		"accept": "قبول",
 		"reject": "رفض",
@@ -196,6 +195,7 @@
 	},
 	"user_roles_settings": {
 		"title": "أدوار المستخدمين",
+		"add_new_button": "إنشاء جديد",
 		"add_new_button": "إنشاء جديد",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {roleName}؟",
 		"delete_title": "حذف الدور",
@@ -1045,7 +1045,7 @@
 		"search": "بحث",
 		"alpha_num_space_hint": "لا يمكن أن تحتوي القيمة فقط إﻻ على أحرف وأرقام ومسافة واحدة بين كل كلمتين"
 	},
-	"visa_management":{
+	"visa_management": {
 		"title": "إدارة التأشيرات",
 		"create_new_visa": "إنشاء تأشيرة جديدة",
 		"create_new_visa_button": "إنشاء جديد",
@@ -1078,7 +1078,7 @@
 		"candidate_reference_id": "الرقم المرجعي للباحث عن عمل",
 		"select_status": "اختر الحالة",
 		"delete_title": "حذف",
-			"delete_content":"هل أنت متأكد أنك تريد حذف هذه التأشيرة؟",
+		"delete_content": "هل أنت متأكد أنك تريد حذف هذه التأشيرة؟",
 		"delete": "حذف",
 		"restore": "استعادة",
 		"restore_title": "استرجاع",
@@ -1154,6 +1154,32 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
+    },
+		"question_builder": {
+		"edit_question_builder": "تحديث الاسئلة",
+		"create_question_builder": "إنشاء مجموعة اسئلة جديدة",
+		"questions": "الأسئلة",
+		"number_of_questions": "عدد الأسئلة",
+		"question_no": "سؤال {number}",
+		"name": "الاسم",
+		"submit": "إنشاء",
+		"update": "تحديث",
+		"questionnaire_added_successfully": "تم اضافة مجموعة اسئلة بنجاح!",
+		"questionnaire_updated_successfully": "تم تحديث مجموعة الاسئلة بنجاح!",
+		"decrement_title": "حذف",
+		"decrement_confirmation_message": "هل انت متأكد من حذف هذا السؤال؟",
+		"close": "اغلاق",
+		"no_of_questions": "عدد الاسئلة",
+		"created_on": "أُنشى في {date}",
+		"add_new_button": "إنشاء جديد",
+		"delete_title": "حذف",
+		"restore_title": "استعادة",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"cancel": "إلغاء",
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"restore_value_success": "تمت استعادة {value} بنجاح"
+	
 	},
 	"job_vacancy_requisition": {
 		"job_vacancy_requisition": "طلب شاغر وظيفي",

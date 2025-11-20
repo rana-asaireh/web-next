@@ -275,6 +275,17 @@
                 }
             }
 		},
+		{
+			"key": "question_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الأسئلة"
+				},
+				"EN": {
+					"name": "Question Builder"
+				}
+			}
+		},
 				{
 			"key": "job_post_extra_fields",
 			"translations": {
