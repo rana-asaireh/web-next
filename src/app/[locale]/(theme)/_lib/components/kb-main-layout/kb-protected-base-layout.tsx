@@ -96,8 +96,8 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({
 					</Container>
 				</AppShell.Main>
 				<AppShell.Footer
-					py="lg"
-					px="md"
+					py={{base: 'xs', md: 'md', lg: 'lg'}}
+					px={{base: 'xs', md: 'md'}}
 					zIndex={2}
 					bd="none"
 					pos="relative"

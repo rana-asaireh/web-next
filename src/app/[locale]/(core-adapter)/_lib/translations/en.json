@@ -1,6 +1,6 @@
 {
 	"core": {
-		"create_option":"create {value}",
+		"create_option": "create {value}",
 		"comma": ",",
 		"access_denied": "Access denied.",
 		"select": "Select",
@@ -94,7 +94,8 @@
 		"no_spaces_only": "Spaces Only Not Allowed",
 		"active": "Active",
 		"deleted": "Deleted",
-		"close": "Close"
+		"close": "Close",
+		"confirm": "Confirm"
 	},
 	"filter": {
 		"search": "Search",
@@ -199,8 +200,8 @@
 		"assessment_builder": "Assessment Builder",
 		"audit_log_settings": "Audit Log",
 		"audit_log_security_settings": "Security Audit Log",
-		"budget_vacancies": "Budget Vacancies",
-		"budget_vacancy_approval": "Budget Vacancy Approval",
+		"budget_vacancies": "Budgeted Vacancies",
+		"budget_vacancy_approval": "Budgeted Vacancy Approval",
 		"jobs_requisitions": "Job Requisitions",
 		"published_jobs": "Published Jobs",
 		"interviews": "Interviews",
@@ -234,5 +235,13 @@
 		"sms_settings": "SMS Settings",
 		"login_providers": "Login Providers",
 		"customization": "Customization"
+	},
+	"others": {
+		"offline_error": "You're offline. Please check your internet connection.",
+		"api_error": "API error occurred",
+		"user_not_found": "User Not Found",
+		"expired_system": "Your system license is expired please contact the administrator",
+		"account_banned": "This profile has been restricted. Please contact support for further information.",
+		"session_interrupted": "Session interrupted, please login again"
 	}
 }
