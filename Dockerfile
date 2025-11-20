@@ -9,6 +9,7 @@ RUN --mount=type=secret,id=npm_token \
     echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" >> ~/.npmrc
 
 COPY package*.json ./
+RUN npm install @bloovo/web-core@staging
 RUN npm install && rm ~/.npmrc
 
 
