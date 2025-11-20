@@ -73,7 +73,10 @@ const CountriesLookupWrapper = ({
 	} =
 		getLookupsItemConfig({
 			lookupType,
-			lookupValue
+			lookupValue:
+				selectedLookupValue == dependentMode
+					? dependentMode
+					: lookupValue
 		}) || {};
 
 	const {
