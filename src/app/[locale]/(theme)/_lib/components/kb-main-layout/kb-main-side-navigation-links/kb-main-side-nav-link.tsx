@@ -26,8 +26,7 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 
 	const {activeBackground, activeFontWeight, activeColor} =
 		getActiveSideMenuLink({
-			isActive: isActive,
-			isOpenNav: false
+			isActive: isActive
 		});
 
 	return (

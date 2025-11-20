@@ -42,15 +42,15 @@ export const OFFERS_SETTINGS_API_LINKS = {
 };
 
 export const DICTIONARY_LINKS = {
-	GET_DICTIONARY_CATEGORIES: '',
-	GET_DICTIONARY_TRANSLATIONS: '',
-	CREATE_DICTIONARY_TRANSLATIONS: '',
+	GET_DICTIONARY_CATEGORIES: '/v1/dictionary/categories',
+	GET_DICTIONARY_TRANSLATIONS: '/v1/dictionary',
+	CREATE_DICTIONARY_TRANSLATIONS: '/v1/dictionary',
 	EDIT_DICTIONARY_TRANSLATIONS: (dictionaryId: string): string =>
-		`${dictionaryId}`,
+		`/v1/dictionary/${dictionaryId}`,
 	DELETE_DICTIONARY_TRANSLATIONS: (dictionaryId: string): string =>
-		`${dictionaryId}`,
-	GET_TRANSLATION_BY_LANG: '',
-	SYNC_TRANSLATION: ''
+		`/v1/dictionary/${dictionaryId}`,
+	GET_TRANSLATION_BY_LANG: '/v1/dictionary/translations',
+	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 export const BANNED_CANDIDATES_API = {
 	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
@@ -205,6 +205,12 @@ export const SETTINGS_LOOKUPS_API_LINKS = {
 	}): string => `/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
 };
 
+export const AUDIT_LOG_API_LINKS = {
+	GET_AUDIT_LOGS: '/audit/general',
+	GET_AUDIT_LOGS_SECURITY: '/audit/security',
+	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
+	GET_AUDIT_MODULES: '/v2/audit/modules'
+};
 export const REMINDERS_API_LINKS = {
 	REMINDERS_LIST_API: '/sla-reminders?category=General&',
 	REMINDERS_ACTIONS_API: '/sla-reminders/actions?page=1',
@@ -259,6 +265,11 @@ export const VISA_MANAGEMENT_LINKS = {
 	UPDATE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	EXPORT_VISA: '/visa-management/export'
+};
+
+export const EXPORTABLE_FIELDS_API_LINKS = {
+	GET_EXPORTABLE_FIELDS: '/exportable-fields',
+	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
 
 export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
