@@ -5,15 +5,15 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
-import {IUsersListMoreButtonProps} from '@users/_lib/models/users-list.interface';
-import {useUsersListCardBadges} from '@users/_lib/hooks/users-list/use-users-list-card-badges';
+import {IUsersBadgesModalProps} from '@users/_lib/models/users-list.interface';
+import {useAdminUserListCardBadges} from '@users/_lib/hooks/use-admin-user-card-badge';
 import {IRole} from '@users/_lib/models/user-data.interface';
 
-const UsersListMoreButton = ({
+const UsersBadgesModal = ({
 	title,
 	data,
 	isRoles
-}: IUsersListMoreButtonProps): React.ReactElement => {
+}: IUsersBadgesModalProps): React.ReactElement => {
 	const t = useTranslations('users_list');
 	const theme = useMantineTheme();
 	const {
@@ -22,7 +22,7 @@ const UsersListMoreButton = ({
 		closeViewDetails,
 		showViewDetailsModal,
 		handleRedirectToRoleView
-	} = useUsersListCardBadges({data});
+	} = useAdminUserListCardBadges({data});
 
 	return (
 		<>
@@ -52,7 +52,9 @@ const UsersListMoreButton = ({
 								type="primary"
 								w="100%"
 								onClick={
-									isRoles && !badgeData?.fixed
+									isRoles &&
+									!badgeData?.fixed &&
+									handleRedirectToRoleView
 										? () =>
 											handleRedirectToRoleView(
 													badgeData as IRole
@@ -71,4 +73,4 @@ const UsersListMoreButton = ({
 	);
 };
 
-export default UsersListMoreButton;
+export default UsersBadgesModal;

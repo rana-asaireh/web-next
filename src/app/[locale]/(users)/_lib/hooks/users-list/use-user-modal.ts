@@ -13,17 +13,17 @@ import {useHiringManagerRole} from './use-hiring-manager-role';
 import {useEditUserLoader} from './use-edit-user-loader';
 import {useHmToggleGuard} from './use-hm-toggle-guard';
 import {
-	getConvertToAdminSchema,
-	getDelegationToggleSchema,
-	getHiringManagerConfigSchema,
-	getUserModalBaseSchema
-} from '@users/_lib/utils/admin-users-list-settings.schema';
-import {
 	IUserModalFormValues,
 	IUseUserModal,
 	IUseUserModalReturn,
 	IUserGrantedRolesPayload
 } from '@users/_lib/models/users-list.interface';
+import {
+	getConvertToAdminSchema,
+	getDelegationToggleSchema,
+	getHiringManagerConfigSchema,
+	getUserModalBaseSchema
+} from '@users/_lib/utils/admin-users-list-settings-schema';
 
 export const useUserModal = ({
 	userId,

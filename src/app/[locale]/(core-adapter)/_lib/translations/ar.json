@@ -98,7 +98,8 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"no_spaces_only": "لا مسافات فقط"
+		"no_spaces_only": "لا مسافات فقط",
+		"confirm": "تأكيد"
 	},
 	"filter": {
 		"search": "ابحث",

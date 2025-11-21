@@ -57,7 +57,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 			? USERS_SETTINGS_ROUTES.USERS_LIST
 			: USERS_SETTINGS_ROUTES.USERS;
 	},
-	ACCESS_REQUESTS: '/admin/access-requests',
+	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',

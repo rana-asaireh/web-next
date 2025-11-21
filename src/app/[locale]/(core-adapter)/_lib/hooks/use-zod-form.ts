@@ -10,6 +10,7 @@ import {ICreateZodSchema} from '@bloovo/web-core/ui';
 import {createZodSchema} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {$ZodIssue, ParseContext} from 'zod/v4/core';
+import {hasNestedField} from '../utils/form.utils';
 
 /**
  * A custom hook that integrates Zod schema validation with React Hook Form.
@@ -48,7 +49,8 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 		options: ResolverOptions<TFieldValues>
 	) => {
 		let filteredSchemas = [...inputSchema];
-		// this used to validate only visible fields in the form
+		// Filter schemas to validate only visible fields in the form when shouldUnregister is enabled
+		// This is crucial for dynamic forms where fields are conditionally rendered
 		if (shouldUnregister) {
 			filteredSchemas = filteredSchemas.filter((input) => {
 				// Exclude delegation_to from validation if delegation_not_specified is true
@@ -59,7 +61,9 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 					return false;
 				}
 
-				return Object.keys(data).includes(input.name);
+				// Use hasNestedField to properly handle both flat and nested field names
+				// e.g., "label" (flat) and "validations.minAge" (nested)
+				return hasNestedField({data, fieldPath: input.name});
 			});
 		}
 		const schema = createZodSchema({

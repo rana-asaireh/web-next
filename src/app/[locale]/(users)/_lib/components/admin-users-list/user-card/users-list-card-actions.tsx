@@ -2,7 +2,7 @@ import React, {ReactNode} from 'react';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {useTranslations} from 'next-intl';
 import {useUsersListCardActions} from '@users/_lib/hooks/users-list/use-users-list-card-actions';
-import UserModal from '../user-modal';
+import UserModal from '@users/_lib/components/admin-users-list/user-modal/user-modal';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
 const UsersListCardActions = ({

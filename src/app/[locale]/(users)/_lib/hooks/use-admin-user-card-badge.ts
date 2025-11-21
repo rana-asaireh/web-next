@@ -24,7 +24,7 @@ import {ITranslatedEntity} from '@bloovo/web-core/ui';
  * @param options.data - Full list of badge items to render.
  * @returns Render-ready state and callbacks for the badges section on user list cards.
  */
-export const useUsersListCardBadges = ({
+export const useAdminUserListCardBadges = ({
 	data
 }: IUseUsersListCardBadgesOptions): IUseUsersListCardBadgesReturn => {
 	const locale = useLocale();

@@ -1,14 +1,19 @@
-import {useScreen} from '@bloovo/web-core/hooks';
 import {Box, Center, Flex, Text, useMantineTheme} from '@mantine/core';
 import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
-import {useTranslations} from 'next-intl';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import {useScreen} from '@bloovo/web-core/hooks';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
+const AdminUserBasicInfo = ({
+	user,
+	t
+}: {
+	user: IAdminUserData;
+	t: ITranslateFunction;
+}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
-	const t = useTranslations('users_list');
 	const {isSmallScreen} = useScreen();
 	const theme = useMantineTheme();
 
@@ -17,11 +22,11 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 			gap="sm"
 			align={{base: 'flex-start', sm: 'center'}}
 			direction={{base: 'column', sm: 'row'}}
-			{...(isSmallScreen ? {maw: '50%'} : {})}
+			maw={{base: '50%', sm: 'auto'}}
 		>
 			<Center
-				w={isSmallScreen ? '50px' : '70px'}
-				h={isSmallScreen ? '50px' : '70px'}
+				miw={{base: '50px', sm: '70px'}}
+				h={{base: '50px', sm: '70px'}}
 				bg="primary.1"
 				bdrs="md"
 			>
@@ -32,23 +37,20 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 				/>
 			</Center>
 			<Box>
-				<KbTruncatedText
-					textSchema={{
-						size: 'md',
-						fw: 500,
-						lh: '1.2',
-						c: 'misc.5',
-						maw: {
-							base: '320',
-							sm: '500',
-							md: '420',
-							lg: '310'
-						}
-					}}
-					tooltipText={full_name}
-				>
-					{full_name}
-				</KbTruncatedText>
+				<Box>
+					<KbTruncatedText
+						textSchema={{
+							size: 'md',
+							fw: 500,
+							lh: '1.2',
+							c: 'misc.5',
+							maw: {base: '250', sm: '300'}
+						}}
+						tooltipText={full_name}
+					>
+						{full_name}
+					</KbTruncatedText>
+				</Box>
 
 				<Flex gap="xs" lh="1.2">
 					<Text lh="1.2" size="sm" c="misc.5">
@@ -59,7 +61,7 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 							size: 'sm',
 							lh: '1.2',
 							c: 'misc.4',
-							maw: {base: '250', sm: '400', md: '300', lg: '220'}
+							maw: {base: '200', sm: '250'}
 						}}
 						tooltipText={job_title || t('not_available')}
 					>
@@ -75,15 +77,14 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 					</Text>
 				</Flex>
 				<Flex gap="xs" lh="1.2">
-					<Text lh="1.2" size="sm" c="misc.5">
+					<Text lh="1.2" size="sm" c="misc.5" w="97">
 						{t('phone_number')}
 					</Text>
 					<KbTruncatedText
 						textSchema={{
 							size: 'sm',
 							lh: '1.2',
-							c: 'misc.4',
-							maw: {base: '300', sm: '400', md: '300', lg: '220'}
+							c: 'misc.4'
 						}}
 						tooltipText={phone_number || t('not_available')}
 					>
@@ -95,4 +96,4 @@ const UserListContactInfo = ({user}: {user: IAdminUserData}): ReactNode => {
 	);
 };
 
-export default UserListContactInfo;
+export default AdminUserBasicInfo;

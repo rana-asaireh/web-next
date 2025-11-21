@@ -9,11 +9,8 @@ import {
 	SimpleGrid
 } from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {useScreen} from '@bloovo/web-core/hooks';
 
-const UsersListSkeleton = (): React.ReactNode => {
-	const {isSmallScreen} = useScreen();
-
+const AdminUsersListSkeleton = (): React.ReactNode => {
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 			{Array.from({length: 10}, (_, index) => (
@@ -24,7 +21,7 @@ const UsersListSkeleton = (): React.ReactNode => {
 								gap="sm"
 								align={{base: 'flex-start', sm: 'center'}}
 								direction={{base: 'column', sm: 'row'}}
-								{...(isSmallScreen ? {maw: '50%'} : {})}
+								maw={{base: '50%', sm: undefined}}
 							>
 								<Center
 									w={{base: '50px', md: '70px'}}
@@ -49,25 +46,27 @@ const UsersListSkeleton = (): React.ReactNode => {
 						</Flex>
 
 						{/* Roles row */}
-						<Box w="100%">
+						<Box>
 							<Stack gap={4}>
 								<Skeleton height={18} width={140} />
-								<Flex gap="xs" w="100%" wrap="nowrap">
-									<Skeleton h={28} w="25%" />
-									<Skeleton h={28} w="25%" />
-									<Skeleton h={28} w="25%" />
+								<Flex gap="xs" wrap="nowrap">
+									<Skeleton h={34} w="25%" />
+									<Skeleton h={34} w="25%" />
+									<Skeleton h={34} w="25%" />
+									<Skeleton h={34} w="25%" />
 								</Flex>
 							</Stack>
 						</Box>
 
 						{/* Org structures row */}
-						<Box w="100%">
+						<Box>
 							<Stack gap={4}>
 								<Skeleton height={18} width={180} />
-								<Flex gap="xs" w="100%" wrap="nowrap">
-									<Skeleton h={28} w="25%" />
-									<Skeleton h={28} w="25%" />
-									<Skeleton h={28} w="25%" />
+								<Flex gap="xs" wrap="nowrap">
+									<Skeleton h={34} w="25%" />
+									<Skeleton h={34} w="25%" />
+									<Skeleton h={34} w="25%" />
+									<Skeleton h={34} w="25%" />
 								</Flex>
 							</Stack>
 						</Box>
@@ -78,4 +77,4 @@ const UsersListSkeleton = (): React.ReactNode => {
 	);
 };
 
-export default UsersListSkeleton;
+export default AdminUsersListSkeleton;

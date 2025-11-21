@@ -53,7 +53,7 @@ export interface IUserBadgeItemProps {
 	clickable?: boolean;
 }
 
-export interface IUsersListMoreButtonProps {
+export interface IUsersBadgesModalProps {
 	title: string;
 	data: IRole[];
 	isRoles?: boolean;

@@ -6,16 +6,16 @@ import {
 	getDownloadTemplateButtonSchema,
 	getExportToExcelButtonSchema,
 	getImportUsersButtonSchema
-} from '@users/_lib/utils/admin-users-list-settings.schema';
+} from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
-import UserModal from '@users/_lib/components/users-list/user-modal';
-import ImportUsersModal from '@users/_lib/components/users-list/import-users-modal';
+import UserModal from '@users/_lib/components/admin-users-list/user-modal/user-modal';
+import ImportUsersModal from '@users/_lib/components/admin-users-list/import-users-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 
-const UsersListHeaderButtons = (): React.ReactNode => {
+const AdminUsersListHeaderButtons = (): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('users_list');
 
@@ -107,4 +107,4 @@ const UsersListHeaderButtons = (): React.ReactNode => {
 	);
 };
 
-export default UsersListHeaderButtons;
+export default AdminUsersListHeaderButtons;

@@ -1,6 +1,6 @@
 import {
 	IKbListCardItem,
-	ITranslatedEntity,
+	// ITranslatedEntity,
 	ITranslations
 } from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
@@ -42,7 +42,7 @@ export interface IAdminUserData
 		Omit<IKbListCardItem, 'type'> {
 	phone_number: string;
 	full_name: string;
-	admin_org_structures: ITranslatedEntity[];
+	admin_org_structures: IRole[];
 	multi_factor_authentication_enabled: boolean;
 	job_title: string;
 	is_site_manager: boolean;

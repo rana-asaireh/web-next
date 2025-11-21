@@ -121,29 +121,29 @@
 				}
 			}
 		},
-  		{
-            "key": "reminders",
-            "translations": {
-                "AR": {
-                    "name": "المنبهات"
-                },
-                "EN": {
-                    "name": "Reminders"
-                }
-            }
-        },
-        {
-          "key": "dynamic_document",
-          "translations": {
-            "AR": {
-              "name": " المستند الديناميكي"
-            },
-            "EN": {
-              "name": " Dynamic Documents"
-            }
-          }
-        },
-      {
+		{
+			"key": "reminders",
+			"translations": {
+				"AR": {
+					"name": "المنبهات"
+				},
+				"EN": {
+					"name": "Reminders"
+				}
+			}
+		},
+		{
+			"key": "dynamic_document",
+			"translations": {
+				"AR": {
+					"name": " المستند الديناميكي"
+				},
+				"EN": {
+					"name": " Dynamic Documents"
+				}
+			}
+		},
+		{
 			"key": "user_roles_settings",
 			"translations": {
 				"AR": {
@@ -165,18 +165,18 @@
 				}
 			}
 		},
-        {
-            "key": "branding_theme_settings",
-            "translations": {
-                "AR": {
-                    "name": "إعدادات العلامة التجارية"
-                },
-                "EN": {
-                    "name": "Branding Theme Settings"
-                }
-            }
-        },
-			{
+		{
+			"key": "branding_theme_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات العلامة التجارية"
+				},
+				"EN": {
+					"name": "Branding Theme Settings"
+				}
+			}
+		},
+		{
 			"key": "input_builder",
 			"translations": {
 				"AR": {
@@ -187,39 +187,39 @@
 				}
 			}
 		},
-         {
-            "key": "lookups",
-            "translations": {
-                "AR": {
-                    "name": "القيم المنسدلة"
-                },
-                "EN": {
-                    "name": "Lookups"
-                }
-            }
-        },
-        {
-            "key": "countries_lookups",
-            "translations": {
-                "AR": {
-                    "name": "قيم الدولة المنسدلة"
-                },
-                "EN": {
-                    "name": "Countries Lookups"
-                }
-            }
-        },
-        {
-            "key": "cities_universities_lookups",
-            "translations": {
-                "AR": {
-                    "name": "قيم المدن والجامعات المنسدلة"
-                },
-                "EN": {
-                    "name": "Cities & Universities Lookups"
-                }
-            }
-      },
+		{
+			"key": "lookups",
+			"translations": {
+				"AR": {
+					"name": "القيم المنسدلة"
+				},
+				"EN": {
+					"name": "Lookups"
+				}
+			}
+		},
+		{
+			"key": "countries_lookups",
+			"translations": {
+				"AR": {
+					"name": "قيم الدولة المنسدلة"
+				},
+				"EN": {
+					"name": "Countries Lookups"
+				}
+			}
+		},
+		{
+			"key": "cities_universities_lookups",
+			"translations": {
+				"AR": {
+					"name": "قيم المدن والجامعات المنسدلة"
+				},
+				"EN": {
+					"name": "Cities & Universities Lookups"
+				}
+			}
+		},
 		{
 			"key": "visa_management",
 			"translations": {
@@ -228,6 +228,28 @@
 				},
 				"EN": {
 					"name": "Visa Management"
+				}
+			}
+		},
+		{
+			"key": "access_requests",
+			"translations": {
+				"AR": {
+					"name": "طلبات الوصول"
+				},
+				"EN": {
+					"name": "Access Requests"
+				}
+			}
+		},
+		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "Users List"
+				},
+				"EN": {
+					"name": "قائمة المستخدمين"
 				}
 			}
 		}
