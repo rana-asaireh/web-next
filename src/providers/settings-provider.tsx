@@ -49,11 +49,13 @@ export const SettingsProvider = ({
 	}, [settings]);
 
 	// Store the selected language in local storage
-	setLocalStorage({
-		name: 'language',
-		value: locale,
-		withStringify: false
-	});
+	useEffect(() => {
+		setLocalStorage({
+			name: 'language',
+			value: locale,
+			withStringify: false
+		});
+	}, [locale]);
 
 	return (
 		<MantineProvider theme={mergedTheme} forceColorScheme="light">

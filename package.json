@@ -4,7 +4,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "next dev --turbopack",
-		"build": "cross-env NODE_OPTIONS=--max_old_space_size=8192 npm run sync-translations && next build",
+		"build": "npm run sync-translations && next build",
 		"start": "next start",
 		"prepare": "husky install",
 		"pre-commit": "lint-staged",
