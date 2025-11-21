@@ -1,7 +1,6 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import Image from 'next/image';
 import {Flex} from '@mantine/core';
 import LogoAndThemeFormLoading from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form-loading';
 import {KbButton} from '@bloovo/web-core/ui';
@@ -31,13 +30,6 @@ const LogoAndThemePage = (): ReactNode => {
 
 	return (
 		<>
-			<Image
-				src={`https://oci-staging.hyrddsa.com/api/files?fileKey=2024807_685643_images.png`}
-				width={96}
-				height={96}
-				unoptimized
-				alt="test image"
-			/>
 			<FormProvider {...methods}>
 				<form
 					onSubmit={methods.handleSubmit(

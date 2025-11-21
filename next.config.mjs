@@ -19,7 +19,8 @@ const nextConfig = {
 				hostname: internalApiBaseUrl.hostname,
 				...(internalApiBaseUrl.port && {port: internalApiBaseUrl.port})
 			}
-		]
+		],
+
 	},
 	productionBrowserSourceMaps: false,
 	experimental: {
