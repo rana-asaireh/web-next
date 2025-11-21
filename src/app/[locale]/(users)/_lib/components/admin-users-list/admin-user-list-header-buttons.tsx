@@ -11,7 +11,7 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
 import UserModal from '@users/_lib/components/admin-users-list/user-modal/user-modal';
-import ImportUsersModal from '@users/_lib/components/admin-users-list/import-users-modal';
+import AdminUsersImportModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/admin-users-import-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 
@@ -98,7 +98,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				/>
 			)}
 			{isImportModalOpened && (
-				<ImportUsersModal
+				<AdminUsersImportModal
 					opened={isImportModalOpened}
 					onClose={closeImportModal}
 				/>

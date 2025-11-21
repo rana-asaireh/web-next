@@ -13,7 +13,7 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {useImportUsersModal} from '@users/_lib/hooks/users-list/use-import-users-modal';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
-const ImportUsersModal = ({
+const AdminUsersImportModal = ({
 	opened,
 	onClose
 }: {
@@ -91,4 +91,4 @@ const ImportUsersModal = ({
 	);
 };
 
-export default ImportUsersModal;
+export default AdminUsersImportModal;

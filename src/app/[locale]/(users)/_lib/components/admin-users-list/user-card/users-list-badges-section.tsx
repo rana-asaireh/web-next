@@ -10,11 +10,13 @@ const UsersListBadgesSection = ({
 	title,
 	data,
 	modalTitle,
-	noDataAvailableMessage
+	noDataAvailableMessage,
+	isRoles = false
 }: IUsersListBadgesSectionProps): ReactNode => {
-	const {dataToDisplay, hasMore, getChipTitle} = useAdminUserListCardBadges({
-		data
-	});
+	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} =
+		useAdminUserListCardBadges({
+			data
+		});
 
 	return (
 		<Stack gap={4}>
@@ -28,6 +30,16 @@ const UsersListBadgesSection = ({
 					<Flex gap="xs" w="100%" wrap="nowrap">
 						{dataToDisplay.map((badgeItem) => (
 							<KbBadge
+								onClick={
+									isRoles &&
+									!badgeItem?.fixed &&
+									handleRedirectToRoleView
+										? () =>
+											handleRedirectToRoleView(
+												badgeItem
+											)
+										: undefined
+								}
 								key={badgeItem?._id}
 								title={getChipTitle(badgeItem)}
 								miw="25%"
@@ -35,7 +47,11 @@ const UsersListBadgesSection = ({
 							/>
 						))}
 						{hasMore && (
-							<UsersBadgesModal title={modalTitle} data={data} />
+							<UsersBadgesModal
+								title={modalTitle}
+								data={data}
+								isRoles={isRoles}
+							/>
 						)}
 					</Flex>
 				)}

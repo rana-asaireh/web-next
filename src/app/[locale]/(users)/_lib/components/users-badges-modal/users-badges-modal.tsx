@@ -7,7 +7,6 @@ import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {IUsersBadgesModalProps} from '@users/_lib/models/users-list.interface';
 import {useAdminUserListCardBadges} from '@users/_lib/hooks/use-admin-user-card-badge';
-import {IRole} from '@users/_lib/models/user-data.interface';
 
 const UsersBadgesModal = ({
 	title,
@@ -57,7 +56,7 @@ const UsersBadgesModal = ({
 									handleRedirectToRoleView
 										? () =>
 											handleRedirectToRoleView(
-													badgeData as IRole
+												badgeData
 											)
 										: undefined
 								}
