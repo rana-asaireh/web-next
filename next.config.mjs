@@ -18,14 +18,6 @@ const nextConfig = {
 				protocol: internalApiBaseUrl.protocol.split(':')[0],
 				hostname: internalApiBaseUrl.hostname,
 				...(internalApiBaseUrl.port && {port: internalApiBaseUrl.port})
-			},
-			{
-				protocol: 'https',
-				hostname: 'oci-staging.hyrddsa.com'
-			},
-			{
-				protocol: 'http',
-				hostname: 'api.hyrdd.svc.cluster.local:8001'
 			}
 		]
 	},

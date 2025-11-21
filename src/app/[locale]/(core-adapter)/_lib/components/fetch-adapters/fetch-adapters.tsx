@@ -44,16 +44,6 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 				apiPrefix,
 				url
 			}: IGlobalErrorHandlerParams): Promise<never> => {
-				// eslint-disable-next-line no-console
-				console.log(
-					'error appear =>',
-					{errorData},
-					{url},
-					{fetchUrl},
-					{fetchOptions},
-					{apiPrefix}
-				);
-
 				const {
 					status,
 					status_code,
