@@ -53,7 +53,7 @@ const nextConfig = {
 		return [
 			{
 				source: `/be-api/:path*`, // get everything after /api/
-				destination: `${env.NEXT_PUBLIC_API_SERVER}/:path*` // send it to your API
+				destination: `${env.NEXT_PUBLIC_INTERNAL_API_SERVER}/:path*` // send it to your API
 			}
 		];
 	}
