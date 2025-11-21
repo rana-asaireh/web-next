@@ -45,7 +45,8 @@ export const useKbLogo = ({
 		({
 			src: logoUrl,
 			height: 60,
-			fit: 'contain'
+			fit: 'contain',
+			unoptimized: true
 		} as IKbLogo);
 
 	return {
