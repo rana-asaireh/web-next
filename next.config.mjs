@@ -7,26 +7,17 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const apiBaseUrl = new URL(env.NEXT_PUBLIC_API_SERVER);
 const internalApiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
 
-// Extract protocol and hostname for both
-const [protocol, hostname] = [
-	apiBaseUrl.protocol.split(':')[0],
-	apiBaseUrl.hostname
-];
-
-const [internalProtocol, internalHostname] = [
-	internalApiBaseUrl.protocol.split(':')[0],
-	internalApiBaseUrl.hostname
-];
 const nextConfig = {
-	images: {
+images: {
 		remotePatterns: [
 			{
-				protocol,
-				hostname
+				protocol: apiBaseUrl.protocol.split(':')[0],
+				hostname: apiBaseUrl.hostname
 			},
 			{
-				protocol: internalProtocol,
-				hostname: internalHostname
+				protocol: internalApiBaseUrl.protocol.split(':')[0],
+				hostname: internalApiBaseUrl.hostname,
+				...(internalApiBaseUrl.port && {port: internalApiBaseUrl.port})
 			}
 		]
 	},
