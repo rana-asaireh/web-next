@@ -5,15 +5,30 @@ import {env} from 'process';
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const apiBaseUrl = new URL(env.NEXT_PUBLIC_API_SERVER);
-// Used Split because URL.protocol returns either http:| https: and protocol is either http|https (without colon).
+const internalApiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
+
+// Extract protocol and hostname for both
 const [protocol, hostname] = [
 	apiBaseUrl.protocol.split(':')[0],
 	apiBaseUrl.hostname
 ];
 
+const [internalProtocol, internalHostname] = [
+	internalApiBaseUrl.protocol.split(':')[0],
+	internalApiBaseUrl.hostname
+];
 const nextConfig = {
 	images: {
-		remotePatterns: [{protocol, hostname}]
+		remotePatterns: [
+			{
+				protocol,
+				hostname
+			},
+			{
+				protocol: internalProtocol,
+				hostname: internalHostname
+			}
+		]
 	},
 	productionBrowserSourceMaps: false,
 	experimental: {
