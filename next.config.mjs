@@ -4,7 +4,7 @@ import {env} from 'process';
 /** @type {import('next').NextConfig} */
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-const apiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
+const apiBaseUrl = new URL(env.NEXT_PUBLIC_API_SERVER);
 // Used Split because URL.protocol returns either http:| https: and protocol is either http|https (without colon).
 const [protocol, hostname] = [
 	apiBaseUrl.protocol.split(':')[0],
