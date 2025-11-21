@@ -57,7 +57,11 @@ export const getDirection = ({locale}: {locale: string}): string => {
 	return language ? language.direction : DIRECTIONS.LTR;
 };
 
-export const getStreamableFileUrl = ({id}: {id?: string}): string => {
+export const getStreamableFileUrlByNextServer = ({
+	id
+}: {
+	id?: string;
+}): string => {
 	return `${apiBaseUrl}${FILE_API_CONFIG.getFileUrl?.replace('{id}', id || '')}`;
 };
 
