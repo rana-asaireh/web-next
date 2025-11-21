@@ -29,6 +29,9 @@ export const fetchServerApi = async <T>({
 
 		return await response?.json();
 	} catch (error) {
+		// eslint-disable-next-line no-console
+		console.log('error from fetchServerApi=>', error);
+
 		// Re-throw the error to be handled by the caller
 		throw error;
 	}
