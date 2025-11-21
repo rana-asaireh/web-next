@@ -1,9 +1,8 @@
 import {DIRECTIONS, LANGUAGES} from '../constant/general';
 import {locales} from '@/i18n/i18n-config';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {getApiServerUrl} from './api-config';
 
-const apiBaseUrl = getApiServerUrl();
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
 
 /**
  * Redirects the user to a specified target page within a given locale.
