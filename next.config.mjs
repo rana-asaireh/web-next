@@ -15,9 +15,9 @@ const nextConfig = {
 	images: {
 		remotePatterns: [{protocol, hostname}]
 	},
-	productionBrowserSourceMaps: true,
+	productionBrowserSourceMaps: false,
 	experimental: {
-		serverSourceMaps: true,
+		serverSourceMaps: false,
 		staleTimes: {
 			// Cache dynamic pages (with server data) for 30 seconds
 			// Improves back/forward navigation without showing very stale data
