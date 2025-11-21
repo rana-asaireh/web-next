@@ -2,7 +2,7 @@
 
 import {io, Socket} from 'socket.io-client';
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_API_SERVER?.replace(
+const SOCKET_URL = process.env.NEXT_PUBLIC_INTERNAL_API_SERVER?.replace(
 	/\/api$/,
 	''
 ) as string;
