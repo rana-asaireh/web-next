@@ -1,14 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import React from 'react';
-import {IKbLogo} from '@bloovo/web-core/ui';
+import {KbLogo as KbLogoCore, IKbLogo} from '@bloovo/web-core/ui';
 import {useRouter} from 'next/navigation';
 import {IconBuilding} from '@tabler/icons-react';
 import {Flex} from '@mantine/core';
 import classes from './styles/kb-logo.module.css';
 import {useKbLogo} from './hooks/use-kb-logo';
-import {useLocale} from 'next-intl';
 
 /**
  * Renders the application logo from the website settings or a specified schema.
@@ -25,21 +23,11 @@ import {useLocale} from 'next-intl';
 export const KbLogo = ({schema}: {schema?: IKbLogo}): React.ReactElement => {
 	const {logoUrl, defaultSchema} = useKbLogo({schema});
 	const router = useRouter();
-	const locale = useLocale();
 
 	return (
 		<Flex align="center" className={classes.kbLogo}>
 			{logoUrl ? (
-				<Image
-					{...defaultSchema}
-					src={logoUrl}
-					alt="Kb Logo"
-					className="image-fit-contain"
-					onClick={(e) => {
-						e.preventDefault();
-						router.push(`/${locale}`);
-					}}
-				/>
+				<KbLogoCore schema={defaultSchema} router={router} />
 			) : (
 				<IconBuilding size={60} />
 			)}
