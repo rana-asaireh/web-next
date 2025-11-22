@@ -11,7 +11,7 @@ import {useUserModalForm} from './use-user-modal-form';
 import {useInternalCandidate} from './use-internal-candidate';
 import {useHiringManagerRole} from './use-hiring-manager-role';
 import {useEditUserLoader} from './use-edit-user-loader';
-import {useHmToggleGuard} from './use-hm-toggle-guard';
+import {useHiringManagerToggleGuard} from './use-hiring-manager-toggle-guard';
 import {
 	IUserModalFormValues,
 	IUseUserModal,
@@ -88,7 +88,7 @@ export const useUserModal = ({
 		return roles.includes(hiringManagerRoleId);
 	}, [selectedRoles, hiringManagerRoleId]);
 
-	useHmToggleGuard({isHiringManagerSelected, methods});
+	useHiringManagerToggleGuard({isHiringManagerSelected, methods});
 
 	const {isInternalCandidate} = useInternalCandidate({
 		methods,
