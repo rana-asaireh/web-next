@@ -36,8 +36,6 @@ jobs:
           tags: |
             ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:${{ env.IMAGE_TAG }}
             ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:latest
-          cache-from: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache
-          cache-to: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache,mode=max
           secrets: |
             npm_token=${{ secrets.NPM_TOKEN }}
    
