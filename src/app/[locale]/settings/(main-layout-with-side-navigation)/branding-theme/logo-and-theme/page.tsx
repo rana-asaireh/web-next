@@ -31,7 +31,7 @@ const LogoAndThemePage = (): ReactNode => {
 
 	return (
 		<>
-			unoptimized Image tag from next/image
+			unoptimized Image tag from next/image test v2
 			<Image
 				src={`https://oci-staging.hyrddsa.com/api/files?fileKey=2024807_685643_images.png`}
 				width={96}
