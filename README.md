@@ -11,7 +11,7 @@ A modern, multilingual web application foundation built with TypeScript, React, 
 ![React](https://img.shields.io/badge/React-19.0+-61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-15.0+-black)
 
-## 📋 Table of Contents
+## 📋 Table of Contents 
 
 -   [Overview](#overview)
 -   [Key Features](#key-features)
