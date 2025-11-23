@@ -74,7 +74,7 @@ const LookupsPage = (props: {
 				onReorder={handleReorder}
 			/>
 
-			{AddLookupFormComponent && isAddLookupModalShown && (
+			{AddLookupFormComponent && (
 				<AddLookupFormComponent
 					t={t}
 					opened={isAddLookupModalShown}
@@ -86,7 +86,7 @@ const LookupsPage = (props: {
 				/>
 			)}
 
-			{EditLookupFormComponent && isEditLookupModalShown && (
+			{EditLookupFormComponent && (
 				<EditLookupFormComponent
 					t={t}
 					opened={isEditLookupModalShown}

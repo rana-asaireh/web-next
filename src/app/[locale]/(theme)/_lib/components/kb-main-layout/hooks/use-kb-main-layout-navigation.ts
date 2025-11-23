@@ -36,7 +36,9 @@ const useKbMainLayoutNavigation = ({
 		});
 
 		const isCurrentRouteActive =
-			route && findMatchedDynamicRoute({route, path: pathWithoutLocale});
+			!subItems?.length &&
+			route &&
+			findMatchedDynamicRoute({route, path: pathWithoutLocale});
 
 		const isActiveDependOnRouteToActivate = routesToActivate?.some(
 			(route) => findMatchedDynamicRoute({route, path: pathWithoutLocale})

@@ -2,12 +2,9 @@ import {Box, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getDictionaryFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {
-	KbModal,
-	KbInputsRenderer,
-	KbBlockquoteMessage
-} from '@bloovo/web-core/ui';
+import {KbInputsRenderer, KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 const DictionaryTranslationForm = ({
 	isOpenedModal,
@@ -27,20 +24,24 @@ const DictionaryTranslationForm = ({
 	onClose: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
-	const dictionaryFormSchema = getDictionaryFormSchema({t, isEditMode});
+	const dictionaryFormSchema = getDictionaryFormSchema({
+		t,
+		isEditMode
+	});
 
 	return (
 		<KbModal
 			modalSchema={{
-				size: 'sm',
-				growSubmitButtons: true,
-				title
+				size: 'lg',
+				title,
+				closeIcon: true
 			}}
 			isModalFooterDisabled={isLoadingDictionary}
 			opened={isOpenedModal}
 			setOpened={onClose}
 			onSubmitClick={onSubmit}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
+			onCloseModal={onClose}
 		>
 			<Stack>
 				{dictionaryFormSchema?.map(
