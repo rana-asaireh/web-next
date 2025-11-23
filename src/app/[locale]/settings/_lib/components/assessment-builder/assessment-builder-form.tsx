@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Flex, Grid} from '@mantine/core';
+import {Flex, Grid} from '@mantine/core';
 import React from 'react';
 import AssessmentBuilderNameInputSection from '@settings/_lib/components/assessment-builder/assessment-builder-name-input-section';
 import {FormProvider} from 'react-hook-form';
@@ -11,13 +11,13 @@ import {
 	IAssessmentFormData,
 	IAssessmentFormPayload
 } from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
-import {KbButton} from '@bloovo/web-core/ui';
 import {useAssessmentBuilderForm} from '@settings/_lib/hooks/assessment-builder/use-assessment-builder-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.assessment-builder.permissions';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {ASSESSMENT_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 	assessmentData
@@ -82,15 +82,13 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 									? SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canUpdateAssessmentBuilder()
 									: SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder())}
 							>
-								<Box w={{base: '100%', md: '20%'}}>
-									<KbButton
-										schema={{
-											label: submitLabel,
-											type: 'submit',
-											loading: isLoading
-										}}
-									/>
-								</Box>
+								<KbSubmitFormButton
+									buttonSchema={{
+										label: submitLabel,
+										type: 'submit',
+										loading: isLoading
+									}}
+								/>
 							</KbProtected>
 						</Flex>
 					</Grid.Col>
