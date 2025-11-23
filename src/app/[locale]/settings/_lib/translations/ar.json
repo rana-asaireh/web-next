@@ -884,8 +884,7 @@
 		"minimum_age": "الحد الأدنى للعمر",
 		"input_type_key": "نوع المدخل: {type}",
 		"multiple": "متعدد",
-		"label_in_language":"التسمية باللغة {language}",
-		"is_correct_answer": "الإجابة الصحيحة"
+		"label_in_language":"التسمية باللغة {language}"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",

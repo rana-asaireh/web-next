@@ -4,7 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
-import AssessmentBuilderSingleChoiceForm from '@/app/[locale]/settings/_lib/components/assessment-builder/assessment-builder-single-choice-form';
+import AssessmentBuilderSingleChoiceForm from '@settings/_lib/components/assessment-builder/assessment-builder-single-choice-form';
 
 /**
  * Main validation schema for the Assessment Builder form.
@@ -16,76 +16,31 @@ export const getAssessmentBuilderValidationsSchema = ({
 	t: ITranslateFunction;
 }): InputSchema[] => {
 	return [
-		{
-			name: 'name',
-			inputType: INPUT_TYPE.TEXT,
-			label: t('name'),
-			validations: [{rule: 'required'}]
-		},
-		{
-			name: 'time',
-			inputType: INPUT_TYPE.NUMBER,
-			label: t('time'),
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
-		},
-		{
-			name: 'score',
-			inputType: INPUT_TYPE.NUMBER,
-			label: t('score'),
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
-		},
-		{
-			name: 'pass_score',
-			inputType: INPUT_TYPE.NUMBER,
-			label: t('pass_score'),
-			validations: [{rule: 'required'}, {rule: 'min', value: 0}]
-		},
-		{
-			name: 'description',
-			inputType: INPUT_TYPE.TEXT_AREA,
-			label: t('description')
-		},
+		getAssessmentNameInputSchema({t}),
+		getAssessmentTimeInputSchema({t}),
+		getAssessmentScoreInputSchema({t}),
+		getAssessmentPassScoreInputSchema({t}),
+		getAssessmentDescriptionInputSchema({t}),
 		{
 			inputType: INPUT_TYPE.COMPOSITE,
 			name: 'questions',
 			children: [
 				{
-					name: 'title',
-					inputType: INPUT_TYPE.TEXT_AREA,
-					validations: [{rule: 'required'}]
+					...getQuestionTitleInputSchema({t})
 				},
 				{
-					name: 'time',
-					inputType: INPUT_TYPE.NUMBER,
-					validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+					...getQuestionTimeInputSchema({t})
 				},
 				{
-					name: 'weight',
-					inputType: INPUT_TYPE.NUMBER,
-					validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+					...getQuestionWeightInputSchema({t})
 				},
 				{
-					name: 'input_definition.type',
 					inputType: INPUT_TYPE.DROPDOWN,
+					name: 'input_definition.type',
 					validations: [{rule: 'required'}]
 				},
 				{
-					name: 'input_definition.options',
-					inputType: INPUT_TYPE.COMPOSITE,
-					validations: [
-						{rule: 'required', message: t('options_required')}
-					],
-					children: [
-						{
-							name: 'option',
-							inputType: INPUT_TYPE.TEXT_AREA,
-							validations: [{rule: 'required'}]
-						},
-						{
-							name: 'with_checkbox',
-							inputType: INPUT_TYPE.SWITCH
-						}
-					]
+					...getSingleChoiceSchema({t})
 				}
 			]
 		}
@@ -239,7 +194,8 @@ export const getSingleChoiceSchema = ({
 }): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.COMPOSITE,
-		name: 'options',
+		name: 'input_definition.options',
+		validations: [{rule: 'required', message: t('options_required')}],
 		children: [
 			{
 				name: 'option',

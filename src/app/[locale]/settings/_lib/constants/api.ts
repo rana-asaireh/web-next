@@ -274,8 +274,8 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 
 export const ASSESSMENT_BUILDER_API_LINKS = {
 	GET_ALL: '/assessments',
-	GET_BY_ID: (id: string): string => `/assessments/${id}`,
 	CREATE: '/assessments',
+	GET_BY_ID: (id: string): string => `/assessments/${id}`,
 	UPDATE: (id: string): string => `/assessments/${id}`,
 	DELETE: (id: string, restore = false): string =>
 		`/assessments/${id}?_restore=${restore}`

@@ -29,7 +29,7 @@ const AssessmentBuilderInputBuilderSection: React.FC<
 	IAssessmentBuilderInputBuilderSectionProps
 > = ({
 	assessmentBuilderIndex,
-	fieldNamePrefix = '',
+	fieldNamePrefix,
 	showRemoveButton,
 	removeForm
 }) => {

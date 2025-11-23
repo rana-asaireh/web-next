@@ -1107,8 +1107,7 @@
 		"minimum_age": "Minimum Age",
 		"input_type_key": "Input Type: {type}",
 		"multiple": "Multiple",
-		"label_in_language": "Label in {language}",
-		"is_correct_answer": "Correct Answer"
+		"label_in_language": "Label in {language}"
 	},
 	"banned_candidate": {
 		"candidate_id": "Candidate ID",

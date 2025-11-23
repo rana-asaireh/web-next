@@ -2,7 +2,7 @@ import {useCallback, useEffect} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {IAssessmentFormAnswer} from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
+import {IAssessmentAnswer} from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
 import {getSingleChoiceSchema} from '@settings/_lib/utils/assessment-builder.schema';
 import {
 	IUseAssessmentBuilderSingleChoiceItemProps,
@@ -23,7 +23,7 @@ export const useAssessmentBuilderSingleChoiceItem = ({
 	const isCorrectAnswerInputName = `${fieldPrefix}.with_checkbox`;
 
 	// Watch for changes to the current correct answer field
-	// its name with_checkbox
+	// its field name is with_checkbox to match api payload
 	const isCorrectAnswer = useWatch({
 		control,
 		name: isCorrectAnswerInputName
@@ -37,7 +37,7 @@ export const useAssessmentBuilderSingleChoiceItem = ({
 		const allOptions = getValues(optionsFieldName);
 
 		if (Array.isArray(allOptions)) {
-			allOptions.forEach((_: IAssessmentFormAnswer, index: number) => {
+			allOptions.forEach((_: IAssessmentAnswer, index: number) => {
 				if (index !== fieldIndex) {
 					setValue(
 						`${optionsFieldName}.${index}.with_checkbox`,

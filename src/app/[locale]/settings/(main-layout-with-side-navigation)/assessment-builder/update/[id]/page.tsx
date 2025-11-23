@@ -15,11 +15,11 @@ const AssessmentBuilderUpdatePage = ({
 	const {id} = use(params);
 
 	// Fetch assessment data
-	const {data: assessmentData} = useKbFetch<IAssessment>({
+	const {data: assessmentData, isLoading} = useKbFetch<IAssessment>({
 		url: ASSESSMENT_BUILDER_API_LINKS.GET_BY_ID(id)
 	});
 
-	if (!assessmentData) {
+	if (isLoading) {
 		return <AssessmentBuilderFormLoading />;
 	}
 

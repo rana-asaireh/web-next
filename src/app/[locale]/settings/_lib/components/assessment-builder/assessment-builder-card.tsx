@@ -17,20 +17,22 @@ export const AssessmentBuilderCard = ({
 	const {onClickDeleteButton, onClickEditButton} =
 		useAssessmentBuilderActions();
 
+	const {name, created_at, deleted, _id} = assessment;
+
 	return (
 		<KbListSecondaryCard
 			t={t}
-			title={assessment.name || ''}
-			subTitle={`${t('created_on')}: ${formatDate({dateString: assessment.created_at || '', locale})}`}
+			title={name || ''}
+			subTitle={`${t('created_on')}: ${formatDate({dateString: created_at || '', locale})}`}
 			item={{
 				...assessment,
-				_id: assessment._id,
-				name: assessment.name || '',
+				_id,
+				name,
 				translations: {},
-				canDeleted: !assessment.deleted,
-				canRestore: !!assessment.deleted
+				canDeleted: !deleted,
+				canRestore: !!deleted
 			}}
-			key={assessment._id}
+			key={_id}
 			allowedUserTypes={[]}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
