@@ -12,7 +12,8 @@ export const SETTINGS_ROUTES = {
 	QUESTION_BUILDER: '/settings/question-builder',
 	AUDIT_LOG_SETTINGS: '/settings/audit-log',
 	USER_ROLES: '/settings/roles',
-	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security'
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security',
+	USER_ROLES_VIEW: '/settings/roles/view/[id]'
 };
 
 export const LOOKUPS = {
