@@ -27,7 +27,7 @@ const AdminUsersListCard = ({
 						data={roles}
 						modalTitle={t('user_roles_title')}
 						noDataAvailableMessage={t('no_roles_assigned')}
-						isRoles={true}
+						isClickable={true}
 					/>
 				</Box>
 				<Box>

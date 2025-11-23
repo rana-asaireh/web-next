@@ -2,18 +2,17 @@ import React from 'react';
 import {Box, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
-import {IUsersBadgesModalProps} from '@users/_lib/models/users-list.interface';
-import {useAdminUserListCardBadges} from '@users/_lib/hooks/use-admin-user-card-badge';
+import {useBadges} from '@users/_lib/hooks/use-badge';
+import {IBadgesModalProps} from '@users/_lib/models/user-data.interface';
 
-const UsersBadgesModal = ({
+const BadgesModal = ({
 	title,
 	data,
-	isRoles
-}: IUsersBadgesModalProps): React.ReactElement => {
-	const t = useTranslations('users_list');
+	isClickable,
+	t
+}: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
 	const {
 		getChipTitle,
@@ -21,7 +20,7 @@ const UsersBadgesModal = ({
 		closeViewDetails,
 		showViewDetailsModal,
 		handleRedirectToRoleView
-	} = useAdminUserListCardBadges({data});
+	} = useBadges({data});
 
 	return (
 		<>
@@ -51,9 +50,7 @@ const UsersBadgesModal = ({
 								type="primary"
 								w="100%"
 								onClick={
-									isRoles &&
-									!badgeData?.fixed &&
-									handleRedirectToRoleView
+									isClickable && handleRedirectToRoleView
 										? () =>
 											handleRedirectToRoleView(
 												badgeData
@@ -72,4 +69,4 @@ const UsersBadgesModal = ({
 	);
 };
 
-export default UsersBadgesModal;
+export default BadgesModal;

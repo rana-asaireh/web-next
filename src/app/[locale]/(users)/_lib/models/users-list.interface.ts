@@ -43,8 +43,6 @@ export interface IUseUsersListCardBadgesReturn {
 	dataToDisplay: IRole[];
 	hasMore: boolean;
 	getChipTitle: (chipData: IRole) => string;
-	handleRedirectToRoleView: (item: IRole) => void;
-	isRedirecting: boolean;
 }
 
 export interface IUserBadgeItemProps {
@@ -56,13 +54,12 @@ export interface IUserBadgeItemProps {
 export interface IUsersBadgesModalProps {
 	title: string;
 	data: IRole[];
-	isRoles?: boolean;
 }
 
 export interface IUsersListBadgesProps {
 	data: IRole[];
 	modalTitle: string;
-	isRoles?: boolean;
+	isClickable?: boolean;
 }
 
 export interface IUsersListBadgesSectionProps {
@@ -70,7 +67,7 @@ export interface IUsersListBadgesSectionProps {
 	data: IRole[];
 	modalTitle: string;
 	noDataAvailableMessage: string;
-	isRoles?: boolean;
+	isClickable?: boolean;
 }
 
 export interface IUserModalFormValues {

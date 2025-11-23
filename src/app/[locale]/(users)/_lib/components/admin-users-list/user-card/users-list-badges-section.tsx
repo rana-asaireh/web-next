@@ -3,18 +3,20 @@ import {Box, Flex, Stack, Text} from '@mantine/core';
 import {IUsersListBadgesSectionProps} from '@users/_lib/models/users-list.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
-import {useAdminUserListCardBadges} from '@users/_lib/hooks/use-admin-user-card-badge';
-import UsersBadgesModal from '@users/_lib/components/users-badges-modal/users-badges-modal';
+import {useBadges} from '@users/_lib/hooks/use-badge';
+import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
+import {useTranslations} from 'next-intl';
 
 const UsersListBadgesSection = ({
 	title,
 	data,
 	modalTitle,
 	noDataAvailableMessage,
-	isRoles = false
+	isClickable = false
 }: IUsersListBadgesSectionProps): ReactNode => {
+	const t = useTranslations('users_list');
 	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} =
-		useAdminUserListCardBadges({
+		useBadges({
 			data
 		});
 
@@ -31,7 +33,7 @@ const UsersListBadgesSection = ({
 						{dataToDisplay.map((badgeItem) => (
 							<KbBadge
 								onClick={
-									isRoles &&
+									isClickable &&
 									!badgeItem?.fixed &&
 									handleRedirectToRoleView
 										? () =>
@@ -47,10 +49,11 @@ const UsersListBadgesSection = ({
 							/>
 						))}
 						{hasMore && (
-							<UsersBadgesModal
+							<BadgesModal
 								title={modalTitle}
 								data={data}
-								isRoles={isRoles}
+								t={t}
+								isClickable={isClickable}
 							/>
 						)}
 					</Flex>

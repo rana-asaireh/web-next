@@ -4,12 +4,12 @@ import {useRouter} from 'next/navigation';
 import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {
-	IUseUsersListCardBadgesOptions,
-	IUseUsersListCardBadgesReturn
-} from '@users/_lib/models/users-list.interface';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {IRole} from '@users/_lib/models/user-data.interface';
+import {
+	IRole,
+	IUseBadgesOptions,
+	IUseBadgesReturn
+} from '@users/_lib/models/user-data.interface';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 /**
@@ -24,9 +24,7 @@ import {ITranslatedEntity} from '@bloovo/web-core/ui';
  * @param options.data - Full list of badge items to render.
  * @returns Render-ready state and callbacks for the badges section on user list cards.
  */
-export const useAdminUserListCardBadges = ({
-	data
-}: IUseUsersListCardBadgesOptions): IUseUsersListCardBadgesReturn => {
+export const useBadges = ({data}: IUseBadgesOptions): IUseBadgesReturn => {
 	const locale = useLocale();
 	const router = useRouter();
 	const [
