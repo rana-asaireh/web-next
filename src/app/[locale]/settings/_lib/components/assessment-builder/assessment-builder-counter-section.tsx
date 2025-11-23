@@ -16,7 +16,7 @@ const AssessmentBuilderCounterSection: React.FC<
 	return (
 		<KbListPrimaryCard>
 			<KbGradientCard>
-				<Stack gap="sm" maw="60%">
+				<Stack gap="sm" maw={{base: '100%', md: '60%'}}>
 					<KbCounter
 						label={t('number_of_questions')}
 						value={value}

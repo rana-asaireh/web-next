@@ -2,7 +2,7 @@
 
 import {Flex, Grid} from '@mantine/core';
 import React from 'react';
-import AssessmentBuilderNameInputSection from '@settings/_lib/components/assessment-builder/assessment-builder-name-input-section';
+import AssessmentBuilderNameInputSection from '@settings/_lib/components/assessment-builder/assessment-builder-primary-form-section';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import AssessmentBuilderQuestionsSection from './assessment-builder-questions-section';
@@ -27,10 +27,10 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 	const {
 		questionsFields,
 		isLoading,
+		methods,
 		addNewQuestion,
 		removeForm,
-		handleSubmit,
-		methods
+		handleSubmit
 	} = useAssessmentBuilderForm({
 		assessmentData
 	});
@@ -39,9 +39,7 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 		await handleSubmit({formValues: {...data}});
 	};
 
-	const submitLabel = isEditMode
-		? t('update_assessment')
-		: t('create_new_assessment');
+	const submitLabel = isEditMode ? t('update') : t('create');
 
 	return (
 		<FormProvider {...methods}>

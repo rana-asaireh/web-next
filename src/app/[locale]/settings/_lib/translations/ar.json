@@ -1206,6 +1206,9 @@
 		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
 		"delete_value_success": "تم حذف {value} بنجاح",
 		"restore_value_success": "تمت استعادة {value} بنجاح",
-		"options_required": "يرجى إضافة خيار واحد على الأقل"
+		"options_required": "يرجى إضافة خيار واحد على الأقل",
+		"create":"إنشاء",
+		"update":"تحديث",
+		"confirm": "تأكيد"
     }
 }

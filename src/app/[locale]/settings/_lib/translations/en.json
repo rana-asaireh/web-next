@@ -1198,6 +1198,9 @@
 		"restore_content": "Are you sure you want to restore {name}?",
 		"delete_value_success": "{value} deleted successfully",
 		"restore_value_success": "{value} restored successfully",
-		"options_required": "Please add at least one choice"
+		"options_required": "Please add at least one choice",
+		"create": "Create",
+		"update": "Update",
+		"confirm": "Confirm"
 	}
 }

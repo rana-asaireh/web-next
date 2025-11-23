@@ -75,7 +75,7 @@ const AssessmentBuilderInputBuilderSection: React.FC<
 			</Flex>
 			<KbListPrimaryCard>
 				<Stack w="100%">
-					<SimpleGrid cols={2}>
+					<SimpleGrid cols={{base: 1, md: 2}}>
 						{extraSchemas.map((schema) => (
 							<KbInputsRenderer
 								inputSchema={schema}

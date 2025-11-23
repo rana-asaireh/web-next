@@ -13,7 +13,8 @@ const AssessmentBuilderDeleteInputBuilderModal: React.FC<
 	const modalSchema: IKbModalSchema = {
 		type: 'danger',
 		title: t('decrement_title'),
-		closeLabel: t('close')
+		closeLabel: t('close'),
+		submitLabel: t('confirm')
 	};
 
 	return (
