@@ -206,7 +206,7 @@ export const textareaVariables: {
 			wrapper: {
 				'--input-height': '78.6px',
 				'--input-fz': fontSizes[BREAK_POINTS.XS],
-				'--input-padding': 'calc(1.63rem / 3)'
+				'--input-padding': 'calc(var(--input-height-xs) / 3)'
 			}
 		};
 	},
@@ -215,7 +215,7 @@ export const textareaVariables: {
 			wrapper: {
 				'--input-height': '78.6px',
 				'--input-fz': fontSizes[BREAK_POINTS.SM],
-				'--input-padding': 'calc(1.7rem / 3)'
+				'--input-padding': 'calc(var(--input-height-sm) / 3)'
 			}
 		};
 	},
@@ -224,7 +224,7 @@ export const textareaVariables: {
 			wrapper: {
 				'--input-height': '78.6px',
 				'--input-fz': fontSizes[BREAK_POINTS.MD],
-				'--input-padding': 'calc(2.2rem / 3)'
+				'--input-padding': 'calc(var(--input-height-md) / 3)'
 			}
 		};
 	},
@@ -233,7 +233,7 @@ export const textareaVariables: {
 			wrapper: {
 				'--input-height': '78.6px',
 				'--input-fz': fontSizes[BREAK_POINTS.MD],
-				'--input-padding': 'calc(2.7rem / 3)'
+				'--input-padding': 'calc(var(--input-height-lg) / 3)'
 			}
 		};
 	},
@@ -242,7 +242,7 @@ export const textareaVariables: {
 			wrapper: {
 				'--input-height': '78.6px',
 				'--input-fz': fontSizes[BREAK_POINTS.XL],
-				'--input-padding': 'calc(3rem / 3)'
+				'--input-padding': 'calc(var(--input-height-xl) / 3)'
 			}
 		};
 	}
