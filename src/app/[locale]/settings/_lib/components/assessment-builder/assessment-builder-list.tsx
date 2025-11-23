@@ -14,9 +14,9 @@ export const AssessmentBuilderList = (): React.ReactElement => {
 
 	const {
 		docs: assessments = [],
-		totalDocs = 0,
-		page = 1,
-		totalPages = 1
+		totalDocs,
+		page,
+		totalPages
 	} = assessmentsData || {};
 	const {onClickCreateButton} = useAssessmentBuilderActions();
 
@@ -33,6 +33,7 @@ export const AssessmentBuilderList = (): React.ReactElement => {
 				/>
 			}
 			numberOfRightActions={2}
+			searchCustomConfigs={{customSearchKey: 'query'}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{assessments?.map((assessment: IAssessment) => (

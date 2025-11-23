@@ -11,7 +11,8 @@ import {
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	ASSESSMENT_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -39,6 +40,7 @@ import {
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
+import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -497,9 +499,15 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('assessment_builder'),
-			route: ADMIN_SETTINGS_ROUTES.ASSESSMENT_BUILDER,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.ASSESSMENT_BUILDER],
-			...SETTINGS_BUILDER_PERMISSIONS.canViewAssessmentBuilderPage()
+			route: getRouteWithLocale({
+				route: ASSESSMENT_BUILDER_ROUTES.LIST
+			}),
+			routesToActivate: [
+				ASSESSMENT_BUILDER_ROUTES.LIST,
+				ASSESSMENT_BUILDER_ROUTES.CREATE,
+				ASSESSMENT_BUILDER_ROUTES.UPDATE
+			],
+			...SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canViewAssessmentBuilderList()
 		},
 		{
 			label: t('audit_log_settings'),

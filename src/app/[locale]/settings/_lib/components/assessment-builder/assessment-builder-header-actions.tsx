@@ -27,7 +27,7 @@ export const AssessmentBuilderHeaderActions = ({
 			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
 				<DropdownStatusSearch
 					revalidateApiKey={ASSESSMENT_BUILDER_API_LINKS.GET_ALL}
-					name="status"
+					name="filter"
 				/>
 			</Box>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}}>

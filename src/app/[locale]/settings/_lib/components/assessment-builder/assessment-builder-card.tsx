@@ -43,8 +43,6 @@ export const AssessmentBuilderCard = ({
 					SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canDeleteAssessmentBuilder()
 						.requiredPermissions!
 			}}
-			titleSchema={{fw: 500, fz: 'md'}}
-			subTitleSchema={{fw: 400, fz: 'md'}}
 		/>
 	);
 };

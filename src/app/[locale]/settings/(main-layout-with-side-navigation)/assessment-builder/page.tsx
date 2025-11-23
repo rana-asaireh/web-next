@@ -1,5 +1,3 @@
-'use client';
-
 import {AssessmentBuilderList} from '@settings/_lib/components/assessment-builder/assessment-builder-list';
 import React from 'react';
 
