@@ -78,16 +78,6 @@ export interface IAssessmentList extends IElasticResponse {
 	docs: IAssessment[];
 }
 
-export interface IAssessmentFormData {
-	name?: string;
-	time?: number;
-	score?: number;
-	pass_score?: number;
-	description?: string;
-	questions?: IAssessmentFormQuestion[];
-	input_definition?: IAssessmentFormPayload;
-}
-
 export interface IAssessmentFormPayload {
 	name?: string;
 	time?: number;
@@ -114,7 +104,11 @@ export interface IUseAssessmentBuilderActionsReturn {
 }
 
 export interface IUseAssessmentBuilderFormReturn {
-	questionsFields: FieldArrayWithId<IAssessmentFormData, 'questions', 'id'>[];
+	questionsFields: FieldArrayWithId<
+		IAssessmentFormPayload,
+		'questions',
+		'id'
+	>[];
 	addNewQuestion: () => void;
 	removeForm: UseFieldArrayRemove;
 	isLoading: boolean;
@@ -122,10 +116,14 @@ export interface IUseAssessmentBuilderFormReturn {
 }
 
 export interface IAssessmentBuilderQuestionsSectionProps {
-	questionsFields: FieldArrayWithId<IAssessmentFormData, 'questions', 'id'>[];
+	questionsFields: FieldArrayWithId<
+		IAssessmentFormPayload,
+		'questions',
+		'id'
+	>[];
 	addNewQuestion: () => void;
 	removeForm: UseFieldArrayRemove;
-	control: Control<IAssessmentFormData>;
+	control: Control<IAssessmentFormPayload>;
 }
 
 export interface IAssessmentBuilderInputBuilderSectionProps {

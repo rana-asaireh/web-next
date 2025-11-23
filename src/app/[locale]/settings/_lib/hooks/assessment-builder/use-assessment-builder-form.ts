@@ -3,7 +3,6 @@ import {useFieldArray, UseFormReturn} from 'react-hook-form';
 import {useDebouncedCallback} from '@mantine/hooks';
 import {
 	IAssessment,
-	IAssessmentFormData,
 	IAssessmentFormPayload,
 	IUseAssessmentBuilderFormReturn
 } from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
@@ -19,7 +18,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {useAssessmentBuilderActions} from './use-assessment-builder-actions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getAssessmentBuilderValidationsSchema} from '@settings/_lib/utils/assessment-builder/assessment-builder-schema';
+import {getAssessmentBuilderValidationsSchema} from '@settings/_lib/utils/assessment-builder.schema';
 
 /**
  * useAssessmentBuilderForm
@@ -30,14 +29,14 @@ export const useAssessmentBuilderForm = ({
 }: {
 	assessmentData?: IAssessment;
 }): IUseAssessmentBuilderFormReturn & {
-	methods: UseFormReturn<IAssessmentFormData>;
+	methods: UseFormReturn<IAssessmentFormPayload>;
 } => {
 	const t = useTranslations('assessment_builder');
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const {assessmentBuilderActions} = useAssessmentBuilderActions();
 
-	const defaultFormValues: IAssessmentFormData = assessmentData
+	const defaultFormValues: IAssessmentFormPayload = assessmentData
 		? assessmentData
 		: {
 			questions: [
@@ -49,7 +48,7 @@ export const useAssessmentBuilderForm = ({
 			]
 		};
 
-	const methods = useZodForm<IAssessmentFormData>({
+	const methods = useZodForm<IAssessmentFormPayload>({
 		inputSchema: getAssessmentBuilderValidationsSchema({t}),
 		defaultValues: defaultFormValues,
 		shouldUnregister: true

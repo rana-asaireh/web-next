@@ -8,7 +8,6 @@ import {useTranslations} from 'next-intl';
 import AssessmentBuilderQuestionsSection from './assessment-builder-questions-section';
 import {
 	IAssessment,
-	IAssessmentFormData,
 	IAssessmentFormPayload
 } from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
 import {useAssessmentBuilderForm} from '@settings/_lib/hooks/assessment-builder/use-assessment-builder-form';
@@ -36,8 +35,8 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 		assessmentData
 	});
 
-	const onSubmit = async (data: IAssessmentFormData) => {
-		await handleSubmit({formValues: {...data} as IAssessmentFormPayload});
+	const onSubmit = async (data: IAssessmentFormPayload) => {
+		await handleSubmit({formValues: {...data}});
 	};
 
 	const submitLabel = isEditMode

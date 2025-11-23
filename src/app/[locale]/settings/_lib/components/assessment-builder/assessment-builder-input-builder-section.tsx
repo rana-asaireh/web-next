@@ -14,7 +14,7 @@ import {
 	getQuestionTimeInputSchema,
 	getQuestionTitleInputSchema,
 	getQuestionWeightInputSchema
-} from '@settings/_lib/utils/assessment-builder/assessment-builder-schema';
+} from '@settings/_lib/utils/assessment-builder.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';

@@ -3,7 +3,7 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {IAssessmentFormAnswer} from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
-import {getSingleChoiceSchema} from '@settings/_lib/utils/assessment-builder/assessment-builder-schema';
+import {getSingleChoiceSchema} from '@settings/_lib/utils/assessment-builder.schema';
 import {
 	IUseAssessmentBuilderSingleChoiceItemProps,
 	IUseAssessmentBuilderSingleChoiceItemReturn

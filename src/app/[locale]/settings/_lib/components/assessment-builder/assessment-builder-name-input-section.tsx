@@ -8,7 +8,7 @@ import {
 	getAssessmentScoreInputSchema,
 	getAssessmentPassScoreInputSchema,
 	getAssessmentDescriptionInputSchema
-} from '@settings/_lib/utils/assessment-builder/assessment-builder-schema';
+} from '@settings/_lib/utils/assessment-builder.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const AssessmentBuilderNameInputSection = ({
