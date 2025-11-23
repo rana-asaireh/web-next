@@ -7,8 +7,13 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
+	USER_ROLES_CREATE: '/settings/roles/create',
+	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
+	QUESTION_BUILDER: '/settings/question-builder',
+	AUDIT_LOG_SETTINGS: '/settings/audit-log',
 	USER_ROLES: '/settings/roles',
-	QUESTION_BUILDER: '/settings/question-builder'
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security',
+	USER_ROLES_VIEW: '/settings/roles/view/[id]'
 };
 
 export const LOOKUPS = {
@@ -31,7 +36,7 @@ export const USERS_SETTINGS_ROUTES = {
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
-	GROUP_USERS: '/admin/users/group-users',
+	USERS_GROUP: '/settings/users/users-group',
 	USER_ROLES_UPDATE: '/admin/roles/update',
 	USER_ROLES_CREATE: '/admin/roles/create'
 };
@@ -46,7 +51,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
@@ -54,12 +59,12 @@ export const ADMIN_SETTINGS_ROUTES = {
 			? USERS_SETTINGS_ROUTES.USERS_LIST
 			: USERS_SETTINGS_ROUTES.USERS;
 	},
-	ACCESS_REQUESTS: '/admin/access-requests',
+	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',
-	BANNED_CANDIDATES: '/admin/banned-candidates',
-	OFFER_SETTINGS: '/settings/offer-settings',
+	BANNED_CANDIDATES: '/settings/banned-candidates',
+	OFFER_SETTINGS: '/admin/offer-settings',
 	EXTRA_FIELDS: '/admin/extra-fields',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	ALERT_TEMPLATES: '/admin/alert-templates',
@@ -77,7 +82,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
-	EXPORTABLE_FIELDS: '/admin/exportable-fields',
+	EXPORTABLE_FIELDS: '/settings/exportable-fields',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
@@ -108,10 +113,10 @@ export const OFFER_SETTINGS_ROUTES = {
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
 	EDIT_OFFER_LETTER:
 		'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
-	OFFER_LETTERS_LIST: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/list`,
-	OFFER_LETTERS_CREATE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/create`,
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter/list`,
+	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
 	OFFER_LETTERS_UPDATE: (routingDocId: string): string =>
-		`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/update/${routingDocId}`
+		`/settings/offer-settings/offer-letter/update/${routingDocId}`
 };
 
 export const EXTRA_FIELDS_ROUTES = {
@@ -148,5 +153,5 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 };
 
 export const DYNAMIC_OFFER_LETTER_DOCS_ROUTES = {
-	OFFER_LETTERS_UPDATE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/update/[offerDocId]`
+	OFFER_LETTERS_UPDATE: `/settings/offer-settings/offer-letter/update/[offerDocId]`
 };
