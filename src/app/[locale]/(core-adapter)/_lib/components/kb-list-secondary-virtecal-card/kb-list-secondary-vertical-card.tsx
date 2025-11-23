@@ -55,7 +55,8 @@ export const KbListSecondaryVerticalCard = ({
 	onClickDeleteButton,
 	onClickEditButton,
 	titleSchema,
-	subTitleSchema
+	subTitleSchema,
+	onClickPreviewButton
 }: Omit<
 	IKbListSecondaryVerticalCard,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction'
@@ -91,6 +92,7 @@ export const KbListSecondaryVerticalCard = ({
 			wrapperRadius="lg"
 			imageSrc={imageSrc.src}
 			withActions={true}
+			onClickPreviewButton={onClickPreviewButton}
 		/>
 	);
 };

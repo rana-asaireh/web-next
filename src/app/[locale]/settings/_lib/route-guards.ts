@@ -6,7 +6,8 @@ import {
 	SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	OFFER_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -26,6 +27,7 @@ import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-wit
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
+import {isAllowedToAccessOfferLetterList} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/list/_guards/gaurd';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -62,5 +64,15 @@ export const SETTINGS_GUARDS: IGuards = {
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user: IUserFullData) =>
 		isAllowedToAccessVisaManagementCreate({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
-		isAllowedToAccessVisaManagementUpdate({user})
+		isAllowedToAccessVisaManagementUpdate({user}),
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST]: () =>
+		isAllowedToAccessOfferLetterList()
+	// [OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE]: (
+	// 	user: IUserFullData,
+	// 	websiteSettings?: IWebsiteSettings
+	// ) => isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
+	// [DYNAMIC_OFFER_LETTER_DOCS_ROUTES.OFFER_LETTERS_UPDATE]: (
+	// 	user: IUserFullData,
+	// 	websiteSettings?: IWebsiteSettings
+	// ) => isAllowedToAccessRoutingDocsUpdate({user, websiteSettings})
 };

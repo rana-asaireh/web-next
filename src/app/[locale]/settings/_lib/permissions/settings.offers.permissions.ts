@@ -8,6 +8,8 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canViewOfferSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.OFFER_LETTER_LIST,
+			USER_PERMISSIONS.OFFER_LETTER_UPDATE,
+			USER_PERMISSIONS.OFFER_LETTER_CREATE,
 			USER_PERMISSIONS.OFFER_REQUISITION_CREATE,
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
 			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
@@ -34,6 +36,15 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 				}) && !!show_routing_docs
 		};
 	},
+	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
+	}),
+	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
+	}),
+	canDeleteOffersLetterSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
+	}),
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),

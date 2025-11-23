@@ -59,7 +59,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',
 	BANNED_CANDIDATES: '/admin/banned-candidates',
-	OFFER_SETTINGS: '/admin/offer-settings',
+	OFFER_SETTINGS: '/settings/offer-settings',
 	EXTRA_FIELDS: '/admin/extra-fields',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	ALERT_TEMPLATES: '/admin/alert-templates',
@@ -107,7 +107,11 @@ export const OFFER_SETTINGS_ROUTES = {
 	OFFER_LETTERS: '/settings/offer-letters/list',
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
 	EDIT_OFFER_LETTER:
-		'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+		'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	OFFER_LETTERS_LIST: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/list`,
+	OFFER_LETTERS_CREATE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: (routingDocId: string): string =>
+		`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/update/${routingDocId}`
 };
 
 export const EXTRA_FIELDS_ROUTES = {
@@ -141,4 +145,8 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: `/settings/visa-management`,
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
+};
+
+export const DYNAMIC_OFFER_LETTER_DOCS_ROUTES = {
+	OFFER_LETTERS_UPDATE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter/update/[offerDocId]`
 };

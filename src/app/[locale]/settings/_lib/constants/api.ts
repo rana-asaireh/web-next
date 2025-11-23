@@ -234,3 +234,15 @@ export const VISA_MANAGEMENT_LINKS = {
 	DELETE_VISA: (visaId: string): string => `/visa-management/${visaId}`,
 	EXPORT_VISA: '/visa-management/export'
 };
+export const OFFER_SETTINGS_API = {
+	OFFER_LETTERS_LIST: '/offer-letters?limit=12&sort=created_at:desc&',
+	OFFER_LETTERS_UPDATE: (id: string) => `/offer-letters/${id}`,
+	OFFER_LETTERS_DELETE: ({
+		docId,
+		deleted
+	}: {
+		docId: string;
+		deleted: boolean;
+	}) => `/offer-letters/${docId}?_restore=${deleted}`,
+	OFFER_LETTERS_CREATE: `/offer-letters`
+} as const;

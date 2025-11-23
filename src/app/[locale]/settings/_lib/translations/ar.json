@@ -439,5 +439,27 @@
 		"close": "اغلاق",
 		"field_should_be_later_than_matched_field": "يجب أن تكون القيمة الدنيا {field}",
 		"submit": "إرسال"
-	}
+	},
+  "offer_letter": {
+    "created_on": "أُنشى في ",
+    "create_new": "إنشاء جديد",
+    "delete_title": "حذف",
+    "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+    "deleted_doc_success_body": "تم حذف {docName} بنجاح",
+    "preview": "معاينة",
+    "close": "إغلاق",
+    "restore_title": "استرجاع",
+    "restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
+    "restored_doc_success_body": "تم استرجاع {docName} بنجاح",
+    "cancel": "إلغاء",
+    "submit": "إرسال",
+    "save": "حفظ",
+    "update": "تحديث",
+    "list_of_variables": "قائمة المتغيرات",
+    "name": "اسم مستند التوجيه",
+    "enter": "ادخل",
+    "doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
+    "doc_created_successfully": "تم اضافة مستند توجيه بنجاح"
+
+  }
 }
