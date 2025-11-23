@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {IUsersBadgesModalProps} from '@users/_lib/models/users-list.interface';
-import {useAdminUserListCardBadges} from '@users/_lib/hooks/use-admin-user-card-badge';
+import {useBadges} from '@/app/[locale]/(users)/_lib/hooks/use-badge';
 
 const UsersBadgesModal = ({
 	title,
@@ -19,7 +19,7 @@ const UsersBadgesModal = ({
 		openViewDetails,
 		closeViewDetails,
 		showViewDetailsModal
-	} = useAdminUserListCardBadges({data});
+	} = useBadges({data});
 
 	return (
 		<>

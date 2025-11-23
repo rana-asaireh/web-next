@@ -20,21 +20,6 @@ export interface IUserActionsHookResult {
 	};
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 }
-
-export interface IUseUsersListCardBadgesOptions {
-	data: IRole[];
-}
-
-export interface IUseUsersListCardBadgesReturn {
-	showViewDetailsModal: boolean;
-	openViewDetails: () => void;
-	closeViewDetails: () => void;
-	data: IRole[];
-	dataToDisplay: IRole[];
-	hasMore: boolean;
-	getChipTitle: (chipData: IRole) => string;
-}
-
 export interface IUserBadgeItemProps {
 	item: IRole;
 	isRenderedInModal?: boolean;

@@ -107,3 +107,17 @@ export interface IUserLightData
 	completed?: boolean;
 	rememberMe?: boolean;
 }
+
+export interface IUseBadgesOptions {
+	data: IRole[];
+}
+
+export interface IUseBadgesReturn {
+	showViewDetailsModal: boolean;
+	openViewDetails: () => void;
+	closeViewDetails: () => void;
+	data: IRole[];
+	dataToDisplay: IRole[];
+	hasMore: boolean;
+	getChipTitle: (chipData: IRole) => string;
+}
