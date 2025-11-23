@@ -42,7 +42,7 @@ export const AdminAccessRequestsCard = ({
 							label={fullNameAndEmail}
 							disabled={!fullNameAndEmail}
 						>
-							<Text fw={500} truncate={true} lineClamp={1}>
+							<Text fw="bold" truncate={true} lineClamp={1}>
 								{fullNameAndEmail}
 							</Text>
 						</Tooltip>

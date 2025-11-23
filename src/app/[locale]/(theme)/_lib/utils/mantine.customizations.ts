@@ -184,7 +184,7 @@ export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
 			label: {
-				fontWeight: 'normal',
+				fontWeight: '500',
 				fontSize: fontSizes.md,
 				color: '#000'
 			},
