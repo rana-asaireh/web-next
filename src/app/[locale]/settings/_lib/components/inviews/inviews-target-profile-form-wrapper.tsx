@@ -6,7 +6,7 @@ import {Box, Card, Divider, Flex, Stack, Text} from '@mantine/core';
 import InviewsTargetProfileCultureFitList from '@settings/_lib/components/inviews/inviews-target-profile-culture-fit-list';
 import InviewsTargetProfileSubmitForm from '@settings/_lib/components/inviews/inviews-target-profile-submit-form';
 import {useTranslations} from 'next-intl';
-import {KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import useInviewsTargetProfilesActions from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-actions';
 import {FormProvider} from 'react-hook-form';
 import {useTargetProfileTypes} from '@settings/_lib/hooks/inviews/use-target-profile-types';
@@ -19,6 +19,7 @@ import {useInviewsTargetProfilesSync} from '@settings/_lib/hooks/inviews/use-inv
 import {useInviewsTargetProfilesForm} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
@@ -146,28 +147,26 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 							)}
 
 							<Flex justify="flex-end" p="lg">
-								<Box w="13%">
-									<KbProtected
-										requiredPermissions={
-											targetProfileData
-												? SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
-													.requiredPermissions
-												: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-													.requiredPermissions
-										}
-									>
-										<KbButton
-											schema={{
-												label: targetProfileData
-													? t('update')
-													: t('submit'),
-												type: 'submit',
-												radius: 'md',
-												loading: submitLoading
-											}}
-										/>
-									</KbProtected>
-								</Box>
+								<KbProtected
+									requiredPermissions={
+										targetProfileData
+											? SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
+												.requiredPermissions
+											: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
+												.requiredPermissions
+									}
+								>
+									<KbSubmitFormButton
+										buttonSchema={{
+											label: targetProfileData
+												? t('update')
+												: t('submit'),
+											type: 'submit',
+											radius: 'md',
+											loading: submitLoading
+										}}
+									/>
+								</KbProtected>
 							</Flex>
 						</Stack>
 					</form>
