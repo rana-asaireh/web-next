@@ -198,7 +198,11 @@ const CountriesLookupWrapper = ({
 					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
-					title={createModalTitle}
+					title={
+						selectedLookupValue === COUNTRIES_LOOKUP_KEY
+							? 'country'
+							: createModalTitle
+					}
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
