@@ -32,8 +32,8 @@ export const KbSubmitFormButton = ({
 }): ReactNode => {
 	return (
 		<Box
-			w={{xs: '100%', md: '20%'}}
-			maw={{xs: '100%', md: '200px'}}
+			w={{base: '100%', md: '20%'}}
+			maw={{base: '100%', md: '150px'}}
 			{...wrapperSchema}
 		>
 			<KbButton schema={buttonSchema} />
