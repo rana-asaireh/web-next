@@ -1,0 +1,58 @@
+import {KbButton} from '@bloovo/web-core/ui';
+import {Box, Flex} from '@mantine/core';
+import React from 'react';
+import {
+	getAddNewUsersListButtonSchema,
+	getDownloadTemplateButtonSchema,
+	getExportToExcelButtonSchema,
+	getImportUsersButtonSchema
+} from '@users/_lib/utils/admin-users-list-settings-schema';
+import {useScreen} from '@bloovo/web-core/hooks';
+import {useTranslations} from 'next-intl';
+
+const AdminUsersListHeaderButtons = (): React.ReactNode => {
+	const {isMediumScreen} = useScreen();
+	const t = useTranslations('users_list');
+
+	return (
+		<Flex
+			gap={{base: 'md', sm: 'sm'}}
+			align="center"
+			direction={{base: 'column', md: 'row'}}
+			justify="space-between"
+			w="100%"
+		>
+			<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+				<KbButton
+					schema={getImportUsersButtonSchema({
+						t,
+						fullWidth: isMediumScreen
+					})}
+				/>
+			</Box>
+
+			<KbButton
+				schema={getDownloadTemplateButtonSchema({
+					t,
+					fullWidth: isMediumScreen
+				})}
+			/>
+			<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+				<KbButton
+					schema={getExportToExcelButtonSchema({
+						t,
+						fullWidth: isMediumScreen
+					})}
+				/>
+			</Box>
+			<KbButton
+				schema={getAddNewUsersListButtonSchema({
+					t,
+					fullWidth: isMediumScreen
+				})}
+			/>
+		</Flex>
+	);
+};
+
+export default AdminUsersListHeaderButtons;

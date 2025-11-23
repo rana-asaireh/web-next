@@ -1,0 +1,38 @@
+import {Errors} from '@bloovo/web-core/models';
+import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IAdminUserData, IRole} from './user-data.interface';
+
+export interface ISettingsUsersListResponse extends IElasticResponse {
+	docs: IAdminUserData[];
+}
+
+export interface IUseUsersList {
+	settingsUsersListData: ISettingsUsersListResponse | undefined;
+	isLoadingSettingsUsersList: boolean;
+	settingsUsersListError: Errors | null;
+}
+
+export interface IUserActionsHookResult {
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
+}
+export interface IUserBadgeItemProps {
+	item: IRole;
+	isRenderedInModal?: boolean;
+}
+
+export interface IUsersListBadgesProps {
+	data: IRole[];
+	modalTitle: string;
+}
+
+export interface IUsersListBadgesSectionProps {
+	title: string;
+	data: IRole[];
+	modalTitle: string;
+	noDataAvailableMessage: string;
+}

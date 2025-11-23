@@ -34,7 +34,7 @@ export const DYNAMIC_DOCUMENTS_ROUTES = {
 
 export const USERS_SETTINGS_ROUTES = {
 	USER_ROLES: '/admin/roles',
-	USERS_LIST: '/admin/users/list',
+	USERS_LIST: '/settings/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
 	USERS_GROUP: '/settings/users/users-group',

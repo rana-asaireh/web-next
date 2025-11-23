@@ -55,3 +55,9 @@ export const ADMIN_USERS_APIS = {
 		status?: string;
 	}): string => `/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`
 };
+
+export const USERS_APIS = {
+	GET_USERS_LIST: '/admins',
+	GET_USERS_ROLES: '/roles?sort=fixed:-1',
+	GET_ORG_STRUCTURES: '/org-structures/current-user'
+};

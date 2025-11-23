@@ -746,6 +746,17 @@
                     "name": "Job Vacancy Requisition"
                 }
             }
-        }
+        },
+		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "Users List"
+				},
+				"EN": {
+					"name": "قائمة المستخدمين"
+				}
+			}
+		}
 	]
 }

@@ -50,6 +50,7 @@ import {isAllowedToAccessFaceToFaceInterviewList} from '@settings/(main-layout-w
 import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/update/[id]/_guard/guard';
 import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -135,5 +136,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateQuestionBuilder({user}),
 	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
-		isAllowedToAccessQuestionBuilderList({user})
+		isAllowedToAccessQuestionBuilderList({user}),
+	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessUserList({user})
 };
