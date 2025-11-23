@@ -7,8 +7,11 @@ import GrantedUsersList from '@users/_lib/components/granted-users/granted-users
 import {Box} from '@mantine/core';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
+import {useLocale} from 'next-intl';
+import {getGrantedUsersFilterSchema} from '@users/_lib/utils/granted-users-schema';
 
 const GrantedUsersPage = (): ReactNode => {
+	const locale = useLocale();
 	const {
 		grantedUsersListData,
 		isLoadingGrantedUsersList,
@@ -26,6 +29,10 @@ const GrantedUsersPage = (): ReactNode => {
 					/>
 				</Box>
 			}
+			filterSchemaProps={{
+				filterSchema: getGrantedUsersFilterSchema({locale}),
+				apiLink: USERS_APIS.GET_GRANTED_USERS_LIST
+			}}
 			isLoading={isLoadingGrantedUsersList}
 			page={page}
 			pages={totalPages}

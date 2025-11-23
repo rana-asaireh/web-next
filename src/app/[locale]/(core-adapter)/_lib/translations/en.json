@@ -106,7 +106,9 @@
 		"module": "Module",
 		"date_from": "Date from",
 		"date_to": "Date to",
-		"action_type": "Action Type"
+		"action_type": "Action Type",
+		"role": "Role",
+		"organization_structure": "Organization Structure"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
