@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {useFieldArray, UseFormReturn} from 'react-hook-form';
 import {useDebouncedCallback} from '@mantine/hooks';
 import {
+	IAssessment,
 	IAssessmentFormData,
 	IAssessmentFormPayload,
 	IUseAssessmentBuilderFormReturn
@@ -17,27 +18,49 @@ import {ASSESSMENT_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constan
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {useAssessmentBuilderActions} from './use-assessment-builder-actions';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {getAssessmentBuilderValidationsSchema} from '@settings/_lib/utils/assessment-builder/assessment-builder-schema';
 
 /**
  * useAssessmentBuilderForm
  * Custom hook for managing assessment builder form logic with dynamic field arrays.
  */
 export const useAssessmentBuilderForm = ({
-	methods,
-	assessmentBuilderId = ''
+	assessmentData
 }: {
+	assessmentData?: IAssessment;
+}): IUseAssessmentBuilderFormReturn & {
 	methods: UseFormReturn<IAssessmentFormData>;
-	assessmentBuilderId?: string;
-}): IUseAssessmentBuilderFormReturn => {
-	const {fields, append, remove} = useFieldArray({
-		control: methods?.control,
-		name: 'questions'
-	});
-	const [isLoading, setIsLoading] = useState(false);
+} => {
 	const t = useTranslations('assessment_builder');
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const {assessmentBuilderActions} = useAssessmentBuilderActions();
+
+	const defaultFormValues: IAssessmentFormData = assessmentData
+		? assessmentData
+		: {
+			questions: [
+				{
+					input_definition: {
+						type: InputBuilderTypes.SINGLE_CHOICES
+					}
+				}
+			]
+		};
+
+	const methods = useZodForm<IAssessmentFormData>({
+		inputSchema: getAssessmentBuilderValidationsSchema({t}),
+		defaultValues: defaultFormValues,
+		shouldUnregister: true
+	});
+
+	const {fields, append, remove} = useFieldArray({
+		control: methods?.control,
+		name: 'questions'
+	});
+
+	const [isLoading, setIsLoading] = useState(false);
 
 	// Handle adding new question with assessment-specific default values
 	const addNewQuestion = useDebouncedCallback(() => {
@@ -55,6 +78,7 @@ export const useAssessmentBuilderForm = ({
 	}) => {
 		resetErrors();
 		setIsLoading(true);
+		const assessmentBuilderId = assessmentData?._id;
 		const isUpdateMode = !!assessmentBuilderId;
 		try {
 			const actions = assessmentBuilderActions({id: assessmentBuilderId});
@@ -87,6 +111,7 @@ export const useAssessmentBuilderForm = ({
 		questionsFields: fields,
 		isLoading,
 		handleSubmit,
-		removeForm: remove
+		removeForm: remove,
+		methods
 	};
 };

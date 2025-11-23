@@ -5,7 +5,7 @@ import AssessmentBuilderForm from '@settings/_lib/components/assessment-builder/
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ASSESSMENT_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {IAssessment} from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
-import {Skeleton} from '@mantine/core';
+import AssessmentBuilderFormLoading from '@settings/_lib/components/assessment-builder/assessment-builder-form-loading';
 
 const AssessmentBuilderUpdatePage = ({
 	params
@@ -20,7 +20,7 @@ const AssessmentBuilderUpdatePage = ({
 	});
 
 	if (!assessmentData) {
-		return <Skeleton height={400} />;
+		return <AssessmentBuilderFormLoading />;
 	}
 
 	return <AssessmentBuilderForm assessmentData={assessmentData} />;

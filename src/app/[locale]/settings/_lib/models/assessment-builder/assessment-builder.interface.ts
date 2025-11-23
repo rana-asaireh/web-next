@@ -29,8 +29,8 @@ export interface IAssessmentQuestion {
 // API structure - what comes from/goes to the backend
 export interface IAssessmentAnswer {
 	_id?: string;
-	value: string;
-	is_correct_answer: boolean;
+	option: string;
+	with_checkbox: boolean;
 }
 
 // Form structure - what react-hook-form uses internally
