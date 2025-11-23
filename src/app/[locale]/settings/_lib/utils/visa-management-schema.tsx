@@ -176,7 +176,7 @@ export const getVisaManagementFormSchema = ({
 		direction: 'column',
 		resize: 'vertical',
 		autosize: true,
-		minRows: 3
+		minRows: 2
 	}
 ];
 

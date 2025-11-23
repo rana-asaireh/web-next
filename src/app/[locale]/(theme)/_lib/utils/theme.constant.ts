@@ -197,6 +197,57 @@ export const modalVariables = {
 	}
 };
 
+// Add this after the inputVariables object
+export const textareaVariables: {
+	[key: string]: () => IInputVars;
+} = {
+	[BREAK_POINTS.XS]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.XS],
+				'--input-padding': 'calc(1.63rem / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.SM]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.SM],
+				'--input-padding': 'calc(1.7rem / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.MD]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.MD],
+				'--input-padding': 'calc(2.2rem / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.MD],
+				'--input-padding': 'calc(2.7rem / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.XL]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.XL],
+				'--input-padding': 'calc(3rem / 3)'
+			}
+		};
+	}
+};
+
 // Misc colors matching with legacy gray colors
 export const miscColors = [
 	'#fcfbfd', //$gray-100
