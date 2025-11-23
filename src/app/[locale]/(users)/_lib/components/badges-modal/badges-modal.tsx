@@ -2,17 +2,16 @@ import React from 'react';
 import {Box, Flex, useMantineTheme} from '@mantine/core';
 import {IconDots} from '@tabler/icons-react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useTranslations} from 'next-intl';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
-import {IUsersBadgesModalProps} from '@users/_lib/models/users-list.interface';
-import {useBadges} from '@/app/[locale]/(users)/_lib/hooks/use-badge';
+import {useBadges} from '@users/_lib/hooks/use-badge';
+import {IBadgesModalProps} from '@users/_lib/models/user-data.interface';
 
-const UsersBadgesModal = ({
+const BadgesModal = ({
 	title,
-	data
-}: IUsersBadgesModalProps): React.ReactElement => {
-	const t = useTranslations('users_list');
+	data,
+	t
+}: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
 	const {
 		getChipTitle,
@@ -60,4 +59,4 @@ const UsersBadgesModal = ({
 	);
 };
 
-export default UsersBadgesModal;
+export default BadgesModal;

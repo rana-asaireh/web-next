@@ -5,6 +5,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export interface IUserData {
 	_id: string;
@@ -120,4 +121,10 @@ export interface IUseBadgesReturn {
 	dataToDisplay: IRole[];
 	hasMore: boolean;
 	getChipTitle: (chipData: IRole) => string;
+}
+
+export interface IBadgesModalProps {
+	title: string;
+	data: IRole[];
+	t: ITranslateFunction;
 }

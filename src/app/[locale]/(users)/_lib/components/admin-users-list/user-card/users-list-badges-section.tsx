@@ -3,8 +3,9 @@ import {Box, Flex, Stack, Text} from '@mantine/core';
 import {IUsersListBadgesSectionProps} from '@users/_lib/models/users-list.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
-import {useBadges} from '@/app/[locale]/(users)/_lib/hooks/use-badge';
-import UsersBadgesModal from '@/app/[locale]/(users)/_lib/components/users-badges-modal/users-badges-modal';
+import {useBadges} from '@users/_lib/hooks/use-badge';
+import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
+import {useTranslations} from 'next-intl';
 
 const UsersListBadgesSection = ({
 	title,
@@ -12,6 +13,7 @@ const UsersListBadgesSection = ({
 	modalTitle,
 	noDataAvailableMessage
 }: IUsersListBadgesSectionProps): ReactNode => {
+	const t = useTranslations('users_list');
 	const {dataToDisplay, hasMore, getChipTitle} = useBadges({
 		data
 	});
@@ -35,7 +37,7 @@ const UsersListBadgesSection = ({
 							/>
 						))}
 						{hasMore && (
-							<UsersBadgesModal title={modalTitle} data={data} />
+							<BadgesModal title={modalTitle} data={data} t={t} />
 						)}
 					</Flex>
 				)}

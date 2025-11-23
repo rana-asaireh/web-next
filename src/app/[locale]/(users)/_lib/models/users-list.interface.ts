@@ -25,11 +25,6 @@ export interface IUserBadgeItemProps {
 	isRenderedInModal?: boolean;
 }
 
-export interface IUsersBadgesModalProps {
-	title: string;
-	data: IRole[];
-}
-
 export interface IUsersListBadgesProps {
 	data: IRole[];
 	modalTitle: string;
