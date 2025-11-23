@@ -1147,6 +1147,27 @@
 		"updated_successfully_message": "Updated Successfully!",
 		"failed_to_update_message": "Update Failed"
 	},
+	"interview_customizing_fields": {
+		"interview_customizing_fields": "Interview Extra Fields",
+		"create_new_interview_extra_field": "Create New Interview Extra Field",
+		"update_interview_extra_field": "Update Interview Extra Field",
+		"add_new_field": "Add New Field",
+		"create": "Create",
+		"update": "Update",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"field_restored_successfully": "Interview extra field restored successfully",
+		"field_deleted_successfully": "Interview extra field deleted successfully",
+		"field_added_successfully": "Interview extra field added successfully",
+		"field_updated_successfully": "Interview extra field updated successfully",
+		"interview_extra_field_created_successfully": "Interview extra field created successfully",
+		"interview_extra_field_updated_successfully": "Interview extra field updated successfully",
+		"restore_value_success": "{value} restored successfully",
+		"delete_value_success": "{value} deleted successfully",
+		"add_new_button": "Create New"
+	},
 	"question_builder": {
 		"edit_question_builder":"Edit Job Questionnaire",
 		"create_question_builder":"Create New Job Questionnaire",

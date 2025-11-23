@@ -276,6 +276,17 @@
             }
 		},
 		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
+				}
+			}
+		},
+		{
 			"key": "question_builder",
 			"translations": {
 				"AR": {

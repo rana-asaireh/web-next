@@ -4,7 +4,6 @@ import {
 	USERS_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
@@ -15,7 +14,8 @@ import {
 	JOB_EXTRA_FIELDS_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
-	QUESTION_BUILDER_ROUTES
+	QUESTION_BUILDER_ROUTES,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -46,6 +46,7 @@ import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permi
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '../permissions/settings.job-post-extra-fields.permissions';
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
+import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -290,9 +291,13 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('interview_fields'),
-					route: EXTRA_FIELDS_ROUTES.INTERVIEW_FORM,
-					routesToActivate: [EXTRA_FIELDS_ROUTES.INTERVIEW_FORM],
-					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFieldSettingsPage()
+					route: getRouteWithLocale({
+						route: INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
+					}),
+					routesToActivate: [
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
+					],
+					...INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS.canViewInterviewSettingsCustomizingFieldsList()
 				},
 				{
 					label: t('face_to_face_interview'),

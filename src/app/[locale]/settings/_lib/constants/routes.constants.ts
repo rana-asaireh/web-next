@@ -172,3 +172,11 @@ export const INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES = {
 	CREATE: '/settings/interview-settings/face-to-face-interview/create',
 	UPDATE: '/settings/interview-settings/face-to-face-interview/update/[id]'
 };
+export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
+	CREATE_INTERVIEW_EXTRA_FIELDS:
+		'/settings/interview-settings/customizing-interview-fields/create',
+	UPDATE_INTERVIEW_EXTRA_FIELDS:
+		'/settings/interview-settings/customizing-interview-fields/update/[id]',
+	LIST_INTERVIEW_EXTRA_FIELDS:
+		'/settings/interview-settings/customizing-interview-fields'
+};

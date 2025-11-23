@@ -12,7 +12,8 @@ import {
 	JOB_EXTRA_FIELDS_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
-	QUESTION_BUILDER_ROUTES
+	QUESTION_BUILDER_ROUTES,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -51,6 +52,9 @@ import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout
 import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
 import {isAllowedToAccessUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
+import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/_guard/guard';
+import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
+import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -138,5 +142,14 @@ export const SETTINGS_GUARDS: IGuards = {
 	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessQuestionBuilderList({user}),
 	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) =>
-		isAllowedToAccessUserList({user})
+		isAllowedToAccessUserList({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]:
+		(user: IUserFullData) =>
+			isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]:
+		(user: IUserFullData) =>
+			isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]:
+		(user: IUserFullData) =>
+			isAllowedToAccessInterviewSettingsCreateCustomizingField({user})
 };

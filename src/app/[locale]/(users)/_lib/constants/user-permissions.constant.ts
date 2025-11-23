@@ -400,7 +400,6 @@ export const USER_PERMISSIONS = {
 	EXTRA_FIELDS_CREATE: 'ExtraFields_create',
 	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
-	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST:
 		'faceToFaceInterviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE:
@@ -409,6 +408,10 @@ export const USER_PERMISSIONS = {
 		'faceToFaceInterviewExtraFields_update',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE:
 		'faceToFaceInterviewExtraFields_delete',
+	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
+	INTERVIEW_EXTRA_FIELDS_CREATE: 'interviewFormExtraFields_create',
+	INTERVIEW_EXTRA_FIELDS_UPDATE: 'interviewFormExtraFields_update',
+	INTERVIEW_EXTRA_FIELDS_DELETE: 'interviewFormExtraFields_delete',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',

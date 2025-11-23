@@ -305,3 +305,11 @@ export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
 	DELETE: (id: string, restore = false): string =>
 		`/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
 };
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string =>
+		`/extra-fields/interview-form/${id}?_restore=${restore}`
+};
