@@ -1,9 +1,42 @@
 'use client';
 
 import React, {ReactNode} from 'react';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {useGrantedUsers} from '@users/_lib/hooks/granted-users/use-granted-users';
+import GrantedUsersList from '@users/_lib/components/granted-users/granted-users-list/granted-users-list';
+import {Box} from '@mantine/core';
+import {USERS_APIS} from '@users/_lib/constants/apis';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 
 const GrantedUsersPage = (): ReactNode => {
-	return <h1>testing</h1>;
+	const {
+		grantedUsersListData,
+		isLoadingGrantedUsersList,
+		grantedUsersListError
+	} = useGrantedUsers();
+	const {page, totalPages, totalDocs} = grantedUsersListData || {};
+
+	return (
+		<KbPrimaryListLayout
+			headerSecondaryChildren={
+				<Box w="100%">
+					<DropdownStatusSearch
+						revalidateApiKey={USERS_APIS.GET_GRANTED_USERS_LIST}
+						name="status"
+					/>
+				</Box>
+			}
+			isLoading={isLoadingGrantedUsersList}
+			page={page}
+			pages={totalPages}
+			error={grantedUsersListError}
+			totalDocs={totalDocs}
+			numberOfRightActions={1}
+			searchCustomConfigs={{customSearchKey: 'name'}}
+		>
+			<GrantedUsersList usersListData={grantedUsersListData} />
+		</KbPrimaryListLayout>
+	);
 };
 
 export default GrantedUsersPage;

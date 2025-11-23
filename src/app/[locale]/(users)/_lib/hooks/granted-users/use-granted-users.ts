@@ -1,0 +1,29 @@
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {USERS_APIS} from '@users/_lib/constants/apis';
+import {useSearchParams} from 'next/navigation';
+import {
+	IGrantedUsersListResponse,
+	IUseGrantedUsers
+} from '@users/_lib/models/granted-users.interface';
+
+export const useGrantedUsers = (): IUseGrantedUsers => {
+	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	if (!params.get('status')) params.append('status', 'active');
+	const queryString = params.toString();
+
+	const {
+		data: grantedUsersListData,
+		error: grantedUsersListError,
+		isLoading: isLoadingGrantedUsersList
+	} = useKbFetch<IGrantedUsersListResponse>({
+		url: `${USERS_APIS.GET_GRANTED_USERS_LIST}&${queryString}`
+	});
+
+	return {
+		grantedUsersListData,
+		isLoadingGrantedUsersList,
+		grantedUsersListError
+	};
+};
