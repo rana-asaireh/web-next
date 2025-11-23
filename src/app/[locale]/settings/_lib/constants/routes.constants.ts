@@ -13,7 +13,8 @@ export const SETTINGS_ROUTES = {
 	AUDIT_LOG_SETTINGS: '/settings/audit-log',
 	USER_ROLES: '/settings/roles',
 	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security',
-	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition'
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	USER_ROLES_VIEW: '/settings/roles/view/[id]'
 };
 
 export const LOOKUPS = {

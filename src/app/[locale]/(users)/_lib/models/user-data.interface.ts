@@ -1,6 +1,7 @@
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export interface IUserData {
 	_id: string;
@@ -80,6 +81,7 @@ export interface IRole {
 	translations: ITranslations;
 	is_super?: boolean;
 	hidden: boolean;
+	type?: string;
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
@@ -99,4 +101,27 @@ export interface IUserLightData
 	> {
 	completed?: boolean;
 	rememberMe?: boolean;
+}
+
+export interface IUseBadgesOptions {
+	data: IRole[];
+}
+
+export interface IUseBadgesReturn {
+	showViewDetailsModal: boolean;
+	openViewDetails: () => void;
+	closeViewDetails: () => void;
+	data: IRole[];
+	dataToDisplay: IRole[];
+	hasMore: boolean;
+	getChipTitle: (chipData: IRole) => string;
+	handleRedirectToRoleView: (item: IRole) => void;
+	isRedirecting: boolean;
+}
+
+export interface IBadgesModalProps {
+	title: string;
+	data: IRole[];
+	t: ITranslateFunction;
+	isClickable: boolean;
 }
