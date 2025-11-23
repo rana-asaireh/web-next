@@ -32,7 +32,11 @@ const VisaManagementHeaderButtons = ({
 		>
 			<Box
 				flex={{base: 1, lg: 'initial'}}
-				w={{base: '100%', lg: 'auto'}}
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
 				miw="100"
 			>
 				<DropdownStatusSearch

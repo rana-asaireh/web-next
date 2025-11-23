@@ -121,10 +121,13 @@ export interface IUseBadgesReturn {
 	dataToDisplay: IRole[];
 	hasMore: boolean;
 	getChipTitle: (chipData: IRole) => string;
+	handleRedirectToRoleView: (item: IRole) => void;
+	isRedirecting: boolean;
 }
 
 export interface IBadgesModalProps {
 	title: string;
 	data: IRole[];
 	t: ITranslateFunction;
+	isClickable: boolean;
 }

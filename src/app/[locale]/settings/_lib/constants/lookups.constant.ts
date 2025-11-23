@@ -10,7 +10,8 @@ import {
 	getHospitalsSchema,
 	getLocationsSchema,
 	getJobPostCompanySchema,
-	getRejectionReasonsSchema
+	getRejectionReasonsSchema,
+	getCountriesSchema
 } from '../utils/lookups-schema';
 import DefaultLookupsListWrapper from '../components/lookups/default-lookups-list-wrapper/default-lookups-list-wrapper';
 import EducationalLevelsListWrapper from '../components/lookups/educational-levels-list-wrapper/educational-levels-list-wrapper';
@@ -51,6 +52,13 @@ const SHARED_LOOKUPS = {
 	},
 	[COMMON_LOOKUPS_FIELDS.COUNTRIES_AND_CITIES]: {
 		name: COMMON_LOOKUPS_FIELDS.COUNTRIES_AND_CITIES,
+		translationKey: 'country',
+		permissionsKey: 'countries',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getCountriesSchema
+	},
+	cities: {
+		name: 'cities',
 		translationKey: 'country',
 		permissionsKey: 'countries',
 		...SHARED_LOOKUPS_COMPONENTS,
@@ -197,6 +205,7 @@ const JOB_POST_SPECIAL = {
 	'contract-periods': {
 		name: 'contract-periods',
 		translationKey: 'contract_periods',
+		permissionsKey: 'contract_period',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},

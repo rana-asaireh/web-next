@@ -22,7 +22,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 			isVisible:
 				delegation_feature ||
 				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 					userPermissions: user.permissions || []
 				})
 		};
@@ -39,7 +39,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		};
 	},
 	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
+		requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST]
 	}),
 	//users list permissions
 	canViewAdminUsersListPage: (): IKbProtectedItem => ({

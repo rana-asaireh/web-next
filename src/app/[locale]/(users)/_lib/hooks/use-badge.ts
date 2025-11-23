@@ -1,12 +1,15 @@
-import {useMemo} from 'react';
+import {useMemo, useTransition} from 'react';
 import {useLocale} from 'next-intl';
+import {useRouter} from 'next/navigation';
 import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {
 	IRole,
 	IUseBadgesOptions,
 	IUseBadgesReturn
 } from '@users/_lib/models/user-data.interface';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 /**
@@ -23,10 +26,12 @@ import {ITranslatedEntity} from '@bloovo/web-core/ui';
  */
 export const useBadges = ({data}: IUseBadgesOptions): IUseBadgesReturn => {
 	const locale = useLocale();
+	const router = useRouter();
 	const [
 		showViewDetailsModal,
 		{open: openViewDetails, close: closeViewDetails}
 	] = useDisclosure(false);
+	const [isRedirecting, startTransition] = useTransition();
 
 	/**
 	 * Derives a display title for a badge chip with locale awareness.
@@ -53,6 +58,29 @@ export const useBadges = ({data}: IUseBadgesOptions): IUseBadgesReturn => {
 	const dataToDisplay = useMemo(() => data.slice(0, 3), [data]);
 	const hasMore = useMemo(() => data.length > 3, [data.length]);
 
+	/**
+	 * Redirects to the role view page if the badge item is not fixed.
+	 *
+	 * @param item - The badge item to redirect to.
+	 */
+	const handleRedirectToRoleView = (item: IRole) => {
+		if (!isRedirecting) {
+			const roleId = item._id;
+			if (roleId) {
+				startTransition(() => {
+					const url = SETTINGS_ROUTES.USER_ROLES_VIEW.replace(
+						'[id]',
+						roleId as string
+					);
+					const redirectTo = getRouteWithLocale({
+						route: url
+					});
+					router.push(redirectTo);
+				});
+			}
+		}
+	};
+
 	return {
 		showViewDetailsModal,
 		openViewDetails,
@@ -60,6 +88,8 @@ export const useBadges = ({data}: IUseBadgesOptions): IUseBadgesReturn => {
 		data,
 		dataToDisplay,
 		hasMore,
-		getChipTitle
+		getChipTitle,
+		handleRedirectToRoleView,
+		isRedirecting
 	};
 };
