@@ -37,24 +37,21 @@ const BadgesModal = ({
 				onCloseModal={closeViewDetails}
 			>
 				<Flex gap="sm" w="100%" wrap="wrap">
-					{data.map((badgeData) => (
+					{data.map((item) => (
 						<Box
-							key={badgeData._id}
+							key={item._id}
 							maw="100%"
 							style={{
 								flexGrow: 1
 							}}
 						>
 							<KbBadge
-								title={getChipTitle(badgeData)}
+								title={getChipTitle(item)}
 								type="primary"
 								w="100%"
 								onClick={
 									isClickable && handleRedirectToRoleView
-										? () =>
-											handleRedirectToRoleView(
-												badgeData
-											)
+										? () => handleRedirectToRoleView(item)
 										: undefined
 								}
 							/>

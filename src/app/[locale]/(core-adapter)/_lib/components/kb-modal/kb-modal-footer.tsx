@@ -81,6 +81,9 @@ export const KbModalFooter = (
 					variant: 'light'
 				}}
 				onClick={onCloseModal}
+				onMouseDown={(e) => {
+					e.preventDefault();
+				}}
 			/>
 			{!isInfoTypeModal &&
 				(hasPermission && isAllowedUserTypeToPerformAction ? (

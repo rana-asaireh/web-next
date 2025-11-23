@@ -12,7 +12,7 @@ import {
 	LookupsType,
 	LookupsValues
 } from './lookups.type';
-import {FieldValues} from 'react-hook-form';
+import {FieldValues, UseFormReset} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
@@ -99,6 +99,7 @@ export interface ILookup extends IKbListCardItem {
 	cc_stakeholders?: string[];
 	deleted?: boolean;
 	country_id?: string;
+	nationality_translations?: ITranslations;
 }
 
 export interface IFormattedLookupsFormPayload extends Partial<IBaseLookup> {
@@ -248,6 +249,7 @@ export interface IUseLookupValuesActionsProps {
 	normalizeValue?: LookupsValues;
 	t: ITranslateFunction;
 	close?: () => void;
+	reset?: UseFormReset<FieldValues>;
 }
 export interface ISharedLookupItemProps {
 	item: ILookup;

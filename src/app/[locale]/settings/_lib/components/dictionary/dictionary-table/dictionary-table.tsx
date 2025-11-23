@@ -1,60 +1,32 @@
-import {Box, Flex, Text} from '@mantine/core';
 import {getDictionaryTableHeadSchema} from '@settings/_lib/utils/dictionary-schema';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useTranslations} from 'next-intl';
-import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import {
-	KbBlockquoteMessage,
-	KbNoResultWrapper,
-	KbTable
-} from '@bloovo/web-core/ui';
+import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 
 const DictionaryTable = ({
-	queryString,
 	isLoading
 }: {
-	queryString: string;
 	isLoading: boolean;
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
-	const {errorDictionary, getDictionaryTableBodyData, dictionaryData} =
-		useDictionary();
-	const {pages, page, docs} = dictionaryData || {};
+	const {getDictionaryTableBodyData, dictionaryData} = useDictionary();
+	const {docs} = dictionaryData || {
+		docs: [],
+		page: 0,
+		totalPages: 0
+	};
 	const tableHead = getDictionaryTableHeadSchema({t});
 	const tableBody = getDictionaryTableBodyData({
 		data: docs || []
 	});
 
 	return (
-		<>
-			<KbTable
-				tableHead={tableHead}
-				tableRows={tableBody}
-				isLoading={isLoading}
-			/>
-			{!isLoading && !docs?.length && (
-				<Box h={{xs: '70vh'}} mt="-lg">
-					<KbNoResultWrapper />
-				</Box>
-			)}
-			{!!pages && !!page && (
-				<Flex justify="flex-end" mt="lg">
-					<KbPagination
-						page={page}
-						pages={pages}
-						queryString={queryString}
-					/>
-				</Flex>
-			)}
-			{errorDictionary?.message && (
-				<KbBlockquoteMessage>
-					<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-						{errorDictionary?.message}
-					</Text>
-				</KbBlockquoteMessage>
-			)}
-		</>
+		<KbTable
+			tableHead={tableHead}
+			tableRows={tableBody}
+			isLoading={isLoading}
+			layout="auto"
+		/>
 	);
 };
 

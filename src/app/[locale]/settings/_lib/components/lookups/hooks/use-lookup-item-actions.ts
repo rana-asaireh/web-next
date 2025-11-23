@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {
@@ -22,13 +22,15 @@ import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {Errors} from '@bloovo/web-core/models';
+import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 
 const useLookupItemActions = ({
 	item,
 	schema,
 	normalizeValue,
 	t,
-	close
+	close,
+	reset
 }: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
 	const {lookupType, lookupValue} =
 		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
@@ -36,6 +38,16 @@ const useLookupItemActions = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const isJobPostLookup = lookupType === 'job_post';
+
+	useEffect(() => {
+		if (item) {
+			reset?.({
+				...item,
+				_id: item._id,
+				show_on_map: item.show_on_map ? [SHOW_ON_MAP_KEY] : []
+			});
+		}
+	}, [item]);
 
 	const addItem = async ({
 		fieldData

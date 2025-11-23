@@ -4,12 +4,12 @@ import {useRouter} from 'next/navigation';
 import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	IRole,
 	IUseBadgesOptions,
 	IUseBadgesReturn
 } from '@users/_lib/models/user-data.interface';
+import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 /**

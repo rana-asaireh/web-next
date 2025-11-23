@@ -27,6 +27,35 @@ export const CURRENT_USER_APIS = {
 		`/users/${userId}/logout-user-session`
 };
 
+export const USERS_GROUP_APIS = {
+	CREATE_USERS_GROUP: '/admin-groups',
+	GET_USERS_GROUP: ({queryString}: {queryString?: string}): string =>
+		`/admin-groups${queryString ? `?${queryString}` : ''}`,
+	UPDATE_USERS_GROUP: ({userId}: {userId?: string}): string =>
+		`/admin-groups/${userId}`,
+	DELETE_USERS_GROUP: ({
+		userId,
+		isRestore = false
+	}: {
+		userId: string;
+		isRestore?: boolean;
+	}): string => `/admin-groups/${userId}?_restore=${isRestore}`
+};
+
+export const USER_ROLES_APIS = {
+	GET_INTERVIEWER_ROLE: '/roles?fixed=true&name=interviewer'
+};
+
+export const ADMIN_USERS_APIS = {
+	GET_USERS_BY_ROLE: ({
+		roleId,
+		status = 'active'
+	}: {
+		roleId?: string;
+		status?: string;
+	}): string => `/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`
+};
+
 export const USERS_APIS = {
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',

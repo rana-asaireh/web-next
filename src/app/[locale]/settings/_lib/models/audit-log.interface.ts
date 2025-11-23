@@ -1,0 +1,118 @@
+import {ITranslateFunction, IUseKbFetchResponse} from '@bloovo/web-core/models';
+import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
+
+export interface IAuditLogUser {
+	_id: string;
+	full_name: string;
+	email: string;
+	type: string;
+	login_count?: number;
+	last_login_date?: string;
+	multi_factor_authentication_enabled?: boolean;
+}
+
+export interface IAuditLogChanges {
+	before: {[key: string]: string | Date | boolean | number | undefined};
+	after: {[key: string]: string | Date | boolean | number | undefined};
+}
+
+export interface ILogChangeItem {
+	mode: 'added' | 'removed' | 'modified';
+	key: string;
+	indexes: string[] | undefined;
+	before: string | Date | boolean | number | undefined | null;
+	after: string | Date | boolean | number | undefined | null;
+}
+
+export interface IAuditLog {
+	_id: string;
+	object_name: string;
+	object_id: string;
+	report_name?: string;
+	report_file?: string;
+	changes: IAuditLogChanges;
+	user: IAuditLogUser;
+	operation: 'CREATE' | 'UPDATE' | 'DELETE' | 'RESTORE' | 'EXPORT';
+	ip: string;
+	created_at: Date;
+	summary?: string;
+}
+
+export interface IUseAuditLogTable {
+	tableHead: IKbTableHead;
+	tableRows: IKbTableBodyRow;
+}
+
+export interface IUseAuditLogModalChanges {
+	selectedAuditLog: IAuditLog | null;
+	isModalOpen: boolean;
+	isLoading: boolean;
+	openModal: (auditLog: IAuditLog) => void;
+	closeModal: () => void;
+	auditLogWithChanges: IAuditLog | null;
+	handleViewChanges: (auditLog: IAuditLog) => void;
+	setOpened: (opened: boolean) => void;
+}
+
+export interface IUseAuditLogTableProps {
+	data?: IAuditLog[];
+}
+
+export interface IUseAuditLogsWithPagination
+	extends IUseKbFetchResponse<IAuditLog[]> {
+	handleNextPage: () => void;
+	handlePrevPage: () => void;
+	canGoNext: boolean;
+	canGoPrev: boolean;
+	totalDocs: number;
+}
+export interface IAuditLogChangesBodyProps {
+	isLoading: boolean;
+	modelChanges: ILogChangeItem[];
+}
+
+export interface IAuditLogChangesModalContentProps {
+	modelChanges: ILogChangeItem[];
+}
+
+export interface IAuditLogChangesModalProps {
+	opened: boolean;
+	onClose: () => void;
+	auditLog: IAuditLog | null;
+	isLoading?: boolean;
+	setOpened: (opened: boolean) => void;
+}
+
+export interface IAuditLogPaginationProps {
+	isLoading: boolean;
+	canGoNext: boolean;
+	canGoPrev: boolean;
+	onNext: () => void;
+	onPrev: () => void;
+}
+
+export interface IAuditLogTableProps {
+	data?: IAuditLog[];
+	isLoading?: boolean;
+}
+
+export type AuditLogFieldValue =
+	| string
+	| Date
+	| boolean
+	| number
+	| undefined
+	| null;
+
+export interface IAuditLogChangeMaps {
+	before: {[key: string]: AuditLogFieldValue};
+	after: {[key: string]: AuditLogFieldValue};
+}
+
+export type AuditLogChangeMode = 'added' | 'removed' | 'modified' | 'skip';
+
+export interface IGetAuditLogTableRowSchemaProps {
+	auditLogs: IAuditLog[];
+	t: ITranslateFunction;
+	locale: string;
+}

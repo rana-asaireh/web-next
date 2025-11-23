@@ -58,7 +58,8 @@ const VisaManagementActions = ({
 								submitLabel: t('submit')
 							}}
 						/>
-					)
+					),
+					titleSize: 'lg'
 				}}
 			/>
 			{showViewButton && (
