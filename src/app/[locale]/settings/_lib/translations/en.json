@@ -78,6 +78,30 @@
 		"enter": "Enter",
 		"updated_successfully": "Updated Successfully"
 	},
+	"access_requests": {
+		"accept": "Accept",
+		"decline": "Decline",
+		"reject": "Reject",
+		"accepted": "Accepted",
+		"declined": "Declined",
+		"rejected": "Rejected",
+		"pending": "Pending",
+		"created_on": "Created On",
+		"cancel": "Cancel",
+		"yes": "Yes",
+		"no": "No",
+		"confirmation": "Confirmation",
+		"reject_title_modal": "Are you sure you want to reject this admin request?",
+		"accept_title_modal": "Are you sure you want to accept this admin request?",
+		"enter": "Enter",
+		"reason": "Reason",
+		"select": "Select",
+		"roles": "Roles",
+		"all": "All",
+		"access_requests": "Admin Access Request",
+		"admin_access_request_accepted": "Admin access request accepted successfully!",
+		"admin_access_request_rejected": "Admin access request rejected successfully!"
+	},
 	"lookups": {
 		"add_new_button": "Create New",
 		"deleted": "Deleted",
@@ -293,10 +317,10 @@
 		"failed_login": "Failed Login",
 		"update_password": "Update Password",
 		"addres_ip": "IP Address",
-		"select_placeholder":"Select",
+		"select_placeholder": "Select",
 		"disabled": "Disabled",
 		"enabled": "Enabled"
-	  },
+	},
 	"reminders": {
 		"created_on": "Created On",
 		"create_new": "Create New",
@@ -1104,7 +1128,7 @@
 		"un_banned_updated_successfully": "Candidate was successfully unbanned",
 		"cancel": "Close",
 		"submit": "submit"
-    },
+	},
 	"exportable_fields": {
 		"job_post_exportable_fields": "Job Post Exportable Fields",
 		"job_application_exportable_fields": "Job Application Exportable Fields",

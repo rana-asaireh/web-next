@@ -192,13 +192,17 @@ const CountriesLookupWrapper = ({
 				)}
 			</SimpleGrid>
 
-			{AddLookupFormComponent && isAddLookupModalShown && (
+			{AddLookupFormComponent && (
 				<AddLookupFormComponent
 					t={countriesTranslations}
 					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
-					title={createModalTitle}
+					title={
+						selectedLookupValue === COUNTRIES_LOOKUP_KEY
+							? 'country'
+							: createModalTitle
+					}
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
@@ -206,7 +210,7 @@ const CountriesLookupWrapper = ({
 				/>
 			)}
 
-			{EditLookupFormComponent && isEditLookupModalShown && (
+			{EditLookupFormComponent && (
 				<EditLookupFormComponent
 					t={countriesTranslations}
 					opened={isEditLookupModalShown}
