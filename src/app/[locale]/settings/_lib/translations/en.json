@@ -1146,5 +1146,19 @@
 		"include_selected": "Include Selected",
 		"updated_successfully_message": "Updated Successfully!",
 		"failed_to_update_message": "Update Failed"
+	},
+	"survey_builder_list": {
+		"create_new": "Create New",
+		"survey_builder": "Survey Builder",
+		"name": "Name",
+		"created_on": "Created On",
+		"delete_title": "Delete",
+		"restore_title": "Restore",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"delete_value_success": "{value} deleted successfully",
+		"restore_value_success": "{value} restored successfully",
+		"loading_failed_message": "Failed to load surveys",
+		"no_results": "No surveys found"
 	}
 }

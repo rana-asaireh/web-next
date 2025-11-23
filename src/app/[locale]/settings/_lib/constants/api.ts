@@ -271,3 +271,12 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
+
+export const SURVEY_BUILDER_API_LINKS = {
+	GET_ALL: '/survey',
+	CREATE: '/survey',
+	GET_BY_ID: (id: string): string => `/survey/${id}`,
+	UPDATE: (id: string): string => `/survey/${id}`,
+	DELETE: (id: string, restore = false): string =>
+		`/survey/${id}?_restore=${restore}`
+};

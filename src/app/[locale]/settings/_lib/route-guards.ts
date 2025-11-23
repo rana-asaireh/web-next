@@ -8,7 +8,8 @@ import {
 	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
-	USERS_SETTINGS_ROUTES
+	USERS_SETTINGS_ROUTES,
+	SURVEY_BUILDER_LIST_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -37,6 +38,9 @@ import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
+import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/_guards/guard';
+import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
+import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -95,5 +99,11 @@ export const SETTINGS_GUARDS: IGuards = {
 	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) =>
 		isAllowedToAccessExportableFieldsSettings({user}),
 	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
-		isAllowedToAccessExportableFieldsSettings({user})
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[SURVEY_BUILDER_LIST_ROUTES.LIST]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderList({user}),
+	[SURVEY_BUILDER_LIST_ROUTES.CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderCreate({user}),
+	[SURVEY_BUILDER_LIST_ROUTES.UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderUpdate({user})
 };

@@ -147,3 +147,9 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
+
+export const SURVEY_BUILDER_LIST_ROUTES = {
+	LIST: '/settings/survey-builder/list',
+	CREATE: '/settings/survey-builder/list/create',
+	UPDATE: '/settings/survey-builder/list/update/[id]'
+};

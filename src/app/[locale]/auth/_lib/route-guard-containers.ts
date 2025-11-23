@@ -8,6 +8,7 @@ import {IGuards} from './models/guard.interface';
 import {
 	DYNAMIC_DOCUMENTS_ROUTES,
 	SETTINGS_ROUTES,
+	SURVEY_BUILDER_LIST_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
@@ -43,7 +44,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/roles/update/[id]',
 	DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
-	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
+	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
+	SURVEY_BUILDER_LIST_ROUTES.UPDATE
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 

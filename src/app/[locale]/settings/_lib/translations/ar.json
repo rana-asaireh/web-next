@@ -1154,5 +1154,19 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
-    }
+    },
+	"survey_builder_list": {
+		"create_new": "إنشاء جديد",
+		"survey_builder": "منشئ الاستبيانات",
+		"name": "الاسم",
+		"created_on": "أُنشئ في",
+		"delete_title": "حذف",
+		"restore_title": "استعادة",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"restore_value_success": "تمت استعادة {value} بنجاح",
+		"loading_failed_message": "فشل تحميل الاستبيانات",
+		"no_results": "لم يتم العثور على استبيانات"
+	}
 }
