@@ -129,5 +129,5 @@ export interface IBadgesModalProps {
 	title: string;
 	data: IRole[];
 	t: ITranslateFunction;
-	isClickable: boolean;
+	isClickable?: boolean;
 }
