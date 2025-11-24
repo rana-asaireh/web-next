@@ -3,10 +3,7 @@
 import {CookieSameSite} from '@core-adapter/_lib/model/http.type';
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
 import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
-import {
-	IUserLightData,
-	IUserFullData
-} from '@users/_lib/models/user-data.interface';
+import {IUserLightData, IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Sets the access and refresh tokens along with user details in a single cookie.
@@ -14,13 +11,7 @@ import {
  * @param userData - IUserFullData & {completed?: boolean}.
  * @param remember - Flag to set long-term cookie.
  */
-export async function setCurrentUser({
-	userData,
-	remember = false
-}: {
-	userData: Partial<IUserFullData & {completed?: boolean}>;
-	remember: boolean;
-}): Promise<void> {
+export async function setCurrentUser({userData, remember = false}: {userData: Partial<IUserFullData & {completed?: boolean}>; remember: boolean}): Promise<void> {
 	const options = {
 		path: '/',
 		...(remember && {
@@ -28,21 +19,10 @@ export async function setCurrentUser({
 		}),
 		httpOnly: true,
 		secure: true,
-		sameSite: 'strict' as CookieSameSite
+		sameSite: 'lax' as CookieSameSite
 	};
 
-	const {
-		_id,
-		email,
-		first_name,
-		last_name,
-		full_name,
-		profile_picture,
-		type,
-		completed,
-		accessToken,
-		refreshToken
-	} = userData;
+	const {_id, email, first_name, last_name, full_name, profile_picture, type, completed, accessToken, refreshToken} = userData;
 	await setCookie({
 		name: 'CURRENT_USER',
 		value: JSON.stringify({

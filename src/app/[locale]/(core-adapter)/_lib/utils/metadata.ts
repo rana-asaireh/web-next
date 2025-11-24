@@ -5,6 +5,7 @@ import {getStreamableFileUrl} from './general';
 import {fetchServerApi} from './fetch';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import DefaultFavIco from '@public/favicon.ico';
 
 //function to get the Base URL from header
 /**
@@ -43,7 +44,9 @@ export const generateMetadata = async ({defaultLogo, defaultTitle}: {defaultLogo
 			url: SETTINGS_API_LINKS.SETTINGS
 		});
 		const {default_social_sharing_image, main_site_title, site_description: description, site_keywords: keywords, favicon, company_name} = metaDataResponse || {};
-		const logoUrl = favicon ? getStreamableFileUrl({id: favicon}) : new URL(defaultLogo.src, baseUrl).toString();
+
+		const logoUrl = favicon ? getStreamableFileUrl({id: favicon}) : new URL((defaultLogo ?? DefaultFavIco)?.src, baseUrl)?.toString();
+
 		const openGraphUrl = default_social_sharing_image ? getStreamableFileUrl({id: default_social_sharing_image}) : logoUrl; // Use logo as fallback for OG image
 		const title = main_site_title || company_name || defaultTitle;
 		const titleResult = {

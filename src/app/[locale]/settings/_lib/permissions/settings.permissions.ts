@@ -4,7 +4,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {isEmployerSystem} from '@users/_lib/utils/user-type';
+import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewAdminSettingsPage: (): IKbProtectedItem => ({
@@ -23,13 +23,22 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	canViewBannedCandidatesSettingsPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canEditAccessRequestStatusItem: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_UPDATE_STATUS]
+	}),
+	canViewBannedCandidatesSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+		const {permissions: userPermissions} = user || {};
 		const {enable_banned_candidate_screen} = websiteSettings || {};
 
 		return {
-			isVisible: !!enable_banned_candidate_screen
+			isVisible: isSuperAdmin({userPermissions}) && !!enable_banned_candidate_screen
 		};
 	},
+	canDeleteEditBannedCandidatesSettings: (): {
+		allowedUserTypes: string[];
+	} => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	}),
 	canViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE, USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST, USER_PERMISSIONS.SALARY_BENEFITS_LIST]
 	}),
@@ -68,13 +77,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				})
 		};
 	},
-	canViewVisaManagementSettingsDetails: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.VISA_MANAGEMENT_LIST]
-	}),
 	canViewJobExtraFieldsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_EXTRA_FIELDS_LIST]
 	}),
-	canViewExportableFieldsPage: (): IKbProtectedItem => ({
+	canViewExportableFields: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EXPORTABLE_FIELDS_LIST]
 	}),
 	canViewJobPostExportableFieldsPage: (): IKbProtectedItem => ({
@@ -118,5 +124,8 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 					userPermissions
 				}) && !isEmployerSystem({user})
 		};
-	}
+	},
+	canViewAccessRequestModal: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.ADMIN]
+	})
 };

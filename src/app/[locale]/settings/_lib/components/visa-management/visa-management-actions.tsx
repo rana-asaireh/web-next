@@ -36,7 +36,8 @@ const VisaManagementActions = ({visaItem, openViewDetailsModal}: IVisaManagement
 								submitLabel: t('submit')
 							}}
 						/>
-					)
+					),
+					titleSize: 'lg'
 				}}
 			/>
 			{showViewButton && (

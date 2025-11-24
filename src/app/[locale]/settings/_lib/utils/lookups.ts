@@ -88,12 +88,16 @@ export const generateLookupPayload = ({
 	lookupValue?: LookupsValues;
 	isJobPostLookup?: boolean;
 }): IFormattedLookupsFormPayload => {
-	const {translations = {}, name, country_id} = fieldData;
+	const {translations = {}, nationality_translations, name, country_id} = fieldData;
 	const enTranslations = translations?.EN || {};
 	const arTranslations = translations?.AR || {};
+	const enNationalityTranslations = nationality_translations?.EN || {};
+	const arNationalityTranslations = nationality_translations?.AR || {};
 	const enNameTranslations = translations?.EN || {};
 	const {job_post, job_seeker} = enTranslations;
 	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
+	const {job_post: enNationalityJobPost, job_seeker: enNationalityJobSeeker} = enNationalityTranslations;
+	const {job_post: arNationalityJobPost, job_seeker: arNationalityJobSeeker} = arNationalityTranslations;
 
 	// Base translations handling
 	const enJobPost = job_post || job_seeker || name;
@@ -111,6 +115,18 @@ export const generateLookupPayload = ({
 					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
 					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
 				},
+		...(nationality_translations && {
+			nationality_translations: {
+				AR: {
+					job_post: arNationalityJobPost || arNationalityJobSeeker,
+					job_seeker: arNationalityJobSeeker || arNationalityJobPost
+				},
+				EN: {
+					job_post: enNationalityJobPost || enNationalityJobSeeker,
+					job_seeker: enNationalityJobSeeker || enNationalityJobPost
+				}
+			}
+		}),
 		job_post: enJobPost,
 		job_seeker: enJobSeeker,
 		job_post_enabled: isJobPostLookup,

@@ -121,29 +121,29 @@
 				}
 			}
 		},
-  		{
-            "key": "reminders",
-            "translations": {
-                "AR": {
-                    "name": "المنبهات"
-                },
-                "EN": {
-                    "name": "Reminders"
-                }
-            }
-        },
-        {
-          "key": "dynamic_document",
-          "translations": {
-            "AR": {
-              "name": " المستند الديناميكي"
-            },
-            "EN": {
-              "name": " Dynamic Documents"
-            }
-          }
-        },
-      {
+		{
+			"key": "reminders",
+			"translations": {
+				"AR": {
+					"name": "المنبهات"
+				},
+				"EN": {
+					"name": "Reminders"
+				}
+			}
+		},
+		{
+			"key": "dynamic_document",
+			"translations": {
+				"AR": {
+					"name": " المستند الديناميكي"
+				},
+				"EN": {
+					"name": " Dynamic Documents"
+				}
+			}
+		},
+		{
 			"key": "user_roles_settings",
 			"translations": {
 				"AR": {
@@ -165,18 +165,18 @@
 				}
 			}
 		},
-        {
-            "key": "branding_theme_settings",
-            "translations": {
-                "AR": {
-                    "name": "إعدادات العلامة التجارية"
-                },
-                "EN": {
-                    "name": "Branding Theme Settings"
-                }
-            }
-        },
-			{
+		{
+			"key": "branding_theme_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات العلامة التجارية"
+				},
+				"EN": {
+					"name": "Branding Theme Settings"
+				}
+			}
+		},
+		{
 			"key": "input_builder",
 			"translations": {
 				"AR": {
@@ -187,39 +187,39 @@
 				}
 			}
 		},
-         {
-            "key": "lookups",
-            "translations": {
-                "AR": {
-                    "name": "القيم المنسدلة"
-                },
-                "EN": {
-                    "name": "Lookups"
-                }
-            }
-        },
-        {
-            "key": "countries_lookups",
-            "translations": {
-                "AR": {
-                    "name": "قيم الدولة المنسدلة"
-                },
-                "EN": {
-                    "name": "Countries Lookups"
-                }
-            }
-        },
-        {
-            "key": "cities_universities_lookups",
-            "translations": {
-                "AR": {
-                    "name": "قيم المدن والجامعات المنسدلة"
-                },
-                "EN": {
-                    "name": "Cities & Universities Lookups"
-                }
-            }
-      },
+		{
+			"key": "lookups",
+			"translations": {
+				"AR": {
+					"name": "القيم المنسدلة"
+				},
+				"EN": {
+					"name": "Lookups"
+				}
+			}
+		},
+		{
+			"key": "countries_lookups",
+			"translations": {
+				"AR": {
+					"name": "قيم الدولة المنسدلة"
+				},
+				"EN": {
+					"name": "Countries Lookups"
+				}
+			}
+		},
+		{
+			"key": "cities_universities_lookups",
+			"translations": {
+				"AR": {
+					"name": "قيم المدن والجامعات المنسدلة"
+				},
+				"EN": {
+					"name": "Cities & Universities Lookups"
+				}
+			}
+		},
 		{
 			"key": "visa_management",
 			"translations": {
@@ -228,6 +228,467 @@
 				},
 				"EN": {
 					"name": "Visa Management"
+				}
+			}
+		},
+		{
+			"key": "access_requests",
+			"translations": {
+				"AR": {
+					"name": "طلبات الوصول"
+				},
+				"EN": {
+					"name": "Access Requests"
+				}
+			}
+		},
+		{
+			"key": "users_group",
+			"translations": {
+				"AR": {
+					"name": "مجموعة المستخدمين"
+				},
+				"EN": {
+					"name": "Users Group"
+				}
+			}
+		},
+		{
+			"key": "audit_log",
+			"translations": {
+				"AR": {
+					"name": "رسائل أخطاء سجل التّعديلات"
+				},
+				"EN": {
+					"name": "Audit Log"
+				}
+			}
+		},
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
+		},
+		{
+			"key": "banned_candidate",
+			"translations": {
+				"AR": {
+					"name": "المرشحون المحظورون"
+				},
+				"EN": {
+					"name": "Banned Candidates"
+				}
+			}
+		},
+		{
+			"key": "help",
+			"translations": {
+				"AR": {
+					"name": "المساعدة"
+				},
+				"EN": {
+					"name": "Help"
+				}
+			}
+		},
+		{
+			"key": "navbar",
+			"translations": {
+				"AR": {
+					"name": "القائمة العليا"
+				},
+				"EN": {
+					"name": "Navbar"
+				}
+			}
+		},
+		{
+			"key": "others",
+			"translations": {
+				"EN": {
+					"name": "others"
+				},
+				"AR": {
+					"name": "آخرون"
+				}
+			}
+		},
+		{
+			"key": "settings",
+			"translations": {
+				"AR": {
+					"name": "الإعدادات"
+				},
+				"EN": {
+					"name": "Settings"
+				}
+			}
+		},
+		{
+			"key": "settings_dictionary",
+			"translations": {
+				"AR": {
+					"name": "قاموس الإعدادات"
+				},
+				"EN": {
+					"name": "Settings Dictionary"
+				}
+			}
+		},
+		{
+			"key": "agency",
+			"translations": {
+				"EN": {
+					"name": "agency"
+				},
+				"AR": {
+					"name": "الوكالة"
+				}
+			}
+		},
+		{
+			"key": "assessment_builder",
+			"translations": {
+				"EN": {
+					"name": "assessment_builder"
+				},
+				"AR": {
+					"name": "منشئ التقييمات"
+				}
+			}
+		},
+		{
+			"key": "candidate_search",
+			"translations": {
+				"EN": {
+					"name": "candidate_search"
+				},
+				"AR": {
+					"name": "بحث المرشح"
+				}
+			}
+		},
+		{
+			"key": "career_fair_events",
+			"translations": {
+				"EN": {
+					"name": "career_fair_events"
+				},
+				"AR": {
+					"name": "فعاليات معرض التوظيف"
+				}
+			}
+		},
+		{
+			"key": "delegation_transactions",
+			"translations": {
+				"EN": {
+					"name": "Delegation Transactions"
+				},
+				"AR": {
+					"name": "معاملات التفويض"
+				}
+			}
+		},
+		{
+			"key": "fields_list",
+			"translations": {
+				"EN": {
+					"name": "fields_list"
+				},
+				"AR": {
+					"name": "قائمة الحقول"
+				}
+			}
+		},
+		{
+			"key": "forget_password",
+			"translations": {
+				"EN": {
+					"name": "forget_password"
+				},
+				"AR": {
+					"name": "نسيت كلمة السر!"
+				}
+			}
+		},
+		{
+			"key": "home_page",
+			"translations": {
+				"EN": {
+					"name": "home_page"
+				},
+				"AR": {
+					"name": "الصفحة الرئيسية"
+				}
+			}
+		},
+		{
+			"key": "internal_database",
+			"translations": {
+				"EN": {
+					"name": "internal_database"
+				},
+				"AR": {
+					"name": "قاعدة البيانات الداخلية"
+				}
+			}
+		},
+			{
+			"key": "interview",
+			"translations": {
+				"EN": {
+					"name": "interview"
+				},
+				"AR": {
+					"name": "مقابلة"
+				}
+			}
+		},
+		{
+			"key": "inviews",
+			"translations": {
+				"EN": {
+					"name": "inviews"
+				},
+				"AR": {
+					"name": "انفيوز"
+				}
+			}
+		},
+		{
+			"key": "job_seeker",
+			"translations": {
+				"AR": {
+					"name": "باحث عن عمل"
+				},
+				"EN": {
+					"name": "Job Seeker User"
+				}
+			}
+		},
+		{
+			"key": "landing_page",
+			"translations": {
+				"EN": {
+					"name": "landing_page"
+				},
+				"AR": {
+					"name": "صفحة البداية"
+				}
+			}
+		},
+		{
+			"key": "login",
+			"translations": {
+				"EN": {
+					"name": "login"
+				},
+				"AR": {
+					"name": "تسجيل الدخول"
+				}
+			}
+		},
+		{
+			"key": "man_power_plan",
+			"translations": {
+				"EN": {
+					"name": "man_power_plan"
+				},
+				"AR": {
+					"name": "خطة القوى العاملة"
+				}
+			}
+		},
+		{
+			"key": "multi_employer",
+			"translations": {
+				"EN": {
+					"name": "multi_employer"
+				},
+				"AR": {
+					"name": "أرباب العمل"
+				}
+			}
+		},
+		{
+			"key": "nouns",
+			"translations": {
+				"EN": {
+					"name": "nouns"
+				},
+				"AR": {
+					"name": "أسماء"
+				}
+			}
+		},
+		{
+			"key": "others",
+			"translations": {
+				"EN": {
+					"name": "others"
+				},
+				"AR": {
+					"name": "آخرون"
+				}
+			}
+		},
+			{
+			"key": "page_not_found",
+			"translations": {
+				"EN": {
+					"name": "page_not_found"
+				},
+				"AR": {
+					"name": "الصفحة غير موجودة"
+				}
+			}
+		},
+		{
+			"key": "privacy",
+			"translations": {
+				"EN": {
+					"name": "privacy"
+				},
+				"AR": {
+					"name": "الخصوصية"
+				}
+			}
+		},
+		{
+			"key": "privacy_and_policy_page",
+			"translations": {
+				"EN": {
+					"name": "Privacy & Policy Page"
+				},
+				"AR": {
+					"name": "صفحة الخصوصية والسياسة"
+				}
+			}
+		},
+		{
+			"key": "registration",
+			"translations": {
+				"EN": {
+					"name": "registration"
+				},
+				"AR": {
+					"name": "التسجيل"
+				}
+			}
+		},
+		{
+			"key": "reset_multi_factor_authentication",
+			"translations": {
+				"EN": {
+					"name": "reset_multi_factor_authentication"
+				},
+				"AR": {
+					"name": "إعادة تعيين المصادقة متعددة العوامل"
+				}
+			}
+		},{
+			"key": "reset_password",
+			"translations": {
+				"EN": {
+					"name": "reset_password"
+				},
+				"AR": {
+					"name": "إعادة ضبط كلمة السر"
+				}
+			}
+		},
+		{
+			"key": "signup",
+			"translations": {
+				"EN": {
+					"name": "signup"
+				},
+				"AR": {
+					"name": "التسجيل"
+				}
+			}
+		},
+		{
+			"key": "talent_acquisition",
+			"translations": {
+				"EN": {
+					"name": "talent_acquisition"
+				},
+				"AR": {
+					"name": "اكتساب المواهب"
+				}
+			}
+		},
+		{
+			"key": "talent_hub",
+			"translations": {
+				"EN": {
+					"name": "Talent Hub"
+				},
+				"AR": {
+					"name": "مركز المواهب"
+				}
+			}
+		},
+		{
+			"key": "technical_settings",
+			"translations": {
+				"EN": {
+					"name": "technical_settings"
+				},
+				"AR": {
+					"name": "الإعدادات التقنية"
+				}
+			}
+		},
+		{
+			"key": "terms_and_conditions",
+			"translations": {
+				"EN": {
+					"name": "terms_and_conditions"
+				},
+				"AR": {
+					"name": "الشروط والأحكام"
+				}
+			}
+		},
+		{
+			"key": "terms_page",
+			"translations": {
+				"EN": {
+					"name": "Terms & Conditions Page"
+				},
+				"AR": {
+					"name": "صفحة الشروط والأحكام"
+				}
+			}
+		},
+		{
+			"key": "user_settings",
+			"translations": {
+				"EN": {
+					"name": "user_settings"
+				},
+				"AR": {
+					"name": "إعدادات المستخدم"
+				}
+			}
+		},
+		{
+			"key": "validation",
+			"translations": {
+				"EN": {
+					"name": "validation"
+				},
+				"AR": {
+					"name": "المصادقة"
 				}
 			}
 		},

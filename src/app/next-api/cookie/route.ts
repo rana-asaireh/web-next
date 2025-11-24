@@ -17,10 +17,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 		);
 	}
 
-	return NextResponse.json(
-		{message: 'Cookie name is missing'},
-		{status: 400}
-	);
+	return NextResponse.json({message: 'Cookie name is missing'}, {status: 400});
 }
 
 export async function DELETE(request: NextRequest): Promise<NextResponse> {
@@ -28,16 +25,10 @@ export async function DELETE(request: NextRequest): Promise<NextResponse> {
 	if (cookieName) {
 		(await cookies()).delete(cookieName);
 
-		return NextResponse.json(
-			{message: 'Cookie removed successfully'},
-			{status: 200}
-		);
+		return NextResponse.json({message: 'Cookie removed successfully'}, {status: 200});
 	}
 
-	return NextResponse.json(
-		{message: 'Cookie name is missing'},
-		{status: 400}
-	);
+	return NextResponse.json({message: 'Cookie name is missing'}, {status: 400});
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -45,10 +36,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 		const {cookieName, cookieValue} = await request.json();
 
 		if (!cookieName || typeof cookieValue === 'undefined') {
-			return NextResponse.json(
-				{message: 'Cookie name and value are required.'},
-				{status: 400}
-			);
+			return NextResponse.json({message: 'Cookie name and value are required.'}, {status: 400});
 		}
 
 		const rememberMe = !!JSON.parse(cookieValue)?.rememberMe;
@@ -60,15 +48,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 			}),
 			httpOnly: true,
 			secure: true,
-			sameSite: 'strict' as CookieSameSite
+			sameSite: 'lax' as CookieSameSite
 		};
 
 		(await cookies()).set(cookieName, cookieValue, cookieOptions);
 
-		return NextResponse.json(
-			{message: 'Cookie set successfully.'},
-			{status: 200}
-		);
+		return NextResponse.json({message: 'Cookie set successfully.'}, {status: 200});
 	} catch (error) {
 		return NextResponse.json(
 			{

@@ -1,37 +1,47 @@
 import {IconPlus, IconRefresh} from '@tabler/icons-react';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbButton, InputSchema, KbDropdownByApi, IKbTableHead} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema, IKbTableHead} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {DICTIONARY_LINKS} from '../constants/api';
+import {ICategory} from '@jobs/_lib/models/stages.interface';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
-export const getAddNewDictionaryButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
+export const getAddNewDictionaryButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
 	return {
 		label: t('add_new_button'),
-		fullWidth: false,
-		leftSection: <IconPlus size={20} stroke={2} />
+		fullWidth,
+		leftSection: <IconPlus size={20} stroke={2} />,
+		size: 'lg'
 	};
 };
-export const getSyncDictionaryButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
+export const getSyncDictionaryButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
 	return {
 		label: t('sync_button'),
-		fullWidth: true,
-
+		fullWidth,
+		size: 'lg',
 		leftSection: <IconRefresh size={20} stroke={2} />
 	};
 };
 export const getDictionaryFormSchema = ({t, isEditMode = false}: {t: ITranslateFunction; isEditMode?: boolean}): InputSchema[] => [
 	{
-		inputType: INPUT_TYPE.SELECT,
+		inputType: INPUT_TYPE.DROPDOWN,
 		SWRConfig,
 		name: 'category',
 		label: t('category'),
 		placeholder: t('select'),
 		validations: [{rule: 'required'}],
 		isDebounced: true,
-		component: KbDropdownByApi,
-		options: [],
-		fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES},
+		dropdownConfig: {
+			api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+		},
+		options: ({data}) => {
+			return (data as ICategory[]).map((item) => ({
+				id: item._id,
+				value: item._id,
+				label: getFieldTranslation({field: item, locale: 'EN'})
+			}));
+		},
 		disabled: isEditMode
 	},
 	{
@@ -43,7 +53,7 @@ export const getDictionaryFormSchema = ({t, isEditMode = false}: {t: ITranslateF
 		disabled: isEditMode
 	},
 	{
-		inputType: INPUT_TYPE.TEXT,
+		inputType: INPUT_TYPE.TEXT_AREA,
 		name: 'translations.AR.value',
 		valuePath: 'translations.AR.value',
 		label: t('name_ar'),
@@ -51,7 +61,7 @@ export const getDictionaryFormSchema = ({t, isEditMode = false}: {t: ITranslateF
 		validations: [{rule: 'required'}]
 	},
 	{
-		inputType: INPUT_TYPE.TEXT,
+		inputType: INPUT_TYPE.TEXT_AREA,
 		name: 'translations.EN.value',
 		valuePath: 'translations.EN.value',
 		label: t('name_en'),
@@ -59,18 +69,27 @@ export const getDictionaryFormSchema = ({t, isEditMode = false}: {t: ITranslateF
 		validations: [{rule: 'required'}]
 	}
 ];
-export const getDictionaryFilterFormSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+export const getDictionaryFilterFormSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
 	return [
 		{
-			inputType: INPUT_TYPE.SELECT,
+			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'category',
 			placeholder: t('select'),
 			isDebounced: true,
-			component: KbDropdownByApi,
-			fetchByApi: {api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES},
+			multiselect: true,
 			filterConfig: {
 				accordianLabel: 'category'
+			},
+			dropdownConfig: {
+				api: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
+			},
+			options: ({data}) => {
+				return (data as ICategory[]).map((item) => ({
+					id: item._id,
+					value: item._id,
+					label: getFieldTranslation({field: item, locale})
+				}));
 			}
 		}
 	];

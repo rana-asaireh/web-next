@@ -8,13 +8,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
-	canViewUserSettingsPage: ({
-		user,
-		websiteSettings
-	}: {
-		user: IUserFullData;
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
+	canViewUserSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {
@@ -22,23 +16,16 @@ export const SETTINGS_USERS_PERMISSIONS = {
 			isVisible:
 				delegation_feature ||
 				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 					userPermissions: user.permissions || []
 				})
 		};
 	},
-	canViewGrantedUsersSettingsPage: ({
-		websiteSettings
-	}: {
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
+	canViewGrantedUsersSettingsPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {
 			isVisible: !!delegation_feature
 		};
-	},
-	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST]
-	})
+	}
 };

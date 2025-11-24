@@ -7,24 +7,12 @@ import {Flex} from '@mantine/core';
 import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 
 import {IUserRolesCardActionsProps} from '@settings/_lib/models/user-roles.interface';
-import {useUserRolesCardActions} from '@settings/_lib/hooks/user-roles/use-user-roles-card-actions';
+import {useUserRolesCardActions} from '@settings/_lib/hooks/user-roles/use-user-roles-actions';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
-const UserRolesCardActions = ({
-	role,
-	deleted,
-	fixed,
-	onClickEdit
-}: IUserRolesCardActionsProps): ReactNode => {
-	const {
-		t,
-		requiredPermissions,
-		hasPermission,
-		isAllowedUserTypeToPerformAction,
-		handleRoleAction,
-		getModalTranslations
-	} = useUserRolesCardActions({role});
+const UserRolesCardActions = ({role, deleted, fixed, onClickEdit}: IUserRolesCardActionsProps): ReactNode => {
+	const {t, requiredPermissions, hasPermission, isAllowedUserTypeToPerformAction, handleRoleAction, getModalTranslations} = useUserRolesCardActions({role});
 
 	if (fixed) return null;
 
@@ -40,14 +28,10 @@ const UserRolesCardActions = ({
 				}}
 				allowedUserTypes={[]}
 				t={getModalTranslations as ITranslateFunction}
-				onClickDeleteButton={({actionType, item: _item}) =>
-					handleRoleAction({actionType})
-				}
+				onClickDeleteButton={({actionType, item: _item}) => handleRoleAction({actionType})}
 				onClickEditButton={({item: _item}) => onClickEdit(role)}
 				hasPermission={hasPermission}
-				isAllowedUserTypeToPerformAction={
-					isAllowedUserTypeToPerformAction
-				}
+				isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 				actionsModalSchema={{
 					footer: (props) => (
 						<KbModalFooter

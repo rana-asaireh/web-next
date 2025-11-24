@@ -1,5 +1,5 @@
 import React, {memo, ReactNode, useEffect} from 'react';
-import {useFieldArray, useFormContext} from 'react-hook-form';
+import {useFieldArray, useFormContext, useWatch} from 'react-hook-form';
 import {getVerticalSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {Box, InputError, Stack, Title} from '@mantine/core';
@@ -7,15 +7,21 @@ import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import InputBuilderChoicesList from './input-builder-choices-list';
+import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 const InputBuilderChoicesForm = ({fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const prefixedFieldName = getPrefixedFieldName('options', fieldNamePrefix);
 	const verticalSchema = getVerticalSchema({t, fieldNamePrefix});
+	const typeInputFieldName = getPrefixedFieldName('type', fieldNamePrefix);
 	const {fields, append, remove} = useFieldArray({
 		control,
 		name: prefixedFieldName
+	});
+	const typeValue = useWatch({
+		control,
+		name: typeInputFieldName
 	});
 
 	// Ensure at least one choice exists by default
@@ -30,7 +36,7 @@ const InputBuilderChoicesForm = ({fieldNamePrefix}: IInputBuilderBaseComponentPr
 			<Title c="black" order={6}>
 				{t('choices_list')}
 			</Title>
-			<KbInputsRenderer inputSchema={verticalSchema} />
+			{[InputBuilderTypes.MULTIPLE_CHOICES, InputBuilderTypes.SINGLE_CHOICES].includes(typeValue) && <KbInputsRenderer inputSchema={verticalSchema} />}
 			<InputBuilderChoicesList fields={fields} prefixedFieldName={prefixedFieldName} remove={remove} />
 			<Box mt="lg">
 				<KbButton

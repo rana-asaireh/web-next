@@ -19,7 +19,15 @@ const VisaManagementHeaderButtons = ({onClickAddButton}: IVisaManagementHeaderPr
 
 	return (
 		<Flex gap="sm" align="flex-start" justify={{base: 'flex-start', lg: 'flex-end'}} wrap={{base: 'wrap', md: 'nowrap'}} w="100%">
-			<Box flex={{base: 1, lg: 'initial'}} w={{base: '100%', lg: 'auto'}} miw="100">
+			<Box
+				flex={{base: 1, lg: 'initial'}}
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+				miw="100"
+			>
 				<DropdownStatusSearch revalidateApiKey={VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST} name="status" />
 			</Box>
 

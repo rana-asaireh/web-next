@@ -1,15 +1,10 @@
-import {
-	FieldValues,
-	ResolverOptions,
-	useForm,
-	UseFormProps,
-	UseFormReturn
-} from 'react-hook-form';
+import {FieldValues, ResolverOptions, useForm, UseFormProps, UseFormReturn} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {ICreateZodSchema} from '@bloovo/web-core/ui';
 import {createZodSchema} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {$ZodIssue, ParseContext} from 'zod/v4/core';
+import {hasNestedField} from '../utils/form.utils';
 
 /**
  * A custom hook that integrates Zod schema validation with React Hook Form.
@@ -35,23 +30,18 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 	fieldsToPreserveValidation,
 	shouldUnregister = false,
 	...rest
-}: ICreateZodSchema &
-	Omit<
-		UseFormProps<TFieldValues>,
-		'resolver'
-	>): UseFormReturn<TFieldValues> => {
+}: ICreateZodSchema & Omit<UseFormProps<TFieldValues>, 'resolver'>): UseFormReturn<TFieldValues> => {
 	const t = useTranslations('core');
 
-	const resolver = async (
-		data: TFieldValues,
-		context: ParseContext<$ZodIssue>,
-		options: ResolverOptions<TFieldValues>
-	) => {
+	const resolver = async (data: TFieldValues, context: ParseContext<$ZodIssue>, options: ResolverOptions<TFieldValues>) => {
 		let filteredSchemas = [...inputSchema];
-		// this used to validate only visible fields in the form
+		// Filter schemas to validate only visible fields in the form when shouldUnregister is enabled
+		// This is crucial for dynamic forms where fields are conditionally rendered
 		if (shouldUnregister) {
 			filteredSchemas = filteredSchemas.filter((input) => {
-				return Object.keys(data).includes(input.name);
+				// Use hasNestedField to properly handle both flat and nested field names
+				// e.g., "label" (flat) and "validations.minAge" (nested)
+				return hasNestedField({data, fieldPath: input.name});
 			});
 		}
 		const schema = createZodSchema({

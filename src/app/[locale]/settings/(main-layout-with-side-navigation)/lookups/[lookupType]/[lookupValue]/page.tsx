@@ -51,7 +51,7 @@ const LookupsPage = (props: {searchParams: Promise<Record<string, string | strin
 				onReorder={handleReorder}
 			/>
 
-			{AddLookupFormComponent && isAddLookupModalShown && (
+			{AddLookupFormComponent && (
 				<AddLookupFormComponent
 					t={t}
 					opened={isAddLookupModalShown}
@@ -63,7 +63,7 @@ const LookupsPage = (props: {searchParams: Promise<Record<string, string | strin
 				/>
 			)}
 
-			{EditLookupFormComponent && isEditLookupModalShown && (
+			{EditLookupFormComponent && (
 				<EditLookupFormComponent
 					t={t}
 					opened={isEditLookupModalShown}

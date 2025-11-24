@@ -40,11 +40,11 @@ export const KbTopSearchPrimaryInput = ({
 		<TopSearchPrimaryInput
 			resetConfig={resetConfig}
 			schema={schema}
-			customConfigs={customConfigs}
 			onChange={onChange}
 			pathname={usePathname()}
 			searchParams={useSearchParams()}
 			router={useRouter()}
+			customConfigs={{...customConfigs, customButtonSize: 'lg'}}
 			mutate={mutate}
 		/>
 	);

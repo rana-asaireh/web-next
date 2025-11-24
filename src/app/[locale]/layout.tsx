@@ -49,23 +49,15 @@ export default async function RootLayout(
 	};
 
 	return (
-		<html
-			lang={locale}
-			dir={getDirection({locale})}
-			className={`${roboto.className} ${fsAlbert.className}`}
-			data-mantine-color-scheme="light"
-		>
+		<html lang={locale} dir={getDirection({locale})} className={`${roboto.className} ${fsAlbert.className}`} data-mantine-color-scheme="light">
 			<body>
-				<NextIntlClientProvider
-					messages={messages}
-					formats={nextIntlFormats}
-				>
+				<NextIntlClientProvider messages={messages} formats={nextIntlFormats}>
 					<FetchAdapters>
 						<SettingsProvider>
 							<DirectionProvider>
 								<SocketProvider>
 									{children}
-									<Notifications />
+									<Notifications w={300} />
 									<KbToastTrigger />
 								</SocketProvider>
 							</DirectionProvider>

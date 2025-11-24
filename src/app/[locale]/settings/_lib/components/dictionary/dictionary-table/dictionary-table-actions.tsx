@@ -6,26 +6,19 @@ import {IconPencilMinus, IconTrash} from '@tabler/icons-react';
 import {Flex, Text} from '@mantine/core';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {KbCardActionButton, KbModal} from '@bloovo/web-core/ui';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbCardActionButton, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
+import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.permissions';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
-const DictionaryTableActions = ({
-	translationItem
-}: {
-	translationItem: IDictionary;
-}): React.ReactNode => {
+const DictionaryTableActions = ({translationItem}: {translationItem: IDictionary}): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
-	const [
-		isEditDictionaryModalOpen,
-		{open: openEditDictionaryModal, close: closeEditDictionaryModal}
-	] = useDisclosure(false);
-	const [
-		isDeletedDictionaryModalOpen,
-		{open: openDeleteDictionaryModal, close: closeDeleteDictionaryModal}
-	] = useDisclosure(false);
+	const tCore = useTranslations('core');
 
-	const {isLoadingFormDictionary, deleteTranslationDictionaryItem} =
-		useDictionary();
+	const [isEditDictionaryModalOpen, {open: openEditDictionaryModal, close: closeEditDictionaryModal}] = useDisclosure(false);
+	const [isDeletedDictionaryModalOpen, {open: openDeleteDictionaryModal, close: closeDeleteDictionaryModal}] = useDisclosure(false);
+
+	const {isLoadingFormDictionary, deleteTranslationDictionaryItem} = useDictionary();
 
 	const deleteTranslationItem = async () => {
 		await deleteTranslationDictionaryItem({
@@ -36,42 +29,32 @@ const DictionaryTableActions = ({
 
 	return (
 		<>
-			<Flex wrap="nowrap" gap="sm">
-				<KbCardActionButton
-					color={LAYOUT_COLORS.HEADING}
-					icon={IconPencilMinus}
-					onClick={openEditDictionaryModal}
-				/>
-				<KbCardActionButton
-					color={LAYOUT_COLORS.DANGER_4}
-					icon={IconTrash}
-					onClick={openDeleteDictionaryModal}
-				/>
+			<Flex wrap="nowrap" gap="sm" justify="flex-end">
+				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}>
+					<KbCardActionButton color={LAYOUT_COLORS.HEADING} icon={IconPencilMinus} onClick={openEditDictionaryModal} wrapperSize="35px" />
+				</KbProtected>
+				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryDeleteModal()}>
+					<KbCardActionButton color={LAYOUT_COLORS.DANGER_4} icon={IconTrash} onClick={openDeleteDictionaryModal} wrapperSize="35px" />
+				</KbProtected>
 			</Flex>
-			{isEditDictionaryModalOpen && (
-				<EditTranslationDictionaryItemForm
-					openedEditedDictionary={isEditDictionaryModalOpen}
-					closeEditDictionaryModal={closeEditDictionaryModal}
-					translationItem={translationItem}
-				/>
-			)}
-			{isDeletedDictionaryModalOpen && (
-				<KbModal
-					modalSchema={{
-						size: 'sm',
-						growSubmitButtons: true,
-						title: t('delete_dictionary'),
-						type: 'danger'
-					}}
-					isModalFooterDisabled={isLoadingFormDictionary}
-					opened={isDeletedDictionaryModalOpen}
-					setOpened={closeDeleteDictionaryModal}
-					onSubmitClick={deleteTranslationItem}
-					allowedUserTypes={[USER_TYPE.ADMIN]}
-				>
-					<Text>{t('delete_dictionary_content')}</Text>
-				</KbModal>
-			)}
+			<EditTranslationDictionaryItemForm openedEditedDictionary={isEditDictionaryModalOpen} closeEditDictionaryModal={closeEditDictionaryModal} translationItem={translationItem} />
+			<KbModal
+				opened={isDeletedDictionaryModalOpen}
+				setOpened={openDeleteDictionaryModal}
+				onCloseModal={closeDeleteDictionaryModal}
+				onSubmitClick={deleteTranslationItem}
+				isModalFooterDisabled={isLoadingFormDictionary}
+				allowedUserTypes={[]}
+				modalSchema={{
+					title: tCore('delete'),
+					type: MODAL_TYPE.DANGER as TypeModal,
+					closeLabel: tCore('close'),
+					size: 'md',
+					closeIcon: true
+				}}
+			>
+				<Text size="sm">{t('delete_dictionary_content')}</Text>
+			</KbModal>
 		</>
 	);
 };
