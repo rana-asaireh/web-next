@@ -15,8 +15,7 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES,
-	DYNAMIC_ROUTING_DOCS_ROUTES
+	DYNAMIC_DOCUMENTS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -36,6 +35,7 @@ import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.perm
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
+import {SETTINGS_ROUTING_DOCS_PERMISSIONS} from '@settings/_lib/permissions/settings.routing.docs.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -209,7 +209,7 @@ export const getSettingsSideMenuLinks = ({
 				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-				DYNAMIC_ROUTING_DOCS_ROUTES.ROUTING_DOCS_UPDATE
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
@@ -227,9 +227,9 @@ export const getSettingsSideMenuLinks = ({
 					routesToActivate: [
 						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
 						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-						DYNAMIC_ROUTING_DOCS_ROUTES.ROUTING_DOCS_UPDATE
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 					],
-					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage(
+					...SETTINGS_ROUTING_DOCS_PERMISSIONS.canViewRoutingDocsSettingsPage(
 						{
 							user,
 							websiteSettings

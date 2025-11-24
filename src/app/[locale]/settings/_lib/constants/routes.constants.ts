@@ -171,8 +171,7 @@ export const OFFER_SETTINGS_ROUTES = {
 	OFFER_LETTER: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter`,
 	ROUTING_DOCS_LIST: `/settings/offer-settings/routing-docs/list`,
 	ROUTING_DOCS_CREATE: `/settings/offer-settings/routing-docs/create`,
-	ROUTING_DOCS_UPDATE: (routingDocId: string): string =>
-		`/settings/offer-settings/routing-docs/update/${routingDocId}`,
+	ROUTING_DOCS_UPDATE: `/settings/offer-settings/routing-docs/update/[routingDocId]`,
 	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-requisition`,
 	SALARY_SCALE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale`,
 	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
@@ -212,7 +211,4 @@ export const THEME_SETTINGS_ROUTES = {
 	//TODO: to be changed after implement social media page
 	WEBSITE_SOCIAL_MEDIA:
 		'/admin/settings/theme?selected_tab=website_social_media'
-};
-export const DYNAMIC_ROUTING_DOCS_ROUTES = {
-	ROUTING_DOCS_UPDATE: `/settings/offer-settings/routing-docs/update/[routingDocId]`
 };

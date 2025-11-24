@@ -7,7 +7,7 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {IGuards} from './models/guard.interface';
 import {
 	DYNAMIC_DOCUMENTS_ROUTES,
-	DYNAMIC_ROUTING_DOCS_ROUTES,
+	OFFER_SETTINGS_ROUTES,
 	SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
@@ -40,7 +40,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
 	DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
-	DYNAMIC_ROUTING_DOCS_ROUTES.ROUTING_DOCS_UPDATE
+	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 

@@ -23,7 +23,8 @@ export const RoutingDocsList = (): React.ReactElement => {
 		onClickPreviewButton,
 		closePreviewModalContent,
 		isPreviewModalContentOpened,
-		selectedPreviewDoc
+		selectedPreviewDoc,
+		documentError
 	} = useRoutingDocs();
 
 	const locale = useLocale();
@@ -41,6 +42,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 						handleCreateDoc={handleCreateDoc}
 					/>
 				}
+				error={documentError}
 				searchResetConfig={{keepQueryParams: ['status', 'name']}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<KbListSecondaryVerticalCardLoading />}

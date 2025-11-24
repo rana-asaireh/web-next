@@ -1,6 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {SETTINGS_ROUTING_DOCS_PERMISSIONS} from '@settings/_lib/permissions/settings.routing.docs.permissions';
 
 /**
  * Checks if the user is allowed to access routing docs based on path and user details.
@@ -16,7 +16,7 @@ export const isAllowedToAccessRoutingDocsUpdate = ({
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	const {isVisible} =
-		SETTINGS_OFFERS_PERMISSIONS.canUpdateRoutingDocsSettingsPage({
+		SETTINGS_ROUTING_DOCS_PERMISSIONS.canUpdateRoutingDocsSettingsPage({
 			user,
 			websiteSettings
 		});

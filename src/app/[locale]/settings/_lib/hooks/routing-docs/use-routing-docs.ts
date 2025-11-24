@@ -29,14 +29,21 @@ export const useRoutingDocs = (): IRoutingDocs => {
 		isPreviewModalContentOpened,
 		{open: openPreviewModalContent, close: closePreviewModalContent}
 	] = useDisclosure(false);
-	const {data: documentsData, isLoading} = useKbFetch<IRoutingDoc>({
+	const {
+		data: documentsData,
+		isLoading,
+		error: documentError
+	} = useKbFetch<IRoutingDoc>({
 		url: `${ROUTING_DOCS_API.ROUTING_DOCS_LIST}${queryString}`
 	});
 
 	const onClickEditButton = ({docId}: {docId: string}) => {
 		router.push(
 			getRouteWithLocale({
-				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE(docId)
+				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE.replace(
+					'[routingDocId]',
+					docId
+				)
 			})
 		);
 	};
@@ -101,6 +108,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 		isPreviewModalContentOpened,
 		selectedPreviewDoc,
 		onClickDeleteButton,
-		onClickEditButton
+		onClickEditButton,
+		documentError
 	};
 };

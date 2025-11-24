@@ -1,5 +1,6 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface IRoutingDocItem extends IKbListCardItem {
 	_id: string;
@@ -34,6 +35,7 @@ export interface IRoutingDocs {
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	selectedPreviewDoc: IRoutingDocItem | null;
+	documentError: Errors | null;
 }
 export interface IRoutingDocumentFormReturn {
 	variables?: string[];
