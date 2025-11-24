@@ -20,6 +20,7 @@ export const KbListSecondaryCardActions = ({
 	actionsModalSchema,
 	allowedUserTypes = [],
 	t,
+	onClickDeleteButton,
 	...props
 }: Omit<
 	IKbListSecondaryCardActions,
@@ -52,6 +53,7 @@ export const KbListSecondaryCardActions = ({
 			t={t}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 			wrapperRadius="lg"
+			onClickDeleteButton={onClickDeleteButton ?? undefined}
 			{...props}
 		/>
 	);

@@ -8,5 +8,17 @@
 	},
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
+	},
+	"users":{
+		"delegated_users_job_title":"Job Title",
+		"delegated_users_email":"Email",
+		"delegated_users_phone_number":"Phone Number",
+		"delegated_users_roles_title":"User Roles Title",
+		"delegated_users_roles_title_modal_title":"User Roles Title",
+		"delegated_users_org_structures_title":"Organization Structures",
+		"delegated_users_org_structures_title_modal_title":"Organization Structures",
+		"delegated_users_delegated_to":"Delegated to",
+		"delegated_users_delegated_roles_title":"Delegate User Roles Title",
+		"delegated_users_delegated_roles_title_modal_title":"User Roles Title"
 	}
 }
