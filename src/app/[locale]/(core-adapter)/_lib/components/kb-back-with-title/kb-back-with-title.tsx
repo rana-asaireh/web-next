@@ -22,7 +22,7 @@ export const KbBackWithTitle = ({
 			align="center"
 			mb={{base: 'sm', sm: 'md'}}
 		>
-			<Text fw={600} fz={{base: 'md', sm: '18'}} mb={0}>
+			<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
 			</Text>
 			{withBack && <KbBack route={route} withLocale={withLocale} />}
