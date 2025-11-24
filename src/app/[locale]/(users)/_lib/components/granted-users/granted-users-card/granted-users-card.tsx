@@ -23,7 +23,11 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		<KbListPrimaryCard key={user._id}>
 			<Stack gap="md">
 				<Flex justify="space-between">
-					<AdminUserBasicInfo user={user} t={t} />
+					<AdminUserBasicInfo
+						user={user}
+						t={t}
+						staticRowLayout={true}
+					/>
 
 					<KbProtected
 						{...GRANTED_USERS_PERMISSIONS.canEditGrantedUsers()}
