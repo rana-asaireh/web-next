@@ -11,6 +11,7 @@ export const useGrantedUsers = (): IUseGrantedUsers => {
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	if (!params.get('status')) params.append('status', 'active');
+	if (!params.get('is_delegated')) params.append('is_delegated', 'true');
 	const queryString = params.toString();
 
 	const {
@@ -18,7 +19,7 @@ export const useGrantedUsers = (): IUseGrantedUsers => {
 		error: grantedUsersListError,
 		isLoading: isLoadingGrantedUsersList
 	} = useKbFetch<IGrantedUsersListResponse>({
-		url: `${USERS_APIS.GET_GRANTED_USERS_LIST}&${queryString}`
+		url: `${USERS_APIS.GET_USERS_LIST}?${queryString}`
 	});
 
 	return {

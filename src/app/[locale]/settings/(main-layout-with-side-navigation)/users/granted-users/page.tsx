@@ -24,14 +24,14 @@ const GrantedUsersPage = (): ReactNode => {
 			headerSecondaryChildren={
 				<Box w="100%">
 					<DropdownStatusSearch
-						revalidateApiKey={USERS_APIS.GET_GRANTED_USERS_LIST}
+						revalidateApiKey={USERS_APIS.GET_USERS_LIST}
 						name="status"
 					/>
 				</Box>
 			}
 			filterSchemaProps={{
 				filterSchema: getGrantedUsersFilterSchema({locale}),
-				apiLink: USERS_APIS.GET_GRANTED_USERS_LIST
+				apiLink: USERS_APIS.GET_USERS_LIST
 			}}
 			isLoading={isLoadingGrantedUsersList}
 			page={page}

@@ -57,7 +57,7 @@ export const ADMIN_USERS_APIS = {
 };
 
 export const USERS_APIS = {
-	GET_GRANTED_USERS_LIST: '/admins?is_delegated=true',
+	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',
 	GET_ORG_STRUCTURES: '/org-structures/current-user'
 };
