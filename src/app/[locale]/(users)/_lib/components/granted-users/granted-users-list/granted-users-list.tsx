@@ -1,7 +1,7 @@
 import {SimpleGrid} from '@mantine/core';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {IGrantedUsersListResponse} from '@users/_lib/models/granted-users.interface';
-import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import GrantedUsersCard from '@users/_lib/components/granted-users/granted-users-card/granted-users-card';
 
 const GrantedUsersList = ({
 	usersListData
@@ -13,9 +13,7 @@ const GrantedUsersList = ({
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 			{usersDocs?.map((user: IAdminUserData) => (
-				<KbListPrimaryCard key={user._id}>
-					{user.full_name}
-				</KbListPrimaryCard>
+				<GrantedUsersCard user={user} key={user._id} />
 			))}
 		</SimpleGrid>
 	);
