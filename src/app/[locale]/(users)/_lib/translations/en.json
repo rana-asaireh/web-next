@@ -9,16 +9,20 @@
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
 	},
-	"users":{
-		"delegated_users_job_title":"Job Title",
-		"delegated_users_email":"Email",
-		"delegated_users_phone_number":"Phone Number",
-		"delegated_users_roles_title":"User Roles Title",
-		"delegated_users_roles_title_modal_title":"User Roles Title",
-		"delegated_users_org_structures_title":"Organization Structures",
-		"delegated_users_org_structures_title_modal_title":"Organization Structures",
-		"delegated_users_delegated_to":"Delegated to",
-		"delegated_users_delegated_roles_title":"Delegate User Roles Title",
-		"delegated_users_delegated_roles_title_modal_title":"User Roles Title"
+	"granted-users":{
+		"job_title":"Job Title",
+		"email":"Email",
+		"phone_number":"Phone Number",
+		"roles_title":"User Roles Title",
+		"roles_title_modal_title":"User Roles Title",
+		"org_structures_title":"Organization Structures",
+		"org_structures_title_modal_title":"Organization Structures",
+		"delegated_to":"Delegated to",
+		"delegated_roles_title":"Delegate User Roles Title",
+		"delegated_roles_title_modal_title":"User Roles Title",
+		"delegate_period":"Delegate Period",
+		"start_date":"Start Date",
+		"end_date":"End Date",
+		"not_specified":"Not Specified"
 	}
 }

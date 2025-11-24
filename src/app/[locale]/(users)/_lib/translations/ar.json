@@ -9,13 +9,17 @@
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
 	},
-	"users":{
-		"delegated_users_job_title":"المسمى الوظيفي:",
-		"delegated_users_email":"الإيميل:",
-		"delegated_users_phone_number":"رقم الهاتف:",
-		"delegated_users_roles_title":"مسمى أدوار المستخدم",
-		"delegated_users_org_structures_title":"لقب الهيكل التنظيمي",
-		"delegated_users_delegated_to":"يُفَوِّض إلى",
-		"delegated_users_delegated_roles_title":"مسمى أدوار المستخدم المفوض"
+	"granted-users":{
+		"job_title":"المسمى الوظيفي:",
+		"email":"الإيميل:",
+		"phone_number":"رقم الهاتف:",
+		"roles_title":"مسمى أدوار المستخدم",
+		"org_structures_title":"لقب الهيكل التنظيمي",
+		"delegated_to":"يُفَوِّض إلى",
+		"delegated_roles_title":"مسمى أدوار المستخدم المفوض",
+		"delegate_period":"فترة التفويض",
+		"start_date":"تاريخ البدء",
+		"end_date":"تاريخ الانتهاء",
+		"not_specified":"غير محدد المدة"
 	}
 }

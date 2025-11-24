@@ -3,28 +3,19 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import AdminUserBasicInfo from '../../admin-user-basic-info/admin-user-basic-info';
 import {useTranslations} from 'next-intl';
 import {Flex, Stack, Text} from '@mantine/core';
-import {KbListSecondaryCardActions} from '@/app/[locale]/(core-adapter)/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
 import GrantedUsersBadgesList from '../granted-users-badges-list/granted-users-badges-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@/app/[locale]/(core-adapter)/_lib/components/kb-badge/kb-badge';
+import KbProtected from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
+import {IconPencilMinus} from '@tabler/icons-react';
+import {GRANTED_USERS_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.granted-users.permissions';
+import GrantedUsersCardDate from '../granted-users-card-date/granted-users-card-date';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
-	const t = useTranslations('users');
-	const tCore = useTranslations('core');
+	const t = useTranslations('granted-users');
 
-	const item: IKbListCardItem = {
-		...user,
-		name: user.full_name || user.email,
-		translations: {},
-		canEdit: true,
-		canDeleted: false,
-		canRestore: false,
-		type: 'User'
-	};
-
-	const handleEdit = ({item: _item}: {item: IKbListCardItem}): void => {
+	const handleEdit = ({user: _item}: {user: IAdminUserData}): void => {
 		// TODO: Implement edit handler to open delegation edit modal
 	};
 
@@ -33,33 +24,30 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 			<Stack gap="md">
 				<Flex justify="space-between">
 					<AdminUserBasicInfo user={user} t={t} />
-					<KbListSecondaryCardActions
-						item={item}
-						requiredPermissions={{
-							add: [],
-							edit: [USER_PERMISSIONS.ADMINS_UPDATE],
-							deleteRestore: []
-						}}
-						t={tCore}
-						onClickEditButton={handleEdit}
-						itemTitle={user.full_name}
-					/>
+
+					<KbProtected
+						{...GRANTED_USERS_PERMISSIONS.canEditGrantedUsers()}
+					>
+						<KbCardActionButton
+							color={LAYOUT_COLORS.HEADING}
+							icon={IconPencilMinus}
+							onClick={() => handleEdit({user})}
+						/>
+					</KbProtected>
 				</Flex>
 				<GrantedUsersBadgesList
-					title={t('delegated_users_roles_title')}
-					modalTitle={t('delegated_users_roles_title_modal_title')}
+					title={t('roles_title')}
+					modalTitle={t('roles_title_modal_title')}
 					data={user.roles}
 				/>
 				<GrantedUsersBadgesList
-					title={t('delegated_users_org_structures_title')}
-					modalTitle={t(
-						'delegated_users_org_structures_title_modal_title'
-					)}
+					title={t('org_structures_title')}
+					modalTitle={t('org_structures_title_modal_title')}
 					data={user.admin_org_structures as unknown as IRole[]}
 				/>
 				<Stack gap={4}>
 					<Text fw={700} size="sm" c={LAYOUT_COLORS.HEADING}>
-						{t('delegated_users_delegated_to')}
+						{t('delegated_to')}
 					</Text>
 					<KbBadge
 						title={user?.full_name}
@@ -68,12 +56,13 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					/>
 				</Stack>
 				<GrantedUsersBadgesList
-					title={t('delegated_users_delegated_roles_title')}
-					modalTitle={t(
-						'delegated_users_delegated_roles_title_modal_title'
-					)}
-					data={user?.granted_roles?.roles as unknown as IRole[]}
+					title={t('delegated_roles_title')}
+					modalTitle={t('delegated_roles_title_modal_title')}
+					data={user?.granted_roles?.roles}
 				/>
+				{user.is_delegated && user.granted_roles && (
+					<GrantedUsersCardDate grantedRoles={user.granted_roles} />
+				)}
 			</Stack>
 		</KbListPrimaryCard>
 	);

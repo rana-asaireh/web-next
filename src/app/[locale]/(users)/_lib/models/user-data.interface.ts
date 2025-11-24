@@ -50,6 +50,7 @@ export interface IAdminUserData extends IUserData {
 	employer: IUserData;
 	delegated_users: IDelegatedUsers[];
 	delegatee: IDelegatedUser | null;
+	granted_roles: IGrantedUserRecord;
 }
 
 export interface IDelegatedUsers {
@@ -124,4 +125,31 @@ export interface IBadgesModalProps {
 	data: IRole[];
 	t: ITranslateFunction;
 	isClickable: boolean;
+}
+
+// export interface IGrantedUserRole {
+// 	_id: string;
+// 	name: string;
+// }
+
+export interface IGrantedUserDelegatee {
+	_id: string;
+	email: string;
+	full_name: string;
+}
+
+export interface IGrantedUserRecord {
+	_id: string;
+	user: string;
+	roles: IRole[];
+	delegatee: IGrantedUserDelegatee;
+	delegation_from: string;
+	delegation_to: string;
+	not_specified: boolean;
+	created_by: {at: string};
+	updated_by: {at: string};
+	deleted: boolean;
+	created_at: string;
+	updated_at: string;
+	__v: number;
 }
