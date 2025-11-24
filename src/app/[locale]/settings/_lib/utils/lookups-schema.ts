@@ -372,3 +372,30 @@ export const getRejectionReasonsSchema = ({
 		validations: [{rule: 'required'}]
 	}
 ];
+
+export const getCountriesSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
+	...getDefaultLookupSchemaBaseForm({
+		t,
+		lookupType
+	}),
+	{
+		name: `nationality_translations.AR.${lookupType}`,
+		label: t('nationality_ar'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}]
+	},
+	{
+		name: `nationality_translations.EN.${lookupType}`,
+		label: t('nationality_en'),
+		placeholder: t('enter'),
+		inputType: INPUT_TYPE.TEXT,
+		validations: [{rule: 'required'}]
+	}
+];

@@ -28,7 +28,7 @@ export async function setCurrentUser({
 		}),
 		httpOnly: true,
 		secure: true,
-		sameSite: 'strict' as CookieSameSite
+		sameSite: 'lax' as CookieSameSite
 	};
 
 	const {

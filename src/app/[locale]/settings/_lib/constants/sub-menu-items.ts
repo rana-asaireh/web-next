@@ -28,7 +28,6 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hirin
 import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organizations.permissions';
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
 import {
@@ -38,6 +37,8 @@ import {
 	MULTI_EMPLOYER_LOOKUPS_ROUTES
 } from './lookups.routes.contstants';
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -54,7 +55,11 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('user_roles'),
 			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
-			routesToActivate: [SETTINGS_ROUTES.USER_ROLES],
+			routesToActivate: [
+				SETTINGS_ROUTES.USER_ROLES,
+				SETTINGS_ROUTES.USER_ROLES_CREATE,
+				SETTINGS_ROUTES.USER_ROLES_UPDATE
+			],
 			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 		},
 		{
@@ -62,7 +67,7 @@ export const getSettingsSideMenuLinks = ({
 			routesToActivate: [
 				USERS_SETTINGS_ROUTES.USERS,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.GROUP_USERS
+				USERS_SETTINGS_ROUTES.USERS_GROUP
 			],
 			requiredPermissions:
 				SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
@@ -92,16 +97,22 @@ export const getSettingsSideMenuLinks = ({
 					},
 					{
 						label: t('users_group'),
-						route: USERS_SETTINGS_ROUTES.GROUP_USERS,
-						routesToActivate: [],
-						...SETTINGS_USERS_PERMISSIONS.canViewUserGroupsSettingsPage()
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.USERS_GROUP
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_GROUP],
+						...USERS_GROUP_PERMISSIONS.canViewUsersGroupSettings({
+							user
+						})
 					}
 				]
 			})
 		},
 		{
 			label: t('access_requests'),
-			route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestSettingsPage({
 				user,
@@ -182,9 +193,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('banned_candidates'),
-			route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
+				user,
 				websiteSettings
 			})
 		},
@@ -443,17 +457,21 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
 				`${ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS}/*`
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFieldsPage(),
+			...ADMIN_SETTINGS_PERMISSIONS.canViewExportableFields(),
 			subItems: [
 				{
 					label: t('job-post_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_POST,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_POST
+					}),
 					routesToActivate: [EXPORTABLE_FIELDS_ROUTES.JOB_POST],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewJobPostExportableFieldsPage()
 				},
 				{
 					label: t('job-application_exportable_fields'),
-					route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
+					route: getRouteWithLocale({
+						route: EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
+					}),
 					routesToActivate: [
 						EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION
 					],
@@ -469,8 +487,10 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('dictionary'),
-			route: ADMIN_SETTINGS_ROUTES.DICTIONARY,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DICTIONARY],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.DICTIONARY_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.DICTIONARY_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewDictionarySettingsPage({
 				user
 			})
@@ -483,16 +503,20 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('audit_log_settings'),
-			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.AUDIT_LOG_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.AUDIT_LOG_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
 				user
 			})
 		},
 		{
 			label: t('audit_log_security_settings'),
-			route: ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.AUDIT_LOG_SECURITY],
+			route: getRouteWithLocale({
+				route: SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS
+			}),
+			routesToActivate: [SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAuditSecuritySettingsPage({
 				user
 			})

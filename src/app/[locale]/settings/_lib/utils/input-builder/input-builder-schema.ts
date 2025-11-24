@@ -4,6 +4,9 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
+import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
+import {INPUT_BUILDER_UPLOAD_ACCEPTED_FILES} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 /**
  * Creates and returns an `InputSchema` for a dropdown component that allows selecting an input type.
@@ -26,6 +29,7 @@ export const getInputTypeDropdownSchema = ({
 		label: t('input_type'),
 		name: getPrefixedFieldName('type', fieldNamePrefix),
 		searchable: false,
+		clearable: false,
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		options: () => defaultOptions
@@ -201,7 +205,7 @@ export const getVerticalSchema = ({
 	fieldNamePrefix?: string;
 }): InputSchema => {
 	return {
-		name: getPrefixedFieldName('vertical', fieldNamePrefix),
+		name: getPrefixedFieldName('config.vertical', fieldNamePrefix),
 		label: t('vertical'),
 		inputType: INPUT_TYPE.SWITCH
 	};
@@ -266,4 +270,142 @@ export const getOptionsFromInputBuilderSchema = ({
 		value: key,
 		label: t(key)
 	}));
+};
+
+export const getDropdownValuesSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('dropdown_values_key', fieldNamePrefix),
+		label: t('dropdown_values'),
+		inputType: INPUT_TYPE.DROPDOWN,
+		options: () => {
+			const dropDownList = Object.values(LOOKUPS);
+
+			return dropDownList.map((item) => ({
+				id: item,
+				value: item,
+				label: t(item)
+			}));
+		},
+		SWRConfig,
+		searchable: false
+	};
+};
+
+export const getAcceptedFilesDropdownSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('validations.isIn', fieldNamePrefix),
+		label: t('accepted_files'),
+		inputType: INPUT_TYPE.DROPDOWN,
+		multiple: true,
+		SWRConfig,
+		searchable: false,
+		multiselect: true,
+		options: () =>
+			stringArrayToKbOptions({
+				values: INPUT_BUILDER_UPLOAD_ACCEPTED_FILES
+			})
+	};
+};
+
+export const getMinDateSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('validations.min_date', fieldNamePrefix),
+		label: t('min_date'),
+		inputType: INPUT_TYPE.SWITCH
+	};
+};
+
+export const getMaxDateSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('validations.max_date', fieldNamePrefix),
+		label: t('max_date'),
+		inputType: INPUT_TYPE.SWITCH
+	};
+};
+
+export const getIsBirthDateSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('config.is_birth_date', fieldNamePrefix),
+		label: t('is_birth_date'),
+		inputType: INPUT_TYPE.SWITCH
+	};
+};
+
+export const getMinimumAgeSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('validations.minAge', fieldNamePrefix),
+		label: t('minimum_age'),
+		inputType: INPUT_TYPE.NUMBER,
+		min: 0,
+		validations: [{rule: 'required'}]
+	};
+};
+
+export const getMultipleSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName('multiple', fieldNamePrefix),
+		label: t('multiple'),
+		inputType: INPUT_TYPE.SWITCH
+	};
+};
+
+export const getInputBuilderTranslatedLabelInputSchema = ({
+	name,
+	label,
+	required,
+	fieldNamePrefix
+}: {
+	name: string;
+	label?: string;
+	required: boolean;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName(name, fieldNamePrefix),
+		...(label && {label: label}),
+		inputType: INPUT_TYPE.TEXT,
+		...(required && {validations: [{rule: 'required'}]})
+	};
 };

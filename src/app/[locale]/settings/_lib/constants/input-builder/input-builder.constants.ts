@@ -11,3 +11,13 @@ export enum InputBuilderTypes {
 	TIME_PICKER = 'timePicker',
 	EDITOR = 'editor'
 }
+
+export const INPUT_BUILDER_UPLOAD_ACCEPTED_FILES = [
+	'Xlsx',
+	'Xls',
+	'Pdf',
+	'Docx',
+	'Doc',
+	'Images',
+	'Videos'
+];
