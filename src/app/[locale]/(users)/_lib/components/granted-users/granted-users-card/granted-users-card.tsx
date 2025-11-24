@@ -10,7 +10,7 @@ import {KbBadge} from '@/app/[locale]/(core-adapter)/_lib/components/kb-badge/kb
 import KbProtected from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
 import {IconPencilMinus} from '@tabler/icons-react';
 import {GRANTED_USERS_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.granted-users.permissions';
-import GrantedUsersCardDate from '../granted-users-card-date/granted-users-card-date';
+import GrantedUsersDelegatePeriod from '../granted-users-delegate-period/granted-users-delegate-period';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 	const t = useTranslations('granted-users');
@@ -61,7 +61,9 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					data={user?.granted_roles?.roles}
 				/>
 				{user.is_delegated && user.granted_roles && (
-					<GrantedUsersCardDate grantedRoles={user.granted_roles} />
+					<GrantedUsersDelegatePeriod
+						grantedRoles={user.granted_roles}
+					/>
 				)}
 			</Stack>
 		</KbListPrimaryCard>

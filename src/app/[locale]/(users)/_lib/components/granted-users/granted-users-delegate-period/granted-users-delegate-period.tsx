@@ -4,7 +4,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {formatDate} from '@bloovo/web-core/utils';
 import {IGrantedUserRecord} from '@users/_lib/models/user-data.interface';
 
-const GrantedUsersCardDate = ({
+const GrantedUsersDelegatePeriod = ({
 	grantedRoles
 }: {
 	grantedRoles: IGrantedUserRecord;
@@ -48,4 +48,4 @@ const GrantedUsersCardDate = ({
 	);
 };
 
-export default GrantedUsersCardDate;
+export default GrantedUsersDelegatePeriod;
