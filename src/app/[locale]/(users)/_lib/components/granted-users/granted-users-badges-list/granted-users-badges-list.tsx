@@ -62,6 +62,7 @@ const GrantedUsersBadgesList = ({
 								data={data || []}
 								t={t}
 								isClickable={isClickable}
+								w={{base: '100%', md: 'auto'}}
 							/>
 						)}
 					</Flex>

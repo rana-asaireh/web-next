@@ -2,6 +2,7 @@ import {ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {StyleProp} from '@mantine/core';
 
 export interface IUserData {
 	_id: string;
@@ -125,12 +126,8 @@ export interface IBadgesModalProps {
 	data: IRole[];
 	t: ITranslateFunction;
 	isClickable: boolean;
+	w?: StyleProp<React.CSSProperties['width']>;
 }
-
-// export interface IGrantedUserRole {
-// 	_id: string;
-// 	name: string;
-// }
 
 export interface IGrantedUserDelegatee {
 	_id: string;
