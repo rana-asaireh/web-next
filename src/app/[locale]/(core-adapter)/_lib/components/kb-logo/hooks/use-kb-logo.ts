@@ -28,7 +28,11 @@ export const useKbLogo = ({
 		const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
 
 		return typeof logoId === 'string' && logoId?.trim()?.length > 0
-			? getStreamableFileUrl({id: logoId, fileApiConfig: FILE_API_CONFIG})
+			? getStreamableFileUrl({
+				id: logoId,
+				fileApiConfig: FILE_API_CONFIG,
+				isServerSide: true
+			})
 			: null;
 	};
 

@@ -59,7 +59,8 @@ export const useApplicantData = ({
 			}));
 			const profilePictureId = applicantData?.profilePicture?._id;
 			const url = getStreamableFileUrl({
-				id: profilePictureId
+				id: profilePictureId,
+				isServerSide: true
 			});
 			setProfilePictureData((prevState) => ({
 				...prevState,
