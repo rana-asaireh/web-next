@@ -1,4 +1,4 @@
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 
 export interface ISurvey {
 	_id: string;
@@ -10,12 +10,8 @@ export interface ISurvey {
 	};
 }
 
-export interface ISurveyList {
+export interface ISurveyList extends IElasticResponse {
 	docs: ISurvey[];
-	totalDocs: number;
-	limit: number;
-	page: number;
-	totalPages: number;
 }
 
 export interface IUseSurveyBuilderActionsReturn {

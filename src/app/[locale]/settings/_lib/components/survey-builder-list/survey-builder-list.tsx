@@ -6,7 +6,7 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {useSurveyBuilderList} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list';
 import {SurveyBuilderListCard} from './survey-builder-list-card';
 import {SurveyBuilderListHeaderActions} from './survey-builder-list-header-actions';
-import {ISurvey} from '@settings/_lib/models/survey-builder-list/survey-builder.interface';
+import {ISurvey} from '@settings/_lib/models/survey-builder-list.interface';
 import {useSurveyBuilderListActions} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-actions';
 
 export const SurveyBuilderList = (): React.ReactElement => {

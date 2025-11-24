@@ -278,5 +278,6 @@ export const SURVEY_BUILDER_API_LINKS = {
 	GET_BY_ID: (id: string): string => `/survey/${id}`,
 	UPDATE: (id: string): string => `/survey/${id}`,
 	DELETE: (id: string, restore = false): string =>
-		`/survey/${id}?_restore=${restore}`
+		`/survey/${id}?_restore=${restore}`,
+	GET_CATEGORIES: '/evaluation-form-categories'
 };
