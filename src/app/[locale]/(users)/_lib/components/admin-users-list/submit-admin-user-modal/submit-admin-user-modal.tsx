@@ -1,12 +1,13 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Flex, Grid, Loader} from '@mantine/core';
+import {Grid} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 import {IUseSubmitAdminUserModalReturn} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {AdminUserBaseFieldsForm} from './admin-user-base-fields-form';
+import {AdminUserFormSkeleton} from './admin-user-form-skeleton';
 import {ConvertInternalCandidateToAdmin} from './convert-internal-candidate-to-admin';
 import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
@@ -52,9 +53,7 @@ const SubmitAdminUserModal = ({
 			onCloseModal={onClose}
 		>
 			{isLoadingUserData ? (
-				<Flex justify="center" align="center" mih={200}>
-					<Loader color="primary" size="lg" />
-				</Flex>
+				<AdminUserFormSkeleton />
 			) : (
 				<FormProvider {...methods}>
 					<form onSubmit={onSubmit}>
