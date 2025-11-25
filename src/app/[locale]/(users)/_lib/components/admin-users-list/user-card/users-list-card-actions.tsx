@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {useTranslations} from 'next-intl';
-import {useUsersListCardActions} from '@users/_lib/hooks/users-list/use-users-list-card-actions';
+import {useAdminUsersListCardActions} from '@users/_lib/hooks/users-list/use-admin-users-list-card-actions';
 import UserModal from '@users/_lib/components/admin-users-list/user-modal/user-modal';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
@@ -17,13 +17,12 @@ const UsersListCardActions = ({
 		isEditModalOpen,
 		closeEditModal,
 		handleClickDeleteOrRestore
-	} = useUsersListCardActions({user});
+	} = useAdminUsersListCardActions({user});
 
 	return (
 		<>
 			<KbListSecondaryCardActions
 				requiredPermissions={requiredPermissions}
-				allowedUserTypes={[]}
 				item={{
 					...user,
 					canDeleted: !user?.deleted,
@@ -31,17 +30,12 @@ const UsersListCardActions = ({
 				}}
 				itemTitle={user.full_name}
 				t={t}
-				onClickDeleteButton={({actionType, item: _item}) =>
+				onClickDeleteButton={({actionType}) =>
 					handleClickDeleteOrRestore({actionType})
 				}
-				onClickEditButton={({item: _item}) =>
+				onClickEditButton={() =>
 					handleUserListAction({actionType: 'edit'})
 				}
-				actionsModalSchema={{
-					submitLabel: t('submit'),
-					closeLabel: t('close'),
-					type: 'danger'
-				}}
 			/>
 			{isEditModalOpen && (
 				<UserModal

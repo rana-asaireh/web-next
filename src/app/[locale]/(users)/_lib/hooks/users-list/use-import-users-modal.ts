@@ -22,15 +22,13 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 	const t = useTranslations('users_list');
 	const [isLoading, setIsLoading] = useState(false);
 	const [errorsList, setErrorsList] = useState<IImportUserError[]>([]);
+	const [isUploadingFile, setIsUploadingFile] = useState(false);
 
 	const inputsSchema: InputSchema[] = getImportUsersModalSchema();
 
 	const methods = useZodForm({
 		inputSchema: inputsSchema
 	});
-
-	const usersFile = methods.watch('usersFile');
-	const isSubmitButtonDisabled = !usersFile;
 
 	const onSubmit = async (
 		fieldData: FieldValues,
@@ -89,9 +87,18 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		return `${linePrefix}${error.message || error.msg || ''}`;
 	};
 
+	const handleFileUploadStart = useCallback(() => {
+		setIsUploadingFile(true);
+	}, []);
+
+	const handleFileUploadEnd = useCallback(() => {
+		setIsUploadingFile(false);
+	}, []);
+
 	const resetForm = useCallback(() => {
 		methods.reset({usersFile: undefined});
 		setErrorsList([]);
+		setIsUploadingFile(false);
 	}, [methods]);
 
 	return {
@@ -102,7 +109,9 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 		onSubmit,
 		getFormattedErrorMessage,
 		clearErrors: () => setErrorsList([]),
-		isSubmitButtonDisabled,
-		resetForm
+		isUploadingFile,
+		resetForm,
+		handleFileUploadStart,
+		handleFileUploadEnd
 	};
 };

@@ -7,7 +7,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 
-export const useUsersListCardActions = ({
+export const useAdminUsersListCardActions = ({
 	user
 }: {
 	user: IAdminUserData;

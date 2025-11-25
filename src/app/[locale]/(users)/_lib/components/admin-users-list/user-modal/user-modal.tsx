@@ -8,8 +8,8 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {IUseUserModalReturn} from '../../../models/users-list.interface';
-import {BaseFields} from './base-fields';
-import {ConvertInternalCandidate} from './convert-internal-candidate';
+import {AdminUserBaseFieldsForm} from './admin-user-base-fields-form';
+import {ConvertInternalCandidateToAdmin} from './convert-internal-candidate-to-admin';
 import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
 import {ErrorMessage} from './error-message';
@@ -30,25 +30,23 @@ const UserModal = ({
 	const t = useTranslations('users_list');
 	const isEditMode = !!userId;
 
+	const userModalData: IUseUserModalReturn = useUserModal({
+		userId,
+		websiteSettings,
+		onSuccess: onClose
+	});
+
 	const {
 		methods,
-		baseSchema,
-		hiringManagerSchema,
-		convertToAdminSchema,
 		delegationSchema,
 		delegationFormSchema,
 		isDelegated,
-		isHiringManagerSelected,
 		isInternalCandidate,
 		isSubmitting,
 		isLoadingUserData,
 		error,
 		onSubmit
-	}: IUseUserModalReturn = useUserModal({
-		userId,
-		websiteSettings,
-		onSuccess: onClose
-	});
+	} = userModalData;
 	const title = isEditMode ? t('update_user_details') : t('create_new_user');
 	const submitLabel = isEditMode
 		? t('update_button_label')
@@ -78,17 +76,14 @@ const UserModal = ({
 				<FormProvider {...methods}>
 					<form onSubmit={onSubmit}>
 						<Grid>
-							<BaseFields
-								baseSchema={baseSchema}
-								hiringManagerSchema={hiringManagerSchema}
-								isHiringManagerSelected={
-									isHiringManagerSelected
-								}
+							<AdminUserBaseFieldsForm
+								userId={userId}
+								websiteSettings={websiteSettings}
+								onSuccess={onClose}
 							/>
 
-							<ConvertInternalCandidate
+							<ConvertInternalCandidateToAdmin
 								isInternalCandidate={isInternalCandidate}
-								convertToAdminSchema={convertToAdminSchema}
 							/>
 
 							<DelegationToggle

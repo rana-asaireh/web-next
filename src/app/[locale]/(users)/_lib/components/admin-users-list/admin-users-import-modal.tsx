@@ -3,12 +3,7 @@ import {Box, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {
-	KbBlockquoteMessage,
-	KbInputsRenderer,
-	MODAL_SIZE,
-	Size
-} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useImportUsersModal} from '@users/_lib/hooks/users-list/use-import-users-modal';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -29,8 +24,10 @@ const AdminUsersImportModal = ({
 		onSubmit,
 		getFormattedErrorMessage,
 		clearErrors,
-		isSubmitButtonDisabled,
-		resetForm
+		isUploadingFile,
+		resetForm,
+		handleFileUploadStart,
+		handleFileUploadEnd
 	} = useImportUsersModal();
 
 	const handleModalClose = () => {
@@ -41,7 +38,7 @@ const AdminUsersImportModal = ({
 	return (
 		<KbModal
 			modalSchema={{
-				size: MODAL_SIZE.MD as Size,
+				size: 'md',
 				title: t('import_users_modal_header'),
 				submitLabel: t('done_button_label'),
 				closeLabel: t('close_button_label'),
@@ -49,8 +46,7 @@ const AdminUsersImportModal = ({
 				disabled: isLoading,
 				closeIcon: true
 			}}
-			isModalFooterDisabled={isLoading}
-			isSubmitButtonDisabled={isSubmitButtonDisabled}
+			isModalFooterDisabled={isLoading || isUploadingFile}
 			opened={opened}
 			onCloseModal={handleModalClose}
 			onSubmitClick={methods.handleSubmit(
@@ -60,33 +56,33 @@ const AdminUsersImportModal = ({
 			setOpened={onClose}
 			allowedUserTypes={[]}
 		>
-			<Box>
-				<FormProvider {...methods}>
-					{inputsSchema.map((schema) => (
-						<KbInputsRenderer
-							inputSchema={schema}
-							key={schema.name}
-							onFileUploadStart={clearErrors}
-							onFileDeleted={clearErrors}
-						/>
-					))}
-					{errorsList?.length ? (
-						<Box mt="md">
-							<KbBlockquoteMessage>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-									{errorsList.map((error, errorIndex) => (
-										<Box
-											key={`${error.line}-${errorIndex}`}
-										>
-											{getFormattedErrorMessage({error})}
-										</Box>
-									))}
-								</Text>
-							</KbBlockquoteMessage>
-						</Box>
-					) : null}
-				</FormProvider>
-			</Box>
+			<FormProvider {...methods}>
+				{inputsSchema.map((schema) => (
+					<KbInputsRenderer
+						inputSchema={schema}
+						key={schema.name}
+						onFileUploadStart={() => {
+							handleFileUploadStart();
+							clearErrors();
+						}}
+						onFileUploadEnd={handleFileUploadEnd}
+						onFileDeleted={clearErrors}
+					/>
+				))}
+				{errorsList?.length > 0 && (
+					<Box mt="md">
+						<KbBlockquoteMessage>
+							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+								{errorsList.map((error, errorIndex) => (
+									<Box key={`${error.line}-${errorIndex}`}>
+										{getFormattedErrorMessage({error})}
+									</Box>
+								))}
+							</Text>
+						</KbBlockquoteMessage>
+					</Box>
+				)}
+			</FormProvider>
 		</KbModal>
 	);
 };

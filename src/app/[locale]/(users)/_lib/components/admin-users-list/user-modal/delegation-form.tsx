@@ -1,4 +1,4 @@
-import {Flex, GridCol, Text} from '@mantine/core';
+import {Flex, Grid, Text} from '@mantine/core';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ReactNode} from 'react';
@@ -12,28 +12,26 @@ export const DelegationForm = ({
 	isGrantedUsersListType?: boolean;
 	delegationFormSchema: InputSchema[];
 }): ReactNode => {
-	if (!isDelegated || isGrantedUsersListType) {
+	if (
+		!isDelegated ||
+		isGrantedUsersListType ||
+		!delegationFormSchema ||
+		delegationFormSchema.length === 0
+	)
 		return null;
-	}
-
-	if (!delegationFormSchema || delegationFormSchema.length === 0) {
-		return null;
-	}
 
 	return (
 		<>
 			{delegationFormSchema.map((schema) => (
-				<GridCol key={schema.name} span={schema.columnsSpan ?? 12}>
+				<Grid.Col key={schema.name} span={schema.columnsSpan}>
 					{schema.inputType === INPUT_TYPE.TEXT ? (
-						<GridCol span={schema.columnsSpan} p="0">
-							<Flex align="center" p="0">
-								<Text p="0">{schema.label}</Text>
-							</Flex>
-						</GridCol>
+						<Flex align="center" p={0}>
+							<Text p={0}>{schema.label}</Text>
+						</Flex>
 					) : (
-						<KbInputsRenderer inputSchema={schema as InputSchema} />
+						<KbInputsRenderer inputSchema={schema} />
 					)}
-				</GridCol>
+				</Grid.Col>
 			))}
 		</>
 	);

@@ -18,7 +18,6 @@ import KbProtected from '../kb-protected/kb-protected';
 export const KbModalFooter = (
 	modalProps: Partial<IModalProps> & {
 		additionalFooterChildren?: React.ReactNode;
-		isSubmitButtonDisabled?: boolean;
 	}
 ): React.ReactNode => {
 	const t = useTranslations('core');
@@ -32,8 +31,7 @@ export const KbModalFooter = (
 		onCloseModal,
 		onSubmitClick,
 		isAllowedUserTypeToPerformAction,
-		hasPermission,
-		isSubmitButtonDisabled
+		hasPermission
 	} = modalProps || {};
 	const closeButtonProps = getCloseButtonProps({
 		modalSchema: modalSchema as IKbModalSchema,
@@ -51,11 +49,7 @@ export const KbModalFooter = (
 		<KbButton
 			schema={{
 				...submitButtonProps,
-				radius: 'md',
-				disabled:
-					isSubmitButtonDisabled !== undefined
-						? isSubmitButtonDisabled
-						: submitButtonProps.disabled
+				radius: 'md'
 			}}
 			onClick={onSubmitClick}
 			onMouseDown={(e) => {

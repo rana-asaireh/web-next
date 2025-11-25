@@ -7,7 +7,6 @@ import {
 	getExportToExcelButtonSchema,
 	getImportUsersButtonSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
 import UserModal from '@users/_lib/components/admin-users-list/user-modal/user-modal';
@@ -16,7 +15,6 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 
 const AdminUsersListHeaderButtons = (): React.ReactNode => {
-	const {isMediumScreen} = useScreen();
 	const t = useTranslations('users_list');
 
 	const {
@@ -42,11 +40,11 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				w="100%"
 			>
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportUsers()}>
-					<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
 							schema={getImportUsersButtonSchema({
 								t,
-								fullWidth: isMediumScreen
+								fullWidth: true
 							})}
 							onClick={openImportModal}
 						/>
@@ -56,23 +54,25 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				<KbProtected
 					{...SETTINGS_USERS_PERMISSIONS.canDownloadUsersTemplate()}
 				>
-					<KbButton
-						schema={getDownloadTemplateButtonSchema({
-							t,
-							fullWidth: isMediumScreen,
-							loading: isDownloadTemplateLoading
-						})}
-						onClick={handleDownloadTemplate}
-					/>
+					<Box w={{base: '100%', md: 'auto'}}>
+						<KbButton
+							schema={getDownloadTemplateButtonSchema({
+								t,
+								fullWidth: true,
+								loading: isDownloadTemplateLoading
+							})}
+							onClick={handleDownloadTemplate}
+						/>
+					</Box>
 				</KbProtected>
 				<KbProtected
 					{...SETTINGS_USERS_PERMISSIONS.canExportUsersToExcel()}
 				>
-					<Box bg="white" w={isMediumScreen ? '100%' : 'auto'}>
+					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
 							schema={getExportToExcelButtonSchema({
 								t,
-								fullWidth: isMediumScreen,
+								fullWidth: true,
 								loading: isExportUsersListToExcelLoading
 							})}
 							onClick={handleExportUsersListToExcel}
@@ -82,13 +82,15 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				<KbProtected
 					{...SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()}
 				>
-					<KbButton
-						schema={getAddNewUsersListButtonSchema({
-							t,
-							fullWidth: isMediumScreen
-						})}
-						onClick={openUserModal}
-					/>
+					<Box w={{base: '100%', md: 'auto'}}>
+						<KbButton
+							schema={getAddNewUsersListButtonSchema({
+								t,
+								fullWidth: true
+							})}
+							onClick={openUserModal}
+						/>
+					</Box>
 				</KbProtected>
 			</Flex>
 			{isUserModalOpened && (
@@ -97,12 +99,10 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 					onClose={closeUserModal}
 				/>
 			)}
-			{isImportModalOpened && (
-				<AdminUsersImportModal
-					opened={isImportModalOpened}
-					onClose={closeImportModal}
-				/>
-			)}
+			<AdminUsersImportModal
+				opened={isImportModalOpened}
+				onClose={closeImportModal}
+			/>
 		</>
 	);
 };

@@ -1,14 +1,14 @@
 import {GridCol} from '@mantine/core';
-import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
+import {useUserModal} from '../../../hooks/users-list/use-user-modal';
 
-export const ConvertInternalCandidate = ({
-	isInternalCandidate,
-	convertToAdminSchema
+export const ConvertInternalCandidateToAdmin = ({
+	isInternalCandidate
 }: {
 	isInternalCandidate: boolean;
-	convertToAdminSchema: InputSchema;
 }): ReactNode => {
+	const {convertToAdminSchema} = useUserModal({});
 	if (!isInternalCandidate) return null;
 
 	return (

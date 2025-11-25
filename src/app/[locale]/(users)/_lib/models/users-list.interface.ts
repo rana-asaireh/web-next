@@ -157,8 +157,10 @@ export interface IUseImportUsersModal {
 	) => Promise<void>;
 	getFormattedErrorMessage: ({error}: {error: IImportUserError}) => string;
 	clearErrors: () => void;
-	isSubmitButtonDisabled: boolean;
 	resetForm: () => void;
+	isUploadingFile: boolean;
+	handleFileUploadStart: () => void;
+	handleFileUploadEnd: () => void;
 }
 
 export interface IUseUsersListActions {

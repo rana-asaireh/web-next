@@ -53,14 +53,6 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 		// This is crucial for dynamic forms where fields are conditionally rendered
 		if (shouldUnregister) {
 			filteredSchemas = filteredSchemas.filter((input) => {
-				// Exclude delegation_to from validation if delegation_not_specified is true
-				if (
-					input.name === 'delegation_to' &&
-					data.delegation_not_specified === true
-				) {
-					return false;
-				}
-
 				// Use hasNestedField to properly handle both flat and nested field names
 				// e.g., "label" (flat) and "validations.minAge" (nested)
 				return hasNestedField({data, fieldPath: input.name});

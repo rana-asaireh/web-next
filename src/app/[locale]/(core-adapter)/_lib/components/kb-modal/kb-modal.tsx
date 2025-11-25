@@ -6,10 +6,7 @@ import {KbModalFooter} from './kb-modal-footer';
 import {MantineSize} from '@mantine/core';
 
 export const KbModal = (
-	modalProps: IModalProps & {
-		additionalFooterChildren?: React.ReactNode;
-		isSubmitButtonDisabled?: boolean;
-	}
+	modalProps: IModalProps & {additionalFooterChildren?: React.ReactNode}
 ): React.ReactNode => {
 	const {modalSchema} = modalProps;
 	const schema = {
