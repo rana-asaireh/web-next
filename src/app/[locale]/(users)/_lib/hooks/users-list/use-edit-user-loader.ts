@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {UseFormReturn} from 'react-hook-form';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {
 	IUserModalFormValues,
 	IUserDetailsApiResponse
@@ -27,7 +27,7 @@ export const useEditUserLoader = ({
 		setIsLoadingUserData(true);
 		try {
 			const user = await kbFetch<IUserDetailsApiResponse>(
-				`${USERS_APIS.GET_USERS_LIST}/${userId}`
+				`${ADMIN_USERS_APIS.GET_USERS_LIST}/${userId}`
 			);
 			const extractIds = (
 				arr?: Array<{_id: string} | string>
@@ -42,12 +42,6 @@ export const useEditUserLoader = ({
 			): string | undefined =>
 				typeof delegatee === 'string' ? delegatee : delegatee?._id;
 			const {
-				first_name,
-				last_name,
-				email,
-				employee_number,
-				phone_number,
-				job_title,
 				roles,
 				admin_org_structures,
 				can_request_job,
@@ -56,12 +50,7 @@ export const useEditUserLoader = ({
 				granted_roles: granted
 			} = user;
 			methods.reset({
-				first_name,
-				last_name,
-				email,
-				employee_number,
-				phone_number,
-				job_title,
+				...user,
 				roles: extractIds(roles),
 				admin_org_structures: extractIds(admin_org_structures),
 				can_request_job: can_request_job ?? true,

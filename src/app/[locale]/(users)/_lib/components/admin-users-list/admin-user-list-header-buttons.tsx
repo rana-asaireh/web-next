@@ -9,7 +9,7 @@ import {
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useTranslations} from 'next-intl';
 import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
-import UserModal from '@users/_lib/components/admin-users-list/user-modal/user-modal';
+import SubmitAdminUserModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/submit-admin-user-modal/submit-admin-user-modal';
 import AdminUsersImportModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/admin-users-import-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
@@ -94,7 +94,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				</KbProtected>
 			</Flex>
 			{isUserModalOpened && (
-				<UserModal
+				<SubmitAdminUserModal
 					opened={isUserModalOpened}
 					onClose={closeUserModal}
 				/>

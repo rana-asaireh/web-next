@@ -2,7 +2,7 @@ import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useWatch} from 'react-hook-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
@@ -15,7 +15,7 @@ import {useHiringManagerToggleGuard} from './use-hiring-manager-toggle-guard';
 import {
 	IUserModalFormValues,
 	IUseUserModal,
-	IUseUserModalReturn,
+	IUseSubmitAdminUserModalReturn,
 	IUserGrantedRolesPayload
 } from '@users/_lib/models/users-list.interface';
 import {
@@ -29,7 +29,7 @@ export const useUserModal = ({
 	userId,
 	websiteSettings,
 	onSuccess
-}: IUseUserModal): IUseUserModalReturn => {
+}: IUseUserModal): IUseSubmitAdminUserModalReturn => {
 	const t = useTranslations('users_list');
 	const isEditMode = !!userId;
 
@@ -148,7 +148,7 @@ export const useUserModal = ({
 			}
 
 			if (isEditMode && userId) {
-				await kbFetch(USERS_APIS.UPDATE_USER({id: userId}), {
+				await kbFetch(ADMIN_USERS_APIS.UPDATE_USER({id: userId}), {
 					method: 'PUT',
 					payload
 				});
@@ -156,7 +156,7 @@ export const useUserModal = ({
 					message: t('user_updated_successfully')
 				});
 			} else {
-				await kbFetch(USERS_APIS.CREATE_USER, {
+				await kbFetch(ADMIN_USERS_APIS.CREATE_USER, {
 					method: 'POST',
 					payload
 				});
@@ -166,7 +166,7 @@ export const useUserModal = ({
 			}
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [USERS_APIS.GET_USERS_LIST]
+				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
 			});
 			onSuccess?.();
 		} catch (e) {
@@ -235,6 +235,11 @@ export const useUserModal = ({
 
 		return methods.handleSubmit(handleFormSubmit)(e);
 	};
+	const title = isEditMode ? t('update_user_details') : t('create_new_user');
+
+	const submitLabel = isEditMode
+		? t('update_button_label')
+		: t('create_button_label');
 
 	return {
 		methods,
@@ -249,6 +254,8 @@ export const useUserModal = ({
 		isSubmitting,
 		isLoadingUserData,
 		error,
-		onSubmit
+		onSubmit,
+		submitLabel,
+		title
 	};
 };

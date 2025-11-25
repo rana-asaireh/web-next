@@ -1,6 +1,6 @@
 'use client';
 
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {useAdminUsersList} from '@users/_lib/hooks/users-list/use-admin-users-list';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
@@ -31,7 +31,7 @@ const UsersListPage = (): React.ReactNode => {
 			numberOfRightActions={4}
 			filterSchemaProps={{
 				filterSchema: getUsersListFilterSettingsSchema({locale, t}),
-				apiLink: USERS_APIS.GET_USERS_LIST
+				apiLink: ADMIN_USERS_APIS.GET_USERS_LIST
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			contentLoading={<AdminUsersListSkeleton />}

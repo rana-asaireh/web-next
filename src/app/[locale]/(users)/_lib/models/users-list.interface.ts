@@ -109,7 +109,7 @@ export interface IUseUserModal {
 	onSuccess?: () => void;
 }
 
-export interface IUseUserModalReturn {
+export interface IUseSubmitAdminUserModalReturn {
 	methods: UseFormReturn<IUserModalFormValues>;
 	baseSchema: InputSchema[];
 	hiringManagerSchema: InputSchema[];
@@ -123,6 +123,8 @@ export interface IUseUserModalReturn {
 	isHiringManagerSelected: boolean;
 	isInternalCandidate: boolean;
 	onSubmit: (e?: BaseSyntheticEvent) => Promise<void>;
+	submitLabel: string;
+	title: string;
 }
 
 export interface IUseInternalCandidateParams {

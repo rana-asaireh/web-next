@@ -11,7 +11,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {IImportUserError} from '@users/_lib/models/import-users.interface';
 import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {
 	getErrorMessagesForUsersImport,
 	getDataFromExcelFileForUsersImport
@@ -40,7 +40,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			const file = fieldData?.usersFile;
 			const usersList = await getDataFromExcelFileForUsersImport({file});
 			const {errors} = await kbFetch<{errors?: IImportUserError[]}>(
-				USERS_APIS.IMPORT_USERS,
+				ADMIN_USERS_APIS.IMPORT_USERS,
 				{
 					method: 'POST',
 					payload: usersList

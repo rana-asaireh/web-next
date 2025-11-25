@@ -3,18 +3,17 @@
 import {ReactNode} from 'react';
 import {Flex, Grid, Loader} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {IUseUserModalReturn} from '../../../models/users-list.interface';
+import {IUseSubmitAdminUserModalReturn} from '../../../models/users-list.interface';
 import {AdminUserBaseFieldsForm} from './admin-user-base-fields-form';
 import {ConvertInternalCandidateToAdmin} from './convert-internal-candidate-to-admin';
 import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
-import {ErrorMessage} from './error-message';
+import {AdminUserSubmitErrorMessage} from './admin-user-submit-modal-error-message';
 
-const UserModal = ({
+const SubmitAdminUserModal = ({
 	opened,
 	onClose,
 	userId,
@@ -27,10 +26,7 @@ const UserModal = ({
 	websiteSettings?: IWebsiteSettings;
 	isGrantedUsersListType?: boolean;
 }): ReactNode => {
-	const t = useTranslations('users_list');
-	const isEditMode = !!userId;
-
-	const userModalData: IUseUserModalReturn = useUserModal({
+	const userModalData: IUseSubmitAdminUserModalReturn = useUserModal({
 		userId,
 		websiteSettings,
 		onSuccess: onClose
@@ -38,19 +34,14 @@ const UserModal = ({
 
 	const {
 		methods,
-		delegationSchema,
-		delegationFormSchema,
 		isDelegated,
-		isInternalCandidate,
 		isSubmitting,
 		isLoadingUserData,
 		error,
-		onSubmit
+		onSubmit,
+		submitLabel,
+		title
 	} = userModalData;
-	const title = isEditMode ? t('update_user_details') : t('create_new_user');
-	const submitLabel = isEditMode
-		? t('update_button_label')
-		: t('create_button_label');
 
 	return (
 		<KbModal
@@ -61,9 +52,7 @@ const UserModal = ({
 			isModalFooterDisabled={isSubmitting || isLoadingUserData}
 			modalSchema={{
 				title,
-				type: 'submit',
 				submitLabel,
-				closeLabel: t('close_button_label'),
 				closeIcon: true
 			}}
 			onCloseModal={onClose}
@@ -76,28 +65,22 @@ const UserModal = ({
 				<FormProvider {...methods}>
 					<form onSubmit={onSubmit}>
 						<Grid>
-							<AdminUserBaseFieldsForm
-								userId={userId}
-								websiteSettings={websiteSettings}
-								onSuccess={onClose}
-							/>
+							<AdminUserBaseFieldsForm />
 
-							<ConvertInternalCandidateToAdmin
-								isInternalCandidate={isInternalCandidate}
-							/>
+							<ConvertInternalCandidateToAdmin />
 
 							<DelegationToggle
 								isGrantedUsersListType={isGrantedUsersListType}
-								delegationSchema={delegationSchema}
 							/>
 
 							<DelegationForm
 								isDelegated={isDelegated}
 								isGrantedUsersListType={isGrantedUsersListType}
-								delegationFormSchema={delegationFormSchema}
 							/>
 
-							<ErrorMessage message={error?.message} />
+							<AdminUserSubmitErrorMessage
+								message={error?.message}
+							/>
 						</Grid>
 					</form>
 				</FormProvider>
@@ -106,4 +89,4 @@ const UserModal = ({
 	);
 };
 
-export default UserModal;
+export default SubmitAdminUserModal;

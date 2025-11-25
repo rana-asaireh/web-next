@@ -54,7 +54,6 @@
 		"modal_delegate_period_label_not_specified":"غير محدد المدة",
 		"create_button_label":"إنشاء",
 		"update_button_label":"تحديث",
-		"close_button_label":"اغلاق",
 		"done_button_label":"تم",
 		"export_to_excel_success_message":"جاري إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
 		"user_deleted_successfully":"تم حذف {name} بنجاح",

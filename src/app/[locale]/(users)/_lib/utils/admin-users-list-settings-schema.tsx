@@ -16,7 +16,7 @@ import {
 	INPUT_TYPE
 } from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import dayjs from 'dayjs';
 
 export const getImportUsersButtonSchema = ({
@@ -103,7 +103,7 @@ export const getUsersListFilterSettingsSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: USERS_APIS.GET_USERS_ROLES
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES
 			},
 			options: ({data}) => {
 				return (data as ICategory[]).map(({_id, ...category}) => ({
@@ -121,7 +121,7 @@ export const getUsersListFilterSettingsSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: USERS_APIS.GET_ORG_STRUCTURES
+				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES
 			},
 			multiselect: true,
 			options: ({data}) => {
@@ -206,7 +206,7 @@ export const getUserModalBaseSchema = ({
 			multiselect: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: USERS_APIS.GET_USERS_ROLES,
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
 			options: ({data}) =>
@@ -233,7 +233,7 @@ export const getUserModalBaseSchema = ({
 			multiselect: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: USERS_APIS.GET_ORG_STRUCTURES,
+				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES,
 				searchTermKey: 'name'
 			},
 			options: ({data}) =>
@@ -313,7 +313,7 @@ export const getDelegationFormSchema = ({
 			searchable: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: `${USERS_APIS.GET_USERS_LIST}?status=active`,
+				api: `${ADMIN_USERS_APIS.GET_USERS_LIST}?status=active`,
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>
@@ -336,7 +336,7 @@ export const getDelegationFormSchema = ({
 			multiselect: true,
 			isDebounced: true,
 			dropdownConfig: {
-				api: USERS_APIS.GET_USERS_ROLES,
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) => {

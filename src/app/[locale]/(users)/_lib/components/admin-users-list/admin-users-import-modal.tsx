@@ -41,7 +41,6 @@ const AdminUsersImportModal = ({
 				size: 'md',
 				title: t('import_users_modal_header'),
 				submitLabel: t('done_button_label'),
-				closeLabel: t('close_button_label'),
 				type: 'submit',
 				disabled: isLoading,
 				closeIcon: true
