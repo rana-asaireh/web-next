@@ -224,7 +224,7 @@ export const getSettingsSideMenuLinks = ({
 						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
 					],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage(
-						{websiteSettings, user}
+						{user}
 					)
 				},
 				{
