@@ -151,7 +151,8 @@ export const getVisaManagementFormSchema = ({t, locale}: {t: ITranslateFunction;
 		columnsSpan: 12,
 		direction: 'column',
 		resize: 'vertical',
-		autosize: true
+		autosize: true,
+		minRows: 2
 	}
 ];
 

@@ -1,8 +1,8 @@
 'use client';
 
-import {ActionIcon, Button, Input, InputBase, MantineSize, MantineThemeComponent, Modal, ModalContent, PillsInput} from '@mantine/core';
+import {ActionIcon, Button, Input, InputBase, MantineSize, MantineThemeComponent, Modal, ModalContent, PillsInput, Textarea} from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
-import {actionIconVariables, buttonVariables, fontSizes, inputVariables, modalVariables, radiusValues} from './theme.constant';
+import {actionIconVariables, buttonVariables, fontSizes, inputVariables, modalVariables, radiusValues, textareaVariables} from './theme.constant';
 import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
@@ -152,5 +152,19 @@ export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 			error: {
 				fontSize: fontSizes.xs
 			}
+		}
+	});
+
+export const customizeMantineTextarea = (): MantineThemeComponent =>
+	Textarea.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
+				return textareaVariables[props.size]();
+			}
+
+			return {wrapper: {}};
 		}
 	});
