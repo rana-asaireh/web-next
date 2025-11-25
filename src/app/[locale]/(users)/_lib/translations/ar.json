@@ -14,12 +14,21 @@
 		"email":"الإيميل:",
 		"phone_number":"رقم الهاتف:",
 		"roles_title":"مسمى أدوار المستخدم",
+		"roles_title_modal_title":"مسمى أدوار المستخدم",
 		"org_structures_title":"لقب الهيكل التنظيمي",
+		"org_structures_title_modal_title":"لقب الهيكل التنظيمي",
 		"delegated_to":"يُفَوِّض إلى",
-		"delegated_roles_title":"مسمى أدوار المستخدم المفوض",
+		"delegated_roles_title":"حدد الدور",
+		"delegated_roles_title_modal_title":"مسمى أدوار المستخدم",
 		"delegate_period":"فترة التفويض",
 		"start_date":"تاريخ البدء",
 		"end_date":"تاريخ الانتهاء",
-		"not_specified":"غير محدد المدة"
+		"not_specified":"غير محدد المدة",
+		"update_modal_title":"تعديل تفويض المستخدم",
+		"delegation_period_label":"فترة التفويض",
+		"submit_label":"تحديث",
+		"close":"اغلاق",
+		"no_org_structures_assigned":"لا يوجد هيكل تنظيمي",
+		"not_available":"غير متاح"
 	}
 }

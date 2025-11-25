@@ -6,7 +6,7 @@ import {
 import {getGrantedUsersEditSchema} from '@users/_lib/utils/granted-users-schema';
 import {
 	generateUserDelegationPayload,
-	getDelegationDates,
+	getGrantedUsersDelegationDates,
 	getGrantedUsersFormValues
 } from '@users/_lib/utils/granted-users-utils';
 import {useLocale, useTranslations} from 'next-intl';
@@ -33,7 +33,7 @@ export const useEditGrantedUsers = ({
 		{open: openEditGrantedUsersModal, close: closeEditGrantedUsersModal}
 	] = useDisclosure(false);
 	const {delegationFromDate, delegationToDate, initialNotSpecified} =
-		getDelegationDates(user);
+		getGrantedUsersDelegationDates(user);
 	const methods = useZodForm({
 		inputSchema: getGrantedUsersEditSchema({
 			locale,

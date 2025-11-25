@@ -26,6 +26,9 @@
 		"not_specified":"Not Specified",
 		"update_modal_title":"Edit User Delegation",
 		"delegation_period_label":"Delegate Period",
-		"submit_label":"Update"
+		"submit_label":"Update",
+		"close":"Close",
+		"no_org_structures_assigned":"No organization structure assigned",
+		"not_available":"N/A"
 	}
 }

@@ -9,6 +9,7 @@ import {USERS_APIS} from '@users/_lib/constants/apis';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useLocale} from 'next-intl';
 import {getGrantedUsersFilterSchema} from '@users/_lib/utils/granted-users-schema';
+import GrantedUsersSkeleton from '@/app/[locale]/(users)/_lib/components/granted-users/granted-users-list-skeleton/granted-users-skeleton';
 
 const GrantedUsersPage = (): ReactNode => {
 	const locale = useLocale();
@@ -40,6 +41,7 @@ const GrantedUsersPage = (): ReactNode => {
 			totalDocs={totalDocs}
 			numberOfRightActions={1}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			contentLoading={<GrantedUsersSkeleton />}
 		>
 			<GrantedUsersList usersListData={grantedUsersListData} />
 		</KbPrimaryListLayout>

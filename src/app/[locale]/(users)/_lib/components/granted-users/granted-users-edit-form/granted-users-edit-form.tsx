@@ -1,24 +1,24 @@
 'use client';
 
 import React from 'react';
-import {FormProvider} from 'react-hook-form';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {FormProvider, UseFormReturn} from 'react-hook-form';
+import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {Flex, Grid, GridCol, Text} from '@mantine/core';
-import {IAdminUserData} from '../../../models/user-data.interface';
 import {GrantedUsersEditFormSkeleton} from './granted-users-edit-form-skeleton';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {useEditGrantedUsers} from '../../../hooks/granted-users/use-edit-granted-users';
+import {FieldValues} from 'react-hook-form';
 
 interface IGrantedUsersEditFormProps {
-	user: IAdminUserData;
+	methods: UseFormReturn<FieldValues>;
+	grantedUsersEditSchema: InputSchema[];
+	isFormDataReady: boolean;
 }
 
 const GrantedUsersEditForm = ({
-	user
+	methods,
+	grantedUsersEditSchema,
+	isFormDataReady
 }: IGrantedUsersEditFormProps): React.ReactNode => {
-	const {grantedUsersEditSchema, methods, isFormDataReady} =
-		useEditGrantedUsers({user});
-
 	if (!isFormDataReady) {
 		return <GrantedUsersEditFormSkeleton />;
 	}

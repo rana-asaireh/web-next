@@ -1,19 +1,19 @@
 import {IAdminUserData, IRole} from '@users/_lib/models/user-data.interface';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import AdminUserBasicInfo from '../../admin-user-basic-info/admin-user-basic-info';
+import AdminUserBasicInfo from '@users/_lib/components/admin-user-basic-info/admin-user-basic-info';
 import {useTranslations} from 'next-intl';
 import {Flex, Stack, Text} from '@mantine/core';
 import {KbCardActionButton, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
-import GrantedUsersBadgesList from '../granted-users-badges-list/granted-users-badges-list';
+import GrantedUsersBadgesList from '@users/_lib/components/granted-users/granted-users-badges-list/granted-users-badges-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {IconPencilMinus} from '@tabler/icons-react';
 import {GRANTED_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.granted-users.permissions';
-import GrantedUsersDelegatePeriod from '../granted-users-delegate-period/granted-users-delegate-period';
-import {useEditGrantedUsers} from '../../../hooks/granted-users/use-edit-granted-users';
+import GrantedUsersDelegatePeriod from '@users/_lib/components/granted-users/granted-users-delegate-period/granted-users-delegate-period';
+import {useEditGrantedUsers} from '@users/_lib/hooks/granted-users/use-edit-granted-users';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import GrantedUsersEditForm from '../granted-users-edit-form/granted-users-edit-form';
+import GrantedUsersEditForm from '@users/_lib/components/granted-users/granted-users-edit-form/granted-users-edit-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
@@ -24,7 +24,9 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		isEditGrantedUsersModalOpened,
 		methods,
 		onSubmit,
-		isLoading
+		isLoading,
+		grantedUsersEditSchema,
+		isFormDataReady
 	} = useEditGrantedUsers({user});
 
 	return (
@@ -56,6 +58,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					title={t('org_structures_title')}
 					modalTitle={t('org_structures_title_modal_title')}
 					data={user.admin_org_structures as unknown as IRole[]}
+					noDataAvailableMessage={t('no_org_structures_assigned')}
 				/>
 				<Stack gap={4}>
 					<Text fw={700} size="sm" c={LAYOUT_COLORS.HEADING}>
@@ -92,7 +95,11 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 				isModalFooterDisabled={isLoading}
 			>
-				<GrantedUsersEditForm user={user} />
+				<GrantedUsersEditForm
+					methods={methods}
+					grantedUsersEditSchema={grantedUsersEditSchema}
+					isFormDataReady={isFormDataReady}
+				/>
 			</KbModal>
 		</KbListPrimaryCard>
 	);

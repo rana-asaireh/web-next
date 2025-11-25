@@ -1,13 +1,7 @@
 import dayjs from 'dayjs';
 import {FieldValues} from 'react-hook-form';
-import {IAdminUserData} from '../models/user-data.interface';
-
-interface IUserDelegationPayload {
-	roles: string[];
-	delegation_from: string;
-	delegation_to?: string;
-	not_specified: boolean;
-}
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import {IUserDelegationPayload} from '@users/_lib/models/granted-uesrs.interface';
 
 export const generateUserDelegationPayload = (
 	formData: FieldValues
@@ -47,7 +41,7 @@ export const getGrantedUsersFormValues = (
 	};
 };
 
-export const getDelegationDates = (
+export const getGrantedUsersDelegationDates = (
 	user: IAdminUserData
 ): {
 	delegationFromDate: Date | undefined;
