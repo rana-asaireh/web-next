@@ -3,17 +3,9 @@
 import {useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {REMINDERS_API_LINKS} from '../../constants/api';
-import {
-	IReminder,
-	IReminderData,
-	IReminderReturns
-} from '@settings/_lib/models/reminders.interface';
+import {IReminder, IReminderData, IReminderReturns} from '@settings/_lib/models/reminders.interface';
 import {useDisclosure} from '@mantine/hooks';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {Errors} from '@bloovo/web-core/models';
 import {useSearchParams} from 'next/navigation';
@@ -22,12 +14,9 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useReminders = (): IReminderData => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [initialValues, setInitialValues] = useState<IReminder | undefined>(
-		undefined
-	);
+	const [initialValues, setInitialValues] = useState<IReminder | undefined>(undefined);
 	const t = useTranslations('reminders');
-	const [isModalOpened, {open: openModal, close: closeModal}] =
-		useDisclosure(false);
+	const [isModalOpened, {open: openModal, close: closeModal}] = useDisclosure(false);
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
@@ -67,29 +56,19 @@ export const useReminders = (): IReminderData => {
 			await actions[actionType](values);
 
 			showSuccessToast({
-				message: t(
-					isUpdateMode
-						? 'reminders_updated_successfully'
-						: 'reminders_created_successfully'
-				)
+				message: t(isUpdateMode ? 'reminders_updated_successfully' : 'reminders_created_successfully')
 			});
 			closeModal();
 			setInitialValues(undefined);
 		} finally {
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
-				]
+				keysToRevalidate: [`${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`]
 			});
 			setIsSubmitting(false);
 		}
 	};
 
-	const openSelectedRemider = async ({
-		reminderItem
-	}: {
-		reminderItem: IReminder;
-	}) => {
+	const openSelectedRemider = async ({reminderItem}: {reminderItem: IReminder}) => {
 		const reminderSelectedItem = {...reminderItem};
 		setInitialValues(reminderSelectedItem);
 		openModal();
@@ -101,9 +80,7 @@ export const useReminders = (): IReminderData => {
 				method: 'DELETE'
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`
-				]
+				keysToRevalidate: [`${REMINDERS_API_LINKS.REMINDERS_LIST_API}${queryString}`]
 			});
 			showSuccessToast({
 				message: t('reminder_deleted_successfully')
@@ -117,15 +94,9 @@ export const useReminders = (): IReminderData => {
 	};
 
 	const remindersRequiredPermissions = {
-		add:
-			SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings()
-				.requiredPermissions || [],
-		deleteRestore:
-			SETTINGS_REMINDERS_PERMISSIONS.canDeleteRemindersSettings()
-				.requiredPermissions || [],
-		edit:
-			SETTINGS_REMINDERS_PERMISSIONS.canUpdateRemindersSettings()
-				.requiredPermissions || []
+		add: SETTINGS_REMINDERS_PERMISSIONS.canCreateRemindersSettings().requiredPermissions || [],
+		deleteRestore: SETTINGS_REMINDERS_PERMISSIONS.canDeleteRemindersSettings().requiredPermissions || [],
+		edit: SETTINGS_REMINDERS_PERMISSIONS.canUpdateRemindersSettings().requiredPermissions || []
 	};
 
 	return {

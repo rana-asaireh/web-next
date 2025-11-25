@@ -10,14 +10,7 @@ import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 const CreateRolePage = (): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
-	const {
-		form,
-		getPermissionCategories,
-		getGroupedPermissions,
-		isLoading,
-		isSubmitDisabled,
-		handleSubmit
-	} = usePermissionsForm();
+	const {form, getPermissionCategories, getGroupedPermissions, isLoading, isSubmitDisabled, handleSubmit} = usePermissionsForm();
 
 	const backRoute = getRouteWithLocale({
 		route: SETTINGS_ROUTES.USER_ROLES
@@ -25,11 +18,7 @@ const CreateRolePage = (): React.ReactNode => {
 
 	return (
 		<>
-			<KbBackWithTitle
-				title={t('create_new_role')}
-				withBack
-				route={backRoute}
-			/>
+			<KbBackWithTitle title={t('create_new_role')} withBack route={backRoute} />
 			<PermissionsForm
 				form={form}
 				permissions={getPermissionCategories}

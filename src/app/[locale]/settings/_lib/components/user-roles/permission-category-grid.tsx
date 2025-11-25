@@ -6,24 +6,13 @@ import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.in
 import {PermissionIcon} from './permission-icon';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-export const PermissionCategoryGrid = ({
-	permissions,
-	activeTab,
-	setActiveTab,
-	t,
-	field
-}: IPermissionCategoryGridProps): React.ReactElement => (
+export const PermissionCategoryGrid = ({permissions, activeTab, setActiveTab, t, field}: IPermissionCategoryGridProps): React.ReactElement => (
 	<Grid>
 		{permissions.map(({key, permissions, icon, label}) => {
 			const isActive = activeTab === key;
-			const categoryPermissionIds = permissions.map(
-				(permission) => permission._id
-			);
-			const isAnyPermissionSelected = categoryPermissionIds.some((id) =>
-				field?.value?.includes(id)
-			);
-			const borderColor =
-				isActive || isAnyPermissionSelected ? 'primary.6' : 'misc.2';
+			const categoryPermissionIds = permissions.map((permission) => permission._id);
+			const isAnyPermissionSelected = categoryPermissionIds.some((id) => field?.value?.includes(id));
+			const borderColor = isActive || isAnyPermissionSelected ? 'primary.6' : 'misc.2';
 
 			const containerBackground = isActive ? 'primary.1' : '#fff';
 			const iconBackground = isActive ? '#fff' : 'primary.1';
@@ -35,10 +24,7 @@ export const PermissionCategoryGrid = ({
 						className="cursor-pointer"
 						bg={containerBackground}
 						bdrs="md"
-						bd={`1px solid var(--mantine-color-${borderColor.replace(
-							'.',
-							'-'
-						)})`}
+						bd={`1px solid var(--mantine-color-${borderColor.replace('.', '-')})`}
 						p="md"
 						h={90}
 						justify="flex-start"

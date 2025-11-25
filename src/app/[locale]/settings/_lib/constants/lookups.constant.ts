@@ -112,8 +112,7 @@ const SHARED_LOOKUPS = {
 		translationKey: 'skills',
 		permissionsKey: 'skills',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
+		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
 		LookupListComponentWrapper: SkillsLookupsListWrapper
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
@@ -176,8 +175,7 @@ const JOB_POST_SPECIAL = {
 		translationKey: 'certifications',
 		permissionsKey: 'certifications',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
+		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
 		LookupListComponentWrapper: CertificationsLookupsListWrapper
 	},
 	'age-groups': {
@@ -227,16 +225,14 @@ const JOB_POST_SPECIAL = {
 		translationKey: 'languages',
 		permissionsKey: 'languages',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	[COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS]: {
 		name: COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS,
 		translationKey: 'notice_periods',
 		permissionsKey: 'notice_periods',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	}
 } as const;
 
@@ -323,16 +319,14 @@ const JOB_SEEKER_SPECIAL = {
 		translationKey: 'hiring_sources',
 		permissionsKey: 'hiring_sources',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	'hiring-types': {
 		name: 'hiring-types',
 		translationKey: 'hiring_types',
 		permissionsKey: 'hiring_types',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) =>
-			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	locations: {
 		name: 'locations',

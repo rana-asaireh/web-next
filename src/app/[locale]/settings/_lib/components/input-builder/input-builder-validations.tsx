@@ -5,15 +5,9 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Stack, Title} from '@mantine/core';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
-const InputBuilderValidations = ({
-	children,
-	fieldNamePrefix
-}: IInputBuilderBaseComponentProps): ReactNode => {
+const InputBuilderValidations = ({children, fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const isRequiredSchema = useMemo(
-		() => getIsRequiredSchema({t, fieldNamePrefix}),
-		[t, fieldNamePrefix]
-	);
+	const isRequiredSchema = useMemo(() => getIsRequiredSchema({t, fieldNamePrefix}), [t, fieldNamePrefix]);
 
 	return (
 		<Stack gap="sm">

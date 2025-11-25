@@ -1,5 +1,5 @@
 import {ComponentType, ReactNode} from 'react';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {InputBuilderPropsType} from './input-builder.type';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
@@ -43,9 +43,7 @@ export type InputBuilderValue = `${InputBuilderTypes}`;
  * It's a record where keys are input builder types and values
  * are either an array of configuration items or an empty object.
  */
-export type IInputBuilderSchema = Partial<
-	Record<InputBuilderValue, () => IInputBuilderItem[]>
->;
+export type IInputBuilderSchema = Partial<Record<InputBuilderValue, () => IInputBuilderItem[]>>;
 // Interfaces for input builder data and validations for api
 export interface IInputBuilderValidations {
 	exists?: boolean;
@@ -69,12 +67,12 @@ export interface IChoiceOption {
 	option: string;
 	with_comment: boolean;
 }
-
 export interface IInputBuilderData {
 	_id?: string;
 	key?: string;
 	type: InputBuilderTypes;
 	label: string;
+	translations: ITranslations;
 	placeholder?: string;
 	validations: IInputBuilderValidations;
 	options?: IChoiceOption[]; // For single/multiple choice questions
@@ -89,8 +87,7 @@ export interface IInputBuilderData {
 }
 
 // Additional interfaces for form payloads
-export interface IInputBuilderFormValidationsPayload
-	extends IInputBuilderValidations {
+export interface IInputBuilderFormValidationsPayload extends IInputBuilderValidations {
 	lengthMinMaxSlider?: number[];
 	lengthMinMax?: boolean;
 }

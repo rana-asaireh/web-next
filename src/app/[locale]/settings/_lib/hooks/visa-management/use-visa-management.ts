@@ -4,17 +4,11 @@ import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../constants/routes.constants';
-import {
-	IUseVisaManagement,
-	IUseVisaManagementProps
-} from '@settings/_lib/models/visa-management.interface';
+import {IUseVisaManagement, IUseVisaManagementProps} from '@settings/_lib/models/visa-management.interface';
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
 
-export const useVisaManagement = ({
-	closeDeleteModal,
-	closeRestoreModal
-}: IUseVisaManagementProps): IUseVisaManagement => {
+export const useVisaManagement = ({closeDeleteModal, closeRestoreModal}: IUseVisaManagementProps): IUseVisaManagement => {
 	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
@@ -23,28 +17,15 @@ export const useVisaManagement = ({
 	}
 	const router = useRouter();
 
-	const deleteVisa = async ({
-		visaId,
-		restore = false,
-		t
-	}: {
-		visaId: string;
-		restore?: boolean;
-		t: ITranslateFunction;
-	}): Promise<void> => {
+	const deleteVisa = async ({visaId, restore = false, t}: {visaId: string; restore?: boolean; t: ITranslateFunction}): Promise<void> => {
 		setLoadingDeleteVisa(true);
 
 		try {
-			await kbFetch(
-				`${VISA_MANAGEMENT_LINKS.DELETE_VISA(visaId)}?_restore=${restore}`,
-				{
-					method: 'DELETE'
-				}
-			);
+			await kbFetch(`${VISA_MANAGEMENT_LINKS.DELETE_VISA(visaId)}?_restore=${restore}`, {
+				method: 'DELETE'
+			});
 
-			const message = restore
-				? t('visa_restored_successfully')
-				: t('visa_deleted_successfully');
+			const message = restore ? t('visa_restored_successfully') : t('visa_deleted_successfully');
 
 			showSuccessToast({
 				message
@@ -63,10 +44,7 @@ export const useVisaManagement = ({
 
 	const navigateToEdit = (visaId: string): void => {
 		const editVisaRoute = getRouteWithLocale({
-			route: VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA.replace(
-				'[id]',
-				visaId
-			)
+			route: VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA.replace('[id]', visaId)
 		});
 		router.push(editVisaRoute);
 	};

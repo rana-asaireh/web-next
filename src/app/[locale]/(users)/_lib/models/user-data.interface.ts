@@ -1,6 +1,11 @@
-import {ITranslations} from '@bloovo/web-core/ui';
+import {
+	IKbListCardItem,
+	// ITranslatedEntity,
+	ITranslations
+} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export interface IUserData {
 	_id: string;
@@ -33,10 +38,10 @@ export interface IJobseekerUserData extends IUserData {
 	confirmation_date: string;
 	is_user_switched: boolean;
 }
-export interface IAdminUserData extends IUserData {
+export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type'> {
 	phone_number: string;
 	full_name: string;
-	admin_org_structures: string[];
+	admin_org_structures: IRole[];
 	multi_factor_authentication_enabled: boolean;
 	job_title: string;
 	is_site_manager: boolean;
@@ -80,23 +85,35 @@ export interface IRole {
 	translations: ITranslations;
 	is_super?: boolean;
 	hidden: boolean;
+	type?: string;
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserLightData
-	extends Pick<
-		IUserData,
-		| '_id'
-		| 'email'
-		| 'first_name'
-		| 'last_name'
-		| 'full_name'
-		| 'profile_picture'
-		| 'type'
-		| 'accessToken'
-		| 'refreshToken'
-	> {
+export interface IUserLightData extends Pick<IUserData, '_id' | 'email' | 'first_name' | 'last_name' | 'full_name' | 'profile_picture' | 'type' | 'accessToken' | 'refreshToken'> {
 	completed?: boolean;
 	rememberMe?: boolean;
+}
+
+export interface IUseBadgesOptions {
+	data: IRole[];
+}
+
+export interface IUseBadgesReturn {
+	showViewDetailsModal: boolean;
+	openViewDetails: () => void;
+	closeViewDetails: () => void;
+	data: IRole[];
+	dataToDisplay: IRole[];
+	hasMore: boolean;
+	getChipTitle: (chipData: IRole) => string;
+	handleRedirectToRoleView: (item: IRole) => void;
+	isRedirecting: boolean;
+}
+
+export interface IBadgesModalProps {
+	title: string;
+	data: IRole[];
+	t: ITranslateFunction;
+	isClickable?: boolean;
 }

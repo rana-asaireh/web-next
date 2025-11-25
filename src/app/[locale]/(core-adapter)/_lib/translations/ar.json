@@ -110,7 +110,10 @@
 		"date_from": "من تاريخ",
 		"date_to": "إلى تاريخ",
 		"action_type": "نوع الإجراء",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"accordion_role": "دور المستخدم",
+		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
+		"accordion_status": "الحالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
@@ -194,6 +197,7 @@
 		"interview_fields": "تخصيص حقول المقابلة",
 		"face_to_face_interview": "اسئلة المقابلة الوجاهية",
 		"extra_fields_menu_item": "الحقول الاضافية للوظائف",
+		"interview_extra_fields_menu_item": "الحقول الإضافية للمقابلات",
 		"job_vacancy": "طلب شاغر وظيفي",
 		"alert_templates": "قوالب الإشعارات",
 		"job_templates": "قوالب الوظائف",

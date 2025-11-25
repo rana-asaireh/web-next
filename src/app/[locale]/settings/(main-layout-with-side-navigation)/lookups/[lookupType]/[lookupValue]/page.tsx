@@ -9,39 +9,17 @@ import useLookupValues from '@settings/_lib/components/lookups/hooks/use-lookup-
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 
-const LookupsPage = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): ReactNode => {
+const LookupsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): ReactNode => {
 	const t = useTranslations('lookups');
-	const {lookupType, lookupValue} =
-		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
-		{};
+	const {lookupType, lookupValue} = useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ?? {};
 
-	const {
-		AddLookupFormComponent,
-		EditLookupFormComponent,
-		LookupListComponentWrapper,
-		SubmitLookupFormComponent,
-		formInputsSchema,
-		translationKey,
-		listOrder,
-		permissionsKey
-	} =
+	const {AddLookupFormComponent, EditLookupFormComponent, LookupListComponentWrapper, SubmitLookupFormComponent, formInputsSchema, translationKey, listOrder, permissionsKey} =
 		getLookupsItemConfig({
 			lookupType,
 			lookupValue
 		}) || {};
 
-	const {
-		isAddLookupModalShown,
-		isEditLookupModalShown,
-		selectedItem,
-		setShowAddLookupModal,
-		setShowEditLookupModal,
-		setSelectedItem,
-		handleDelete,
-		handleReorder
-	} = useLookupValues({
+	const {isAddLookupModalShown, isEditLookupModalShown, selectedItem, setShowAddLookupModal, setShowEditLookupModal, setSelectedItem, handleDelete, handleReorder} = useLookupValues({
 		searchParams: use(props.searchParams),
 		t,
 		listOrder
@@ -54,8 +32,7 @@ const LookupsPage = (props: {
 	const requiredPermissions = {
 		add: lookupPermissions.canAddLookupItem().requiredPermissions,
 		edit: lookupPermissions.canEditLookupItem().requiredPermissions,
-		deleteRestore:
-			lookupPermissions.canDeleteLookupItem().requiredPermissions
+		deleteRestore: lookupPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
 	return (

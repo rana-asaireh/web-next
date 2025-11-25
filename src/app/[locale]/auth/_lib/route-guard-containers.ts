@@ -7,11 +7,12 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {IGuards} from './models/guard.interface';
 import {
 	DYNAMIC_DOCUMENTS_ROUTES,
+	SETTINGS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	SETTINGS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
@@ -35,12 +36,7 @@ export const DEFAULT_ROUTES = {
 	JOBSEEKER: SETTINGS_ROUTES.SECURITY
 };
 
-export const JOBS_DYNAMIC_ROUTES = [
-	'/jobs/[jobId]/applications',
-	'/jobs/[jobId]/suggested-candidates',
-	'/jobs/edit-job/[jobId]',
-	'/jobs/hiring-process/[jobApplicationId]'
-];
+export const JOBS_DYNAMIC_ROUTES = ['/jobs/[jobId]/applications', '/jobs/[jobId]/suggested-candidates', '/jobs/edit-job/[jobId]', '/jobs/hiring-process/[jobApplicationId]'];
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -51,7 +47,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
-	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
@@ -63,12 +60,4 @@ export const PROTECTED_ROUTES: IGuards = {
 	...SETTINGS_GUARDS
 };
 
-export const PROTECTED_MODULE_ROUTES = [
-	'/admin',
-	'/dashboard',
-	'/profile',
-	'/settings',
-	'/folders',
-	'/agency',
-	'/jobseeker'
-];
+export const PROTECTED_MODULE_ROUTES = ['/admin', '/dashboard', '/profile', '/settings', '/folders', '/agency', '/jobseeker'];

@@ -1,47 +1,34 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
-import {
-	kbFetch,
-	removeEmptyFields,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
-import {
-	generateLookupPayload,
-	revalidateLookupsList
-} from '@settings/_lib/utils/lookups';
-import {
-	ILookup,
-	IUseLookupItemActionsReturn,
-	IUseLookupValuesActionsProps
-} from '@settings/_lib/models/lookups.interface';
+import {kbFetch, removeEmptyFields, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
+import {generateLookupPayload, revalidateLookupsList} from '@settings/_lib/utils/lookups';
+import {ILookup, IUseLookupItemActionsReturn, IUseLookupValuesActionsProps} from '@settings/_lib/models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {Errors} from '@bloovo/web-core/models';
+import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 
-const useLookupItemActions = ({
-	item,
-	schema,
-	normalizeValue,
-	t,
-	close
-}: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
-	const {lookupType, lookupValue} =
-		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
-		{};
+const useLookupItemActions = ({item, schema, normalizeValue, t, close, reset}: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
+	const {lookupType, lookupValue} = useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ?? {};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const isJobPostLookup = lookupType === 'job_post';
 
-	const addItem = async ({
-		fieldData
-	}: {
-		fieldData: FieldValues;
-	}): Promise<void> => {
+	useEffect(() => {
+		if (item) {
+			reset?.({
+				...item,
+				_id: item._id,
+				show_on_map: item.show_on_map ? [SHOW_ON_MAP_KEY] : []
+			});
+		}
+	}, [item]);
+
+	const addItem = async ({fieldData}: {fieldData: FieldValues}): Promise<void> => {
 		resetErrors();
 		setLoading(true);
 		try {
@@ -74,13 +61,7 @@ const useLookupItemActions = ({
 		}
 	};
 
-	const editItem = async ({
-		id,
-		fieldData
-	}: {
-		id: string;
-		fieldData: FieldValues;
-	}): Promise<void> => {
+	const editItem = async ({id, fieldData}: {id: string; fieldData: FieldValues}): Promise<void> => {
 		resetErrors();
 		setLoading(true);
 		try {
@@ -117,13 +98,7 @@ const useLookupItemActions = ({
 		}
 	};
 
-	const deleteItem = async ({
-		id,
-		restore = false
-	}: {
-		id: string;
-		restore: boolean;
-	}): Promise<void> => {
+	const deleteItem = async ({id, restore = false}: {id: string; restore: boolean}): Promise<void> => {
 		resetErrors();
 		setLoading(true);
 		try {
@@ -139,9 +114,7 @@ const useLookupItemActions = ({
 			await revalidateLookupsList();
 
 			showSuccessToast({
-				message: restore
-					? t('restored_successfully')
-					: t('deleted_successfully')
+				message: restore ? t('restored_successfully') : t('deleted_successfully')
 			});
 		} catch (err) {
 			showDangerToast({
