@@ -69,11 +69,7 @@ export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITransl
 					{
 						label: t('users'),
 						route: USERS_SETTINGS_ROUTES.USERS_LIST,
-						routesToActivate: [
-							getRouteWithLocale({
-								route: USERS_SETTINGS_ROUTES.USERS_LIST
-							})
-						],
+						routesToActivate: [],
 						isVisible: true
 					},
 					{
