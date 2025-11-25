@@ -20,7 +20,7 @@ export const DynamicDocumentsHeaderActions = ({handleCreateDoc}: {handleCreateDo
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch revalidateApiKey={DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST} />
+				<DropdownStatusSearch revalidateApiKey={DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST} name="status" />
 			</Box>
 			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 				<Box
