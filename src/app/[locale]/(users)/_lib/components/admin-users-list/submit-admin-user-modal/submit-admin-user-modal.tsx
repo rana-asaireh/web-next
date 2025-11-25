@@ -41,7 +41,6 @@ const SubmitAdminUserModal = ({
 
 	return (
 		<KbModal
-			allowedUserTypes={[]}
 			opened={opened}
 			setOpened={onClose}
 			onSubmitClick={onSubmit}

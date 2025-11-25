@@ -53,7 +53,6 @@ const AdminUsersImportModal = ({
 				handleFormErrors
 			)}
 			setOpened={onClose}
-			allowedUserTypes={[]}
 		>
 			<FormProvider {...methods}>
 				{inputsSchema.map((schema) => (
