@@ -170,6 +170,7 @@ export const UseOfferLetterForm = ({
 			setSubmitIsLoading(false);
 		}
 	}
+
 	const submitLabel = isUpdateMode ? t('update') : t('save');
 	const goBack = () =>
 		router.push(
