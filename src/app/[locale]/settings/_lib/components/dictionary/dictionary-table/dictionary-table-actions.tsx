@@ -40,7 +40,7 @@ const DictionaryTableActions = ({
 
 	return (
 		<>
-			<Flex wrap="nowrap" gap="sm" justify="flex-end">
+			<Flex wrap="nowrap" gap="sm">
 				<KbProtected
 					{...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}
 				>
