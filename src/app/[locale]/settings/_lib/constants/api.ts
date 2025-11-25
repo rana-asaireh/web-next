@@ -271,3 +271,9 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
+
+export const JOB_VACANCY_REQUISITION_API_LINKS = {
+	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
+	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
+	APPROVERS: '/admins'
+};
