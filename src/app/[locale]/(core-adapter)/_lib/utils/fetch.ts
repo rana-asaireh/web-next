@@ -10,7 +10,7 @@
 export const fetchServerApi = async <T>({
 	url,
 	options = {},
-	baseApi = process.env.NEXT_PUBLIC_API_SERVER
+	baseApi = process.env.NEXT_PUBLIC_INTERNAL_API_SERVER
 }: {
 	url: string;
 	options?: RequestInit;

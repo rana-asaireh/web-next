@@ -22,6 +22,7 @@ export const UsersGroupHeaderSecondaryChildren = ({
 		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
 			<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
 				<DropdownStatusSearch
+					name="status"
 					revalidateApiKey={USERS_GROUP_APIS.GET_USERS_GROUP({})}
 				/>
 			</Box>
