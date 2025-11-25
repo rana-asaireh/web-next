@@ -1,8 +1,8 @@
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {
-	IBulkUserPayload,
-	IImportUserError
-} from '@users/_lib/models/import-users.interface';
+	IBulkAdminUserPayload,
+	IImportAdminUserError
+} from '@/app/[locale]/(users)/_lib/models/import-admin-users.interface';
 import {IErrorMessage} from '@bloovo/web-core/models';
 import {getStreamableFileUrl, kbFetch} from '@bloovo/web-core/utils';
 
@@ -62,14 +62,14 @@ export const getDataFromExcelFileForUsersImport = async ({
 	file
 }: {
 	file: File | string;
-}): Promise<IBulkUserPayload[]> => {
+}): Promise<IBulkAdminUserPayload[]> => {
 	// dynamic import to avoid SSR issues
 	const ExcelJS = await import('exceljs');
 	const workbook = new ExcelJS.Workbook();
 	const buffer = await toArrayBuffer({input: file});
 	await workbook.xlsx.load(buffer);
 	const sheet = workbook.worksheets[0];
-	const users: IBulkUserPayload[] = [];
+	const users: IBulkAdminUserPayload[] = [];
 
 	sheet.eachRow((row: unknown, index: number) => {
 		const excelRow = row as unknown as import('exceljs').Row;
@@ -93,7 +93,7 @@ export const getDataFromExcelFileForUsersImport = async ({
 			delegate_period_to
 		] = values;
 
-		const user: IBulkUserPayload = {
+		const user: IBulkAdminUserPayload = {
 			first_name: getValueFromCell({cell: first_name}),
 			last_name: getValueFromCell({cell: last_name}),
 			email: getValueFromCell({cell: email}),
@@ -122,18 +122,18 @@ export const getDataFromExcelFileForUsersImport = async ({
 
 		const cleanedUserPayload = Object.entries(
 			user
-		).reduce<IBulkUserPayload>((acc, [key, value]) => {
+		).reduce<IBulkAdminUserPayload>((acc, [key, value]) => {
 			if (
 				value !== undefined &&
 				value !== null &&
 				!(Array.isArray(value) && value.length === 0) &&
 				value !== ''
 			) {
-				acc[key as keyof IBulkUserPayload] = value;
+				acc[key as keyof IBulkAdminUserPayload] = value;
 			}
 
 			return acc;
-		}, {}) as IBulkUserPayload;
+		}, {}) as IBulkAdminUserPayload;
 
 		users.push(cleanedUserPayload);
 	});
@@ -143,8 +143,8 @@ export const getDataFromExcelFileForUsersImport = async ({
 
 export const getErrorMessagesForUsersImport = (
 	errors: IErrorMessage[]
-): IImportUserError[] => {
-	const mappedErrors: IImportUserError[] = errors.map((err) => {
+): IImportAdminUserError[] => {
+	const mappedErrors: IImportAdminUserError[] = errors.map((err) => {
 		// Case 1: Converted Errors from global handler -> { property, error: { message, rule } }
 		if (
 			err &&

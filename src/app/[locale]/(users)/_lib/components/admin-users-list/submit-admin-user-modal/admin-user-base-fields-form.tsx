@@ -1,11 +1,14 @@
 import {Grid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Fragment, ReactNode} from 'react';
+import {useWatch} from 'react-hook-form';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 
 export const AdminUserBaseFieldsForm = (): ReactNode => {
 	const {baseSchema, hiringManagerSchema, isHiringManagerSelected} =
 		useUserModal({});
+	const selectedRoles = useWatch({name: 'roles'});
+	const isHiringManager = isHiringManagerSelected(selectedRoles);
 
 	return (
 		<>
@@ -16,7 +19,7 @@ export const AdminUserBaseFieldsForm = (): ReactNode => {
 					</Grid.Col>
 					{/* Render hiring manager fields directly after roles field */}
 					{schema.name === 'roles' &&
-						isHiringManagerSelected &&
+						isHiringManager &&
 						hiringManagerSchema?.map((hmSchema) => (
 							<Grid.Col
 								key={hmSchema.name}

@@ -38,7 +38,7 @@ import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
-import {isAllowedToAccessUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
+import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -93,7 +93,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
 		isAllowedToAccessVisaManagementUpdate({user}),
 	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) =>
-		isAllowedToAccessUserList({user}),
+		isAllowedToAccessAdminUserList({user}),
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
 		isAllowedToAccessUsersGroupSettings({user}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>

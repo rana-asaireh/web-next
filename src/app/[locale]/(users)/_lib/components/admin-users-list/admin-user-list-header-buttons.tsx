@@ -2,13 +2,13 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {Box, Flex} from '@mantine/core';
 import React from 'react';
 import {
-	getAddNewUsersListButtonSchema,
-	getDownloadTemplateButtonSchema,
-	getExportToExcelButtonSchema,
-	getImportUsersButtonSchema
+	getAdminUsersAddNewUsersListButtonSchema,
+	getAdminUsersDownloadTemplateButtonSchema,
+	getAdminUsersExportToExcelButtonSchema,
+	getImportAdminUsersButtonSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useTranslations} from 'next-intl';
-import {useUsersListActions} from '@users/_lib/hooks/users-list/use-users-list-actions';
+import {useAdminUsersListActions} from '@/app/[locale]/(users)/_lib/hooks/users-list/use-admin-users-list-actions';
 import SubmitAdminUserModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/submit-admin-user-modal/submit-admin-user-modal';
 import AdminUsersImportModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/admin-users-import-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -28,7 +28,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 		isImportModalOpened,
 		isDownloadTemplateLoading,
 		isExportUsersListToExcelLoading
-	} = useUsersListActions();
+	} = useAdminUsersListActions();
 
 	return (
 		<>
@@ -42,7 +42,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportUsers()}>
 					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
-							schema={getImportUsersButtonSchema({
+							schema={getImportAdminUsersButtonSchema({
 								t,
 								fullWidth: true
 							})}
@@ -56,7 +56,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				>
 					<Box w={{base: '100%', md: 'auto'}}>
 						<KbButton
-							schema={getDownloadTemplateButtonSchema({
+							schema={getAdminUsersDownloadTemplateButtonSchema({
 								t,
 								fullWidth: true,
 								loading: isDownloadTemplateLoading
@@ -70,7 +70,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				>
 					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
-							schema={getExportToExcelButtonSchema({
+							schema={getAdminUsersExportToExcelButtonSchema({
 								t,
 								fullWidth: true,
 								loading: isExportUsersListToExcelLoading
@@ -84,7 +84,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				>
 					<Box w={{base: '100%', md: 'auto'}}>
 						<KbButton
-							schema={getAddNewUsersListButtonSchema({
+							schema={getAdminUsersAddNewUsersListButtonSchema({
 								t,
 								fullWidth: true
 							})}

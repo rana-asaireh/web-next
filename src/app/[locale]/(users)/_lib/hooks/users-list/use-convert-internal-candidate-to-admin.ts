@@ -3,24 +3,21 @@ import {useDebouncedValue} from '@mantine/hooks';
 import {useWatch} from 'react-hook-form';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {IUseInternalCandidateParams} from '@users/_lib/models/users-list.interface';
+import {IUseConvertInternalCandidateToAdminParams} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
-export const useInternalCandidate = ({
-	methods,
-	websiteSettings
-}: IUseInternalCandidateParams): {
+export const useConvertInternalCandidateToAdmin = ({
+	methods
+}: IUseConvertInternalCandidateToAdminParams): {
 	isInternalCandidate: boolean;
 } => {
 	const [isInternalCandidate, setIsInternalCandidate] = useState(false);
-
+	const {settings: websiteSettings} = useWebsiteSettings();
 	const emailValue = useWatch({control: methods.control, name: 'email'});
 	const [debouncedEmail] = useDebouncedValue(emailValue, 400);
-
-	const checkInternalCandidate = async ({
-		cancelled,
+	const checkIfCurrentAdminEmailForInternalCandidate = async ({
 		email
 	}: {
-		cancelled: boolean;
 		email: string;
 	}) => {
 		const {is_internal_candidate} = await kbFetch<{
@@ -29,9 +26,22 @@ export const useInternalCandidate = ({
 			method: 'POST',
 			payload: {email}
 		});
+
+		return is_internal_candidate;
+	};
+
+	const enableConvertInternalCandidateToAdmin = async ({
+		cancelled,
+		email
+	}: {
+		cancelled: boolean;
+		email: string;
+	}) => {
+		const isInternalCandidate =
+			await checkIfCurrentAdminEmailForInternalCandidate({email});
 		if (cancelled) return;
-		setIsInternalCandidate(!!is_internal_candidate);
-		if (is_internal_candidate) {
+		setIsInternalCandidate(!!isInternalCandidate);
+		if (isInternalCandidate) {
 			methods.setValue('convert_internal_candidate', true, {
 				shouldValidate: false
 			});
@@ -45,7 +55,10 @@ export const useInternalCandidate = ({
 			websiteSettings?.internal_candidates_as_admin_users;
 		if (!canCheck) return;
 		let cancelled = false;
-		checkInternalCandidate({cancelled, email: debouncedEmail});
+		enableConvertInternalCandidateToAdmin({
+			cancelled,
+			email: debouncedEmail
+		});
 
 		return () => {
 			cancelled = true;

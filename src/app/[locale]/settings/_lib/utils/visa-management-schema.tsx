@@ -31,7 +31,7 @@ export const getAddNewVisaButtonSchema = ({
 	};
 };
 
-export const getExportToExcelButtonSchema = ({
+export const getAdminUsersExportToExcelButtonSchema = ({
 	t
 }: {
 	t: ITranslateFunction;

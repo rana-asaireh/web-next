@@ -4,7 +4,7 @@ import {Box, Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {
 	getAddNewVisaButtonSchema,
-	getExportToExcelButtonSchema
+	getAdminUsersExportToExcelButtonSchema
 } from '@settings/_lib/utils/visa-management-schema';
 import {useTranslations} from 'next-intl';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
@@ -48,7 +48,7 @@ const VisaManagementHeaderButtons = ({
 			<Box flex={{base: 1, md: 'initial'}}>
 				<KbButton
 					schema={{
-						...getExportToExcelButtonSchema({t}),
+						...getAdminUsersExportToExcelButtonSchema({t}),
 						loading: isLoadingExport,
 						disabled: isLoadingExport,
 						fullWidth: isMediumScreen

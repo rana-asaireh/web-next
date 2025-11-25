@@ -1,5 +1,5 @@
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
-import {IUserActionsHookResult} from '@users/_lib/models/users-list.interface';
+import {IUserActionsHookResult} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';

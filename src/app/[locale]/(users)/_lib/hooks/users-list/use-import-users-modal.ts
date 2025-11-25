@@ -9,26 +9,39 @@ import {
 import {Errors, IErrorMessage} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {IImportUserError} from '@users/_lib/models/import-users.interface';
-import {IUseImportUsersModal} from '@users/_lib/models/users-list.interface';
+import {IImportAdminUserError} from '@/app/[locale]/(users)/_lib/models/import-admin-users.interface';
+import {IUseImportAdminUsersModal} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {
 	getErrorMessagesForUsersImport,
 	getDataFromExcelFileForUsersImport
 } from '@users/_lib/utils/admin-users-list-settings';
-import {getImportUsersModalSchema} from '../../utils/admin-users-list-settings-schema';
+import {getImportAdminUsersModalSchema} from '@users/_lib/utils/admin-users-list-settings-schema';
 
-export const useImportUsersModal = (): IUseImportUsersModal => {
+export const useImportUsersModal = (): IUseImportAdminUsersModal => {
 	const t = useTranslations('users_list');
 	const [isLoading, setIsLoading] = useState(false);
-	const [errorsList, setErrorsList] = useState<IImportUserError[]>([]);
+	const [errorsList, setErrorsList] = useState<IImportAdminUserError[]>([]);
 	const [isUploadingFile, setIsUploadingFile] = useState(false);
-
-	const inputsSchema: InputSchema[] = getImportUsersModalSchema();
-
+	const inputsSchema: InputSchema[] = getImportAdminUsersModalSchema();
 	const methods = useZodForm({
 		inputSchema: inputsSchema
 	});
+
+	const handleFormError = (error: unknown) => {
+		const globalErrors =
+			(error as Errors)?.errors ||
+			(error as {errors?: IErrorMessage[]})?.errors ||
+			[];
+
+		if (Array.isArray(globalErrors) && globalErrors.length) {
+			const mappedErrors = getErrorMessagesForUsersImport(globalErrors);
+			setErrorsList(mappedErrors);
+		} else {
+			const message = (error as {message?: string})?.message || 'Error';
+			showDangerToast({message});
+		}
+	};
 
 	const onSubmit = async (
 		fieldData: FieldValues,
@@ -39,7 +52,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			setErrorsList([]);
 			const file = fieldData?.usersFile;
 			const usersList = await getDataFromExcelFileForUsersImport({file});
-			const {errors} = await kbFetch<{errors?: IImportUserError[]}>(
+			const {errors} = await kbFetch<{errors?: IImportAdminUserError[]}>(
 				ADMIN_USERS_APIS.IMPORT_USERS,
 				{
 					method: 'POST',
@@ -57,20 +70,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 			resetForm();
 			onClose();
 		} catch (error) {
-			const globalErrors =
-				(error as Errors)?.errors ||
-				(error as {errors?: IErrorMessage[]})?.errors ||
-				[];
-
-			if (Array.isArray(globalErrors) && globalErrors.length) {
-				const mappedErrors =
-					getErrorMessagesForUsersImport(globalErrors);
-				setErrorsList(mappedErrors);
-			} else {
-				const message =
-					(error as {message?: string})?.message || 'Error';
-				showDangerToast({message});
-			}
+			handleFormError(error);
 		} finally {
 			setIsLoading(false);
 		}
@@ -79,7 +79,7 @@ export const useImportUsersModal = (): IUseImportUsersModal => {
 	const getFormattedErrorMessage = ({
 		error
 	}: {
-		error: IImportUserError;
+		error: IImportAdminUserError;
 	}): string => {
 		const linePrefix =
 			error.line !== undefined ? `#${(error.line || 0) + 1}: ` : '';

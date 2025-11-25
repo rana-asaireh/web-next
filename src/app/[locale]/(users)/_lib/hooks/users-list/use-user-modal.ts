@@ -7,27 +7,26 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
 
-import {useUserModalForm} from './use-user-modal-form';
-import {useInternalCandidate} from './use-internal-candidate';
+import {useAdminUserSubmitModalForm} from './use-admin-user-submit-modal-form';
+import {useConvertInternalCandidateToAdmin} from './use-convert-internal-candidate-to-admin';
 import {useHiringManagerRole} from './use-hiring-manager-role';
-import {useEditUserLoader} from './use-edit-user-loader';
+import {useEditAdminUserFormInitializer} from './use-edit-admin-user-form-initializer';
 import {useHiringManagerToggleGuard} from './use-hiring-manager-toggle-guard';
 import {
 	IUserModalFormValues,
 	IUseUserModal,
 	IUseSubmitAdminUserModalReturn,
 	IUserGrantedRolesPayload
-} from '@users/_lib/models/users-list.interface';
+} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {
-	getConvertToAdminSchema,
-	getDelegationToggleSchema,
-	getHiringManagerConfigSchema,
-	getUserModalBaseSchema
+	getAdminUsersConvertToAdminSchema,
+	getAdminUsersDelegationToggleSchema,
+	getAdminUsersHiringManagerConfigSchema,
+	getAdminUserModalBaseSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 
 export const useUserModal = ({
 	userId,
-	websiteSettings,
 	onSuccess
 }: IUseUserModal): IUseSubmitAdminUserModalReturn => {
 	const t = useTranslations('users_list');
@@ -39,20 +38,17 @@ export const useUserModal = ({
 		[userFullData]
 	);
 
-	const baseSchema = getUserModalBaseSchema({t, isEditMode, isSiteManager});
-	const hiringManagerSchema = getHiringManagerConfigSchema({t});
-	const convertToAdminSchema = getConvertToAdminSchema({t});
-	const delegationToggleSchema = getDelegationToggleSchema({t});
-
-	const {methods, delegationFormSchema} = useUserModalForm({
+	const baseSchema = getAdminUserModalBaseSchema({
 		t,
-		baseSchema,
-		hiringManagerSchema,
-		convertToAdminSchema,
-		delegationToggleSchema
+		isEditMode,
+		isSiteManager
 	});
+	const hiringManagerSchema = getAdminUsersHiringManagerConfigSchema({t});
+	const convertToAdminSchema = getAdminUsersConvertToAdminSchema({t});
+	const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
 
-	const selectedRoles = useWatch({control: methods.control, name: 'roles'});
+	const {methods, delegationFormSchema} = useAdminUserSubmitModalForm();
+
 	const isDelegated = !!useWatch({
 		control: methods.control,
 		name: 'is_delegated'
@@ -81,21 +77,26 @@ export const useUserModal = ({
 	});
 
 	const {hiringManagerRoleId} = useHiringManagerRole();
-	const isHiringManagerSelected = useMemo(() => {
-		const roles = Array.isArray(selectedRoles) ? selectedRoles : [];
+
+	const isHiringManagerSelected = (
+		roles: string[] | string | undefined
+	): boolean => {
+		const rolesArray = Array.isArray(roles) ? roles : [];
 		if (!hiringManagerRoleId) return false;
 
-		return roles.includes(hiringManagerRoleId);
-	}, [selectedRoles, hiringManagerRoleId]);
+		return rolesArray.includes(String(hiringManagerRoleId));
+	};
 
-	useHiringManagerToggleGuard({isHiringManagerSelected, methods});
-
-	const {isInternalCandidate} = useInternalCandidate({
-		methods,
-		websiteSettings
+	useHiringManagerToggleGuard({
+		isHiringManagerSelected,
+		methods
 	});
 
-	const {isLoadingUserData} = useEditUserLoader({
+	const {isInternalCandidate} = useConvertInternalCandidateToAdmin({
+		methods
+	});
+
+	const {isLoadingUserData} = useEditAdminUserFormInitializer({
 		isEditMode,
 		userId,
 		methods
@@ -104,14 +105,35 @@ export const useUserModal = ({
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
 
+	const generateDelegationPayload = (data: IUserModalFormValues) => {
+		const notSpecified =
+			delegationNotSpecified ?? data.delegation_not_specified;
+		const fromValue = delegationFrom ?? data.delegation_from;
+		const toValue = delegationTo ?? data.delegation_to;
+		const rolesValue = delegationRoles ?? data.delegation_roles ?? [];
+		const delegateeValue = delegationDelegatee ?? data.delegation_delegatee;
+
+		const granted: IUserGrantedRolesPayload = {
+			roles: Array.isArray(rolesValue) ? rolesValue : [],
+			not_specified: !!notSpecified
+		};
+		if (delegateeValue) granted.delegatee = delegateeValue;
+		if (fromValue) granted.delegation_from = String(fromValue);
+		if (!notSpecified && toValue) granted.delegation_to = String(toValue);
+
+		return granted;
+	};
+
+	// Clear delegation_to error and value if delegation_not_specified is true
+	const setDefaultDelegationPeriod = () => {
+		methods.clearErrors('delegation_to');
+		methods.setValue('delegation_to', undefined, {
+			shouldValidate: false
+		});
+	};
+
 	const handleFormSubmit = async (data: IUserModalFormValues) => {
-		// Clear delegation_to error and value if delegation_not_specified is true
-		if (data.delegation_not_specified) {
-			methods.clearErrors('delegation_to');
-			methods.setValue('delegation_to', undefined, {
-				shouldValidate: false
-			});
-		}
+		if (data.delegation_not_specified) setDefaultDelegationPeriod();
 
 		setIsSubmitting(true);
 		setError(null);
@@ -127,43 +149,32 @@ export const useUserModal = ({
 			};
 
 			if (payload.is_delegated) {
-				const notSpecified =
-					delegationNotSpecified ?? data.delegation_not_specified;
-				const fromValue = delegationFrom ?? data.delegation_from;
-				const toValue = delegationTo ?? data.delegation_to;
-				const rolesValue =
-					delegationRoles ?? data.delegation_roles ?? [];
-				const delegateeValue =
-					delegationDelegatee ?? data.delegation_delegatee;
-
-				const granted: IUserGrantedRolesPayload = {
-					roles: Array.isArray(rolesValue) ? rolesValue : [],
-					not_specified: !!notSpecified
-				};
-				if (delegateeValue) granted.delegatee = delegateeValue;
-				if (fromValue) granted.delegation_from = String(fromValue);
-				if (!notSpecified && toValue)
-					granted.delegation_to = String(toValue);
-				payload.granted_roles = granted;
+				payload.granted_roles = generateDelegationPayload(data);
 			}
 
-			if (isEditMode && userId) {
-				await kbFetch(ADMIN_USERS_APIS.UPDATE_USER({id: userId}), {
-					method: 'PUT',
-					payload
-				});
-				showSuccessToast({
-					message: t('user_updated_successfully')
-				});
-			} else {
-				await kbFetch(ADMIN_USERS_APIS.CREATE_USER, {
-					method: 'POST',
-					payload
-				});
-				showSuccessToast({
-					message: t('user_created_successfully')
-				});
-			}
+			const adminUserActions = ({id}: {id?: string}) => ({
+				create: async () => {
+					await kbFetch(ADMIN_USERS_APIS.CREATE_USER, {
+						method: 'POST',
+						payload
+					});
+					showSuccessToast({
+						message: t('user_created_successfully')
+					});
+				},
+				update: async () => {
+					await kbFetch(ADMIN_USERS_APIS.UPDATE_USER({id: id!}), {
+						method: 'PUT',
+						payload
+					});
+					showSuccessToast({
+						message: t('user_updated_successfully')
+					});
+				}
+			});
+
+			const action = userId ? 'update' : 'create';
+			await adminUserActions({id: userId})[action]();
 
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
@@ -173,6 +184,46 @@ export const useUserModal = ({
 			setError(e as Error);
 		} finally {
 			setIsSubmitting(false);
+		}
+	};
+
+	const resetDelegationFields = ({
+		delegationFields
+	}: {
+		delegationFields: Array<keyof IUserModalFormValues>;
+	}) => {
+		methods.clearErrors(delegationFields);
+		delegationFields.forEach((field) => {
+			methods.setValue(field, undefined, {shouldValidate: false});
+		});
+	};
+
+	const validateAndSubmitExcludingDelegationFields = async ({
+		delegationFields,
+		isDelegated
+	}: {
+		delegationFields: Array<keyof IUserModalFormValues>;
+		isDelegated: boolean;
+	}) => {
+		const allFields = methods.getValues();
+		const fieldsToValidate = Object.keys(allFields).filter((key) => {
+			if (!isDelegated) {
+				// Exclude all delegation fields when is_delegated is false
+				return !delegationFields.includes(
+					key as keyof IUserModalFormValues
+				);
+			}
+
+			// Exclude only delegation_to when not_specified is true
+			return key !== 'delegation_to';
+		});
+
+		const isValid = await methods.trigger(
+			fieldsToValidate as Array<keyof IUserModalFormValues>
+		);
+
+		if (isValid) {
+			await handleFormSubmit(allFields);
 		}
 	};
 
@@ -198,37 +249,14 @@ export const useUserModal = ({
 			'delegation_not_specified'
 		];
 
-		if (!currentIsDelegated) {
-			methods.clearErrors(delegationFields);
-			// Set delegation fields to undefined to prevent validation
-			delegationFields.forEach((field) => {
-				methods.setValue(field, undefined, {
-					shouldValidate: false
-				});
-			});
-		}
+		if (!currentIsDelegated) resetDelegationFields({delegationFields});
 
 		// Manually validate fields based on delegation state
 		if (currentNotSpecified || !currentIsDelegated) {
-			const allFields = methods.getValues();
-			const fieldsToValidate = Object.keys(allFields).filter((key) => {
-				if (!currentIsDelegated) {
-					// Exclude all delegation fields when is_delegated is false
-					return !delegationFields.includes(
-						key as keyof IUserModalFormValues
-					);
-				}
-
-				// Exclude only delegation_to when not_specified is true
-				return key !== 'delegation_to';
+			await validateAndSubmitExcludingDelegationFields({
+				delegationFields,
+				isDelegated: currentIsDelegated
 			});
-			const isValid = await methods.trigger(
-				fieldsToValidate as Array<keyof IUserModalFormValues>
-			);
-
-			if (isValid) {
-				await handleFormSubmit(allFields);
-			}
 
 			return;
 		}

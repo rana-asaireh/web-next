@@ -1,5 +1,5 @@
 import {SimpleGrid} from '@mantine/core';
-import {ISettingsUsersListResponse} from '@users/_lib/models/users-list.interface';
+import {ISettingsUsersListResponse} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import AdminUsersListCard from '@users/_lib/components/admin-users-list/admin-users-list-card';
 

@@ -5,8 +5,7 @@ import {Flex, Grid, Loader} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {IUseSubmitAdminUserModalReturn} from '../../../models/users-list.interface';
+import {IUseSubmitAdminUserModalReturn} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {AdminUserBaseFieldsForm} from './admin-user-base-fields-form';
 import {ConvertInternalCandidateToAdmin} from './convert-internal-candidate-to-admin';
 import {DelegationToggle} from './delegation-toggle';
@@ -16,19 +15,14 @@ import {AdminUserSubmitErrorMessage} from './admin-user-submit-modal-error-messa
 const SubmitAdminUserModal = ({
 	opened,
 	onClose,
-	userId,
-	websiteSettings,
-	isGrantedUsersListType
+	userId
 }: {
 	opened: boolean;
 	onClose: () => void;
 	userId?: string;
-	websiteSettings?: IWebsiteSettings;
-	isGrantedUsersListType?: boolean;
 }): ReactNode => {
 	const userModalData: IUseSubmitAdminUserModalReturn = useUserModal({
 		userId,
-		websiteSettings,
 		onSuccess: onClose
 	});
 
@@ -69,14 +63,9 @@ const SubmitAdminUserModal = ({
 
 							<ConvertInternalCandidateToAdmin />
 
-							<DelegationToggle
-								isGrantedUsersListType={isGrantedUsersListType}
-							/>
+							<DelegationToggle />
 
-							<DelegationForm
-								isDelegated={isDelegated}
-								isGrantedUsersListType={isGrantedUsersListType}
-							/>
+							<DelegationForm isDelegated={isDelegated} />
 
 							<AdminUserSubmitErrorMessage
 								message={error?.message}

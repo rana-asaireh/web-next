@@ -5,16 +5,13 @@ import {ReactNode} from 'react';
 import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 
 export const DelegationForm = ({
-	isDelegated,
-	isGrantedUsersListType
+	isDelegated
 }: {
 	isDelegated: boolean;
-	isGrantedUsersListType?: boolean;
 }): ReactNode => {
 	const {delegationFormSchema} = useUserModal({});
 	if (
 		!isDelegated ||
-		isGrantedUsersListType ||
 		!delegationFormSchema ||
 		delegationFormSchema.length === 0
 	)

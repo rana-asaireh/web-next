@@ -4,7 +4,7 @@ import {useSearchParams} from 'next/navigation';
 import {
 	ISettingsUsersListResponse,
 	IUseUsersList
-} from '@users/_lib/models/users-list.interface';
+} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 
 export const useAdminUsersList = (): IUseUsersList => {
 	const searchParams = useSearchParams();

@@ -8,7 +8,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 
-export const getUserModalBaseSchema = ({
+export const getAdminUserModalBaseSchema = ({
 	t,
 	isEditMode,
 	isSiteManager
@@ -114,7 +114,7 @@ export const getUserModalBaseSchema = ({
 	return base;
 };
 
-export const getHiringManagerConfigSchema = ({
+export const getAdminUsersHiringManagerConfigSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -133,7 +133,7 @@ export const getHiringManagerConfigSchema = ({
 	}
 ];
 
-export const getConvertToAdminSchema = ({
+export const getAdminUsersConvertToAdminSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -143,7 +143,7 @@ export const getConvertToAdminSchema = ({
 	label: t('convert_to_admin')
 });
 
-export const getDelegationToggleSchema = ({
+export const getAdminUsersDelegationToggleSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -154,7 +154,7 @@ export const getDelegationToggleSchema = ({
 	size: 'sm'
 });
 
-export const getDelegationFormSchema = ({
+export const getAdminUsersDelegationFormSchema = ({
 	t,
 	isNotSpecified = false,
 	selectedUserRoles = []
@@ -253,7 +253,7 @@ export const getDelegationFormSchema = ({
 	];
 };
 
-export const getImportUsersModalSchema = (): InputSchema[] => [
+export const getImportAdminUsersModalSchema = (): InputSchema[] => [
 	{
 		name: 'usersFile',
 		inputType: INPUT_TYPE.FILE_UPLOAD,

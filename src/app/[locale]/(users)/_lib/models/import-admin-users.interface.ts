@@ -1,4 +1,4 @@
-export interface IBulkUserPayload {
+export interface IBulkAdminUserPayload {
 	first_name?: string;
 	last_name?: string;
 	email?: string;
@@ -14,7 +14,7 @@ export interface IBulkUserPayload {
 	delegate_period_to?: string;
 }
 
-export interface IImportUserError {
+export interface IImportAdminUserError {
 	line?: number;
 	message?: string;
 	msg?: string;

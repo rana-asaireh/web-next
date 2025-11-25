@@ -5,9 +5,9 @@ import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {
 	IUserModalFormValues,
 	IUserDetailsApiResponse
-} from '@users/_lib/models/users-list.interface';
+} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 
-export const useEditUserLoader = ({
+export const useEditAdminUserFormInitializer = ({
 	isEditMode,
 	userId,
 	methods
@@ -29,18 +29,18 @@ export const useEditUserLoader = ({
 			const user = await kbFetch<IUserDetailsApiResponse>(
 				`${ADMIN_USERS_APIS.GET_USERS_LIST}/${userId}`
 			);
-			const extractIds = (
-				arr?: Array<{_id: string} | string>
-			): string[] =>
-				(arr
-					?.map((roleItem) =>
-						typeof roleItem === 'string' ? roleItem : roleItem?._id
-					)
-					.filter(Boolean) as string[]) ?? [];
-			const getDelegateeId = (
-				delegatee?: {_id: string} | string
-			): string | undefined =>
-				typeof delegatee === 'string' ? delegatee : delegatee?._id;
+			const extractIds = (arr?: Array<{_id: string}>): string[] => {
+				return (
+					(arr
+						?.map((roleItem) => roleItem?._id)
+						.filter(Boolean) as string[]) ?? []
+				);
+			};
+
+			const getDelegateeId = (delegatee?: {
+				_id: string;
+			}): string | undefined => delegatee?._id;
+
 			const {
 				roles,
 				admin_org_structures,

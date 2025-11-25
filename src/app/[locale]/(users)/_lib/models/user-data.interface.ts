@@ -1,8 +1,4 @@
-import {
-	IKbListCardItem,
-	// ITranslatedEntity,
-	ITranslations
-} from '@bloovo/web-core/ui';
+import {IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';

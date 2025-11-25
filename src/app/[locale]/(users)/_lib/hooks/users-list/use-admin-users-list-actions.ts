@@ -10,10 +10,10 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {IUseUsersListActions} from '@users/_lib/models/users-list.interface';
+import {IUseAdminUsersListActions} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import {getStreamableFileUrl} from '@core-adapter/_lib/utils/general';
 
-export const useUsersListActions = (): IUseUsersListActions => {
+export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
