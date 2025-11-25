@@ -28,6 +28,7 @@ export const DynamicDocumentsHeaderActions = ({
 					revalidateApiKey={
 						DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST
 					}
+					name="status"
 				/>
 			</Box>
 			<KbProtected
