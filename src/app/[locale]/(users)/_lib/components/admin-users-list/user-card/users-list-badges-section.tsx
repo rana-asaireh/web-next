@@ -44,7 +44,7 @@ const UsersListBadgesSection = ({
 								}
 								key={badgeItem?._id}
 								title={getChipTitle(badgeItem)}
-								miw="25%"
+								miw="24%"
 								type="primary"
 							/>
 						))}

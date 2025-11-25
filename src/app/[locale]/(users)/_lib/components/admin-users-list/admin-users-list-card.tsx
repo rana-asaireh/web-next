@@ -16,7 +16,7 @@ const AdminUsersListCard = ({
 
 	return (
 		<KbListPrimaryCard>
-			<Stack gap="sm">
+			<Stack gap="md">
 				<Flex justify="space-between" align="flex-start">
 					<AdminUserBasicInfo user={user} t={t} />
 					<UsersListCardActions user={user} />

@@ -47,11 +47,11 @@ export const KbBadge = ({
 					<KbTruncatedText
 						tooltipText={title}
 						textSchema={{
-							fw: 500,
 							ta: 'center',
 							c: type,
 							maw: 'fit-content',
-							tt: 'capitalize'
+							tt: 'capitalize',
+							size: 'sm'
 						}}
 					>
 						{title}
