@@ -1154,8 +1154,22 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
+	},
+	"job_vacancy_requisition": {
+		"job_vacancy_requisition": "طلب شاغر وظيفي",
+		"org_structure_based": "الهيكل التنظيمي",
+		"fixed_based": "هيكل ثابت",
+		"job_requisition_modal_content": "هل تريد إضافة اعتماد نهائي على الهيكل المحدد مسبقًا؟",
+		"confirmation": "تأكيد",
+		"yes": "نعم",
+		"no": "لا",
+		"job_vacancy_requisition_approvers_update_message": "تم تحديث الطلب بنجاح!",
+		"number_of_approvers": "عدد المعتمدين",
+		"approvers_list": "قائمة المعتمدين",
+		"approver_with_count": "المعتمد {count}",
+		"update": "تحديث"
     },
-  "offer_letter": {
+	 "offer_letter": {
     "created_on": "أُنشى في ",
     "create_new": "إنشاء جديد",
     "delete_title": "حذف",

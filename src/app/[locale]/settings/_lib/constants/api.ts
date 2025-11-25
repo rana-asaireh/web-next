@@ -290,3 +290,9 @@ export const OFFER_SETTINGS_API = {
 		`/offer-letters/${id}`,
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
+
+export const JOB_VACANCY_REQUISITION_API_LINKS = {
+	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
+	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
+	APPROVERS: '/admins'
+};

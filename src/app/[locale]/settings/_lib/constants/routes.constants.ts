@@ -13,7 +13,8 @@ export const SETTINGS_ROUTES = {
 	AUDIT_LOG_SETTINGS: '/settings/audit-log',
 	USER_ROLES: '/settings/roles',
 	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security',
-	USER_ROLES_VIEW: '/settings/roles/view/[id]'
+	USER_ROLES_VIEW: '/settings/roles/view/[id]',
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition'
 };
 
 export const LOOKUPS = {
@@ -150,4 +151,10 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: `/settings/visa-management`,
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
+};
+
+export const JOB_VACANCY_REQUISITION_ROUTES = {
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_APPROVERS:
+		'/settings/job-vacancy-requisition/[structureType]'
 };
