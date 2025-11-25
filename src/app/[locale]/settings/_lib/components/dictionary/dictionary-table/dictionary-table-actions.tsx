@@ -29,7 +29,7 @@ const DictionaryTableActions = ({translationItem}: {translationItem: IDictionary
 
 	return (
 		<>
-			<Flex wrap="nowrap" gap="sm" justify="flex-end">
+			<Flex wrap="nowrap" gap="sm">
 				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}>
 					<KbCardActionButton color={LAYOUT_COLORS.HEADING} icon={IconPencilMinus} onClick={openEditDictionaryModal} wrapperSize="35px" />
 				</KbProtected>
