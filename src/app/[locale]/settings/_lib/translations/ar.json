@@ -1171,10 +1171,10 @@
     "save": "حفظ",
     "update": "تحديث",
     "list_of_variables": "قائمة المتغيرات",
-    "name": "اسم مستند التوجيه",
+    "name": "اسم خطاب العرض",
     "enter": "ادخل",
-    "doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
-    "doc_created_successfully": "تم اضافة مستند توجيه بنجاح"
-
+    "doc_updated_successfully": "تم تحديث خطاب العرض الجديد بنجاح.",
+    "doc_created_successfully": "تم إضافة خطاب العرض الجديد بنجاح.",
+    "select": "اختر"
   }
 }

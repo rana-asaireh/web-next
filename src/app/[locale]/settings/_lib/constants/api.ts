@@ -274,7 +274,8 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 
 export const OFFER_SETTINGS_API = {
 	OFFER_LETTERS_LIST: '/offer-letters?limit=12&sort=created_at:desc&',
-	OFFER_LETTERS_UPDATE: (id: string): string => `/offer-letters/${id}`,
+	OFFER_LETTERS_UPDATE: ({id}: {id?: string}): string =>
+		`/offer-letters/${id}`,
 	OFFER_LETTERS_DELETE: ({
 		docId,
 		deleted
@@ -282,5 +283,10 @@ export const OFFER_SETTINGS_API = {
 		docId: string;
 		deleted: boolean;
 	}): string => `/offer-letters/${docId}?_restore=${deleted}`,
-	OFFER_LETTERS_CREATE: `/offer-letters`
+	OFFER_LETTERS_CREATE: `/offer-letters`,
+	OFFER_LETTERS_VARIABLES: '/application-stages/checklist/variables',
+	OFFER_LETTER_VARIABLES_TYPE: '/offer-letter-variables/?type=1',
+	OFFER_LETTER_GET_BY_ID: ({id}: {id?: string}): string =>
+		`/offer-letters/${id}`,
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };

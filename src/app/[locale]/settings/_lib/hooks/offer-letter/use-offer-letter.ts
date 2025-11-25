@@ -17,6 +17,7 @@ import {
 	IOffersLetterItem
 } from '@settings/_lib/models/offer-letter.interface';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const useOfferLetter = (): IOffersLetterDocs => {
 	const router = useRouter();
@@ -33,14 +34,21 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 		isPreviewModalContentOpened,
 		{open: openPreviewModalContent, close: closePreviewModalContent}
 	] = useDisclosure(false);
-	const {data: offersData, isLoading} = useKbFetch<IOffersLetterDoc>({
+	const {
+		data: offersData,
+		isLoading,
+		error: offerDataError
+	} = useKbFetch<IOffersLetterDoc>({
 		url: `${OFFER_SETTINGS_API.OFFER_LETTERS_LIST}${queryString}`
 	});
 
 	const onClickEditButton = ({docId}: {docId: string}) => {
 		router.push(
 			getRouteWithLocale({
-				route: OFFER_SETTINGS_API.OFFER_LETTERS_UPDATE(docId)
+				route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE.replace(
+					'[offerDocId]',
+					docId
+				)
 			})
 		);
 	};
@@ -48,7 +56,7 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 	const handleCreateDoc = () => {
 		router.push(
 			getRouteWithLocale({
-				route: OFFER_SETTINGS_API.OFFER_LETTERS_CREATE
+				route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE
 			})
 		);
 	};
@@ -57,10 +65,10 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 		add:
 			SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()
 				.requiredPermissions || [],
-		deleteRestore:
+		edit:
 			SETTINGS_OFFERS_PERMISSIONS.canUpdateOffersLetterSettings()
 				.requiredPermissions || [],
-		edit:
+		deleteRestore:
 			SETTINGS_OFFERS_PERMISSIONS.canDeleteOffersLetterSettingsPage()
 				.requiredPermissions || []
 	};
@@ -108,6 +116,7 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 		onClickPreviewButton,
 		closePreviewModalContent,
 		isPreviewModalContentOpened,
-		selectedPreviewDoc
+		selectedPreviewDoc,
+		offerDataError
 	};
 };

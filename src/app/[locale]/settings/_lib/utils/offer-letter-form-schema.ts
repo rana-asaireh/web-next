@@ -1,0 +1,43 @@
+import {InputSchema} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
+import {FunctionComponent} from 'react';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+
+export const getOfferLetterFormSchema = ({
+	t
+}: {
+	t: (_key: string) => string;
+}): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'name',
+			label: t('name'),
+			placeholder: t('enter'),
+			validations: [{rule: 'required'}]
+		},
+		{
+			name: 'content',
+			validations: [{rule: 'required'}, {rule: 'min', value: 50}],
+			inputType: INPUT_TYPE.TEXT_EDITOR,
+			component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+			columnsSpan: 12
+		}
+	];
+};
+export const getLevelsFormSchema = ({
+	t
+}: {
+	t: (_key: string) => string;
+}): InputSchema => {
+	return {
+		inputType: INPUT_TYPE.DROPDOWN,
+		name: '',
+		placeholder: t('select'),
+		SWRConfig,
+		columnsSpan: 12,
+		searchable: true,
+		isDebounced: false
+	};
+};

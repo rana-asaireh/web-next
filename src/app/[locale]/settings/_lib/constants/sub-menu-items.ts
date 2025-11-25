@@ -11,8 +11,7 @@ import {
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES,
-	DYNAMIC_OFFER_LETTER_DOCS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -210,7 +209,7 @@ export const getSettingsSideMenuLinks = ({
 				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`,
 				OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST,
 				OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE,
-				DYNAMIC_OFFER_LETTER_DOCS_ROUTES.OFFER_LETTERS_UPDATE
+				OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
 			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
@@ -222,9 +221,11 @@ export const getSettingsSideMenuLinks = ({
 					routesToActivate: [
 						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST,
 						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE,
-						DYNAMIC_OFFER_LETTER_DOCS_ROUTES.OFFER_LETTERS_UPDATE
+						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
 					],
-					...SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage()
+					...SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage(
+						{websiteSettings, user}
+					)
 				},
 				{
 					label: t('routing_docs'),

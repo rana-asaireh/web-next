@@ -1161,11 +1161,12 @@
     "cancel": "Cancel",
     "save": "save",
     "update": "update",
-    "name": "Name of Routing Doc",
+    "name": "Name of Offer Letter",
     "list_of_variables": "List of Variables",
     "enter": "Enter",
     "submit": "Submit",
-    "doc_updated_successfully": "Routing Doc updated successfully",
-    "doc_created_successfully": "Routing Doc created successfully"
+    "doc_updated_successfully": "Offer letter has been updated successfully.",
+    "doc_created_successfully": "New offer letter has been added successfully.",
+    "select": "Select"
   }
 }

@@ -16,8 +16,51 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			USER_PERMISSIONS.SALARY_BENEFITS_LIST
 		]
 	}),
-	canViewOfferLetterSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST]
+
+	canViewOfferLetterSettingsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canCreateOfferLetterSettingsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canUpdateOfferLetterSettingsPage: ({
+		user
+	}: {
+		user: IUserFullData;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
+	}),
+	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
+	}),
+	canDeleteOffersLetterSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
 	}),
 	canViewRoutingDocsSettingsPage: ({
 		user,
@@ -36,15 +79,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 				}) && !!show_routing_docs
 		};
 	},
-	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
-	}),
-	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
-	}),
-	canDeleteOffersLetterSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
-	}),
+
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),

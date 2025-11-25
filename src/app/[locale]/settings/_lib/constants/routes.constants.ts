@@ -115,8 +115,8 @@ export const OFFER_SETTINGS_ROUTES = {
 		'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
 	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter/list`,
 	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
-	OFFER_LETTERS_UPDATE: (routingDocId: string): string =>
-		`/settings/offer-settings/offer-letter/update/${routingDocId}`
+	OFFER_LETTERS_UPDATE:
+		'/settings/offer-settings/offer-letter/update/[offerDocId]'
 };
 
 export const EXTRA_FIELDS_ROUTES = {
@@ -150,8 +150,4 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: `/settings/visa-management`,
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
-};
-
-export const DYNAMIC_OFFER_LETTER_DOCS_ROUTES = {
-	OFFER_LETTERS_UPDATE: `/settings/offer-settings/offer-letter/update/[offerDocId]`
 };

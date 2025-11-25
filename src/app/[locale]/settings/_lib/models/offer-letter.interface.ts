@@ -1,5 +1,9 @@
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
-import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
+import {Errors} from '@bloovo/web-core/models';
+import {
+	IElasticResponse,
+	IKbListCardItem,
+	ITranslations
+} from '@bloovo/web-core/ui';
 
 export interface IOffersLetterItem extends IKbListCardItem {
 	_id: string;
@@ -7,6 +11,18 @@ export interface IOffersLetterItem extends IKbListCardItem {
 	content: string;
 	name: string;
 	deleted?: boolean;
+	salary_scale_units: {
+		_id: string;
+		name: string;
+		level: {
+			name: string;
+			_id: string;
+			units: string[];
+		};
+		levelLookupInfo: {
+			label: string;
+		}[];
+	}[];
 }
 export interface IOffersLetterDoc extends IElasticResponse {
 	docs: IOffersLetterItem[];
@@ -34,11 +50,12 @@ export interface IOffersLetterDocs {
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	selectedPreviewDoc: IOffersLetterItem | null;
+	offerDataError?: Errors | null;
 }
-export interface IRoutingDocumentFormReturn {
+export interface IOffersLetterFormReturn {
 	variables?: string[];
 	isUpdateMode: boolean;
-	onSubmit: (values: IDynamicDocumentForm) => void;
+	onSubmit: (values: IOfferLetterFormValues) => void;
 	isSubmitLoading: boolean;
 	submitLabel: string;
 	selectedDoc?: IOffersLetterItem;
@@ -46,4 +63,25 @@ export interface IRoutingDocumentFormReturn {
 	openPreviewModalContent: () => void;
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
+	salaryScaleData?: ISalaryScaleItem[];
+	transformOfferItemData: (
+		source: IOffersLetterItem
+	) => IOfferLetterFormValues;
+}
+export interface IOfferLetterFormValues {
+	name: string;
+	content: string;
+	[key: string]: string;
+}
+export interface ISalaryScaleItem {
+	name: string;
+	order: number;
+	units: ISalaryScaleUnit[];
+	_id: string;
+}
+export interface ISalaryScaleUnit {
+	name: string;
+	parent: string;
+	translations: ITranslations;
+	_id: string;
 }

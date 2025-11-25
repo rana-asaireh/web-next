@@ -23,7 +23,8 @@ export const OfferLetterList = (): React.ReactElement => {
 		onClickPreviewButton,
 		closePreviewModalContent,
 		isPreviewModalContentOpened,
-		selectedPreviewDoc
+		selectedPreviewDoc,
+		offerDataError
 	} = useOfferLetter();
 
 	const locale = useLocale();
@@ -44,6 +45,7 @@ export const OfferLetterList = (): React.ReactElement => {
 				searchResetConfig={{keepQueryParams: ['status', 'name']}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<KbListSecondaryVerticalCardLoading />}
+				error={offerDataError}
 			>
 				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
 					{documents?.map((doc) => (
@@ -55,7 +57,8 @@ export const OfferLetterList = (): React.ReactElement => {
 								...doc,
 								canDeleted: !doc?.deleted,
 								canRestore: doc?.deleted,
-								canPreview: true
+								canPreview: true,
+								canEdit: !doc?.deleted
 							}}
 							key={doc._id}
 							allowedUserTypes={[]}
@@ -78,7 +81,6 @@ export const OfferLetterList = (): React.ReactElement => {
 							onClickPreviewButton={() =>
 								onClickPreviewButton({doc})
 							}
-							itemTitle={doc.name}
 						/>
 					))}
 				</SimpleGrid>

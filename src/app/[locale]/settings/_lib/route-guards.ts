@@ -39,6 +39,8 @@ import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/au
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessOfferLetterList} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/list/_guards/gaurd';
+import {isAllowedToAccessOfferLetterCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/create/_guards/gaurd';
+import {isAllowedToAccessOfferLetterUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/update/_guards/gaurd';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -98,14 +100,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessExportableFieldsSettings({user}),
 	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
 		isAllowedToAccessExportableFieldsSettings({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST]: () =>
-		isAllowedToAccessOfferLetterList()
-	// [OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE]: (
-	// 	user: IUserFullData,
-	// 	websiteSettings?: IWebsiteSettings
-	// ) => isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
-	// [DYNAMIC_OFFER_LETTER_DOCS_ROUTES.OFFER_LETTERS_UPDATE]: (
-	// 	user: IUserFullData,
-	// 	websiteSettings?: IWebsiteSettings
-	// ) => isAllowedToAccessRoutingDocsUpdate({user, websiteSettings})
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessOfferLetterList({user}),
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessOfferLetterCreate({user}),
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessOfferLetterUpdate({user})
 };
