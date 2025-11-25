@@ -1,10 +1,9 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Box, Flex, Stack} from '@mantine/core';
+import {Flex, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
-import {KbButton} from '@bloovo/web-core/ui';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
 import {getInputBuilderSchemaFormJobPostExtraFields} from '@settings/_lib/utils/job-post-extra-fields/job-post-extra-fields.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
@@ -19,6 +18,7 @@ import {
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 const JobPostExtraFieldsForm = ({
 	extraFieldData
@@ -61,15 +61,13 @@ const JobPostExtraFieldsForm = ({
 					</KbListPrimaryCard>
 					<KbProtected {...permissionToCheck}>
 						<Flex justify="flex-end">
-							<Box w={{xs: '100%', md: '20%'}}>
-								<KbButton
-									schema={{
-										label: submitLabel,
-										type: 'submit',
-										loading: isLoading
-									}}
-								/>
-							</Box>
+							<KbSubmitFormButton
+								buttonSchema={{
+									label: submitLabel,
+									type: 'submit',
+									loading: isLoading
+								}}
+							/>
 						</Flex>
 					</KbProtected>
 				</Stack>
