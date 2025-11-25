@@ -4,7 +4,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {UseFormReturn} from 'react-hook-form';
 
 export const useSortingCriteriaList = ({
@@ -58,6 +58,10 @@ export const useSortingCriteriaList = ({
 			setShowTotalPercentMessage(false);
 		}
 	};
+
+	useEffect(() => {
+		handleSetShowTotalPercentMessage();
+	}, [methodsListForm.getValues('criteria')]);
 
 	return {
 		onSubmitList,

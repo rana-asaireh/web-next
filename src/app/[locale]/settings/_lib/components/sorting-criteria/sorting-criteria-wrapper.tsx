@@ -23,9 +23,16 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	});
 	useEffect(() => {
 		methodsListForm.reset({});
+		let total = 0;
 		selectedSortingCriteria?.forEach((item) => {
+			total += Number(item?.percent);
 			append({name: item.name, percent: item.percent});
 		});
+		if (total !== 100) {
+			setShowTotalPercentMessage(true);
+		} else {
+			setShowTotalPercentMessage(false);
+		}
 	}, [selectedSortingCriteria]);
 
 	return (
