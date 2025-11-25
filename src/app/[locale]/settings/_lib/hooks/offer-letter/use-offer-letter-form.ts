@@ -131,13 +131,17 @@ export const UseOfferLetterForm = ({
 		try {
 			const {name, content} = values;
 
-			const salary_scale_units =
+			const salaryScaleUnits =
 				salaryScaleData
 					?.map((item) => values?.[item.name])
-					.filter((v) => v != undefined) || [];
+					.filter(Boolean) || [];
 			const actions = routingDocumentActions({id});
 			const actionType = isUpdateMode ? 'update' : 'create';
-			await actions[actionType]({name, content, salary_scale_units});
+			await actions[actionType]({
+				name,
+				content,
+				salary_scale_units: salaryScaleUnits
+			});
 
 			showSuccessToast({
 				message: t(
