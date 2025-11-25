@@ -98,6 +98,5 @@ export const SETTINGS_GUARDS: IGuards = {
 	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
 	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
 	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
-	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
-	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessCreateQuestionBuilder({user})
+	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user})
 };
