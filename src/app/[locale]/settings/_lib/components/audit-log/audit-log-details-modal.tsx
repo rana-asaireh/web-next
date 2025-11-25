@@ -6,29 +6,12 @@ import {useAuditLogModalChanges} from '@settings/_lib/hooks/audit-log/use-audit-
 import AuditLogChangesModal from './audit-log-changes-modal';
 
 const AuditLogDetailsModal: React.FC<{auditLog: IAuditLog}> = ({auditLog}) => {
-	const {
-		isModalOpen,
-		isLoading,
-		closeModal,
-		auditLogWithChanges,
-		handleViewChanges,
-		setOpened
-	} = useAuditLogModalChanges();
+	const {isModalOpen, isLoading, closeModal, auditLogWithChanges, handleViewChanges, setOpened} = useAuditLogModalChanges();
 
 	return (
 		<>
-			<KbCardActionButton
-				icon={IconEye}
-				color="primary"
-				onClick={() => handleViewChanges(auditLog)}
-			/>
-			<AuditLogChangesModal
-				opened={isModalOpen}
-				onClose={closeModal}
-				auditLog={auditLogWithChanges}
-				isLoading={isLoading}
-				setOpened={setOpened}
-			/>
+			<KbCardActionButton icon={IconEye} color="primary" onClick={() => handleViewChanges(auditLog)} />
+			<AuditLogChangesModal opened={isModalOpen} onClose={closeModal} auditLog={auditLogWithChanges} isLoading={isLoading} setOpened={setOpened} />
 		</>
 	);
 };

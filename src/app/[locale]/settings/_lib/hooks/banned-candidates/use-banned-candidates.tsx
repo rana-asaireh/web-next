@@ -1,11 +1,7 @@
 'use client';
 
 import {useLocale, useTranslations} from 'next-intl';
-import {
-	IBannedCandidate,
-	IBannedCandidateList,
-	IBannedCandidateListItem
-} from '@settings/_lib/models/banned-candidates-interface';
+import {IBannedCandidate, IBannedCandidateList, IBannedCandidateListItem} from '@settings/_lib/models/banned-candidates-interface';
 import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
 import {getBannedCandidateTableHeadSchema} from '@settings/_lib/utils/banned-candidates-schema';
 import {useSearchParams} from 'next/navigation';
@@ -23,29 +19,17 @@ import {Box} from '@mantine/core';
 
 export const useBannedCandidates = (): IBannedCandidate => {
 	const t = useTranslations('banned_candidate');
-	const [initialValues, setInitialValues] =
-		useState<IBannedCandidateListItem>();
-	const [
-		isLoadingDeleteBannedCandidates,
-		setIsLoadingDeleteBannedCandidates
-	] = useState<boolean>(false);
+	const [initialValues, setInitialValues] = useState<IBannedCandidateListItem>();
+	const [isLoadingDeleteBannedCandidates, setIsLoadingDeleteBannedCandidates] = useState<boolean>(false);
 	const locale = useLocale();
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 
 	const queryString = params.toString();
-	const [isModalOpened, {open: openModal, close: closeModal}] =
-		useDisclosure(false);
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
-	const [
-		isDeleteBannedCandidatesModalOpen,
-		{
-			open: openDeleteBannedCandidatesModal,
-			close: closeDeleteBannedCandidatesModal
-		}
-	] = useDisclosure(false);
+	const [isModalOpened, {open: openModal, close: closeModal}] = useDisclosure(false);
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
+	const [isDeleteBannedCandidatesModalOpen, {open: openDeleteBannedCandidatesModal, close: closeDeleteBannedCandidatesModal}] = useDisclosure(false);
 	const {
 		data: bannedCandidatesData,
 		isLoading,
@@ -59,25 +43,13 @@ export const useBannedCandidates = (): IBannedCandidate => {
 		openModal();
 	};
 
-	const getDictionaryTableBodyData = (): IKbTableBodyRow =>
-		bannedCandidatesData?.docs?.length
-			? bannedCandidatesData?.docs?.map((item) =>
-				getDictionaryTableRowData({item})
-			)
-			: [];
-	const getDictionaryTableRowData = ({
-		item
-	}: {
-		item: IBannedCandidateListItem;
-	}) => {
+	const getDictionaryTableBodyData = (): IKbTableBodyRow => (bannedCandidatesData?.docs?.length ? bannedCandidatesData?.docs?.map((item) => getDictionaryTableRowData({item})) : []);
+	const getDictionaryTableRowData = ({item}: {item: IBannedCandidateListItem}) => {
 		return [
 			{
 				key: 'candidate_id',
 				value: (
-					<KbTruncatedText
-						textSchema={{maw: 240}}
-						tooltipText={item?.candidate_id}
-					>
+					<KbTruncatedText textSchema={{maw: 240}} tooltipText={item?.candidate_id}>
 						{item?.candidate_id}
 					</KbTruncatedText>
 				)
@@ -96,19 +68,14 @@ export const useBannedCandidates = (): IBannedCandidate => {
 								: ''
 						}
 					>
-						{item?.end_date
-							? formatDate({dateString: item?.end_date, locale})
-							: '-'}
+						{item?.end_date ? formatDate({dateString: item?.end_date, locale}) : '-'}
 					</KbTruncatedText>
 				)
 			},
 			{
 				key: 'reason',
 				value: (
-					<KbTruncatedText
-						textSchema={{maw: 400}}
-						tooltipText={item?.reason}
-					>
+					<KbTruncatedText textSchema={{maw: 400}} tooltipText={item?.reason}>
 						{item?.reason}
 					</KbTruncatedText>
 				)
@@ -134,9 +101,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 							}}
 							hasPermission={hasPermission}
 							t={t}
-							isAllowedUserTypeToPerformAction={
-								isAllowedUserTypeToPerformAction
-							}
+							isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 							onClickDeleteButton={() =>
 								deleteBannedCandidatesItem({
 									candidateId: item?._id
@@ -150,11 +115,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 		];
 	};
 
-	const deleteBannedCandidatesItem = async ({
-		candidateId
-	}: {
-		candidateId?: string;
-	}) => {
+	const deleteBannedCandidatesItem = async ({candidateId}: {candidateId?: string}) => {
 		setIsLoadingDeleteBannedCandidates(true);
 		try {
 			await kbFetch(
@@ -166,9 +127,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 				}
 			);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}`
-				]
+				keysToRevalidate: [`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}`]
 			});
 			showSuccessToast({
 				title: t('un_banned_updated_successfully'),

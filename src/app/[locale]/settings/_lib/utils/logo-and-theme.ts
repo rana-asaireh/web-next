@@ -1,8 +1,4 @@
-import {
-	INPUT_TYPE,
-	FILE_INPUT_TYPE,
-	FILE_UPLOAD_CATEGORY
-} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IBrandingThemeTabsProps} from '../models/branding-theme.interface';
@@ -11,11 +7,7 @@ import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {THEME_SETTINGS_ROUTES} from '../constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
-export const getLogoAndThemeInputEnSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getLogoAndThemeInputEnSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
@@ -55,13 +47,7 @@ export const getLogoAndThemeInputEnSchema = ({
 	];
 };
 
-export const getLogoAndThemeInputOtherLanguagesSchema = ({
-	t,
-	lang
-}: {
-	t: ITranslateFunction;
-	lang?: string;
-}): InputSchema[] => {
+export const getLogoAndThemeInputOtherLanguagesSchema = ({t, lang}: {t: ITranslateFunction; lang?: string}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
@@ -81,11 +67,7 @@ export const getLogoAndThemeInputOtherLanguagesSchema = ({
 	];
 };
 
-export const getBrandingAndThemeTabs = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IBrandingThemeTabsProps[] => {
+export const getBrandingAndThemeTabs = ({t}: {t: ITranslateFunction}): IBrandingThemeTabsProps[] => {
 	return [
 		{
 			value: 'logo-and-theme',

@@ -10,17 +10,11 @@ import {useLocale} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 
-const VisaDetailsModal = ({
-	opened,
-	onClose,
-	visaItem,
-	setOpened
-}: IVisaDetailsModalProps): React.ReactNode => {
+const VisaDetailsModal = ({opened, onClose, visaItem, setOpened}: IVisaDetailsModalProps): React.ReactNode => {
 	const t = useTranslations('visa_management');
 	const theme = useMantineTheme();
 	const locale = useLocale();
-	const {visaDetailsFirstSection, visaDetailsSecondSection} =
-		getVisaDetailsSchema({t, visaItem, locale});
+	const {visaDetailsFirstSection, visaDetailsSecondSection} = getVisaDetailsSchema({t, visaItem, locale});
 
 	return (
 		<KbModal
@@ -39,26 +33,16 @@ const VisaDetailsModal = ({
 			<Grid gutter="md" align="stretch">
 				<Grid.Col span={6}>
 					<Stack gap="0">
-						{visaDetailsFirstSection.map(
-							({label, value}, index) => (
-								<VisaManagementItemText
-									key={index}
-									label={label}
-									value={value}
-									isVertical={true}
-								/>
-							)
-						)}
+						{visaDetailsFirstSection.map(({label, value}, index) => (
+							<VisaManagementItemText key={index} label={label} value={value} isVertical={true} />
+						))}
 					</Stack>
 				</Grid.Col>
 
 				<Grid.Col span={6}>
 					<Flex h="100%" justify="flex-end" align="center">
 						<Center bg="primary.1" w={123} h={125} bdrs="md">
-							<IconWorld
-								size={80}
-								color={theme.colors.primary[5]}
-							/>
+							<IconWorld size={80} color={theme.colors.primary[5]} />
 						</Center>
 					</Flex>
 				</Grid.Col>
@@ -66,12 +50,7 @@ const VisaDetailsModal = ({
 			<Flex>
 				<Stack gap="0" w="100%">
 					{visaDetailsSecondSection.map(({label, value}, index) => (
-						<VisaManagementItemText
-							key={index}
-							label={label}
-							value={value}
-							isVertical={true}
-						/>
+						<VisaManagementItemText key={index} label={label} value={value} isVertical={true} />
 					))}
 				</Stack>
 			</Flex>

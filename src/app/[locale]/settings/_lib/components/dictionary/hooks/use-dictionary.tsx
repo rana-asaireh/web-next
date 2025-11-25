@@ -1,8 +1,4 @@
-import {
-	IDictionaries,
-	IDictionary,
-	IUseDictionary
-} from '@settings/_lib/components/dictionary/models/dictionary.interface';
+import {IDictionaries, IDictionary, IUseDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {FieldValues} from 'react-hook-form';
 import DictionaryTableActions from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table-actions';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -10,30 +6,20 @@ import {DICTIONARY_LINKS} from '@settings/_lib/constants/api';
 import {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {
-	getCategoriesTranslation,
-	getMessagesTranslationFromFilesBasedOnLocale
-} from '@/i18n/utils/i18n';
+import {getCategoriesTranslation, getMessagesTranslationFromFilesBasedOnLocale} from '@/i18n/utils/i18n';
 import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {IKbTableBodyRow, ITranslatedEntity} from '@bloovo/web-core/ui';
-import {
-	getDataTranslation,
-	getWrappedBidiText,
-	kbFetch,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {getDataTranslation, getWrappedBidiText, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 const useDictionary = (): IUseDictionary => {
 	const t = useTranslations('settings_dictionary');
 	const locale = useLocale().toLocaleUpperCase();
-	const [isLoadingFormDictionary, setLoadingFormDictionary] =
-		useState<boolean>(false);
-	const [isLoadingSyncDictionary, setLoadingSyncDictionary] =
-		useState<boolean>(false);
+	const [isLoadingFormDictionary, setLoadingFormDictionary] = useState<boolean>(false);
+	const [isLoadingSyncDictionary, setLoadingSyncDictionary] = useState<boolean>(false);
 	const {error, setErrors, resetErrors} = useError();
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
@@ -41,16 +27,9 @@ const useDictionary = (): IUseDictionary => {
 	const queryString = params.toString();
 	const dictionaryTranslationApi = `${DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS}?${queryString}`;
 
-	const {data: dictionaryData, isLoading: loadingDictionary} =
-		useKbFetch<IDictionaries>({url: dictionaryTranslationApi});
+	const {data: dictionaryData, isLoading: loadingDictionary} = useKbFetch<IDictionaries>({url: dictionaryTranslationApi});
 
-	const addTranslationDictionaryItem = async ({
-		fieldData,
-		closeAddDictionaryModal
-	}: {
-		fieldData: FieldValues;
-		closeAddDictionaryModal: () => void;
-	}): Promise<void> => {
+	const addTranslationDictionaryItem = async ({fieldData, closeAddDictionaryModal}: {fieldData: FieldValues; closeAddDictionaryModal: () => void}): Promise<void> => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
@@ -71,15 +50,7 @@ const useDictionary = (): IUseDictionary => {
 		}
 	};
 
-	const editTranslationDictionaryItem = async ({
-		fieldData,
-		id,
-		closeEditDictionaryModal
-	}: {
-		fieldData: FieldValues;
-		id: string;
-		closeEditDictionaryModal: () => void;
-	}): Promise<void> => {
+	const editTranslationDictionaryItem = async ({fieldData, id, closeEditDictionaryModal}: {fieldData: FieldValues; id: string; closeEditDictionaryModal: () => void}): Promise<void> => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
@@ -100,13 +71,7 @@ const useDictionary = (): IUseDictionary => {
 		}
 	};
 
-	const deleteTranslationDictionaryItem = async ({
-		id,
-		closeDeleteDictionaryModal
-	}: {
-		id: string;
-		closeDeleteDictionaryModal: () => void;
-	}) => {
+	const deleteTranslationDictionaryItem = async ({id, closeDeleteDictionaryModal}: {id: string; closeDeleteDictionaryModal: () => void}) => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
@@ -131,11 +96,7 @@ const useDictionary = (): IUseDictionary => {
 			keysToRevalidate: [DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS]
 		});
 	};
-	const getDictionaryTableBodyData = ({
-		data
-	}: {
-		data: IDictionary[];
-	}): IKbTableBodyRow =>
+	const getDictionaryTableBodyData = ({data}: {data: IDictionary[]}): IKbTableBodyRow =>
 		data.length
 			? data.map((item) => {
 				return getDictionaryTableRowData({item});
@@ -161,10 +122,7 @@ const useDictionary = (): IUseDictionary => {
 			{
 				key: 'category',
 				value: (
-					<KbTruncatedText
-						textSchema={{maw: 240}}
-						tooltipText={category}
-					>
+					<KbTruncatedText textSchema={{maw: 240}} tooltipText={category}>
 						{category}
 					</KbTruncatedText>
 				)
@@ -172,10 +130,7 @@ const useDictionary = (): IUseDictionary => {
 			{
 				key: 'key',
 				value: (
-					<KbTruncatedText
-						textSchema={{maw: 240}}
-						tooltipText={item.key}
-					>
+					<KbTruncatedText textSchema={{maw: 240}} tooltipText={item.key}>
 						{item.key}
 					</KbTruncatedText>
 				)
@@ -183,10 +138,7 @@ const useDictionary = (): IUseDictionary => {
 			{
 				key: 'arabic',
 				value: (
-					<KbTruncatedText
-						textSchema={{maw: 240}}
-						tooltipText={arabicTranslation}
-					>
+					<KbTruncatedText textSchema={{maw: 240}} tooltipText={arabicTranslation}>
 						{arabicTranslation}
 					</KbTruncatedText>
 				)
@@ -194,10 +146,7 @@ const useDictionary = (): IUseDictionary => {
 			{
 				key: 'english',
 				value: (
-					<KbTruncatedText
-						textSchema={{maw: 240}}
-						tooltipText={englishTranslation}
-					>
+					<KbTruncatedText textSchema={{maw: 240}} tooltipText={englishTranslation}>
 						{englishTranslation}
 					</KbTruncatedText>
 				)
@@ -213,14 +162,12 @@ const useDictionary = (): IUseDictionary => {
 		try {
 			setLoadingSyncDictionary(true);
 			const categories = await getCategoriesTranslation();
-			const arTranslation =
-				await getMessagesTranslationFromFilesBasedOnLocale({
-					locale: LANGUAGES.ar.abbreviation
-				});
-			const enTranslation =
-				await getMessagesTranslationFromFilesBasedOnLocale({
-					locale: LANGUAGES.en.abbreviation
-				});
+			const arTranslation = await getMessagesTranslationFromFilesBasedOnLocale({
+				locale: LANGUAGES.ar.abbreviation
+			});
+			const enTranslation = await getMessagesTranslationFromFilesBasedOnLocale({
+				locale: LANGUAGES.en.abbreviation
+			});
 
 			const body = {
 				categories,

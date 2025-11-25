@@ -23,23 +23,14 @@ export const CURRENT_USER_APIS = {
 	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
 	SWITCH_USER: '/users/switch',
 	DELEGATE_USER: '/admins/switch',
-	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string =>
-		`/users/${userId}/logout-user-session`
+	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string => `/users/${userId}/logout-user-session`
 };
 
 export const USERS_GROUP_APIS = {
 	CREATE_USERS_GROUP: '/admin-groups',
-	GET_USERS_GROUP: ({queryString}: {queryString?: string}): string =>
-		`/admin-groups${queryString ? `?${queryString}` : ''}`,
-	UPDATE_USERS_GROUP: ({userId}: {userId?: string}): string =>
-		`/admin-groups/${userId}`,
-	DELETE_USERS_GROUP: ({
-		userId,
-		isRestore = false
-	}: {
-		userId: string;
-		isRestore?: boolean;
-	}): string => `/admin-groups/${userId}?_restore=${isRestore}`
+	GET_USERS_GROUP: ({queryString}: {queryString?: string}): string => `/admin-groups${queryString ? `?${queryString}` : ''}`,
+	UPDATE_USERS_GROUP: ({userId}: {userId?: string}): string => `/admin-groups/${userId}`,
+	DELETE_USERS_GROUP: ({userId, isRestore = false}: {userId: string; isRestore?: boolean}): string => `/admin-groups/${userId}?_restore=${isRestore}`
 };
 
 export const USER_ROLES_APIS = {
@@ -47,13 +38,7 @@ export const USER_ROLES_APIS = {
 };
 
 export const ADMIN_USERS_APIS = {
-	GET_USERS_BY_ROLE: ({
-		roleId,
-		status = 'active'
-	}: {
-		roleId?: string;
-		status?: string;
-	}): string => `/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`
+	GET_USERS_BY_ROLE: ({roleId, status = 'active'}: {roleId?: string; status?: string}): string => `/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`
 };
 
 export const USERS_APIS = {

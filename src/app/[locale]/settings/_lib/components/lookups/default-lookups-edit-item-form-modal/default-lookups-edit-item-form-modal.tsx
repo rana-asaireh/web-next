@@ -9,16 +9,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import DefaultLookupsSubmitForm from '../default-lookups-submit-form/default-lookups-submit-form';
 
-const DefaultEditLookupsItemFormModal = ({
-	close,
-	t,
-	formInputsSchema,
-	SubmitLookupFormComponent,
-	opened,
-	item,
-	lookupType,
-	normalizeLookupValue
-}: ILookupModalDefaultProps): React.ReactNode => {
+const DefaultEditLookupsItemFormModal = ({close, t, formInputsSchema, SubmitLookupFormComponent, opened, item, lookupType, normalizeLookupValue}: ILookupModalDefaultProps): React.ReactNode => {
 	const schemaForm = formInputsSchema({
 		t,
 		lookupType: lookupType as LookupsType,
@@ -39,9 +30,7 @@ const DefaultEditLookupsItemFormModal = ({
 		reset: methods.reset
 	});
 
-	const handleEditLookupItem = async (
-		fieldData: FieldValues
-	): Promise<void> => {
+	const handleEditLookupItem = async (fieldData: FieldValues): Promise<void> => {
 		await editItem({id: fieldData._id, fieldData});
 	};
 
@@ -59,17 +48,10 @@ const DefaultEditLookupsItemFormModal = ({
 				opened={opened}
 				setOpened={close}
 				onCloseModal={close}
-				onSubmitClick={methods.handleSubmit(
-					handleEditLookupItem,
-					handleFormErrors
-				)}
+				onSubmitClick={methods.handleSubmit(handleEditLookupItem, handleFormErrors)}
 				allowedUserTypes={[]}
 			>
-				<DefaultLookupsSubmitForm
-					schemaForm={schemaForm}
-					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					error={error}
-				/>
+				<DefaultLookupsSubmitForm schemaForm={schemaForm} SubmitLookupFormComponent={SubmitLookupFormComponent} error={error} />
 			</KbModal>
 		</FormProvider>
 	);

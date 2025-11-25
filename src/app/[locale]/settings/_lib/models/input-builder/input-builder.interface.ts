@@ -43,9 +43,7 @@ export type InputBuilderValue = `${InputBuilderTypes}`;
  * It's a record where keys are input builder types and values
  * are either an array of configuration items or an empty object.
  */
-export type IInputBuilderSchema = Partial<
-	Record<InputBuilderValue, () => IInputBuilderItem[]>
->;
+export type IInputBuilderSchema = Partial<Record<InputBuilderValue, () => IInputBuilderItem[]>>;
 // Interfaces for input builder data and validations for api
 export interface IInputBuilderValidations {
 	exists?: boolean;
@@ -89,8 +87,7 @@ export interface IInputBuilderData {
 }
 
 // Additional interfaces for form payloads
-export interface IInputBuilderFormValidationsPayload
-	extends IInputBuilderValidations {
+export interface IInputBuilderFormValidationsPayload extends IInputBuilderValidations {
 	lengthMinMaxSlider?: number[];
 	lengthMinMax?: boolean;
 }

@@ -11,25 +11,14 @@ import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.perm
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
-const DictionaryTableActions = ({
-	translationItem
-}: {
-	translationItem: IDictionary;
-}): React.ReactNode => {
+const DictionaryTableActions = ({translationItem}: {translationItem: IDictionary}): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const tCore = useTranslations('core');
 
-	const [
-		isEditDictionaryModalOpen,
-		{open: openEditDictionaryModal, close: closeEditDictionaryModal}
-	] = useDisclosure(false);
-	const [
-		isDeletedDictionaryModalOpen,
-		{open: openDeleteDictionaryModal, close: closeDeleteDictionaryModal}
-	] = useDisclosure(false);
+	const [isEditDictionaryModalOpen, {open: openEditDictionaryModal, close: closeEditDictionaryModal}] = useDisclosure(false);
+	const [isDeletedDictionaryModalOpen, {open: openDeleteDictionaryModal, close: closeDeleteDictionaryModal}] = useDisclosure(false);
 
-	const {isLoadingFormDictionary, deleteTranslationDictionaryItem} =
-		useDictionary();
+	const {isLoadingFormDictionary, deleteTranslationDictionaryItem} = useDictionary();
 
 	const deleteTranslationItem = async () => {
 		await deleteTranslationDictionaryItem({
@@ -41,32 +30,14 @@ const DictionaryTableActions = ({
 	return (
 		<>
 			<Flex wrap="nowrap" gap="sm" justify="flex-end">
-				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}
-				>
-					<KbCardActionButton
-						color={LAYOUT_COLORS.HEADING}
-						icon={IconPencilMinus}
-						onClick={openEditDictionaryModal}
-						wrapperSize="35px"
-					/>
+				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}>
+					<KbCardActionButton color={LAYOUT_COLORS.HEADING} icon={IconPencilMinus} onClick={openEditDictionaryModal} wrapperSize="35px" />
 				</KbProtected>
-				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionaryDeleteModal()}
-				>
-					<KbCardActionButton
-						color={LAYOUT_COLORS.DANGER_4}
-						icon={IconTrash}
-						onClick={openDeleteDictionaryModal}
-						wrapperSize="35px"
-					/>
+				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryDeleteModal()}>
+					<KbCardActionButton color={LAYOUT_COLORS.DANGER_4} icon={IconTrash} onClick={openDeleteDictionaryModal} wrapperSize="35px" />
 				</KbProtected>
 			</Flex>
-			<EditTranslationDictionaryItemForm
-				openedEditedDictionary={isEditDictionaryModalOpen}
-				closeEditDictionaryModal={closeEditDictionaryModal}
-				translationItem={translationItem}
-			/>
+			<EditTranslationDictionaryItemForm openedEditedDictionary={isEditDictionaryModalOpen} closeEditDictionaryModal={closeEditDictionaryModal} translationItem={translationItem} />
 			<KbModal
 				opened={isDeletedDictionaryModalOpen}
 				setOpened={openDeleteDictionaryModal}

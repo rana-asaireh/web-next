@@ -3,22 +3,14 @@ import {IKbTableHead, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import dayjs from 'dayjs';
 
-export const getBannedCandidateTableHeadSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbTableHead => [
+export const getBannedCandidateTableHeadSchema = ({t}: {t: ITranslateFunction}): IKbTableHead => [
 	{key: 'candidate_id', value: t('candidate_id')},
 	{key: 'ban_end_date', value: t('end_date')},
 	{key: 'ban_reason', value: t('reason')},
 	{key: 'actions', value: t('actions')}
 ];
 
-export const getInputSchemaBannedCandidateForm = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getInputSchemaBannedCandidateForm = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,
