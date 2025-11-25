@@ -23,6 +23,9 @@
 		"delegate_period":"Delegate Period",
 		"start_date":"Start Date",
 		"end_date":"End Date",
-		"not_specified":"Not Specified"
+		"not_specified":"Not Specified",
+		"update_modal_title":"Edit User Delegation",
+		"delegation_period_label":"Delegate Period",
+		"submit_label":"Update"
 	}
 }

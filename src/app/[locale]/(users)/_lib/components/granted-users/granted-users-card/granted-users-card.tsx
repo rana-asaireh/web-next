@@ -3,21 +3,29 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import AdminUserBasicInfo from '../../admin-user-basic-info/admin-user-basic-info';
 import {useTranslations} from 'next-intl';
 import {Flex, Stack, Text} from '@mantine/core';
-import {KbCardActionButton} from '@bloovo/web-core/ui';
+import {KbCardActionButton, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import GrantedUsersBadgesList from '../granted-users-badges-list/granted-users-badges-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {KbBadge} from '@/app/[locale]/(core-adapter)/_lib/components/kb-badge/kb-badge';
-import KbProtected from '@/app/[locale]/(core-adapter)/_lib/components/kb-protected/kb-protected';
+import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {IconPencilMinus} from '@tabler/icons-react';
-import {GRANTED_USERS_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.granted-users.permissions';
+import {GRANTED_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.granted-users.permissions';
 import GrantedUsersDelegatePeriod from '../granted-users-delegate-period/granted-users-delegate-period';
+import {useEditGrantedUsers} from '../../../hooks/granted-users/use-edit-granted-users';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import GrantedUsersEditForm from '../granted-users-edit-form/granted-users-edit-form';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 	const t = useTranslations('granted-users');
-
-	const handleEdit = ({user: _item}: {user: IAdminUserData}): void => {
-		// TODO: Implement edit handler to open delegation edit modal
-	};
+	const {
+		openEditGrantedUsersModal,
+		closeEditGrantedUsersModal,
+		isEditGrantedUsersModalOpened,
+		methods,
+		onSubmit,
+		isLoading
+	} = useEditGrantedUsers({user});
 
 	return (
 		<KbListPrimaryCard key={user._id}>
@@ -35,7 +43,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 						<KbCardActionButton
 							color={LAYOUT_COLORS.HEADING}
 							icon={IconPencilMinus}
-							onClick={() => handleEdit({user})}
+							onClick={openEditGrantedUsersModal}
 						/>
 					</KbProtected>
 				</Flex>
@@ -70,6 +78,22 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					/>
 				)}
 			</Stack>
+			<KbModal
+				modalSchema={{
+					title: t('update_modal_title'),
+					type: MODAL_TYPE.SUBMIT as TypeModal,
+					closeIcon: true,
+					submitLabel: t('submit_label')
+				}}
+				opened={isEditGrantedUsersModalOpened}
+				setOpened={openEditGrantedUsersModal}
+				allowedUserTypes={[]}
+				onCloseModal={closeEditGrantedUsersModal}
+				onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
+				isModalFooterDisabled={isLoading}
+			>
+				<GrantedUsersEditForm user={user} />
+			</KbModal>
 		</KbListPrimaryCard>
 	);
 };
