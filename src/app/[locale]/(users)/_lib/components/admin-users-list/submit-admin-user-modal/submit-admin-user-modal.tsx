@@ -35,7 +35,8 @@ const SubmitAdminUserModal = ({
 		error,
 		onSubmit,
 		submitLabel,
-		title
+		title,
+		delegationFormSchema
 	} = userModalData;
 
 	return (
@@ -64,7 +65,10 @@ const SubmitAdminUserModal = ({
 
 							<DelegationToggle />
 
-							<DelegationForm isDelegated={isDelegated} />
+							<DelegationForm
+								isDelegated={isDelegated}
+								delegationFormSchema={delegationFormSchema}
+							/>
 
 							<AdminUserSubmitErrorMessage
 								message={error?.message}

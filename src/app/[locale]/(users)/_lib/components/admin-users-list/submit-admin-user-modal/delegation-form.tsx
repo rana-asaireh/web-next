@@ -1,15 +1,15 @@
 import {Flex, Grid, Text} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ReactNode} from 'react';
-import {useUserModal} from '@users/_lib/hooks/users-list/use-user-modal';
 
 export const DelegationForm = ({
-	isDelegated
+	isDelegated,
+	delegationFormSchema
 }: {
 	isDelegated: boolean;
+	delegationFormSchema: InputSchema[];
 }): ReactNode => {
-	const {delegationFormSchema} = useUserModal({});
 	if (
 		!isDelegated ||
 		!delegationFormSchema ||
