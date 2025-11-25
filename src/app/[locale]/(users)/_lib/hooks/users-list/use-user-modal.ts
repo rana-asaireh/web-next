@@ -97,7 +97,6 @@ export const useUserModal = ({
 	});
 
 	const {isLoadingUserData} = useEditAdminUserFormInitializer({
-		isEditMode,
 		userId,
 		methods
 	});

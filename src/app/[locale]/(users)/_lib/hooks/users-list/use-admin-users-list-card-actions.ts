@@ -34,18 +34,27 @@ export const useAdminUsersListCardActions = ({
 	}: {
 		actionType: string;
 	}) => {
-		const restore = actionType === 'restore';
+		const actions = {
+			restore: {
+				restore: true,
+				messageKey: 'user_restored_successfully' as const
+			},
+			delete: {
+				restore: false,
+				messageKey: 'user_deleted_successfully' as const
+			}
+		};
+
+		const action = actions[actionType as keyof typeof actions];
 		const url = ADMIN_USERS_APIS.DELETE_RESTORE_USER({
 			id: user?._id,
-			restore
+			restore: action.restore
 		});
+
 		await kbFetch(url, {method: 'DELETE'});
-		const message = restore
-			? t('user_restored_successfully', {name: user.full_name})
-			: t('user_deleted_successfully', {name: user.full_name});
 
 		showSuccessToast({
-			message
+			message: t(action.messageKey, {name: user.full_name})
 		});
 
 		await revalidateByBaseApiKeys({

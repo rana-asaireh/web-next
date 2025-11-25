@@ -93,12 +93,10 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			{isUserModalOpened && (
-				<SubmitAdminUserModal
-					opened={isUserModalOpened}
-					onClose={closeUserModal}
-				/>
-			)}
+			<SubmitAdminUserModal
+				opened={isUserModalOpened}
+				onClose={closeUserModal}
+			/>
 			<AdminUsersImportModal
 				opened={isImportModalOpened}
 				onClose={closeImportModal}
