@@ -18,8 +18,8 @@ export const isAllowedToAccessViewRolePage = ({
 
 	return hasPermissions({
 		requiredPermissions:
-			ROLES_PERMISSIONS.canViewUserRolesUpdateActionButton()
-				.requiredPermissions ?? [],
+			ROLES_PERMISSIONS.canViewUserRolesListPage().requiredPermissions ??
+			[],
 		userPermissions: permissions
 	});
 };
