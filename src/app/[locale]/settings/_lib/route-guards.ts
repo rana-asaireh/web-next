@@ -37,12 +37,12 @@ import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/au
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
-import {isAllowedToAccessInviewsTargetProfiles} from '@settings/inviews/_guards/_guard';
-import {isAllowedToAccessInviewsAddTargetProfiles} from '../inviews/add/_guards/_guard';
-import {isAllowedToAccessInviewsEditTargetProfiles} from '../inviews/edit/[targetProfileId]/_guards/_guard';
 import {isAllowedToAccessUsersGroupSettings} from '../(main-layout-with-side-navigation)/users/users-group/_guards/guard';
 import {isAllowedToAccessThemeSettings} from '../(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
 import {isAllowedToAccessNewJobTemplateSettings} from '../job-templates/add-job-template/_guards/guard';
+import {isAllowedToAccessInviewsTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/_guards/_guard';
+import {isAllowedToAccessInviewsAddTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/add/_guards/_guard';
+import {isAllowedToAccessInviewsEditTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/edit/[targetProfileId]/_guards/_guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -110,8 +110,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[ADMIN_SETTINGS_ROUTES.INVIEWS]: (user: IUserFullData) =>
-		isAllowedToAccessInviewsTargetProfiles({user}),
+	[ADMIN_SETTINGS_ROUTES.INVIEWS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessInviewsTargetProfiles({user, websiteSettings}),
 	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (
 		user: IUserFullData
 	) => isAllowedToAccessInviewsAddTargetProfiles({user}),
