@@ -1,8 +1,5 @@
 import {useDisclosure} from '@mantine/hooks';
-import {
-	IAdminUserData,
-	IUseEditGrantedUsersReturn
-} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {getGrantedUsersEditSchema} from '@users/_lib/utils/granted-users-schema';
 import {
 	generateUserDelegationPayload,
@@ -17,6 +14,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USERS_APIS} from '@users/_lib/constants/apis';
+import {IUseEditGrantedUsersReturn} from '@users/_lib/models/granted-users.interface';
 
 export const useEditGrantedUsers = ({
 	user
@@ -26,7 +24,6 @@ export const useEditGrantedUsers = ({
 	const locale = useLocale();
 	const t = useTranslations();
 	const [isLoading, setIsLoading] = useState(false);
-	const [isFormDataReady, setIsFormDataReady] = useState(false);
 	const {setErrors, resetErrors} = useError();
 	const [
 		isEditGrantedUsersModalOpened,
@@ -89,15 +86,11 @@ export const useEditGrantedUsers = ({
 
 	useEffect(() => {
 		if (!user?.granted_roles) {
-			setIsFormDataReady(false);
-
 			return;
 		}
 
-		setIsFormDataReady(false);
 		methods.reset(getGrantedUsersFormValues(user));
 		methods.clearErrors();
-		setIsFormDataReady(true);
 	}, [isEditGrantedUsersModalOpened, user, methods]);
 
 	const onSubmit = useCallback(
@@ -133,7 +126,6 @@ export const useEditGrantedUsers = ({
 		methods,
 		onSubmit,
 		isLoading,
-		isFormDataReady,
 		grantedUsersEditSchema
 	};
 };

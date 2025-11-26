@@ -4,19 +4,13 @@ import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Flex, Grid, GridCol, Text} from '@mantine/core';
-import {GrantedUsersEditFormSkeleton} from './granted-users-edit-form-skeleton';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IGrantedUsersEditFormProps} from '@users/_lib/models/granted-users.interface';
 
 const GrantedUsersEditForm = ({
 	methods,
-	grantedUsersEditSchema,
-	isFormDataReady
+	grantedUsersEditSchema
 }: IGrantedUsersEditFormProps): React.ReactNode => {
-	if (!isFormDataReady) {
-		return <GrantedUsersEditFormSkeleton />;
-	}
-
 	return (
 		<FormProvider {...methods}>
 			<Grid gutter="sm" w="100%">

@@ -150,17 +150,3 @@ export interface IGrantedUserRecord {
 	updated_at: string;
 	__v: number;
 }
-
-import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {InputSchema} from '@bloovo/web-core/ui';
-
-export interface IUseEditGrantedUsersReturn {
-	isEditGrantedUsersModalOpened: boolean;
-	openEditGrantedUsersModal: () => void;
-	closeEditGrantedUsersModal: () => void;
-	methods: UseFormReturn<FieldValues>;
-	onSubmit: (data: FieldValues) => Promise<void>;
-	isLoading: boolean;
-	isFormDataReady: boolean;
-	grantedUsersEditSchema: InputSchema[];
-}

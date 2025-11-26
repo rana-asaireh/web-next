@@ -33,5 +33,14 @@ export interface IGrantedUsersBadgesListProps {
 export interface IGrantedUsersEditFormProps {
 	methods: UseFormReturn<FieldValues>;
 	grantedUsersEditSchema: InputSchema[];
-	isFormDataReady: boolean;
+}
+
+export interface IUseEditGrantedUsersReturn {
+	isEditGrantedUsersModalOpened: boolean;
+	openEditGrantedUsersModal: () => void;
+	closeEditGrantedUsersModal: () => void;
+	methods: UseFormReturn<FieldValues>;
+	onSubmit: (data: FieldValues) => Promise<void>;
+	isLoading: boolean;
+	grantedUsersEditSchema: InputSchema[];
 }

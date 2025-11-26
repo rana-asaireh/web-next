@@ -24,8 +24,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		methods,
 		onSubmit,
 		isLoading,
-		grantedUsersEditSchema,
-		isFormDataReady
+		grantedUsersEditSchema
 	} = useEditGrantedUsers({user});
 
 	return (
@@ -98,7 +97,6 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				<GrantedUsersEditForm
 					methods={methods}
 					grantedUsersEditSchema={grantedUsersEditSchema}
-					isFormDataReady={isFormDataReady}
 				/>
 			</KbModal>
 		</KbListPrimaryCard>
