@@ -85,6 +85,7 @@ export interface IUseSubmitAdminUserModalReturn {
 	convertToAdminSchema: InputSchema;
 	delegationSchema: InputSchema;
 	delegationFormSchema: InputSchema[];
+	delegationRolesKey: string;
 	isDelegated: boolean;
 	isSubmitting: boolean;
 	isLoadingUserData: boolean;
@@ -103,6 +104,7 @@ export interface IUseConvertInternalCandidateToAdminParams {
 export interface IUseAdminUserSubmitModalFormReturn {
 	methods: UseFormReturn<IUserModalFormValues>;
 	delegationFormSchema: InputSchema[];
+	delegationRolesKey: string;
 }
 
 export interface IUseImportAdminUsersModal {

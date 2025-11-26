@@ -47,7 +47,8 @@ export const useUserModal = ({
 	const convertToAdminSchema = getAdminUsersConvertToAdminSchema({t});
 	const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
 
-	const {methods, delegationFormSchema} = useAdminUserSubmitModalForm();
+	const {methods, delegationFormSchema, delegationRolesKey} =
+		useAdminUserSubmitModalForm();
 
 	const isDelegated = !!useWatch({
 		control: methods.control,
@@ -275,6 +276,7 @@ export const useUserModal = ({
 		convertToAdminSchema,
 		delegationSchema: delegationToggleSchema,
 		delegationFormSchema,
+		delegationRolesKey,
 		isDelegated,
 		isHiringManagerSelected,
 		isInternalCandidate,

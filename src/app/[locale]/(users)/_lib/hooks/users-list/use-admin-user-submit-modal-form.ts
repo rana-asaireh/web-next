@@ -78,27 +78,43 @@ export const useAdminUserSubmitModalForm =
 			[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
 		);
 
-		// Filter out invalid delegation roles when user roles change
-		useEffect(() => {
+		const filterInvalidDelegationRoles = () => {
 			if (
-				!Array.isArray(selectedUserRoles) ||
-				selectedUserRoles.length === 0
+				!Array.isArray(delegationRoles) ||
+				delegationRoles.length === 0
 			) {
 				return;
 			}
 
-			if (Array.isArray(delegationRoles) && delegationRoles.length > 0) {
-				const validDelegationRoles = delegationRoles.filter((role) =>
-					selectedUserRoles.includes(role)
-				);
+			// If no roles selected, clear all delegation roles
+			if (
+				!Array.isArray(selectedUserRoles) ||
+				selectedUserRoles.length === 0
+			) {
+				methods.setValue('delegation_roles', [], {
+					shouldValidate: true,
+					shouldDirty: true
+				});
 
-				if (validDelegationRoles.length !== delegationRoles.length) {
-					methods.setValue('delegation_roles', validDelegationRoles, {
-						shouldValidate: true,
-						shouldDirty: true
-					});
-				}
+				return;
 			}
+
+			// Filter delegation roles to only include roles that exist in selected user roles
+			const validDelegationRoles = delegationRoles.filter((role) =>
+				selectedUserRoles.includes(role)
+			);
+
+			if (validDelegationRoles.length !== delegationRoles.length) {
+				methods.setValue('delegation_roles', validDelegationRoles, {
+					shouldValidate: true,
+					shouldDirty: true
+				});
+			}
+		};
+
+		// Filter out invalid delegation roles when user roles change
+		useEffect(() => {
+			filterInvalidDelegationRoles();
 		}, [selectedUserRoles, delegationRoles, methods]);
 
 		useEffect(() => {
@@ -151,8 +167,16 @@ export const useAdminUserSubmitModalForm =
 			if (!isDelegated) clearDelegationErrors();
 		}, [isDelegated, methods]);
 
+		// Generate a key that changes when roles change to force dropdown re-render
+		const delegationRolesKey = useMemo(
+			() =>
+				`delegation_roles_${Array.isArray(selectedUserRoles) ? selectedUserRoles.join('_') : 'empty'}`,
+			[selectedUserRoles]
+		);
+
 		return {
 			methods,
-			delegationFormSchema
+			delegationFormSchema,
+			delegationRolesKey
 		};
 	};

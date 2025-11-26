@@ -5,10 +5,12 @@ import {ReactNode} from 'react';
 
 export const DelegationForm = ({
 	isDelegated,
-	delegationFormSchema
+	delegationFormSchema,
+	delegationRolesKey
 }: {
 	isDelegated: boolean;
 	delegationFormSchema: InputSchema[];
+	delegationRolesKey: string;
 }): ReactNode => {
 	if (
 		!isDelegated ||
@@ -17,10 +19,21 @@ export const DelegationForm = ({
 	)
 		return null;
 
+	const getFieldKey = (fieldName: string) => {
+		if (fieldName === 'delegation_roles') {
+			return delegationRolesKey;
+		}
+
+		return fieldName;
+	};
+
 	return (
 		<>
 			{delegationFormSchema.map((schema) => (
-				<Grid.Col key={schema.name} span={schema.columnsSpan}>
+				<Grid.Col
+					key={getFieldKey(schema.name)}
+					span={schema.columnsSpan}
+				>
 					{schema.inputType === INPUT_TYPE.TEXT ? (
 						<Flex align="center" p={0}>
 							<Text p={0}>{schema.label}</Text>
