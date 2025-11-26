@@ -49,7 +49,8 @@ export const useDynamicDocumentForm = ({
 
 	const revalidateDynamicDocumentRequestsData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [revalidateDynamicList]
+			keysToRevalidate: [revalidateDynamicList],
+			revalidate: true
 		});
 	};
 

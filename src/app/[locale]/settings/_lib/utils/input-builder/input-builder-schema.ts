@@ -29,6 +29,7 @@ export const getInputTypeDropdownSchema = ({
 		label: t('input_type'),
 		name: getPrefixedFieldName('type', fieldNamePrefix),
 		searchable: false,
+		clearable: false,
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		options: () => defaultOptions

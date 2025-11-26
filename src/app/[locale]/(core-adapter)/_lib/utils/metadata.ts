@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {headers} from 'next/headers';
 import {StaticImageData} from 'next/image';
-import {getStreamableFileUrl} from './general';
+import {getStreamableFileUrlByNextServer} from './general';
 import {fetchServerApi} from './fetch';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -59,11 +59,13 @@ export const generateMetadata = async ({
 		} = metaDataResponse || {};
 
 		const logoUrl = favicon
-			? getStreamableFileUrl({id: favicon})
+			? getStreamableFileUrlByNextServer({id: favicon})
 			: new URL((defaultLogo ?? DefaultFavIco)?.src, baseUrl)?.toString();
 
 		const openGraphUrl = default_social_sharing_image
-			? getStreamableFileUrl({id: default_social_sharing_image})
+			? getStreamableFileUrlByNextServer({
+				id: default_social_sharing_image
+			})
 			: logoUrl; // Use logo as fallback for OG image
 		const title = main_site_title || company_name || defaultTitle;
 		const titleResult = {
