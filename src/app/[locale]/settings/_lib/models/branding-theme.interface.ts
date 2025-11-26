@@ -41,7 +41,6 @@ export interface IUseBrandingThemeColorBox {
 	popoverOpened: boolean;
 	setPopoverOpened: (opened: boolean) => void;
 	toggleColorPicker: () => void;
-	onColorChange: (color: string) => void;
 }
 
 export interface IBrandingThemeTabsProps {

@@ -1,14 +1,14 @@
 import {useCallback, useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {downloadFile} from '@bloovo/web-core/utils';
+import {downloadFile, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IAuditLog,
 	IUseAuditLogModalChanges
 } from '@settings/_lib/models/audit-log.interface';
-import {AUDIT_ACTION_TYPE} from '@/app/[locale]/settings/_lib/utils/audit-log/audit-log-schema';
-import {getStreamableFileUrl} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log/audit-log-schema';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 /**
  * Manages audit log change viewing behavior, including modal state and conditional
@@ -42,7 +42,10 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	 */
 	const handleExportFile = async (auditLog: IAuditLog) => {
 		if (auditLog.report_file) {
-			const fileUrl = getStreamableFileUrl({id: auditLog.report_file});
+			const fileUrl = getStreamableFileUrl({
+				id: auditLog.report_file,
+				fileApiConfig: FILE_API_CONFIG
+			});
 			if (fileUrl) {
 				await downloadFile({
 					fileUrl,

@@ -29,7 +29,8 @@ const JobseekerRegistrationCompleted = (): ReactNode => {
 						<Paper withBorder={true} p="md" mt="lg">
 							<Image
 								src={getStreamableFileUrl({
-									id: '67ab590ebd161e71a56afdae'
+									id: '67ab590ebd161e71a56afdae',
+									isServerSide: true
 								})}
 								width={167}
 								height={167}
@@ -46,7 +47,8 @@ const JobseekerRegistrationCompleted = (): ReactNode => {
 							<KbLink href={IOS_APP_LINK}>
 								<Image
 									src={getStreamableFileUrl({
-										id: 'cf3e01b05bb2e16fd1c08b8a'
+										id: 'cf3e01b05bb2e16fd1c08b8a',
+										isServerSide: true
 									})}
 									className={classes.AppIcon}
 									alt="JOBBIT appstore link"
@@ -57,7 +59,8 @@ const JobseekerRegistrationCompleted = (): ReactNode => {
 							<KbLink href={GOOGLE_APP_LINK}>
 								<Image
 									src={getStreamableFileUrl({
-										id: '7cce7df0f680387e1468110d'
+										id: '7cce7df0f680387e1468110d',
+										isServerSide: true
 									})}
 									className={classes.AppIcon}
 									alt="JOBBIT playstore link"
