@@ -7,7 +7,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 
-const removeUserCookie = async () => {
+export const removeUserCookie = async (): Promise<void> => {
 	await fetchServerApi({
 		url: CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA,
 		options: {
@@ -34,11 +34,7 @@ export const logout = async (): Promise<void> => {
 	const {refreshToken, _id: userId} =
 		(await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({userId, refreshToken});
-	await removeUserCookie();
-	removeUserDataFromStorage();
-	window.addEventListener('unload', () => {
-		clearGlobalSwrCache();
-	});
+	await clearLoggedInUserData();
 	location.href = ANGULAR_ROUTES.AUTH;
 };
 
@@ -50,4 +46,12 @@ export const isAuthenticatedUser = ({
 	refreshToken?: string;
 }): boolean => {
 	return !!accessToken && !!refreshToken;
+};
+
+export const clearLoggedInUserData = async (): Promise<void> => {
+	await removeUserCookie();
+	removeUserDataFromStorage();
+	window.addEventListener('unload', () => {
+		clearGlobalSwrCache();
+	});
 };

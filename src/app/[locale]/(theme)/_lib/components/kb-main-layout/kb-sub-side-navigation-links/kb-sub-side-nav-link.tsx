@@ -1,4 +1,4 @@
-import {Divider, NavLink, Text} from '@mantine/core';
+import {Divider, NavLink, Text, useMantineTheme} from '@mantine/core';
 import classes from '@theme/_lib/components/kb-main-layout/styles/kb-main-layout.module.css';
 import {NavLinkItemProps} from '../models/kb-main-layout.interface';
 import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils/kb-side-nav-layout';
@@ -17,8 +17,11 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 	requiredRoles,
 	isVisible,
 	isSubMenu = false,
-	routesToActivate
+	routesToActivate,
+	depth = 0
 }) => {
+	const theme = useMantineTheme();
+	const primaryColor = theme.colors.primary[5];
 	const {isDropdownOpen, handleNavLinksRouting, isActive} =
 		useKbMainLayoutNavigation({
 			subItems,
@@ -33,7 +36,8 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 		subMenuActiveColor
 	} = getActiveSideMenuLink({
 		isActive: isActive,
-		isOpenNav: isDropdownOpen
+		depth,
+		primaryColor
 	});
 
 	return (
@@ -46,11 +50,18 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 			<NavLink
 				key={label}
 				opened={isDropdownOpen}
-				label={<Text fz="md">{label}</Text>}
+				label={
+					<Text
+						fz="md"
+						c={depth > 1 && isActive ? primaryColor : 'inherit'}
+					>
+						{label}
+					</Text>
+				}
 				disableRightSectionRotation
-				active={isDropdownOpen || isActive}
+				active={subItems?.length ? false : isDropdownOpen || isActive}
 				c={subMenuActiveColor}
-				className={classes.subLink}
+				className={`${!subItems?.length ? classes.subLink : ''} break-word `}
 				fw={activeFontWeight}
 				bg={
 					isSubMenu
@@ -78,6 +89,7 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 								{...child}
 								index={childIndex}
 								isSubMenu
+								depth={(depth ?? 0) + 1}
 							/>
 						))}
 					</>

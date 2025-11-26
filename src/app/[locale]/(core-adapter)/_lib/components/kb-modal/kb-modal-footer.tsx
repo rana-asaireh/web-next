@@ -52,6 +52,9 @@ export const KbModalFooter = (
 				radius: 'md'
 			}}
 			onClick={onSubmitClick}
+			onMouseDown={(e) => {
+				e.preventDefault();
+			}}
 		/>
 	);
 
@@ -72,6 +75,9 @@ export const KbModalFooter = (
 					variant: 'light'
 				}}
 				onClick={onCloseModal}
+				onMouseDown={(e) => {
+					e.preventDefault();
+				}}
 			/>
 			{!isInfoTypeModal &&
 				(hasPermission && isAllowedUserTypeToPerformAction ? (

@@ -41,11 +41,17 @@ export interface IUseBrandingThemeColorBox {
 	popoverOpened: boolean;
 	setPopoverOpened: (opened: boolean) => void;
 	toggleColorPicker: () => void;
-	onColorChange: (color: string) => void;
 }
 
 export interface IBrandingThemeTabsProps {
 	value: string;
 	label: string;
 	path: string;
+}
+
+export interface IWebsiteSocialMedia {
+	websiteSocialMediaSchema: InputSchema[];
+	methods: UseFormReturn<IWebsiteSettings>;
+	onSubmit: (data: IWebsiteSettings) => void;
+	isSubmitting: boolean;
 }

@@ -1,84 +1,26 @@
-import React, {ReactNode} from 'react';
-import {useFieldArray, useFormContext} from 'react-hook-form';
-import {
-	getChoicesListSchema,
-	getVerticalSchema
-} from '@settings/_lib/utils/input-builder-schema';
-import {useTranslations} from 'next-intl';
-import {ActionIcon, Box, Grid, GridCol, Stack, Title} from '@mantine/core';
-import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IconTrash} from '@tabler/icons-react';
+import React, {memo, ReactNode} from 'react';
+import {Stack} from '@mantine/core';
+import InputBuilderChoicesItem from './input-builder-choices-item';
+import {IInputBuilderChoicesListProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
-const InputBuilderChoicesList = (): ReactNode => {
-	const t = useTranslations('input_builder');
-	const {control} = useFormContext();
-	const choicesSchema = getChoicesListSchema({t});
-	const {children} = choicesSchema;
-	const choiceOptionLabelSchema = {...children?.[0]};
-	const choiceOptionWithCommentSchema = {...children?.[1]};
-	const verticalSchema = getVerticalSchema({t});
-	const {fields, append, remove} = useFieldArray({
-		control,
-		name: 'options'
-	});
-
+const InputBuilderChoicesList = ({
+	fields,
+	prefixedFieldName,
+	remove
+}: IInputBuilderChoicesListProps): ReactNode => {
 	return (
-		<Stack>
-			<Title order={6}>{t('choices_list')}</Title>
-			<KbInputsRenderer inputSchema={verticalSchema} />
-			<Stack gap="lg">
-				{fields.map((field, index) => {
-					const optionInputName = `options.${index}.option`;
-					const withCommentInputName = `options.${index}.with_comment`;
-
-					return (
-						<Grid key={field.id} align="center" gutter="sm">
-							<GridCol span="auto">
-								<KbInputsRenderer
-									inputSchema={{
-										...choiceOptionLabelSchema,
-										name: optionInputName
-									}}
-								/>
-							</GridCol>
-							<GridCol span="content">
-								<ActionIcon
-									variant="outline"
-									c={LAYOUT_COLORS.DANGER_COLOR}
-									color={LAYOUT_COLORS.DANGER_COLOR}
-									onClick={() => {
-										remove(index);
-									}}
-									size="md"
-								>
-									<IconTrash />
-								</ActionIcon>
-							</GridCol>
-							<GridCol span={12}>
-								<KbInputsRenderer
-									inputSchema={{
-										...choiceOptionWithCommentSchema,
-										name: withCommentInputName
-									}}
-								/>
-							</GridCol>
-						</Grid>
-					);
-				})}
-			</Stack>
-			<Box mt="lg">
-				<KbButton
-					onClick={() => append({option: '', with_comment: false})}
-					schema={{
-						label: t('insert_choice'),
-						fullWidth: false,
-						variant: 'outline'
-					}}
+		<Stack gap="lg">
+			{fields.map((field, index) => (
+				<InputBuilderChoicesItem
+					key={field.id}
+					field={field}
+					fieldPrefix={`${prefixedFieldName}.${index}`}
+					onRemove={() => remove(index)}
+					showRemoveButton={fields.length > 1}
 				/>
-			</Box>
+			))}
 		</Stack>
 	);
 };
 
-export default InputBuilderChoicesList;
+export default memo(InputBuilderChoicesList);

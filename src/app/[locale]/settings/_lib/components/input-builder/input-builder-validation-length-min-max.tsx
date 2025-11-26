@@ -1,19 +1,73 @@
-import React, {ReactNode} from 'react';
+import React, {memo, ReactNode, useEffect} from 'react';
+import {useTranslations} from 'next-intl';
+import {useFormContext, useWatch} from 'react-hook-form';
+import {Stack} from '@mantine/core';
+import {useDebouncedCallback} from '@mantine/hooks';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {DEBOUNCE_TIME_VALUE} from '@bloovo/web-core/constants';
 import {
 	getMinMaxLengthSchema,
 	getSliderInputSchema
-} from '@settings/_lib/utils/input-builder-schema';
-import {useTranslations} from 'next-intl';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {useFormContext} from 'react-hook-form';
-import {Stack} from '@mantine/core';
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
+import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
-const InputBuilderValidationLengthMinMax = (): ReactNode => {
+const InputBuilderValidationLengthMinMax = ({
+	fieldNamePrefix
+}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
-	const lengthMinMaxSchema = getMinMaxLengthSchema({t});
-	const sliderSchema = getSliderInputSchema({t});
-	const {watch} = useFormContext();
-	const lengthMinMax = watch('lengthMinMax');
+	const {control, setValue} = useFormContext();
+	const lengthMinMaxSchema = getMinMaxLengthSchema({t, fieldNamePrefix});
+	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
+	const minInputName = getPrefixedFieldName(
+		'validations.min',
+		fieldNamePrefix
+	);
+	const maxInputName = getPrefixedFieldName(
+		'validations.max',
+		fieldNamePrefix
+	);
+	const minMaxSliderInputName = getPrefixedFieldName(
+		'validations.lengthMinMaxSlider',
+		fieldNamePrefix
+	);
+	const lengthMinMax = useWatch({control, name: lengthMinMaxSchema.name});
+	const lengthMinMaxSlider = useWatch({
+		control,
+		name: minMaxSliderInputName,
+		compute: (value) => {
+			if (!lengthMinMax) return;
+			if (!value) {
+				return [0, 1000];
+			}
+
+			return value;
+		}
+	});
+
+	// Debounced resetter for min/max
+	const resetMinMax = useDebouncedCallback(() => {
+		setValue(minInputName, undefined);
+		setValue(maxInputName, undefined);
+	}, DEBOUNCE_TIME_VALUE);
+
+	// Debounced setter for min/max
+	const updateMinMax = useDebouncedCallback(() => {
+		const [min, max] = lengthMinMaxSlider;
+		setValue(minInputName, min);
+		setValue(maxInputName, max);
+	}, DEBOUNCE_TIME_VALUE);
+
+	//Trigger debounced update when slider changes
+	useEffect(() => {
+		// Only set min/max if slider has values
+		if (lengthMinMax) {
+			updateMinMax();
+		} else if (!lengthMinMax) {
+			// Clear min/max only if slider is not used
+			resetMinMax();
+		}
+	}, [lengthMinMaxSlider, lengthMinMax]);
 
 	return (
 		<Stack>
@@ -23,4 +77,4 @@ const InputBuilderValidationLengthMinMax = (): ReactNode => {
 	);
 };
 
-export default InputBuilderValidationLengthMinMax;
+export default memo(InputBuilderValidationLengthMinMax);

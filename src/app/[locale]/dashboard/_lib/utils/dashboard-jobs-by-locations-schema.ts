@@ -1,7 +1,7 @@
+import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema} from '@bloovo/web-core/ui';
-import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getSegmentedCountryCitySchema = ({
