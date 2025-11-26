@@ -50,6 +50,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 				}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<KbListSecondaryVerticalCardLoading />}
+				numberOfRightActions={2}
 			>
 				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
 					{documents?.map((doc) => (

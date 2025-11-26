@@ -29,13 +29,7 @@ export const RoutingDocsHeaderActions = ({
 					name={'status'}
 				/>
 			</Box>
-			<Box
-				w={{
-					base: '100%',
-					sm: '50%',
-					md: 166
-				}}
-			>
+			<Box>
 				<KbProtected
 					{...SETTINGS_ROUTING_DOCS_PERMISSIONS.canCreateRoutingDocsSettings()}
 				>
