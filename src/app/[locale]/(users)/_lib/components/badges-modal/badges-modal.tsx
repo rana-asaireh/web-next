@@ -61,7 +61,7 @@ const BadgesModal = ({
 			</KbModal>
 			<KbBadge
 				type="primary"
-				w={w}
+				w="25%"
 				flex={{base: 'unset', md: 1}}
 				onClick={openViewDetails}
 			>
