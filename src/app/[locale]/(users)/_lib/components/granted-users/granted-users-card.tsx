@@ -53,6 +53,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					title={t('roles_title')}
 					modalTitle={t('roles_title_modal_title')}
 					data={user.roles}
+					isClickable={true}
 				/>
 				<GrantedUsersBadgesList
 					title={t('org_structures_title')}
@@ -74,6 +75,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					title={t('delegated_roles_title')}
 					modalTitle={t('delegated_roles_title_modal_title')}
 					data={user?.granted_roles?.roles}
+					isClickable={true}
 				/>
 				{user.is_delegated && user.granted_roles && (
 					<GrantedUsersDelegatePeriod
