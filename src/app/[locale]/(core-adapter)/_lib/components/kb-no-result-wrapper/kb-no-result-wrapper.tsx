@@ -39,6 +39,7 @@ export const KbNoResultWrapper = ({
 			icon={imageIcon}
 			background={background || 'transparent'}
 			labelSchema={{fw: '500', size: 'lg', c: 'black'}}
+			withShadow={false}
 		/>
 	);
 };
