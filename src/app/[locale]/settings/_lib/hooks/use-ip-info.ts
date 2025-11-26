@@ -7,7 +7,11 @@ import {
 } from '@settings/_lib/models/website-settings.interface';
 import {useEffect} from 'react';
 
-export const useIPInfo = ({settings}: {settings?: IWebsiteSettings}): void => {
+export const useIPInfo = ({
+	settings
+}: {
+	settings?: IWebsiteSettings;
+}): {ipInfoData?: IIpInfoData} => {
 	const ipInfoApi = SETTINGS_API_LINKS.IP_INFO;
 	const cachedCountryCode = getLocalStorage({name: 'countryCode'});
 
@@ -24,4 +28,8 @@ export const useIPInfo = ({settings}: {settings?: IWebsiteSettings}): void => {
 			});
 		}
 	}, [data, settings]);
+
+	return {
+		ipInfoData: data
+	};
 };
