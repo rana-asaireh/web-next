@@ -25,7 +25,8 @@ export const KbBadge = ({
 	miw,
 	type,
 	onClick,
-	w
+	w,
+	flex
 }: IKbBadgeProps): React.ReactElement => {
 	return (
 		<Badge
@@ -39,6 +40,7 @@ export const KbBadge = ({
 			radius="sm"
 			tt="capitalize"
 			w={w || 'fit-content'}
+			flex={flex}
 		>
 			<Center w="100%">
 				{children ? (
@@ -47,11 +49,11 @@ export const KbBadge = ({
 					<KbTruncatedText
 						tooltipText={title}
 						textSchema={{
-							fw: 500,
 							ta: 'center',
 							c: type,
 							maw: 'fit-content',
-							tt: 'capitalize'
+							tt: 'capitalize',
+							size: 'sm'
 						}}
 					>
 						{title}

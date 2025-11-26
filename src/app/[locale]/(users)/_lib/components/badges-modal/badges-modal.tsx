@@ -59,7 +59,12 @@ const BadgesModal = ({
 					))}
 				</Flex>
 			</KbModal>
-			<KbBadge type="primary" miw="25%" onClick={openViewDetails}>
+			<KbBadge
+				type="primary"
+				w={w}
+				flex={{base: 'unset', md: 1}}
+				onClick={openViewDetails}
+			>
 				<IconDots color={theme.colors.primary[6]} size={20} />
 			</KbBadge>
 		</>
