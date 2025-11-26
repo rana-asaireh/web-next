@@ -76,7 +76,7 @@ export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 			if (file_key) {
 				const fileUrl = getStreamableFileUrl({id: file_key});
 				if (fileUrl) {
-					await downloadFile({fileUrl});
+					await downloadFile({fileUrl, fileName: file_key});
 				}
 			}
 		} catch (error) {
