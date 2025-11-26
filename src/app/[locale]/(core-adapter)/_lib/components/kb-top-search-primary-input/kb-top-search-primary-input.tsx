@@ -38,8 +38,8 @@ export const KbTopSearchPrimaryInput = ({
 }: {
 	resetConfig?: IResetConfig;
 	schema?: InputSchema[];
-	onChange?: () => void;
 	customConfigs?: ITopSearchPrimaryConfigs;
+	onChange?: () => void;
 }): React.ReactElement => {
 	return (
 		<TopSearchPrimaryInput
@@ -49,7 +49,7 @@ export const KbTopSearchPrimaryInput = ({
 			pathname={usePathname()}
 			searchParams={useSearchParams()}
 			router={useRouter()}
-			customConfigs={customConfigs}
+			customConfigs={{...customConfigs, customButtonSize: 'lg'}}
 			mutate={mutate}
 		/>
 	);

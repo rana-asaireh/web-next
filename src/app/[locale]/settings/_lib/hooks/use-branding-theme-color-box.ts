@@ -1,5 +1,5 @@
 import {useCallback, useState} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useWatch} from 'react-hook-form';
 import type {IUseBrandingThemeColorBox} from '@settings/_lib/models/branding-theme.interface';
 
 /**
@@ -12,16 +12,8 @@ export const useBrandingThemeColorBox = ({
 }: {
 	name: string;
 }): IUseBrandingThemeColorBox => {
-	const {setValue} = useFormContext();
 	const value = useWatch({name});
 	const [popoverOpened, setPopoverOpened] = useState(false);
-
-	const onColorChange = useCallback(
-		(color: string) => {
-			setValue(name, color, {shouldDirty: true});
-		},
-		[setValue, name]
-	);
 
 	const toggleColorPicker = useCallback(() => {
 		setPopoverOpened((opened) => !opened);
@@ -31,7 +23,6 @@ export const useBrandingThemeColorBox = ({
 		value,
 		popoverOpened,
 		setPopoverOpened,
-		onColorChange,
 		toggleColorPicker
 	};
 };
