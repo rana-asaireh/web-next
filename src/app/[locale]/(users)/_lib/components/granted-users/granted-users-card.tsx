@@ -51,13 +51,13 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				</Flex>
 				<GrantedUsersBadgesList
 					title={t('roles_title')}
-					modalTitle={t('roles_title_modal_title')}
+					modalTitle={t('roles_title')}
 					data={user.roles}
 					isClickable={true}
 				/>
 				<GrantedUsersBadgesList
 					title={t('org_structures_title')}
-					modalTitle={t('org_structures_title_modal_title')}
+					modalTitle={t('org_structures_title')}
 					data={user.admin_org_structures as unknown as IRole[]}
 					noDataAvailableMessage={t('no_org_structures_assigned')}
 				/>
@@ -73,7 +73,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				</Stack>
 				<GrantedUsersBadgesList
 					title={t('delegated_roles_title')}
-					modalTitle={t('delegated_roles_title_modal_title')}
+					modalTitle={t('delegated_roles_title')}
 					data={user?.granted_roles?.roles}
 					isClickable={true}
 				/>
