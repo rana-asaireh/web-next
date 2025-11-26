@@ -1,19 +1,10 @@
 import React, {ReactNode} from 'react';
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
-import {IRole} from '@users/_lib/models/user-data.interface';
-
-interface IGrantedUsersBadgesListProps {
-	title: string;
-	data?: IRole[];
-	modalTitle?: string;
-	noDataAvailableMessage?: string;
-	isClickable?: boolean;
-}
+import {IGrantedUsersBadgesListProps} from '@users/_lib/models/granted-uesrs.interface';
 
 const GrantedUsersBadgesList = ({
 	title,
@@ -30,14 +21,14 @@ const GrantedUsersBadgesList = ({
 
 	return (
 		<Stack gap={4}>
-			<Text fw={700} size="sm" c={LAYOUT_COLORS.HEADING}>
+			<Text fw={700} size="sm" c="misc.5">
 				{title}
 			</Text>
 			<Box>
 				{!data?.length ? (
 					<KbBadge title={noDataAvailableMessage} type="warning" />
 				) : (
-					<Flex gap="xs" w="100%" wrap={{base: 'wrap', md: 'nowrap'}}>
+					<Flex gap="xs" wrap={{base: 'wrap', md: 'nowrap'}}>
 						{dataToDisplay.map((badgeItem) => (
 							<KbBadge
 								onClick={
