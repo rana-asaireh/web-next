@@ -1,18 +1,23 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessAdminDictionary} from '@settings/dictionary/_guards/_guard';
+import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/_guard';
 import {
+	EXPORTABLE_FIELDS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES,
+	JOB_VACANCY_REQUISITION_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
 import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
+import {isAllowedToAccessUsersGroupSettings} from '@settings/(main-layout-with-side-navigation)/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/list/_guards/gaurd';
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/create/_guards/gaurd';
@@ -26,10 +31,14 @@ import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-
 import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
+import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
+import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
+import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
+import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
+import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) =>
@@ -42,6 +51,12 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessNewJobTemplateSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) =>
 		isAllowedToAccessPasswordAndSecurity({user}),
+	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
+	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user: IUserFullData) =>
+		isAllowedToAccessAdminAuditLogListPage({user}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) =>
 		isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) =>
@@ -74,5 +89,21 @@ export const SETTINGS_GUARDS: IGuards = {
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user: IUserFullData) =>
 		isAllowedToAccessVisaManagementCreate({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
-		isAllowedToAccessVisaManagementUpdate({user})
+		isAllowedToAccessVisaManagementUpdate({user}),
+	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) =>
+		isAllowedToAccessUsersGroupSettings({user}),
+	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>
+		isAllowedToAccessSecurityAuditLogListPage({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings})
 };

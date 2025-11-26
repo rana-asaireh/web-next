@@ -57,6 +57,13 @@ const SHARED_LOOKUPS = {
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getCountriesSchema
 	},
+	cities: {
+		name: 'cities',
+		translationKey: 'country',
+		permissionsKey: 'countries',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
 	[COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS]: {
 		name: COMMON_LOOKUPS_FIELDS.EDUCATION_LEVELS,
 		translationKey: 'educational_levels',
@@ -198,6 +205,7 @@ const JOB_POST_SPECIAL = {
 	'contract-periods': {
 		name: 'contract-periods',
 		translationKey: 'contract_periods',
+		permissionsKey: 'contract_period',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},

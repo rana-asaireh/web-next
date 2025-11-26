@@ -7,10 +7,14 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	USER_ROLES: '/settings/roles',
 	USER_ROLES_CREATE: '/settings/roles/create',
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
-	QUESTION_BUILDER: '/settings/question-builder'
+	QUESTION_BUILDER: '/settings/question-builder',
+	AUDIT_LOG_SETTINGS: '/settings/audit-log',
+	USER_ROLES: '/settings/roles',
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security',
+	USER_ROLES_VIEW: '/settings/roles/view/[id]',
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition'
 };
 
 export const LOOKUPS = {
@@ -33,7 +37,7 @@ export const USERS_SETTINGS_ROUTES = {
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
-	GROUP_USERS: '/admin/users/group-users',
+	USERS_GROUP: '/settings/users/users-group',
 	USER_ROLES_UPDATE: '/admin/roles/update',
 	USER_ROLES_CREATE: '/admin/roles/create'
 };
@@ -48,7 +52,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
@@ -56,7 +60,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 			? USERS_SETTINGS_ROUTES.USERS_LIST
 			: USERS_SETTINGS_ROUTES.USERS;
 	},
-	ACCESS_REQUESTS: '/admin/access-requests',
+	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',
@@ -79,7 +83,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
-	EXPORTABLE_FIELDS: '/admin/exportable-fields',
+	EXPORTABLE_FIELDS: '/settings/exportable-fields',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
@@ -143,4 +147,10 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: `/settings/visa-management`,
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
+};
+
+export const JOB_VACANCY_REQUISITION_ROUTES = {
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_APPROVERS:
+		'/settings/job-vacancy-requisition/[structureType]'
 };

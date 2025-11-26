@@ -29,6 +29,7 @@ export const getInputTypeDropdownSchema = ({
 		label: t('input_type'),
 		name: getPrefixedFieldName('type', fieldNamePrefix),
 		searchable: false,
+		clearable: false,
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		options: () => defaultOptions
@@ -387,5 +388,24 @@ export const getMultipleSchema = ({
 		name: getPrefixedFieldName('multiple', fieldNamePrefix),
 		label: t('multiple'),
 		inputType: INPUT_TYPE.SWITCH
+	};
+};
+
+export const getInputBuilderTranslatedLabelInputSchema = ({
+	name,
+	label,
+	required,
+	fieldNamePrefix
+}: {
+	name: string;
+	label?: string;
+	required: boolean;
+	fieldNamePrefix?: string;
+}): InputSchema => {
+	return {
+		name: getPrefixedFieldName(name, fieldNamePrefix),
+		...(label && {label: label}),
+		inputType: INPUT_TYPE.TEXT,
+		...(required && {validations: [{rule: 'required'}]})
 	};
 };
