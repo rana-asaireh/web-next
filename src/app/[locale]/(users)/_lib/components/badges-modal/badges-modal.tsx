@@ -11,8 +11,7 @@ const BadgesModal = ({
 	title,
 	data,
 	isClickable,
-	t,
-	w = '25%'
+	t
 }: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
 	const {
@@ -60,7 +59,12 @@ const BadgesModal = ({
 					))}
 				</Flex>
 			</KbModal>
-			<KbBadge type="primary" w={w} miw="25%" onClick={openViewDetails}>
+			<KbBadge
+				type="primary"
+				w="25%"
+				flex={{base: 'unset', md: 1}}
+				onClick={openViewDetails}
+			>
 				<IconDots color={theme.colors.primary[6]} size={20} />
 			</KbBadge>
 		</>
