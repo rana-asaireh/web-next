@@ -1,6 +1,9 @@
 import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {Errors} from '@bloovo/web-core/models';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {IRole} from '@users/_lib/models/user-data.interface';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export interface IUseGrantedUsers {
 	grantedUsersListData: IGrantedUsersListResponse | undefined;
@@ -10,4 +13,25 @@ export interface IUseGrantedUsers {
 
 export interface IGrantedUsersListResponse extends IElasticResponse {
 	docs: IAdminUserData[];
+}
+
+export interface IUserDelegationPayload {
+	roles: string[];
+	delegation_from: string;
+	delegation_to?: string;
+	not_specified: boolean;
+}
+
+export interface IGrantedUsersBadgesListProps {
+	title: string;
+	data?: IRole[];
+	modalTitle?: string;
+	noDataAvailableMessage?: string;
+	isClickable?: boolean;
+}
+
+export interface IGrantedUsersEditFormProps {
+	methods: UseFormReturn<FieldValues>;
+	grantedUsersEditSchema: InputSchema[];
+	isFormDataReady: boolean;
 }

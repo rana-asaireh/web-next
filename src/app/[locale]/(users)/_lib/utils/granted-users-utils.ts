@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import {FieldValues} from 'react-hook-form';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {IUserDelegationPayload} from '@users/_lib/models/granted-uesrs.interface';
+import {IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
 
 export const generateUserDelegationPayload = (
 	formData: FieldValues

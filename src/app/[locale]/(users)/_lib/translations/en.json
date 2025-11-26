@@ -26,6 +26,8 @@
 		"submit_label":"Update",
 		"close":"Close",
 		"no_org_structures_assigned":"No organization structure assigned",
-		"not_available":"N/A"
+		"not_available":"N/A",
+		"from":"From",
+		"to":"To"
 	}
 }

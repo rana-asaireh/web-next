@@ -1,7 +1,7 @@
 import {SimpleGrid} from '@mantine/core';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {IGrantedUsersListResponse} from '@users/_lib/models/granted-users.interface';
-import GrantedUsersCard from '@/app/[locale]/(users)/_lib/components/granted-users/granted-users-card';
+import GrantedUsersCard from '@users/_lib/components/granted-users/granted-users-card';
 
 const GrantedUsersList = ({
 	usersListData

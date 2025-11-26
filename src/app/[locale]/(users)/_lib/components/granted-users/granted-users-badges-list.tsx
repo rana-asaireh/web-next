@@ -4,7 +4,7 @@ import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
-import {IGrantedUsersBadgesListProps} from '@users/_lib/models/granted-uesrs.interface';
+import {IGrantedUsersBadgesListProps} from '@users/_lib/models/granted-users.interface';
 
 const GrantedUsersBadgesList = ({
 	title,

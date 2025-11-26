@@ -1,18 +1,12 @@
 'use client';
 
 import React from 'react';
-import {FormProvider, UseFormReturn} from 'react-hook-form';
-import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
+import {FormProvider} from 'react-hook-form';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Flex, Grid, GridCol, Text} from '@mantine/core';
 import {GrantedUsersEditFormSkeleton} from './granted-users-edit-form-skeleton';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {FieldValues} from 'react-hook-form';
-
-interface IGrantedUsersEditFormProps {
-	methods: UseFormReturn<FieldValues>;
-	grantedUsersEditSchema: InputSchema[];
-	isFormDataReady: boolean;
-}
+import {IGrantedUsersEditFormProps} from '@users/_lib/models/granted-users.interface';
 
 const GrantedUsersEditForm = ({
 	methods,

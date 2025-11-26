@@ -1,6 +1,5 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {Group, Stack, Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {formatDate} from '@bloovo/web-core/utils';
 import {IGrantedUserRecord} from '@users/_lib/models/user-data.interface';
 
@@ -14,10 +13,10 @@ const GrantedUsersDelegatePeriod = ({
 
 	const renderDateField = (label: string, value: string): React.ReactNode => (
 		<Group gap="xs">
-			<Text size="sm" fw={500} c={LAYOUT_COLORS.HEADING}>
+			<Text size="sm" fw={500} c="misc.5">
 				{label}:
 			</Text>
-			<Text size="sm" fw={500} c={LAYOUT_COLORS.SUB_HEADING}>
+			<Text size="sm" fw={500} c="misc.4">
 				{value}
 			</Text>
 		</Group>
@@ -37,7 +36,7 @@ const GrantedUsersDelegatePeriod = ({
 
 	return (
 		<Stack gap={4}>
-			<Text fw={700} size="sm" c={LAYOUT_COLORS.HEADING}>
+			<Text fw={700} size="sm" c="misc.5">
 				{t('delegate_period')}
 			</Text>
 			<Group gap="md">

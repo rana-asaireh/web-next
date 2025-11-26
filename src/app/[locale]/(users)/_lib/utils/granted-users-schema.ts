@@ -113,7 +113,7 @@ export const getGrantedUsersEditSchema = ({
 		{
 			name: 'delegation_from',
 			inputType: INPUT_TYPE.DATE_PICKER,
-			label: t('granted-users.start_date'),
+			label: t('granted-users.from'),
 			validations: [{rule: 'required'}],
 			minDate: delegationFromDate || new Date(),
 			maxDate: currentDelegationTo,
@@ -124,7 +124,7 @@ export const getGrantedUsersEditSchema = ({
 		{
 			name: 'delegation_to',
 			inputType: INPUT_TYPE.DATE_PICKER,
-			label: t('granted-users.end_date'),
+			label: t('granted-users.to'),
 			validations: isNotSpecified ? [] : [{rule: 'required'}],
 			minDate: currentDelegationFrom || delegationFromDate,
 			disabled: isNotSpecified,

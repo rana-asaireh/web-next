@@ -18,14 +18,16 @@
 		"delegated_to":"يُفَوِّض إلى",
 		"delegated_roles_title":"حدد الدور",
 		"delegate_period":"فترة التفويض",
-		"start_date":"تاريخ البدء",
-		"end_date":"تاريخ الانتهاء",
+		"start_date":"تاريخ البداية",
+		"end_date":"تاريخ النهاية",
 		"not_specified":"غير محدد المدة",
 		"update_modal_title":"تعديل تفويض المستخدم",
 		"delegation_period_label":"فترة التفويض",
 		"submit_label":"تحديث",
 		"close":"اغلاق",
 		"no_org_structures_assigned":"لا يوجد هيكل تنظيمي",
-		"not_available":"غير متاح"
+		"not_available":"غير متاح",
+		"from":"من",
+		"to":"إلى"
 	}
 }

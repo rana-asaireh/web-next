@@ -1,4 +1,4 @@
-import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 import {Box} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
