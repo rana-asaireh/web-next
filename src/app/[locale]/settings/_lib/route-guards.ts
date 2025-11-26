@@ -39,6 +39,7 @@ import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/au
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessViewRolePage} from '@/app/[locale]/settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
@@ -66,6 +67,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateRolePage({user}),
 	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateRolePage({user}),
+	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user: IUserFullData) =>
+		isAllowedToAccessViewRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) =>
 		isAllowedToAccessThemeSettings({user}),
 	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
