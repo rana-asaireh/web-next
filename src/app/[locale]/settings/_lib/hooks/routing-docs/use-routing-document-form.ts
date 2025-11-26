@@ -22,7 +22,7 @@ import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
-export const UseRoutingDocumentForm = ({
+export const useRoutingDocumentForm = ({
 	id
 }: {
 	id?: string;

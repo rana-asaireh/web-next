@@ -47,7 +47,7 @@ import imageSrc from '@public/images/offer-letter.png';
 export const KbListSecondaryVerticalCard = ({
 	item,
 	requiredPermissions,
-	allowedUserTypes,
+	allowedUserTypes = [],
 	title,
 	subTitle,
 	actionsModalSchema,
@@ -59,8 +59,8 @@ export const KbListSecondaryVerticalCard = ({
 	onClickPreviewButton
 }: Omit<
 	IKbListSecondaryVerticalCard,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction'
->): React.ReactElement => {
+	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
+> & {allowedUserTypes?: string[]}): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 

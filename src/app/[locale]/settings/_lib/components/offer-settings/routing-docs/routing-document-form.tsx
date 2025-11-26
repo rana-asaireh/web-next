@@ -7,13 +7,18 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
-import {UseRoutingDocumentForm} from '@settings/_lib/hooks/routing-docs/use-routing-document-form';
-import {getRoutingDocumentFormSchema} from '@settings/_lib/utils/routing-document-form-schema';
+import {useRoutingDocumentForm} from '@settings/_lib/hooks/routing-docs/use-routing-document-form';
 import {useLocale, useTranslations} from 'next-intl';
 import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {
+	getBackButtonSchema,
+	getPreviewButtonSchema,
+	getRoutingDocumentFormSchema,
+	getSubmitButtonSchema
+} from '@settings/_lib/utils/routing-document-schema';
 
 export const RoutingDocumentForm = ({
 	id
@@ -30,7 +35,7 @@ export const RoutingDocumentForm = ({
 		isPreviewModalContentOpened,
 		openPreviewModalContent,
 		closePreviewModalContent
-	} = UseRoutingDocumentForm({id});
+	} = useRoutingDocumentForm({id});
 	const t = useTranslations('routing_docs');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 
@@ -84,33 +89,26 @@ export const RoutingDocumentForm = ({
 
 						<Group justify="flex-end" mt="md">
 							<KbButton
-								schema={{
-									label: t('cancel'),
-									type: 'button',
-									fullWidth: false
-								}}
+								schema={getBackButtonSchema({t})}
 								onClick={goBack}
 							/>
 							<KbButton
-								schema={{
-									label: t('preview'),
-									type: 'button',
-									fullWidth: false,
+								schema={getPreviewButtonSchema({
+									t,
 									disabled: !methods.formState.isValid
-								}}
+								})}
 								onClick={openPreviewModalContent}
 							/>
+
 							<KbProtected
 								{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
 							>
 								<KbButton
-									schema={{
-										label: submitLabel,
-										type: 'submit',
-										fullWidth: false,
-										loading: isSubmitLoading,
-										disabled: !methods.formState.isDirty
-									}}
+									schema={getSubmitButtonSchema({
+										disabled: !methods.formState.isDirty,
+										submitLabel,
+										isSubmitLoading
+									})}
 								/>
 							</KbProtected>
 						</Group>

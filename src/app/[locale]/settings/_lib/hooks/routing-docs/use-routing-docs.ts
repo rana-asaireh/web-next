@@ -48,7 +48,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 		);
 	};
 
-	const handleCreateDoc = () => {
+	const onClickCreateButton = () => {
 		router.push(
 			getRouteWithLocale({
 				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE
@@ -101,7 +101,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 	return {
 		isLoading,
 		documentsData,
-		handleCreateDoc,
+		onClickCreateButton,
 		routingDocsRequiredPermissions,
 		onClickPreviewButton,
 		closePreviewModalContent,

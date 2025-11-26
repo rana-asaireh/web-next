@@ -3,7 +3,6 @@ import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-inte
 import {Errors} from '@bloovo/web-core/models';
 
 export interface IRoutingDocItem extends IKbListCardItem {
-	_id: string;
 	created_at: string;
 	content: string;
 	name: string;
@@ -31,7 +30,7 @@ export interface IRoutingDocs {
 		deleteRestore: string[];
 		edit: string[];
 	};
-	handleCreateDoc: () => void;
+	onClickCreateButton: () => void;
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	selectedPreviewDoc: IRoutingDocItem | null;

@@ -10,6 +10,7 @@ import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs
 import {KbListSecondaryVerticalCard} from '@core-adapter/_lib/components/kb-list-secondary-virtecal-card/kb-list-secondary-vertical-card';
 import {KbListSecondaryVerticalCardLoading} from '@bloovo/web-core/ui';
 import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
+import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
 
 export const RoutingDocsList = (): React.ReactElement => {
 	const t = useTranslations('routing_docs');
@@ -19,7 +20,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 		onClickDeleteButton,
 		routingDocsRequiredPermissions,
 		documentsData,
-		handleCreateDoc,
+		onClickCreateButton,
 		onClickPreviewButton,
 		closePreviewModalContent,
 		isPreviewModalContentOpened,
@@ -39,11 +40,14 @@ export const RoutingDocsList = (): React.ReactElement => {
 				totalDocs={totalDocs}
 				headerSecondaryChildren={
 					<RoutingDocsHeaderActions
-						handleCreateDoc={handleCreateDoc}
+						onClickCreateButton={onClickCreateButton}
 					/>
 				}
 				error={documentError}
-				searchResetConfig={{keepQueryParams: ['status', 'name']}}
+				searchResetConfig={{
+					keepQueryParams: ['status', 'name'],
+					keysToRevalidate: [ROUTING_DOCS_API.ROUTING_DOCS_LIST]
+				}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<KbListSecondaryVerticalCardLoading />}
 			>
@@ -59,7 +63,6 @@ export const RoutingDocsList = (): React.ReactElement => {
 								canPreview: true
 							}}
 							key={doc._id}
-							allowedUserTypes={[]}
 							onClickDeleteButton={() =>
 								onClickDeleteButton({
 									docId: doc._id,

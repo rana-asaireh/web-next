@@ -10,9 +10,9 @@ import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
 import {SETTINGS_ROUTING_DOCS_PERMISSIONS} from '@settings/_lib/permissions/settings.routing.docs.permissions';
 
 export const RoutingDocsHeaderActions = ({
-	handleCreateDoc
+	onClickCreateButton
 }: {
-	handleCreateDoc: () => void;
+	onClickCreateButton: () => void;
 }): React.ReactElement => {
 	const t = useTranslations('routing_docs');
 	const {isMediumScreen} = useScreen();
@@ -22,6 +22,7 @@ export const RoutingDocsHeaderActions = ({
 			<Box w="100%">
 				<DropdownStatusSearch
 					revalidateApiKey={ROUTING_DOCS_API.ROUTING_DOCS_LIST}
+					name={'status'}
 				/>
 			</Box>
 			<Box w={{base: '100%', md: 'auto'}}>
@@ -29,7 +30,7 @@ export const RoutingDocsHeaderActions = ({
 					{...SETTINGS_ROUTING_DOCS_PERMISSIONS.canCreateRoutingDocsSettings()}
 				>
 					<KbButton
-						onClick={handleCreateDoc}
+						onClick={onClickCreateButton}
 						schema={{
 							label: t('create_new'),
 							leftSection: <IconPlus size={20} stroke={2} />,
