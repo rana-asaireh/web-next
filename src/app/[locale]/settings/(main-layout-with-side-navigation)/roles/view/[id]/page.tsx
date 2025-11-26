@@ -6,8 +6,6 @@ import {usePermissionsForm} from '@settings/_lib/hooks/user-roles/use-permission
 import {PermissionsForm} from '@settings/_lib/components/user-roles/permissions-form';
 import {useParams} from 'next/navigation';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {USERS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const ViewRolePage = (): ReactNode => {
 	const {id} = useParams();
@@ -24,17 +22,9 @@ const ViewRolePage = (): ReactNode => {
 		id: id as string
 	});
 
-	const backRoute = getRouteWithLocale({
-		route: USERS_SETTINGS_ROUTES.USERS_LIST
-	});
-
 	return (
 		<>
-			<KbBackWithTitle
-				title={t('view_role')}
-				withBack
-				route={backRoute}
-			/>
+			<KbBackWithTitle title={t('view_role')} withBack />
 			<PermissionsForm
 				form={form}
 				permissions={getPermissionCategories}
