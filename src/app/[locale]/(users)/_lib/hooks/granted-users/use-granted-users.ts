@@ -10,7 +10,7 @@ export const useGrantedUsers = (): IUseGrantedUsers => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
-	if (!params.get('status')) params.append('status', 'active');
+	if (!params.get('filter')) params.append('filter', 'active');
 	if (!params.get('is_delegated')) params.append('is_delegated', 'true');
 	const queryString = params.toString();
 

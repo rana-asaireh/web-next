@@ -15,7 +15,7 @@ export const getGrantedUsersFilterSchema = ({
 }): InputSchema[] => {
 	return [
 		{
-			name: 'role',
+			name: 'roles',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
 				accordianLabel: 'role'
@@ -24,6 +24,7 @@ export const getGrantedUsersFilterSchema = ({
 			dropdownConfig: {
 				api: USERS_APIS.GET_USERS_ROLES
 			},
+			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
 				return (data as ICategory[]).map(({_id, ...category}) => ({
 					id: _id,
@@ -33,7 +34,7 @@ export const getGrantedUsersFilterSchema = ({
 			}
 		},
 		{
-			name: 'organization_structure',
+			name: 'org_structures',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
 				accordianLabel: 'organization_structure'
@@ -42,6 +43,7 @@ export const getGrantedUsersFilterSchema = ({
 			dropdownConfig: {
 				api: USERS_APIS.GET_ORG_STRUCTURES
 			},
+			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
 				return (data as ICategory[]).map(({_id, ...category}) => ({
 					id: _id,

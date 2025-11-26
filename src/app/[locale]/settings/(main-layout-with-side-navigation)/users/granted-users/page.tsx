@@ -4,12 +4,11 @@ import React, {ReactNode} from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useGrantedUsers} from '@users/_lib/hooks/granted-users/use-granted-users';
 import GrantedUsersList from '@users/_lib/components/granted-users/granted-users-list';
-import {Box} from '@mantine/core';
 import {USERS_APIS} from '@users/_lib/constants/apis';
-import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useLocale} from 'next-intl';
 import {getGrantedUsersFilterSchema} from '@users/_lib/utils/granted-users-schema';
 import GrantedUsersSkeleton from '@users/_lib/components/granted-users/granted-users-skeleton';
+import GrantedUsersStatus from '@users/_lib/components/granted-users/granted-users-status';
 
 const GrantedUsersPage = (): ReactNode => {
 	const locale = useLocale();
@@ -22,14 +21,7 @@ const GrantedUsersPage = (): ReactNode => {
 
 	return (
 		<KbPrimaryListLayout
-			headerSecondaryChildren={
-				<Box w="100%">
-					<DropdownStatusSearch
-						revalidateApiKey={USERS_APIS.GET_USERS_LIST}
-						name="status"
-					/>
-				</Box>
-			}
+			headerSecondaryChildren={<GrantedUsersStatus />}
 			filterSchemaProps={{
 				filterSchema: getGrantedUsersFilterSchema({locale}),
 				apiLink: USERS_APIS.GET_USERS_LIST

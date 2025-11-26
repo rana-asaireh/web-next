@@ -1,0 +1,26 @@
+import DropdownStatusSearch from '@/app/[locale]/(theme)/_lib/components/dropdown-status-search/dropdown-status-search';
+import {USERS_APIS} from '@users/_lib/constants/apis';
+import {Box} from '@mantine/core';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {useTranslations} from 'next-intl';
+
+const getDefaultOptions = ({t}: {t: ITranslateFunction}) => [
+	{id: 'active', value: 'active', label: t('active')},
+	{id: 'inactive', value: 'inactive', label: t('inactive')}
+];
+
+const GrantedUsersStatus = (): React.ReactNode => {
+	const t = useTranslations('settings');
+
+	return (
+		<Box>
+			<DropdownStatusSearch
+				revalidateApiKey={USERS_APIS.GET_USERS_LIST}
+				name="filter"
+				options={getDefaultOptions({t})}
+			/>
+		</Box>
+	);
+};
+
+export default GrantedUsersStatus;
