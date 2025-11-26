@@ -3,7 +3,7 @@
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {Flex, Grid, GridCol, Text} from '@mantine/core';
+import {Flex, Grid, Text} from '@mantine/core';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IGrantedUsersEditFormProps} from '@users/_lib/models/granted-users.interface';
 
@@ -13,19 +13,17 @@ const GrantedUsersEditForm = ({
 }: IGrantedUsersEditFormProps): React.ReactNode => {
 	return (
 		<FormProvider {...methods}>
-			<Grid gutter="sm" w="100%">
+			<Grid gutter="sm">
 				{grantedUsersEditSchema.map((field) => (
-					<GridCol key={field.name} span={field.columnsSpan || 12}>
+					<Grid.Col key={field.name} span={field.columnsSpan}>
 						{field.inputType === INPUT_TYPE.TEXT ? (
-							<GridCol span={field.columnsSpan} p="0">
-								<Flex align="center" p="0">
-									<Text p="0">{field.label}</Text>
-								</Flex>
-							</GridCol>
+							<Flex align="center" p={0}>
+								<Text p={0}>{field.label}</Text>
+							</Flex>
 						) : (
 							<KbInputsRenderer inputSchema={field} />
 						)}
-					</GridCol>
+					</Grid.Col>
 				))}
 			</Grid>
 		</FormProvider>
