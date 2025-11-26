@@ -7,10 +7,13 @@ import {MantineSize} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 
 export const KbModal = (
-	modalProps: IModalProps & {additionalFooterChildren?: React.ReactNode}
+	modalProps: Omit<IModalProps, 'allowedUserTypes'> & {
+		allowedUserTypes?: IModalProps['allowedUserTypes'];
+		additionalFooterChildren?: React.ReactNode;
+	}
 ): React.ReactNode => {
 	const t = useTranslations('core');
-	const {modalSchema} = modalProps;
+	const {modalSchema, allowedUserTypes = []} = modalProps;
 	const schema = {
 		...modalSchema,
 		footer: () => <KbModalFooter {...modalProps} />,
@@ -20,5 +23,11 @@ export const KbModal = (
 		titleSize: 'lg' as MantineSize
 	};
 
-	return <KbModalCore {...modalProps} modalSchema={schema} />;
+	return (
+		<KbModalCore
+			{...modalProps}
+			allowedUserTypes={allowedUserTypes}
+			modalSchema={schema}
+		/>
+	);
 };
