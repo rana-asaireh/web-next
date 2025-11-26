@@ -4,16 +4,16 @@ import AdminUserBasicInfo from '@users/_lib/components/admin-user-basic-info/adm
 import {useTranslations} from 'next-intl';
 import {Flex, Stack, Text} from '@mantine/core';
 import {KbCardActionButton, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
-import GrantedUsersBadgesList from '@users/_lib/components/granted-users/granted-users-badges-list/granted-users-badges-list';
+import GrantedUsersBadgesList from '@/app/[locale]/(users)/_lib/components/granted-users/granted-users-badges-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {IconPencilMinus} from '@tabler/icons-react';
 import {GRANTED_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.granted-users.permissions';
-import GrantedUsersDelegatePeriod from '@users/_lib/components/granted-users/granted-users-delegate-period/granted-users-delegate-period';
+import GrantedUsersDelegatePeriod from '@/app/[locale]/(users)/_lib/components/granted-users/granted-users-delegate-period';
 import {useEditGrantedUsers} from '@users/_lib/hooks/granted-users/use-edit-granted-users';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import GrantedUsersEditForm from '@users/_lib/components/granted-users/granted-users-edit-form/granted-users-edit-form';
+import GrantedUsersEditForm from '@/app/[locale]/(users)/_lib/components/granted-users/granted-users-edit-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {

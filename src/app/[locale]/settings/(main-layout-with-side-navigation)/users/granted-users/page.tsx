@@ -3,13 +3,13 @@
 import React, {ReactNode} from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useGrantedUsers} from '@users/_lib/hooks/granted-users/use-granted-users';
-import GrantedUsersList from '@users/_lib/components/granted-users/granted-users-list/granted-users-list';
+import GrantedUsersList from '@users/_lib/components/granted-users/granted-users-list';
 import {Box} from '@mantine/core';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {useLocale} from 'next-intl';
 import {getGrantedUsersFilterSchema} from '@users/_lib/utils/granted-users-schema';
-import GrantedUsersSkeleton from '@/app/[locale]/(users)/_lib/components/granted-users/granted-users-list-skeleton/granted-users-skeleton';
+import GrantedUsersSkeleton from '@users/_lib/components/granted-users/granted-users-skeleton';
 
 const GrantedUsersPage = (): ReactNode => {
 	const locale = useLocale();
