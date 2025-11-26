@@ -4,6 +4,7 @@ import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IInviewsTargetProfile,
 	ITargetProfilePersonality,
+	ITargetProfileSubmission,
 	IUseInviewsTargetProfileSubmissionReturn
 } from '@settings/_lib/models/inviews.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -16,6 +17,13 @@ import {
 	revalidateByExactMatchApiKeys
 } from '@core-adapter/_lib/utils/swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+
+/**
+ * Handles creating and updating Inviews Target Profiles.
+ * Builds items payload with values/weights, submits via kbFetch,
+ * revalidates related API caches, and redirects back to Inviews list on success.
+ * Exposes loading, errors, existing profile data, and submission handler.
+ */
 
 const useInviewsTargetProfileSubmission = ({
 	t
@@ -65,7 +73,7 @@ const useInviewsTargetProfileSubmission = ({
 
 	const inviewsTargetProfileActions = ({id}: {id?: string}) => {
 		return {
-			create: async (payload: unknown) => {
+			create: async (payload: ITargetProfileSubmission) => {
 				return await kbFetch(
 					INVIEWS_API_LINKS.CREATE_INVIEWS_TARGET_PROFILE,
 					{
@@ -74,7 +82,7 @@ const useInviewsTargetProfileSubmission = ({
 					}
 				);
 			},
-			update: async (payload: unknown) => {
+			update: async (payload: ITargetProfileSubmission) => {
 				if (!id) return;
 
 				return await kbFetch(
@@ -91,12 +99,7 @@ const useInviewsTargetProfileSubmission = ({
 	const submitTargetProfile = async ({
 		payload
 	}: {
-		payload: {
-			name: string;
-			target_profile_type: string;
-			test_pass_percentage?: number;
-			items: Record<string, {value: number; weight?: number}>;
-		};
+		payload: ITargetProfileSubmission;
 	}) => {
 		resetErrors();
 		const actions = inviewsTargetProfileActions({id: targetProfileId});

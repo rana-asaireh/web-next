@@ -20,6 +20,11 @@ import {useInviewsTargetProfilesForm} from '@settings/_lib/hooks/inviews/use-inv
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {
+	IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE,
+	IS_PROFESSIONALS_INVIEWS_TARGET_PROFILE_TYPE
+} from '@settings/_lib/constants/inviews.constant';
+import {ITargetProfileSubmission} from '@settings/_lib/models/inviews.interface';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
@@ -66,8 +71,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 
 	useInviewsTargetProfilesSync({methods, personalityValues});
 
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const handleSubmit = async (data: any) => {
+	const handleSubmit = async (data: ITargetProfileSubmission) => {
 		await submitTargetProfile({
 			payload: {
 				name: data.name,
@@ -100,7 +104,9 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 						<Stack>
 							<InviewsTargetProfileSubmitForm
 								inviewsTargetProfileSchema={
-									selectedTypeKey === 'MILITARY'
+									IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
+										type: selectedTypeKey
+									})
 										? allSchemas
 										: targetProfileFormSchema
 								}
@@ -115,12 +121,18 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 									isLoadingPersonalities={
 										isLoadingPersonalities
 									}
-									withWeight={selectedTypeKey === 'MILITARY'}
+									withWeight={IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE(
+										{
+											type: selectedTypeKey
+										}
+									)}
 									personalityValues={personalityValues}
 									handleValueChange={handleValueChange}
 								/>
 							</Stack>
-							{selectedTypeKey === 'PROFESSIONALS' && (
+							{IS_PROFESSIONALS_INVIEWS_TARGET_PROFILE_TYPE({
+								type: selectedTypeKey
+							}) && (
 								<>
 									<InviewsTargetProfileCultureFitNote />
 									<Box px="lg">
@@ -162,7 +174,6 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 												? t('update')
 												: t('submit'),
 											type: 'submit',
-											radius: 'md',
 											loading: submitLoading
 										}}
 									/>

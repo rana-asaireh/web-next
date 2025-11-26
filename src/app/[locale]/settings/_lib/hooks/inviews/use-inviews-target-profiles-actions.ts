@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 import {
 	INITIAL_CULTURE_FIT_RESULTS,
+	IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE,
 	MILITARY_TRAITS_LEVELS_DEFAULTS
 } from '@settings/_lib/constants/inviews.constant';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
@@ -65,7 +66,8 @@ const useInviewsTargetProfilesActions = ({
 		const values: Record<string, number> = {};
 		Object.entries(items).forEach(([key, val]) => {
 			values[key] = val.value ?? 50;
-			if (val.weight) values[`${key}_weight`] = val.weight;
+			if (val.weight || val.weight === 0)
+				values[`${key}_weight`] = val.weight;
 		});
 
 		return values;
@@ -132,7 +134,11 @@ const useInviewsTargetProfilesActions = ({
 				!!Object.keys(targetProfileData.items).length
 			) {
 				values = loadExistingProfileValues(targetProfileData.items);
-			} else if (selectedProfileType === 'MILITARY') {
+			} else if (
+				IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
+					type: selectedProfileType as string
+				})
+			) {
 				values = loadMilitaryDefaults();
 			} else {
 				values = loadBackendDefaults(targetProfilePersonalities || []);

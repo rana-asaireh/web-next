@@ -156,6 +156,7 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 };
 
 export const INVIEWS_SETTINGS_ROUTES = {
+	INVIEWS_LIST: '/settings/inviews',
 	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
 	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
 };

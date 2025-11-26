@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {useForm, useWatch} from 'react-hook-form';
+import {useForm, UseFormReturn, useWatch} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {
 	createZodSchemaForVisibleFields,
@@ -9,8 +9,14 @@ import {
 	getInviewTargetProfileFormSchema,
 	getInviewTargetProfileTestPassSchema
 } from '@settings/_lib/utils/inviews-schema';
-import {TEST_PASS_PERCENTAGE_DEFAULT_VALUE} from '@settings/_lib/constants/inviews.constant';
-import {IUseInviewsTargetProfilesFormProps} from '@settings/_lib/models/inviews.interface';
+import {
+	IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE,
+	TEST_PASS_PERCENTAGE_DEFAULT_VALUE
+} from '@settings/_lib/constants/inviews.constant';
+import {
+	ITargetProfileSubmission,
+	IUseInviewsTargetProfilesFormProps
+} from '@settings/_lib/models/inviews.interface';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useLocale} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
@@ -24,7 +30,7 @@ export const useInviewsTargetProfilesForm = ({
 	targetProfileId,
 	handleSelectedTargetProfileType
 }: IUseInviewsTargetProfilesFormProps): {
-	methods: ReturnType<typeof useForm>;
+	methods: UseFormReturn<ITargetProfileSubmission>;
 	allSchemas: InputSchema[];
 	targetProfileFormSchema: InputSchema[];
 } => {
@@ -38,7 +44,7 @@ export const useInviewsTargetProfilesForm = ({
 
 	const allSchemas = [...targetProfileFormSchema, testPassSchema];
 
-	const methods = useForm({
+	const methods = useForm<ITargetProfileSubmission>({
 		resolver: zodResolver(
 			createZodSchemaForVisibleFields({
 				inputSchema: [...allSchemas],
@@ -58,7 +64,7 @@ export const useInviewsTargetProfilesForm = ({
 		if (targetProfileId || !targetProfileTypesOptions.length) return;
 		methods.setValue(
 			'target_profile_type',
-			targetProfileTypesOptions?.[0]?.value
+			targetProfileTypesOptions?.[0]?.value as string
 		);
 	}, [targetProfileTypesOptions]);
 
@@ -67,7 +73,9 @@ export const useInviewsTargetProfilesForm = ({
 		handleSelectedTargetProfileType({value: selectedProfileType});
 		methods.setValue(
 			'test_pass_percentage',
-			selectedTypeKey === 'MILITARY'
+			IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
+				type: selectedTypeKey as string
+			})
 				? TEST_PASS_PERCENTAGE_DEFAULT_VALUE
 				: null
 		);
@@ -77,7 +85,11 @@ export const useInviewsTargetProfilesForm = ({
 	useEffect(() => {
 		if (targetProfileData) {
 			prepareFormData(targetProfileData, locale, '');
-			methods.reset(targetProfileData);
+			methods.reset({
+				...targetProfileData,
+				target_profile_type:
+					targetProfileData.target_profile_type as string
+			});
 		}
 	}, [targetProfileData]);
 

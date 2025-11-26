@@ -22,6 +22,7 @@ const InviewsTargetProfileCultureFitItem = ({
 	const titleKey = `${name}.${name}`;
 	const keywordKey = `${name}.${level}_keyword`;
 	const descriptionKey = `${name}.${level}`;
+	const isCultureFitLevelHigh = level === INVIEWS_LEVEL.HIGH;
 
 	return (
 		<Card withBorder shadow="sm">
@@ -35,7 +36,7 @@ const InviewsTargetProfileCultureFitItem = ({
 						order={6}
 						fz="sm"
 						c={
-							level === INVIEWS_LEVEL.HIGH
+							isCultureFitLevelHigh
 								? LAYOUT_COLORS.SUCCESS_COLOR
 								: LAYOUT_COLORS.DANGER_COLOR
 						}

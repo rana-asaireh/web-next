@@ -28,7 +28,6 @@ const InviewsTargetProfileCard = ({
 		<KbListSecondaryCard
 			t={t}
 			key={item._id}
-			allowedUserTypes={[]}
 			item={{
 				...item,
 				canDeleted: !item.deleted && !item?.is_ai_technical,
@@ -54,10 +53,6 @@ const InviewsTargetProfileCard = ({
 			}}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
-			actionsModalSchema={{
-				type: 'danger',
-				closeLabel: t('close')
-			}}
 		/>
 	);
 };

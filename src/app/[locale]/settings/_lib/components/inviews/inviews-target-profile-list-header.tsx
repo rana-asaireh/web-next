@@ -24,7 +24,10 @@ const InviewsTargetProfileListHeader = ({
 			w="100%"
 			justify="space-between"
 		>
-			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
+			<DropdownStatusSearch
+				revalidateApiKey={revalidateApiKey}
+				name="status"
+			/>
 			<KbProtected
 				allowedUserTypes={[]}
 				requiredPermissions={
@@ -37,7 +40,6 @@ const InviewsTargetProfileListHeader = ({
 						label: t('add_new_button'),
 						fullWidth: false,
 						size: 'lg',
-						radius: 'md',
 						leftSection: <IconPlus size={20} stroke={2} />
 					}}
 					onClick={onClickAddButton}

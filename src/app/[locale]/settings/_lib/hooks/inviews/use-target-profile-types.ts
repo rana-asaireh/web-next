@@ -8,6 +8,7 @@ import {
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
 import {IKbOption} from '@bloovo/web-core/ui';
+import {IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE} from '@settings/_lib/constants/inviews.constant';
 
 /**
  * @description
@@ -70,7 +71,11 @@ export const useTargetProfileTypes = ({
 	// Determine visible fields based on selected type
 	const visibleFields = useMemo(() => {
 		const baseFields = ['name', 'target_profile_type'];
-		if (selectedTypeKey === 'MILITARY') {
+		if (
+			IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
+				type: selectedTypeKey
+			})
+		) {
 			return [...baseFields, 'test_pass_percentage'];
 		}
 

@@ -5,6 +5,7 @@ import InviewsTargetProfilePersonalityItem from './inviews-target-profile-person
 import {ITargetProfilePersonality} from '@settings/_lib/models/inviews.interface';
 import {ReactNode} from 'react';
 import InviewsTargetProfilePersonalityListSkeleton from './inviews-target-profile-personality-list-skeleton';
+import {INVIEWS_PERSONALITY_DEFAULT_VALUE} from '@settings/_lib/constants/inviews.constant';
 
 const InviewsTargetProfilePersonalityList = ({
 	targetProfilePersonalities = [],
@@ -29,7 +30,8 @@ const InviewsTargetProfilePersonalityList = ({
 					personality={personality}
 					withWeight={withWeight}
 					initialValue={
-						personalityValues?.[personality.key as string] ?? 50
+						personalityValues?.[personality.key as string] ??
+						INVIEWS_PERSONALITY_DEFAULT_VALUE
 					}
 					onValueChange={handleValueChange}
 				/>

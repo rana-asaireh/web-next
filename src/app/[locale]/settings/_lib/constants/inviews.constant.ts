@@ -117,3 +117,22 @@ export const MILITARY_TRAITS_LEVELS_DEFAULTS = {
 		weight: 4
 	}
 };
+
+export const INVIEWS_CULTURE_FIT_DEFAULT_VALUE = 35;
+export const INVIEWS_PERSONALITY_DEFAULT_VALUE = 50;
+
+export const IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE = ({
+	type
+}: {
+	type: string;
+}): boolean => {
+	return type === 'MILITARY';
+};
+
+export const IS_PROFESSIONALS_INVIEWS_TARGET_PROFILE_TYPE = ({
+	type
+}: {
+	type: string;
+}): boolean => {
+	return type === 'PROFESSIONALS';
+};

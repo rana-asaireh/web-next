@@ -5,6 +5,7 @@ import InviewsTargetProfileCultureFitItem from './inviews-target-profile-culture
 import {ICultureFitResult} from '@settings/_lib/models/inviews.interface';
 import {
 	CULTURE_FIT_TRAITS,
+	INVIEWS_CULTURE_FIT_DEFAULT_VALUE,
 	INVIEWS_LEVEL
 } from '@settings/_lib/constants/inviews.constant';
 import {ReactNode} from 'react';
@@ -22,20 +23,21 @@ const InviewsTargetProfileCultureFitList = ({
 	 * even before results exist. If no calculated result
 	 * is available for a trait, show its initial default (35% / LOW).
 	 */
-	const displayKeys = CULTURE_FIT_TRAITS;
 
 	return isLoadingPersonalities ? (
 		<InviewsTargetProfilePersonalityListSkeleton />
 	) : (
 		<SimpleGrid cols={{base: 1, md: 2}}>
-			{displayKeys.map((key) => {
+			{CULTURE_FIT_TRAITS.map((key) => {
 				const result = cultureFitResults?.[key];
 
 				return (
 					<InviewsTargetProfileCultureFitItem
 						key={key}
 						name={key}
-						value={result?.value ?? 35}
+						value={
+							result?.value ?? INVIEWS_CULTURE_FIT_DEFAULT_VALUE
+						}
 						level={result?.level ?? INVIEWS_LEVEL.LOW}
 					/>
 				);

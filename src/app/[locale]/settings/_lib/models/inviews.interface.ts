@@ -47,10 +47,6 @@ export interface ITargetProfileItems {
 	[key: string]: {value: number; weight?: number};
 }
 
-export interface ITargetProfileItemValue {
-	value: number;
-}
-
 export interface ICreatedBy {
 	_id: string;
 	type: string;
@@ -122,12 +118,7 @@ export interface IUseInviewsTargetProfileSubmissionReturn {
 	targetProfileId?: string;
 	error: Errors | null;
 	submitTargetProfile: (params: {
-		payload: {
-			name: string;
-			target_profile_type: string;
-			test_pass_percentage?: number;
-			items: Record<string, {value: number; weight?: number}>;
-		};
+		payload: ITargetProfileSubmission;
 	}) => Promise<void>;
 	buildItemsPayload: (params: {
 		personalityValues: Record<string, number>;
@@ -144,4 +135,17 @@ export interface IUseInviewsTargetProfilesFormProps {
 	visibleFields: string[];
 	targetProfileId?: string;
 	handleSelectedTargetProfileType: ({value}: {value: string}) => void;
+}
+
+export interface ITargetProfileSubmission {
+	name: string;
+	target_profile_type: string;
+	test_pass_percentage?: number | null;
+	items: Record<string, ITargetProfileItem>;
+	[key: string]: unknown;
+}
+
+export interface ITargetProfileItem {
+	value: number;
+	weight?: number;
 }

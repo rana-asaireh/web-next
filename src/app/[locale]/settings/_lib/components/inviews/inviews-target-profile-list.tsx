@@ -35,10 +35,13 @@ const InviewTargetProfileList = ({
 			numberOfCards={12}
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
-				keepQueryParams: ['record_status'],
+				keepQueryParams: ['status'],
 				keysToRevalidate: [
 					`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`
 				]
+			}}
+			searchCustomConfigs={{
+				customSearchKey: 'name'
 			}}
 			headerSecondaryChildren={
 				<InviewsTargetProfileListHeader
