@@ -1,96 +1,122 @@
-import {
-	IKbListSecondaryVerticalCard,
-	KbListSecondaryVerticalCard as KbListSecondaryVerticalCardCore
-} from '@bloovo/web-core/ui';
+import {Box, Divider, Flex} from '@mantine/core';
+import {useLocale} from 'next-intl';
 import React from 'react';
-import {KbModalFooter} from '../kb-modal/kb-modal-footer';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import imageSrc from '@public/images/offer-letter.png';
+import {
+	KbImage,
+	KbListPrimaryCard,
+	KbListSecondaryCardActions,
+	KbTruncatedText
+} from '@bloovo/web-core/ui';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {IKbListSecondaryVerticalCard} from '@core-adapter/_lib/components/kb-list-secondary-virtecal-card/models/kb-list-secondary-vertical-card-interface';
 
-/**
- * KbListSecondaryVerticalCard component renders a secondary card as vertical  for knowledge base list items.
- * This component wraps the core KbListSecondaryCard component with custom styling and configuration.
- *
- * @component
- * @example
- * ```tsx
- * <KbListSecondaryCard
- *   item={kbItem}
- *   icon={<IconDocument />}
- *   title="Knowledge Base Item"
- *   subTitle="Additional information"
- *   actionsModalSchema={modalSchema}
- *   t={translateFunction}
- *   onClickEditButton={handleEdit}
- *   onClickDeleteButton={handleDelete}
- *   hasPermission={hasEditPermission}
- *   isAllowedUserTypeToPerformAction={isUserAllowed}
- *   requiredPermissions={['edit', 'delete']}
- *   allowedUserTypes={['admin', 'editor']}
- * />
- * ```
- *
- * @param {IKbListSecondaryCardActions} props - The component props
- * @param {IKbListCardItem} props.item - The knowledge base item data object
- * @param {ReactNode} props.icon - Icon component to display on the card
- * @param {string[]} [props.requiredPermissions] - Array of required permissions for actions
- * @param {string[]} [props.allowedUserTypes] - Array of allowed user types for actions
- * @param {string} props.title - Primary title text for the card
- * @param {string} [props.subTitle] - Secondary subtitle text for the card
- * @param {string} [props.actionsModalSchema] - Schema for the actions modal
- * @param {Function} props.t - Translation function for internationalization
- * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
- * @param {Function} [props.onClickEditButton] - Callback function when edit button is clicked
- *
- * @returns {React.ReactElement} The rendered KbListSecondaryCard component
- */
 export const KbListSecondaryVerticalCard = ({
 	item,
 	requiredPermissions,
 	allowedUserTypes = [],
 	title,
 	subTitle,
+	titleSchema,
+	subTitleSchema,
+	withBorder = true,
+	withActions = true,
+	background = '#fff',
+	imageSrc,
 	actionsModalSchema,
+	wrapperRadius = 'lg',
+	withTooltip = true,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
-	titleSchema,
-	subTitleSchema
-}: Omit<
-	IKbListSecondaryVerticalCard,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
-> & {allowedUserTypes?: string[]}): React.ReactElement => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	hasPermission,
+	isAllowedUserTypeToPerformAction,
+	onClickPreviewButton
+}: Omit<IKbListSecondaryVerticalCard, 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactNode => {
+	const locale = useLocale();
+	const itemTitle = title || getFieldTranslation({locale, field: item});
+	const primaryCardSchema = {
+		shadow: 'sm',
+		w: '100%',
+		bg: background,
+		radius: wrapperRadius,
+		withBorder,
+		p: 0
+	};
 
 	return (
-		<KbListSecondaryVerticalCardCore
-			item={item}
-			titleSchema={{size: 'md', c: 'misc.5', ...titleSchema}}
-			subTitleSchema={{c: 'misc.4', ...subTitleSchema}}
-			requiredPermissions={requiredPermissions}
-			allowedUserTypes={allowedUserTypes}
-			title={title}
-			subTitle={subTitle}
-			withBorder={false}
-			actionsModalSchema={{
-				...actionsModalSchema,
-				footer: (modalProps) => (
-					<KbModalFooter
-						{...modalProps}
-						modalSchema={{...actionsModalSchema}}
-					/>
-				),
-				size: 'md'
-			}}
-			t={t}
-			onClickDeleteButton={onClickDeleteButton}
-			onClickEditButton={onClickEditButton}
-			hasPermission={hasPermission}
-			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
-			wrapperRadius="lg"
-			imageSrc={imageSrc.src}
-			withActions={true}
-		/>
+		<KbListPrimaryCard schema={primaryCardSchema}>
+			<Flex
+				direction="column"
+				justify={imageSrc ? 'space-between' : 'center'}
+				align={imageSrc ? 'space-between' : 'center'}
+				w="100%"
+				h="100%"
+				gap="sm"
+			>
+				{imageSrc && (
+					<Box w="100%" h="100%" mih="max-content">
+						<KbImage
+							schema={{
+								src: imageSrc,
+								radius: 'md',
+								fit: 'contain',
+								alt: itemTitle || 'item-image',
+								mih: 'max-content'
+							}}
+						/>
+					</Box>
+				)}
+				<Divider />
+				<Box p="md" pb={0}>
+					{itemTitle && (
+						<KbTruncatedText
+							tooltipText={withTooltip ? itemTitle : undefined}
+							textSchema={{
+								size: 'sm',
+								fw: 600,
+								...titleSchema
+							}}
+						>
+							{itemTitle}
+						</KbTruncatedText>
+					)}
+					{subTitle && (
+						<KbTruncatedText
+							tooltipText={
+								withTooltip ? (subTitle as string) : undefined
+							}
+							textSchema={{
+								size: 'xs',
+								mt: 2,
+								...subTitleSchema
+							}}
+						>
+							{subTitle}
+						</KbTruncatedText>
+					)}
+				</Box>
+				{withActions && (
+					<Flex justify="flex-start" align="center" gap="xs" p="md">
+						<KbListSecondaryCardActions
+							requiredPermissions={requiredPermissions}
+							item={item}
+							itemTitle={itemTitle}
+							t={t}
+							actionsModalSchema={actionsModalSchema}
+							allowedUserTypes={allowedUserTypes}
+							onClickDeleteButton={onClickDeleteButton}
+							onClickEditButton={onClickEditButton}
+							onClickPreviewButton={onClickPreviewButton}
+							hasPermission={hasPermission}
+							isAllowedUserTypeToPerformAction={
+								isAllowedUserTypeToPerformAction
+							}
+						/>
+					</Flex>
+				)}
+			</Flex>
+		</KbListPrimaryCard>
 	);
 };
