@@ -9,6 +9,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IKbListSecondaryVerticalCard} from '@core-adapter/_lib/components/kb-list-secondary-virtecal-card/models/kb-list-secondary-vertical-card-interface';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 export const KbListSecondaryVerticalCard = ({
 	item,
@@ -28,14 +29,15 @@ export const KbListSecondaryVerticalCard = ({
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
-	hasPermission,
-	isAllowedUserTypeToPerformAction,
 	onClickPreviewButton
-}: Omit<IKbListSecondaryVerticalCard, 'allowedUserTypes'> & {
-	allowedUserTypes?: string[];
-}): React.ReactNode => {
+}: Omit<
+	IKbListSecondaryVerticalCard,
+	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
+> & {allowedUserTypes?: string[]}): React.ReactNode => {
 	const locale = useLocale();
 	const itemTitle = title || getFieldTranslation({locale, field: item});
+	const {hasPermission, isAllowedUserTypeToPerformAction} =
+		useLoggedInUserPermissions();
 	const primaryCardSchema = {
 		shadow: 'sm',
 		w: '100%',
