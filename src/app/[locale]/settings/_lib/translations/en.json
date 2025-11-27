@@ -947,7 +947,8 @@
 		"jobApplication_can_manage_on_hold": "Job Application - Can Manage On Hold",
 		"jobPost_cancel_job_during_approval": "Job Post - Cancel Job During Approval",
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
-		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents"
+		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
+		"jobOffer_show_hiring_process_documents_under_offer":"Job Offer - Show Hiring process Documents Under Offer"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
