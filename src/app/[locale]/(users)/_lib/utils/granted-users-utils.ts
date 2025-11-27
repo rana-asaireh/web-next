@@ -60,20 +60,18 @@ export const getGrantedUsersFormValues = (
  * Used to set initial date constraints for the delegation form fields.
  *
  * @param user - Admin user data containing granted_roles information
- * @returns Object with delegationFromDate, delegationToDate, and initialNotSpecified flag
+ * @returns Object with delegationFromDate, delegationToDate
  */
 export const getGrantedUsersDelegationDates = (
 	user: IAdminUserData
 ): {
 	delegationFromDate: Date | undefined;
 	delegationToDate: Date | undefined;
-	initialNotSpecified: boolean;
 } => ({
 	delegationFromDate: user?.granted_roles?.delegation_from
 		? dayjs(user.granted_roles.delegation_from).toDate()
 		: undefined,
 	delegationToDate: user?.granted_roles?.delegation_to
 		? dayjs(user.granted_roles.delegation_to).toDate()
-		: undefined,
-	initialNotSpecified: user?.granted_roles?.not_specified ?? false
+		: undefined
 });

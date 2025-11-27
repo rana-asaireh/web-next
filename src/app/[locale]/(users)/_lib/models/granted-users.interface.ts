@@ -45,7 +45,6 @@ export interface IUseEditGrantedUsersReturn {
 	isLoading: boolean;
 	grantedUsersInitialEditSchema: InputSchema[];
 	delegationFromDate?: Date;
-	delegationToDate?: Date;
 }
 
 export interface IUseGrantedUsersDynamicSchemaReturn {

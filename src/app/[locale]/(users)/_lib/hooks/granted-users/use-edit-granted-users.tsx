@@ -60,19 +60,19 @@ export const useEditGrantedUsers = ({
 	});
 
 	// Reset form values when modal opens or user data changes
-	const resetFormData = () => {
+	const resetFormData = useCallback(() => {
 		const formValues = getGrantedUsersFormValues(user);
 		methods.reset(formValues);
 		methods.clearErrors();
-	};
+	}, [user, methods]);
 
 	useEffect(() => {
 		if (!user?.granted_roles) return;
 		resetFormData();
-	}, [isEditGrantedUsersModalOpened, user, resetFormData]);
+	}, [isEditGrantedUsersModalOpened, user?.granted_roles, resetFormData]);
 
 	const onSubmit = useCallback(
-		async (data: FieldValues) => {
+		async (formData: FieldValues) => {
 			if (!user?._id) return;
 			setIsLoading(true);
 			resetErrors();
@@ -82,7 +82,7 @@ export const useEditGrantedUsers = ({
 					USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}),
 					{
 						method: 'PUT',
-						payload: generateUserDelegationPayload(data)
+						payload: generateUserDelegationPayload(formData)
 					}
 				);
 
@@ -108,7 +108,6 @@ export const useEditGrantedUsers = ({
 		onSubmit,
 		isLoading,
 		grantedUsersInitialEditSchema,
-		delegationFromDate,
-		delegationToDate
+		delegationFromDate
 	};
 };

@@ -1,6 +1,5 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {USERS_APIS} from '@users/_lib/constants/apis';
-import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation, getDataTranslation} from '@bloovo/web-core/utils';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
@@ -26,10 +25,10 @@ export const getGrantedUsersFilterSchema = ({
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
-				return (data as ICategory[]).map(({_id, ...category}) => ({
+				return (data as ITranslatedEntity[]).map(({_id, ...role}) => ({
 					id: _id,
 					value: _id,
-					label: getFieldTranslation({field: category, locale})
+					label: getFieldTranslation({field: role, locale})
 				}));
 			}
 		},
@@ -45,11 +44,13 @@ export const getGrantedUsersFilterSchema = ({
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
-				return (data as ICategory[]).map(({_id, ...category}) => ({
-					id: _id,
-					value: _id,
-					label: getFieldTranslation({field: category, locale})
-				}));
+				return (data as ITranslatedEntity[]).map(
+					({_id, ...category}) => ({
+						id: _id,
+						value: _id,
+						label: getFieldTranslation({field: category, locale})
+					})
+				);
 			}
 		}
 	];

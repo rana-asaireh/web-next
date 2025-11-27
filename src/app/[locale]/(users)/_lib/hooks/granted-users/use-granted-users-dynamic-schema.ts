@@ -1,4 +1,4 @@
-import {useEffect, useMemo} from 'react';
+import {useCallback, useEffect, useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {
@@ -29,14 +29,14 @@ export const useGrantedUsersDynamicSchema = ({
 	);
 
 	// Clear delegation_to field when "not specified" checkbox is checked
-	const clearDelegationToField = () => {
+	const clearDelegationToField = useCallback(() => {
 		methods.setValue('delegation_to', '', {shouldValidate: false});
 		methods.clearErrors('delegation_to');
-	};
+	}, [methods]);
 
 	useEffect(() => {
 		if (notSpecified) clearDelegationToField();
-	}, [notSpecified, methods, clearDelegationToField]);
+	}, [notSpecified, clearDelegationToField]);
 
 	// Build dynamic schema with updated date constraints and validation rules
 	const grantedUsersFinalEditSchema = useMemo((): InputSchema[] => {

@@ -11,7 +11,7 @@ const GrantedUsersDelegatePeriod = ({
 	const t = useTranslations('granted-users');
 	const locale = useLocale();
 
-	const renderDateField = (label: string, value: string): React.ReactNode => (
+	const DateField = (label: string, value: string): React.ReactNode => (
 		<Group gap="xs">
 			<Text size="sm" fw={500} c="misc.5">
 				{label}:
@@ -40,8 +40,8 @@ const GrantedUsersDelegatePeriod = ({
 				{t('delegate_period')}
 			</Text>
 			<Group gap="md">
-				{renderDateField(t('start_date'), startDate)}
-				{renderDateField(t('end_date'), endDate)}
+				{DateField(t('start_date'), startDate)}
+				{DateField(t('end_date'), endDate)}
 			</Group>
 		</Stack>
 	);
