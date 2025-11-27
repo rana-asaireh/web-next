@@ -1,11 +1,11 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {USERS_APIS} from '../constants/apis';
+import {USERS_APIS} from '@users/_lib/constants/apis';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation, getDataTranslation} from '@bloovo/web-core/utils';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {IRole} from '../models/user-data.interface';
+import {IRole} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const getGrantedUsersFilterSchema = ({
@@ -59,18 +59,12 @@ export const getGrantedUsersEditSchema = ({
 	locale,
 	t,
 	delegationFromDate,
-	delegationToDate,
-	isNotSpecified,
-	currentDelegationFrom,
-	currentDelegationTo
+	delegationToDate
 }: {
 	locale: string;
 	t: ITranslateFunction;
 	delegationFromDate?: Date;
 	delegationToDate?: Date;
-	isNotSpecified: boolean;
-	currentDelegationFrom?: Date;
-	currentDelegationTo?: Date;
 }): InputSchema[] => {
 	return [
 		{
@@ -86,7 +80,7 @@ export const getGrantedUsersEditSchema = ({
 				return ((data as IRole[]) || []).map((role) => ({
 					label: getDataTranslation({
 						locale,
-						field: role as unknown as ITranslatedEntity,
+						field: role as ITranslatedEntity,
 						defaultValue: role.name || '',
 						translationName: 'name'
 					}),
@@ -116,7 +110,6 @@ export const getGrantedUsersEditSchema = ({
 			label: t('granted-users.from'),
 			validations: [{rule: 'required'}],
 			minDate: delegationFromDate || new Date(),
-			maxDate: currentDelegationTo,
 			defaultValue: delegationFromDate,
 			columnsSpan: 6,
 			placeholder: t('core.select')
@@ -125,9 +118,8 @@ export const getGrantedUsersEditSchema = ({
 			name: 'delegation_to',
 			inputType: INPUT_TYPE.DATE_PICKER,
 			label: t('granted-users.to'),
-			validations: isNotSpecified ? [] : [{rule: 'required'}],
-			minDate: currentDelegationFrom || delegationFromDate,
-			disabled: isNotSpecified,
+			validations: [{rule: 'required'}],
+			minDate: delegationFromDate,
 			defaultValue: delegationToDate,
 			columnsSpan: 6,
 			placeholder: t('core.select')

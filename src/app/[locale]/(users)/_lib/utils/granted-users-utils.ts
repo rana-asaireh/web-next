@@ -3,6 +3,13 @@ import {FieldValues} from 'react-hook-form';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
 
+/**
+ * Transforms form data into a user delegation API payload.
+ * Formats dates to 'YYYY-MM-DD' and conditionally includes delegation_to based on not_specified flag.
+ *
+ * @param formData - Form values containing roles, delegation dates, and not_specified flag
+ * @returns Formatted payload ready for API submission
+ */
 export const generateUserDelegationPayload = (
 	formData: FieldValues
 ): IUserDelegationPayload => {
@@ -23,6 +30,13 @@ export const generateUserDelegationPayload = (
 	};
 };
 
+/**
+ * Extracts and transforms user granted roles data into form-compatible values.
+ * Converts date strings to Date objects and maps role objects to their IDs.
+ *
+ * @param user - Admin user data containing granted_roles information
+ * @returns Form values with roles array, delegation dates, and not_specified flag
+ */
 export const getGrantedUsersFormValues = (
 	user: IAdminUserData
 ): FieldValues => {
@@ -41,6 +55,13 @@ export const getGrantedUsersFormValues = (
 	};
 };
 
+/**
+ * Extracts delegation date boundaries and initial not_specified state from user data.
+ * Used to set initial date constraints for the delegation form fields.
+ *
+ * @param user - Admin user data containing granted_roles information
+ * @returns Object with delegationFromDate, delegationToDate, and initialNotSpecified flag
+ */
 export const getGrantedUsersDelegationDates = (
 	user: IAdminUserData
 ): {

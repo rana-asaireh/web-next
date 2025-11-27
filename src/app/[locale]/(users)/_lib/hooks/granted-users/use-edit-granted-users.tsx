@@ -9,13 +9,21 @@ import {
 import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {FieldValues, useWatch} from 'react-hook-form';
+import {FieldValues} from 'react-hook-form';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseEditGrantedUsersReturn} from '@users/_lib/models/granted-users.interface';
 
+/**
+ * Manages the edit granted users modal state, form, and submission logic.
+ * Handles delegation period updates for granted user roles including form initialization,
+ * validation schema generation, and API submission.
+ *
+ * @param user - The admin user data containing granted roles and delegation information
+ * @returns Modal controls, form methods, submit handler, loading state, and schema configuration
+ */
 export const useEditGrantedUsers = ({
 	user
 }: {
@@ -25,79 +33,50 @@ export const useEditGrantedUsers = ({
 	const t = useTranslations();
 	const [isLoading, setIsLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
+
 	const [
 		isEditGrantedUsersModalOpened,
 		{open: openEditGrantedUsersModal, close: closeEditGrantedUsersModal}
 	] = useDisclosure(false);
-	const {delegationFromDate, delegationToDate, initialNotSpecified} =
+
+	// get initial delegation dates from user data
+	const {delegationFromDate, delegationToDate} =
 		getGrantedUsersDelegationDates(user);
-	const methods = useZodForm({
-		inputSchema: getGrantedUsersEditSchema({
-			locale,
-			t,
-			delegationFromDate,
-			delegationToDate,
-			isNotSpecified: initialNotSpecified
-		})
-	});
-	const notSpecified = useWatch({
-		control: methods.control,
-		name: 'not_specified'
-	});
-	const currentDelegationFrom = useWatch({
-		control: methods.control,
-		name: 'delegation_from'
-	}) as Date | undefined;
-	const currentDelegationTo = useWatch({
-		control: methods.control,
-		name: 'delegation_to'
-	}) as Date | undefined;
-	const grantedUsersEditSchema = useMemo(
+
+	// Generate static form schema with date constraints (dynamic updates handled separately in useGrantedUsersDynamicSchema)
+	const grantedUsersInitialEditSchema = useMemo(
 		() =>
 			getGrantedUsersEditSchema({
 				locale,
 				t,
 				delegationFromDate,
-				delegationToDate,
-				isNotSpecified: notSpecified ?? initialNotSpecified,
-				currentDelegationFrom,
-				currentDelegationTo
+				delegationToDate
 			}),
-		[
-			locale,
-			t,
-			delegationFromDate,
-			delegationToDate,
-			notSpecified,
-			initialNotSpecified,
-			currentDelegationFrom,
-			currentDelegationTo
-		]
+		[locale, t, delegationFromDate, delegationToDate]
 	);
 
-	useEffect(() => {
-		if (notSpecified) {
-			methods.setValue('delegation_to', '');
-			methods.clearErrors('delegation_to');
-		} else {
-			methods.trigger('delegation_to');
-		}
-	}, [notSpecified, methods]);
+	const methods = useZodForm({
+		inputSchema: grantedUsersInitialEditSchema
+	});
 
-	useEffect(() => {
-		if (!user?.granted_roles) {
-			return;
-		}
-
-		methods.reset(getGrantedUsersFormValues(user));
+	// Reset form values when modal opens or user data changes
+	const resetFormData = () => {
+		const formValues = getGrantedUsersFormValues(user);
+		methods.reset(formValues);
 		methods.clearErrors();
-	}, [isEditGrantedUsersModalOpened, user, methods]);
+	};
+
+	useEffect(() => {
+		if (!user?.granted_roles) return;
+		resetFormData();
+	}, [isEditGrantedUsersModalOpened, user, resetFormData]);
 
 	const onSubmit = useCallback(
 		async (data: FieldValues) => {
 			if (!user?._id) return;
 			setIsLoading(true);
 			resetErrors();
+
 			try {
 				await kbFetch<IAdminUserData>(
 					USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}),
@@ -106,9 +85,11 @@ export const useEditGrantedUsers = ({
 						payload: generateUserDelegationPayload(data)
 					}
 				);
+
 				revalidateByBaseApiKeys({
 					keysToRevalidate: [USERS_APIS.GET_USERS_LIST]
 				});
+
 				closeEditGrantedUsersModal();
 			} catch (error) {
 				setErrors(error as Error);
@@ -126,6 +107,8 @@ export const useEditGrantedUsers = ({
 		methods,
 		onSubmit,
 		isLoading,
-		grantedUsersEditSchema
+		grantedUsersInitialEditSchema,
+		delegationFromDate,
+		delegationToDate
 	};
 };
