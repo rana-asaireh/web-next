@@ -86,7 +86,7 @@ export const useEditGrantedUsers = ({
 					}
 				);
 
-				revalidateByBaseApiKeys({
+				await revalidateByBaseApiKeys({
 					keysToRevalidate: [USERS_APIS.GET_USERS_LIST]
 				});
 

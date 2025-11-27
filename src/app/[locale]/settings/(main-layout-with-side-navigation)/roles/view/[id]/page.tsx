@@ -8,7 +8,7 @@ import {useParams} from 'next/navigation';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const ViewRolePage = (): ReactNode => {
-	const {id} = useParams();
+	const {id} = useParams<{id: string}>();
 	const t = useTranslations('user_roles_settings');
 	const {
 		form,
@@ -18,9 +18,7 @@ const ViewRolePage = (): ReactNode => {
 		role,
 		isSubmitDisabled,
 		handleSubmit
-	} = usePermissionsForm({
-		id: id as string
-	});
+	} = usePermissionsForm({id});
 
 	return (
 		<>

@@ -4,7 +4,6 @@ import {getFieldTranslation, getDataTranslation} from '@bloovo/web-core/utils';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {IRole} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const getGrantedUsersFilterSchema = ({
@@ -78,10 +77,10 @@ export const getGrantedUsersEditSchema = ({
 			multiselect: true,
 			clearable: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
-				return ((data as IRole[]) || []).map((role) => ({
+				return ((data as ITranslatedEntity[]) || []).map((role) => ({
 					label: getDataTranslation({
 						locale,
-						field: role as ITranslatedEntity,
+						field: role,
 						defaultValue: role.name || '',
 						translationName: 'name'
 					}),

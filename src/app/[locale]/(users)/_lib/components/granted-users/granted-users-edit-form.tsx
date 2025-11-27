@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -23,10 +21,10 @@ const GrantedUsersEditForm = ({
 		<FormProvider {...methods}>
 			<Grid gutter="sm">
 				{grantedUsersFinalEditSchema.map((field) => (
-					<Grid.Col key={field.name} span={field.columnsSpan ?? 12}>
+					<Grid.Col key={field.name} span={field.columnsSpan}>
 						{field.inputType === INPUT_TYPE.TEXT ? (
-							<Flex align="center" p={0}>
-								<Text p={0}>{field.label}</Text>
+							<Flex align="center">
+								<Text>{field.label}</Text>
 							</Flex>
 						) : (
 							<KbInputsRenderer inputSchema={field} />

@@ -38,7 +38,7 @@ export interface IJobseekerUserData extends IUserData {
 export interface IAdminUserData extends IUserData {
 	phone_number: string;
 	full_name: string;
-	admin_org_structures: string[];
+	admin_org_structures: IRole[];
 	multi_factor_authentication_enabled: boolean;
 	job_title: string;
 	is_site_manager: boolean;

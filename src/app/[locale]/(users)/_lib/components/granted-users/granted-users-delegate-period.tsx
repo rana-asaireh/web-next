@@ -1,7 +1,18 @@
 import {useLocale, useTranslations} from 'next-intl';
-import {Group, Stack, Text} from '@mantine/core';
+import {Flex, Group, Stack, Text} from '@mantine/core';
 import {formatDate} from '@bloovo/web-core/utils';
 import {IGrantedUserRecord} from '@users/_lib/models/user-data.interface';
+
+const DateField = (label: string, value: string): React.ReactNode => (
+	<Flex gap="xs">
+		<Text size="sm" fw={500} c="misc.5">
+			{label}:
+		</Text>
+		<Text size="sm" fw={500} c="misc.4">
+			{value}
+		</Text>
+	</Flex>
+);
 
 const GrantedUsersDelegatePeriod = ({
 	grantedRoles
@@ -10,17 +21,6 @@ const GrantedUsersDelegatePeriod = ({
 }): React.ReactNode => {
 	const t = useTranslations('granted-users');
 	const locale = useLocale();
-
-	const DateField = (label: string, value: string): React.ReactNode => (
-		<Group gap="xs">
-			<Text size="sm" fw={500} c="misc.5">
-				{label}:
-			</Text>
-			<Text size="sm" fw={500} c="misc.4">
-				{value}
-			</Text>
-		</Group>
-	);
 
 	const startDate = formatDate({
 		dateString: grantedRoles.delegation_from,

@@ -44,7 +44,7 @@ export const getGrantedUsersFormValues = (
 		user.granted_roles || {};
 
 	return {
-		roles: roles?.map((role) => role._id) || [],
+		roles: roles?.map(({_id}) => _id) || [],
 		delegation_from: delegation_from
 			? dayjs(delegation_from).toDate()
 			: new Date(),

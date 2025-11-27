@@ -1,9 +1,9 @@
-import {IAdminUserData, IRole} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import AdminUserBasicInfo from '@users/_lib/components/admin-user-basic-info/admin-user-basic-info';
 import {useTranslations} from 'next-intl';
 import {Flex, Stack, Text} from '@mantine/core';
-import {KbCardActionButton, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
 import GrantedUsersBadgesList from '@users/_lib/components/granted-users/granted-users-badges-list';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -28,8 +28,17 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		grantedUsersInitialEditSchema
 	} = useEditGrantedUsers({user});
 
+	const {
+		granted_roles,
+		roles,
+		admin_org_structures,
+		is_delegated,
+		full_name,
+		_id
+	} = user || {};
+
 	return (
-		<KbListPrimaryCard key={user._id}>
+		<KbListPrimaryCard key={_id}>
 			<Stack gap="md">
 				<Flex justify="space-between">
 					<AdminUserBasicInfo
@@ -51,13 +60,13 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				<GrantedUsersBadgesList
 					title={t('roles_title')}
 					modalTitle={t('roles_title')}
-					data={user.roles}
+					data={roles}
 					isClickable={true}
 				/>
 				<GrantedUsersBadgesList
 					title={t('org_structures_title')}
 					modalTitle={t('org_structures_title')}
-					data={user.admin_org_structures as unknown as IRole[]}
+					data={admin_org_structures}
 					noDataAvailableMessage={t('no_org_structures_assigned')}
 				/>
 				<Stack gap={4}>
@@ -65,7 +74,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 						{t('delegated_to')}
 					</Text>
 					<KbBadge
-						title={user?.full_name}
+						title={full_name}
 						miw={{base: '100%', md: '25%'}}
 						type="primary"
 					/>
@@ -73,19 +82,17 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				<GrantedUsersBadgesList
 					title={t('delegated_roles_title')}
 					modalTitle={t('delegated_roles_title')}
-					data={user?.granted_roles?.roles}
+					data={granted_roles?.roles}
 					isClickable={true}
 				/>
-				{user.is_delegated && user.granted_roles && (
-					<GrantedUsersDelegatePeriod
-						grantedRoles={user.granted_roles}
-					/>
+				{is_delegated && granted_roles && (
+					<GrantedUsersDelegatePeriod grantedRoles={granted_roles} />
 				)}
 			</Stack>
 			<KbModal
 				modalSchema={{
 					title: t('update_modal_title'),
-					type: MODAL_TYPE.SUBMIT as TypeModal,
+					type: 'submit',
 					closeIcon: true,
 					submitLabel: t('submit_label')
 				}}
