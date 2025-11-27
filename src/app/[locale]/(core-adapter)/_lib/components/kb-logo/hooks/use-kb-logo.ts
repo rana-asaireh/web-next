@@ -30,8 +30,7 @@ export const useKbLogo = ({
 		return typeof logoId === 'string' && logoId?.trim()?.length > 0
 			? getStreamableFileUrl({
 				id: logoId,
-				fileApiConfig: FILE_API_CONFIG,
-				isServerSide: true
+				fileApiConfig: FILE_API_CONFIG
 			})
 			: null;
 	};
@@ -49,7 +48,8 @@ export const useKbLogo = ({
 		({
 			src: logoUrl,
 			height: 60,
-			fit: 'contain'
+			fit: 'contain',
+			unoptimized: true
 		} as IKbLogo);
 
 	return {
