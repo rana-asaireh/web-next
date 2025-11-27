@@ -794,7 +794,8 @@
 		"jobApplication_can_manage_on_hold": "إدارة طلبات التوظيف المعلّقة",
 		"jobPost_cancel_job_during_approval": "إلغاء الوظيفة أثناء الموافقة",
 		"jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
-		"jobOffer_show_selected_documents":"عرض المستندات المختارة في العرض الوظيفي"
+		"jobOffer_show_selected_documents":"عرض المستندات المختارة في العرض الوظيفي",
+		"jobOffer_show_hiring_process_documents_under_offer":"عرض مستندات التوظيف أسفل العرض الوظيفي"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
