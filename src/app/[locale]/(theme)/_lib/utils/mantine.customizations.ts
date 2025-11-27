@@ -1,25 +1,8 @@
 'use client';
 
-import {
-	ActionIcon,
-	Button,
-	Input,
-	InputBase,
-	MantineSize,
-	MantineThemeComponent,
-	Modal,
-	ModalContent,
-	PillsInput
-} from '@mantine/core';
+import {ActionIcon, Button, Input, InputBase, MantineSize, MantineThemeComponent, Modal, ModalContent, PillsInput} from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
-import {
-	actionIconVariables,
-	buttonVariables,
-	fontSizes,
-	inputVariables,
-	modalVariables,
-	radiusValues
-} from './theme.constant';
+import {actionIconVariables, buttonVariables, fontSizes, inputVariables, modalVariables, radiusValues} from './theme.constant';
 import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
@@ -36,10 +19,7 @@ export const customizeMantineButton = (): MantineThemeComponent =>
 			label: {fontWeight: 'normal', fontSize: fontSizes.md}
 		}),
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return buttonVariables[props.size]();
 			}
 
@@ -56,10 +36,7 @@ export const customizeMantineInputBase = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG as MantineSize
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[props.size]();
 			}
 
@@ -76,10 +53,7 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[props.size]();
 			}
 
@@ -96,10 +70,7 @@ export const customizeMantinePillsInput = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[props.size]();
 			}
 
@@ -117,10 +88,7 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 			radius: BREAK_POINTS.MD
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size as string)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size as string)) {
 				return actionIconVariables[props.size]();
 			}
 
@@ -144,10 +112,7 @@ export const customizeMantineDatePicker = (): MantineThemeComponent =>
 			size: BREAK_POINTS.SM as MantineSize
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[BREAK_POINTS.LG]();
 			}
 
@@ -164,11 +129,7 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 			size: MODAL_SIZE.MD
 		},
 		vars: (_, props) => {
-			const sizeVars =
-				props.size &&
-				Object.values(MODAL_SIZE).includes(props.size as Size)
-					? modalVariables[props.size]()
-					: {};
+			const sizeVars = props.size && Object.values(MODAL_SIZE).includes(props.size as Size) ? modalVariables[props.size]() : {};
 
 			return {
 				root: {},

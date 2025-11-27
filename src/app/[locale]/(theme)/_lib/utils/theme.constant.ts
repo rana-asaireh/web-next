@@ -1,10 +1,4 @@
-import {
-	BREAK_POINTS,
-	IItemVars,
-	IVars,
-	IInputVars,
-	createColorShade
-} from '@bloovo/web-core/theme';
+import {BREAK_POINTS, IItemVars, IVars, IInputVars, createColorShade} from '@bloovo/web-core/theme';
 import {MODAL_SIZE} from '@bloovo/web-core/ui';
 import {MantineColorsTuple} from '@mantine/core';
 

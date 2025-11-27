@@ -1,9 +1,4 @@
-import {
-	IPermission,
-	IGroupViewModel,
-	IUsePermissionContentOptions,
-	IUsePermissionContentResult
-} from '@settings/_lib/models/permissions.interface';
+import {IPermission, IGroupViewModel, IUsePermissionContentOptions, IUsePermissionContentResult} from '@settings/_lib/models/permissions.interface';
 
 /**
  * Derives render-ready permission group view models and bulk toggle handlers.
@@ -43,18 +38,12 @@ import {
  * // Render groups and wire up group.onToggleGroup()
  * ```
  */
-export const usePermissionContent = ({
-	getGroupedPermissions,
-	selectedPermissions,
-	onChangeSelected
-}: IUsePermissionContentOptions): IUsePermissionContentResult => {
+export const usePermissionContent = ({getGroupedPermissions, selectedPermissions, onChangeSelected}: IUsePermissionContentOptions): IUsePermissionContentResult => {
 	/**
 	 * Returns true if every id in `groupPermissionIds` exists in `selectedPermissions`.
 	 */
 	const checkIsAllSelected = (groupPermissionIds: string[]) => {
-		return groupPermissionIds.every(
-			(id: string) => selectedPermissions?.includes(id) ?? false
-		);
+		return groupPermissionIds.every((id: string) => selectedPermissions?.includes(id) ?? false);
 	};
 
 	/**
@@ -62,19 +51,11 @@ export const usePermissionContent = ({
 	 * When all are selected, it removes them; otherwise it adds them all.
 	 * Emits the updated ids via `onChangeSelected`.
 	 */
-	const onToggleGroup = ({
-		groupPermissionIds,
-		isAllSelected
-	}: {
-		groupPermissionIds: string[];
-		isAllSelected: boolean;
-	}) => {
+	const onToggleGroup = ({groupPermissionIds, isAllSelected}: {groupPermissionIds: string[]; isAllSelected: boolean}) => {
 		const currentSelected = new Set(selectedPermissions ?? []);
 
 		if (isAllSelected) {
-			groupPermissionIds.forEach((id: string) =>
-				currentSelected.delete(id)
-			);
+			groupPermissionIds.forEach((id: string) => currentSelected.delete(id));
 		} else {
 			groupPermissionIds.forEach((id: string) => currentSelected.add(id));
 		}
@@ -85,20 +66,16 @@ export const usePermissionContent = ({
 	/**
 	 * Maps raw permission entries into `IGroupViewModel` with toggle handlers.
 	 */
-	const mapEntriesToGroups = (
-		entries: Array<[string, IPermission[]]>
-	): IGroupViewModel[] => {
+	const mapEntriesToGroups = (entries: Array<[string, IPermission[]]>): IGroupViewModel[] => {
 		return entries.map(([groupName, perms]) => {
-			const groupPermissionIds =
-				perms.map((permission) => permission._id) || [];
+			const groupPermissionIds = perms.map((permission) => permission._id) || [];
 			const isAllSelected = checkIsAllSelected(groupPermissionIds);
 
 			return {
 				groupName,
 				perms,
 				isAllSelected,
-				onToggleGroup: () =>
-					onToggleGroup({groupPermissionIds, isAllSelected})
+				onToggleGroup: () => onToggleGroup({groupPermissionIds, isAllSelected})
 			};
 		});
 	};
@@ -107,9 +84,7 @@ export const usePermissionContent = ({
 	 * Produces the permission groups (with toggle handlers) for a given category.
 	 */
 	const getGroupsForCategory = (categoryKey: string): IGroupViewModel[] => {
-		const entries = Object.entries(
-			getGroupedPermissions[categoryKey] || {}
-		) as Array<[string, IPermission[]]>;
+		const entries = Object.entries(getGroupedPermissions[categoryKey] || {}) as Array<[string, IPermission[]]>;
 
 		return mapEntriesToGroups(entries);
 	};

@@ -1,8 +1,4 @@
-import {
-	FILE_INPUT_TYPE,
-	FILE_UPLOAD_CATEGORY,
-	INPUT_TYPE
-} from '@bloovo/web-core/constants';
+import {FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {MIME_TYPES} from '@mantine/dropzone';
@@ -15,15 +11,7 @@ import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 // -------------------------------------
 // BASE DEFAULT LOOKUP SCHEMA
 // -------------------------------------
-export const getDefaultLookupSchemaBaseForm = ({
-	t,
-	lookupType,
-	hint
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-	hint?: string;
-}): InputSchema[] => [
+export const getDefaultLookupSchemaBaseForm = ({t, lookupType, hint}: {t: ITranslateFunction; lookupType?: LookupsType; hint?: string}): InputSchema[] => [
 	{
 		name: `translations.AR.${lookupType}`,
 		valuePath: `translations.AR.${lookupType}`,
@@ -49,15 +37,7 @@ export const getDefaultLookupSchemaBaseForm = ({
 // -------------------------------------
 
 // Experience Level (adds range fields)
-export const getExperienceLevelSchema = ({
-	t,
-	lookupType,
-	hint
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-	hint?: string;
-}): InputSchema[] => [
+export const getExperienceLevelSchema = ({t, lookupType, hint}: {t: ITranslateFunction; lookupType?: LookupsType; hint?: string}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({
 		t,
 		lookupType,
@@ -102,11 +82,7 @@ export const getExperienceLevelSchema = ({
 ];
 
 // Age Groups (min/max values)
-export const getAgeGroupSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => [
+export const getAgeGroupSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		name: 'min',
 		label: t('min'),
@@ -146,13 +122,7 @@ export const getAgeGroupSchema = ({
 ];
 
 // Job Post Sectors (adds icon upload)
-export const getJobPostSectorsSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] => [
+export const getJobPostSectorsSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
@@ -160,25 +130,14 @@ export const getJobPostSectorsSchema = ({
 		inputType: INPUT_TYPE.FILE_UPLOAD,
 		fileInputType: FILE_INPUT_TYPE.DROPZONE,
 		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
-		accept: [
-			MIME_TYPES.jpeg,
-			MIME_TYPES.png,
-			MIME_TYPES.webp,
-			MIME_TYPES.avif
-		],
+		accept: [MIME_TYPES.jpeg, MIME_TYPES.png, MIME_TYPES.webp, MIME_TYPES.avif],
 		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
 		multiple: false,
 		fileApiConfig: FILE_API_CONFIG
 	}
 ];
 
-export const getBenefitsSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] => [
+export const getBenefitsSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
@@ -186,12 +145,7 @@ export const getBenefitsSchema = ({
 		inputType: INPUT_TYPE.FILE_UPLOAD,
 		fileInputType: FILE_INPUT_TYPE.DROPZONE,
 		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
-		accept: [
-			MIME_TYPES.jpeg,
-			MIME_TYPES.png,
-			MIME_TYPES.webp,
-			MIME_TYPES.avif
-		],
+		accept: [MIME_TYPES.jpeg, MIME_TYPES.png, MIME_TYPES.webp, MIME_TYPES.avif],
 		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
 		multiple: false,
 		fileApiConfig: FILE_API_CONFIG
@@ -199,15 +153,7 @@ export const getBenefitsSchema = ({
 ];
 
 // Hospitals (adds contact details, map toggle)
-export const getHospitalsSchema = ({
-	t,
-	lookupType,
-	ccStackholdersOptions
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-	ccStackholdersOptions?: string[];
-}): InputSchema[] => [
+export const getHospitalsSchema = ({t, lookupType, ccStackholdersOptions}: {t: ITranslateFunction; lookupType?: LookupsType; ccStackholdersOptions?: string[]}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'email',
@@ -260,11 +206,7 @@ export const getHospitalsSchema = ({
 ];
 
 // Locations (simplified, with address + map toggle)
-export const getLocationsSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => [
+export const getLocationsSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		name: 'name',
 		label: t('name'),
@@ -291,13 +233,7 @@ export const getLocationsSchema = ({
 ];
 
 // Job Post Company (adds icon upload)
-export const getJobPostCompanySchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] => [
+export const getJobPostCompanySchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'logo',
@@ -305,12 +241,7 @@ export const getJobPostCompanySchema = ({
 		inputType: INPUT_TYPE.FILE_UPLOAD,
 		fileInputType: FILE_INPUT_TYPE.DROPZONE,
 		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
-		accept: [
-			MIME_TYPES.jpeg,
-			MIME_TYPES.png,
-			MIME_TYPES.webp,
-			MIME_TYPES.avif
-		],
+		accept: [MIME_TYPES.jpeg, MIME_TYPES.png, MIME_TYPES.webp, MIME_TYPES.avif],
 		dropzoneProps: {maxSize: 5, deleteOnSubmit: true},
 		multiple: false,
 		fileApiConfig: FILE_API_CONFIG,
@@ -350,11 +281,7 @@ export const getJobPostCompanySchema = ({
 	}
 ];
 
-export const getRejectionReasonsSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => [
+export const getRejectionReasonsSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		name: `translations.AR.name`,
 		valuePath: `translations.AR.name`,
@@ -373,13 +300,7 @@ export const getRejectionReasonsSchema = ({
 	}
 ];
 
-export const getCountriesSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType?: LookupsType;
-}): InputSchema[] => [
+export const getCountriesSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({
 		t,
 		lookupType

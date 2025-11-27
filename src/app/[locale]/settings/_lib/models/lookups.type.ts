@@ -10,13 +10,7 @@ type BaseLookupFormProps = {
 	selectedItemId?: string;
 	t: ITranslateFunction;
 	close: () => void;
-	formInputsSchema: ({
-		t,
-		lookupType
-	}: {
-		t: ITranslateFunction;
-		lookupType: LookupsType;
-	}) => InputSchema[];
+	formInputsSchema: ({t, lookupType}: {t: ITranslateFunction; lookupType: LookupsType}) => InputSchema[];
 	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 };
 

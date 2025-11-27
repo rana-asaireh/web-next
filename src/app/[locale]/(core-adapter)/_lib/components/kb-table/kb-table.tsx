@@ -6,13 +6,7 @@ import css from './styles/kb-table.module.css';
 
 type KbTableProps = React.ComponentProps<typeof KbTableCore>;
 
-export const KbTable = ({
-	striped = true,
-	stripedColor = 'body',
-	horizontalSpacing = 'md',
-	verticalSpacing = 'sm',
-	...restProps
-}: KbTableProps): React.ReactElement => {
+export const KbTable = ({striped = true, stripedColor = 'body', horizontalSpacing = 'md', verticalSpacing = 'sm', ...restProps}: KbTableProps): React.ReactElement => {
 	return (
 		<KbTableCore
 			withColumnBorders={false}

@@ -1,10 +1,7 @@
 'use client';
 
 import {useCallback} from 'react';
-import {
-	IExportableField,
-	IUseExportableFieldActionsReturn
-} from '@settings/_lib/models/exportable-fields.interface';
+import {IExportableField, IUseExportableFieldActionsReturn} from '@settings/_lib/models/exportable-fields.interface';
 
 /**
  * @description
@@ -30,11 +27,7 @@ export const useExportableFieldActions = ({
 	 * Normalizes the list order after any change.
 	 * Ensures `order` always starts from 1 and increments correctly.
 	 */
-	const reorderFieldsList = useCallback(
-		(list: IExportableField[]) =>
-			list.map((item, index) => ({...item, order: index + 1})),
-		[]
-	);
+	const reorderFieldsList = useCallback((list: IExportableField[]) => list.map((item, index) => ({...item, order: index + 1})), []);
 
 	/**
 	 * Main movement logic
