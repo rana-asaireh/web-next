@@ -1,5 +1,3 @@
-'use client';
-
 import {useLocale, useTranslations} from 'next-intl';
 import {IBannedCandidate, IBannedCandidateList, IBannedCandidateListItem} from '@settings/_lib/models/banned-candidates-interface';
 import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
@@ -8,14 +6,13 @@ import {useSearchParams} from 'next/navigation';
 import {IKbTableBodyRow, KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
-
 import {useDisclosure} from '@mantine/hooks';
 import React, {useState} from 'react';
 import {formatDate, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
-import {Box} from '@mantine/core';
+import {Flex} from '@mantine/core';
 
 export const useBannedCandidates = (): IBannedCandidate => {
 	const t = useTranslations('banned_candidate');
@@ -83,7 +80,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 			{
 				key: 'actions',
 				value: (
-					<Box maw={90}>
+					<Flex gap="xs">
 						<KbListSecondaryCardActions
 							item={{
 								...item,
@@ -109,7 +106,7 @@ export const useBannedCandidates = (): IBannedCandidate => {
 							}
 							onClickEditButton={() => handleEdit(item)}
 						/>
-					</Box>
+					</Flex>
 				)
 			}
 		];
