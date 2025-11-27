@@ -9,7 +9,8 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
-	PillsInput
+	PillsInput,
+	Textarea
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
@@ -18,7 +19,8 @@ import {
 	fontSizes,
 	inputVariables,
 	modalVariables,
-	radiusValues
+	radiusValues,
+	textareaVariables
 } from './theme.constant';
 import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
@@ -191,5 +193,22 @@ export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 			error: {
 				fontSize: fontSizes.xs
 			}
+		}
+	});
+
+export const customizeMantineTextarea = (): MantineThemeComponent =>
+	Textarea.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (
+				props.size &&
+				Object.values(BREAK_POINTS).includes(props.size)
+			) {
+				return textareaVariables[props.size]();
+			}
+
+			return {wrapper: {}};
 		}
 	});
