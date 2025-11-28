@@ -702,6 +702,17 @@
                     "name": "Job Vacancy Requisition"
                 }
             }
-		}
+		},
+        {
+            "key": "granted-users",
+            "translations": {
+                "AR": {
+                    "name": "المستخدمين الممنوحين"
+                },
+                "EN": {
+                    "name": "Granted Users"
+                }
+            }
+        }
 	]
 }
