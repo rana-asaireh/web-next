@@ -88,8 +88,10 @@ export const getSettingsSideMenuLinks = ({
 					},
 					{
 						label: t('granted_delegation'),
-						route: USERS_SETTINGS_ROUTES.GRANTED_USERS,
-						routesToActivate: [],
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.GRANTED_USERS
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS],
 						...SETTINGS_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage(
 							{
 								websiteSettings
