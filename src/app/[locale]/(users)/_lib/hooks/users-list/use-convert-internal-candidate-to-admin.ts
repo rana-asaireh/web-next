@@ -42,9 +42,13 @@ export const useConvertInternalCandidateToAdmin = ({
 		if (cancelled) return;
 		setIsInternalCandidate(!!isInternalCandidate);
 		if (isInternalCandidate) {
-			methods.setValue('convert_internal_candidate', true, {
-				shouldValidate: false
-			});
+			methods.setValue(
+				'convert_internal_candidate',
+				['convert_internal_candidate'],
+				{
+					shouldValidate: false
+				}
+			);
 		}
 	};
 

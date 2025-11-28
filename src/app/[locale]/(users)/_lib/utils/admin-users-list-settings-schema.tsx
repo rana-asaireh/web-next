@@ -147,11 +147,13 @@ export const getAdminUsersListFilterSettingsSchema = ({
 export const getAdminUserModalBaseSchema = ({
 	t,
 	isEditMode,
-	isSiteManager
+	isSiteManager,
+	isInternalCandidate
 }: {
 	t: ITranslateFunction;
 	isEditMode?: boolean;
 	isSiteManager?: boolean;
+	isInternalCandidate?: boolean;
 }): InputSchema[] => {
 	type IOptionItem = {_id: string; name?: string};
 	const base: InputSchema[] = [
@@ -171,6 +173,29 @@ export const getAdminUserModalBaseSchema = ({
 			validations: [{rule: 'required'}],
 			columnsSpan: {base: 12, md: 6}
 		},
+		// Conditionally show convert to admin checkbox above email field (only on create, not edit)
+		...(isInternalCandidate && !isEditMode
+			? [
+				{
+					inputType: INPUT_TYPE.TEXT,
+					name: 'convert_internal_candidate_label',
+					label: 'heloo 11',
+					columnsSpan: 6
+				},
+				{
+					inputType: INPUT_TYPE.CHECKBOX,
+					name: 'convert_internal_candidate',
+					options: [
+						{
+							id: 'convert_internal_candidate',
+							label: t('convert_to_admin'),
+							value: 'convert_internal_candidate'
+						}
+					],
+					columnsSpan: 6
+				}
+			]
+			: []),
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'email',
@@ -178,6 +203,12 @@ export const getAdminUserModalBaseSchema = ({
 			placeholder: t('modal_enter_placeholder'),
 			disabled: !!isEditMode,
 			validations: [{rule: 'required'}, {rule: 'email'}]
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'email_label',
+			label: 'hello there ',
+			columnsSpan: 6
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
@@ -268,16 +299,6 @@ export const getAdminUsersHiringManagerConfigSchema = ({
 		columnsSpan: 6
 	}
 ];
-
-export const getAdminUsersConvertToAdminSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => ({
-	inputType: INPUT_TYPE.SWITCH,
-	name: 'convert_internal_candidate',
-	label: t('convert_to_admin')
-});
 
 export const getAdminUsersDelegationToggleSchema = ({
 	t

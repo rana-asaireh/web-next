@@ -50,7 +50,7 @@ export interface IUserModalFormValues {
 	admin_org_structures?: string[];
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
-	convert_internal_candidate?: boolean;
+	convert_internal_candidate?: string[];
 	is_delegated?: boolean;
 	delegation_roles?: string[];
 	delegation_delegatee?: string;
@@ -82,7 +82,6 @@ export interface IUseSubmitAdminUserModalReturn {
 	methods: UseFormReturn<IUserModalFormValues>;
 	baseSchema: InputSchema[];
 	hiringManagerSchema: InputSchema[];
-	convertToAdminSchema: InputSchema;
 	delegationSchema: InputSchema;
 	delegationFormSchema: InputSchema[];
 	delegationRolesKey: string;

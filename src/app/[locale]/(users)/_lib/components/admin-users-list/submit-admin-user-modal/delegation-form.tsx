@@ -1,3 +1,4 @@
+// delegation-form.tsx (unchanged, uses props)
 import {Flex, Grid, Text} from '@mantine/core';
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
@@ -16,8 +17,9 @@ export const DelegationForm = ({
 		!isDelegated ||
 		!delegationFormSchema ||
 		delegationFormSchema.length === 0
-	)
+	) {
 		return null;
+	}
 
 	const getFieldKey = (fieldName: string) => {
 		if (fieldName === 'delegation_roles') {

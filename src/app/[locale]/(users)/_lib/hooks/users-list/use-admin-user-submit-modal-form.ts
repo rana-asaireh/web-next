@@ -7,7 +7,6 @@ import {
 } from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
 import dayjs from 'dayjs';
 import {
-	getAdminUsersConvertToAdminSchema,
 	getAdminUsersDelegationFormSchema,
 	getAdminUsersDelegationToggleSchema,
 	getAdminUsersHiringManagerConfigSchema,
@@ -20,13 +19,11 @@ export const useAdminUserSubmitModalForm =
 		const t = useTranslations('users_list');
 		const baseSchema = getAdminUserModalBaseSchema({t});
 		const hiringManagerSchema = getAdminUsersHiringManagerConfigSchema({t});
-		const convertToAdminSchema = getAdminUsersConvertToAdminSchema({t});
 		const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
 
 		const methods = useZodForm<IUserModalFormValues>({
 			inputSchema: [
 				...baseSchema,
-				convertToAdminSchema,
 				...hiringManagerSchema,
 				delegationToggleSchema,
 				...getAdminUsersDelegationFormSchema({
