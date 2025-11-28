@@ -13,7 +13,7 @@ import {FieldValues} from 'react-hook-form';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseEditGrantedUsersReturn} from '@users/_lib/models/granted-users.interface';
 
 /**
@@ -79,7 +79,7 @@ export const useEditGrantedUsers = ({
 
 			try {
 				await kbFetch<IAdminUserData>(
-					USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}),
+					ADMIN_USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}),
 					{
 						method: 'PUT',
 						payload: generateUserDelegationPayload(formData)
@@ -87,7 +87,7 @@ export const useEditGrantedUsers = ({
 				);
 
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [USERS_APIS.GET_USERS_LIST]
+					keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
 				});
 
 				closeEditGrantedUsersModal();

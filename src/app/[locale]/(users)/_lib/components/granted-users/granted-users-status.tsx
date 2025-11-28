@@ -1,5 +1,5 @@
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {Box} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useTranslations} from 'next-intl';
@@ -15,7 +15,7 @@ const GrantedUsersStatus = (): React.ReactNode => {
 	return (
 		<Box w={{base: '100%', md: 'auto'}}>
 			<DropdownStatusSearch
-				revalidateApiKey={USERS_APIS.GET_USERS_LIST}
+				revalidateApiKey={ADMIN_USERS_APIS.GET_USERS_LIST}
 				name="filter"
 				options={getDefaultOptions({t})}
 			/>

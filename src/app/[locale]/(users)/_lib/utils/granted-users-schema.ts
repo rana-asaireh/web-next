@@ -1,5 +1,5 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {getFieldTranslation, getDataTranslation} from '@bloovo/web-core/utils';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
@@ -20,7 +20,7 @@ export const getGrantedUsersFilterSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: USERS_APIS.GET_USERS_ROLES
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
@@ -39,7 +39,7 @@ export const getGrantedUsersFilterSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: USERS_APIS.GET_ORG_STRUCTURES
+				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
@@ -89,7 +89,7 @@ export const getGrantedUsersEditSchema = ({
 				}));
 			},
 			dropdownConfig: {
-				api: USERS_APIS.GET_USERS_ROLES
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES
 			}
 		},
 		{

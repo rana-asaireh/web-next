@@ -1,5 +1,5 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {useSearchParams} from 'next/navigation';
 import {
 	IGrantedUsersListResponse,
@@ -19,7 +19,7 @@ export const useGrantedUsers = (): IUseGrantedUsers => {
 		error: grantedUsersListError,
 		isLoading: isLoadingGrantedUsersList
 	} = useKbFetch<IGrantedUsersListResponse>({
-		url: `${USERS_APIS.GET_USERS_LIST}?${queryString}`
+		url: `${ADMIN_USERS_APIS.GET_USERS_LIST}?${queryString}`
 	});
 
 	return {
