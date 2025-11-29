@@ -1,9 +1,5 @@
 import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbTableBodyRow,
-	IKbListCardItem
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbTableBodyRow, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
@@ -39,33 +35,9 @@ export interface IUseDictionary {
 	dictionaryData: IDictionaries | undefined;
 	errorDictionary: Errors | null;
 	isLoadingSyncDictionary: boolean;
-	addTranslationDictionaryItem: ({
-		fieldData,
-		closeAddDictionaryModal
-	}: {
-		fieldData: FieldValues;
-		closeAddDictionaryModal: () => void;
-	}) => Promise<void>;
-	editTranslationDictionaryItem: ({
-		fieldData,
-		id,
-		closeEditDictionaryModal
-	}: {
-		fieldData: FieldValues;
-		id: string;
-		closeEditDictionaryModal: () => void;
-	}) => Promise<void>;
-	deleteTranslationDictionaryItem: ({
-		id,
-		closeDeleteDictionaryModal
-	}: {
-		id: string;
-		closeDeleteDictionaryModal: () => void;
-	}) => Promise<void>;
-	getDictionaryTableBodyData: ({
-		data
-	}: {
-		data: IDictionary[];
-	}) => IKbTableBodyRow;
+	addTranslationDictionaryItem: ({fieldData, closeAddDictionaryModal}: {fieldData: FieldValues; closeAddDictionaryModal: () => void}) => Promise<void>;
+	editTranslationDictionaryItem: ({fieldData, id, closeEditDictionaryModal}: {fieldData: FieldValues; id: string; closeEditDictionaryModal: () => void}) => Promise<void>;
+	deleteTranslationDictionaryItem: ({id, closeDeleteDictionaryModal}: {id: string; closeDeleteDictionaryModal: () => void}) => Promise<void>;
+	getDictionaryTableBodyData: ({data}: {data: IDictionary[]}) => IKbTableBodyRow;
 	syncTranslation: () => Promise<void>;
 }

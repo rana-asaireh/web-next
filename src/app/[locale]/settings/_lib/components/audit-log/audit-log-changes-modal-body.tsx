@@ -6,10 +6,7 @@ import AuditLogChangesModalContent from './audit-log-changes-modal-content';
 import AuditLogChangesSkeleton from './audit-log-changes-skeleton';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
-const AuditLogChangesModalBody: React.FC<IAuditLogChangesBodyProps> = ({
-	isLoading,
-	modelChanges
-}) => {
+const AuditLogChangesModalBody: React.FC<IAuditLogChangesBodyProps> = ({isLoading, modelChanges}) => {
 	if (isLoading) {
 		return <AuditLogChangesSkeleton />;
 	}

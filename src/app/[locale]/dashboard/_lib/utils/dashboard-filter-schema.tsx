@@ -9,11 +9,7 @@ import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 
-export const getDashboardReportButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbButton => {
+export const getDashboardReportButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('export'),
 		fullWidth: false,
@@ -24,25 +20,13 @@ export const getDashboardReportButtonSchema = ({
 
 const filterCounterIcon = ({count}: {count: number}): React.ReactElement => {
 	return (
-		<ThemeIcon
-			c={infoColorsArray[6]}
-			bg="white"
-			radius="lg"
-			size={20}
-			variant="filled"
-		>
+		<ThemeIcon c={infoColorsArray[6]} bg="white" radius="lg" size={20} variant="filled">
 			<Text fz="sm">{count}</Text>
 		</ThemeIcon>
 	);
 };
 
-export const getDashboardFilterButtonSchema = ({
-	t,
-	count
-}: {
-	t: ITranslateFunction;
-	count: number;
-}): IKbButton => {
+export const getDashboardFilterButtonSchema = ({t, count}: {t: ITranslateFunction; count: number}): IKbButton => {
 	return {
 		label: t('filter'),
 		fullWidth: false,
@@ -52,13 +36,7 @@ export const getDashboardFilterButtonSchema = ({
 };
 const todayDate = dayjs(new Date()).utc(true).toDate();
 
-export const getDashboardFilterFormBaseSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): InputSchema[] => {
+export const getDashboardFilterFormBaseSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): InputSchema[] => {
 	return [
 		{
 			name: 'date',
@@ -138,13 +116,7 @@ export const getDashboardFilterFormBaseSchema = ({
 		}
 	];
 };
-export const getDashboardFilterFormSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): InputSchema[] => {
+export const getDashboardFilterFormSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): InputSchema[] => {
 	return [
 		...getDashboardFilterFormBaseSchema({t, lookupType}),
 		{
@@ -161,13 +133,7 @@ export const getDashboardFilterFormSchema = ({
 		}
 	];
 };
-export const getAdminDashboardFilterFormSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): InputSchema[] => {
+export const getAdminDashboardFilterFormSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): InputSchema[] => {
 	return [
 		...getDashboardFilterFormBaseSchema({
 			t,

@@ -4,22 +4,12 @@ import {useLocale} from 'next-intl';
 import {ILanguages, ISkill} from '@jobs/_lib/models/job-doc';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {
-	IApplicantContactInformation,
-	IApplicantData,
-	IUserProfilePictureData
-} from '../models/applicant-data.interface';
+import {IApplicantContactInformation, IApplicantData, IUserProfilePictureData} from '../models/applicant-data.interface';
 import {mutate} from 'swr';
 import {IJobseeker} from '../models/user.interface';
 import {getStreamableFileUrl, getValidVideoUrl} from '@bloovo/web-core/utils';
 
-export const useApplicantData = ({
-	applicantId,
-	jobseeker
-}: {
-	applicantId: string;
-	jobseeker?: IJobseeker;
-}): IApplicantData => {
+export const useApplicantData = ({applicantId, jobseeker}: {applicantId: string; jobseeker?: IJobseeker}): IApplicantData => {
 	const locale = useLocale();
 	const {deleted, email, fullName, sequentialId} = jobseeker || {};
 	const {data, isLoading} = useKbFetch<{data: IApplicant} | undefined>({
@@ -27,18 +17,15 @@ export const useApplicantData = ({
 		shouldHitApi: !!applicantId && !deleted
 	});
 	const applicantData = data?.data;
-	const [profilePictureData, setProfilePictureData] =
-		useState<IUserProfilePictureData>();
+	const [profilePictureData, setProfilePictureData] = useState<IUserProfilePictureData>();
 
-	const [applicantProfileVideo, setApplicantProfileVideo] =
-		useState<string>();
+	const [applicantProfileVideo, setApplicantProfileVideo] = useState<string>();
 	const [profileImageOverlayData, setProfileImageOverlayData] = useState<{
 		fullName: string | undefined;
 		jobTitle: string | undefined;
 		refId: number | undefined;
 	}>();
-	const [applicantContactInformation, setApplicantContactInformation] =
-		useState<IApplicantContactInformation>();
+	const [applicantContactInformation, setApplicantContactInformation] = useState<IApplicantContactInformation>();
 	const [applicantOtherInformation, setApplicantOtherInformation] = useState<{
 		lastLoginDate: string | undefined;
 		createdAt: string | undefined;
@@ -59,7 +46,8 @@ export const useApplicantData = ({
 			}));
 			const profilePictureId = applicantData?.profilePicture?._id;
 			const url = getStreamableFileUrl({
-				id: profilePictureId
+				id: profilePictureId,
+				isServerSide: true
 			});
 			setProfilePictureData((prevState) => ({
 				...prevState,

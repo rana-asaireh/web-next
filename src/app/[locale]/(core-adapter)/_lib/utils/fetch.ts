@@ -7,15 +7,7 @@
  * @returns A promise that resolves with the JSON response from the API.
  * @throws Will throw an error if the fetch request fails or if the response cannot be parsed as JSON.
  */
-export const fetchServerApi = async <T>({
-	url,
-	options = {},
-	baseApi = process.env.NEXT_PUBLIC_API_SERVER
-}: {
-	url: string;
-	options?: RequestInit;
-	baseApi?: string;
-}): Promise<T> => {
+export const fetchServerApi = async <T>({url, options = {}, baseApi = process.env.NEXT_PUBLIC_INTERNAL_API_SERVER}: {url: string; options?: RequestInit; baseApi?: string}): Promise<T> => {
 	try {
 		const baseOptions: RequestInit = {
 			headers: {

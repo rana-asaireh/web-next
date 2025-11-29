@@ -34,9 +34,7 @@ export interface IJobseekerUserData extends IUserData {
 	confirmation_date: string;
 	is_user_switched: boolean;
 }
-export interface IAdminUserData
-	extends IUserData,
-		Omit<IKbListCardItem, 'type'> {
+export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type'> {
 	phone_number: string;
 	full_name: string;
 	admin_org_structures: IRole[];
@@ -88,19 +86,7 @@ export interface IRole {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserLightData
-	extends Pick<
-		IUserData,
-		| '_id'
-		| 'email'
-		| 'first_name'
-		| 'last_name'
-		| 'full_name'
-		| 'profile_picture'
-		| 'type'
-		| 'accessToken'
-		| 'refreshToken'
-	> {
+export interface IUserLightData extends Pick<IUserData, '_id' | 'email' | 'first_name' | 'last_name' | 'full_name' | 'profile_picture' | 'type' | 'accessToken' | 'refreshToken'> {
 	completed?: boolean;
 	rememberMe?: boolean;
 }

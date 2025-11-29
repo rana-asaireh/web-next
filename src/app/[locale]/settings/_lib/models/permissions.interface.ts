@@ -26,9 +26,7 @@ export interface IPermissionContentProps {
 	permissions: IPermissionCategory[];
 	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
-	handleCheckboxChange: (
-		val: React.SetStateAction<{value: string[]}>
-	) => void;
+	handleCheckboxChange: (val: React.SetStateAction<{value: string[]}>) => void;
 	t: (key: string) => string;
 	disabled?: boolean;
 }
@@ -36,9 +34,7 @@ export interface IPermissionContentProps {
 export interface IPermissionsFormProps {
 	form: ReturnType<typeof usePermissionsForm>['form'];
 	permissions: IPermissionCategory[];
-	getGroupedPermissions:
-		| Record<string, Record<string, IPermission[]>>
-		| undefined;
+	getGroupedPermissions: Record<string, Record<string, IPermission[]>> | undefined;
 	isLoading: boolean;
 	isUpdate?: boolean;
 	id?: string;

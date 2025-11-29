@@ -1,10 +1,7 @@
 'use client';
 
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
-import {
-	ILookupListWrapperProps,
-	ILookup
-} from '@settings/_lib/models/lookups.interface';
+import {ILookupListWrapperProps, ILookup} from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/components/lookups/hooks/use-lookup-list-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import DraggableLookupsList from '../draggable-lookups-list/draggable-lookups-list';
@@ -21,15 +18,7 @@ const ExperienceLevelsListWrapper = ({
 	onClickDeleteButton,
 	onReorder
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {
-		data,
-		url,
-		isLoading,
-		lookupDocsList,
-		items,
-		setItems,
-		buildLookupItemSchema
-	} = useLookupListWrapper({
+	const {data, url, isLoading, lookupDocsList, items, setItems, buildLookupItemSchema} = useLookupListWrapper({
 		searchParams,
 		icon,
 		requiredPermissions,
@@ -39,13 +28,7 @@ const ExperienceLevelsListWrapper = ({
 		onClickDeleteButton
 	});
 
-	const onHandleReorder = ({
-		newItems,
-		originalItems
-	}: {
-		newItems: ILookup[];
-		originalItems: ILookup[];
-	}) => {
+	const onHandleReorder = ({newItems, originalItems}: {newItems: ILookup[]; originalItems: ILookup[]}) => {
 		setItems(newItems);
 		if (onReorder)
 			onReorder({
@@ -67,22 +50,9 @@ const ExperienceLevelsListWrapper = ({
 				keysToRevalidate: [url as string]
 			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
-			headerSecondaryChildren={
-				<LookupsListHeader
-					t={t}
-					onClickAddButton={onClickAddButton}
-					revalidateApiKey={url as string}
-					requiredPermissions={requiredPermissions}
-				/>
-			}
+			headerSecondaryChildren={<LookupsListHeader t={t} onClickAddButton={onClickAddButton} revalidateApiKey={url as string} requiredPermissions={requiredPermissions} />}
 		>
-			<DraggableLookupsList
-				isLoading={isLoading}
-				items={items}
-				lookupDocsList={lookupDocsList}
-				buildLookupItemSchema={buildLookupItemSchema}
-				onHandleReorder={onHandleReorder}
-			/>
+			<DraggableLookupsList isLoading={isLoading} items={items} lookupDocsList={lookupDocsList} buildLookupItemSchema={buildLookupItemSchema} onHandleReorder={onHandleReorder} />
 		</KbPrimaryListLayout>
 	);
 };

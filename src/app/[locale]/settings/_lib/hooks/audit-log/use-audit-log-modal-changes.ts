@@ -1,14 +1,11 @@
 import {useCallback, useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {downloadFile} from '@bloovo/web-core/utils';
+import {downloadFile, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
-import {
-	IAuditLog,
-	IUseAuditLogModalChanges
-} from '@settings/_lib/models/audit-log.interface';
-import {AUDIT_ACTION_TYPE} from '@/app/[locale]/settings/_lib/utils/audit-log/audit-log-schema';
-import {getStreamableFileUrl} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {IAuditLog, IUseAuditLogModalChanges} from '@settings/_lib/models/audit-log.interface';
+import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log/audit-log-schema';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 /**
  * Manages audit log change viewing behavior, including modal state and conditional
@@ -18,9 +15,7 @@ import {getStreamableFileUrl} from '@/app/[locale]/(core-adapter)/_lib/utils/gen
  * @returns IUseAuditLogModalChanges with modal controls, selected log, loading state, and view handler.
  */
 export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
-	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(
-		null
-	);
+	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(null);
 	const [opened, {open, close}] = useDisclosure(false);
 
 	/** Opens the changes modal and sets the selected log. */
@@ -42,7 +37,10 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	 */
 	const handleExportFile = async (auditLog: IAuditLog) => {
 		if (auditLog.report_file) {
-			const fileUrl = getStreamableFileUrl({id: auditLog.report_file});
+			const fileUrl = getStreamableFileUrl({
+				id: auditLog.report_file,
+				fileApiConfig: FILE_API_CONFIG
+			});
 			if (fileUrl) {
 				await downloadFile({
 					fileUrl,
@@ -67,13 +65,8 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	}, []);
 
 	// Fetch audit log with changes when modal opens (except for EXPORT operations)
-	const shouldFetch =
-		opened &&
-		selectedAuditLog &&
-		selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT;
-	const url = shouldFetch
-		? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOG_BY_ID(selectedAuditLog._id)}`
-		: '';
+	const shouldFetch = opened && selectedAuditLog && selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT;
+	const url = shouldFetch ? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOG_BY_ID(selectedAuditLog._id)}` : '';
 
 	const {data: auditLogWithChanges, isLoading} = useKbFetch<IAuditLog>({
 		url,
@@ -81,10 +74,7 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	});
 
 	// For EXPORT operations, use the original audit log data
-	const finalAuditLog =
-		selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT
-			? selectedAuditLog
-			: auditLogWithChanges;
+	const finalAuditLog = selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT ? selectedAuditLog : auditLogWithChanges;
 
 	return {
 		selectedAuditLog,

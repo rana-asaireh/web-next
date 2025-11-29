@@ -23,19 +23,9 @@ import {IKbButton, KbButton} from '@bloovo/web-core/ui';
  * />
  * ```
  */
-export const KbSubmitFormButton = ({
-	wrapperSchema,
-	buttonSchema
-}: {
-	wrapperSchema?: BoxProps;
-	buttonSchema: IKbButton;
-}): ReactNode => {
+export const KbSubmitFormButton = ({wrapperSchema, buttonSchema}: {wrapperSchema?: BoxProps; buttonSchema: IKbButton}): ReactNode => {
 	return (
-		<Box
-			w={{xs: '100%', md: '20%'}}
-			maw={{xs: '100%', md: '200px'}}
-			{...wrapperSchema}
-		>
+		<Box w={{base: '100%', md: '20%'}} maw={{base: '100%', md: '150px'}} {...wrapperSchema}>
 			<KbButton schema={buttonSchema} />
 		</Box>
 	);

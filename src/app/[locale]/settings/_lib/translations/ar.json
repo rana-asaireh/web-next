@@ -794,7 +794,8 @@
 		"jobApplication_can_manage_on_hold": "إدارة طلبات التوظيف المعلّقة",
 		"jobPost_cancel_job_during_approval": "إلغاء الوظيفة أثناء الموافقة",
 		"jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
-		"jobOffer_show_selected_documents":"عرض المستندات المختارة في العرض الوظيفي"
+		"jobOffer_show_selected_documents":"عرض المستندات المختارة في العرض الوظيفي",
+		"jobOffer_show_hiring_process_documents_under_offer":"عرض مستندات التوظيف أسفل العرض الوظيفي"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -1154,5 +1155,58 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
-    }
+	},
+	"job_vacancy_requisition": {
+		"job_vacancy_requisition": "طلب شاغر وظيفي",
+		"org_structure_based": "الهيكل التنظيمي",
+		"fixed_based": "هيكل ثابت",
+		"job_requisition_modal_content": "هل تريد إضافة اعتماد نهائي على الهيكل المحدد مسبقًا؟",
+		"confirmation": "تأكيد",
+		"yes": "نعم",
+		"no": "لا",
+		"job_vacancy_requisition_approvers_update_message": "تم تحديث الطلب بنجاح!",
+		"number_of_approvers": "عدد المعتمدين",
+		"approvers_list": "قائمة المعتمدين",
+		"approver_with_count": "المعتمد {count}",
+		"update": "تحديث"
+    },
+  "sorting_criteria": {
+    "select": "اختار",
+    "enter": "ادخل",
+    "criteria": "Criteria",
+    "selected_criterias": "المعايير المختارة",
+    "add": "اضافة",
+    "save": "حفظ",
+    "sector": "قطاع",
+    "skills": "مهارات",
+    "sorting_criteria": "معيار الترتيب",
+    "select_criteria": "اختر معيار",
+    "similar_job_titles": "عناوين الوظائف المتشابهة",
+    "similar_majors": "التخصصات المتشابهة",
+    "percent": "النسبة المئوية",
+    "selected_criteria": "المعيار المختار",
+    "total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
+    "all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",
+    "scoring_criterias_successfully_updated": "تم تحديث المعاير بنجاح",
+    "update_criteria_value": "تحديث قيمة المعيار",
+    "education_level": "المستوى التعليمي",
+    "minimum_years_of_experience": "اقل عدد من سنوات الخبرة",
+    "visa_status": "حالة الفيزا",
+    "languages": "اللغات",
+    "nationalities": "الجنسيات",
+    "country_of_residence": "بلد الإقامة",
+    "marital_status": "الحالة الإجتماعية",
+    "gender": "الجنس",
+    "average_of_all_the_assessment_result": "معدل نتيجة التقييم الكلية",
+    "specific_assessment_result": "معدل نتيجة التقييم المحدد",
+    "average_interviews_score_result": "معدل نتيجة المقابلات",
+    "certificate": "الشهادة",
+    "job_title": "المسمى الوظيفي",
+    "study_major": "التخصص الدراسي",
+    "driving_license": "رخصة القيادة",
+    "age": "العمر",
+    "add_items": "إضافة عناصر",
+    "delete": "حذف"
+
+  }
 }

@@ -5,10 +5,7 @@ import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warni
 import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import {
-	getAuditLogFilterSchema,
-	getAuditLogTableHeaderSchema
-} from '@settings/_lib/utils/audit-log/audit-log-schema';
+import {getAuditLogFilterSchema, getAuditLogTableHeaderSchema} from '@settings/_lib/utils/audit-log/audit-log-schema';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
 import {useAuditLogs} from '@settings/_lib/hooks/audit-log/use-audit-logs';
@@ -19,16 +16,7 @@ import AuditLogLoading from '@settings/_lib/components/audit-log/audit-log-loadi
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
 	const locale = useLocale();
-	const {
-		data: auditLogs,
-		isLoading,
-		error,
-		handleNextPage,
-		handlePrevPage,
-		canGoNext,
-		canGoPrev,
-		totalDocs
-	} = useAuditLogs({isSecureAuditChanges: false});
+	const {data: auditLogs, isLoading, error, handleNextPage, handlePrevPage, canGoNext, canGoPrev, totalDocs} = useAuditLogs({isSecureAuditChanges: false});
 
 	const tableHead: IKbTableHead = getAuditLogTableHeaderSchema({t});
 
@@ -57,21 +45,9 @@ const AuditLogPage = (): React.ReactNode => {
 		>
 			<Stack gap="md">
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
-				<KbTable
-					tableHead={tableHead}
-					tableRows={tableRows}
-					isLoading={isLoading}
-				/>
+				<KbTable tableHead={tableHead} tableRows={tableRows} isLoading={isLoading} />
 				{/* Pagination Buttons */}
-				{!isLoading && !!totalDocs && (
-					<AuditLogPagination
-						isLoading={isLoading}
-						canGoNext={canGoNext}
-						canGoPrev={canGoPrev}
-						onNext={handleNextPage}
-						onPrev={handlePrevPage}
-					/>
-				)}
+				{!isLoading && !!totalDocs && <AuditLogPagination isLoading={isLoading} canGoNext={canGoNext} canGoPrev={canGoPrev} onNext={handleNextPage} onPrev={handlePrevPage} />}
 			</Stack>
 		</KbPrimaryListLayout>
 	);

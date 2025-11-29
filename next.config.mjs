@@ -5,15 +5,22 @@ import {env} from 'process';
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const apiBaseUrl = new URL(env.NEXT_PUBLIC_API_SERVER);
-// Used Split because URL.protocol returns either http:| https: and protocol is either http|https (without colon).
-const [protocol, hostname] = [
-	apiBaseUrl.protocol.split(':')[0],
-	apiBaseUrl.hostname
-];
+const internalApiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
 
 const nextConfig = {
 	images: {
-		remotePatterns: [{protocol, hostname}]
+		remotePatterns: [
+			{
+				protocol: apiBaseUrl.protocol.split(':')[0],
+				hostname: apiBaseUrl.hostname
+			},
+			{
+				protocol: internalApiBaseUrl.protocol.split(':')[0],
+				hostname: internalApiBaseUrl.hostname,
+				...(internalApiBaseUrl.port && {port: internalApiBaseUrl.port})
+			}
+		],
+
 	},
 	productionBrowserSourceMaps: false,
 	experimental: {
@@ -53,7 +60,7 @@ const nextConfig = {
 		return [
 			{
 				source: `/be-api/:path*`, // get everything after /api/
-				destination: `${env.NEXT_PUBLIC_API_SERVER}/:path*` // send it to your API
+				destination: `${env.NEXT_PUBLIC_INTERNAL_API_SERVER}/:path*` // send it to your API
 			}
 		];
 	}

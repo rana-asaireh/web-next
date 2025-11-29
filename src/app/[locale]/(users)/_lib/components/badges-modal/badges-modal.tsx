@@ -7,20 +7,9 @@ import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import {IBadgesModalProps} from '@users/_lib/models/user-data.interface';
 
-const BadgesModal = ({
-	title,
-	data,
-	isClickable,
-	t
-}: IBadgesModalProps): React.ReactElement => {
+const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
-	const {
-		getChipTitle,
-		openViewDetails,
-		closeViewDetails,
-		showViewDetailsModal,
-		handleRedirectToRoleView
-	} = useBadges({data});
+	const {getChipTitle, openViewDetails, closeViewDetails, showViewDetailsModal, handleRedirectToRoleView} = useBadges({data});
 
 	return (
 		<>
@@ -45,16 +34,7 @@ const BadgesModal = ({
 								flexGrow: 1
 							}}
 						>
-							<KbBadge
-								title={getChipTitle(item)}
-								type="primary"
-								w="100%"
-								onClick={
-									isClickable && handleRedirectToRoleView
-										? () => handleRedirectToRoleView(item)
-										: undefined
-								}
-							/>
+							<KbBadge title={getChipTitle(item)} type="primary" w="100%" onClick={isClickable && handleRedirectToRoleView ? () => handleRedirectToRoleView(item) : undefined} />
 						</Box>
 					))}
 				</Flex>
