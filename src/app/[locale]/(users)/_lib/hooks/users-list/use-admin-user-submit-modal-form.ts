@@ -11,12 +11,27 @@ import {
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useTranslations} from 'next-intl';
 
+/**
+ * Manages form state and delegation logic for the admin user modal.
+ *
+ * This hook handles:
+ * - Form initialization with combined schemas (base, hiring manager, delegation)
+ * - Reactive delegation form schema based on user selections
+ * - Automatic filtering of invalid delegation roles when user roles change
+ * - Date range validation for delegation period
+ * - Error clearing when delegation is toggled off
+ *
+ * @returns Form methods, dynamic delegation schema, and a key for forcing dropdown re-renders.
+ */
 export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormReturn => {
 	const t = useTranslations('users_list');
+
+	// Initialize schema configurations for different form sections
 	const baseSchema = getAdminUserModalBaseSchema({t});
 	const hiringManagerSchema = getAdminUsersHiringManagerConfigSchema({t});
 	const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
 
+	// Initialize form with combined schemas from all sections
 	const methods = useZodForm<IUserModalFormValues>({
 		inputSchema: [
 			...baseSchema,
@@ -31,33 +46,15 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 		shouldUnregister: false
 	});
 
-	const {control} = methods;
+	// define watchers for form values that will needed in runtime changes
+	const [selectedUserRoles, isDelegationNotSpecified, delegationRoles, delegationFrom, rawIsDelegated] = useWatch({
+		control: methods.control,
+		name: ['roles', 'delegation_not_specified', 'delegation_roles', 'delegation_from', 'is_delegated']
+	}) as [string[], boolean, string[], string | undefined, boolean | undefined];
 
-	const selectedUserRoles = useWatch({
-		control,
-		name: 'roles'
-	}) as string[];
+	const isDelegated = !!rawIsDelegated;
 
-	const isDelegationNotSpecified = useWatch({
-		control,
-		name: 'delegation_not_specified'
-	});
-
-	const delegationRoles = useWatch({
-		control,
-		name: 'delegation_roles'
-	}) as string[];
-
-	const delegationFrom = useWatch({
-		control,
-		name: 'delegation_from'
-	});
-
-	const isDelegated = !!useWatch({
-		control,
-		name: 'is_delegated'
-	});
-
+	// Dynamically rebuild delegation schema when relevant form values change
 	const delegationFormSchema = useMemo(
 		() =>
 			getAdminUsersDelegationFormSchema({
@@ -69,6 +66,10 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 		[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
 	);
 
+	/**
+	 * Removes delegation roles that are no longer valid based on the current user roles selection.
+	 * Clears all delegation roles if no user roles are selected.
+	 */
 	const filterInvalidDelegationRoles = () => {
 		if (!Array.isArray(delegationRoles) || delegationRoles.length === 0) {
 			return;
@@ -95,11 +96,14 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 		}
 	};
 
-	// Filter out invalid delegation roles when user roles change
+	// Sync delegation roles whenever user roles change
 	useEffect(() => {
 		filterInvalidDelegationRoles();
 	}, [selectedUserRoles, delegationRoles, methods]);
 
+	/**
+	 * Clears the delegation end date field when "not specified" is checked.
+	 */
 	const clearDelegationToField = () => {
 		if (isDelegationNotSpecified) {
 			methods.clearErrors('delegation_to');
@@ -109,11 +113,16 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 		}
 	};
 
+	// Clear end date when "not specified" checkbox is enabled
 	useEffect(() => {
 		clearDelegationToField();
 	}, [isDelegationNotSpecified, methods]);
 
-	const handleDelegationFromChange = () => {
+	/**
+	 * Validates that the delegation start date is before the end date.
+	 * Clears the end date if the range becomes invalid.
+	 */
+	const validateDelegationDateRange = () => {
 		const currentDelegationTo = methods.getValues('delegation_to');
 		if (!currentDelegationTo) return;
 
@@ -130,21 +139,24 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 		}
 	};
 
+	/**
+	 * Clears all validation errors from delegation-related fields.
+	 */
 	const clearDelegationErrors = () => {
 		methods.clearErrors(['delegation_delegatee', 'delegation_roles', 'delegation_from', 'delegation_to', 'delegation_not_specified']);
 	};
 
-	// Clear delegation_to if delegation_from becomes greater than delegation_to
+	// Validate date range whenever the start date changes
 	useEffect(() => {
-		if (delegationFrom) handleDelegationFromChange();
+		if (delegationFrom) validateDelegationDateRange();
 	}, [delegationFrom, methods]);
 
-	// Clear delegation field errors when delegation is disabled
+	// Reset delegation errors when delegation is disabled
 	useEffect(() => {
 		if (!isDelegated) clearDelegationErrors();
 	}, [isDelegated, methods]);
 
-	// Generate a key that changes when roles change to force dropdown re-render
+	// Unique key to force delegation roles dropdown re-render when user roles change
 	const delegationRolesKey = useMemo(() => `delegation_roles_${Array.isArray(selectedUserRoles) ? selectedUserRoles.join('_') : 'empty'}`, [selectedUserRoles]);
 
 	return {

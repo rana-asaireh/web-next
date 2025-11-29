@@ -5,19 +5,33 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {IUseAdminUsersListActions} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
-import {getStreamableFileUrlByNextServer} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {IUseAdminUsersListActions} from '@users/_lib/models/admin-users-list.interface';
+import {getStreamableFileUrlByNextServer} from '@core-adapter/_lib/utils/general';
 
+/**
+ * Provides action handlers and modal state management for the admin users list.
+ *
+ * This hook manages:
+ * - Export users list to Excel with current filters
+ * - Download users import template file
+ * - Create/Edit user modal visibility
+ * - Import users modal visibility
+ * - Loading states for async operations
+ *
+ * @returns Action handlers, modal controls, and loading states for admin users list operations.
+ */
 export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
+	// define loading states for async file operations
 	const [isDownloadTemplateLoading, setIsDownloadTemplateLoading] = useState(false);
 	const [isExportUsersListToExcelLoading, setIsExportUsersListToExcelLoading] = useState(false);
-
+	// define modal visibility controls for create/edit user and import modals
 	const [isUserModalOpened, {open: openUserModal, close: closeUserModal}] = useDisclosure(false);
 	const [isImportModalOpened, {open: openImportModal, close: closeImportModal}] = useDisclosure(false);
 
+	// Parse URL search params into a grouped object (supports multiple values per key)
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
 			if (searchParamsUrl[key]) {
@@ -28,17 +42,23 @@ export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 		}
 	}
 
+	// Default to 'active' status filter if not specified
 	if (!searchParamsUrl.status || searchParamsUrl.status.length === 0) {
 		searchParamsUrl.status = ['active'];
 	}
 
+	// Convert params object to URL query string for API calls
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
 
+	/**
+	 * Exports the filtered users list to Excel.
+	 * Replaces 'name' param with 'term' as expected by the export API.
+	 */
 	const handleExportUsersListToExcel = async () => {
 		setIsExportUsersListToExcelLoading(true);
-		// the export api expects term instead of name which is used in the search params
+		// The export API expects 'term' instead of 'name' for search filtering
 		const url = `${ADMIN_USERS_APIS.EXPORT_USERS_LIST_TO_EXCEL}?${queryString.replace(/name=/g, 'term=')}`;
 
 		const {message} = await kbFetch<{message: string}>(url, {
@@ -50,6 +70,10 @@ export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 		setIsExportUsersListToExcelLoading(false);
 	};
 
+	/**
+	 * Downloads the users import template file.
+	 * Fetches the file key from API, then triggers browser download.
+	 */
 	const handleDownloadTemplate = async () => {
 		setIsDownloadTemplateLoading(true);
 		const fileUrl = ADMIN_USERS_APIS.DOWNLOAD_USERS_TEMPLATE;

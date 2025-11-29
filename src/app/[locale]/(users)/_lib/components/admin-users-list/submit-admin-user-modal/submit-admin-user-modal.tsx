@@ -1,4 +1,3 @@
-// submit-admin-user-modal.tsx (refactored)
 'use client';
 
 import {ReactNode} from 'react';
@@ -13,15 +12,7 @@ import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
 import {AdminUserSubmitErrorMessage} from './admin-user-submit-modal-error-message';
 
-const SubmitAdminUserModal = ({
-	opened,
-	onClose,
-	userId
-}: {
-	opened: boolean;
-	onClose: () => void;
-	userId?: string;
-}): ReactNode => {
+const SubmitAdminUserModal = ({opened, onClose, userId}: {opened: boolean; onClose: () => void; userId?: string}): ReactNode => {
 	const {
 		methods,
 		isDelegated,
@@ -61,27 +52,13 @@ const SubmitAdminUserModal = ({
 				<FormProvider {...methods}>
 					<form onSubmit={onSubmit}>
 						<Grid>
-							<AdminUserBaseFieldsForm
-								baseSchema={baseSchema}
-								hiringManagerSchema={hiringManagerSchema}
-								isHiringManagerSelected={
-									isHiringManagerSelected
-								}
-							/>
+							<AdminUserBaseFieldsForm baseSchema={baseSchema} hiringManagerSchema={hiringManagerSchema} isHiringManagerSelected={isHiringManagerSelected} />
 
-							<DelegationToggle
-								delegationSchema={delegationSchema}
-							/>
+							<DelegationToggle delegationSchema={delegationSchema} />
 
-							<DelegationForm
-								isDelegated={isDelegated}
-								delegationFormSchema={delegationFormSchema}
-								delegationRolesKey={delegationRolesKey}
-							/>
+							<DelegationForm isDelegated={isDelegated} delegationFormSchema={delegationFormSchema} delegationRolesKey={delegationRolesKey} />
 
-							<AdminUserSubmitErrorMessage
-								message={error?.message}
-							/>
+							<AdminUserSubmitErrorMessage message={error?.message} />
 						</Grid>
 					</form>
 				</FormProvider>

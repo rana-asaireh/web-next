@@ -278,8 +278,6 @@ export const getAdminUsersDelegationFormSchema = ({
 	selectedUserRoles?: string[];
 	delegationFrom?: string | Date;
 }): InputSchema[] => {
-	type IOptionItem = {_id: string; name?: string; full_name?: string};
-
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -294,10 +292,10 @@ export const getAdminUsersDelegationFormSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>
-				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((item: ITranslatedEntity) => ({
-					id: item?._id,
-					value: item?._id,
-					label: item?.full_name || item?.name || item?._id
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((adminUser: ITranslatedEntity & {full_name?: string}) => ({
+					id: adminUser?._id,
+					value: adminUser?._id,
+					label: adminUser?.full_name || adminUser?.name || adminUser?._id
 				})),
 			validations: [{rule: 'required'}]
 		},
@@ -314,15 +312,15 @@ export const getAdminUsersDelegationFormSchema = ({
 				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
-			options: ({data}: {data?: unknown}) => {
-				const allRoles = Array.isArray(data) ? (data as IOptionItem[]) : [];
+			options: ({data}: IKbOptionsCallBackParams) => {
+				const allRoles = Array.isArray(data) ? (data as ITranslatedEntity[]) : [];
 				// Filter roles to only include those selected by the user
-				const filteredRoles = selectedUserRoles.length > 0 ? allRoles.filter((item) => selectedUserRoles.includes(item._id)) : allRoles;
+				const filteredRoles = selectedUserRoles.length > 0 ? allRoles.filter((roles) => selectedUserRoles.includes(roles._id)) : allRoles;
 
-				return filteredRoles.map((item: IOptionItem) => ({
-					id: item?._id,
-					value: item?._id,
-					label: item?.name || item?.full_name || item?._id
+				return filteredRoles.map((role: ITranslatedEntity & {full_name?: string}) => ({
+					id: role?._id,
+					value: role?._id,
+					label: role?.name || role?.full_name || role?._id
 				}));
 			},
 			validations: [{rule: 'required'}]

@@ -12,11 +12,7 @@ import AdminUsersListWrapper from '@users/_lib/components/admin-users-list/admin
 const UsersListPage = (): React.ReactNode => {
 	const t = useTranslations('users_list');
 	const locale = useLocale();
-	const {
-		settingsUsersListData,
-		isLoadingSettingsUsersList,
-		settingsUsersListError
-	} = useAdminUsersList();
+	const {settingsUsersListData, isLoadingSettingsUsersList, settingsUsersListError} = useAdminUsersList();
 
 	const {page, totalPages, totalDocs} = settingsUsersListData || {};
 

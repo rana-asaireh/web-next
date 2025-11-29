@@ -719,10 +719,10 @@
 			"key": "users_list",
 			"translations": {
 				"AR": {
-					"name": "Users List"
+					"name": "قائمة المستخدمين"
 				},
 				"EN": {
-					"name": "قائمة المستخدمين"
+					"name": "Users List"
 				}
 			}
 		}
