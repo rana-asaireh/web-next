@@ -61,6 +61,8 @@
 		"import_users_modal_header":"استيراد المستخدمين",
 		"import_users_modal_success_message":"تم استيراد بيانات المستخدمين بنجاح",
 		"user_created_successfully":"تم إنشاء المستخدم بنجاح",
-		"user_updated_successfully":"تم تحديث المستخدم بنجاح"
+		"user_updated_successfully":"تم تحديث المستخدم بنجاح",
+		"convert_to_admin_checkbox_label":"تحويل إلى مسؤول",
+		"convert_to_admin_label":"المرشح موجود بالفعل كمستخدم داخلي"
 	}
 }

@@ -2,33 +2,14 @@ import {useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {
-	IUserModalFormValues,
-	IUserGrantedRolesPayload,
-	UseUserModalSubmitArgs,
-	UseUserModalSubmitReturn
-} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
+import {IUserModalFormValues, IUserGrantedRolesPayload, IUseUserModalSubmitArgs, IUseUserModalSubmitReturn} from '@users/_lib/models/admin-users-list.interface';
 
-export const useAdminUsersModalSubmit = ({
-	methods,
-	userId,
-	onSuccess,
-	createSuccessMessage,
-	updateSuccessMessage
-}: UseUserModalSubmitArgs): UseUserModalSubmitReturn => {
+export const useAdminUsersModalSubmit = ({methods, userId, onSuccess, createSuccessMessage, updateSuccessMessage}: IUseUserModalSubmitArgs): IUseUserModalSubmitReturn => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const generateDelegationPayload = (
-		data: IUserModalFormValues
-	): IUserGrantedRolesPayload => {
-		const {
-			delegation_not_specified,
-			delegation_from,
-			delegation_to,
-			delegation_roles,
-			delegation_delegatee
-		} = data;
+	const generateDelegationPayload = (data: IUserModalFormValues): IUserGrantedRolesPayload => {
+		const {delegation_not_specified, delegation_from, delegation_to, delegation_roles, delegation_delegatee} = data;
 
 		const rolesValue = delegation_roles ?? [];
 		const granted: IUserGrantedRolesPayload = {
@@ -56,11 +37,7 @@ export const useAdminUsersModalSubmit = ({
 		});
 	};
 
-	const resetDelegationFields = ({
-		delegationFields
-	}: {
-		delegationFields: Array<keyof IUserModalFormValues>;
-	}) => {
+	const resetDelegationFields = ({delegationFields}: {delegationFields: Array<keyof IUserModalFormValues>}) => {
 		methods.clearErrors(delegationFields);
 		delegationFields.forEach((field) => {
 			methods.setValue(field, undefined, {shouldValidate: false});
@@ -80,10 +57,7 @@ export const useAdminUsersModalSubmit = ({
 				...data,
 				can_request_job: data.can_request_job ?? true,
 				can_receive_applicant: data.can_receive_applicant ?? true,
-				convert_internal_candidate:
-					data.convert_internal_candidate?.includes(
-						'convert_internal_candidate'
-					) ?? false,
+				convert_internal_candidate: data.convert_internal_candidate?.includes('convert_internal_candidate') ?? false,
 				is_delegated: !!data.is_delegated
 			};
 
@@ -126,29 +100,19 @@ export const useAdminUsersModalSubmit = ({
 		}
 	};
 
-	const validateAndSubmitExcludingDelegationFields = async ({
-		delegationFields,
-		isDelegated
-	}: {
-		delegationFields: Array<keyof IUserModalFormValues>;
-		isDelegated: boolean;
-	}) => {
+	const validateAndSubmitExcludingDelegationFields = async ({delegationFields, isDelegated}: {delegationFields: Array<keyof IUserModalFormValues>; isDelegated: boolean}) => {
 		const allFields = methods.getValues();
 
 		const fieldsToValidate = Object.keys(allFields).filter((key) => {
 			if (!isDelegated) {
-				return !delegationFields.includes(
-					key as keyof IUserModalFormValues
-				);
+				return !delegationFields.includes(key as keyof IUserModalFormValues);
 			}
 
 			// Exclude only delegation_to when not_specified is true
 			return key !== 'delegation_to';
 		});
 
-		const isValid = await methods.trigger(
-			fieldsToValidate as Array<keyof IUserModalFormValues>
-		);
+		const isValid = await methods.trigger(fieldsToValidate as Array<keyof IUserModalFormValues>);
 
 		if (isValid) {
 			await handleFormSubmit(allFields);
@@ -156,18 +120,10 @@ export const useAdminUsersModalSubmit = ({
 	};
 
 	const onSubmit = async (e?: React.BaseSyntheticEvent) => {
-		const currentNotSpecified = !!methods.getValues(
-			'delegation_not_specified'
-		);
+		const currentNotSpecified = !!methods.getValues('delegation_not_specified');
 		const currentIsDelegated = !!methods.getValues('is_delegated');
 
-		const delegationFields: Array<keyof IUserModalFormValues> = [
-			'delegation_delegatee',
-			'delegation_roles',
-			'delegation_from',
-			'delegation_to',
-			'delegation_not_specified'
-		];
+		const delegationFields: Array<keyof IUserModalFormValues> = ['delegation_delegatee', 'delegation_roles', 'delegation_from', 'delegation_to', 'delegation_not_specified'];
 
 		if (currentNotSpecified) {
 			methods.clearErrors('delegation_to');

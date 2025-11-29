@@ -1,15 +1,9 @@
-// delegation-toggle.tsx (refactored)
 import {Grid} from '@mantine/core';
-import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ReactNode} from 'react';
+import {IDelegationToggleProps} from '@users/_lib/models/admin-users-list.interface';
 
-interface DelegationToggleProps {
-	delegationSchema: InputSchema;
-}
-
-export const DelegationToggle = ({
-	delegationSchema
-}: DelegationToggleProps): ReactNode => {
+export const DelegationToggle = ({delegationSchema}: IDelegationToggleProps): ReactNode => {
 	return (
 		<Grid.Col span={12}>
 			<KbInputsRenderer inputSchema={delegationSchema} />

@@ -1,21 +1,11 @@
 // admin-user-base-fields-form.tsx (refactored)
 import {Flex, Grid, Text} from '@mantine/core';
-import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Fragment, ReactNode} from 'react';
-import {useWatch, UseFormReturn} from 'react-hook-form';
+import {useWatch} from 'react-hook-form';
+import {IAdminUserBaseFieldsFormProps} from '@users/_lib/models/admin-users-list.interface';
 
-interface AdminUserBaseFieldsFormProps {
-	baseSchema: InputSchema[];
-	hiringManagerSchema: InputSchema[];
-	isHiringManagerSelected: (roles: string[] | string | undefined) => boolean;
-	methods?: UseFormReturn; // optional if you want; or import from context via useFormContext
-}
-
-export const AdminUserBaseFieldsForm = ({
-	baseSchema,
-	hiringManagerSchema,
-	isHiringManagerSelected
-}: AdminUserBaseFieldsFormProps): ReactNode => {
+export const AdminUserBaseFieldsForm = ({baseSchema, hiringManagerSchema, isHiringManagerSelected}: IAdminUserBaseFieldsFormProps): ReactNode => {
 	const selectedRoles = useWatch({name: 'roles'});
 	const isHiringManager = isHiringManagerSelected(selectedRoles);
 
@@ -40,10 +30,7 @@ export const AdminUserBaseFieldsForm = ({
 					{schema.name === 'roles' &&
 						isHiringManager &&
 						hiringManagerSchema?.map((hmSchema) => (
-							<Grid.Col
-								key={hmSchema.name}
-								span={hmSchema.columnsSpan}
-							>
+							<Grid.Col key={hmSchema.name} span={hmSchema.columnsSpan}>
 								<KbInputsRenderer inputSchema={hmSchema} />
 							</Grid.Col>
 						))}

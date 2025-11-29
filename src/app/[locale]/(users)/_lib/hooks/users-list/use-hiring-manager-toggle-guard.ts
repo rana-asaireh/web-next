@@ -43,11 +43,15 @@ export const useHiringManagerToggleGuard = ({
 	});
 	const isHiringManager = isHiringManagerSelected(selectedRoles);
 
-	useEffect(() => {
+	const enforceHiringManagerPermissions = () => {
 		if (!isHiringManager) return;
 
 		if (!canRequest && !canReceive) {
 			methods.setValue('can_request_job', true, {shouldValidate: false});
 		}
+	};
+
+	useEffect(() => {
+		enforceHiringManagerPermissions();
 	}, [isHiringManager, canRequest, canReceive, methods]);
 };

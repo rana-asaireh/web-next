@@ -61,6 +61,8 @@
 		"import_users_modal_header":"Import Users",
 		"import_users_modal_success_message":"Users have been imported successfully",
 		"user_created_successfully":"User created successfully",
-		"user_updated_successfully":"User updated successfully"
+		"user_updated_successfully":"User updated successfully",
+		"convert_to_admin_checkbox_label":"Convert to Admin",
+		"convert_to_admin_label":"This candidate already exists as an internal user"
 	}
 }

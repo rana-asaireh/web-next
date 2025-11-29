@@ -1,32 +1,17 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
-import {
-	IconPlus,
-	IconFileExcel,
-	IconDownload,
-	IconFileDownload
-} from '@tabler/icons-react';
+import {IconPlus, IconFileExcel, IconDownload, IconFileDownload} from '@tabler/icons-react';
 import {getDefaultOptions} from '@theme/_lib/components/dropdown-status-search/utils/dropdown-status-search';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import React from 'react';
-import {
-	FILE_UPLOAD_CATEGORY,
-	FILE_UPLOAD_PREVIEW_ACTIONS,
-	INPUT_TYPE
-} from '@bloovo/web-core/constants';
+import {FILE_UPLOAD_CATEGORY, FILE_UPLOAD_PREVIEW_ACTIONS, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import dayjs from 'dayjs';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 
-export const getImportAdminUsersButtonSchema = ({
-	t,
-	fullWidth = false
-}: {
-	t: ITranslateFunction;
-	fullWidth?: boolean;
-}): IKbButton => {
+export const getImportAdminUsersButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
 	return {
 		label: t('button_import_users'),
 		fullWidth,
@@ -36,15 +21,7 @@ export const getImportAdminUsersButtonSchema = ({
 	};
 };
 
-export const getAdminUsersDownloadTemplateButtonSchema = ({
-	t,
-	fullWidth = false,
-	loading = false
-}: {
-	t: ITranslateFunction;
-	fullWidth?: boolean;
-	loading?: boolean;
-}): IKbButton => {
+export const getAdminUsersDownloadTemplateButtonSchema = ({t, fullWidth = false, loading = false}: {t: ITranslateFunction; fullWidth?: boolean; loading?: boolean}): IKbButton => {
 	return {
 		label: t('button_download_template'),
 		fullWidth,
@@ -54,15 +31,7 @@ export const getAdminUsersDownloadTemplateButtonSchema = ({
 	};
 };
 
-export const getAdminUsersExportToExcelButtonSchema = ({
-	t,
-	fullWidth = false,
-	loading = false
-}: {
-	t: ITranslateFunction;
-	fullWidth?: boolean;
-	loading?: boolean;
-}): IKbButton => {
+export const getAdminUsersExportToExcelButtonSchema = ({t, fullWidth = false, loading = false}: {t: ITranslateFunction; fullWidth?: boolean; loading?: boolean}): IKbButton => {
 	return {
 		label: t('button_export_to_excel'),
 		fullWidth,
@@ -73,13 +42,7 @@ export const getAdminUsersExportToExcelButtonSchema = ({
 	};
 };
 
-export const getAdminUsersAddNewUsersListButtonSchema = ({
-	t,
-	fullWidth = false
-}: {
-	t: ITranslateFunction;
-	fullWidth?: boolean;
-}): IKbButton => {
+export const getAdminUsersAddNewUsersListButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
 	return {
 		label: t('button_create_new'),
 		fullWidth,
@@ -88,13 +51,7 @@ export const getAdminUsersAddNewUsersListButtonSchema = ({
 	};
 };
 
-export const getAdminUsersListFilterSettingsSchema = ({
-	t,
-	locale
-}: {
-	t: ITranslateFunction;
-	locale: string;
-}): InputSchema[] => {
+export const getAdminUsersListFilterSettingsSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
 	return [
 		{
 			name: 'role',
@@ -179,7 +136,7 @@ export const getAdminUserModalBaseSchema = ({
 				{
 					inputType: INPUT_TYPE.TEXT,
 					name: 'convert_internal_candidate_label',
-					label: 'heloo 11',
+					label: t('convert_to_admin_checkbox_label'),
 					columnsSpan: 6
 				},
 				{
@@ -207,7 +164,7 @@ export const getAdminUserModalBaseSchema = ({
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'email_label',
-			label: 'hello there ',
+			label: t('convert_to_admin_label'),
 			columnsSpan: 6
 		},
 		{
@@ -241,13 +198,11 @@ export const getAdminUserModalBaseSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: IKbOptionsCallBackParams) =>
-				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
-					(role: ITranslatedEntity) => ({
-						id: role._id,
-						value: role._id,
-						label: role.name
-					})
-				),
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((role: ITranslatedEntity) => ({
+					id: role._id,
+					value: role._id,
+					label: role.name
+				})),
 			validations: [{rule: 'required'}]
 		}
 	];
@@ -268,24 +223,18 @@ export const getAdminUserModalBaseSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: IKbOptionsCallBackParams) =>
-				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
-					(orgStructure: ITranslatedEntity) => ({
-						id: orgStructure._id,
-						value: orgStructure._id,
-						label: orgStructure.name
-					})
-				)
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((orgStructure: ITranslatedEntity) => ({
+					id: orgStructure._id,
+					value: orgStructure._id,
+					label: orgStructure.name
+				}))
 		});
 	}
 
 	return base;
 };
 
-export const getAdminUsersHiringManagerConfigSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => [
+export const getAdminUsersHiringManagerConfigSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.SWITCH,
 		name: 'can_request_job',
@@ -300,11 +249,7 @@ export const getAdminUsersHiringManagerConfigSchema = ({
 	}
 ];
 
-export const getAdminUsersDelegationToggleSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => ({
+export const getAdminUsersDelegationToggleSchema = ({t}: {t: ITranslateFunction}): InputSchema => ({
 	inputType: INPUT_TYPE.SWITCH,
 	name: 'is_delegated',
 	label: t('modal_delegate_label'),
@@ -338,13 +283,11 @@ export const getAdminUsersDelegationFormSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>
-				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(item: IOptionItem) => ({
-						id: item?._id,
-						value: item?._id,
-						label: item?.full_name || item?.name || item?._id
-					})
-				),
+				(Array.isArray(data) ? (data as IOptionItem[]) : []).map((item: IOptionItem) => ({
+					id: item?._id,
+					value: item?._id,
+					label: item?.full_name || item?.name || item?._id
+				})),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -361,16 +304,9 @@ export const getAdminUsersDelegationFormSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) => {
-				const allRoles = Array.isArray(data)
-					? (data as IOptionItem[])
-					: [];
+				const allRoles = Array.isArray(data) ? (data as IOptionItem[]) : [];
 				// Filter roles to only include those selected by the user
-				const filteredRoles =
-					selectedUserRoles.length > 0
-						? allRoles.filter((item) =>
-							selectedUserRoles.includes(item._id)
-						)
-						: allRoles;
+				const filteredRoles = selectedUserRoles.length > 0 ? allRoles.filter((item) => selectedUserRoles.includes(item._id)) : allRoles;
 
 				return filteredRoles.map((item: IOptionItem) => ({
 					id: item?._id,
@@ -409,9 +345,7 @@ export const getAdminUsersDelegationFormSchema = ({
 			columnsSpan: {base: 12, md: 6},
 			disabled: isNotSpecified,
 			validations: isNotSpecified ? [] : [{rule: 'required'}],
-			minDate: delegationFrom
-				? dayjs(delegationFrom).toDate()
-				: new Date()
+			minDate: delegationFrom ? dayjs(delegationFrom).toDate() : new Date()
 		}
 	];
 };

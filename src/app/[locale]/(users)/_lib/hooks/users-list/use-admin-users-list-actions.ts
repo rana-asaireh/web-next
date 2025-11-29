@@ -1,35 +1,22 @@
 import {useState} from 'react';
-import {
-	convertSearchParamsToQueryString,
-	downloadFile,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, downloadFile, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseAdminUsersListActions} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
-import {getStreamableFileUrl} from '@core-adapter/_lib/utils/general';
+import {getStreamableFileUrlByNextServer} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 	const searchParams = useSearchParams();
 	const t = useTranslations('users_list');
 	const searchParamsUrl: Record<string, string[]> = {};
-	const [isDownloadTemplateLoading, setIsDownloadTemplateLoading] =
-		useState(false);
-	const [
-		isExportUsersListToExcelLoading,
-		setIsExportUsersListToExcelLoading
-	] = useState(false);
+	const [isDownloadTemplateLoading, setIsDownloadTemplateLoading] = useState(false);
+	const [isExportUsersListToExcelLoading, setIsExportUsersListToExcelLoading] = useState(false);
 
-	const [isUserModalOpened, {open: openUserModal, close: closeUserModal}] =
-		useDisclosure(false);
-	const [
-		isImportModalOpened,
-		{open: openImportModal, close: closeImportModal}
-	] = useDisclosure(false);
+	const [isUserModalOpened, {open: openUserModal, close: closeUserModal}] = useDisclosure(false);
+	const [isImportModalOpened, {open: openImportModal, close: closeImportModal}] = useDisclosure(false);
 
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
@@ -58,8 +45,7 @@ export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 			method: 'GET'
 		});
 
-		if (message)
-			showSuccessToast({message: t('export_to_excel_success_message')});
+		if (message) showSuccessToast({message: t('export_to_excel_success_message')});
 
 		setIsExportUsersListToExcelLoading(false);
 	};
@@ -74,7 +60,7 @@ export const useAdminUsersListActions = (): IUseAdminUsersListActions => {
 				method: 'GET'
 			});
 			if (file_key) {
-				const fileUrl = getStreamableFileUrl({id: file_key});
+				const fileUrl = getStreamableFileUrlByNextServer({id: file_key});
 				if (fileUrl) {
 					await downloadFile({fileUrl, fileName: file_key});
 				}

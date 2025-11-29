@@ -24,11 +24,7 @@ export interface IUserActionsHookResult {
 	handleUserListAction: ({actionType}: {actionType: string}) => Promise<void>;
 	isEditModalOpen: boolean;
 	closeEditModal: () => void;
-	handleClickDeleteOrRestore: ({
-		actionType
-	}: {
-		actionType: string;
-	}) => Promise<void>;
+	handleClickDeleteOrRestore: ({actionType}: {actionType: string}) => Promise<void>;
 }
 
 export interface IUsersListBadgesSectionProps {
@@ -110,15 +106,8 @@ export interface IUseImportAdminUsersModal {
 	inputsSchema: InputSchema[];
 	isLoading: boolean;
 	errorsList: IImportAdminUserError[];
-	onSubmit: (
-		fieldData: FieldValues,
-		args: {onClose: () => void}
-	) => Promise<void>;
-	getFormattedErrorMessage: ({
-		error
-	}: {
-		error: IImportAdminUserError;
-	}) => string;
+	onSubmit: (fieldData: FieldValues, args: {onClose: () => void}) => Promise<void>;
+	getFormattedErrorMessage: ({error}: {error: IImportAdminUserError}) => string;
 	clearErrors: () => void;
 	resetForm: () => void;
 	isUploadingFile: boolean;
@@ -189,15 +178,26 @@ export interface IUseUserModalConfigReturn {
 	isEditMode: boolean;
 }
 
-export interface UseUserModalSubmitArgs {
+export interface IUseUserModalSubmitArgs {
 	methods: UseFormReturn<IUserModalFormValues>;
 	userId?: string;
 	onSuccess?: () => void;
 	createSuccessMessage: string;
 	updateSuccessMessage: string;
 }
-export interface UseUserModalSubmitReturn {
+export interface IUseUserModalSubmitReturn {
 	isSubmitting: boolean;
 	error: Error | null;
 	onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
+}
+
+export interface IAdminUserBaseFieldsFormProps {
+	baseSchema: InputSchema[];
+	hiringManagerSchema: InputSchema[];
+	isHiringManagerSelected: (roles: string[] | string | undefined) => boolean;
+	methods?: UseFormReturn;
+}
+
+export interface IDelegationToggleProps {
+	delegationSchema: InputSchema;
 }

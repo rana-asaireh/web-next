@@ -7,18 +7,11 @@ import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
 
-const UsersListBadgesSection = ({
-	title,
-	data,
-	modalTitle,
-	noDataAvailableMessage,
-	isClickable = false
-}: IUsersListBadgesSectionProps): ReactNode => {
+const UsersListBadgesSection = ({title, data, modalTitle, noDataAvailableMessage, isClickable = false}: IUsersListBadgesSectionProps): ReactNode => {
 	const t = useTranslations('users_list');
-	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} =
-		useBadges({
-			data
-		});
+	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} = useBadges({
+		data
+	});
 
 	return (
 		<Stack gap={4}>
@@ -32,30 +25,14 @@ const UsersListBadgesSection = ({
 					<Flex gap="xs" w="100%" wrap="nowrap">
 						{dataToDisplay.map((badgeItem) => (
 							<KbBadge
-								onClick={
-									isClickable &&
-									!badgeItem?.fixed &&
-									handleRedirectToRoleView
-										? () =>
-											handleRedirectToRoleView(
-												badgeItem
-											)
-										: undefined
-								}
+								onClick={isClickable && !badgeItem?.fixed && handleRedirectToRoleView ? () => handleRedirectToRoleView(badgeItem) : undefined}
 								key={badgeItem?._id}
 								title={getChipTitle(badgeItem)}
 								miw="24%"
 								type="primary"
 							/>
 						))}
-						{hasMore && (
-							<BadgesModal
-								title={modalTitle}
-								data={data}
-								t={t}
-								isClickable={isClickable}
-							/>
-						)}
+						{hasMore && <BadgesModal title={modalTitle} data={data} t={t} isClickable={isClickable} />}
 					</Flex>
 				)}
 			</Box>

@@ -32,13 +32,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 
 	return (
 		<>
-			<Flex
-				gap={{base: 'md', sm: 'sm'}}
-				align="center"
-				direction={{base: 'column', md: 'row'}}
-				justify="space-between"
-				w="100%"
-			>
+			<Flex gap={{base: 'md', sm: 'sm'}} align="center" direction={{base: 'column', md: 'row'}} justify="space-between">
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportUsers()}>
 					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
@@ -51,9 +45,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 					</Box>
 				</KbProtected>
 
-				<KbProtected
-					{...SETTINGS_USERS_PERMISSIONS.canDownloadUsersTemplate()}
-				>
+				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canDownloadUsersTemplate()}>
 					<Box w={{base: '100%', md: 'auto'}}>
 						<KbButton
 							schema={getAdminUsersDownloadTemplateButtonSchema({
@@ -65,9 +57,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 						/>
 					</Box>
 				</KbProtected>
-				<KbProtected
-					{...SETTINGS_USERS_PERMISSIONS.canExportUsersToExcel()}
-				>
+				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canExportUsersToExcel()}>
 					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
 							schema={getAdminUsersExportToExcelButtonSchema({
@@ -79,9 +69,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 						/>
 					</Box>
 				</KbProtected>
-				<KbProtected
-					{...SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()}
-				>
+				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()}>
 					<Box w={{base: '100%', md: 'auto'}}>
 						<KbButton
 							schema={getAdminUsersAddNewUsersListButtonSchema({
@@ -93,14 +81,8 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<SubmitAdminUserModal
-				opened={isUserModalOpened}
-				onClose={closeUserModal}
-			/>
-			<AdminUsersImportModal
-				opened={isImportModalOpened}
-				onClose={closeImportModal}
-			/>
+			<SubmitAdminUserModal opened={isUserModalOpened} onClose={closeUserModal} />
+			<AdminUsersImportModal opened={isImportModalOpened} onClose={closeImportModal} />
 		</>
 	);
 };
