@@ -36,7 +36,7 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 	const selectedUserRoles = useWatch({
 		control,
 		name: 'roles'
-	}) as string[] | undefined;
+	}) as string[];
 
 	const isDelegationNotSpecified = useWatch({
 		control,
@@ -46,7 +46,7 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 	const delegationRoles = useWatch({
 		control,
 		name: 'delegation_roles'
-	}) as string[] | undefined;
+	}) as string[];
 
 	const delegationFrom = useWatch({
 		control,

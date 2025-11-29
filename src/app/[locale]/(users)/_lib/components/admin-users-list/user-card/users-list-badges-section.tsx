@@ -1,6 +1,6 @@
 import React, {ReactNode} from 'react';
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {IUsersListBadgesSectionProps} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
+import {IUsersListBadgesSectionProps} from '@users/_lib/models/admin-users-list.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';

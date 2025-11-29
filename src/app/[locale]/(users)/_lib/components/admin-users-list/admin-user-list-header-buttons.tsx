@@ -8,9 +8,9 @@ import {
 	getImportAdminUsersButtonSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useTranslations} from 'next-intl';
-import {useAdminUsersListActions} from '@/app/[locale]/(users)/_lib/hooks/users-list/use-admin-users-list-actions';
-import SubmitAdminUserModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/submit-admin-user-modal/submit-admin-user-modal';
-import AdminUsersImportModal from '@/app/[locale]/(users)/_lib/components/admin-users-list/admin-users-import-modal';
+import {useAdminUsersListActions} from '@users/_lib/hooks/users-list/use-admin-users-list-actions';
+import SubmitAdminUserModal from '@users/_lib/components/admin-users-list/submit-admin-user-modal/submit-admin-user-modal';
+import AdminUsersImportModal from '@users/_lib/components/admin-users-list/admin-users-import-modal';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 

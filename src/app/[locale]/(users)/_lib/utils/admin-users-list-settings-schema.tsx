@@ -130,15 +130,23 @@ export const getAdminUserModalBaseSchema = ({
 			validations: [{rule: 'required'}],
 			columnsSpan: {base: 12, md: 6}
 		},
+		...[
+			{
+				inputType: INPUT_TYPE.CHECKBOX,
+				name: 'convert_internal_candidate',
+				options: [
+					{
+						id: 'convert_internal_candidate',
+						label: t('convert_to_admin'),
+						value: 'convert_internal_candidate'
+					}
+				],
+				columnsSpan: 12
+			}
+		],
 		// Conditionally show convert to admin checkbox above email field (only on create, not edit)
 		...(isInternalCandidate && !isEditMode
 			? [
-				{
-					inputType: INPUT_TYPE.TEXT,
-					name: 'convert_internal_candidate_label',
-					label: t('convert_to_admin_checkbox_label'),
-					columnsSpan: 6
-				},
 				{
 					inputType: INPUT_TYPE.CHECKBOX,
 					name: 'convert_internal_candidate',
@@ -149,7 +157,7 @@ export const getAdminUserModalBaseSchema = ({
 							value: 'convert_internal_candidate'
 						}
 					],
-					columnsSpan: 6
+					columnsSpan: 12
 				}
 			]
 			: []),
@@ -161,12 +169,15 @@ export const getAdminUserModalBaseSchema = ({
 			disabled: !!isEditMode,
 			validations: [{rule: 'required'}, {rule: 'email'}]
 		},
-		{
-			inputType: INPUT_TYPE.TEXT,
-			name: 'email_label',
-			label: t('convert_to_admin_label'),
-			columnsSpan: 6
-		},
+		...(isInternalCandidate && !isEditMode
+			? [
+				{
+					inputType: INPUT_TYPE.TEXT,
+					name: 'email_label',
+					label: t('convert_to_admin_label')
+				}
+			]
+			: []),
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'employee_number',
@@ -283,7 +294,7 @@ export const getAdminUsersDelegationFormSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>
-				(Array.isArray(data) ? (data as IOptionItem[]) : []).map((item: IOptionItem) => ({
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((item: ITranslatedEntity) => ({
 					id: item?._id,
 					value: item?._id,
 					label: item?.full_name || item?.name || item?._id
