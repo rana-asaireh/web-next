@@ -125,8 +125,6 @@ export const useAdminUserSubmitModalForm =
 		}, [isDelegationNotSpecified, methods]);
 
 		const handleDelegationFromChange = () => {
-			// if (!delegationFrom) return;
-
 			const currentDelegationTo = methods.getValues('delegation_to');
 			if (!currentDelegationTo) return;
 

@@ -11,33 +11,13 @@ import {useEditAdminUserFormInitializer} from './use-edit-admin-user-form-initia
 import {useHiringManagerToggleGuard} from './use-hiring-manager-toggle-guard';
 import {
 	IUseUserModal,
-	IUserModalFormValues
-} from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
+	IUseUserModalConfigReturn
+} from '@users/_lib/models/admin-users-list.interface';
 import {
 	getAdminUsersDelegationToggleSchema,
 	getAdminUsersHiringManagerConfigSchema,
 	getAdminUserModalBaseSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {UseFormReturn} from 'react-hook-form';
-
-interface IUseUserModalConfigReturn {
-	methods: UseFormReturn<IUserModalFormValues>;
-	baseSchema: InputSchema[];
-	hiringManagerSchema: InputSchema[];
-	delegationSchema: InputSchema;
-	delegationFormSchema: InputSchema[];
-	delegationRolesKey: string;
-	isDelegated: boolean;
-	isHiringManagerSelected: (roles: string[] | string | undefined) => boolean;
-	isInternalCandidate: boolean;
-	isLoadingUserData: boolean;
-	title: string;
-	submitLabel: string;
-	createSuccessMessage: string;
-	updateSuccessMessage: string;
-	isEditMode: boolean;
-}
 
 export const useAdminUserModalConfig = ({
 	userId

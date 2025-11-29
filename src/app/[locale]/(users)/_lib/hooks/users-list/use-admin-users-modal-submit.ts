@@ -4,23 +4,10 @@ import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {
 	IUserModalFormValues,
-	IUserGrantedRolesPayload
+	IUserGrantedRolesPayload,
+	UseUserModalSubmitArgs,
+	UseUserModalSubmitReturn
 } from '@/app/[locale]/(users)/_lib/models/admin-users-list.interface';
-import {UseFormReturn} from 'react-hook-form';
-
-interface UseUserModalSubmitArgs {
-	methods: UseFormReturn<IUserModalFormValues>;
-	userId?: string;
-	onSuccess?: () => void;
-	createSuccessMessage: string;
-	updateSuccessMessage: string;
-}
-
-interface UseUserModalSubmitReturn {
-	isSubmitting: boolean;
-	error: Error | null;
-	onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
-}
 
 export const useAdminUsersModalSubmit = ({
 	methods,

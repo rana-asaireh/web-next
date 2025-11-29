@@ -1,5 +1,5 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {
 	IconPlus,
 	IconFileExcel,
@@ -18,6 +18,7 @@ import {
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import dayjs from 'dayjs';
+import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 
 export const getImportAdminUsersButtonSchema = ({
 	t,
@@ -155,7 +156,6 @@ export const getAdminUserModalBaseSchema = ({
 	isSiteManager?: boolean;
 	isInternalCandidate?: boolean;
 }): InputSchema[] => {
-	type IOptionItem = {_id: string; name?: string};
 	const base: InputSchema[] = [
 		{
 			inputType: INPUT_TYPE.TEXT,
@@ -240,12 +240,12 @@ export const getAdminUserModalBaseSchema = ({
 				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
 				searchTermKey: 'name'
 			},
-			options: ({data}) =>
-				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(role: IOptionItem) => ({
-						id: role?._id,
-						value: role?._id,
-						label: role?.name || role?._id
+			options: ({data}: IKbOptionsCallBackParams) =>
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
+					(role: ITranslatedEntity) => ({
+						id: role._id,
+						value: role._id,
+						label: role.name
 					})
 				),
 			validations: [{rule: 'required'}]
@@ -267,12 +267,12 @@ export const getAdminUserModalBaseSchema = ({
 				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES,
 				searchTermKey: 'name'
 			},
-			options: ({data}) =>
-				(Array.isArray(data) ? (data as IOptionItem[]) : []).map(
-					(orgStructure: IOptionItem) => ({
-						id: orgStructure?._id,
-						value: orgStructure?._id,
-						label: orgStructure?.name || orgStructure?._id
+			options: ({data}: IKbOptionsCallBackParams) =>
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
+					(orgStructure: ITranslatedEntity) => ({
+						id: orgStructure._id,
+						value: orgStructure._id,
+						label: orgStructure.name
 					})
 				)
 		});

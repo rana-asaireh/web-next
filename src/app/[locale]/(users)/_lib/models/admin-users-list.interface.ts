@@ -58,7 +58,6 @@ export interface IUserModalFormValues {
 	delegation_to?: string;
 	delegation_not_specified?: boolean;
 }
-
 export interface IRoleDoc {
 	_id: string;
 	fixed?: boolean;
@@ -170,4 +169,35 @@ export interface IUserDetailsApiResponse {
 	can_receive_applicant?: boolean;
 	is_delegated?: boolean;
 	granted_roles?: IUserDetailsGrantedRoles;
+}
+
+export interface IUseUserModalConfigReturn {
+	methods: UseFormReturn<IUserModalFormValues>;
+	baseSchema: InputSchema[];
+	hiringManagerSchema: InputSchema[];
+	delegationSchema: InputSchema;
+	delegationFormSchema: InputSchema[];
+	delegationRolesKey: string;
+	isDelegated: boolean;
+	isHiringManagerSelected: (roles: string[] | string | undefined) => boolean;
+	isInternalCandidate: boolean;
+	isLoadingUserData: boolean;
+	title: string;
+	submitLabel: string;
+	createSuccessMessage: string;
+	updateSuccessMessage: string;
+	isEditMode: boolean;
+}
+
+export interface UseUserModalSubmitArgs {
+	methods: UseFormReturn<IUserModalFormValues>;
+	userId?: string;
+	onSuccess?: () => void;
+	createSuccessMessage: string;
+	updateSuccessMessage: string;
+}
+export interface UseUserModalSubmitReturn {
+	isSubmitting: boolean;
+	error: Error | null;
+	onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
