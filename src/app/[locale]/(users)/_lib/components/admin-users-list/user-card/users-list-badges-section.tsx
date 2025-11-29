@@ -21,13 +21,13 @@ const UsersListBadgesSection = ({title, data, modalTitle, noDataAvailableMessage
 				{!data?.length ? (
 					<KbBadge title={noDataAvailableMessage} type="warning" />
 				) : (
-					<Flex gap="xs" w="100%" wrap="nowrap">
+					<Flex gap="xs" w="100%" wrap={{base: 'wrap', md: 'nowrap'}}>
 						{dataToDisplay.map((badgeItem) => (
 							<KbBadge
 								onClick={isClickable && !badgeItem?.fixed && handleRedirectToRoleView ? () => handleRedirectToRoleView(badgeItem) : undefined}
 								key={badgeItem?._id}
 								title={getChipTitle(badgeItem)}
-								miw="24%"
+								miw={{base: '100%', md: '25%'}}
 								type="primary"
 								flex={hasMore ? {base: 'unset', md: 1} : undefined}
 							/>
