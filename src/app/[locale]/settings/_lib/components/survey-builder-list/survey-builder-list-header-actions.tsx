@@ -7,12 +7,11 @@ import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
+import {ISurveyBuilderListHeaderActionsProps} from '@settings/_lib/models/survey-builder-list.interface';
 
 export const SurveyBuilderListHeaderActions = ({
 	handleCreate
-}: {
-	handleCreate: () => void;
-}): React.ReactElement => {
+}: ISurveyBuilderListHeaderActionsProps): React.ReactElement => {
 	const t = useTranslations('survey_builder_list');
 
 	return (

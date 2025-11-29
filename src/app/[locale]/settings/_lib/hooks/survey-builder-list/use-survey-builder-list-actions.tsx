@@ -18,25 +18,25 @@ export const useSurveyBuilderListActions =
 
 		const surveyBuilderActions = ({id}: {id?: string}) => {
 			return {
-				create: async ({...payload}: FieldValues) => {
+				create: async (payload: FieldValues) => {
 					await kbFetch(SURVEY_BUILDER_API_LINKS.CREATE, {
 						method: 'POST',
 						payload
 					});
 				},
-				update: async ({...payload}: FieldValues) => {
+				update: async (payload: FieldValues) => {
 					await kbFetch(SURVEY_BUILDER_API_LINKS.UPDATE(id!), {
 						method: 'PUT',
 						payload
 					});
 				},
-				delete: async ({...payload}: FieldValues) => {
+				delete: async (payload: FieldValues) => {
 					await kbFetch(SURVEY_BUILDER_API_LINKS.DELETE(id!, false), {
 						method: 'DELETE',
 						payload
 					});
 				},
-				restore: async ({...payload}: FieldValues) => {
+				restore: async (payload: FieldValues) => {
 					await kbFetch(SURVEY_BUILDER_API_LINKS.DELETE(id!, true), {
 						method: 'DELETE',
 						payload
@@ -89,6 +89,7 @@ export const useSurveyBuilderListActions =
 		};
 
 		return {
+			surveyBuilderActions,
 			onClickEditButton,
 			onClickDeleteButton,
 			onClickCreateButton,

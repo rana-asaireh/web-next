@@ -1,0 +1,9 @@
+.checkboxGrid :global(.mantine-Checkbox-body) {
+	padding: var(--mantine-spacing-md) !important;
+	background-color: var(--mantine-color-primary-1) !important;
+	border-radius: var(--mantine-radius-md) !important;
+}
+
+.checkboxGrid :global(.mantine-CheckboxGroup-error) {
+	margin-top: var(--mantine-spacing-sm) !important;
+}

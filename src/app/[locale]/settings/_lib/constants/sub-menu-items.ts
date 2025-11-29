@@ -11,7 +11,8 @@ import {
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	SURVEY_BUILDER_LIST_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -409,8 +410,14 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('survey_builder_list'),
-					route: SURVEY_BUILDER_ROUTES.LIST,
-					routesToActivate: [SURVEY_BUILDER_ROUTES.LIST],
+					route: getRouteWithLocale({
+						route: SURVEY_BUILDER_LIST_ROUTES.LIST
+					}),
+					routesToActivate: [
+						SURVEY_BUILDER_LIST_ROUTES.LIST,
+						SURVEY_BUILDER_LIST_ROUTES.CREATE,
+						SURVEY_BUILDER_LIST_ROUTES.UPDATE
+					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderListPage()
 				},
 				{

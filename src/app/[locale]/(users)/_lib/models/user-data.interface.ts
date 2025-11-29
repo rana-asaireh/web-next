@@ -125,3 +125,16 @@ export interface IBadgesModalProps {
 	t: ITranslateFunction;
 	isClickable: boolean;
 }
+
+export interface ICreatedBy
+	extends Pick<
+		IUserData,
+		| '_id'
+		| 'first_name'
+		| 'middle_name'
+		| 'last_name'
+		| 'full_name'
+		| 'type'
+	> {
+	at: string;
+}

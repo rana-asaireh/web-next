@@ -275,9 +275,9 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 export const SURVEY_BUILDER_API_LINKS = {
 	GET_ALL: '/survey',
 	CREATE: '/survey',
+	GET_CATEGORIES: '/evaluation-form-categories',
 	GET_BY_ID: (id: string): string => `/survey/${id}`,
 	UPDATE: (id: string): string => `/survey/${id}`,
 	DELETE: (id: string, restore = false): string =>
-		`/survey/${id}?_restore=${restore}`,
-	GET_CATEGORIES: '/evaluation-form-categories'
+		`/survey/${id}?_restore=${restore}`
 };
