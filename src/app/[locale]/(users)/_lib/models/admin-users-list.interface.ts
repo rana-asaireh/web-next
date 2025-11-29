@@ -3,7 +3,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import type {BaseSyntheticEvent} from 'react';
-import {IImportAdminUserError} from '@/app/[locale]/(users)/_lib/models/import-admin-users.interface';
+import {IImportAdminUserError} from '@users/_lib/models/import-admin-users.interface';
 
 export interface ISettingsUsersListResponse extends IElasticResponse {
 	docs: IAdminUserData[];

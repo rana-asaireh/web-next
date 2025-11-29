@@ -1,4 +1,3 @@
-// admin-user-base-fields-form.tsx (refactored)
 import {Box, Flex, Grid, Text} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Fragment, ReactNode} from 'react';
