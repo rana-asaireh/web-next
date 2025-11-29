@@ -32,7 +32,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 
 	return (
 		<>
-			<Flex gap={{base: 'md', sm: 'sm'}} align="center" direction={{base: 'column', md: 'row'}} justify="space-between">
+			<Flex gap={{base: 'md', sm: 'sm'}} align="center" direction={{base: 'column', md: 'row'}} justify="space-between" w="100%">
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportUsers()}>
 					<Box bg="white" w={{base: '100%', md: 'auto'}}>
 						<KbButton
