@@ -29,6 +29,7 @@ const UsersListBadgesSection = ({title, data, modalTitle, noDataAvailableMessage
 								title={getChipTitle(badgeItem)}
 								miw="24%"
 								type="primary"
+								flex={hasMore ? {base: 'unset', md: 1} : undefined}
 							/>
 						))}
 						{hasMore && <BadgesModal title={modalTitle} data={data} t={t} isClickable={isClickable} />}

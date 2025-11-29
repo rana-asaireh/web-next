@@ -19,9 +19,9 @@ import {IKbBadgeProps} from '@core-adapter/_lib/model/kb-badge.interface';
  *
  * @returns {React.ReactElement} - Returns a styled Badge with centered content.
  */
-export const KbBadge = ({title, children, miw, type, onClick, w}: IKbBadgeProps): React.ReactElement => {
+export const KbBadge = ({title, children, miw, type, onClick, w, flex}: IKbBadgeProps): React.ReactElement => {
 	return (
-		<Badge color={`${type}`} bg={`${type}.1`} px="sm" py="md" miw={miw} onClick={onClick} className={onClick && 'cursor-pointer'} radius="sm" tt="capitalize" w={w || 'fit-content'}>
+		<Badge color={`${type}`} bg={`${type}.1`} px="sm" py="md" miw={miw} onClick={onClick} className={onClick && 'cursor-pointer'} radius="sm" tt="capitalize" w={w || 'fit-content'} flex={flex}>
 			<Center w="100%">
 				{children ? (
 					children
