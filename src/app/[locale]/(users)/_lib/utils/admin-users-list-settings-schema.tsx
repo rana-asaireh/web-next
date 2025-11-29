@@ -130,20 +130,6 @@ export const getAdminUserModalBaseSchema = ({
 			validations: [{rule: 'required'}],
 			columnsSpan: {base: 12, md: 6}
 		},
-		...[
-			{
-				inputType: INPUT_TYPE.CHECKBOX,
-				name: 'convert_internal_candidate',
-				options: [
-					{
-						id: 'convert_internal_candidate',
-						label: t('convert_to_admin'),
-						value: 'convert_internal_candidate'
-					}
-				],
-				columnsSpan: 12
-			}
-		],
 		// Conditionally show convert to admin checkbox above email field (only on create, not edit)
 		...(isInternalCandidate && !isEditMode
 			? [

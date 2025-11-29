@@ -120,7 +120,7 @@ export const useAdminUsersModalSubmit = ({methods, userId, onSuccess, createSucc
 				...data,
 				can_request_job: data.can_request_job ?? true,
 				can_receive_applicant: data.can_receive_applicant ?? true,
-				convert_internal_candidate: data.convert_internal_candidate?.includes('convert_internal_candidate') ?? false,
+				convert_internal_candidate: data.convert_internal_candidate,
 				is_delegated: !!data.is_delegated
 			};
 

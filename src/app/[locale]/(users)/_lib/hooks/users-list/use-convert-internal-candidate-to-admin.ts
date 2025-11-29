@@ -56,15 +56,8 @@ export const useConvertInternalCandidateToAdmin = ({
 	 */
 	const enableConvertInternalCandidateToAdmin = async ({cancelled, email}: {cancelled: boolean; email: string}) => {
 		const isInternalCandidate = await checkIfCurrentAdminEmailForInternalCandidate({email});
-		// Skip state update if effect was cleaned up
 		if (cancelled) return;
 		setIsInternalCandidate(!!isInternalCandidate);
-		// Auto-check the conversion option for internal candidates
-		if (isInternalCandidate) {
-			methods.setValue('convert_internal_candidate', ['convert_internal_candidate'], {
-				shouldValidate: false
-			});
-		}
 	};
 
 	/**
