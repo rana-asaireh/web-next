@@ -11,30 +11,27 @@ import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import dayjs from 'dayjs';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 
-export const getImportAdminUsersButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
+export const getImportAdminUsersButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('button_import_users'),
-		fullWidth,
 		rightSection: <IconFileDownload size={20} stroke={2} />,
 		size: 'lg',
 		variant: 'outline'
 	};
 };
 
-export const getAdminUsersDownloadTemplateButtonSchema = ({t, fullWidth = false, loading = false}: {t: ITranslateFunction; fullWidth?: boolean; loading?: boolean}): IKbButton => {
+export const getAdminUsersDownloadTemplateButtonSchema = ({t, loading = false}: {t: ITranslateFunction; fullWidth?: boolean; loading?: boolean}): IKbButton => {
 	return {
 		label: t('button_download_template'),
-		fullWidth,
 		rightSection: <IconDownload size={20} stroke={2} />,
 		size: 'lg',
 		loading
 	};
 };
 
-export const getAdminUsersExportToExcelButtonSchema = ({t, fullWidth = false, loading = false}: {t: ITranslateFunction; fullWidth?: boolean; loading?: boolean}): IKbButton => {
+export const getAdminUsersExportToExcelButtonSchema = ({t, loading = false}: {t: ITranslateFunction; loading?: boolean}): IKbButton => {
 	return {
 		label: t('button_export_to_excel'),
-		fullWidth,
 		leftSection: <IconFileExcel size={20} stroke={2} />,
 		size: 'lg',
 		variant: 'outline',
@@ -42,10 +39,9 @@ export const getAdminUsersExportToExcelButtonSchema = ({t, fullWidth = false, lo
 	};
 };
 
-export const getAdminUsersAddNewUsersListButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
+export const getAdminUsersAddNewUsersListButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('button_create_new'),
-		fullWidth,
 		leftSection: <IconPlus size={20} stroke={2} />,
 		size: 'lg'
 	};

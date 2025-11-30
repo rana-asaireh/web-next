@@ -4,7 +4,7 @@ import {ReactNode} from 'react';
 import {Grid} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useSubmitAdminUserModal} from '@users/_lib/hooks/users-list/use-submit-admin-user-modal';
+import {useSubmitAdminUserModal} from '@users/_lib/hooks/admin-users-list/use-submit-admin-user-modal';
 import {IUseSubmitAdminUserModalReturn} from '@users/_lib/models/admin-users-list.interface';
 import {AdminUserBaseFieldsForm} from './admin-user-base-fields-form';
 import {AdminUserFormSkeleton} from './admin-user-form-skeleton';

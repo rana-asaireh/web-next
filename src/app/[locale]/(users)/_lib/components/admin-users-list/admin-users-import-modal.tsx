@@ -5,30 +5,13 @@ import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useImportUsersModal} from '@users/_lib/hooks/users-list/use-import-users-modal';
+import {useImportUsersModal} from '@users/_lib/hooks/admin-users-list/use-import-users-modal';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
-const AdminUsersImportModal = ({
-	opened,
-	onClose
-}: {
-	opened: boolean;
-	onClose: () => void;
-}): React.ReactNode => {
+const AdminUsersImportModal = ({opened, onClose}: {opened: boolean; onClose: () => void}): React.ReactNode => {
 	const t = useTranslations('users_list');
-	const {
-		methods,
-		inputsSchema,
-		isLoading,
-		errorsList,
-		onSubmit,
-		getFormattedErrorMessage,
-		clearErrors,
-		isUploadingFile,
-		resetForm,
-		handleFileUploadStart,
-		handleFileUploadEnd
-	} = useImportUsersModal();
+	const {methods, inputsSchema, isLoading, errorsList, onSubmit, getFormattedErrorMessage, clearErrors, isUploadingFile, resetForm, handleFileUploadStart, handleFileUploadEnd} =
+		useImportUsersModal();
 
 	const handleModalClose = () => {
 		resetForm();
@@ -48,10 +31,7 @@ const AdminUsersImportModal = ({
 			isModalFooterDisabled={isLoading || isUploadingFile}
 			opened={opened}
 			onCloseModal={handleModalClose}
-			onSubmitClick={methods.handleSubmit(
-				(values) => onSubmit(values, {onClose}),
-				handleFormErrors
-			)}
+			onSubmitClick={methods.handleSubmit((values) => onSubmit(values, {onClose}), handleFormErrors)}
 			setOpened={onClose}
 		>
 			<FormProvider {...methods}>
@@ -72,9 +52,7 @@ const AdminUsersImportModal = ({
 						<KbBlockquoteMessage>
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>
 								{errorsList.map((error, errorIndex) => (
-									<Box key={`${error.line}-${errorIndex}`}>
-										{getFormattedErrorMessage({error})}
-									</Box>
+									<Box key={`${error.line}-${errorIndex}`}>{getFormattedErrorMessage({error})}</Box>
 								))}
 							</Text>
 						</KbBlockquoteMessage>

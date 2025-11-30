@@ -1,7 +1,7 @@
 'use client';
 
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {useAdminUsersList} from '@users/_lib/hooks/users-list/use-admin-users-list';
+import {useAdminUsersList} from '@users/_lib/hooks/admin-users-list/use-admin-users-list';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
 import {getAdminUsersListFilterSettingsSchema} from '@users/_lib/utils/admin-users-list-settings-schema';

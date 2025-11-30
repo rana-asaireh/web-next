@@ -3,11 +3,11 @@ import {useTranslations} from 'next-intl';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
 
-import {useAdminUserSubmitModalForm} from '@users/_lib/hooks/users-list/use-admin-user-submit-modal-form';
-import {useConvertInternalCandidateToAdmin} from '@users/_lib/hooks/users-list/use-convert-internal-candidate-to-admin';
-import {useHiringManagerRole} from '@users/_lib/hooks/users-list/use-hiring-manager-role';
-import {useEditAdminUserFormInitializer} from '@users/_lib/hooks/users-list/use-edit-admin-user-form-initializer';
-import {useHiringManagerToggleGuard} from '@users/_lib/hooks/users-list/use-hiring-manager-toggle-guard';
+import {useAdminUserSubmitModalForm} from '@users/_lib/hooks/admin-users-list/use-admin-user-submit-modal-form';
+import {useConvertInternalCandidateToAdmin} from '@users/_lib/hooks/admin-users-list/use-convert-internal-candidate-to-admin';
+import {useHiringManagerRole} from '@users/_lib/hooks/admin-users-list/use-hiring-manager-role';
+import {useEditAdminUserFormInitializer} from '@users/_lib/hooks/admin-users-list/use-edit-admin-user-form-initializer';
+import {useHiringManagerToggleGuard} from '@users/_lib/hooks/admin-users-list/use-hiring-manager-toggle-guard';
 import {IUseUserModal, IUseUserModalConfigReturn} from '@users/_lib/models/admin-users-list.interface';
 import {getAdminUsersDelegationToggleSchema, getAdminUsersHiringManagerConfigSchema, getAdminUserModalBaseSchema} from '@users/_lib/utils/admin-users-list-settings-schema';
 

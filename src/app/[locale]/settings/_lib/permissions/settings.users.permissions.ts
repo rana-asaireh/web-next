@@ -44,13 +44,13 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canCreateAdminUser: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
 	}),
-	canImportUsers: (): IKbProtectedItem => ({
+	canImportAdminUsers: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
 	}),
-	canExportUsersToExcel: (): IKbProtectedItem => ({
+	canExportAdminUsersToExcel: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
 	}),
-	canDownloadUsersTemplate: (): IKbProtectedItem => ({
+	canDownloadAdminUsersTemplate: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
 	})
 };

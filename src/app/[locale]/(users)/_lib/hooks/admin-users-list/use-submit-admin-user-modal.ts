@@ -1,6 +1,6 @@
 import {IUseUserModal, IUseSubmitAdminUserModalReturn} from '@users/_lib/models/admin-users-list.interface';
-import {useAdminUserModalConfig} from '@users/_lib/hooks/users-list/use-admin-user-modal-config';
-import {useAdminUsersModalSubmit} from '@users/_lib/hooks/users-list/use-admin-users-modal-submit';
+import {useAdminUserModalConfig} from '@users/_lib/hooks/admin-users-list/use-admin-user-modal-config';
+import {useAdminUsersModalSubmit} from '@users/_lib/hooks/admin-users-list/use-admin-users-modal-submit';
 
 /**
  * Combines modal configuration and submission logic for the admin user modal.
