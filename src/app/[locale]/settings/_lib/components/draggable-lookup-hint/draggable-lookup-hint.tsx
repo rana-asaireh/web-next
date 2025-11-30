@@ -3,15 +3,7 @@ import {Card, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 
-const DraggableLookupHint = ({
-	icon,
-	message,
-	translationNamespace
-}: {
-	icon: ReactNode;
-	message: string;
-	translationNamespace: string;
-}): ReactNode => {
+const DraggableLookupHint = ({icon, message, translationNamespace}: {icon: ReactNode; message: string; translationNamespace: string}): ReactNode => {
 	const t = useTranslations(translationNamespace);
 
 	return (

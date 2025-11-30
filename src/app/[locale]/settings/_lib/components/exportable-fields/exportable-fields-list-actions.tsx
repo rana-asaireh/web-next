@@ -31,28 +31,20 @@ const ExportableFieldsListActions = ({
 	});
 
 	return (
-		<Flex
-			gap="sm"
-			direction={{sm: 'column'}}
-			align="center"
-			justify="center"
-			h={{sm: '100%'}}
-		>
-			{actions.map(
-				({icon, variant, color, tooltip, disabled, onClick}, i) => (
-					<KbCardActionButton
-						key={i}
-						icon={icon}
-						disabled={disabled}
-						color={color || 'var(--mantine-primary-color-filled)'}
-						variant={variant}
-						tooltipTitle={tooltip}
-						wrapperSize="35px"
-						radius="md"
-						onClick={onClick}
-					/>
-				)
-			)}
+		<Flex gap="sm" direction={{sm: 'column'}} align="center" justify="center" h={{sm: '100%'}}>
+			{actions.map(({icon, variant, color, tooltip, disabled, onClick}, i) => (
+				<KbCardActionButton
+					key={i}
+					icon={icon}
+					disabled={disabled}
+					color={color || 'var(--mantine-primary-color-filled)'}
+					variant={variant}
+					tooltipTitle={tooltip}
+					wrapperSize="35px"
+					radius="md"
+					onClick={onClick}
+				/>
+			))}
 		</Flex>
 	);
 };

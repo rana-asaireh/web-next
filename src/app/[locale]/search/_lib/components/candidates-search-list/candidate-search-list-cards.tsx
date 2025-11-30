@@ -15,16 +15,9 @@ import {useTranslations} from 'next-intl';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import CandidateSearchTooltip from '@search/_lib/components/candidate-search/candidate-search-tooltip';
 import {KbSelectAllAndCurrentPageButtonWrapper} from '@bloovo/web-core/ui';
-import {
-	convertSearchParamsToQueryString,
-	getTopSearchPrimaryInputSchema
-} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, getTopSearchPrimaryInputSchema} from '@bloovo/web-core/utils';
 
-const CandidateSearchListCards = ({
-	searchParams
-}: {
-	searchParams: Record<string, string | string[]>;
-}): React.ReactNode => {
+const CandidateSearchListCards = ({searchParams}: {searchParams: Record<string, string | string[]>}): React.ReactNode => {
 	const t = useTranslations('candidate');
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const {data, isLoading} = useKbFetch<ICandidateSearchList>({
@@ -32,8 +25,7 @@ const CandidateSearchListCards = ({
 		shouldHitApi: !!queryString
 	});
 	const candidatesIds = data?.docs?.map(({_id}) => _id) as string[];
-	const candidateSearchListActionSchema =
-		getCandidateSearchListActionSchema();
+	const candidateSearchListActionSchema = getCandidateSearchListActionSchema();
 	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
@@ -59,17 +51,11 @@ const CandidateSearchListCards = ({
 						pages={data?.pages}
 						listIds={candidatesIds}
 						page={data?.page}
-						isAllowedUserTypeToPerformAction={
-							isAllowedUserTypeToPerformAction
-						}
+						isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 					/>
 				</GridCol>
 			</Grid>
-			{data?.docs?.length ? (
-				<CandidateListCard searchParams={searchParams} />
-			) : (
-				isLoading && <CandidateSearchListLoading />
-			)}
+			{data?.docs?.length ? <CandidateListCard searchParams={searchParams} /> : isLoading && <CandidateSearchListLoading />}
 		</CandidatesSearchListFormWrapper>
 	);
 };

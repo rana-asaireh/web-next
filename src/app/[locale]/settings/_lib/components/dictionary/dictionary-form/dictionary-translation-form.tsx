@@ -44,23 +44,13 @@ const DictionaryTranslationForm = ({
 			onCloseModal={onClose}
 		>
 			<Stack>
-				{dictionaryFormSchema?.map(
-					({component: Component, ...schema}) => (
-						<Box key={schema.name}>
-							{Component ? (
-								<Component schema={schema}></Component>
-							) : (
-								<KbInputsRenderer inputSchema={schema} />
-							)}
-						</Box>
-					)
-				)}
+				{dictionaryFormSchema?.map(({component: Component, ...schema}) => (
+					<Box key={schema.name}>{Component ? <Component schema={schema}></Component> : <KbInputsRenderer inputSchema={schema} />}</Box>
+				))}
 			</Stack>
 			{errorDictionary?.message && (
 				<KbBlockquoteMessage>
-					<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-						{errorDictionary?.message}
-					</Text>
+					<Text c={LAYOUT_COLORS.DANGER_COLOR}>{errorDictionary?.message}</Text>
 				</KbBlockquoteMessage>
 			)}
 		</KbModal>

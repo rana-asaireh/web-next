@@ -1,17 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	IKbListSecondaryCardActions,
-	InputSchema,
-	ITranslations
-} from '@bloovo/web-core/ui';
-import {
-	AddLookupFormProps,
-	EditLookupFormProps,
-	LookupsType,
-	LookupsValues
-} from './lookups.type';
+import {IElasticResponse, IKbListCardItem, IKbListSecondaryCardActions, InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {AddLookupFormProps, EditLookupFormProps, LookupsType, LookupsValues} from './lookups.type';
 import {FieldValues, UseFormReset} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -39,10 +28,7 @@ export interface ILookupPermissions {
 }
 
 export interface ILookupListActions {
-	onClickDeleteButton: (args: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: (args: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickEditButton: (args: {item: IKbListCardItem}) => void;
 }
 
@@ -61,9 +47,7 @@ export interface ILookups extends IElasticResponse {
 	docs: ILookup[];
 }
 
-export interface ILookupListWrapperProps
-	extends ILookupListWrapperBase,
-		ILookupListActions {
+export interface ILookupListWrapperProps extends ILookupListWrapperBase, ILookupListActions {
 	title?: string;
 	apiLink?: string;
 	items?: ILookup[];
@@ -81,9 +65,7 @@ export interface ILookupListWrapperProps
 	onClickAddButton: () => void;
 	onReorder?: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
 	setCreateModalTitle?: Dispatch<SetStateAction<string>>;
-	ListItemComponent?: React.ComponentType<
-		IKbListSecondaryCardActions & {selected?: boolean}
-	>;
+	ListItemComponent?: React.ComponentType<IKbListSecondaryCardActions & {selected?: boolean}>;
 }
 
 export interface ILookup extends IKbListCardItem {
@@ -124,14 +106,8 @@ export interface IUseLookupValuesReturn {
 	setShowEditLookupModal: (val: boolean) => void;
 	setSelectedItem: (item: ILookup | IKbListCardItem | null) => void;
 	setDraggableItems: (items: ILookup[]) => void;
-	handleReorder: (args: {
-		newItems: ILookup[];
-		originalItems: ILookup[];
-	}) => Promise<void>;
-	handleDelete: (args: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	handleReorder: (args: {newItems: ILookup[]; originalItems: ILookup[]}) => Promise<void>;
+	handleDelete: (args: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 }
 
 export interface ILookupItemProps {
@@ -149,11 +125,7 @@ export interface ILookupModalDefaultProps {
 	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	close: () => void;
 	t: ITranslateFunction;
-	formInputsSchema: (args: {
-		t: ITranslateFunction;
-		lookupType: LookupsType;
-		ccStackholdersOptions?: string[];
-	}) => InputSchema[];
+	formInputsSchema: (args: {t: ITranslateFunction; lookupType: LookupsType; ccStackholdersOptions?: string[]}) => InputSchema[];
 	opened: boolean;
 	item?: ILookup;
 	lookupType?: LookupsType;
@@ -171,9 +143,7 @@ export interface IUseLookupItemActionsReturn {
 	error: Error | null;
 }
 
-export interface IUseLookupListWrapperProps
-	extends ILookupListWrapperBase,
-		ILookupListActions {}
+export interface IUseLookupListWrapperProps extends ILookupListWrapperBase, ILookupListActions {}
 
 export interface IUseLookupListWrapperReturn {
 	locale: string;
@@ -186,15 +156,9 @@ export interface IUseLookupListWrapperReturn {
 	lookupDocsList: ILookup[] | IKbListCardItem[];
 	items: ILookup[] | IKbListCardItem[];
 	setItems: Dispatch<SetStateAction<ILookup[]>>;
-	buildLookupItemSchema: (args: {
-		item: ILookup | IKbListCardItem;
-	}) => IKbListSecondaryCardActions;
+	buildLookupItemSchema: (args: {item: ILookup | IKbListCardItem}) => IKbListSecondaryCardActions;
 }
-export interface IUseCustomLookupListWrapperReturn
-	extends Omit<
-		IUseLookupListWrapperReturn,
-		'items' | 'setItems' | 'isLoading' | 'lookupDocsList'
-	> {
+export interface IUseCustomLookupListWrapperReturn extends Omit<IUseLookupListWrapperReturn, 'items' | 'setItems' | 'isLoading' | 'lookupDocsList'> {
 	_?: unknown;
 }
 export interface IUseCountryDependentLookupsReturn {
@@ -268,16 +232,8 @@ export interface IDraggableLookupsListProps {
 	isLoading: boolean;
 	items: ILookup[];
 	lookupDocsList: ILookup[];
-	buildLookupItemSchema: (params: {
-		item: ILookup;
-	}) => IKbListSecondaryCardActions;
-	onHandleReorder: ({
-		newItems,
-		originalItems
-	}: {
-		newItems: ILookup[];
-		originalItems: ILookup[];
-	}) => void;
+	buildLookupItemSchema: (params: {item: ILookup}) => IKbListSecondaryCardActions;
+	onHandleReorder: ({newItems, originalItems}: {newItems: ILookup[]; originalItems: ILookup[]}) => void;
 }
 export interface ILookupItemSchemaProps {
 	t: ITranslateFunction;
@@ -310,11 +266,5 @@ export interface IDependentLookupUrlGeneratingProps {
 export interface IUseLookupDraggableItemsReturn {
 	draggableItems: ILookup[];
 	setDraggableItems: Dispatch<SetStateAction<ILookup[]>>;
-	handleReorder: ({
-		newItems,
-		originalItems
-	}: {
-		newItems: ILookup[];
-		originalItems: ILookup[];
-	}) => Promise<void>;
+	handleReorder: ({newItems, originalItems}: {newItems: ILookup[]; originalItems: ILookup[]}) => Promise<void>;
 }

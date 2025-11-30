@@ -20,11 +20,7 @@ const EditTranslationDictionaryItemForm = ({
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const dictionarySchemaForm = getDictionaryFormSchema({t});
-	const {
-		isLoadingFormDictionary,
-		errorDictionary,
-		editTranslationDictionaryItem
-	} = useDictionary();
+	const {isLoadingFormDictionary, errorDictionary, editTranslationDictionaryItem} = useDictionary();
 	const {category, key, translations, _id} = translationItem;
 	const locale = useLocale().toLocaleUpperCase();
 	const methods = useZodForm({
@@ -54,10 +50,7 @@ const EditTranslationDictionaryItemForm = ({
 	return (
 		<FormProvider {...methods}>
 			<DictionaryTranslationForm
-				onSubmit={methods.handleSubmit(
-					handleEditDictionary,
-					handleFormErrors
-				)}
+				onSubmit={methods.handleSubmit(handleEditDictionary, handleFormErrors)}
 				onClose={closeEditDictionaryModal}
 				isOpenedModal={openedEditedDictionary}
 				isLoadingDictionary={isLoadingFormDictionary}

@@ -8,12 +8,7 @@ import {IInputBuilderChoicesItemProps} from '@settings/_lib/models/input-builder
 import {getChoicesListSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
 
-const InputBuilderChoicesItem = ({
-	field,
-	fieldPrefix,
-	showRemoveButton,
-	onRemove
-}: IInputBuilderChoicesItemProps): ReactNode => {
+const InputBuilderChoicesItem = ({field, fieldPrefix, showRemoveButton, onRemove}: IInputBuilderChoicesItemProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const choicesSchema = getChoicesListSchema({t});
 	const {children} = choicesSchema;
@@ -41,13 +36,7 @@ const InputBuilderChoicesItem = ({
 					</GridCol>
 					{showRemoveButton && (
 						<GridCol span="content">
-							<ActionIcon
-								variant="outline"
-								c={LAYOUT_COLORS.DANGER_COLOR}
-								color={LAYOUT_COLORS.DANGER_COLOR}
-								onClick={() => onRemove()}
-								size="md"
-							>
+							<ActionIcon variant="outline" c={LAYOUT_COLORS.DANGER_COLOR} color={LAYOUT_COLORS.DANGER_COLOR} onClick={() => onRemove()} size="md">
 								<IconTrash />
 							</ActionIcon>
 						</GridCol>

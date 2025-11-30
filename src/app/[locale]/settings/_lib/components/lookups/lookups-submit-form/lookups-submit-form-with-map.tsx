@@ -2,26 +2,15 @@
 
 import {ReactNode, useState} from 'react';
 import {Flex, Stack} from '@mantine/core';
-import {
-	InputSchema,
-	KbButton,
-	KbInputsRenderer,
-	KbMap
-} from '@bloovo/web-core/ui';
+import {InputSchema, KbButton, KbInputsRenderer, KbMap} from '@bloovo/web-core/ui';
 import {useFormContext} from 'react-hook-form';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {useTranslations} from 'next-intl';
 
-const LookupsSubmitFormWithMap = ({
-	schemaForm
-}: {
-	schemaForm: InputSchema[];
-}): ReactNode => {
+const LookupsSubmitFormWithMap = ({schemaForm}: {schemaForm: InputSchema[]}): ReactNode => {
 	const t = useTranslations('lookups');
 	const {watch} = useFormContext();
-	const [address, setAddress] = useState<string | undefined>(
-		watch('address')
-	);
+	const [address, setAddress] = useState<string | undefined>(watch('address'));
 	const showOnMap = watch(SHOW_ON_MAP_KEY) || [];
 
 	// Split schemas into "all except last" and "last"
@@ -37,12 +26,7 @@ const LookupsSubmitFormWithMap = ({
 			))}
 
 			<Flex justify="space-between" align="center">
-				{mapInputSchema && (
-					<KbInputsRenderer
-						inputSchema={mapInputSchema}
-						key={mapInputSchema.name}
-					/>
-				)}
+				{mapInputSchema && <KbInputsRenderer inputSchema={mapInputSchema} key={mapInputSchema.name} />}
 				{!!showOnMap.length && (
 					<KbButton
 						schema={{
@@ -55,9 +39,7 @@ const LookupsSubmitFormWithMap = ({
 				)}
 			</Flex>
 
-			{!!showOnMap.length && (
-				<KbMap address={address as string} zoom={13} />
-			)}
+			{!!showOnMap.length && <KbMap address={address as string} zoom={13} />}
 		</Stack>
 	);
 };
