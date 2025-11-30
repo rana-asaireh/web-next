@@ -1,15 +1,6 @@
-export type IKBBadgeResponsiveInput =
-	| {
-			base?: number | (string & {});
-			xs?: number | (string & {});
-			sm?: number | (string & {});
-			md?: number | (string & {});
-			lg?: number | (string & {});
-			xl?: number | (string & {});
-			[key: string]: number | (string & {}) | undefined;
-	  }
-	| string
-	| number;
+import {StyleProp} from '@mantine/core';
+
+type IKBBadgeResponsiveInput = StyleProp<number | string>;
 
 export interface IKbBadgeProps {
 	title?: string;
