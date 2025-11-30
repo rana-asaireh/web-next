@@ -485,17 +485,6 @@
 			}
 		},
 		{
-			"key": "inviews",
-			"translations": {
-				"EN": {
-					"name": "inviews"
-				},
-				"AR": {
-					"name": "انفيوز"
-				}
-			}
-		},
-		{
 			"key": "job_seeker",
 			"translations": {
 				"AR": {
