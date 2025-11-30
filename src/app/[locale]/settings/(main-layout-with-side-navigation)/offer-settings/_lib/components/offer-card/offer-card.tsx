@@ -1,4 +1,4 @@
-import {Box, Divider, Flex} from '@mantine/core';
+import {Box, Divider, Flex, Text} from '@mantine/core';
 import {useLocale} from 'next-intl';
 import React from 'react';
 import {
@@ -7,61 +7,50 @@ import {
 	KbListSecondaryCardActions,
 	KbTruncatedText
 } from '@bloovo/web-core/ui';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {IKbOfferCard} from '@settings/(main-layout-with-side-navigation)/offer-settings/_lib/model/offer-card.interface';
+import {IOfferCard} from '@settings/(main-layout-with-side-navigation)/offer-settings/_lib/model/offer-card.interface';
+import OfferLetter from '@public/images/offer-letter.png';
 
 export const OfferCard = ({
 	item,
 	requiredPermissions,
 	allowedUserTypes = [],
-	title,
-	subTitle,
-	titleSchema,
-	subTitleSchema,
-	withBorder = true,
-	withActions = true,
-	background = '#fff',
-	imageSrc,
-	actionsModalSchema,
-	wrapperRadius = 'lg',
-	withTooltip = true,
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
 	onClickPreviewButton
-}: Omit<
-	IKbOfferCard,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
-> & {allowedUserTypes?: string[]}): React.ReactNode => {
+}: IOfferCard): React.ReactNode => {
 	const locale = useLocale();
-	const itemTitle = title || getFieldTranslation({locale, field: item});
+	const itemTitle = getFieldTranslation({locale, field: item});
 	const {hasPermission, isAllowedUserTypeToPerformAction} =
 		useLoggedInUserPermissions();
 	const primaryCardSchema = {
 		shadow: 'sm',
 		w: '100%',
-		bg: background,
-		radius: wrapperRadius,
-		withBorder,
+		bg: '#fff',
+		radius: 'lg',
+		withBorder: true,
 		p: 0
 	};
+	const {src} = OfferLetter;
+	const subTitle = formatDate({dateString: item.created_at, locale});
 
 	return (
 		<KbListPrimaryCard schema={primaryCardSchema}>
 			<Flex
 				direction="column"
-				justify={imageSrc ? 'space-between' : 'center'}
-				align={imageSrc ? 'space-between' : 'center'}
+				justify={src ? 'space-between' : 'center'}
+				align={src ? 'space-between' : 'center'}
 				w="100%"
 				h="100%"
 				gap="sm"
 			>
-				{imageSrc && (
+				{src && (
 					<Box w="100%" h="100%" mih="max-content">
 						<KbImage
 							schema={{
-								src: imageSrc,
+								src,
 								radius: 'md',
 								fit: 'contain',
 								alt: itemTitle || 'item-image',
@@ -74,11 +63,10 @@ export const OfferCard = ({
 				<Box p="md" pb={0}>
 					{itemTitle && (
 						<KbTruncatedText
-							tooltipText={withTooltip ? itemTitle : undefined}
+							tooltipText={itemTitle || undefined}
 							textSchema={{
-								size: 'sm',
-								fw: 600,
-								...titleSchema
+								size: 'md',
+								fw: 500
 							}}
 						>
 							{itemTitle}
@@ -86,38 +74,35 @@ export const OfferCard = ({
 					)}
 					{subTitle && (
 						<KbTruncatedText
-							tooltipText={
-								withTooltip ? (subTitle as string) : undefined
-							}
+							tooltipText={(subTitle as string) || ''}
 							textSchema={{
-								size: 'xs',
-								mt: 2,
-								...subTitleSchema
+								size: 'sm',
+								mt: 2
 							}}
 						>
-							{subTitle}
+							<Flex gap="xs">
+								<Text c={'misc.4'}>{t('created_on')}</Text>
+								{subTitle}
+							</Flex>
 						</KbTruncatedText>
 					)}
 				</Box>
-				{withActions && (
-					<Flex justify="flex-start" align="center" gap="xs" p="md">
-						<KbListSecondaryCardActions
-							requiredPermissions={requiredPermissions}
-							item={item}
-							itemTitle={itemTitle}
-							t={t}
-							actionsModalSchema={actionsModalSchema}
-							allowedUserTypes={allowedUserTypes}
-							onClickDeleteButton={onClickDeleteButton}
-							onClickEditButton={onClickEditButton}
-							onClickPreviewButton={onClickPreviewButton}
-							hasPermission={hasPermission}
-							isAllowedUserTypeToPerformAction={
-								isAllowedUserTypeToPerformAction
-							}
-						/>
-					</Flex>
-				)}
+				<Flex justify="flex-start" align="center" gap="xs" p="md">
+					<KbListSecondaryCardActions
+						requiredPermissions={requiredPermissions}
+						item={item}
+						itemTitle={itemTitle}
+						t={t}
+						allowedUserTypes={allowedUserTypes}
+						onClickDeleteButton={onClickDeleteButton}
+						onClickEditButton={onClickEditButton}
+						onClickPreviewButton={onClickPreviewButton}
+						hasPermission={hasPermission}
+						isAllowedUserTypeToPerformAction={
+							isAllowedUserTypeToPerformAction
+						}
+					/>
+				</Flex>
 			</Flex>
 		</KbListPrimaryCard>
 	);
