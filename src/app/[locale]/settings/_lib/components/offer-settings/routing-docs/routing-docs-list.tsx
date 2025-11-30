@@ -8,8 +8,8 @@ import {RoutingDocsHeaderActions} from '@settings/_lib/components/offer-settings
 import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs';
 import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
-import {OfferCard} from '@settings/_lib/components/offer-card/offer-card';
-import {OfferCardLoading} from '@settings/_lib/components/offer-card-loading/offer-card-loading';
+import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
+import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
 
 export const RoutingDocsList = (): React.ReactElement => {
 	const t = useTranslations('routing_docs');
