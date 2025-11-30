@@ -10,7 +10,6 @@ import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-
 export const OfferCard = ({
 	item,
 	requiredPermissions,
-	allowedUserTypes = [],
 	t,
 	onClickDeleteButton,
 	onClickEditButton,
@@ -87,7 +86,6 @@ export const OfferCard = ({
 						item={item}
 						itemTitle={itemTitle}
 						t={t}
-						allowedUserTypes={allowedUserTypes}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
 						onClickPreviewButton={onClickPreviewButton}
