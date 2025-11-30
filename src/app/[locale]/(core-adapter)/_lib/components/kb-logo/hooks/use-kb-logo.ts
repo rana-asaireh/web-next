@@ -18,13 +18,7 @@ export const useKbLogo = ({
 	const locale = useLocale().toLocaleUpperCase();
 
 	// Get the logo URL for a specific locale
-	const getLogoUrl = ({
-		logo,
-		locale
-	}: {
-		logo?: ILogoTheme;
-		locale: string;
-	}): string | null => {
+	const getLogoUrl = ({logo, locale}: {logo?: ILogoTheme; locale: string}): string | null => {
 		const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
 
 		return typeof logoId === 'string' && logoId?.trim()?.length > 0
