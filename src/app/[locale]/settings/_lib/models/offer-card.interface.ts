@@ -15,13 +15,7 @@ export interface IOfferCard {
 	allowedUserTypes?: string[];
 	subTitle?: string;
 	t: ITranslateFunction;
-	onClickDeleteButton: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 	onClickPreviewButton?: () => void;
 }
