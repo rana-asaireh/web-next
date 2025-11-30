@@ -67,7 +67,7 @@ export const OfferCard = ({
 							textSchema={{
 								size: 'md',
 								fw: 500,
-								c: 'primary'
+								c: 'misc'
 							}}
 						>
 							{itemTitle}
@@ -81,7 +81,7 @@ export const OfferCard = ({
 								mt: 2
 							}}
 						>
-							<Flex gap="xs">
+							<Flex gap="xs" c="misc">
 								<Text c={'misc.4'}>{t('created_on')}</Text>
 								{subTitle}
 							</Flex>
