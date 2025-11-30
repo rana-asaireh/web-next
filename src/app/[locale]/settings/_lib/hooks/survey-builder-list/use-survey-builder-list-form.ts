@@ -8,7 +8,6 @@ import {useError} from '@bloovo/web-core/hooks';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {SURVEY_BUILDER_LIST_ROUTES} from '@settings/_lib/constants/routes.constants';
@@ -25,6 +24,7 @@ import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyCategoryInitialization} from './use-survey-category-initialization';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
 import {useSurveyBuilderListActions} from './use-survey-builder-list-actions';
+import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
 
 /**
  * Main form hook for the Survey Builder feature.
@@ -132,11 +132,13 @@ export const useSurveyBuilderListForm = (
 			: 'survey_created_successfully';
 		showSuccessToast({message: t(messageKey)});
 
-		// Navigate to list
-		handleRouting({
-			targetUrl: SURVEY_BUILDER_LIST_ROUTES.LIST,
-			router
-		});
+		// Navigate to list only when creating (not updating)
+		if (!isEditMode) {
+			handleRouting({
+				targetUrl: SURVEY_BUILDER_LIST_ROUTES.LIST,
+				router
+			});
+		}
 	};
 
 	// Handles form submission for both create and update operations.
