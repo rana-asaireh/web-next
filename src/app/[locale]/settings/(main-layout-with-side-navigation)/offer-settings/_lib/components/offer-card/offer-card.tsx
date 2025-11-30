@@ -73,18 +73,17 @@ export const OfferCard = ({
 						</KbTruncatedText>
 					)}
 					{subTitle && (
-						<KbTruncatedText
-							tooltipText={(subTitle as string) || ''}
-							textSchema={{
-								size: 'sm',
-								mt: 2
-							}}
-						>
-							<Flex gap="xs">
-								<Text c={'misc.4'}>{t('created_on')}</Text>
+						<Flex gap="xs">
+							<Text c={'misc.4'}>{t('created_on')}</Text>
+							<KbTruncatedText
+								textSchema={{
+									size: 'sm',
+									mt: 2
+								}}
+							>
 								{subTitle}
-							</Flex>
-						</KbTruncatedText>
+							</KbTruncatedText>
+						</Flex>
 					)}
 				</Box>
 				<Flex justify="flex-start" align="center" gap="xs" p="md">

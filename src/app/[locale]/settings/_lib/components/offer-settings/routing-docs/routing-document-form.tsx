@@ -134,10 +134,10 @@ export const RoutingDocumentForm = ({
 			</KbListPrimaryCard>
 			<PreviewContentModal
 				previewTitle={t('preview')}
-				previewContent={content || ''}
+				previewContent={content}
 				isPreviewModalContentOpened={isPreviewModalContentOpened}
 				closePreviewModalContent={closePreviewModalContent}
-				previewDocName={name || ''}
+				previewDocName={name}
 			/>
 		</>
 	);
