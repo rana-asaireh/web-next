@@ -7,18 +7,12 @@ import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.perm
  * @returns {boolean} - Returns true if the user is allowed to access dictionary.
  */
 
-export const isAllowedToAccessAdminDictionary = ({
-	user
-}: {
-	user: IUserData;
-}): boolean => {
+export const isAllowedToAccessAdminDictionary = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions:
-			DICTIONARY_PERMISSIONS.canViewDictionaryListPage()
-				.requiredPermissions || [],
+		requiredPermissions: DICTIONARY_PERMISSIONS.canViewDictionaryListPage().requiredPermissions || [],
 		userPermissions: permissions
 	});
 };

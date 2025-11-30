@@ -1,11 +1,7 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
-import {
-	getInterviewLocationMapValueSchema,
-	getInterviewLocationTypeSchema,
-	getLocationEmployerListSchema
-} from '@jobs/_lib/utils/hiring-process/schemas/interview-face-to-face-channel-schema';
+import {getInterviewLocationMapValueSchema, getInterviewLocationTypeSchema, getLocationEmployerListSchema} from '@jobs/_lib/utils/hiring-process/schemas/interview-face-to-face-channel-schema';
 import {Stack} from '@mantine/core';
 import {INTERVIEW_LOCATIONS_TYPES} from '@jobs/_lib/constants/hiring-process';
 import {Dispatch, SetStateAction, useEffect} from 'react';
@@ -40,9 +36,7 @@ const InterviewFaceToFaceForm = ({
 			<KbInputsRenderer inputSchema={interviewLocationTypeSchema} />
 			{addressType === INTERVIEW_LOCATIONS_TYPES.MAP && (
 				<>
-					<KbInputsRenderer
-						inputSchema={interviewLocationMapValueSchema}
-					/>
+					<KbInputsRenderer inputSchema={interviewLocationMapValueSchema} />
 					<KbMap address={mapLocationAddress || ''} />
 				</>
 			)}

@@ -37,9 +37,7 @@ const DefaultAddLookupsItemFormModal = ({
 		validateDependencyFields: true
 	});
 
-	const handleAddLookupItem = async (
-		fieldData: FieldValues
-	): Promise<void> => {
+	const handleAddLookupItem = async (fieldData: FieldValues): Promise<void> => {
 		await addItem({
 			fieldData: {
 				...fieldData,
@@ -65,17 +63,10 @@ const DefaultAddLookupsItemFormModal = ({
 				opened={opened}
 				setOpened={close}
 				onCloseModal={close}
-				onSubmitClick={methods.handleSubmit(
-					handleAddLookupItem,
-					handleFormErrors
-				)}
+				onSubmitClick={methods.handleSubmit(handleAddLookupItem, handleFormErrors)}
 				allowedUserTypes={[]}
 			>
-				<DefaultLookupsSubmitForm
-					schemaForm={schemaForm}
-					SubmitLookupFormComponent={SubmitLookupFormComponent}
-					error={error}
-				/>
+				<DefaultLookupsSubmitForm schemaForm={schemaForm} SubmitLookupFormComponent={SubmitLookupFormComponent} error={error} />
 			</KbModal>
 		</FormProvider>
 	);

@@ -25,31 +25,21 @@ const VisaManagementCreatePage = (): React.ReactNode => {
 
 	return (
 		<Box>
-			<KbBackWithTitle
-				title={t('create_new_visa')}
-				withBack={true}
-				route={backRoute}
-			/>
+			<KbBackWithTitle title={t('create_new_visa')} withBack={true} route={backRoute} />
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 					<KbListPrimaryCard>
 						<VisaManagementForm />
 					</KbListPrimaryCard>
 
-					<KbProtected
-						{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}
-					>
+					<KbProtected {...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}>
 						<Flex justify="flex-end" mt="md">
 							<KbButton
 								schema={{
 									label: t('create'),
 									type: 'submit',
-									isLoading:
-										isLoading ||
-										form.formState.isSubmitting,
-									disabled:
-										isLoading ||
-										form.formState.isSubmitting,
+									isLoading: isLoading || form.formState.isSubmitting,
+									disabled: isLoading || form.formState.isSubmitting,
 									fullWidth: false,
 									size: 'lg'
 								}}

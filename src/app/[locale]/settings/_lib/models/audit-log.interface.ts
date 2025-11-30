@@ -58,8 +58,7 @@ export interface IUseAuditLogTableProps {
 	data?: IAuditLog[];
 }
 
-export interface IUseAuditLogsWithPagination
-	extends IUseKbFetchResponse<IAuditLog[]> {
+export interface IUseAuditLogsWithPagination extends IUseKbFetchResponse<IAuditLog[]> {
 	handleNextPage: () => void;
 	handlePrevPage: () => void;
 	canGoNext: boolean;
@@ -96,13 +95,7 @@ export interface IAuditLogTableProps {
 	isLoading?: boolean;
 }
 
-export type AuditLogFieldValue =
-	| string
-	| Date
-	| boolean
-	| number
-	| undefined
-	| null;
+export type AuditLogFieldValue = string | Date | boolean | number | undefined | null;
 
 export interface IAuditLogChangeMaps {
 	before: {[key: string]: AuditLogFieldValue};

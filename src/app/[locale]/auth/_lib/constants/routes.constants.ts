@@ -5,12 +5,10 @@ export const ROUTES = {
 	FORGET_PASSWORD: '/auth/forget-password',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
 	PRIVACY: '/privacy',
-	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST:
-		'/email-checkpoint/password-change-request',
+	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST: '/email-checkpoint/password-change-request',
 	EMAIL_CHECKPOINT_PASSWORD_CHANGED: '/email-checkpoint/password-changed',
 	RESET_PASSWORD: '/reset-password',
-	EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT:
-		'/email-checkpoint/activiation-expired-link',
+	EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT: '/email-checkpoint/activiation-expired-link',
 	JOBSEEKER_REGISTER: '/jobseeker-signup',
 	DOWNLOAD_APP_LINK: '/download-application',
 	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup',

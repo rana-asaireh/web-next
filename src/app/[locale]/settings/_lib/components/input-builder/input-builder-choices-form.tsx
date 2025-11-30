@@ -9,9 +9,7 @@ import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-bui
 import InputBuilderChoicesList from './input-builder-choices-list';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
-const InputBuilderChoicesForm = ({
-	fieldNamePrefix
-}: IInputBuilderBaseComponentProps): ReactNode => {
+const InputBuilderChoicesForm = ({fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const prefixedFieldName = getPrefixedFieldName('options', fieldNamePrefix);
@@ -38,17 +36,8 @@ const InputBuilderChoicesForm = ({
 			<Title c="black" order={6}>
 				{t('choices_list')}
 			</Title>
-			{[
-				InputBuilderTypes.MULTIPLE_CHOICES,
-				InputBuilderTypes.SINGLE_CHOICES
-			].includes(typeValue) && (
-				<KbInputsRenderer inputSchema={verticalSchema} />
-			)}
-			<InputBuilderChoicesList
-				fields={fields}
-				prefixedFieldName={prefixedFieldName}
-				remove={remove}
-			/>
+			{[InputBuilderTypes.MULTIPLE_CHOICES, InputBuilderTypes.SINGLE_CHOICES].includes(typeValue) && <KbInputsRenderer inputSchema={verticalSchema} />}
+			<InputBuilderChoicesList fields={fields} prefixedFieldName={prefixedFieldName} remove={remove} />
 			<Box mt="lg">
 				<KbButton
 					onClick={() => append({option: '', with_comment: false})}
