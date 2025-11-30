@@ -3,14 +3,7 @@
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {FormProvider} from 'react-hook-form';
-import {
-	Flex,
-	Group,
-	ScrollArea,
-	SimpleGrid,
-	Text,
-	Typography
-} from '@mantine/core';
+import {Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
@@ -30,11 +23,7 @@ import {
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IRoutingDocumentForm} from '@settings/_lib/models/routing-docs.interface';
 
-export const RoutingDocumentForm = ({
-	id
-}: {
-	id?: string;
-}): React.ReactElement => {
+export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => {
 	const {
 		variables,
 		selectedDoc,
@@ -49,10 +38,10 @@ export const RoutingDocumentForm = ({
 	} = useRoutingDocumentForm({id});
 	const t = useTranslations('routing_docs');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
-
 	const inputSchema = getRoutingDocumentFormSchema({t});
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const {name, content} = methods.watch();
+
 	useEffect(() => {
 		if (selectedDoc) {
 			prepareFormData(selectedDoc, local, '');
@@ -65,21 +54,11 @@ export const RoutingDocumentForm = ({
 		<>
 			<KbListPrimaryCard>
 				<FormProvider {...methods}>
-					<form
-						onSubmit={methods.handleSubmit(
-							onSubmit,
-							handleFormErrors
-						)}
-					>
+					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm">
 							<KbInputsRenderer inputSchema={inputSchema[0]} />
 							<Typography>{t('list_of_variables')}</Typography>
-							<ScrollArea
-								h="200px"
-								type="auto"
-								dir="horizontal"
-								scrollbarSize="7px"
-							>
+							<ScrollArea h="200px" type="auto" dir="horizontal" scrollbarSize="7px">
 								<Flex direction="row" wrap="wrap" gap="sm">
 									{variables?.map((name: string) => (
 										<KbCopy
@@ -98,10 +77,7 @@ export const RoutingDocumentForm = ({
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
-							<KbButton
-								schema={getBackButtonSchema({t})}
-								onClick={goBack}
-							/>
+							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
 							<KbButton
 								schema={getPreviewButtonSchema({
 									t,
@@ -110,9 +86,7 @@ export const RoutingDocumentForm = ({
 								onClick={openPreviewModalContent}
 							/>
 
-							<KbProtected
-								{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
-							>
+							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 								<KbButton
 									schema={getSubmitButtonSchema({
 										disabled: !methods.formState.isDirty,
@@ -124,9 +98,7 @@ export const RoutingDocumentForm = ({
 						</Group>
 						{error?.message && (
 							<KbError>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-									{error?.message}
-								</Text>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 							</KbError>
 						)}
 					</form>
