@@ -714,6 +714,17 @@
 					"name": "Sorting Criteria"
 				}
 			}
+		},
+		{
+			"key": "survey_builder_list",
+			"translations": {
+				"AR": {
+					"name": "قائمة الاستبيانات"
+				},
+				"EN": {
+					"name": "Survey Builder List"
+				}
+			}
 		}
 	]
 }
