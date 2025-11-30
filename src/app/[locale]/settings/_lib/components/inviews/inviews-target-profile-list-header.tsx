@@ -29,11 +29,7 @@ const InviewsTargetProfileListHeader = ({
 				name="status"
 			/>
 			<KbProtected
-				allowedUserTypes={[]}
-				requiredPermissions={
-					SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-						.requiredPermissions
-				}
+				{...SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()}
 			>
 				<KbButton
 					schema={{
