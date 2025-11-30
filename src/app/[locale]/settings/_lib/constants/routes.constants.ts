@@ -24,7 +24,8 @@ export const LOOKUPS = {
 export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 	JOB_TEMPLATES: '/settings/job-templates/list',
 	ADD_JOB_TEMPLATE: '/settings/job-templates/add-job-template',
-	EDIT_JOB_TEMPLATE: '/settings/job-templates/edit-job-template/[jobTemplateId]'
+	EDIT_JOB_TEMPLATE:
+		'/settings/job-templates/edit-job-template/[jobTemplateId]'
 };
 
 export const DYNAMIC_DOCUMENTS_ROUTES = {
@@ -42,14 +43,22 @@ export const USERS_SETTINGS_ROUTES = {
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ADMIN_USERS: ({websiteSettings, permissions}: {websiteSettings?: IWebsiteSettings; permissions: string[]}): string => {
+	ADMIN_USERS: ({
+		websiteSettings,
+		permissions
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		permissions: string[];
+	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
 			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
-		return delegation_feature && isHasViewUsersGroup ? USERS_SETTINGS_ROUTES.USERS_LIST : USERS_SETTINGS_ROUTES.USERS;
+		return delegation_feature && isHasViewUsersGroup
+			? USERS_SETTINGS_ROUTES.USERS_LIST
+			: USERS_SETTINGS_ROUTES.USERS;
 	},
 	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
@@ -62,7 +71,8 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ALERT_TEMPLATES: '/admin/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
-	DYNAMIC_DOCUMENTS_UPDATE: (docId: string): string => `/settings/dynamic-documents/update/${docId}`,
+	DYNAMIC_DOCUMENTS_UPDATE: (docId: string): string =>
+		`/settings/dynamic-documents/update/${docId}`,
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
 	STAGES_BUILDER: '/admin/stages-builder',
 	THEME: '/admin/settings/theme',
@@ -93,7 +103,7 @@ export const JOBSEEKER_SETTINGS_ROUTES = {
 
 export const OFFER_SETTINGS_ROUTES = {
 	OFFER_LETTER: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter`,
-	ROUTING_DOCS_LIST: `/settings/offer-settings/routing-docs/list`,
+	ROUTING_DOCS_LIST: `/settings/offer-settings/routing-docs`,
 	ROUTING_DOCS_CREATE: `/settings/offer-settings/routing-docs/create`,
 	ROUTING_DOCS_UPDATE: `/settings/offer-settings/routing-docs/update/[routingDocId]`,
 	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-requisition`,
@@ -104,7 +114,8 @@ export const OFFER_SETTINGS_ROUTES = {
 	// TODO:: TO BE REMOVED (OLD)
 	OFFER_LETTERS: '/settings/offer-letters/list',
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
-	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+	EDIT_OFFER_LETTER:
+		'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
 };
 
 export const EXTRA_FIELDS_ROUTES = {
@@ -142,5 +153,6 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 
 export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
-	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
+	JOB_VACANCY_REQUISITION_APPROVERS:
+		'/settings/job-vacancy-requisition/[structureType]'
 };
