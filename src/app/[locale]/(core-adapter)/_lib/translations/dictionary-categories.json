@@ -473,7 +473,7 @@
 				}
 			}
 		},
-			{
+		{
 			"key": "interview",
 			"translations": {
 				"EN": {
@@ -572,7 +572,7 @@
 				}
 			}
 		},
-			{
+		{
 			"key": "page_not_found",
 			"translations": {
 				"EN": {
@@ -626,7 +626,8 @@
 					"name": "إعادة تعيين المصادقة متعددة العوامل"
 				}
 			}
-		},{
+		},
+		{
 			"key": "reset_password",
 			"translations": {
 				"EN": {
@@ -726,6 +727,17 @@
 			}
 		},
 		{
+			"key": "job_vacancy_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب شاغر وظيفي"
+				},
+				"EN": {
+					"name": "Job Vacancy Requisition"
+				}
+			}
+		},
+		{
 			"key": "face_to_face_interview",
 			"translations": {
 				"AR": {
@@ -735,17 +747,6 @@
 					"name": "Face to Face Interview Questions"
 				}
 			}
-        },
-        {
-            "key": "job_vacancy_requisition",
-            "translations": {
-                "AR": {
-                    "name": "طلب شاغر وظيفي"
-                },
-                "EN": {
-                    "name": "Job Vacancy Requisition"
-                }
-            }
         },
 		{
 			"key": "users_list",
@@ -768,6 +769,17 @@
             "name": "Sorting Criteria"
           }
         }
+        },
+        {
+            "key": "inviews",
+            "translations": {
+                "AR": {
+                    "name": "إنفيوز"
+                },
+                "EN": {
+                    "name": "Inviews"
+                }
+            }
       }
 	]
 }
