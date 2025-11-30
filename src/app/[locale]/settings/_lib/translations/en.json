@@ -1388,5 +1388,26 @@
 		"age": "Age",
 		"add_items": "Add Items",
 		"delete": "Delete"
-	}
+	},
+  "routing_docs": {
+    "created_on": "Created On",
+    "create_new": "Create New",
+    "delete_title": "Delete",
+    "delete_content": "Are you sure you want to delete {name}?",
+    "deleted_doc_success_body": "{docName} was deleted successfully",
+    "preview": "Preview",
+    "close": "Close",
+    "restore_title": "Restore",
+    "restore_content": "Are you sure you want to restore {name}?",
+    "restored_doc_success_body": "{docName} was restored successfully",
+    "cancel": "Cancel",
+    "save": "save",
+    "update": "update",
+    "name": "Name of Routing Doc",
+    "list_of_variables": "List of Variables",
+    "enter": "Enter",
+    "submit": "Submit",
+    "doc_updated_successfully": "Routing Doc updated successfully",
+    "doc_created_successfully": "Routing Doc created successfully"
+  }
 }

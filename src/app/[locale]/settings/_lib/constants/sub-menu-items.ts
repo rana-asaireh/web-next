@@ -201,7 +201,13 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('offer_settings'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS, `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`],
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS,
+				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
 				{
@@ -212,8 +218,14 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('routing_docs'),
-					route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.ROUTING_DOCS],
+					route: getRouteWithLocale({
+						route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+					}),
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+					],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
 						user,
 						websiteSettings

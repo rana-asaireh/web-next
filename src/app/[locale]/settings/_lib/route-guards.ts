@@ -14,7 +14,8 @@ import {
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
+	OFFER_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -60,6 +61,9 @@ import {isAllowedToAccessInviewsEditTargetProfiles} from '@settings/(main-layout
 import {isAllowedToAccessNewJobTemplateSettings} from '../job-templates/add-job-template/_guards/guard';
 import {isAllowedToAccessThemeSettings} from '../(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
 import {isAllowedToAccessUsersGroupSettings} from '../(main-layout-with-side-navigation)/users/users-group/_guards/guard';
+import {isAllowedToAccessRoutingDocsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/_guards/guard';
+import {isAllowedToAccessRoutingDocsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/create/_guards/guard';
+import {isAllowedToAccessRoutingDocsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/update/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -140,5 +144,11 @@ export const SETTINGS_GUARDS: IGuards = {
 	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
 		isAllowedToAccessInviewsAddTargetProfiles({user}),
 	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
-		isAllowedToAccessInviewsEditTargetProfiles({user})
+		isAllowedToAccessInviewsEditTargetProfiles({user}),
+	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessRoutingDocsList({user, websiteSettings}),
+	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
+	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings})
 };
