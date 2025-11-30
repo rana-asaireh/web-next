@@ -1,11 +1,12 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/_guard';
+import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/guard';
 import {
 	EXPORTABLE_FIELDS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
+	DYNAMIC_DOCUMENTS_ROUTES,
+	INVIEWS_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
@@ -17,9 +18,6 @@ import {
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
-import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
-import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
-import {isAllowedToAccessUsersGroupSettings} from '@settings/(main-layout-with-side-navigation)/users/users-group/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
@@ -56,47 +54,88 @@ import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-
 import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
 import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
+import {isAllowedToAccessInviewsTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/_guards/guard';
+import {isAllowedToAccessInviewsAddTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/add/_guards/guard';
+import {isAllowedToAccessInviewsEditTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/edit/[targetProfileId]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessJobTemplatesSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserFullData) => isAllowedToAccessEditJobTemplateSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) => isAllowedToAccessNewJobTemplateSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) =>
+		isAllowedToAccessJobTemplatesSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserFullData) =>
+		isAllowedToAccessEditJobTemplateSettings({user}),
+	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) =>
+		isAllowedToAccessNewJobTemplateSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) => isAllowedToAccessPasswordAndSecurity({user}),
-	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) => isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
+	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminAuditLogListPage({user}),
 	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user: IUserFullData) => isAllowedToAccessReminders({user}),
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) => isAllowedToAccessRoles({user}),
 	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user: IUserFullData) => isAllowedToAccessCreateRolePage({user}),
 	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) => isAllowedToAccessUpdateRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) => isAllowedToAccessThemeSettings({user}),
-	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) => isAllowedToAccessWebsiteSocialMediaSettings({user}),
-	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) => isAllowedToAccessDynamicDocumentsList({user}),
-	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) => isAllowedToAccessCreateDynamicDocument({user}),
-	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) => isAllowedToAccessUpdateDynamicDocument({user}),
-	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) => isAllowedToAccessBannedCandidates({user, websiteSettings}),
+	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
+		isAllowedToAccessWebsiteSocialMediaSettings({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessDynamicDocumentsList({user}),
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateDynamicDocument({user}),
+	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateDynamicDocument({user}),
+	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessBannedCandidates({user, websiteSettings}),
 	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) => isAllowedToAccessLookupsSettings({user}),
-	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) => isAllowedToAccessVisaManagementList({user}),
-	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user: IUserFullData) => isAllowedToAccessVisaManagementCreate({user}),
-	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) => isAllowedToAccessVisaManagementUpdate({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementList({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementCreate({user}),
+	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
+		isAllowedToAccessVisaManagementUpdate({user}),
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) => isAllowedToAccessUsersGroupSettings({user}),
-	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessSecurityAuditLogListPage({user}),
+	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>
+		isAllowedToAccessSecurityAuditLogListPage({user}),
 	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) => isAllowedToAccessExportableFieldsSettings({user}),
-	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) => isAllowedToAccessExportableFieldsSettings({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessJobPostExtraFields({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessCreateJobExtraFields({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessUpdateJobExtraFields({user}),
-	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessFaceToFaceInterviewList({user}),
-	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessFaceToFaceInterviewCreate({user}),
-	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessFaceToFaceInterviewUpdate({user}),
-	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessCreateQuestionBuilder({user}),
-	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessUpdateQuestionBuilder({user}),
-	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) => isAllowedToAccessQuestionBuilderList({user}),
+	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
+		isAllowedToAccessExportableFieldsSettings({user}),
+	[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessJobPostExtraFields({user}),
+	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessCreateJobExtraFields({user}),
+	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateJobExtraFields({user}),
+	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (user: IUserFullData) =>
+		isAllowedToAccessFaceToFaceInterviewList({user}),
+	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessFaceToFaceInterviewCreate({user}),
+	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessFaceToFaceInterviewUpdate({user}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
+	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessCreateQuestionBuilder({user}),
+	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateQuestionBuilder({user}),
+	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessQuestionBuilderList({user}),
 	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) => isAllowedToAccessUserList({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) => isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
-	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user})
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
+	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
+	[INVIEWS_SETTINGS_ROUTES.INVIEWS_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessInviewsTargetProfiles({user, websiteSettings}),
+	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
+		isAllowedToAccessInviewsAddTargetProfiles({user}),
+	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
+		isAllowedToAccessInviewsEditTargetProfiles({user})
 };

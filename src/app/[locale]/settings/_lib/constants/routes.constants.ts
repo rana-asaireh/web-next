@@ -42,14 +42,22 @@ export const USERS_SETTINGS_ROUTES = {
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ADMIN_USERS: ({websiteSettings, permissions}: {websiteSettings?: IWebsiteSettings; permissions: string[]}): string => {
+	ADMIN_USERS: ({
+		websiteSettings,
+		permissions
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		permissions: string[];
+	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
 			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
-		return delegation_feature && isHasViewUsersGroup ? USERS_SETTINGS_ROUTES.USERS_LIST : USERS_SETTINGS_ROUTES.USERS;
+		return delegation_feature && isHasViewUsersGroup
+			? USERS_SETTINGS_ROUTES.USERS_LIST
+			: USERS_SETTINGS_ROUTES.USERS;
 	},
 	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
@@ -68,7 +76,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	THEME: '/admin/settings/theme',
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
-	INVIEWS: '/admin/inviews',
+	INVIEWS: '/settings/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
@@ -164,4 +172,10 @@ export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
 	CREATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/create',
 	UPDATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/update/[id]',
 	LIST_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields'
+};
+
+export const INVIEWS_SETTINGS_ROUTES = {
+	INVIEWS_LIST: '/settings/inviews',
+	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
+	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
 };
