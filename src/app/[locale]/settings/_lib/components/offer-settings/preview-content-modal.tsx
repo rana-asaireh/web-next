@@ -31,7 +31,6 @@ const PreviewContentModal = ({
 			onCloseModal={closePreviewModalContent}
 			opened={isPreviewModalContentOpened}
 			setOpened={closePreviewModalContent}
-			allowedUserTypes={[]}
 		>
 			<Box bd={'1px solid misc.8'} bdrs={'md'} p={'md'}>
 				<Box h={'60px'} w={'140px'}>
