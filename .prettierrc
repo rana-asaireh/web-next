@@ -2,7 +2,7 @@
 	"semi": true,
 	"trailingComma": "none",
 	"singleQuote": true,
-	"printWidth": 200,
+	"printWidth": 120,
 	"useTabs": true,
 	"tabWidth": 4,
 	"bracketSpacing": false,
