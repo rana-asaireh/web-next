@@ -19,9 +19,9 @@ const InviewsTargetProfileCultureFitItem = ({
 	const t = useTranslations('inviews');
 
 	// Dynamic translation keys
-	const titleKey = `${name}.${name}`;
-	const keywordKey = `${name}.${level}_keyword`;
-	const descriptionKey = `${name}.${level}`;
+	const titleKey = `${name}`;
+	const keywordKey = `${name}_${level}_keyword`;
+	const descriptionKey = `${name}_${level}`;
 	const isCultureFitLevelHigh = level === INVIEWS_LEVEL.HIGH;
 
 	return (
