@@ -62,7 +62,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 			SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()
 				.requiredPermissions || [],
 		deleteRestore:
-			SETTINGS_OFFERS_PERMISSIONS.canDeleteRoutingDocsSettingsPage()
+			SETTINGS_OFFERS_PERMISSIONS.canDeleteRoutingDocs()
 				.requiredPermissions || [],
 		edit:
 			SETTINGS_OFFERS_PERMISSIONS.canUpdateRoutingDocsSettings()
@@ -83,9 +83,12 @@ export const useRoutingDocs = (): IRoutingDocs => {
 	}) => {
 		if (!docId) return;
 
-		await kbFetch(`${OFFER_API_LINKS.DELETE_DOC({docId, deleted})}`, {
-			method: 'DELETE'
-		});
+		await kbFetch(
+			`${OFFER_API_LINKS.DELETE_ROUTING_DOC({docId, deleted})}`,
+			{
+				method: 'DELETE'
+			}
+		);
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [`${OFFER_API_LINKS.ROUTING_DOCS_LIST}`]
 		});

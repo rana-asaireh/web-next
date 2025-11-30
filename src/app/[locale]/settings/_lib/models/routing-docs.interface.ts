@@ -1,7 +1,5 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
-import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
 import {Errors} from '@bloovo/web-core/models';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
 export interface IRoutingDocItem extends IKbListCardItem {
 	created_at: string;
@@ -53,19 +51,4 @@ export interface IRoutingDocumentFormReturn {
 export interface IRoutingDocumentForm {
 	name: string;
 	content: string;
-}
-export interface IRoutingDocumentSubmit {
-	values: IDynamicDocumentForm;
-	docId: string;
-	docName: string;
-	deleted: boolean;
-	actionType: ActionsType;
-}
-
-export interface IRoutingDocumentActionPayload {
-	docId?: string;
-	docName?: string;
-	deleted?: boolean;
-	name?: string;
-	content?: string;
 }

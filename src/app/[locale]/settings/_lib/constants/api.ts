@@ -283,7 +283,7 @@ export const OFFER_API_LINKS = {
 		`/routing-docs/${id}`,
 	ROUTING_DOCS_CREATE: '/routing-docs',
 	ROUTING_DOCS_UPDATE: ({id}: {id?: string}): string => `/routing-docs/${id}`,
-	DELETE_DOC: ({
+	DELETE_ROUTING_DOC: ({
 		docId,
 		deleted
 	}: {

@@ -31,8 +31,8 @@ export const getBackButtonSchema = ({
 }): IKbButton => {
 	return {
 		label: t('cancel'),
-		type: 'button',
-		fullWidth: false
+		fullWidth: false,
+		variant: 'light'
 	};
 };
 export const getPreviewButtonSchema = ({
@@ -44,9 +44,9 @@ export const getPreviewButtonSchema = ({
 }): IKbButton => {
 	return {
 		label: t('preview'),
-		type: 'button',
 		fullWidth: false,
-		disabled
+		disabled,
+		variant: 'light'
 	};
 };
 

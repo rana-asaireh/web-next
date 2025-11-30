@@ -42,7 +42,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canUpdateRoutingDocsSettings: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_UPDATE]
 	}),
-	canDeleteRoutingDocsSettingsPage: (): IKbProtectedItem => ({
+	canDeleteRoutingDocs: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_DELETE]
 	}),
 	canViewRoutingDocsSettingsPage: ({

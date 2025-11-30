@@ -97,7 +97,6 @@ export const RoutingDocumentForm = ({
 							</ScrollArea>
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
 						</SimpleGrid>
-
 						<Group justify="flex-end" mt="md">
 							<KbButton
 								schema={getBackButtonSchema({t})}
