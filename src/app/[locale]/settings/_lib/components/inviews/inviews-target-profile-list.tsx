@@ -24,7 +24,7 @@ const InviewTargetProfileList = ({
 		onClickAddButton,
 		onClickDeleteButton,
 		onClickEditButton
-	} = useInviewsTargetProfile({searchParams});
+	} = useInviewsTargetProfile({searchParams, t});
 
 	return (
 		<KbPrimaryListLayout
@@ -35,7 +35,7 @@ const InviewTargetProfileList = ({
 			numberOfCards={12}
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
-				keepQueryParams: ['status'],
+				keepQueryParams: ['status', 'name'],
 				keysToRevalidate: [
 					`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`
 				]

@@ -1259,6 +1259,8 @@
 		"outcome_orientation_level_1": "This candidate tends to prioritize adhering to established procedures over achieving specific outcomes. While this approach may be suitable in some fields, it can limit creativity and problem-solving abilities. The industry expectations and job requirements should be considered when evaluating this trait.",
 		"outcome_orientation_level_3": "This candidate is results-driven, taking calculated risks and prioritizing achieving specific outcomes over following established procedures. While this can lead to success in many industries, it may also result in a focus on short-term gains over long-term sustainability.",
 		"outcome_orientation_level_1_keyword": "Procedural",
-		"outcome_orientation_level_3_keyword": "Results-Driven"
+		"outcome_orientation_level_3_keyword": "Results-Driven",
+		"delete_value_success": "{value} was deleted successfully",
+		"restore_value_success": "{value} was restored successfully"
 	}
 }

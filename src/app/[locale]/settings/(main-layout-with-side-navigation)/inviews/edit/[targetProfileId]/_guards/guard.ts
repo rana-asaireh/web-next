@@ -18,7 +18,7 @@ export const isAllowedToAccessInviewsEditTargetProfiles = ({
 	return hasPermissions({
 		userPermissions: permissions,
 		requiredPermissions:
-			SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
+			SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
 				.requiredPermissions || []
 	});
 };

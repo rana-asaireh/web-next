@@ -7,17 +7,21 @@ import {
 } from '@settings/_lib/models/inviews.interface';
 import {
 	convertSearchParamsToQueryString,
-	kbFetch
+	kbFetch,
+	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {INVIEWS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 const useInviewsTargetProfile = ({
-	searchParams
+	searchParams,
+	t
 }: {
 	searchParams: Record<string, string | string[]>;
+	t: ITranslateFunction;
 }): IUseInviewsTargetProfileReturn => {
 	const router = useRouter();
 	const queryString = convertSearchParamsToQueryString({searchParams});
@@ -55,12 +59,19 @@ const useInviewsTargetProfile = ({
 		actionType: string;
 		item: IKbListCardItem;
 	}): Promise<void> => {
+		const isRestore = actionType === 'restore';
 		await kbFetch(
 			`${INVIEWS_API_LINKS.DELETE_INVIEWS_TARGET_PROFILE({
 				targetProfileId: item._id
-			})}?restore=${actionType === 'restore'}`,
+			})}?restore=${isRestore}`,
 			{method: 'DELETE'}
 		);
+		showSuccessToast({
+			message: t(
+				isRestore ? 'restore_value_success' : 'delete_value_success',
+				{value: item.name}
+			)
+		});
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES]
 		});

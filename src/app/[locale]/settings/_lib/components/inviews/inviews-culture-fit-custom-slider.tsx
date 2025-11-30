@@ -1,10 +1,21 @@
 import {ReactNode} from 'react';
 import {Box, Flex, Text} from '@mantine/core';
 import classes from './styles/culture-fit-custom-slider.module.css';
+import {DIRECTIONS} from '@core-adapter/_lib/constant/general';
 
 const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
+	const isRtl =
+		typeof document !== 'undefined' && document.dir === DIRECTIONS.RTL;
 	// Clamp value to ensure it's always within 0–100
 	const sliderValue = Math.max(0, Math.min(value, 100));
+
+	const positionStyle = isRtl
+		? {right: `${sliderValue}%`, transform: 'translateX(50%)'}
+		: {left: `${sliderValue}%`, transform: 'translateX(-50%)'};
+
+	const gradient = isRtl
+		? 'linear-gradient(90deg, #4fa98a 1.41%, #f38484 100%)'
+		: 'linear-gradient(270deg, #4fa98a 1.41%, #f38484 100%)';
 
 	return (
 		<Flex
@@ -21,7 +32,7 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 				h={30}
 				pos="relative"
 				w="100%"
-				bg="linear-gradient(270deg, #4fa98a 1.41%, #f38484 100%)"
+				bg={gradient}
 				bdrs={35}
 				className={classes.container}
 			>
@@ -34,7 +45,7 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 					top={0}
 					bottom={0}
 					bg="#fff"
-					style={{left: `${sliderValue}%`}}
+					style={positionStyle}
 				/>
 
 				{/* Arrow marker + percentage label */}
@@ -43,7 +54,7 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 					pos="absolute"
 					top={30}
 					ta="center"
-					style={{left: `${sliderValue}%`}}
+					style={positionStyle}
 					direction="column"
 					align="center"
 				>

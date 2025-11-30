@@ -4,6 +4,7 @@ import {
 	ITargetProfilePersonality
 } from '@settings/_lib/models/inviews.interface';
 import {InviewsPersonalityLevel} from '@settings/_lib/models/inviews.type';
+import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
 
 const useInviewsPersonality = ({
 	personality,
@@ -32,10 +33,10 @@ const useInviewsPersonality = ({
 		value: number;
 		percentages: IPersonalityLevelPercentages;
 	}): InviewsPersonalityLevel => {
-		if (value <= percentages.level_1) return 'level_1';
-		if (value <= percentages.level_2) return 'level_2';
+		if (value <= percentages.level_1) return INVIEWS_LEVEL.LOW;
+		if (value <= percentages.level_2) return INVIEWS_LEVEL.MID;
 
-		return 'level_3';
+		return INVIEWS_LEVEL.HIGH;
 	};
 
 	useEffect(() => {
