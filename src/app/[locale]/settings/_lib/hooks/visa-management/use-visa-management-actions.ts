@@ -3,22 +3,16 @@
 import {useTranslations} from 'next-intl';
 import {IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
-import {
-	IUseVisaManagementActionsParams,
-	IUseVisaManagementActionsReturn
-} from '@settings/_lib/models/visa-management.interface';
+import {IUseVisaManagementActionsParams, IUseVisaManagementActionsReturn} from '@settings/_lib/models/visa-management.interface';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@locale/settings/_lib/permissions/settings.visa-management.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
-export function useVisaManagementActions({
-	visaItem
-}: IUseVisaManagementActionsParams): IUseVisaManagementActionsReturn {
+export function useVisaManagementActions({visaItem}: IUseVisaManagementActionsParams): IUseVisaManagementActionsReturn {
 	const {navigateToEdit, deleteVisa} = useVisaManagement({});
 	const {_id, deleted} = visaItem;
 
 	const tVisa = useTranslations('visa_management');
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	const actionsItem = {
 		_id,
@@ -30,28 +24,18 @@ export function useVisaManagementActions({
 	} as unknown as IKbListSecondaryCardActions['item'];
 
 	const requiredPermissions = {
-		add:
-			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()
-				.requiredPermissions ?? [],
-		edit:
-			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()
-				.requiredPermissions ?? [],
-		deleteRestore:
-			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete()
-				.requiredPermissions ?? []
+		add: VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate().requiredPermissions ?? [],
+		edit: VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate().requiredPermissions ?? [],
+		deleteRestore: VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete().requiredPermissions ?? []
 	};
 
-	const allowedUserTypes =
-		VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete()
-			.allowedUserTypes ?? [];
+	const allowedUserTypes = VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementDelete().allowedUserTypes ?? [];
 
 	const handleClickEdit = (): void => {
 		navigateToEdit(_id);
 	};
 
-	const handleClickDeleteOrRestore = async (
-		actionType: 'delete' | 'restore'
-	): Promise<void> => {
+	const handleClickDeleteOrRestore = async (actionType: 'delete' | 'restore'): Promise<void> => {
 		await deleteVisa({
 			visaId: _id,
 			restore: actionType === 'restore',
@@ -59,8 +43,7 @@ export function useVisaManagementActions({
 		});
 	};
 
-	const viewDetailsPermission =
-		VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails();
+	const viewDetailsPermission = VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails();
 
 	return {
 		actionsItem,

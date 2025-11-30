@@ -13,14 +13,7 @@ import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-d
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
-	const {
-		isLoading,
-		handleDeleteConfirm,
-		handleEdit,
-		dynamicDocumentsRequiredPermissions,
-		documentsData,
-		handleCreateDoc
-	} = useDynamicDocuments();
+	const {isLoading, handleDeleteConfirm, handleEdit, dynamicDocumentsRequiredPermissions, documentsData, handleCreateDoc} = useDynamicDocuments();
 
 	const locale = useLocale();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
@@ -31,11 +24,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			page={page}
 			pages={pages}
 			totalDocs={totalDocs}
-			headerSecondaryChildren={
-				<DynamicDocumentsHeaderActions
-					handleCreateDoc={handleCreateDoc}
-				/>
-			}
+			headerSecondaryChildren={<DynamicDocumentsHeaderActions handleCreateDoc={handleCreateDoc} />}
 			searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 		>
@@ -52,18 +41,14 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 						}}
 						key={doc._id}
 						allowedUserTypes={[]}
-						onClickDeleteButton={() =>
-							handleDeleteConfirm({item: doc})
-						}
+						onClickDeleteButton={() => handleDeleteConfirm({item: doc})}
 						actionsModalSchema={{
 							type: 'danger',
 							closeIcon: true
 						}}
 						onClickEditButton={() => handleEdit({docId: doc._id})}
 						icon={<IconFileText stroke={1.5} size={20} />}
-						requiredPermissions={
-							dynamicDocumentsRequiredPermissions
-						}
+						requiredPermissions={dynamicDocumentsRequiredPermissions}
 						titleSchema={{fw: 500}}
 					/>
 				))}

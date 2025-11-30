@@ -50,10 +50,7 @@ const DropdownStatusSearch = ({
 
 	return (
 		<FormProvider {...methods}>
-			<KbInputsRenderer
-				inputSchema={inputSchema}
-				onInputChange={() => handleUrlQuery({methods, name})}
-			/>
+			<KbInputsRenderer inputSchema={inputSchema} onInputChange={() => handleUrlQuery({methods, name})} />
 		</FormProvider>
 	);
 };

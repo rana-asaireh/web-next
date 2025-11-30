@@ -12,15 +12,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 const UpdateRolePage = (): ReactNode => {
 	const {id} = useParams();
 	const t = useTranslations('user_roles_settings');
-	const {
-		form,
-		getPermissionCategories,
-		getGroupedPermissions,
-		isLoading,
-		role,
-		isSubmitDisabled,
-		handleSubmit
-	} = usePermissionsForm({
+	const {form, getPermissionCategories, getGroupedPermissions, isLoading, role, isSubmitDisabled, handleSubmit} = usePermissionsForm({
 		id: id as string
 	});
 
@@ -30,11 +22,7 @@ const UpdateRolePage = (): ReactNode => {
 
 	return (
 		<>
-			<KbBackWithTitle
-				title={t('update_role')}
-				withBack
-				route={backRoute}
-			/>
+			<KbBackWithTitle title={t('update_role')} withBack route={backRoute} />
 			<PermissionsForm
 				form={form}
 				permissions={getPermissionCategories}

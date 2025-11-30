@@ -4,11 +4,7 @@ import {useMemo} from 'react';
 import {useLocale} from 'next-intl';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {
-	ILookup,
-	IUseCustomLookupListWrapperReturn,
-	IUseLookupListWrapperProps
-} from '@settings/_lib/models/lookups.interface';
+import {ILookup, IUseCustomLookupListWrapperReturn, IUseLookupListWrapperProps} from '@settings/_lib/models/lookups.interface';
 import {useParams} from 'next/navigation';
 import {getSharedLookupItemProps} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
@@ -31,8 +27,7 @@ export const useCountryLookupList = ({
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	// Construct the URL for the countries lookup
 	const url = useMemo(() => {
@@ -54,12 +49,7 @@ export const useCountryLookupList = ({
 			withBorder,
 			withActions,
 			actionsModalSchema: {
-				footer: (props: Partial<IModalProps>) => (
-					<KbModalFooter
-						{...props}
-						modalSchema={{type: 'danger', closeLabel: t('close')}}
-					/>
-				),
+				footer: (props: Partial<IModalProps>) => <KbModalFooter {...props} modalSchema={{type: 'danger', closeLabel: t('close')}} />,
 				size: 'md' as Size,
 				type: 'danger' as TypeModal
 			},

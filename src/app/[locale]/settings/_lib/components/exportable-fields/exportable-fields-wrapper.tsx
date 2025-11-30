@@ -17,25 +17,9 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 	const t = useTranslations('exportable_fields');
 	const methods = useZodForm({inputSchema: []});
 
-	const {
-		includedList,
-		excludedList,
-		isLoadingFields,
-		isSavingChanges,
-		setIncludedList,
-		setExcludedList,
-		handleReorder,
-		updateExportableFields
-	} = useExportableFields({type, t});
+	const {includedList, excludedList, isLoadingFields, isSavingChanges, setIncludedList, setExcludedList, handleReorder, updateExportableFields} = useExportableFields({type, t});
 
-	const {
-		excludeAll,
-		excludeSelected,
-		includeSelected,
-		includeAll,
-		hasSelectedIncluded,
-		hasSelectedExcluded
-	} = useExportableFieldsListActions({
+	const {excludeAll, excludeSelected, includeSelected, includeAll, hasSelectedIncluded, hasSelectedExcluded} = useExportableFieldsListActions({
 		includedList,
 		excludedList,
 		control: methods.control,
@@ -72,22 +56,12 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 					/>
 				</GridCol>
 				<GridCol span={{sm: 5}}>
-					<ExportableFieldsList
-						title={t('excluded_fields')}
-						fields={excludedList}
-						isLoadingFields={isLoadingFields}
-						setFields={setExcludedList}
-					/>
+					<ExportableFieldsList title={t('excluded_fields')} fields={excludedList} isLoadingFields={isLoadingFields} setFields={setExcludedList} />
 				</GridCol>
 			</Grid>
 
 			<Flex mt="lg" justify="flex-end">
-				<KbProtected
-					requiredPermissions={
-						SETTINGS_EXPORTABLE_FIELDS_PERMISSIONS.canUpdateExportableFieldsSettings()
-							.requiredPermissions
-					}
-				>
+				<KbProtected requiredPermissions={SETTINGS_EXPORTABLE_FIELDS_PERMISSIONS.canUpdateExportableFieldsSettings().requiredPermissions}>
 					<KbButton
 						schema={{
 							fullWidth: false,
