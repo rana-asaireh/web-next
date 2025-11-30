@@ -5,8 +5,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {IconPlus} from '@tabler/icons-react';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
-import {SETTINGS_ROUTING_DOCS_PERMISSIONS} from '@settings/_lib/permissions/settings.routing.docs.permissions';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const RoutingDocsHeaderActions = ({
 	onClickCreateButton
@@ -25,13 +25,13 @@ export const RoutingDocsHeaderActions = ({
 				}}
 			>
 				<DropdownStatusSearch
-					revalidateApiKey={ROUTING_DOCS_API.ROUTING_DOCS_LIST}
+					revalidateApiKey={OFFER_API_LINKS.ROUTING_DOCS_LIST}
 					name={'status'}
 				/>
 			</Box>
 			<Box>
 				<KbProtected
-					{...SETTINGS_ROUTING_DOCS_PERMISSIONS.canCreateRoutingDocsSettings()}
+					{...SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()}
 				>
 					<KbButton
 						onClick={onClickCreateButton}

@@ -1,22 +1,23 @@
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IRoutingDoc,
 	IRoutingDocItem,
 	IRoutingDocs
 } from '@settings/_lib/models/routing-docs.interface';
-import {SETTINGS_ROUTING_DOCS_PERMISSIONS} from '@settings/_lib/permissions/settings.routing.docs.permissions';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useDisclosure} from '@mantine/hooks';
 import {useState} from 'react';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useRoutingDocs = (): IRoutingDocs => {
 	const router = useRouter();
+
 	const [selectedPreviewDoc, setSelectedPreviewDoc] =
 		useState<IRoutingDocItem | null>(null);
 	const t = useTranslations('routing_docs');
@@ -34,7 +35,7 @@ export const useRoutingDocs = (): IRoutingDocs => {
 		isLoading,
 		error: documentError
 	} = useKbFetch<IRoutingDoc>({
-		url: `${ROUTING_DOCS_API.ROUTING_DOCS_LIST}${queryString}`
+		url: `${OFFER_API_LINKS.ROUTING_DOCS_LIST}${queryString}`
 	});
 
 	const onClickEditButton = ({docId}: {docId: string}) => {
@@ -58,13 +59,13 @@ export const useRoutingDocs = (): IRoutingDocs => {
 
 	const routingDocsRequiredPermissions = {
 		add:
-			SETTINGS_ROUTING_DOCS_PERMISSIONS.canCreateRoutingDocsSettings()
+			SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()
 				.requiredPermissions || [],
 		deleteRestore:
-			SETTINGS_ROUTING_DOCS_PERMISSIONS.canDeleteRoutingDocsSettingsPage()
+			SETTINGS_OFFERS_PERMISSIONS.canDeleteRoutingDocsSettingsPage()
 				.requiredPermissions || [],
 		edit:
-			SETTINGS_ROUTING_DOCS_PERMISSIONS.canUpdateRoutingDocsSettings()
+			SETTINGS_OFFERS_PERMISSIONS.canUpdateRoutingDocsSettings()
 				.requiredPermissions || []
 	};
 	const onClickPreviewButton = ({doc}: {doc: IRoutingDocItem}) => {
@@ -82,11 +83,11 @@ export const useRoutingDocs = (): IRoutingDocs => {
 	}) => {
 		if (!docId) return;
 
-		await kbFetch(`${ROUTING_DOCS_API.DELETE_DOC({docId, deleted})}`, {
+		await kbFetch(`${OFFER_API_LINKS.DELETE_DOC({docId, deleted})}`, {
 			method: 'DELETE'
 		});
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [`${ROUTING_DOCS_API.ROUTING_DOCS_LIST}`]
+			keysToRevalidate: [`${OFFER_API_LINKS.ROUTING_DOCS_LIST}`]
 		});
 		showSuccessToast({
 			message: t(

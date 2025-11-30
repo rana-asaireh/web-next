@@ -3,24 +3,20 @@ import {
 	IDynamicDocumentForm,
 	IVariablesItem
 } from '@settings/_lib/models/dynamic-documents-interface';
-import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IRoutingDocItem,
 	IRoutingDocumentFormReturn
 } from '@settings/_lib/models/routing-docs.interface';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {Errors} from '@bloovo/web-core/models';
 import {useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useError} from '@bloovo/web-core/hooks';
 
 export const useRoutingDocumentForm = ({
 	id
@@ -34,6 +30,7 @@ export const useRoutingDocumentForm = ({
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	if (!params.get('status')) params.append('status', 'active');
+	const {setErrors, error, resetErrors} = useError();
 	const queryString = params.toString();
 
 	const t = useTranslations('routing_docs');
@@ -42,17 +39,17 @@ export const useRoutingDocumentForm = ({
 		{open: openPreviewModalContent, close: closePreviewModalContent}
 	] = useDisclosure(false);
 	const {data: variables} = useKbFetch<string[]>({
-		url: ROUTING_DOCS_API.ROUTING_DOCS_VARIABLES
+		url: OFFER_API_LINKS.ROUTING_DOCS_VARIABLES
 	});
 	const {data: offerLetterVariables} = useKbFetch<IVariablesItem[]>({
-		url: ROUTING_DOCS_API.ROUTING_DOCS_OFFER_LETTER_VARIABLES
+		url: OFFER_API_LINKS.ROUTING_DOCS_OFFER_LETTER_VARIABLES({type: '2'})
 	});
 	const {data: selectedDoc} = useKbFetch<IRoutingDocItem>({
-		url: ROUTING_DOCS_API.ROUTING_DOCS_GET_BY_ID({id}),
+		url: OFFER_API_LINKS.ROUTING_DOCS_GET_BY_ID({id}),
 		shouldHitApi: isUpdateMode
 	});
 
-	function routingDocumentActions({id}: {id?: string}) {
+	const routingDocumentActions = ({id}: {id?: string}) => {
 		return {
 			create: async ({
 				name,
@@ -61,7 +58,7 @@ export const useRoutingDocumentForm = ({
 				name: string;
 				content: string;
 			}) => {
-				await kbFetch(ROUTING_DOCS_API.ROUTING_DOCS_CREATE, {
+				await kbFetch(OFFER_API_LINKS.ROUTING_DOCS_CREATE, {
 					method: 'POST',
 					payload: {name, content}
 				});
@@ -73,16 +70,17 @@ export const useRoutingDocumentForm = ({
 				name: string;
 				content: string;
 			}) => {
-				await kbFetch(ROUTING_DOCS_API.ROUTING_DOCS_UPDATE({id}), {
+				await kbFetch(OFFER_API_LINKS.ROUTING_DOCS_UPDATE({id}), {
 					method: 'PUT',
 					payload: {name, content}
 				});
 			}
 		};
-	}
+	};
 
-	async function onSubmit(values: IDynamicDocumentForm) {
+	const onSubmit = async (values: IDynamicDocumentForm) => {
 		setSubmitIsLoading(true);
+		resetErrors();
 		try {
 			const {name, content} = values;
 			const actions = routingDocumentActions({id});
@@ -103,19 +101,16 @@ export const useRoutingDocumentForm = ({
 			);
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
-					`${ROUTING_DOCS_API.ROUTING_DOCS_LIST}${queryString}`
+					`${OFFER_API_LINKS.ROUTING_DOCS_LIST}${queryString}`
 				],
 				revalidate: true
 			});
 		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
+			setErrors(error as Error);
 		} finally {
 			setSubmitIsLoading(false);
 		}
-	}
+	};
 	const submitLabel = isUpdateMode ? t('update') : t('save');
 	const goBack = () =>
 		router.push(
@@ -138,6 +133,7 @@ export const useRoutingDocumentForm = ({
 		goBack,
 		isPreviewModalContentOpened,
 		closePreviewModalContent,
-		openPreviewModalContent
+		openPreviewModalContent,
+		error
 	};
 };

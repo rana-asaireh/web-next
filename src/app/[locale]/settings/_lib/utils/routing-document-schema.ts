@@ -17,11 +17,10 @@ export const getRoutingDocumentFormSchema = ({
 			validations: [{rule: 'required'}]
 		},
 		{
+			inputType: INPUT_TYPE.TEXT_EDITOR,
 			name: 'content',
 			validations: [{rule: 'required'}],
-			inputType: INPUT_TYPE.TEXT_EDITOR,
-			component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-			columnsSpan: 12
+			component: KbEditor as FunctionComponent<{schema: InputSchema}>
 		}
 	];
 };

@@ -8,9 +8,10 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {RoutingDocsHeaderActions} from '@settings/_lib/components/offer-settings/routing-docs/routing-docs-header-actions';
 import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs';
 import {KbListSecondaryVerticalCard} from '@core-adapter/_lib/components/kb-list-secondary-virtecal-card/kb-list-secondary-vertical-card';
-import {KbListSecondaryVerticalCardLoading} from '@bloovo/web-core/ui';
 import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
-import {ROUTING_DOCS_API} from '@settings/_lib/constants/api';
+import {KbListSecondaryVerticalCardLoading} from '@core-adapter/_lib/components/kb-list-secondary-vertical-card-loading/kb-list-secondary-vertical-card-loading';
+import OfferLetter from '@public/images/offer-letter.png';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 
 export const RoutingDocsList = (): React.ReactElement => {
 	const t = useTranslations('routing_docs');
@@ -46,7 +47,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 				error={documentError}
 				searchResetConfig={{
 					keepQueryParams: ['status', 'name'],
-					keysToRevalidate: [ROUTING_DOCS_API.ROUTING_DOCS_LIST]
+					keysToRevalidate: [OFFER_API_LINKS.ROUTING_DOCS_LIST]
 				}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<KbListSecondaryVerticalCardLoading />}
@@ -83,6 +84,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 							onClickPreviewButton={() =>
 								onClickPreviewButton({doc})
 							}
+							imageSrc={OfferLetter.src}
 						/>
 					))}
 				</SimpleGrid>

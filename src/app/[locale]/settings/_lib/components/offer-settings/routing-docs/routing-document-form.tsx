@@ -1,12 +1,20 @@
+'use client';
+
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {FormProvider} from 'react-hook-form';
-import {Flex, Group, ScrollArea, SimpleGrid, Typography} from '@mantine/core';
-import {KbButton, KbCopy, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {
+	Flex,
+	Group,
+	ScrollArea,
+	SimpleGrid,
+	Text,
+	Typography
+} from '@mantine/core';
+import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
 import {useRoutingDocumentForm} from '@settings/_lib/hooks/routing-docs/use-routing-document-form';
 import {useLocale, useTranslations} from 'next-intl';
 import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
@@ -19,6 +27,8 @@ import {
 	getRoutingDocumentFormSchema,
 	getSubmitButtonSchema
 } from '@settings/_lib/utils/routing-document-schema';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {IRoutingDocumentForm} from '@settings/_lib/models/routing-docs.interface';
 
 export const RoutingDocumentForm = ({
 	id
@@ -34,13 +44,14 @@ export const RoutingDocumentForm = ({
 		goBack,
 		isPreviewModalContentOpened,
 		openPreviewModalContent,
-		closePreviewModalContent
+		closePreviewModalContent,
+		error
 	} = useRoutingDocumentForm({id});
 	const t = useTranslations('routing_docs');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 
 	const inputSchema = getRoutingDocumentFormSchema({t});
-	const methods = useZodForm<IDynamicDocumentForm>({inputSchema});
+	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const {name, content} = methods.watch();
 	useEffect(() => {
 		if (selectedDoc) {
@@ -112,6 +123,13 @@ export const RoutingDocumentForm = ({
 								/>
 							</KbProtected>
 						</Group>
+						{error?.message && (
+							<KbError>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
+									{error?.message}
+								</Text>
+							</KbError>
+						)}
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>

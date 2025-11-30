@@ -40,7 +40,6 @@ import {
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
-import {SETTINGS_ROUTING_DOCS_PERMISSIONS} from '@settings/_lib/permissions/settings.routing.docs.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -231,7 +230,7 @@ export const getSettingsSideMenuLinks = ({
 						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 					],
-					...SETTINGS_ROUTING_DOCS_PERMISSIONS.canViewRoutingDocsSettingsPage(
+					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage(
 						{
 							user,
 							websiteSettings
