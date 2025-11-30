@@ -1,22 +1,21 @@
 import React, {ReactNode} from 'react';
 import {Box, Text} from '@mantine/core';
-import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {useTranslations} from 'next-intl';
 
 const PreviewContentModal = ({
 	previewTitle,
-	previewContent,
+	previewContent = '',
 	isPreviewModalContentOpened,
 	closePreviewModalContent,
-	previewDocName
+	previewDocName = ''
 }: {
 	previewTitle: string;
-	previewContent: string;
+	previewContent?: string;
 	isPreviewModalContentOpened: boolean;
 	closePreviewModalContent: () => void;
-	previewDocName: string;
+	previewDocName?: string;
 }): ReactNode => {
 	const t = useTranslations('offer_letter');
 
@@ -25,7 +24,7 @@ const PreviewContentModal = ({
 			modalSchema={{
 				title: previewTitle,
 				closeIcon: true,
-				type: MODAL_TYPE.INFO as TypeModal,
+				type: 'info',
 				size: 'xl',
 				closeLabel: t('close')
 			}}

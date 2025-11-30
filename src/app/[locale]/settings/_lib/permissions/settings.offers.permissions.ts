@@ -17,11 +17,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 		]
 	}),
 
-	canViewOfferLetterSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		return {
 			isVisible: hasPermissions({
 				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
@@ -29,11 +25,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			})
 		};
 	},
-	canCreateOfferLetterSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canCreateOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		return {
 			isVisible: hasPermissions({
 				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE],
@@ -41,11 +33,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			})
 		};
 	},
-	canUpdateOfferLetterSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canUpdateOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		return {
 			isVisible: hasPermissions({
 				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE],
@@ -59,7 +47,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
 	}),
-	canDeleteOffersLetterSettingsPage: (): IKbProtectedItem => ({
+	canDeleteOffersLetterSettings: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
 	}),
 	canViewRoutingDocsSettingsPage: ({

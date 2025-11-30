@@ -7,13 +7,8 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
  * @returns {boolean} - Returns true if the user is allowed to access routing docs.
  */
 
-export const isAllowedToAccessOfferLetterCreate = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
-	const {isVisible} =
-		SETTINGS_OFFERS_PERMISSIONS.canCreateOfferLetterSettingsPage({user});
+export const isAllowedToAccessOfferLetterCreate = ({user}: {user: IUserFullData}): boolean => {
+	const {isVisible} = SETTINGS_OFFERS_PERMISSIONS.canCreateOfferLetterSettingsPage({user});
 
 	return !!isVisible;
 };

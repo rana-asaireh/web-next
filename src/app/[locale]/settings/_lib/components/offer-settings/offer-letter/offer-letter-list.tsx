@@ -9,6 +9,7 @@ import {useOfferLetter} from '@settings/_lib/hooks/offer-letter/use-offer-letter
 import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 
 export const OfferLetterList = (): React.ReactElement => {
 	const t = useTranslations('offer_letter');
@@ -18,7 +19,7 @@ export const OfferLetterList = (): React.ReactElement => {
 		onClickEditButton,
 		offerLetterRequiredPermissions,
 		offersData,
-		handleCreateDoc,
+		onClickCreateButton,
 		onClickPreviewButton,
 		closePreviewModalContent,
 		isPreviewModalContentOpened,
@@ -35,8 +36,11 @@ export const OfferLetterList = (): React.ReactElement => {
 				page={page}
 				pages={totalPages}
 				totalDocs={totalDocs}
-				headerSecondaryChildren={<OfferLetterHeaderActions handleCreateDoc={handleCreateDoc} />}
-				searchResetConfig={{keepQueryParams: ['status', 'name']}}
+				headerSecondaryChildren={<OfferLetterHeaderActions onClickCreateButton={onClickCreateButton} />}
+				searchResetConfig={{
+					keepQueryParams: ['status', 'name'],
+					keysToRevalidate: [OFFER_API_LINKS.OFFER_LETTERS_LIST]
+				}}
 				searchCustomConfigs={{customSearchKey: 'name'}}
 				contentLoading={<OfferCardLoading />}
 				error={offerDataError}
@@ -69,10 +73,10 @@ export const OfferLetterList = (): React.ReactElement => {
 			</KbPrimaryListLayout>
 			<PreviewContentModal
 				previewTitle={t('preview')}
-				previewContent={selectedPreviewDoc?.content || ''}
+				previewContent={selectedPreviewDoc?.content}
 				isPreviewModalContentOpened={isPreviewModalContentOpened}
 				closePreviewModalContent={closePreviewModalContent}
-				previewDocName={selectedPreviewDoc?.name || ''}
+				previewDocName={selectedPreviewDoc?.name}
 			/>
 		</>
 	);

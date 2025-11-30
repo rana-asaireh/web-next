@@ -1,12 +1,7 @@
 import {Errors} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	ITranslations
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 
 export interface IOffersLetterItem extends IKbListCardItem {
-	_id: string;
 	created_at: string;
 	content: string;
 	name: string;
@@ -46,7 +41,7 @@ export interface IOffersLetterDocs {
 		deleteRestore: string[];
 		edit: string[];
 	};
-	handleCreateDoc: () => void;
+	onClickCreateButton: () => void;
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	selectedPreviewDoc: IOffersLetterItem | null;
@@ -64,9 +59,8 @@ export interface IOffersLetterFormReturn {
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	salaryScaleData?: ISalaryScaleItem[];
-	transformOfferItemData: (
-		source: IOffersLetterItem
-	) => IOfferLetterFormValues;
+	transformOfferItemData: (source: IOffersLetterItem) => IOfferLetterFormValues;
+	error: Errors | null;
 }
 export interface IOfferLetterFormValues {
 	name: string;

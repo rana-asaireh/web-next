@@ -1,14 +1,9 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IVariablesItem} from '@settings/_lib/models/dynamic-documents-interface';
-import {OFFER_SETTINGS_API} from '@settings/_lib/constants/api';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {Errors} from '@bloovo/web-core/models';
 import {useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
@@ -20,14 +15,12 @@ import {
 	IOffersLetterItem,
 	ISalaryScaleItem
 } from '@settings/_lib/models/offer-letter.interface';
+import {useError} from '@bloovo/web-core/hooks';
 
-export const UseOfferLetterForm = ({
-	id
-}: {
-	id?: string;
-}): IOffersLetterFormReturn => {
+export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn => {
 	const isUpdateMode = !!id;
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
+	const {setErrors, error, resetErrors} = useError();
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
@@ -36,27 +29,25 @@ export const UseOfferLetterForm = ({
 	const queryString = params.toString();
 
 	const t = useTranslations('offer_letter');
-	const [
-		isPreviewModalContentOpened,
-		{open: openPreviewModalContent, close: closePreviewModalContent}
-	] = useDisclosure(false);
+	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
+		useDisclosure(false);
 	const {data: variables} = useKbFetch<string[]>({
-		url: OFFER_SETTINGS_API.OFFER_LETTERS_VARIABLES
+		url: OFFER_API_LINKS.OFFER_LETTERS_VARIABLES
 	});
 	const {data: offerLetterVariables} = useKbFetch<IVariablesItem[]>({
-		url: OFFER_SETTINGS_API.OFFER_LETTER_VARIABLES_TYPE
+		url: OFFER_API_LINKS.OFFER_LETTER_VARIABLES_TYPE
 	});
 	const {data: selectedDoc} = useKbFetch<IOffersLetterItem>({
-		url: OFFER_SETTINGS_API.OFFER_LETTER_GET_BY_ID({id}),
+		url: OFFER_API_LINKS.OFFER_LETTER_GET_BY_ID({id}),
 		swrOptions: {
 			revalidateOnMount: isUpdateMode
 		}
 	});
 	const {data: salaryScaleData} = useKbFetch<ISalaryScaleItem[]>({
-		url: OFFER_SETTINGS_API.OFFER_LETTERS_SALARY_SCALE_LEVELS
+		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
 
-	function transformOfferItemData(source: IOffersLetterItem) {
+	const transformOfferItemData = (source: IOffersLetterItem) => {
 		const result = {
 			name: source.name,
 			content: source.content
@@ -91,9 +82,9 @@ export const UseOfferLetterForm = ({
 		});
 
 		return result;
-	}
+	};
 
-	function routingDocumentActions({id}: {id?: string}) {
+	const routingDocumentActions = ({id}: {id?: string}) => {
 		return {
 			create: async ({
 				name,
@@ -104,7 +95,7 @@ export const UseOfferLetterForm = ({
 				content: string;
 				salary_scale_units: string[];
 			}) => {
-				await kbFetch(OFFER_SETTINGS_API.OFFER_LETTERS_CREATE, {
+				await kbFetch(OFFER_API_LINKS.OFFER_LETTERS_CREATE, {
 					method: 'POST',
 					payload: {name, content, salary_scale_units}
 				});
@@ -118,23 +109,21 @@ export const UseOfferLetterForm = ({
 				content: string;
 				salary_scale_units: string[];
 			}) => {
-				await kbFetch(OFFER_SETTINGS_API.OFFER_LETTERS_UPDATE({id}), {
+				await kbFetch(OFFER_API_LINKS.OFFER_LETTERS_UPDATE({id}), {
 					method: 'PUT',
 					payload: {name, content, salary_scale_units}
 				});
 			}
 		};
-	}
+	};
 
-	async function onSubmit(values: IOfferLetterFormValues) {
+	const onSubmit = async (values: IOfferLetterFormValues) => {
+		resetErrors();
 		setSubmitIsLoading(true);
 		try {
 			const {name, content} = values;
 
-			const salaryScaleUnits =
-				salaryScaleData
-					?.map((item) => values?.[item.name])
-					.filter(Boolean) || [];
+			const salaryScaleUnits = salaryScaleData?.map((item) => values?.[item.name]).filter(Boolean) || [];
 			const actions = routingDocumentActions({id});
 			const actionType = isUpdateMode ? 'update' : 'create';
 			await actions[actionType]({
@@ -144,11 +133,7 @@ export const UseOfferLetterForm = ({
 			});
 
 			showSuccessToast({
-				message: t(
-					isUpdateMode
-						? 'doc_updated_successfully'
-						: 'doc_created_successfully'
-				)
+				message: t(isUpdateMode ? 'doc_updated_successfully' : 'doc_created_successfully')
 			});
 			router.push(
 				getRouteWithLocale({
@@ -156,20 +141,15 @@ export const UseOfferLetterForm = ({
 				})
 			);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${OFFER_SETTINGS_API.OFFER_LETTERS_LIST}${queryString}`
-				],
+				keysToRevalidate: [`${OFFER_API_LINKS.OFFER_LETTERS_LIST}${queryString}`],
 				revalidate: true
 			});
 		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
+			setErrors(error as Error);
 		} finally {
 			setSubmitIsLoading(false);
 		}
-	}
+	};
 
 	const submitLabel = isUpdateMode ? t('update') : t('save');
 	const goBack = () =>
@@ -180,11 +160,7 @@ export const UseOfferLetterForm = ({
 		);
 
 	return {
-		variables: [
-			...(offerLetterVariables?.map(({name}: {name: string}) => name) ||
-				[]),
-			...(variables || [])
-		],
+		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
 		isUpdateMode,
 		selectedDoc,
 		onSubmit,
@@ -195,6 +171,7 @@ export const UseOfferLetterForm = ({
 		closePreviewModalContent,
 		openPreviewModalContent,
 		salaryScaleData,
-		transformOfferItemData
+		transformOfferItemData,
+		error
 	};
 };
