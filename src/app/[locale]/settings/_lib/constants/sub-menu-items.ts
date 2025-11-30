@@ -204,8 +204,12 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('offer_letter'),
-					route: OFFER_SETTINGS_ROUTES.OFFER_LETTER,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.OFFER_LETTER],
+					route: getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST}),
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST,
+						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE,
+						OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
+					],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage({user})
 				},
 				{

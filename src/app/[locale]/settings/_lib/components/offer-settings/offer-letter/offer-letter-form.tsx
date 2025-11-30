@@ -1,3 +1,5 @@
+'use client';
+
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {FormProvider} from 'react-hook-form';
@@ -18,9 +20,10 @@ import {
 	getOfferLetterFormSchema,
 	getPreviewButtonSchema,
 	getSubmitButtonSchema
-} from '@settings/_lib/utils/offer-letter-form-schema';
+} from '@settings/_lib/utils/offer-settings/offer-letter-form-schema';
 import {IOfferLetterFormValues} from '@settings/_lib/models/offer-letter.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {transformOfferItemData} from '@settings/_lib/utils/offer-settings/offer-letter';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {
@@ -34,7 +37,6 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		openPreviewModalContent,
 		closePreviewModalContent,
 		salaryScaleData,
-		transformOfferItemData,
 		error
 	} = useOfferLetterForm({id});
 	const t = useTranslations('offer_letter');

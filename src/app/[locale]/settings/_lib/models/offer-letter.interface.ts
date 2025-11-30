@@ -59,7 +59,6 @@ export interface IOffersLetterFormReturn {
 	closePreviewModalContent: () => void;
 	isPreviewModalContentOpened: boolean;
 	salaryScaleData?: ISalaryScaleItem[];
-	transformOfferItemData: (source: IOffersLetterItem) => IOfferLetterFormValues;
 	error: Errors | null;
 }
 export interface IOfferLetterFormValues {
