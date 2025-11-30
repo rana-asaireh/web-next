@@ -8,7 +8,6 @@ import {
 import {
 	convertSearchParamsToQueryString,
 	kbFetch,
-	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {INVIEWS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
@@ -76,8 +75,6 @@ const useInviewsTargetProfile = ({
 					{value: item.name}
 				)
 			});
-		} catch (error) {
-			showDangerToast({message: (error as Error).message});
 		} finally {
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
