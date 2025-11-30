@@ -7,7 +7,15 @@ import {IOfferCard} from '@settings/_lib/models/offer-card.interface';
 import OfferLetter from '@public/images/offer-letter.png';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
-export const OfferCard = ({item, requiredPermissions, allowedUserTypes = [], t, onClickDeleteButton, onClickEditButton, onClickPreviewButton}: IOfferCard): React.ReactNode => {
+export const OfferCard = ({
+	item,
+	requiredPermissions,
+	allowedUserTypes = [],
+	t,
+	onClickDeleteButton,
+	onClickEditButton,
+	onClickPreviewButton
+}: IOfferCard): React.ReactNode => {
 	const locale = useLocale();
 	const itemTitle = getFieldTranslation({locale, field: item});
 	const primaryCardSchema = {
@@ -23,7 +31,14 @@ export const OfferCard = ({item, requiredPermissions, allowedUserTypes = [], t, 
 
 	return (
 		<KbListPrimaryCard schema={primaryCardSchema}>
-			<Flex direction="column" justify={src ? 'space-between' : 'center'} align={src ? 'space-between' : 'center'} w="100%" h="100%" gap="sm">
+			<Flex
+				direction="column"
+				justify={src ? 'space-between' : 'center'}
+				align={src ? 'space-between' : 'center'}
+				w="100%"
+				h="100%"
+				gap="sm"
+			>
 				{src && (
 					<Box w="100%" h="100%" mih="max-content">
 						<KbImage

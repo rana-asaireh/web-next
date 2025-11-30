@@ -7,13 +7,8 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
  * @returns {boolean} - Returns true if the user is allowed to access offer letter list.
  */
 
-export const isAllowedToAccessOfferLetterList = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
-	const {isVisible} =
-		SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage({user});
+export const isAllowedToAccessOfferLetterList = ({user}: {user: IUserFullData}): boolean => {
+	const {isVisible} = SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage({user});
 
 	return !!isVisible;
 };
