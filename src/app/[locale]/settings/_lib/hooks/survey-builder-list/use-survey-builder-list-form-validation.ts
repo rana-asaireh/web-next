@@ -8,7 +8,8 @@ import {
 } from '@settings/_lib/models/survey-builder-list.interface';
 import {
 	hasDuplicates,
-	countFreeQuestions
+	countFreeQuestions,
+	normalizeCategoryName
 } from '@settings/_lib/utils/survey-builder-list.utils';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
 import {useTranslations} from 'next-intl';
@@ -213,17 +214,16 @@ export const useSurveyBuilderListFormValidation = (): {
 		return validateUniqueFields(criteria, [
 			{
 				extractor: ({type, display_name}) => {
-					const normalizedName = display_name?.trim();
 					// Skip free questions and empty names
 					if (
 						type === CRITERIA_TYPES.FREE_QUESTION ||
-						!normalizedName
+						!display_name?.trim()
 					) {
 						return undefined;
 					}
 
 					// Return normalized name for comparison
-					return normalizedName?.toLowerCase();
+					return normalizeCategoryName(display_name);
 				},
 				errorKey: 'criteria_names_must_be_unique_within_category'
 			}

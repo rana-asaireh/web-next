@@ -7,7 +7,6 @@ import {
 } from '@bloovo/web-core/ui';
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
@@ -62,6 +61,42 @@ export interface ISurveyList extends IElasticResponse {
 	docs: ISurvey[];
 }
 
+export interface ISurveyCriteriaPayload {
+	display_name: string;
+	weight: number;
+	type: string;
+}
+
+export interface ISurveyCategoryPayload {
+	name: string;
+	translations?: ITranslations;
+	weight: number;
+	criteria: ISurveyCriteriaPayload[];
+	number_of_free_questions: number;
+}
+
+export interface ISurveyMarkingCriteriaPayload {
+	name: string;
+	value: number;
+}
+
+export interface ISurveyPayload {
+	name: string;
+	categories: ISurveyCategoryPayload[];
+	survey_marking_criteria: ISurveyMarkingCriteriaPayload[];
+	recommendation_options: ISurveyRecommendationOption[];
+}
+
+export interface ISurveyLayout {
+	_id: string;
+	name: string;
+	content: string;
+	active: boolean;
+	deleted: boolean;
+	created_at: string;
+	updated_at: string;
+}
+
 export interface IUseSurveyBuilderActionsReturn {
 	surveyBuilderActions: ({id}: {id?: string}) => FormActionHandlers;
 	onClickCreateButton: () => void;
@@ -90,48 +125,23 @@ export interface IUseSurveyBuilderListAddCategoryModalFormReturn {
 	onSubmit: (values: IAddCategoryFormValues) => void;
 }
 
-export interface ISurveyBuilderListAddCategoryModalProps {
-	opened: boolean;
-	onClose: () => void;
-	onAddCategory: (category: ISurveyCategory) => boolean;
-}
-
-export interface ICategoryCriteriaFormValues {
-	display_name: string;
-	weight: string;
-	type: string;
-}
-
-export interface IUseSurveyBuilderListSelectedCategoriesReturn {
-	selectedCategories: ISurveyCategory[];
-	addCategory: (category: ISurveyCategory) => void;
-	removeCategory: (categoryId: string) => void;
-	updateCategory: (
-		categoryId: string,
-		updates: Partial<ISurveyCategory>
-	) => void;
-	reorderCategories: (startIndex: number, endIndex: number) => void;
-	clearCategories: () => void;
-	isSelected: (categoryId: string) => boolean;
-}
-
 export interface IUseSurveyBuilderListFormReturn {
 	form: UseFormReturn<ISurvey>;
 	formCategories: ISurveyCategory[];
 	isLoadingMainCategories: boolean;
-	surveyCategoriesFields: FieldArrayWithId<ISurvey, 'categories', 'id'>[];
+	isSubmitting: boolean;
 	addCategory: (category: ISurveyCategory) => boolean;
-	removeCategory: (categoryId: string) => void;
 	onSubmit: (data: ISurvey) => Promise<void>;
 	categorySelectionSchema: InputSchema;
 }
 
-export interface IUseSyncCategoriesWithFieldsParams {
-	formSelectedCategoryIds: string[];
+export interface IUseSurveyBuilderListSelectedCategoriesParams {
 	formCategories: ISurveyCategory[];
+}
+
+export interface IUseSurveyBuilderListSelectedCategoriesHookReturn {
 	surveyCategoriesFields: FieldArrayWithId<ISurvey, 'categories', 'id'>[];
-	append: (value: ISurveyCategoryWithCriteria) => void;
-	remove: (index: number) => void;
+	removeCategory: (categoryId: string) => void;
 }
 
 export interface IUseSurveyBuilderListCriteriaFormParams {
@@ -151,6 +161,84 @@ export interface IUseSurveyBuilderListCriteriaFormReturn {
 	fieldNames: ICriteriaFieldNames;
 }
 
+export interface IUseSurveyBuilderListCategoryCriteriasSectionReturn {
+	criteriaFields: FieldArrayWithId[];
+	handleAddCriteria: () => void;
+	handleRemoveCriteria: (criteriaIndex: number) => void;
+}
+
+export interface IUseSurveyBuilderListMarkingCriteriaReturn {
+	markingCriteriaFields: FieldArrayWithId<
+		ISurvey,
+		'survey_marking_criteria',
+		'id'
+	>[];
+	handleRemove: (index: number) => void;
+	handleAppend: () => void;
+}
+
+export interface IUseSurveyBuilderListRecommendationOptionsReturn {
+	recommendationOptionsFields: FieldArrayWithId<
+		ISurvey,
+		'recommendation_options',
+		'id'
+	>[];
+	handleRemove: (index: number) => void;
+	handleAppend: () => void;
+}
+
+export interface IUseCategoryTranslationFormParams {
+	formMethods: UseFormReturn<IAddCategoryFormValues>;
+}
+
+export interface IUseCategoryTranslationFormReturn {
+	translationInputSchemas: InputSchema[];
+	isLoadingLanguages: boolean;
+	defaultLanguageAbbreviation: string | null;
+}
+
+export interface IUseSurveyCategoryInitializationParams {
+	apiCategories: ISurveyCategory[] | undefined;
+	surveyData: ISurvey | undefined;
+	form: UseFormReturn<ISurvey>;
+	setFormCategories: Dispatch<SetStateAction<ISurveyCategory[]>>;
+}
+
+export interface IUseSurveyBuilderListSchemasReturn {
+	inputSchemaForValidation: InputSchema[];
+	categorySelectionSchema: InputSchema;
+}
+
+export interface IUseSurveyBuilderListPreviewReturn {
+	isPreviewModalOpen: boolean;
+	openPreviewModal: () => void;
+	closePreviewModal: () => void;
+	canShowPreview: boolean;
+	previewData: {
+		categories: ISurveyCategoryWithCriteria[];
+		markingCriteria: ISurveyMarkingCriteria[];
+		recommendationOptions: ISurveyRecommendationOption[];
+		surveyName: string;
+	} | null;
+	layoutContent?: string;
+	handlePrint: () => void;
+}
+
+export interface IUseSurveyBuilderListPreviewWithLayoutParams {
+	layoutContent: string;
+}
+
+export interface IUseSurveyBuilderListPreviewWithLayoutReturn {
+	layoutHeader: string;
+	layoutFooter: string;
+}
+
+export interface ISurveyBuilderListAddCategoryModalProps {
+	opened: boolean;
+	onClose: () => void;
+	onAddCategory: (category: ISurveyCategory) => boolean;
+}
+
 export interface ISurveyBuilderListDeleteModalProps {
 	opened: boolean;
 	message: string;
@@ -159,59 +247,14 @@ export interface ISurveyBuilderListDeleteModalProps {
 	onConfirm: () => void;
 }
 
-export interface IUseSurveyBuilderListCategoryCardReturn {
-	criteriaFields: FieldArrayWithId[];
-	totalWeightSchema: InputSchema;
+export interface ISurveyBuilderListCategoryCriteriasSectionProps {
 	categoryKey: string;
-	handleAddCriteria: () => void;
-	handleRemoveCriteria: (criteriaIndex: number) => void;
 }
 
-// ========== API PAYLOAD INTERFACES ==========
-
-/**
- * Criteria structure for API payload (without _id)
- */
-export interface ISurveyCriteriaPayload {
-	display_name: string;
-	weight: number;
-	type: string;
+export interface ISurveyBuilderListCategoryTotalWeightInputProps {
+	categoryKey: string;
 }
 
-/**
- * Category structure for API payload (without _id)
- */
-export interface ISurveyCategoryPayload {
-	name: string;
-	translations?: ITranslations;
-	weight: number;
-	criteria: ISurveyCriteriaPayload[];
-	number_of_free_questions: number;
-}
-
-/**
- * Survey marking criteria for API payload
- */
-export interface ISurveyMarkingCriteriaPayload {
-	name: string;
-	value: number;
-}
-
-/**
- * Complete survey payload for API (excludes UI-specific and metadata fields)
- */
-export interface ISurveyPayload {
-	name: string;
-	categories: ISurveyCategoryPayload[];
-	survey_marking_criteria: ISurveyMarkingCriteriaPayload[];
-	recommendation_options: ISurveyRecommendationOption[];
-}
-
-// ========== COMPONENT PROPS INTERFACES ==========
-
-/**
- * Shared props for category form components
- */
 export interface ISurveyCategoryFormProps {
 	formCategories: ISurveyCategory[];
 	isLoadingMainCategories: boolean;
@@ -231,32 +274,66 @@ export type ISurveyBuilderListBasicDetailsSectionProps = Omit<
 
 export interface ISurveyBuilderListCategoryCardProps {
 	categoryIndex: number;
+	category: ISurveyCategory;
+	onRemove: (categoryId: string) => void;
+}
+
+export interface IUseSurveyBuilderListCategoryCardParams {
+	category: ISurveyCategory;
+	onRemove: (categoryId: string) => void;
+}
+
+export interface IUseSurveyBuilderListCategoryCardReturn {
 	categoryName: string;
-	onRemove: () => void;
+	opened: boolean;
+	open: () => void;
+	close: () => void;
+	handleRemove: () => void;
 }
 
 export interface ISurveyBuilderListCategoryCriteriaFormProps {
 	categoryKey: string;
 	criteriaIndex: number;
 	canRemove: boolean;
+	onRemove: (index: number) => void;
+	removeIndex: number;
+}
+
+export interface ISurveyBuilderListCategoryCriteriaTypeProps {
+	categoryKey: string;
+	criteriaIndex: number;
+	canRemove: boolean;
 	onRemove: () => void;
+}
+
+export interface ISurveyBuilderListCategoryCriteriaNameProps {
+	categoryKey: string;
+	criteriaIndex: number;
+	canRemove: boolean;
+	onRemove: () => void;
+}
+
+export interface ISurveyBuilderListCategoryCriteriaWeightProps {
+	categoryKey: string;
+	criteriaIndex: number;
 }
 
 export interface ISurveyBuilderListMarkingCriteriaFormProps {
 	markingCriteriaIndex: number;
 	canRemove: boolean;
-	onRemove: () => void;
+	onRemove: (index: number) => void;
+	removeIndex: number;
 }
 
 export interface ISurveyBuilderListRecommendationOptionsFormProps {
 	recommendationOptionIndex: number;
 	canRemove: boolean;
-	onRemove: () => void;
+	onRemove: (index: number) => void;
+	removeIndex: number;
 }
 
 export interface ISurveyBuilderListSelectedCategoriesProps {
-	surveyCategoriesFields?: ISurveyCategoryWithCriteria[];
-	onRemoveCategory: (categoryId: string) => void;
+	formCategories: ISurveyCategory[];
 }
 
 export interface ISurveyBuilderListHeaderActionsProps {
@@ -267,42 +344,47 @@ export interface ISurveyBuilderListFormProps {
 	surveyData?: ISurvey;
 }
 
-// ========== HOOK PARAMS/RETURN INTERFACES ==========
-
-export interface IUseCategoryTranslationFormParams {
-	formMethods: UseFormReturn<IAddCategoryFormValues>;
+export interface ISurveyBuilderListPreviewModalProps {
+	opened: boolean;
+	onClose: () => void;
+	categories: ISurveyCategoryWithCriteria[];
+	markingCriteria: ISurveyMarkingCriteria[];
+	recommendationOptions: ISurveyRecommendationOption[];
+	surveyName: string;
+	layoutContent?: string;
+	onPrint: () => void;
 }
 
-export interface IUseCategoryTranslationFormReturn {
-	translationInputSchemas: InputSchema[];
-	isLoadingLanguages: boolean;
-	defaultLanguageAbbreviation: string | null;
+export interface ISurveyBuilderListPreviewProps {
+	categories: ISurveyCategoryWithCriteria[];
+	markingCriteria: ISurveyMarkingCriteria[];
+	recommendationOptions: ISurveyRecommendationOption[];
+	surveyName: string;
 }
 
-/**
- * Parameters for the useSurveyCategoryInitialization hook.
- */
-export interface IUseSurveyCategoryInitializationParams {
-	/** Categories fetched from the API (master data) */
-	apiCategories: ISurveyCategory[] | undefined;
-	/** Existing survey data (for edit mode) */
-	surveyData: ISurvey | undefined;
-	/** React Hook Form instance */
-	form: UseFormReturn<ISurvey>;
-	/** State setter for form categories */
-	setFormCategories: Dispatch<SetStateAction<ISurveyCategory[]>>;
+export interface ISurveyBuilderListPreviewWithLayoutProps
+	extends ISurveyBuilderListPreviewProps {
+	layoutContent: string;
 }
 
-/**
- * Return type for the useSurveyBuilderListSchemas hook.
- */
-export interface IUseSurveyBuilderListSchemasReturn {
-	/** Combined input schemas for form validation */
-	inputSchemaForValidation: InputSchema[];
-	/** Dynamic category selection schema based on available categories */
-	categorySelectionSchema: InputSchema;
+export interface ISurveyBuilderListPreviewMarkingCriteriaHeaderProps {
+	markingCriteria: ISurveyMarkingCriteria[];
 }
 
-export interface IUseSurveyBuilderListFormValidationParams {
-	t: ITranslateFunction;
+export interface ISurveyBuilderListPreviewCategoryProps {
+	category: ISurveyCategoryWithCriteria;
+	markingCriteria: ISurveyMarkingCriteria[];
+}
+
+export interface ISurveyBuilderListPreviewCriterionProps {
+	criterion: ICategoryCriteria;
+	markingCriteria: ISurveyMarkingCriteria[];
+}
+
+export interface ISurveyBuilderListPreviewRecommendationOptionsProps {
+	recommendationOptions: ISurveyRecommendationOption[];
+}
+
+export interface ISurveyBuilderListPreviewButtonProps {
+	isSubmitting: boolean;
 }

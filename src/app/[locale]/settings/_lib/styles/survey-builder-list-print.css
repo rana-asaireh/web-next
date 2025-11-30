@@ -1,0 +1,53 @@
+/**
+ * Print styles for survey preview.
+ * These styles ensure proper A4 page formatting when printing.
+ */
+
+@media print {
+	/* Page setup */
+	@page {
+		size: A4;
+		margin: 1cm;
+	}
+
+	/* Reset body for print */
+	body {
+		margin: 0;
+		padding: 20px;
+		background: white !important;
+	}
+
+	/* Hide all elements except print content */
+	.hide-on-print {
+		display: none !important;
+	}
+
+	/* Show only print content */
+	.print-only {
+		display: block !important;
+		width: 100%;
+	}
+
+	/* Ensure content fits on page */
+	.print-only * {
+		max-width: 100%;
+		overflow: visible;
+	}
+
+	/* Remove shadows and borders for cleaner print */
+	.print-only .mantine-Card-root {
+		box-shadow: none;
+		border: 1px solid #ddd;
+	}
+
+	/* Ensure text is black for better print quality */
+	.print-only * {
+		color: black !important;
+	}
+
+	/* Prevent page breaks inside cards */
+	.print-only .mantine-Card-root {
+		page-break-inside: avoid;
+	}
+}
+

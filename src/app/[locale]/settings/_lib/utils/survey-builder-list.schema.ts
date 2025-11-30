@@ -7,8 +7,9 @@ import {
 import {ISurveyCategory} from '../models/survey-builder-list.interface';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {CRITERIA_TYPES} from '../constants/survey-builder-list.constant';
 
-export const getSurveyBuilderBasicDetailsSchema = ({
+export const getSurveyBuilderNameSchema = ({
 	t
 }: {
 	t: ITranslateFunction;
@@ -86,8 +87,9 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						validations: [
 							{
 								rule: VALIDATION_RULES.CONDITIONAL_REQUIRED,
-								matchField: 'type',
-								values: ['free_question']
+								conditionFn: ({itemData}) =>
+									itemData.type ===
+									CRITERIA_TYPES.FREE_QUESTION
 							}
 						]
 					},
@@ -100,8 +102,11 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						validations: [
 							{
 								rule: VALIDATION_RULES.CONDITIONAL_REQUIRED,
-								matchField: 'type',
-								values: ['yes_or_no_question', 'free_question']
+								conditionFn: ({itemData}) =>
+									itemData.type ===
+										CRITERIA_TYPES.YES_OR_NO_QUESTION ||
+									itemData.type ===
+										CRITERIA_TYPES.FREE_QUESTION
 							},
 							{rule: VALIDATION_RULES.MAX, value: 100},
 							{rule: VALIDATION_RULES.MIN, value: 0}
@@ -115,23 +120,12 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						searchable: false,
 						SWRConfig,
 						validations: [{rule: VALIDATION_RULES.REQUIRED}],
-						options: () => [
-							{
-								label: t('weighted_question'),
-								value: 'weighted_question',
-								id: 'weighted_question'
-							},
-							{
-								label: t('yes_or_no_question'),
-								value: 'yes_or_no_question',
-								id: 'yes_or_no_question'
-							},
-							{
-								label: t('free_question'),
-								value: 'free_question',
-								id: 'free_question'
-							}
-						]
+						options: () =>
+							Object.values(CRITERIA_TYPES).map((type) => ({
+								label: t(type),
+								value: type,
+								id: type
+							}))
 					}
 				]
 			}

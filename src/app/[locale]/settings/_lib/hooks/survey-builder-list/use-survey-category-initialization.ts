@@ -8,7 +8,8 @@ import {
 } from '@settings/_lib/models/survey-builder-list.interface';
 import {
 	extractSelectedCategoryIds,
-	mergeCategoriesByName
+	mergeCategoriesByName,
+	normalizeCategoryName
 } from '@settings/_lib/utils/survey-builder-list.utils';
 
 /**
@@ -125,7 +126,9 @@ const findCategoryByName = (
 	name: string,
 	categories: ISurveyCategory[]
 ): ISurveyCategory | undefined => {
-	const normalizedName = name.toLowerCase();
+	const normalizedName = normalizeCategoryName(name);
 
-	return categories.find(({name}) => name.toLowerCase() === normalizedName);
+	return categories.find(
+		({name}) => normalizeCategoryName(name) === normalizedName
+	);
 };

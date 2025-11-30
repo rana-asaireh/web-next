@@ -1,5 +1,4 @@
-import {FieldArrayWithId} from 'react-hook-form';
-import {ITranslations, TranslationDetails} from '@bloovo/web-core/ui';
+import {TranslationDetails} from '@bloovo/web-core/ui';
 import {
 	ISurvey,
 	ISurveyCategory,
@@ -7,9 +6,17 @@ import {
 	ISurveyCategoryPayload,
 	ISurveyPayload
 } from '../models/survey-builder-list.interface';
-import {CRITERIA_TYPES} from '../constants/survey-builder-list.constant';
+import {
+	CRITERIA_TYPES,
+	PRINT_CSS_CLASSES
+} from '../constants/survey-builder-list.constant';
 
-// ========== VALIDATION HELPERS ==========
+/**
+ * Normalizes a category or criteria name for comparison.
+ * Converts to lowercase and trims whitespace.
+ */
+export const normalizeCategoryName = (name: string): string =>
+	name.toLowerCase().trim();
 
 /**
  * Checks if an array contains duplicate values.
@@ -25,19 +32,20 @@ export const hasDuplicates = (values: (string | undefined)[]): boolean => {
  * Checks if a category with the given name already exists.
  * Performs case-insensitive comparison against both main name and translated names.
  */
-export const checkCategoryExists = (
+const checkCategoryExists = (
 	categoryName: string,
 	categories: ISurveyCategory[]
 ): boolean => {
-	const normalizedName = categoryName.toLowerCase().trim();
+	const normalizedName = normalizeCategoryName(categoryName);
 
 	return categories.some((cat) => {
-		if (cat.name.toLowerCase() === normalizedName) return true;
+		if (normalizeCategoryName(cat.name) === normalizedName) return true;
 
 		if (cat.translations) {
 			return Object.values(cat.translations).some(
 				(translation: TranslationDetails) =>
-					translation?.name?.toLowerCase() === normalizedName
+					translation?.name &&
+					normalizeCategoryName(translation.name) === normalizedName
 			);
 		}
 
@@ -57,29 +65,15 @@ export const checkCategoryExistsByObject = (
 };
 
 /**
- * Builds an ISurveyCategory object from form values.
- * Transforms form data into the proper category structure with ID, name, and translations.
- *
- * @param formValues - The form values containing name and translations
- * @returns ISurveyCategory object ready to be added to the category list
- */
-export const buildCategoryFromFormValues = (formValues: {
-	name?: string;
-	translations: ITranslations;
-}): ISurveyCategory => {
-	const categoryName = formValues.name?.trim() || '';
-
-	return {
-		_id: categoryName.toLowerCase(),
-		name: categoryName,
-		translations: formValues.translations
-	};
-};
-
-/**
  * Merges categories from API and surveyData by name.
  * Avoids duplicates by comparing names (case-insensitive).
- * Priority: API categories (master data), Fallback: surveyData categories.
+ *
+ * Priority: API categories (master data) are used first.
+ * Custom categories from surveyData that don't exist in API are appended.
+ *
+ * Important: For categories that exist in both API and surveyData,
+ * the API ID is used (from apiCategories array). This ensures
+ * consistency when syncing selectedCategories with the form.
  */
 export const mergeCategoriesByName = (
 	apiCategories: ISurveyCategory[],
@@ -87,13 +81,17 @@ export const mergeCategoriesByName = (
 ): ISurveyCategory[] => {
 	if (!apiCategories) return [];
 
+	// Start with API categories - these are the master data source
+	// Their IDs will be used for any matching categories
 	const merged = [...apiCategories];
 	const existingNames = new Set(
-		apiCategories.map((cat) => cat.name.toLowerCase())
+		apiCategories.map((cat) => normalizeCategoryName(cat.name))
 	);
 
+	// Add custom categories from surveyData that don't exist in API
+	// These keep their original survey-specific IDs since there's no API equivalent
 	surveyCategories?.forEach((surveyCategory) => {
-		if (!existingNames.has(surveyCategory.name.toLowerCase())) {
+		if (!existingNames.has(normalizeCategoryName(surveyCategory.name))) {
 			merged.push({
 				_id: surveyCategory._id,
 				name: surveyCategory.name,
@@ -115,9 +113,9 @@ export const extractSelectedCategoryIds = (
 ): string[] => {
 	return surveyCategories
 		.map((surveyCategory) => {
-			const normalizedName = surveyCategory.name.toLowerCase();
+			const normalizedName = normalizeCategoryName(surveyCategory.name);
 			const matched = mergedCategories.find(
-				(cat) => cat.name.toLowerCase() === normalizedName
+				(cat) => normalizeCategoryName(cat.name) === normalizedName
 			);
 
 			return matched?._id;
@@ -140,40 +138,12 @@ export const createDefaultCategoryFormData = (
 			_id: '',
 			display_name: '',
 			weight: undefined,
-			type: 'weighted_question'
+			type: CRITERIA_TYPES.WEIGHTED_QUESTION
 		}
 	],
 	weight: undefined,
 	number_of_free_questions: undefined
 });
-
-/**
- * Returns category IDs that are checked but not yet in fieldArray.
- */
-export const getIdsToAdd = (
-	selectedIds: string[],
-	currentFieldIds: string[]
-): string[] => selectedIds.filter((id) => !currentFieldIds.includes(id));
-
-/**
- * Returns indices of categories to remove from fieldArray.
- * Returns in reverse order to maintain correct indices during removal.
- */
-export const getIndicesToRemove = (
-	fields: FieldArrayWithId<ISurvey, 'categories', 'id'>[],
-	selectedIds: string[]
-): number[] => {
-	const indices: number[] = [];
-	fields.forEach((field, index) => {
-		if (!selectedIds.includes(field._id)) {
-			indices.push(index);
-		}
-	});
-
-	return indices.reverse();
-};
-
-// ========== PAYLOAD TRANSFORMATION ==========
 
 /**
  * Counts the number of free questions in a category's criteria.
@@ -238,4 +208,85 @@ export const transformSurveyPayload = (formData: ISurvey): ISurveyPayload => {
 		),
 		recommendation_options: formData.recommendation_options || []
 	};
+};
+
+/**
+ * Replaces template variables in a layout template string.
+ * Variables are in the format ${variable_name}.
+ *
+ * @param template - The HTML template string
+ * @param variables - Object with variable names as keys and replacement values
+ * @returns The processed template with variables replaced
+ */
+export const replaceTemplateVariables = (
+	template: string,
+	variables: Record<string, string>
+): string => {
+	return Object.entries(variables).reduce(
+		(result, [key, value]) =>
+			result.replace(new RegExp(`\\$\\{${key}\\}`, 'g'), value),
+		template
+	);
+};
+
+/**
+ * Splits a layout template on the ${content} placeholder.
+ * Returns the parts before and after the content placeholder.
+ *
+ * @param template - The HTML template string
+ * @returns Object with beforeContent and afterContent parts
+ */
+export const splitTemplateOnContent = (
+	template: string
+): {beforeContent: string; afterContent: string} => {
+	const contentPlaceholder = '${content}';
+	const parts = template.split(contentPlaceholder);
+
+	return {
+		beforeContent: parts[0] || '',
+		afterContent: parts[1] || ''
+	};
+};
+
+/**
+ * Prints only the specified element content.
+ * Temporarily hides all other page content during printing.
+ *
+ * @param elementId - The ID of the element to print
+ * @see Angular: master-web/src/app/shared/utilities/print.ts
+ */
+export const printSurveyContent = (elementId: string): void => {
+	const element = document.getElementById(elementId);
+
+	if (!element) {
+		window.print();
+
+		return;
+	}
+
+	const clonedContent = element.cloneNode(true) as HTMLElement;
+	const originalBodyClass = document.body.className;
+	const bodyChildren = document.querySelectorAll('body > *');
+
+	// Hide all body children
+	bodyChildren.forEach((child) => {
+		child.classList.add(PRINT_CSS_CLASSES.HIDE_ON_PRINT);
+	});
+
+	// Create print container and append cloned content
+	const printContainer = document.createElement('div');
+	printContainer.className = PRINT_CSS_CLASSES.PRINT_ONLY;
+	printContainer.appendChild(clonedContent);
+	document.body.appendChild(printContainer);
+	document.body.className = 'bg-white';
+
+	// Print
+	window.print();
+
+	// Cleanup: restore original state
+	document.body.className = originalBodyClass;
+	printContainer.remove();
+	bodyChildren.forEach((child) => {
+		child.classList.remove(PRINT_CSS_CLASSES.HIDE_ON_PRINT);
+	});
 };
