@@ -36,11 +36,7 @@ export const KbSubmitFormButton = ({
 	onClick?: MouseEventHandler<HTMLButtonElement>;
 }): ReactNode => {
 	return (
-		<Box
-			w={{base: '100%', md: '20%'}}
-			maw={{base: '100%', md: '150px'}}
-			{...wrapperSchema}
-		>
+		<Box w={{base: '100%', md: '20%'}} maw={{base: '100%', md: '150px'}} {...wrapperSchema}>
 			<KbButton schema={buttonSchema} onClick={onClick} />
 		</Box>
 	);

@@ -127,14 +127,6 @@ export interface IBadgesModalProps {
 }
 
 export interface ICreatedBy
-	extends Pick<
-		IUserData,
-		| '_id'
-		| 'first_name'
-		| 'middle_name'
-		| 'last_name'
-		| 'full_name'
-		| 'type'
-	> {
+	extends Pick<IUserData, '_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'> {
 	at: string;
 }

@@ -4,11 +4,7 @@ import {useRouter} from 'next/navigation';
 import {getDataTranslation} from '@bloovo/web-core/utils';
 import {useDisclosure} from '@mantine/hooks';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {
-	IRole,
-	IUseBadgesOptions,
-	IUseBadgesReturn
-} from '@users/_lib/models/user-data.interface';
+import {IRole, IUseBadgesOptions, IUseBadgesReturn} from '@users/_lib/models/user-data.interface';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
@@ -27,10 +23,7 @@ import {ITranslatedEntity} from '@bloovo/web-core/ui';
 export const useBadges = ({data}: IUseBadgesOptions): IUseBadgesReturn => {
 	const locale = useLocale();
 	const router = useRouter();
-	const [
-		showViewDetailsModal,
-		{open: openViewDetails, close: closeViewDetails}
-	] = useDisclosure(false);
+	const [showViewDetailsModal, {open: openViewDetails, close: closeViewDetails}] = useDisclosure(false);
 	const [isRedirecting, startTransition] = useTransition();
 
 	/**
@@ -68,10 +61,7 @@ export const useBadges = ({data}: IUseBadgesOptions): IUseBadgesReturn => {
 			const roleId = item._id;
 			if (roleId) {
 				startTransition(() => {
-					const url = SETTINGS_ROUTES.USER_ROLES_VIEW.replace(
-						'[id]',
-						roleId as string
-					);
+					const url = SETTINGS_ROUTES.USER_ROLES_VIEW.replace('[id]', roleId as string);
 					const redirectTo = getRouteWithLocale({
 						route: url
 					});

@@ -1,8 +1,5 @@
 import {ReactNode} from 'react';
-import {
-	IInputBuilderSchema,
-	InputBuilderValue
-} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {IInputBuilderSchema, InputBuilderValue} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
@@ -47,51 +44,30 @@ const InputBuilderDynamicInputRenderer = ({
 
 	const inputTypeConfig = inputBuilderSchema[selectedInputType]?.();
 
-	return inputTypeConfig?.map(
-		(
-			{componentList, baseComponent: BaseComponent, baseComponentProps},
-			index
-		) => {
-			const renderedComponentList = componentList?.map(
-				(
-					{inputSchema, component: DynamicComponent, props},
-					subIndex
-				) => {
-					if (DynamicComponent) {
-						return (
-							<DynamicComponent
-								key={`sub-${subIndex}-${typeFieldName}`}
-								{...props}
-							/>
-						);
-					}
-					if (inputSchema) {
-						return (
-							<KbInputsRenderer
-								key={`sub-${subIndex}-${typeFieldName}`}
-								inputSchema={inputSchema}
-							/>
-						);
-					}
-
-					return null;
+	return inputTypeConfig?.map(({componentList, baseComponent: BaseComponent, baseComponentProps}, index) => {
+		const renderedComponentList = componentList?.map(
+			({inputSchema, component: DynamicComponent, props}, subIndex) => {
+				if (DynamicComponent) {
+					return <DynamicComponent key={`sub-${subIndex}-${typeFieldName}`} {...props} />;
 				}
-			);
+				if (inputSchema) {
+					return <KbInputsRenderer key={`sub-${subIndex}-${typeFieldName}`} inputSchema={inputSchema} />;
+				}
 
-			if (BaseComponent) {
-				return (
-					<BaseComponent
-						key={`base-${index}-${typeFieldName}`}
-						{...baseComponentProps}
-					>
-						{renderedComponentList}
-					</BaseComponent>
-				);
+				return null;
 			}
+		);
 
-			return renderedComponentList;
+		if (BaseComponent) {
+			return (
+				<BaseComponent key={`base-${index}-${typeFieldName}`} {...baseComponentProps}>
+					{renderedComponentList}
+				</BaseComponent>
+			);
 		}
-	);
+
+		return renderedComponentList;
+	});
 };
 
 export default InputBuilderDynamicInputRenderer;

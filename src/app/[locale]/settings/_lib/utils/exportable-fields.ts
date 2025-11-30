@@ -20,11 +20,7 @@ import {
 } from '../models/exportable-fields.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-export const getExportableFieldSchema = ({
-	fieldId
-}: {
-	fieldId: string;
-}): InputSchema => {
+export const getExportableFieldSchema = ({fieldId}: {fieldId: string}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.CHECKBOX,
 		name: `exportable_field_${fieldId}`,

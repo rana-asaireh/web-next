@@ -22,23 +22,18 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 }) => {
 	const theme = useMantineTheme();
 	const primaryColor = theme.colors.primary[5];
-	const {isDropdownOpen, handleNavLinksRouting, isActive} =
-		useKbMainLayoutNavigation({
-			subItems,
-			routesToActivate,
-			route
-		});
-
-	const {
-		subMenuActiveBackground,
-		subMenuItemsActiveBackground,
-		activeFontWeight,
-		subMenuActiveColor
-	} = getActiveSideMenuLink({
-		isActive: isActive,
-		depth,
-		primaryColor
+	const {isDropdownOpen, handleNavLinksRouting, isActive} = useKbMainLayoutNavigation({
+		subItems,
+		routesToActivate,
+		route
 	});
+
+	const {subMenuActiveBackground, subMenuItemsActiveBackground, activeFontWeight, subMenuActiveColor} =
+		getActiveSideMenuLink({
+			isActive: isActive,
+			depth,
+			primaryColor
+		});
 
 	return (
 		<KbProtected
@@ -51,10 +46,7 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 				key={label}
 				opened={isDropdownOpen}
 				label={
-					<Text
-						fz="md"
-						c={depth > 1 && isActive ? primaryColor : 'inherit'}
-					>
+					<Text fz="md" c={depth > 1 && isActive ? primaryColor : 'inherit'}>
 						{label}
 					</Text>
 				}
@@ -63,22 +55,11 @@ const KbSubNavLink: React.FC<NavLinkItemProps> = ({
 				c={subMenuActiveColor}
 				className={`${!subItems?.length ? classes.subLink : ''} break-word `}
 				fw={activeFontWeight}
-				bg={
-					isSubMenu
-						? subMenuItemsActiveBackground
-						: subMenuActiveBackground
-				}
+				bg={isSubMenu ? subMenuItemsActiveBackground : subMenuActiveBackground}
 				p="md"
 				ps={isSubMenu ? 'lg' : 'md'}
 				childrenOffset={0}
-				rightSection={
-					!!subItems?.length &&
-					(isDropdownOpen ? (
-						<IconMinus size={16} />
-					) : (
-						<IconPlus size={16} />
-					))
-				}
+				rightSection={!!subItems?.length && (isDropdownOpen ? <IconMinus size={16} /> : <IconPlus size={16} />)}
 				onClick={handleNavLinksRouting}
 			>
 				{subItems && (

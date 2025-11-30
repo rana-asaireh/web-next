@@ -24,38 +24,24 @@ import {Errors} from '@bloovo/web-core/models';
  * }} Hook state and submit handler.
  */
 
-export const useAcceptRejectAccess = ({
-	t
-}: {
-	t: (_key: string) => string;
-}): IAdminAcceptAccessRequestsReturn => {
+export const useAcceptRejectAccess = ({t}: {t: (_key: string) => string}): IAdminAcceptAccessRequestsReturn => {
 	const [isLoadingChangeStatus, setLoadingChangeStatus] = useState(false);
 	const {error, resetErrors, setErrors} = useError();
 
-	const onSubmitAcceptRejectStatus = async ({
-		payload,
-		onSuccess
-	}: ISubmitAcceptRejectStatus): Promise<void> => {
+	const onSubmitAcceptRejectStatus = async ({payload, onSuccess}: ISubmitAcceptRejectStatus): Promise<void> => {
 		resetErrors();
 		setLoadingChangeStatus(true);
 		try {
 			const {_id, status, reason, roles} = payload;
-			await kbFetch(
-				`${ADMIN_ACCESS_REQUESTS_API.UPDATE_STATUS_ACCESS_REQUESTS(_id)}`,
-				{
-					method: 'PUT',
-					payload: {status, reason, roles}
-				}
-			);
+			await kbFetch(`${ADMIN_ACCESS_REQUESTS_API.UPDATE_STATUS_ACCESS_REQUESTS(_id)}`, {
+				method: 'PUT',
+				payload: {status, reason, roles}
+			});
 			const isAccepted = status === AccessRequestStatusEnum.ACCEPTED;
 			onSuccess();
 			showSuccessToast({
 				title: t('access_requests'),
-				message: t(
-					isAccepted
-						? 'admin_access_request_accepted'
-						: 'admin_access_request_rejected'
-				)
+				message: t(isAccepted ? 'admin_access_request_accepted' : 'admin_access_request_rejected')
 			});
 		} catch (error) {
 			setErrors(error as Errors);

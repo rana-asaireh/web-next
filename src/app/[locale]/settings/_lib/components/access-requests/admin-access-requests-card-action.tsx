@@ -22,9 +22,7 @@ export const AdminAccessRequestsCardAction = ({
 	return (
 		<Flex gap="xs" justify="end">
 			{isPending ? (
-				<KbProtected
-					{...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}
-				>
+				<KbProtected {...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}>
 					<Flex gap="sm">
 						<Box>
 							<KbButton

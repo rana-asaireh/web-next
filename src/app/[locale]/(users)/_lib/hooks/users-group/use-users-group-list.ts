@@ -8,15 +8,10 @@ import {
 	IUsersGroupListReturn
 } from '@users/_lib/models/users-group/users-group.interface';
 
-const useUsersGroupList = ({
-	queryString
-}: {
-	queryString?: string;
-}): IUsersGroupListReturn => {
-	const {data: usersGroupList, isLoading: isLoadingUsersGroup} =
-		useKbFetch<IUserGroupList>({
-			url: USERS_GROUP_APIS.GET_USERS_GROUP({queryString})
-		});
+const useUsersGroupList = ({queryString}: {queryString?: string}): IUsersGroupListReturn => {
+	const {data: usersGroupList, isLoading: isLoadingUsersGroup} = useKbFetch<IUserGroupList>({
+		url: USERS_GROUP_APIS.GET_USERS_GROUP({queryString})
+	});
 
 	const [modalState, setModalState] = useState<IUserGroupModalState>({
 		isOpen: false,

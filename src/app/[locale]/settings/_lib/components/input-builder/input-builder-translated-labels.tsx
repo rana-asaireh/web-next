@@ -12,9 +12,7 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {useDebouncedCallback} from '@mantine/hooks';
 import InputBuilderTranslatedLabelsLoading from './input-builder-translated-labels-loading';
 
-const InputBuilderTranslatedLabels: React.FC<
-	IInputBuilderBaseComponentProps
-> = ({fieldNamePrefix}) => {
+const InputBuilderTranslatedLabels: React.FC<IInputBuilderBaseComponentProps> = ({fieldNamePrefix}) => {
 	const {languages, isLoading, defaultLanguage} = useLanguages();
 	const locale = useLocale();
 	const t = useTranslations('input_builder');

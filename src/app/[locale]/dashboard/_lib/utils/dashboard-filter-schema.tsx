@@ -9,11 +9,7 @@ import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 
-export const getDashboardReportButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbButton => {
+export const getDashboardReportButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('export'),
 		fullWidth: false,
@@ -24,25 +20,13 @@ export const getDashboardReportButtonSchema = ({
 
 const filterCounterIcon = ({count}: {count: number}): React.ReactElement => {
 	return (
-		<ThemeIcon
-			c={infoColorsArray[6]}
-			bg="white"
-			radius="lg"
-			size={20}
-			variant="filled"
-		>
+		<ThemeIcon c={infoColorsArray[6]} bg="white" radius="lg" size={20} variant="filled">
 			<Text fz="sm">{count}</Text>
 		</ThemeIcon>
 	);
 };
 
-export const getDashboardFilterButtonSchema = ({
-	t,
-	count
-}: {
-	t: ITranslateFunction;
-	count: number;
-}): IKbButton => {
+export const getDashboardFilterButtonSchema = ({t, count}: {t: ITranslateFunction; count: number}): IKbButton => {
 	return {
 		label: t('filter'),
 		fullWidth: false,
