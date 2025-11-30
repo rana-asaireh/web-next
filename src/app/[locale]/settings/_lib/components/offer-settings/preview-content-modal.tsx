@@ -6,16 +6,16 @@ import {useTranslations} from 'next-intl';
 
 const PreviewContentModal = ({
 	previewTitle,
-	previewContent,
+	previewContent = '',
 	isPreviewModalContentOpened,
 	closePreviewModalContent,
-	previewDocName
+	previewDocName = ''
 }: {
 	previewTitle: string;
-	previewContent: string;
+	previewContent?: string;
 	isPreviewModalContentOpened: boolean;
 	closePreviewModalContent: () => void;
-	previewDocName: string;
+	previewDocName?: string;
 }): ReactNode => {
 	const t = useTranslations('routing_docs');
 
