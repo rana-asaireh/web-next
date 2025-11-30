@@ -45,7 +45,8 @@ export const OfferCard = ({item, requiredPermissions, allowedUserTypes = [], t, 
 							tooltipText={itemTitle || undefined}
 							textSchema={{
 								size: 'md',
-								fw: 500
+								fw: 500,
+								c: 'misc'
 							}}
 						>
 							{itemTitle}
@@ -59,7 +60,7 @@ export const OfferCard = ({item, requiredPermissions, allowedUserTypes = [], t, 
 								mt: 2
 							}}
 						>
-							<Flex gap="xs">
+							<Flex gap="xs" c="misc">
 								<Text c={'misc.4'}>{t('created_on')}</Text>
 								{subTitle}
 							</Flex>

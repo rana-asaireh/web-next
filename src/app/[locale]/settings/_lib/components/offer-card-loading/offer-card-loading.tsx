@@ -8,8 +8,8 @@ export const OfferCardLoading = ({numberOfCards = 9, span = {xs: 12, sm: 6, md: 
 				<GridCol span={span} key={index}>
 					<Card withBorder p={0} radius="lg" shadow="sm" w="100%">
 						<Flex direction="column" gap="sm" w="100%" h="100%">
-							<Box w="100%" h={100} p="md">
-								<Skeleton height={100} radius="md" />
+							<Box w="100%" h={150} p="md">
+								<Skeleton height={150} radius="md" />
 							</Box>
 							<Box p="md" pb={0}>
 								<Stack gap={6}>
