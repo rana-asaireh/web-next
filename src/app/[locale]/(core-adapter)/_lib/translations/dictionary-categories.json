@@ -780,6 +780,17 @@
                     "name": "Inviews"
                 }
             }
+      },
+      {
+        "key": "routing_docs",
+        "translations": {
+          "AR": {
+            "name": "مستندات التوجيه"
+          },
+          "EN": {
+            "name": "Routing Docs"
+          }
+        }
       }
 	]
 }
