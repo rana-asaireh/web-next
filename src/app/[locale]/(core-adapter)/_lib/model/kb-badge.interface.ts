@@ -1,11 +1,22 @@
-import type {AppShellResponsiveSize} from '@mantine/core';
+export type IKBBadgeResponsiveInput =
+	| {
+			base?: number | (string & {});
+			xs?: number | (string & {});
+			sm?: number | (string & {});
+			md?: number | (string & {});
+			lg?: number | (string & {});
+			xl?: number | (string & {});
+			[key: string]: number | (string & {}) | undefined;
+	  }
+	| string
+	| number;
 
 export interface IKbBadgeProps {
 	title?: string;
 	children?: React.ReactNode;
-	miw?: AppShellResponsiveSize | string | number;
+	miw?: IKBBadgeResponsiveInput | string | number;
 	type: string;
 	onClick?: () => void;
-	w?: AppShellResponsiveSize | string | number;
-	flex?: AppShellResponsiveSize | string | number;
+	w?: IKBBadgeResponsiveInput | string | number;
+	flex?: IKBBadgeResponsiveInput | string | number;
 }
