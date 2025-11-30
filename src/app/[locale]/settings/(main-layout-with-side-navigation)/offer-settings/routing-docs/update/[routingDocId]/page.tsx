@@ -1,10 +1,10 @@
-import React from 'react';
+import React, {use} from 'react';
 import {RoutingDocumentForm} from '@settings/_lib/components/offer-settings/routing-docs/routing-document-form';
 
 const RoutingDocsUpdatePage = (props: {
-	params: {routingDocId: string};
+	params: Promise<{routingDocId: string}>;
 }): React.ReactElement => {
-	const params = props.params;
+	const params = use(props.params);
 	const id = params['routingDocId'];
 
 	return <RoutingDocumentForm id={id} />;
