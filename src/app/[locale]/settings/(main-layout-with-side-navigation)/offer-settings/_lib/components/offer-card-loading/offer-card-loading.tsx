@@ -10,7 +10,7 @@ import {
 } from '@mantine/core';
 import React from 'react';
 
-export const KbListSecondaryVerticalCardLoading = ({
+export const OfferCardLoading = ({
 	numberOfCards = 9,
 	span = {xs: 12, sm: 6, md: 6, lg: 4}
 }: {

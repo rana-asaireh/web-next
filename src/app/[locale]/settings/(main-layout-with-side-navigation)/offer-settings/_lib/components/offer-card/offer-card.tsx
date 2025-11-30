@@ -8,10 +8,10 @@ import {
 	KbTruncatedText
 } from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {IKbListSecondaryVerticalCard} from '@core-adapter/_lib/components/kb-list-secondary-virtecal-card/models/kb-list-secondary-vertical-card-interface';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {IKbOfferCard} from '@settings/(main-layout-with-side-navigation)/offer-settings/_lib/model/offer-card.interface';
 
-export const KbListSecondaryVerticalCard = ({
+export const OfferCard = ({
 	item,
 	requiredPermissions,
 	allowedUserTypes = [],
@@ -31,7 +31,7 @@ export const KbListSecondaryVerticalCard = ({
 	onClickEditButton,
 	onClickPreviewButton
 }: Omit<
-	IKbListSecondaryVerticalCard,
+	IKbOfferCard,
 	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
 > & {allowedUserTypes?: string[]}): React.ReactNode => {
 	const locale = useLocale();

@@ -2,7 +2,7 @@ import {IKbListCardItem, IKbModalSchema} from '@bloovo/web-core/ui';
 import {TextProps} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-export interface IKbListSecondaryVerticalCard {
+export interface IKbOfferCard {
 	imageSrc?: string;
 	requiredPermissions?: {
 		add: string[];
