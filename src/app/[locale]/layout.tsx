@@ -18,6 +18,7 @@ import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
 import {SettingsProvider} from '@/providers/settings-provider';
 import '@mantine/dates/styles.css';
+import {AppSyncListener} from './(core-adapter)/_lib/components/kb-app-sync-listener/kb-app-sync-listener';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
@@ -49,11 +50,17 @@ export default async function RootLayout(
 	};
 
 	return (
-		<html lang={locale} dir={getDirection({locale})} className={`${roboto.className} ${fsAlbert.className}`} data-mantine-color-scheme="light">
+		<html
+			lang={locale}
+			dir={getDirection({locale})}
+			className={`${roboto.className} ${fsAlbert.className}`}
+			data-mantine-color-scheme="light"
+		>
 			<body>
 				<NextIntlClientProvider messages={messages} formats={nextIntlFormats}>
 					<FetchAdapters>
 						<SettingsProvider>
+							<AppSyncListener />
 							<DirectionProvider>
 								<SocketProvider>
 									{children}
