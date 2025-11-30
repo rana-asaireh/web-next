@@ -1,11 +1,12 @@
-import type {AppShellResponsiveSize} from '@mantine/core';
+import {StyleProp} from '@mantine/core';
 
+type IKBBadgeResponsiveInput = StyleProp<number | string>;
 export interface IKbBadgeProps {
 	title?: string;
 	children?: React.ReactNode;
-	miw?: AppShellResponsiveSize | string | number;
+	miw?: IKBBadgeResponsiveInput | string | number;
 	type: string;
 	onClick?: () => void;
-	w?: AppShellResponsiveSize | string | number;
-	flex?: AppShellResponsiveSize | string | number;
+	w?: IKBBadgeResponsiveInput | string | number;
+	flex?: IKBBadgeResponsiveInput | string | number;
 }
