@@ -52,10 +52,7 @@ const ExportableFieldsList = ({
 		return (
 			<Stack gap="xs">
 				{fields.map((field, index) => (
-					<ExportableField
-						key={field._id}
-						field={{...field, index: index + 1}}
-					/>
+					<ExportableField key={field._id} field={{...field, index: index + 1}} />
 				))}
 			</Stack>
 		);

@@ -1,0 +1,84 @@
+import {Box, Divider, Flex, Text} from '@mantine/core';
+import {useLocale} from 'next-intl';
+import React from 'react';
+import {KbImage, KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui';
+import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {IOfferCard} from '@settings/_lib/models/offer-card.interface';
+import OfferLetter from '@public/images/offer-letter.png';
+import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
+
+export const OfferCard = ({item, requiredPermissions, allowedUserTypes = [], t, onClickDeleteButton, onClickEditButton, onClickPreviewButton}: IOfferCard): React.ReactNode => {
+	const locale = useLocale();
+	const itemTitle = getFieldTranslation({locale, field: item});
+	const primaryCardSchema = {
+		shadow: 'sm',
+		w: '100%',
+		bg: '#fff',
+		radius: 'lg',
+		withBorder: true,
+		p: 0
+	};
+	const {src} = OfferLetter;
+	const subTitle = formatDate({dateString: item.created_at, locale});
+
+	return (
+		<KbListPrimaryCard schema={primaryCardSchema}>
+			<Flex direction="column" justify={src ? 'space-between' : 'center'} align={src ? 'space-between' : 'center'} w="100%" h="100%" gap="sm">
+				{src && (
+					<Box w="100%" h="100%" mih="max-content">
+						<KbImage
+							schema={{
+								src,
+								radius: 'md',
+								fit: 'contain',
+								alt: itemTitle || 'item-image',
+								mih: 'max-content'
+							}}
+						/>
+					</Box>
+				)}
+				<Divider />
+				<Box p="md" pb={0}>
+					{itemTitle && (
+						<KbTruncatedText
+							tooltipText={itemTitle || undefined}
+							textSchema={{
+								size: 'md',
+								fw: 500,
+								c: 'misc'
+							}}
+						>
+							{itemTitle}
+						</KbTruncatedText>
+					)}
+					{subTitle && (
+						<Flex gap="xs" c="misc">
+							<Text c={'misc.4'}>{t('created_on')}</Text>
+							<KbTruncatedText
+								tooltipText={(subTitle as string) || ''}
+								textSchema={{
+									size: 'sm',
+									mt: 2
+								}}
+							>
+								{subTitle}
+							</KbTruncatedText>
+						</Flex>
+					)}
+				</Box>
+				<Flex justify="flex-start" align="center" gap="xs" p="md">
+					<KbListSecondaryCardActions
+						requiredPermissions={requiredPermissions}
+						item={item}
+						itemTitle={itemTitle}
+						t={t}
+						allowedUserTypes={allowedUserTypes}
+						onClickDeleteButton={onClickDeleteButton}
+						onClickEditButton={onClickEditButton}
+						onClickPreviewButton={onClickPreviewButton}
+					/>
+				</Flex>
+			</Flex>
+		</KbListPrimaryCard>
+	);
+};

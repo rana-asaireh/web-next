@@ -86,19 +86,7 @@ export interface IRole {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserLightData
-	extends Pick<
-		IUserData,
-		| '_id'
-		| 'email'
-		| 'first_name'
-		| 'last_name'
-		| 'full_name'
-		| 'profile_picture'
-		| 'type'
-		| 'accessToken'
-		| 'refreshToken'
-	> {
+export interface IUserLightData extends Pick<IUserData, '_id' | 'email' | 'first_name' | 'last_name' | 'full_name' | 'profile_picture' | 'type' | 'accessToken' | 'refreshToken'> {
 	completed?: boolean;
 	rememberMe?: boolean;
 }

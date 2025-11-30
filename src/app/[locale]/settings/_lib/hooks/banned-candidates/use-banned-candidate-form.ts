@@ -1,38 +1,20 @@
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useEffect, useState} from 'react';
-import {
-	kbFetch,
-	prepareFormData,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, prepareFormData, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
 import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {getInputSchemaBannedCandidateForm} from '@settings/_lib/utils/banned-candidates-schema';
 import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
-import {
-	IBannedCandidateForm,
-	IBannedCandidateListItem
-} from '@settings/_lib/models/banned-candidates-interface';
+import {IBannedCandidateForm, IBannedCandidateListItem} from '@settings/_lib/models/banned-candidates-interface';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
-export const useBannedCandidateForm = ({
-	initialValues,
-	closeModal
-}: {
-	initialValues?: IBannedCandidateListItem;
-	closeModal: () => void;
-}): IBannedCandidateForm => {
+export const useBannedCandidateForm = ({initialValues, closeModal}: {initialValues?: IBannedCandidateListItem; closeModal: () => void}): IBannedCandidateForm => {
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const t = useTranslations('banned_candidate');
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const inputSchema = getInputSchemaBannedCandidateForm({t});
-	const title = initialValues
-		? t('edit_banned_candidate')
-		: t('add_new_banned_candidate');
-	const submitLabel = initialValues
-		? t('save_changes')
-		: t('add_banned_candidate');
+	const title = initialValues ? t('edit_banned_candidate') : t('add_new_banned_candidate');
+	const submitLabel = initialValues ? t('save_changes') : t('add_banned_candidate');
 	const methods = useZodForm<IBannedCandidateListItem>({
 		inputSchema
 	});
@@ -48,13 +30,10 @@ export const useBannedCandidateForm = ({
 	const bannedCandidateActions = ({candidateId}: {candidateId?: string}) => {
 		return {
 			create: async ({...payload}: IBannedCandidateListItem) => {
-				await kbFetch(
-					BANNED_CANDIDATES_API.CREATE_BANNED_CANDIDATES_ITEM,
-					{
-						method: 'POST',
-						payload
-					}
-				);
+				await kbFetch(BANNED_CANDIDATES_API.CREATE_BANNED_CANDIDATES_ITEM, {
+					method: 'POST',
+					payload
+				});
 			},
 			update: async ({...payload}: IBannedCandidateListItem) => {
 				await kbFetch(
@@ -91,16 +70,10 @@ export const useBannedCandidateForm = ({
 			await actions[actionType](payload);
 
 			showSuccessToast({
-				message: t(
-					isUpdateMode
-						? 'banned_updated_successfully'
-						: 'reminders_created_successfully'
-				)
+				message: t(isUpdateMode ? 'banned_updated_successfully' : 'reminders_created_successfully')
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}`
-				]
+				keysToRevalidate: [`${BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST}`]
 			});
 			closeModal();
 		} catch (error) {

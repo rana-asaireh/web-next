@@ -31,9 +31,7 @@ const InputBuilderPage = (): ReactNode => {
 			>
 				<Box maw={500}>
 					<Stack gap="md">
-						<InputBuilderForm
-							inputBuilderSchema={inputBuilderSchema}
-						/>
+						<InputBuilderForm inputBuilderSchema={inputBuilderSchema} />
 						<KbButton
 							schema={{
 								label: t('submit'),

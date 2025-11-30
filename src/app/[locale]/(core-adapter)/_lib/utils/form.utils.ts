@@ -16,13 +16,7 @@ import {FieldValues} from 'react-hook-form';
  * hasNestedField({validations: {minAge: 18}}, "validations.minAge") // returns true
  * hasNestedField({validations: {}}, "validations.minAge") // returns false
  */
-export const hasNestedField = ({
-	data,
-	fieldPath
-}: {
-	data: Record<string, FieldValues>;
-	fieldPath: string;
-}): boolean => {
+export const hasNestedField = ({data, fieldPath}: {data: Record<string, FieldValues>; fieldPath: string}): boolean => {
 	// Handle flat field names (no dot notation)
 	if (!fieldPath.includes('.')) {
 		return Object.keys(data).includes(fieldPath);

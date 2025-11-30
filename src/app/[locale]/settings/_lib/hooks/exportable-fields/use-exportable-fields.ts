@@ -2,16 +2,8 @@
 
 import {useEffect, useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {
-	kbFetch,
-	showSuccessToast,
-	showDangerToast
-} from '@bloovo/web-core/utils';
-import {
-	IExportableField,
-	IExportableFieldsResponse,
-	IUseExportableFieldsReturn
-} from '@settings/_lib/models/exportable-fields.interface';
+import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
+import {IExportableField, IExportableFieldsResponse, IUseExportableFieldsReturn} from '@settings/_lib/models/exportable-fields.interface';
 import {EXPORTABLE_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
@@ -22,28 +14,16 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
  * - Manages included/excluded lists
  * - Supports reordering and saving updates
  */
-export const useExportableFields = ({
-	type,
-	t
-}: {
-	type: string;
-	t: ITranslateFunction;
-}): IUseExportableFieldsReturn => {
+export const useExportableFields = ({type, t}: {type: string; t: ITranslateFunction}): IUseExportableFieldsReturn => {
 	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
 	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
 	const [isSavingChanges, setIsSavingChanges] = useState(false);
 	const exportableFieldsApi = `${EXPORTABLE_FIELDS_API_LINKS.GET_EXPORTABLE_FIELDS}?type=${type}&status=active&limit=4000&sort=order:asc`;
 
-	const {
-		data,
-		isLoading: isLoadingFields,
-		error
-	} = useKbFetch<IExportableFieldsResponse>({url: exportableFieldsApi});
+	const {data, isLoading: isLoadingFields, error} = useKbFetch<IExportableFieldsResponse>({url: exportableFieldsApi});
 
-	const fetchedIncludedFields =
-		data?.docs?.filter((item) => item.is_exportable) || [];
-	const fetchedExcludedFields =
-		data?.docs?.filter((item) => !item.is_exportable) || [];
+	const fetchedIncludedFields = data?.docs?.filter((item) => item.is_exportable) || [];
+	const fetchedExcludedFields = data?.docs?.filter((item) => !item.is_exportable) || [];
 
 	useEffect(() => {
 		if (data?.docs) {
@@ -67,13 +47,10 @@ export const useExportableFields = ({
 
 			const fields = [...includedList, ...excludedList];
 
-			await kbFetch(
-				EXPORTABLE_FIELDS_API_LINKS.UPDATE_EXPORTABLE_FIELDS,
-				{
-					method: 'PUT',
-					payload: {fields}
-				}
-			);
+			await kbFetch(EXPORTABLE_FIELDS_API_LINKS.UPDATE_EXPORTABLE_FIELDS, {
+				method: 'PUT',
+				payload: {fields}
+			});
 
 			showSuccessToast({
 				message: t('updated_successfully_message')

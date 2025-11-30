@@ -7,13 +7,7 @@ import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 
-export const PermissionContent = ({
-	permissions,
-	getGroupedPermissions,
-	field,
-	handleCheckboxChange,
-	t
-}: IPermissionContentProps): React.ReactElement => {
+export const PermissionContent = ({permissions, getGroupedPermissions, field, handleCheckboxChange, t}: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
 		getGroupedPermissions,
 		selectedPermissions: field.value || [],
@@ -27,15 +21,7 @@ export const PermissionContent = ({
 					<Stack gap="md">
 						{getGroupsForCategory(key).map((group) => (
 							<Box key={group.groupName}>
-								<Flex
-									bg="primary.1"
-									p="md"
-									bdrs="md"
-									mb="md"
-									h="49.5"
-									align="center"
-									justify="space-between"
-								>
+								<Flex bg="primary.1" p="md" bdrs="md" mb="md" h="49.5" align="center" justify="space-between">
 									<KbCheckbox
 										schema={{
 											type: 'checkbox',
@@ -47,32 +33,21 @@ export const PermissionContent = ({
 													label: (
 														<Box tt="capitalize">
 															<KbTruncatedText
-																tooltipText={t(
-																	group.groupName ||
-																		''
-																)}
+																tooltipText={t(group.groupName || '')}
 																tooltipSchema={{
 																	style: {
-																		textTransform:
-																			'capitalize'
+																		textTransform: 'capitalize'
 																	}
 																}}
 															>
-																{t(
-																	group.groupName ||
-																		''
-																)}
+																{t(group.groupName || '')}
 															</KbTruncatedText>
 														</Box>
 													)
 												}
 											]
 										}}
-										value={
-											group.isAllSelected
-												? [`${group.groupName}-all`]
-												: []
-										}
+										value={group.isAllSelected ? [`${group.groupName}-all`] : []}
 										onChange={() => group.onToggleGroup()}
 									/>
 								</Flex>
@@ -80,37 +55,32 @@ export const PermissionContent = ({
 									schema={{
 										type: 'checkbox',
 										name: group.groupName,
-										options: group.perms.map(
-											({_id, name}) => ({
-												id: _id,
-												value: _id,
-												label: (
-													<Box
-														w={{
-															base: 300,
-															sm: 300,
-															md: 160,
-															lg: 205
+										options: group.perms.map(({_id, name}) => ({
+											id: _id,
+											value: _id,
+											label: (
+												<Box
+													w={{
+														base: 300,
+														sm: 300,
+														md: 160,
+														lg: 205
+													}}
+													tt="capitalize"
+												>
+													<KbTruncatedText
+														tooltipText={t(name || '')}
+														tooltipSchema={{
+															style: {
+																textTransform: 'capitalize'
+															}
 														}}
-														tt="capitalize"
 													>
-														<KbTruncatedText
-															tooltipText={t(
-																name || ''
-															)}
-															tooltipSchema={{
-																style: {
-																	textTransform:
-																		'capitalize'
-																}
-															}}
-														>
-															{t(name || '')}
-														</KbTruncatedText>
-													</Box>
-												)
-											})
-										),
+														{t(name || '')}
+													</KbTruncatedText>
+												</Box>
+											)
+										})),
 										checkboxSpan: {
 											base: 12,
 											sm: 6,
