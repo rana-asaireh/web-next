@@ -8,6 +8,7 @@ import {
 import {
 	convertSearchParamsToQueryString,
 	kbFetch,
+	showDangerToast,
 	showSuccessToast
 } from '@bloovo/web-core/utils';
 import {INVIEWS_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
@@ -60,21 +61,30 @@ const useInviewsTargetProfile = ({
 		item: IKbListCardItem;
 	}): Promise<void> => {
 		const isRestore = actionType === 'restore';
-		await kbFetch(
-			`${INVIEWS_API_LINKS.DELETE_INVIEWS_TARGET_PROFILE({
-				targetProfileId: item._id
-			})}?restore=${isRestore}`,
-			{method: 'DELETE'}
-		);
-		showSuccessToast({
-			message: t(
-				isRestore ? 'restore_value_success' : 'delete_value_success',
-				{value: item.name}
-			)
-		});
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES]
-		});
+		try {
+			await kbFetch(
+				`${INVIEWS_API_LINKS.DELETE_INVIEWS_TARGET_PROFILE({
+					targetProfileId: item._id
+				})}?restore=${isRestore}`,
+				{method: 'DELETE'}
+			);
+			showSuccessToast({
+				message: t(
+					isRestore
+						? 'restore_value_success'
+						: 'delete_value_success',
+					{value: item.name}
+				)
+			});
+		} catch (error) {
+			showDangerToast({message: (error as Error).message});
+		} finally {
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES
+				]
+			});
+		}
 	};
 
 	return {
