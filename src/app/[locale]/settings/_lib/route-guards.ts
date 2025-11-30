@@ -29,7 +29,6 @@ import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigatio
 import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
 import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
 import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
-import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
 import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
@@ -40,6 +39,7 @@ import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/au
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessViewRolePage} from '@/app/[locale]/settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessSortingCriteria} from '../(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 
@@ -55,7 +55,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) => isAllowedToAccessRoles({user}),
 	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user: IUserFullData) => isAllowedToAccessCreateRolePage({user}),
 	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) => isAllowedToAccessUpdateRolePage({user}),
-	'/settings/roles/view/[id]': (user: IUserFullData) => isAllowedToAccessViewRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) => isAllowedToAccessThemeSettings({user}),
 	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) => isAllowedToAccessWebsiteSocialMediaSettings({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user: IUserFullData) => isAllowedToAccessDynamicDocumentsList({user}),
@@ -74,5 +73,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) => isAllowedToAccessExportableFieldsSettings({user}),
 	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
 	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user})
+	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
+	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user: IUserFullData) => isAllowedToAccessViewRolePage({user})
 };

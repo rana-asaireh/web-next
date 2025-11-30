@@ -7,7 +7,7 @@ import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 
-export const PermissionContent = ({permissions, getGroupedPermissions, field, handleCheckboxChange, t}: IPermissionContentProps): React.ReactElement => {
+export const PermissionContent = ({permissions, getGroupedPermissions, field, handleCheckboxChange, t, disabled}: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
 		getGroupedPermissions,
 		selectedPermissions: field.value || [],
@@ -56,6 +56,7 @@ export const PermissionContent = ({permissions, getGroupedPermissions, field, ha
 									schema={{
 										type: 'checkbox',
 										name: group.groupName,
+										disabled,
 										options: group.perms.map(({_id, name}) => ({
 											id: _id,
 											value: _id,

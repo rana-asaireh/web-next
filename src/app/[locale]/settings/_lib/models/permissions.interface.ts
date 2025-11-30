@@ -41,8 +41,7 @@ export interface IPermissionsFormProps {
 	role?: IUserRolesItemGetModel;
 	isSubmitDisabled: boolean;
 	handleSubmit: () => void;
-	disabled?: boolean;
-	hideSubmitButton?: boolean;
+	isViewMode?: boolean;
 }
 
 export interface IPermissionsTabsProps {
