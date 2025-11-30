@@ -1,5 +1,3 @@
-'use client';
-
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';

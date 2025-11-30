@@ -2,17 +2,18 @@
 
 import React from 'react';
 import {Flex, Stack} from '@mantine/core';
-import {FieldErrors, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {ISurveyBuilderListFormProps} from '@settings/_lib/models/survey-builder-list.interface';
 import {SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder-list.permissions';
 import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SurveyBuilderListBasicDetailsSection} from './survey-builder-list-basic-details-section';
-import {SurveyBuilderListSelectedCategories} from './survey-builder-list-selected-categories';
+import SurveyBuilderListSelectedCategories from './survey-builder-list-selected-categories';
 import {useSurveyBuilderListForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-form';
 import SurveyBuilderListMarkingCriteria from './survey-builder-list-marking-criteria';
 import SurveyBuilderListRecommendationOptions from './survey-builder-list-recommendation-options';
+import SurveyBuilderListPreviewButton from './survey-builder-list-preview-button';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({
@@ -25,34 +26,32 @@ const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({
 		form,
 		formCategories,
 		isLoadingMainCategories,
+		isSubmitting,
 		categorySelectionSchema,
-		surveyCategoriesFields,
 		onSubmit,
-		addCategory,
-		removeCategory
+		addCategory
 	} = useSurveyBuilderListForm(surveyData);
-
-	const handleFormError = (error: FieldErrors) => {
-		handleFormErrors(error);
-	};
 
 	return (
 		<FormProvider {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit, handleFormError)}>
+			<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack>
 					<SurveyBuilderListBasicDetailsSection
-						formCategories={formCategories}
 						isLoadingMainCategories={isLoadingMainCategories}
 						categorySelectionSchema={categorySelectionSchema}
 						addCategory={addCategory}
 					/>
 					<SurveyBuilderListSelectedCategories
-						surveyCategoriesFields={surveyCategoriesFields}
-						onRemoveCategory={removeCategory}
+						formCategories={formCategories}
 					/>
 					<SurveyBuilderListMarkingCriteria />
 					<SurveyBuilderListRecommendationOptions />
-					<Flex mt="md" justify="flex-end">
+					<Flex
+						mt="md"
+						direction={{base: 'column', md: 'row'}}
+						justify="flex-end"
+						gap="sm"
+					>
 						<KbProtected
 							{...(editMode
 								? SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS.canUpdateSurveyBuilderList()
@@ -64,10 +63,13 @@ const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({
 										? t('update_survey')
 										: t('create_survey'),
 									type: 'submit',
-									loading: form.formState.isSubmitting
+									loading: isSubmitting
 								}}
 							/>
 						</KbProtected>
+						<SurveyBuilderListPreviewButton
+							isSubmitting={isSubmitting}
+						/>
 					</Flex>
 				</Stack>
 			</form>

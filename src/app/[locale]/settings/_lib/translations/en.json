@@ -1186,6 +1186,17 @@
 		"criteria_names_must_be_unique_within_category": "Criteria names must be unique within each category",
 		"value": "Value",
 		"enter": "Enter",
-		"category_name_in_language": "Category Name in {language}"
+		"category_name_in_language": "Category Name in {language}",
+		"survey_preview": "Survey Preview",
+		"survey_form": "Survey Form",
+		"print": "Print",
+		"close": "Close",
+		"general_comments": "General Comments",
+		"justification": "(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
+		"recommendation": "Recommendation",
+		"yes": "Yes",
+		"no": "No",
+		"enter_answer": "Enter your answer...",
+		"enter_comments": "Enter your comments..."
 	}
 }

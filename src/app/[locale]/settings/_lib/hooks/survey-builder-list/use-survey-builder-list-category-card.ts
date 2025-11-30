@@ -1,47 +1,39 @@
-import {useFieldArray, useFormContext} from 'react-hook-form';
-import {useTranslations} from 'next-intl';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
-import {IUseSurveyBuilderListCategoryCardReturn} from '@settings/_lib/models/survey-builder-list.interface';
+import {useCallback, useMemo} from 'react';
+import {useLocale} from 'next-intl';
+import {useDisclosure} from '@mantine/hooks';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {
+	IUseSurveyBuilderListCategoryCardParams,
+	IUseSurveyBuilderListCategoryCardReturn
+} from '@settings/_lib/models/survey-builder-list.interface';
 
-export const useSurveyBuilderListCategoryCard = (
-	categoryIndex: number
-): IUseSurveyBuilderListCategoryCardReturn => {
-	const {control} = useFormContext();
-	const t = useTranslations('survey_builder_list');
+export const useSurveyBuilderListCategoryCard = ({
+	category,
+	onRemove
+}: IUseSurveyBuilderListCategoryCardParams): IUseSurveyBuilderListCategoryCardReturn => {
+	const [opened, {open, close}] = useDisclosure(false);
+	const locale = useLocale();
 
-	const totalWeightSchema = {
-		...getSurveyBuilderCategoryCriteriaSchema({t}).children?.[0]
-	} as InputSchema;
+	const categoryName = useMemo(
+		() =>
+			getFieldTranslation({
+				field: category,
+				translationKey: 'name',
+				locale
+			}),
+		[category.name, locale]
+	);
 
-	const categoryKey = `categories.${categoryIndex}`;
-
-	const {
-		fields: criteriaFields,
-		append: appendCriteria,
-		remove: removeCriteria
-	} = useFieldArray({
-		control,
-		name: `${categoryKey}.criteria`
-	});
-
-	const handleAddCriteria = () => {
-		appendCriteria({
-			display_name: '',
-			weight: '',
-			type: 'weighted_question'
-		});
-	};
-
-	const handleRemoveCriteria = (criteriaIndex: number) => {
-		removeCriteria(criteriaIndex);
-	};
+	const handleRemove = useCallback(() => {
+		onRemove(category._id);
+		close();
+	}, [category._id, close, onRemove]);
 
 	return {
-		criteriaFields,
-		totalWeightSchema,
-		categoryKey,
-		handleAddCriteria,
-		handleRemoveCriteria
+		categoryName,
+		opened,
+		open,
+		close,
+		handleRemove
 	};
 };

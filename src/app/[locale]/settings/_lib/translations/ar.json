@@ -1194,6 +1194,17 @@
 		"criteria_names_must_be_unique_within_category": "يجب أن تكون أسماء المعايير فريدة داخل كل فئة",
 		"value": "القيمة",
 		"enter": "أدخل",
-		"category_name_in_language": "اسم الفئة باللغة {language}"
+		"category_name_in_language": "اسم الفئة باللغة {language}",
+		"survey_preview": "معاينة الاستبيان",
+		"survey_form": "نموذج الاستبيان",
+		"print": "طباعة",
+		"close": "إغلاق",
+		"general_comments": "التعليقات العامة",
+		"justification": "(سبب القبول أو الرفض)",
+		"recommendation": "التوصية",
+		"yes": "نعم",
+		"no": "لا",
+		"enter_answer": "أدخل إجابتك...",
+		"enter_comments": "أدخل تعليقاتك..."
 	}
 }

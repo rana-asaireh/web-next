@@ -276,6 +276,7 @@ export const SURVEY_BUILDER_API_LINKS = {
 	GET_ALL: '/survey',
 	CREATE: '/survey',
 	GET_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/survey-layout/active-layout',
 	GET_BY_ID: (id: string): string => `/survey/${id}`,
 	UPDATE: (id: string): string => `/survey/${id}`,
 	DELETE: (id: string, restore = false): string =>

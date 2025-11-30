@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';

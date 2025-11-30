@@ -11,7 +11,7 @@ import {ISurveyBuilderListCategorySelectionProps} from '@settings/_lib/models/su
 
 export const SurveyBuilderListCategorySelection: React.FC<
 	ISurveyBuilderListCategorySelectionProps
-> = ({isLoadingMainCategories, addCategory, categorySelectionSchema}) => {
+> = ({isLoadingMainCategories, categorySelectionSchema, addCategory}) => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const t = useTranslations('survey_builder_list');
 

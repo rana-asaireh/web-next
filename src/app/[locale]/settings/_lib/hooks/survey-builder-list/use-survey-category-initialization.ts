@@ -35,14 +35,21 @@ export const useSurveyCategoryInitialization = ({
 	useEffect(() => {
 		if (!apiCategories) return;
 
-		// Step 1: Merge API categories with survey-specific categories
+		// Step 1: Merge API categories (master data) with survey-specific categories
+		// API categories take priority. Custom categories from survey are preserved.
+		// Note: IDs may differ between API and survey data for the same category name.
+		// Example: "Technical Competencies" may have:
+		//   - API ID: "60db6790749d4f002582cd4b"
+		//   - Survey ID: "692c724e1ff53d3ee9487e6b"
+		// After merging, we use the API ID for consistency.
 		const mergedCategories = mergeCategoriesByName(
 			apiCategories,
 			surveyData?.categories
 		);
 		setFormCategories(mergedCategories);
 
-		// Step 2: If in edit mode, sync form values with correct IDs
+		// Step 2: In edit mode, sync form values to use consistent IDs from merged list
+		// This ensures selectedCategories and categories[]._id use the same IDs
 		if (surveyData?.categories?.length) {
 			syncFormWithMergedCategories({
 				surveyCategories: surveyData.categories,
@@ -120,5 +127,5 @@ const findCategoryByName = (
 ): ISurveyCategory | undefined => {
 	const normalizedName = name.toLowerCase();
 
-	return categories.find((cat) => cat.name.toLowerCase() === normalizedName);
+	return categories.find(({name}) => name.toLowerCase() === normalizedName);
 };

@@ -1,28 +1,24 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {ISurveyBuilderListSelectedCategoriesProps} from '@settings/_lib/models/survey-builder-list.interface';
-import {useLocale} from 'next-intl';
 import SurveyBuilderListCategoryCard from './survey-builder-list-category-card';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {InputError, Stack} from '@mantine/core';
+import {useSurveyBuilderListSelectedCategories} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-selected-categories';
 
-export const SurveyBuilderListSelectedCategories: React.FC<
+const SurveyBuilderListSelectedCategories: React.FC<
 	ISurveyBuilderListSelectedCategoriesProps
-> = ({surveyCategoriesFields, onRemoveCategory}) => {
-	const locale = useLocale();
+> = ({formCategories}) => {
+	const {surveyCategoriesFields, removeCategory} =
+		useSurveyBuilderListSelectedCategories({formCategories});
 
 	return (
 		<Stack>
 			{surveyCategoriesFields?.map((surveyCategory, index) => {
 				return (
 					<SurveyBuilderListCategoryCard
-						key={surveyCategory._id}
+						key={surveyCategory.id}
 						categoryIndex={index}
-						categoryName={getFieldTranslation({
-							field: surveyCategory,
-							translationKey: 'name',
-							locale
-						})}
-						onRemove={() => onRemoveCategory(surveyCategory._id)}
+						category={surveyCategory}
+						onRemove={removeCategory}
 					/>
 				);
 			})}
@@ -30,3 +26,5 @@ export const SurveyBuilderListSelectedCategories: React.FC<
 		</Stack>
 	);
 };
+
+export default memo(SurveyBuilderListSelectedCategories);

@@ -4,14 +4,14 @@ import {
 	ISurvey,
 	ISurveyCategoryWithCriteria,
 	ISurveyMarkingCriteria,
-	ISurveyRecommendationOption,
-	IUseSurveyBuilderListFormValidationParams
+	ISurveyRecommendationOption
 } from '@settings/_lib/models/survey-builder-list.interface';
 import {
 	hasDuplicates,
 	countFreeQuestions
 } from '@settings/_lib/utils/survey-builder-list.utils';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
+import {useTranslations} from 'next-intl';
 
 /**
  * Custom validation hook for Survey Builder forms.
@@ -79,59 +79,63 @@ import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.const
  * @returns Object containing validate function that checks all scenarios
  *
  */
-export const useSurveyBuilderListFormValidation = ({
-	t
-}: IUseSurveyBuilderListFormValidationParams): {
+export const useSurveyBuilderListFormValidation = (): {
 	validate: (data: ISurvey) => boolean;
 } => {
-	// ========== MARKING CRITERIA VALIDATION ==========
+	const t = useTranslations('survey_builder_list');
 
-	const validateMarkingCriteria = (
-		markingCriteria: ISurveyMarkingCriteria[]
+	// Generic helper to validate uniqueness of extracted field values from an array.
+	const validateUniqueFields = <T>(
+		items: T[],
+		validationConfigs: Array<{
+			extractor: (item: T) => string | undefined;
+			errorKey: string;
+		}>
 	): boolean => {
 		let isValid = true;
-
-		const names = markingCriteria?.map((m) => m.name);
-		if (hasDuplicates(names)) {
-			showDangerToast({
-				message: t('marking_criteria_names_must_be_unique')
-			});
-			isValid = false;
-		}
-
-		const values = markingCriteria?.map((m) => m.value?.toString());
-		if (hasDuplicates(values)) {
-			showDangerToast({
-				message: t('marking_criteria_values_must_be_unique')
-			});
-			isValid = false;
-		}
+		validationConfigs.forEach(({extractor, errorKey}) => {
+			const values = items?.map(extractor);
+			if (hasDuplicates(values)) {
+				showDangerToast({message: t(errorKey)});
+				isValid = false;
+			}
+		});
 
 		return isValid;
 	};
 
-	// ========== RECOMMENDATION OPTIONS VALIDATION ==========
+	// Validates marking criteria names and values are unique.
+	const validateMarkingCriteria = (
+		markingCriteria: ISurveyMarkingCriteria[]
+	): boolean => {
+		return validateUniqueFields(markingCriteria, [
+			{
+				extractor: (m) => m.name,
+				errorKey: 'marking_criteria_names_must_be_unique'
+			},
+			{
+				extractor: (m) => m.value?.toString(),
+				errorKey: 'marking_criteria_values_must_be_unique'
+			}
+		]);
+	};
 
+	// Validates recommendation options names are unique.
 	const validateRecommendationOptions = (
 		recommendationOptions: ISurveyRecommendationOption[]
 	): boolean => {
-		const names = recommendationOptions?.map((r) => r.name);
-		if (hasDuplicates(names)) {
-			showDangerToast({
-				message: t('recommendation_option_names_must_be_unique')
-			});
-
-			return false;
-		}
-
-		return true;
+		return validateUniqueFields(recommendationOptions, [
+			{
+				extractor: (o) => o.name,
+				errorKey: 'recommendation_option_names_must_be_unique'
+			}
+		]);
 	};
 
 	// ========== CATEGORY WEIGHTS VALIDATION ==========
 
 	/**
 	 * Validates that the total weight of all categories equals 100.
-	 * Ported from Angular: generateSurveyPayload() check
 	 *
 	 * Note: Categories with ONLY Yes/No questions should have weight 0 and are excluded
 	 * from the total weight calculation (they don't contribute to scoring).
@@ -144,8 +148,8 @@ export const useSurveyBuilderListFormValidation = ({
 		}
 
 		// Filter out categories with only Yes/No questions (weight should be 0, not part of 100% total)
-		const scorableCategories = categories.filter((category) => {
-			const allYesNo = isAllYesNoQuestions(category.criteria || []);
+		const scorableCategories = categories.filter(({criteria}) => {
+			const allYesNo = isAllYesNoQuestions(criteria || []);
 
 			// Include category in total if it's not all Yes/No questions
 			return !allYesNo;
@@ -156,8 +160,8 @@ export const useSurveyBuilderListFormValidation = ({
 			return true;
 		}
 
-		const totalWeight = scorableCategories.reduce((sum, category) => {
-			return sum + (Number(category.weight) || 0);
+		const totalWeight = scorableCategories.reduce((sum, {weight}) => {
+			return sum + (Number(weight) || 0);
 		}, 0);
 
 		if (totalWeight !== 100) {
@@ -171,8 +175,6 @@ export const useSurveyBuilderListFormValidation = ({
 		return true;
 	};
 
-	// ========== INNER CRITERIA WEIGHTS VALIDATION ==========
-
 	/**
 	 * Checks if all criteria in a category are Yes/No questions.
 	 */
@@ -180,7 +182,7 @@ export const useSurveyBuilderListFormValidation = ({
 		if (!criteria || criteria.length === 0) return false;
 
 		return criteria.every(
-			(criterion) => criterion.type === CRITERIA_TYPES.YES_OR_NO_QUESTION
+			({type}) => type === CRITERIA_TYPES.YES_OR_NO_QUESTION
 		);
 	};
 
@@ -192,16 +194,14 @@ export const useSurveyBuilderListFormValidation = ({
 	): number => {
 		if (!criteria) return 0;
 
-		return criteria.reduce((sum, criterion) => {
-			if (criterion.type === CRITERIA_TYPES.WEIGHTED_QUESTION) {
-				return sum + (Number(criterion.weight) || 0);
+		return criteria.reduce((sum, {type, weight}) => {
+			if (type === CRITERIA_TYPES.WEIGHTED_QUESTION) {
+				return sum + (Number(weight) || 0);
 			}
 
 			return sum;
 		}, 0);
 	};
-
-	// ========== CATEGORY-LEVEL VALIDATORS (SRP) ==========
 
 	/**
 	 * Validates that criteria display names are unique within a category.
@@ -210,23 +210,24 @@ export const useSurveyBuilderListFormValidation = ({
 	const validateCategoryCriteriaNamesUniqueness = (
 		criteria: ICategoryCriteria[]
 	): boolean => {
-		const criteriaNames = criteria
-			.filter(
-				(criterion) =>
-					criterion.type !== CRITERIA_TYPES.FREE_QUESTION &&
-					criterion.display_name?.trim()
-			)
-			.map((criterion) => criterion.display_name.trim().toLowerCase());
+		return validateUniqueFields(criteria, [
+			{
+				extractor: ({type, display_name}) => {
+					const normalizedName = display_name?.trim();
+					// Skip free questions and empty names
+					if (
+						type === CRITERIA_TYPES.FREE_QUESTION ||
+						!normalizedName
+					) {
+						return undefined;
+					}
 
-		if (hasDuplicates(criteriaNames)) {
-			showDangerToast({
-				message: t('criteria_names_must_be_unique_within_category')
-			});
-
-			return false;
-		}
-
-		return true;
+					// Return normalized name for comparison
+					return normalizedName?.toLowerCase();
+				},
+				errorKey: 'criteria_names_must_be_unique_within_category'
+			}
+		]);
 	};
 
 	/**
@@ -305,27 +306,7 @@ export const useSurveyBuilderListFormValidation = ({
 		return true;
 	};
 
-	// ========== AT LEAST ONE CATEGORY VALIDATION ==========
-
-	/**
-	 * Validates that at least one category is selected.
-	 */
-	const validateAtLeastOneCategory = (
-		categories: ISurveyCategoryWithCriteria[]
-	): boolean => {
-		if (!categories || categories.length === 0) {
-			showDangerToast({
-				message: t('at_least_one_category_required')
-			});
-
-			return false;
-		}
-
-		return true;
-	};
-
-	// ========== MAIN VALIDATE ==========
-
+	// Validates the entire survey form.
 	const validate = (data: ISurvey): boolean => {
 		// Validate marking criteria (uniqueness)
 		const isMarkingCriteriaValid = validateMarkingCriteria(
@@ -335,11 +316,6 @@ export const useSurveyBuilderListFormValidation = ({
 		// Validate recommendation options (uniqueness)
 		const isRecommendationOptionsValid = validateRecommendationOptions(
 			data.recommendation_options
-		);
-
-		// Validate at least one category is selected
-		const hasAtLeastOneCategory = validateAtLeastOneCategory(
-			data.categories
 		);
 
 		// Validate total category weights equal 100
@@ -354,7 +330,6 @@ export const useSurveyBuilderListFormValidation = ({
 		return (
 			isMarkingCriteriaValid &&
 			isRecommendationOptionsValid &&
-			hasAtLeastOneCategory &&
 			isTotalCategoryWeightsValid &&
 			isInnerCriteriaWeightsValid
 		);

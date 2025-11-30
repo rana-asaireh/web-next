@@ -3,15 +3,14 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {
 	IUseSurveyBuilderListCriteriaFormParams,
 	IUseSurveyBuilderListCriteriaFormReturn
-} from '../../models/survey-builder-list.interface';
-import {CRITERIA_TYPES} from '../../constants/survey-builder-list.constant';
+} from '@settings/_lib/models/survey-builder-list.interface';
+import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
 
 export const useSurveyBuilderListCriteriaForm = ({
 	categoryKey,
 	criteriaIndex
 }: IUseSurveyBuilderListCriteriaFormParams): IUseSurveyBuilderListCriteriaFormReturn => {
-	const {setValue} = useFormContext();
-
+	const {setValue, control} = useFormContext();
 	const fieldNames = useMemo(
 		() => ({
 			type: `${categoryKey}.criteria.${criteriaIndex}.type`,
@@ -21,7 +20,7 @@ export const useSurveyBuilderListCriteriaForm = ({
 		[categoryKey, criteriaIndex]
 	);
 
-	const criteriaType = useWatch({name: fieldNames.type});
+	const criteriaType = useWatch({control, name: fieldNames.type});
 
 	const showNameField = criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
 	const showWeightField =
@@ -31,12 +30,12 @@ export const useSurveyBuilderListCriteriaForm = ({
 	// Clear hidden field values when type changes
 	useEffect(() => {
 		if (!showWeightField) {
-			setValue(fieldNames.weight, '', {shouldValidate: false});
+			setValue(fieldNames.weight, '');
 		}
 		if (!showNameField) {
-			setValue(fieldNames.displayName, '', {shouldValidate: false});
+			setValue(fieldNames.displayName, '');
 		}
-	}, [showWeightField, showNameField, setValue, fieldNames]);
+	}, [showWeightField, showNameField, fieldNames, setValue]);
 
 	return {
 		showNameField,

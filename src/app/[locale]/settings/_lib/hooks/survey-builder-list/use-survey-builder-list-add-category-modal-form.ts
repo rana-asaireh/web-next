@@ -7,9 +7,8 @@ import {
 	ISurveyCategory,
 	IUseSurveyBuilderListAddCategoryModalFormReturn
 } from '@settings/_lib/models/survey-builder-list.interface';
-import {IKbModalSchema} from '@bloovo/web-core/ui';
+import {IKbModalSchema, ITranslations} from '@bloovo/web-core/ui';
 import {useCategoryTranslationForm} from './use-category-translation-form';
-import {buildCategoryFromFormValues} from '@settings/_lib/utils/survey-builder-list.utils';
 
 export const useSurveyBuilderListAddCategoryModalForm = ({
 	onClose,
@@ -42,6 +41,19 @@ export const useSurveyBuilderListAddCategoryModalForm = ({
 		submitLabel: t('add_new_category')
 	};
 
+	const buildCategory = (formValues: {
+		name?: string;
+		translations: ITranslations;
+	}): ISurveyCategory => {
+		const categoryName = formValues.name?.trim() || '';
+
+		return {
+			_id: categoryName.toLowerCase(),
+			name: categoryName,
+			translations: formValues.translations
+		};
+	};
+
 	// Handle form submission
 	const onSubmit = (formValues: IAddCategoryFormValues) => {
 		setIsSubmitting(true);
@@ -52,12 +64,12 @@ export const useSurveyBuilderListAddCategoryModalForm = ({
 			}
 
 			// Build category object from form values
-			const newCategory = buildCategoryFromFormValues(formValues);
+			const newCategory = buildCategory(formValues);
 			const isSuccess = onAddCategory(newCategory);
 
 			if (isSuccess) {
-				formMethods.reset();
 				onClose();
+				formMethods.reset();
 			} else {
 				// Set error on the default language field
 				const defaultLanguageFieldName = defaultLanguageAbbreviation

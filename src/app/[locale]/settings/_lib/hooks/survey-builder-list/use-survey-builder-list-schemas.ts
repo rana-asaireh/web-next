@@ -3,7 +3,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {
 	getCategorySelectionSchema,
-	getSurveyBuilderBasicDetailsSchema,
+	getSurveyBuilderNameSchema,
 	getSurveyBuilderMarkingCriteriaSchema,
 	getSurveyBuilderRecommendationOptionsSchema,
 	getSurveyBuilderCategoryCriteriaSchema
@@ -32,32 +32,32 @@ export const useSurveyBuilderListSchemas = (
 
 	// Basic details schema (survey name)
 	const basicDetailsSchema = useMemo(
-		() => getSurveyBuilderBasicDetailsSchema({t}),
-		[t]
+		() => getSurveyBuilderNameSchema({t}),
+		[]
 	);
 
 	// Marking criteria schema (name + value pairs)
 	const markingCriteriaSchema = useMemo(
 		() => getSurveyBuilderMarkingCriteriaSchema({t}),
-		[t]
+		[]
 	);
 
 	// Recommendation options schema
 	const recommendationOptionsSchema = useMemo(
 		() => getSurveyBuilderRecommendationOptionsSchema({t}),
-		[t]
+		[]
 	);
 
 	// Category criteria schema (weight + criteria details)
 	const categoryCriteriaSchema = useMemo(
 		() => getSurveyBuilderCategoryCriteriaSchema({t}),
-		[t]
+		[]
 	);
 
 	// Empty categories schema for initial form setup
 	const emptyCategoriesSchema = useMemo(
 		() => getCategorySelectionSchema({t, categories: [], locale}),
-		[t, locale]
+		[]
 	);
 
 	// Combined schema array for useZodForm

@@ -1,6 +1,6 @@
 import {ActionIcon, Grid, GridCol} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import React, {useMemo} from 'react';
+import React, {memo, useMemo} from 'react';
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getSurveyBuilderMarkingCriteriaSchema} from '../../utils/survey-builder-list.schema';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -12,7 +12,8 @@ import {ISurveyBuilderListMarkingCriteriaFormProps} from '@settings/_lib/models/
 const SurveyBuilderListMarkingCriteriaForm = ({
 	markingCriteriaIndex,
 	canRemove,
-	onRemove
+	onRemove,
+	removeIndex
 }: ISurveyBuilderListMarkingCriteriaFormProps): React.ReactElement => {
 	const t = useTranslations('survey_builder_list');
 	const [opened, {open, close}] = useDisclosure(false);
@@ -22,30 +23,32 @@ const SurveyBuilderListMarkingCriteriaForm = ({
 		[t]
 	);
 
-	const nameSchema = {
-		...markingCriteriaSchema.children?.[0],
-		name: `survey_marking_criteria.${markingCriteriaIndex}.name`
-	} as InputSchema;
-	const valueSchema = {
-		...markingCriteriaSchema.children?.[1],
-		name: `survey_marking_criteria.${markingCriteriaIndex}.value`
-	} as InputSchema;
+	// Memoize schema objects to prevent new references on every render
+	const nameSchema = useMemo(
+		() =>
+			({
+				...markingCriteriaSchema.children?.[0],
+				name: `survey_marking_criteria.${markingCriteriaIndex}.name`
+			}) as InputSchema,
+		[markingCriteriaSchema, markingCriteriaIndex]
+	);
+
+	const valueSchema = useMemo(
+		() =>
+			({
+				...markingCriteriaSchema.children?.[1],
+				name: `survey_marking_criteria.${markingCriteriaIndex}.value`
+			}) as InputSchema,
+		[markingCriteriaSchema, markingCriteriaIndex]
+	);
 
 	return (
 		<Grid m={0} align="center">
 			<GridCol span={{base: 12, sm: 4}}>
-				<KbInputsRenderer
-					inputSchema={{
-						...nameSchema
-					}}
-				/>
+				<KbInputsRenderer inputSchema={nameSchema} />
 			</GridCol>
 			<GridCol span={{base: 12, sm: 4}}>
-				<KbInputsRenderer
-					inputSchema={{
-						...valueSchema
-					}}
-				/>
+				<KbInputsRenderer inputSchema={valueSchema} />
 			</GridCol>
 			{canRemove && (
 				<GridCol span={{base: 12, sm: 4}} ta="end">
@@ -65,7 +68,7 @@ const SurveyBuilderListMarkingCriteriaForm = ({
 				opened={opened}
 				onClose={close}
 				onConfirm={() => {
-					onRemove();
+					onRemove(removeIndex);
 					close();
 				}}
 				message={t('remove_marking_criteria_message')}
@@ -74,4 +77,4 @@ const SurveyBuilderListMarkingCriteriaForm = ({
 	);
 };
 
-export default SurveyBuilderListMarkingCriteriaForm;
+export default memo(SurveyBuilderListMarkingCriteriaForm);

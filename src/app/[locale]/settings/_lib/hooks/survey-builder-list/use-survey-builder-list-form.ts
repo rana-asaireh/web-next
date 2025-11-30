@@ -1,5 +1,6 @@
 import {useCallback, useState} from 'react';
-import {FieldValues, useFieldArray, useWatch} from 'react-hook-form';
+
+import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {Errors} from '@bloovo/web-core/models';
@@ -22,7 +23,6 @@ import {
 } from '@settings/_lib/utils/survey-builder-list.utils';
 import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyCategoryInitialization} from './use-survey-category-initialization';
-import {useSyncCategoriesWithFields} from './use-sync-categories-with-fields';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
 import {useSurveyBuilderListActions} from './use-survey-builder-list-actions';
 
@@ -35,6 +35,9 @@ import {useSurveyBuilderListActions} from './use-survey-builder-list-actions';
  * - Form validation
  * - Form submission (create/update)
  *
+ * Note: Categories field array and sync logic have been moved to
+ * useSurveyBuilderListSelectedCategories hook for better separation of concerns.
+ *
  * @param surveyData - Existing survey data for edit mode (optional)
  * @returns Form state, handlers, and schemas
  */
@@ -46,6 +49,7 @@ export const useSurveyBuilderListForm = (
 	const {setErrors} = useError();
 	const isEditMode = Boolean(surveyData);
 	const [formCategories, setFormCategories] = useState<ISurveyCategory[]>([]);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {surveyBuilderActions} = useSurveyBuilderListActions();
 	const {data: apiCategories, isLoading: isLoadingMainCategories} =
 		useKbFetch<ISurveyCategory[]>({
@@ -64,20 +68,7 @@ export const useSurveyBuilderListForm = (
 			...(surveyData || {})
 		}
 	});
-	const {validate} = useSurveyBuilderListFormValidation({t});
-	const {
-		fields: surveyCategoriesFields,
-		append,
-		remove
-	} = useFieldArray({
-		control: form.control,
-		name: 'categories'
-	});
-	const formSelectedCategoryIds =
-		useWatch({
-			control: form.control,
-			name: 'selectedCategories'
-		}) || [];
+	const {validate} = useSurveyBuilderListFormValidation();
 
 	// Initialize and merge categories from API and survey data
 	useSurveyCategoryInitialization({
@@ -85,15 +76,6 @@ export const useSurveyBuilderListForm = (
 		surveyData,
 		form,
 		setFormCategories
-	});
-
-	// Sync checkbox selections with field array
-	useSyncCategoriesWithFields({
-		formSelectedCategoryIds,
-		formCategories,
-		surveyCategoriesFields,
-		append,
-		remove
 	});
 
 	/**
@@ -114,22 +96,6 @@ export const useSurveyBuilderListForm = (
 			return true;
 		},
 		[formCategories]
-	);
-
-	/**
-	 * Removes a category from the selection by updating selectedCategories.
-	 * The field array sync will automatically remove the corresponding entry.
-	 */
-	const removeCategory = useCallback(
-		(categoryId: string): void => {
-			const currentSelectedIds =
-				form.getValues('selectedCategories') || [];
-			const updatedSelectedIds = currentSelectedIds.filter(
-				(id) => id !== categoryId
-			);
-			form.setValue('selectedCategories', updatedSelectedIds);
-		},
-		[form]
 	);
 
 	/**
@@ -173,23 +139,14 @@ export const useSurveyBuilderListForm = (
 		});
 	};
 
-	/**
-	 * Handles form submission for both create and update operations.
-	 *
-	 * Flow:
-	 * 1. Run custom validations
-	 * 2. Transform payload for API
-	 * 3. Submit to API
-	 * 4. Revalidate cache
-	 * 5. Show success message
-	 * 6. Navigate to list
-	 */
+	// Handles form submission for both create and update operations.
 	const onSubmit = useCallback(
 		async (data: FieldValues) => {
 			// Step 1: Run custom validations
 			const isValid = validate(data as ISurvey);
 			if (!isValid) return;
 
+			setIsSubmitting(true);
 			try {
 				// Step 2: Submit to API
 				await submitSurvey(data as ISurvey);
@@ -198,6 +155,8 @@ export const useSurveyBuilderListForm = (
 				await handleSubmitSuccess();
 			} catch (error) {
 				setErrors(error as Errors);
+			} finally {
+				setIsSubmitting(false);
 			}
 		},
 		[isEditMode, surveyData, router, t, validate, setErrors]
@@ -207,10 +166,9 @@ export const useSurveyBuilderListForm = (
 		form,
 		formCategories,
 		isLoadingMainCategories,
-		surveyCategoriesFields,
+		isSubmitting,
+		categorySelectionSchema,
 		addCategory,
-		removeCategory,
-		onSubmit,
-		categorySelectionSchema
+		onSubmit
 	};
 };

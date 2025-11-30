@@ -1,8 +1,8 @@
 import {ActionIcon, Grid, GridCol} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import React, {useMemo} from 'react';
+import React, {memo, useMemo} from 'react';
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getSurveyBuilderRecommendationOptionsSchema} from '../../utils/survey-builder-list.schema';
+import {getSurveyBuilderRecommendationOptionsSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
@@ -12,6 +12,7 @@ import {ISurveyBuilderListRecommendationOptionsFormProps} from '@settings/_lib/m
 const SurveyBuilderListRecommendationOptionsForm = ({
 	recommendationOptionIndex,
 	canRemove,
+	removeIndex,
 	onRemove
 }: ISurveyBuilderListRecommendationOptionsFormProps): React.ReactElement => {
 	const t = useTranslations('survey_builder_list');
@@ -21,20 +22,19 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 		() => getSurveyBuilderRecommendationOptionsSchema({t}),
 		[t]
 	);
-
-	const nameSchema = {
-		...recommendationOptionsSchema.children?.[0],
-		name: `recommendation_options.${recommendationOptionIndex}.name`
-	} as InputSchema;
+	const nameSchema = useMemo(
+		() =>
+			({
+				...recommendationOptionsSchema.children?.[0],
+				name: `recommendation_options.${recommendationOptionIndex}.name`
+			}) as InputSchema,
+		[recommendationOptionsSchema, recommendationOptionIndex]
+	);
 
 	return (
 		<Grid m={0} align="center">
 			<GridCol span={{base: 12, sm: 8}}>
-				<KbInputsRenderer
-					inputSchema={{
-						...nameSchema
-					}}
-				/>
+				<KbInputsRenderer inputSchema={nameSchema} />
 			</GridCol>
 			{canRemove && (
 				<GridCol span={{base: 12, sm: 4}} ta="end">
@@ -54,7 +54,7 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 				opened={opened}
 				onClose={close}
 				onConfirm={() => {
-					onRemove();
+					onRemove(removeIndex);
 					close();
 				}}
 				message={t('remove_recommendation_option_confirmation')}
@@ -63,4 +63,4 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 	);
 };
 
-export default SurveyBuilderListRecommendationOptionsForm;
+export default memo(SurveyBuilderListRecommendationOptionsForm);

@@ -1,6 +1,6 @@
 'use client';
 
-import {ReactNode} from 'react';
+import {MouseEventHandler, ReactNode} from 'react';
 import {Box, BoxProps} from '@mantine/core';
 import {IKbButton, KbButton} from '@bloovo/web-core/ui';
 
@@ -20,15 +20,20 @@ import {IKbButton, KbButton} from '@bloovo/web-core/ui';
  *     type: 'submit',
  *     loading: isLoading
  *   }}
+ *   onClick={() => {
+ *     console.log('Submit button clicked');
+ *   }}
  * />
  * ```
  */
 export const KbSubmitFormButton = ({
 	wrapperSchema,
-	buttonSchema
+	buttonSchema,
+	onClick
 }: {
 	wrapperSchema?: BoxProps;
 	buttonSchema: IKbButton;
+	onClick?: MouseEventHandler<HTMLButtonElement>;
 }): ReactNode => {
 	return (
 		<Box
@@ -36,7 +41,7 @@ export const KbSubmitFormButton = ({
 			maw={{base: '100%', md: '150px'}}
 			{...wrapperSchema}
 		>
-			<KbButton schema={buttonSchema} />
+			<KbButton schema={buttonSchema} onClick={onClick} />
 		</Box>
 	);
 };
