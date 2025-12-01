@@ -3,10 +3,7 @@
 import {useState} from 'react';
 import {showDangerToast} from '@bloovo/web-core/utils';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {
-	ILookup,
-	IUseLookupDraggableItemsReturn
-} from '@settings/_lib/models/lookups.interface';
+import {ILookup, IUseLookupDraggableItemsReturn} from '@settings/_lib/models/lookups.interface';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {Errors} from '@bloovo/web-core/models';
 
@@ -25,21 +22,14 @@ import {Errors} from '@bloovo/web-core/models';
  */
 const ORDER_BASE = 1;
 
-export const useLookupDraggableItems = ({
-	lookupType,
-	lookupValue
-}: {
-	lookupType?: LookupsType;
-	lookupValue?: LookupsValues;
-}): IUseLookupDraggableItemsReturn => {
+export const useLookupDraggableItems = ({lookupType, lookupValue}: {lookupType?: LookupsType; lookupValue?: LookupsValues}): IUseLookupDraggableItemsReturn => {
 	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 
 	/* ---------------------------------------------------------------------------
      Utility: Build a map from item id -> its original index
      Example: [{_id:a},{_id:b},{_id:c}] => Map { a:0, b:1, c:2 }
      --------------------------------------------------------------------------- */
-	const buildIndexMap = (arr: ILookup[]) =>
-		new Map<string, number>(arr.map((it, idx) => [it._id, idx]));
+	const buildIndexMap = (arr: ILookup[]) => new Map<string, number>(arr.map((it, idx) => [it._id, idx]));
 
 	/* ---------------------------------------------------------------------------
      Identify moved item by MAX |Δindex|
@@ -50,13 +40,7 @@ export const useLookupDraggableItems = ({
        dragged item shifts by more, so we never accidentally pick the neighbor.
      Returns: { movedItem, newIndex } or { undefined, -1 } if no change
      --------------------------------------------------------------------------- */
-	const findMovedItemByMaxIndexDelta = ({
-		newItems,
-		originalItems
-	}: {
-		newItems: ILookup[];
-		originalItems: ILookup[];
-	}): {movedItem: ILookup | undefined; newIndex: number} => {
+	const findMovedItemByMaxIndexDelta = ({newItems, originalItems}: {newItems: ILookup[]; originalItems: ILookup[]}): {movedItem: ILookup | undefined; newIndex: number} => {
 		if (!newItems.length || !originalItems.length) {
 			return {movedItem: undefined, newIndex: -1};
 		}
@@ -117,13 +101,7 @@ export const useLookupDraggableItems = ({
        4) (Optional) Resequence all to guarantee unique, stable order on refresh
        5) Roll back UI on error
      --------------------------------------------------------------------------- */
-	const handleReorder = async ({
-		newItems,
-		originalItems
-	}: {
-		newItems: ILookup[];
-		originalItems: ILookup[];
-	}) => {
+	const handleReorder = async ({newItems, originalItems}: {newItems: ILookup[]; originalItems: ILookup[]}) => {
 		setDraggableItems(newItems);
 
 		// Find the actually dragged item & its new index
@@ -138,9 +116,7 @@ export const useLookupDraggableItems = ({
 			await updateSingleItemOrder(movedItem, newIndex);
 		} catch (err) {
 			showDangerToast({
-				message:
-					(err as Errors).errors[0]?.error.message ||
-					(err as Error).message
+				message: (err as Errors).errors[0]?.error.message || (err as Error).message
 			});
 			// Rollback UI if server fails
 			setDraggableItems(originalItems);

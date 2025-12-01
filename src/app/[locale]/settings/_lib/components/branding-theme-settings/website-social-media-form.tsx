@@ -10,8 +10,7 @@ import {useTranslations} from 'next-intl';
 import {useFileUpload} from '@bloovo/web-core/inputs';
 
 const WebsiteSocialMediaForm = (): React.ReactElement => {
-	const {methods, websiteSocialMediaSchema, onSubmit, isSubmitting} =
-		useWebsiteSocialMedia();
+	const {methods, websiteSocialMediaSchema, onSubmit, isSubmitting} = useWebsiteSocialMedia();
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const t = useTranslations('branding_theme_settings');
 
@@ -21,22 +20,13 @@ const WebsiteSocialMediaForm = (): React.ReactElement => {
 				<Grid>
 					{websiteSocialMediaSchema?.map((schema) => (
 						<GridCol key={schema.name} span={12}>
-							<GridCol
-								key={schema.name}
-								span={schema.columnsSpan}
-							>
-								<KbInputsRenderer
-									inputSchema={schema}
-									onFileUploadStart={onFileUploadStart}
-									onFileUploadEnd={onFileUploadEnd}
-								/>
+							<GridCol key={schema.name} span={schema.columnsSpan}>
+								<KbInputsRenderer inputSchema={schema} onFileUploadStart={onFileUploadStart} onFileUploadEnd={onFileUploadEnd} />
 							</GridCol>
 						</GridCol>
 					))}
 				</Grid>
-				<KbProtected
-					{...BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()}
-				>
+				<KbProtected {...BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()}>
 					<Flex justify="end" mt="md">
 						<KbButton
 							schema={{

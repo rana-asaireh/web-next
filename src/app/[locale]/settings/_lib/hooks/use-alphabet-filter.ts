@@ -15,10 +15,7 @@ export const useAlphabetFilter = (): {
 	const searchParams = useSearchParams();
 	const locale = useLocale()?.toLowerCase();
 
-	const alphabet = useMemo(
-		() => (locale?.startsWith('ar') ? AR_ALPHABET : EN_ALPHABET),
-		[locale]
-	);
+	const alphabet = useMemo(() => (locale?.startsWith('ar') ? AR_ALPHABET : EN_ALPHABET), [locale]);
 
 	const [activeLetter, setActiveLetter] = useState<string | null>(null);
 
@@ -30,12 +27,9 @@ export const useAlphabetFilter = (): {
 
 	const routeWithQuery = useCallback(
 		({pathname, queryString}: {pathname: string; queryString: string}) => {
-			router.replace(
-				queryString ? `${pathname}?${queryString}` : pathname,
-				{
-					scroll: false
-				}
-			);
+			router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+				scroll: false
+			});
 		},
 		[router]
 	);

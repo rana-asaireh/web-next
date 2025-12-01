@@ -42,6 +42,7 @@ export const KbNoRecordFound = ({
 			label={t('no_records_found')}
 			background={background || 'transparent'}
 			labelSchema={{fw: '500', size: 'lg'}}
+			withShadow={false}
 		/>
 	);
 };

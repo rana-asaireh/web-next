@@ -5,11 +5,7 @@ import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
 
-export const BannedCandidatesActionHeader = ({
-	onClickAddButton
-}: {
-	onClickAddButton: () => void;
-}): React.ReactElement => {
+export const BannedCandidatesActionHeader = ({onClickAddButton}: {onClickAddButton: () => void}): React.ReactElement => {
 	const t = useTranslations('banned_candidate');
 	const {isMediumScreen} = useScreen();
 

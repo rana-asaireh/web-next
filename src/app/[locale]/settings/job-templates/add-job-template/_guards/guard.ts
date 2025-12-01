@@ -7,11 +7,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
  */
 
 //TODO:: to implement guard depending on the user later
-export const isAllowedToAccessNewJobTemplateSettings = ({
-	user: _user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessNewJobTemplateSettings = ({user: _user}: {user: IUserFullData}): boolean => {
 	// if (user) {
 	// 	const {type, permissions} = user;
 

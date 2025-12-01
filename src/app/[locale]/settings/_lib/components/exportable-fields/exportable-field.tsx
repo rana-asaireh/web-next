@@ -16,53 +16,31 @@ import {useLocale, useTranslations} from 'next-intl';
  * - Renders lightweight UI during dragging to keep DnD buttery smooth
  * - Avoids repeated computation of field schema and translation
  */
-const ExportableField = ({
-	field,
-	withActions = false,
-	dragHandle,
-	includedCount,
-	isDragging = false,
-	setIncludedList
-}: IExportableFieldProps): React.ReactNode => {
+const ExportableField = ({field, withActions = false, dragHandle, includedCount, isDragging = false, setIncludedList}: IExportableFieldProps): React.ReactNode => {
 	const t = useTranslations('exportable_fields');
 	const locale = useLocale();
 	const {_id, name, is_exportable, extra, index} = field;
 
 	// Memoize schema + translation (expensive)
-	const exportableFieldSchema = useMemo(
-		() => getExportableFieldSchema({fieldId: _id}),
-		[_id]
-	);
+	const exportableFieldSchema = useMemo(() => getExportableFieldSchema({fieldId: _id}), [_id]);
 
-	const fieldName = useMemo(
-		() => getFieldTranslation({field, locale}) || name,
-		[field, locale, name]
-	);
+	const fieldName = useMemo(() => getFieldTranslation({field, locale}) || name, [field, locale, name]);
 
 	return (
 		<Card radius="sm" px="lg" mih="52px">
 			<Grid align="center">
-				<GridCol
-					span={{xs: 6, sm: 12, lg: withActions ? 6 : 12}}
-					py={withActions ? 0 : 'xs'}
-				>
+				<GridCol span={{xs: 6, sm: 12, lg: withActions ? 6 : 12}} py={withActions ? 0 : 'xs'}>
 					<Flex wrap="nowrap" align="center">
 						<Group gap="sm" wrap="nowrap">
 							{/* Skip rendering heavy inputs while dragging */}
-							{!isDragging && (
-								<KbInputsRenderer
-									inputSchema={exportableFieldSchema}
-								/>
-							)}
+							{!isDragging && <KbInputsRenderer inputSchema={exportableFieldSchema} />}
 							{is_exportable && <Text>{index}</Text>}
 						</Group>
 
 						{/* Replace heavy tooltip text with plain text while dragging */}
 						{!isDragging ? (
 							<KbTruncatedText
-								tooltipText={`${fieldName}${
-									extra ? ` (${t('extra_field')})` : ''
-								}`}
+								tooltipText={`${fieldName}${extra ? ` (${t('extra_field')})` : ''}`}
 								textSchema={{
 									px: is_exportable ? 'lg' : 'sm',
 									maw: {sm: '300px'}
@@ -81,11 +59,7 @@ const ExportableField = ({
 								)}
 							</KbTruncatedText>
 						) : (
-							<Text
-								style={{paddingLeft: '8px', userSelect: 'none'}}
-							>
-								{fieldName}
-							</Text>
+							<Text style={{paddingLeft: '8px', userSelect: 'none'}}>{fieldName}</Text>
 						)}
 					</Flex>
 				</GridCol>
@@ -94,11 +68,7 @@ const ExportableField = ({
 				{withActions && !isDragging && (
 					<GridCol span={{xs: 6, sm: 12, lg: 6}} py={{lg: 0}}>
 						<Flex align="center" gap="sm" justify="flex-end">
-							<ExportableFieldActions
-								field={field}
-								includedCount={includedCount}
-								setIncludedList={setIncludedList}
-							/>
+							<ExportableFieldActions field={field} includedCount={includedCount} setIncludedList={setIncludedList} />
 							{dragHandle}
 						</Flex>
 					</GridCol>
@@ -116,9 +86,5 @@ const ExportableField = ({
  */
 export default memo(
 	ExportableField,
-	(prev, next) =>
-		prev.field._id === next.field._id &&
-		prev.isDragging === next.isDragging &&
-		prev.withActions === next.withActions &&
-		prev.field.index === next.field.index
+	(prev, next) => prev.field._id === next.field._id && prev.isDragging === next.isDragging && prev.withActions === next.withActions && prev.field.index === next.field.index
 );

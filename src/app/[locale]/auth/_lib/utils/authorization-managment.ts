@@ -17,13 +17,7 @@ export const removeUserCookie = async (): Promise<void> => {
 	});
 };
 
-const logoutFromApi = async ({
-	userId,
-	refreshToken
-}: {
-	userId: string;
-	refreshToken: string;
-}) => {
+const logoutFromApi = async ({userId, refreshToken}: {userId: string; refreshToken: string}) => {
 	await kbFetch(CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}), {
 		method: 'PUT',
 		payload: {refresh_token: refreshToken}
@@ -31,20 +25,13 @@ const logoutFromApi = async ({
 };
 
 export const logout = async (): Promise<void> => {
-	const {refreshToken, _id: userId} =
-		(await getCurrentUser()) as IUserLightData;
+	const {refreshToken, _id: userId} = (await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({userId, refreshToken});
 	await clearLoggedInUserData();
 	location.href = ANGULAR_ROUTES.AUTH;
 };
 
-export const isAuthenticatedUser = ({
-	accessToken,
-	refreshToken
-}: {
-	accessToken?: string;
-	refreshToken?: string;
-}): boolean => {
+export const isAuthenticatedUser = ({accessToken, refreshToken}: {accessToken?: string; refreshToken?: string}): boolean => {
 	return !!accessToken && !!refreshToken;
 };
 

@@ -15,23 +15,14 @@ const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
 	return (
 		<KbListPrimaryCard>
 			<Box h="250">
-				<Card.Section
-					bg={headerBg}
-					h="142"
-					mb={role.fixed ? '24' : '-16'}
-				>
+				<Card.Section bg={headerBg} h="142" mb={role.fixed ? '24' : '-16'}>
 					<Center h="100%" w="100%">
 						<RoleIcon icon={role.icon} bg="primary.1" />
 					</Center>
 				</Card.Section>
 				<Box>
 					<UserRolesCardTitle name={localizedName} />
-					<UserRolesCardActions
-						role={role}
-						fixed={role.fixed}
-						deleted={role.deleted}
-						onClickEdit={onClickEdit}
-					/>
+					<UserRolesCardActions role={role} fixed={role.fixed} deleted={role.deleted} onClickEdit={onClickEdit} />
 				</Box>
 			</Box>
 		</KbListPrimaryCard>
