@@ -1116,7 +1116,9 @@
 		"banned_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
 		"un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
 		"cancel": "إغلاق",
-		"submit": "إضافة الآن"
+		"submit": "إضافة الآن",
+		"restore_content":"",
+		"restore_title":""
 	},
 	"users_group": {
 		"create": "اضافة مجموعة مستخدمين ",
@@ -1133,7 +1135,8 @@
 		"users_group_created_successfully": "تم إنشاء {groupName} بنجاح.",
 		"users_group_updated_successfully": "تم تحديث {groupName} بنجاح.",
 		"users_group_deleted_successfully": "تم حذف {groupName} بنجاح.",
-		"users_group_restored_successfully": "تم استعادة {groupName} بنجاح."
+		"users_group_restored_successfully": "تم استعادة {groupName} بنجاح.",
+		"cancel": "إلغاء"
 	},
 	"exportable_fields": {
 		"job_post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
@@ -1267,6 +1270,7 @@
 		"outcome_orientation_level_1_keyword": "متتبّع للإجراءات",
 		"outcome_orientation_level_3_keyword": "مدفوع بالنتائج",
 		"delete_value_success": "تم حذف {{value}} بنجاح",
-        "restore_value_success": "تمت استعادة {{value}} بنجاح"
+		"restore_value_success": "تمت استعادة {{value}} بنجاح",
+		"no_spaces_only": "المسافات فقط غير مسموح بها"
 	}
 }
