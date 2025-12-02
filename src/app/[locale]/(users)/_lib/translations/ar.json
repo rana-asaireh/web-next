@@ -9,7 +9,7 @@
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
 	},
-	"granted-users":{
+	"granted_users":{
 		"job_title":"المسمى الوظيفي:",
 		"email":"الإيميل:",
 		"phone_number":"رقم الهاتف:",

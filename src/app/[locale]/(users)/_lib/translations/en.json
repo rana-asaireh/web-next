@@ -9,7 +9,7 @@
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
 	},
-	"granted-users":{
+	"granted_users":{
 		"job_title":"Job Title",
 		"email":"Email",
 		"phone_number":"Phone Number",

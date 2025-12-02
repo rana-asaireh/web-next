@@ -704,7 +704,7 @@
             }
 		},
         {
-            "key": "granted-users",
+            "key": "granted_users",
             "translations": {
                 "AR": {
                     "name": "المستخدمين الممنوحين"

@@ -16,7 +16,7 @@ import GrantedUsersEditForm from '@users/_lib/components/granted-users/granted-u
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
-	const t = useTranslations('granted-users');
+	const t = useTranslations('granted_users');
 	const {
 		openEditGrantedUsersModal,
 		closeEditGrantedUsersModal,

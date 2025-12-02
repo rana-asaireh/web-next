@@ -19,7 +19,7 @@ const GrantedUsersDelegatePeriod = ({
 }: {
 	grantedRoles: IGrantedUserRecord;
 }): React.ReactNode => {
-	const t = useTranslations('granted-users');
+	const t = useTranslations('granted_users');
 	const locale = useLocale();
 
 	const startDate = formatDate({

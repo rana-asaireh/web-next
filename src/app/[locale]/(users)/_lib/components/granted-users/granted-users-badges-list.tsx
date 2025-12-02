@@ -13,7 +13,7 @@ const GrantedUsersBadgesList = ({
 	noDataAvailableMessage,
 	isClickable = false
 }: IGrantedUsersBadgesListProps): ReactNode => {
-	const t = useTranslations('granted-users');
+	const t = useTranslations('granted_users');
 	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} =
 		useBadges({
 			data: data || []
