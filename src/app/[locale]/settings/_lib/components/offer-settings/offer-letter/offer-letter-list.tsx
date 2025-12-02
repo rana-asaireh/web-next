@@ -9,7 +9,6 @@ import {useOfferLetter} from '@settings/_lib/hooks/offer-letter/use-offer-letter
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
-import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const OfferLetterList = (): React.ReactElement => {
 	const t = useTranslations('offer_letter');
@@ -20,10 +19,6 @@ export const OfferLetterList = (): React.ReactElement => {
 		offerLetterRequiredPermissions,
 		offersData,
 		onClickCreateButton,
-		onClickPreviewButton,
-		closePreviewModalContent,
-		isPreviewModalContentOpened,
-		selectedPreviewDoc,
 		offerDataError
 	} = useOfferLetter();
 
@@ -66,18 +61,10 @@ export const OfferLetterList = (): React.ReactElement => {
 								})
 							}
 							onClickEditButton={() => onClickEditButton({docId: doc._id})}
-							onClickPreviewButton={() => onClickPreviewButton({doc})}
 						/>
 					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
-			<PreviewContent
-				previewTitle={t('preview')}
-				previewContent={selectedPreviewDoc?.content}
-				previewDocName={selectedPreviewDoc?.name}
-				modalOpened={isPreviewModalContentOpened}
-				closeModal={closePreviewModalContent}
-			/>
 		</>
 	);
 };

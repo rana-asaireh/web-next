@@ -35,16 +35,12 @@ export interface IOffersLetterDocs {
 		deleted: boolean;
 	}) => Promise<void>;
 	onClickEditButton: ({docId}: {docId: string}) => void;
-	onClickPreviewButton: ({doc}: {doc: IOffersLetterItem}) => void;
 	offerLetterRequiredPermissions: {
 		add: string[];
 		deleteRestore: string[];
 		edit: string[];
 	};
 	onClickCreateButton: () => void;
-	closePreviewModalContent: () => void;
-	isPreviewModalContentOpened: boolean;
-	selectedPreviewDoc: IOffersLetterItem | null;
 	offerDataError?: Errors | null;
 }
 export interface IOffersLetterFormReturn {

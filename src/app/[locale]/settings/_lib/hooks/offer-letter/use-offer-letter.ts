@@ -6,16 +6,13 @@ import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useDisclosure} from '@mantine/hooks';
-import {useState} from 'react';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {IOffersLetterDoc, IOffersLetterDocs, IOffersLetterItem} from '@settings/_lib/models/offer-letter.interface';
+import {IOffersLetterDoc, IOffersLetterDocs} from '@settings/_lib/models/offer-letter.interface';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const useOfferLetter = (): IOffersLetterDocs => {
 	const router = useRouter();
-	const [selectedPreviewDoc, setSelectedPreviewDoc] = useState<IOffersLetterItem | null>(null);
 	const t = useTranslations('offer_letter');
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
@@ -23,8 +20,6 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 	if (!params.get('status')) params.append('status', 'active');
 
 	const queryString = params.toString();
-	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
-		useDisclosure(false);
 	const {
 		data: offersData,
 		isLoading,
@@ -54,10 +49,7 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 		edit: SETTINGS_OFFERS_PERMISSIONS.canUpdateOffersLetterSettings().requiredPermissions || [],
 		deleteRestore: SETTINGS_OFFERS_PERMISSIONS.canDeleteOffersLetterSettings().requiredPermissions || []
 	};
-	const onClickPreviewButton = ({doc}: {doc: IOffersLetterItem}) => {
-		setSelectedPreviewDoc(doc);
-		openPreviewModalContent();
-	};
+
 	const onClickDeleteButton = async ({
 		docId,
 		docName,
@@ -87,10 +79,6 @@ export const useOfferLetter = (): IOffersLetterDocs => {
 		onClickEditButton,
 		onClickCreateButton,
 		offerLetterRequiredPermissions,
-		onClickPreviewButton,
-		closePreviewModalContent,
-		isPreviewModalContentOpened,
-		selectedPreviewDoc,
 		offerDataError
 	};
 };

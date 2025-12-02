@@ -22,7 +22,8 @@ import {
 import {IOfferLetterFormValues} from '@settings/_lib/models/offer-letter.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {transformOfferItemData} from '@settings/_lib/utils/offer-settings/offer-letter';
-import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
+import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
+import {useDisclosure} from '@mantine/hooks';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, salaryScaleData, error} =
@@ -33,7 +34,8 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const inputLevelsSchema = getLevelsFormSchema({t});
 	const methods = useZodForm<IOfferLetterFormValues>({inputSchema});
 	const {name, content} = methods.watch();
-
+	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
+		useDisclosure(false);
 	useEffect(() => {
 		if (selectedDoc) {
 			const data = transformOfferItemData(selectedDoc);
@@ -101,12 +103,13 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
-							<PreviewContent
-								previewTitle={t('preview')}
+							<PreviewContentModalWrapper
 								previewContent={content}
-								disabled={!methods.formState.isValid}
 								previewDocName={name}
-								withButton
+								disabled={!methods.formState.isValid}
+								closePreviewModalContent={closePreviewModalContent}
+								openPreviewModalContent={openPreviewModalContent}
+								isPreviewModalContentOpened={isPreviewModalContentOpened}
 							/>
 							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
 								<KbButton
