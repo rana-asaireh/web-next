@@ -714,6 +714,17 @@
 					"name": "Sorting Criteria"
 				}
 			}
+		},
+		{
+			"key": "offer_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب عرض"
+				},
+				"EN": {
+					"name": "Offer Requisition"
+				}
+			}
 		}
 	]
 }

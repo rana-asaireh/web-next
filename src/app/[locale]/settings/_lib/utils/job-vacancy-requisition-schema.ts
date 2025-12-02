@@ -5,11 +5,7 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {JOB_VACANCY_REQUISITION_API_LINKS} from '../constants/api';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 
-export const getJobVacancyRequisitionApproversCounterSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getRequisitionApproversCounterSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'approversLevelsCounter',
 		label: t('number_of_approvers'),
@@ -19,13 +15,7 @@ export const getJobVacancyRequisitionApproversCounterSchema = ({
 	};
 };
 
-export const getJobVacancyRequisitionApproverSchema = ({
-	t,
-	index
-}: {
-	t: ITranslateFunction;
-	index: number;
-}): InputSchema => ({
+export const getRequisitionApproverSchema = ({t, index}: {t: ITranslateFunction; index: number}): InputSchema => ({
 	name: `approvers.${index}.approver_id`,
 	label: t('approver_with_count', {count: index + 1}),
 	inputType: INPUT_TYPE.DROPDOWN,

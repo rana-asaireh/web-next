@@ -1219,6 +1219,8 @@
 		"update": "Update",
 		"enable_auto_approval": "Enable Auto Approval",
 		"auto_approval_trigger_after_days": " Auto-approval trigger after (days)",
-		"auto_approval_trigger_success": "Auto-approval trigger updated successfully"
+		"auto_approval_trigger_success": "Auto-approval trigger updated successfully",
+		"offer_requisition": "Offer Requisition",
+		"offer_requisition_success": "Offer requisition has been updated successfully"
 	}
 }

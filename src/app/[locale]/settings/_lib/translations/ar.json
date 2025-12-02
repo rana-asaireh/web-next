@@ -1214,7 +1214,7 @@
 		"above_range_offer_requisition": "طلب العرض فوق النطاق",
 		"org_structure_based": "الهيكل التنظيمي",
 		"fixed_based": "هيكل ثابت",
-		"offer_modal_content": "هل تريد إضافة اعتماد نهائي على الهيكل المحدد مسبقًا؟",
+		"offer_requisition_modal_content": "هل تريد إضافة اعتماد نهائي على الهيكل المحدد مسبقًا؟",
 		"confirmation": "تأكيد",
 		"yes": "نعم",
 		"no": "لا",
@@ -1225,6 +1225,8 @@
 		"update": "تحديث",
 		"enable_auto_approval": "تفعيل الموافقة التلقائية",
 		"auto_approval_trigger_after_days": "تنفيذ الموافقة التلقائية بعد (عدد أيام)",
-		"auto_approval_trigger_success": "تم تحديث تفعيل الموافقة التلقائية بنجاح"
+		"auto_approval_trigger_success": "تم تحديث تفعيل الموافقة التلقائية بنجاح",
+		"offer_requisition": "طلب العرض",
+		"offer_requisition_success": "تم تحديث طلب العرض بنجاح"
 	}
 }

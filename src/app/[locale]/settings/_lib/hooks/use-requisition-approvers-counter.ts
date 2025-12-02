@@ -7,22 +7,24 @@ import {IUseJobVacancyRequisitionApproversCounterReturn} from '@settings/_lib/mo
  * - Watches counter value in RHF form
  * - Handles increment/decrement updates to form state
  */
-export const useJobVacancyRequisitionApproversCounter = ({
+export const useRequisitionApproversCounter = ({
+	name,
 	control,
 	setValue
 }: {
+	name: string;
 	control: Control<FieldValues>;
 	setValue: UseFormSetValue<FieldValues>;
 }): IUseJobVacancyRequisitionApproversCounterReturn => {
 	// Watch the current counter value in the form
 	const value = useWatch({
 		control,
-		name: 'approversLevelsCounter'
+		name
 	});
 
 	const handleIncrement = useCallback(
 		({incrementHandler}: {incrementHandler: () => void}) => {
-			setValue('approversLevelsCounter', (value ?? 0) + 1);
+			setValue(name, (value ?? 0) + 1);
 			incrementHandler();
 		},
 		[value]
@@ -31,7 +33,7 @@ export const useJobVacancyRequisitionApproversCounter = ({
 	const handleDecrement = useCallback(
 		({decrementHandler}: {decrementHandler: () => void}) => {
 			if (value > 0) {
-				setValue('approversLevelsCounter', value - 1);
+				setValue(name, value - 1);
 				decrementHandler();
 			}
 		},

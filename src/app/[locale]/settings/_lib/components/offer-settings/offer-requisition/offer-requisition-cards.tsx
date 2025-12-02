@@ -6,11 +6,27 @@ import {useTranslations} from 'next-intl';
 import OfferRequisitionCard from './offer-requisition-card';
 import {useOfferRequisitionClick} from '@settings/_lib/hooks/offer-requisition/use-offer-requisition-click';
 import {OfferRequisitionApprovers} from '@settings/_lib/models/offer-requisition.type';
+import useOfferRequisition from '@settings/_lib/hooks/offer-requisition/use-offer-requisition';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
 
-const OfferRequisitionCards = ({type}: {type: OfferRequisitionApprovers}): ReactNode => {
+const OfferRequisitionCards = ({
+	type,
+	methods
+}: {
+	type: OfferRequisitionApprovers;
+	methods: UseFormReturn<FieldValues>;
+}): ReactNode => {
 	const t = useTranslations('offer_requisition');
+	const {isApproverFirst, isInRangeOrgStructure, isAboveRangeOrgStructure} = useOfferRequisition();
 	const {opened, offerRequisitionModalSchema, loading, close, handleCardClick, handleConfirm, handleCancel} =
-		useOfferRequisitionClick({t});
+		useOfferRequisitionClick({
+			t,
+			isInRangeOrgStructure,
+			isAboveRangeOrgStructure,
+			isApproverFirst,
+			rangeType: type,
+			methods
+		});
 
 	return (
 		<>

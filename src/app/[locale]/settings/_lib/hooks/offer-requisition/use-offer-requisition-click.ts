@@ -3,15 +3,24 @@ import {useRouter} from 'next/navigation';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {REQUISITION_SETTINGS_STRUCTURE_TYPE} from '@settings/_lib/constants/constants';
-import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
+import {OFFER_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbModalSchema, TypeModal} from '@bloovo/web-core/ui';
 import {JobVacancyRequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
-import {IUseOfferRequisitionClick} from '@settings/_lib/models/offer-requisition.interface';
+import {
+	IUseOfferRequisitionClick,
+	IUseOfferRequisitionClickReturn
+} from '@settings/_lib/models/offer-requisition.interface';
 
-export const useOfferRequisitionClick = ({t}: {t: ITranslateFunction}): IUseOfferRequisitionClick => {
+export const useOfferRequisitionClick = ({
+	t,
+	isInRangeOrgStructure,
+	isAboveRangeOrgStructure,
+	isApproverFirst,
+	rangeType,
+	methods
+}: IUseOfferRequisitionClick): IUseOfferRequisitionClickReturn => {
 	const router = useRouter();
 	const [opened, {open, close}] = useDisclosure(false);
 	const [loading, setLoading] = useState(false);
@@ -22,7 +31,7 @@ export const useOfferRequisitionClick = ({t}: {t: ITranslateFunction}): IUseOffe
 		if (isFixed) {
 			router.push(
 				getRouteWithLocale({
-					route: `${OFFER_SETTINGS_ROUTES.OFFER_REQUISITION}/${type}`
+					route: `${OFFER_SETTINGS_ROUTES.OFFER_REQUISITION}/${type}?inRange=${rangeType === 'in_range'}`
 				})
 			);
 		} else {
@@ -34,7 +43,7 @@ export const useOfferRequisitionClick = ({t}: {t: ITranslateFunction}): IUseOffe
 		close();
 		router.push(
 			getRouteWithLocale({
-				route: `${OFFER_SETTINGS_ROUTES.OFFER_REQUISITION}/org`
+				route: `${OFFER_SETTINGS_ROUTES.OFFER_REQUISITION}/org?inRange=${rangeType === 'in_range'}`
 			})
 		);
 	};
@@ -43,8 +52,13 @@ export const useOfferRequisitionClick = ({t}: {t: ITranslateFunction}): IUseOffe
 		close();
 		await handleSubmitApprovers({
 			payload: {
-				final_approvers: [],
-				org_structure: true
+				in_range_org_structure: isInRangeOrgStructure,
+				above_range_org_structure: isAboveRangeOrgStructure,
+				approvers_first: isApproverFirst,
+				above_range_final_approvers: [],
+				in_range_final_approvers: [],
+				auto_approve: methods.watch('auto_approval'),
+				number_of_days: Number(methods.watch('number_of_days'))
 			}
 		});
 
@@ -54,7 +68,7 @@ export const useOfferRequisitionClick = ({t}: {t: ITranslateFunction}): IUseOffe
 	const handleSubmitApprovers = async ({payload}: {payload: unknown}) => {
 		setLoading(true);
 		try {
-			await kbFetch(JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_UPDATE, {
+			await kbFetch(OFFER_REQUISITION_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});

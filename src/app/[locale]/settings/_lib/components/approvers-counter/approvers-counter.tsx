@@ -2,19 +2,18 @@
 
 import {ReactNode} from 'react';
 import {InputLabel, SimpleGrid, Stack} from '@mantine/core';
-import {useTranslations} from 'next-intl';
 import {KbCounter, KbGradientCard} from '@bloovo/web-core/ui';
-import {useJobVacancyRequisitionApproversCounter} from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers-counter';
+import {useRequisitionApproversCounter} from '@settings/_lib/hooks/use-requisition-approvers-counter';
 import {Controller, useFormContext} from 'react-hook-form';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const JobVacancyRequisitionApproversCounter = (): ReactNode => {
-	const t = useTranslations('job_vacancy_requisition');
+const ApproversCounter = ({t, name}: {t: ITranslateFunction; name: string}): ReactNode => {
 	const {control, setValue} = useFormContext();
-	const {value, handleIncrement, handleDecrement} =
-		useJobVacancyRequisitionApproversCounter({
-			control,
-			setValue
-		});
+	const {value, handleIncrement, handleDecrement} = useRequisitionApproversCounter({
+		name,
+		control,
+		setValue
+	});
 
 	return (
 		<KbGradientCard p="lg">
@@ -24,7 +23,7 @@ const JobVacancyRequisitionApproversCounter = (): ReactNode => {
 					<Controller
 						control={control}
 						defaultValue={value ?? 0}
-						name="approversLevelsCounter"
+						name={name}
 						render={({field}) => (
 							<KbCounter
 								{...field}
@@ -41,4 +40,4 @@ const JobVacancyRequisitionApproversCounter = (): ReactNode => {
 	);
 };
 
-export default JobVacancyRequisitionApproversCounter;
+export default ApproversCounter;
