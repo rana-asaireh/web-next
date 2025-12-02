@@ -6,7 +6,6 @@ import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {RoutingDocsHeaderActions} from '@settings/_lib/components/offer-settings/routing-docs/routing-docs-header-actions';
 import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs';
-import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
@@ -15,15 +14,11 @@ export const RoutingDocsList = (): React.ReactElement => {
 	const t = useTranslations('routing_docs');
 	const {
 		isLoading,
-		onClickEditButton,
-		onClickDeleteButton,
-		routingDocsRequiredPermissions,
 		documentsData,
 		onClickCreateButton,
-		onClickPreviewButton,
-		closePreviewModalContent,
-		isPreviewModalContentOpened,
-		selectedPreviewDoc,
+		routingDocsRequiredPermissions,
+		onClickEditButton,
+		onClickDeleteButton,
 		documentError
 	} = useRoutingDocs();
 
@@ -66,18 +61,10 @@ export const RoutingDocsList = (): React.ReactElement => {
 								})
 							}
 							onClickEditButton={() => onClickEditButton({docId: doc._id})}
-							onClickPreviewButton={() => onClickPreviewButton({doc})}
 						/>
 					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
-			<PreviewContentModal
-				previewTitle={t('preview')}
-				previewContent={selectedPreviewDoc?.content}
-				isPreviewModalContentOpened={isPreviewModalContentOpened}
-				closePreviewModalContent={closePreviewModalContent}
-				previewDocName={selectedPreviewDoc?.name}
-			/>
 		</>
 	);
 };

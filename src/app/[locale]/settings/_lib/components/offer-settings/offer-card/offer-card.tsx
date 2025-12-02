@@ -6,14 +6,15 @@ import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {IOfferCard} from '@settings/_lib/models/offer-card.interface';
 import OfferLetter from '@public/images/offer-letter.png';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
+import {useDisclosure} from '@mantine/hooks';
+import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const OfferCard = ({
 	item,
 	requiredPermissions,
 	t,
 	onClickDeleteButton,
-	onClickEditButton,
-	onClickPreviewButton
+	onClickEditButton
 }: IOfferCard): React.ReactNode => {
 	const locale = useLocale();
 	const itemTitle = getFieldTranslation({locale, field: item});
@@ -27,6 +28,8 @@ export const OfferCard = ({
 	};
 	const {src} = OfferLetter;
 	const subTitle = formatDate({dateString: item.created_at, locale});
+	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
+		useDisclosure(false);
 
 	return (
 		<KbListPrimaryCard schema={primaryCardSchema}>
@@ -88,10 +91,16 @@ export const OfferCard = ({
 						t={t}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
-						onClickPreviewButton={onClickPreviewButton}
+						onClickPreviewButton={openPreviewModalContent}
 					/>
 				</Flex>
 			</Flex>
+			<PreviewContent
+				previewContent={item.content}
+				previewDocName={item.name}
+				closePreviewModalContent={closePreviewModalContent}
+				isPreviewModalContentOpened={isPreviewModalContentOpened}
+			/>
 		</KbListPrimaryCard>
 	);
 };

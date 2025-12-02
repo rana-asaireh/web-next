@@ -4,25 +4,23 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {useTranslations} from 'next-intl';
 
-const PreviewContentModal = ({
-	previewTitle,
+export const PreviewContent = ({
 	previewContent = '',
-	isPreviewModalContentOpened,
+	previewDocName = '',
 	closePreviewModalContent,
-	previewDocName = ''
+	isPreviewModalContentOpened
 }: {
-	previewTitle: string;
 	previewContent?: string;
-	isPreviewModalContentOpened: boolean;
-	closePreviewModalContent: () => void;
 	previewDocName?: string;
+	closePreviewModalContent: () => void;
+	isPreviewModalContentOpened: boolean;
 }): ReactNode => {
-	const t = useTranslations('routing_docs');
+	const t = useTranslations('core');
 
 	return (
 		<KbModal
 			modalSchema={{
-				title: previewTitle,
+				title: t('preview'),
 				closeIcon: true,
 				type: 'info',
 				size: 'xl',
@@ -32,11 +30,11 @@ const PreviewContentModal = ({
 			opened={isPreviewModalContentOpened}
 			setOpened={closePreviewModalContent}
 		>
-			<Box bd={'1px solid misc.8'} bdrs={'md'} p={'md'}>
-				<Box h={'60px'} w={'140px'}>
+			<Box bd="1px solid misc.8" bdrs="md" p="md">
+				<Box h="60px" w="140px">
 					<KbLogo />
 				</Box>
-				<Text ta="center" size="md" fz={'md'} c="black" fw={500}>
+				<Text ta="center" size="md" fz="md" c="black" fw={500}>
 					{previewDocName}
 				</Text>
 				<Box dangerouslySetInnerHTML={{__html: previewContent}}></Box>
@@ -44,5 +42,3 @@ const PreviewContentModal = ({
 		</KbModal>
 	);
 };
-
-export default PreviewContentModal;

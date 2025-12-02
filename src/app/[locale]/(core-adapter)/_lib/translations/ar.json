@@ -99,8 +99,10 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"confirm": "تأكيد"
-	},
+		"confirm": "تأكيد",
+      "preview": "معاينة"
+
+    },
 	"filter": {
 		"search": "بحث",
 		"reset": "إعادة ضبط",

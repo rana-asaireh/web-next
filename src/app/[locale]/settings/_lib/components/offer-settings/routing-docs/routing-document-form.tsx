@@ -10,38 +10,30 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useRoutingDocumentForm} from '@settings/_lib/hooks/routing-docs/use-routing-document-form';
 import {useLocale, useTranslations} from 'next-intl';
-import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {
 	getBackButtonSchema,
-	getPreviewButtonSchema,
 	getRoutingDocumentFormSchema,
 	getSubmitButtonSchema
 } from '@settings/_lib/utils/routing-document-schema';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IRoutingDocumentForm} from '@settings/_lib/models/routing-docs.interface';
+import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
+import {useDisclosure} from '@mantine/hooks';
 
 export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => {
-	const {
-		variables,
-		selectedDoc,
-		onSubmit,
-		isSubmitLoading,
-		submitLabel,
-		goBack,
-		isPreviewModalContentOpened,
-		openPreviewModalContent,
-		closePreviewModalContent,
-		error
-	} = useRoutingDocumentForm({id});
+	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useRoutingDocumentForm({
+		id
+	});
 	const t = useTranslations('routing_docs');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getRoutingDocumentFormSchema({t});
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const {name, content} = methods.watch();
-
+	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
+		useDisclosure(false);
 	useEffect(() => {
 		if (selectedDoc) {
 			prepareFormData(selectedDoc, local, '');
@@ -78,14 +70,14 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
-							<KbButton
-								schema={getPreviewButtonSchema({
-									t,
-									disabled: !methods.formState.isValid
-								})}
-								onClick={openPreviewModalContent}
+							<PreviewContentModalWrapper
+								previewContent={content}
+								previewDocName={name}
+								disabled={!methods.formState.isValid}
+								closePreviewModalContent={closePreviewModalContent}
+								openPreviewModalContent={openPreviewModalContent}
+								isPreviewModalContentOpened={isPreviewModalContentOpened}
 							/>
-
 							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 								<KbButton
 									schema={getSubmitButtonSchema({
@@ -104,13 +96,6 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>
-			<PreviewContentModal
-				previewTitle={t('preview')}
-				previewContent={content}
-				isPreviewModalContentOpened={isPreviewModalContentOpened}
-				closePreviewModalContent={closePreviewModalContent}
-				previewDocName={name}
-			/>
 		</>
 	);
 };

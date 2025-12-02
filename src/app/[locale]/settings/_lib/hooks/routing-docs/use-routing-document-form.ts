@@ -8,7 +8,6 @@ import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {useDisclosure} from '@mantine/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError} from '@bloovo/web-core/hooks';
 
@@ -24,8 +23,6 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 	const queryString = params.toString();
 
 	const t = useTranslations('routing_docs');
-	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
-		useDisclosure(false);
 	const {data: variables} = useKbFetch<string[]>({
 		url: OFFER_API_LINKS.ROUTING_DOCS_VARIABLES
 	});
@@ -91,15 +88,11 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 
 	return {
 		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
-		isUpdateMode,
 		selectedDoc,
 		onSubmit,
 		isSubmitLoading,
 		submitLabel,
 		goBack,
-		isPreviewModalContentOpened,
-		closePreviewModalContent,
-		openPreviewModalContent,
 		error
 	};
 };
