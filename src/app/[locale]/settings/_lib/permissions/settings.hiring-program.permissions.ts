@@ -23,5 +23,20 @@ export const SETTINGS_HIRING_PROGRAM_PERMISSIONS = {
 					userPermissions
 				})
 		};
+	},
+	canCreateHiringProgram: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.HIRING_PROGRAM_CREATE]
+		};
+	},
+	canUpdateHiringProgram: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.HIRING_PROGRAM_UPDATE]
+		};
+	},
+	canDeleteHiringProgram: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.HIRING_PROGRAM_DELETE]
+		};
 	}
 };

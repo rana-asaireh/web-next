@@ -714,6 +714,17 @@
 					"name": "Sorting Criteria"
 				}
 			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
 		}
 	]
 }
