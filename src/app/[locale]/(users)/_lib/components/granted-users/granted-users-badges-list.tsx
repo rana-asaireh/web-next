@@ -40,7 +40,7 @@ const GrantedUsersBadgesList = ({
 							key={badgeItem?._id}
 							title={getChipTitle(badgeItem)}
 							miw={{base: '100%', md: '25%'}}
-							flex={hasMore ? {base: 'unset', md: 1} : undefined}
+							flex={hasMore ? {base: 'unset', md: 1} : 'unset'}
 							type="primary"
 						/>
 					))}

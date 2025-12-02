@@ -128,25 +128,3 @@ export interface IBadgesModalProps {
 	isClickable: boolean;
 	w?: StyleProp<React.CSSProperties['width']>;
 }
-
-export interface IGrantedUserDelegatee {
-	_id: string;
-	email: string;
-	full_name: string;
-}
-
-export interface IGrantedUserRecord {
-	_id: string;
-	user: string;
-	roles: IRole[];
-	delegatee: IGrantedUserDelegatee;
-	delegation_from: string;
-	delegation_to: string;
-	not_specified: boolean;
-	created_by: {at: string};
-	updated_by: {at: string};
-	deleted: boolean;
-	created_at: string;
-	updated_at: string;
-	__v: number;
-}

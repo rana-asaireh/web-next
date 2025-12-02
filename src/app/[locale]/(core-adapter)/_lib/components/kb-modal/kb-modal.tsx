@@ -18,8 +18,8 @@ export const KbModal = (
 		...modalSchema,
 		footer: () => <KbModalFooter {...modalProps} />,
 		size: modalSchema?.size || 'md',
-		closeLabel: modalSchema?.size || t('close'),
-		submitLabel: modalSchema?.size || t('submit'),
+		closeLabel: modalSchema?.closeLabel || t('close'),
+		submitLabel: modalSchema?.submitLabel || t('submit'),
 		titleSize: 'lg' as MantineSize
 	};
 

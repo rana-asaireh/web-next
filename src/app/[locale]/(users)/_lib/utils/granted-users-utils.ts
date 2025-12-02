@@ -2,6 +2,7 @@ import dayjs from 'dayjs';
 import {FieldValues} from 'react-hook-form';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
+import {formatDateByPattern} from '@bloovo/web-core/utils';
 
 /**
  * Transforms form data into a user delegation API payload.
@@ -22,9 +23,10 @@ export const generateUserDelegationPayload = (
 			: '',
 		...(!notSpecified &&
 			formData.delegation_to && {
-			delegation_to: dayjs(formData.delegation_to).format(
-				'YYYY-MM-DD'
-			)
+			delegation_to: formatDateByPattern({
+				date: formData.delegation_to,
+				pattern: 'YYYY-MM-DD'
+			})
 		}),
 		not_specified: notSpecified
 	};

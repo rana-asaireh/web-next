@@ -71,7 +71,7 @@ export const getGrantedUsersEditSchema = ({
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'roles',
-			label: t('granted-users.delegated_roles_title'),
+			label: t('granted_users.delegated_roles_title'),
 			validations: [{rule: 'required'}],
 			placeholder: t('core.select'),
 			multiselect: true,
@@ -95,19 +95,19 @@ export const getGrantedUsersEditSchema = ({
 		{
 			inputType: INPUT_TYPE.TEXT,
 			name: 'delegation_period_label',
-			label: t('granted-users.delegation_period_label'),
+			label: t('granted_users.delegation_period_label'),
 			columnsSpan: 8
 		},
 		{
 			name: 'not_specified',
 			inputType: INPUT_TYPE.SWITCH,
-			label: t('granted-users.not_specified'),
+			label: t('granted_users.not_specified'),
 			columnsSpan: 4
 		},
 		{
 			name: 'delegation_from',
 			inputType: INPUT_TYPE.DATE_PICKER,
-			label: t('granted-users.from'),
+			label: t('granted_users.from'),
 			validations: [{rule: 'required'}],
 			minDate: delegationFromDate || new Date(),
 			defaultValue: delegationFromDate,
@@ -117,7 +117,7 @@ export const getGrantedUsersEditSchema = ({
 		{
 			name: 'delegation_to',
 			inputType: INPUT_TYPE.DATE_PICKER,
-			label: t('granted-users.to'),
+			label: t('granted_users.to'),
 			validations: [{rule: 'required'}],
 			minDate: delegationFromDate,
 			defaultValue: delegationToDate,
