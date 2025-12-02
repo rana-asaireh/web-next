@@ -7,7 +7,7 @@ import {IOfferCard} from '@settings/_lib/models/offer-card.interface';
 import OfferLetter from '@public/images/offer-letter.png';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useDisclosure} from '@mantine/hooks';
-import PreviewContent from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
+import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const OfferCard = ({
 	item,
@@ -97,7 +97,7 @@ export const OfferCard = ({
 					/>
 				</Flex>
 			</Flex>
-			<PreviewContent
+			<PreviewContentModal
 				previewContent={item.content}
 				previewDocName={item.name}
 				closePreviewModalContent={closePreviewModalContent}
