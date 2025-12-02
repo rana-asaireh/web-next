@@ -25,22 +25,6 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			})
 		};
 	},
-	canCreateOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE],
-				userPermissions: user?.permissions
-			})
-		};
-	},
-	canUpdateOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE],
-				userPermissions: user?.permissions
-			})
-		};
-	},
 	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
 	}),

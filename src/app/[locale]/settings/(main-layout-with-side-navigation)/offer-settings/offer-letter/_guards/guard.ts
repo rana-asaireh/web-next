@@ -1,5 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 /**
  * Checks if the user is allowed to access offer letter list based on path and user details.
@@ -8,7 +9,8 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
  */
 
 export const isAllowedToAccessOfferLetterList = ({user}: {user: IUserFullData}): boolean => {
-	const {isVisible} = SETTINGS_OFFERS_PERMISSIONS.canViewOfferLetterSettingsPage({user});
-
-	return !!isVisible;
+	return hasPermissions({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
+		userPermissions: user?.permissions
+	});
 };
