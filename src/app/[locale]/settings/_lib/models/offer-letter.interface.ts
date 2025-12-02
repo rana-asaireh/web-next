@@ -1,5 +1,6 @@
 import {Errors} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 
 export interface IOffersLetterItem extends IKbListCardItem {
 	created_at: string;
@@ -52,11 +53,5 @@ export interface ISalaryScaleItem {
 	name: string;
 	order: number;
 	units: ISalaryScaleUnit[];
-	_id: string;
-}
-export interface ISalaryScaleUnit {
-	name: string;
-	parent: string;
-	translations: ITranslations;
 	_id: string;
 }
