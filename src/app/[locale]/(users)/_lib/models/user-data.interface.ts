@@ -3,6 +3,7 @@ import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {StyleProp} from '@mantine/core';
+import {IGrantedUserRecord} from './granted-users.interface';
 
 export interface IUserData {
 	_id: string;
