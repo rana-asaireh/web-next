@@ -990,7 +990,8 @@
 		"users_group_created_successfully": "{groupName} was created successfully.",
 		"users_group_updated_successfully": "{groupName} was updated successfully.",
 		"users_group_deleted_successfully": "{groupName} was deleted successfully.",
-		"users_group_restored_successfully": "{groupName} was restored successfully."
+		"users_group_restored_successfully": "{groupName} was restored successfully.",
+		"cancel": "Cancel"
 	},
 	"visa_management": {
 		"title": "Visa Management",
@@ -1128,7 +1129,9 @@
 		"banned_updated_successfully": "Ban record updated successfully",
 		"un_banned_updated_successfully": "Candidate was successfully unbanned",
 		"cancel": "Close",
-		"submit": "submit"
+		"submit": "submit",
+		"restore_content":"",
+		"restore_title":""
 	},
 	"exportable_fields": {
 		"job_post_exportable_fields": "Job Post Exportable Fields",
@@ -1308,7 +1311,8 @@
 		"outcome_orientation_level_1_keyword": "Procedural",
 		"outcome_orientation_level_3_keyword": "Results-Driven",
 		"delete_value_success": "{value} was deleted successfully",
-		"restore_value_success": "{value} was restored successfully"
+		"restore_value_success": "{value} was restored successfully",
+		"no_spaces_only": "Spaces Only Not Allowed"
 	},
 	"face_to_face_interview": {
 		"face_to_face_interview": "Face to Face Interview Extra Fields",

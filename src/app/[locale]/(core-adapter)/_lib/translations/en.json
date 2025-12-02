@@ -92,7 +92,6 @@
 		"video_support_error": "Your browser does not support the video.",
 		"no_spaces_only": "Spaces Only Not Allowed",
 		"all": "All",
-		"no_spaces_only": "Spaces Only Not Allowed",
 		"active": "Active",
 		"deleted": "Deleted",
 		"close": "Close",
@@ -108,7 +107,6 @@
 		"date_from": "Date from",
 		"date_to": "Date to",
 		"action_type": "Action Type",
-		"category": "Category",
 		"accordion_role": "Role",
 		"accordion_organization_structure": "Organization Structure",
 		"accordion_status": "Status"
