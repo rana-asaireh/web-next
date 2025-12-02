@@ -12,7 +12,6 @@ import {PreviewContentModal} from '@settings/_lib/components/offer-settings/prev
 export const OfferCard = ({
 	item,
 	requiredPermissions,
-	allowedUserTypes = [],
 	t,
 	onClickDeleteButton,
 	onClickEditButton
@@ -90,7 +89,6 @@ export const OfferCard = ({
 						item={item}
 						itemTitle={itemTitle}
 						t={t}
-						allowedUserTypes={allowedUserTypes}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
 						onClickPreviewButton={openPreviewModalContent}
