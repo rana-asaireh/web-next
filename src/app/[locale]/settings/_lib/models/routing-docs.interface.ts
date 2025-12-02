@@ -23,16 +23,12 @@ export interface IRoutingDocs {
 		deleted: boolean;
 	}) => Promise<void>;
 	onClickEditButton: ({docId}: {docId: string}) => void;
-	onClickPreviewButton: ({doc}: {doc: IRoutingDocItem}) => void;
 	routingDocsRequiredPermissions: {
 		add: string[];
 		deleteRestore: string[];
 		edit: string[];
 	};
 	onClickCreateButton: () => void;
-	closePreviewModalContent: () => void;
-	isPreviewModalContentOpened: boolean;
-	selectedPreviewDoc: IRoutingDocItem | null;
 	documentError: Errors | null;
 }
 export interface IRoutingDocumentFormReturn {

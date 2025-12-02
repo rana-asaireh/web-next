@@ -20,7 +20,8 @@ import {
 } from '@settings/_lib/utils/routing-document-schema';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IRoutingDocumentForm} from '@settings/_lib/models/routing-docs.interface';
-import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
+import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
+import {useDisclosure} from '@mantine/hooks';
 
 export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => {
 	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useRoutingDocumentForm({
@@ -31,7 +32,8 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 	const inputSchema = getRoutingDocumentFormSchema({t});
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const {name, content} = methods.watch();
-
+	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
+		useDisclosure(false);
 	useEffect(() => {
 		if (selectedDoc) {
 			prepareFormData(selectedDoc, local, '');
@@ -68,14 +70,14 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
-							<PreviewContent
-								previewTitle={t('preview')}
+							<PreviewContentModalWrapper
 								previewContent={content}
-								disabled={!methods.formState.isValid}
 								previewDocName={name}
-								withButton
+								disabled={!methods.formState.isValid}
+								closePreviewModalContent={closePreviewModalContent}
+								openPreviewModalContent={openPreviewModalContent}
+								isPreviewModalContentOpened={isPreviewModalContentOpened}
 							/>
-
 							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 								<KbButton
 									schema={getSubmitButtonSchema({

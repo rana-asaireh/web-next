@@ -9,21 +9,16 @@ import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
-import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const RoutingDocsList = (): React.ReactElement => {
 	const t = useTranslations('routing_docs');
 	const {
 		isLoading,
-		onClickEditButton,
-		onClickDeleteButton,
-		routingDocsRequiredPermissions,
 		documentsData,
 		onClickCreateButton,
-		onClickPreviewButton,
-		closePreviewModalContent,
-		isPreviewModalContentOpened,
-		selectedPreviewDoc,
+		routingDocsRequiredPermissions,
+		onClickEditButton,
+		onClickDeleteButton,
 		documentError
 	} = useRoutingDocs();
 
@@ -66,18 +61,10 @@ export const RoutingDocsList = (): React.ReactElement => {
 								})
 							}
 							onClickEditButton={() => onClickEditButton({docId: doc._id})}
-							onClickPreviewButton={() => onClickPreviewButton({doc})}
 						/>
 					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
-			<PreviewContent
-				previewTitle={t('preview')}
-				previewContent={selectedPreviewDoc?.content}
-				previewDocName={selectedPreviewDoc?.name}
-				modalOpened={isPreviewModalContentOpened}
-				closeModal={closePreviewModalContent}
-			/>
 		</>
 	);
 };
