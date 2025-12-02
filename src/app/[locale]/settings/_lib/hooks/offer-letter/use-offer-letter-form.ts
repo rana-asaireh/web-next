@@ -7,7 +7,6 @@ import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {useDisclosure} from '@mantine/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	IOfferLetterFormValues,
@@ -29,8 +28,6 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 	const queryString = params.toString();
 
 	const t = useTranslations('offer_letter');
-	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
-		useDisclosure(false);
 	const {data: variables} = useKbFetch<string[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_VARIABLES
 	});
@@ -130,9 +127,6 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 		isSubmitLoading,
 		submitLabel,
 		goBack,
-		isPreviewModalContentOpened,
-		closePreviewModalContent,
-		openPreviewModalContent,
 		salaryScaleData,
 		error
 	};

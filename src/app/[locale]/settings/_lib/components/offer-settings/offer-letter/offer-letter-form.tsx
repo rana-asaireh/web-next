@@ -9,7 +9,6 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useLocale, useTranslations} from 'next-intl';
-import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
@@ -18,27 +17,16 @@ import {
 	getBackButtonSchema,
 	getLevelsFormSchema,
 	getOfferLetterFormSchema,
-	getPreviewButtonSchema,
 	getSubmitButtonSchema
 } from '@settings/_lib/utils/offer-settings/offer-letter-form-schema';
 import {IOfferLetterFormValues} from '@settings/_lib/models/offer-letter.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {transformOfferItemData} from '@settings/_lib/utils/offer-settings/offer-letter';
+import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
-	const {
-		variables,
-		selectedDoc,
-		onSubmit,
-		isSubmitLoading,
-		submitLabel,
-		goBack,
-		isPreviewModalContentOpened,
-		openPreviewModalContent,
-		closePreviewModalContent,
-		salaryScaleData,
-		error
-	} = useOfferLetterForm({id});
+	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, salaryScaleData, error} =
+		useOfferLetterForm({id});
 	const t = useTranslations('offer_letter');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getOfferLetterFormSchema({t});
@@ -113,9 +101,12 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
-							<KbButton
-								schema={getPreviewButtonSchema({t, disabled: !methods.formState.isValid})}
-								onClick={openPreviewModalContent}
+							<PreviewContent
+								previewTitle={t('preview')}
+								previewContent={content}
+								disabled={!methods.formState.isValid}
+								previewDocName={name}
+								withButton
 							/>
 							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
 								<KbButton
@@ -135,13 +126,6 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>
-			<PreviewContentModal
-				previewTitle={t('preview')}
-				previewContent={content}
-				isPreviewModalContentOpened={isPreviewModalContentOpened}
-				closePreviewModalContent={closePreviewModalContent}
-				previewDocName={name}
-			/>
 		</>
 	);
 };

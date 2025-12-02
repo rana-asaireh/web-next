@@ -55,9 +55,6 @@ export interface IOffersLetterFormReturn {
 	submitLabel: string;
 	selectedDoc?: IOffersLetterItem;
 	goBack: () => void;
-	openPreviewModalContent: () => void;
-	closePreviewModalContent: () => void;
-	isPreviewModalContentOpened: boolean;
 	salaryScaleData?: ISalaryScaleItem[];
 	error: Errors | null;
 }

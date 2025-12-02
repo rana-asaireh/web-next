@@ -6,10 +6,10 @@ import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {OfferLetterHeaderActions} from '@settings/_lib/components/offer-settings/offer-letter/offer-letter-header-actions';
 import {useOfferLetter} from '@settings/_lib/hooks/offer-letter/use-offer-letter';
-import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
+import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const OfferLetterList = (): React.ReactElement => {
 	const t = useTranslations('offer_letter');
@@ -71,12 +71,12 @@ export const OfferLetterList = (): React.ReactElement => {
 					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
-			<PreviewContentModal
+			<PreviewContent
 				previewTitle={t('preview')}
 				previewContent={selectedPreviewDoc?.content}
-				isPreviewModalContentOpened={isPreviewModalContentOpened}
-				closePreviewModalContent={closePreviewModalContent}
 				previewDocName={selectedPreviewDoc?.name}
+				modalOpened={isPreviewModalContentOpened}
+				closeModal={closePreviewModalContent}
 			/>
 		</>
 	);

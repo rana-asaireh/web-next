@@ -39,14 +39,6 @@ export const getBackButtonSchema = ({t}: {t: (_key: string) => string}): IKbButt
 		variant: 'light'
 	};
 };
-export const getPreviewButtonSchema = ({t, disabled}: {t: (_key: string) => string; disabled: boolean}): IKbButton => {
-	return {
-		label: t('preview'),
-		fullWidth: false,
-		disabled,
-		variant: 'light'
-	};
-};
 
 export const getSubmitButtonSchema = ({
 	submitLabel,

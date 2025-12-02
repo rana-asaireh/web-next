@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, {ReactNode, useEffect} from 'react';
 import {Box, Text} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
@@ -6,32 +6,46 @@ import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {KbButton} from '@bloovo/web-core/ui';
 
-export const PreviewContentModal = ({
+export const PreviewContent = ({
 	previewTitle,
 	previewContent = '',
 	previewDocName = '',
-	disabled
+	disabled,
+	withButton,
+	modalOpened = false,
+	closeModal
 }: {
 	previewTitle: string;
 	previewContent?: string;
 	previewDocName?: string;
-	disabled: boolean;
+	disabled?: boolean;
+	withButton?: boolean;
+	modalOpened?: boolean;
+	closeModal?: () => void;
 }): ReactNode => {
 	const t = useTranslations('offer_letter');
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
-		useDisclosure(false);
+		useDisclosure(modalOpened);
+
+	useEffect(() => {
+		if (modalOpened) {
+			openPreviewModalContent();
+		}
+	}, [closeModal, closePreviewModalContent, modalOpened, openPreviewModalContent]);
 
 	return (
 		<>
-			<KbButton
-				schema={{
-					label: t('preview'),
-					fullWidth: false,
-					disabled,
-					variant: 'light'
-				}}
-				onClick={openPreviewModalContent}
-			/>
+			{withButton && (
+				<KbButton
+					schema={{
+						label: t('preview'),
+						fullWidth: false,
+						disabled,
+						variant: 'light'
+					}}
+					onClick={openPreviewModalContent}
+				/>
+			)}
 			<KbModal
 				modalSchema={{
 					title: previewTitle,
@@ -40,10 +54,12 @@ export const PreviewContentModal = ({
 					size: 'xl',
 					closeLabel: t('close')
 				}}
-				onCloseModal={closePreviewModalContent}
+				onCloseModal={() => {
+					closePreviewModalContent();
+					closeModal?.();
+				}}
 				opened={isPreviewModalContentOpened}
 				setOpened={closePreviewModalContent}
-				allowedUserTypes={[]}
 			>
 				<Box bd={'1px solid misc.8'} bdrs={'md'} p={'md'}>
 					<Box h={'60px'} w={'140px'}>
