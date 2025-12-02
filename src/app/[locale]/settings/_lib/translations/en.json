@@ -1199,5 +1199,13 @@
 		"age": "Age",
 		"add_items": "Add Items",
 		"delete": "Delete"
+	},
+	"survey_builder":{
+		"create_survey_layout": "Create New Layout",
+		"update_survey_layout": "Update Layout",
+		"layout_name_of_layout":"Name Of Layout",
+		"layout_status_toggle_label":"Active",
+		"layout_list_of_variables":"List of Variables",
+		"layout_survey_layout_theme":"Survey Layout Themes"
 	}
 }

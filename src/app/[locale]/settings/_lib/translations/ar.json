@@ -1207,6 +1207,13 @@
     "age": "العمر",
     "add_items": "إضافة عناصر",
     "delete": "حذف"
-
-  }
+  },
+ "survey_builder":{
+		"create_survey_layout": "أضف تنسيق جديد",
+		"update_survey_layout": "تحديث التنسيق",
+		"layout_name_of_layout":"اسم التنسيق",
+		"layout_status_toggle_label":"نشط",
+		"layout_list_of_variables":"قائمة المتغيرات",
+		"layout_survey_layout_theme":"تنسيق تخطيط الاستبانة"
+	}
 }
