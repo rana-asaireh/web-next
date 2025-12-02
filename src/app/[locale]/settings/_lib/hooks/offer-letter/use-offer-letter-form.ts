@@ -26,7 +26,6 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 	if (!params.get('page')) params.append('page', '1');
 	if (!params.get('status')) params.append('status', 'active');
 	const queryString = params.toString();
-
 	const t = useTranslations('offer_letter');
 	const {data: variables} = useKbFetch<string[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_VARIABLES

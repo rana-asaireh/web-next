@@ -11,6 +11,14 @@ export interface ISalaryScaleUnit {
 	parent: string;
 	translations: ITranslations;
 	_id: string;
+	level: {
+		name: string;
+		_id: string;
+		units: string[];
+	};
+	levelLookupInfo: {
+		label: string;
+	}[];
 }
 export interface ISalaryScaleResponse {
 	salaryScaleData: ISalaryScaleItem[];

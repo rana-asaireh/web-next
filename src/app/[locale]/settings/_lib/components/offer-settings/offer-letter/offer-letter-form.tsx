@@ -29,8 +29,10 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useOfferLetterForm({id});
 	const t = useTranslations('offer_letter');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
-	const inputSchema = getOfferLetterFormSchema({t});
-	const methods = useZodForm<IOfferLetterFormValues>({inputSchema});
+	const mainOfferLetterInputsSchema = getOfferLetterFormSchema({t});
+	const nameInputSchema = mainOfferLetterInputsSchema[0];
+	const contentInputSchema = mainOfferLetterInputsSchema[1];
+	const methods = useZodForm<IOfferLetterFormValues>({inputSchema: mainOfferLetterInputsSchema});
 	const {name, content} = useWatch({control: methods.control});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
@@ -50,7 +52,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm" verticalSpacing="lg">
-							<KbInputsRenderer inputSchema={inputSchema[0]} />
+							<KbInputsRenderer inputSchema={nameInputSchema} />
 							<Flex gap={'md'} direction={'column'}>
 								<Typography>{t('list_of_variables')}</Typography>
 								<ScrollArea h="150px" type="auto" dir="horizontal" scrollbarSize="7px">
@@ -74,7 +76,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
 								<SalaryScaleLevels control={methods.control} />
 							</SimpleGrid>
-							<KbInputsRenderer inputSchema={inputSchema[1]} />
+							<KbInputsRenderer inputSchema={contentInputSchema} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />

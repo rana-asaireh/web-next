@@ -6,18 +6,7 @@ export interface IOffersLetterItem extends IKbListCardItem {
 	content: string;
 	name: string;
 	deleted?: boolean;
-	salary_scale_units: {
-		_id: string;
-		name: string;
-		level: {
-			name: string;
-			_id: string;
-			units: string[];
-		};
-		levelLookupInfo: {
-			label: string;
-		}[];
-	}[];
+	salary_scale_units: ISalaryScaleUnit[];
 }
 export interface IOffersLetterDoc extends IElasticResponse {
 	docs: IOffersLetterItem[];

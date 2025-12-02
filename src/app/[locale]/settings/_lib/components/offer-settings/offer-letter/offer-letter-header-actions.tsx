@@ -24,7 +24,7 @@ export const OfferLetterHeaderActions = ({
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch revalidateApiKey={OFFER_API_LINKS.OFFER_LETTERS_LIST} name={'status'} />
+				<DropdownStatusSearch revalidateApiKey={OFFER_API_LINKS.OFFER_LETTERS_LIST} name="status" />
 			</Box>
 			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
 				<Box

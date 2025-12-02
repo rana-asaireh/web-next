@@ -12,7 +12,6 @@ import PreviewContent from '@settings/_lib/components/offer-settings/preview-mod
 export const OfferCard = ({
 	item,
 	requiredPermissions,
-	allowedUserTypes = [],
 	t,
 	onClickDeleteButton,
 	onClickEditButton
@@ -28,7 +27,7 @@ export const OfferCard = ({
 		p: 0
 	};
 	const {src} = OfferLetter;
-	const subTitle = formatDate({dateString: item.created_at, locale});
+	const subTitle = String(formatDate({dateString: item.created_at, locale}));
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
 
@@ -73,7 +72,7 @@ export const OfferCard = ({
 						<Flex gap="xs" c="misc">
 							<Text c={'misc.4'}>{t('created_on')}</Text>
 							<KbTruncatedText
-								tooltipText={(subTitle as string) || ''}
+								tooltipText={subTitle || ''}
 								textSchema={{
 									size: 'sm',
 									mt: 2
@@ -90,7 +89,6 @@ export const OfferCard = ({
 						item={item}
 						itemTitle={itemTitle}
 						t={t}
-						allowedUserTypes={allowedUserTypes}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
 						onClickPreviewButton={openPreviewModalContent}

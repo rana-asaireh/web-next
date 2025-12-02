@@ -1,9 +1,7 @@
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
-
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
