@@ -1,7 +1,13 @@
 import {Card, Flex, GridCol, Grid, Skeleton, Stack, GridColProps, Box} from '@mantine/core';
 import React from 'react';
 
-export const OfferCardLoading = ({numberOfCards = 9, span = {xs: 12, sm: 6, md: 6, lg: 4}}: {numberOfCards?: number; span?: GridColProps['span']}): React.ReactNode => {
+export const OfferCardLoading = ({
+	numberOfCards = 9,
+	span = {xs: 12, sm: 6, md: 6, lg: 4}
+}: {
+	numberOfCards?: number;
+	span?: GridColProps['span'];
+}): React.ReactNode => {
 	return (
 		<Grid gutter="sm">
 			{[...Array(numberOfCards)].map((_, index) => (
