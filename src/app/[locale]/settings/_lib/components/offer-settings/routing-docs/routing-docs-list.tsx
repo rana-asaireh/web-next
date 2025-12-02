@@ -6,10 +6,10 @@ import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {RoutingDocsHeaderActions} from '@settings/_lib/components/offer-settings/routing-docs/routing-docs-header-actions';
 import {useRoutingDocs} from '@settings/_lib/hooks/routing-docs/use-routing-docs';
-import PreviewContentModal from '@settings/_lib/components/offer-settings/preview-content-modal';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
+import {PreviewContent} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const RoutingDocsList = (): React.ReactElement => {
 	const t = useTranslations('routing_docs');
@@ -36,11 +36,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 				page={page}
 				pages={totalPages}
 				totalDocs={totalDocs}
-				headerSecondaryChildren={
-					<RoutingDocsHeaderActions
-						onClickCreateButton={onClickCreateButton}
-					/>
-				}
+				headerSecondaryChildren={<RoutingDocsHeaderActions onClickCreateButton={onClickCreateButton} />}
 				error={documentError}
 				searchResetConfig={{
 					keepQueryParams: ['status', 'name'],
@@ -69,22 +65,18 @@ export const RoutingDocsList = (): React.ReactElement => {
 									deleted: !!doc.deleted
 								})
 							}
-							onClickEditButton={() =>
-								onClickEditButton({docId: doc._id})
-							}
-							onClickPreviewButton={() =>
-								onClickPreviewButton({doc})
-							}
+							onClickEditButton={() => onClickEditButton({docId: doc._id})}
+							onClickPreviewButton={() => onClickPreviewButton({doc})}
 						/>
 					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
-			<PreviewContentModal
+			<PreviewContent
 				previewTitle={t('preview')}
 				previewContent={selectedPreviewDoc?.content}
-				isPreviewModalContentOpened={isPreviewModalContentOpened}
-				closePreviewModalContent={closePreviewModalContent}
 				previewDocName={selectedPreviewDoc?.name}
+				modalOpened={isPreviewModalContentOpened}
+				closeModal={closePreviewModalContent}
 			/>
 		</>
 	);

@@ -1,28 +1,17 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {
-	IDynamicDocumentForm,
-	IVariablesItem
-} from '@settings/_lib/models/dynamic-documents-interface';
+import {IDynamicDocumentForm, IVariablesItem} from '@settings/_lib/models/dynamic-documents-interface';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
-import {
-	IRoutingDocItem,
-	IRoutingDocumentFormReturn
-} from '@settings/_lib/models/routing-docs.interface';
+import {IRoutingDocItem, IRoutingDocumentFormReturn} from '@settings/_lib/models/routing-docs.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {useDisclosure} from '@mantine/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError} from '@bloovo/web-core/hooks';
 
-export const useRoutingDocumentForm = ({
-	id
-}: {
-	id?: string;
-}): IRoutingDocumentFormReturn => {
+export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFormReturn => {
 	const isUpdateMode = !!id;
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 	const router = useRouter();
@@ -34,10 +23,6 @@ export const useRoutingDocumentForm = ({
 	const queryString = params.toString();
 
 	const t = useTranslations('routing_docs');
-	const [
-		isPreviewModalContentOpened,
-		{open: openPreviewModalContent, close: closePreviewModalContent}
-	] = useDisclosure(false);
 	const {data: variables} = useKbFetch<string[]>({
 		url: OFFER_API_LINKS.ROUTING_DOCS_VARIABLES
 	});
@@ -51,25 +36,13 @@ export const useRoutingDocumentForm = ({
 
 	const routingDocumentActions = ({id}: {id?: string}) => {
 		return {
-			create: async ({
-				name,
-				content
-			}: {
-				name: string;
-				content: string;
-			}) => {
+			create: async ({name, content}: {name: string; content: string}) => {
 				await kbFetch(OFFER_API_LINKS.ROUTING_DOCS_CREATE, {
 					method: 'POST',
 					payload: {name, content}
 				});
 			},
-			update: async ({
-				name,
-				content
-			}: {
-				name: string;
-				content: string;
-			}) => {
+			update: async ({name, content}: {name: string; content: string}) => {
 				await kbFetch(OFFER_API_LINKS.ROUTING_DOCS_UPDATE({id}), {
 					method: 'PUT',
 					payload: {name, content}
@@ -88,11 +61,7 @@ export const useRoutingDocumentForm = ({
 			await actions[actionType]({name, content});
 
 			showSuccessToast({
-				message: t(
-					isUpdateMode
-						? 'doc_updated_successfully'
-						: 'doc_created_successfully'
-				)
+				message: t(isUpdateMode ? 'doc_updated_successfully' : 'doc_created_successfully')
 			});
 			router.push(
 				getRouteWithLocale({
@@ -100,9 +69,7 @@ export const useRoutingDocumentForm = ({
 				})
 			);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					`${OFFER_API_LINKS.ROUTING_DOCS_LIST}${queryString}`
-				],
+				keysToRevalidate: [`${OFFER_API_LINKS.ROUTING_DOCS_LIST}${queryString}`],
 				revalidate: true
 			});
 		} catch (error) {
@@ -120,20 +87,12 @@ export const useRoutingDocumentForm = ({
 		);
 
 	return {
-		variables: [
-			...(offerLetterVariables?.map(({name}: {name: string}) => name) ||
-				[]),
-			...(variables || [])
-		],
-		isUpdateMode,
+		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
 		selectedDoc,
 		onSubmit,
 		isSubmitLoading,
 		submitLabel,
 		goBack,
-		isPreviewModalContentOpened,
-		closePreviewModalContent,
-		openPreviewModalContent,
 		error
 	};
 };

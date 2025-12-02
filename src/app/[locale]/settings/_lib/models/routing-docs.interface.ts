@@ -37,15 +37,11 @@ export interface IRoutingDocs {
 }
 export interface IRoutingDocumentFormReturn {
 	variables?: string[];
-	isUpdateMode: boolean;
+	selectedDoc?: IRoutingDocItem;
 	onSubmit: (values: IRoutingDocumentForm) => void;
 	isSubmitLoading: boolean;
 	submitLabel: string;
-	selectedDoc?: IRoutingDocItem;
 	goBack: () => void;
-	openPreviewModalContent: () => void;
-	closePreviewModalContent: () => void;
-	isPreviewModalContentOpened: boolean;
 	error: Errors | null;
 }
 export interface IRoutingDocumentForm {

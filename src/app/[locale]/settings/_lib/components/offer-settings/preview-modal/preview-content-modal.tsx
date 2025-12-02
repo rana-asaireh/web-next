@@ -23,7 +23,7 @@ export const PreviewContent = ({
 	modalOpened?: boolean;
 	closeModal?: () => void;
 }): ReactNode => {
-	const t = useTranslations('offer_letter');
+	const t = useTranslations('core');
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(modalOpened);
 
