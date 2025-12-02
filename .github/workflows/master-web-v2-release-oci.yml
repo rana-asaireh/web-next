@@ -115,16 +115,16 @@ jobs:
       # hyrdd-staging
     - name: Restart hyrdd-staging web deployment
       run: |
-        kubectl rollout restart deployment/web -n hyrdd
-        kubectl rollout status deployment/web -n hyrdd --timeout=500s
+        kubectl rollout restart deployment/web-core -n hyrdd
+        kubectl rollout status deployment/web-core -n hyrdd --timeout=500s
           
       # Verify deployment
     - name: Verify deployment
       run: |
         echo "=== Deployment Status ==="
-        kubectl get deployment web -n hyrdd -o wide
+        kubectl get deployment web-core -n hyrdd -o wide
         echo "=== Pods Status ==="
-        kubectl get pods -n hyrdd -l app=web
+        kubectl get pods -n hyrdd -l app=web-core
         echo "=== Recent Events ==="
         kubectl get events -n hyrdd --sort-by='.lastTimestamp' | tail -10
 
