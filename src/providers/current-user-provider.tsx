@@ -1,6 +1,6 @@
 'use client';
 
-import {createContext, JSX, useContext, useEffect, useState} from 'react';
+import {createContext, JSX, useContext, useEffect} from 'react';
 import {usePathname} from 'next/navigation';
 import {IUserLightData, IUserFullData} from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
