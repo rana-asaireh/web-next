@@ -23,7 +23,7 @@ export const PreviewContent = ({
 	modalOpened?: boolean;
 	closeModal?: () => void;
 }): ReactNode => {
-	const t = useTranslations('offer_letter');
+	const t = useTranslations('core');
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(modalOpened);
 
@@ -61,11 +61,11 @@ export const PreviewContent = ({
 				opened={isPreviewModalContentOpened}
 				setOpened={closePreviewModalContent}
 			>
-				<Box bd={'1px solid misc.8'} bdrs={'md'} p={'md'}>
-					<Box h={'60px'} w={'140px'}>
+				<Box bd="1px solid misc.8" bdrs="md" p="md">
+					<Box h="60px" w="140px">
 						<KbLogo />
 					</Box>
-					<Text ta="center" size="md" fz={'md'} c="black" fw={500}>
+					<Text ta="center" size="md" fz="md" c="black" fw={500}>
 						{previewDocName}
 					</Text>
 					<Box dangerouslySetInnerHTML={{__html: previewContent}}></Box>
