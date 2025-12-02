@@ -2,9 +2,9 @@
 
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {FormProvider} from 'react-hook-form';
+import {FormProvider, useWatch} from 'react-hook-form';
 import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
-import {IKbOption, InputSchema, KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -15,7 +15,6 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useOfferLetterForm} from '@settings/_lib/hooks/offer-letter/use-offer-letter-form';
 import {
 	getBackButtonSchema,
-	getLevelsFormSchema,
 	getOfferLetterFormSchema,
 	getSubmitButtonSchema
 } from '@settings/_lib/utils/offer-settings/offer-letter-form-schema';
@@ -24,18 +23,18 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {transformOfferItemData} from '@settings/_lib/utils/offer-settings/offer-letter';
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
+import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salaryScaleLevels';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
-	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, salaryScaleData, error} =
-		useOfferLetterForm({id});
+	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useOfferLetterForm({id});
 	const t = useTranslations('offer_letter');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getOfferLetterFormSchema({t});
-	const inputLevelsSchema = getLevelsFormSchema({t});
 	const methods = useZodForm<IOfferLetterFormValues>({inputSchema});
-	const {name, content} = methods.watch();
+	const {name, content} = useWatch({control: methods.control});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
+
 	useEffect(() => {
 		if (selectedDoc) {
 			const data = transformOfferItemData(selectedDoc);
@@ -73,31 +72,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 							</Flex>
 							<Divider />
 							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								{salaryScaleData?.map((scale, index) => (
-									<KbInputsRenderer
-										key={`${scale._id}-${scale.name}`}
-										inputSchema={
-											{
-												...inputLevelsSchema,
-												options: (): IKbOption[] => {
-													return scale.units?.map(({name, _id}) => ({
-														label: name,
-														value: _id,
-														id: _id
-													}));
-												},
-												name: scale.name,
-												label: scale.name,
-												disabled:
-													index == 0
-														? false
-														: methods.watch(`${salaryScaleData[index - 1]?.name}`) ===
-																undefined ||
-															methods.watch(`${salaryScaleData[index - 1]?.name}`) === ''
-											} as InputSchema
-										}
-									/>
-								))}
+								<SalaryScaleLevels control={methods.control} />
 							</SimpleGrid>
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
 						</SimpleGrid>
