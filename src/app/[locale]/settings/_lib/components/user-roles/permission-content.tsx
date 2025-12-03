@@ -57,6 +57,9 @@ export const PermissionContent = ({
 																			'capitalize'
 																	}
 																}}
+																textSchema={{
+																	fw: 600
+																}}
 															>
 																{t(
 																	group.groupName ||
@@ -67,8 +70,7 @@ export const PermissionContent = ({
 													)
 												}
 											],
-											size: 'xs',
-											isMainOption: true
+											size: 'xs'
 										}}
 										value={
 											group.isAllSelected
@@ -106,6 +108,9 @@ export const PermissionContent = ({
 																		textTransform:
 																			'capitalize'
 																	}
+																}}
+																textSchema={{
+																	fz: 'sm'
 																}}
 															>
 																{t(name || '')}
