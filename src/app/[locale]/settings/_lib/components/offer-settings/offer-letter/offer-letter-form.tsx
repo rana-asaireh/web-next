@@ -2,7 +2,7 @@
 
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {Control, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -20,7 +20,6 @@ import {
 } from '@settings/_lib/utils/offer-settings/offer-letter-form-schema';
 import {IOfferLetterFormValues} from '@settings/_lib/models/offer-letter.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {transformOfferItemData} from '@settings/_lib/utils/offer-settings/offer-letter';
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
 import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
@@ -38,12 +37,15 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 
 	useEffect(() => {
 		if (selectedDoc) {
-			const data = transformOfferItemData(selectedDoc);
-			prepareFormData(data, local, '');
-			methods.reset(data);
-			methods.clearErrors();
+			const defaultValues = {
+				name: selectedDoc.name,
+				content: selectedDoc.content,
+				...Object.fromEntries(selectedDoc.salary_scale_units.map((unit) => [unit.level.name, unit._id]))
+			};
+			prepareFormData(defaultValues, local, '');
+			methods.reset(defaultValues);
 		}
-	}, [selectedDoc, local, methods]);
+	}, [selectedDoc, local]);
 
 	return (
 		<KbListPrimaryCard>
@@ -72,7 +74,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 						</Flex>
 						<Divider />
 						<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-							<SalaryScaleLevels control={methods.control as unknown as Control} />
+							<SalaryScaleLevels />
 						</SimpleGrid>
 						<KbInputsRenderer inputSchema={contentInputSchema} />
 					</SimpleGrid>

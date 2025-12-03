@@ -44,7 +44,7 @@ export const OfferCard = ({
 					<Box w="100%" h="100%" mih="max-content">
 						<KbImage
 							schema={{
-								src: OfferLetter.src,
+								src: OfferLetter,
 								radius: 'md',
 								fit: 'contain',
 								alt: itemTitle || 'item-image',

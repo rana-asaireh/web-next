@@ -1,7 +1,7 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {Control, useWatch} from 'react-hook-form';
+import {useFormContext, useWatch} from 'react-hook-form';
 
 /**
  * Fetches salary scale levels and exposes a helper that determines
@@ -11,14 +11,11 @@ import {Control, useWatch} from 'react-hook-form';
  * This ensures sequential salary scale entry (e.g., you cannot fill level 3
  * before level 2 is filled).
  */
-export const useSalaryScaleLevels = ({
-	control
-}: {
-	control: Control;
-}): {
+export const useSalaryScaleLevels = (): {
 	salaryScaleData?: ISalaryScaleItem[];
 	isScaleLevelFieldDisabled: (params: {index: number}) => boolean;
 } => {
+	const {control} = useFormContext();
 	// Fetch salary scale levels data
 	const {data: salaryScaleData} = useKbFetch<ISalaryScaleItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
