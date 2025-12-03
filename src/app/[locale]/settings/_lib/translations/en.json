@@ -1213,6 +1213,8 @@
 		"delete_title":"Delete",
 		"delete_content":"Are you sure you want to delete this layout?",
 		"layout_delete_success_message":"Survey layout deleted successfully",
-		"layout_restore_success_message":"Survey layout restored successfully"
+		"layout_restore_success_message":"Survey layout restored successfully",
+		"survey_layout_updated_successfully":"Survey layout updated successfully",
+		"survey_layout_created_successfully":"Survey layout created successfully"
 	}
 }

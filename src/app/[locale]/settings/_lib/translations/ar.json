@@ -1221,6 +1221,8 @@
 		"delete_title":"حذف",
 		"delete_content":"هل أنت متأكد أنك تريد حذف هذا التنسيق؟",
 		"layout_delete_success_message":"تم حذف تخطيط الاستبيان بنجاح",
-		"layout_restore_success_message":"تم استرجاع تخطيط الاستبيان بنجاح"
+		"layout_restore_success_message":"تم استرجاع تخطيط الاستبيان بنجاح",
+		"survey_layout_updated_successfully":"تم تعديل تخطيط الاستبيان بنجاح",
+		"survey_layout_created_successfully":"تم انشاء تخطيط الاستبيان بنجاح"
 	}
 }
