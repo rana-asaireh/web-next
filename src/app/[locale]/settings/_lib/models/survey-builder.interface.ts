@@ -1,5 +1,5 @@
 import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
-import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 
 export interface ISurveyBuilderLayout {
 	active: boolean;
@@ -20,6 +20,7 @@ export interface ISurveyBuilderLayoutList extends IElasticResponse {
 
 export interface IUseSurveyBuilderLayoutsActionsReturn {
 	onClickCreateButton: () => void;
-	onClickDeleteButton: ({item}: {item: ISurveyBuilderLayout}) => void;
-	onClickEditButton: ({item}: {item: ISurveyBuilderLayout}) => void;
+	onClickDeleteButton: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
+	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
+	isLoading: boolean;
 }
