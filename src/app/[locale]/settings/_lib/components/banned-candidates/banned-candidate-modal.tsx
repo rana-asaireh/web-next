@@ -8,8 +8,15 @@ import {Grid, GridCol} from '@mantine/core';
 import {useBannedCandidateForm} from '@settings/_lib/hooks/banned-candidates/use-banned-candidate-form';
 import {IBannedCandidateModalProps} from '@settings/_lib/models/banned-candidates-interface';
 
-export const BannedCandidateModal = ({isModalOpened, closeModal, initialValues}: IBannedCandidateModalProps): React.ReactElement => {
-	const {methods, inputSchema, title, isSubmitting, submitLabel, onSubmit} = useBannedCandidateForm({initialValues, closeModal});
+export const BannedCandidateModal = ({
+	isModalOpened,
+	closeModal,
+	initialValues
+}: IBannedCandidateModalProps): React.ReactElement => {
+	const {methods, inputSchema, title, isSubmitting, submitLabel, onSubmit} = useBannedCandidateForm({
+		initialValues,
+		closeModal
+	});
 
 	return (
 		<KbModal

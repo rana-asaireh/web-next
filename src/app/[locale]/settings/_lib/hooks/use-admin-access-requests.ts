@@ -4,7 +4,13 @@ import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ADMIN_ACCESS_REQUESTS_API} from '../constants/api';
-import {AccessRequestStatusEnum, IAdminAccessRequestItem, IAdminAccessRequestList, IAdminAccessRequestsReturn, IUpdateStatus} from '../models/admin-access-requests.interface';
+import {
+	AccessRequestStatusEnum,
+	IAdminAccessRequestItem,
+	IAdminAccessRequestList,
+	IAdminAccessRequestsReturn,
+	IUpdateStatus
+} from '../models/admin-access-requests.interface';
 import {generateAccessRequestStatusList} from '@settings/_lib/utils/access-request';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
