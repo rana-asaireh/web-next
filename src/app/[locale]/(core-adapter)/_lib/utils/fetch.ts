@@ -34,6 +34,7 @@ export const fetchServerApi = async <T>({
 	const response = await fetch(fetchUrl, baseOptions);
 	const data = await response?.json();
 
+	//Handle error responses
 	if (!response.ok) {
 		const errorData = {
 			...data,
