@@ -240,6 +240,14 @@ export const SORTING_CRITERIA_API_LINKS = {
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
 };
 export const OFFER_API_LINKS = {
+	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
+	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
+	ROUTING_DOCS_CREATE: '/routing-docs',
+	ROUTING_DOCS_UPDATE: ({id}: {id?: string}): string => `/routing-docs/${id}`,
+	DELETE_ROUTING_DOC: ({docId, deleted}: {docId: string; deleted?: boolean}): string =>
+		`/routing-docs/${docId}?_restore=${deleted}`,
+	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
+	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
 	OFFER_LETTERS_LIST: '/offer-letters?limit=12&sort=created_at:desc&',
 	OFFER_LETTERS_UPDATE: ({id}: {id?: string}): string => `/offer-letters/${id}`,
 	OFFER_LETTERS_DELETE: ({docId, deleted}: {docId: string; deleted: boolean}): string =>
