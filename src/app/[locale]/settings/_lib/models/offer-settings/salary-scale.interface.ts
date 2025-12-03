@@ -1,11 +1,12 @@
 import {ITranslations} from '@bloovo/web-core/ui';
 
 export interface ISalaryScaleItem {
+	_id: string;
 	name: string;
 	order: number;
 	units: ISalaryScaleUnit[];
-	_id: string;
 }
+
 export interface ISalaryScaleUnit {
 	name: string;
 	parent: string;
@@ -19,7 +20,4 @@ export interface ISalaryScaleUnit {
 	levelLookupInfo: {
 		label: string;
 	}[];
-}
-export interface ISalaryScaleResponse {
-	salaryScaleData: ISalaryScaleItem[];
 }

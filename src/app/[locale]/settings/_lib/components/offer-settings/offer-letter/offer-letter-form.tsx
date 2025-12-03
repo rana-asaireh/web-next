@@ -2,7 +2,7 @@
 
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {FormProvider, useWatch} from 'react-hook-form';
+import {Control, FormProvider, useWatch} from 'react-hook-form';
 import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -23,7 +23,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {transformOfferItemData} from '@settings/_lib/utils/offer-settings/offer-letter';
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
-import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salaryScaleLevels';
+import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useOfferLetterForm({id});
@@ -74,7 +74,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 							</Flex>
 							<Divider />
 							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								<SalaryScaleLevels control={methods.control} />
+								<SalaryScaleLevels control={methods.control as unknown as Control} />
 							</SimpleGrid>
 							<KbInputsRenderer inputSchema={contentInputSchema} />
 						</SimpleGrid>
