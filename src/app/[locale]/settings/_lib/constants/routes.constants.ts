@@ -112,7 +112,10 @@ export const OFFER_SETTINGS_ROUTES = {
 	// TODO:: TO BE REMOVED (OLD)
 	OFFER_LETTERS: '/settings/offer-letters/list',
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
-	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]'
 };
 
 export const EXTRA_FIELDS_ROUTES = {

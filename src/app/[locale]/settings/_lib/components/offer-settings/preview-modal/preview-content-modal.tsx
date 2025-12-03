@@ -23,8 +23,7 @@ export const PreviewContentModal = ({
 				title: t('preview'),
 				closeIcon: true,
 				type: 'info',
-				size: 'xl',
-				closeLabel: t('close')
+				size: 'xl'
 			}}
 			onCloseModal={closePreviewModalContent}
 			opened={isPreviewModalContentOpened}

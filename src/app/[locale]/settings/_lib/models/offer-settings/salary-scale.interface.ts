@@ -6,13 +6,18 @@ export interface ISalaryScaleItem {
 	order: number;
 	units: ISalaryScaleUnit[];
 }
+
 export interface ISalaryScaleUnit {
-	_id: string;
 	name: string;
 	parent: string;
 	translations: ITranslations;
-}
-
-export interface ISalaryScaleData {
-	[key: string]: string;
+	_id: string;
+	level: {
+		name: string;
+		_id: string;
+		units: string[];
+	};
+	levelLookupInfo: {
+		label: string;
+	}[];
 }

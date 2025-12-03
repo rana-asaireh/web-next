@@ -8,6 +8,8 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canViewOfferSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [
 			USER_PERMISSIONS.OFFER_LETTER_LIST,
+			USER_PERMISSIONS.OFFER_LETTER_UPDATE,
+			USER_PERMISSIONS.OFFER_LETTER_CREATE,
 			USER_PERMISSIONS.OFFER_REQUISITION_CREATE,
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
 			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
@@ -17,8 +19,23 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			USER_PERMISSIONS.ROUTING_DOC_LIST
 		]
 	}),
-	canViewOfferLetterSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST]
+
+	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
+	}),
+	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
+	}),
+	canDeleteOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
 	}),
 
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
@@ -45,6 +62,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canDeleteRoutingDocs: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_DELETE]
 	}),
+
 	canViewRoutingDocsSettingsPage: ({
 		user,
 		websiteSettings

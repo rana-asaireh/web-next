@@ -26,7 +26,7 @@ export const OfferCard = ({
 		withBorder: true,
 		p: 0
 	};
-	const subTitle = formatDate({dateString: item.created_at, locale});
+	const subTitle = String(formatDate({dateString: item.created_at, locale}));
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
 
@@ -34,13 +34,13 @@ export const OfferCard = ({
 		<KbListPrimaryCard schema={primaryCardSchema}>
 			<Flex
 				direction="column"
-				justify={OfferLetter?.src ? 'space-between' : 'center'}
-				align={OfferLetter?.src ? 'space-between' : 'center'}
+				justify={OfferLetter.src ? 'space-between' : 'center'}
+				align={OfferLetter.src ? 'space-between' : 'center'}
 				w="100%"
 				h="100%"
 				gap="sm"
 			>
-				{OfferLetter?.src && (
+				{OfferLetter.src && (
 					<Box w="100%" h="100%" mih="max-content">
 						<KbImage
 							schema={{
@@ -71,7 +71,7 @@ export const OfferCard = ({
 						<Flex gap="xs" c="misc">
 							<Text c={'misc.4'}>{t('created_on')}</Text>
 							<KbTruncatedText
-								tooltipText={(subTitle as string) || ''}
+								tooltipText={subTitle || ''}
 								textSchema={{
 									size: 'sm',
 									mt: 2
