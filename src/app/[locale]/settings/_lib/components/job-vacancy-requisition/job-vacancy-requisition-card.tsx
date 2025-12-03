@@ -6,12 +6,21 @@ import {REQUISITION_SETTINGS_STRUCTURE_TYPE} from '@settings/_lib/constants/cons
 import useJobVacancyRequisitionApprovers from '@settings/_lib/hooks/job-vacancy-requisition/use-job-vacancy-requisition-approvers';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-const JobVacancyRequisitionCard = ({item, onClick}: {item: {translationKey: string; jobVacancyRequisitionType: string}; onClick: () => void}): ReactNode => {
+const JobVacancyRequisitionCard = ({
+	item,
+	onClick
+}: {
+	item: {translationKey: string; jobVacancyRequisitionType: string};
+	onClick: () => void;
+}): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
 	const {translationKey, jobVacancyRequisitionType} = item;
-	const isOrgStructureJobVacancyRequisition = jobVacancyRequisitionType === REQUISITION_SETTINGS_STRUCTURE_TYPE[0].jobVacancyRequisitionType;
+	const isOrgStructureJobVacancyRequisition =
+		jobVacancyRequisitionType === REQUISITION_SETTINGS_STRUCTURE_TYPE[0].jobVacancyRequisitionType;
 	const {isOrgStructure} = useJobVacancyRequisitionApprovers();
-	const shouldHighlightBorder = (isOrgStructure && isOrgStructureJobVacancyRequisition) || (!isOrgStructure && !isOrgStructureJobVacancyRequisition);
+	const shouldHighlightBorder =
+		(isOrgStructure && isOrgStructureJobVacancyRequisition) ||
+		(!isOrgStructure && !isOrgStructureJobVacancyRequisition);
 
 	return (
 		<Card

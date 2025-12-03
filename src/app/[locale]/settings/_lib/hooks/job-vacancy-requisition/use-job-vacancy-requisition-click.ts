@@ -21,7 +21,8 @@ export const useJobVacancyRequisitionClick = ({t}: {t: ITranslateFunction}): IUs
 
 	const handleCardClick = useCallback(
 		({type}: {type: JobVacancyRequisitionStructureType}) => {
-			const isJobVacancyRequisitionFixedType = type === REQUISITION_SETTINGS_STRUCTURE_TYPE[1].jobVacancyRequisitionType;
+			const isJobVacancyRequisitionFixedType =
+				type === REQUISITION_SETTINGS_STRUCTURE_TYPE[1].jobVacancyRequisitionType;
 
 			if (isJobVacancyRequisitionFixedType) {
 				// fixed based → navigate directly

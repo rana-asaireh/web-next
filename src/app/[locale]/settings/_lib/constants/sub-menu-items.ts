@@ -31,25 +31,46 @@ import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '../permissions/settings.organi
 import {SETTINGS_BUILDER_PERMISSIONS} from '../permissions/settings.builder.permissions';
 import {SETTINGS_REMINDERS_PERMISSIONS} from '@settings/_lib/permissions/settings.reminders.permissions';
 import {BRANDING_THEME_PERMISSIONS} from '../permissions/settings.branding-theme.permissions';
-import {JOB_POST_LOOKUPS_ROUTES, JOB_SEEKER_LOOKUPS_ROUTES, LOOKUPS_VALUES_ROUTES, MULTI_EMPLOYER_LOOKUPS_ROUTES} from './lookups.routes.contstants';
+import {
+	JOB_POST_LOOKUPS_ROUTES,
+	JOB_SEEKER_LOOKUPS_ROUTES,
+	LOOKUPS_VALUES_ROUTES,
+	MULTI_EMPLOYER_LOOKUPS_ROUTES
+} from './lookups.routes.contstants';
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 
-export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITranslateFunction; user?: IUserFullData; websiteSettings?: IWebsiteSettings}): INavItem[] => {
+export const getSettingsSideMenuLinks = ({
+	t,
+	user,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	user?: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => {
 	if (!user) return [];
 
 	return [
 		{
 			label: t('user_roles'),
 			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
-			routesToActivate: [SETTINGS_ROUTES.USER_ROLES, SETTINGS_ROUTES.USER_ROLES_CREATE, SETTINGS_ROUTES.USER_ROLES_UPDATE],
+			routesToActivate: [
+				SETTINGS_ROUTES.USER_ROLES,
+				SETTINGS_ROUTES.USER_ROLES_CREATE,
+				SETTINGS_ROUTES.USER_ROLES_UPDATE
+			],
 			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 		},
 		{
 			label: t('users'),
-			routesToActivate: [USERS_SETTINGS_ROUTES.USERS, USERS_SETTINGS_ROUTES.GRANTED_USERS, USERS_SETTINGS_ROUTES.USERS_GROUP, USERS_SETTINGS_ROUTES.USERS_LIST],
+			routesToActivate: [
+				USERS_SETTINGS_ROUTES.USERS,
+				USERS_SETTINGS_ROUTES.GRANTED_USERS,
+				USERS_SETTINGS_ROUTES.USERS_GROUP
+			],
 			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
 				user,
 				websiteSettings
@@ -279,7 +300,11 @@ export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITransl
 			route: getRouteWithLocale({
 				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
 			}),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST, ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE, DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE],
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
+				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
+			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
@@ -370,7 +395,11 @@ export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITransl
 			route: getRouteWithLocale({
 				route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
 			}),
-			routesToActivate: [VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT, VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA, VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA],
+			routesToActivate: [
+				VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA,
+				VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA
+			],
 			...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails()
 		},
 		{
@@ -453,7 +482,13 @@ export const getSettingsSideMenuLinks = ({t, user, websiteSettings}: {t: ITransl
 	];
 };
 
-export const getSettingsJobSeekerDropdownRoutes = ({t, websiteSettings}: {t: ITranslateFunction; websiteSettings?: IWebsiteSettings}): INavItem[] => [
+export const getSettingsJobSeekerDropdownRoutes = ({
+	t,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => [
 	{
 		label: t('sectors'),
 		route: getRouteWithLocale({route: JOB_SEEKER_LOOKUPS_ROUTES.SECTORS}),
@@ -586,7 +621,13 @@ export const getSettingsJobSeekerDropdownRoutes = ({t, websiteSettings}: {t: ITr
 	}
 ];
 
-export const getSettingsJobPostDropdownRoutes = ({t, websiteSettings}: {t: ITranslateFunction; websiteSettings?: IWebsiteSettings}): INavItem[] => [
+export const getSettingsJobPostDropdownRoutes = ({
+	t,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => [
 	{
 		label: t('company'),
 		route: getRouteWithLocale({

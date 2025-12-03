@@ -66,7 +66,11 @@ const DefaultAddLookupsItemFormModal = ({
 				onSubmitClick={methods.handleSubmit(handleAddLookupItem, handleFormErrors)}
 				allowedUserTypes={[]}
 			>
-				<DefaultLookupsSubmitForm schemaForm={schemaForm} SubmitLookupFormComponent={SubmitLookupFormComponent} error={error} />
+				<DefaultLookupsSubmitForm
+					schemaForm={schemaForm}
+					SubmitLookupFormComponent={SubmitLookupFormComponent}
+					error={error}
+				/>
 			</KbModal>
 		</FormProvider>
 	);

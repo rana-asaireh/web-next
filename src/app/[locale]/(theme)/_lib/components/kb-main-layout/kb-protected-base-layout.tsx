@@ -41,7 +41,12 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 	const {settings} = useWebsiteSettings();
 	const {enable_expired_system = false, system_remaining_days} = settings || {};
 
-	const shouldShowSystemExpirationDateBanner = user && isAdmin({userType: user.type}) && enable_expired_system && system_remaining_days && system_remaining_days <= 14;
+	const shouldShowSystemExpirationDateBanner =
+		user &&
+		isAdmin({userType: user.type}) &&
+		enable_expired_system &&
+		system_remaining_days &&
+		system_remaining_days <= 14;
 
 	const navbarConfiguration = {
 		width: 84,
@@ -53,26 +58,44 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 
 	return (
 		<>
-			<AppShell bg={LAYOUT_COLORS.BODY_BG} header={{height: HEADER_HEIGHT + bannersHeight}} navbar={navbarConfiguration} transitionDuration={500} transitionTimingFunction="ease-in-out">
+			<AppShell
+				bg={LAYOUT_COLORS.BODY_BG}
+				header={{height: HEADER_HEIGHT + bannersHeight}}
+				navbar={navbarConfiguration}
+				transitionDuration={500}
+				transitionTimingFunction="ease-in-out"
+			>
 				<AppShell.Header>
 					<Box ref={bannersRef}>
 						<KbMaintenanceBanner />
 						{<KbTestingModeBanner />}
-						{shouldShowSystemExpirationDateBanner && <KbSystemBanner remainingDays={system_remaining_days} />}
+						{shouldShowSystemExpirationDateBanner && (
+							<KbSystemBanner remainingDays={system_remaining_days} />
+						)}
 					</Box>
 					<Container fluid>
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>
 				</AppShell.Header>
 				<AppShell.Navbar w="84" zIndex={1}>
-					<KbMainSideNavigationLinks isNavbarOpened={isNavbarOpened} navList={sideNavList} subItems={subItems} />
+					<KbMainSideNavigationLinks
+						isNavbarOpened={isNavbarOpened}
+						navList={sideNavList}
+						subItems={subItems}
+					/>
 				</AppShell.Navbar>
 				<AppShell.Main bg="body">
 					<Container fluid m="0" p="md">
 						{children}
 					</Container>
 				</AppShell.Main>
-				<AppShell.Footer py={{base: 'xs', md: 'md', lg: 'lg'}} px={{base: 'xs', md: 'md'}} zIndex={2} bd="none" pos="relative">
+				<AppShell.Footer
+					py={{base: 'xs', md: 'md', lg: 'lg'}}
+					px={{base: 'xs', md: 'md'}}
+					zIndex={2}
+					bd="none"
+					pos="relative"
+				>
 					<KbMainFooter />
 				</AppShell.Footer>
 			</AppShell>

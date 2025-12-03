@@ -1,7 +1,12 @@
 import {useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {USERS_GROUP_APIS} from '@users/_lib/constants/apis';
-import {IUserGroupList, IUserGroup, IUserGroupModalState, IUsersGroupListReturn} from '@users/_lib/models/users-group/users-group.interface';
+import {
+	IUserGroupList,
+	IUserGroup,
+	IUserGroupModalState,
+	IUsersGroupListReturn
+} from '@users/_lib/models/users-group/users-group.interface';
 
 const useUsersGroupList = ({queryString}: {queryString?: string}): IUsersGroupListReturn => {
 	const {data: usersGroupList, isLoading: isLoadingUsersGroup} = useKbFetch<IUserGroupList>({

@@ -12,9 +12,10 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 const UpdateRolePage = (): ReactNode => {
 	const {id} = useParams();
 	const t = useTranslations('user_roles_settings');
-	const {form, getPermissionCategories, getGroupedPermissions, isLoading, role, isSubmitDisabled, handleSubmit} = usePermissionsForm({
-		id: id as string
-	});
+	const {form, getPermissionCategories, getGroupedPermissions, isLoading, role, isSubmitDisabled, handleSubmit} =
+		usePermissionsForm({
+			id: id as string
+		});
 
 	const backRoute = getRouteWithLocale({
 		route: SETTINGS_ROUTES.USER_ROLES

@@ -1,4 +1,9 @@
-import {IPermission, IGroupViewModel, IUsePermissionContentOptions, IUsePermissionContentResult} from '@settings/_lib/models/permissions.interface';
+import {
+	IPermission,
+	IGroupViewModel,
+	IUsePermissionContentOptions,
+	IUsePermissionContentResult
+} from '@settings/_lib/models/permissions.interface';
 
 /**
  * Derives render-ready permission group view models and bulk toggle handlers.
@@ -38,7 +43,11 @@ import {IPermission, IGroupViewModel, IUsePermissionContentOptions, IUsePermissi
  * // Render groups and wire up group.onToggleGroup()
  * ```
  */
-export const usePermissionContent = ({getGroupedPermissions, selectedPermissions, onChangeSelected}: IUsePermissionContentOptions): IUsePermissionContentResult => {
+export const usePermissionContent = ({
+	getGroupedPermissions,
+	selectedPermissions,
+	onChangeSelected
+}: IUsePermissionContentOptions): IUsePermissionContentResult => {
 	/**
 	 * Returns true if every id in `groupPermissionIds` exists in `selectedPermissions`.
 	 */
@@ -51,7 +60,13 @@ export const usePermissionContent = ({getGroupedPermissions, selectedPermissions
 	 * When all are selected, it removes them; otherwise it adds them all.
 	 * Emits the updated ids via `onChangeSelected`.
 	 */
-	const onToggleGroup = ({groupPermissionIds, isAllSelected}: {groupPermissionIds: string[]; isAllSelected: boolean}) => {
+	const onToggleGroup = ({
+		groupPermissionIds,
+		isAllSelected
+	}: {
+		groupPermissionIds: string[];
+		isAllSelected: boolean;
+	}) => {
 		const currentSelected = new Set(selectedPermissions ?? []);
 
 		if (isAllSelected) {

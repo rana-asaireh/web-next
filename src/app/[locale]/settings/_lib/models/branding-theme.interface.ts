@@ -14,11 +14,14 @@ export interface ILogoAndThemeFormValues {
 export interface ILogoAndThemeFormProps {
 	inputSchema: InputSchema[];
 	isDefaultLanguage?: boolean;
+	onFileUploadStart?: ({key}: {key: string}) => void;
+	onFileUploadEnd?: ({key}: {key: string}) => void;
 }
 
 export interface IUseLogoAndTheme {
 	settings: IWebsiteSettings | undefined;
 	isSubmitting: boolean;
+	isUploading: boolean;
 	methods: UseFormReturn<FieldValues>;
 	languages: ILanguage[];
 	defaultLanguage?: ILanguage;

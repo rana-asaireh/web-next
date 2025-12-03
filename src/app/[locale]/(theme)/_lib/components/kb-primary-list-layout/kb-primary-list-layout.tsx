@@ -91,12 +91,21 @@ const KbPrimaryListLayout = ({
 		searchParams: searchParamsUrl
 	});
 
-	const contentLoadingComponent = contentLoading || <KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />;
+	const contentLoadingComponent = contentLoading || (
+		<KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />
+	);
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
 	if (isLoading && !totalDocs) {
-		return <KbPrimaryListPageLoading numberOfCards={numberOfCards} numberOfRightActions={numberOfRightActions} contentLoading={contentLoading} cardSpan={span} />;
+		return (
+			<KbPrimaryListPageLoading
+				numberOfCards={numberOfCards}
+				numberOfRightActions={numberOfRightActions}
+				contentLoading={contentLoading}
+				cardSpan={span}
+			/>
+		);
 	}
 
 	return (
@@ -111,7 +120,9 @@ const KbPrimaryListLayout = ({
 			/>
 			{isLoading ? contentLoadingComponent : children}
 
-			{!isLoading && !totalDocs && <Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>}
+			{!isLoading && !totalDocs && (
+				<Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>
+			)}
 			{!!pages && !!page && (
 				<Flex justify="flex-end" mt="auto" pt="md">
 					<KbPagination page={page} pages={pages} queryString={queryString} customPageKey={customPageKey} />

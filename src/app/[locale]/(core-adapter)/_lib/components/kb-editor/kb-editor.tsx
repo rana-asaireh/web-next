@@ -15,6 +15,10 @@ const KbEditorCore = dynamic(
 	}
 );
 
-export const KbEditor = (props: {value: string; schema: IKbEditor; onChange?: React.Dispatch<React.SetStateAction<{value: string}>>}): React.ReactElement => {
+export const KbEditor = (props: {
+	value: string;
+	schema: IKbEditor;
+	onChange?: React.Dispatch<React.SetStateAction<{value: string}>>;
+}): React.ReactElement => {
 	return <KbEditorCore {...props} schema={{...props.schema, fileApiConfig: FILE_API_CONFIG}} />;
 };

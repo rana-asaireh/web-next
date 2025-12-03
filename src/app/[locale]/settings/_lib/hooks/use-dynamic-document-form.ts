@@ -2,7 +2,13 @@ import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getDynamicDocumentsSchema} from '@settings/_lib/utils/dynamic-document-form-schema';
-import {ICreateDynamicDocumentProps, IDocument, IDynamicDocumentForm, IDynamicDocumentFormReturn, IVariablesItem} from '@settings/_lib/models/dynamic-documents-interface';
+import {
+	ICreateDynamicDocumentProps,
+	IDocument,
+	IDynamicDocumentForm,
+	IDynamicDocumentFormReturn,
+	IVariablesItem
+} from '@settings/_lib/models/dynamic-documents-interface';
 import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -68,7 +74,9 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 			await actions[actionType]({name, content});
 
 			showSuccessToast({
-				message: t(isUpdateMode ? 'dynamic_document_updated_successfully' : 'dynamic_document_created_successfully')
+				message: t(
+					isUpdateMode ? 'dynamic_document_updated_successfully' : 'dynamic_document_created_successfully'
+				)
 			});
 			router.push(
 				getRouteWithLocale({

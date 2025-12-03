@@ -30,7 +30,15 @@ export const KbBack = ({route, withLocale = false}: {route?: string; withLocale?
 
 	return (
 		<KbBackCore route={redirectTo} router={useRouter()}>
-			<Flex bg="white" h={{base: '30', md: '40'}} w={{base: '70', md: '40'}} align="center" justify="center" bd="1px solid misc.2" bdrs="md">
+			<Flex
+				bg="white"
+				h={{base: '30', md: '40'}}
+				w={{base: '70', md: '40'}}
+				align="center"
+				justify="center"
+				bd="1px solid misc.2"
+				bdrs="md"
+			>
 				<IconArrowLeft size={iconSize} />
 				{isMediumScreen && <Text size="sm">{t('back')}</Text>}
 			</Flex>
