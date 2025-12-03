@@ -50,7 +50,7 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 export const BANNED_CANDIDATES_API = {
-	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates',
 	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
 	UPDATE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string =>
 		`/banned-candidates/${candidateId}`,
@@ -246,7 +246,8 @@ export const OFFER_API_LINKS = {
 	DELETE_ROUTING_DOC: ({docId, deleted}: {docId: string; deleted?: boolean}): string =>
 		`/routing-docs/${docId}?_restore=${deleted}`,
 	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
-	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`
+	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
 
 export const INVIEWS_API_LINKS = {
