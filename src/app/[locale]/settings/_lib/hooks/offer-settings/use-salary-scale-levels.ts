@@ -31,19 +31,6 @@ export const useSalaryScaleLevels = ({
 		name: fieldNames
 	}) as (string | undefined)[] | undefined;
 
-	// const levels = Array.isArray(watchedValues) ? watchedValues : [];
-
-	// Helper: get previous level’s value
-	// const getPreviousLevelValue = (index: number) => (index === 0 ? undefined : levels[index - 1]);
-
-	// Disable field when previous level is empty or undefined
-	// const isScaleLevelFieldDisabled = ({index}: {index: number}) => {
-	// 	if (index === 0) return false;
-	// 	const prev = getPreviousLevelValue(index);
-	//
-	// 	return prev === undefined || prev === '';
-	// };
-
 	return {
 		salaryScaleData,
 		isScaleLevelFieldDisabled: ({index}: {index: number}) =>
