@@ -33,12 +33,17 @@ import {IUsePermissionsTabsOptions, IUsePermissionsTabsResult} from '@settings/_
  * onSinglePermissionCheckboxChange(prev => ({ value: [...prev.value, 'users_read'] }));
  * ```
  */
-export const usePermissionsTabs = <TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>>(options: IUsePermissionsTabsOptions<TFieldValues, TName>): IUsePermissionsTabsResult => {
+export const usePermissionsTabs = <TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>>(
+	options: IUsePermissionsTabsOptions<TFieldValues, TName>
+): IUsePermissionsTabsResult => {
 	const {permissions, field} = options;
 
 	const [activeTab, setActiveTab] = useState<string>(permissions.length > 0 ? permissions[0].key : '');
 
-	const getActivePermissions = useMemo(() => permissions.filter((category) => category.key === activeTab), [activeTab, permissions]);
+	const getActivePermissions = useMemo(
+		() => permissions.filter((category) => category.key === activeTab),
+		[activeTab, permissions]
+	);
 
 	/**
 	 * Updates the react-hook-form field value for the permissions checkbox group.
@@ -48,7 +53,8 @@ export const usePermissionsTabs = <TFieldValues extends FieldValues, TName exten
 	const onSinglePermissionCheckboxChange = useCallback(
 		(updateValue: SetStateAction<{value: string[]}>) => {
 			const currentValue = (field.value as string[]) ?? [];
-			const nextValue = typeof updateValue === 'function' ? updateValue({value: currentValue}).value : updateValue.value;
+			const nextValue =
+				typeof updateValue === 'function' ? updateValue({value: currentValue}).value : updateValue.value;
 			field.onChange(nextValue);
 		},
 		[field]

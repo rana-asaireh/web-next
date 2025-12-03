@@ -13,7 +13,14 @@ import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-d
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
-	const {isLoading, handleDeleteConfirm, handleEdit, dynamicDocumentsRequiredPermissions, documentsData, handleCreateDoc} = useDynamicDocuments();
+	const {
+		isLoading,
+		handleDeleteConfirm,
+		handleEdit,
+		dynamicDocumentsRequiredPermissions,
+		documentsData,
+		handleCreateDoc
+	} = useDynamicDocuments();
 
 	const locale = useLocale();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};

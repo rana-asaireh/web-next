@@ -7,7 +7,10 @@ import {useTranslations} from 'next-intl';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {AdminAccessRequestsCardAction} from '@settings/_lib/components/access-requests/admin-access-requests-card-action';
 
-export const AdminAccessRequestsCard = ({item, handleUpdateStatusClick}: IAdminAccessRequestsCardProps): ReactElement => {
+export const AdminAccessRequestsCard = ({
+	item,
+	handleUpdateStatusClick
+}: IAdminAccessRequestsCardProps): ReactElement => {
 	const {admin, created_at} = item || {};
 	const {email, full_name} = admin || {};
 	const fullNameAndEmail = `${full_name} - ${email}`;
