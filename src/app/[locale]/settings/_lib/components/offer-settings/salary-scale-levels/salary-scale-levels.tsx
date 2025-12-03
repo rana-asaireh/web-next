@@ -8,15 +8,15 @@ import {ISalaryScaleData} from '@settings/_lib/models/offer-settings/salary-scal
 
 export const SalaryScaleLevels = ({control}: {control: Control<ISalaryScaleData>}): React.ReactElement => {
 	const t = useTranslations('core');
-	const {salaryScaleData, isFieldDisabled} = useSalaryScaleLevels({control});
+	const {salaryScaleData, isScaleLevelFieldDisabled} = useSalaryScaleLevels({control});
 	const locale = useLocale().toUpperCase();
 
 	return (
 		<>
 			{salaryScaleData?.map((scale, index) => (
 				<KbInputsRenderer
-					key={`${scale._id}-${scale.name}`}
-					inputSchema={getLevelsFormSchema({t, scale, locale, disabled: isFieldDisabled({index})})}
+					key={scale._id}
+					inputSchema={getLevelsFormSchema({t, scale, locale, disabled: isScaleLevelFieldDisabled({index})})}
 				/>
 			))}
 		</>

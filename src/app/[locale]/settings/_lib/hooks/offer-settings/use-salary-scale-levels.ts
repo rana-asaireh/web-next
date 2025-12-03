@@ -17,34 +17,36 @@ export const useSalaryScaleLevels = ({
 	control: Control<ISalaryScaleData>;
 }): {
 	salaryScaleData?: ISalaryScaleItem[];
-	isFieldDisabled: (params: {index: number}) => boolean;
+	isScaleLevelFieldDisabled: (params: {index: number}) => boolean;
 } => {
 	// Fetch salary scale levels data
 	const {data: salaryScaleData} = useKbFetch<ISalaryScaleItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
+	const fieldNames = salaryScaleData?.map((salaryScaleLevel) => salaryScaleLevel.name) ?? [];
 
 	// Watch values of all scale level fields dynamically
 	const watchedValues = useWatch({
 		control,
-		name: salaryScaleData?.map((level) => level?.name ?? '') ?? []
+		name: fieldNames
 	}) as (string | undefined)[] | undefined;
 
-	const levels = Array.isArray(watchedValues) ? watchedValues : [];
+	// const levels = Array.isArray(watchedValues) ? watchedValues : [];
 
 	// Helper: get previous level’s value
-	const getPreviousLevelValue = (index: number) => (index === 0 ? undefined : levels[index - 1]);
+	// const getPreviousLevelValue = (index: number) => (index === 0 ? undefined : levels[index - 1]);
 
 	// Disable field when previous level is empty or undefined
-	const isFieldDisabled = ({index}: {index: number}) => {
-		if (index === 0) return false;
-		const prev = getPreviousLevelValue(index);
-
-		return prev === undefined || prev === '';
-	};
+	// const isScaleLevelFieldDisabled = ({index}: {index: number}) => {
+	// 	if (index === 0) return false;
+	// 	const prev = getPreviousLevelValue(index);
+	//
+	// 	return prev === undefined || prev === '';
+	// };
 
 	return {
 		salaryScaleData,
-		isFieldDisabled
+		isScaleLevelFieldDisabled: ({index}: {index: number}) =>
+			index > 0 && (!watchedValues?.[index - 1] || watchedValues[index - 1] === '')
 	};
 };
