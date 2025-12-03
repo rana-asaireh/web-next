@@ -4,11 +4,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const USERS_GROUP_PERMISSIONS = {
-	canViewUsersGroupSettings: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canViewUsersGroupSettings: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
 		return {

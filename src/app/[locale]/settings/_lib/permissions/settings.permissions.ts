@@ -24,17 +24,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			isVisible:
 				!!sso_enabled &&
 				hasPermissions({
-					requiredPermissions: [
-						USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_LIST
-					],
+					requiredPermissions: [USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_LIST],
 					userPermissions
 				})
 		};
 	},
 	canEditAccessRequestStatusItem: (): IKbProtectedItem => ({
-		requiredPermissions: [
-			USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_UPDATE_STATUS
-		]
+		requiredPermissions: [USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_UPDATE_STATUS]
 	}),
 	canViewBannedCandidatesSettingsPage: ({
 		user,
@@ -47,9 +43,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		const {enable_banned_candidate_screen} = websiteSettings || {};
 
 		return {
-			isVisible:
-				isSuperAdmin({userPermissions}) &&
-				!!enable_banned_candidate_screen
+			isVisible: isSuperAdmin({userPermissions}) && !!enable_banned_candidate_screen
 		};
 	},
 	canDeleteEditBannedCandidatesSettings: (): {
@@ -86,9 +80,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		return {
 			isVisible:
 				hasPermissions({
-					requiredPermissions: [
-						USER_PERMISSIONS.JOB_VACANCY_REQUISITIONS_UPDATE
-					],
+					requiredPermissions: [USER_PERMISSIONS.JOB_VACANCY_REQUISITIONS_UPDATE],
 					userPermissions: permissions || []
 				}) && !!job_vacancy_approver_cycle_enabled
 		};
@@ -108,9 +100,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				!isEmployerSystem({user}) &&
 				!!inviews_settings?.enabled &&
 				hasPermissions({
-					requiredPermissions: [
-						USER_PERMISSIONS.INVIEWS_TARGETED_PROFILE_LIST
-					],
+					requiredPermissions: [USER_PERMISSIONS.INVIEWS_TARGETED_PROFILE_LIST],
 					userPermissions: permissions || []
 				})
 		};
@@ -130,11 +120,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewSortingCriteriaSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SCORING_CRITERIA]
 	}),
-	canViewDictionarySettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canViewDictionarySettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
 		return {
@@ -145,11 +131,7 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	canViewAuditLogSettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canViewAuditLogSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
 		return {
@@ -160,19 +142,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !isEmployerSystem({user})
 		};
 	},
-	canViewAuditSecuritySettingsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canViewAuditSecuritySettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 
 		return {
 			isVisible:
 				hasPermissions({
-					requiredPermissions: [
-						USER_PERMISSIONS.AUDIT_LOG_SECURITY_LIST
-					],
+					requiredPermissions: [USER_PERMISSIONS.AUDIT_LOG_SECURITY_LIST],
 					userPermissions
 				}) && !isEmployerSystem({user})
 		};

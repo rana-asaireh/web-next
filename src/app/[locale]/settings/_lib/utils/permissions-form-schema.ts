@@ -2,11 +2,7 @@ import {INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 
-export const getPermissionsFormSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getPermissionsFormSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'name',
 		inputType: INPUT_TYPE.TEXT,

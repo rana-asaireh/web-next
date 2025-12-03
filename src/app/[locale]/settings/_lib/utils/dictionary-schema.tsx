@@ -87,13 +87,7 @@ export const getDictionaryFormSchema = ({
 		validations: [{rule: 'required'}]
 	}
 ];
-export const getDictionaryFilterFormSchema = ({
-	t,
-	locale
-}: {
-	t: ITranslateFunction;
-	locale: string;
-}): InputSchema[] => {
+export const getDictionaryFilterFormSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -119,11 +113,7 @@ export const getDictionaryFilterFormSchema = ({
 	];
 };
 
-export const getDictionaryTableHeadSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbTableHead => [
+export const getDictionaryTableHeadSchema = ({t}: {t: ITranslateFunction}): IKbTableHead => [
 	{key: 'category', value: t('category')},
 	{key: 'key', value: t('key')},
 	{key: 'arabic', value: t('arabic')},

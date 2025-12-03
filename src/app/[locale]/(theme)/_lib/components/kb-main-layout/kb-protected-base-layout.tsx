@@ -28,10 +28,7 @@ import KbTestingModeBanner from './kb-testing-mode-banner';
  * @return {JSX.Element} The rendered KbProtectedBaseLayout component.
  */
 
-const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({
-	children,
-	subItems
-}) => {
+const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
 	const {settings: websiteSettings} = useWebsiteSettings();
@@ -42,8 +39,7 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({
 	});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const {settings} = useWebsiteSettings();
-	const {enable_expired_system = false, system_remaining_days} =
-		settings || {};
+	const {enable_expired_system = false, system_remaining_days} = settings || {};
 
 	const shouldShowSystemExpirationDateBanner =
 		user &&
@@ -74,9 +70,7 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({
 						<KbMaintenanceBanner />
 						{<KbTestingModeBanner />}
 						{shouldShowSystemExpirationDateBanner && (
-							<KbSystemBanner
-								remainingDays={system_remaining_days}
-							/>
+							<KbSystemBanner remainingDays={system_remaining_days} />
 						)}
 					</Box>
 					<Container fluid>

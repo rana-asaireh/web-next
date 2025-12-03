@@ -3,11 +3,7 @@ import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictio
 import {useTranslations} from 'next-intl';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 
-const DictionaryTable = ({
-	isLoading
-}: {
-	isLoading: boolean;
-}): React.ReactNode => {
+const DictionaryTable = ({isLoading}: {isLoading: boolean}): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const {getDictionaryTableBodyData, dictionaryData} = useDictionary();
 	const {docs} = dictionaryData || {
@@ -20,14 +16,7 @@ const DictionaryTable = ({
 		data: docs || []
 	});
 
-	return (
-		<KbTable
-			tableHead={tableHead}
-			tableRows={tableBody}
-			isLoading={isLoading}
-			layout="auto"
-		/>
-	);
+	return <KbTable tableHead={tableHead} tableRows={tableBody} isLoading={isLoading} layout="auto" />;
 };
 
 export default DictionaryTable;

@@ -11,9 +11,7 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {Stack} from '@mantine/core';
 
-const InputBuilderValidationDate = ({
-	fieldNamePrefix
-}: IInputBuilderBaseComponentProps): ReactNode => {
+const InputBuilderValidationDate = ({fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const birthDateSchema = getIsBirthDateSchema({t, fieldNamePrefix});
