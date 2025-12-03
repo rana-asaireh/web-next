@@ -26,7 +26,6 @@ export const OfferCard = ({
 		withBorder: true,
 		p: 0
 	};
-	const {src} = OfferLetter;
 	const subTitle = formatDate({dateString: item.created_at, locale});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
@@ -35,17 +34,17 @@ export const OfferCard = ({
 		<KbListPrimaryCard schema={primaryCardSchema}>
 			<Flex
 				direction="column"
-				justify={src ? 'space-between' : 'center'}
-				align={src ? 'space-between' : 'center'}
+				justify={OfferLetter?.src ? 'space-between' : 'center'}
+				align={OfferLetter?.src ? 'space-between' : 'center'}
 				w="100%"
 				h="100%"
 				gap="sm"
 			>
-				{src && (
+				{OfferLetter?.src && (
 					<Box w="100%" h="100%" mih="max-content">
 						<KbImage
 							schema={{
-								src,
+								src: OfferLetter,
 								radius: 'md',
 								fit: 'contain',
 								alt: itemTitle || 'item-image',
