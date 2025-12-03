@@ -1,6 +1,6 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import React from 'react';
-import PreviewContent from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
+import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 import {useTranslations} from 'next-intl';
 
 export const PreviewContentModalWrapper = ({
@@ -31,7 +31,7 @@ export const PreviewContentModalWrapper = ({
 				}}
 				onClick={openPreviewModalContent}
 			/>
-			<PreviewContent
+			<PreviewContentModal
 				previewContent={previewContent}
 				previewDocName={previewDocName}
 				closePreviewModalContent={closePreviewModalContent}

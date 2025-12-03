@@ -25,46 +25,44 @@ export const OfferLetterList = (): React.ReactElement => {
 	const {docs: documents, totalDocs, page, totalPages} = offersData || {};
 
 	return (
-		<>
-			<KbPrimaryListLayout
-				isLoading={isLoading}
-				page={page}
-				pages={totalPages}
-				totalDocs={totalDocs}
-				headerSecondaryChildren={<OfferLetterHeaderActions onClickCreateButton={onClickCreateButton} />}
-				searchResetConfig={{
-					keepQueryParams: ['status', 'name'],
-					keysToRevalidate: [OFFER_API_LINKS.OFFER_LETTERS_LIST]
-				}}
-				searchCustomConfigs={{customSearchKey: 'name'}}
-				contentLoading={<OfferCardLoading />}
-				error={offerDataError}
-			>
-				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
-					{documents?.map((doc) => (
-						<OfferCard
-							key={doc._id}
-							item={{
-								...doc,
-								canDeleted: !doc?.deleted,
-								canRestore: doc?.deleted,
-								canPreview: true,
-								canEdit: !doc?.deleted
-							}}
-							requiredPermissions={offerLetterRequiredPermissions}
-							t={t}
-							onClickDeleteButton={() =>
-								onClickDeleteButton({
-									docId: doc._id,
-									docName: doc.name,
-									deleted: !!doc.deleted
-								})
-							}
-							onClickEditButton={() => onClickEditButton({docId: doc._id})}
-						/>
-					))}
-				</SimpleGrid>
-			</KbPrimaryListLayout>
-		</>
+		<KbPrimaryListLayout
+			isLoading={isLoading}
+			page={page}
+			pages={totalPages}
+			totalDocs={totalDocs}
+			headerSecondaryChildren={<OfferLetterHeaderActions onClickCreateButton={onClickCreateButton} />}
+			searchResetConfig={{
+				keepQueryParams: ['status', 'name'],
+				keysToRevalidate: [OFFER_API_LINKS.OFFER_LETTERS_LIST]
+			}}
+			searchCustomConfigs={{customSearchKey: 'name'}}
+			contentLoading={<OfferCardLoading />}
+			error={offerDataError}
+		>
+			<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
+				{documents?.map((doc) => (
+					<OfferCard
+						key={doc._id}
+						item={{
+							...doc,
+							canDeleted: !doc?.deleted,
+							canRestore: doc?.deleted,
+							canPreview: true,
+							canEdit: !doc?.deleted
+						}}
+						requiredPermissions={offerLetterRequiredPermissions}
+						t={t}
+						onClickDeleteButton={() =>
+							onClickDeleteButton({
+								docId: doc._id,
+								docName: doc.name,
+								deleted: !!doc.deleted
+							})
+						}
+						onClickEditButton={() => onClickEditButton({docId: doc._id})}
+					/>
+				))}
+			</SimpleGrid>
+		</KbPrimaryListLayout>
 	);
 };

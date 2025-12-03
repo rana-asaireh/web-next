@@ -4,7 +4,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {useTranslations} from 'next-intl';
 
-const PreviewContent = ({
+export const PreviewContentModal = ({
 	previewContent = '',
 	previewDocName = '',
 	closePreviewModalContent,
@@ -41,4 +41,3 @@ const PreviewContent = ({
 		</KbModal>
 	);
 };
-export default PreviewContent;

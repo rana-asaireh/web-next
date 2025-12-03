@@ -29,7 +29,7 @@ export const useSalaryScaleLevels = ({
 	const watchedValues = useWatch({
 		control,
 		name: fieldNames
-	}) as (string | undefined)[] | undefined;
+	});
 
 	return {
 		salaryScaleData,
