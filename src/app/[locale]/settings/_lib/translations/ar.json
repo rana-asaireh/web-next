@@ -190,7 +190,7 @@
 		"month": "شهر",
 		"year": "سنة",
 		"restore_content": "",
-		"restore_title": "",
+		"restore_title": "استعادة",
 		"cancel": ""
 	},
 	"user_roles_settings": {
@@ -794,7 +794,7 @@
 		"jobPost_cancel_job_during_approval": "إلغاء الوظيفة أثناء الموافقة",
 		"jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
-		"jobOffer_show_hiring_process_documents_under_offer":"عرض مستندات التوظيف أسفل العرض الوظيفي"
+		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -1013,7 +1013,7 @@
 		"add_new_button": "إنشاء جديد",
 		"deleted": "تم الحذف",
 		"restored": "تمت الاستعادة",
-		"restore_content": "هل أنت متأكد من رغبتك في استعادة {name}؟",
+			"restore_content": "هل أنت متأكد من رغبتك في استعادة {name}؟",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {name}؟",
 		"restore_title": "استعادة",
 		"delete_title": "حذف",
@@ -1081,8 +1081,7 @@
 		"delete_content": "هل أنت متأكد أنك تريد حذف هذه التأشيرة؟",
 		"delete": "حذف",
 		"restore": "استعادة",
-		"restore_title": "استعادة",
-		"cancel": "إلغاء",
+		"restore_title": "استعادة",		"cancel": "إلغاء",
 		"success": "نجح",
 		"deleted": "محذوف",
 		"created_at": "تاريخ الإنشاء",
@@ -1118,8 +1117,8 @@
 		"un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
 		"cancel": "إغلاق",
 		"submit": "إضافة الآن",
-		"restore_content":"",
-		"restore_title":""
+		"restore_content": "",
+		"restore_title": ""
 	},
 	"users_group": {
 		"create": "اضافة مجموعة مستخدمين ",
@@ -1398,28 +1397,29 @@
 		"age": "العمر",
 		"add_items": "إضافة عناصر",
 		"delete": "حذف"
-  },
-  "offer_letter": {
-    "created_on": "أُنشى في ",
-    "create_new": "إنشاء جديد",
-    "delete_title": "حذف",
-    "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
-    "deleted_doc_success_body": "تم حذف {docName} بنجاح",
-    "preview": "معاينة",
-    "close": "إغلاق",
-    "restore_title": "استرجاع",
-    "restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
-    "restored_doc_success_body": "تم استرجاع {docName} بنجاح",
-    "cancel": "إلغاء",
-    "submit": "إرسال",
-    "save": "حفظ",
-    "update": "تحديث",
-    "list_of_variables": "قائمة المتغيرات",
-    "name": "اسم خطاب العرض",
-    "enter": "ادخل",
-    "doc_updated_successfully": "تم تحديث خطاب العرض الجديد بنجاح.",
-    "doc_created_successfully": "تم إضافة خطاب العرض الجديد بنجاح.",
-    "select": "اختر"	},
+	},
+	"offer_letter": {
+		"created_on": "أُنشى في ",
+		"create_new": "إنشاء جديد",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"deleted_doc_success_body": "تم حذف {docName} بنجاح",
+		"preview": "معاينة",
+		"close": "إغلاق",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
+		"restored_doc_success_body": "تم استرجاع {docName} بنجاح",
+		"cancel": "إلغاء",
+		"submit": "إرسال",
+		"save": "حفظ",
+		"update": "تحديث",
+		"list_of_variables": "قائمة المتغيرات",
+		"name": "اسم خطاب العرض",
+		"enter": "ادخل",
+		"doc_updated_successfully": "تم تحديث خطاب العرض الجديد بنجاح.",
+		"doc_created_successfully": "تم إضافة خطاب العرض الجديد بنجاح.",
+		"select": "اختر"
+	},
 	"routing_docs": {
 		"created_on": "أُنشى في ",
 		"create_new": "إنشاء جديد",
@@ -1440,6 +1440,5 @@
 		"enter": "ادخل",
 		"doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
 		"doc_created_successfully": "تم اضافة مستند توجيه بنجاح"
-
 	}
 }
