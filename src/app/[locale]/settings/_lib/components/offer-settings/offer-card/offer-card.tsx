@@ -7,7 +7,7 @@ import {IOfferCard} from '@settings/_lib/models/offer-card.interface';
 import OfferLetter from '@public/images/offer-letter.png';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useDisclosure} from '@mantine/hooks';
-import PreviewContent from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
+import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const OfferCard = ({
 	item,
@@ -26,7 +26,6 @@ export const OfferCard = ({
 		withBorder: true,
 		p: 0
 	};
-	const {src} = OfferLetter;
 	const subTitle = String(formatDate({dateString: item.created_at, locale}));
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
@@ -35,17 +34,17 @@ export const OfferCard = ({
 		<KbListPrimaryCard schema={primaryCardSchema}>
 			<Flex
 				direction="column"
-				justify={src ? 'space-between' : 'center'}
-				align={src ? 'space-between' : 'center'}
+				justify={OfferLetter.src ? 'space-between' : 'center'}
+				align={OfferLetter.src ? 'space-between' : 'center'}
 				w="100%"
 				h="100%"
 				gap="sm"
 			>
-				{src && (
+				{OfferLetter.src && (
 					<Box w="100%" h="100%" mih="max-content">
 						<KbImage
 							schema={{
-								src,
+								src: OfferLetter.src,
 								radius: 'md',
 								fit: 'contain',
 								alt: itemTitle || 'item-image',
@@ -95,7 +94,7 @@ export const OfferCard = ({
 					/>
 				</Flex>
 			</Flex>
-			<PreviewContent
+			<PreviewContentModal
 				previewContent={item.content}
 				previewDocName={item.name}
 				closePreviewModalContent={closePreviewModalContent}

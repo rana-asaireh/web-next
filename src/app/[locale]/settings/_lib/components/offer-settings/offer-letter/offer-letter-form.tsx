@@ -2,7 +2,7 @@
 
 import React, {useEffect} from 'react';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {Control, FormProvider, useWatch} from 'react-hook-form';
+import {Control, FormProvider} from 'react-hook-form';
 import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -33,7 +33,6 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const nameInputSchema = mainOfferLetterInputsSchema[0];
 	const contentInputSchema = mainOfferLetterInputsSchema[1];
 	const methods = useZodForm<IOfferLetterFormValues>({inputSchema: mainOfferLetterInputsSchema});
-	const {name, content} = useWatch({control: methods.control});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
 
@@ -80,8 +79,6 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 					<Group justify="flex-end" mt="md">
 						<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
 						<PreviewContentModalWrapper
-							previewContent={content}
-							previewDocName={name}
 							disabled={!methods.formState.isValid}
 							closePreviewModalContent={closePreviewModalContent}
 							openPreviewModalContent={openPreviewModalContent}
