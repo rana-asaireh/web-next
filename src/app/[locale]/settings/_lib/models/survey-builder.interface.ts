@@ -1,5 +1,5 @@
 import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 
 export interface ISurveyBuilderLayout {
 	active: boolean;
@@ -18,9 +18,39 @@ export interface ISurveyBuilderLayoutList extends IElasticResponse {
 	docs: ISurveyBuilderLayout[];
 }
 
+export interface ISurveyBuilderLayoutForm {
+	name: string;
+	content: string;
+	active: boolean;
+}
+
+export interface IUseSurveyBuilderLayoutFormReturn {
+	variables: string[];
+	isUpdateMode: boolean;
+	onSubmit: (values: ISurveyBuilderLayoutForm) => Promise<void>;
+	inputSchema: InputSchema[];
+	isSubmitLoading: boolean;
+	selectedLayout?: ISurveyBuilderLayout;
+	title: string;
+	submitLabel: string;
+}
+
 export interface IUseSurveyBuilderLayoutsActionsReturn {
 	onClickCreateButton: () => void;
 	onClickDeleteButton: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 	isLoading: boolean;
+}
+export interface ISurveyBuilderLayoutSubmitFormProps {
+	id?: string;
+}
+
+export interface ISurveyBuilderLayoutFormValues {
+	name: string;
+	content: string;
+	active: boolean;
+}
+
+export interface IUseSurveyBuilderLayoutFormOptions {
+	id?: string;
 }

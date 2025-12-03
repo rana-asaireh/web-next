@@ -1,23 +1,10 @@
+'use client';
+
 import React from 'react';
-import {useTranslations} from 'next-intl';
-import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {Text} from '@mantine/core';
+import {SurveyBuilderLayoutSubmitForm} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-submit-form';
 
-const CreateSurveyLayoutPage = (): React.ReactNode => {
-	const t = useTranslations('survey_builder');
-
-	return (
-		<>
-			<KbBackWithTitle
-				title={t('create_survey_layout')}
-				withBack
-				withLocale
-				route={SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST}
-			/>
-			<Text>Create Survey Layout Page</Text>
-		</>
-	);
+const SurveyLayoutCreatePage: React.FC = () => {
+	return <SurveyBuilderLayoutSubmitForm />;
 };
 
-export default CreateSurveyLayoutPage;
+export default SurveyLayoutCreatePage;
