@@ -1,10 +1,5 @@
 import {FC} from 'react';
-import {
-	IconUser,
-	IconUserScreen,
-	IconUserQuestion,
-	IconUserPlus
-} from '@tabler/icons-react';
+import {IconUser, IconUserScreen, IconUserQuestion, IconUserPlus} from '@tabler/icons-react';
 import {JobVacancyRequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
 
 export const COMMON_DROPDOWN_FIELDS = {

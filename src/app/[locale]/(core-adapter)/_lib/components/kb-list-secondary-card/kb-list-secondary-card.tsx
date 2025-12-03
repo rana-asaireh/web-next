@@ -72,7 +72,7 @@ export const KbListSecondaryCard = ({
 		<KbListSecondaryCardCore
 			item={item}
 			icon={icon}
-			titleSchema={{size: 'md', fz: 'md', ...titleSchema}}
+			titleSchema={{size: 'md', fz: 'md', fw: 'bold', ...titleSchema}}
 			subTitleSchema={{c: 'misc.4', ...subTitleSchema}}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={allowedUserTypes}

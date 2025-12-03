@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
-import {Flex, Group, ScrollArea, SimpleGrid, Typography} from '@mantine/core';
+import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useDynamicDocumentForm} from '@settings/_lib/hooks/use-dynamic-document-form';
 import {
@@ -48,7 +48,7 @@ export const DynamicDocumentSubmitForm = ({
 					<form onSubmit={methods.handleSubmit(onSubmit)}>
 						<SimpleGrid spacing="sm">
 							<KbInputsRenderer inputSchema={inputSchema[0]} />
-							<Typography>{t('list_of_variables')}</Typography>
+							<Text fw={500}>{t('list_of_variables')}</Text>
 							<ScrollArea
 								h="200px"
 								type="auto"
