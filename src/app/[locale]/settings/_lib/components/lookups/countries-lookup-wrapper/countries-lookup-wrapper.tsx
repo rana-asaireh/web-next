@@ -4,18 +4,12 @@ import {ReactNode, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {getLookupsItemConfig} from '@settings/_lib/utils/lookups';
 import {useParams} from 'next/navigation';
-import {
-	ICountriesLookupWrapperProps,
-	ILookup
-} from '@settings/_lib/models/lookups.interface';
+import {ICountriesLookupWrapperProps, ILookup} from '@settings/_lib/models/lookups.interface';
 import {SimpleGrid} from '@mantine/core';
 import CustomLookupList from '@settings/_lib/components/lookups/custom-lookup-list/custom-lookup-list';
 import useLookupValues from '@settings/_lib/components/lookups/hooks/use-lookup-values';
 import useCountryDependentLookups from '@settings/_lib/components/lookups/hooks/use-country-dpendent-lookups';
-import {
-	CITIES_LOOKUP_KEY,
-	COUNTRIES_LOOKUP_KEY
-} from '@settings/_lib/constants/lookups.constant';
+import {CITIES_LOOKUP_KEY, COUNTRIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-custom-lookup-item';
 import {KbListSecondaryCard} from '@bloovo/web-core/ui';
@@ -32,13 +26,9 @@ const CountriesLookupWrapper = ({
 	customStatusKey
 }: ICountriesLookupWrapperProps): ReactNode => {
 	const countriesTranslations = useTranslations('countries_lookups');
-	const citiesUniversitiesTranslations = useTranslations(
-		'cities_universities_lookups'
-	);
+	const citiesUniversitiesTranslations = useTranslations('cities_universities_lookups');
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
-	const [createModalTitle, setCreateModalTitle] = useState<string>(
-		title || ''
-	);
+	const [createModalTitle, setCreateModalTitle] = useState<string>(title || '');
 
 	const {
 		countries,
@@ -73,7 +63,7 @@ const CountriesLookupWrapper = ({
 	} =
 		getLookupsItemConfig({
 			lookupType,
-			lookupValue
+			lookupValue: selectedLookupValue == dependentMode ? dependentMode : lookupValue
 		}) || {};
 
 	const {
@@ -94,11 +84,20 @@ const CountriesLookupWrapper = ({
 		lookupKey: permissionsKey ?? lookupValue
 	});
 
+	const cityPermissions = buildLookupPermissionMethods({
+		lookupKey: CITIES_LOOKUP_KEY
+	});
+
 	const requiredPermissions = {
 		add: lookupPermissions.canAddLookupItem().requiredPermissions,
 		edit: lookupPermissions.canEditLookupItem().requiredPermissions,
-		deleteRestore:
-			lookupPermissions.canDeleteLookupItem().requiredPermissions
+		deleteRestore: lookupPermissions.canDeleteLookupItem().requiredPermissions
+	};
+
+	const citiesRequiredPermissions = {
+		add: cityPermissions.canAddLookupItem().requiredPermissions,
+		edit: cityPermissions.canEditLookupItem().requiredPermissions,
+		deleteRestore: cityPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
 	return (
@@ -112,9 +111,7 @@ const CountriesLookupWrapper = ({
 					requiredPermissions={requiredPermissions}
 					withActions={withActions}
 					withTooltip={false}
-					withCreateButton={
-						!!customSearchKey?.includes(CITIES_LOOKUP_KEY)
-					}
+					withCreateButton={!!customSearchKey?.includes(CITIES_LOOKUP_KEY)}
 					t={countriesTranslations}
 					items={countries}
 					isLoading={countriesLoading}
@@ -125,7 +122,10 @@ const CountriesLookupWrapper = ({
 						onSelectCountry({item});
 						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
 					}}
-					onClickAddButton={() => setShowAddLookupModal(true)}
+					onClickAddButton={() => {
+						setSelectedLookupValue(COUNTRIES_LOOKUP_KEY);
+						setShowAddLookupModal(true);
+					}}
 					onClickEditButton={({item}) => {
 						setSelectedItem(item as ILookup);
 						setShowEditLookupModal(true);
@@ -144,7 +144,9 @@ const CountriesLookupWrapper = ({
 						span={2}
 						title={rightTitle}
 						searchParams={searchParams}
-						requiredPermissions={requiredPermissions}
+						requiredPermissions={
+							lookupValue === COUNTRIES_LOOKUP_KEY ? citiesRequiredPermissions : requiredPermissions
+						}
 						t={citiesUniversitiesTranslations}
 						items={dependentDocs}
 						isLoading={dependentLoading}
@@ -152,15 +154,11 @@ const CountriesLookupWrapper = ({
 						page={dependentPage || 1}
 						setCreateModalTitle={setCreateModalTitle}
 						onItemClick={() => {
-							setSelectedLookupValue(
-								dependentMode as LookupsValues
-							);
+							setSelectedLookupValue(dependentMode as LookupsValues);
 						}}
 						onClickAddButton={() => {
 							setShowAddLookupModal(true);
-							setSelectedLookupValue(
-								dependentMode as LookupsValues
-							);
+							setSelectedLookupValue(dependentMode as LookupsValues);
 						}}
 						onClickEditButton={({item}) => {
 							setSelectedItem(item as ILookup);
@@ -172,13 +170,13 @@ const CountriesLookupWrapper = ({
 				)}
 			</SimpleGrid>
 
-			{AddLookupFormComponent && isAddLookupModalShown && (
+			{AddLookupFormComponent && (
 				<AddLookupFormComponent
 					t={countriesTranslations}
 					opened={isAddLookupModalShown}
 					lookupType={lookupType}
 					normalizeLookupValue={selectedLookupValue || lookupValue}
-					title={createModalTitle}
+					title={selectedLookupValue === COUNTRIES_LOOKUP_KEY ? 'country' : createModalTitle}
 					close={() => setShowAddLookupModal(false)}
 					formInputsSchema={formInputsSchema}
 					SubmitLookupFormComponent={SubmitLookupFormComponent}
@@ -186,7 +184,7 @@ const CountriesLookupWrapper = ({
 				/>
 			)}
 
-			{EditLookupFormComponent && isEditLookupModalShown && (
+			{EditLookupFormComponent && (
 				<EditLookupFormComponent
 					t={countriesTranslations}
 					opened={isEditLookupModalShown}

@@ -5,6 +5,7 @@ import {
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {useTranslations} from 'next-intl';
 
 /**
  * `KbListSecondaryCardActions` is a wrapper component for the base `KbListSecondaryCardActionsCore`.
@@ -17,15 +18,14 @@ import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-per
  */
 export const KbListSecondaryCardActions = ({
 	actionsModalSchema,
+	allowedUserTypes = [],
 	t,
-	allowedUserTypes,
 	...props
-}: Omit<
-	IKbListSecondaryCardActions,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction'
-> & {allowedUserTypes?: string[]}): React.ReactElement => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
+	const tLabels = useTranslations('core');
 
 	return (
 		<KbListSecondaryCardActionsCore
@@ -35,8 +35,8 @@ export const KbListSecondaryCardActions = ({
 					<KbModalFooter
 						{...modalProps}
 						modalSchema={{
-							submitLabel: t('confirm'),
-							closeLabel: t('close'),
+							submitLabel: tLabels('confirm'),
+							closeLabel: tLabels('close'),
 							type: 'danger',
 							...actionsModalSchema
 						}}
@@ -46,7 +46,7 @@ export const KbListSecondaryCardActions = ({
 				titleSize: 'lg'
 			}}
 			hasPermission={hasPermission}
-			allowedUserTypes={allowedUserTypes || []}
+			allowedUserTypes={allowedUserTypes}
 			t={t}
 			isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 			wrapperRadius="lg"

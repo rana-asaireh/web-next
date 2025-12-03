@@ -18,19 +18,11 @@ const VisaManagementItemText = ({
 			align={isVertical ? 'flex-start' : 'center'}
 			mb={isVertical ? 'xs' : '0'}
 		>
-			<Text
-				size={isVertical ? 'sm' : 'md'}
-				fw={500}
-				c={LAYOUT_COLORS.HEADING}
-			>
+			<Text size={isVertical ? 'sm' : 'md'} fw={500} c={LAYOUT_COLORS.HEADING}>
 				{label}
 				{!isVertical && ':'}
 			</Text>
-			<Text
-				size={isVertical ? 'sm' : 'md'}
-				c="misc.4"
-				className="text-wrap"
-			>
+			<Text size={isVertical ? 'sm' : 'md'} c="misc.4" className="text-wrap">
 				{value}
 			</Text>
 		</Flex>

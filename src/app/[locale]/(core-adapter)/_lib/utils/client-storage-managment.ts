@@ -1,5 +1,7 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {
+	getLocalStorage,
+	getSessionStorage,
 	removeLocalStorage,
 	removeSessionStorage,
 	setLocalStorage,
@@ -34,4 +36,15 @@ export const setUserDataStorage = ({
 export const removeUserDataFromStorage = (): void => {
 	removeLocalStorage({name: 'user'});
 	removeSessionStorage({name: 'user'});
+};
+
+/**
+ * Checks if user data exists in either localStorage or sessionStorage.
+ * @returns true if user data exists in storage, false otherwise.
+ */
+export const hasUserInStorage = (): boolean => {
+	const localUser = getLocalStorage({name: 'user'});
+	const sessionUser = getSessionStorage({name: 'user'});
+
+	return !!(localUser || sessionUser);
 };

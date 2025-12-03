@@ -5,11 +5,7 @@ import {IconChevronDown} from '@tabler/icons-react';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 
-export const getOfferLetterTemplateSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getOfferLetterTemplateSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.SELECT,

@@ -8,18 +8,12 @@ import {VISA_MANAGEMENT_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissi
  * @returns {boolean} - Returns true if the user is allowed to access visa management update page.
  */
 
-export const isAllowedToAccessVisaManagementUpdate = ({
-	user
-}: {
-	user: IUserData;
-}): boolean => {
+export const isAllowedToAccessVisaManagementUpdate = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions:
-			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()
-				.requiredPermissions ?? [],
+		requiredPermissions: VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate().requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };

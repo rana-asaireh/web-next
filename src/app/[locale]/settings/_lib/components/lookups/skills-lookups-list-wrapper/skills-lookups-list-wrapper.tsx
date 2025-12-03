@@ -2,10 +2,7 @@
 
 import {Box, SimpleGrid} from '@mantine/core';
 import LookupsListHeader from '../lookups-list-header/lookups-list-header';
-import {
-	ILookupListWrapperProps,
-	ILookup
-} from '@settings/_lib/models/lookups.interface';
+import {ILookupListWrapperProps, ILookup} from '@settings/_lib/models/lookups.interface';
 import {useLookupListWrapper} from '@settings/_lib/components/lookups/hooks/use-lookup-list-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import AlphabetFilter from '@settings/_lib/components/alphabet-filter/alphabet-filter';
@@ -20,15 +17,14 @@ const SkillsLookupsListWrapper = ({
 	onClickEditButton,
 	onClickDeleteButton
 }: ILookupListWrapperProps): React.ReactNode => {
-	const {data, url, isLoading, lookupDocsList, buildLookupItemSchema} =
-		useLookupListWrapper({
-			searchParams,
-			icon,
-			requiredPermissions,
-			t,
-			onClickEditButton,
-			onClickDeleteButton
-		});
+	const {data, url, isLoading, lookupDocsList, buildLookupItemSchema} = useLookupListWrapper({
+		searchParams,
+		icon,
+		requiredPermissions,
+		t,
+		onClickEditButton,
+		onClickDeleteButton
+	});
 
 	return (
 		<KbPrimaryListLayout
@@ -59,10 +55,7 @@ const SkillsLookupsListWrapper = ({
 			{!!lookupDocsList?.length && (
 				<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
 					{lookupDocsList.map((item: ILookup) => (
-						<KbListSecondaryCard
-							key={item._id}
-							{...buildLookupItemSchema({item})}
-						/>
+						<KbListSecondaryCard key={item._id} {...buildLookupItemSchema({item})} />
 					))}
 				</SimpleGrid>
 			)}

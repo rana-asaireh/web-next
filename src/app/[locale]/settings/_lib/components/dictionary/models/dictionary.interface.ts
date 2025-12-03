@@ -1,25 +1,33 @@
-import {Errors} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	ITranslatedEntity,
-	IKbTableBodyRow
-} from '@bloovo/web-core/ui';
+import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbTableBodyRow, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
+export interface IDictionaryCategory extends ITranslatedEntity {
+	key: string;
+}
 export interface IDictionaries extends IElasticResponse {
 	docs: IDictionary[];
 }
-export interface IDictionary {
-	_id: string;
+export interface IDictionary extends Omit<IKbListCardItem, 'translations'> {
 	key: string;
-	translations: IDictionaryTranslation;
-	category: ITranslatedEntity & {
-		key: string;
+	category: IDictionaryCategory;
+	value: IDictionaryValue[];
+	translations?: IDictionaryTranslation;
+}
+export interface IDictionaryValue {
+	_id: string;
+	value: string;
+	category: IDictionaryCategory;
+	lang: {
+		_id: string;
+		name: string;
+		abbreviation: LanguagesAbbreviations;
 	};
 }
 export interface IDictionaryTranslation {
-	AR: {value: string};
-	EN: {value: string};
+	AR: {value: string; _id?: string};
+	EN: {value: string; _id?: string};
 }
 export interface IUseDictionary {
 	isLoadingFormDictionary: boolean;
@@ -50,10 +58,6 @@ export interface IUseDictionary {
 		id: string;
 		closeDeleteDictionaryModal: () => void;
 	}) => Promise<void>;
-	getDictionaryTableBodyData: ({
-		data
-	}: {
-		data: IDictionary[];
-	}) => IKbTableBodyRow;
+	getDictionaryTableBodyData: ({data}: {data: IDictionary[]}) => IKbTableBodyRow;
 	syncTranslation: () => Promise<void>;
 }

@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-	InputSchema,
-	IResetConfig,
-	ITopSearchPrimaryConfigs,
-	TopSearchPrimaryInput
-} from '@bloovo/web-core/ui';
+import {InputSchema, IResetConfig, ITopSearchPrimaryConfigs, TopSearchPrimaryInput} from '@bloovo/web-core/ui';
 import {usePathname, useSearchParams, useRouter} from 'next/navigation';
 import {mutate} from 'swr';
 
@@ -45,11 +40,11 @@ export const KbTopSearchPrimaryInput = ({
 		<TopSearchPrimaryInput
 			resetConfig={resetConfig}
 			schema={schema}
-			customConfigs={customConfigs}
 			onChange={onChange}
 			pathname={usePathname()}
 			searchParams={useSearchParams()}
 			router={useRouter()}
+			customConfigs={{...customConfigs, customButtonSize: 'lg'}}
 			mutate={mutate}
 		/>
 	);

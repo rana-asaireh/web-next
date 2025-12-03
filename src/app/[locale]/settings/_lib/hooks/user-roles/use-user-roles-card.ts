@@ -2,14 +2,9 @@
 
 import {useLocale} from 'next-intl';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {
-	IUserRolesItemGetModel,
-	IUseUserRolesCardResult
-} from '@settings/_lib/models/user-roles.interface';
+import {IUserRolesItemGetModel, IUseUserRolesCardResult} from '@settings/_lib/models/user-roles.interface';
 
-export const useUserRolesCard = (
-	role: IUserRolesItemGetModel
-): IUseUserRolesCardResult => {
+export const useUserRolesCard = (role: IUserRolesItemGetModel): IUseUserRolesCardResult => {
 	const locale = useLocale();
 
 	const localizedName = getFieldTranslation({

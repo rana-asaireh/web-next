@@ -6,11 +6,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IRoleOption} from '@settings/_lib/models/admin-access-requests.interface';
 
-export const getAcceptAccessStatusInputSchema = ({
-	t
-}: {
-	t: (_key: string) => string;
-}): InputSchema[] => {
+export const getAcceptAccessStatusInputSchema = ({t}: {t: (_key: string) => string}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -48,11 +44,7 @@ export const getAcceptAccessStatusInputSchema = ({
 		}
 	];
 };
-export const getRejectAccessStatusInputSchema = ({
-	t
-}: {
-	t: (_key: string) => string;
-}): InputSchema[] => {
+export const getRejectAccessStatusInputSchema = ({t}: {t: (_key: string) => string}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT_AREA,
@@ -61,20 +53,12 @@ export const getRejectAccessStatusInputSchema = ({
 			label: t('reason'),
 			name: 'reason',
 			placeholder: t('enter'),
-			validations: [
-				{rule: 'required'},
-				{rule: 'min', value: 10},
-				{rule: 'max', value: TEXT_LIMIT}
-			],
+			validations: [{rule: 'required'}, {rule: 'min', value: 10}, {rule: 'max', value: TEXT_LIMIT}],
 			minRows: 3
 		}
 	];
 };
-export const getAccessStatusOptions = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbOption[] => {
+export const getAccessStatusOptions = ({t}: {t: ITranslateFunction}): IKbOption[] => {
 	return [
 		{
 			id: 'pending',

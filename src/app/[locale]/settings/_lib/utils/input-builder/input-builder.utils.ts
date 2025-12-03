@@ -1,22 +1,13 @@
-import {
-	IInputBuilderData,
-	IInputBuilderFormPayload
-} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {IInputBuilderData, IInputBuilderFormPayload} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
 /**
  * Build lengthMinMax + lengthMinMaxSlider from min/max values
  */
-const formatLengthMinMaxDefaultValues = ({
-	inputBuilderItem
-}: {
-	inputBuilderItem: IInputBuilderData;
-}) => {
+const formatLengthMinMaxDefaultValues = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderData}) => {
 	const {min, max} = inputBuilderItem.validations || {};
 	const lengthMinMax = !!(min || max);
-	const lengthMinMaxSlider = lengthMinMax
-		? [min || 0, max || 1000]
-		: undefined;
+	const lengthMinMaxSlider = lengthMinMax ? [min || 0, max || 1000] : undefined;
 
 	return {lengthMinMax, lengthMinMaxSlider};
 };
@@ -24,11 +15,7 @@ const formatLengthMinMaxDefaultValues = ({
 /**
  * Convert date validations where "now" becomes boolean true
  */
-const formatDateValidationsDefaultValues = ({
-	inputBuilderItem
-}: {
-	inputBuilderItem: IInputBuilderData;
-}) => {
+const formatDateValidationsDefaultValues = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderData}) => {
 	let {min_date, max_date} = inputBuilderItem.validations || {};
 
 	if (min_date === 'now') min_date = true;
@@ -81,11 +68,7 @@ export const formatInputBuilderItemFormDefaultValue = ({
  * @param {IInputBuilderFormPayload} params.inputBuilderItem - The payload containing input configuration.
  * @returns {string} The generated snake_case key.
  */
-const generateInputKey = ({
-	inputBuilderItem
-}: {
-	inputBuilderItem: IInputBuilderFormPayload;
-}) => {
+const generateInputKey = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderFormPayload}) => {
 	const {label, type, multiple} = inputBuilderItem;
 	const {isFloat} = inputBuilderItem.validations || {};
 
@@ -110,11 +93,7 @@ const generateInputKey = ({
 /**
  * Convert lengthMinMax form fields back into { min, max } for the API
  */
-const formatLengthMinMaxPayload = ({
-	inputBuilderItem
-}: {
-	inputBuilderItem: IInputBuilderFormPayload;
-}) => {
+const formatLengthMinMaxPayload = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderFormPayload}) => {
 	const validations = inputBuilderItem.validations || {};
 	const result = {...validations};
 
@@ -136,11 +115,7 @@ const formatLengthMinMaxPayload = ({
 /**
  * Convert boolean date fields back to "now" and handle custom_hint for birth date fields
  */
-const formatDateValidationsPayload = ({
-	inputBuilderItem
-}: {
-	inputBuilderItem: IInputBuilderFormPayload;
-}) => {
+const formatDateValidationsPayload = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderFormPayload}) => {
 	const config = inputBuilderItem.config || {};
 	const validations = inputBuilderItem.validations || {};
 	const is_birth_date = config.is_birth_date || false;
@@ -152,7 +127,7 @@ const formatDateValidationsPayload = ({
 			is_birth_date,
 			...(is_birth_date
 				? {
-					custom_hint: 'fields_list.hint.minimum_age_is',
+					custom_hint: 'fields_list.minimum_age_is',
 					custom_hint_variable: minAge || null
 				}
 				: {custom_hint: undefined, custom_hint_variable: undefined})
@@ -198,9 +173,6 @@ export const formatInputBuilderItemPayload = ({
  * @param prefix - Field name prefix (e.g., "questions.0")
  * @returns Prefixed field name or original if no prefix
  */
-export const getPrefixedFieldName = (
-	fieldName: string,
-	prefix?: string
-): string => {
+export const getPrefixedFieldName = (fieldName: string, prefix?: string): string => {
 	return prefix ? `${prefix}.${fieldName}` : fieldName;
 };

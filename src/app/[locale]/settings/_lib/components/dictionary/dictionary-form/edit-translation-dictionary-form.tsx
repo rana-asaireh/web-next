@@ -3,9 +3,11 @@ import {getDictionaryFormSchema} from '@settings/_lib/utils/dictionary-schema';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {IDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {getDataTranslation} from '@bloovo/web-core/utils';
+import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
 const EditTranslationDictionaryItemForm = ({
 	translationItem,
@@ -18,16 +20,17 @@ const EditTranslationDictionaryItemForm = ({
 }): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const dictionarySchemaForm = getDictionaryFormSchema({t});
-	const {
-		isLoadingFormDictionary,
-		errorDictionary,
-		editTranslationDictionaryItem
-	} = useDictionary();
+	const {isLoadingFormDictionary, errorDictionary, editTranslationDictionaryItem} = useDictionary();
 	const {category, key, translations, _id} = translationItem;
+	const locale = useLocale().toLocaleUpperCase();
 	const methods = useZodForm({
 		inputSchema: dictionarySchemaForm,
 		defaultValues: {
-			category: category?._id,
+			category: getDataTranslation({
+				field: category as unknown as ITranslatedEntity,
+				locale: locale,
+				defaultValue: category?._id
+			}),
 			key,
 			translations: {
 				AR: {value: translations?.AR?.value},
@@ -38,7 +41,7 @@ const EditTranslationDictionaryItemForm = ({
 
 	const handleEditDictionary = async (fieldData: FieldValues) => {
 		await editTranslationDictionaryItem({
-			fieldData,
+			fieldData: {...fieldData, category: category?._id},
 			id: _id,
 			closeEditDictionaryModal
 		});
@@ -47,10 +50,7 @@ const EditTranslationDictionaryItemForm = ({
 	return (
 		<FormProvider {...methods}>
 			<DictionaryTranslationForm
-				onSubmit={methods.handleSubmit(
-					handleEditDictionary,
-					handleFormErrors
-				)}
+				onSubmit={methods.handleSubmit(handleEditDictionary, handleFormErrors)}
 				onClose={closeEditDictionaryModal}
 				isOpenedModal={openedEditedDictionary}
 				isLoadingDictionary={isLoadingFormDictionary}

@@ -1,10 +1,8 @@
-import {
-	IKbListSecondaryCardActions,
-	KbListSecondaryCard as KbListSecondaryCardCore
-} from '@bloovo/web-core/ui';
+import {IKbListSecondaryCardActions, KbListSecondaryCard as KbListSecondaryCardCore} from '@bloovo/web-core/ui';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {useTranslations} from 'next-intl';
 
 /**
  * KbListSecondaryCard component renders a secondary card for knowledge base list items.
@@ -52,7 +50,7 @@ export const KbListSecondaryCard = ({
 	item,
 	icon,
 	requiredPermissions,
-	allowedUserTypes,
+	allowedUserTypes = [],
 	title,
 	subTitle,
 	actionsModalSchema,
@@ -64,12 +62,11 @@ export const KbListSecondaryCard = ({
 	onClickEditButton,
 	titleSchema,
 	subTitleSchema
-}: Omit<
-	IKbListSecondaryCardActions,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction'
->): React.ReactElement => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
+	const tLabels = useTranslations('core');
 
 	return (
 		<KbListSecondaryCardCore
@@ -91,6 +88,9 @@ export const KbListSecondaryCard = ({
 					<KbModalFooter
 						{...modalProps}
 						modalSchema={{
+							submitLabel: tLabels('confirm'),
+							closeLabel: tLabels('close'),
+							type: 'danger',
 							...actionsModalSchema
 						}}
 					/>

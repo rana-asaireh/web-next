@@ -18,30 +18,13 @@ export const AdminAccessRequestsCard = ({
 
 	return (
 		<KbListPrimaryCard>
-			<Flex
-				justify="space-between"
-				wrap="nowrap"
-				align="start"
-				w="100%"
-				gap="md"
-				h="100%"
-			>
+			<Flex justify="space-between" wrap="nowrap" align="start" w="100%" gap="md" h="100%">
 				<Flex wrap="nowrap" h="100%" flex={1} miw={0} gap="sm">
-					<ThemeIcon
-						color="var(--mantine-color-primary-5)"
-						size={40}
-						variant="light"
-					>
-						<IconUserShield
-							stroke={1.5}
-							color="var(--mantine-color-primary-5)"
-						/>
+					<ThemeIcon color="var(--mantine-color-primary-5)" size={40} variant="light">
+						<IconUserShield stroke={1.5} color="var(--mantine-color-primary-5)" />
 					</ThemeIcon>
 					<Flex gap={0} direction="column" flex={1} miw={0}>
-						<Tooltip
-							label={fullNameAndEmail}
-							disabled={!fullNameAndEmail}
-						>
+						<Tooltip label={fullNameAndEmail} disabled={!fullNameAndEmail}>
 							<Text fw="bold" truncate={true} lineClamp={1}>
 								{fullNameAndEmail}
 							</Text>
@@ -50,18 +33,12 @@ export const AdminAccessRequestsCard = ({
 							<Text size="sm" c="misc.4" span>
 								{t('created_on')}
 							</Text>
-							<KbDatePreview
-								date={created_at}
-								textColor="misc.4"
-							/>
+							<KbDatePreview date={created_at} textColor="misc.4" />
 						</Group>
 					</Flex>
 				</Flex>
 				<Box>
-					<AdminAccessRequestsCardAction
-						item={item}
-						handleUpdateStatusClick={handleUpdateStatusClick}
-					/>
+					<AdminAccessRequestsCardAction item={item} handleUpdateStatusClick={handleUpdateStatusClick} />
 				</Box>
 			</Flex>
 		</KbListPrimaryCard>
