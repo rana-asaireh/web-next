@@ -1214,6 +1214,11 @@
 		"layout_name_of_layout":"اسم التنسيق",
 		"layout_status_toggle_label":"نشط",
 		"layout_list_of_variables":"قائمة المتغيرات",
-		"layout_survey_layout_theme":"تنسيق تخطيط الاستبانة"
+		"layout_survey_layout_theme":"تنسيق تخطيط الاستبانة",
+		"layout_create_new_button":"انشاء جديد",
+		"restore_title":"استرجاع",
+		"restore_content":"هل أنت متأكد أنك تريد استرجاع هذا التنسيق؟",
+		"delete_title":"حذف",
+		"delete_content":"هل أنت متأكد أنك تريد حذف هذا التنسيق؟"
 	}
 }

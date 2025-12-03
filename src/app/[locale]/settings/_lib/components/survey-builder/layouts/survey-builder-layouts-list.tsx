@@ -1,0 +1,35 @@
+'use client';
+
+import React from 'react';
+import {useSurveyBuilderLayoutsList} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {SimpleGrid} from '@mantine/core';
+import {ISurveyBuilderLayout} from '@settings/_lib/models/survey-builder.interface';
+import {SurveyBuilderLayoutCard} from './survey-builder-card';
+import SurveyBuilderLayoutsHeaderActions from './survey-builder-layouts-header-actions';
+
+const SurveyBuilderLayoutsList = (): React.ReactElement => {
+	const {layoutsData, isLoading, error} = useSurveyBuilderLayoutsList();
+	const {docs, totalDocs, page, totalPages} = layoutsData || {};
+
+	return (
+		<KbPrimaryListLayout
+			isLoading={isLoading}
+			page={page}
+			pages={totalPages}
+			totalDocs={totalDocs}
+			error={error}
+			headerSecondaryChildren={<SurveyBuilderLayoutsHeaderActions />}
+			numberOfRightActions={2}
+			searchCustomConfigs={{customSearchKey: 'name'}}
+		>
+			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+				{docs?.map((layout: ISurveyBuilderLayout) => (
+					<SurveyBuilderLayoutCard key={layout._id} layoutData={layout} />
+				))}
+			</SimpleGrid>
+		</KbPrimaryListLayout>
+	);
+};
+
+export default SurveyBuilderLayoutsList;
