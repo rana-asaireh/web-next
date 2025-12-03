@@ -7,7 +7,10 @@ import InputBuilderValidationNumber from '@settings/_lib/components/input-builde
 import InputBuilderValidationEmail from '@settings/_lib/components/input-builder/input-builder-validation-email';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import InputBuilderChoicesForm from '@settings/_lib/components/input-builder/input-builder-choices-form';
-import {getInputBuilderLabelInputSchema, getPlaceholderSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {
+	getInputBuilderLabelInputSchema,
+	getPlaceholderSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
@@ -19,7 +22,13 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
  * @param {string} params.fieldNamePrefix - Optional prefix for field names (e.g., "questions.0")
  * @returns {IInputBuilderSchema} A schema object that maps input types to their corresponding component and input configurations.
  */
-export const getInputBuilderSchemaFormQuestionBuilder = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): IInputBuilderSchema => {
+export const getInputBuilderSchemaFormQuestionBuilder = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): IInputBuilderSchema => {
 	return {
 		[InputBuilderTypes.TEXT_INPUT]: () => [
 			{

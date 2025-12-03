@@ -80,7 +80,13 @@ export const getUsersGroupInputSchema = ({t, locale}: {t: ITranslateFunction; lo
  * @param params.t - Translation function for localizing modal labels.
  * @returns The modal schema object for user group creation or update.
  */
-export const getUserGroupModalSchema = ({isEditMode, t}: {isEditMode: boolean; t: ITranslateFunction}): IKbModalSchema => {
+export const getUserGroupModalSchema = ({
+	isEditMode,
+	t
+}: {
+	isEditMode: boolean;
+	t: ITranslateFunction;
+}): IKbModalSchema => {
 	const title = isEditMode ? 'users_group.update' : 'users_group.create';
 	const submitLabel = isEditMode ? 'settings.update' : 'settings.create';
 

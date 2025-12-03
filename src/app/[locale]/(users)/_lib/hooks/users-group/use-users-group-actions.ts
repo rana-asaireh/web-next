@@ -17,7 +17,13 @@ import {useError} from '@bloovo/web-core/hooks';
  * @param {() => void} [options.closeModal] - An optional function to close a modal after a successful action.
  * @returns {IUseUserGroupActionsReturn} An object containing the `onSubmit` async function and the `isSubmittingUserGroup` boolean state.
  */
-export const useUserGroupActions = ({queryString, closeModal}: {queryString?: string; closeModal?: () => void}): IUseUserGroupActionsReturn => {
+export const useUserGroupActions = ({
+	queryString,
+	closeModal
+}: {
+	queryString?: string;
+	closeModal?: () => void;
+}): IUseUserGroupActionsReturn => {
 	const t = useTranslations('users_group');
 	const [isSubmittingUserGroup, setIsSubmittingUserGroup] = useState(false);
 	const {setErrors} = useError();

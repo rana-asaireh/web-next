@@ -62,7 +62,9 @@ export const KbListSecondaryCard = ({
 	onClickEditButton,
 	titleSchema,
 	subTitleSchema
-}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {allowedUserTypes?: string[]}): React.ReactElement => {
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const tLabels = useTranslations('core');
 

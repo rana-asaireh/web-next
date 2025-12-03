@@ -45,7 +45,13 @@ const DictionaryTranslationForm = ({
 		>
 			<Stack>
 				{dictionaryFormSchema?.map(({component: Component, ...schema}) => (
-					<Box key={schema.name}>{Component ? <Component schema={schema}></Component> : <KbInputsRenderer inputSchema={schema} />}</Box>
+					<Box key={schema.name}>
+						{Component ? (
+							<Component schema={schema}></Component>
+						) : (
+							<KbInputsRenderer inputSchema={schema} />
+						)}
+					</Box>
 				))}
 			</Stack>
 			{errorDictionary?.message && (

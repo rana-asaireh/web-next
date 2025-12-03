@@ -1,5 +1,9 @@
 import {useLocale, useTranslations} from 'next-intl';
-import {IBannedCandidate, IBannedCandidateList, IBannedCandidateListItem} from '@settings/_lib/models/banned-candidates-interface';
+import {
+	IBannedCandidate,
+	IBannedCandidateList,
+	IBannedCandidateListItem
+} from '@settings/_lib/models/banned-candidates-interface';
 import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
 import {getBannedCandidateTableHeadSchema} from '@settings/_lib/utils/banned-candidates-schema';
 import {useSearchParams} from 'next/navigation';
@@ -26,7 +30,10 @@ export const useBannedCandidates = (): IBannedCandidate => {
 	const queryString = params.toString();
 	const [isModalOpened, {open: openModal, close: closeModal}] = useDisclosure(false);
 	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
-	const [isDeleteBannedCandidatesModalOpen, {open: openDeleteBannedCandidatesModal, close: closeDeleteBannedCandidatesModal}] = useDisclosure(false);
+	const [
+		isDeleteBannedCandidatesModalOpen,
+		{open: openDeleteBannedCandidatesModal, close: closeDeleteBannedCandidatesModal}
+	] = useDisclosure(false);
 	const {
 		data: bannedCandidatesData,
 		isLoading,
@@ -40,7 +47,10 @@ export const useBannedCandidates = (): IBannedCandidate => {
 		openModal();
 	};
 
-	const getDictionaryTableBodyData = (): IKbTableBodyRow => (bannedCandidatesData?.docs?.length ? bannedCandidatesData?.docs?.map((item) => getDictionaryTableRowData({item})) : []);
+	const getDictionaryTableBodyData = (): IKbTableBodyRow =>
+		bannedCandidatesData?.docs?.length
+			? bannedCandidatesData?.docs?.map((item) => getDictionaryTableRowData({item}))
+			: [];
 	const getDictionaryTableRowData = ({item}: {item: IBannedCandidateListItem}) => {
 		return [
 			{

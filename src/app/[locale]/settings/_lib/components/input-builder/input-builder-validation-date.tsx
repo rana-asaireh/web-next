@@ -1,5 +1,10 @@
 import React, {ReactNode} from 'react';
-import {getIsBirthDateSchema, getMaxDateSchema, getMinDateSchema, getMinimumAgeSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {
+	getIsBirthDateSchema,
+	getMaxDateSchema,
+	getMinDateSchema,
+	getMinimumAgeSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useFormContext, useWatch} from 'react-hook-form';
