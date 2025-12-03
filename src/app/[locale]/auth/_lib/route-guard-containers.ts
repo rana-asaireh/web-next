@@ -5,7 +5,13 @@ import {JOBS_GUARD} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {IGuards} from './models/guard.interface';
-import {DYNAMIC_DOCUMENTS_ROUTES, JOB_VACANCY_REQUISITION_ROUTES, SETTINGS_ROUTES, VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {
+	DYNAMIC_DOCUMENTS_ROUTES,
+	JOB_VACANCY_REQUISITION_ROUTES,
+	SETTINGS_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	JOB_EXTRA_FIELDS_ROUTES
+} from '@settings/_lib/constants/routes.constants';
 import {ROUTES} from './constants/routes.constants';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
@@ -27,7 +33,12 @@ export const DEFAULT_ROUTES = {
 	JOBSEEKER: SETTINGS_ROUTES.SECURITY
 };
 
-export const JOBS_DYNAMIC_ROUTES = ['/jobs/[jobId]/applications', '/jobs/[jobId]/suggested-candidates', '/jobs/edit-job/[jobId]', '/jobs/hiring-process/[jobApplicationId]'];
+export const JOBS_DYNAMIC_ROUTES = [
+	'/jobs/[jobId]/applications',
+	'/jobs/[jobId]/suggested-candidates',
+	'/jobs/edit-job/[jobId]',
+	'/jobs/hiring-process/[jobApplicationId]'
+];
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -35,7 +46,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
-	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS
 ];
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
@@ -47,4 +59,12 @@ export const PROTECTED_ROUTES: IGuards = {
 	...SETTINGS_GUARDS
 };
 
-export const PROTECTED_MODULE_ROUTES = ['/admin', '/dashboard', '/profile', '/settings', '/folders', '/agency', '/jobseeker'];
+export const PROTECTED_MODULE_ROUTES = [
+	'/admin',
+	'/dashboard',
+	'/profile',
+	'/settings',
+	'/folders',
+	'/agency',
+	'/jobseeker'
+];

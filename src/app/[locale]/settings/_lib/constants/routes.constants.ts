@@ -42,14 +42,22 @@ export const USERS_SETTINGS_ROUTES = {
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ADMIN_USERS: ({websiteSettings, permissions}: {websiteSettings?: IWebsiteSettings; permissions: string[]}): string => {
+	ADMIN_USERS: ({
+		websiteSettings,
+		permissions
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		permissions: string[];
+	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
 			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
-		return delegation_feature && isHasViewUsersGroup ? USERS_SETTINGS_ROUTES.USERS_LIST : USERS_SETTINGS_ROUTES.USERS;
+		return delegation_feature && isHasViewUsersGroup
+			? USERS_SETTINGS_ROUTES.USERS_LIST
+			: USERS_SETTINGS_ROUTES.USERS;
 	},
 	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
@@ -141,4 +149,10 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
+};
+
+export const JOB_EXTRA_FIELDS_ROUTES = {
+	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
+	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
+	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
