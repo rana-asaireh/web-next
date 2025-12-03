@@ -54,3 +54,18 @@ export interface ISurveyBuilderLayoutFormValues {
 export interface IUseSurveyBuilderLayoutFormOptions {
 	id?: string;
 }
+export interface ISurveyBuilderLayoutPreviewModalProps {
+	opened: boolean;
+	onClose: () => void;
+	content: string;
+}
+
+export interface IUseSurveyBuilderLayoutPreviewModalOptions {
+	content: string;
+}
+
+export interface IUseSurveyBuilderLayoutPreviewModalReturn {
+	processedContent: string;
+	previewContentRef: React.RefObject<HTMLDivElement>;
+	handlePrint: () => void;
+}

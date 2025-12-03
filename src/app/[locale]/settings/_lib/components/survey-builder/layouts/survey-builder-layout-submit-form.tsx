@@ -1,5 +1,6 @@
 import React, {useEffect} from 'react';
 import {Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
+import {useDisclosure} from '@mantine/hooks';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
@@ -14,12 +15,14 @@ import {
 	ISurveyBuilderLayoutSubmitFormProps
 } from '@settings/_lib/models/survey-builder.interface';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {SurveyBuilderLayoutPreviewModal} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-preview-modal';
 
 export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFormProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel} =
 		useSurveyBuilderLayoutForm({id});
 	const {isMediumScreen} = useScreen();
+	const [isPreviewOpen, {open: openPreview, close: closePreview}] = useDisclosure(false);
 	const methods = useZodForm<ISurveyBuilderLayoutFormValues>({
 		inputSchema
 	});
@@ -74,8 +77,16 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 							<Group justify="flex-end" mt="md">
 								<KbButton
 									schema={{
+										label: t('preview'),
+										fullWidth: isMediumScreen,
+										variant: 'light'
+									}}
+									onClick={openPreview}
+								/>
+								<KbButton
+									schema={{
 										label: submitLabel,
-										type: 'submit',
+										variant: 'filled',
 										fullWidth: isMediumScreen,
 										loading: isSubmitLoading,
 										disabled: !methods.formState.isValid || !methods.formState.isDirty
@@ -86,6 +97,12 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>
+
+			<SurveyBuilderLayoutPreviewModal
+				opened={isPreviewOpen}
+				onClose={closePreview}
+				content={methods.getValues('content') || ''}
+			/>
 		</Flex>
 	);
 };

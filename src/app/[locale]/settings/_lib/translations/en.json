@@ -1215,6 +1215,7 @@
 		"layout_delete_success_message":"Survey layout deleted successfully",
 		"layout_restore_success_message":"Survey layout restored successfully",
 		"survey_layout_updated_successfully":"Survey layout updated successfully",
-		"survey_layout_created_successfully":"Survey layout created successfully"
+		"survey_layout_created_successfully":"Survey layout created successfully",
+		"preview":"Preview"
 	}
 }
