@@ -27,11 +27,7 @@ import inputBuilderValidationDate from '@settings/_lib/components/input-builder/
  * @param {string} params.fieldNamePrefix - Optional prefix for field names (e.g., "questions.0")
  * @returns {IInputBuilderSchema} A schema object that maps input types to their corresponding component and input configurations.
  */
-export const getInputBuilderSchemaFormJobPostExtraFields = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IInputBuilderSchema => {
+export const getInputBuilderSchemaFormJobPostExtraFields = ({t}: {t: ITranslateFunction}): IInputBuilderSchema => {
 	return {
 		[InputBuilderTypes.TEXT_INPUT]: () => [
 			{
@@ -255,32 +251,11 @@ export const getInputBuilderSchemaFormJobPostExtraFields = ({
 			{
 				baseComponent: JobPostExtraFieldsBaseFields
 			}
-		],
-		[InputBuilderTypes.EDITOR]: () => [
-			{
-				baseComponent: InputBuilderValidations
-			},
-			{
-				componentList: [
-					{
-						inputSchema: getInputBuilderLabelInputSchema({
-							t
-						})
-					}
-				]
-			},
-			{
-				baseComponent: JobPostExtraFieldsBaseFields
-			}
 		]
 	};
 };
 
-export const getIsExportableSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getIsExportableSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'is_exportable',
 		label: t('is_exportable'),
@@ -288,11 +263,7 @@ export const getIsExportableSchema = ({
 	};
 };
 
-export const getIsVisibleToJobSeekerSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getIsVisibleToJobSeekerSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'visible_to_jobseeker',
 		label: t('visible_to_job_seeker'),
@@ -300,11 +271,7 @@ export const getIsVisibleToJobSeekerSchema = ({
 	};
 };
 
-export const getIsImportableSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getIsImportableSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'is_importable',
 		label: t('is_importable'),
