@@ -13,7 +13,10 @@ export const useIPInfo = ({
 	settings?: IWebsiteSettings;
 }): {ipInfoData?: IIpInfoData} => {
 	const ipInfoApi = SETTINGS_API_LINKS.IP_INFO;
-	const cachedCountryCode = getLocalStorage({name: 'countryCode'});
+	const cachedCountryCode = getLocalStorage({
+		name: 'countryCode',
+		withParse: false
+	});
 
 	const {data} = useKbFetch<IIpInfoData>({
 		url: ipInfoApi,
@@ -24,7 +27,9 @@ export const useIPInfo = ({
 		if (!!data && !!settings) {
 			setLocalStorage({
 				name: 'countryCode',
-				value: data.country || settings?.phone_default_country?.iso_code
+				value:
+					data.country || settings?.phone_default_country?.iso_code,
+				withStringify: false
 			});
 		}
 	}, [data, settings]);
