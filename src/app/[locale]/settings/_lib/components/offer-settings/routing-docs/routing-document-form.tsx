@@ -31,7 +31,6 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getRoutingDocumentFormSchema({t});
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
-	const {name, content} = methods.watch();
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
 	useEffect(() => {
@@ -71,8 +70,6 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
 							<PreviewContentModalWrapper
-								previewContent={content}
-								previewDocName={name}
 								disabled={!methods.formState.isValid}
 								closePreviewModalContent={closePreviewModalContent}
 								openPreviewModalContent={openPreviewModalContent}
