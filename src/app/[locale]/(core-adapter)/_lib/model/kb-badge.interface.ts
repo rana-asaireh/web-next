@@ -1,11 +1,13 @@
-import {MantineStyleProps} from '@mantine/core';
+import {StyleProp} from '@mantine/core';
+
+type IKbBadgeResponsiveInput = StyleProp<number | string> | number | string;
 
 export interface IKbBadgeProps {
 	title?: string;
 	children?: React.ReactNode;
-	miw?: MantineStyleProps['miw'];
+	miw?: IKbBadgeResponsiveInput;
 	type: string;
 	onClick?: () => void;
-	w?: MantineStyleProps['w'];
-	flex?: MantineStyleProps['flex'];
+	w?: IKbBadgeResponsiveInput;
+	flex?: IKbBadgeResponsiveInput;
 }

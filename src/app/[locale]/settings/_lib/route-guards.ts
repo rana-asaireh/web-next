@@ -50,7 +50,6 @@ import {isAllowedToAccessFaceToFaceInterviewList} from '@settings/(main-layout-w
 import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/update/[id]/_guard/guard';
 import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
-import {isAllowedToAccessUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/_guard/guard';
 import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
@@ -64,6 +63,8 @@ import {isAllowedToAccessUsersGroupSettings} from '../(main-layout-with-side-nav
 import {isAllowedToAccessRoutingDocsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/_guards/guard';
 import {isAllowedToAccessRoutingDocsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/create/_guards/guard';
 import {isAllowedToAccessRoutingDocsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/update/_guards/guard';
+import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
+import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -131,7 +132,7 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessUpdateQuestionBuilder({user}),
 	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessQuestionBuilderList({user}),
-	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) => isAllowedToAccessUserList({user}),
+	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) => isAllowedToAccessAdminUserList({user}),
 	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
 	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
@@ -150,5 +151,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings})
+		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
+	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user: IUserFullData) => isAllowedToAccessViewRolePage({user})
 };

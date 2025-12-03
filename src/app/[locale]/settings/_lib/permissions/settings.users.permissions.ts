@@ -8,7 +8,13 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
-	canViewUserSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewUserSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {
@@ -42,6 +48,15 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_DELETE]
 	}),
 	canCreateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
+	}),
+	canImportAdminUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
+	}),
+	canExportAdminUsersToExcel: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
+	}),
+	canDownloadAdminUsersTemplate: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
 	})
 };

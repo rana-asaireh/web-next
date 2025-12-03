@@ -7,7 +7,14 @@ import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {usePermissionContent} from '@settings/_lib/hooks/user-roles/use-permission-content';
 import {IPermissionContentProps} from '@settings/_lib/models/permissions.interface';
 
-export const PermissionContent = ({permissions, getGroupedPermissions, field, handleCheckboxChange, t}: IPermissionContentProps): React.ReactElement => {
+export const PermissionContent = ({
+	permissions,
+	getGroupedPermissions,
+	field,
+	handleCheckboxChange,
+	t,
+	disabled
+}: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
 		getGroupedPermissions,
 		selectedPermissions: field.value || [],
@@ -21,11 +28,20 @@ export const PermissionContent = ({permissions, getGroupedPermissions, field, ha
 					<Stack gap="md">
 						{getGroupsForCategory(key).map((group) => (
 							<Box key={group.groupName}>
-								<Flex bg="primary.1" p="md" bdrs="md" mb="md" h="49.5" align="center" justify="space-between">
+								<Flex
+									bg="primary.1"
+									p="md"
+									bdrs="md"
+									mb="md"
+									h="49.5"
+									align="center"
+									justify="space-between"
+								>
 									<KbCheckbox
 										schema={{
 											type: 'checkbox',
 											name: `${group.groupName}-select-all`,
+											disabled,
 											options: [
 												{
 													id: `${group.groupName}-all`,
@@ -55,6 +71,7 @@ export const PermissionContent = ({permissions, getGroupedPermissions, field, ha
 									schema={{
 										type: 'checkbox',
 										name: group.groupName,
+										disabled,
 										options: group.perms.map(({_id, name}) => ({
 											id: _id,
 											value: _id,

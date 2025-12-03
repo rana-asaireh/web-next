@@ -9,11 +9,10 @@ export const isAllowedToAccessJobVacancyRequisition = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible} =
-		ADMIN_SETTINGS_PERMISSIONS.canViewJobVacancySettingsPage({
-			user,
-			websiteSettings
-		});
+	const {isVisible} = ADMIN_SETTINGS_PERMISSIONS.canViewJobVacancySettingsPage({
+		user,
+		websiteSettings
+	});
 
 	return !!isVisible;
 };

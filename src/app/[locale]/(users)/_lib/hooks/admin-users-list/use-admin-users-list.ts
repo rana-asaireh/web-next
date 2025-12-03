@@ -1,10 +1,7 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {USERS_APIS} from '@users/_lib/constants/apis';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {useSearchParams} from 'next/navigation';
-import {
-	ISettingsUsersListResponse,
-	IUseUsersList
-} from '@users/_lib/models/users-list.interface';
+import {ISettingsUsersListResponse, IUseUsersList} from '@users/_lib/models/admin-users-list.interface';
 
 export const useAdminUsersList = (): IUseUsersList => {
 	const searchParams = useSearchParams();
@@ -18,7 +15,7 @@ export const useAdminUsersList = (): IUseUsersList => {
 		error: settingsUsersListError,
 		isLoading: isLoadingSettingsUsersList
 	} = useKbFetch<ISettingsUsersListResponse>({
-		url: `${USERS_APIS.GET_USERS_LIST}?${queryString}`
+		url: `${ADMIN_USERS_APIS.GET_USERS_LIST}?${queryString}`
 	});
 
 	return {

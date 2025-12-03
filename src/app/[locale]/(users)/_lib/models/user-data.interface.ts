@@ -1,8 +1,4 @@
-import {
-	IKbListCardItem,
-	// ITranslatedEntity,
-	ITranslations
-} from '@bloovo/web-core/ui';
+import {IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -90,7 +86,19 @@ export interface IRole {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserLightData extends Pick<IUserData, '_id' | 'email' | 'first_name' | 'last_name' | 'full_name' | 'profile_picture' | 'type' | 'accessToken' | 'refreshToken'> {
+export interface IUserLightData
+	extends Pick<
+		IUserData,
+		| '_id'
+		| 'email'
+		| 'first_name'
+		| 'last_name'
+		| 'full_name'
+		| 'profile_picture'
+		| 'type'
+		| 'accessToken'
+		| 'refreshToken'
+	> {
 	completed?: boolean;
 	rememberMe?: boolean;
 }

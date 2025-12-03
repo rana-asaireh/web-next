@@ -6,17 +6,13 @@ import UsersListCardActions from '@users/_lib/components/admin-users-list/user-c
 import UsersListBadgesSection from '@users/_lib/components/admin-users-list/user-card/users-list-badges-section';
 import {useTranslations} from 'next-intl';
 
-const AdminUsersListCard = ({
-	user
-}: {
-	user: IAdminUserData;
-}): React.ReactNode => {
+const AdminUsersListCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 	const t = useTranslations('users_list');
 	const {roles, admin_org_structures} = user;
 
 	return (
 		<KbListPrimaryCard>
-			<Stack gap="sm">
+			<Stack gap="md">
 				<Flex justify="space-between" align="flex-start">
 					<AdminUserBasicInfo user={user} t={t} />
 					<UsersListCardActions user={user} />
@@ -27,6 +23,7 @@ const AdminUsersListCard = ({
 						data={roles}
 						modalTitle={t('user_roles_title')}
 						noDataAvailableMessage={t('no_roles_assigned')}
+						isClickable={true}
 					/>
 				</Box>
 				<Box>
@@ -34,9 +31,7 @@ const AdminUsersListCard = ({
 						title={t('org_structures_title')}
 						data={admin_org_structures}
 						modalTitle={t('org_structures_title')}
-						noDataAvailableMessage={t(
-							'no_organization_structure_assigned'
-						)}
+						noDataAvailableMessage={t('no_organization_structure_assigned')}
 					/>
 				</Box>
 			</Stack>

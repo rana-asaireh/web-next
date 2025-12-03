@@ -21,11 +21,7 @@ const JobVacancyRequisitionSkeleton = (): ReactNode => {
 							{/* minus button */}
 							<Skeleton height={44} width={56} radius="md" />
 							{/* number input */}
-							<Skeleton
-								height={44}
-								style={{flex: 1}}
-								radius="md"
-							/>
+							<Skeleton height={44} style={{flex: 1}} radius="md" />
 							{/* plus button */}
 							<Skeleton height={44} width={56} radius="md" />
 						</Group>

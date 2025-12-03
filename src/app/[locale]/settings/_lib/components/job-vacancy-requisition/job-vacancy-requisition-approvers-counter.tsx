@@ -10,11 +10,10 @@ import {Controller, useFormContext} from 'react-hook-form';
 const JobVacancyRequisitionApproversCounter = (): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
 	const {control, setValue} = useFormContext();
-	const {value, handleIncrement, handleDecrement} =
-		useJobVacancyRequisitionApproversCounter({
-			control,
-			setValue
-		});
+	const {value, handleIncrement, handleDecrement} = useJobVacancyRequisitionApproversCounter({
+		control,
+		setValue
+	});
 
 	return (
 		<KbGradientCard p="lg">
