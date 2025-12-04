@@ -57,7 +57,7 @@ export const UserProvider = ({
 		document.addEventListener('visibilitychange', handleVisibilityChange);
 
 		return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-	}, [userLightData, pathname]);
+	}, [userLightData, pathname, handleVisibilityChange, syncCookieWithStorage]);
 
 	return (
 		<UserContext.Provider

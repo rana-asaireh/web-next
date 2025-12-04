@@ -17,11 +17,7 @@ import {useIPInfo} from '@settings/_lib/hooks/use-ip-info';
 /**
  * SettingsProvider component that wraps the application and provides Mantine theme
  */
-export const SettingsProvider = ({
-	children
-}: {
-	children: ReactNode;
-}): ReactNode => {
+export const SettingsProvider = ({children}: {children: ReactNode}): ReactNode => {
 	const router = useRouter();
 	const locale = useLocale();
 
@@ -33,7 +29,7 @@ export const SettingsProvider = ({
 		if (!settings && settingsError && !isLoadingSettings) {
 			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
 		}
-	}, [settings, settingsError, isLoadingSettings]);
+	}, [settings, settingsError, isLoadingSettings, router]);
 
 	const mergedTheme = useMemo(() => {
 		if (settings) {
@@ -59,9 +55,7 @@ export const SettingsProvider = ({
 
 	return (
 		<MantineProvider theme={mergedTheme} forceColorScheme="light">
-			<UserProvider isLoadingSettings={isLoadingSettings}>
-				{children}
-			</UserProvider>
+			<UserProvider isLoadingSettings={isLoadingSettings}>{children}</UserProvider>
 		</MantineProvider>
 	);
 };

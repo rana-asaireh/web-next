@@ -39,7 +39,7 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 		prepareFormData(settingsData, local, '');
 		methods.reset(settingsData);
 		methods.clearErrors();
-	}, [settings]);
+	}, [settings, local, methods]);
 
 	const onSubmit = async (data: IWebsiteSettings) => {
 		setIsSubmitting(true);
