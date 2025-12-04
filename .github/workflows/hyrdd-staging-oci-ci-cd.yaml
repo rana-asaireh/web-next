@@ -1,6 +1,6 @@
 name: hyrdd-staging-oci-ci-cd
 on:
-  push:
+  push: 
     branches:
       - staging 
 jobs:
