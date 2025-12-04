@@ -1,4 +1,8 @@
-import {ISortingCriteriaItem, ISortingCriteriaListReturns, ISortingCriteriaSubmitData} from '@settings/_lib/models/sorting-criteria.interface';
+import {
+	ISortingCriteriaItem,
+	ISortingCriteriaListReturns,
+	ISortingCriteriaSubmitData
+} from '@settings/_lib/models/sorting-criteria.interface';
 import {SORTING_CRITERIA_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useTranslations} from 'next-intl';

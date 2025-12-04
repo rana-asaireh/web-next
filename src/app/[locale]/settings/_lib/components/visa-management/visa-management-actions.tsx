@@ -10,8 +10,18 @@ import {useVisaManagementActions} from '@settings/_lib/hooks/visa-management/use
 import {IVisaManagementActionsProps} from '@settings/_lib/models/visa-management.interface';
 
 const VisaManagementActions = ({visaItem, openViewDetailsModal}: IVisaManagementActionsProps): React.ReactNode => {
-	const {actionsItem, requiredPermissions, allowedUserTypes, hasPermission, isAllowedUserTypeToPerformAction, t, handleClickEdit, handleClickDeleteOrRestore, showViewButton, viewDetailsPermission} =
-		useVisaManagementActions({visaItem});
+	const {
+		actionsItem,
+		requiredPermissions,
+		allowedUserTypes,
+		hasPermission,
+		isAllowedUserTypeToPerformAction,
+		t,
+		handleClickEdit,
+		handleClickDeleteOrRestore,
+		showViewButton,
+		viewDetailsPermission
+	} = useVisaManagementActions({visaItem});
 
 	return (
 		<Flex gap="sm" justify="flex-start">
@@ -42,7 +52,11 @@ const VisaManagementActions = ({visaItem, openViewDetailsModal}: IVisaManagement
 			/>
 			{showViewButton && (
 				<KbProtected {...viewDetailsPermission}>
-					<KbCardActionButton color={LAYOUT_COLORS.BLACK} icon={IconEye} onClick={() => openViewDetailsModal(visaItem)} />
+					<KbCardActionButton
+						color={LAYOUT_COLORS.BLACK}
+						icon={IconEye}
+						onClick={() => openViewDetailsModal(visaItem)}
+					/>
 				</KbProtected>
 			)}
 		</Flex>

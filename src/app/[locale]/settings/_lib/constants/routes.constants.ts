@@ -42,14 +42,22 @@ export const USERS_SETTINGS_ROUTES = {
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ADMIN_USERS: ({websiteSettings, permissions}: {websiteSettings?: IWebsiteSettings; permissions: string[]}): string => {
+	ADMIN_USERS: ({
+		websiteSettings,
+		permissions
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		permissions: string[];
+	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
 			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
-		return delegation_feature && isHasViewUsersGroup ? USERS_SETTINGS_ROUTES.USERS_LIST : USERS_SETTINGS_ROUTES.USERS;
+		return delegation_feature && isHasViewUsersGroup
+			? USERS_SETTINGS_ROUTES.USERS_LIST
+			: USERS_SETTINGS_ROUTES.USERS;
 	},
 	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',

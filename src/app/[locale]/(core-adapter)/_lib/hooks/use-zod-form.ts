@@ -33,7 +33,11 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 }: ICreateZodSchema & Omit<UseFormProps<TFieldValues>, 'resolver'>): UseFormReturn<TFieldValues> => {
 	const t = useTranslations('core');
 
-	const resolver = async (data: TFieldValues, context: ParseContext<$ZodIssue>, options: ResolverOptions<TFieldValues>) => {
+	const resolver = async (
+		data: TFieldValues,
+		context: ParseContext<$ZodIssue>,
+		options: ResolverOptions<TFieldValues>
+	) => {
 		let filteredSchemas = [...inputSchema];
 		// Filter schemas to validate only visible fields in the form when shouldUnregister is enabled
 		// This is crucial for dynamic forms where fields are conditionally rendered

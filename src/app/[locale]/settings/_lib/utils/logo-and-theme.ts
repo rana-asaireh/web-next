@@ -47,7 +47,13 @@ export const getLogoAndThemeInputEnSchema = ({t}: {t: ITranslateFunction}): Inpu
 	];
 };
 
-export const getLogoAndThemeInputOtherLanguagesSchema = ({t, lang}: {t: ITranslateFunction; lang?: string}): InputSchema[] => {
+export const getLogoAndThemeInputOtherLanguagesSchema = ({
+	t,
+	lang
+}: {
+	t: ITranslateFunction;
+	lang?: string;
+}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,

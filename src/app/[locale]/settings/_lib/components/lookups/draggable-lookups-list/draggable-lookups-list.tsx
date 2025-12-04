@@ -10,10 +10,22 @@ import {IDraggableLookupsListProps, ILookup} from '@settings/_lib/models/lookups
 import {ReactNode} from 'react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 
-const DraggableLookupsList = ({isLoading, items, lookupDocsList, buildLookupItemSchema, onHandleReorder}: IDraggableLookupsListProps): ReactNode => {
+const DraggableLookupsList = ({
+	isLoading,
+	items,
+	lookupDocsList,
+	buildLookupItemSchema,
+	onHandleReorder
+}: IDraggableLookupsListProps): ReactNode => {
 	return (
 		<Stack>
-			{!!items?.length && <DraggableLookupHint icon={<IconArrowsMove size={20} color="var(--mantine-primary-color-filled)" />} message="lookup_levels_hint" translationNamespace="lookups" />}
+			{!!items?.length && (
+				<DraggableLookupHint
+					icon={<IconArrowsMove size={20} color="var(--mantine-primary-color-filled)" />}
+					message="lookup_levels_hint"
+					translationNamespace="lookups"
+				/>
+			)}
 
 			{isLoading && <LookupsCustomItemCardLoading />}
 

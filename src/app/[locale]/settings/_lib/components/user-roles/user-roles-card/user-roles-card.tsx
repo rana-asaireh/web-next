@@ -22,7 +22,12 @@ const UserRolesCard = ({role, onClickEdit}: IUserRolesCardProps): ReactNode => {
 				</Card.Section>
 				<Box>
 					<UserRolesCardTitle name={localizedName} />
-					<UserRolesCardActions role={role} fixed={role.fixed} deleted={role.deleted} onClickEdit={onClickEdit} />
+					<UserRolesCardActions
+						role={role}
+						fixed={role.fixed}
+						deleted={role.deleted}
+						onClickEdit={onClickEdit}
+					/>
 				</Box>
 			</Box>
 		</KbListPrimaryCard>
