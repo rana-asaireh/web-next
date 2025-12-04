@@ -1,6 +1,6 @@
 'use client';
 
-import {createContext, JSX, useContext, useEffect} from 'react';
+import {createContext, JSX, useContext, useEffect, useCallback} from 'react';
 import {usePathname} from 'next/navigation';
 import {IUserLightData, IUserFullData} from '@users/_lib/models/user-data.interface';
 import {useLayoutGuard} from '@auth/_lib/hooks/use-layout-guard';
@@ -32,18 +32,18 @@ export const UserProvider = ({
 	});
 	const pathname = usePathname();
 
-	const syncCookieWithStorage = async (): Promise<void> => {
+	const syncCookieWithStorage = useCallback(async (): Promise<void> => {
 		if (userLightData && !hasUserInStorage()) {
 			await removeUserCookie();
 			window.location.reload();
 		}
-	};
+	}, [userLightData]);
 
-	const handleVisibilityChange = (): void => {
+	const handleVisibilityChange = useCallback((): void => {
 		if (document.visibilityState === 'visible') {
 			syncCookieWithStorage();
 		}
-	};
+	}, [syncCookieWithStorage]);
 
 	// Prevent rendering protected content until permission check is complete
 	// This eliminates the flash of unauthorized content during authentication flow
