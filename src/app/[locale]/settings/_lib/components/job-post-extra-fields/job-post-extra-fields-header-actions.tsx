@@ -8,13 +8,8 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {JOB_POST_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
 
-export const JobPostExtraFieldsHeaderActions = ({
-	handleCreate
-}: {
-	handleCreate: () => void;
-}): React.ReactElement => {
+export const JobPostExtraFieldsHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('job_post_extra_fields');
-
 	return (
 		<Flex
 			gap="sm"
@@ -25,15 +20,10 @@ export const JobPostExtraFieldsHeaderActions = ({
 			w="100%"
 		>
 			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
-				<DropdownStatusSearch
-					revalidateApiKey={JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL}
-					name="status"
-				/>
+				<DropdownStatusSearch revalidateApiKey={JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL} name="status" />
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					{...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate()}
-				>
+			<KbProtected {...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate()}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
@@ -43,8 +33,8 @@ export const JobPostExtraFieldsHeaderActions = ({
 						}}
 						onClick={handleCreate}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

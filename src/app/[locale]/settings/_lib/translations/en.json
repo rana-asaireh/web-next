@@ -1353,7 +1353,9 @@
 		"job_post_extra_field_updated_successfully": "Job post extra field updated successfully",
 		"restore_value_success": "{value} restored successfully",
 		"delete_value_success": "{value} deleted successfully",
-		"add_new_button": "Create New"
+		"add_new_button": "Create New",
+		"cancel": "Cancel",
+		"submit": "Submit"
 	},
 	"sorting_criteria": {
 		"select": "Select",
