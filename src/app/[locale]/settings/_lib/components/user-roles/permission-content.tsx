@@ -12,7 +12,8 @@ export const PermissionContent = ({
 	getGroupedPermissions,
 	field,
 	handleCheckboxChange,
-	t
+	t,
+	disabled
 }: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
 		getGroupedPermissions,
@@ -40,6 +41,7 @@ export const PermissionContent = ({
 										schema={{
 											type: 'checkbox',
 											name: `${group.groupName}-select-all`,
+											disabled,
 											options: [
 												{
 													id: `${group.groupName}-all`,
@@ -69,6 +71,7 @@ export const PermissionContent = ({
 									schema={{
 										type: 'checkbox',
 										name: group.groupName,
+										disabled,
 										options: group.perms.map(({_id, name}) => ({
 											id: _id,
 											value: _id,

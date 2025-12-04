@@ -18,10 +18,9 @@ export const PermissionsForm = ({
 	getGroupedPermissions,
 	isLoading,
 	isUpdate,
-	id: _id,
-	role: _role,
 	isSubmitDisabled,
-	handleSubmit
+	handleSubmit,
+	isViewMode = false
 }: IPermissionsFormProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
 	if (isLoading) {
@@ -57,6 +56,7 @@ export const PermissionsForm = ({
 									field={field}
 									permissions={permissions}
 									getGroupedPermissions={getGroupedPermissions}
+									disabled={isViewMode}
 								/>
 							)}
 						/>
