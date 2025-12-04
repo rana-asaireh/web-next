@@ -1348,7 +1348,7 @@
 		"update": "تحديث",
 		"delete_title": "حذف",
 		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
-		"restore_title": "استرجاع",
+		"restore_title": "استعادة",
 		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
 		"field_restored_successfully": "تم استرجاع الحقل الإضافي للوظيفة بنجاح",
 		"field_deleted_successfully": "تم حذف الحقل الإضافي للوظيفة بنجاح",
@@ -1358,7 +1358,9 @@
 		"job_post_extra_field_updated_successfully": "تم تحديث الحقل الإضافي للوظيفة بنجاح",
 		"restore_value_success": "تم استرجاع {value} بنجاح",
 		"delete_value_success": "تم حذف {value} بنجاح",
-		"add_new_button": "إنشاء جديد"
+		"add_new_button": "إنشاء جديد",
+		"cancel": "إلغاء",
+		"submit": "إرسال"
 	},
 	"sorting_criteria": {
 		"select": "اختار",
