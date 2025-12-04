@@ -220,7 +220,11 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('salary_scale'),
 					route: OFFER_SETTINGS_ROUTES.SALARY_SCALE,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE, `${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`],
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.SALARY_SCALE,
+						`${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`,
+						OFFER_SETTINGS_ROUTES.SALARY_RANGE
+					],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleSettingsPage(),
 					subItems: [
 						{
@@ -231,7 +235,7 @@ export const getSettingsSideMenuLinks = ({
 						},
 						{
 							label: t('salary_range'),
-							route: OFFER_SETTINGS_ROUTES.SALARY_RANGE,
+							route: getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.SALARY_RANGE}),
 							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_RANGE],
 							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage()
 						},

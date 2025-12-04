@@ -1,0 +1,62 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbTableHead, InputSchema} from '@bloovo/web-core/ui';
+import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+
+export const getSalaryRangeTableHeadSchema = ({
+	t,
+	salaryScaleLevels
+}: {
+	t: ITranslateFunction;
+	salaryScaleLevels?: ISalaryScaleLevel[];
+}): IKbTableHead => {
+	if (!salaryScaleLevels) {
+		return [];
+	}
+	const columns =
+		salaryScaleLevels?.map((level) => ({
+			value: level.name,
+			key: level.name
+		})) || [];
+	columns.push({key: 'actions', value: t('actions')});
+
+	return columns;
+};
+export const getCreateSalaryRangeSchema = (): InputSchema => {
+	return {
+		inputType: INPUT_TYPE.RANGE_SLIDER,
+		name: 'range',
+		min: 0,
+		max: 1000000,
+		showRangeNumberInput: true
+	};
+};
+
+export const getSalaryRangePosition = ({t, symbol}: {t: ITranslateFunction; symbol: string}): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'name',
+			label: t('position_name'),
+			placeholder: t('enter')
+		},
+		{
+			inputType: INPUT_TYPE.NUMBER,
+			name: 'min',
+			label: t('min_salary', {symbol}),
+			placeholder: t('enter')
+		},
+		{
+			inputType: INPUT_TYPE.NUMBER,
+			name: 'max',
+			label: t('max_salary', {symbol}),
+			placeholder: t('enter')
+		},
+		{
+			inputType: INPUT_TYPE.NUMBER,
+			name: 'average',
+			label: t('average_salary', {symbol}),
+			placeholder: t('enter')
+		}
+	];
+};
