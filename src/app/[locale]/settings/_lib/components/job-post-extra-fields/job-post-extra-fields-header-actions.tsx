@@ -10,6 +10,7 @@ import {IconPlus} from '@tabler/icons-react';
 
 export const JobPostExtraFieldsHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('job_post_extra_fields');
+
 	return (
 		<Flex
 			gap="sm"
