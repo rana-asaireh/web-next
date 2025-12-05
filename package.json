@@ -92,8 +92,5 @@
 	},
 	"overrides": {
 		"@types/react": "19.2.2",
-		"@types/react-dom": "19.2.2",
-    "react-server-dom-webpack": "19.2.1",
-    "react-server-dom-turbopack": "19.2.1"
-	}
+		"@types/react-dom": "19.2.2"	}
 }
