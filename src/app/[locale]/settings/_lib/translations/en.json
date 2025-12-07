@@ -1241,6 +1241,11 @@
 		"create_new": "Create New",
 		"close": "Close",
 		"select": "Select",
-		"enter": "Enter"
+		"enter": "Enter",
+		"minimum_education": "Minimum Education",
+		"years_of_experience_from": "Years of Experience From",
+		"years_of_experience_to": "Years of Experience To",
+		"salary_scale_units": "Salary Scale Units",
+		"has_value": "Has Value"
 	}
 }

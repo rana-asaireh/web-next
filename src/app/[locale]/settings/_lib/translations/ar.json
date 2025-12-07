@@ -1249,6 +1249,11 @@
     "create_new": "إنشاء جديد",
     "close": "إغلاق",
     "select": "اختر",
-    "enter": "أدخل"
+    "enter": "أدخل",
+	"minimum_education": "الحد الأدنى من التعليم",
+	"years_of_experience_from": "سنوات الخبرة من",
+	"years_of_experience_to": "سنوات الخبرة إلى",
+	"salary_scale_units": "وحدات سلم الرواتب",
+	"has_value": "له قيمة"
   }
 }
