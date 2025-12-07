@@ -110,6 +110,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user: IUserFullData) =>
-		isAllowedToAccessGrantedUsersSettingsPage({user})
+	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings})
 };
