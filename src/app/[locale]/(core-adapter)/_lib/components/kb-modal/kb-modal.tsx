@@ -23,11 +23,5 @@ export const KbModal = (
 		titleSize: 'lg' as MantineSize
 	};
 
-	return (
-		<KbModalCore
-			{...modalProps}
-			allowedUserTypes={allowedUserTypes}
-			modalSchema={schema}
-		/>
-	);
+	return <KbModalCore {...modalProps} allowedUserTypes={allowedUserTypes} modalSchema={schema} />;
 };

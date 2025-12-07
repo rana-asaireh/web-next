@@ -11,12 +11,7 @@ const AuditLogWarning: React.FC = () => {
 			color="warning"
 			bg="warning.0"
 			bd="1px solid warning.1"
-			icon={
-				<IconExclamationCircle
-					color="var(--mantine-color-warning-5)"
-					size={20}
-				/>
-			}
+			icon={<IconExclamationCircle color="var(--mantine-color-warning-5)" size={20} />}
 			title={
 				<Text fw={500} fz="md">
 					{t('data_will_be_saved_for_one_year')}

@@ -49,32 +49,21 @@ export const PermissionContent = ({
 													label: (
 														<Box tt="capitalize">
 															<KbTruncatedText
-																tooltipText={t(
-																	group.groupName ||
-																		''
-																)}
+																tooltipText={t(group.groupName || '')}
 																tooltipSchema={{
 																	style: {
-																		textTransform:
-																			'capitalize'
+																		textTransform: 'capitalize'
 																	}
 																}}
 															>
-																{t(
-																	group.groupName ||
-																		''
-																)}
+																{t(group.groupName || '')}
 															</KbTruncatedText>
 														</Box>
 													)
 												}
 											]
 										}}
-										value={
-											group.isAllSelected
-												? [`${group.groupName}-all`]
-												: []
-										}
+										value={group.isAllSelected ? [`${group.groupName}-all`] : []}
 										onChange={() => group.onToggleGroup()}
 									/>
 								</Flex>
@@ -83,37 +72,32 @@ export const PermissionContent = ({
 										type: 'checkbox',
 										name: group.groupName,
 										disabled,
-										options: group.perms.map(
-											({_id, name}) => ({
-												id: _id,
-												value: _id,
-												label: (
-													<Box
-														w={{
-															base: 300,
-															sm: 300,
-															md: 160,
-															lg: 205
+										options: group.perms.map(({_id, name}) => ({
+											id: _id,
+											value: _id,
+											label: (
+												<Box
+													w={{
+														base: 300,
+														sm: 300,
+														md: 160,
+														lg: 205
+													}}
+													tt="capitalize"
+												>
+													<KbTruncatedText
+														tooltipText={t(name || '')}
+														tooltipSchema={{
+															style: {
+																textTransform: 'capitalize'
+															}
 														}}
-														tt="capitalize"
 													>
-														<KbTruncatedText
-															tooltipText={t(
-																name || ''
-															)}
-															tooltipSchema={{
-																style: {
-																	textTransform:
-																		'capitalize'
-																}
-															}}
-														>
-															{t(name || '')}
-														</KbTruncatedText>
-													</Box>
-												)
-											})
-										),
+														{t(name || '')}
+													</KbTruncatedText>
+												</Box>
+											)
+										})),
 										checkboxSpan: {
 											base: 12,
 											sm: 6,

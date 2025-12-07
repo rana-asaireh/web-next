@@ -16,10 +16,7 @@ const KbMainFooter = (): ReactNode => {
 				<KbCopyRight schema={{fz: {base: 'sm', sm: 'md'}}} />
 			</GridCol>
 			<GridCol span={{base: 12, sm: 5}}>
-				<Flex
-					gap={{base: 10, md: 20}}
-					justify={{base: 'flex-start', sm: 'flex-end'}}
-				>
+				<Flex gap={{base: 10, md: 20}} justify={{base: 'flex-start', sm: 'flex-end'}}>
 					<KbLink
 						styleProps={{
 							fz: {base: 'xs', sm: 'sm'},

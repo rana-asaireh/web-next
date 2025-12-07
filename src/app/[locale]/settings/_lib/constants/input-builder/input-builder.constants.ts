@@ -12,12 +12,4 @@ export enum InputBuilderTypes {
 	EDITOR = 'editor'
 }
 
-export const INPUT_BUILDER_UPLOAD_ACCEPTED_FILES = [
-	'Xlsx',
-	'Xls',
-	'Pdf',
-	'Docx',
-	'Doc',
-	'Images',
-	'Videos'
-];
+export const INPUT_BUILDER_UPLOAD_ACCEPTED_FILES = ['Xlsx', 'Xls', 'Pdf', 'Docx', 'Doc', 'Images', 'Videos'];

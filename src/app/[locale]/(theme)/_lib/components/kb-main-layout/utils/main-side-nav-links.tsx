@@ -30,10 +30,7 @@ import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions'
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
-import {
-	DASHBOARD_ROUTES,
-	ADMIN_DASHBOARD_ROUTES
-} from '@dashboard/_lib/constants/routes.constants';
+import {DASHBOARD_ROUTES, ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {
@@ -51,11 +48,7 @@ import {
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
-import {
-	JOBS_ROUTES,
-	JOBSEEKER_JOB_ROUTES,
-	ADMIN_JOBS_ROUTES
-} from '@jobs/_lib/constants/routes.constants';
+import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
@@ -86,11 +79,7 @@ export const getMainSideNavLinks = ({
 	];
 };
 
-export const mainSideNavLinksSystemUser = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): INavItem[] => {
+export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavItem[] => {
 	return [
 		{
 			label: t('website_settings'),
@@ -166,13 +155,7 @@ export const mainSideNavLinksSystemUser = ({
 	];
 };
 
-export const mainSideNavLinkAgencyUser = ({
-	t,
-	user
-}: {
-	t: ITranslateFunction;
-	user?: IUserFullData;
-}): INavItem[] => {
+export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; user?: IUserFullData}): INavItem[] => {
 	return [
 		{
 			label: t('agency_profile'),
@@ -353,6 +336,7 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_SETTINGS_ROUTES.EXPORTABLE_FIELDS,
 				EXPORTABLE_FIELDS_ROUTES.JOB_POST,
 				EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
+				ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),

@@ -10,21 +10,14 @@ import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {ReactNode} from 'react';
 
-export const UsersGroupHeaderSecondaryChildren = ({
-	openCreateModal
-}: {
-	openCreateModal: () => void;
-}): ReactNode => {
+export const UsersGroupHeaderSecondaryChildren = ({openCreateModal}: {openCreateModal: () => void}): ReactNode => {
 	const t = useTranslations('settings');
 	const {userFullData} = useCurrentUserContext();
 
 	return (
 		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
 			<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
-				<DropdownStatusSearch
-					name="status"
-					revalidateApiKey={USERS_GROUP_APIS.GET_USERS_GROUP({})}
-				/>
+				<DropdownStatusSearch name="status" revalidateApiKey={USERS_GROUP_APIS.GET_USERS_GROUP({})} />
 			</Box>
 			<KbProtected
 				{...USERS_GROUP_PERMISSIONS.canCreateUserGroup({

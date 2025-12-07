@@ -14,12 +14,10 @@ export const PermissionsTabs = ({
 	disabled
 }: IPermissionsTabsProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
-	const {
-		activeTab,
-		setActiveTab,
-		getActivePermissions,
-		onSinglePermissionCheckboxChange
-	} = usePermissionsTabs({permissions, field});
+	const {activeTab, setActiveTab, getActivePermissions, onSinglePermissionCheckboxChange} = usePermissionsTabs({
+		permissions,
+		field
+	});
 
 	return (
 		<>

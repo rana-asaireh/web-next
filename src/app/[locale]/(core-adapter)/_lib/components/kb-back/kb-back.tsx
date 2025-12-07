@@ -22,18 +22,11 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  * <KbBack />
  */
 
-export const KbBack = ({
-	route,
-	withLocale = false
-}: {
-	route?: string;
-	withLocale?: boolean;
-}): React.ReactElement => {
+export const KbBack = ({route, withLocale = false}: {route?: string; withLocale?: boolean}): React.ReactElement => {
 	const t = useTranslations('core');
 	const {isMediumScreen} = useScreen();
 	const iconSize = isMediumScreen ? 20 : 22;
-	const redirectTo =
-		withLocale && route ? getRouteWithLocale({route}) : route;
+	const redirectTo = withLocale && route ? getRouteWithLocale({route}) : route;
 
 	return (
 		<KbBackCore route={redirectTo} router={useRouter()}>

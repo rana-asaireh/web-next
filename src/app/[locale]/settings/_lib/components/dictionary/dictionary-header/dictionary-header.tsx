@@ -1,10 +1,7 @@
 'use client';
 
 import {Flex} from '@mantine/core';
-import {
-	getAddNewDictionaryButtonSchema,
-	getSyncDictionaryButtonSchema
-} from '@settings/_lib/utils/dictionary-schema';
+import {getAddNewDictionaryButtonSchema, getSyncDictionaryButtonSchema} from '@settings/_lib/utils/dictionary-schema';
 import useDictionary from '@settings/_lib/components/dictionary/hooks/use-dictionary';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
@@ -12,11 +9,7 @@ import {DICTIONARY_PERMISSIONS} from '@settings/_lib/permissions/dictionary.perm
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {useScreen} from '@bloovo/web-core/hooks';
 
-const DictionaryHeader = ({
-	onClickAddButton
-}: {
-	onClickAddButton: () => void;
-}): React.ReactNode => {
+const DictionaryHeader = ({onClickAddButton}: {onClickAddButton: () => void}): React.ReactNode => {
 	const t = useTranslations('settings_dictionary');
 	const {isLoadingSyncDictionary, syncTranslation} = useDictionary();
 	const {isMediumScreen} = useScreen();
@@ -29,12 +22,7 @@ const DictionaryHeader = ({
 			justify="space-between"
 			w="100%"
 		>
-			<Flex
-				gap="sm"
-				w={{base: '100%', lg: 'auto'}}
-				direction={{base: 'column', sm: 'row'}}
-				mb="sm"
-			>
+			<Flex gap="sm" w={{base: '100%', lg: 'auto'}} direction={{base: 'column', sm: 'row'}} mb="sm">
 				<KbProtected {...DICTIONARY_PERMISSIONS.canSyncDictionary()}>
 					<KbButton
 						schema={{
@@ -49,9 +37,7 @@ const DictionaryHeader = ({
 					/>
 				</KbProtected>
 
-				<KbProtected
-					{...DICTIONARY_PERMISSIONS.canViewDictionaryCreateModal()}
-				>
+				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryCreateModal()}>
 					<KbButton
 						schema={getAddNewDictionaryButtonSchema({
 							t,

@@ -7,20 +7,11 @@ import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import {IBadgesModalProps} from '@users/_lib/models/user-data.interface';
 
-const BadgesModal = ({
-	title,
-	data,
-	isClickable,
-	t
-}: IBadgesModalProps): React.ReactElement => {
+const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
-	const {
-		getChipTitle,
-		openViewDetails,
-		closeViewDetails,
-		showViewDetailsModal,
-		handleRedirectToRoleView
-	} = useBadges({data});
+	const {getChipTitle, openViewDetails, closeViewDetails, showViewDetailsModal, handleRedirectToRoleView} = useBadges(
+		{data}
+	);
 
 	return (
 		<>
@@ -59,12 +50,7 @@ const BadgesModal = ({
 					))}
 				</Flex>
 			</KbModal>
-			<KbBadge
-				type="primary"
-				w="100%"
-				flex={{base: 'unset', md: 1}}
-				onClick={openViewDetails}
-			>
+			<KbBadge type="primary" w="100%" flex={{base: 'unset', md: 1}} onClick={openViewDetails}>
 				<IconDots color={theme.colors.primary[6]} size={20} />
 			</KbBadge>
 		</>

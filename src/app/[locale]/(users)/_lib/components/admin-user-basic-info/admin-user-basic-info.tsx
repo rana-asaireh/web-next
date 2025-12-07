@@ -22,9 +22,7 @@ const AdminUserBasicInfo = ({
 	return (
 		<Flex
 			gap="sm"
-			align={
-				staticRowLayout ? 'center' : {base: 'flex-start', sm: 'center'}
-			}
+			align={staticRowLayout ? 'center' : {base: 'flex-start', sm: 'center'}}
 			direction={staticRowLayout ? 'row' : {base: 'column', sm: 'row'}}
 			maw={staticRowLayout ? 'auto' : {base: '50%', sm: 'auto'}}
 		>

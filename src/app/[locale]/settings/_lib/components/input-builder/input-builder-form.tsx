@@ -13,10 +13,7 @@ const InputBuilderForm = ({
 }): ReactNode => {
 	return (
 		<Stack>
-			<InputBuilderInputTypeDropdown
-				inputBuilderSchema={inputBuilderSchema}
-				fieldNamePrefix={fieldNamePrefix}
-			/>
+			<InputBuilderInputTypeDropdown inputBuilderSchema={inputBuilderSchema} fieldNamePrefix={fieldNamePrefix} />
 			<InputBuilderDynamicInputRenderer
 				inputBuilderSchema={inputBuilderSchema}
 				fieldNamePrefix={fieldNamePrefix}
