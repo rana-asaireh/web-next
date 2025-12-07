@@ -1,5 +1,5 @@
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, ITranslation} from '@bloovo/web-core/models';
 import {
 	IElasticResponse,
 	IKbListCardItem,
@@ -79,11 +79,6 @@ export interface ISalaryScaleLevel {
 	name: string;
 }
 
-export interface IHiringProgramTranslations {
-	AR?: {name: string};
-	EN?: {name: string};
-}
-
 export interface IHiringProgram {
 	_id: string;
 	name: string;
@@ -97,7 +92,7 @@ export interface IHiringProgram {
 }
 
 export interface IHiringProgramDetail extends IHiringProgram {
-	translations?: IHiringProgramTranslations;
+	translations?: ITranslation;
 	matching_formula: IMatchingFormula[];
 }
 
@@ -151,7 +146,7 @@ export interface IHiringProgramPayload {
 	name: string;
 	internal_hiring: string;
 	stage_template?: string;
-	translations: IHiringProgramTranslations;
+	translations: ITranslation;
 	matching_formula: IMatchingFormula[];
 }
 
