@@ -5,7 +5,7 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useHiringProgramFormulaList} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-list';
 import HiringProgramFormulaItem from './hiring-program-formula-item';
-import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 const HiringProgramFormulaList = (): React.ReactElement => {
 	const t = useTranslations('hiring_program');

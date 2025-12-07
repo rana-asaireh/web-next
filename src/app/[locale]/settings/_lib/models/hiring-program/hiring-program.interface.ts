@@ -1,12 +1,5 @@
-import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, ITranslation} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	IKbListSecondaryCardActions,
-	IKbOption,
-	InputSchema
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, IKbListSecondaryCardActions, InputSchema} from '@bloovo/web-core/ui';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {UseFormReturn, FieldArrayWithId, UseFieldArrayRemove} from 'react-hook-form';
 import {MatchingFormulaItemPath} from './hiring-program.type';
@@ -278,36 +271,4 @@ export interface IUseHiringProgramFormulaComparisonValuesReturn {
 	showComparisonValues: boolean;
 	comparisonValuesSchema: InputSchema;
 	inputKey: string;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesEffectiveFieldProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesEffectiveFieldReturn {
-	effectiveField: IJobseekerField | IJobseekerFieldChild | null;
-	effectiveFieldType: string | undefined;
-	effectiveFieldOptions: IJobseekerFieldOption[] | undefined;
-	dropdownValuesKey: string | undefined;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesVisibilityProps extends IFormulaHookBaseProps {
-	effectiveField: IJobseekerField | IJobseekerFieldChild | null;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesVisibilityReturn {
-	showComparisonValues: boolean;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesOptionsProps {
-	effectiveFieldType: string | undefined;
-	effectiveFieldOptions: IJobseekerFieldOption[] | undefined;
-	dropdownValuesKey: string | undefined;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesOptionsReturn {
-	staticOptions: IKbOption[];
-	dropdownConfig: {api: string} | undefined;
-	optionsTransformer: (({data}: IKbOptionsCallBackParams) => IKbOption[]) | undefined;
-	isCreatable: boolean;
 }
