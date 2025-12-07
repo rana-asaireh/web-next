@@ -6,11 +6,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
  * @returns {boolean} - Returns true if the user is allowed to access audit log.
  */
 
-export const isAllowedToAccessAdminAuditLogListPage = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessAdminAuditLogListPage = ({user}: {user: IUserFullData}): boolean => {
 	if (!user) return false;
 	const {isVisible} = ADMIN_SETTINGS_PERMISSIONS.canViewAuditLogSettingsPage({
 		user

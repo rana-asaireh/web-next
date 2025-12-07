@@ -5,13 +5,7 @@ import {Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IAuditLogPaginationProps} from '@settings/_lib/models/audit-log.interface';
 
-const AuditLogPagination: React.FC<IAuditLogPaginationProps> = ({
-	isLoading,
-	canGoNext,
-	canGoPrev,
-	onNext,
-	onPrev
-}) => {
+const AuditLogPagination: React.FC<IAuditLogPaginationProps> = ({isLoading, canGoNext, canGoPrev, onNext, onPrev}) => {
 	const t = useTranslations('audit_log');
 
 	return (

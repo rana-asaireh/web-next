@@ -26,15 +26,7 @@ export const KbNoRecordFound = ({
 	background?: string;
 }): React.ReactElement => {
 	const t = useTranslations('core');
-	const imageIcon = icon ?? (
-		<Image
-			src={NoRecordIcon}
-			alt="No records found"
-			width={152}
-			height={152}
-			priority
-		/>
-	);
+	const imageIcon = icon ?? <Image src={NoRecordIcon} alt="No records found" width={152} height={152} priority />;
 
 	return (
 		<KbNoResultWrapperCore
@@ -42,6 +34,7 @@ export const KbNoRecordFound = ({
 			label={t('no_records_found')}
 			background={background || 'transparent'}
 			labelSchema={{fw: '500', size: 'lg'}}
+			withShadow={false}
 		/>
 	);
 };

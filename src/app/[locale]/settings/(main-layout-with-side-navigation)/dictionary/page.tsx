@@ -13,13 +13,10 @@ import {KbTableLoading} from '@bloovo/web-core/ui';
 
 const DictionaryPage = (): React.ReactNode => {
 	const locale = useLocale();
-	const [
-		isAddDictionaryModalOpen,
-		{open: openAddDictionaryModal, close: closeAddDictionaryModal}
-	] = useDisclosure(false);
+	const [isAddDictionaryModalOpen, {open: openAddDictionaryModal, close: closeAddDictionaryModal}] =
+		useDisclosure(false);
 	const t = useTranslations('settings_dictionary');
-	const {loadingDictionary, dictionaryData, errorDictionary} =
-		useDictionary();
+	const {loadingDictionary, dictionaryData, errorDictionary} = useDictionary();
 	const {page, pages, totalDocs} = dictionaryData || {
 		page: 0,
 		pages: 0,
@@ -29,11 +26,7 @@ const DictionaryPage = (): React.ReactNode => {
 	return (
 		<>
 			<KbPrimaryListLayout
-				headerSecondaryChildren={
-					<DictionaryHeader
-						onClickAddButton={openAddDictionaryModal}
-					/>
-				}
+				headerSecondaryChildren={<DictionaryHeader onClickAddButton={openAddDictionaryModal} />}
 				isLoading={loadingDictionary}
 				page={page}
 				pages={pages}

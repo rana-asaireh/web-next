@@ -21,12 +21,10 @@ export const KbListSecondaryCardActions = ({
 	allowedUserTypes = [],
 	t,
 	...props
-}: Omit<
-	IKbListSecondaryCardActions,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
-> & {allowedUserTypes?: string[]}): React.ReactElement => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const tLabels = useTranslations('core');
 
 	return (

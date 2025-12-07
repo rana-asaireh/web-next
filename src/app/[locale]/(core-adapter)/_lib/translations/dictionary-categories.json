@@ -440,7 +440,7 @@
 				}
 			}
 		},
-			{
+		{
 			"key": "interview",
 			"translations": {
 				"EN": {
@@ -539,7 +539,7 @@
 				}
 			}
 		},
-			{
+		{
 			"key": "page_not_found",
 			"translations": {
 				"EN": {
@@ -593,7 +593,8 @@
 					"name": "إعادة تعيين المصادقة متعددة العوامل"
 				}
 			}
-		},{
+		},
+		{
 			"key": "reset_password",
 			"translations": {
 				"EN": {
@@ -689,6 +690,28 @@
 				},
 				"AR": {
 					"name": "المصادقة"
+				}
+			}
+		},
+		{
+			"key": "job_vacancy_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب شاغر وظيفي"
+				},
+				"EN": {
+					"name": "Job Vacancy Requisition"
+				}
+			}
+		},
+		{
+			"key": "sorting_criteria",
+			"translations": {
+				"AR": {
+					"name": "معيار الترتيب"
+				},
+				"EN": {
+					"name": "Sorting Criteria"
 				}
 			}
 		}

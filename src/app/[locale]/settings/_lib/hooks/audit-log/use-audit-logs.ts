@@ -1,10 +1,7 @@
 import {useCallback, useState, useEffect, useMemo, useRef} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {
-	IAuditLog,
-	IUseAuditLogsWithPagination
-} from '@settings/_lib/models/audit-log.interface';
+import {IAuditLog, IUseAuditLogsWithPagination} from '@settings/_lib/models/audit-log.interface';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 
 /**
@@ -18,21 +15,14 @@ import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
  * - handleNextPage, handlePrevPage: page navigation handlers
  * - totalDocs: number of records in the current page
  */
-export const useAuditLogs = ({
-	isSecureAuditChanges
-}: {
-	isSecureAuditChanges: boolean;
-}): IUseAuditLogsWithPagination => {
+export const useAuditLogs = ({isSecureAuditChanges}: {isSecureAuditChanges: boolean}): IUseAuditLogsWithPagination => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const [isSyncingPagination, setIsSyncingPagination] = useState(false);
 	const lastPageIdsRef = useRef<string | null>(null);
 	const nextId = searchParams.get('next_id');
 	const prevId = searchParams.get('prev_id');
-	const params = useMemo(
-		() => new URLSearchParams(searchParams),
-		[searchParams]
-	);
+	const params = useMemo(() => new URLSearchParams(searchParams), [searchParams]);
 	const queryString = params.toString();
 
 	const url = isSecureAuditChanges
@@ -115,10 +105,7 @@ export const useAuditLogs = ({
 		}
 	}, [data, searchParams, router]);
 
-	const canGoNext =
-		(lastPageIdsRef.current !== currentAuditLogListId &&
-			currentAuditLogListId !== null) ||
-		!nextId;
+	const canGoNext = (lastPageIdsRef.current !== currentAuditLogListId && currentAuditLogListId !== null) || !nextId;
 
 	return {
 		data,

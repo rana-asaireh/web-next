@@ -28,21 +28,15 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 		updateExportableFields
 	} = useExportableFields({type, t});
 
-	const {
-		excludeAll,
-		excludeSelected,
-		includeSelected,
-		includeAll,
-		hasSelectedIncluded,
-		hasSelectedExcluded
-	} = useExportableFieldsListActions({
-		includedList,
-		excludedList,
-		control: methods.control,
-		setIncludedList,
-		setExcludedList,
-		setValue: methods.setValue
-	});
+	const {excludeAll, excludeSelected, includeSelected, includeAll, hasSelectedIncluded, hasSelectedExcluded} =
+		useExportableFieldsListActions({
+			includedList,
+			excludedList,
+			control: methods.control,
+			setIncludedList,
+			setExcludedList,
+			setValue: methods.setValue
+		});
 
 	const handleSave = async () => {
 		await updateExportableFields();
@@ -84,8 +78,7 @@ const ExportableFieldsWrapper = ({type}: {type: string}): ReactNode => {
 			<Flex mt="lg" justify="flex-end">
 				<KbProtected
 					requiredPermissions={
-						SETTINGS_EXPORTABLE_FIELDS_PERMISSIONS.canUpdateExportableFieldsSettings()
-							.requiredPermissions
+						SETTINGS_EXPORTABLE_FIELDS_PERMISSIONS.canUpdateExportableFieldsSettings().requiredPermissions
 					}
 				>
 					<KbButton
