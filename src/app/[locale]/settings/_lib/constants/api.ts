@@ -210,3 +210,19 @@ export const SORTING_CRITERIA_API_LINKS = {
 export const OFFER_API_LINKS = {
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
+
+export const SURVEY_BUILDER_API_LINKS = {
+	GET_ALL: '/survey',
+	CREATE: '/survey',
+	GET_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/survey-layout/active-layout',
+	GET_BY_ID: (id: string): string => `/survey/${id}`,
+	UPDATE: (id: string): string => `/survey/${id}`,
+	DELETE: (id: string, restore = false): string => `/survey/${id}?_restore=${restore}`,
+	GET_ALL_LAYOUTS: '/survey-layout',
+	GET_LAYOUT_BY_ID: (id: string): string => `/survey-layout/${id}`,
+	CREATE_LAYOUT: '/survey-layout',
+	UPDATE_LAYOUT: (id: string): string => `/survey-layout/${id}`,
+	DELETE_LAYOUT: (id: string, restore = false): string => `/survey-layout/${id}?_restore=${restore}`,
+	GET_ALL_THEMES: '/survey-theme'
+};
