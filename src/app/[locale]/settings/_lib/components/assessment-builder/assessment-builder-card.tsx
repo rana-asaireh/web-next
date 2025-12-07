@@ -7,15 +7,10 @@ import {useAssessmentBuilderActions} from '@settings/_lib/hooks/assessment-build
 import {IconFileText} from '@tabler/icons-react';
 import {formatDate} from '@bloovo/web-core/utils';
 
-export const AssessmentBuilderCard = ({
-	assessment
-}: {
-	assessment: IAssessment;
-}): React.ReactElement => {
+export const AssessmentBuilderCard = ({assessment}: {assessment: IAssessment}): React.ReactElement => {
 	const t = useTranslations('assessment_builder');
 	const locale = useLocale();
-	const {onClickDeleteButton, onClickEditButton} =
-		useAssessmentBuilderActions();
+	const {onClickDeleteButton, onClickEditButton} = useAssessmentBuilderActions();
 
 	const {name, created_at, deleted, _id} = assessment;
 
@@ -33,17 +28,13 @@ export const AssessmentBuilderCard = ({
 				canRestore: !!deleted
 			}}
 			key={_id}
-			allowedUserTypes={[]}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
 			icon={<IconFileText stroke={1.5} size={20} />}
 			requiredPermissions={{
 				add: [],
-				edit: SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canUpdateAssessmentBuilder()
-					.requiredPermissions!,
-				deleteRestore:
-					SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canDeleteAssessmentBuilder()
-						.requiredPermissions!
+				edit: SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canUpdateAssessmentBuilder().requiredPermissions!,
+				deleteRestore: SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canDeleteAssessmentBuilder().requiredPermissions!
 			}}
 		/>
 	);

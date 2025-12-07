@@ -1,11 +1,7 @@
 import {IKbListCardItem, IElasticResponse} from '@bloovo/web-core/ui';
-import {
-	Control,
-	FieldValues,
-	UseFieldArrayRemove,
-	FieldArrayWithId
-} from 'react-hook-form';
+import {Control, UseFieldArrayRemove, FieldArrayWithId} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
+import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export interface IAssessmentQuestion {
 	_id?: string;
@@ -63,27 +59,15 @@ export interface IAssessmentFormPayload {
 }
 
 export interface IUseAssessmentBuilderActionsReturn {
-	assessmentBuilderActions: (args: {id?: string}) => {
-		create: (payload: FieldValues) => Promise<void>;
-		update: (payload: FieldValues) => Promise<void>;
-		delete: (payload: FieldValues) => Promise<void>;
-		restore: (payload: FieldValues) => Promise<void>;
-	};
+	assessmentBuilderActions: ({id}: {id?: string}) => FormActionHandlers;
 	onClickEditButton: (args: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: (args: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: (args: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
 	isLoading: boolean;
 }
 
 export interface IUseAssessmentBuilderFormReturn {
-	questionsFields: FieldArrayWithId<
-		IAssessmentFormPayload,
-		'questions',
-		'id'
-	>[];
+	questionsFields: FieldArrayWithId<IAssessmentFormPayload, 'questions', 'id'>[];
 	addNewQuestion: () => void;
 	removeForm: UseFieldArrayRemove;
 	isLoading: boolean;
@@ -91,11 +75,7 @@ export interface IUseAssessmentBuilderFormReturn {
 }
 
 export interface IAssessmentBuilderQuestionsSectionProps {
-	questionsFields: FieldArrayWithId<
-		IAssessmentFormPayload,
-		'questions',
-		'id'
-	>[];
+	questionsFields: FieldArrayWithId<IAssessmentFormPayload, 'questions', 'id'>[];
 	addNewQuestion: () => void;
 	removeForm: UseFieldArrayRemove;
 	control: Control<IAssessmentFormPayload>;

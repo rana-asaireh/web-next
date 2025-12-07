@@ -1251,7 +1251,6 @@
 		"total_time": "الوقت الكلي",
 		"total_score": "العلامة الكلية",
 		"completed": "مكتمل",
-		"value_minute_v2": "{value} دقيقة",
 		"submit_and_next": "التأكيد و التالي",
 		"add_new_button": "إنشاء جديد",
 		"delete_title": "حذف",
@@ -1263,6 +1262,8 @@
 		"options_required": "يرجى إضافة خيار واحد على الأقل",
 		"create":"إنشاء",
 		"update":"تحديث",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"cancel": "إلغاء",
+		"submit": "إرسال"
   }
 }

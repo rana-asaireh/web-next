@@ -1,19 +1,9 @@
-import {
-	ActionIcon,
-	Divider,
-	Flex,
-	InputError,
-	SimpleGrid,
-	Stack,
-	Title
-} from '@mantine/core';
+import {ActionIcon, Divider, Flex, InputError, SimpleGrid, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo, useMemo} from 'react';
 import {
 	getInputBuilderSchemaForAssessmentBuilder,
-	getQuestionTimeInputSchema,
-	getQuestionTitleInputSchema,
-	getQuestionWeightInputSchema
+	getQuestionDetailsInputsSchemas
 } from '@settings/_lib/utils/assessment-builder.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import InputBuilderForm from '@settings/_lib/components/input-builder/input-builder-form';
@@ -25,32 +15,27 @@ import AssessmentBuilderDeleteInputBuilderModal from './assessment-builder-delet
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Controller, useFormContext} from 'react-hook-form';
 
-const AssessmentBuilderInputBuilderSection: React.FC<
-	IAssessmentBuilderInputBuilderSectionProps
-> = ({
+const AssessmentBuilderInputBuilderSection: React.FC<IAssessmentBuilderInputBuilderSectionProps> = ({
 	assessmentBuilderIndex,
 	fieldNamePrefix,
 	showRemoveButton,
 	removeForm
 }) => {
 	const t = useTranslations('assessment_builder');
-	const tInputBuilder = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const inputBuilderSchema = useMemo(
 		() =>
 			getInputBuilderSchemaForAssessmentBuilder({
 				fieldNamePrefix: `${fieldNamePrefix}.input_definition`
 			}),
-		[tInputBuilder, fieldNamePrefix]
+		[fieldNamePrefix]
 	);
-	const extraSchemas = useMemo(
-		() => [
-			getQuestionTitleInputSchema({t, fieldNamePrefix}),
-			getQuestionTimeInputSchema({t, fieldNamePrefix}),
-			getQuestionWeightInputSchema({t, fieldNamePrefix})
-		],
-		[t, fieldNamePrefix]
+
+	const questionDetailsSchemas = useMemo(
+		() => getQuestionDetailsInputsSchemas({t, fieldNamePrefix}),
+		[fieldNamePrefix]
 	);
+
 	const [opened, {open, close}] = useDisclosure(false);
 
 	return (
@@ -76,11 +61,8 @@ const AssessmentBuilderInputBuilderSection: React.FC<
 			<KbListPrimaryCard>
 				<Stack w="100%">
 					<SimpleGrid cols={{base: 1, md: 2}}>
-						{extraSchemas.map((schema) => (
-							<KbInputsRenderer
-								inputSchema={schema}
-								key={schema.name}
-							/>
+						{questionDetailsSchemas.map((schema) => (
+							<KbInputsRenderer inputSchema={schema} key={schema.name} />
 						))}
 					</SimpleGrid>
 					<Divider my="sm" />

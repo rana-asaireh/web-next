@@ -30,28 +30,25 @@ export const useAssessmentBuilderSingleChoiceItem = ({
 	});
 
 	const ensureOnlyOneChoiceIsCorrectAnswer = useCallback(() => {
-		const optionsFieldName = fieldPrefix.substring(
-			0,
-			fieldPrefix.lastIndexOf('.')
-		);
-		const allOptions = getValues(optionsFieldName);
+		const optionsFieldName = fieldPrefix.slice(0, fieldPrefix.lastIndexOf('.'));
+		const allOptions = getValues(optionsFieldName) as IAssessmentAnswer[];
 
-		if (Array.isArray(allOptions)) {
-			allOptions.forEach((_: IAssessmentAnswer, index: number) => {
-				if (index !== fieldIndex) {
-					setValue(
-						`${optionsFieldName}.${index}.with_checkbox`,
-						false,
-						{shouldValidate: false}
-					);
-				}
-			});
-		}
+		if (!Array.isArray(allOptions)) return;
+
+		allOptions.forEach((option, index) => {
+			// Optimization: Only update fields that actually need to change.
+			// If another option is selected (and it's not the current one), unselect it.
+			if (index !== fieldIndex && option.with_checkbox) {
+				setValue(`${optionsFieldName}.${index}.with_checkbox`, false, {
+					shouldValidate: false
+				});
+			}
+		});
 	}, [fieldIndex, fieldPrefix, getValues, setValue]);
 
 	// When this switch is turned ON, turn off all others
 	useEffect(() => {
-		if (isCorrectAnswer === true) {
+		if (isCorrectAnswer) {
 			ensureOnlyOneChoiceIsCorrectAnswer();
 		}
 	}, [isCorrectAnswer, ensureOnlyOneChoiceIsCorrectAnswer]);

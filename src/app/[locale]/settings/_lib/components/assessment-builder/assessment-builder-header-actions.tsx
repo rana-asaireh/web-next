@@ -8,11 +8,7 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {ASSESSMENT_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
 
-export const AssessmentBuilderHeaderActions = ({
-	handleCreate
-}: {
-	handleCreate: () => void;
-}): React.ReactElement => {
+export const AssessmentBuilderHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('assessment_builder');
 
 	return (
@@ -23,16 +19,18 @@ export const AssessmentBuilderHeaderActions = ({
 			wrap={{base: 'wrap', md: 'nowrap'}}
 			mb="sm"
 		>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
-				<DropdownStatusSearch
-					revalidateApiKey={ASSESSMENT_BUILDER_API_LINKS.GET_ALL}
-					name="filter"
-				/>
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+				miw={100}
+			>
+				<DropdownStatusSearch revalidateApiKey={ASSESSMENT_BUILDER_API_LINKS.GET_ALL} name="filter" />
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					{...SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder()}
-				>
+			<KbProtected {...SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder()}>
+				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
@@ -41,8 +39,8 @@ export const AssessmentBuilderHeaderActions = ({
 						}}
 						onClick={handleCreate}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

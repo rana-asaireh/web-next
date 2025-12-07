@@ -1,5 +1,5 @@
 import React, {ReactNode, memo} from 'react';
-import {ActionIcon, Grid, GridCol} from '@mantine/core';
+import {ActionIcon, Grid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
@@ -13,25 +13,21 @@ const AssessmentBuilderSingleChoiceItem = ({
 	onRemove,
 	fieldIndex
 }: IAssessmentBuilderSingleChoiceItemProps): ReactNode => {
-	const {
-		choiceOptionLabelSchema,
-		choiceOptionWithCheckBoxSchema,
-		optionInputName,
-		isCorrectAnswerInputName
-	} = useAssessmentBuilderSingleChoiceItem({fieldPrefix, fieldIndex});
+	const {choiceOptionLabelSchema, choiceOptionWithCheckBoxSchema, optionInputName, isCorrectAnswerInputName} =
+		useAssessmentBuilderSingleChoiceItem({fieldPrefix, fieldIndex});
 
 	return (
 		<Grid key={field.id} align="flex-start" gutter="sm">
-			<GridCol span="auto">
+			<Grid.Col span="auto">
 				<KbInputsRenderer
 					inputSchema={{
 						...choiceOptionLabelSchema,
 						name: optionInputName
 					}}
 				/>
-			</GridCol>
+			</Grid.Col>
 			{showRemoveButton && (
-				<GridCol span="content">
+				<Grid.Col span="content">
 					<ActionIcon
 						variant="outline"
 						c={LAYOUT_COLORS.DANGER_COLOR}
@@ -41,16 +37,16 @@ const AssessmentBuilderSingleChoiceItem = ({
 					>
 						<IconTrash />
 					</ActionIcon>
-				</GridCol>
+				</Grid.Col>
 			)}
-			<GridCol span={12}>
+			<Grid.Col span={12}>
 				<KbInputsRenderer
 					inputSchema={{
 						...choiceOptionWithCheckBoxSchema,
 						name: isCorrectAnswerInputName
 					}}
 				/>
-			</GridCol>
+			</Grid.Col>
 		</Grid>
 	);
 };

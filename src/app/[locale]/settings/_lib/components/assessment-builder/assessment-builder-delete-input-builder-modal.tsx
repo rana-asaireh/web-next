@@ -5,9 +5,11 @@ import {useTranslations} from 'next-intl';
 import React from 'react';
 import {IAssessmentBuilderDeleteInputBuilderModalProps} from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
 
-const AssessmentBuilderDeleteInputBuilderModal: React.FC<
-	IAssessmentBuilderDeleteInputBuilderModalProps
-> = ({opened, onClose, onSubmit}) => {
+const AssessmentBuilderDeleteInputBuilderModal: React.FC<IAssessmentBuilderDeleteInputBuilderModalProps> = ({
+	opened,
+	onClose,
+	onSubmit
+}) => {
 	const t = useTranslations('assessment_builder');
 
 	const modalSchema: IKbModalSchema = {
@@ -24,7 +26,6 @@ const AssessmentBuilderDeleteInputBuilderModal: React.FC<
 			onCloseModal={onClose}
 			onSubmitClick={onSubmit}
 			modalSchema={modalSchema}
-			allowedUserTypes={[]}
 		>
 			<Text>{t('decrement_confirmation_message')}</Text>
 		</KbModal>

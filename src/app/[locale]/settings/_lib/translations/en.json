@@ -1242,7 +1242,6 @@
 		"total_time": "Total Time",
 		"total_score": "Total Score",
 		"completed": "Completed",
-		"value_minute_v2": "{value} min",
 		"submit_and_next": "Submit & Next",
 		"add_new_button": "Create New",
 		"delete_title": "Delete",
@@ -1254,6 +1253,8 @@
 		"options_required": "Please add at least one choice",
 		"create": "Create",
 		"update": "Update",
-		"confirm": "Confirm"
+		"confirm": "Confirm",
+		"cancel": "Cancel",
+		"submit": "Submit"
 	}
 }
