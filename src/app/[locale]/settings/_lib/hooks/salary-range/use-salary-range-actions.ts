@@ -12,7 +12,7 @@ import {ISalaryRangeActionsReturns} from '@settings/_lib/models/offer-settings/s
 export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): ISalaryRangeActionsReturns => {
 	const t = useTranslations('salary_range');
 	const [isSubmittingSalaryRange, setIsSubmittingSalaryRange] = useState(false);
-	const {setErrors} = useError();
+	const {setErrors, error, resetErrors} = useError();
 	const salaryRangeActions = () => {
 		return {
 			create: async ({...payload}: FieldValues) => {
@@ -57,8 +57,15 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 			}
 		};
 	};
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
+	const onSubmit = async ({
+		formValue,
+		actionType
+	}: {
+		formValue: FieldValues;
+		actionType: ActionsType | 'create_position';
+	}) => {
 		setIsSubmittingSalaryRange(true);
+		resetErrors();
 		try {
 			const actions = salaryRangeActions();
 			await actions[actionType](formValue);
@@ -101,6 +108,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 
 	return {
 		onSubmit,
-		isSubmittingSalaryRange
+		isSubmittingSalaryRange,
+		error
 	};
 };

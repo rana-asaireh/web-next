@@ -18,12 +18,10 @@ export const useSalaryPositionForm = ({
 	selectedSalaryRange?: ISalaryRange;
 	onClosePositionModal: () => void;
 }): IUseSalaryPositionFormProps => {
-	const t = useTranslations();
+	const t = useTranslations('salary_range');
 	const {onSubmit: createPosition, isSubmittingSalaryRange: isLoadingCreatePosition} = useSalaryRangeActions({
 		closeModal: onClosePositionModal
 	});
-
-	const title = t('settings.offer_settings.add_salary_position');
 
 	const onSubmit = async (data: FieldValues) => {
 		const {_id, units, range_from, range_to} = selectedSalaryRange || {};
@@ -42,8 +40,8 @@ export const useSalaryPositionForm = ({
 	};
 
 	return {
-		title,
-		submitLabel: t('general.create'),
+		title: t('edit_salary_position'),
+		submitLabel: t('create'),
 		onSubmit,
 		isSubmittingLoading: isLoadingCreatePosition
 	};

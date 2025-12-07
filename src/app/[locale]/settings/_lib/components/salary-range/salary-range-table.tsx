@@ -9,6 +9,8 @@ import {SalaryRangeActionHeader} from '@settings/_lib/components/salary-range/sa
 import {SalaryRangeDeleteModal} from '@settings/_lib/components/salary-range/salary-range-delete-modal';
 import {SubmitSalaryRangeModal} from '@settings/_lib/components/salary-range/submit-salary-range-modal';
 import {SalaryPositionModal} from '@settings/_lib/components/salary-range/salary-position-modal';
+import {SALARY_RANGE_API} from '@settings/_lib/constants/api';
+import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
 
 export const SalaryRangeTable = (): React.ReactElement => {
 	const {
@@ -35,6 +37,10 @@ export const SalaryRangeTable = (): React.ReactElement => {
 				pages={salaryRangesData?.pages}
 				totalDocs={salaryRangesData?.totalDocs}
 				contentLoading={<KbTableLoading />}
+				filterSchemaProps={{
+					filterSchema: [getCreateSalaryRangeSchema()],
+					apiLink: SALARY_RANGE_API.GET_SALARY_RANGES_LIST
+				}}
 			>
 				<KbTable tableHead={salaryRangeTableHead} tableRows={tableBody} isLoading={isLoading} layout="auto" />
 			</KbPrimaryListLayout>
@@ -43,13 +49,11 @@ export const SalaryRangeTable = (): React.ReactElement => {
 				isDeleteModalOpened={isDeleteModalOpened}
 				onCloseDeleteModal={onCloseDeleteModal}
 			/>
-			{/* Add/Edit Salary Range Modal */}
 			<SubmitSalaryRangeModal
 				selectedSalaryRange={selectedSalaryRange}
 				onCloseCreateModal={onCloseCreateModal}
 				isCreateModalOpened={isCreateModalOpened}
 			/>
-			{/*/!* Salary Position Modal *!/*/}
 			<SalaryPositionModal
 				isPositionModalOpened={isPositionModalOpened}
 				onClosePositionModal={onClosePositionModal}

@@ -28,8 +28,6 @@ export const SalaryRangeDeleteModal = ({
 					<KbModalFooter
 						{...modalProps}
 						modalSchema={{
-							submitLabel: tLabels('confirm'),
-							closeLabel: tLabels('close'),
 							type: 'danger'
 						}}
 					/>

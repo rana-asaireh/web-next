@@ -1207,20 +1207,23 @@
     "age": "العمر",
     "add_items": "إضافة عناصر",
     "delete": "حذف"
-
   },
   "salary_range": {
-    "delete_content": "Are you sure you want to delete salary range?",
-    "salary_range_deleted_successfully": "salary_range_deleted_successfully",
-    "create_salary_range": "Create New Salary Range",
-    "update_salary_range": "Update Salary Range",
-    "create": "إنشاء",
+    "delete_content": "هل أنت متأكد أنك تريد حذف نطاق الراتب؟",
+    "salary_range_deleted_successfully": "حذف بنجاح",
+    "create_salary_range": "إنشاء نطاق الراتب",
+    "update_salary_range": "تحديث",
+    "ok": "حسنا",
     "update": "تحديث",
     "enter": "أدخل",
-    "position_name": "Position Name ( {symbol} )",
-    "min_salary": "Min Salary ( {symbol} )",
-    "max_salary": "Max Salary ( {symbol} )",
-    "average_salary": "Average Salary ( {symbol} )"
-
+    "position_name": "اسم الوظيفة ( {symbol} )",
+    "min_salary": "الحد الأدنى للراتب ( {symbol} )",
+    "max_salary": "الحد الأقصى للراتب ( {symbol} )",
+    "average_salary": "متوسط الراتب ( {symbol} )",
+    "range": "النطاق  ( {symbol} )",
+    "actions": "عمل",
+    "close": "إغلاق",
+    "edit_salary_position": "تعديل وظيفة الراتب",
+    "salary_range_created_successfully":"تم إنشاء النطاق بنجاح"
   }
 }

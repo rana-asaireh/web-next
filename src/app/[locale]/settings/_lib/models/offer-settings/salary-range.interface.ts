@@ -1,6 +1,7 @@
 import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface ISalaryRange {
 	_id: string;
@@ -47,13 +48,6 @@ export interface ISalaryRangesList {
 	prevPage?: number;
 	pages?: number;
 }
-
-export interface ISalaryRangeQuery {
-	page?: number;
-	unit_name?: string;
-	range_from?: number;
-	range_to?: number;
-}
 export interface ISalaryRangesReturns {
 	salaryRangesData?: ISalaryRangesList;
 	salaryRangeTableHead: IKbTableHead;
@@ -86,11 +80,24 @@ export interface ISalaryPositionModalProps {
 }
 export interface ISalaryRangeActionsReturns {
 	isSubmittingSalaryRange: boolean;
-	onSubmit: ({
-		formValue,
-		actionType
-	}: {
-		formValue: FieldValues;
-		actionType: ActionsType | 'create_position';
-	}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: ISalarySubmitFormProps) => Promise<void>;
+	error: Errors | null;
+}
+export interface ISalaryRangeActions {
+	item: ISalaryRange;
+	deleteSalaryRange: ({item}: {item: ISalaryRange}) => void;
+	editSalaryRange: ({item}: {item: ISalaryRange}) => void;
+	positionSalaryRange: ({item}: {item: ISalaryRange}) => void;
+}
+export interface ISalaryRangeCreateFormReturns {
+	modalTitle: string;
+	submitLabel: string;
+	onSubmit: (data: FieldValues) => Promise<void>;
+	isSubmittingSalaryRange: boolean;
+	error: Errors | null;
+	closeLabel: string;
+}
+export interface ISalarySubmitFormProps {
+	formValue: FieldValues;
+	actionType: ActionsType | 'create_position';
 }

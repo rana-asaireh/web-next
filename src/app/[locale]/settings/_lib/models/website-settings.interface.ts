@@ -20,6 +20,7 @@ export interface ICurrency {
 	_id: string;
 	name: string;
 	symbol: string;
+	abbreviation: string;
 }
 
 export interface ISocialMediaSettings {

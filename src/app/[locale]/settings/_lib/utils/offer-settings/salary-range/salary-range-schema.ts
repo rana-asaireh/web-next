@@ -5,10 +5,12 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
 export const getSalaryRangeTableHeadSchema = ({
 	t,
-	salaryScaleLevels
+	salaryScaleLevels,
+	symbol
 }: {
 	t: ITranslateFunction;
 	salaryScaleLevels?: ISalaryScaleLevel[];
+	symbol: string;
 }): IKbTableHead => {
 	if (!salaryScaleLevels) {
 		return [];
@@ -18,6 +20,7 @@ export const getSalaryRangeTableHeadSchema = ({
 			value: level.name,
 			key: level.name
 		})) || [];
+	columns.push({key: 'range', value: t('range', {symbol})});
 	columns.push({key: 'actions', value: t('actions')});
 
 	return columns;

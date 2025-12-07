@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import {FormProvider} from 'react-hook-form';
-import {SimpleGrid} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {SimpleGrid, Text} from '@mantine/core';
+import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ISubmitSalaryRangeModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {useSalaryRangeForm} from '@settings/_lib/hooks/salary-range/use-salary-range-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -11,13 +11,14 @@ import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary
 import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const SubmitSalaryRangeModal = ({
 	selectedSalaryRange,
 	onCloseCreateModal,
 	isCreateModalOpened
 }: ISubmitSalaryRangeModalProps): React.ReactElement => {
-	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange} = useSalaryRangeForm({
+	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel} = useSalaryRangeForm({
 		selectedSalaryRange,
 		closeModal: onCloseCreateModal
 	});
@@ -33,12 +34,14 @@ export const SubmitSalaryRangeModal = ({
 			};
 			prepareFormData(defaultValues, local, '');
 			methods.reset(defaultValues);
+		} else {
+			methods.reset({});
 		}
 
 		return () => {
-			methods.reset();
+			methods.reset({});
 		};
-	}, [selectedSalaryRange, onCloseCreateModal, local, methods]);
+	}, [selectedSalaryRange, onCloseCreateModal, local]);
 
 	return (
 		<KbModal
@@ -48,7 +51,8 @@ export const SubmitSalaryRangeModal = ({
 				titleSize: 'lg',
 				type: 'submit',
 				closeIcon: true,
-				submitLabel
+				submitLabel,
+				closeLabel
 			}}
 			onSubmitClick={methods.handleSubmit(onSubmit)}
 			opened={isCreateModalOpened}
@@ -68,6 +72,11 @@ export const SubmitSalaryRangeModal = ({
 						<SalaryScaleLevels />
 						<KbInputsRenderer inputSchema={inputSchema} />
 					</SimpleGrid>
+					{error?.message && (
+						<KbBlockquoteMessage>
+							<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
+						</KbBlockquoteMessage>
+					)}
 				</form>
 			</FormProvider>
 		</KbModal>

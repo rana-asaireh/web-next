@@ -1202,15 +1202,20 @@
 	},
   "salary_range": {
     "delete_content": "Are you sure you want to delete salary range?",
-    "salary_range_deleted_successfully": "salary_range_deleted_successfully",
+    "salary_range_deleted_successfully": "Deleted Successfully",
     "create_salary_range": "Create New Salary Range",
-    "update_salary_range": "Update Salary Range",
+    "update_salary_range": "Update",
     "update": "Update",
-    "create": "Create",
+    "ok": "Ok",
     "enter": "Enter",
     "position_name": "Position Name",
     "min_salary": "Min Salary ( {symbol} )",
     "max_salary": "Max Salary ( {symbol} )",
-    "average_salary": "Average Salary ( {symbol} )"
+    "average_salary": "Average Salary ( {symbol} )",
+    "range": "Range ( {symbol} )",
+    "actions": "Actions",
+    "close": "Close",
+    "edit_salary_position": "Edit Salary Position",
+    "salary_range_created_successfully":"Range created successfully"
   }
 }
