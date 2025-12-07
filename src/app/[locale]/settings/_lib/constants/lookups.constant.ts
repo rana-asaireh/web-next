@@ -21,6 +21,7 @@ import CertificationsLookupsListWrapper from '../components/lookups/certificatio
 import DefaultLookupsSubmitForm from '../components/lookups/lookups-submit-form/default-lookups-submit-form';
 import {COMMON_LOOKUPS_FIELDS} from './lookups.routes.contstants';
 import {ILookupItemSchemaProps} from '../models/lookups.interface';
+import {LOOKUP_LINKS} from './api';
 
 export const SHOW_ON_MAP_KEY = 'show_on_map';
 
@@ -112,7 +113,8 @@ const SHARED_LOOKUPS = {
 		translationKey: 'skills',
 		permissionsKey: 'skills',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
 		LookupListComponentWrapper: SkillsLookupsListWrapper
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
@@ -175,7 +177,8 @@ const JOB_POST_SPECIAL = {
 		translationKey: 'certifications',
 		permissionsKey: 'certifications',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'}),
 		LookupListComponentWrapper: CertificationsLookupsListWrapper
 	},
 	'age-groups': {
@@ -225,14 +228,16 @@ const JOB_POST_SPECIAL = {
 		translationKey: 'languages',
 		permissionsKey: 'languages',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	[COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS]: {
 		name: COMMON_LOOKUPS_FIELDS.NOTICE_PERIODS,
 		translationKey: 'notice_periods',
 		permissionsKey: 'notice_periods',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	}
 } as const;
 
@@ -319,14 +324,16 @@ const JOB_SEEKER_SPECIAL = {
 		translationKey: 'hiring_sources',
 		permissionsKey: 'hiring_sources',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	'hiring-types': {
 		name: 'hiring-types',
 		translationKey: 'hiring_types',
 		permissionsKey: 'hiring_types',
 		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: (props: ILookupItemSchemaProps) => getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
+		formInputsSchema: (props: ILookupItemSchemaProps) =>
+			getDefaultLookupSchemaBaseForm({...props, hint: 'alpha_num_hint'})
 	},
 	locations: {
 		name: 'locations',
@@ -387,3 +394,29 @@ export enum LOOKUPS {
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	CURRENCIES = 'currencies'
 }
+
+/**
+ * Maps dropdown_values_key (from jobseeker form fields API) to LOOKUP_LINKS keys.
+ *
+ * This mapping is necessary because:
+ * - Form fields store dropdown_values_key in camelCase (e.g., 'educationLevels')
+ * - LOOKUP_LINKS uses UPPER_SNAKE_CASE keys (e.g., 'EDUCATIONAL_LEVELS')
+ * - Some keys have different naming (e.g., 'educationLevels' -> 'EDUCATIONAL_LEVELS')
+ *
+ */
+export const DROPDOWN_VALUES_KEY_TO_LOOKUP_API: Record<string, keyof typeof LOOKUP_LINKS> = {
+	[LOOKUPS.EDUCATION_LEVELS]: 'EDUCATIONAL_LEVELS',
+	[LOOKUPS.EXPERIENCE_LEVELS]: 'EXPERIENCE_LEVELS',
+	[LOOKUPS.SECTORS]: 'SECTORS',
+	[LOOKUPS.FUNCTIONAL_AREAS]: 'FUNCTIONAL_AREAS',
+	[LOOKUPS.COUNTRIES]: 'COUNTRIES',
+	[LOOKUPS.CITIES]: 'CITIES',
+	[LOOKUPS.SKILLS]: 'SKILLS',
+	[LOOKUPS.GENDERS]: 'GENDERS',
+	[LOOKUPS.MARITAL_STATUSES]: 'MARITAL_STATUS',
+	[LOOKUPS.VISA_STATUSES]: 'VISA_STATUSES',
+	[LOOKUPS.LANGUAGES]: 'LANGUAGES',
+	[LOOKUPS.CURRENCIES]: 'CURRENCIES',
+	[LOOKUPS.LOCATIONS]: 'LOCATIONS',
+	[LOOKUPS.NOTICE_PERIODS]: 'NOTICE_PERIODS'
+};

@@ -18,6 +18,7 @@ import {
 	isHasValueRelation
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
+import {DROPDOWN_VALUES_KEY_TO_LOOKUP_API} from '@settings/_lib/constants/lookups.constant';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 
@@ -162,8 +163,11 @@ export const useHiringProgramFormulaComparisonValues = ({
 	const dropdownConfig = useMemo(() => {
 		if (!isDropdownValuesType || !dropdownValuesKey) return undefined;
 
+		const lookupKey = DROPDOWN_VALUES_KEY_TO_LOOKUP_API[dropdownValuesKey];
+		if (!lookupKey || !LOOKUP_LINKS[lookupKey]) return undefined;
+
 		return {
-			api: LOOKUP_LINKS?.[dropdownValuesKey?.toUpperCase() as keyof typeof LOOKUP_LINKS]({
+			api: LOOKUP_LINKS[lookupKey]({
 				lookupType: 'job_seeker' as LookupsType
 			})
 		};
