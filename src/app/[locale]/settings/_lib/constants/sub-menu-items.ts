@@ -12,7 +12,8 @@ import {
 	THEME_SETTINGS_ROUTES,
 	DYNAMIC_DOCUMENTS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
-	JOB_VACANCY_REQUISITION_ROUTES
+	JOB_VACANCY_REQUISITION_ROUTES,
+	SETTINGS_SURVEY_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -380,8 +381,8 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('surveys_themes'),
-					route: SURVEY_BUILDER_ROUTES.THEME,
-					routesToActivate: [SURVEY_BUILDER_ROUTES.THEME],
+					route: getRouteWithLocale({route: SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST}),
+					routesToActivate: [SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderThemePage()
 				}
 			]
