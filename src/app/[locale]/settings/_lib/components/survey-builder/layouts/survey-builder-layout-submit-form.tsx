@@ -85,6 +85,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 								/>
 								<KbButton
 									schema={{
+										type: 'submit',
 										label: submitLabel,
 										variant: 'filled',
 										fullWidth: isMediumScreen,
