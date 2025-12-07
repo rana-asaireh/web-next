@@ -12,10 +12,7 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {
-	getInputBuilderSchemasThatNeedValidations,
-	getMinimumAgeSchema
-} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {getDropdownValuesSchema, getInputBuilderSchemasThatNeedValidations, getMinimumAgeSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
@@ -26,7 +23,7 @@ const JobPostExtraFieldsForm = ({extraFieldData}: {extraFieldData?: IInputBuilde
 	// Initialize form with validation schema
 	const inputSchema = getInputBuilderSchemasThatNeedValidations({
 		t: tInputBuilder,
-		schemas: [getMinimumAgeSchema({t: tInputBuilder})]
+		schemas: [getMinimumAgeSchema({t: tInputBuilder}), getDropdownValuesSchema({t: tInputBuilder})]
 	});
 
 	const methods = useZodForm<IInputBuilderData>({
@@ -41,9 +38,7 @@ const JobPostExtraFieldsForm = ({extraFieldData}: {extraFieldData?: IInputBuilde
 		t: tInputBuilder
 	});
 
-	const permissionToCheck = isUpdateMode
-		? JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsUpdate()
-		: JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate();
+	const permissionToCheck = isUpdateMode ? JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsUpdate() : JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate();
 
 	return (
 		<FormProvider {...methods}>
