@@ -184,3 +184,9 @@ export const INVIEWS_SETTINGS_ROUTES = {
 	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
 	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
 };
+
+export const ASSESSMENT_BUILDER_ROUTES = {
+	LIST: '/settings/assessment-builder',
+	CREATE: '/settings/assessment-builder/create',
+	UPDATE: '/settings/assessment-builder/update/[id]'
+};

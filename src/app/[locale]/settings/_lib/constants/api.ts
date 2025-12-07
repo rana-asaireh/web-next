@@ -272,3 +272,11 @@ export const INVIEWS_API_LINKS = {
 	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
 	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
 };
+
+export const ASSESSMENT_BUILDER_API_LINKS = {
+	GET_ALL: '/assessments',
+	CREATE: '/assessments',
+	GET_BY_ID: (id: string): string => `/assessments/${id}`,
+	UPDATE: (id: string): string => `/assessments/${id}`,
+	DELETE: (id: string, restore = false): string => `/assessments/${id}?_restore=${restore}`
+};

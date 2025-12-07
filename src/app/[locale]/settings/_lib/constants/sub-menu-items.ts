@@ -15,7 +15,8 @@ import {
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
+	ASSESSMENT_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -48,6 +49,7 @@ import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissi
 import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
+import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -488,9 +490,15 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('assessment_builder'),
-			route: ADMIN_SETTINGS_ROUTES.ASSESSMENT_BUILDER,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.ASSESSMENT_BUILDER],
-			...SETTINGS_BUILDER_PERMISSIONS.canViewAssessmentBuilderPage()
+			route: getRouteWithLocale({
+				route: ASSESSMENT_BUILDER_ROUTES.LIST
+			}),
+			routesToActivate: [
+				ASSESSMENT_BUILDER_ROUTES.LIST,
+				ASSESSMENT_BUILDER_ROUTES.CREATE,
+				ASSESSMENT_BUILDER_ROUTES.UPDATE
+			],
+			...SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canViewAssessmentBuilderList()
 		},
 		{
 			label: t('audit_log_settings'),

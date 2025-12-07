@@ -264,16 +264,16 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
 		},
 		{
 			"key": "interview_customizing_fields",
@@ -791,6 +791,17 @@
 					"name": "offer letter"
 				}
 			}
-      }
+		},
+		{
+			"key": "assessment_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ التقييمات"
+				},
+				"EN": {
+					"name": "Assessment Builder"
+				}
+			}
+		}
 	]
 }
