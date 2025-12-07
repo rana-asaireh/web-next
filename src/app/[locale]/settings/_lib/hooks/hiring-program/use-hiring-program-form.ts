@@ -13,7 +13,7 @@ import {
 	IHiringProgramFormData,
 	IHiringProgramPayload,
 	IUseHiringProgramFormReturn
-} from '@settings/_lib/models/hiring-program.interface';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 
 export const useHiringProgramForm = ({
 	hiringProgramData

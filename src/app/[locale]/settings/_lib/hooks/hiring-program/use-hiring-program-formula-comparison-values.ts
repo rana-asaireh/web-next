@@ -3,8 +3,8 @@ import {useTranslations} from 'next-intl';
 import {
 	IUseHiringProgramFormulaComparisonValuesProps,
 	IUseHiringProgramFormulaComparisonValuesReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-program.schema';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {useHiringProgramFormulaComparisonValuesEffectiveField} from './use-hiring-program-formula-comparison-values-effective-field';
 import {useHiringProgramFormulaComparisonValuesVisibility} from './use-hiring-program-formula-comparison-values-visibility';
 import {useHiringProgramFormulaComparisonValuesOptions} from './use-hiring-program-formula-comparison-values-options';

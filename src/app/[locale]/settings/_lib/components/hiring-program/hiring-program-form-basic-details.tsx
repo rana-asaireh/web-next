@@ -1,7 +1,7 @@
 import React from 'react';
 import {Grid, GridCol, Stack} from '@mantine/core';
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getHiringProgramBasicInfoSchema} from '@settings/_lib/utils/hiring-program.schema';
+import {getHiringProgramBasicInfoSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {useLocale, useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 

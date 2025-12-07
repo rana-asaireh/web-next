@@ -4,9 +4,9 @@ import {
 	IHiringProgramFormData,
 	IUseHiringProgramFormulaCompareFromJobPostProps,
 	IUseHiringProgramFormulaCompareFromJobPostReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {getCompareFromJobPostSchema} from '@settings/_lib/utils/hiring-program.schema';
-import {isHasValueRelation} from '@settings/_lib/utils/hiring-program.utils';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {getCompareFromJobPostSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
+import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for managing compare from job post switch visibility

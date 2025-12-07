@@ -5,9 +5,9 @@ import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SALARY_SCALE_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {IStageTemplate, ISalaryScaleLevel} from '@settings/_lib/models/hiring-program.interface';
+import {IStageTemplate, ISalaryScaleLevel} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {INTERNAL_HIRING_OPTIONS, JOB_POST_DROPDOWN_OPTIONS} from '@settings/_lib/constants/hiring-program.constants';
-import {MatchingFormulaItemPath} from '../models/hiring-program/hiring-program.type';
+import {MatchingFormulaItemPath} from '../../models/hiring-program/hiring-program.type';
 
 // ============================================
 // Form Schemas

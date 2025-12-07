@@ -5,14 +5,14 @@ import {
 	IHiringProgramFormData,
 	IUseHiringProgramFormulaSubFieldProps,
 	IUseHiringProgramFormulaSubFieldReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {getFormulaSubFieldDropdownSchema} from '@settings/_lib/utils/hiring-program.schema';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {getFormulaSubFieldDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
 	buildSubFieldOptions,
 	findFieldById,
 	isCompositeType,
 	isHasValueRelation
-} from '@settings/_lib/utils/hiring-program.utils';
+} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for managing sub-field input visibility, validation, and options

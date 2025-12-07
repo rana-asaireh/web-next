@@ -4,7 +4,7 @@ import {
 	IHiringProgramFormData,
 	IJobseekerFieldsList,
 	IUseHiringProgramFormulaListReturn
-} from '@settings/_lib/models/hiring-program.interface';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {DEFAULT_MATCHING_FORMULA} from '@settings/_lib/constants/hiring-program.constants';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOBSEEKER_FORM_FIELDS_API_LINKS} from '@settings/_lib/constants/api';

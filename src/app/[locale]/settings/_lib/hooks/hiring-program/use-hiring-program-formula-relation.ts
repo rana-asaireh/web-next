@@ -5,8 +5,8 @@ import {
 	IHiringProgramFormData,
 	IUseHiringProgramFormulaRelationProps,
 	IUseHiringProgramFormulaRelationReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {getFormulaRelationDropdownSchema} from '@settings/_lib/utils/hiring-program.schema';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {getFormulaRelationDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
 	findFieldById,
 	findSubFieldByKey,
@@ -16,7 +16,7 @@ import {
 	isCompositeType,
 	isHasValueRelation,
 	shouldShowExtendedRelations
-} from '@settings/_lib/utils/hiring-program.utils';
+} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for managing relation input options and reset behavior

@@ -6,7 +6,7 @@ import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-seconda
 import {useLocale, useTranslations} from 'next-intl';
 import {IconFileText} from '@tabler/icons-react';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-import {IHiringProgram} from '@settings/_lib/models/hiring-program.interface';
+import {IHiringProgram} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '@settings/_lib/permissions/settings.hiring-program.permissions';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {HiringProgramHeaderActions} from '@settings/_lib/components/hiring-program/hiring-program-header-actions';

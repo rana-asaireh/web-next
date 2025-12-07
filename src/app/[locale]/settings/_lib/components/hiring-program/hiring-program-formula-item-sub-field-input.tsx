@@ -1,6 +1,6 @@
 import React from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {IHiringProgramFormulaItemSubFieldInputProps} from '@settings/_lib/models/hiring-program.interface';
+import {IHiringProgramFormulaItemSubFieldInputProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {useHiringProgramFormulaSubField} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-sub-field';
 
 const HiringProgramFormulaItemSubFieldInput = ({

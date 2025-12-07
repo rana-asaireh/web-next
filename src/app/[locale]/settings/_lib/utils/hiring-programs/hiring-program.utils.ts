@@ -1,4 +1,4 @@
-import {IJobseekerField, IJobseekerFieldChild} from '@settings/_lib/models/hiring-program.interface';
+import {IJobseekerField, IJobseekerFieldChild} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {
 	COMPOSITE_TYPE,
 	DATE_TYPE,

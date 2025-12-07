@@ -5,8 +5,8 @@ import {
 	IHiringProgramFormData,
 	IUseHiringProgramFormulaJobLevelMismatchProps,
 	IUseHiringProgramFormulaJobLevelMismatchReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {getJobLevelMismatchOrderSchema} from '@settings/_lib/utils/hiring-program.schema';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {getJobLevelMismatchOrderSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
 
 /**

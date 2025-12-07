@@ -5,8 +5,12 @@ import {
 	IJobseekerFieldChild,
 	IUseHiringProgramFormulaComparisonValuesEffectiveFieldProps,
 	IUseHiringProgramFormulaComparisonValuesEffectiveFieldReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {findFieldById, findSubFieldByKey, isCompositeType} from '@settings/_lib/utils/hiring-program.utils';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {
+	findFieldById,
+	findSubFieldByKey,
+	isCompositeType
+} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for resolving the effective field for comparison values

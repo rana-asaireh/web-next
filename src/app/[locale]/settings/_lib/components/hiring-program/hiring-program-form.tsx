@@ -9,7 +9,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '@settings/_lib/permissions/settings.hiring-program.permissions';
 import {useHiringProgramForm} from '@settings/_lib/hooks/hiring-program/use-hiring-program-form';
-import {IHiringProgramFormProps} from '@settings/_lib/models/hiring-program.interface';
+import {IHiringProgramFormProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import HiringProgramFormulaList from './hiring-program-formula-list';
 import HiringProgramFormBasicDetails from './hiring-program-form-basic-details';
 import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';

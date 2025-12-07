@@ -4,8 +4,8 @@ import {
 	IHiringProgramFormData,
 	IUseHiringProgramFormulaComparisonValuesVisibilityProps,
 	IUseHiringProgramFormulaComparisonValuesVisibilityReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {isHasValueRelation} from '@settings/_lib/utils/hiring-program.utils';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for determining comparison values input visibility

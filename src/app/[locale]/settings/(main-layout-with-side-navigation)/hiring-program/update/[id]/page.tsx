@@ -7,7 +7,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {HIRING_PROGRAM_API_LINKS} from '@settings/_lib/constants/api';
 import {HIRING_PROGRAM_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {IHiringProgramDetail} from '@settings/_lib/models/hiring-program.interface';
+import {IHiringProgramDetail} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import HiringProgramForm from '@settings/_lib/components/hiring-program/hiring-program-form';
 import HiringProgramFormLoading from '@settings/_lib/components/hiring-program/hiring-program-form-loading';
 

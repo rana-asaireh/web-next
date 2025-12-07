@@ -1,17 +1,17 @@
 import React, {memo, useMemo} from 'react';
-import {IHiringProgramFormulaItemProps} from '@settings/_lib/models/hiring-program.interface';
+import {IHiringProgramFormulaItemProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {ActionIcon, Flex, SimpleGrid, Stack} from '@mantine/core';
 import {
 	getCandidateMatchingFormulaFieldSchema,
 	getIsInternalDataHubSchema
-} from '@settings/_lib/utils/hiring-program.schema';
+} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IconTrash} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import HiringProgramFormulaItemSubFieldInput from './hiring-program-formula-item-sub-field-input';
 import HiringProgramFormulaItemRelationInput from './hiring-program-formula-item-relation-input';
-import {formatJobseekerFieldsToKbOptions} from '@settings/_lib/utils/hiring-program.utils';
+import {formatJobseekerFieldsToKbOptions} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 import HiringProgramFormulaItemCompareFromJobPostInput from './hiring-program-formula-item-compare-from-job-post-input';
 import HiringProgramFormulaItemIsRelativeInput from './hiring-program-formula-item-is-relative-input';
 import HiringProgramFormulaItemCompareJobPostDropdownInput from './hiring-program-formula-item-compare-job-post-dropdown-input';

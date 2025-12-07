@@ -9,7 +9,7 @@ import {
 } from '@bloovo/web-core/ui';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {UseFormReturn, FieldArrayWithId, UseFieldArrayRemove} from 'react-hook-form';
-import {MatchingFormulaItemPath} from './hiring-program/hiring-program.type';
+import {MatchingFormulaItemPath} from './hiring-program.type';
 
 export interface IStageTemplate {
 	_id: string;

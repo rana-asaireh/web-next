@@ -5,8 +5,8 @@ import {IKbOption} from '@bloovo/web-core/ui';
 import {
 	IUseHiringProgramFormulaComparisonValuesOptionsProps,
 	IUseHiringProgramFormulaComparisonValuesOptionsReturn
-} from '@settings/_lib/models/hiring-program.interface';
-import {isDropdownFieldType} from '@settings/_lib/utils/hiring-program.utils';
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {isDropdownFieldType} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
