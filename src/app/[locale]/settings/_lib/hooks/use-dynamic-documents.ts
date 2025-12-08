@@ -22,14 +22,18 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
-	const {data: documentsData, isLoading} = useKbFetch<IDynamicDocumentsList>({
+	const {
+		data: documentsData,
+		isLoading,
+		error: documentsError
+	} = useKbFetch<IDynamicDocumentsList>({
 		url: `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
 	});
 
 	const handleEdit = ({docId}: {docId: string}) => {
 		router.push(
 			getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE(docId)
+				route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE.replace('[dynamicDocumentId]', docId)
 			})
 		);
 	};
@@ -41,41 +45,26 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		);
 	};
 	const revalidateDynamicDocumentsList = async () => {
-		await mutate(
-			`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
-		);
+		await mutate(`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`);
 	};
 
 	const handleDeleteConfirm = async ({item}: {item: IDynamicDocument}) => {
 		if (!item) return;
 
 		const {_id, deleted} = item;
-		await kbFetch(
-			`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`,
-			{
-				method: 'DELETE'
-			}
-		);
+		await kbFetch(`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`, {
+			method: 'DELETE'
+		});
 		await revalidateDynamicDocumentsList();
 		showSuccessToast({
-			message: t(
-				deleted
-					? 'dynamic_document_restored_successfully'
-					: 'dynamic_document_deleted_successfully'
-			)
+			message: t(deleted ? 'dynamic_document_restored_successfully' : 'dynamic_document_deleted_successfully')
 		});
 	};
 
 	const dynamicDocumentsRequiredPermissions = {
-		add:
-			SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()
-				.requiredPermissions || [],
-		deleteRestore:
-			SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage()
-				.requiredPermissions || [],
-		edit:
-			SETTINGS_OFFERS_PERMISSIONS.canUpdateDynamicDocumentsSettings()
-				.requiredPermissions || []
+		add: SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings().requiredPermissions || [],
+		deleteRestore: SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage().requiredPermissions || [],
+		edit: SETTINGS_OFFERS_PERMISSIONS.canUpdateDynamicDocumentsSettings().requiredPermissions || []
 	};
 
 	return {
@@ -84,6 +73,7 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		handleEdit,
 		documentsData,
 		dynamicDocumentsRequiredPermissions,
-		handleCreateDoc
+		handleCreateDoc,
+		documentsError
 	};
 };

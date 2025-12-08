@@ -3,7 +3,6 @@ import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side
 import {
 	EXPORTABLE_FIELDS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES,
 	INVIEWS_SETTINGS_ROUTES,
 	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
@@ -96,7 +95,7 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessDynamicDocumentsList({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user: IUserFullData) =>
 		isAllowedToAccessCreateDynamicDocument({user}),
-	[DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
+	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessBannedCandidates({user, websiteSettings}),
