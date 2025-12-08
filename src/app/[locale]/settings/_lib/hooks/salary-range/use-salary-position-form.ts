@@ -2,14 +2,7 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {useSalaryRangeActions} from '@settings/_lib/hooks/salary-range/use-salary-range-actions';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
-import {ISalaryRange} from '@settings/_lib/models/offer-settings/salary-range.interface';
-
-interface IUseSalaryPositionFormProps {
-	title: string;
-	submitLabel: string;
-	onSubmit: (data: FieldValues) => Promise<void>;
-	isSubmittingLoading: boolean;
-}
+import {ISalaryRange, IUseSalaryPositionFormProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 
 export const useSalaryPositionForm = ({
 	selectedSalaryRange,
@@ -19,7 +12,11 @@ export const useSalaryPositionForm = ({
 	onClosePositionModal: () => void;
 }): IUseSalaryPositionFormProps => {
 	const t = useTranslations('salary_range');
-	const {onSubmit: createPosition, isSubmittingSalaryRange: isLoadingCreatePosition} = useSalaryRangeActions({
+	const {
+		onSubmit: createPosition,
+		isSubmittingSalaryRange: isLoadingCreatePosition,
+		error
+	} = useSalaryRangeActions({
 		closeModal: onClosePositionModal
 	});
 
@@ -41,8 +38,9 @@ export const useSalaryPositionForm = ({
 
 	return {
 		title: t('edit_salary_position'),
-		submitLabel: t('create'),
+		submitLabel: t('ok'),
 		onSubmit,
-		isSubmittingLoading: isLoadingCreatePosition
+		isSubmittingLoading: isLoadingCreatePosition,
+		error
 	};
 };

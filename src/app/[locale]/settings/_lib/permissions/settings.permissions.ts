@@ -64,6 +64,15 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
 	}),
+	canCreateSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_CREATE]
+	}),
+	canDeleteSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_DELETE]
+	}),
+	canUpdateSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_UPDATE]
+	}),
 
 	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]

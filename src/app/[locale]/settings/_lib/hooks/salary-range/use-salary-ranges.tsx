@@ -39,6 +39,9 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const {data: salaryScaleLevels, isLoading: levelsLoading} = useKbFetch<ISalaryScaleLevel[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
+	const {data: salaryRangesData, isLoading: rangesLoading} = useKbFetch<ISalaryRangesList>({
+		url: `${SALARY_RANGE_API.GET_SALARY_RANGES_LIST}?${queryString}`
+	});
 	const processedLevels =
 		salaryScaleLevels?.map((level) => ({
 			...level,
@@ -47,10 +50,6 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 				name: unit?.translations?.[currentLang]?.name || unit.name
 			}))
 		})) || [];
-	const {data: salaryRangesData, isLoading: rangesLoading} = useKbFetch<ISalaryRangesList>({
-		url: `${SALARY_RANGE_API.GET_SALARY_RANGES_LIST}?${queryString}`
-	});
-
 	const salaryRangeTableHead = getSalaryRangeTableHeadSchema({t, salaryScaleLevels, symbol});
 
 	const openAddModal = () => {
@@ -93,11 +92,11 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 									positionSalaryRange={positionSalaryRange}
 								/>
 							) : header.key === 'range' ? (
-								<KbTruncatedText textSchema={{w: 150}} tooltipText={range}>
+								<KbTruncatedText textSchema={{w: 300}} tooltipText={range}>
 									{range}
 								</KbTruncatedText>
 							) : (
-								<KbTruncatedText textSchema={{w: 150}} tooltipText={translatedUnit}>
+								<KbTruncatedText textSchema={{w: range ?? 150}} tooltipText={translatedUnit}>
 									{translatedUnit}
 								</KbTruncatedText>
 							)

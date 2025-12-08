@@ -1225,6 +1225,7 @@
     "close": "إغلاق",
     "edit_salary_position": "تعديل وظيفة الراتب",
     "salary_range_created_successfully":"تم إنشاء النطاق بنجاح",
-    "salary_range_updated_successfully": "تم تحديث النطاق بنجاح"
+    "salary_range_updated_successfully": "تم تحديث النطاق بنجاح",
+    "create_position_successfully": "تم تحديث وظيفة الراتب بنجاح"
   }
 }

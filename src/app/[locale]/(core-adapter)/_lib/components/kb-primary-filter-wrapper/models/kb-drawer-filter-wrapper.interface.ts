@@ -5,4 +5,6 @@ export interface IKbDrawerFilterWrapperProps {
 	apiLink: string;
 	searchParamsUrl: Record<string, string | string[]>;
 	buttonSchema?: IKbButton;
+	updateOnSubmit?: boolean;
+	showResetButton?: boolean;
 }

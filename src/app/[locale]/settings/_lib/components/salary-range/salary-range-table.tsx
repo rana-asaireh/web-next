@@ -41,6 +41,8 @@ export const SalaryRangeTable = (): React.ReactElement => {
 					filterSchema: [getCreateSalaryRangeSchema()],
 					apiLink: SALARY_RANGE_API.GET_SALARY_RANGES_LIST
 				}}
+				updateOnSubmit={false}
+				showResetButton={true}
 			>
 				<KbTable tableHead={salaryRangeTableHead} tableRows={tableBody} isLoading={isLoading} layout="auto" />
 			</KbPrimaryListLayout>

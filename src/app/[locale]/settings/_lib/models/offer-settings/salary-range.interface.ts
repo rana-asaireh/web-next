@@ -101,3 +101,10 @@ export interface ISalarySubmitFormProps {
 	formValue: FieldValues;
 	actionType: ActionsType | 'create_position';
 }
+export interface IUseSalaryPositionFormProps {
+	title: string;
+	submitLabel: string;
+	onSubmit: (data: FieldValues) => Promise<void>;
+	isSubmittingLoading: boolean;
+	error: Errors | null;
+}

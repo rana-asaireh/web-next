@@ -71,7 +71,9 @@ const KbPrimaryListLayout = ({
 	span = {sm: 12, lg: 6},
 	searchResetConfig,
 	searchCustomConfigs,
-	customPageKey = 'page'
+	customPageKey = 'page',
+	updateOnSubmit,
+	showResetButton
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
@@ -117,6 +119,8 @@ const KbPrimaryListLayout = ({
 				searchResetConfig={searchResetConfig}
 				searchCustomConfigs={searchCustomConfigs}
 				subHeaderChildren={subHeaderChildren}
+				updateOnSubmit={updateOnSubmit}
+				showResetButton={showResetButton}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 

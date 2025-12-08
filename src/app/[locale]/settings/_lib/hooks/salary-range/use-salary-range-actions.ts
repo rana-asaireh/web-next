@@ -102,7 +102,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 			case 'restore':
 				return t('salary_range_restored_successfully', {groupName});
 			case 'create_position':
-				return t('salary_range_restored_successfully', {groupName});
+				return t('create_position_successfully', {groupName});
 		}
 	};
 
