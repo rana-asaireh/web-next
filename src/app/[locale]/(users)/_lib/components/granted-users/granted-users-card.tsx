@@ -8,12 +8,12 @@ import GrantedUsersBadgesList from '@users/_lib/components/granted-users/granted
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {IconPencilMinus} from '@tabler/icons-react';
-import {GRANTED_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.granted-users.permissions';
 import GrantedUsersDelegatePeriod from '@users/_lib/components/granted-users/granted-users-delegate-period';
 import {useEditGrantedUsers} from '@users/_lib/hooks/granted-users/use-edit-granted-users';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import GrantedUsersEditForm from '@users/_lib/components/granted-users/granted-users-edit-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {SETTINGS_USERS_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.users.permissions';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 	const t = useTranslations('granted_users');
@@ -34,7 +34,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 			<Stack gap="md">
 				<Flex justify="space-between">
 					<AdminUserBasicInfo user={user} t={t} />
-					<KbProtected {...GRANTED_USERS_PERMISSIONS.canEditGrantedUsers()}>
+					<KbProtected {...SETTINGS_USERS_PERMISSIONS.canEditGrantedUsers()}>
 						<KbCardActionButton color="misc.5" icon={IconPencilMinus} onClick={openEditGrantedUsersModal} />
 					</KbProtected>
 				</Flex>

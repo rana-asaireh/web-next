@@ -93,6 +93,7 @@ export const getSettingsSideMenuLinks = ({
 						}),
 						routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS],
 						...SETTINGS_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage({
+							user,
 							websiteSettings
 						})
 					},
