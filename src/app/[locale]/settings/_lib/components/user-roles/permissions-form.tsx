@@ -1,5 +1,5 @@
 import React from 'react';
-import {Flex, Grid, GridCol, Text} from '@mantine/core';
+import {Flex, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, FormProvider} from 'react-hook-form';
 import {IPermissionsFormProps} from '@settings/_lib/models/permissions.interface';
@@ -32,9 +32,9 @@ export const PermissionsForm = ({
 			<form onSubmit={handleSubmit}>
 				<KbListPrimaryCard>
 					<Grid>
-						<GridCol span={inputSchema.columnsSpan}>
+						<Grid.Col span={inputSchema.columnsSpan}>
 							<KbInputsRenderer inputSchema={inputSchema} />
-						</GridCol>
+						</Grid.Col>
 					</Grid>
 
 					<Text size="md" fw={600} my="lg" c={LAYOUT_COLORS.HEADING}>
