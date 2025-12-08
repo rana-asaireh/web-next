@@ -11,7 +11,7 @@ export const PermissionsTabs = ({
 	field,
 	permissions,
 	getGroupedPermissions,
-	disabled
+	isViewMode
 }: IPermissionsTabsProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
 	const {activeTab, setActiveTab, getActivePermissions, onSinglePermissionCheckboxChange} = usePermissionsTabs({
@@ -35,7 +35,7 @@ export const PermissionsTabs = ({
 				field={field}
 				handleCheckboxChange={onSinglePermissionCheckboxChange}
 				t={t}
-				disabled={disabled}
+				isViewMode={isViewMode}
 			/>
 		</>
 	);

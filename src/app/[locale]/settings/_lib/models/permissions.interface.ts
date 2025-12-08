@@ -28,7 +28,7 @@ export interface IPermissionContentProps {
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	handleCheckboxChange: (val: React.SetStateAction<{value: string[]}>) => void;
 	t: (key: string) => string;
-	disabled?: boolean;
+	isViewMode?: boolean;
 }
 
 export interface IPermissionsFormProps {
@@ -48,7 +48,7 @@ export interface IPermissionsTabsProps {
 	field: ControllerRenderProps<IPermissionsForm, 'permissions'>;
 	permissions: IPermissionCategory[];
 	getGroupedPermissions: Record<string, Record<string, IPermission[]>>;
-	disabled?: boolean;
+	isViewMode?: boolean;
 }
 
 export interface IPermissionsForm {

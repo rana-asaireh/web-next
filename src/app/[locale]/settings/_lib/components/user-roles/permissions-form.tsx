@@ -57,7 +57,7 @@ export const PermissionsForm = ({
 									field={field}
 									permissions={permissions}
 									getGroupedPermissions={getGroupedPermissions}
-									disabled={isViewMode}
+									isViewMode={isViewMode}
 								/>
 							)}
 						/>
