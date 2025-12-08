@@ -8,7 +8,6 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getSalaryRangePosition} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
 import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -22,10 +21,8 @@ export const SalaryPositionModal = ({
 		selectedSalaryRange,
 		onClosePositionModal
 	});
-	const {settings} = useWebsiteSettings();
-	const symbol = settings?.default_currency?.abbreviation || '';
 	const t = useTranslations('salary_range');
-	const inputSchema = getSalaryRangePosition({t, symbol});
+	const inputSchema = getSalaryRangePosition({t});
 	const methods = useZodForm({inputSchema});
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {

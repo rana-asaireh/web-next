@@ -2,6 +2,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbTableHead, InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {KbSaudiRiyal} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-saudi-riyal';
 
 export const getSalaryRangeTableHeadSchema = ({
 	t,
@@ -35,7 +36,7 @@ export const getCreateSalaryRangeSchema = (): InputSchema => {
 	};
 };
 
-export const getSalaryRangePosition = ({t, symbol}: {t: ITranslateFunction; symbol: string}): InputSchema[] => {
+export const getSalaryRangePosition = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,
@@ -46,19 +47,20 @@ export const getSalaryRangePosition = ({t, symbol}: {t: ITranslateFunction; symb
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'min',
-			label: t('min_salary', {symbol}),
+			label: <KbSaudiRiyal t={t} label="min_salary" />,
+
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'max',
-			label: t('max_salary', {symbol}),
+			label: <KbSaudiRiyal t={t} label="max_salary" />,
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'average',
-			label: t('average_salary', {symbol}),
+			label: <KbSaudiRiyal t={t} label="average_salary" />,
 			placeholder: t('enter')
 		}
 	];
