@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react';
+import React, {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {useLocale, useTranslations} from 'next-intl';
 import {OFFER_API_LINKS, SALARY_RANGE_API} from '@settings/_lib/constants/api';
@@ -15,6 +15,7 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useDisclosure} from '@mantine/hooks';
 import {SalaryRangeAction} from '@settings/_lib/components/salary-range/salary-range-action';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const t = useTranslations('salary_range');
@@ -24,32 +25,28 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const currentLang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const [selectedSalaryRange, setSelectedSalaryRange] = useState<ISalaryRange>();
 	const {settings} = useWebsiteSettings();
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const symbol = settings?.default_currency?.symbol || '';
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
-	// const rangeFrom = params.get('range_from');
-	// const rangeTo = params.get('range_to');
-	// if (!params.get('page')) params.append('page', '1');
-	// if (rangeFrom) params.append('range_from', rangeFrom);
-	// if (rangeTo) params.append('range_to', rangeTo);
+	const rangeFrom = params.get('rangeFrom');
+	const rangeTo = params.get('rangeTo');
+	const term = params.get('term');
+	if (term) params.set('unit_name', term);
+	if (rangeFrom) params.set('range_from', rangeFrom);
+	if (rangeTo) params.set('range_to', rangeTo);
 	const queryString = params.toString();
-
 	const {data: salaryScaleLevels, isLoading: levelsLoading} = useKbFetch<ISalaryScaleLevel[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
-
-	const processedLevels = useMemo(() => {
-		if (!salaryScaleLevels) return [];
-
-		return salaryScaleLevels.map((level) => ({
+	const processedLevels =
+		salaryScaleLevels?.map((level) => ({
 			...level,
 			units: level.units.map((unit) => ({
 				...unit,
 				name: unit?.translations?.[currentLang]?.name || unit.name
 			}))
-		}));
-	}, [salaryScaleLevels, currentLang]);
-
+		})) || [];
 	const {data: salaryRangesData, isLoading: rangesLoading} = useKbFetch<ISalaryRangesList>({
 		url: `${SALARY_RANGE_API.GET_SALARY_RANGES_LIST}?${queryString}`
 	});
@@ -77,7 +74,13 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 		const rows =
 			salaryRangesData?.docs?.map((item) => {
 				return salaryRangeTableHead?.map((header) => {
-					const unit = item.units.find((u) => u.level.name === header.value);
+					const unit = item.units.find((unit) => unit.level.name === header.value);
+					const translatedUnit =
+						getFieldTranslation({
+							field: unit,
+							locale
+						}) || '';
+					const range = `${item.range_from} - ${item.range_to}` || '';
 
 					return {
 						key: header.value,
@@ -90,15 +93,12 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 									positionSalaryRange={positionSalaryRange}
 								/>
 							) : header.key === 'range' ? (
-								<KbTruncatedText
-									textSchema={{w: 150}}
-									tooltipText={`${item?.range_from} - ${item?.range_to}`}
-								>
-									{item?.range_from} - {item?.range_to}
+								<KbTruncatedText textSchema={{w: 150}} tooltipText={range}>
+									{range}
 								</KbTruncatedText>
 							) : (
-								<KbTruncatedText textSchema={{w: 150}} tooltipText={unit ? unit.name : ''}>
-									{unit ? unit.name : ''}
+								<KbTruncatedText textSchema={{w: 150}} tooltipText={translatedUnit}>
+									{translatedUnit}
 								</KbTruncatedText>
 							)
 					};
