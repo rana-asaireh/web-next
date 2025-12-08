@@ -5,11 +5,11 @@ import {useEffect} from 'react';
 import {mutate} from 'swr';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
-import {appChannel} from '@/app/global-sync';
+import {appChannel} from '@core-adapter/_lib/utils/broadcast';
 import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
 import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
 
-export function AppSyncListener(): null {
+export function KbAppBroadcastListener(): null {
 	const router = useRouter();
 	const {toggleUserAccountType} = useAccountTypeSwitching();
 	const {delegateUser} = useUserDelegation();
@@ -20,8 +20,10 @@ export function AppSyncListener(): null {
 
 			switch (type) {
 				case 'auth-change':
-					await mutate(CURRENT_USER_APIS.ME);
-					await mutate(CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA);
+					await Promise.all([
+						mutate(CURRENT_USER_APIS.ME),
+						mutate(CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA)
+					]);
 					router.replace(payload?.redirectTo ?? '/');
 					break;
 

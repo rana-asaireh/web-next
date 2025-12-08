@@ -3,7 +3,7 @@ import {IElasticResponse, TranslationFunction} from '@bloovo/web-core/ui';
 import {IPermission, IPermissionCategory, IPermissionsForm} from './permissions.interface';
 import {ITranslation} from '@bloovo/web-core/models';
 import {TranslationValues} from 'next-intl';
-import {useZodForm} from '@/app/[locale]/(core-adapter)/_lib/hooks/use-zod-form';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ControllerRenderProps, FieldPath, FieldValues} from 'react-hook-form';
 import {SetStateAction} from 'react';
 
