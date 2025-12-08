@@ -55,11 +55,9 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 					</Grid.Col>
 					<Grid.Col
 						span={{base: 12, md: 4}}
-						pos={{base: 'inherit', md: 'sticky'}}
-						top="var(--app-shell-header-height)"
 						h={{
 							base: 'auto',
-							md: 'calc(100dvh - var(--app-shell-header-height) * 2 -  var(--app-shell-header-offset)* 2)'
+							md: '100vh'
 						}}
 					>
 						<AssessmentBuilderNameInputSection
