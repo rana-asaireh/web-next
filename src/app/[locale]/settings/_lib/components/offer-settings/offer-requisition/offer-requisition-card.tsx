@@ -17,18 +17,10 @@ const OfferRequisitionCard = ({
 }): ReactNode => {
 	const t = useTranslations('offer_requisition');
 	const theme = useMantineTheme();
-	const {isInRangeOrgStructure, isAboveRangeOrgStructure} = useOfferRequisition();
-
+	const {getCardHighlightState} = useOfferRequisition();
 	const {translationKey} = item;
 	const primaryColor = theme.colors.primary[5];
-
-	// If orgStructure = true → org selected
-	// If orgStructure = false → fixed selected
-	const highlightOrg = type === 'in_range' ? isInRangeOrgStructure : isAboveRangeOrgStructure;
-	const highlightFixed = !highlightOrg;
-
-	const shouldHighlightBorder =
-		(item.requisitionType === 'org' && highlightOrg) || (item.requisitionType === 'fixed' && highlightFixed);
+	const {shouldHighlightBorder} = getCardHighlightState({item, type});
 
 	return (
 		<Card
@@ -37,7 +29,7 @@ const OfferRequisitionCard = ({
 			mih={200}
 			withBorder={shouldHighlightBorder}
 			style={{
-				borderColor: shouldHighlightBorder ? 'var(--mantine-primary-color-filled)' : undefined,
+				...(shouldHighlightBorder && {borderColor: 'var(--mantine-primary-color-filled)'}),
 				cursor: 'pointer'
 			}}
 			onClick={onClick}

@@ -8,11 +8,11 @@ import {IUseJobVacancyRequisitionApproversCounterReturn} from '@settings/_lib/mo
  * - Handles increment/decrement updates to form state
  */
 export const useRequisitionApproversCounter = ({
-	name,
+	name = 'approversLevelsCounter',
 	control,
 	setValue
 }: {
-	name: string;
+	name?: string;
 	control: Control<FieldValues>;
 	setValue: UseFormSetValue<FieldValues>;
 }): IUseJobVacancyRequisitionApproversCounterReturn => {

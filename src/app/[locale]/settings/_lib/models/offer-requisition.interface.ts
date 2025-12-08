@@ -1,8 +1,8 @@
 import {IKbModalSchema} from '@bloovo/web-core/ui';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {JobVacancyRequisitionStructureType} from './job-vacancy-requisition.type';
+import {RequisitionStructureType} from './job-vacancy-requisition.type';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {OfferRequisitionApprovers} from './offer-requisition.type';
+import {OfferRequisitionActions, OfferRequisitionApprovers} from './offer-requisition.type';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 
 export interface IOfferRequisition {
@@ -25,6 +25,29 @@ export interface IUseOfferRequisition {
 	isAboveRangeOrgStructure: boolean;
 	offerRequisitionData?: IOfferRequisition;
 	isLoading: boolean;
+	approversData: {
+		approversLevelsCounter: number;
+		approvers: {
+			approver_id: string[];
+		}[];
+		auto_approval: boolean;
+		number_of_days: number | undefined;
+	};
+	inRange: boolean;
+	methods: UseFormReturn<FieldValues>;
+	getCardHighlightState: ({
+		item: {requisitionType},
+		type
+	}: {
+		item: {
+			requisitionType: string;
+		};
+		type: OfferRequisitionApprovers;
+	}) => {
+		highlightOrg: boolean;
+		highlightFixed: boolean;
+		shouldHighlightBorder: boolean;
+	};
 	onApprovalFlowItemClick: ({approversFirst}: {approversFirst: boolean}) => Promise<void>;
 }
 
@@ -34,7 +57,7 @@ export interface IUseOfferRequisitionClickReturn {
 	loading: boolean;
 	open: () => void;
 	close: () => void;
-	handleCardClick: ({type}: {type: JobVacancyRequisitionStructureType}) => void;
+	handleCardClick: ({type}: {type: RequisitionStructureType}) => void;
 	handleConfirm: () => void;
 	handleCancel: () => void;
 }
@@ -45,4 +68,19 @@ export interface IUseOfferRequisitionClick {
 	isApproverFirst: boolean;
 	rangeType: OfferRequisitionApprovers;
 	methods: UseFormReturn<FieldValues>;
+}
+
+export interface IUseOfferRequisitionApproversActionsReturn {
+	onSubmit: ({
+		actionType,
+		formValue,
+		shouldRedirect,
+		withSuccessToast
+	}: {
+		actionType: OfferRequisitionActions;
+		formValue: unknown;
+		shouldRedirect?: boolean;
+		withSuccessToast?: boolean;
+	}) => Promise<void>;
+	isSubmitting: boolean;
 }

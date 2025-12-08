@@ -4,8 +4,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {getOfferRequisitionAutoApprovalSchema} from '@settings/_lib/utils/offer-requisition-schema';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import useOfferRequisition from './use-offer-requisition';
-import {kbFetch} from '@bloovo/web-core/utils';
-import {OFFER_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
+import useOfferRequisitionActions from './use-offer-requisition-actions';
 
 export const useOfferRequisitionAutoApproval = ({
 	t,
@@ -15,6 +14,7 @@ export const useOfferRequisitionAutoApproval = ({
 	methods: UseFormReturn<FieldValues>;
 }): {schema: InputSchema[]} => {
 	const {offerRequisitionData, isLoading} = useOfferRequisition();
+	const {onSubmit} = useOfferRequisitionActions({});
 	const baseSchema = getOfferRequisitionAutoApprovalSchema({t});
 	const [schema, setSchema] = useState<InputSchema[]>(baseSchema);
 	const {auto_approve, number_of_days} = offerRequisitionData || {};
@@ -65,13 +65,14 @@ export const useOfferRequisitionAutoApproval = ({
 	}, [autoApprovalToggleValue, autoApprovalDaysNumber, isLoading]);
 
 	const handleAutoApprovalChanged = async () => {
-		await kbFetch(OFFER_REQUISITION_API_LINKS.UPDATE_OFFER_REQUISITION, {
-			method: 'PUT',
-			payload: {
+		onSubmit({
+			actionType: 'update_auto_approval',
+			formValue: {
 				...offerRequisitionData,
 				auto_approve: !!autoApprovalToggleValue,
 				number_of_days: autoApprovalDaysNumber
-			}
+			},
+			withSuccessToast: false
 		});
 	};
 

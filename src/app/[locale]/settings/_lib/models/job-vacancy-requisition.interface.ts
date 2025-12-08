@@ -1,6 +1,6 @@
 import {IKbModalSchema} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {JobVacancyRequisitionStructureType} from './job-vacancy-requisition.type';
+import {RequisitionStructureType} from './job-vacancy-requisition.type';
 
 export interface IUseJobVacancyRequisitionModal {
 	opened: boolean;
@@ -8,7 +8,7 @@ export interface IUseJobVacancyRequisitionModal {
 	jobVacancyRequisitionOrgStructureTypeModalSchema: IKbModalSchema;
 	open: () => void;
 	close: () => void;
-	handleCardClick: ({type}: {type: JobVacancyRequisitionStructureType}) => void;
+	handleCardClick: ({type}: {type: RequisitionStructureType}) => void;
 	handleConfirm: () => void;
 	handleCancel: () => Promise<void>;
 }

@@ -37,7 +37,9 @@ export const OFFERS_SETTINGS_API_LINKS = {
 	GET_OFFER_LETTER: '',
 	EDIT_OFFER_LETTER: '',
 	DELETE_OFFER_LETTER: '',
-	GET_OFFER_LETTERS_VARIABLES: ''
+	GET_OFFER_LETTERS_VARIABLES: '',
+	GET_OFFER_REQUISITION: '/offer-requisitions',
+	UPDATE_OFFER_REQUISITION: '/offer-requisitions'
 };
 
 export const DICTIONARY_LINKS = {
@@ -207,9 +209,4 @@ export const JOB_VACANCY_REQUISITION_API_LINKS = {
 export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
-};
-
-export const OFFER_REQUISITION_API_LINKS = {
-	GET_OFFER_REQUISITION: '/offer-requisitions',
-	UPDATE_OFFER_REQUISITION: '/offer-requisitions'
 };

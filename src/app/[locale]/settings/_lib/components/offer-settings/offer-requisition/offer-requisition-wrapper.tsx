@@ -3,7 +3,7 @@
 import {SimpleGrid, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
-import ApprovalFlowList from './approval-flow-list';
+import RequisitionApprovalFlowList from './requisition-approval-flow-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import OfferRequisitionCards from './offer-requisition-cards';
 import AutoApproval from './auto-approval';
@@ -22,7 +22,7 @@ const OfferRequisitionWrapper = (): ReactNode => {
 				<Title order={6} fw={500} c={LAYOUT_COLORS.BLACK}>
 					{t('approval_flow')}
 				</Title>
-				<ApprovalFlowList />
+				<RequisitionApprovalFlowList />
 				<Title order={6} fw={500} c={LAYOUT_COLORS.BLACK}>
 					{t('in_range_offer_requisition')}
 				</Title>

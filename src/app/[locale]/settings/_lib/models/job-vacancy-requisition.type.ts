@@ -1,1 +1,1 @@
-export type JobVacancyRequisitionStructureType = 'org' | 'fixed';
+export type RequisitionStructureType = 'org' | 'fixed';

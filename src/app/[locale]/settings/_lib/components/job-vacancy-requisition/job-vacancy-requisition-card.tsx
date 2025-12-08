@@ -29,7 +29,7 @@ const JobVacancyRequisitionCard = ({
 			mih={200}
 			withBorder={shouldHighlightBorder}
 			style={{
-				borderColor: shouldHighlightBorder ? 'var(--mantine-primary-color-filled)' : undefined,
+				...(shouldHighlightBorder && {borderColor: 'var(--mantine-primary-color-filled)'}),
 				cursor: 'pointer'
 			}}
 			onClick={onClick}

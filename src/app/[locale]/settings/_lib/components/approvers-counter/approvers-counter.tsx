@@ -7,7 +7,7 @@ import {useRequisitionApproversCounter} from '@settings/_lib/hooks/use-requisiti
 import {Controller, useFormContext} from 'react-hook-form';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const ApproversCounter = ({t, name}: {t: ITranslateFunction; name: string}): ReactNode => {
+const ApproversCounter = ({t, name = 'approversLevelsCounter'}: {t: ITranslateFunction; name?: string}): ReactNode => {
 	const {control, setValue} = useFormContext();
 	const {value, handleIncrement, handleDecrement} = useRequisitionApproversCounter({
 		name,

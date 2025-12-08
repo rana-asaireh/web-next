@@ -1,30 +1,22 @@
-import {useCallback, useMemo, useState} from 'react';
+import {useCallback, useMemo} from 'react';
 import {useWatch, FieldValues, Control} from 'react-hook-form';
-import {useParams, useRouter, useSearchParams} from 'next/navigation';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {OFFER_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
-import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {useParams, useSearchParams} from 'next/navigation';
 import useOfferRequisition from '@settings/_lib/hooks/offer-requisition/use-offer-requisition';
 import {IOfferRequisition} from '@settings/_lib/models/offer-requisition.interface';
 import {IUseOfferRequisitionApproversSubmissionReturn} from '@settings/_lib/models/job-vacancy-requisition.interface';
+import useOfferRequisitionActions from './use-offer-requisition-actions';
 
 export const useOfferRequisitionApproversSubmission = ({
 	control,
-	approversDataLength,
-	t
+	approversDataLength
 }: {
 	control: Control<FieldValues>;
 	approversDataLength?: number;
-	t: ITranslateFunction;
 }): IUseOfferRequisitionApproversSubmissionReturn => {
-	const router = useRouter();
 	const params = useParams();
 	const searchParams = useSearchParams();
-	const [isLoading, setLoading] = useState(false);
 	const {offerRequisitionData, isApproverFirst} = useOfferRequisition();
+	const {onSubmit, isSubmitting} = useOfferRequisitionActions({});
 
 	const inRange = searchParams.get('inRange') === 'true';
 	const isOrgStructureType = params.structureType === 'org';
@@ -88,31 +80,12 @@ export const useOfferRequisitionApproversSubmission = ({
 
 	const onSubmitOfferRequisitionApprovers = useCallback(
 		async (data: FieldValues) => {
-			setLoading(true);
 			const payload = formatPayload(data);
-
-			try {
-				await kbFetch(OFFER_REQUISITION_API_LINKS.UPDATE_OFFER_REQUISITION, {
-					method: 'PUT',
-					payload
-				});
-
-				showSuccessToast({
-					message: t('offer_requisition_success')
-				});
-
-				await revalidateByBaseApiKeys({
-					keysToRevalidate: [OFFER_REQUISITION_API_LINKS.GET_OFFER_REQUISITION]
-				});
-
-				router.push(
-					getRouteWithLocale({
-						route: OFFER_SETTINGS_ROUTES.OFFER_REQUISITION
-					})
-				);
-			} finally {
-				setLoading(false);
-			}
+			await onSubmit({
+				actionType: 'update_approvers',
+				formValue: payload,
+				shouldRedirect: true
+			});
 		},
 		[offerRequisitionData, isApproverFirst, inRange]
 	);
@@ -120,7 +93,7 @@ export const useOfferRequisitionApproversSubmission = ({
 	return {
 		isUpdateDisabled,
 		shouldShowApproversListTitle,
-		isLoading,
+		isLoading: isSubmitting,
 		onSubmitOfferRequisitionApprovers
 	};
 };

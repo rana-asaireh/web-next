@@ -2,7 +2,7 @@ import {Card, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 
-const ApprovalFlowItem = ({
+const RequisitionApprovalFlowItem = ({
 	item,
 	onClick
 }: {
@@ -19,7 +19,7 @@ const ApprovalFlowItem = ({
 			mih={60}
 			withBorder={isApproverFirst}
 			style={{
-				borderColor: isApproverFirst ? 'var(--mantine-primary-color-filled)' : undefined,
+				...(isApproverFirst && {borderColor: 'var(--mantine-primary-color-filled)'}),
 				cursor: 'pointer'
 			}}
 			onClick={onClick}
@@ -31,4 +31,4 @@ const ApprovalFlowItem = ({
 	);
 };
 
-export default ApprovalFlowItem;
+export default RequisitionApprovalFlowItem;
