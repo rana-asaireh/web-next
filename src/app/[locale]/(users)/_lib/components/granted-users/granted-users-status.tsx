@@ -15,7 +15,7 @@ const GrantedUsersStatus = (): React.ReactNode => {
 	return (
 		<Box w={{base: '100%', md: 'auto'}}>
 			<DropdownStatusSearch
-				revalidateApiKey={ADMIN_USERS_APIS.GET_USERS_LIST}
+				revalidateApiKey={`${ADMIN_USERS_APIS.GET_USERS_LIST}?is_delegated=true`}
 				name="filter"
 				options={getDefaultOptions({t})}
 			/>

@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import {FieldValues} from 'react-hook-form';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
+import {IGrantedUserRecord, IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
 import {formatDateByPattern} from '@bloovo/web-core/utils';
 
 /**
@@ -11,15 +11,16 @@ import {formatDateByPattern} from '@bloovo/web-core/utils';
  * @param formData - Form values containing roles, delegation dates, and not_specified flag
  * @returns Formatted payload ready for API submission
  */
-export const generateUserDelegationPayload = (
-	formData: FieldValues
-): IUserDelegationPayload => {
+export const generateUserDelegationPayload = (formData: FieldValues): IUserDelegationPayload => {
 	const notSpecified = !!formData.not_specified;
 
 	return {
 		roles: formData.roles || [],
 		delegation_from: formData.delegation_from
-			? dayjs(formData.delegation_from).format('YYYY-MM-DD')
+			? formatDateByPattern({
+				date: formData.delegation_from,
+				pattern: 'YYYY-MM-DD'
+			})
 			: '',
 		...(!notSpecified &&
 			formData.delegation_to && {
@@ -39,21 +40,14 @@ export const generateUserDelegationPayload = (
  * @param user - Admin user data containing granted_roles information
  * @returns Form values with roles array, delegation dates, and not_specified flag
  */
-export const getGrantedUsersFormValues = (
-	user: IAdminUserData
-): FieldValues => {
-	const {roles, delegation_from, delegation_to, not_specified} =
-		user.granted_roles || {};
+export const getGrantedUsersFormValues = (user: IAdminUserData): FieldValues => {
+	const {roles, delegation_from, delegation_to, not_specified} = user.granted_roles || {};
 
 	return {
 		roles: roles?.map(({_id}) => _id) || [],
-		delegation_from: delegation_from
-			? dayjs(delegation_from).toDate()
-			: new Date(),
-		delegation_to: delegation_to
-			? dayjs(delegation_to).toDate()
-			: undefined,
-		not_specified: not_specified || false
+		delegation_from: delegation_from ? dayjs(delegation_from).toDate() : new Date(),
+		delegation_to: delegation_to ? dayjs(delegation_to).toDate() : undefined,
+		not_specified: not_specified
 	};
 };
 
@@ -61,19 +55,19 @@ export const getGrantedUsersFormValues = (
  * Extracts delegation date boundaries and initial not_specified state from user data.
  * Used to set initial date constraints for the delegation form fields.
  *
- * @param user - Admin user data containing granted_roles information
+ * @param granted_roles -  granted_roles information
  * @returns Object with delegationFromDate, delegationToDate
  */
 export const getGrantedUsersDelegationDates = (
-	user: IAdminUserData
+	granted_roles: IGrantedUserRecord
 ): {
-	delegationFromDate: Date | undefined;
-	delegationToDate: Date | undefined;
-} => ({
-	delegationFromDate: user?.granted_roles?.delegation_from
-		? dayjs(user.granted_roles.delegation_from).toDate()
-		: undefined,
-	delegationToDate: user?.granted_roles?.delegation_to
-		? dayjs(user.granted_roles.delegation_to).toDate()
-		: undefined
-});
+	delegationFromDate: Date;
+	delegationToDate?: Date;
+} => {
+	const {delegation_from, delegation_to} = granted_roles;
+
+	return {
+		delegationFromDate: dayjs(delegation_from).toDate(),
+		delegationToDate: delegation_to ? dayjs(delegation_to).toDate() : undefined
+	};
+};

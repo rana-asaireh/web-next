@@ -21,18 +21,15 @@ export const useGrantedUsersDynamicSchema = ({
 	grantedUsersInitialEditSchema,
 	delegationFromDate
 }: IUseGrantedUsersDynamicSchemaProps): IUseGrantedUsersDynamicSchemaReturn => {
-	const [notSpecified, currentDelegationFrom, currentDelegationTo] = useWatch(
-		{
-			control: methods.control,
-			name: ['not_specified', 'delegation_from', 'delegation_to']
-		}
-	);
+	const [notSpecified, currentDelegationFrom, currentDelegationTo] = useWatch({
+		control: methods.control,
+		name: ['not_specified', 'delegation_from', 'delegation_to']
+	});
 
 	// Clear delegation_to field when "not specified" checkbox is checked
 	const clearDelegationToField = useCallback(() => {
 		methods.setValue('delegation_to', '', {shouldValidate: false});
-		methods.clearErrors('delegation_to');
-	}, [methods]);
+	}, []);
 
 	useEffect(() => {
 		if (notSpecified) clearDelegationToField();
@@ -45,25 +42,16 @@ export const useGrantedUsersDynamicSchema = ({
 				maxDate: currentDelegationTo
 			},
 			delegation_to: {
-				minDate:
-					currentDelegationFrom || delegationFromDate || new Date(),
+				minDate: currentDelegationFrom || delegationFromDate || new Date(),
 				disabled: notSpecified,
 				validations: notSpecified ? [] : [{rule: 'required'}]
 			}
 		};
 
 		return grantedUsersInitialEditSchema.map((field) =>
-			fieldUpdates[field.name]
-				? ({...field, ...fieldUpdates[field.name]} as InputSchema)
-				: field
+			fieldUpdates[field.name] ? ({...field, ...fieldUpdates[field.name]} as InputSchema) : field
 		);
-	}, [
-		grantedUsersInitialEditSchema,
-		currentDelegationFrom,
-		currentDelegationTo,
-		notSpecified,
-		delegationFromDate
-	]);
+	}, [grantedUsersInitialEditSchema, currentDelegationFrom, currentDelegationTo, notSpecified, delegationFromDate]);
 
 	return {
 		grantedUsersFinalEditSchema,

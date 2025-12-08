@@ -1,4 +1,3 @@
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {GRANTED_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.granted-users.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -17,17 +16,10 @@ export const isAllowedToAccessGrantedUsersSettingsPage = ({
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	if (!user || !user?.permissions) return false;
-	const {permissions} = user;
-	const {requiredPermissions, isVisible} =
-		GRANTED_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage({
-			websiteSettings
-		});
+	const {isVisible} = GRANTED_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage({
+		user,
+		websiteSettings
+	});
 
-	return (
-		!!isVisible &&
-		hasPermissions({
-			requiredPermissions: requiredPermissions ?? [],
-			userPermissions: permissions
-		})
-	);
+	return !!isVisible;
 };

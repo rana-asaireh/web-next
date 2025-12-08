@@ -28,33 +28,15 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		grantedUsersInitialEditSchema
 	} = useEditGrantedUsers({user});
 
-	const {
-		granted_roles,
-		roles,
-		admin_org_structures,
-		is_delegated,
-		full_name,
-		_id
-	} = user || {};
+	const {granted_roles, roles, admin_org_structures, is_delegated, full_name, _id} = user || {};
 
 	return (
 		<KbListPrimaryCard key={_id}>
 			<Stack gap="md">
 				<Flex justify="space-between">
-					<AdminUserBasicInfo
-						user={user}
-						t={t}
-						staticRowLayout={true}
-					/>
-
-					<KbProtected
-						{...GRANTED_USERS_PERMISSIONS.canEditGrantedUsers()}
-					>
-						<KbCardActionButton
-							color="misc.5"
-							icon={IconPencilMinus}
-							onClick={openEditGrantedUsersModal}
-						/>
+					<AdminUserBasicInfo user={user} t={t} />
+					<KbProtected {...GRANTED_USERS_PERMISSIONS.canEditGrantedUsers()}>
+						<KbCardActionButton color="misc.5" icon={IconPencilMinus} onClick={openEditGrantedUsersModal} />
 					</KbProtected>
 				</Flex>
 				<GrantedUsersBadgesList
@@ -73,11 +55,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					<Text fw={700} size="sm" c="misc.5">
 						{t('delegated_to')}
 					</Text>
-					<KbBadge
-						title={full_name}
-						miw={{base: '100%', md: '25%'}}
-						type="primary"
-					/>
+					<KbBadge title={full_name} miw={{base: '100%', md: '25%'}} type="primary" />
 				</Stack>
 				<GrantedUsersBadgesList
 					title={t('delegated_roles_title')}
@@ -85,9 +63,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 					data={granted_roles?.roles}
 					isClickable={true}
 				/>
-				{is_delegated && granted_roles && (
-					<GrantedUsersDelegatePeriod grantedRoles={granted_roles} />
-				)}
+				{is_delegated && granted_roles && <GrantedUsersDelegatePeriod grantedRoles={granted_roles} />}
 			</Stack>
 			<KbModal
 				modalSchema={{
@@ -104,9 +80,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 			>
 				<GrantedUsersEditForm
 					methods={methods}
-					grantedUsersInitialEditSchema={
-						grantedUsersInitialEditSchema
-					}
+					grantedUsersInitialEditSchema={grantedUsersInitialEditSchema}
 					delegationFromDate={delegationFromDate}
 				/>
 			</KbModal>

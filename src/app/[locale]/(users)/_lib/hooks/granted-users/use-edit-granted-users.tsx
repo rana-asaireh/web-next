@@ -8,7 +8,7 @@ import {
 } from '@users/_lib/utils/granted-users-utils';
 import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
@@ -24,24 +24,17 @@ import {IUseEditGrantedUsersReturn} from '@users/_lib/models/granted-users.inter
  * @param user - The admin user data containing granted roles and delegation information
  * @returns Modal controls, form methods, submit handler, loading state, and schema configuration
  */
-export const useEditGrantedUsers = ({
-	user
-}: {
-	user: IAdminUserData;
-}): IUseEditGrantedUsersReturn => {
+export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGrantedUsersReturn => {
 	const locale = useLocale();
 	const t = useTranslations();
 	const [isLoading, setIsLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
 
-	const [
-		isEditGrantedUsersModalOpened,
-		{open: openEditGrantedUsersModal, close: closeEditGrantedUsersModal}
-	] = useDisclosure(false);
+	const [isEditGrantedUsersModalOpened, {open: openEditGrantedUsersModal, close: closeEditGrantedUsersModal}] =
+		useDisclosure(false);
 
 	// get initial delegation dates from user data
-	const {delegationFromDate, delegationToDate} =
-		getGrantedUsersDelegationDates(user);
+	const {delegationFromDate, delegationToDate} = getGrantedUsersDelegationDates(user.granted_roles);
 
 	// Generate static form schema with date constraints (dynamic updates handled separately in useGrantedUsersDynamicSchema)
 	const grantedUsersInitialEditSchema = useMemo(
@@ -60,45 +53,37 @@ export const useEditGrantedUsers = ({
 	});
 
 	// Reset form values when modal opens or user data changes
-	const resetFormData = useCallback(() => {
+	const resetFormData = () => {
 		const formValues = getGrantedUsersFormValues(user);
 		methods.reset(formValues);
-		methods.clearErrors();
-	}, [user, methods]);
+	};
 
 	useEffect(() => {
 		if (!user?.granted_roles) return;
 		resetFormData();
-	}, [isEditGrantedUsersModalOpened, user?.granted_roles, resetFormData]);
+	}, [isEditGrantedUsersModalOpened]);
 
-	const onSubmit = useCallback(
-		async (formData: FieldValues) => {
-			if (!user?._id) return;
-			setIsLoading(true);
-			resetErrors();
+	const onSubmit = async (formData: FieldValues) => {
+		if (!user?._id) return;
+		setIsLoading(true);
+		resetErrors();
+		try {
+			await kbFetch<IAdminUserData>(ADMIN_USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}), {
+				method: 'PUT',
+				payload: generateUserDelegationPayload(formData)
+			});
 
-			try {
-				await kbFetch<IAdminUserData>(
-					ADMIN_USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}),
-					{
-						method: 'PUT',
-						payload: generateUserDelegationPayload(formData)
-					}
-				);
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
+			});
 
-				await revalidateByBaseApiKeys({
-					keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
-				});
-
-				closeEditGrantedUsersModal();
-			} catch (error) {
-				setErrors(error as Error);
-			} finally {
-				setIsLoading(false);
-			}
-		},
-		[user, resetErrors, setErrors, closeEditGrantedUsersModal]
-	);
+			closeEditGrantedUsersModal();
+		} catch (error) {
+			setErrors(error as Error);
+		} finally {
+			setIsLoading(false);
+		}
+	};
 
 	return {
 		isEditGrantedUsersModalOpened,

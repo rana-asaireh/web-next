@@ -14,10 +14,9 @@ const GrantedUsersBadgesList = ({
 	isClickable = false
 }: IGrantedUsersBadgesListProps): ReactNode => {
 	const t = useTranslations('granted_users');
-	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} =
-		useBadges({
-			data: data || []
-		});
+	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} = useBadges({
+		data: data || []
+	});
 
 	return (
 		<Stack gap={4}>
@@ -31,9 +30,7 @@ const GrantedUsersBadgesList = ({
 					{dataToDisplay.map((badgeItem) => (
 						<KbBadge
 							onClick={
-								isClickable &&
-								!badgeItem?.fixed &&
-								handleRedirectToRoleView
+								isClickable && !badgeItem?.fixed && handleRedirectToRoleView
 									? () => handleRedirectToRoleView(badgeItem)
 									: undefined
 							}

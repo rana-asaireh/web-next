@@ -6,15 +6,7 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const AdminUserBasicInfo = ({
-	user,
-	t,
-	staticRowLayout = false
-}: {
-	user: IAdminUserData;
-	t: ITranslateFunction;
-	staticRowLayout?: boolean;
-}): ReactNode => {
+const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunction}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
 	const {isSmallScreen} = useScreen();
 	const theme = useMantineTheme();
@@ -22,21 +14,12 @@ const AdminUserBasicInfo = ({
 	return (
 		<Flex
 			gap="sm"
-			align={staticRowLayout ? 'center' : {base: 'flex-start', sm: 'center'}}
-			direction={staticRowLayout ? 'row' : {base: 'column', sm: 'row'}}
-			maw={staticRowLayout ? 'auto' : {base: '50%', sm: 'auto'}}
+			align={{base: 'flex-start', sm: 'center'}}
+			direction={{base: 'column', sm: 'row'}}
+			maw={{base: '50%', sm: 'auto'}}
 		>
-			<Center
-				miw={staticRowLayout ? '70px' : {base: '50px', sm: '70px'}}
-				h={staticRowLayout ? '70px' : {base: '50px', sm: '70px'}}
-				bg="primary.1"
-				bdrs="md"
-			>
-				<IconUser
-					size={staticRowLayout ? 26 : isSmallScreen ? 24 : 26}
-					stroke={2}
-					color={theme.colors.primary[6]}
-				/>
+			<Center miw={{base: '50px', sm: '70px'}} h={{base: '50px', sm: '70px'}} bg="primary.1" bdrs="md">
+				<IconUser size={isSmallScreen ? 24 : 26} stroke={2} color={theme.colors.primary[6]} />
 			</Center>
 			<Box>
 				<Box>

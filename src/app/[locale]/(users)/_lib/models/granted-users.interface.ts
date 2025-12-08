@@ -6,7 +6,7 @@ import {IRole} from '@users/_lib/models/user-data.interface';
 import {InputSchema} from '@bloovo/web-core/ui';
 
 export interface IUseGrantedUsers {
-	grantedUsersListData: IGrantedUsersListResponse | undefined;
+	grantedUsersListData?: IGrantedUsersListResponse;
 	isLoadingGrantedUsersList: boolean;
 	grantedUsersListError: Errors | null;
 }
