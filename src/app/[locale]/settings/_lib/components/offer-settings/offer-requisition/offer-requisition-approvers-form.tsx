@@ -18,8 +18,7 @@ const OfferRequisitionApproversForm = (): ReactNode => {
 	const {onSubmitOfferRequisitionApprovers, isUpdateDisabled, shouldShowApproversListTitle, isLoading} =
 		useOfferRequisitionApproversSubmission({
 			control: methods.control,
-			approversDataLength: approversData.approvers?.length,
-			t
+			approversDataLength: approversData.approvers?.length
 		});
 
 	return (
