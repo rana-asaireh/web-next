@@ -32,8 +32,7 @@ export interface IGrantedUsersBadgesListProps {
 
 export interface IGrantedUsersEditFormProps {
 	methods: UseFormReturn<FieldValues>;
-	grantedUsersInitialEditSchema: InputSchema[];
-	delegationFromDate?: Date;
+	grantedUsersFinalEditSchema: InputSchema[];
 }
 
 export interface IUseEditGrantedUsersReturn {
@@ -43,21 +42,7 @@ export interface IUseEditGrantedUsersReturn {
 	methods: UseFormReturn<FieldValues>;
 	onSubmit: (data: FieldValues) => Promise<void>;
 	isLoading: boolean;
-	grantedUsersInitialEditSchema: InputSchema[];
-	delegationFromDate?: Date;
-}
-
-export interface IUseGrantedUsersDynamicSchemaReturn {
 	grantedUsersFinalEditSchema: InputSchema[];
-	notSpecified: boolean;
-	delegationFrom?: Date;
-	delegationTo?: Date;
-}
-
-export interface IUseGrantedUsersDynamicSchemaProps {
-	methods: UseFormReturn<FieldValues>;
-	grantedUsersInitialEditSchema: InputSchema[];
-	delegationFromDate?: Date;
 }
 
 export interface IGrantedUserDelegatee {
