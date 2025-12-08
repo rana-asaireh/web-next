@@ -6,11 +6,7 @@ import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-export const getGrantedUsersFilterSchema = ({
-	locale
-}: {
-	locale: string;
-}): InputSchema[] => {
+export const getGrantedUsersFilterSchema = ({locale}: {locale: string}): InputSchema[] => {
 	return [
 		{
 			name: 'roles',
@@ -43,29 +39,17 @@ export const getGrantedUsersFilterSchema = ({
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
-				return (data as ITranslatedEntity[]).map(
-					({_id, ...category}) => ({
-						id: _id,
-						value: _id,
-						label: getFieldTranslation({field: category, locale})
-					})
-				);
+				return (data as ITranslatedEntity[]).map(({_id, ...category}) => ({
+					id: _id,
+					value: _id,
+					label: getFieldTranslation({field: category, locale})
+				}));
 			}
 		}
 	];
 };
 
-export const getGrantedUsersEditSchema = ({
-	locale,
-	t,
-	delegationFromDate,
-	delegationToDate
-}: {
-	locale: string;
-	t: ITranslateFunction;
-	delegationFromDate?: Date;
-	delegationToDate?: Date;
-}): InputSchema[] => {
+export const getGrantedUsersEditSchema = ({locale, t}: {locale: string; t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -103,26 +87,47 @@ export const getGrantedUsersEditSchema = ({
 			inputType: INPUT_TYPE.SWITCH,
 			label: t('granted_users.not_specified'),
 			columnsSpan: 4
-		},
-		{
-			name: 'delegation_from',
-			inputType: INPUT_TYPE.DATE_PICKER,
-			label: t('granted_users.from'),
-			validations: [{rule: 'required'}],
-			minDate: delegationFromDate || new Date(),
-			defaultValue: delegationFromDate,
-			columnsSpan: 6,
-			placeholder: t('core.select')
-		},
-		{
-			name: 'delegation_to',
-			inputType: INPUT_TYPE.DATE_PICKER,
-			label: t('granted_users.to'),
-			validations: [{rule: 'required'}],
-			minDate: delegationFromDate,
-			defaultValue: delegationToDate,
-			columnsSpan: 6,
-			placeholder: t('core.select')
 		}
 	];
+};
+
+export const getGrantedUsersDelegationFromSchema = ({
+	t,
+	delegationToDate,
+	delegationFromDate
+}: {
+	t: ITranslateFunction;
+	delegationToDate?: Date;
+	delegationFromDate?: Date;
+}): InputSchema => {
+	return {
+		name: 'delegation_from',
+		inputType: INPUT_TYPE.DATE_PICKER,
+		label: t('granted_users.from'),
+		validations: [{rule: 'required'}],
+		minDate: new Date(),
+		maxDate: delegationToDate,
+		defaultValue: delegationFromDate,
+		placeholder: t('core.select')
+	};
+};
+
+export const getGrantedUsersDelegationToSchema = ({
+	t,
+	delegationFromDate,
+	disabled
+}: {
+	t: ITranslateFunction;
+	delegationFromDate?: Date;
+	disabled: boolean;
+}): InputSchema => {
+	return {
+		name: 'delegation_to',
+		inputType: INPUT_TYPE.DATE_PICKER,
+		label: t('granted_users.to'),
+		validations: disabled ? [] : [{rule: 'required'}],
+		minDate: delegationFromDate || new Date(),
+		placeholder: t('core.select'),
+		disabled
+	};
 };

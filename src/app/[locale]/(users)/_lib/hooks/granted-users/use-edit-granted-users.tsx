@@ -1,23 +1,20 @@
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {FieldValues, ResolverOptions, useForm, useWatch} from 'react-hook-form';
+import {useEffect, useState} from 'react';
+import {FieldValues, useWatch} from 'react-hook-form';
 import {useDisclosure} from '@mantine/hooks';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {zodResolver} from '@hookform/resolvers/zod';
-import {createZodSchema} from '@bloovo/web-core/utils';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {getGrantedUsersEditSchema} from '@users/_lib/utils/granted-users-schema';
 import {
-	generateUserDelegationPayload,
-	getGrantedUsersDelegationDates,
-	getGrantedUsersFormValues
-} from '@users/_lib/utils/granted-users-utils';
+	getGrantedUsersEditSchema,
+	getGrantedUsersDelegationFromSchema,
+	getGrantedUsersDelegationToSchema
+} from '@users/_lib/utils/granted-users-schema';
+import {generateUserDelegationPayload, getGrantedUsersFormValues} from '@users/_lib/utils/granted-users-utils';
 import {useLocale, useTranslations} from 'next-intl';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseEditGrantedUsersReturn} from '@users/_lib/models/granted-users.interface';
-import {$ZodIssue, ParseContext} from 'zod/v4/core';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 /**
  * Manages the edit granted users modal state, form, and submission logic.
@@ -36,114 +33,109 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 	const [isEditGrantedUsersModalOpened, {open: openEditGrantedUsersModal, close: closeEditGrantedUsersModal}] =
 		useDisclosure(false);
 
-	// get initial delegation dates from user data
-	const {delegationFromDate, delegationToDate} = getGrantedUsersDelegationDates(user.granted_roles);
-
 	// Get initial form values
-	const initialFormValues = useMemo(() => getGrantedUsersFormValues(user), [user]);
-	const initialNotSpecified = !!initialFormValues.not_specified;
+	const initialFormValues = getGrantedUsersFormValues(user);
 
-	// Generate static form schema with date constraints
-	const grantedUsersInitialEditSchema = useMemo(
-		() =>
-			getGrantedUsersEditSchema({
-				locale,
+	// Build complete schema with all fields including dynamic date fields
+	// Build schema based on initial not_specified state
+	const buildCompleteSchema = () => {
+		const baseSchema = getGrantedUsersEditSchema({locale, t});
+		const delegationFromDate = initialFormValues.delegation_from as Date | undefined;
+		const delegationToDate = initialFormValues.delegation_to as Date | undefined;
+		const notSpecified = initialFormValues.not_specified as boolean | undefined;
+
+		return [
+			...baseSchema,
+			getGrantedUsersDelegationFromSchema({
+				t,
+				delegationToDate,
+				delegationFromDate
+			}),
+			// Use initial not_specified state to determine if delegation_to should have validation
+			getGrantedUsersDelegationToSchema({
 				t,
 				delegationFromDate,
-				delegationToDate
-			}),
-		[locale, t, delegationFromDate, delegationToDate]
-	);
+				disabled: !!notSpecified // Based on initial state - UI disabled state is handled in the component
+			})
+		];
+	};
 
-	// Create initial dynamic schema based on initial form values
-	const initialDynamicSchema = useMemo((): InputSchema[] => {
-		const fieldUpdates: Record<string, Partial<InputSchema>> = {
-			delegation_to: {
-				validations: initialNotSpecified ? [] : [{rule: 'required'}]
-			}
-		};
+	const completeSchema = buildCompleteSchema();
+	const baseGrantedUsersEditSchema = getGrantedUsersEditSchema({locale, t});
 
-		return grantedUsersInitialEditSchema.map((field) =>
-			fieldUpdates[field.name] ? ({...field, ...fieldUpdates[field.name]} as InputSchema) : field
-		);
-	}, [grantedUsersInitialEditSchema, initialNotSpecified]);
-
-	// Use a ref to store the current dynamic schema for the resolver
-	const dynamicSchemaRef = useRef<InputSchema[]>(initialDynamicSchema);
-
-	// Create resolver that always uses the latest schema from ref
-	const tCore = useTranslations('core');
-	const resolver = useCallback(
-		async (data: FieldValues, context: ParseContext<$ZodIssue>, options: ResolverOptions<FieldValues>) => {
-			const schema = createZodSchema({
-				inputSchema: dynamicSchemaRef.current,
-				t: tCore
-			});
-
-			return await zodResolver(schema)(data, context, options);
-		},
-		[tCore]
-	);
-
-	// Initialize form with resolver that uses ref
-	const methods = useForm<FieldValues>({
-		resolver,
+	const methods = useZodForm<FieldValues>({
+		inputSchema: completeSchema,
+		validateDependencyFields: true,
 		defaultValues: initialFormValues
 	});
 
-	const [notSpecified, currentDelegationFrom, currentDelegationTo] = useWatch({
-		control: methods.control,
-		name: ['not_specified', 'delegation_from', 'delegation_to']
-	});
-
-	// Clear delegation_to field when "not specified" checkbox is checked
-	const clearDelegationToField = useCallback(() => {
-		methods.setValue('delegation_to', '', {shouldValidate: false});
-		methods.clearErrors('delegation_to');
-	}, [methods]);
+	// Watch not_specified to dynamically update validation and field value
+	const notSpecified = useWatch({control: methods.control, name: 'not_specified'});
 
 	useEffect(() => {
-		if (notSpecified) clearDelegationToField();
-	}, [notSpecified, clearDelegationToField]);
+		if (notSpecified === undefined) return;
 
-	// Build dynamic schema with updated date constraints and validation rules
-	const grantedUsersFinalEditSchema = useMemo((): InputSchema[] => {
-		const fieldUpdates: Record<string, Partial<InputSchema>> = {
-			delegation_from: {
-				maxDate: currentDelegationTo
-			},
-			delegation_to: {
-				minDate: currentDelegationFrom || delegationFromDate || new Date(),
-				disabled: notSpecified,
-				validations: notSpecified ? [] : [{rule: 'required'}]
-			}
-		};
+		if (notSpecified) {
+			// When not_specified becomes true, clear delegation_to value and errors
+			methods.clearErrors('delegation_to');
+			methods.setValue('delegation_to', undefined, {
+				shouldValidate: false,
+				shouldDirty: false,
+				shouldTouch: false
+			});
+		}
+		// Note: When not_specified becomes false, validation will be checked on submit
+		// Since the schema is static, we need manual validation check in onSubmit
+	}, [notSpecified]);
 
-		return grantedUsersInitialEditSchema.map((field) =>
-			fieldUpdates[field.name] ? ({...field, ...fieldUpdates[field.name]} as InputSchema) : field
-		);
-	}, [grantedUsersInitialEditSchema, currentDelegationFrom, currentDelegationTo, notSpecified, delegationFromDate]);
-
-	// Update ref with latest dynamic schema so resolver always uses current validation rules
 	useEffect(() => {
-		dynamicSchemaRef.current = grantedUsersFinalEditSchema;
-	}, [grantedUsersFinalEditSchema]);
+		if (!user?.granted_roles) {
+			return;
+		}
 
-	// Reset form values when modal opens or user data changes
-	const resetFormData = useCallback(() => {
 		const formValues = getGrantedUsersFormValues(user);
 		methods.reset(formValues);
-	}, [user, methods]);
-
-	useEffect(() => {
-		if (!user?.granted_roles) return;
-		resetFormData();
-	}, [isEditGrantedUsersModalOpened, resetFormData, user?.granted_roles]);
+	}, [isEditGrantedUsersModalOpened]);
 
 	const onSubmit = async (formData: FieldValues) => {
 		if (!user?._id) return;
+
+		// Manual validation for delegation_to when not_specified is false
+		// This handles cases where not_specified was toggled after modal opened
+		// The schema validation is static, so we need to check the current state
+		if (!formData.not_specified && !formData.delegation_to) {
+			// First mark field as touched so the error will be visible
+			methods.setValue('delegation_to', undefined, {
+				shouldValidate: false,
+				shouldTouch: true,
+				shouldDirty: false
+			});
+
+			// Then set error with proper message - this will display in the UI
+			methods.setError(
+				'delegation_to',
+				{
+					type: 'required',
+					message: t('core.required_validation')
+				},
+				{
+					shouldFocus: true
+				}
+			);
+
+			return;
+		}
+
+		// Ensure delegation_to is undefined when not_specified is true
+		if (formData.not_specified) {
+			methods.clearErrors('delegation_to');
+			formData.delegation_to = undefined;
+		}
+
 		setIsLoading(true);
+
 		resetErrors();
+
 		try {
 			await kbFetch<IAdminUserData>(ADMIN_USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}), {
 				method: 'PUT',
@@ -169,6 +161,6 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 		methods,
 		onSubmit,
 		isLoading,
-		grantedUsersFinalEditSchema
+		baseGrantedUsersEditSchema
 	};
 };

@@ -24,7 +24,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		methods,
 		onSubmit,
 		isLoading,
-		grantedUsersFinalEditSchema
+		baseGrantedUsersEditSchema
 	} = useEditGrantedUsers({user});
 
 	const {granted_roles, roles, admin_org_structures, is_delegated, full_name, _id} = user || {};
@@ -77,7 +77,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 				isModalFooterDisabled={isLoading}
 			>
-				<GrantedUsersEditForm methods={methods} grantedUsersFinalEditSchema={grantedUsersFinalEditSchema} />
+				<GrantedUsersEditForm methods={methods} baseGrantedUsersEditSchema={baseGrantedUsersEditSchema} />
 			</KbModal>
 		</KbListPrimaryCard>
 	);

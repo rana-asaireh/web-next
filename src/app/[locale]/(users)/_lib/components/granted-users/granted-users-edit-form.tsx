@@ -1,15 +1,56 @@
 import React from 'react';
-import {FormProvider} from 'react-hook-form';
+import {FormProvider, useFormContext, useWatch} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Flex, Grid, Text} from '@mantine/core';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IGrantedUsersEditFormProps} from '@users/_lib/models/granted-users.interface';
+import {useTranslations} from 'next-intl';
+import {
+	getGrantedUsersDelegationFromSchema,
+	getGrantedUsersDelegationToSchema
+} from '@users/_lib/utils/granted-users-schema';
 
-const GrantedUsersEditForm = ({methods, grantedUsersFinalEditSchema}: IGrantedUsersEditFormProps): React.ReactNode => {
+const GrantedFromDateInput = (): React.ReactNode => {
+	const t = useTranslations();
+	const {control} = useFormContext();
+	const delegationToDate = useWatch({control, name: 'delegation_to'});
+	const delegationFromDate = useWatch({control, name: 'delegation_from'});
+	const inputSchema = getGrantedUsersDelegationFromSchema({
+		t,
+		delegationToDate,
+		delegationFromDate
+	});
+
+	return (
+		<Grid.Col span={6}>
+			<KbInputsRenderer inputSchema={inputSchema} />
+		</Grid.Col>
+	);
+};
+
+const GrantedToDateInput = (): React.ReactNode => {
+	const t = useTranslations();
+	const {control} = useFormContext();
+	const delegationFromDate = useWatch({control, name: 'delegation_from'});
+	const notSpecified = useWatch({control, name: 'not_specified'});
+	const inputSchema = getGrantedUsersDelegationToSchema({
+		t,
+		delegationFromDate,
+		disabled: notSpecified ? true : false
+	});
+
+	return (
+		<Grid.Col span={6}>
+			<KbInputsRenderer inputSchema={inputSchema} />
+		</Grid.Col>
+	);
+};
+
+const GrantedUsersEditForm = ({methods, baseGrantedUsersEditSchema}: IGrantedUsersEditFormProps): React.ReactNode => {
 	return (
 		<FormProvider {...methods}>
 			<Grid gutter="sm">
-				{grantedUsersFinalEditSchema.map((field) => (
+				{baseGrantedUsersEditSchema.map((field) => (
 					<Grid.Col key={field.name} span={field.columnsSpan}>
 						{field.inputType === INPUT_TYPE.TEXT ? (
 							<Flex align="center">
@@ -20,6 +61,8 @@ const GrantedUsersEditForm = ({methods, grantedUsersFinalEditSchema}: IGrantedUs
 						)}
 					</Grid.Col>
 				))}
+				<GrantedFromDateInput />
+				<GrantedToDateInput />
 			</Grid>
 		</FormProvider>
 	);

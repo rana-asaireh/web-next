@@ -1,9 +1,8 @@
-import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {Errors} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {IRole} from '@users/_lib/models/user-data.interface';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
 
 export interface IUseGrantedUsers {
 	grantedUsersListData?: IGrantedUsersListResponse;
@@ -32,7 +31,7 @@ export interface IGrantedUsersBadgesListProps {
 
 export interface IGrantedUsersEditFormProps {
 	methods: UseFormReturn<FieldValues>;
-	grantedUsersFinalEditSchema: InputSchema[];
+	baseGrantedUsersEditSchema: InputSchema[];
 }
 
 export interface IUseEditGrantedUsersReturn {
@@ -42,7 +41,7 @@ export interface IUseEditGrantedUsersReturn {
 	methods: UseFormReturn<FieldValues>;
 	onSubmit: (data: FieldValues) => Promise<void>;
 	isLoading: boolean;
-	grantedUsersFinalEditSchema: InputSchema[];
+	baseGrantedUsersEditSchema: InputSchema[];
 }
 
 export interface IGrantedUserDelegatee {
