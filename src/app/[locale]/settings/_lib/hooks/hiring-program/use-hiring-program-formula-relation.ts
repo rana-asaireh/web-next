@@ -48,10 +48,12 @@ import {
  */
 export const useHiringProgramFormulaRelation = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IUseHiringProgramFormulaRelationProps): IUseHiringProgramFormulaRelationReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, setValue} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, getValues, setValue} = useFormContext<IHiringProgramFormData>();
+
 	// Watch: main field selection
 	const fieldValue = useWatch({
 		control,
@@ -62,12 +64,6 @@ export const useHiringProgramFormulaRelation = ({
 	const subFieldValue = useWatch({
 		control,
 		name: `${namePrefix}.sub_field`
-	});
-
-	// Watch: current relation value (for conditional reset)
-	const relationValue = useWatch({
-		control,
-		name: `${namePrefix}.relation`
 	});
 
 	// Derive: field, composite check, and sub-field in one memo
@@ -118,21 +114,19 @@ export const useHiringProgramFormulaRelation = ({
 
 	// Reset helper: clears relation (conditionally) and value (always)
 	const resetRelationAndValue = () => {
+		const relationValue = getValues(`${namePrefix}.relation`);
 		if (!isHasValueRelation(relationValue)) {
 			setValue(`${namePrefix}.relation`, ''); // Reset relation only if !== $hasValue
 		}
 		setValue(`${namePrefix}.value`, []); // Always reset comparison values
 	};
 
-	// Reset: when main field changes (skip initial mount)
+	// Reset: when sub-field or field changes (skip initial mount)
 	useEffect(() => {
-		resetRelationAndValue(); // Trigger reset
-	}, [fieldValue]);
-
-	// Reset: when sub-field changes for composite fields (skip initial mount)
-	useEffect(() => {
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if (!dirtyFields?.sub_field && !dirtyFields?.field) return;
 		resetRelationAndValue();
-	}, [isComposite, subFieldValue]);
+	}, [fieldValue, isComposite, subFieldValue, formulaFieldIndex]);
 
 	return {
 		relationSchema

@@ -4,10 +4,12 @@ import {IUseHiringProgramFormulaIsJobLevelRelatedProps} from '@settings/_lib/mod
 import {useHiringProgramFormulaIsJobLevelRelated} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-is-job-level-related';
 
 const HiringProgramFormulaItemIsJobLevelRelatedInput = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaIsJobLevelRelatedProps): React.ReactElement | null => {
 	const {showIsJobLevelRelated, isJobLevelRelatedSchema} = useHiringProgramFormulaIsJobLevelRelated({
-		namePrefix
+		namePrefix,
+		formulaFieldIndex
 	});
 
 	return !showIsJobLevelRelated ? null : <KbInputsRenderer inputSchema={isJobLevelRelatedSchema} />;

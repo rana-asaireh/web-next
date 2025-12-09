@@ -2,11 +2,11 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
-	IUseHiringProgramFormulaCompareFromJobPostProps,
 	IUseHiringProgramFormulaCompareFromJobPostReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getCompareFromJobPostSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 /**
  * Hook for managing compare from job post switch visibility
@@ -20,13 +20,15 @@ import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-pr
  * | relation === $hasValue | Hidden |
  * | relation !== $hasValue | Visible |
  *
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
+ * @param namePrefix - Name prefix for the formula item
  * @returns showCompareFromJobPost - Whether to render the switch
  * @returns compareFromJobPostSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaCompareFromJobPost = ({
 	namePrefix
-}: IUseHiringProgramFormulaCompareFromJobPostProps): IUseHiringProgramFormulaCompareFromJobPostReturn => {
+}: {
+	namePrefix: MatchingFormulaItemPath;
+}): IUseHiringProgramFormulaCompareFromJobPostReturn => {
 	const t = useTranslations('hiring_program');
 	const {control} = useFormContext<IHiringProgramFormData>();
 

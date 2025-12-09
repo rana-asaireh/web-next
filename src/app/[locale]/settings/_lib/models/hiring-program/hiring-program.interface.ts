@@ -178,6 +178,7 @@ export interface IUseHiringProgramFormulaListReturn {
 
 export interface IFormulaHookBaseProps {
 	namePrefix: MatchingFormulaItemPath;
+	formulaFieldIndex: number;
 }
 
 export interface IUseHiringProgramFormulaSubFieldProps extends IFormulaHookBaseProps {
@@ -204,17 +205,9 @@ export interface IHiringProgramFormulaItemSubFieldInputProps extends IFormulaHoo
 export interface IHiringProgramFormulaItemRelationInputProps extends IFormulaHookBaseProps {
 	jobseekerFields: IJobseekerField[];
 }
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IUseHiringProgramFormulaCompareFromJobPostProps extends IFormulaHookBaseProps {}
-
 export interface IUseHiringProgramFormulaCompareFromJobPostReturn {
 	showCompareFromJobPost: boolean;
 	compareFromJobPostSchema: InputSchema;
-}
-
-export interface IUseHiringProgramFormulaIsRelativeProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
 }
 
 export interface IUseHiringProgramFormulaIsRelativeReturn {
@@ -261,10 +254,6 @@ export interface IUseHiringProgramFormulaJobLevelMismatchProps extends IFormulaH
 export interface IUseHiringProgramFormulaJobLevelMismatchReturn {
 	showJobLevelMismatch: boolean;
 	jobLevelMismatchSchema: InputSchema;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
 }
 
 export interface IUseHiringProgramFormulaComparisonValuesReturn {

@@ -30,10 +30,11 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * @returns comparisonOrderSchema - Schema for the number input
  */
 export const useHiringProgramFormulaComparisonOrder = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaComparisonOrderProps): IUseHiringProgramFormulaComparisonOrderReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, unregister} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch: jobpost_dropdown selection
 	const jobpostDropdownValue = useWatch({
@@ -46,10 +47,10 @@ export const useHiringProgramFormulaComparisonOrder = ({
 
 	// Reset: unregister field when hidden
 	useEffect(() => {
-		if (!showComparisonOrder) {
-			unregister(`${namePrefix}.comparison_order`);
-		}
-	}, [showComparisonOrder, namePrefix, unregister]);
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if (!dirtyFields?.jobpost_dropdown || showComparisonOrder) return;
+		unregister(`${namePrefix}.comparison_order`);
+	}, [showComparisonOrder, namePrefix]);
 
 	// Build: input schema
 	const comparisonOrderSchema = useMemo(

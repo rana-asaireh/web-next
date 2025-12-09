@@ -4,10 +4,12 @@ import {IUseHiringProgramFormulaSalaryScaleLevelProps} from '@settings/_lib/mode
 import {useHiringProgramFormulaSalaryScaleLevel} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-salary-scale-level';
 
 const HiringProgramFormulaItemSalaryScaleLevelInput = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaSalaryScaleLevelProps): React.ReactElement | null => {
 	const {showSalaryScaleLevel, salaryScaleLevelSchema} = useHiringProgramFormulaSalaryScaleLevel({
-		namePrefix
+		namePrefix,
+		formulaFieldIndex
 	});
 
 	return !showSalaryScaleLevel ? null : <KbInputsRenderer inputSchema={salaryScaleLevelSchema} />;

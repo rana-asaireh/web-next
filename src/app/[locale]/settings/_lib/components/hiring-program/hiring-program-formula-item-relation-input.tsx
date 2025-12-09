@@ -5,10 +5,12 @@ import {useHiringProgramFormulaRelation} from '@settings/_lib/hooks/hiring-progr
 
 const HiringProgramFormulaItemRelationInput = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IHiringProgramFormulaItemRelationInputProps): React.ReactElement | null => {
 	const {relationSchema} = useHiringProgramFormulaRelation({
 		namePrefix,
+		formulaFieldIndex,
 		jobseekerFields
 	});
 

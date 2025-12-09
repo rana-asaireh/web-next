@@ -3,7 +3,7 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
-	IUseHiringProgramFormulaIsRelativeProps,
+	IJobseekerField,
 	IUseHiringProgramFormulaIsRelativeReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getIsRelativeSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
@@ -13,6 +13,7 @@ import {
 	isCompositeType,
 	isDateType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 /**
  * Hook for managing is_relative switch visibility
@@ -37,7 +38,10 @@ import {
 export const useHiringProgramFormulaIsRelative = ({
 	namePrefix,
 	jobseekerFields
-}: IUseHiringProgramFormulaIsRelativeProps): IUseHiringProgramFormulaIsRelativeReturn => {
+}: {
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
+}): IUseHiringProgramFormulaIsRelativeReturn => {
 	const t = useTranslations('hiring_program');
 	const {control} = useFormContext<IHiringProgramFormData>();
 

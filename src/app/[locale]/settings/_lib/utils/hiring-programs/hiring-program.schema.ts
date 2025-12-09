@@ -269,7 +269,7 @@ export const getJobPostDropdownSchema = ({
 	options: () =>
 		JOB_POST_DROPDOWN_OPTIONS.map((opt) => ({
 			id: opt,
-			value: opt,
+			value: `extra_details.${opt}`,
 			label: t(opt)
 		}))
 });

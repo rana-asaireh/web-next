@@ -5,10 +5,12 @@ import {useHiringProgramFormulaCompareJobPostDropdown} from '@settings/_lib/hook
 
 const HiringProgramFormulaItemCompareJobPostDropDownInput = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IUseHiringProgramFormulaCompareJobPostDropdownProps): React.ReactElement | null => {
 	const {showCompareJobPostDropdown, compareJobPostDropdownSchema} = useHiringProgramFormulaCompareJobPostDropdown({
 		namePrefix,
+		formulaFieldIndex,
 		jobseekerFields
 	});
 

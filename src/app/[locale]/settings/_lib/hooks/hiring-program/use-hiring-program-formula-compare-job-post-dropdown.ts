@@ -34,10 +34,11 @@ import {findFieldById, isCompositeType} from '@settings/_lib/utils/hiring-progra
  */
 export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IUseHiringProgramFormulaCompareJobPostDropdownProps): IUseHiringProgramFormulaCompareJobPostDropdownReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, unregister} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch: main field selection
 	const fieldValue = useWatch({
@@ -80,10 +81,12 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	const compareJobPostDropdownSchema = getJobPostDropdownSchema({t, namePrefix});
 
 	useEffect(() => {
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if (!dirtyFields?.compare_from_job_post && !dirtyFields?.field && !dirtyFields?.sub_field) return;
 		if (!showCompareJobPostDropdown) {
 			unregister(`${namePrefix}.jobpost_dropdown`);
 		}
-	}, [showCompareJobPostDropdown, namePrefix, unregister]);
+	}, [showCompareJobPostDropdown, namePrefix]);
 
 	return {
 		showCompareJobPostDropdown,

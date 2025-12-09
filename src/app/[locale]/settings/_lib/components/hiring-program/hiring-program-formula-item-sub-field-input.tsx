@@ -5,10 +5,12 @@ import {useHiringProgramFormulaSubField} from '@settings/_lib/hooks/hiring-progr
 
 const HiringProgramFormulaItemSubFieldInput = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IHiringProgramFormulaItemSubFieldInputProps): React.ReactElement | null => {
 	const {showSubField, subFieldSchema} = useHiringProgramFormulaSubField({
 		namePrefix,
+		formulaFieldIndex,
 		jobseekerFields
 	});
 

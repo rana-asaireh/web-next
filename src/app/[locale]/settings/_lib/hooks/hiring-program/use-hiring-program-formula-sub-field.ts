@@ -41,10 +41,11 @@ import {
  */
 export const useHiringProgramFormulaSubField = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IUseHiringProgramFormulaSubFieldProps): IUseHiringProgramFormulaSubFieldReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, setValue} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, setValue} = useFormContext<IHiringProgramFormData>();
 	// Watch: main field selection
 	const fieldValue = useWatch({
 		control,
@@ -83,10 +84,10 @@ export const useHiringProgramFormulaSubField = ({
 
 	// Reset: Clear sub_field when main field changes
 	useEffect(() => {
-		if (fieldValue) {
-			setValue(`${namePrefix}.sub_field`, ''); // Reset sub_field
-		}
-	}, [fieldValue, namePrefix, setValue]);
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if (!dirtyFields?.field || !fieldValue) return;
+		setValue(`${namePrefix}.sub_field`, ''); // Reset sub_field
+	}, [fieldValue, namePrefix]);
 
 	return {
 		showSubField,

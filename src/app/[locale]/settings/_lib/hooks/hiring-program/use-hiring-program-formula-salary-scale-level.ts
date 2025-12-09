@@ -27,10 +27,11 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * @returns salaryScaleLevelSchema - Schema for the dropdown input
  */
 export const useHiringProgramFormulaSalaryScaleLevel = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaSalaryScaleLevelProps): IUseHiringProgramFormulaSalaryScaleLevelReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, unregister} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch: jobpost_dropdown selection
 	const jobpostDropdownValue = useWatch({
@@ -42,10 +43,10 @@ export const useHiringProgramFormulaSalaryScaleLevel = ({
 	const showSalaryScaleLevel = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;
 
 	useEffect(() => {
-		if (!showSalaryScaleLevel) {
-			unregister(`${namePrefix}.salary_scale_level`);
-		}
-	}, [showSalaryScaleLevel, namePrefix, unregister]);
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if (!dirtyFields?.jobpost_dropdown || showSalaryScaleLevel) return;
+		unregister(`${namePrefix}.salary_scale_level`);
+	}, [showSalaryScaleLevel, namePrefix]);
 
 	// Build: dropdown schema
 	const salaryScaleLevelSchema = useMemo(

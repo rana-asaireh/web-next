@@ -49,7 +49,10 @@ const HiringProgramFormulaItem = ({
 						jobseekerFields={jobseekerFields}
 					/>
 					<HiringProgramFormulaItemCompareFromJobPostInput namePrefix={namePrefix} />
-					<HiringProgramFormulaItemIsJobLevelRelatedInput namePrefix={namePrefix} />
+					<HiringProgramFormulaItemIsJobLevelRelatedInput
+						namePrefix={namePrefix}
+						formulaFieldIndex={formulaFieldIndex}
+					/>
 				</Flex>
 				<ActionIcon
 					variant="outline"
@@ -63,19 +66,37 @@ const HiringProgramFormulaItem = ({
 			</Flex>
 			<SimpleGrid cols={4}>
 				<KbInputsRenderer inputSchema={matchingFormulaFieldSchema} />
-				<HiringProgramFormulaItemSubFieldInput namePrefix={namePrefix} jobseekerFields={jobseekerFields} />
-				<HiringProgramFormulaItemRelationInput namePrefix={namePrefix} jobseekerFields={jobseekerFields} />
+				<HiringProgramFormulaItemSubFieldInput
+					namePrefix={namePrefix}
+					formulaFieldIndex={formulaFieldIndex}
+					jobseekerFields={jobseekerFields}
+				/>
+				<HiringProgramFormulaItemRelationInput
+					namePrefix={namePrefix}
+					formulaFieldIndex={formulaFieldIndex}
+					jobseekerFields={jobseekerFields}
+				/>
 				<HiringProgramFormulaItemComparisonValuesInput
 					namePrefix={namePrefix}
 					jobseekerFields={jobseekerFields}
 				/>
 				<HiringProgramFormulaItemCompareJobPostDropdownInput
 					namePrefix={namePrefix}
+					formulaFieldIndex={formulaFieldIndex}
 					jobseekerFields={jobseekerFields}
 				/>
-				<HiringProgramFormulaItemSalaryScaleLevelInput namePrefix={namePrefix} />
-				<HiringProgramFormulaItemComparisonOrderInput namePrefix={namePrefix} />
-				<HiringProgramFormulaItemJobLevelMismatchInput namePrefix={namePrefix} />
+				<HiringProgramFormulaItemSalaryScaleLevelInput
+					namePrefix={namePrefix}
+					formulaFieldIndex={formulaFieldIndex}
+				/>
+				<HiringProgramFormulaItemComparisonOrderInput
+					namePrefix={namePrefix}
+					formulaFieldIndex={formulaFieldIndex}
+				/>
+				<HiringProgramFormulaItemJobLevelMismatchInput
+					namePrefix={namePrefix}
+					formulaFieldIndex={formulaFieldIndex}
+				/>
 			</SimpleGrid>
 		</Stack>
 	);

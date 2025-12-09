@@ -32,10 +32,11 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * @returns jobLevelMismatchSchema - Schema for the number input
  */
 export const useHiringProgramFormulaJobLevelMismatch = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaJobLevelMismatchProps): IUseHiringProgramFormulaJobLevelMismatchReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, unregister} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch: jobpost_dropdown selection
 	const jobpostDropdownValue = useWatch({
@@ -54,10 +55,10 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 
 	// Reset: unregister field when hidden
 	useEffect(() => {
-		if (!showJobLevelMismatch) {
-			unregister(`${namePrefix}.job_level_mismatch_comparison_order`);
-		}
-	}, [showJobLevelMismatch, namePrefix, unregister]);
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if ((!dirtyFields?.jobpost_dropdown && !dirtyFields?.is_job_level_related) || showJobLevelMismatch) return;
+		unregister(`${namePrefix}.job_level_mismatch_comparison_order`);
+	}, [showJobLevelMismatch, namePrefix]);
 
 	// Build: number input schema
 	const jobLevelMismatchSchema = useMemo(

@@ -4,10 +4,12 @@ import {IUseHiringProgramFormulaJobLevelMismatchProps} from '@settings/_lib/mode
 import {useHiringProgramFormulaJobLevelMismatch} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-job-level-mismatch';
 
 const HiringProgramFormulaItemJobLevelMismatchInput = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaJobLevelMismatchProps): React.ReactElement | null => {
 	const {showJobLevelMismatch, jobLevelMismatchSchema} = useHiringProgramFormulaJobLevelMismatch({
-		namePrefix
+		namePrefix,
+		formulaFieldIndex
 	});
 
 	return !showJobLevelMismatch ? null : <KbInputsRenderer inputSchema={jobLevelMismatchSchema} />;

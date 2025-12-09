@@ -1,12 +1,16 @@
 import React from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {IUseHiringProgramFormulaIsRelativeProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {useHiringProgramFormulaIsRelative} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-is-relative';
+import {IJobseekerField} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 const HiringProgramFormulaItemIsRelativeInput = ({
 	namePrefix,
 	jobseekerFields
-}: IUseHiringProgramFormulaIsRelativeProps): React.ReactElement | null => {
+}: {
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
+}): React.ReactElement | null => {
 	const {showIsRelative, isRelativeSchema} = useHiringProgramFormulaIsRelative({
 		namePrefix,
 		jobseekerFields

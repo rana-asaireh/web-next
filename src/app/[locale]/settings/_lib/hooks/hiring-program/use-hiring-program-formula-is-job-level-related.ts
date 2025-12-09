@@ -32,10 +32,11 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * @returns isJobLevelRelatedSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaIsJobLevelRelated = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaIsJobLevelRelatedProps): IUseHiringProgramFormulaIsJobLevelRelatedReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, unregister} = useFormContext<IHiringProgramFormData>();
+	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch: jobpost_dropdown selection
 	const jobpostDropdownValue = useWatch({
@@ -48,11 +49,11 @@ export const useHiringProgramFormulaIsJobLevelRelated = ({
 
 	// Reset: unregister fields when hidden
 	useEffect(() => {
-		if (!showIsJobLevelRelated) {
-			unregister(`${namePrefix}.is_job_level_related`);
-			unregister(`${namePrefix}.job_level_mismatch_comparison_order`);
-		}
-	}, [showIsJobLevelRelated, namePrefix, unregister]);
+		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
+		if (!dirtyFields?.jobpost_dropdown || showIsJobLevelRelated) return;
+		unregister(`${namePrefix}.is_job_level_related`);
+		unregister(`${namePrefix}.job_level_mismatch_comparison_order`);
+	}, [showIsJobLevelRelated, namePrefix]);
 
 	// Build: switch schema
 	const isJobLevelRelatedSchema = useMemo(

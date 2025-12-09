@@ -4,10 +4,12 @@ import {IUseHiringProgramFormulaComparisonOrderProps} from '@settings/_lib/model
 import {useHiringProgramFormulaComparisonOrder} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-comparison-order';
 
 const HiringProgramFormulaItemComparisonOrderInput = ({
-	namePrefix
+	namePrefix,
+	formulaFieldIndex
 }: IUseHiringProgramFormulaComparisonOrderProps): React.ReactElement | null => {
 	const {showComparisonOrder, comparisonOrderSchema} = useHiringProgramFormulaComparisonOrder({
-		namePrefix
+		namePrefix,
+		formulaFieldIndex
 	});
 
 	return !showComparisonOrder ? null : <KbInputsRenderer inputSchema={comparisonOrderSchema} />;

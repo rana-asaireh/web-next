@@ -5,8 +5,8 @@ import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
 import {
 	IHiringProgramFormData,
+	IJobseekerField,
 	IJobseekerFieldChild,
-	IUseHiringProgramFormulaComparisonValuesProps,
 	IUseHiringProgramFormulaComparisonValuesReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
@@ -21,6 +21,7 @@ import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {DROPDOWN_VALUES_KEY_TO_LOOKUP_API} from '@settings/_lib/constants/lookups.constant';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 /**
  * Hook for managing comparison values input
@@ -71,7 +72,7 @@ import {LookupsType} from '@settings/_lib/models/lookups.type';
  * // effectiveFieldType = "dropdown_list"
  * // staticOptions = [{id: "1", label: "Bachelor"}, ...]
  *
- * @param namePrefix - The form field name prefix (e.g., "matching_formula.0")
+ * @param namePrefix - Name prefix for the formula item
  * @param jobseekerFields - List of available jobseeker fields
  * @returns showComparisonValues - Whether to render the input
  * @returns comparisonValuesSchema - Schema for the multi-select input
@@ -80,7 +81,10 @@ import {LookupsType} from '@settings/_lib/models/lookups.type';
 export const useHiringProgramFormulaComparisonValues = ({
 	namePrefix,
 	jobseekerFields
-}: IUseHiringProgramFormulaComparisonValuesProps): IUseHiringProgramFormulaComparisonValuesReturn => {
+}: {
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
+}): IUseHiringProgramFormulaComparisonValuesReturn => {
 	const t = useTranslations('hiring_program');
 	const locale = useLocale();
 	const {control} = useFormContext<IHiringProgramFormData>();

@@ -6,7 +6,7 @@ import {IKbOption} from '@bloovo/web-core/ui';
 
 export const HIRING_PROGRAM_FORMULA_KEY = 'matching_formula';
 export const HAS_VALUE_KEY = '$hasValue';
-export const SALARY_SCALE_UNITS_KEY = 'salary_scale_units';
+export const SALARY_SCALE_UNITS_KEY = 'extra_details.salary_scale_units';
 export const COMPOSITE_TYPE = 'composite';
 export const DATE_TYPE = 'date';
 
