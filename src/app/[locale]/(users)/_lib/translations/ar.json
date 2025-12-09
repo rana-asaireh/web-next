@@ -9,6 +9,27 @@
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
 	},
+	"granted_users":{
+		"job_title":"المسمى الوظيفي:",
+		"email":"الإيميل:",
+		"phone_number":"رقم الهاتف:",
+		"roles_title":"مسمى أدوار المستخدم",
+		"org_structures_title":"لقب الهيكل التنظيمي",
+		"delegated_to":"يُفَوِّض إلى",
+		"delegated_roles_title":"حدد الدور",
+		"delegate_period":"فترة التفويض",
+		"start_date":"تاريخ البداية",
+		"end_date":"تاريخ النهاية",
+		"not_specified":"غير محدد المدة",
+		"update_modal_title":"تعديل تفويض المستخدم",
+		"delegation_period_label":"فترة التفويض",
+		"submit_label":"تحديث",
+		"close":"اغلاق",
+		"no_org_structures_assigned":"لا يوجد هيكل تنظيمي",
+		"not_available":"غير متاح",
+		"from":"من",
+		"to":"إلى"
+	},
 	"users_list":{
 		"all": "الجميع",
 		"deleted": "تم الحذف",

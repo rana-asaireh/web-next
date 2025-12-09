@@ -45,6 +45,7 @@ export const ADMIN_USERS_APIS = {
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',
 	GET_ORG_STRUCTURES: '/org-structures/current-user',
+	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`,
 	EXPORT_USERS_LIST_TO_EXCEL: '/admins/export',
 	CREATE_USER: '/admins',
 	UPDATE_USER: ({id}: {id: string}): string => `/admins/${id}`,

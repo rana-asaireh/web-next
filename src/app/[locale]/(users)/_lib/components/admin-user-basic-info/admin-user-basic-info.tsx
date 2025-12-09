@@ -62,7 +62,7 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 					</Text>
 				</Flex>
 				<Flex gap="xs" lh="1.2">
-					<Text lh="1.2" size="sm" c="misc.5" w="97">
+					<Text lh="1.2" size="sm" c="misc.5">
 						{t('phone_number')}
 					</Text>
 					<KbTruncatedText

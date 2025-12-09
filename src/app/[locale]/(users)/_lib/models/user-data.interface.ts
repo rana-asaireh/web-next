@@ -2,6 +2,8 @@ import {IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {MantineStyleProps} from '@mantine/core';
+import {IGrantedUserRecord} from './granted-users.interface';
 
 export interface IUserData {
 	_id: string;
@@ -50,6 +52,7 @@ export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type'>
 	employer: IUserData;
 	delegated_users: IDelegatedUsers[];
 	delegatee: IDelegatedUser | null;
+	granted_roles: IGrantedUserRecord;
 }
 
 export interface IDelegatedUsers {
@@ -124,4 +127,5 @@ export interface IBadgesModalProps {
 	data: IRole[];
 	t: ITranslateFunction;
 	isClickable?: boolean;
+	w?: MantineStyleProps['w'];
 }

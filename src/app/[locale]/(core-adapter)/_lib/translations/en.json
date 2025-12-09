@@ -109,7 +109,9 @@
 		"action_type": "Action Type",
 		"accordion_role": "Role",
 		"accordion_organization_structure": "Organization Structure",
-		"accordion_status": "Status"
+		"accordion_status": "Status",
+		"role": "Role",
+		"organization_structure": "Organization Structure"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

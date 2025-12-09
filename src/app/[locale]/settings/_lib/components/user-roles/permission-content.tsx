@@ -13,7 +13,7 @@ export const PermissionContent = ({
 	field,
 	handleCheckboxChange,
 	t,
-	disabled
+	isViewMode
 }: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
 		getGroupedPermissions,
@@ -41,7 +41,7 @@ export const PermissionContent = ({
 										schema={{
 											type: 'checkbox',
 											name: `${group.groupName}-select-all`,
-											disabled,
+											disabled: isViewMode,
 											options: [
 												{
 													id: `${group.groupName}-all`,
@@ -76,6 +76,7 @@ export const PermissionContent = ({
 										schema={{
 											type: 'checkbox',
 											name: group.groupName,
+											disabled: isViewMode,
 											options: group.perms.map(({_id, name}) => ({
 												id: _id,
 												value: _id,

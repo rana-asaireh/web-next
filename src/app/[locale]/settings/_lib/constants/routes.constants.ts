@@ -31,7 +31,7 @@ export const USERS_SETTINGS_ROUTES = {
 	USER_ROLES: '/admin/roles',
 	USERS_LIST: '/settings/users/list',
 	USERS: '/admin/users',
-	GRANTED_USERS: '/admin/users/granted-users',
+	GRANTED_USERS: '/settings/users/granted-users',
 	USERS_GROUP: '/settings/users/users-group',
 	USER_ROLES_UPDATE: '/admin/roles/update',
 	USER_ROLES_CREATE: '/admin/roles/create'
