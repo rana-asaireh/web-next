@@ -1,7 +1,6 @@
 import {RefObject, useRef} from 'react';
 import {useLocale} from 'next-intl';
-import {getFieldTranslation, getStreamableFileUrl} from '@bloovo/web-core/utils';
-import {usePrintElement} from '@core-adapter/_lib/hooks/use-print-element';
+import {getFieldTranslation, getStreamableFileUrl, printDomElement} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
@@ -22,9 +21,11 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 	const {settings} = useWebsiteSettings();
 	const locale = useLocale();
 	const previewContentRef = useRef<HTMLDivElement | null>(null);
-	const {handlePrint} = usePrintElement({
-		contentRef: previewContentRef as RefObject<HTMLElement>
-	});
+	const handlePrint = () => {
+		printDomElement({
+			element: previewContentRef.current
+		});
+	};
 
 	const localeUpper = locale.toUpperCase();
 

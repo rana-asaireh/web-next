@@ -55,6 +55,7 @@
     unicode-bidi: plaintext;
 }
 
+/* Print styles */
 @media print {
 	.hide-on-print {
 		display: none !important;
