@@ -14,7 +14,6 @@ import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useDisclosure} from '@mantine/hooks';
 import {SalaryRangeAction} from '@settings/_lib/components/salary-range/salary-range-action';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const useSalaryRanges = (): ISalaryRangesReturns => {
@@ -24,17 +23,11 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const [isPositionModalOpened, {open: onOpenPositionModal, close: onClosePositionModal}] = useDisclosure(false);
 	const currentLang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const [selectedSalaryRange, setSelectedSalaryRange] = useState<ISalaryRange>();
-	const {settings} = useWebsiteSettings();
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
-	const symbol = settings?.default_currency?.symbol || '';
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
-	// const rangeFrom = params.get('rangeFrom');
-	// const rangeTo = params.get('rangeTo');
 	const term = params.get('term');
 	if (term) params.set('unit_name', term);
-	// if (rangeFrom) params.set('range_from', rangeFrom);
-	// if (rangeTo) params.set('range_to', rangeTo);
 	const queryString = params.toString();
 	const {data: salaryScaleLevels, isLoading: levelsLoading} = useKbFetch<ISalaryScaleLevel[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
@@ -50,7 +43,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 				name: unit?.translations?.[currentLang]?.name || unit.name
 			}))
 		})) || [];
-	const salaryRangeTableHead = getSalaryRangeTableHeadSchema({t, salaryScaleLevels, symbol});
+	const salaryRangeTableHead = getSalaryRangeTableHeadSchema({t, salaryScaleLevels});
 
 	const openAddModal = () => {
 		setSelectedSalaryRange(undefined);

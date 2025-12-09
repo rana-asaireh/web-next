@@ -6,12 +6,10 @@ import {KbSaudiRiyal} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-saud
 
 export const getSalaryRangeTableHeadSchema = ({
 	t,
-	salaryScaleLevels,
-	symbol
+	salaryScaleLevels
 }: {
 	t: ITranslateFunction;
 	salaryScaleLevels?: ISalaryScaleLevel[];
-	symbol: string;
 }): IKbTableHead => {
 	if (!salaryScaleLevels) {
 		return [];
@@ -21,7 +19,8 @@ export const getSalaryRangeTableHeadSchema = ({
 			value: level.name,
 			key: level.name
 		})) || [];
-	columns.push({key: 'range', value: t('range', {symbol})});
+	columns.push({key: 'range', value: t('range')});
+	// columns.push({key: 'range', value:<KbSaudiRiyal t={t} labelSchema={{label:"range",fz:'md'}}/> });
 	columns.push({key: 'actions', value: t('actions')});
 
 	return columns;
@@ -37,17 +36,7 @@ export const getCreateSalaryRangeSchema = (): InputSchema => {
 		rangeNameTo: 'range_to'
 	};
 };
-export const getCreateSalaryRangeSchema2 = (): InputSchema => {
-	return {
-		inputType: INPUT_TYPE.RANGE_SLIDER,
-		name: 'range2',
-		min: 0,
-		max: 1000000,
-		showRangeNumberInput: true,
-		rangeNameFrom: 'range2_from',
-		rangeNameTo: 'range2_to'
-	};
-};
+
 export const getSalaryRangePosition = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
@@ -59,20 +48,20 @@ export const getSalaryRangePosition = ({t}: {t: ITranslateFunction}): InputSchem
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'min',
-			label: <KbSaudiRiyal t={t} label="min_salary" />,
+			label: <KbSaudiRiyal t={t} labelSchema={{label: 'min_salary'}} />,
 
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'max',
-			label: <KbSaudiRiyal t={t} label="max_salary" />,
+			label: <KbSaudiRiyal t={t} labelSchema={{label: 'max_salary'}} />,
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'average',
-			label: <KbSaudiRiyal t={t} label="average_salary" />,
+			label: <KbSaudiRiyal t={t} labelSchema={{label: 'average_salary'}} />,
 			placeholder: t('enter')
 		}
 	];

@@ -1,7 +1,8 @@
-import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {Errors} from '@bloovo/web-core/models';
+import React from 'react';
 
 export interface ISalaryRange {
 	_id: string;
@@ -50,7 +51,7 @@ export interface ISalaryRangesList {
 }
 export interface ISalaryRangesReturns {
 	salaryRangesData?: ISalaryRangesList;
-	salaryRangeTableHead: IKbTableHead;
+	salaryRangeTableHead: {key: string; value: string | React.ReactNode}[];
 	tableBody: IKbTableBodyRow;
 	isLoading: boolean;
 	selectedSalaryRange?: ISalaryRange;
