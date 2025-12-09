@@ -78,7 +78,7 @@ export interface IHiringProgram {
 	name_ar: string;
 	name_en: string;
 	internal_hiring: string;
-	stage_template?: IStageTemplate;
+	stage_template?: string;
 	deleted: boolean;
 	created_at: string;
 	updated_at: string;
@@ -133,6 +133,7 @@ export interface IHiringProgramFormData {
 	internal_hiring: string;
 	stage_template?: string;
 	matching_formula: IMatchingFormula[];
+	translations: ITranslation;
 }
 
 export interface IHiringProgramPayload {

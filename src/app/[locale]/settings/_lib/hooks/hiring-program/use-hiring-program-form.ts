@@ -31,7 +31,7 @@ export const useHiringProgramForm = ({
 	// Initialize form
 	const form = useZodForm<IHiringProgramFormData>({
 		inputSchema: [],
-		defaultValues: {
+		defaultValues: hiringProgramData || {
 			name: '',
 			arabicName: '',
 			internal_hiring: '',
@@ -40,37 +40,15 @@ export const useHiringProgramForm = ({
 		}
 	});
 
-	// Populate form with initial data (for update mode)
-	const setFormDefaultsFromData = useCallback(() => {
-		if (!hiringProgramData) return;
-
-		const {translations, internal_hiring, stage_template, matching_formula} = hiringProgramData;
-
-		form.reset({
-			name: translations?.EN?.name || '',
-			arabicName: translations?.AR?.name || '',
-			internal_hiring: internal_hiring || '',
-			stage_template: stage_template?._id || '',
-			matching_formula: matching_formula || []
-		});
-	}, [hiringProgramData, form]);
-
-	useEffect(() => {
-		if (hiringProgramData && isUpdateMode) {
-			setFormDefaultsFromData();
-		}
-	}, [hiringProgramData, isUpdateMode, setFormDefaultsFromData]);
-
 	// Prepare payload for API
 	const preparePayload = (data: IHiringProgramFormData): IHiringProgramPayload => {
-		const {name, arabicName, internal_hiring, stage_template, matching_formula} = data;
+		const {name, translations, matching_formula, ...restData} = data;
 
 		return {
+			...restData,
 			name,
-			internal_hiring,
-			stage_template: stage_template || undefined,
 			translations: {
-				AR: {name: arabicName},
+				...translations,
 				EN: {name}
 			},
 			matching_formula: matching_formula.map(
@@ -93,7 +71,7 @@ export const useHiringProgramForm = ({
 	}, [router]);
 
 	// Form submission
-	const onSubmit = useCallback(
+	const onSubmit =
 		async (data: IHiringProgramFormData): Promise<void> => {
 			setIsLoading(true);
 			resetErrors();
@@ -127,9 +105,7 @@ export const useHiringProgramForm = ({
 			} finally {
 				setIsLoading(false);
 			}
-		},
-		[isUpdateMode, hiringProgramId, t, resetErrors, setErrors, redirectToList]
-	);
+		}
 
 	return {
 		form,

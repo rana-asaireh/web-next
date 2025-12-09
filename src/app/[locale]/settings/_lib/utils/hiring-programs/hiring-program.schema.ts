@@ -35,7 +35,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			validations: [{rule: 'required'}]
 		},
 		{
-			name: 'arabicName',
+			name: 'translations.AR.name',
 			inputType: INPUT_TYPE.TEXT,
 			label: t('arabic_name'),
 			placeholder: t('enter'),
