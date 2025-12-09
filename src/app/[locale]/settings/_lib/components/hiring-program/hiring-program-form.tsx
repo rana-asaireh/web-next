@@ -24,7 +24,7 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 	const t = useTranslations('hiring_program');
 	const isUpdateMode = !!hiringProgramData?._id;
 
-	const {form, isLoading, onSubmit} = useHiringProgramForm({
+	const {form, isSubmittingHiringProgram, onSubmit} = useHiringProgramForm({
 		hiringProgramData
 	});
 	const permission = SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram();
@@ -49,7 +49,7 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 							buttonSchema={{
 								label: t(isUpdateMode ? 'update' : 'submit'),
 								type: 'submit',
-								loading: isLoading || form.formState.isSubmitting
+								loading: isSubmittingHiringProgram || form.formState.isSubmitting
 							}}
 						/>
 					</Flex>

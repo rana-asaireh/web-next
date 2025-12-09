@@ -1,7 +1,7 @@
 import {ITranslateFunction, ITranslation} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem, IKbListSecondaryCardActions, InputSchema} from '@bloovo/web-core/ui';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {UseFormReturn, FieldArrayWithId, UseFieldArrayRemove} from 'react-hook-form';
+import {UseFormReturn, FieldArrayWithId, UseFieldArrayRemove, FieldValues} from 'react-hook-form';
 import {MatchingFormulaItemPath} from './hiring-program.type';
 
 export interface IStageTemplate {
@@ -105,10 +105,11 @@ export interface IUseHiringProgramListReturn {
 
 export interface IUseHiringProgramActionsReturn {
 	hiringProgramActions: ({id}: {id?: string}) => FormActionHandlers;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: keyof FormActionHandlers}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 	onClickDeleteButton: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
-	isLoading: boolean;
+	isSubmittingHiringProgram: boolean;
 }
 
 export interface IHiringProgramCardProps {
@@ -151,7 +152,7 @@ export interface IUseHiringProgramFormProps {
 
 export interface IUseHiringProgramFormReturn {
 	form: UseFormReturn<IHiringProgramFormData>;
-	isLoading: boolean;
+	isSubmittingHiringProgram: boolean;
 	onSubmit: (data: IHiringProgramFormData) => Promise<void>;
 }
 

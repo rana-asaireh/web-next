@@ -1,13 +1,9 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback} from 'react';
 import {useRouter} from 'next/navigation';
-import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {useError} from '@bloovo/web-core/hooks';
-import {HIRING_PROGRAM_API_LINKS} from '@settings/_lib/constants/api';
 import {HIRING_PROGRAM_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {useHiringProgramActions} from './use-hiring-program-actions';
 import {
 	IHiringProgramDetail,
 	IHiringProgramFormData,
@@ -21,12 +17,22 @@ export const useHiringProgramForm = ({
 	hiringProgramData?: IHiringProgramDetail;
 }): IUseHiringProgramFormReturn => {
 	const router = useRouter();
-	const t = useTranslations('hiring_program');
-	const [isLoading, setIsLoading] = useState(false);
-	const {setErrors, resetErrors} = useError();
 
 	const hiringProgramId = hiringProgramData?._id;
 	const isUpdateMode = !!hiringProgramId;
+
+	// Navigate back to list
+	const redirectToList = useCallback(() => {
+		const redirectUrl = getRouteWithLocale({
+			route: HIRING_PROGRAM_ROUTES.LIST
+		});
+		router.push(redirectUrl);
+	}, [router]);
+
+	// Get actions hook with onSuccess callback
+	const {onSubmit: submitHiringProgram, isSubmittingHiringProgram} = useHiringProgramActions({
+		onSuccess: redirectToList
+	});
 
 	// Initialize form
 	const form = useZodForm<IHiringProgramFormData>({
@@ -37,7 +43,8 @@ export const useHiringProgramForm = ({
 			internal_hiring: '',
 			stage_template: '',
 			matching_formula: []
-		}
+		},
+		shouldUnregister: true
 	});
 
 	// Prepare payload for API
@@ -62,54 +69,23 @@ export const useHiringProgramForm = ({
 		};
 	};
 
-	// Navigate back to list
-	const redirectToList = useCallback(() => {
-		const redirectUrl = getRouteWithLocale({
-			route: HIRING_PROGRAM_ROUTES.LIST
+	// Form submission - delegate to actions hook
+	const onSubmit = async (data: IHiringProgramFormData): Promise<void> => {
+		const payload = preparePayload(data);
+		const actionType = isUpdateMode ? 'update' : 'create';
+
+		await submitHiringProgram({
+			formValue: {
+				...payload,
+				_id: hiringProgramId
+			},
+			actionType
 		});
-		router.push(redirectUrl);
-	}, [router]);
-
-	// Form submission
-	const onSubmit =
-		async (data: IHiringProgramFormData): Promise<void> => {
-			setIsLoading(true);
-			resetErrors();
-
-			try {
-				const payload = preparePayload(data);
-
-				if (isUpdateMode && hiringProgramId) {
-					await kbFetch(HIRING_PROGRAM_API_LINKS.UPDATE(hiringProgramId), {
-						method: 'PUT',
-						payload
-					});
-					showSuccessToast({message: t('hiring_program_updated_successfully')});
-				} else {
-					await kbFetch(HIRING_PROGRAM_API_LINKS.CREATE, {
-						method: 'POST',
-						payload
-					});
-					showSuccessToast({message: t('hiring_program_created_successfully')});
-				}
-
-				// Revalidate cache
-				await revalidateByBaseApiKeys({
-					keysToRevalidate: [HIRING_PROGRAM_API_LINKS.GET_ALL],
-					revalidate: true
-				});
-
-				redirectToList();
-			} catch (error) {
-				setErrors(error as Error);
-			} finally {
-				setIsLoading(false);
-			}
-		}
+	};
 
 	return {
 		form,
-		isLoading,
+		isSubmittingHiringProgram,
 		onSubmit
 	};
 };

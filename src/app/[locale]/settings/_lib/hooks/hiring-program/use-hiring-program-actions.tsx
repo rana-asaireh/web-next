@@ -11,11 +11,14 @@ import {handleRouting} from '@/app/[locale]/auth/_lib/utils/routes-management';
 import {IUseHiringProgramActionsReturn} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {useSearchParams} from 'next/navigation';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
 
-export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
+export const useHiringProgramActions = ({onSuccess}: {onSuccess?: () => void} = {}): IUseHiringProgramActionsReturn => {
 	const router = useRouter();
-	const [isLoading, setIsLoading] = useState(false);
+	const [isSubmittingHiringProgram, setIsSubmittingHiringProgram] = useState(false);
 	const t = useTranslations('hiring_program');
+	const {setErrors} = useError();
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
@@ -48,6 +51,44 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 		};
 	};
 
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: keyof FormActionHandlers}) => {
+		setIsSubmittingHiringProgram(true);
+		try {
+			const actions = hiringProgramActions({id: formValue._id});
+
+			await actions[actionType](formValue);
+
+			showSuccessToast({
+				message: getSuccessMessage({
+					actionType,
+					programName: formValue.name
+				})
+			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [`${HIRING_PROGRAM_API_LINKS.GET_ALL}?${queryString}`]
+			});
+			// optional callback for navigation or modal close
+			onSuccess?.();
+		} catch (error) {
+			setErrors(error as Errors);
+		} finally {
+			setIsSubmittingHiringProgram(false);
+		}
+	};
+
+	const getSuccessMessage = ({actionType, programName}: {actionType: keyof FormActionHandlers; programName: string}): string => {
+		switch (actionType) {
+			case 'create':
+				return t('hiring_program_created_successfully');
+			case 'update':
+				return t('hiring_program_updated_successfully');
+			case 'delete':
+				return t('hiring_program_deleted_successfully');
+			case 'restore':
+				return t('hiring_program_restored_successfully');
+		}
+	};
+
 	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
 		handleRouting({
 			targetUrl: HIRING_PROGRAM_ROUTES.UPDATE.replace('[id]', item._id),
@@ -58,7 +99,7 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 	const onClickDeleteButton = async (params: {actionType: string; item: IKbListCardItem}) => {
 		const {actionType, item} = params;
 		try {
-			setIsLoading(true);
+			setIsSubmittingHiringProgram(true);
 			const actions = hiringProgramActions({id: item._id});
 			await actions[actionType as 'delete' | 'restore']({...item});
 
@@ -75,7 +116,7 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 				message: t(successMessageKey)
 			});
 		} finally {
-			setIsLoading(false);
+			setIsSubmittingHiringProgram(false);
 		}
 	};
 
@@ -88,9 +129,10 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 
 	return {
 		hiringProgramActions,
+		onSubmit,
 		onClickEditButton,
 		onClickDeleteButton,
 		onClickCreateButton,
-		isLoading
+		isSubmittingHiringProgram
 	};
 };
