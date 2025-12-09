@@ -13,6 +13,7 @@ export const useSalaryRangeForm = ({
 	const t = useTranslations('salary_range');
 	const isEdit = Boolean(selectedSalaryRange);
 	const {onSubmit: submitForm, isSubmittingSalaryRange, error} = useSalaryRangeActions({closeModal});
+
 	const onSubmit = async (data: FieldValues) => {
 		const {range, ...rest} = data;
 		const units = Object.values(rest).filter((unit) => typeof unit === 'string' && unit.trim() !== '');

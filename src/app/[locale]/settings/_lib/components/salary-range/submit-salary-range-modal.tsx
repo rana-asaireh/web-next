@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import {FormProvider} from 'react-hook-form';
-import {SimpleGrid, Text} from '@mantine/core';
+import {Box, SimpleGrid, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ISubmitSalaryRangeModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {useSalaryRangeForm} from '@settings/_lib/hooks/salary-range/use-salary-range-form';
@@ -72,10 +72,12 @@ export const SubmitSalaryRangeModal = ({
 						<SalaryScaleLevels />
 						<KbInputsRenderer inputSchema={inputSchema} />
 					</SimpleGrid>
-					{error?.message && (
-						<KbBlockquoteMessage>
-							<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
-						</KbBlockquoteMessage>
+					{error?.errors && error?.errors?.length > 0 && (
+						<Box mt="md">
+							<KbBlockquoteMessage>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.errors[0]?.error?.message}</Text>
+							</KbBlockquoteMessage>
+						</Box>
 					)}
 				</form>
 			</FormProvider>

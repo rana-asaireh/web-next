@@ -29,12 +29,12 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const symbol = settings?.default_currency?.symbol || '';
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
-	const rangeFrom = params.get('rangeFrom');
-	const rangeTo = params.get('rangeTo');
+	// const rangeFrom = params.get('rangeFrom');
+	// const rangeTo = params.get('rangeTo');
 	const term = params.get('term');
 	if (term) params.set('unit_name', term);
-	if (rangeFrom) params.set('range_from', rangeFrom);
-	if (rangeTo) params.set('range_to', rangeTo);
+	// if (rangeFrom) params.set('range_from', rangeFrom);
+	// if (rangeTo) params.set('range_to', rangeTo);
 	const queryString = params.toString();
 	const {data: salaryScaleLevels, isLoading: levelsLoading} = useKbFetch<ISalaryScaleLevel[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS

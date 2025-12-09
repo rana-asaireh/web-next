@@ -32,10 +32,22 @@ export const getCreateSalaryRangeSchema = (): InputSchema => {
 		name: 'range',
 		min: 0,
 		max: 1000000,
-		showRangeNumberInput: true
+		showRangeNumberInput: true,
+		rangeNameFrom: 'range_from',
+		rangeNameTo: 'range_to'
 	};
 };
-
+export const getCreateSalaryRangeSchema2 = (): InputSchema => {
+	return {
+		inputType: INPUT_TYPE.RANGE_SLIDER,
+		name: 'range2',
+		min: 0,
+		max: 1000000,
+		showRangeNumberInput: true,
+		rangeNameFrom: 'range2_from',
+		rangeNameTo: 'range2_to'
+	};
+};
 export const getSalaryRangePosition = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
