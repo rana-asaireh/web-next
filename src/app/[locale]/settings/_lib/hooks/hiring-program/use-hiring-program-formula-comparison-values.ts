@@ -3,6 +3,7 @@ import {useTranslations, useLocale} from 'next-intl';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
 import {
+	IHiringProgramFormData,
 	IJobseekerField,
 	IJobseekerFieldChild,
 	IUseHiringProgramFormulaComparisonValuesReturn
@@ -20,6 +21,8 @@ import {DROPDOWN_VALUES_KEY_TO_LOOKUP_API} from '@settings/_lib/constants/lookup
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
+import {useFormContext} from 'react-hook-form';
+import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 
 /**
  * Hook for managing comparison values input
@@ -83,6 +86,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 	compareFromJobPost?: boolean;
 }): IUseHiringProgramFormulaComparisonValuesReturn => {
 	const t = useTranslations('hiring_program');
+	const {formState} = useFormContext<IHiringProgramFormData>();
 	const locale = useLocale();
 
 	// Step 1: Resolve effective field based on composite vs non-composite logic
@@ -144,7 +148,16 @@ export const useHiringProgramFormulaComparisonValues = ({
 
 	// Static options for dropdown_list type
 	const staticOptions = useMemo((): IKbOption[] => {
-		if (isDropdownValuesType || !effectiveFieldOptions) return [];
+		if (isDropdownValuesType) return [];
+		const namePrefixParts = namePrefix.split('.');
+		const formulaIndex = parseInt(namePrefixParts[1], 10);
+		// if theres no effective field options, but there are created options, use those
+		const createdOptions = formState.defaultValues?.matching_formula?.[formulaIndex]?.value || [];
+		const isThereEffectiveFieldOptions = !!effectiveFieldOptions?.length;
+		if (!!createdOptions.length && !isThereEffectiveFieldOptions) {
+			return stringArrayToKbOptions({values: createdOptions as string[]});
+		}
+		if (!effectiveFieldOptions) return [];
 
 		return effectiveFieldOptions.map((opt) => ({
 			id: opt._id,
