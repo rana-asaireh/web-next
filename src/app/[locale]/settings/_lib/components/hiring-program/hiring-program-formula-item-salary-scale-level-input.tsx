@@ -1,18 +1,22 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IUseHiringProgramFormulaSalaryScaleLevelProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {useHiringProgramFormulaSalaryScaleLevel} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-salary-scale-level';
 
 const HiringProgramFormulaItemSalaryScaleLevelInput = ({
 	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaSalaryScaleLevelProps): React.ReactElement | null => {
+	formulaFieldIndex,
+	jobpostDropdownValue
+}: IUseHiringProgramFormulaSalaryScaleLevelProps & {
+	jobpostDropdownValue?: string;
+}): React.ReactElement | null => {
 	const {showSalaryScaleLevel, salaryScaleLevelSchema} = useHiringProgramFormulaSalaryScaleLevel({
 		namePrefix,
-		formulaFieldIndex
+		formulaFieldIndex,
+		jobpostDropdownValue
 	});
 
 	return !showSalaryScaleLevel ? null : <KbInputsRenderer inputSchema={salaryScaleLevelSchema} />;
 };
 
-export default HiringProgramFormulaItemSalaryScaleLevelInput;
+export default memo(HiringProgramFormulaItemSalaryScaleLevelInput);

@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -34,29 +34,26 @@ import {
  * |------|--------|
  * | Main field changes | Reset sub_field to empty |
  *
+ * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
+ * @param fieldValue - Watched field value from parent
+ * @param relationValue - Watched relation value from parent
  * @returns showSubField - Whether to render the sub-field input
  * @returns subFieldSchema - Schema for the sub-field dropdown
  */
 export const useHiringProgramFormulaSubField = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields
-}: IUseHiringProgramFormulaSubFieldProps): IUseHiringProgramFormulaSubFieldReturn => {
+	jobseekerFields,
+	fieldValue,
+	relationValue
+}: IUseHiringProgramFormulaSubFieldProps & {
+	fieldValue?: string;
+	relationValue?: string;
+}): IUseHiringProgramFormulaSubFieldReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, formState, setValue} = useFormContext<IHiringProgramFormData>();
-	// Watch: main field selection
-	const fieldValue = useWatch({
-		control,
-		name: `${namePrefix}.field`
-	});
-
-	// Watch: relation selection (for required validation)
-	const relationValue = useWatch({
-		control,
-		name: `${namePrefix}.relation`
-	});
+	const {formState, setValue} = useFormContext<IHiringProgramFormData>();
 
 	// Find selected field object from ID
 	const selectedField = useMemo(() => findFieldById(jobseekerFields, fieldValue), [jobseekerFields, fieldValue]);

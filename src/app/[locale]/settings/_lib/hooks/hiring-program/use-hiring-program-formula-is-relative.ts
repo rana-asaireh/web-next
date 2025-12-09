@@ -1,8 +1,6 @@
 import {useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IHiringProgramFormData,
 	IJobseekerField,
 	IUseHiringProgramFormulaIsRelativeReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
@@ -30,32 +28,25 @@ import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiri
  * | Composite field, sub-field type !== 'date' | Hidden |
  * | Composite field, sub-field type === 'date' | Visible |
  *
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
+ * @param namePrefix - Name prefix for the formula item
  * @param jobseekerFields - List of available jobseeker fields
+ * @param fieldValue - Watched field value from parent
+ * @param subFieldValue - Watched sub-field value from parent
  * @returns showIsRelative - Whether to render the switch
  * @returns isRelativeSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaIsRelative = ({
 	namePrefix,
-	jobseekerFields
+	jobseekerFields,
+	fieldValue,
+	subFieldValue
 }: {
 	namePrefix: MatchingFormulaItemPath;
 	jobseekerFields: IJobseekerField[];
+	fieldValue?: string;
+	subFieldValue?: string;
 }): IUseHiringProgramFormulaIsRelativeReturn => {
 	const t = useTranslations('hiring_program');
-	const {control} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: main field selection
-	const fieldValue = useWatch({
-		control,
-		name: `${namePrefix}.field`
-	});
-
-	// Watch: sub-field selection (for composite fields)
-	const subFieldValue = useWatch({
-		control,
-		name: `${namePrefix}.sub_field`
-	});
 
 	// Derive: field state and active field type
 	const {showIsRelative} = useMemo(() => {

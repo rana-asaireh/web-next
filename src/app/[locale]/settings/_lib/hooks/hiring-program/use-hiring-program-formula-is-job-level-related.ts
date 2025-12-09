@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -27,22 +27,21 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * - is_job_level_related
  * - job_level_mismatch_comparison_order
  *
+ * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
+ * @param jobpostDropdownValue - Watched jobpost_dropdown value from parent
  * @returns showIsJobLevelRelated - Whether to render the switch
  * @returns isJobLevelRelatedSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaIsJobLevelRelated = ({
 	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaIsJobLevelRelatedProps): IUseHiringProgramFormulaIsJobLevelRelatedReturn => {
+	formulaFieldIndex,
+	jobpostDropdownValue
+}: IUseHiringProgramFormulaIsJobLevelRelatedProps & {
+	jobpostDropdownValue?: string;
+}): IUseHiringProgramFormulaIsJobLevelRelatedReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: jobpost_dropdown selection
-	const jobpostDropdownValue = useWatch({
-		control,
-		name: `${namePrefix}.jobpost_dropdown`
-	});
+	const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Derive: visibility based on jobpost_dropdown value
 	const showIsJobLevelRelated = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;

@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -22,22 +22,21 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * | Any other value | No |
  * | Empty/undefined | No |
  *
+ * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
+ * @param jobpostDropdownValue - Watched jobpost_dropdown value from parent
  * @returns showSalaryScaleLevel - Whether to render the dropdown
  * @returns salaryScaleLevelSchema - Schema for the dropdown input
  */
 export const useHiringProgramFormulaSalaryScaleLevel = ({
 	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaSalaryScaleLevelProps): IUseHiringProgramFormulaSalaryScaleLevelReturn => {
+	formulaFieldIndex,
+	jobpostDropdownValue
+}: IUseHiringProgramFormulaSalaryScaleLevelProps & {
+	jobpostDropdownValue?: string;
+}): IUseHiringProgramFormulaSalaryScaleLevelReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: jobpost_dropdown selection
-	const jobpostDropdownValue = useWatch({
-		control,
-		name: `${namePrefix}.jobpost_dropdown`
-	});
+	const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Derive: visibility based on jobpost_dropdown value
 	const showSalaryScaleLevel = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;

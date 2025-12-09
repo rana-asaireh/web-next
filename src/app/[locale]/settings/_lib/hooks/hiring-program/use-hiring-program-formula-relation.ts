@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -42,29 +42,25 @@ import {
  * | Main field changes | Only if relation !== $hasValue | Always |
  * | Sub-field changes (composite) | Only if relation !== $hasValue | Always |
  *
+ * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
+ * @param fieldValue - Watched field value from parent
+ * @param subFieldValue - Watched sub-field value from parent
  * @returns relationSchema - Schema for the relation dropdown
  */
 export const useHiringProgramFormulaRelation = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields
-}: IUseHiringProgramFormulaRelationProps): IUseHiringProgramFormulaRelationReturn => {
+	jobseekerFields,
+	fieldValue,
+	subFieldValue
+}: IUseHiringProgramFormulaRelationProps & {
+	fieldValue?: string;
+	subFieldValue?: string;
+}): IUseHiringProgramFormulaRelationReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, formState, getValues, setValue} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: main field selection
-	const fieldValue = useWatch({
-		control,
-		name: `${namePrefix}.field`
-	});
-
-	// Watch: sub-field selection (for composite fields)
-	const subFieldValue = useWatch({
-		control,
-		name: `${namePrefix}.sub_field`
-	});
+	const {formState, getValues, setValue} = useFormContext<IHiringProgramFormData>();
 
 	// Derive: field, composite check, and sub-field in one memo
 	const {selectedField, isComposite, selectedSubField} = useMemo(() => {

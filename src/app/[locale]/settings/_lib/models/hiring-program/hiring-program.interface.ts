@@ -168,6 +168,25 @@ export interface IHiringProgramFormulaItemProps {
 	onRemove: () => void;
 }
 
+export interface IHiringProgramFormulaItemHeaderControlsProps {
+	formulaFieldIndex: number;
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
+	onRemove: () => void;
+}
+
+export interface IHiringProgramFormulaItemPrimaryInputsProps {
+	formulaFieldIndex: number;
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
+}
+
+export interface IHiringProgramFormulaItemSecondaryInputsProps {
+	formulaFieldIndex: number;
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
+}
+
 export interface IUseHiringProgramFormulaListReturn {
 	formulaFields: FieldArrayWithId<IHiringProgramFormData, 'matching_formula', 'id'>[];
 	jobseekerFields: IJobseekerField[];

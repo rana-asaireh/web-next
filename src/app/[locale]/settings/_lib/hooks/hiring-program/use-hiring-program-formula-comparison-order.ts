@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -25,22 +25,21 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * Note: This is separate from job_level_mismatch_comparison_order which requires
  * is_job_level_related to be checked.
  *
+ * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
+ * @param jobpostDropdownValue - Watched jobpost_dropdown value from parent
  * @returns showComparisonOrder - Whether to render the input
  * @returns comparisonOrderSchema - Schema for the number input
  */
 export const useHiringProgramFormulaComparisonOrder = ({
 	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaComparisonOrderProps): IUseHiringProgramFormulaComparisonOrderReturn => {
+	formulaFieldIndex,
+	jobpostDropdownValue
+}: IUseHiringProgramFormulaComparisonOrderProps & {
+	jobpostDropdownValue?: string;
+}): IUseHiringProgramFormulaComparisonOrderReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: jobpost_dropdown selection
-	const jobpostDropdownValue = useWatch({
-		control,
-		name: `${namePrefix}.jobpost_dropdown`
-	});
+	const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Derive: visibility based on jobpost_dropdown value (no checkbox dependency)
 	const showComparisonOrder = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;

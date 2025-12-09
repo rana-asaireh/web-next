@@ -1,9 +1,5 @@
-import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {
-	IHiringProgramFormData,
-	IUseHiringProgramFormulaCompareFromJobPostReturn
-} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {IUseHiringProgramFormulaCompareFromJobPostReturn} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getCompareFromJobPostSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
@@ -21,22 +17,18 @@ import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiri
  * | relation !== $hasValue | Visible |
  *
  * @param namePrefix - Name prefix for the formula item
+ * @param relationValue - Watched relation value from parent
  * @returns showCompareFromJobPost - Whether to render the switch
  * @returns compareFromJobPostSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaCompareFromJobPost = ({
-	namePrefix
+	namePrefix,
+	relationValue
 }: {
 	namePrefix: MatchingFormulaItemPath;
+	relationValue?: string;
 }): IUseHiringProgramFormulaCompareFromJobPostReturn => {
 	const t = useTranslations('hiring_program');
-	const {control} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: relation selection
-	const relationValue = useWatch({
-		control,
-		name: `${namePrefix}.relation`
-	});
 
 	// Scenario: Hidden when relation === '$hasValue'
 	const showCompareFromJobPost = !isHasValueRelation(relationValue);

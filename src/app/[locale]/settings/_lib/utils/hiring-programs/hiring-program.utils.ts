@@ -28,7 +28,7 @@ export interface IFieldTypeInfo {
 /**
  * Find a jobseeker field by its ID
  */
-export const findFieldById = (fields: IJobseekerField[], id: string): IJobseekerField | undefined =>
+export const findFieldById = (fields: IJobseekerField[], id?: string): IJobseekerField | undefined =>
 	fields.find((field) => field._id === id);
 
 /**
@@ -49,7 +49,7 @@ export const isCompositeType = (field?: IJobseekerField): boolean => field?.type
 /**
  * Check if relation is '$hasValue'
  */
-export const isHasValueRelation = (relation: string): boolean => relation === HAS_VALUE_KEY;
+export const isHasValueRelation = (relation?: string): boolean => relation === HAS_VALUE_KEY;
 
 /**
  * Check if field type is 'date'

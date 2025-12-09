@@ -1,20 +1,30 @@
-import React from 'react';
+import React, {memo} from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IUseHiringProgramFormulaCompareJobPostDropdownProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {useHiringProgramFormulaCompareJobPostDropdown} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-compare-job-post-dropdown';
 
-const HiringProgramFormulaItemCompareJobPostDropDownInput = ({
+const HiringProgramFormulaItemCompareJobPostDropdownInput = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields
-}: IUseHiringProgramFormulaCompareJobPostDropdownProps): React.ReactElement | null => {
+	jobseekerFields,
+	fieldValue,
+	subFieldValue,
+	compareFromJobPost
+}: IUseHiringProgramFormulaCompareJobPostDropdownProps & {
+	fieldValue?: string;
+	subFieldValue?: string;
+	compareFromJobPost?: boolean;
+}): React.ReactElement | null => {
 	const {showCompareJobPostDropdown, compareJobPostDropdownSchema} = useHiringProgramFormulaCompareJobPostDropdown({
 		namePrefix,
 		formulaFieldIndex,
-		jobseekerFields
+		jobseekerFields,
+		fieldValue,
+		subFieldValue,
+		compareFromJobPost
 	});
 
 	return !showCompareJobPostDropdown ? null : <KbInputsRenderer inputSchema={compareJobPostDropdownSchema} />;
 };
 
-export default HiringProgramFormulaItemCompareJobPostDropDownInput;
+export default memo(HiringProgramFormulaItemCompareJobPostDropdownInput);

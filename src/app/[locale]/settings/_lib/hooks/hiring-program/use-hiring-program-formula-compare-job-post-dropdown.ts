@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -27,36 +27,29 @@ import {findFieldById, isCompositeType} from '@settings/_lib/utils/hiring-progra
  *
  * **Simplified Rule:** `compare_from_job_post === true AND hasValidFieldSelected`
  *
+ * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
+ * @param fieldValue - Watched field value from parent
+ * @param subFieldValue - Watched sub-field value from parent
+ * @param compareFromJobPost - Watched compare_from_job_post value from parent
  * @returns showCompareJobPostDropdown - Whether to render the dropdown
  * @returns compareJobPostDropdownSchema - Schema for the dropdown input
  */
 export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields
-}: IUseHiringProgramFormulaCompareJobPostDropdownProps): IUseHiringProgramFormulaCompareJobPostDropdownReturn => {
+	jobseekerFields,
+	fieldValue,
+	subFieldValue,
+	compareFromJobPost
+}: IUseHiringProgramFormulaCompareJobPostDropdownProps & {
+	fieldValue?: string;
+	subFieldValue?: string;
+	compareFromJobPost?: boolean;
+}): IUseHiringProgramFormulaCompareJobPostDropdownReturn => {
 	const t = useTranslations('hiring_program');
-	const {control, formState, unregister} = useFormContext<IHiringProgramFormData>();
-
-	// Watch: main field selection
-	const fieldValue = useWatch({
-		control,
-		name: `${namePrefix}.field`
-	});
-
-	// Watch: sub-field selection (for composite fields)
-	const subFieldValue = useWatch({
-		control,
-		name: `${namePrefix}.sub_field`
-	});
-
-	// Watch: compare from job post switch
-	const compareFromJobPost = useWatch({
-		control,
-		name: `${namePrefix}.compare_from_job_post`
-	});
+	const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Derive: visibility based on compare_from_job_post and valid field selection
 	const showCompareJobPostDropdown = useMemo(() => {
