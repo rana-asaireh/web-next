@@ -4,14 +4,12 @@ import {useKbSaudiRiyal} from '@core-adapter/_lib/components/kb-saudi-riyal/hook
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const KbSaudiRiyal = ({t, label}: {t: ITranslateFunction; label: string}): React.ReactElement => {
-	const {isSar, decodedCurrency} = useKbSaudiRiyal();
-
-	if (!isSar) return <div>{decodedCurrency}</div>;
+	const {isCustomSarCurrency, decodedCurrency} = useKbSaudiRiyal();
 
 	return (
 		<Flex>
 			{label && <Text>{t(label)}</Text>}
-			<Text className={riyalSaudiFs.className} style={{fontSize: 18}}>
+			<Text className={isCustomSarCurrency ? riyalSaudiFs.className : ''} fz="lg">
 				({decodedCurrency})
 			</Text>
 		</Flex>
