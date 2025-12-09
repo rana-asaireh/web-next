@@ -2,16 +2,8 @@
 
 import React from 'react';
 import {Flex} from '@mantine/core';
-import {
-	IKbModalSchema,
-	IModalProps,
-	KbButton,
-	MODAL_TYPE
-} from '@bloovo/web-core/ui';
-import {
-	getCloseButtonProps,
-	getSubmitButtonProps
-} from '@bloovo/web-core/utils';
+import {IKbModalSchema, IModalProps, KbButton, MODAL_TYPE} from '@bloovo/web-core/ui';
+import {getCloseButtonProps, getSubmitButtonProps} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
 import KbProtected from '../kb-protected/kb-protected';
 
@@ -75,13 +67,13 @@ export const KbModalFooter = (
 					variant: 'light'
 				}}
 				onClick={onCloseModal}
+				onMouseDown={(e) => {
+					e.preventDefault();
+				}}
 			/>
 			{!isInfoTypeModal &&
 				(hasPermission && isAllowedUserTypeToPerformAction ? (
-					<KbProtected
-						requiredPermissions={requiredPermissions}
-						allowedUserTypes={allowedUserTypes}
-					>
+					<KbProtected requiredPermissions={requiredPermissions} allowedUserTypes={allowedUserTypes}>
 						{SubmitButton}
 					</KbProtected>
 				) : (

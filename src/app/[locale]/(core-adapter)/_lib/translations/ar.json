@@ -5,7 +5,7 @@
 		"select": "اختر",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
-		"required_validation": "هذا الحقل مطلوب",
+		"required_validation": "حقل إجباري",
 		"length_validation": "طول غير صالح، المتوقع {value}",
 		"email_validation": "عنوان البريد الإلكتروني غير صالح",
 		"url_validation": "عنوان الرابط غير صالح",
@@ -27,7 +27,7 @@
 		"click_to_upload": "انقر للرفع",
 		"or_drag_and_drop": "أو قم بسحب الملف وتركه",
 		"only_files_with_max_of_size_mb": "الملفات المسموحة فقط {acceptedFile} والحجم الاقصى {maxSize} ميغابايت",
-		"delete": "احذف",
+		"delete": "حذف",
 		"re_upload": "اعد الرفع",
 		"uploaded_file": "الملف المرفوع {num}",
 		"back": "عودة",
@@ -93,6 +93,7 @@
 		"select_current_page": "اختر الصفحة الحالية",
 		"no_available_data": "لا توجد بيانات متاحة",
 		"video_support_error": "متصفحك لا يدعم الفيديو.",
+		"no_spaces_only": "المسافات فقط غير مسموح بها",
 		"all": "الكل",
 		"no_spaces_only": "المسافات فقط غير مسموح بها",
 		"active": "نشط",
@@ -101,10 +102,14 @@
 		"confirm": "تأكيد"
 	},
 	"filter": {
-		"search": "ابحث",
+		"search": "بحث",
 		"reset": "إعادة ضبط",
 		"filter": "تصفية",
 		"category": "الفئة",
+		"module": "الوحدة",
+		"date_from": "من تاريخ",
+		"date_to": "إلى تاريخ",
+		"action_type": "نوع الإجراء",
 		"close": "اغلاق"
 	},
 	"side_navigation": {

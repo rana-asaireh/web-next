@@ -24,11 +24,9 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 	const Icon = icon;
 	const LeftSectionComponent = Icon ? <Icon size={25} /> : null;
 
-	const {activeBackground, activeFontWeight, activeColor} =
-		getActiveSideMenuLink({
-			isActive: isActive,
-			isOpenNav: false
-		});
+	const {activeBackground, activeFontWeight, activeColor} = getActiveSideMenuLink({
+		isActive: isActive
+	});
 
 	return (
 		<KbProtected
@@ -37,11 +35,7 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 			requiredRoles={requiredRoles}
 			isVisible={isVisible}
 		>
-			<Tooltip
-				label={label}
-				position="right"
-				transitionProps={{duration: 0}}
-			>
+			<Tooltip label={label} position="right" transitionProps={{duration: 0}}>
 				<NavLink
 					key={label}
 					className={`${classes.link}`}

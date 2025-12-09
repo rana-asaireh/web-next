@@ -1,9 +1,5 @@
 import {useTranslations} from 'next-intl';
-import {
-	kbFetch,
-	showSuccessToast,
-	showDangerToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getDynamicDocumentsSchema} from '@settings/_lib/utils/dynamic-document-form-schema';
 import {
@@ -22,9 +18,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useRouteHistory} from '@core-adapter/_lib/hooks/use-route-history';
 
-export const useDynamicDocumentForm = ({
-	id
-}: ICreateDynamicDocumentProps): IDynamicDocumentFormReturn => {
+export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDynamicDocumentFormReturn => {
 	const t = useTranslations('dynamic_document');
 	const {redirectToPreviousRoute} = useRouteHistory();
 	const isUpdateMode = !!id;
@@ -57,35 +51,17 @@ export const useDynamicDocumentForm = ({
 
 	function dynamicDocumentActions({id}: {id?: string}) {
 		return {
-			create: async ({
-				name,
-				content
-			}: {
-				name: string;
-				content: string;
-			}) => {
-				await kbFetch(
-					DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_CREATE,
-					{
-						method: 'POST',
-						payload: {name, content}
-					}
-				);
+			create: async ({name, content}: {name: string; content: string}) => {
+				await kbFetch(DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_CREATE, {
+					method: 'POST',
+					payload: {name, content}
+				});
 			},
-			update: async ({
-				name,
-				content
-			}: {
-				name: string;
-				content: string;
-			}) => {
-				await kbFetch(
-					DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_UPDATE({id}),
-					{
-						method: 'PUT',
-						payload: {name, content}
-					}
-				);
+			update: async ({name, content}: {name: string; content: string}) => {
+				await kbFetch(DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_UPDATE({id}), {
+					method: 'PUT',
+					payload: {name, content}
+				});
 			}
 		};
 	}
@@ -100,9 +76,7 @@ export const useDynamicDocumentForm = ({
 
 			showSuccessToast({
 				message: t(
-					isUpdateMode
-						? 'dynamic_document_updated_successfully'
-						: 'dynamic_document_created_successfully'
+					isUpdateMode ? 'dynamic_document_updated_successfully' : 'dynamic_document_created_successfully'
 				)
 			});
 			redirectToPreviousRoute({
@@ -120,16 +94,11 @@ export const useDynamicDocumentForm = ({
 			setSubmitIsLoading(false);
 		}
 	}
-	const title = id
-		? t('dynamic_document_title_update')
-		: t('dynamic_document_title_create');
+	const title = id ? t('dynamic_document_title_update') : t('dynamic_document_title_create');
 	const submitLabel = isUpdateMode ? t('update') : t('save');
 
 	return {
-		variables: [
-			...(variables?.map(({name}: {name: string}) => name) || []),
-			...(applicationStagesVariables || [])
-		],
+		variables: [...(variables?.map(({name}: {name: string}) => name) || []), ...(applicationStagesVariables || [])],
 		isUpdateMode,
 		onSubmit,
 		inputSchema,

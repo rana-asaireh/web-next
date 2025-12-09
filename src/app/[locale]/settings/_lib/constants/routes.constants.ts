@@ -7,10 +7,14 @@ export const SETTINGS_ROUTES = {
 	GENERAL: '/settings/general',
 	NOTIFICATION_SETTINGS: '/settings/notification-settings',
 	DICTIONARY_SETTINGS: '/settings/dictionary',
-	USER_ROLES: '/settings/roles',
 	USER_ROLES_CREATE: '/settings/roles/create',
 	USER_ROLES_UPDATE: '/settings/roles/update/[id]',
-	QUESTION_BUILDER: '/settings/question-builder'
+	QUESTION_BUILDER: '/settings/question-builder',
+	AUDIT_LOG_SETTINGS: '/settings/audit-log',
+	USER_ROLES: '/settings/roles',
+	AUDIT_LOG_SECURITY_SETTINGS: '/settings/audit-log/security',
+	USER_ROLES_VIEW: '/settings/roles/view/[id]',
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition'
 };
 
 export const LOOKUPS = {
@@ -20,12 +24,7 @@ export const LOOKUPS = {
 export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 	JOB_TEMPLATES: '/settings/job-templates/list',
 	ADD_JOB_TEMPLATE: '/settings/job-templates/add-job-template',
-	EDIT_JOB_TEMPLATE:
-		'/settings/job-templates/edit-job-template/[jobTemplateId]'
-};
-
-export const DYNAMIC_DOCUMENTS_ROUTES = {
-	DYNAMIC_DOCUMENTS_UPDATE: `/settings/dynamic-documents/update/[dynamicDocumentId]`
+	EDIT_JOB_TEMPLATE: '/settings/job-templates/edit-job-template/[jobTemplateId]'
 };
 
 export const USERS_SETTINGS_ROUTES = {
@@ -33,7 +32,7 @@ export const USERS_SETTINGS_ROUTES = {
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
-	GROUP_USERS: '/admin/users/group-users',
+	USERS_GROUP: '/settings/users/users-group',
 	USER_ROLES_UPDATE: '/admin/roles/update',
 	USER_ROLES_CREATE: '/admin/roles/create'
 };
@@ -48,7 +47,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.USER_GROUP_LIST],
+			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
@@ -67,8 +66,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ALERT_TEMPLATES: '/admin/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
-	DYNAMIC_DOCUMENTS_UPDATE: (docId: string): string =>
-		`/settings/dynamic-documents/update/${docId}`,
+	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
 	STAGES_BUILDER: '/admin/stages-builder',
 	THEME: '/admin/settings/theme',
@@ -79,8 +77,8 @@ export const ADMIN_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
 	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
-	EXPORTABLE_FIELDS: '/admin/exportable-fields',
-	SORTING_CRITERIA: '/admin/sorting-criteria',
+	EXPORTABLE_FIELDS: '/settings/exportable-fields',
+	SORTING_CRITERIA: '/settings/sorting-criteria',
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	AUDIT_LOG: '/admin/audit-log',
@@ -108,8 +106,7 @@ export const OFFER_SETTINGS_ROUTES = {
 	// TODO:: TO BE REMOVED (OLD)
 	OFFER_LETTERS: '/settings/offer-letters/list',
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
-	EDIT_OFFER_LETTER:
-		'/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]'
 };
 
 export const EXTRA_FIELDS_ROUTES = {
@@ -143,4 +140,9 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	VISA_MANAGEMENT: `/settings/visa-management`,
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
+};
+
+export const JOB_VACANCY_REQUISITION_ROUTES = {
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };

@@ -6,9 +6,7 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 
-const InputBuilderValidationPattern = ({
-	fieldNamePrefix
-}: IInputBuilderBaseComponentProps): ReactNode => {
+const InputBuilderValidationPattern = ({fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control} = useFormContext();
 	const patternSchema = getPatternSchema({t, fieldNamePrefix});

@@ -9,10 +9,7 @@ import {useTranslations} from 'next-intl';
 import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-schema';
 import {useLocale} from 'next-intl';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {
-	IUseVisaManagementFormProps,
-	IVisaFormData
-} from '@settings/_lib/models/visa-management.interface';
+import {IUseVisaManagementFormProps, IVisaFormData} from '@settings/_lib/models/visa-management.interface';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
@@ -56,9 +53,7 @@ export const useVisaManagementForm = ({
 		const cloneDataToView = {
 			...JSON.parse(JSON.stringify(visa)),
 			visa_status: JSON.stringify(visa.visa_status),
-			allowed_nationality: visa?.allowed_nationality?.map(
-				(nationality) => nationality._id
-			)
+			allowed_nationality: visa?.allowed_nationality?.map((nationality) => nationality._id)
 		};
 
 		prepareFormData(cloneDataToView, locale, LOOKUP_TYPES.JOB_POST);
@@ -92,13 +87,10 @@ export const useVisaManagementForm = ({
 				},
 				update: async (data: IVisaFormData) => {
 					const payload = getVisaManagementPayload(data);
-					await kbFetch(
-						VISA_MANAGEMENT_LINKS.UPDATE_VISA(id as string),
-						{
-							method: 'PUT',
-							payload
-						}
-					);
+					await kbFetch(VISA_MANAGEMENT_LINKS.UPDATE_VISA(id as string), {
+						method: 'PUT',
+						payload
+					});
 					showSuccessToast({message: t('visa_updated_successfully')});
 				}
 			};
@@ -126,9 +118,7 @@ export const useVisaManagementForm = ({
 
 					// Revalidate data
 					await revalidateByBaseApiKeys({
-						keysToRevalidate: [
-							VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST
-						],
+						keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST],
 						revalidate: true
 					});
 
@@ -140,13 +130,7 @@ export const useVisaManagementForm = ({
 				setIsLoading(false);
 			}
 		},
-		[
-			visaId,
-			visaActions,
-			setErrors,
-			resetErrors,
-			redirectToVisaManagementList
-		]
+		[visaId, visaActions, setErrors, resetErrors, redirectToVisaManagementList]
 	);
 
 	return {

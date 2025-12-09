@@ -1,9 +1,4 @@
-import {
-	IElasticResponse,
-	IKbTableBodyRow,
-	IKbTableHead,
-	InputSchema
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbTableBodyRow, IKbTableHead, InputSchema} from '@bloovo/web-core/ui';
 import {SubmitHandler, UseFormReturn} from 'react-hook-form';
 
 export interface IBannedCandidateList extends IElasticResponse {
@@ -31,11 +26,7 @@ export interface IBannedCandidate {
 	isDeleteBannedCandidatesModalOpen: boolean;
 	openDeleteBannedCandidatesModal: () => void;
 	closeDeleteBannedCandidatesModal: () => void;
-	deleteBannedCandidatesItem: ({
-		candidateId
-	}: {
-		candidateId?: string;
-	}) => Promise<void>;
+	deleteBannedCandidatesItem: ({candidateId}: {candidateId?: string}) => Promise<void>;
 	isLoadingDeleteBannedCandidates: boolean;
 }
 
@@ -58,11 +49,7 @@ export interface IBannedCandidateDeleteModalProps {
 	isDeleteBannedCandidatesModalOpen: boolean;
 	openDeleteBannedCandidatesModal: () => void;
 	closeDeleteBannedCandidatesModal: () => void;
-	deleteBannedCandidatesItem: ({
-		candidateId
-	}: {
-		candidateId?: string;
-	}) => Promise<void>;
+	deleteBannedCandidatesItem: ({candidateId}: {candidateId?: string}) => Promise<void>;
 	isLoadingDeleteBannedCandidates: boolean;
 	candidateId?: string;
 }
