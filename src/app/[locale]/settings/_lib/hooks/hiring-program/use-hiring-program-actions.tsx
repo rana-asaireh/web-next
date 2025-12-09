@@ -60,8 +60,7 @@ export const useHiringProgramActions = ({onSuccess}: {onSuccess?: () => void} = 
 
 			showSuccessToast({
 				message: getSuccessMessage({
-					actionType,
-					programName: formValue.name
+					actionType
 				})
 			});
 			await revalidateByBaseApiKeys({
@@ -76,7 +75,7 @@ export const useHiringProgramActions = ({onSuccess}: {onSuccess?: () => void} = 
 		}
 	};
 
-	const getSuccessMessage = ({actionType, programName}: {actionType: keyof FormActionHandlers; programName: string}): string => {
+	const getSuccessMessage = ({actionType}: {actionType: keyof FormActionHandlers}): string => {
 		switch (actionType) {
 			case 'create':
 				return t('hiring_program_created_successfully');
