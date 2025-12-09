@@ -44,6 +44,7 @@ export const riyalSaudiFs = localFont({
 			weight: 'normal'
 		}
 	],
+
 	display: 'swap',
 	adjustFontFallback: false
 });

@@ -8,8 +8,12 @@ export const KbSaudiRiyal = ({t, label}: {t: ITranslateFunction; label: string})
 
 	return (
 		<Flex>
-			{label && <Text>{t(label)}</Text>}
-			<Text className={isCustomSarCurrency ? riyalSaudiFs.className : ''} fz="lg">
+			{label && (
+				<Text span fz="md" fw={500}>
+					{t(label)}
+				</Text>
+			)}
+			<Text className={isCustomSarCurrency ? riyalSaudiFs.className : ''} fz="md" fw={500}>
 				({decodedCurrency})
 			</Text>
 		</Flex>
