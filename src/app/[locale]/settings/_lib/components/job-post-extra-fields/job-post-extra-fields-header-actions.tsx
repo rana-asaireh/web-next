@@ -20,7 +20,14 @@ export const JobPostExtraFieldsHeaderActions = ({handleCreate}: {handleCreate: (
 			mb="sm"
 			w="100%"
 		>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+				miw={100}
+			>
 				<DropdownStatusSearch revalidateApiKey={JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL} name="status" />
 			</Box>
 			<KbProtected {...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate()}>
