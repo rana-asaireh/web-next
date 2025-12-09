@@ -27,10 +27,7 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 	const {form, isLoading, onSubmit} = useHiringProgramForm({
 		hiringProgramData
 	});
-
-	const permission = isUpdateMode
-		? SETTINGS_HIRING_PROGRAM_PERMISSIONS.canUpdateHiringProgram()
-		: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateHiringProgram();
+	const permission = SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram();
 
 	return (
 		<FormProvider {...form}>

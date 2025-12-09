@@ -18,10 +18,17 @@ export const HiringProgramHeaderActions = ({
 
 	return (
 		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
-			<Box w={{base: '100%', lg: 'auto'}} miw="100">
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+				miw={100}
+			>
 				<DropdownStatusSearch name="status" revalidateApiKey={HIRING_PROGRAM_API_LINKS.GET_ALL} />
 			</Box>
-			<KbProtected {...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateHiringProgram()}>
+			<KbProtected {...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram()}>
 				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{

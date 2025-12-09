@@ -10,9 +10,10 @@ import {HIRING_PROGRAM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IHiringProgramDetail} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import HiringProgramForm from '@settings/_lib/components/hiring-program/hiring-program-form';
 import HiringProgramFormLoading from '@settings/_lib/components/hiring-program/hiring-program-form-loading';
+import {useParams} from 'next/navigation';
 
-const HiringProgramUpdatePage = ({params}: {params: {id: string}}): React.ReactNode => {
-	const {id} = params;
+const HiringProgramUpdatePage = (): React.ReactNode => {
+	const {id} = useParams<{id: string}>();
 	const t = useTranslations('hiring_program');
 	const {data: hiringProgramData, isLoading} = useKbFetch<IHiringProgramDetail>({
 		url: HIRING_PROGRAM_API_LINKS.GET_BY_ID(id)

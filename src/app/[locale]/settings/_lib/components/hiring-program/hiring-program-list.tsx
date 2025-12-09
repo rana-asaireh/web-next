@@ -22,9 +22,10 @@ export const HiringProgramList = (): React.ReactElement => {
 	const {page, totalPages, totalDocs} = hiringProgramListData || {};
 	const {docs: hiringPrograms} = hiringProgramListData || {};
 	const requiredPermissions = {
-		add: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateHiringProgram().requiredPermissions || [],
-		edit: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canUpdateHiringProgram().requiredPermissions || [],
-		deleteRestore: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canDeleteHiringProgram().requiredPermissions || []
+		add: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram().requiredPermissions || [],
+		edit: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram().requiredPermissions || [],
+		deleteRestore:
+			SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram().requiredPermissions || []
 	};
 
 	return (

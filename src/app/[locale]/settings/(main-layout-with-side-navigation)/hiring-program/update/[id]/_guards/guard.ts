@@ -1,7 +1,6 @@
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
-import {IUserData} from '@users/_lib/models/user-data.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '@settings/_lib/permissions/settings.hiring-program.permissions';
 
 /**
  * Checks if the user is allowed to access hiring program update page based on permissions and website settings.
@@ -12,18 +11,11 @@ export const isAllowedToAccessHiringProgramUpdate = ({
 	user,
 	websiteSettings
 }: {
-	user: IUserData;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	if (!user || !user?.permissions) return false;
-	const {permissions} = user;
-	const {hiring_program_enabled} = websiteSettings || {};
-
-	return (
-		!!hiring_program_enabled &&
-		hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.HIRING_PROGRAM_UPDATE],
-			userPermissions: permissions
-		})
-	);
+	return SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({
+		user,
+		websiteSettings
+	}).isVisible!;
 };
