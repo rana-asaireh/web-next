@@ -3,29 +3,37 @@ import {Center, Flex, Radio, Text, useMantineTheme} from '@mantine/core';
 import React from 'react';
 import {IconArticle} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
+import {ISurveyBuilderTheme} from '../../../models/survey-builder.interface';
+import {useSurveyBuilderThemesActions} from '../../../hooks/survey-builder/themes/use-survey-builder-theme-actions';
 
 const SurveyBuilderThemesCard = ({
-	_id,
-	active,
-	name
+	surveyBuilderTheme
 }: {
-	_id: string;
-	active: boolean;
-	name: string;
+	surveyBuilderTheme: ISurveyBuilderTheme;
 }): React.ReactElement => {
 	const theme = useMantineTheme();
+	const {active, name} = surveyBuilderTheme;
 	const t = useTranslations('settings');
-	const onClick = () => {
-		// TODO: Implement the logic to assign the theme as active
-	};
+
+	const {setThemeAsActive} = useSurveyBuilderThemesActions({surveyBuilderTheme});
 
 	return (
 		<KbListPrimaryCard schema={{shadow: 'none', radius: 'lg', h: '70'}}>
-			<Flex wrap="nowrap" h="100%" align="center" p="0" flex={1} miw={0} gap="sm">
-				<Radio.Card withBorder={false} onClick={onClick}>
+			<Flex wrap="nowrap" h="100%" align="center" justify="space-between" p="0" miw={0} gap="sm">
+				<Radio.Card withBorder={false} onClick={setThemeAsActive} w="fit-content">
 					<Flex align="center" gap="sm">
 						<Center>
-							<Radio color="primary" checked={active} readOnly size="xs" />
+							<Radio
+								color="primary"
+								checked={active}
+								readOnly
+								size="xs"
+								styles={{
+									root: {cursor: 'pointer'},
+									label: {cursor: 'pointer'},
+									radio: {cursor: 'pointer'}
+								}}
+							/>
 						</Center>
 
 						<Flex direction="column">
@@ -38,7 +46,7 @@ const SurveyBuilderThemesCard = ({
 						</Flex>
 					</Flex>
 				</Radio.Card>
-				<Center bg="primary.1" w={35} h={35} bdrs="md">
+				<Center bg="primary.1" w={35} h={35} bdrs="md" className="cursor-pointer">
 					<IconArticle stroke={1} size={20} color={theme.colors.primary[5]} />
 				</Center>
 			</Flex>

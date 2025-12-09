@@ -2,7 +2,7 @@
 
 import KbPrimaryListLayout from '@/app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import React from 'react';
-import {useSurveyBuilderThemesList} from '../../../hooks/survey-builder/themes/use-survey-builder-theme';
+import {useSurveyBuilderThemesList} from '../../../hooks/survey-builder/themes/use-survey-builder-theme-list';
 import {SimpleGrid} from '@mantine/core';
 import {ISurveyBuilderTheme} from '../../../models/survey-builder.interface';
 import SurveyBuilderThemesCard from './survey-builder-themes-card';
@@ -22,7 +22,9 @@ const SurveyBuilderThemesList = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-				{docs?.map((layout: ISurveyBuilderTheme) => <SurveyBuilderThemesCard key={layout._id} {...layout} />)}
+				{docs?.map((theme: ISurveyBuilderTheme) => (
+					<SurveyBuilderThemesCard key={theme._id} surveyBuilderTheme={theme} />
+				))}
 			</SimpleGrid>
 		</KbPrimaryListLayout>
 	);
