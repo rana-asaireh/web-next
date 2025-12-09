@@ -16,7 +16,8 @@ export const getGrantedUsersFilterSchema = ({locale}: {locale: string}): InputSc
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
+				searchTermKey: 'name'
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
@@ -35,7 +36,8 @@ export const getGrantedUsersFilterSchema = ({locale}: {locale: string}): InputSc
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES
+				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES,
+				searchTermKey: 'search'
 			},
 			multiselect: true,
 			options: ({data}: IKbOptionsCallBackParams) => {
