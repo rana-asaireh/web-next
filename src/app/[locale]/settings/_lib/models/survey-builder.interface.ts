@@ -65,3 +65,9 @@ export interface ISurveyBuilderThemePreviewMarkingCriterion {
 	name: string;
 	value: number;
 }
+
+export interface ISurveyBuilderActiveLayout {
+	_id: string;
+	content: string;
+	[key: string]: unknown;
+}

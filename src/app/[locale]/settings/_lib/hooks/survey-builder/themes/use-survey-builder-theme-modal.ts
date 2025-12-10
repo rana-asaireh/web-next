@@ -4,16 +4,13 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {SURVEY_BUILDER_API_LINKS} from '../../../constants/api';
 import {
 	generatePreviewLayoutCategories,
-	generatePreviewLayoutMarkingCriteria,
+	generatePreviewLayoutMarkingCriteria
+} from '@/app/[locale]/settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
+import {
+	ISurveyBuilderActiveLayout,
 	ISurveyBuilderThemePreviewCategory,
 	ISurveyBuilderThemePreviewMarkingCriterion
-} from '@/app/[locale]/settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
-
-export interface ISurveyBuilderActiveLayout {
-	_id: string;
-	content: string;
-	[key: string]: unknown;
-}
+} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Hook to manage survey theme preview modal state and fetch active layout.
