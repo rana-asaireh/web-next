@@ -10,7 +10,7 @@ import {
 } from '@settings/_lib/models/offer-settings/salary-range.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getSalaryRangeTableHeadSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
-import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {IKbTableHead, KbTruncatedText} from '@bloovo/web-core/ui';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useDisclosure} from '@mantine/hooks';
 import {SalaryRangeAction} from '@settings/_lib/components/salary-range/salary-range-action';
@@ -43,7 +43,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 				name: unit?.translations?.[currentLang]?.name || unit.name
 			}))
 		})) || [];
-	const salaryRangeTableHead = getSalaryRangeTableHeadSchema({t, salaryScaleLevels});
+	const salaryRangeTableHead = getSalaryRangeTableHeadSchema({t, salaryScaleLevels}) as IKbTableHead;
 
 	const openAddModal = () => {
 		setSelectedSalaryRange(undefined);
@@ -75,7 +75,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 					const range = `${item.range_from} - ${item.range_to}` || '';
 
 					return {
-						key: header.value,
+						key: header?.key,
 						value:
 							header.key === 'actions' ? (
 								<SalaryRangeAction
