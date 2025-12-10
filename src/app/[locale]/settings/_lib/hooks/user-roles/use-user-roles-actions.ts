@@ -37,23 +37,14 @@ export const useUserRolesActions = (): IUseUserRolesActions => {
 	};
 };
 
-export const useUserRolesCardActions = ({
-	role
-}: {
-	role: IUserRolesItemGetModel;
-}): IUserRoleActionsHookResult => {
+export const useUserRolesCardActions = ({role}: {role: IUserRolesItemGetModel}): IUserRoleActionsHookResult => {
 	const t = useTranslations('user_roles_settings');
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	const requiredPermissions = {
 		add: [],
-		edit:
-			ROLES_PERMISSIONS.canViewUserRolesUpdateActionButton()
-				.requiredPermissions ?? [],
-		deleteRestore:
-			ROLES_PERMISSIONS.canViewUserRolesDeleteActionButton()
-				.requiredPermissions ?? []
+		edit: ROLES_PERMISSIONS.canViewUserRolesUpdateActionButton().requiredPermissions ?? [],
+		deleteRestore: ROLES_PERMISSIONS.canViewUserRolesDeleteActionButton().requiredPermissions ?? []
 	};
 
 	async function handleRoleAction({actionType}: {actionType: string}) {
@@ -65,10 +56,7 @@ export const useUserRolesCardActions = ({
 		});
 	}
 
-	function userRoleCardActions(
-		role: IUserRolesItemGetModel,
-		t: TranslationFunction
-	) {
+	function userRoleCardActions(role: IUserRolesItemGetModel, t: TranslationFunction) {
 		return {
 			delete: async () => {
 				await kbFetch(ROLES_LINKS.DELETE_USER_ROLE(role._id), {
@@ -95,10 +83,7 @@ export const useUserRolesCardActions = ({
 			restore_content: () => t('restore_content', {roleName: role.name})
 		};
 
-		return (
-			overrides[key]?.() ??
-			t(key as never, values as {[key: string]: string})
-		);
+		return overrides[key]?.() ?? t(key as never, values as {[key: string]: string});
 	};
 
 	return {

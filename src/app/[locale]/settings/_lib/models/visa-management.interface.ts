@@ -1,8 +1,5 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbListSecondaryCardActions
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 export interface IDropdownListItem {
@@ -87,11 +84,7 @@ export interface IVisaFormData {
 
 export interface IUseVisaManagement {
 	loading: boolean;
-	deleteVisa: (params: {
-		visaId: string;
-		restore?: boolean;
-		t: ITranslateFunction;
-	}) => Promise<void>;
+	deleteVisa: (params: {visaId: string; restore?: boolean; t: ITranslateFunction}) => Promise<void>;
 	navigateToEdit: (visaId: string) => void;
 	navigateToCreate: () => void;
 }
@@ -138,21 +131,11 @@ export interface IUseVisaManagementActionsReturn {
 		deleteRestore: string[];
 	};
 	allowedUserTypes: string[];
-	hasPermission: ({
-		requiredPermissions
-	}: {
-		requiredPermissions: string[];
-	}) => boolean;
-	isAllowedUserTypeToPerformAction: ({
-		userTypes
-	}: {
-		userTypes: string[];
-	}) => boolean;
+	hasPermission: ({requiredPermissions}: {requiredPermissions: string[]}) => boolean;
+	isAllowedUserTypeToPerformAction: ({userTypes}: {userTypes: string[]}) => boolean;
 	t: ITranslateFunction;
 	handleClickEdit: () => void;
-	handleClickDeleteOrRestore: (
-		actionType: 'delete' | 'restore'
-	) => Promise<void>;
+	handleClickDeleteOrRestore: (actionType: 'delete' | 'restore') => Promise<void>;
 	showViewButton: boolean;
 	viewDetailsPermission: IKbProtectedItem;
 }

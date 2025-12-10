@@ -16,13 +16,7 @@ export interface IUseUseGroupFormReturn {
  */
 export interface IUseUserGroupActionsReturn {
 	isSubmittingUserGroup: boolean;
-	onSubmit: ({
-		formValue,
-		actionType
-	}: {
-		formValue: FieldValues;
-		actionType: ActionsType;
-	}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
 }
 
 /**

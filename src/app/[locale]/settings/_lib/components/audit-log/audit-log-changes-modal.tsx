@@ -2,10 +2,7 @@
 
 import React from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {
-	IAuditLogChangeMaps,
-	IAuditLogChangesModalProps
-} from '@settings/_lib/models/audit-log.interface';
+import {IAuditLogChangeMaps, IAuditLogChangesModalProps} from '@settings/_lib/models/audit-log.interface';
 import AuditLogChangesModalBody from './audit-log-changes-modal-body';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getAuditLogChangesItems} from '@settings/_lib/utils/audit-log/audit-log-changes-helpers';
@@ -39,10 +36,7 @@ const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
 				closeLabel: t('close')
 			}}
 		>
-			<AuditLogChangesModalBody
-				isLoading={isLoading}
-				modelChanges={modelChanges}
-			/>
+			<AuditLogChangesModalBody isLoading={isLoading} modelChanges={modelChanges} />
 		</KbModal>
 	);
 };

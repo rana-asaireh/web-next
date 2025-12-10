@@ -1,11 +1,7 @@
 import {useWebsiteSettings} from './use-website-settings';
 import {useLocale, useTranslations} from 'next-intl';
 import {useEffect, useState} from 'react';
-import {
-	kbFetch,
-	prepareFormData,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, prepareFormData, showSuccessToast} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {THEME_API_URLS} from '@settings/_lib/constants/api';
@@ -33,12 +29,7 @@ export const useWebsiteSocialMedia = (): IWebsiteSocialMedia => {
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (!settings) return;
-		const {
-			default_social_sharing_image,
-			main_site_title,
-			site_description,
-			site_keywords
-		} = settings;
+		const {default_social_sharing_image, main_site_title, site_description, site_keywords} = settings;
 		const settingsData = {
 			default_social_sharing_image,
 			main_site_title,
