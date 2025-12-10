@@ -15,8 +15,13 @@ export const SurveyBuilderThemePreviewModal = ({
 	themeContent
 }: ISurveyBuilderThemePreviewModalProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
-	const {categories, markingCriteria} = useSurveyBuilderThemeModal();
+	const {categories, markingCriteria, handlePrint} = useSurveyBuilderThemeModal();
 	const isRadio = parseIsRadioFromTheme(themeContent || '');
+	const surveyContentRef = React.useRef<HTMLDivElement>(null);
+
+	const onPrintClick = () => {
+		handlePrint(surveyContentRef.current);
+	};
 
 	return (
 		<KbModal
@@ -33,8 +38,9 @@ export const SurveyBuilderThemePreviewModal = ({
 				}
 			}}
 			onCloseModal={onClose}
+			onSubmitClick={onPrintClick}
 		>
-			<Box id="survey" className="standard-evaluation-form" px="xl">
+			<Box ref={surveyContentRef} id="survey" className="standard-evaluation-form" px="xl">
 				{/* Apply theme CSS - Theme may set background color (e.g., green for Green Theme) */}
 				{themeContent && <style dangerouslySetInnerHTML={{__html: themeContent}} />}
 				{/* form UI */}

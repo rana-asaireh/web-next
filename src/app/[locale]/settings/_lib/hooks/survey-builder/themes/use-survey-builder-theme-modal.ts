@@ -1,6 +1,6 @@
 import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch, printDomElement} from '@bloovo/web-core/utils';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	generatePreviewLayoutCategories,
@@ -21,6 +21,7 @@ export const useSurveyBuilderThemeModal = (): {
 	categories: ISurveyBuilderThemePreviewCategory[];
 	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
 	fetchActiveLayout: () => Promise<void>;
+	handlePrint: (element: HTMLElement | null) => void;
 } => {
 	const [isPreviewModalOpen, {open: openPreviewModal, close: closePreviewModal}] = useDisclosure(false);
 	const [activeLayout, setActiveLayout] = React.useState<ISurveyBuilderActiveLayout | undefined>(undefined);
@@ -37,6 +38,34 @@ export const useSurveyBuilderThemeModal = (): {
 		}
 	};
 
+	const handlePrint = (element: HTMLElement | null) => {
+		if (element && typeof document !== 'undefined' && typeof window !== 'undefined') {
+			// Create a style element with print media query to force background colors
+			const printStyleId = 'survey-print-color-adjust';
+			let printStyle = document.getElementById(printStyleId) as HTMLStyleElement;
+
+			if (!printStyle) {
+				printStyle = document.createElement('style');
+				printStyle.id = printStyleId;
+				printStyle.setAttribute('media', 'print');
+				printStyle.textContent = `
+					@media print {
+						* {
+							-webkit-print-color-adjust: exact !important;
+							print-color-adjust: exact !important;
+							color-adjust: exact !important;
+						}
+					}
+				`;
+				document.head.appendChild(printStyle);
+			}
+			printDomElement({
+				element,
+				bodyPrintClassName: 'bg-white'
+			});
+		}
+	};
+
 	return {
 		isPreviewModalOpen,
 		openPreviewModal,
@@ -45,6 +74,7 @@ export const useSurveyBuilderThemeModal = (): {
 		isLoadingLayout,
 		categories,
 		markingCriteria,
-		fetchActiveLayout
+		fetchActiveLayout,
+		handlePrint
 	};
 };
