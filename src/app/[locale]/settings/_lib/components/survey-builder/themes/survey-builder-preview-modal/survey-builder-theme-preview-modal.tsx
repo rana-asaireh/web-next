@@ -40,7 +40,7 @@ export const SurveyBuilderThemePreviewModal = ({
 			onCloseModal={onClose}
 			onSubmitClick={onPrintClick}
 		>
-			<Box ref={surveyContentRef} id="survey" className="standard-evaluation-form" px="xl">
+			<Box ref={surveyContentRef} id="survey" className="standard-evaluation-form" px={{base: 'sm', md: 'xl'}}>
 				{/* Apply theme CSS - Theme may set background color (e.g., green for Green Theme) */}
 				{themeContent && <style dangerouslySetInnerHTML={{__html: themeContent}} />}
 				{/* form UI */}
