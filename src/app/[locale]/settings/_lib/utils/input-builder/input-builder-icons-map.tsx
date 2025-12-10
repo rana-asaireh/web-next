@@ -1,4 +1,15 @@
-import {IconFileText, IconCalendar, IconUpload, IconPhone, IconClock, IconFileDescriptionFilled, IconList, IconCopyCheckFilled, IconListDetails, IconFileCode} from '@tabler/icons-react';
+import {
+	IconFileText,
+	IconCalendar,
+	IconUpload,
+	IconPhone,
+	IconClock,
+	IconFileDescriptionFilled,
+	IconList,
+	IconCopyCheckFilled,
+	IconListDetails,
+	IconFileCode
+} from '@tabler/icons-react';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {ReactNode} from 'react';
 

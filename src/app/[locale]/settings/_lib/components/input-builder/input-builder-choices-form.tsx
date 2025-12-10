@@ -36,7 +36,9 @@ const InputBuilderChoicesForm = ({fieldNamePrefix}: IInputBuilderBaseComponentPr
 			<Title c="black" order={6}>
 				{t('choices_list')}
 			</Title>
-			{[InputBuilderTypes.MULTIPLE_CHOICES, InputBuilderTypes.SINGLE_CHOICES].includes(typeValue) && <KbInputsRenderer inputSchema={verticalSchema} />}
+			{[InputBuilderTypes.MULTIPLE_CHOICES, InputBuilderTypes.SINGLE_CHOICES].includes(typeValue) && (
+				<KbInputsRenderer inputSchema={verticalSchema} />
+			)}
 			<InputBuilderChoicesList fields={fields} prefixedFieldName={prefixedFieldName} remove={remove} />
 			<Box mt="lg">
 				<KbButton

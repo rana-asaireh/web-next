@@ -30,7 +30,13 @@ export const getExportToExcelButtonSchema = ({t}: {t: ITranslateFunction}): IKbB
 	};
 };
 
-export const getVisaManagementFormSchema = ({t, locale}: {t: ITranslateFunction; locale: LANGUAGES_ABBREVIATION}): InputSchema[] => [
+export const getVisaManagementFormSchema = ({
+	t,
+	locale
+}: {
+	t: ITranslateFunction;
+	locale: LANGUAGES_ABBREVIATION;
+}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'visa_number',
@@ -156,7 +162,15 @@ export const getVisaManagementFormSchema = ({t, locale}: {t: ITranslateFunction;
 	}
 ];
 
-export const getVisaBasicInfoSchema = ({t, visaItem, locale}: {t: ITranslateFunction; visaItem: IVisaManagementItemGetModel; locale: LANGUAGES_ABBREVIATION}): IVisaDetailItem[] => [
+export const getVisaBasicInfoSchema = ({
+	t,
+	visaItem,
+	locale
+}: {
+	t: ITranslateFunction;
+	visaItem: IVisaManagementItemGetModel;
+	locale: LANGUAGES_ABBREVIATION;
+}): IVisaDetailItem[] => [
 	{
 		label: t('visa_number'),
 		value: String(visaItem.visa_number)
@@ -181,7 +195,15 @@ export const getVisaBasicInfoSchema = ({t, visaItem, locale}: {t: ITranslateFunc
 	}
 ];
 
-export const getVisaDetailsSchema = ({t, visaItem, locale}: {t: ITranslateFunction; visaItem: IVisaManagementItemGetModel; locale: string}): IVisaDetails => {
+export const getVisaDetailsSchema = ({
+	t,
+	visaItem,
+	locale
+}: {
+	t: ITranslateFunction;
+	visaItem: IVisaManagementItemGetModel;
+	locale: string;
+}): IVisaDetails => {
 	const {allowed_nationality, deleted, visa_end_date, visa_issue_date, visa_job, visa_number, visa_status} = visaItem;
 
 	const visaDetailsFirstSection = [

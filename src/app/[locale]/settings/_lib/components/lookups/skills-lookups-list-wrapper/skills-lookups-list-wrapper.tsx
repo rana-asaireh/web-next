@@ -8,7 +8,15 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import AlphabetFilter from '@settings/_lib/components/alphabet-filter/alphabet-filter';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 
-const SkillsLookupsListWrapper = ({searchParams, icon, requiredPermissions, t, onClickAddButton, onClickEditButton, onClickDeleteButton}: ILookupListWrapperProps): React.ReactNode => {
+const SkillsLookupsListWrapper = ({
+	searchParams,
+	icon,
+	requiredPermissions,
+	t,
+	onClickAddButton,
+	onClickEditButton,
+	onClickDeleteButton
+}: ILookupListWrapperProps): React.ReactNode => {
 	const {data, url, isLoading, lookupDocsList, buildLookupItemSchema} = useLookupListWrapper({
 		searchParams,
 		icon,
@@ -30,7 +38,14 @@ const SkillsLookupsListWrapper = ({searchParams, icon, requiredPermissions, t, o
 				keepQueryParams: ['record_status'],
 				canReset: true
 			}}
-			headerSecondaryChildren={<LookupsListHeader t={t} onClickAddButton={onClickAddButton} revalidateApiKey={url as string} requiredPermissions={requiredPermissions} />}
+			headerSecondaryChildren={
+				<LookupsListHeader
+					t={t}
+					onClickAddButton={onClickAddButton}
+					revalidateApiKey={url as string}
+					requiredPermissions={requiredPermissions}
+				/>
+			}
 			subHeaderChildren={
 				<Box mb="md">
 					<AlphabetFilter />

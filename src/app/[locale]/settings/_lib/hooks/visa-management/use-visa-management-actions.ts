@@ -3,7 +3,10 @@
 import {useTranslations} from 'next-intl';
 import {IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {useVisaManagement} from '@settings/_lib/hooks/visa-management/use-visa-management';
-import {IUseVisaManagementActionsParams, IUseVisaManagementActionsReturn} from '@settings/_lib/models/visa-management.interface';
+import {
+	IUseVisaManagementActionsParams,
+	IUseVisaManagementActionsReturn
+} from '@settings/_lib/models/visa-management.interface';
 import {VISA_MANAGEMENT_PERMISSIONS} from '@locale/settings/_lib/permissions/settings.visa-management.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 

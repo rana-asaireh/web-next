@@ -29,16 +29,17 @@ jobs:
     - name: Build and push
       uses: docker/build-push-action@v6
       env:
-        GCP_REGISTRY: me-central2-docker.pkg.dev
-        GCP_REPOSITORY: hyrdd-web-core
+        OCI_REGISTRY: me-riyadh-1.ocir.io/axbpquazrhdk
+        REPOSITORY: hyrdd-web-core
         IMAGE_TAG: ${{ github.event.release.tag_name }}  
       with:
         platforms: linux/amd64
         push: true
         tags: |
-          ${{env.oci_REGISTRY}}/${{env.REPOSITORY}}:${{env.IMAGE_TAG}}
+          ${{env.OCI_REGISTRY}}/${{env.REPOSITORY}}:${{env.IMAGE_TAG}}
         secrets: |
           npm_token=${{ secrets.NPM_TOKEN }}
+
     - name: Notify slack success
       if: success()
       env:

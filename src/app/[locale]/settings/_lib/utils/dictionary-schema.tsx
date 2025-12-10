@@ -7,7 +7,13 @@ import {DICTIONARY_LINKS} from '../constants/api';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 
-export const getAddNewDictionaryButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
+export const getAddNewDictionaryButtonSchema = ({
+	t,
+	fullWidth = false
+}: {
+	t: ITranslateFunction;
+	fullWidth?: boolean;
+}): IKbButton => {
 	return {
 		label: t('add_new_button'),
 		fullWidth,
@@ -15,7 +21,13 @@ export const getAddNewDictionaryButtonSchema = ({t, fullWidth = false}: {t: ITra
 		size: 'lg'
 	};
 };
-export const getSyncDictionaryButtonSchema = ({t, fullWidth = false}: {t: ITranslateFunction; fullWidth?: boolean}): IKbButton => {
+export const getSyncDictionaryButtonSchema = ({
+	t,
+	fullWidth = false
+}: {
+	t: ITranslateFunction;
+	fullWidth?: boolean;
+}): IKbButton => {
 	return {
 		label: t('sync_button'),
 		fullWidth,
@@ -23,7 +35,13 @@ export const getSyncDictionaryButtonSchema = ({t, fullWidth = false}: {t: ITrans
 		leftSection: <IconRefresh size={20} stroke={2} />
 	};
 };
-export const getDictionaryFormSchema = ({t, isEditMode = false}: {t: ITranslateFunction; isEditMode?: boolean}): InputSchema[] => [
+export const getDictionaryFormSchema = ({
+	t,
+	isEditMode = false
+}: {
+	t: ITranslateFunction;
+	isEditMode?: boolean;
+}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		SWRConfig,

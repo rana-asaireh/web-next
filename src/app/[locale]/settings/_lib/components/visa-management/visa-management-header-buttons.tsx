@@ -18,7 +18,13 @@ const VisaManagementHeaderButtons = ({onClickAddButton}: IVisaManagementHeaderPr
 	const {isMediumScreen} = useScreen();
 
 	return (
-		<Flex gap="sm" align="flex-start" justify={{base: 'flex-start', lg: 'flex-end'}} wrap={{base: 'wrap', md: 'nowrap'}} w="100%">
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
+		>
 			<Box
 				flex={{base: 1, lg: 'initial'}}
 				w={{
