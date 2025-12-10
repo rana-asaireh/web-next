@@ -38,7 +38,7 @@ const QuestionBuilderInputBuilderSection: React.FC<IQuestionBuilderInputBuilderS
 						c={LAYOUT_COLORS.DANGER_COLOR}
 						color={LAYOUT_COLORS.DANGER_COLOR}
 						onClick={open}
-						size="md"
+						size="lg"
 					>
 						<IconTrash />
 					</ActionIcon>
