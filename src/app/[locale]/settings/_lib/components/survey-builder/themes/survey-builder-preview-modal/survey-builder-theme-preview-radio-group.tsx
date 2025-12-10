@@ -1,7 +1,7 @@
 import React from 'react';
 import {Radio, Flex} from '@mantine/core';
 import {KbRadio} from '@bloovo/web-core/inputs';
-import {ISurveyBuilderThemePreviewRadioGroupProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderThemePreviewRadioGroupProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewRadioGroup = ({
 	options

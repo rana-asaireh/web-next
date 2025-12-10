@@ -2,7 +2,7 @@ import {Center, Flex, Radio, Text, useMantineTheme} from '@mantine/core';
 import React from 'react';
 import {IconArticle} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder-themes.interface';
 import {useSurveyBuilderThemesActions} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-actions';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
 import {SurveyBuilderThemePreviewModal} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-modal';

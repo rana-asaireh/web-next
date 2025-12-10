@@ -2,7 +2,7 @@ import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {Errors} from '@bloovo/web-core/models';
-import {ISurveyBuilderThemeList} from '../../../models/survey-builder.interface';
+import {ISurveyBuilderThemeList} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const useSurveyBuilderThemesList = (): {
 	themesData?: ISurveyBuilderThemeList;

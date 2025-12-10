@@ -10,7 +10,7 @@ import {
 	ISurveyBuilderActiveLayout,
 	ISurveyBuilderThemePreviewCategory,
 	ISurveyBuilderThemePreviewMarkingCriterion
-} from '@settings/_lib/models/survey-builder.interface';
+} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const useSurveyBuilderThemeModal = (): {
 	isPreviewModalOpen: boolean;

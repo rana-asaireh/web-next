@@ -1,6 +1,6 @@
 import React from 'react';
 import {Button} from '@mantine/core';
-import {ISurveyBuilderThemePreviewButtonGroupProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderThemePreviewButtonGroupProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewButtonGroup = ({
 	options

@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {SurveyBuilderThemePreviewQuestion} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-question';
 import {SurveyBuilderThemePreviewComments} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-comments';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
-import {ISurveyBuilderThemePreviewCategoryProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderThemePreviewCategoryProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewCategory = ({
 	category,

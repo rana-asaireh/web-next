@@ -3,7 +3,7 @@ import {Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderThemePreviewButtonGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-button-group';
 import {SurveyBuilderThemePreviewRadioGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-radio-group';
-import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewYesNoQuestion = ({
 	criterion,

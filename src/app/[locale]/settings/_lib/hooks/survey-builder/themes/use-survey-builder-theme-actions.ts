@@ -1,6 +1,6 @@
 import {kbFetch} from '@bloovo/web-core/utils';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
-import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder-themes.interface';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useRef} from 'react';
 

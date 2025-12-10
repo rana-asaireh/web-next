@@ -1,7 +1,7 @@
 import {
 	ISurveyBuilderThemePreviewCategory,
 	ISurveyBuilderThemePreviewMarkingCriterion
-} from '@settings/_lib/models/survey-builder.interface';
+} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SURVEY_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
