@@ -60,7 +60,10 @@ const CustomLookupList = ({
 					customSearchKey={customSearchKey}
 					customStatusKey={customStatusKey}
 					title={title as string}
-					revalidateApiKey={`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc&page=1` || (url as string)}
+					revalidateApiKey={
+						`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}&sort=${lookupType}:asc&page=1` ||
+						(url as string)
+					}
 					t={t}
 					withCreateButton={withCreateButton}
 					requiredPermissions={requiredPermissions}
@@ -71,7 +74,9 @@ const CustomLookupList = ({
 				/>
 				<Divider pb="0.5px" />
 
-				{loading && !items?.length && <KbListSecondaryCardLoading span={span ? {base: 12, xl: 6} : {base: 12}} />}
+				{loading && !items?.length && (
+					<KbListSecondaryCardLoading span={span ? {base: 12, xl: 6} : {base: 12}} />
+				)}
 
 				<Stack gap="0" p={background ? 'md' : 0}>
 					{!!items?.length && (
@@ -83,7 +88,13 @@ const CustomLookupList = ({
 
 								return (
 									<Box key={item._id} onClick={onItemClick ? () => onItemClick(item) : undefined}>
-										{ListItemComponent && <ListItemComponent {...itemSchema} selected={selectedItem?._id === item._id} background={background} />}
+										{ListItemComponent && (
+											<ListItemComponent
+												{...itemSchema}
+												selected={selectedItem?._id === item._id}
+												background={background}
+											/>
+										)}
 										{!span && <Divider />}
 									</Box>
 								);
@@ -100,7 +111,12 @@ const CustomLookupList = ({
 
 				{!loading && !!pages && (
 					<Flex justify="flex-end" mt="lg" p="md">
-						<KbPagination pages={pages} page={page || 1} queryString={queryString} customPageKey={customPageKey} />
+						<KbPagination
+							pages={pages}
+							page={page || 1}
+							queryString={queryString}
+							customPageKey={customPageKey}
+						/>
 					</Flex>
 				)}
 			</Stack>

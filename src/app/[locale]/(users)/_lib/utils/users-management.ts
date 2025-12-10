@@ -11,7 +11,13 @@ import {IUserLightData, IUserFullData} from '@users/_lib/models/user-data.interf
  * @param userData - IUserFullData & {completed?: boolean}.
  * @param remember - Flag to set long-term cookie.
  */
-export async function setCurrentUser({userData, remember = false}: {userData: Partial<IUserFullData & {completed?: boolean}>; remember: boolean}): Promise<void> {
+export async function setCurrentUser({
+	userData,
+	remember = false
+}: {
+	userData: Partial<IUserFullData & {completed?: boolean}>;
+	remember: boolean;
+}): Promise<void> {
 	const options = {
 		path: '/',
 		...(remember && {
@@ -22,7 +28,8 @@ export async function setCurrentUser({userData, remember = false}: {userData: Pa
 		sameSite: 'lax' as CookieSameSite
 	};
 
-	const {_id, email, first_name, last_name, full_name, profile_picture, type, completed, accessToken, refreshToken} = userData;
+	const {_id, email, first_name, last_name, full_name, profile_picture, type, completed, accessToken, refreshToken} =
+		userData;
 	await setCookie({
 		name: 'CURRENT_USER',
 		value: JSON.stringify({

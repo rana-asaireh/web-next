@@ -1,4 +1,8 @@
-import {IUserRoleActionsHookResult, IUserRolesItemGetModel, IUseUserRolesActions} from '@settings/_lib/models/user-roles.interface';
+import {
+	IUserRoleActionsHookResult,
+	IUserRolesItemGetModel,
+	IUseUserRolesActions
+} from '@settings/_lib/models/user-roles.interface';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';

@@ -14,7 +14,11 @@ const VisaManagementForm = (): React.ReactNode => {
 			<Grid gutter="md">
 				{visaManagementFormSchema?.map(({component: Component, ...schema}) => (
 					<GridCol key={schema.name} span={schema.columnsSpan} px="sm">
-						{Component ? <Component schema={schema}></Component> : <KbInputsRenderer inputSchema={schema} />}
+						{Component ? (
+							<Component schema={schema}></Component>
+						) : (
+							<KbInputsRenderer inputSchema={schema} />
+						)}
 					</GridCol>
 				))}
 			</Grid>

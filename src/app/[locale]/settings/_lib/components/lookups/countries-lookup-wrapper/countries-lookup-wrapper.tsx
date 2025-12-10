@@ -15,7 +15,16 @@ import {CountryCustomLookupItem} from '../country-custom-lookup-item/country-cus
 import {KbListSecondaryCard} from '@bloovo/web-core/ui';
 import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 
-const CountriesLookupWrapper = ({searchParams, lookupValue, dependentMode, withActions, title, customPageKey, customSearchKey, customStatusKey}: ICountriesLookupWrapperProps): ReactNode => {
+const CountriesLookupWrapper = ({
+	searchParams,
+	lookupValue,
+	dependentMode,
+	withActions,
+	title,
+	customPageKey,
+	customSearchKey,
+	customStatusKey
+}: ICountriesLookupWrapperProps): ReactNode => {
 	const countriesTranslations = useTranslations('countries_lookups');
 	const citiesUniversitiesTranslations = useTranslations('cities_universities_lookups');
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
@@ -45,13 +54,27 @@ const CountriesLookupWrapper = ({searchParams, lookupValue, dependentMode, withA
 		t: countriesTranslations
 	});
 
-	const {AddLookupFormComponent, EditLookupFormComponent, SubmitLookupFormComponent, formInputsSchema, permissionsKey} =
+	const {
+		AddLookupFormComponent,
+		EditLookupFormComponent,
+		SubmitLookupFormComponent,
+		formInputsSchema,
+		permissionsKey
+	} =
 		getLookupsItemConfig({
 			lookupType,
 			lookupValue: selectedLookupValue == dependentMode ? dependentMode : lookupValue
 		}) || {};
 
-	const {isAddLookupModalShown, isEditLookupModalShown, selectedItem, setShowAddLookupModal, setShowEditLookupModal, setSelectedItem, handleDelete} = useLookupValues({
+	const {
+		isAddLookupModalShown,
+		isEditLookupModalShown,
+		selectedItem,
+		setShowAddLookupModal,
+		setShowEditLookupModal,
+		setSelectedItem,
+		handleDelete
+	} = useLookupValues({
 		searchParams,
 		t: countriesTranslations,
 		normalizeValue: selectedLookupValue as LookupsValues
@@ -121,7 +144,9 @@ const CountriesLookupWrapper = ({searchParams, lookupValue, dependentMode, withA
 						span={2}
 						title={rightTitle}
 						searchParams={searchParams}
-						requiredPermissions={lookupValue === COUNTRIES_LOOKUP_KEY ? citiesRequiredPermissions : requiredPermissions}
+						requiredPermissions={
+							lookupValue === COUNTRIES_LOOKUP_KEY ? citiesRequiredPermissions : requiredPermissions
+						}
 						t={citiesUniversitiesTranslations}
 						items={dependentDocs}
 						isLoading={dependentLoading}

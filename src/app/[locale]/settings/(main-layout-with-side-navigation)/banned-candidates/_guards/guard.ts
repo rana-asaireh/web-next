@@ -10,7 +10,13 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
  *  @returns {boolean} True if the user can view the banned candidates settings page, otherwise false.
  */
 
-export const isAllowedToAccessBannedCandidates = ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): boolean => {
+export const isAllowedToAccessBannedCandidates = ({
+	user,
+	websiteSettings
+}: {
+	user: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): boolean => {
 	const {isVisible} = ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
 		user,
 		websiteSettings

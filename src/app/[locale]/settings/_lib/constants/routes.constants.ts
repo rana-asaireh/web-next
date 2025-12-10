@@ -1,6 +1,7 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -27,10 +28,6 @@ export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 	EDIT_JOB_TEMPLATE: '/settings/job-templates/edit-job-template/[jobTemplateId]'
 };
 
-export const DYNAMIC_DOCUMENTS_ROUTES = {
-	DYNAMIC_DOCUMENTS_UPDATE: `/settings/dynamic-documents/update/[dynamicDocumentId]`
-};
-
 export const USERS_SETTINGS_ROUTES = {
 	USER_ROLES: '/admin/roles',
 	USERS_LIST: '/admin/users/list',
@@ -42,14 +39,22 @@ export const USERS_SETTINGS_ROUTES = {
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ADMIN_USERS: ({websiteSettings, permissions}: {websiteSettings?: IWebsiteSettings; permissions: string[]}): string => {
+	ADMIN_USERS: ({
+		websiteSettings,
+		permissions
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		permissions: string[];
+	}): string => {
 		const {delegation_feature} = websiteSettings || {};
 		const isHasViewUsersGroup = hasPermissions({
 			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 			userPermissions: permissions
 		});
 
-		return delegation_feature && isHasViewUsersGroup ? USERS_SETTINGS_ROUTES.USERS_LIST : USERS_SETTINGS_ROUTES.USERS;
+		return delegation_feature && isHasViewUsersGroup
+			? USERS_SETTINGS_ROUTES.USERS_LIST
+			: USERS_SETTINGS_ROUTES.USERS;
 	},
 	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
@@ -62,7 +67,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ALERT_TEMPLATES: '/admin/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
-	DYNAMIC_DOCUMENTS_UPDATE: (docId: string): string => `/settings/dynamic-documents/update/${docId}`,
+	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
 	STAGES_BUILDER: '/admin/stages-builder',
 	THEME: '/admin/settings/theme',
@@ -142,3 +147,13 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
+
+export const SETTINGS_DYNAMIC_ROUTES = [
+	'/settings/job-templates/edit-job-template/[jobTemplateId]',
+	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	'/settings/roles/update/[id]',
+	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
+	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
+	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS
+];

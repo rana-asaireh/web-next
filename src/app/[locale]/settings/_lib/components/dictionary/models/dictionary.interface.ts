@@ -35,9 +35,29 @@ export interface IUseDictionary {
 	dictionaryData: IDictionaries | undefined;
 	errorDictionary: Errors | null;
 	isLoadingSyncDictionary: boolean;
-	addTranslationDictionaryItem: ({fieldData, closeAddDictionaryModal}: {fieldData: FieldValues; closeAddDictionaryModal: () => void}) => Promise<void>;
-	editTranslationDictionaryItem: ({fieldData, id, closeEditDictionaryModal}: {fieldData: FieldValues; id: string; closeEditDictionaryModal: () => void}) => Promise<void>;
-	deleteTranslationDictionaryItem: ({id, closeDeleteDictionaryModal}: {id: string; closeDeleteDictionaryModal: () => void}) => Promise<void>;
+	addTranslationDictionaryItem: ({
+		fieldData,
+		closeAddDictionaryModal
+	}: {
+		fieldData: FieldValues;
+		closeAddDictionaryModal: () => void;
+	}) => Promise<void>;
+	editTranslationDictionaryItem: ({
+		fieldData,
+		id,
+		closeEditDictionaryModal
+	}: {
+		fieldData: FieldValues;
+		id: string;
+		closeEditDictionaryModal: () => void;
+	}) => Promise<void>;
+	deleteTranslationDictionaryItem: ({
+		id,
+		closeDeleteDictionaryModal
+	}: {
+		id: string;
+		closeDeleteDictionaryModal: () => void;
+	}) => Promise<void>;
 	getDictionaryTableBodyData: ({data}: {data: IDictionary[]}) => IKbTableBodyRow;
 	syncTranslation: () => Promise<void>;
 }

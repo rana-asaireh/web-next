@@ -1,8 +1,5 @@
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	InputSchema
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface IDynamicDocument extends IKbListCardItem {
 	content: string;
@@ -25,6 +22,7 @@ export interface IDynamicDocuments {
 		edit: string[];
 	};
 	handleCreateDoc: () => void;
+	documentsError?: Errors | null;
 }
 export interface IDynamicDocumentForm {
 	name: string;

@@ -1,8 +1,11 @@
+import {MantineStyleProps} from '@mantine/core';
+
 export interface IKbBadgeProps {
 	title?: string;
 	children?: React.ReactNode;
-	miw?: string | number;
+	miw?: MantineStyleProps['miw'];
 	type: string;
 	onClick?: () => void;
-	w?: string | number;
+	w?: MantineStyleProps['w'];
+	flex?: MantineStyleProps['flex'];
 }
