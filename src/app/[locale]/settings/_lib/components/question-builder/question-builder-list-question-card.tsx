@@ -8,9 +8,7 @@ import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings
 import {useQuestionBuilderCardActions} from '@settings/_lib/hooks/question-builder/use-question-builder-actions';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
-const QuestionBuilderListQuestionCard: React.FC<
-	IQuestionBuilderListQuestionCardProps
-> = ({questionBuilderData}) => {
+const QuestionBuilderListQuestionCard: React.FC<IQuestionBuilderListQuestionCardProps> = ({questionBuilderData}) => {
 	const t = useTranslations('question_builder');
 	const locale = useLocale();
 	const {created_at, questions, name, deleted} = questionBuilderData;
@@ -20,12 +18,8 @@ const QuestionBuilderListQuestionCard: React.FC<
 
 	const requiredPermissions = {
 		add: [],
-		edit:
-			QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder()
-				.requiredPermissions || [],
-		deleteRestore:
-			QUESTIONS_BUILDER_PERMISSIONS.canDeleteQuestionsBuilder()
-				.requiredPermissions || []
+		edit: QUESTIONS_BUILDER_PERMISSIONS.canUpdateQuestionsBuilder().requiredPermissions || [],
+		deleteRestore: QUESTIONS_BUILDER_PERMISSIONS.canDeleteQuestionsBuilder().requiredPermissions || []
 	};
 
 	return (
@@ -33,6 +27,7 @@ const QuestionBuilderListQuestionCard: React.FC<
 			<SimpleGrid w="100%" cols={2}>
 				<Stack gap="sm" style={{overflow: 'hidden'}}>
 					<KbTruncatedText
+						tooltipText={name}
 						textSchema={{
 							fw: '500',
 							c: 'var(--mantine-color-misc-5)'
@@ -40,9 +35,7 @@ const QuestionBuilderListQuestionCard: React.FC<
 					>
 						{name}
 					</KbTruncatedText>
-					<Text size="xs">
-						{t('created_on', {date: formattedCreatedAt})}
-					</Text>
+					<Text size="xs">{t('created_on', {date: formattedCreatedAt})}</Text>
 					<Flex>
 						<KbListSecondaryCardActions
 							requiredPermissions={requiredPermissions}
@@ -58,9 +51,7 @@ const QuestionBuilderListQuestionCard: React.FC<
 							allowedUserTypes={[]}
 							t={t}
 							onClickDeleteButton={onClickDelete}
-							onClickEditButton={({item}) =>
-								onClickEdit({id: item._id})
-							}
+							onClickEditButton={({item}) => onClickEdit({id: item._id})}
 						/>
 					</Flex>
 				</Stack>
