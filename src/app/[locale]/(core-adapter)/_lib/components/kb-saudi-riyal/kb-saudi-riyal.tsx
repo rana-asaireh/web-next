@@ -11,21 +11,20 @@ export const KbSaudiRiyal = ({
 	labelSchema: {
 		label: string;
 		fz?: string;
-		fw?: number;
+		fw?: number | string;
 	};
 }): React.ReactElement => {
-	const {isSar, decodedCurrency} = useKbSaudiRiyal();
-	const {label, fz, fw} = labelSchema || {fw: 500, fz: 'md'};
-	if (!isSar) return <div>{decodedCurrency}</div>;
+	const {isCustomSarCurrency, decodedCurrency} = useKbSaudiRiyal();
+	const {label, fz, fw} = {fw: 500, fz: 'md', ...labelSchema};
 
 	return (
-		<Flex gap="xs">
+		<Flex>
 			{label && (
 				<Text span fz={fz} fw={fw}>
 					{t(label)}
 				</Text>
 			)}
-			<Text span className={riyalSaudiFs.className} fz={fz} fw={fw}>
+			<Text className={isCustomSarCurrency ? riyalSaudiFs.className : ''} fz={fz} fw={fw}>
 				({decodedCurrency})
 			</Text>
 		</Flex>

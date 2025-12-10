@@ -14,13 +14,13 @@ export const getSalaryRangeTableHeadSchema = ({
 	if (!salaryScaleLevels) {
 		return [];
 	}
-	const columns =
+	const columns: IKbTableHead =
 		salaryScaleLevels?.map((level) => ({
 			value: level.name,
 			key: level.name
 		})) || [];
 	columns.push({key: 'range', value: t('range')});
-	// columns.push({key: 'range', value:<KbSaudiRiyal t={t} labelSchema={{label:"range",fz:'md'}}/> });
+	columns.push({key: 'range', value: <KbSaudiRiyal t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />});
 	columns.push({key: 'actions', value: t('actions')});
 
 	return columns;
