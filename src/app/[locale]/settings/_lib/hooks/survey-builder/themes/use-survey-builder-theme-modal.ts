@@ -1,27 +1,22 @@
 import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {SURVEY_BUILDER_API_LINKS} from '../../../constants/api';
+import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	generatePreviewLayoutCategories,
 	generatePreviewLayoutMarkingCriteria
-} from '@/app/[locale]/settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
+} from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
 import {
 	ISurveyBuilderActiveLayout,
 	ISurveyBuilderThemePreviewCategory,
 	ISurveyBuilderThemePreviewMarkingCriterion
 } from '@settings/_lib/models/survey-builder.interface';
 
-/**
- * Hook to manage survey theme preview modal state and fetch active layout.
- * Handles opening/closing the modal and fetching the active survey layout.
- * Generates preview categories and marking criteria for the preview.
- */
 export const useSurveyBuilderThemeModal = (): {
 	isPreviewModalOpen: boolean;
 	openPreviewModal: () => void;
 	closePreviewModal: () => void;
-	activeLayout: ISurveyBuilderActiveLayout | undefined;
+	activeLayout?: ISurveyBuilderActiveLayout;
 	isLoadingLayout: boolean;
 	categories: ISurveyBuilderThemePreviewCategory[];
 	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];

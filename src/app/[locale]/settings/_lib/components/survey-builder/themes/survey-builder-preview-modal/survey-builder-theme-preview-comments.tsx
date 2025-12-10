@@ -4,7 +4,7 @@ import {KbTextAreaInput} from '@bloovo/web-core/inputs';
 
 export const SurveyBuilderThemePreviewComments = ({title}: {title: string}): React.ReactElement => {
 	return (
-		<Stack gap="md" w="100%">
+		<Stack gap="md">
 			<Text size="lg" fw={500}>
 				{title}
 			</Text>

@@ -1,4 +1,3 @@
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {Center, Flex, Radio, Text, useMantineTheme} from '@mantine/core';
 import React from 'react';
 import {IconArticle} from '@tabler/icons-react';
@@ -7,6 +6,7 @@ import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder.interfac
 import {useSurveyBuilderThemesActions} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-actions';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
 import {SurveyBuilderThemePreviewModal} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-modal';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const SurveyBuilderThemesCard = ({
 	surveyBuilderTheme
@@ -28,7 +28,7 @@ const SurveyBuilderThemesCard = ({
 
 	return (
 		<>
-			<KbListPrimaryCard schema={{shadow: 'none', radius: 'lg', h: '70'}}>
+			<KbListPrimaryCard>
 				<Flex wrap="nowrap" h="100%" align="center" justify="space-between" p="0" miw={0} gap="sm">
 					<Radio.Card withBorder={false} onClick={setThemeAsActive} w="fit-content">
 						<Flex align="center" gap="sm">

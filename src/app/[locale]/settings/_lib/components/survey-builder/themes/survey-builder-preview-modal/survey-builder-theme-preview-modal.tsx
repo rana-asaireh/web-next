@@ -1,9 +1,7 @@
-'use client';
-
 import React from 'react';
 import {Box, Text} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {parseIsRadioFromTheme} from '@/app/[locale]/settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
+import {parseIsRadioFromTheme} from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
 import {ISurveyBuilderThemePreviewModalProps} from '@settings/_lib/models/survey-builder.interface';
 import {Flex, Stack} from '@mantine/core';
 import {SurveyBuilderThemePreviewCategory} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-category';
@@ -36,45 +34,43 @@ export const SurveyBuilderThemePreviewModal = ({
 			}}
 			onCloseModal={onClose}
 		>
-			<Box id="survey" w="100%" className="standard-evaluation-form" px="xl">
+			<Box id="survey" className="standard-evaluation-form" px="xl">
 				{/* Apply theme CSS - Theme may set background color (e.g., green for Green Theme) */}
 				{themeContent && <style dangerouslySetInnerHTML={{__html: themeContent}} />}
 				{/* form UI */}
-				<Flex direction="column" w="100%" align="center">
-					<Stack w="100%" gap="md">
-						<Stack w="100%" gap="md">
-							<Text ta="center" size="24px" my="md" fw={500}>
-								{t('rating_scale')}
-							</Text>
-							<Flex w="100%" justify="center" gap="xs">
-								{markingCriteria.map((criterion) => (
-									<Text
-										key={criterion.value}
-										size="sm"
-										p="sm"
-										c="white"
-										ta="center"
-										flex={1}
-										bg="primary"
-										bdrs="md"
-									>
-										{criterion.name}
-									</Text>
-								))}
-							</Flex>
-						</Stack>
+				<Flex direction="column" align="center">
+					<Stack gap="md" w="100%">
+						<Text ta="center" size="24px" my="md" fw={500}>
+							{t('rating_scale')}
+						</Text>
+						<Flex justify="center" gap="xs">
+							{markingCriteria.map((criteria) => (
+								<Text
+									key={criteria.value}
+									size="sm"
+									p="sm"
+									c="white"
+									ta="center"
+									flex={1}
+									bg="primary"
+									bdrs="md"
+								>
+									{criteria.name}
+								</Text>
+							))}
+						</Flex>
 						{/* Categories Section */}
-						{categories.map((category, categoryIndex) => (
+						{categories.map((category) => (
 							<SurveyBuilderThemePreviewCategory
-								key={category._id || categoryIndex}
+								key={category._id}
 								category={category}
 								isRadio={isRadio}
 							/>
 						))}
-					</Stack>
-					{/* General Comments Section */}
-					<Stack mt="md" w="100%">
-						<SurveyBuilderThemePreviewComments title={t('general_comments')} />
+						{/* General Comments Section */}
+						<Stack mt="md">
+							<SurveyBuilderThemePreviewComments title={t('general_comments_justification')} />
+						</Stack>
 					</Stack>
 				</Flex>
 			</Box>

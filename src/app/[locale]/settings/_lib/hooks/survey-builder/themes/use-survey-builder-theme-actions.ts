@@ -1,7 +1,8 @@
 import {kbFetch} from '@bloovo/web-core/utils';
-import {SURVEY_BUILDER_API_LINKS} from '../../../constants/api';
-import {ISurveyBuilderTheme} from '../../../models/survey-builder.interface';
-import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
+import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
+import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder.interface';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useRef} from 'react';
 
 export const useSurveyBuilderThemesActions = ({
 	surveyBuilderTheme
@@ -10,7 +11,11 @@ export const useSurveyBuilderThemesActions = ({
 }): {
 	setThemeAsActive: () => Promise<void>;
 } => {
+	const clickedThemeRef = useRef<string>(null);
+
 	const setThemeAsActive = async () => {
+		if (clickedThemeRef.current === surveyBuilderTheme._id) return;
+		clickedThemeRef.current = surveyBuilderTheme._id;
 		const {_id, active} = surveyBuilderTheme;
 		if (active) return;
 		const url = SURVEY_BUILDER_API_LINKS.SET_THEME_AS_ACTIVE(_id);

@@ -1,0 +1,27 @@
+import React from 'react';
+import {Stack, Text} from '@mantine/core';
+import {SurveyBuilderThemePreviewButtonGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-button-group';
+import {SurveyBuilderThemePreviewRadioGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-radio-group';
+import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/survey-builder.interface';
+
+export const SurveyBuilderThemePreviewWeightedQuestion = ({
+	criterion,
+	isRadio,
+	markingCriteria
+}: ISurveyBuilderThemePreviewQuestionProps): React.ReactElement => {
+	const hasDisplayName = Boolean(criterion.display_name);
+	const hasMarkingCriteria = markingCriteria.length > 0;
+	const GroupComponent = isRadio ? SurveyBuilderThemePreviewButtonGroup : SurveyBuilderThemePreviewRadioGroup;
+	const markingOptions = markingCriteria.map((mc) => mc.name);
+
+	return (
+		<Stack gap="xs">
+			{hasDisplayName && (
+				<Text size="sm" fw={500}>
+					{criterion.display_name}
+				</Text>
+			)}
+			{hasMarkingCriteria && <GroupComponent options={markingOptions} />}
+		</Stack>
+	);
+};

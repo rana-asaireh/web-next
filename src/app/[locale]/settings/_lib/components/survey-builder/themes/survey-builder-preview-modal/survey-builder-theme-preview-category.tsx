@@ -12,6 +12,7 @@ export const SurveyBuilderThemePreviewCategory = ({
 }: ISurveyBuilderThemePreviewCategoryProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const {markingCriteria} = useSurveyBuilderThemeModal();
+	const {criteria} = category;
 
 	return (
 		<Stack gap="md">
@@ -33,7 +34,7 @@ export const SurveyBuilderThemePreviewCategory = ({
 
 			{/* Questions in this category */}
 			<Stack gap="sm">
-				{category.criteria?.map((criterion, criterionIndex) => (
+				{criteria?.map((criterion, criterionIndex) => (
 					<SurveyBuilderThemePreviewQuestion
 						key={criterion._id || criterionIndex}
 						criterion={criterion}
@@ -43,7 +44,7 @@ export const SurveyBuilderThemePreviewCategory = ({
 					/>
 				))}
 			</Stack>
-			<SurveyBuilderThemePreviewComments title={t('general_comments_justification')} />
+			<SurveyBuilderThemePreviewComments title={t('comments')} />
 
 			<Divider />
 		</Stack>
