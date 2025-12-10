@@ -1,6 +1,6 @@
 import {IKbModalSchema} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {RequisitionStructureType} from './job-vacancy-requisition.type';
+import {RequisitionStructureType} from './requisition.type';
 
 export interface IUseJobVacancyRequisitionModal {
 	opened: boolean;
@@ -24,7 +24,7 @@ export interface IUseJobVacancyRequisitionApproversCounterReturn {
 	handleDecrement: ({decrementHandler}: {decrementHandler: () => void}) => void;
 }
 
-export interface IUseJobVacancyRequisitionApproversListReturn {
+export interface IUseRequisitionApproversListReturn {
 	fields: Record<'id', string>[];
 	approversCount: number;
 }

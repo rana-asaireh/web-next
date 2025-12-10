@@ -1,8 +1,8 @@
 import {useEffect} from 'react';
 import {useFieldArray, useFormContext, useWatch} from 'react-hook-form';
-import {IUseJobVacancyRequisitionApproversListReturn} from '@settings/_lib/models/job-vacancy-requisition.interface';
+import {IUseRequisitionApproversListReturn} from '@settings/_lib/models/job-vacancy-requisition.interface';
 
-export const useRequisitionApproversList = (): IUseJobVacancyRequisitionApproversListReturn => {
+export const useRequisitionApproversList = (): IUseRequisitionApproversListReturn => {
 	const {control} = useFormContext();
 
 	const {fields, append, remove} = useFieldArray({

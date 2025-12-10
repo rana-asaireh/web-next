@@ -4,7 +4,7 @@ import {REQUISITION_SETTINGS_STRUCTURE_TYPE} from '@settings/_lib/constants/cons
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {IKbModalSchema, TypeModal} from '@bloovo/web-core/ui';
-import {RequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
+import {RequisitionStructureType} from '@settings/_lib/models/requisition.type';
 import {
 	IUseOfferRequisitionClick,
 	IUseOfferRequisitionClickReturn

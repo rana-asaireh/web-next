@@ -42,6 +42,10 @@ export const useOfferRequisitionAutoApproval = ({
 	useEffect(() => {
 		if (isLoading) return;
 
+		if (autoApprovalToggleValue === undefined || autoApprovalDaysNumber === undefined) {
+			return;
+		}
+
 		// Update schema (no API logic inside)
 		setSchema((prev) => {
 			const updated = [...prev];
@@ -49,10 +53,6 @@ export const useOfferRequisitionAutoApproval = ({
 
 			return updated;
 		});
-
-		if (autoApprovalToggleValue === undefined || autoApprovalDaysNumber === undefined) {
-			return;
-		}
 
 		// Protect from initial load automatically using PURE comparison
 		const approvalChanged = autoApprovalToggleValue !== auto_approve;

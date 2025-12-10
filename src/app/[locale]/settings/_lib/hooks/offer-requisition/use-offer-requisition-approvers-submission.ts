@@ -49,8 +49,6 @@ export const useOfferRequisitionApproversSubmission = ({
 				approvers: level.approver_id
 			}));
 
-		const {in_range_org_structure, above_range_org_structure} = offerRequisitionData || {};
-
 		const base: IOfferRequisition = {
 			approvers_first: isApproverFirst,
 			in_range_final_approvers: [],
@@ -59,17 +57,14 @@ export const useOfferRequisitionApproversSubmission = ({
 			above_range_org_structure: true
 		};
 
-		if (inRange) {
-			base.in_range_org_structure = isOrgStructureType;
-			base.in_range_final_approvers = submittedLevels;
-			base.above_range_org_structure = above_range_org_structure ?? false;
-			base.above_range_final_approvers = [];
-		} else {
-			base.above_range_org_structure = isOrgStructureType;
-			base.above_range_final_approvers = submittedLevels;
-			base.in_range_org_structure = in_range_org_structure ?? false;
-			base.in_range_final_approvers = [];
-		}
+		const rangeKey = inRange ? 'in_range' : 'above_range';
+		const oppositeRangeKey = inRange ? 'above_range' : 'in_range';
+
+		base[`${rangeKey}_org_structure`] = isOrgStructureType;
+		base[`${rangeKey}_final_approvers`] = submittedLevels;
+		base[`${oppositeRangeKey}_org_structure`] = offerRequisitionData?.[`${oppositeRangeKey}_org_structure`] ?? true;
+		base[`${oppositeRangeKey}_final_approvers`] =
+			offerRequisitionData?.[`${oppositeRangeKey}_final_approvers`] ?? [];
 
 		return {
 			...base,

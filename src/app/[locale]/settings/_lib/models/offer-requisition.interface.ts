@@ -1,18 +1,18 @@
 import {IKbModalSchema} from '@bloovo/web-core/ui';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {RequisitionStructureType} from './job-vacancy-requisition.type';
+import {RequisitionStructureType} from './requisition.type';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {OfferRequisitionActions, OfferRequisitionApprovers} from './offer-requisition.type';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 
 export interface IOfferRequisition {
-	in_range_org_structure: boolean;
-	above_range_org_structure: boolean;
-	approvers_first: boolean;
-	above_range_final_approvers: {
+	in_range_org_structure?: boolean;
+	above_range_org_structure?: boolean;
+	approvers_first?: boolean;
+	above_range_final_approvers?: {
 		approvers: IAdminUserData[];
 	}[];
-	in_range_final_approvers: {
+	in_range_final_approvers?: {
 		approvers: IAdminUserData[];
 	}[];
 	auto_approve?: boolean;
@@ -78,7 +78,7 @@ export interface IUseOfferRequisitionApproversActionsReturn {
 		withSuccessToast
 	}: {
 		actionType: OfferRequisitionActions;
-		formValue: unknown;
+		formValue: IOfferRequisition | undefined;
 		shouldRedirect?: boolean;
 		withSuccessToast?: boolean;
 	}) => Promise<void>;

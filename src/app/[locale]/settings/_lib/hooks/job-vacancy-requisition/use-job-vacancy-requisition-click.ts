@@ -8,7 +8,7 @@ import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUseJobVacancyRequisitionModal} from '@settings/_lib/models/job-vacancy-requisition.interface';
 import {JOB_VACANCY_REQUISITION_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {RequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
+import {RequisitionStructureType} from '@settings/_lib/models/requisition.type';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {IconUser, IconUserScreen, IconUserQuestion, IconUserPlus} from '@tabler/icons-react';
-import {RequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
+import {RequisitionStructureType} from '@settings/_lib/models/requisition.type';
 
 export const COMMON_DROPDOWN_FIELDS = {
 	SECTORS: 'sectors',

@@ -9,7 +9,10 @@ import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {OfferRequisitionActions} from '@settings/_lib/models/offer-requisition.type';
-import {IUseOfferRequisitionApproversActionsReturn} from '@settings/_lib/models/offer-requisition.interface';
+import {
+	IOfferRequisition,
+	IUseOfferRequisitionApproversActionsReturn
+} from '@settings/_lib/models/offer-requisition.interface';
 
 export const useOfferRequisitionActions = ({
 	closeModal
@@ -26,28 +29,28 @@ export const useOfferRequisitionActions = ({
 	 * Payloads MUST be pre-built before calling onSubmit.
 	 */
 	const actions = {
-		update_approvers: async (payload: unknown) => {
+		update_approvers: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});
 		},
 
-		update_auto_approval: async (payload: unknown) => {
+		update_auto_approval: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});
 		},
 
-		update_structure: async (payload: unknown) => {
+		update_structure: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});
 		},
 
-		update_priority: async (payload: unknown) => {
+		update_priority: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
@@ -80,7 +83,7 @@ export const useOfferRequisitionActions = ({
 		withSuccessToast = true
 	}: {
 		actionType: OfferRequisitionActions;
-		formValue: unknown;
+		formValue: IOfferRequisition | undefined;
 		shouldRedirect?: boolean;
 		withSuccessToast?: boolean;
 	}) => {
