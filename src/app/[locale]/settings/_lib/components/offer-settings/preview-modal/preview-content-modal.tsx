@@ -3,6 +3,7 @@ import {Box, Text} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {useTranslations} from 'next-intl';
+import {KbSafeHtml} from '@bloovo/web-core/ui';
 
 export const PreviewContentModal = ({
 	previewContent = '',
@@ -36,7 +37,7 @@ export const PreviewContentModal = ({
 				<Text ta="center" size="md" fz="md" c="black" fw={500}>
 					{previewDocName}
 				</Text>
-				<Box dangerouslySetInnerHTML={{__html: previewContent}}></Box>
+				<KbSafeHtml html={previewContent} />
 			</Box>
 		</KbModal>
 	);
