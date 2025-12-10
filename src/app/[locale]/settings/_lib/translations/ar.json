@@ -1274,6 +1274,11 @@
 		"layout_restore_success_message":"تم استرجاع تخطيط الاستبيان بنجاح",
 		"survey_layout_updated_successfully":"تم تعديل تخطيط الاستبيان بنجاح",
 		"survey_layout_created_successfully":"تم انشاء تخطيط الاستبيان بنجاح",
-		"survey_layout_preview_button":"معاينة"
+		"survey_layout_preview_button":"معاينة",
+		"survey_theme_preview_modal_title":"نموذج الاستبيان",
+		"rating_scale": "مقياس التصنيف",
+		"question": "السؤال",
+		"comments": "تعليقات",
+		"general_comments_justification":"التعليقات العامة(سبب القبول أو الرفض)"
 	}
 }

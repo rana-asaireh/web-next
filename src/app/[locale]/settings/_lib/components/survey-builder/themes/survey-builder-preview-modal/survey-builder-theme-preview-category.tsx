@@ -1,0 +1,51 @@
+import React from 'react';
+import {Divider, Flex, Stack, Text} from '@mantine/core';
+import {useTranslations} from 'next-intl';
+import {SurveyBuilderThemePreviewQuestion} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-question';
+import {SurveyBuilderThemePreviewComments} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-comments';
+import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
+import {ISurveyBuilderThemePreviewCategoryProps} from '@settings/_lib/models/survey-builder.interface';
+
+export const SurveyBuilderThemePreviewCategory = ({
+	category,
+	isRadio
+}: ISurveyBuilderThemePreviewCategoryProps): React.ReactElement => {
+	const t = useTranslations('survey_builder');
+	const {markingCriteria} = useSurveyBuilderThemeModal();
+
+	return (
+		<Stack gap="md">
+			{/* Category Header */}
+			<Flex align="center" gap="md">
+				<Flex align="center" justify="center">
+					<Text ta="center" size="24px" my="sm" fw={500}>
+						{category.name}
+					</Text>
+				</Flex>
+				<Flex direction="column" gap="xs">
+					{markingCriteria.map((criteria) => (
+						<Text key={criteria.value} size="sm">
+							{criteria.name}
+						</Text>
+					))}
+				</Flex>
+			</Flex>
+
+			{/* Questions in this category */}
+			<Stack gap="sm">
+				{category.criteria?.map((criterion, criterionIndex) => (
+					<SurveyBuilderThemePreviewQuestion
+						key={criterion._id || criterionIndex}
+						criterion={criterion}
+						markingCriteria={markingCriteria}
+						isRadio={isRadio}
+						index={criterionIndex}
+					/>
+				))}
+			</Stack>
+			<SurveyBuilderThemePreviewComments title={t('general_comments_justification')} />
+
+			<Divider />
+		</Stack>
+	);
+};
