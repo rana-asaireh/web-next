@@ -1,4 +1,7 @@
-import {IKbListSecondaryCardActions, KbListSecondaryCardActions as KbListSecondaryCardActionsCore} from '@bloovo/web-core/ui';
+import {
+	IKbListSecondaryCardActions,
+	KbListSecondaryCardActions as KbListSecondaryCardActionsCore
+} from '@bloovo/web-core/ui';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
@@ -18,7 +21,9 @@ export const KbListSecondaryCardActions = ({
 	allowedUserTypes = [],
 	t,
 	...props
-}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {allowedUserTypes?: string[]}): React.ReactElement => {
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const tLabels = useTranslations('core');
 

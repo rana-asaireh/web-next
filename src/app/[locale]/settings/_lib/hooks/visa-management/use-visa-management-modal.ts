@@ -2,7 +2,10 @@
 
 import {useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {IVisaManagementItemGetModel, IVisaManagementModalContextType} from '@settings/_lib/models/visa-management.interface';
+import {
+	IVisaManagementItemGetModel,
+	IVisaManagementModalContextType
+} from '@settings/_lib/models/visa-management.interface';
 
 export const useVisaManagementModal = (): IVisaManagementModalContextType => {
 	const [showViewDetailsModal, {open: openViewDetails, close: closeViewDetails}] = useDisclosure(false);

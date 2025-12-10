@@ -10,7 +10,13 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
-export const AddCriteriaItem = ({appendItem, showTotalPercentMessage, fields, sortingCriteria, isLoading}: ISortingCriteriaItemProps): React.ReactElement => {
+export const AddCriteriaItem = ({
+	appendItem,
+	showTotalPercentMessage,
+	fields,
+	sortingCriteria,
+	isLoading
+}: ISortingCriteriaItemProps): React.ReactElement => {
 	const t = useTranslations('sorting_criteria');
 	const locale = useLocale();
 	const inputSchema = useMemo(
