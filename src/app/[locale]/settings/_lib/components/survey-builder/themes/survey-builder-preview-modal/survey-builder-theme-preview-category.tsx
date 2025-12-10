@@ -5,6 +5,7 @@ import {SurveyBuilderThemePreviewQuestion} from '@settings/_lib/components/surve
 import {SurveyBuilderThemePreviewComments} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-comments';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
 import {ISurveyBuilderThemePreviewCategoryProps} from '@settings/_lib/models/survey-builder-themes.interface';
+import {SURVEY_QUESTION_TYPES} from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
 
 export const SurveyBuilderThemePreviewCategory = ({
 	category,
@@ -13,6 +14,8 @@ export const SurveyBuilderThemePreviewCategory = ({
 	const t = useTranslations('survey_builder');
 	const {markingCriteria} = useSurveyBuilderThemeModal();
 	const {criteria} = category;
+	const onlyYesOrNo = criteria.every((criterion) => criterion.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION);
+	const shouldShowMarkingCriteria = !isRadio && !onlyYesOrNo;
 
 	return (
 		<Stack gap="md">
@@ -23,13 +26,15 @@ export const SurveyBuilderThemePreviewCategory = ({
 						{category.name}
 					</Text>
 				</Flex>
-				<Flex direction="column" gap="xs">
-					{markingCriteria.map((criteria) => (
-						<Text key={criteria.value} size="sm">
-							{criteria.name}
-						</Text>
-					))}
-				</Flex>
+				{shouldShowMarkingCriteria && (
+					<Flex direction="row" gap="xs" justify="space-between">
+						{markingCriteria.map((criteria) => (
+							<Text key={criteria.value} size="sm">
+								{criteria.name}
+							</Text>
+						))}
+					</Flex>
+				)}
 			</Flex>
 
 			{/* Questions in this category */}
