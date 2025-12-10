@@ -10,17 +10,18 @@ import {
 	IVariablesItem
 } from '@settings/_lib/models/dynamic-documents-interface';
 import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
-import {useSearchParams} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useRouteHistory} from '@core-adapter/_lib/hooks/use-route-history';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
 
 export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDynamicDocumentFormReturn => {
 	const t = useTranslations('dynamic_document');
-	const {redirectToPreviousRoute} = useRouteHistory();
+	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const isUpdateMode = !!id;
 	const inputSchema = getDynamicDocumentsSchema({t});
 	const searchParams = useSearchParams();

@@ -8,8 +8,9 @@ import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils
 import {useLocale, useTranslations} from 'next-intl';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useRouteHistory} from '@core-adapter/_lib/hooks/use-route-history';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
+import {useRouter} from 'next/navigation';
 
 export const useSubmitRole = (
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>,
@@ -19,8 +20,9 @@ export const useSubmitRole = (
 	handleFormSubmit: () => void;
 } => {
 	const t = useTranslations('user_roles_settings');
+	const router = useRouter();
 	const locale = useLocale();
-	const {redirectToPreviousRoute} = useRouteHistory();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 
 	const roleActions = ({id}: {id?: string}) => {
 		return {

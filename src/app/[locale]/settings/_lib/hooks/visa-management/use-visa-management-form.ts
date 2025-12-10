@@ -14,9 +14,9 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import dayjs from 'dayjs';
-import {useRouteHistory} from '@core-adapter/_lib/hooks/use-route-history';
+import {useRouter} from 'next/navigation';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -26,11 +26,11 @@ export const useVisaManagementForm = ({
 	onSubmit: (data: IVisaFormData) => Promise<void>;
 } => {
 	const t = useTranslations('visa_management');
+	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const {setErrors, resetErrors} = useError();
-	const {redirectToPreviousRoute} = useRouteHistory();
-
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const visaManagementFormSchema = getVisaManagementFormSchema({t, locale});
 	const todayDate = new Date();
 	const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
