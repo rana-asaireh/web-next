@@ -1,6 +1,6 @@
 import {Box, SimpleGrid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getRequisitionApproverSchema} from '@settings/_lib/utils/job-vacancy-requisition-schema';
+import {getRequisitionApproverSchema} from '@settings/_lib/utils/requisition-schema';
 import {useTranslations} from 'next-intl';
 import {useRequisitionApproversList} from '@settings/_lib/hooks/use-requisition-approvers-list';
 import {ReactNode} from 'react';

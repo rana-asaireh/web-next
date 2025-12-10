@@ -3,7 +3,7 @@ import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {IOfferRequisition, IUseOfferRequisition} from '@settings/_lib/models/offer-requisition.interface';
 import {useSearchParams} from 'next/navigation';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getRequisitionApproversCounterSchema} from '@settings/_lib/utils/job-vacancy-requisition-schema';
+import {getRequisitionApproversCounterSchema} from '@settings/_lib/utils/requisition-schema';
 import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {OfferRequisitionApprovers} from '@settings/_lib/models/offer-requisition.type';
