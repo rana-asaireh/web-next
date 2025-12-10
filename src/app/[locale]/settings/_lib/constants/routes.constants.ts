@@ -1,6 +1,7 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -186,3 +187,22 @@ export const ASSESSMENT_BUILDER_ROUTES = {
 	CREATE: '/settings/assessment-builder/create',
 	UPDATE: '/settings/assessment-builder/update/[id]'
 };
+export const SETTINGS_DYNAMIC_ROUTES = [
+	'/settings/job-templates/edit-job-template/[jobTemplateId]',
+	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	'/settings/roles/update/[id]',
+	'/settings/roles/view/[id]',
+	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
+	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
+	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
+	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE,
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS,
+	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
+	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
+	SETTINGS_ROUTES.USER_ROLES_VIEW,
+	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	ASSESSMENT_BUILDER_ROUTES.UPDATE
+];
