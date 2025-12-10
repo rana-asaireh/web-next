@@ -44,6 +44,7 @@ const InviewsTargetProfilePersonalityItem = ({
 							size={15}
 							thumbSize={30}
 							labelAlwaysOn
+							label={(value) => `${value}%`}
 							onChange={handleValueChange}
 						/>
 					</GridCol>
