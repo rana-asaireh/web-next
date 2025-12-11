@@ -1,4 +1,4 @@
-import {RefObject, useRef} from 'react';
+import {RefObject, useMemo, useRef} from 'react';
 import {useLocale} from 'next-intl';
 import {getFieldTranslation, getStreamableFileUrl, printDomElement} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
@@ -8,6 +8,7 @@ import {
 	IUseSurveyBuilderLayoutPreviewModalReturn
 } from '@settings/_lib/models/survey-builder.interface';
 import {TranslationDetails} from '@bloovo/web-core/ui';
+import {SURVEY_BUILDER_PLACEHOLDERS} from '@settings/_lib/constants/survey-builder.constant';
 
 /**
  * Hook that composes survey layout preview modal data:
@@ -27,55 +28,36 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 		});
 	};
 
-	const localeUpper = locale.toUpperCase();
+	const {companyName, logoUrl} = useMemo(() => {
+		const name = getFieldTranslation({
+			field: settings,
+			locale,
+			translationKey: 'company_name' as keyof TranslationDetails
+		});
 
-	const companyName = getFieldTranslation({
-		field: settings,
-		locale,
-		translationKey: 'company_name' as keyof TranslationDetails
-	});
+		const localeUpper = locale.toUpperCase();
+		const logoId = settings?.logo?.translations?.[localeUpper] || settings?.logo?.logo;
+		const url =
+			logoId && typeof logoId === 'string' && logoId.trim()
+				? getStreamableFileUrl({id: logoId, fileApiConfig: FILE_API_CONFIG})
+				: '';
 
-	let logoUrl = '';
+		return {companyName: name, logoUrl: url};
+	}, [settings, locale]);
 
-	if (settings?.logo) {
-		const logoId = settings.logo.translations?.[localeUpper] || settings.logo.logo;
+	const processedContent = useMemo(() => {
+		if (!content) return '';
 
-		if (typeof logoId === 'string' && logoId.trim().length > 0) {
-			logoUrl = getStreamableFileUrl({
-				id: logoId,
-				fileApiConfig: FILE_API_CONFIG
-			});
-		}
-	}
+		const logoReplacement = logoUrl
+			? `<img src="${logoUrl}" alt="Logo" style="max-height: 60px; max-width: 150px;" />`
+			: SURVEY_BUILDER_PLACEHOLDERS.LOGO;
 
-	let processedContent = '';
-
-	if (content) {
-		let processed = content;
-
-		processed = processed.replace(/\$\{company_name\}/g, companyName || '[Company Name]');
-
-		if (logoUrl) {
-			processed = processed.replace(
-				/\$\{logo\}/g,
-				`<img src="${logoUrl}" alt="Logo" style="max-height: 60px; max-width: 150px;" />`
-			);
-		} else {
-			processed = processed.replace(
-				/\$\{logo\}/g,
-				'<div style="height: 60px; width: 150px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd;">[Logo]</div>'
-			);
-		}
-
-		processed = processed.replace(
-			/\$\{content\}/g,
-			'<div style="padding: 20px; border: 2px dashed #ccc; background: #f9f9f9; text-align: center; color: #666;">[Survey Form Content - Rating Scale, General Comments, etc. will appear here]</div>'
-		);
-
-		processed = processed.replace(/<table>/g, '<table style="display:table;width:100%;border-style:hidden">');
-
-		processedContent = processed;
-	}
+		return content
+			.replace(/\$\{company_name\}/g, companyName || SURVEY_BUILDER_PLACEHOLDERS.COMPANY_NAME)
+			.replace(/\$\{logo\}/g, logoReplacement)
+			.replace(/\$\{content\}/g, SURVEY_BUILDER_PLACEHOLDERS.CONTENT)
+			.replace(/<table>/g, SURVEY_BUILDER_PLACEHOLDERS.TABLE_STYLE);
+	}, [content, companyName, logoUrl]);
 
 	return {
 		processedContent,

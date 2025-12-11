@@ -33,7 +33,6 @@ export const SurveyBuilderLayoutPreviewModal = ({
 					onClose();
 				}
 			}}
-			allowedUserTypes={[]}
 			onCloseModal={onClose}
 			onSubmitClick={handlePrint}
 		>

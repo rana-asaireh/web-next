@@ -5,8 +5,8 @@ import {useSurveyBuilderLayoutsList} from '@settings/_lib/hooks/survey-builder/l
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {SimpleGrid} from '@mantine/core';
 import {ISurveyBuilderLayout} from '@settings/_lib/models/survey-builder.interface';
-import {SurveyBuilderLayoutCard} from './survey-builder-card';
-import SurveyBuilderLayoutsHeaderActions from './survey-builder-layouts-header-actions';
+import {SurveyBuilderLayoutCard} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-card';
+import SurveyBuilderLayoutsHeaderActions from '@settings/_lib/components/survey-builder/layouts/survey-builder-layouts-header-actions';
 
 const SurveyBuilderLayoutsList = (): React.ReactElement => {
 	const {layoutsData, isLoading, error} = useSurveyBuilderLayoutsList();

@@ -15,7 +15,7 @@ export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilde
 	return (
 		<KbListSecondaryCard
 			t={t}
-			title={name || ''}
+			title={name}
 			subTitle={active ? tSettings('active') : tSettings('inactive')}
 			subTitleSchema={{c: active ? 'success' : 'danger'}}
 			item={{
@@ -27,8 +27,6 @@ export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilde
 				canDeleted: !deleted,
 				canRestore: !!deleted
 			}}
-			key={_id}
-			allowedUserTypes={[]}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}
 			requiredPermissions={{

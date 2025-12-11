@@ -115,7 +115,7 @@ export const useSurveyBuilderLayoutForm = ({
 		onSubmit,
 		inputSchema,
 		isSubmitLoading,
-		selectedLayout: selectedLayout || undefined,
+		selectedLayout,
 		title,
 		submitLabel
 	};

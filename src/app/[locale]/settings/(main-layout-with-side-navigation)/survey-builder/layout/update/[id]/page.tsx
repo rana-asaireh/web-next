@@ -1,13 +1,13 @@
 'use client';
 
-import React, {use} from 'react';
+import React from 'react';
+import {useParams} from 'next/navigation';
 import {SurveyBuilderLayoutSubmitForm} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-submit-form';
 
-const SurveyLayoutUpdatePage = (props: {params: Promise<{id: string}>}): React.ReactElement => {
-	const params = use(props.params);
-	const id = params.id;
+const SurveyLayoutUpdatePage = (): React.ReactElement => {
+	const {id} = useParams();
 
-	return <SurveyBuilderLayoutSubmitForm id={id} />;
+	return <SurveyBuilderLayoutSubmitForm id={id as string} />;
 };
 
 export default SurveyLayoutUpdatePage;

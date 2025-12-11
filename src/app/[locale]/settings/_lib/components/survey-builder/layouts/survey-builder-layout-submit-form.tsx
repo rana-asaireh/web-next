@@ -1,3 +1,5 @@
+'use client';
+
 import React, {useEffect} from 'react';
 import {Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
@@ -36,7 +38,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 				active
 			});
 		}
-	}, [selectedLayout, methods]);
+	}, [selectedLayout]);
 
 	return (
 		<Flex direction="column">
