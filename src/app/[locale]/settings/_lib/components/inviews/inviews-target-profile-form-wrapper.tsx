@@ -96,6 +96,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 						? t('update_targeted_profile')
 						: t('create_targeted_profile')
 				}
+				withBack={true}
 			/>
 
 			<Card p={0}>
