@@ -13,7 +13,15 @@ import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-d
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
-	const {isLoading, handleDeleteConfirm, handleEdit, dynamicDocumentsRequiredPermissions, documentsData, handleCreateDoc} = useDynamicDocuments();
+	const {
+		isLoading,
+		handleDeleteConfirm,
+		handleEdit,
+		dynamicDocumentsRequiredPermissions,
+		documentsData,
+		handleCreateDoc,
+		documentsError
+	} = useDynamicDocuments();
 
 	const locale = useLocale();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
@@ -27,6 +35,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			headerSecondaryChildren={<DynamicDocumentsHeaderActions handleCreateDoc={handleCreateDoc} />}
 			searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			error={documentsError}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{documents?.map((doc: IDynamicDocument) => (

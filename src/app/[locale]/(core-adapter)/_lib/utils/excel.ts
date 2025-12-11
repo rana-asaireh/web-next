@@ -9,16 +9,10 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
  * @param options.cell - The cell value, which can be a string or an object with a 'text' property.
  * @returns The extracted text value, or undefined if the cell is empty.
  */
-export const getExcelCellTextValue = ({
-	cell
-}: {
-	cell: unknown;
-}): string | undefined => {
+export const getExcelCellTextValue = ({cell}: {cell: unknown}): string | undefined => {
 	if (!cell) return;
 
-	return typeof cell === 'object' &&
-		cell &&
-		'text' in (cell as Record<string, string | number | boolean>)
+	return typeof cell === 'object' && cell && 'text' in (cell as Record<string, string | number | boolean>)
 		? ((cell as Record<string, string | number | boolean>)?.text as string)
 		: (cell as string);
 };
@@ -35,15 +29,9 @@ export const getExcelCellTextValue = ({
  * splitExcelCellTextValues({ input: 'value1, value2, value3' })
  * // Returns: ['value1', 'value2', 'value3']
  */
-export const splitExcelCellTextValues = ({
-	input
-}: {
-	input: unknown;
-}): string[] | undefined => {
+export const splitExcelCellTextValues = ({input}: {input: unknown}): string[] | undefined => {
 	const rawInput =
-		typeof input === 'object' &&
-		input &&
-		'text' in (input as Record<string, unknown>)
+		typeof input === 'object' && input && 'text' in (input as Record<string, unknown>)
 			? ((input as Record<string, unknown>)?.text as string)
 			: (input as string | undefined);
 	if (!rawInput) return;
@@ -63,11 +51,7 @@ export const splitExcelCellTextValues = ({
  * @param options.input - Either a File object or a string file ID.
  * @returns A Promise that resolves to the ArrayBuffer representation of the file.
  */
-export const getArrayBufferFromInput = async ({
-	input
-}: {
-	input: File | string;
-}): Promise<ArrayBuffer> => {
+export const getArrayBufferFromInput = async ({input}: {input: File | string}): Promise<ArrayBuffer> => {
 	if (typeof input === 'string') {
 		const url = getStreamableFileUrl({
 			id: input,
@@ -93,15 +77,8 @@ export const getArrayBufferFromInput = async ({
  * // Returns: { name: 'John' }
  */
 export const getCleanRawPayload = (data: unknown): unknown => {
-	return Object.entries(data as Record<string, unknown>).reduce<
-		Record<string, unknown>
-	>((acc, [key, value]) => {
-		if (
-			value !== undefined &&
-			value !== null &&
-			!(Array.isArray(value) && value.length === 0) &&
-			value !== ''
-		) {
+	return Object.entries(data as Record<string, unknown>).reduce<Record<string, unknown>>((acc, [key, value]) => {
+		if (value !== undefined && value !== null && !(Array.isArray(value) && value.length === 0) && value !== '') {
 			acc[key as keyof unknown] = value;
 		}
 

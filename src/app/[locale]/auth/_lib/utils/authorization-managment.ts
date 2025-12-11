@@ -31,7 +31,13 @@ export const logout = async (): Promise<void> => {
 	location.href = ANGULAR_ROUTES.AUTH;
 };
 
-export const isAuthenticatedUser = ({accessToken, refreshToken}: {accessToken?: string; refreshToken?: string}): boolean => {
+export const isAuthenticatedUser = ({
+	accessToken,
+	refreshToken
+}: {
+	accessToken?: string;
+	refreshToken?: string;
+}): boolean => {
 	return !!accessToken && !!refreshToken;
 };
 

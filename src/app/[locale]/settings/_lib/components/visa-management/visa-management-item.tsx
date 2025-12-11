@@ -45,7 +45,12 @@ const VisaManagementItem = ({visaItem}: IVisaManagementItemProps): React.ReactNo
 			</Flex>
 
 			{showViewDetailsModal && selectedVisa && (
-				<VisaDetailsModal opened={showViewDetailsModal} onClose={closeViewDetailsModal} visaItem={selectedVisa} setOpened={() => openViewDetailsModal(selectedVisa)} />
+				<VisaDetailsModal
+					opened={showViewDetailsModal}
+					onClose={closeViewDetailsModal}
+					visaItem={selectedVisa}
+					setOpened={() => openViewDetailsModal(selectedVisa)}
+				/>
 			)}
 		</KbListPrimaryCard>
 	);

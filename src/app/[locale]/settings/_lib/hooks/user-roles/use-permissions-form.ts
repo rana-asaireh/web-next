@@ -76,7 +76,9 @@ export const usePermissionsForm = (props?: {id?: string}): IUsePermissionsForm =
 		if (!role) return;
 		form.reset({
 			name: role.name,
-			permissions: role.permissions?.map((permission) => (typeof permission === 'string' ? permission : permission._id))
+			permissions: role.permissions?.map((permission) =>
+				typeof permission === 'string' ? permission : permission._id
+			)
 		});
 	}, [form, role]);
 
