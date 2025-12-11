@@ -25,6 +25,7 @@ export const useTargetProfileTypes = ({
 	isLoading: boolean;
 	selectedTypeKey: string;
 	visibleFields: string[];
+	selectedTypeId: string;
 	handleSelectedTargetProfileType: ({value}: {value: string}) => void;
 } => {
 	const locale = useLocale();
@@ -34,6 +35,7 @@ export const useTargetProfileTypes = ({
 
 	const [selectedTypeKey, setSelectedTypeKey] =
 		useState<string>('PROFESSIONALS');
+	const [selectedTypeId, setSelectedTypeId] = useState<string>('');
 
 	useEffect(() => {
 		const matchedTargetProfileType = data?.docs?.find(
@@ -42,6 +44,7 @@ export const useTargetProfileTypes = ({
 		if (matchedTargetProfileType?.key) {
 			setSelectedTypeKey(matchedTargetProfileType.key);
 		}
+		setSelectedTypeId(initialTypeId || '');
 	}, [data, initialTypeId]);
 
 	const formatTypesAsOptions = useCallback(
@@ -64,6 +67,7 @@ export const useTargetProfileTypes = ({
 			if (!data?.docs?.length) return;
 			const selectedType = data.docs.find((item) => item._id === value);
 			setSelectedTypeKey(selectedType?.key || 'PROFESSIONALS');
+			setSelectedTypeId(selectedType?._id || '');
 		},
 		[data]
 	);
@@ -87,6 +91,7 @@ export const useTargetProfileTypes = ({
 		isLoading,
 		selectedTypeKey,
 		visibleFields,
+		selectedTypeId,
 		handleSelectedTargetProfileType
 	};
 };
