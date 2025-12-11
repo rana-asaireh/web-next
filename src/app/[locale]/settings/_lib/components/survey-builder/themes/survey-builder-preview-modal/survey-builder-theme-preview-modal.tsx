@@ -8,6 +8,7 @@ import {SurveyBuilderThemePreviewCategory} from '@settings/_lib/components/surve
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderThemePreviewComments} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-comments';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
+import {KbSafeCSS} from '@bloovo/web-core/ui';
 
 export const SurveyBuilderThemePreviewModal = ({
 	opened,
@@ -42,7 +43,7 @@ export const SurveyBuilderThemePreviewModal = ({
 		>
 			<Box ref={surveyContentRef} id="survey" className="standard-evaluation-form" px={{base: 'sm', md: 'xl'}}>
 				{/* Apply theme CSS - Theme may set background color (e.g., green for Green Theme) */}
-				{themeContent && <style dangerouslySetInnerHTML={{__html: themeContent}} />}
+				{themeContent && <KbSafeCSS css={themeContent} />}
 				{/* form UI */}
 				<Flex direction="column" align="center">
 					<Stack gap="md" w="100%">
