@@ -128,15 +128,18 @@ const useInviewsTargetProfilesActions = ({
 				return;
 
 			let values: Record<string, number> = {};
+			const isSameTargetProfileType =
+				targetProfileData?.target_profile_type === selectedProfileType;
 
 			if (
+				isSameTargetProfileType &&
 				targetProfileData?.items &&
 				!!Object.keys(targetProfileData.items).length
 			) {
 				values = loadExistingProfileValues(targetProfileData.items);
 			} else if (
 				IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
-					type: selectedProfileType as string
+					type: selectedProfileType!
 				})
 			) {
 				values = loadMilitaryDefaults();
