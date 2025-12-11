@@ -79,7 +79,10 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 
 	return (
 		<Stack gap={0}>
-			<KbBackWithTitle title={targetProfileData ? t('update_targeted_profile') : t('create_targeted_profile')} />
+			<KbBackWithTitle
+				title={targetProfileData ? t('update_targeted_profile') : t('create_targeted_profile')}
+				withBack={true}
+			/>
 
 			<Card p={0}>
 				<FormProvider {...methods}>
