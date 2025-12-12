@@ -30,9 +30,49 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 	const locale = useLocale();
 	const previewContentRef = useRef<HTMLDivElement | null>(null);
 	const handlePrint = () => {
-		printDomElement({
-			element: previewContentRef.current
-		});
+		// Create a style element with print media query to force background colors
+		const printColorAdjustId = 'survey-print-color-adjust';
+		let printColorAdjustStyle = document.getElementById(printColorAdjustId) as HTMLStyleElement;
+
+		if (!printColorAdjustStyle) {
+			printColorAdjustStyle = document.createElement('style');
+			printColorAdjustStyle.id = printColorAdjustId;
+			printColorAdjustStyle.setAttribute('media', 'print');
+			printColorAdjustStyle.textContent = `
+				@media print {
+					* {
+						-webkit-print-color-adjust: exact !important;
+						print-color-adjust: exact !important;
+						color-adjust: exact !important;
+					}
+				}
+			`;
+			document.head.appendChild(printColorAdjustStyle);
+		}
+
+		// Inject theme CSS into document head before printing to ensure it's available
+		if (effectiveThemeContent) {
+			const styleElement = document.createElement('style');
+			styleElement.textContent = effectiveThemeContent;
+			styleElement.id = 'survey-builder-print-styles';
+			document.head.appendChild(styleElement);
+
+			printDomElement({
+				element: previewContentRef.current
+			});
+
+			// Clean up: remove the injected style after a delay to ensure print dialog has opened
+			setTimeout(() => {
+				const injectedStyle = document.getElementById('survey-builder-print-styles');
+				if (injectedStyle) {
+					injectedStyle.remove();
+				}
+			}, 1000);
+		} else {
+			printDomElement({
+				element: previewContentRef.current
+			});
+		}
 	};
 
 	const {companyName, logoUrl} = useMemo(() => {
@@ -70,7 +110,7 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 			? `<img src="${logoUrl}" alt="Logo" style="max-height: 60px; max-width: 150px;" />`
 			: SURVEY_BUILDER_PLACEHOLDERS.LOGO;
 
-		// Generate the rating scale and comments section HTML with scoped theme CSS
+		// Generate the rating scale and comments section HTML with theme CSS
 		const themeStyleTag = effectiveThemeContent ? `<style>${effectiveThemeContent}</style>` : '';
 
 		const ratingScaleSection = `
