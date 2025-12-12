@@ -41,14 +41,13 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const {
 		targetProfileTypesOptions,
 		selectedTypeKey,
-		selectedTypeId,
 		visibleFields,
 		handleSelectedTargetProfileType
 	} = useTargetProfileTypes({
 		initialTypeId: targetProfileData?.target_profile_type as string
 	});
 
-	const {methods, allSchemas, targetProfileFormSchema} =
+	const {methods, allSchemas, targetProfileFormSchema, selectedProfileType} =
 		useInviewsTargetProfilesForm({
 			t,
 			targetProfileData,
@@ -68,7 +67,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	} = useInviewsTargetProfilesActions({
 		selectedProfileType: selectedTypeKey,
 		targetProfileData,
-		selectedTypeId
+		selectedTypeId: selectedProfileType
 	});
 
 	useInviewsTargetProfilesSync({methods, personalityValues});
