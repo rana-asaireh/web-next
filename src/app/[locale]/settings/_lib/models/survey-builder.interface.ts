@@ -58,14 +58,28 @@ export interface ISurveyBuilderLayoutPreviewModalProps {
 	opened: boolean;
 	onClose: () => void;
 	content: string;
+	themeContent?: string;
 }
 
 export interface IUseSurveyBuilderLayoutPreviewModalOptions {
 	content: string;
+	themeContent?: string;
+	ratingScaleTitle?: string;
+	commentsTitle?: string;
 }
 
 export interface IUseSurveyBuilderLayoutPreviewModalReturn {
 	processedContent: string;
 	previewContentRef: React.RefObject<HTMLDivElement>;
 	handlePrint: () => void;
+	effectiveThemeContent?: string;
+}
+
+export interface ISurveyTheme {
+	_id: string;
+	name: string;
+	content: string;
+	active: boolean;
+	created_at: string;
+	updated_at: string;
 }

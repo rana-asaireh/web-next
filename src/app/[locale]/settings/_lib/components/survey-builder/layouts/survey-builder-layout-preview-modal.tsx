@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {ScrollArea} from '@mantine/core';
+import {Box, ScrollArea} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbSafeHtml} from '@bloovo/web-core/ui';
 import {useSurveyBuilderLayoutPreviewModal} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-preview-modal';
@@ -11,17 +11,21 @@ import {useTranslations} from 'next-intl';
 export const SurveyBuilderLayoutPreviewModal = ({
 	opened,
 	onClose,
-	content
+	content,
+	themeContent
 }: ISurveyBuilderLayoutPreviewModalProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const {handlePrint, previewContentRef, processedContent} = useSurveyBuilderLayoutPreviewModal({
-		content
+		content,
+		themeContent,
+		ratingScaleTitle: t('rating_scale'),
+		commentsTitle: t('general_comments_justification')
 	});
 
 	return (
 		<KbModal
 			modalSchema={{
-				title: t('layout_survey_layout_theme'),
+				title: t('layout_survey_layout_modal_title'),
 				size: 'xl',
 				closeIcon: true,
 				type: 'submit',
@@ -37,7 +41,9 @@ export const SurveyBuilderLayoutPreviewModal = ({
 			onSubmitClick={handlePrint}
 		>
 			<ScrollArea h="70vh">
-				<KbSafeHtml html={processedContent} ref={previewContentRef} />
+				<Box px={{base: 'sm', md: 'xl'}}>
+					<KbSafeHtml html={processedContent} ref={previewContentRef} />
+				</Box>
 			</ScrollArea>
 		</KbModal>
 	);

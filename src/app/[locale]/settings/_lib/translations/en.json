@@ -1216,6 +1216,9 @@
 		"layout_restore_success_message":"Survey layout restored successfully",
 		"survey_layout_updated_successfully":"Survey layout updated successfully",
 		"survey_layout_created_successfully":"Survey layout created successfully",
-		"preview":"Preview"
+		"preview":"Preview",
+		"general_comments_justification":"General Comments(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
+		"rating_scale": "Rating Scale",
+		"layout_survey_layout_modal_title":"Survey Form"
 	}
 }
