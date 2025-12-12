@@ -113,7 +113,9 @@ export const LOOKUP_LINKS = {
 	COMPANIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/companies?type=${lookupType}}`,
 	REJECTION_REASONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}}`
+		`${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}}`,
+	NOTICE_PERIODS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`/notice-periods?type=${lookupType}&sort=${lookupType}:asc`
 };
 
 export const SETTINGS_LOOKUPS_API_LINKS = {

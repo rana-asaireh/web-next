@@ -43,8 +43,7 @@ export const useHiringProgramForm = ({
 			internal_hiring: '',
 			stage_template: '',
 			matching_formula: []
-		},
-		shouldUnregister: true
+		}
 	});
 
 	// Prepare payload for API

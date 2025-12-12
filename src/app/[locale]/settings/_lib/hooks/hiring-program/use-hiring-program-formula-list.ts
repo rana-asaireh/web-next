@@ -1,5 +1,4 @@
-import {useCallback} from 'react';
-import {useFieldArray, useFormContext} from 'react-hook-form';
+import {useFieldArray} from 'react-hook-form';
 import {
 	IHiringProgramFormData,
 	IJobseekerFieldsList,
@@ -17,19 +16,15 @@ import {JOBSEEKER_FORM_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
  * - Add/remove formula operations
  */
 export const useHiringProgramFormulaList = (): IUseHiringProgramFormulaListReturn => {
-	const {control} = useFormContext<IHiringProgramFormData>();
 	const {data, isLoading: isLoadingJobseekerFields} = useKbFetch<IJobseekerFieldsList>({
 		url: JOBSEEKER_FORM_FIELDS_API_LINKS.GET_ALL
 	});
 	const jobseekerFields = data?.docs || [];
 	const {fields, append, remove} = useFieldArray<IHiringProgramFormData>({
-		control,
 		name: 'matching_formula'
 	});
 
-	const handleAddFormula = useCallback((): void => {
-		append({...DEFAULT_MATCHING_FORMULA});
-	}, [append]);
+	const handleAddFormula = () => append({...DEFAULT_MATCHING_FORMULA});
 
 	return {
 		formulaFields: fields,

@@ -7,7 +7,9 @@ import {SALARY_SCALE_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IStageTemplate, ISalaryScaleLevel} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {INTERNAL_HIRING_OPTIONS, JOB_POST_DROPDOWN_OPTIONS} from '@settings/_lib/constants/hiring-program.constants';
-import {MatchingFormulaItemPath} from '../../models/hiring-program/hiring-program.type';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
+import {IElasticSearchResponse} from '@core-adapter/_lib/model/fetch.interface';
+import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 
 // ============================================
 // Form Schemas
@@ -178,6 +180,7 @@ export const getFormulaComparisonValuesSchema = ({
 	options,
 	isCreatable,
 	dropdownConfig,
+	isNoticePeriodsType,
 	optionsTransformer
 }: {
 	t: ITranslateFunction;
@@ -185,6 +188,7 @@ export const getFormulaComparisonValuesSchema = ({
 	options?: IKbOption[];
 	isCreatable: boolean;
 	dropdownConfig?: {api: string};
+	isNoticePeriodsType?: boolean;
 	optionsTransformer?: ({data}: IKbOptionsCallBackParams) => IKbOption[];
 }): InputSchema => ({
 	name: `${namePrefix}.value`,
@@ -197,7 +201,16 @@ export const getFormulaComparisonValuesSchema = ({
 	size: 'md',
 	creatable: isCreatable,
 	validations: [{rule: 'required'}],
-	...(dropdownConfig && {dropdownConfig}),
+	dropdownConfig: {
+		...dropdownConfig,
+		...(isNoticePeriodsType && {
+			paginationCallBack: ({data}) => {
+				const elasticData = data as IElasticSearchResponse<IBaseLookup>;
+
+				return elasticData.hits.hits.map((hit) => ({...hit._source, _id: hit._id}));
+			}
+		})
+	},
 	options: dropdownConfig && optionsTransformer ? optionsTransformer : () => options || []
 });
 

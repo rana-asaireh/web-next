@@ -49,7 +49,7 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 							buttonSchema={{
 								label: t(isUpdateMode ? 'update' : 'submit'),
 								type: 'submit',
-								loading: isSubmittingHiringProgram || form.formState.isSubmitting
+								loading: isSubmittingHiringProgram
 							}}
 						/>
 					</Flex>
