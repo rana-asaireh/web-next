@@ -2,8 +2,8 @@ import {useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IJobseekerField,
-	IUseHiringProgramFormulaIsRelativeReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getIsRelativeSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
@@ -12,7 +12,6 @@ import {
 	isCompositeType,
 	isDateType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
-import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 /**
  * Hook for managing is_relative switch visibility
@@ -37,10 +36,7 @@ import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiri
 export const useHiringProgramFormulaIsRelative = ({
 	namePrefix,
 	jobseekerFields
-}: {
-	namePrefix: MatchingFormulaItemPath;
-	jobseekerFields: IJobseekerField[];
-}): IUseHiringProgramFormulaIsRelativeReturn => {
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 
 	// Watch field and sub_field values
@@ -70,7 +66,7 @@ export const useHiringProgramFormulaIsRelative = ({
 	const isRelativeSchema = getIsRelativeSchema({t, namePrefix});
 
 	return {
-		showIsRelative,
-		isRelativeSchema
+		show: showIsRelative,
+		schema: isRelativeSchema
 	};
 };

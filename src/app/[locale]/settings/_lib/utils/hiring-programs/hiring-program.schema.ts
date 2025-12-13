@@ -90,7 +90,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t(opt.label)
 		})),
 		direction: 'row'
-		});
+	});
 
 	return baseSchema;
 };

@@ -1,12 +1,9 @@
 import {useFormContext, useWatch} from 'react-hook-form';
 import {useDidUpdate} from '@mantine/hooks';
-import {
-	IHiringProgramFormData,
-	IUseHiringProgramFormulaResetProps,
-	IUseHiringProgramFormulaResetReturn
-} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {IHiringProgramFormData} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
+import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 /**
  * Hook for managing field reset cascades in hiring program formula items
@@ -27,29 +24,29 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * | `is_job_level_related` = false | `job_level_mismatch_comparison_order` |
  *
  * @param namePrefix - Name prefix for the formula item (e.g., 'matching_formula.0')
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
- * @param jobseekerFields - List of available jobseeker fields
  * @returns void - This is a side-effect hook
  */
-export const useHiringProgramFormulaReset = ({
-	namePrefix,
-	formulaFieldIndex,
-	jobseekerFields
-}: IUseHiringProgramFormulaResetProps): IUseHiringProgramFormulaResetReturn => {
+export const useHiringProgramFormulaReset = ({namePrefix}: {namePrefix: MatchingFormulaItemPath}): void => {
 	const {getValues, setValue} = useFormContext<IHiringProgramFormData>();
 
 	// Watch all relevant fields for changes
-	const [fieldValue, subFieldValue, relationValue, compareFromJobPostValue, jobpostDropdownValue, isJobLevelRelatedValue] =
-		useWatch({
-			name: [
-				`${namePrefix}.field`,
-				`${namePrefix}.sub_field`,
-				`${namePrefix}.relation`,
-				`${namePrefix}.compare_from_job_post`,
-				`${namePrefix}.jobpost_dropdown`,
-				`${namePrefix}.is_job_level_related`
-			]
-		});
+	const [
+		fieldValue,
+		subFieldValue,
+		relationValue,
+		compareFromJobPostValue,
+		jobpostDropdownValue,
+		isJobLevelRelatedValue
+	] = useWatch({
+		name: [
+			`${namePrefix}.field`,
+			`${namePrefix}.sub_field`,
+			`${namePrefix}.relation`,
+			`${namePrefix}.compare_from_job_post`,
+			`${namePrefix}.jobpost_dropdown`,
+			`${namePrefix}.is_job_level_related`
+		]
+	});
 
 	// Reset Scenario 1: Field Change Reset
 	// When main field changes, reset: sub_field, relation (conditionally), value, comparison_order
@@ -74,7 +71,7 @@ export const useHiringProgramFormulaReset = ({
 	// When sub_field changes, reset: relation (conditionally), value
 	useDidUpdate(() => {
 		// Only reset if sub_field actually changed (not on initial mount)
-		if (!!subFieldValue) {
+		if (subFieldValue) {
 			// Reset relation only if it's not '$hasValue'
 			const currentRelation = getValues(`${namePrefix}.relation`);
 			if (!isHasValueRelation(currentRelation)) {
@@ -101,7 +98,7 @@ export const useHiringProgramFormulaReset = ({
 	// Reset Scenario 4: Compare from Job Post Toggle
 	// When compare_from_job_post changes, reset dependent fields
 	useDidUpdate(() => {
-		if (!!compareFromJobPostValue) {
+		if (compareFromJobPostValue) {
 			// If enabled, reset comparison values (they should be hidden)
 			setValue(`${namePrefix}.value`, []);
 		} else {
@@ -133,7 +130,4 @@ export const useHiringProgramFormulaReset = ({
 			setValue(`${namePrefix}.job_level_mismatch_comparison_order`, undefined);
 		}
 	}, [isJobLevelRelatedValue, namePrefix]);
-
-	// Return void - this is a side-effect hook
-	return {};
 };

@@ -2,8 +2,8 @@ import {useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IUseHiringProgramFormulaIsJobLevelRelatedProps,
-	IUseHiringProgramFormulaIsJobLevelRelatedReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getIsJobLevelRelatedSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
@@ -27,14 +27,12 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * - job_level_mismatch_comparison_order
  *
  * @param namePrefix - Name prefix for the formula item
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @returns showIsJobLevelRelated - Whether to render the switch
  * @returns isJobLevelRelatedSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaIsJobLevelRelated = ({
-	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaIsJobLevelRelatedProps): IUseHiringProgramFormulaIsJobLevelRelatedReturn => {
+	namePrefix
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	// Watch jobpost_dropdown value
 	const [jobpostDropdownValue] = useWatch({
@@ -43,7 +41,6 @@ export const useHiringProgramFormulaIsJobLevelRelated = ({
 
 	// Derive: visibility based on jobpost_dropdown value
 	const showIsJobLevelRelated = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;
-
 
 	// Build: switch schema
 	const isJobLevelRelatedSchema = useMemo(
@@ -56,7 +53,7 @@ export const useHiringProgramFormulaIsJobLevelRelated = ({
 	);
 
 	return {
-		showIsJobLevelRelated,
-		isJobLevelRelatedSchema
+		show: showIsJobLevelRelated,
+		schema: isJobLevelRelatedSchema
 	};
 };

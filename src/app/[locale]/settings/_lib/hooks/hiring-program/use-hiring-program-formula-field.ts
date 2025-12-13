@@ -1,13 +1,11 @@
 import {useMemo} from 'react';
 import {useTranslations} from 'next-intl';
 import {
-	IUseHiringProgramFormulaFieldProps,
-	IUseHiringProgramFormulaFieldReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getCandidateMatchingFormulaFieldSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
-import {
-	formatJobseekerFieldsToKbOptions,
-} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {formatJobseekerFieldsToKbOptions} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for managing the main formula field selection and cascade reset behavior
@@ -35,10 +33,9 @@ import {
  * @returns matchingFormulaFieldSchema - Schema for the field dropdown
  */
 export const useHiringProgramFormulaField = ({
-	namePrefix,
 	formulaFieldIndex,
 	jobseekerFields
-}: IUseHiringProgramFormulaFieldProps): IUseHiringProgramFormulaFieldReturn => {
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 
 	// Memoize field options from jobseekerFields
@@ -58,6 +55,7 @@ export const useHiringProgramFormulaField = ({
 	);
 
 	return {
-		matchingFormulaFieldSchema
+		show: true,
+		schema: matchingFormulaFieldSchema
 	};
 };

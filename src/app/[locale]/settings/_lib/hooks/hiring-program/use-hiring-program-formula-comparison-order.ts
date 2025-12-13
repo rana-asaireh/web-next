@@ -1,10 +1,9 @@
 import {useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IHiringProgramFormData,
-	IUseHiringProgramFormulaComparisonOrderProps,
-	IUseHiringProgramFormulaComparisonOrderReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getComparisonOrderSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
@@ -31,12 +30,9 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * @returns comparisonOrderSchema - Schema for the number input
  */
 export const useHiringProgramFormulaComparisonOrder = ({
-	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaComparisonOrderProps): IUseHiringProgramFormulaComparisonOrderReturn => {
+	namePrefix
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
-	const {formState, unregister} = useFormContext<IHiringProgramFormData>();
-
 	// Watch jobpost_dropdown value
 	const [jobpostDropdownValue] = useWatch({
 		name: [`${namePrefix}.jobpost_dropdown`]
@@ -56,7 +52,7 @@ export const useHiringProgramFormulaComparisonOrder = ({
 	);
 
 	return {
-		showComparisonOrder,
-		comparisonOrderSchema
+		show: showComparisonOrder,
+		schema: comparisonOrderSchema
 	};
 };

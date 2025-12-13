@@ -2,9 +2,8 @@ import {useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IHiringProgramFormData,
-	IUseHiringProgramFormulaCompareJobPostDropdownProps,
-	IUseHiringProgramFormulaCompareJobPostDropdownReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getJobPostDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {findFieldById, isCompositeType} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
@@ -28,26 +27,20 @@ import {findFieldById, isCompositeType} from '@settings/_lib/utils/hiring-progra
  * **Simplified Rule:** `compare_from_job_post === true AND hasValidFieldSelected`
  *
  * @param namePrefix - Name prefix for the formula item
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
  * @returns showCompareJobPostDropdown - Whether to render the dropdown
  * @returns compareJobPostDropdownSchema - Schema for the dropdown input
  */
 export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	namePrefix,
-	formulaFieldIndex,
 	jobseekerFields
-}: IUseHiringProgramFormulaCompareJobPostDropdownProps): IUseHiringProgramFormulaCompareJobPostDropdownReturn => {
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	// const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch field, sub_field, and compare_from_job_post values
 	const [fieldValue, subFieldValue, compareFromJobPost] = useWatch({
-		name: [
-			`${namePrefix}.field`,
-			`${namePrefix}.sub_field`,
-			`${namePrefix}.compare_from_job_post`
-		]
+		name: [`${namePrefix}.field`, `${namePrefix}.sub_field`, `${namePrefix}.compare_from_job_post`]
 	});
 
 	// Derive: visibility based on compare_from_job_post and valid field selection
@@ -73,7 +66,7 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	const compareJobPostDropdownSchema = getJobPostDropdownSchema({t, namePrefix});
 
 	return {
-		showCompareJobPostDropdown,
-		compareJobPostDropdownSchema
+		show: showCompareJobPostDropdown,
+		schema: compareJobPostDropdownSchema
 	};
 };

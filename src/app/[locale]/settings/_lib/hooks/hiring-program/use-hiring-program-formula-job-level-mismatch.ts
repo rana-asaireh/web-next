@@ -2,8 +2,8 @@ import {useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IUseHiringProgramFormulaJobLevelMismatchProps,
-	IUseHiringProgramFormulaJobLevelMismatchReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getJobLevelMismatchOrderSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
@@ -27,14 +27,12 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * - job_level_mismatch_comparison_order
  *
  * @param namePrefix - Name prefix for the formula item
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @returns showJobLevelMismatch - Whether to render the input
  * @returns jobLevelMismatchSchema - Schema for the number input
  */
 export const useHiringProgramFormulaJobLevelMismatch = ({
-	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaJobLevelMismatchProps): IUseHiringProgramFormulaJobLevelMismatchReturn => {
+	namePrefix
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	// const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
@@ -57,7 +55,7 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 	);
 
 	return {
-		showJobLevelMismatch,
-		jobLevelMismatchSchema
+		show: showJobLevelMismatch,
+		schema: jobLevelMismatchSchema
 	};
 };

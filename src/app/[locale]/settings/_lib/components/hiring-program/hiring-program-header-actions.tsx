@@ -6,13 +6,14 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {Box, Flex} from '@mantine/core';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '@settings/_lib/permissions/settings.hiring-program.permissions';
-import {IHiringProgramHeaderActionsProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {HIRING_PROGRAM_API_LINKS} from '@settings/_lib/constants/api';
 
 export const HiringProgramHeaderActions = ({
 	onClickCreateButton
-}: IHiringProgramHeaderActionsProps): React.ReactElement => {
+}: {
+	onClickCreateButton: () => void;
+}): React.ReactElement => {
 	const t = useTranslations('hiring_program');
 	const {isMediumScreen} = useScreen();
 

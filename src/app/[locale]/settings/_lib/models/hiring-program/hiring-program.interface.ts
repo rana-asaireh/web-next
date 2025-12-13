@@ -81,7 +81,6 @@ export interface IHiringProgram {
 	stage_template?: string;
 	deleted: boolean;
 	created_at: string;
-	updated_at: string;
 }
 
 export interface IHiringProgramDetail extends IHiringProgram {
@@ -93,10 +92,6 @@ export interface IHiringProgramList extends IElasticResponse {
 	docs: IHiringProgram[];
 }
 
-export interface IHiringProgramHeaderActionsProps {
-	onClickCreateButton: () => void;
-}
-
 export interface IUseHiringProgramListReturn {
 	hiringProgramListData: IHiringProgramList | undefined;
 	isLoadingHiringProgramList: boolean;
@@ -105,7 +100,13 @@ export interface IUseHiringProgramListReturn {
 
 export interface IUseHiringProgramActionsReturn {
 	hiringProgramActions: ({id}: {id?: string}) => FormActionHandlers;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: keyof FormActionHandlers}) => Promise<void>;
+	onSubmit: ({
+		formValue,
+		actionType
+	}: {
+		formValue: FieldValues;
+		actionType: keyof FormActionHandlers;
+	}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 	onClickDeleteButton: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
@@ -115,10 +116,6 @@ export interface IUseHiringProgramActionsReturn {
 export interface IHiringProgramCardProps {
 	item: IHiringProgram;
 	onClickEdit: ({item}: {item: IKbListCardItem}) => void;
-}
-
-export interface IUseHiringProgramCardActionsParams {
-	item: IHiringProgram;
 }
 
 export interface IUseHiringProgramCardActionsReturn {
@@ -145,11 +142,6 @@ export interface IHiringProgramPayload {
 	matching_formula: IMatchingFormula[];
 }
 
-export interface IUseHiringProgramFormProps {
-	hiringProgramId?: string;
-	initialData?: IHiringProgramDetail;
-}
-
 export interface IUseHiringProgramFormReturn {
 	form: UseFormReturn<IHiringProgramFormData>;
 	isSubmittingHiringProgram: boolean;
@@ -170,23 +162,20 @@ export interface IHiringProgramFormulaItemProps {
 	onRemove: () => void;
 }
 
-export interface IHiringProgramFormulaItemHeaderControlsProps {
-	formulaFieldIndex: number;
-	namePrefix: MatchingFormulaItemPath;
-	jobseekerFields: IJobseekerField[];
-	onRemove: () => void;
+export interface IGenericFormulaHookReturn {
+	show: boolean;
+	schema: InputSchema;
+	inputKey?: string;
 }
 
-export interface IHiringProgramFormulaItemPrimaryInputsProps {
-	formulaFieldIndex: number;
+export interface IUnifiedFormulaHookProps {
 	namePrefix: MatchingFormulaItemPath;
+	formulaFieldIndex: number;
 	jobseekerFields: IJobseekerField[];
 }
 
-export interface IHiringProgramFormulaItemSecondaryInputsProps {
-	formulaFieldIndex: number;
-	namePrefix: MatchingFormulaItemPath;
-	jobseekerFields: IJobseekerField[];
+export interface IGenericFormulaInputProps extends IUnifiedFormulaHookProps {
+	useHook: (props: IUnifiedFormulaHookProps) => IGenericFormulaHookReturn;
 }
 
 export interface IUseHiringProgramFormulaListReturn {
@@ -195,113 +184,4 @@ export interface IUseHiringProgramFormulaListReturn {
 	isLoadingJobseekerFields: boolean;
 	handleAddFormula: () => void;
 	handleRemoveFormula: UseFieldArrayRemove;
-}
-
-export interface IFormulaHookBaseProps {
-	namePrefix: MatchingFormulaItemPath;
-	formulaFieldIndex: number;
-}
-
-export interface IUseHiringProgramFormulaSubFieldProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaSubFieldReturn {
-	showSubField: boolean;
-	subFieldSchema: InputSchema;
-}
-
-export interface IUseHiringProgramFormulaRelationProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaRelationReturn {
-	relationSchema: InputSchema;
-}
-
-export interface IHiringProgramFormulaItemSubFieldInputProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IHiringProgramFormulaItemRelationInputProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaFieldProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaFieldReturn {
-	matchingFormulaFieldSchema: InputSchema;
-}
-
-export interface IHiringProgramFormulaItemFieldInputProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaCompareFromJobPostReturn {
-	showCompareFromJobPost: boolean;
-	compareFromJobPostSchema: InputSchema;
-}
-
-export interface IUseHiringProgramFormulaIsRelativeReturn {
-	showIsRelative: boolean;
-	isRelativeSchema: InputSchema;
-}
-
-export interface IUseHiringProgramFormulaCompareJobPostDropdownProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IUseHiringProgramFormulaCompareJobPostDropdownReturn {
-	showCompareJobPostDropdown: boolean;
-	compareJobPostDropdownSchema: InputSchema;
-}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IUseHiringProgramFormulaSalaryScaleLevelProps extends IFormulaHookBaseProps {}
-
-export interface IUseHiringProgramFormulaSalaryScaleLevelReturn {
-	showSalaryScaleLevel: boolean;
-	salaryScaleLevelSchema: InputSchema;
-}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IUseHiringProgramFormulaComparisonOrderProps extends IFormulaHookBaseProps {}
-
-export interface IUseHiringProgramFormulaComparisonOrderReturn {
-	showComparisonOrder: boolean;
-	comparisonOrderSchema: InputSchema;
-}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IUseHiringProgramFormulaIsJobLevelRelatedProps extends IFormulaHookBaseProps {}
-
-export interface IUseHiringProgramFormulaIsJobLevelRelatedReturn {
-	showIsJobLevelRelated: boolean;
-	isJobLevelRelatedSchema: InputSchema;
-}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IUseHiringProgramFormulaJobLevelMismatchProps extends IFormulaHookBaseProps {}
-
-export interface IUseHiringProgramFormulaJobLevelMismatchReturn {
-	showJobLevelMismatch: boolean;
-	jobLevelMismatchSchema: InputSchema;
-}
-
-export interface IUseHiringProgramFormulaComparisonValuesReturn {
-	showComparisonValues: boolean;
-	comparisonValuesSchema: InputSchema;
-	inputKey: string;
-}
-
-export interface IUseHiringProgramFormulaResetProps extends IFormulaHookBaseProps {
-	jobseekerFields: IJobseekerField[];
-}
-
-export interface IHiringProgramFormulaItemResetProps {
-	formulaFieldIndex: number;
-	namePrefix: MatchingFormulaItemPath;
-	jobseekerFields: IJobseekerField[];
 }

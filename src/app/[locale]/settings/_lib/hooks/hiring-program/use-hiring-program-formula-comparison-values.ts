@@ -5,9 +5,9 @@ import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
 import {
 	IHiringProgramFormData,
-	IJobseekerField,
 	IJobseekerFieldChild,
-	IUseHiringProgramFormulaComparisonValuesReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
@@ -21,7 +21,6 @@ import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {DROPDOWN_VALUES_KEY_TO_LOOKUP_API, LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
-import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 
 /**
@@ -69,10 +68,7 @@ import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 export const useHiringProgramFormulaComparisonValues = ({
 	namePrefix,
 	jobseekerFields
-}: {
-	namePrefix: MatchingFormulaItemPath;
-	jobseekerFields: IJobseekerField[];
-}): IUseHiringProgramFormulaComparisonValuesReturn => {
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	const {formState} = useFormContext<IHiringProgramFormData>();
 	const locale = useLocale();
@@ -206,8 +202,8 @@ export const useHiringProgramFormulaComparisonValues = ({
 	);
 
 	return {
-		showComparisonValues,
-		comparisonValuesSchema,
+		show: showComparisonValues,
+		schema: comparisonValuesSchema,
 		inputKey: effectiveField?.key || ''
 	};
 };

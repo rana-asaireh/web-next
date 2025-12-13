@@ -1,9 +1,11 @@
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {IUseHiringProgramFormulaCompareFromJobPostReturn} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
+} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getCompareFromJobPostSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {isHasValueRelation} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
-import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 
 /**
  * Hook for managing compare from job post switch visibility
@@ -23,9 +25,7 @@ import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiri
  */
 export const useHiringProgramFormulaCompareFromJobPost = ({
 	namePrefix
-}: {
-	namePrefix: MatchingFormulaItemPath;
-}): IUseHiringProgramFormulaCompareFromJobPostReturn => {
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	const [relationValue] = useWatch({
 		name: [`${namePrefix}.relation`]
@@ -37,7 +37,7 @@ export const useHiringProgramFormulaCompareFromJobPost = ({
 	const compareFromJobPostSchema = getCompareFromJobPostSchema({t, namePrefix});
 
 	return {
-		showCompareFromJobPost,
-		compareFromJobPostSchema
+		show: showCompareFromJobPost,
+		schema: compareFromJobPostSchema
 	};
 };

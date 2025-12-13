@@ -2,8 +2,8 @@ import {useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IUseHiringProgramFormulaRelationProps,
-	IUseHiringProgramFormulaRelationReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaRelationDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
@@ -41,15 +41,13 @@ import {
  * | Sub-field changes (composite) | Only if relation !== $hasValue | Always |
  *
  * @param namePrefix - Name prefix for the formula item
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
  * @returns relationSchema - Schema for the relation dropdown
  */
 export const useHiringProgramFormulaRelation = ({
 	namePrefix,
-	formulaFieldIndex,
 	jobseekerFields
-}: IUseHiringProgramFormulaRelationProps): IUseHiringProgramFormulaRelationReturn => {
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	// Watch field and sub_field values
 	const [fieldValue, subFieldValue] = useWatch({
@@ -103,6 +101,7 @@ export const useHiringProgramFormulaRelation = ({
 	);
 
 	return {
-		relationSchema
+		show: true,
+		schema: relationSchema
 	};
 };

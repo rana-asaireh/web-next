@@ -2,8 +2,8 @@ import {useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IUseHiringProgramFormulaSalaryScaleLevelProps,
-	IUseHiringProgramFormulaSalaryScaleLevelReturn
+	IUnifiedFormulaHookProps,
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getSalaryScaleLevelDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
@@ -22,14 +22,12 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  * | Empty/undefined | No |
  *
  * @param namePrefix - Name prefix for the formula item
- * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @returns showSalaryScaleLevel - Whether to render the dropdown
  * @returns salaryScaleLevelSchema - Schema for the dropdown input
  */
 export const useHiringProgramFormulaSalaryScaleLevel = ({
-	namePrefix,
-	formulaFieldIndex
-}: IUseHiringProgramFormulaSalaryScaleLevelProps): IUseHiringProgramFormulaSalaryScaleLevelReturn => {
+	namePrefix
+}: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
 	// Watch jobpost_dropdown value
 	const [jobpostDropdownValue] = useWatch({
@@ -50,7 +48,7 @@ export const useHiringProgramFormulaSalaryScaleLevel = ({
 	);
 
 	return {
-		showSalaryScaleLevel,
-		salaryScaleLevelSchema
+		show: showSalaryScaleLevel,
+		schema: salaryScaleLevelSchema
 	};
 };
