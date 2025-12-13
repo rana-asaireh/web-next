@@ -36,7 +36,7 @@ export const SurveyBuilderLayoutPreviewModal = ({
 				size: 'xl',
 				closeIcon: true,
 				type: 'submit',
-				submitLabel: 'Print'
+				submitLabel: t('print')
 			}}
 			opened={opened}
 			setOpened={(value: boolean) => {

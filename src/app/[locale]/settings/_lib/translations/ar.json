@@ -1227,6 +1227,7 @@
 		"survey_layout_created_successfully":"تم انشاء تخطيط الاستبيان بنجاح",
 		"preview":"معاينة",
 		"rating_scale": "مقياس التصنيف",
-		"layout_survey_layout_modal_title":"نموذج الاستبانة"
+		"layout_survey_layout_modal_title":"نموذج الاستبانة",
+		"print": "طباعة"
 	}
 }

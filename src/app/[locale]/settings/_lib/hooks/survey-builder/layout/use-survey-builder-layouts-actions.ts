@@ -1,19 +1,27 @@
-import {useRouter} from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
-import {IUseSurveyBuilderLayoutsActionsReturn} from '@settings/_lib/models/survey-builder.interface';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {
+	IUseSurveyBuilderLayoutsActionsReturn,
+	ISurveyBuilderLayoutForm
+} from '@settings/_lib/models/survey-builder.interface';
+import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {FieldValues} from 'react-hook-form';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useState} from 'react';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsActionsReturn => {
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const t = useTranslations('survey_builder');
+	const searchParams = useSearchParams();
+
+	const layoutVariables = ['${logo}', '${company_name}', '${content}'];
 
 	const onClickCreateButton = () => {
 		handleRouting({
@@ -24,6 +32,28 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 
 	const surveyBuilderLayoutsActions = ({id}: {id?: string}) => {
 		return {
+			create: async ({name, content, active}: ISurveyBuilderLayoutForm) => {
+				await kbFetch(SURVEY_BUILDER_API_LINKS.CREATE_LAYOUT, {
+					method: 'POST',
+					payload: {
+						name,
+						content,
+						active: !!active,
+						variables: layoutVariables
+					}
+				});
+			},
+			update: async ({name, content, active}: ISurveyBuilderLayoutForm) => {
+				await kbFetch(SURVEY_BUILDER_API_LINKS.UPDATE_LAYOUT(id!), {
+					method: 'PUT',
+					payload: {
+						name,
+						content,
+						active: !!active,
+						variables: layoutVariables
+					}
+				});
+			},
 			delete: async (payload: FieldValues) => {
 				await kbFetch(SURVEY_BUILDER_API_LINKS.DELETE_LAYOUT(id!, false), {
 					method: 'DELETE',
@@ -64,10 +94,54 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 		});
 	};
 
+	const onSubmitLayoutForm = async ({
+		formValue,
+		id,
+		isUpdateMode
+	}: {
+		formValue: ISurveyBuilderLayoutForm;
+		id?: string;
+		isUpdateMode: boolean;
+	}) => {
+		const params = new URLSearchParams(searchParams);
+		const queryString = params.toString();
+		const revalidateLayoutsList = `${SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS}?${queryString}`;
+
+		try {
+			const actions = surveyBuilderLayoutsActions({id});
+			const actionType = isUpdateMode ? 'update' : 'create';
+			await actions[actionType](formValue);
+
+			showSuccessToast({
+				message: isUpdateMode
+					? t('survey_layout_updated_successfully')
+					: t('survey_layout_created_successfully')
+			});
+
+			router.push(
+				getRouteWithLocale({
+					route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
+				})
+			);
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [revalidateLayoutsList],
+				revalidate: true
+			});
+		} catch (error) {
+			showDangerToast({
+				title: (error as Errors)?.message,
+				message: ''
+			});
+			throw error;
+		}
+	};
+
 	return {
 		onClickCreateButton,
 		onClickDeleteButton,
 		onClickEditButton,
+		onSubmitLayoutForm,
+		layoutVariables,
 		isLoading
 	};
 };

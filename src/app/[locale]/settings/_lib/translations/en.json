@@ -1219,6 +1219,7 @@
 		"preview":"Preview",
 		"general_comments_justification":"General Comments(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
 		"rating_scale": "Rating Scale",
-		"layout_survey_layout_modal_title":"Survey Form"
+		"layout_survey_layout_modal_title":"Survey Form",
+		"print": "Print"
 	}
 }

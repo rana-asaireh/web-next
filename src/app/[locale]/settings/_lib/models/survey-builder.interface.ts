@@ -39,6 +39,16 @@ export interface IUseSurveyBuilderLayoutsActionsReturn {
 	onClickCreateButton: () => void;
 	onClickDeleteButton: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
+	onSubmitLayoutForm: ({
+		formValue,
+		id,
+		isUpdateMode
+	}: {
+		formValue: ISurveyBuilderLayoutForm;
+		id?: string;
+		isUpdateMode: boolean;
+	}) => Promise<void>;
+	layoutVariables: string[];
 	isLoading: boolean;
 }
 export interface ISurveyBuilderLayoutSubmitFormProps {
