@@ -132,7 +132,7 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 			</div>
 		`;
 
-		const contentReplacement = `${SURVEY_BUILDER_PLACEHOLDERS.CONTENT}${ratingScaleSection}`;
+		const contentReplacement = `${ratingScaleSection}`;
 
 		return content
 			.replace(/\$\{company_name\}/g, companyName || SURVEY_BUILDER_PLACEHOLDERS.COMPANY_NAME)
