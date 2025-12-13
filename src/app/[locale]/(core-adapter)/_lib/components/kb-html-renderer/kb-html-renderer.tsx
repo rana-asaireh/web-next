@@ -1,9 +1,6 @@
 import React, {FunctionComponent} from 'react';
 import parse, {domToReact} from 'html-react-parser';
-import {
-	checkIfCustomComponent,
-	generateHeadContent
-} from '@core-adapter/_lib/utils/html-renderer';
+import {checkIfCustomComponent, generateHeadContent} from '@core-adapter/_lib/utils/html-renderer';
 
 /**
  * Renders an HTML string into React elements, allowing for the replacement of
@@ -70,17 +67,19 @@ export const KbHtmlRenderer = ({
 					return generateHeadContent({domNode});
 				}
 
+				// Check if the tag is in preDefinedElementsToRender first (for lowercase custom tags like survey-builder-logo)
+				const tagName = domNode.tagName as keyof typeof preDefinedElementsToRender;
+				const PreDefinedComponent = preDefinedElementsToRender?.[tagName];
+
+				if (PreDefinedComponent) {
+					return <PreDefinedComponent {...domNode.attribs} />;
+				}
+
 				if (checkIfCustomComponent({word: domNode.tagName})) {
 					const Component =
-						preDefinedElementsToRender?.[
-							domNode.tagName as keyof typeof preDefinedElementsToRender
-						];
+						preDefinedElementsToRender?.[domNode.tagName as keyof typeof preDefinedElementsToRender];
 
-					return Component ? (
-						<Component {...domNode.attribs} />
-					) : (
-						<div />
-					);
+					return Component ? <Component {...domNode.attribs} /> : <div />;
 				}
 			}
 		}

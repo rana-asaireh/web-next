@@ -83,3 +83,7 @@ export interface ISurveyTheme {
 	created_at: string;
 	updated_at: string;
 }
+
+export interface ISurveyBuilderLogoProps {
+	'data-logo-url'?: string;
+}

@@ -1,7 +1,6 @@
 import {RefObject, useMemo, useRef} from 'react';
 import {useLocale} from 'next-intl';
-import {getFieldTranslation, getStreamableFileUrl, printDomElement} from '@bloovo/web-core/utils';
-import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {getFieldTranslation, printDomElement} from '@bloovo/web-core/utils';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	IUseSurveyBuilderLayoutPreviewModalOptions,
@@ -12,6 +11,7 @@ import {TranslationDetails} from '@bloovo/web-core/ui';
 import {SURVEY_BUILDER_PLACEHOLDERS} from '@settings/_lib/constants/survey-builder.constant';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {getStreamableFileUrlByNextServer} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 
 /**
  * Hook that composes survey layout preview modal data:
@@ -75,24 +75,15 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 		}
 	};
 
-	const {companyName, logoUrl} = useMemo(() => {
-		const name = getFieldTranslation({
+	const companyName = useMemo(() => {
+		return getFieldTranslation({
 			field: settings,
 			locale,
 			translationKey: 'company_name' as keyof TranslationDetails
 		});
-
-		const localeUpper = locale.toUpperCase();
-		const logoId = settings?.logo?.translations?.[localeUpper] || settings?.logo?.logo;
-		const url =
-			logoId && typeof logoId === 'string' && logoId.trim()
-				? getStreamableFileUrl({id: logoId, fileApiConfig: FILE_API_CONFIG})
-				: '';
-
-		return {companyName: name, logoUrl: url};
 	}, [settings, locale]);
 
-	// Fetch active theme if themeContent is not provided (similar to Angular's loadTheme fallback)
+	// Fetch active theme (we need it for themeContent)
 	const shouldFetchTheme = !themeContent;
 	const {data: activeTheme} = useKbFetch<ISurveyTheme>({
 		url: SURVEY_BUILDER_API_LINKS.GET_ACTIVE_THEME,
@@ -104,11 +95,24 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 
 	const effectiveThemeContent = themeContent || activeTheme?.content;
 
+	const logoUrl = useMemo(() => {
+		const localeUpper = locale.toUpperCase();
+		const logoId = settings?.logo?.translations?.[localeUpper] || settings?.logo?.logo;
+
+		if (!logoId || typeof logoId !== 'string' || !logoId.trim()) return '';
+
+		const url = getStreamableFileUrlByNextServer({id: logoId});
+
+		return url;
+	}, [settings, locale]);
+
 	const processedContent = useMemo(() => {
 		if (!content) return '';
-		const logoReplacement = logoUrl
-			? `<img src="${logoUrl}" alt="Logo" style="max-height: 60px; max-width: 150px;" />`
-			: SURVEY_BUILDER_PLACEHOLDERS.LOGO;
+		// Use custom tag that will be replaced with React component for logo with fallback
+		const escapedLogoUrl = logoUrl ? logoUrl.replace(/"/g, '&quot;').replace(/'/g, '&#39;') : '';
+		const logoReplacement = escapedLogoUrl
+			? `<survey-builder-logo data-logo-url="${escapedLogoUrl}"></survey-builder-logo>`
+			: `<survey-builder-logo></survey-builder-logo>`;
 
 		// Generate the rating scale and comments section HTML with theme CSS
 		const themeStyleTag = effectiveThemeContent ? `<style>${effectiveThemeContent}</style>` : '';
