@@ -1,4 +1,5 @@
 import {useMemo} from 'react';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IJobseekerField,
@@ -30,23 +31,22 @@ import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiri
  *
  * @param namePrefix - Name prefix for the formula item
  * @param jobseekerFields - List of available jobseeker fields
- * @param fieldValue - Watched field value from parent
- * @param subFieldValue - Watched sub-field value from parent
  * @returns showIsRelative - Whether to render the switch
  * @returns isRelativeSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaIsRelative = ({
 	namePrefix,
-	jobseekerFields,
-	fieldValue,
-	subFieldValue
+	jobseekerFields
 }: {
 	namePrefix: MatchingFormulaItemPath;
 	jobseekerFields: IJobseekerField[];
-	fieldValue?: string;
-	subFieldValue?: string;
 }): IUseHiringProgramFormulaIsRelativeReturn => {
 	const t = useTranslations('hiring_program');
+
+	// Watch field and sub_field values
+	const [fieldValue, subFieldValue] = useWatch({
+		name: [`${namePrefix}.field`, `${namePrefix}.sub_field`]
+	});
 
 	// Derive: field state and active field type
 	const {showIsRelative} = useMemo(() => {

@@ -90,7 +90,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t(opt.label)
 		})),
 		direction: 'row'
-	});
+		});
 
 	return baseSchema;
 };
@@ -329,7 +329,7 @@ export const getComparisonOrderSchema = ({
 	namePrefix: MatchingFormulaItemPath;
 }): InputSchema => ({
 	name: `${namePrefix}.comparison_order`,
-	inputType: INPUT_TYPE.TEXT,
+	inputType: INPUT_TYPE.NUMBER,
 	label: t('comparison_order'),
 	placeholder: t('enter'),
 	validations: [{rule: 'required'}]

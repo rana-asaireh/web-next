@@ -1,8 +1,7 @@
-import {useEffect, useMemo} from 'react';
-import {useFormContext} from 'react-hook-form';
+import {useMemo} from 'react';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IHiringProgramFormData,
 	IUseHiringProgramFormulaRelationProps,
 	IUseHiringProgramFormulaRelationReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
@@ -14,7 +13,6 @@ import {
 	getRelationOptions,
 	getSubFieldTypeInfo,
 	isCompositeType,
-	isHasValueRelation,
 	shouldShowExtendedRelations
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
@@ -45,22 +43,18 @@ import {
  * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
- * @param fieldValue - Watched field value from parent
- * @param subFieldValue - Watched sub-field value from parent
  * @returns relationSchema - Schema for the relation dropdown
  */
 export const useHiringProgramFormulaRelation = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields,
-	fieldValue,
-	subFieldValue
-}: IUseHiringProgramFormulaRelationProps & {
-	fieldValue?: string;
-	subFieldValue?: string;
-}): IUseHiringProgramFormulaRelationReturn => {
+	jobseekerFields
+}: IUseHiringProgramFormulaRelationProps): IUseHiringProgramFormulaRelationReturn => {
 	const t = useTranslations('hiring_program');
-	const {formState, getValues, setValue} = useFormContext<IHiringProgramFormData>();
+	// Watch field and sub_field values
+	const [fieldValue, subFieldValue] = useWatch({
+		name: [`${namePrefix}.field`, `${namePrefix}.sub_field`]
+	});
 
 	// Derive: field, composite check, and sub-field in one memo
 	const {selectedField, isComposite, selectedSubField} = useMemo(() => {
@@ -107,22 +101,6 @@ export const useHiringProgramFormulaRelation = ({
 			}),
 		[namePrefix, relationOptions]
 	);
-
-	// Reset helper: clears relation (conditionally) and value (always)
-	const resetRelationAndValue = () => {
-		const relationValue = getValues(`${namePrefix}.relation`);
-		if (!isHasValueRelation(relationValue)) {
-			setValue(`${namePrefix}.relation`, ''); // Reset relation only if !== $hasValue
-		}
-		setValue(`${namePrefix}.value`, []); // Always reset comparison values
-	};
-
-	// Reset: when sub-field or field changes (skip initial mount)
-	useEffect(() => {
-		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
-		if (!dirtyFields?.sub_field && !dirtyFields?.field) return;
-		resetRelationAndValue();
-	}, [fieldValue, isComposite, subFieldValue, formulaFieldIndex]);
 
 	return {
 		relationSchema

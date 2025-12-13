@@ -1,5 +1,5 @@
-import {useEffect, useMemo} from 'react';
-import {useFormContext} from 'react-hook-form';
+import {useMemo} from 'react';
+import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IHiringProgramFormData,
@@ -27,29 +27,23 @@ import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.co
  *
  * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
- * @param jobpostDropdownValue - Watched jobpost_dropdown value from parent
  * @returns showComparisonOrder - Whether to render the input
  * @returns comparisonOrderSchema - Schema for the number input
  */
 export const useHiringProgramFormulaComparisonOrder = ({
 	namePrefix,
-	formulaFieldIndex,
-	jobpostDropdownValue
-}: IUseHiringProgramFormulaComparisonOrderProps & {
-	jobpostDropdownValue?: string;
-}): IUseHiringProgramFormulaComparisonOrderReturn => {
+	formulaFieldIndex
+}: IUseHiringProgramFormulaComparisonOrderProps): IUseHiringProgramFormulaComparisonOrderReturn => {
 	const t = useTranslations('hiring_program');
 	const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
+	// Watch jobpost_dropdown value
+	const [jobpostDropdownValue] = useWatch({
+		name: [`${namePrefix}.jobpost_dropdown`]
+	});
+
 	// Derive: visibility based on jobpost_dropdown value (no checkbox dependency)
 	const showComparisonOrder = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;
-
-	// Reset: unregister field when hidden
-	useEffect(() => {
-		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
-		if (!dirtyFields?.jobpost_dropdown || showComparisonOrder) return;
-		unregister(`${namePrefix}.comparison_order`);
-	}, [showComparisonOrder, namePrefix]);
 
 	// Build: input schema
 	const comparisonOrderSchema = useMemo(

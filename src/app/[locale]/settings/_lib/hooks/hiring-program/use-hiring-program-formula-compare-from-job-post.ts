@@ -1,3 +1,4 @@
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {IUseHiringProgramFormulaCompareFromJobPostReturn} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getCompareFromJobPostSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
@@ -17,22 +18,21 @@ import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiri
  * | relation !== $hasValue | Visible |
  *
  * @param namePrefix - Name prefix for the formula item
- * @param relationValue - Watched relation value from parent
  * @returns showCompareFromJobPost - Whether to render the switch
  * @returns compareFromJobPostSchema - Schema for the switch input
  */
 export const useHiringProgramFormulaCompareFromJobPost = ({
-	namePrefix,
-	relationValue
+	namePrefix
 }: {
 	namePrefix: MatchingFormulaItemPath;
-	relationValue?: string;
 }): IUseHiringProgramFormulaCompareFromJobPostReturn => {
 	const t = useTranslations('hiring_program');
+	const [relationValue] = useWatch({
+		name: [`${namePrefix}.relation`]
+	});
 
 	// Scenario: Hidden when relation === '$hasValue'
 	const showCompareFromJobPost = !isHasValueRelation(relationValue);
-
 	// Build switch schema
 	const compareFromJobPostSchema = getCompareFromJobPostSchema({t, namePrefix});
 

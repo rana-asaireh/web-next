@@ -1,8 +1,7 @@
-import {useEffect, useMemo} from 'react';
-import {useFormContext} from 'react-hook-form';
+import {useMemo} from 'react';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
-	IHiringProgramFormData,
 	IUseHiringProgramFormulaSubFieldProps,
 	IUseHiringProgramFormulaSubFieldReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
@@ -37,23 +36,20 @@ import {
  * @param namePrefix - Name prefix for the formula item
  * @param formulaFieldIndex - Index of the formula item in the matching_formula array
  * @param jobseekerFields - List of available jobseeker fields
- * @param fieldValue - Watched field value from parent
- * @param relationValue - Watched relation value from parent
  * @returns showSubField - Whether to render the sub-field input
  * @returns subFieldSchema - Schema for the sub-field dropdown
  */
 export const useHiringProgramFormulaSubField = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields,
-	fieldValue,
-	relationValue
-}: IUseHiringProgramFormulaSubFieldProps & {
-	fieldValue?: string;
-	relationValue?: string;
-}): IUseHiringProgramFormulaSubFieldReturn => {
+	jobseekerFields
+}: IUseHiringProgramFormulaSubFieldProps): IUseHiringProgramFormulaSubFieldReturn => {
 	const t = useTranslations('hiring_program');
-	const {formState, setValue} = useFormContext<IHiringProgramFormData>();
+
+	// Watch field and relation values
+	const [fieldValue, relationValue] = useWatch({
+		name: [`${namePrefix}.field`, `${namePrefix}.relation`]
+	});
 
 	// Find selected field object from ID
 	const selectedField = useMemo(() => findFieldById(jobseekerFields, fieldValue), [jobseekerFields, fieldValue]);
@@ -78,13 +74,6 @@ export const useHiringProgramFormulaSubField = ({
 			}),
 		[namePrefix, subFieldOptions, isSubFieldRequired]
 	);
-
-	// Reset: Clear sub_field when main field changes
-	useEffect(() => {
-		const dirtyFields = formState.dirtyFields?.matching_formula?.[formulaFieldIndex];
-		if (!dirtyFields?.field || !fieldValue) return;
-		setValue(`${namePrefix}.sub_field`, ''); // Reset sub_field
-	}, [fieldValue, namePrefix]);
 
 	return {
 		showSubField,

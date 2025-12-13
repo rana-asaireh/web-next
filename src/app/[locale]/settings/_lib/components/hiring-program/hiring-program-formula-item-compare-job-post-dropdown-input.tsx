@@ -6,25 +6,16 @@ import {useHiringProgramFormulaCompareJobPostDropdown} from '@settings/_lib/hook
 const HiringProgramFormulaItemCompareJobPostDropdownInput = ({
 	namePrefix,
 	formulaFieldIndex,
-	jobseekerFields,
-	fieldValue,
-	subFieldValue,
-	compareFromJobPost
-}: IUseHiringProgramFormulaCompareJobPostDropdownProps & {
-	fieldValue?: string;
-	subFieldValue?: string;
-	compareFromJobPost?: boolean;
-}): React.ReactElement | null => {
-	const {showCompareJobPostDropdown, compareJobPostDropdownSchema} = useHiringProgramFormulaCompareJobPostDropdown({
+	jobseekerFields
+}: IUseHiringProgramFormulaCompareJobPostDropdownProps): React.ReactNode=> {
+	const { showCompareJobPostDropdown, compareJobPostDropdownSchema } = useHiringProgramFormulaCompareJobPostDropdown({
 		namePrefix,
 		formulaFieldIndex,
-		jobseekerFields,
-		fieldValue,
-		subFieldValue,
-		compareFromJobPost
+		jobseekerFields
 	});
 
 	return !showCompareJobPostDropdown ? null : <KbInputsRenderer inputSchema={compareJobPostDropdownSchema} />;
 };
 
 export default memo(HiringProgramFormulaItemCompareJobPostDropdownInput);
+

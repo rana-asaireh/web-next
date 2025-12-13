@@ -226,6 +226,19 @@ export interface IHiringProgramFormulaItemSubFieldInputProps extends IFormulaHoo
 export interface IHiringProgramFormulaItemRelationInputProps extends IFormulaHookBaseProps {
 	jobseekerFields: IJobseekerField[];
 }
+
+export interface IUseHiringProgramFormulaFieldProps extends IFormulaHookBaseProps {
+	jobseekerFields: IJobseekerField[];
+}
+
+export interface IUseHiringProgramFormulaFieldReturn {
+	matchingFormulaFieldSchema: InputSchema;
+}
+
+export interface IHiringProgramFormulaItemFieldInputProps extends IFormulaHookBaseProps {
+	jobseekerFields: IJobseekerField[];
+}
+
 export interface IUseHiringProgramFormulaCompareFromJobPostReturn {
 	showCompareFromJobPost: boolean;
 	compareFromJobPostSchema: InputSchema;
@@ -281,4 +294,14 @@ export interface IUseHiringProgramFormulaComparisonValuesReturn {
 	showComparisonValues: boolean;
 	comparisonValuesSchema: InputSchema;
 	inputKey: string;
+}
+
+export interface IUseHiringProgramFormulaResetProps extends IFormulaHookBaseProps {
+	jobseekerFields: IJobseekerField[];
+}
+
+export interface IHiringProgramFormulaItemResetProps {
+	formulaFieldIndex: number;
+	namePrefix: MatchingFormulaItemPath;
+	jobseekerFields: IJobseekerField[];
 }

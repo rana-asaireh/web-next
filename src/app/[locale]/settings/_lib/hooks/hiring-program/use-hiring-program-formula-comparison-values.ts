@@ -1,4 +1,5 @@
 import {useMemo} from 'react';
+import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations, useLocale} from 'next-intl';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
@@ -17,11 +18,10 @@ import {
 	isHasValueRelation
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
-import {DROPDOWN_VALUES_KEY_TO_LOOKUP_API} from '@settings/_lib/constants/lookups.constant';
+import {DROPDOWN_VALUES_KEY_TO_LOOKUP_API, LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
-import {useFormContext} from 'react-hook-form';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 
 /**
@@ -62,32 +62,30 @@ import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
  *
  * @param namePrefix - Name prefix for the formula item
  * @param jobseekerFields - List of available jobseeker fields
- * @param fieldValue - Watched field value from parent
- * @param subFieldValue - Watched sub-field value from parent
- * @param relationValue - Watched relation value from parent
- * @param compareFromJobPost - Watched compare_from_job_post value from parent
  * @returns showComparisonValues - Whether to render the input
  * @returns comparisonValuesSchema - Schema for the multi-select input
  * @returns inputKey - Unique key for the input (for React key prop)
  */
 export const useHiringProgramFormulaComparisonValues = ({
 	namePrefix,
-	jobseekerFields,
-	fieldValue,
-	subFieldValue,
-	relationValue,
-	compareFromJobPost
+	jobseekerFields
 }: {
 	namePrefix: MatchingFormulaItemPath;
 	jobseekerFields: IJobseekerField[];
-	fieldValue?: string;
-	subFieldValue?: string;
-	relationValue?: string;
-	compareFromJobPost?: boolean;
 }): IUseHiringProgramFormulaComparisonValuesReturn => {
 	const t = useTranslations('hiring_program');
 	const {formState} = useFormContext<IHiringProgramFormData>();
 	const locale = useLocale();
+
+	// Watch field, sub_field, relation, and compare_from_job_post values
+	const [fieldValue, subFieldValue, relationValue, compareFromJobPost] = useWatch({
+		name: [
+			`${namePrefix}.field`,
+			`${namePrefix}.sub_field`,
+			`${namePrefix}.relation`,
+			`${namePrefix}.compare_from_job_post`
+		]
+	});
 
 	// Step 1: Resolve effective field based on composite vs non-composite logic
 	const {effectiveField, effectiveFieldType, effectiveFieldOptions, dropdownValuesKey} = useMemo(() => {
@@ -201,6 +199,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 				options: staticOptions,
 				isCreatable,
 				dropdownConfig,
+				isNoticePeriodsType: dropdownValuesKey === LOOKUPS.NOTICE_PERIODS,
 				optionsTransformer
 			}),
 		[namePrefix, staticOptions, isCreatable, dropdownConfig, optionsTransformer]
