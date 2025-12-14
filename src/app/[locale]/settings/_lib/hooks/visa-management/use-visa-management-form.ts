@@ -7,16 +7,16 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useTranslations} from 'next-intl';
 import {getVisaManagementFormSchema} from '@settings/_lib/utils/visa-management-schema';
-import {useRouter} from 'next/navigation';
 import {useLocale} from 'next-intl';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IUseVisaManagementFormProps, IVisaFormData} from '@settings/_lib/models/visa-management.interface';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import dayjs from 'dayjs';
+import {useRouter} from 'next/navigation';
 
 export const useVisaManagementForm = ({
 	visaId
@@ -25,12 +25,12 @@ export const useVisaManagementForm = ({
 	isLoading: boolean;
 	onSubmit: (data: IVisaFormData) => Promise<void>;
 } => {
-	const router = useRouter();
 	const t = useTranslations('visa_management');
+	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const {setErrors, resetErrors} = useError();
-
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const visaManagementFormSchema = getVisaManagementFormSchema({t, locale});
 	const todayDate = new Date();
 	const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
@@ -102,8 +102,10 @@ export const useVisaManagementForm = ({
 		const redirectUrl = getRouteWithLocale({
 			route: VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT
 		});
-		router.push(redirectUrl);
-	}, [router]);
+		redirectToPreviousRoute({
+			defaultRoute: redirectUrl
+		});
+	}, [redirectToPreviousRoute]);
 
 	const onSubmit = useCallback(
 		async (data: IVisaFormData): Promise<void> => {

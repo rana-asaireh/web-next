@@ -1,15 +1,16 @@
 'use client';
 
 import {useCallback} from 'react';
-
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IPermissionsForm} from '@settings/_lib/models/permissions.interface';
 import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
-import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
+import {useRouter} from 'next/navigation';
 
 export const useSubmitRole = (
 	form: ReturnType<typeof useZodForm<IPermissionsForm>>,
@@ -19,8 +20,9 @@ export const useSubmitRole = (
 	handleFormSubmit: () => void;
 } => {
 	const t = useTranslations('user_roles_settings');
-	const locale = useLocale();
 	const router = useRouter();
+	const locale = useLocale();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 
 	const roleActions = ({id}: {id?: string}) => {
 		return {
@@ -59,14 +61,18 @@ export const useSubmitRole = (
 					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],
 					revalidate: true
 				});
-				router.push(`/${locale}/${SETTINGS_ROUTES.USER_ROLES}`);
+				redirectToPreviousRoute({
+					defaultRoute: getRouteWithLocale({
+						route: SETTINGS_ROUTES.USER_ROLES
+					})
+				});
 			} catch (_error) {
 				showDangerToast({
 					message: t('name_already_exists')
 				});
 			}
 		},
-		[isUpdate, id, t, locale, router]
+		[isUpdate, id, t, locale]
 	);
 
 	return {
