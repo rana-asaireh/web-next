@@ -16,10 +16,12 @@ import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
 
 export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDynamicDocumentFormReturn => {
 	const t = useTranslations('dynamic_document');
 	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const isUpdateMode = !!id;
 	const inputSchema = getDynamicDocumentsSchema({t});
 	const searchParams = useSearchParams();
@@ -78,11 +80,11 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 					isUpdateMode ? 'dynamic_document_updated_successfully' : 'dynamic_document_created_successfully'
 				)
 			});
-			router.push(
-				getRouteWithLocale({
+			redirectToPreviousRoute({
+				defaultRoute: getRouteWithLocale({
 					route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
 				})
-			);
+			});
 			await revalidateDynamicDocumentRequestsData();
 		} catch (error) {
 			showDangerToast({
