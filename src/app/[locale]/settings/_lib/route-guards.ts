@@ -41,7 +41,7 @@ import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
-import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
+import {isAllowedToAccessSecurityAuditLogListPage} from '@settings/(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
@@ -49,8 +49,6 @@ import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with
 import {isAllowedToAccessFaceToFaceInterviewList} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/_guard/guard';
 import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/update/[id]/_guard/guard';
 import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
-import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
-import {isAllowedToAccessSortingCriteria} from '../(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessAssessmentBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/assessment-builder/update/[id]/_guard/guard';
 import {isAllowedToAccessAssessmentBuilderCreate} from '@settings/(main-layout-with-side-navigation)/assessment-builder/create/_guard/guard';
 import {isAllowedToAccessAssessmentBuilderList} from '@settings/(main-layout-with-side-navigation)/assessment-builder/_guard/guard';
@@ -72,6 +70,9 @@ import {isAllowedToAccessOfferLetterList} from '@settings/(main-layout-with-side
 import {isAllowedToAccessOfferLetterCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/create/_guards/guard';
 import {isAllowedToAccessOfferLetterUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/update/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
+import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
+import {isAllowedToAccessOfferRequisition} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-requisition/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -99,6 +100,7 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateDynamicDocument({user}),
+	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessCreateQuestionBuilder({user}),
 	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessBannedCandidates({user, websiteSettings}),
 	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user: IUserFullData) => isAllowedToAccessLookupsSettings({user}),
@@ -167,5 +169,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterCreate({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterUpdate({user}),
 	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-		isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings})
+		isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings}),
+	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION]: (user: IUserFullData) => isAllowedToAccessOfferRequisition({user}),
+	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE]: (user: IUserFullData) => isAllowedToAccessOfferRequisition({user})
 };

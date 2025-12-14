@@ -813,6 +813,17 @@
                     "name": "Granted Users"
                 }
             }
-        }
+		},
+		{
+			"key": "offer_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب عرض"
+				},
+				"EN": {
+					"name": "Offer Requisition"
+				}
+			}
+		}
 	]
 }

@@ -246,7 +246,7 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('offer_requisition_settings'),
-					route: OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
+					route: getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.OFFER_REQUISITION}),
 					routesToActivate: [OFFER_SETTINGS_ROUTES.OFFER_REQUISITION],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewOfferRequisitionSettingsPage()
 				},
