@@ -10,7 +10,7 @@ import {KbButton, KbCopy, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useScreen} from '@bloovo/web-core/hooks';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder-layout.permissions';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {useSurveyBuilderLayoutForm} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-form';
 import {
 	ISurveyBuilderLayoutFormValues,
@@ -73,8 +73,8 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 						</SimpleGrid>
 						<KbProtected
 							{...(id
-								? SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS.canUpdateSurveyBuilderLayout()
-								: SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS.canCreateSurveyBuilderLayout())}
+								? SETTINGS_SURVEY_BUILDER_PERMISSIONS.canUpdateSurveyBuilderLayout()
+								: SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderLayout())}
 						>
 							<Group justify="flex-end" mt="md">
 								<KbButton

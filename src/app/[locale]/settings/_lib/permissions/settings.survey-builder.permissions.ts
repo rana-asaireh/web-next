@@ -1,7 +1,7 @@
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
-export const SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS = {
+export const SETTINGS_SURVEY_BUILDER_PERMISSIONS = {
 	canViewSurveyBuilderLayoutList: (): IKbProtectedItem => {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.SURVEY_LAYOUTS_LIST]

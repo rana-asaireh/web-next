@@ -1,7 +1,7 @@
 import React from 'react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {useTranslations} from 'next-intl';
-import {SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder-layout.permissions';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {ISurveyBuilderLayout} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {useSurveyBuilderLayoutsActions} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layouts-actions';
 
@@ -31,10 +31,9 @@ export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilde
 			onClickEditButton={onClickEditButton}
 			requiredPermissions={{
 				add: [],
-				edit: SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS.canUpdateSurveyBuilderLayout().requiredPermissions!,
+				edit: SETTINGS_SURVEY_BUILDER_PERMISSIONS.canUpdateSurveyBuilderLayout().requiredPermissions!,
 				deleteRestore: (!active &&
-					SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS.canDeleteSurveyBuilderLayout()
-						.requiredPermissions!) as string[]
+					SETTINGS_SURVEY_BUILDER_PERMISSIONS.canDeleteSurveyBuilderLayout().requiredPermissions!) as string[]
 			}}
 		/>
 	);

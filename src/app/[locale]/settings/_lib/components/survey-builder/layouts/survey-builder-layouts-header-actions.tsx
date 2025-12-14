@@ -1,5 +1,5 @@
 import React from 'react';
-import {SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS} from '../../../permissions/settings.survey-builder-layout.permissions';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -19,7 +19,7 @@ const SurveyBuilderLayoutsHeaderActions = (): React.ReactElement => {
 				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL} name="status" />
 			</Box>
 			<Box w={{base: '100%', sm: '50%'}}>
-				<KbProtected {...SETTINGS_SURVEY_BUILDER_LAYOUT_PERMISSIONS.canCreateSurveyBuilderLayout()}>
+				<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderLayout()}>
 					<KbButton
 						schema={{
 							label: t('layout_create_new_button'),
