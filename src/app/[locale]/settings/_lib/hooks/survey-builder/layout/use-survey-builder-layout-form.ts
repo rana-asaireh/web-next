@@ -7,7 +7,7 @@ import {
 	ISurveyBuilderLayoutForm,
 	IUseSurveyBuilderLayoutFormReturn,
 	IUseSurveyBuilderLayoutFormOptions
-} from '@settings/_lib/models/survey-builder.interface';
+} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {getSurveyLayoutFormSchema} from '@settings/_lib/utils/survey-layout-form-schema';
 import {useSurveyBuilderLayoutsActions} from './use-survey-builder-layouts-actions';
 

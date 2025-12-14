@@ -6,7 +6,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbSafeCSS} from '@bloovo/web-core/ui';
 import {KbHtmlRenderer} from '@core-adapter/_lib/components/kb-html-renderer/kb-html-renderer';
 import {useSurveyBuilderLayoutPreviewModal} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-preview-modal';
-import {ISurveyBuilderLayoutPreviewModalProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderLayoutPreviewModalProps} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderLogo} from './survey-builder-logo';
 

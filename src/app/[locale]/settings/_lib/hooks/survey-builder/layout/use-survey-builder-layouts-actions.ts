@@ -4,7 +4,7 @@ import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {
 	IUseSurveyBuilderLayoutsActionsReturn,
 	ISurveyBuilderLayoutForm
-} from '@settings/_lib/models/survey-builder.interface';
+} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {FieldValues} from 'react-hook-form';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';

@@ -4,7 +4,7 @@ import React from 'react';
 import {useSurveyBuilderLayoutsList} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {SimpleGrid} from '@mantine/core';
-import {ISurveyBuilderLayout} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderLayout} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {SurveyBuilderLayoutCard} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-card';
 import SurveyBuilderLayoutsHeaderActions from '@settings/_lib/components/survey-builder/layouts/survey-builder-layouts-header-actions';
 

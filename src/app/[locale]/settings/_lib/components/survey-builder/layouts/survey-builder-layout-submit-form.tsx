@@ -15,7 +15,7 @@ import {useSurveyBuilderLayoutForm} from '@settings/_lib/hooks/survey-builder/la
 import {
 	ISurveyBuilderLayoutFormValues,
 	ISurveyBuilderLayoutSubmitFormProps
-} from '@settings/_lib/models/survey-builder.interface';
+} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SurveyBuilderLayoutPreviewModal} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-preview-modal';
 

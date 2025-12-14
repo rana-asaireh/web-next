@@ -6,7 +6,7 @@ import {
 	IUseSurveyBuilderLayoutPreviewModalOptions,
 	IUseSurveyBuilderLayoutPreviewModalReturn,
 	ISurveyTheme
-} from '@settings/_lib/models/survey-builder.interface';
+} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {TranslationDetails} from '@bloovo/web-core/ui';
 import {SURVEY_BUILDER_PLACEHOLDERS} from '@settings/_lib/constants/survey-builder.constant';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';

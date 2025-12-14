@@ -4,7 +4,7 @@ import React, {useState} from 'react';
 import Image from 'next/image';
 import {IconBuilding} from '@tabler/icons-react';
 import {Center, Flex} from '@mantine/core';
-import {ISurveyBuilderLogoProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderLogoProps} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 
 export const SurveyBuilderLogo = ({'data-logo-url': logoUrl}: ISurveyBuilderLogoProps): React.ReactElement => {
 	const [failedToLoadImage, setFailedToLoadImage] = useState(false);

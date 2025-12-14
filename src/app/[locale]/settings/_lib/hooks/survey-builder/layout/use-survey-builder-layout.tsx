@@ -2,7 +2,7 @@ import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {Errors} from '@bloovo/web-core/models';
-import {ISurveyBuilderLayoutList} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderLayoutList} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 
 export const useSurveyBuilderLayoutsList = (): {
 	layoutsData?: ISurveyBuilderLayoutList;
