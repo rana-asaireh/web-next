@@ -1279,6 +1279,7 @@
 		"rating_scale": "مقياس التصنيف",
 		"question": "السؤال",
 		"comments": "تعليقات",
-		"general_comments_justification":"التعليقات العامة(سبب القبول أو الرفض)"
+		"general_comments_justification":"التعليقات العامة(سبب القبول أو الرفض)",
+		"layout_survey_layout_modal_title":"نموذج الاستبانة"
 	}
 }
