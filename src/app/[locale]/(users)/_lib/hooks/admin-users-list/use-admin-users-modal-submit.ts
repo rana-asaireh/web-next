@@ -1,8 +1,13 @@
 import {useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {IUserModalFormValues, IUserGrantedRolesPayload, IUseUserModalSubmitArgs, IUseUserModalSubmitReturn} from '@users/_lib/models/admin-users-list.interface';
+import {formatDateByPattern, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {
+	IUserModalFormValues,
+	IUserGrantedRolesPayload,
+	IUseUserModalSubmitArgs,
+	IUseUserModalSubmitReturn
+} from '@users/_lib/models/admin-users-list.interface';
 
 /**
  * Handles form submission logic for the admin user create/edit modal.
@@ -21,7 +26,13 @@ import {IUserModalFormValues, IUserGrantedRolesPayload, IUseUserModalSubmitArgs,
  * @param options.updateSuccessMessage - Toast message for successful user update
  * @returns Submission state (isSubmitting, error) and the onSubmit handler.
  */
-export const useAdminUsersModalSubmit = ({methods, userId, onSuccess, createSuccessMessage, updateSuccessMessage}: IUseUserModalSubmitArgs): IUseUserModalSubmitReturn => {
+export const useAdminUsersModalSubmit = ({
+	methods,
+	userId,
+	onSuccess,
+	createSuccessMessage,
+	updateSuccessMessage
+}: IUseUserModalSubmitArgs): IUseUserModalSubmitReturn => {
 	// Submission state tracking
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
@@ -44,11 +55,19 @@ export const useAdminUsersModalSubmit = ({methods, userId, onSuccess, createSucc
 			granted.delegatee = delegation_delegatee;
 		}
 		if (delegation_from) {
-			granted.delegation_from = String(delegation_from);
+			granted.delegation_from = formatDateByPattern({
+				date: delegation_from,
+				pattern: 'YYYY-MM-DD',
+				isUTC: true
+			});
 		}
 		// Only include end date if "not specified" is not checked
 		if (!delegation_not_specified && delegation_to) {
-			granted.delegation_to = String(delegation_to);
+			granted.delegation_to = formatDateByPattern({
+				date: delegation_to,
+				pattern: 'YYYY-MM-DD',
+				isUTC: true
+			});
 		}
 
 		return granted;
@@ -151,7 +170,13 @@ export const useAdminUsersModalSubmit = ({methods, userId, onSuccess, createSucc
 	 * @param options.delegationFields - Fields to exclude from validation
 	 * @param options.isDelegated - Whether delegation is currently enabled
 	 */
-	const validateAndSubmitExcludingDelegationFields = async ({delegationFields, isDelegated}: {delegationFields: Array<keyof IUserModalFormValues>; isDelegated: boolean}) => {
+	const validateAndSubmitExcludingDelegationFields = async ({
+		delegationFields,
+		isDelegated
+	}: {
+		delegationFields: Array<keyof IUserModalFormValues>;
+		isDelegated: boolean;
+	}) => {
 		const allFields = methods.getValues();
 		// Determine which fields to validate based on delegation state
 		const fieldsToValidate = Object.keys(allFields).filter((key) => {
@@ -187,7 +212,13 @@ export const useAdminUsersModalSubmit = ({methods, userId, onSuccess, createSucc
 		// Read current delegation-related states
 		const currentNotSpecified = !!methods.getValues('delegation_not_specified');
 		const currentIsDelegated = !!methods.getValues('is_delegated');
-		const delegationFields: Array<keyof IUserModalFormValues> = ['delegation_delegatee', 'delegation_roles', 'delegation_from', 'delegation_to', 'delegation_not_specified'];
+		const delegationFields: Array<keyof IUserModalFormValues> = [
+			'delegation_delegatee',
+			'delegation_roles',
+			'delegation_from',
+			'delegation_to',
+			'delegation_not_specified'
+		];
 
 		// Clear end date when "not specified" is checked
 		if (currentNotSpecified) {
