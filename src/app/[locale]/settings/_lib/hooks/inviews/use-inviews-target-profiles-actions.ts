@@ -121,7 +121,8 @@ const useInviewsTargetProfilesActions = ({
 			if (
 				targetProfileData?.items &&
 				!!Object.keys(targetProfileData.items).length &&
-				targetProfileData.target_profile_type === selectedTypeId
+				targetProfileData.target_profile_type ===
+					(selectedTypeId ?? targetProfileData.target_profile_type)
 			) {
 				values = loadExistingProfileValues(targetProfileData.items);
 			} else if (
