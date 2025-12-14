@@ -9,7 +9,13 @@ import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-
 import {useDisclosure} from '@mantine/hooks';
 import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
-export const OfferCard = ({item, t, onClickDeleteButton, onClickEditButton}: IOfferCard): React.ReactNode => {
+export const OfferCard = ({
+	item,
+	t,
+	requiredPermissions,
+	onClickDeleteButton,
+	onClickEditButton
+}: IOfferCard): React.ReactNode => {
 	const locale = useLocale();
 	const itemTitle = getFieldTranslation({locale, field: item});
 	const primaryCardSchema = {
@@ -81,6 +87,7 @@ export const OfferCard = ({item, t, onClickDeleteButton, onClickEditButton}: IOf
 						item={item}
 						itemTitle={itemTitle}
 						t={t}
+						requiredPermissions={requiredPermissions}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
 						onClickPreviewButton={openPreviewModalContent}
