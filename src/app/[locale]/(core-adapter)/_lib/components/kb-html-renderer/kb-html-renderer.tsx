@@ -67,14 +67,6 @@ export const KbHtmlRenderer = ({
 					return generateHeadContent({domNode});
 				}
 
-				// Check if the tag is in preDefinedElementsToRender first (for lowercase custom tags like survey-builder-logo)
-				const tagName = domNode.tagName as keyof typeof preDefinedElementsToRender;
-				const PreDefinedComponent = preDefinedElementsToRender?.[tagName];
-
-				if (PreDefinedComponent) {
-					return <PreDefinedComponent {...domNode.attribs} />;
-				}
-
 				if (checkIfCustomComponent({word: domNode.tagName})) {
 					const Component =
 						preDefinedElementsToRender?.[domNode.tagName as keyof typeof preDefinedElementsToRender];

@@ -8,7 +8,6 @@ import {
 	ISurveyTheme
 } from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {TranslationDetails} from '@bloovo/web-core/ui';
-import {SURVEY_BUILDER_PLACEHOLDERS} from '@settings/_lib/constants/survey-builder.constant';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getStreamableFileUrlByNextServer} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
@@ -30,49 +29,9 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 	const locale = useLocale();
 	const previewContentRef = useRef<HTMLDivElement | null>(null);
 	const handlePrint = () => {
-		// Create a style element with print media query to force background colors
-		const printColorAdjustId = 'survey-print-color-adjust';
-		let printColorAdjustStyle = document.getElementById(printColorAdjustId) as HTMLStyleElement;
-
-		if (!printColorAdjustStyle) {
-			printColorAdjustStyle = document.createElement('style');
-			printColorAdjustStyle.id = printColorAdjustId;
-			printColorAdjustStyle.setAttribute('media', 'print');
-			printColorAdjustStyle.textContent = `
-				@media print {
-					* {
-						-webkit-print-color-adjust: exact !important;
-						print-color-adjust: exact !important;
-						color-adjust: exact !important;
-					}
-				}
-			`;
-			document.head.appendChild(printColorAdjustStyle);
-		}
-
-		// Inject theme CSS into document head before printing to ensure it's available
-		if (effectiveThemeContent) {
-			const styleElement = document.createElement('style');
-			styleElement.textContent = effectiveThemeContent;
-			styleElement.id = 'survey-builder-print-styles';
-			document.head.appendChild(styleElement);
-
-			printDomElement({
-				element: previewContentRef.current
-			});
-
-			// Clean up: remove the injected style after a delay to ensure print dialog has opened
-			setTimeout(() => {
-				const injectedStyle = document.getElementById('survey-builder-print-styles');
-				if (injectedStyle) {
-					injectedStyle.remove();
-				}
-			}, 1000);
-		} else {
-			printDomElement({
-				element: previewContentRef.current
-			});
-		}
+		printDomElement({
+			element: previewContentRef.current
+		});
 	};
 
 	const companyName = useMemo(() => {
@@ -108,24 +67,19 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 
 	const processedContent = useMemo(() => {
 		if (!content) return '';
-		// Use custom tag that will be replaced with React component for logo with fallback
-		const escapedLogoUrl = logoUrl ? logoUrl.replace(/"/g, '&quot;').replace(/'/g, '&#39;') : '';
-		const logoReplacement = escapedLogoUrl
-			? `<survey-builder-logo data-logo-url="${escapedLogoUrl}"></survey-builder-logo>`
-			: `<survey-builder-logo></survey-builder-logo>`;
-
 		// Generate the rating scale and comments section HTML with theme CSS
+		const logoReplacement = `<img src="${logoUrl}" alt="logo" style="width: 100px; height: 60px;" />`;
 		const themeStyleTag = effectiveThemeContent ? `<style>${effectiveThemeContent}</style>` : '';
 
 		const ratingScaleSection = `
 			${themeStyleTag}
 			<div class="standard-evaluation-form" style="display: flex; flex-direction: column; gap: 1rem;">
 				<p style="text-align: center; font-size: 24px; font-weight: 500; margin: 1rem 0;">
-					${ratingScaleTitle || SURVEY_BUILDER_PLACEHOLDERS.RATING_SCALE_TITLE}
+					${ratingScaleTitle}
 				</p>
 				<div style="display: flex; flex-direction: column; gap: 1rem;">
 					<p style="font-size: 1.125rem; font-weight: 500;">
-						${commentsTitle || SURVEY_BUILDER_PLACEHOLDERS.COMMENTS_TITLE}
+						${commentsTitle}
 					</p>
 					<textarea disabled style="min-height: 125px; padding: 0.5rem; border: 1px solid #ced4da; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
 				</div>
@@ -135,10 +89,9 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 		const contentReplacement = `${ratingScaleSection}`;
 
 		return content
-			.replace(/\$\{company_name\}/g, companyName || SURVEY_BUILDER_PLACEHOLDERS.COMPANY_NAME)
+			.replace(/\$\{company_name\}/g, companyName)
 			.replace(/\$\{logo\}/g, logoReplacement)
-			.replace(/\$\{content\}/g, contentReplacement)
-			.replace(/<table>/g, SURVEY_BUILDER_PLACEHOLDERS.TABLE_STYLE);
+			.replace(/\$\{content\}/g, contentReplacement);
 	}, [content, companyName, logoUrl, ratingScaleTitle, commentsTitle, effectiveThemeContent]);
 
 	return {
