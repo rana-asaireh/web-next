@@ -196,7 +196,8 @@ export const useHiringProgramFormulaComparisonValues = ({
 				isCreatable,
 				dropdownConfig,
 				isNoticePeriodsType: dropdownValuesKey === LOOKUPS.NOTICE_PERIODS,
-				optionsTransformer
+				optionsTransformer,
+				isRequired: true
 			}),
 		[namePrefix, staticOptions, isCreatable, dropdownConfig, optionsTransformer]
 	);

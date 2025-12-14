@@ -1247,6 +1247,7 @@
 		"years_of_experience_to": "Years of Experience To",
 		"salary_scale_units": "Salary Scale Units",
 		"has_value": "Has Value",
-		"update": "Update"
+		"update": "Update",
+		"required_field": "Required Field"
 	}
 }

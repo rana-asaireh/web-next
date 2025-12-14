@@ -1,4 +1,4 @@
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
@@ -6,10 +6,15 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SALARY_SCALE_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IStageTemplate, ISalaryScaleLevel} from '@settings/_lib/models/hiring-program/hiring-program.interface';
-import {INTERNAL_HIRING_OPTIONS, JOB_POST_DROPDOWN_OPTIONS} from '@settings/_lib/constants/hiring-program.constants';
+import {
+	INTERNAL_HIRING_OPTIONS,
+	JOB_POST_DROPDOWN_OPTIONS,
+	SALARY_SCALE_UNITS_KEY
+} from '@settings/_lib/constants/hiring-program.constants';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 import {IElasticSearchResponse} from '@core-adapter/_lib/model/fetch.interface';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
+import {getOptionsThatsMakeSubFieldRequired} from './hiring-program.utils';
 
 // ============================================
 // Form Schemas
@@ -34,7 +39,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t('english_name'),
 			placeholder: t('enter'),
 			columnsSpan: {base: 12, md: 6},
-			validations: [{rule: 'required'}]
+			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		},
 		{
 			name: 'translations.AR.name',
@@ -42,7 +47,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t('arabic_name'),
 			placeholder: t('enter'),
 			columnsSpan: {base: 12, md: 6},
-			validations: [{rule: 'required'}]
+			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		}
 	];
 
@@ -84,7 +89,7 @@ export const getHiringProgramBasicInfoSchema = ({
 		inputType: INPUT_TYPE.RADIO,
 		label: t('internal_hiring'),
 		columnsSpan: {base: 12, md: 6},
-		validations: [{rule: 'required'}],
+		validations: [{rule: VALIDATION_RULES.REQUIRED}],
 		options: INTERNAL_HIRING_OPTIONS.map((opt) => ({
 			...opt,
 			label: t(opt.label)
@@ -117,7 +122,7 @@ export const getCandidateMatchingFormulaFieldSchema = ({
 	SWRConfig,
 	placeholder: t('select'),
 	searchable: true,
-	validations: [{rule: 'required'}],
+	validations: [{rule: VALIDATION_RULES.REQUIRED}],
 	options: () => options
 });
 
@@ -141,7 +146,15 @@ export const getFormulaSubFieldDropdownSchema = ({
 	label: t('sub_field'),
 	placeholder: t('select'),
 	searchable: true,
-	validations: isRequired ? [{rule: 'required'}] : [],
+	validations: [
+		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
+		{
+			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+			matchField: 'relation',
+			message: t('required_field'),
+			dependentValues: [...getOptionsThatsMakeSubFieldRequired(), '']
+		}
+	],
 	options: () => options
 });
 
@@ -163,7 +176,7 @@ export const getFormulaRelationDropdownSchema = ({
 	label: t('relation'),
 	placeholder: t('select'),
 	searchable: false,
-	validations: [{rule: 'required'}],
+	validations: [{rule: VALIDATION_RULES.REQUIRED}],
 	options: () => options
 });
 
@@ -178,18 +191,20 @@ export const getFormulaComparisonValuesSchema = ({
 	t,
 	namePrefix,
 	options,
-	isCreatable,
+	isCreatable = false,
 	dropdownConfig,
 	isNoticePeriodsType,
-	optionsTransformer
+	optionsTransformer,
+	isRequired
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
 	options?: IKbOption[];
-	isCreatable: boolean;
+	isCreatable?: boolean;
 	dropdownConfig?: {api: string};
 	isNoticePeriodsType?: boolean;
 	optionsTransformer?: ({data}: IKbOptionsCallBackParams) => IKbOption[];
+	isRequired?: boolean;
 }): InputSchema => ({
 	name: `${namePrefix}.value`,
 	inputType: INPUT_TYPE.DROPDOWN,
@@ -200,7 +215,15 @@ export const getFormulaComparisonValuesSchema = ({
 	multiselect: true,
 	size: 'md',
 	creatable: isCreatable,
-	validations: [{rule: 'required'}],
+	validations: [
+		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
+		{
+			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+			matchField: 'relation',
+			dependentValues: ['$eq'],
+			message: t('required_field')
+		}
+	],
 	dropdownConfig: {
 		...dropdownConfig,
 		...(isNoticePeriodsType && {
@@ -267,10 +290,12 @@ export const getCompareFromJobPostSchema = ({
  */
 export const getJobPostDropdownSchema = ({
 	t,
-	namePrefix
+	namePrefix,
+	isRequired
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
+	isRequired?: boolean;
 }): InputSchema => ({
 	name: `${namePrefix}.jobpost_dropdown`,
 	inputType: INPUT_TYPE.DROPDOWN,
@@ -278,7 +303,15 @@ export const getJobPostDropdownSchema = ({
 	SWRConfig,
 	placeholder: t('select'),
 	searchable: true,
-	validations: [{rule: 'required'}],
+	validations: [
+		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
+		{
+			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+			matchField: 'compare_from_job_post',
+			dependentValues: [true],
+			message: t('required_field')
+		}
+	],
 	options: () =>
 		JOB_POST_DROPDOWN_OPTIONS.map((opt) => ({
 			id: opt,
@@ -292,17 +325,27 @@ export const getJobPostDropdownSchema = ({
  */
 export const getSalaryScaleLevelDropdownSchema = ({
 	t,
-	namePrefix
+	namePrefix,
+	isRequired
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
+	isRequired?: boolean;
 }): InputSchema => ({
 	name: `${namePrefix}.salary_scale_level`,
 	inputType: INPUT_TYPE.DROPDOWN,
 	label: t('salary_scale_level'),
 	placeholder: t('select'),
 	searchable: true,
-	validations: [{rule: 'required'}],
+	validations: [
+		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
+		{
+			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+			matchField: 'jobpost_dropdown',
+			dependentValues: [SALARY_SCALE_UNITS_KEY],
+			message: t('required_field')
+		}
+	],
 	dropdownConfig: {
 		api: SALARY_SCALE_API_LINKS.GET_LEVELS
 	},
@@ -323,16 +366,26 @@ export const getSalaryScaleLevelDropdownSchema = ({
  */
 export const getComparisonOrderSchema = ({
 	t,
-	namePrefix
+	namePrefix,
+	isRequired
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
+	isRequired?: boolean;
 }): InputSchema => ({
 	name: `${namePrefix}.comparison_order`,
 	inputType: INPUT_TYPE.NUMBER,
 	label: t('comparison_order'),
 	placeholder: t('enter'),
-	validations: [{rule: 'required'}]
+	validations: [
+		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
+		{
+			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+			matchField: 'jobpost_dropdown',
+			dependentValues: [SALARY_SCALE_UNITS_KEY],
+			message: t('required_field')
+		}
+	]
 });
 
 /**
@@ -355,14 +408,82 @@ export const getIsJobLevelRelatedSchema = ({
  */
 export const getJobLevelMismatchOrderSchema = ({
 	t,
-	namePrefix
+	namePrefix,
+	isRequired
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
+	isRequired?: boolean;
 }): InputSchema => ({
 	name: `${namePrefix}.job_level_mismatch_comparison_order`,
 	inputType: INPUT_TYPE.NUMBER,
 	label: t('job_level_mismatch_comparison_order'),
 	placeholder: t('enter'),
-	validations: [{rule: 'required'}]
+	validations: [
+		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
+		{
+			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+			matchField: 'is_job_level_related',
+			dependentValues: [true],
+			message: t('required_field')
+		}
+	]
 });
+
+/**
+ * Returns the full form schema including basic info and matching formula
+ */
+export const getHiringProgramFormSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+	const basicInfoSchema = getHiringProgramBasicInfoSchema({
+		t,
+		locale: 'en',
+		isStageTemplateEnabled: false
+	});
+
+	return [
+		...basicInfoSchema,
+		{
+			name: 'matching_formula',
+			inputType: INPUT_TYPE.COMPOSITE,
+			children: [
+				{
+					...getCandidateMatchingFormulaFieldSchema({t, formulaFieldIndex: 0, options: []}),
+					name: 'field'
+				},
+				{
+					...getFormulaSubFieldDropdownSchema({
+						t,
+						namePrefix: 'matching_formula.0',
+						options: [],
+						isRequired: false
+					}),
+					name: 'sub_field'
+				},
+				{
+					...getFormulaRelationDropdownSchema({t, namePrefix: 'matching_formula.0', options: []}),
+					name: 'relation'
+				},
+				{
+					...getFormulaComparisonValuesSchema({t, namePrefix: 'matching_formula.0'}),
+					name: 'value'
+				},
+				{
+					...getJobPostDropdownSchema({t, namePrefix: 'matching_formula.0'}),
+					name: 'jobpost_dropdown'
+				},
+				{
+					...getSalaryScaleLevelDropdownSchema({t, namePrefix: 'matching_formula.0'}),
+					name: 'salary_scale_level'
+				},
+				{
+					...getComparisonOrderSchema({t, namePrefix: 'matching_formula.0'}),
+					name: 'comparison_order'
+				},
+				{
+					...getJobLevelMismatchOrderSchema({t, namePrefix: 'matching_formula.0'}),
+					name: 'job_level_mismatch_comparison_order'
+				}
+			]
+		}
+	];
+};

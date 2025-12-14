@@ -49,7 +49,8 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 		() =>
 			getJobLevelMismatchOrderSchema({
 				t,
-				namePrefix
+				namePrefix,
+				isRequired: true
 			}),
 		[namePrefix]
 	);

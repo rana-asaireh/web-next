@@ -1,4 +1,6 @@
 import {useCallback} from 'react';
+import {useTranslations} from 'next-intl';
+import {getHiringProgramFormSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {useRouter} from 'next/navigation';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -20,6 +22,9 @@ export const useHiringProgramForm = ({
 
 	const hiringProgramId = hiringProgramData?._id;
 	const isUpdateMode = !!hiringProgramId;
+	const t = useTranslations('hiring_program');
+
+	const inputSchema = getHiringProgramFormSchema({t});
 
 	// Navigate back to list
 	const redirectToList = useCallback(() => {
@@ -36,14 +41,15 @@ export const useHiringProgramForm = ({
 
 	// Initialize form
 	const form = useZodForm<IHiringProgramFormData>({
-		inputSchema: [],
+		inputSchema,
 		defaultValues: hiringProgramData || {
 			name: '',
 			arabicName: '',
 			internal_hiring: '',
 			stage_template: '',
 			matching_formula: []
-		}
+		},
+		validateDependencyFields: true
 	});
 
 	// Prepare payload for API

@@ -1254,6 +1254,7 @@
 	"years_of_experience_from": "سنوات الخبرة من",
 	"years_of_experience_to": "سنوات الخبرة إلى",
 	"salary_scale_units": "وحدات سلم الرواتب",
-	"has_value": "له قيمة"
+	"has_value": "له قيمة",
+	"required_field": "حقل اجباري"
   }
 }

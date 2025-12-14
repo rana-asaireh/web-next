@@ -172,3 +172,8 @@ export const formatJobseekerFieldsToKbOptions = (fields: IJobseekerField[]): IKb
 		})) || []
 	);
 };
+
+export const getOptionsThatsMakeSubFieldRequired = (): string[] => {
+	// Relations that require value input when sub-field is selected
+	return RELATION_OPTIONS_EXTENDED.filter((opt) => opt.value !== HAS_VALUE_KEY).map((opt) => opt.value as string);
+};

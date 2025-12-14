@@ -42,7 +42,8 @@ export const useHiringProgramFormulaSalaryScaleLevel = ({
 		() =>
 			getSalaryScaleLevelDropdownSchema({
 				t,
-				namePrefix
+				namePrefix,
+				isRequired: true
 			}),
 		[namePrefix]
 	);

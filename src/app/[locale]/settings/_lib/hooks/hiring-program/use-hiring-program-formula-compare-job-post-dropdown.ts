@@ -63,7 +63,11 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	}, [compareFromJobPost, jobseekerFields, fieldValue, subFieldValue]);
 
 	// Build dropdown schema
-	const compareJobPostDropdownSchema = getJobPostDropdownSchema({t, namePrefix});
+	const compareJobPostDropdownSchema = getJobPostDropdownSchema({
+		t,
+		namePrefix,
+		isRequired: showCompareJobPostDropdown
+	});
 
 	return {
 		show: showCompareJobPostDropdown,

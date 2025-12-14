@@ -46,7 +46,8 @@ export const useHiringProgramFormulaComparisonOrder = ({
 		() =>
 			getComparisonOrderSchema({
 				t,
-				namePrefix
+				namePrefix,
+				isRequired: true
 			}),
 		[namePrefix]
 	);
