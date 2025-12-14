@@ -12,7 +12,8 @@ export const PermissionContent = ({
 	getGroupedPermissions,
 	field,
 	handleCheckboxChange,
-	t
+	t,
+	disabled
 }: IPermissionContentProps): React.ReactElement => {
 	const {getGroupsForCategory} = usePermissionContent({
 		getGroupedPermissions,
