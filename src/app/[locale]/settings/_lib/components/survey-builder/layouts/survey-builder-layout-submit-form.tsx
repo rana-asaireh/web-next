@@ -79,7 +79,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 							<Group justify="flex-end" mt="md">
 								<KbButton
 									schema={{
-										label: t('preview'),
+										label: t('survey_layout_preview_button'),
 										fullWidth: isMediumScreen,
 										variant: 'light'
 									}}
@@ -104,7 +104,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 			<SurveyBuilderLayoutPreviewModal
 				opened={isPreviewOpen}
 				onClose={closePreview}
-				content={methods.getValues('content') || ''}
+				content={methods.getValues('content')}
 			/>
 		</Flex>
 	);

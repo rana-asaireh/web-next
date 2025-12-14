@@ -3,7 +3,7 @@
 import React from 'react';
 import {Box, ScrollArea} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {KbSafeHtml} from '@bloovo/web-core/ui';
+import {KbDynamicHtml} from '@bloovo/web-core/ui';
 import {useSurveyBuilderLayoutPreviewModal} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-preview-modal';
 import {ISurveyBuilderLayoutPreviewModalProps} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
 import {useTranslations} from 'next-intl';
@@ -11,15 +11,13 @@ import {useTranslations} from 'next-intl';
 export const SurveyBuilderLayoutPreviewModal = ({
 	opened,
 	onClose,
-	content,
+	content = '',
 	themeContent
 }: ISurveyBuilderLayoutPreviewModalProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
-	const {handlePrint, previewContentRef, processedContent} = useSurveyBuilderLayoutPreviewModal({
+	const {handlePrint, previewContentRef, surveyLayoutVariables} = useSurveyBuilderLayoutPreviewModal({
 		content,
-		themeContent,
-		ratingScaleTitle: t('rating_scale'),
-		commentsTitle: t('general_comments_justification')
+		themeContent
 	});
 
 	return (
@@ -42,7 +40,7 @@ export const SurveyBuilderLayoutPreviewModal = ({
 		>
 			<ScrollArea h="70vh">
 				<Box px={{base: 'sm', md: 'xl'}}>
-					<KbSafeHtml html={processedContent} ref={previewContentRef} />
+					<KbDynamicHtml template={content} variables={surveyLayoutVariables} ref={previewContentRef} />
 				</Box>
 			</ScrollArea>
 		</KbModal>

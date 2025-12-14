@@ -22,7 +22,6 @@ export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilde
 				...layoutData,
 				_id,
 				name,
-				type: 'layout',
 				translations: {},
 				canDeleted: !deleted,
 				canRestore: !!deleted

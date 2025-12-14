@@ -1,16 +1,14 @@
 import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
-import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {DynamicHtmlVariables, IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 
-export interface ISurveyBuilderLayout {
+export interface ISurveyBuilderLayout extends IKbListCardItem {
 	active: boolean;
 	content: string;
 	created_at: string;
 	created_by: ICreatedBy;
 	deleted: boolean;
-	name: string;
 	updated_at: string;
 	updated_by: IUpdatedBy;
-	_id: string;
 	variables: string[];
 }
 
@@ -74,12 +72,10 @@ export interface ISurveyBuilderLayoutPreviewModalProps {
 export interface IUseSurveyBuilderLayoutPreviewModalOptions {
 	content: string;
 	themeContent?: string;
-	ratingScaleTitle?: string;
-	commentsTitle?: string;
 }
 
 export interface IUseSurveyBuilderLayoutPreviewModalReturn {
-	processedContent: string;
+	surveyLayoutVariables: DynamicHtmlVariables;
 	previewContentRef: React.RefObject<HTMLDivElement>;
 	handlePrint: () => void;
 	effectiveThemeContent?: string;

@@ -21,7 +21,6 @@ export const useSurveyBuilderLayoutForm = ({
 	const tSettings = useTranslations('settings');
 	const isUpdateMode = !!id;
 	const inputSchema = getSurveyLayoutFormSchema({t});
-
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 
 	const {data: selectedLayout} = useKbFetch<ISurveyBuilderLayout>({
