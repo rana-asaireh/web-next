@@ -147,6 +147,15 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
+export const SETTINGS_SURVEY_BUILDER_ROUTES = {
+	LIST: '/settings/survey-builder/list',
+	CREATE: '/settings/survey-builder/list/create',
+	UPDATE: '/settings/survey-builder/list/update/[id]',
+	LAYOUT_LIST: '/settings/survey-builder/layout',
+	LAYOUT_CREATE: '/settings/survey-builder/layout/create',
+	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
+	THEME_LIST: '/settings/survey-builder/theme'
+};
 
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
@@ -157,13 +166,3 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS
 ];
-
-export const SETTINGS_SURVEY_BUILDER_ROUTES = {
-	LIST: '/settings/survey-builder/list',
-	CREATE: '/settings/survey-builder/list/create',
-	UPDATE: '/settings/survey-builder/list/update/[id]',
-	LAYOUT_LIST: '/settings/survey-builder/layout',
-	LAYOUT_CREATE: '/settings/survey-builder/layout/create',
-	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
-	THEME_LIST: '/settings/survey-builder/theme'
-};

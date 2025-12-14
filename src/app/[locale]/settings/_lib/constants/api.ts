@@ -225,5 +225,6 @@ export const SURVEY_BUILDER_API_LINKS = {
 	UPDATE_LAYOUT: (id: string): string => `/survey-layout/${id}`,
 	DELETE_LAYOUT: (id: string, restore = false): string => `/survey-layout/${id}?_restore=${restore}`,
 	GET_ALL_THEMES: '/survey-theme',
+	GET_ACTIVE_THEME: '/survey-theme/active',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
 };
