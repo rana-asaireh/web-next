@@ -37,16 +37,6 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 			initialTypeId: targetProfileData?.target_profile_type as string
 		});
 
-	const {methods, allSchemas, targetProfileFormSchema} = useInviewsTargetProfilesForm({
-		t,
-		targetProfileData,
-		targetProfileTypesOptions,
-		selectedTypeKey,
-		visibleFields,
-		targetProfileId,
-		handleSelectedTargetProfileType
-	});
-
 	const {methods, allSchemas, targetProfileFormSchema, selectedProfileType} = useInviewsTargetProfilesForm({
 		t,
 		targetProfileData,
