@@ -66,7 +66,7 @@ export const useOfferRequisitionAutoApproval = ({
 
 	const handleAutoApprovalChanged = async () => {
 		onSubmit({
-			actionType: 'update_auto_approval',
+			actionType: 'updateAutoApproval',
 			formValue: {
 				...offerRequisitionData,
 				auto_approve: !!autoApprovalToggleValue,

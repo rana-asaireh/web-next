@@ -58,7 +58,7 @@ export const useOfferRequisitionClick = ({
 			number_of_days: Number(methods.watch('number_of_days'))
 		};
 		await onSubmit({
-			actionType: 'update_structure',
+			actionType: 'updateStructure',
 			formValue: payload
 		});
 	};

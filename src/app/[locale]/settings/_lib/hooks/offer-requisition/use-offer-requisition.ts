@@ -49,7 +49,7 @@ const useOfferRequisition = (): IUseOfferRequisition => {
 
 	const onApprovalFlowItemClick = async ({approversFirst}: {approversFirst: boolean}) => {
 		await onSubmit({
-			actionType: 'update_priority',
+			actionType: 'updatePriority',
 			formValue: {
 				...offerRequisitionData,
 				approvers_first: approversFirst

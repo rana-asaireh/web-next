@@ -3,10 +3,10 @@
 import {SimpleGrid, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
-import RequisitionApprovalFlowList from './requisition-approval-flow-list';
+import RequisitionApprovalFlowList from './offer-requisition-approval-flow-list';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import OfferRequisitionCards from './offer-requisition-cards';
-import AutoApproval from './auto-approval';
+import AutoApproval from './offer-requisition-auto-approval';
 import {FormProvider} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {getOfferRequisitionAutoApprovalSchema} from '@settings/_lib/utils/offer-requisition-schema';

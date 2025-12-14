@@ -77,7 +77,7 @@ export const useOfferRequisitionApproversSubmission = ({
 		async (data: FieldValues) => {
 			const payload = formatPayload(data);
 			await onSubmit({
-				actionType: 'update_approvers',
+				actionType: 'updateApprovers',
 				formValue: payload,
 				shouldRedirect: true
 			});

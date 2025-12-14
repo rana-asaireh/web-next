@@ -29,28 +29,28 @@ export const useOfferRequisitionActions = ({
 	 * Payloads MUST be pre-built before calling onSubmit.
 	 */
 	const actions = {
-		update_approvers: async (payload: IOfferRequisition | undefined) => {
+		updateApprovers: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});
 		},
 
-		update_auto_approval: async (payload: IOfferRequisition | undefined) => {
+		updateAutoApproval: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});
 		},
 
-		update_structure: async (payload: IOfferRequisition | undefined) => {
+		updateStructure: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
 			});
 		},
 
-		update_priority: async (payload: IOfferRequisition | undefined) => {
+		updatePriority: async (payload: IOfferRequisition | undefined) => {
 			return kbFetch(OFFERS_SETTINGS_API_LINKS.UPDATE_OFFER_REQUISITION, {
 				method: 'PUT',
 				payload
@@ -64,9 +64,9 @@ export const useOfferRequisitionActions = ({
 	 */
 	const successMessage = ({actionType}: {actionType: OfferRequisitionActions}): string => {
 		switch (actionType) {
-			case 'update_approvers':
+			case 'updateApprovers':
 				return t('offer_requisition_success');
-			case 'update_structure':
+			case 'updateStructure':
 				return t('offer_requisition_approvers_update_message');
 			default:
 				return t('updated_successfully');
