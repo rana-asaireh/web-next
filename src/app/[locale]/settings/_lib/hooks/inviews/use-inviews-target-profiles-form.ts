@@ -27,6 +27,7 @@ export const useInviewsTargetProfilesForm = ({
 	methods: UseFormReturn<ITargetProfileSubmission>;
 	allSchemas: InputSchema[];
 	targetProfileFormSchema: InputSchema[];
+	selectedProfileType: string;
 } => {
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 
@@ -83,5 +84,5 @@ export const useInviewsTargetProfilesForm = ({
 		}
 	}, [targetProfileData]);
 
-	return {methods, allSchemas, targetProfileFormSchema};
+	return {methods, allSchemas, targetProfileFormSchema, selectedProfileType};
 };

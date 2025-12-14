@@ -22,10 +22,12 @@ import {
  */
 const useInviewsTargetProfilesActions = ({
 	selectedProfileType,
-	targetProfileData
+	targetProfileData,
+	selectedTypeId
 }: {
 	selectedProfileType?: string;
 	targetProfileData?: IInviewsTargetProfile | null;
+	selectedTypeId?: string;
 }): IUseInviewsTargetProfilesActionsReturn => {
 	const [personalityValues, setPersonalityValues] = useState<Record<string, number>>({});
 	const [displayedCultureFits, setDisplayedCultureFits] =
@@ -116,16 +118,12 @@ const useInviewsTargetProfilesActions = ({
 
 			let values: Record<string, number> = {};
 
-			if (targetProfileData?.items && !!Object.keys(targetProfileData.items).length) {
-				if (
-					IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
-						type: selectedProfileType!
-					})
-				) {
-					values = loadMilitaryDefaults();
-				} else {
-					values = loadExistingProfileValues(targetProfileData.items);
-				}
+			if (
+				targetProfileData?.items &&
+				!!Object.keys(targetProfileData.items).length &&
+				targetProfileData.target_profile_type === selectedTypeId
+			) {
+				values = loadExistingProfileValues(targetProfileData.items);
 			} else if (
 				IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
 					type: selectedProfileType!
