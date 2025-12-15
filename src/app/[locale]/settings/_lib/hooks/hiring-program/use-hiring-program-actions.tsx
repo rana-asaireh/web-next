@@ -7,7 +7,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {HIRING_PROGRAM_API_LINKS} from '@settings/_lib/constants/api';
 import {HIRING_PROGRAM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
-import {handleRouting} from '@/app/[locale]/auth/_lib/utils/routes-management';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {IUseHiringProgramActionsReturn} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {useSearchParams} from 'next/navigation';
