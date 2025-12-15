@@ -11,11 +11,13 @@ import {handleRouting} from '@/app/[locale]/auth/_lib/utils/routes-management';
 import {IUseHiringProgramActionsReturn} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {useSearchParams} from 'next/navigation';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
-export const useHiringProgramActions = ({onSuccess}: {onSuccess?: () => void} = {}): IUseHiringProgramActionsReturn => {
+export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const [isSubmittingHiringProgram, setIsSubmittingHiringProgram] = useState(false);
 	const t = useTranslations('hiring_program');
 	const {setErrors} = useError();
@@ -51,7 +53,13 @@ export const useHiringProgramActions = ({onSuccess}: {onSuccess?: () => void} = 
 		};
 	};
 
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: keyof FormActionHandlers}) => {
+	const onSubmit = async ({
+		formValue,
+		actionType
+	}: {
+		formValue: FieldValues;
+		actionType: keyof FormActionHandlers;
+	}) => {
 		setIsSubmittingHiringProgram(true);
 		try {
 			const actions = hiringProgramActions({id: formValue._id});
@@ -64,10 +72,10 @@ export const useHiringProgramActions = ({onSuccess}: {onSuccess?: () => void} = 
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`${HIRING_PROGRAM_API_LINKS.GET_ALL}?${queryString}`]
+				keysToRevalidate: [`${HIRING_PROGRAM_API_LINKS.GET_ALL}?${queryString}`],
+				revalidate: true
 			});
-			// optional callback for navigation or modal close
-			onSuccess?.();
+			redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: HIRING_PROGRAM_ROUTES.LIST})});
 		} catch (error) {
 			setErrors(error as Errors);
 		} finally {
