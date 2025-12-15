@@ -61,7 +61,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	ORG_STRUCTURE: '/admin/org-structure',
 	DROPDOWN_VALUES: '/admin/dropdown-values',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
-	OFFER_SETTINGS: '/settings/offer-settings',
+	OFFER_SETTINGS: '/admin/offer-settings',
 	EXTRA_FIELDS: '/admin/extra-fields',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	ALERT_TEMPLATES: '/admin/alert-templates',
@@ -96,13 +96,17 @@ export const JOBSEEKER_SETTINGS_ROUTES = {
 	LOGIN_ACTIVITY: '/user-settings/login-activity'
 };
 
+export const OFFER_SETTINGS_REQUISITION_ROUTES = {
+	OFFER_REQUISITION: '/settings/offer-requisition'
+};
+
 export const OFFER_SETTINGS_ROUTES = {
 	OFFER_LETTER: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter`,
 	ROUTING_DOCS_LIST: `/settings/offer-settings/routing-docs`,
 	ROUTING_DOCS_CREATE: `/settings/offer-settings/routing-docs/create`,
 	ROUTING_DOCS_UPDATE: `/settings/offer-settings/routing-docs/update/[routingDocId]`,
-	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-requisition`,
-	OFFER_REQUISITION_TYPE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-requisition/[structureType]`,
+	OFFER_REQUISITION: `${OFFER_SETTINGS_REQUISITION_ROUTES.OFFER_REQUISITION}/offer-requisition`,
+	OFFER_REQUISITION_TYPE: `${OFFER_SETTINGS_REQUISITION_ROUTES.OFFER_REQUISITION}/offer-requisition/[structureType]`,
 	SALARY_SCALE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale`,
 	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
 	SALARY_RANGE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/salary-range`,
