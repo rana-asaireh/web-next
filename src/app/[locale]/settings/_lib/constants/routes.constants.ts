@@ -190,6 +190,16 @@ export const ASSESSMENT_BUILDER_ROUTES = {
 	CREATE: '/settings/assessment-builder/create',
 	UPDATE: '/settings/assessment-builder/update/[id]'
 };
+export const SETTINGS_SURVEY_BUILDER_ROUTES = {
+	LIST: '/settings/survey-builder/list',
+	CREATE: '/settings/survey-builder/list/create',
+	UPDATE: '/settings/survey-builder/list/update/[id]',
+	LAYOUT_LIST: '/settings/survey-builder/layout',
+	LAYOUT_CREATE: '/settings/survey-builder/layout/create',
+	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
+	THEME_LIST: '/settings/survey-builder/theme'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -208,5 +218,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	SETTINGS_ROUTES.USER_ROLES_VIEW,
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
-	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE
+	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
+	SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE
 ];

@@ -31,10 +31,7 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 	const {data: selectedDoc} = useKbFetch<IDocument>({
-		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_GET_BY_ID({id}),
-		swrOptions: {
-			revalidateOnMount: isUpdateMode
-		}
+		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_GET_BY_ID({id})
 	});
 	const {data: variables} = useKbFetch<IVariablesItem[]>({
 		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_VARIABLES

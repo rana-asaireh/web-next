@@ -15,7 +15,8 @@ import {
 	JOB_VACANCY_REQUISITION_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
-	ASSESSMENT_BUILDER_ROUTES
+	ASSESSMENT_BUILDER_ROUTES,
+	SETTINGS_SURVEY_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -413,8 +414,8 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('surveys_layouts'),
-					route: SURVEY_BUILDER_ROUTES.LAYOUT,
-					routesToActivate: [SURVEY_BUILDER_ROUTES.LAYOUT],
+					route: getRouteWithLocale({route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST}),
+					routesToActivate: [SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderLayoutPage()
 				},
 				{
