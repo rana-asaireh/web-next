@@ -20,7 +20,14 @@ export const getImportAdminUsersButtonSchema = ({t}: {t: ITranslateFunction}): I
 	};
 };
 
-export const getAdminUsersDownloadTemplateButtonSchema = ({t, loading = false}: {t: ITranslateFunction; fullWidth?: boolean; loading?: boolean}): IKbButton => {
+export const getAdminUsersDownloadTemplateButtonSchema = ({
+	t,
+	loading = false
+}: {
+	t: ITranslateFunction;
+	fullWidth?: boolean;
+	loading?: boolean;
+}): IKbButton => {
 	return {
 		label: t('button_download_template'),
 		rightSection: <IconDownload size={20} stroke={2} />,
@@ -29,7 +36,13 @@ export const getAdminUsersDownloadTemplateButtonSchema = ({t, loading = false}: 
 	};
 };
 
-export const getAdminUsersExportToExcelButtonSchema = ({t, loading = false}: {t: ITranslateFunction; loading?: boolean}): IKbButton => {
+export const getAdminUsersExportToExcelButtonSchema = ({
+	t,
+	loading = false
+}: {
+	t: ITranslateFunction;
+	loading?: boolean;
+}): IKbButton => {
 	return {
 		label: t('button_export_to_excel'),
 		leftSection: <IconFileExcel size={20} stroke={2} />,
@@ -47,10 +60,16 @@ export const getAdminUsersAddNewUsersListButtonSchema = ({t}: {t: ITranslateFunc
 	};
 };
 
-export const getAdminUsersListFilterSettingsSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
+export const getAdminUsersListFilterSettingsSchema = ({
+	t,
+	locale
+}: {
+	t: ITranslateFunction;
+	locale: string;
+}): InputSchema[] => {
 	return [
 		{
-			name: 'role',
+			name: 'roles',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
 				accordianLabel: 'accordion_role'
@@ -274,11 +293,13 @@ export const getAdminUsersDelegationFormSchema = ({
 				searchTermKey: 'name'
 			},
 			options: ({data}: {data?: unknown}) =>
-				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((adminUser: ITranslatedEntity & {full_name?: string}) => ({
-					id: adminUser?._id,
-					value: adminUser?._id,
-					label: adminUser?.full_name || adminUser?.name || adminUser?._id
-				})),
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
+					(adminUser: ITranslatedEntity & {full_name?: string}) => ({
+						id: adminUser?._id,
+						value: adminUser?._id,
+						label: adminUser?.full_name || adminUser?.name || adminUser?._id
+					})
+				),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -297,7 +318,10 @@ export const getAdminUsersDelegationFormSchema = ({
 			options: ({data}: IKbOptionsCallBackParams) => {
 				const allRoles = Array.isArray(data) ? (data as ITranslatedEntity[]) : [];
 				// Filter roles to only include those selected by the user
-				const filteredRoles = selectedUserRoles.length > 0 ? allRoles.filter((roles) => selectedUserRoles.includes(roles._id)) : allRoles;
+				const filteredRoles =
+					selectedUserRoles.length > 0
+						? allRoles.filter((roles) => selectedUserRoles.includes(roles._id))
+						: allRoles;
 
 				return filteredRoles.map((role: ITranslatedEntity & {full_name?: string}) => ({
 					id: role?._id,
