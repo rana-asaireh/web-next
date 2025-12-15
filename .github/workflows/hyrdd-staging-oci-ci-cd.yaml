@@ -126,7 +126,23 @@ jobs:
          kubectl get pods -n hyrdd -l app=web-core
          echo "=== Recent Events ==="
          kubectl get events -n hyrdd --sort-by='.lastTimestamp' | tail -10
-   
+
+      # staging-stc
+      - name: Restart staging-stc web deployment
+        run: |
+         kubectl rollout restart deployment/web-core -n staging-stc
+         kubectl rollout status deployment/web-core -n staging-stc --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+         echo "=== Deployment Status ==="
+         kubectl get deployment web-core -n staging-stc -o wide
+         echo "=== Pods Status ==="
+         kubectl get pods -n staging-stc -l app=web-core
+         echo "=== Recent Events ==="
+         kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
+         
       - name: Notify slack success
         if: success()
         env:
