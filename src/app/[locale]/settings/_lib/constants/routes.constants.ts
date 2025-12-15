@@ -97,7 +97,7 @@ export const JOBSEEKER_SETTINGS_ROUTES = {
 };
 
 export const OFFER_SETTINGS_REQUISITION_ROUTES = {
-	OFFER_REQUISITION: '/settings/offer-requisition'
+	OFFER_REQUISITION: '/settings/offer-settings'
 };
 
 export const OFFER_SETTINGS_ROUTES = {
