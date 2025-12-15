@@ -1,14 +1,13 @@
 'use client';
 
 import React, {useEffect} from 'react';
-import {Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
+import {Box, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {FormProvider} from 'react-hook-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {KbButton, KbCopy, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbButton, KbCopy, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useScreen} from '@bloovo/web-core/hooks';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {useSurveyBuilderLayoutForm} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-form';
@@ -22,14 +21,13 @@ import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {KbSubmitFormButton} from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFormProps): React.ReactElement => {
 	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const t = useTranslations('survey_builder');
-	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel} =
+	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel, error} =
 		useSurveyBuilderLayoutForm({id});
-	const {isMediumScreen} = useScreen();
 	const [isPreviewOpen, {open: openPreview, close: closePreview}] = useDisclosure(false);
 	const methods = useZodForm<ISurveyBuilderLayoutForm>({
 		inputSchema
@@ -69,9 +67,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 									))}
 								</Flex>
 							</ScrollArea>
-							<Text fw={500} size="18px" my="lg">
-								{t('layout_survey_layout_theme')}
-							</Text>
+							<Text size="md">{t('layout_survey_layout_theme')}</Text>
 							<KbInputsRenderer inputSchema={inputSchema[2]} />
 						</SimpleGrid>
 						<KbProtected
@@ -80,27 +76,37 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 								: SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderLayout())}
 						>
 							<Group justify="flex-end" mt="md">
-								<KbButton
-									schema={{
-										label: t('survey_layout_preview_button'),
-										fullWidth: isMediumScreen,
-										variant: 'light'
-									}}
-									onClick={openPreview}
-								/>
-								<KbSubmitFormButton
-									buttonSchema={{
-										type: 'submit',
-										label: submitLabel,
-										variant: 'filled',
-										loading: isSubmitLoading,
-										disabled: !methods.formState.isValid || !methods.formState.isDirty
-									}}
-								/>
+								<KbFormButtonWrapper>
+									<KbButton
+										schema={{
+											label: t('survey_layout_preview_button'),
+											variant: 'light'
+										}}
+										onClick={openPreview}
+									/>
+								</KbFormButtonWrapper>
+								<KbFormButtonWrapper>
+									<KbButton
+										schema={{
+											type: 'submit',
+											label: submitLabel,
+											variant: 'filled',
+											loading: isSubmitLoading,
+											disabled: !methods.formState.isValid || !methods.formState.isDirty
+										}}
+									/>
+								</KbFormButtonWrapper>
 							</Group>
 						</KbProtected>
 					</form>
 				</FormProvider>
+				{error?.message && (
+					<Box mt="lg">
+						<KbBlockquoteMessage>
+							<Text c="danger.5">{error?.message}</Text>
+						</KbBlockquoteMessage>
+					</Box>
+				)}
 			</KbListPrimaryCard>
 
 			<SurveyBuilderLayoutPreviewModal

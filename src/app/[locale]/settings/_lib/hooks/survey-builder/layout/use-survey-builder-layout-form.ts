@@ -10,6 +10,8 @@ import {
 } from '@settings/_lib/models/survey-builder-layout.interface';
 import {getSurveyLayoutFormSchema} from '@settings/_lib/utils/survey-layout-form-schema';
 import {useSurveyBuilderLayoutsActions} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layouts-actions';
+import {Errors} from '@bloovo/web-core/models';
+import {useError} from '@bloovo/web-core/hooks';
 
 /**
  * Handles form state and delegates create/update logic to useSurveyBuilderLayoutsActions.
@@ -22,6 +24,7 @@ export const useSurveyBuilderLayoutForm = ({
 	const isUpdateMode = !!id;
 	const inputSchema = getSurveyLayoutFormSchema({t});
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
+	const {error, setErrors} = useError();
 
 	const {data: selectedLayout} = useKbFetch<ISurveyBuilderLayout>({
 		url: SURVEY_BUILDER_API_LINKS.GET_LAYOUT_BY_ID(id!),
@@ -40,6 +43,8 @@ export const useSurveyBuilderLayoutForm = ({
 				id,
 				isUpdateMode
 			});
+		} catch (e) {
+			setErrors(e as Errors);
 		} finally {
 			setSubmitIsLoading(false);
 		}
@@ -56,6 +61,7 @@ export const useSurveyBuilderLayoutForm = ({
 		isSubmitLoading,
 		selectedLayout,
 		title,
-		submitLabel
+		submitLabel,
+		error
 	};
 };

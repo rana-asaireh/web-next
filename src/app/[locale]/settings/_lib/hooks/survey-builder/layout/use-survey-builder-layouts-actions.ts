@@ -13,13 +13,14 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useState} from 'react';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
 
 export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsActionsReturn => {
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const t = useTranslations('survey_builder');
 	const searchParams = useSearchParams();
-
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const layoutVariables = ['${logo}', '${company_name}', '${content}'];
 
 	const onClickCreateButton = () => {
@@ -114,11 +115,16 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 			message: isUpdateMode ? t('survey_layout_updated_successfully') : t('survey_layout_created_successfully')
 		});
 
-		router.push(
-			getRouteWithLocale({
+		// router.push(
+		// 	getRouteWithLocale({
+		// 		route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
+		// 	})
+		// );
+		redirectToPreviousRoute({
+			defaultRoute: getRouteWithLocale({
 				route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
 			})
-		);
+		});
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [revalidateLayoutsList],
 			revalidate: true

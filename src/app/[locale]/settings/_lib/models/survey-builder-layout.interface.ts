@@ -1,5 +1,6 @@
 import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
 import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface ISurveyBuilderLayout extends IKbListCardItem {
 	active: boolean;
@@ -31,6 +32,7 @@ export interface IUseSurveyBuilderLayoutFormReturn {
 	selectedLayout?: ISurveyBuilderLayout;
 	title: string;
 	submitLabel: string;
+	error: Errors | null;
 }
 
 export interface IUseSurveyBuilderLayoutsActionsReturn {
