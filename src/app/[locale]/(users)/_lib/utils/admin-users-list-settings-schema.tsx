@@ -69,7 +69,7 @@ export const getAdminUsersListFilterSettingsSchema = ({
 }): InputSchema[] => {
 	return [
 		{
-			name: 'role',
+			name: 'roles',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
 				accordianLabel: 'accordion_role'

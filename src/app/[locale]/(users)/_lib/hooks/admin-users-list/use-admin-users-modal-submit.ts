@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {formatDateByPattern, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {
 	IUserModalFormValues,
 	IUserGrantedRolesPayload,
@@ -55,11 +55,19 @@ export const useAdminUsersModalSubmit = ({
 			granted.delegatee = delegation_delegatee;
 		}
 		if (delegation_from) {
-			granted.delegation_from = String(delegation_from);
+			granted.delegation_from = formatDateByPattern({
+				date: delegation_from,
+				pattern: 'YYYY-MM-DD',
+				isUTC: true
+			});
 		}
 		// Only include end date if "not specified" is not checked
 		if (!delegation_not_specified && delegation_to) {
-			granted.delegation_to = String(delegation_to);
+			granted.delegation_to = formatDateByPattern({
+				date: delegation_to,
+				pattern: 'YYYY-MM-DD',
+				isUTC: true
+			});
 		}
 
 		return granted;
