@@ -153,15 +153,15 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
 
+export const JOB_VACANCY_REQUISITION_ROUTES = {
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
+};
+
 export const QUESTION_BUILDER_ROUTES = {
 	QUESTION_BUILDER_LIST: '/settings/question-builder',
 	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
 	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
-};
-
-export const JOB_VACANCY_REQUISITION_ROUTES = {
-	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
-	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
 
 export const JOB_EXTRA_FIELDS_ROUTES = {

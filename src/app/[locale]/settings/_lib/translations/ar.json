@@ -1249,7 +1249,6 @@
 		"required_validation": "هذا الحقل مطلوب",
 		"value_should_be_max_or_less": "يجب أن تكون القيمة القصوى {value} او أقل ",
 		"this_field_must_be_between_characters": "يجب أن يكون هذا الحقل بين 1 و {textLimit} حرفًا",
-
 		"agreeableness": "الموافقة",
 		"openness": "الانفتاح",
 		"conscientiousness": "الإجتهاد",

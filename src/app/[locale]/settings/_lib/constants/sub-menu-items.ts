@@ -45,10 +45,10 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '../permissions/settings.job-post-extra-fields.permissions';
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
-import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
-import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
+import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
+import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
 
 export const getSettingsSideMenuLinks = ({
 	t,

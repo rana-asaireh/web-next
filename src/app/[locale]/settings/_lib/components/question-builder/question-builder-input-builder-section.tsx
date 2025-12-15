@@ -1,4 +1,4 @@
-import {ActionIcon, Flex, Stack, Title} from '@mantine/core';
+import {ActionIcon, Flex, InputError, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {getInputBuilderSchemaFormQuestionBuilder} from '@settings/_lib/utils/question-builder/question-builder-schema';
@@ -10,9 +10,7 @@ import {IconTrash} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
 import QuestionBuilderDeleteInputBuilderModal from './question-builder-delete-input-builder-modal';
 
-const QuestionBuilderInputBuilderSection: React.FC<
-	IQuestionBuilderInputBuilderSectionProps
-> = ({
+const QuestionBuilderInputBuilderSection: React.FC<IQuestionBuilderInputBuilderSectionProps> = ({
 	questionBuilderIndex,
 	fieldNamePrefix = '',
 	showRemoveButton,
@@ -40,17 +38,15 @@ const QuestionBuilderInputBuilderSection: React.FC<
 						c={LAYOUT_COLORS.DANGER_COLOR}
 						color={LAYOUT_COLORS.DANGER_COLOR}
 						onClick={open}
-						size="md"
+						size="lg"
 					>
 						<IconTrash />
 					</ActionIcon>
 				)}
 			</Flex>
 			<KbListPrimaryCard>
-				<InputBuilderForm
-					inputBuilderSchema={inputBuilderSchema}
-					fieldNamePrefix={fieldNamePrefix}
-				/>
+				<InputBuilderForm inputBuilderSchema={inputBuilderSchema} fieldNamePrefix={fieldNamePrefix} />
+				<InputError id={`${fieldNamePrefix}.validations`} mt="lg" />
 			</KbListPrimaryCard>
 			<QuestionBuilderDeleteInputBuilderModal
 				opened={opened}
