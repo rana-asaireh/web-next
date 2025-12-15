@@ -3,7 +3,7 @@ import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {SALARY_SCALE_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
+import {LOOKUP_LINKS, SALARY_SCALE_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IStageTemplate, ISalaryScaleLevel} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {
@@ -12,9 +12,7 @@ import {
 	SALARY_SCALE_UNITS_KEY
 } from '@settings/_lib/constants/hiring-program.constants';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
-import {IElasticSearchResponse} from '@core-adapter/_lib/model/fetch.interface';
-import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
-import {getOptionsThatsMakeSubFieldRequired} from './hiring-program.utils';
+import {getLookupOptions} from '../lookups';
 
 // ============================================
 // Form Schemas
@@ -146,15 +144,7 @@ export const getFormulaSubFieldDropdownSchema = ({
 	label: t('sub_field'),
 	placeholder: t('select'),
 	searchable: true,
-	validations: [
-		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
-		{
-			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
-			matchField: 'relation',
-			message: t('required_field'),
-			dependentValues: [...getOptionsThatsMakeSubFieldRequired(), '']
-		}
-	],
+	validations: [...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : [])],
 	options: () => options
 });
 
@@ -193,16 +183,18 @@ export const getFormulaComparisonValuesSchema = ({
 	options,
 	isCreatable = false,
 	dropdownConfig,
-	isNoticePeriodsType,
-	optionsTransformer,
-	isRequired
+	inputHint,
+	isRequired,
+	placeholder,
+	optionsTransformer
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
 	options?: IKbOption[];
+	inputHint?: string;
 	isCreatable?: boolean;
+	placeholder?: string;
 	dropdownConfig?: {api: string};
-	isNoticePeriodsType?: boolean;
 	optionsTransformer?: ({data}: IKbOptionsCallBackParams) => IKbOption[];
 	isRequired?: boolean;
 }): InputSchema => ({
@@ -210,9 +202,10 @@ export const getFormulaComparisonValuesSchema = ({
 	inputType: INPUT_TYPE.DROPDOWN,
 	SWRConfig,
 	label: t('comparison_values'),
-	placeholder: t('select'),
+	placeholder: placeholder || t('select'),
 	searchable: true,
 	multiselect: true,
+	inputHint: inputHint,
 	size: 'md',
 	creatable: isCreatable,
 	validations: [
@@ -224,16 +217,7 @@ export const getFormulaComparisonValuesSchema = ({
 			message: t('required_field')
 		}
 	],
-	dropdownConfig: {
-		...dropdownConfig,
-		...(isNoticePeriodsType && {
-			paginationCallBack: ({data}) => {
-				const elasticData = data as IElasticSearchResponse<IBaseLookup>;
-
-				return elasticData.hits.hits.map((hit) => ({...hit._source, _id: hit._id}));
-			}
-		})
-	},
+	dropdownConfig,
 	options: dropdownConfig && optionsTransformer ? optionsTransformer : () => options || []
 });
 
@@ -359,6 +343,29 @@ export const getSalaryScaleLevelDropdownSchema = ({
 		}));
 	},
 	SWRConfig
+});
+
+export const getFormulaComparisonValuesCountryDropdownSchema = ({
+	t,
+	namePrefix,
+	locale
+}: {
+	t: ITranslateFunction;
+	namePrefix: MatchingFormulaItemPath;
+	locale: string;
+}): InputSchema => ({
+	name: `${namePrefix}.country`,
+	inputType: INPUT_TYPE.DROPDOWN,
+	SWRConfig,
+	label: t('country'),
+	placeholder: t('select'),
+	validations: [{rule: VALIDATION_RULES.REQUIRED}],
+	dropdownConfig: {
+		api: `${LOOKUP_LINKS.COUNTRIES({lookupType: 'job_seeker'})}&sort=job_seeker:asc`
+	},
+	options: ({data}): IKbOption[] => {
+		return getLookupOptions({data, locale, lookupType: 'job_seeker'});
+	}
 });
 
 /**

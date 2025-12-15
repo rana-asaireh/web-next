@@ -21,7 +21,6 @@ import CertificationsLookupsListWrapper from '../components/lookups/certificatio
 import DefaultLookupsSubmitForm from '../components/lookups/lookups-submit-form/default-lookups-submit-form';
 import {COMMON_LOOKUPS_FIELDS} from './lookups.routes.contstants';
 import {ILookupItemSchemaProps} from '../models/lookups.interface';
-import {LOOKUP_LINKS} from './api';
 
 export const SHOW_ON_MAP_KEY = 'show_on_map';
 
@@ -395,28 +394,25 @@ export enum LOOKUPS {
 	CURRENCIES = 'currencies'
 }
 
-/**
- * Maps dropdown_values_key (from jobseeker form fields API) to LOOKUP_LINKS keys.
- *
- * This mapping is necessary because:
- * - Form fields store dropdown_values_key in camelCase (e.g., 'educationLevels')
- * - LOOKUP_LINKS uses UPPER_SNAKE_CASE keys (e.g., 'EDUCATIONAL_LEVELS')
- * - Some keys have different naming (e.g., 'educationLevels' -> 'EDUCATIONAL_LEVELS')
- *
- */
-export const DROPDOWN_VALUES_KEY_TO_LOOKUP_API: Record<string, keyof typeof LOOKUP_LINKS> = {
-	[LOOKUPS.EDUCATION_LEVELS]: 'EDUCATIONAL_LEVELS',
-	[LOOKUPS.EXPERIENCE_LEVELS]: 'EXPERIENCE_LEVELS',
-	[LOOKUPS.SECTORS]: 'SECTORS',
-	[LOOKUPS.FUNCTIONAL_AREAS]: 'FUNCTIONAL_AREAS',
-	[LOOKUPS.COUNTRIES]: 'COUNTRIES',
-	[LOOKUPS.CITIES]: 'CITIES',
-	[LOOKUPS.SKILLS]: 'SKILLS',
-	[LOOKUPS.GENDERS]: 'GENDERS',
-	[LOOKUPS.MARITAL_STATUSES]: 'MARITAL_STATUS',
-	[LOOKUPS.VISA_STATUSES]: 'VISA_STATUSES',
-	[LOOKUPS.LANGUAGES]: 'LANGUAGES',
-	[LOOKUPS.CURRENCIES]: 'CURRENCIES',
-	[LOOKUPS.LOCATIONS]: 'LOCATIONS',
-	[LOOKUPS.NOTICE_PERIODS]: 'NOTICE_PERIODS'
-};
+export const LOOKUPS_KEY_TO_API_MAP = {
+	[LOOKUPS.SECTORS]: 'sectors',
+	[LOOKUPS.FUNCTIONAL_AREAS]: 'functional-areas',
+	[LOOKUPS.COUNTRIES]: 'countries',
+	[LOOKUPS.CITIES]: 'cities',
+	[LOOKUPS.UNIVERSITIES]: 'universities',
+	[LOOKUPS.EDUCATION_LEVELS]: 'educational-levels',
+	[LOOKUPS.STUDY_MAJORS]: 'study-majors',
+	[LOOKUPS.EXPERIENCE_LEVELS]: 'experience-levels',
+	[LOOKUPS.GENDERS]: 'genders',
+	[LOOKUPS.MARITAL_STATUSES]: 'marital-statuses',
+	[LOOKUPS.VISA_STATUSES]: 'visa-statuses',
+	[LOOKUPS.SKILLS]: 'skills',
+	[LOOKUPS.HIRING_TYPES]: 'hiring-types',
+	[LOOKUPS.LOCATIONS]: 'locations',
+	[LOOKUPS.HIRING_SOURCES]: 'hiring-sources',
+	[LOOKUPS.LANGUAGES]: 'languages',
+	[LOOKUPS.DEPARTMENTS]: 'departments',
+	[LOOKUPS.NOTICE_PERIODS]: 'notice-periods',
+	[LOOKUPS.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES]: 'expected-monthly-salary-percentage-ranges',
+	[LOOKUPS.CURRENCIES]: 'currencies'
+} as const;

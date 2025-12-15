@@ -3,23 +3,30 @@ import {Stack, Box, Divider} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
-import {useHiringProgramFormulaList} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-list';
-import HiringProgramFormulaItem from './hiring-program-formula-item';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
+import {useFieldArray} from 'react-hook-form';
+import {IHiringProgramFormData} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {DEFAULT_MATCHING_FORMULA} from '@settings/_lib/constants/hiring-program.constants';
+import HiringProgramFormulaFormBuilderItem from './hiring-program-formula-item';
 
-const HiringProgramFormulaList = (): React.ReactElement => {
+const HiringProgramFormulaFormBuilderList = (): React.ReactElement => {
 	const t = useTranslations('hiring_program');
-	const {formulaFields, jobseekerFields, handleAddFormula, handleRemoveFormula} = useHiringProgramFormulaList();
+	const {
+		fields: formulaFields,
+		append,
+		remove
+	} = useFieldArray<IHiringProgramFormData>({
+		name: 'matching_formula'
+	});
 
 	return (
 		<Stack gap="md">
 			{formulaFields.map((field, index) => (
 				<Fragment key={field.id}>
-					<HiringProgramFormulaItem
+					<HiringProgramFormulaFormBuilderItem
 						formulaFieldIndex={index}
 						namePrefix={`matching_formula.${index}` as MatchingFormulaItemPath}
-						jobseekerFields={jobseekerFields}
-						onRemove={() => handleRemoveFormula(index)}
+						onRemove={() => remove(index)}
 					/>
 					<Divider />
 				</Fragment>
@@ -31,11 +38,11 @@ const HiringProgramFormulaList = (): React.ReactElement => {
 						label: t('add_candidate_formula'),
 						leftSection: <IconPlus size={20} stroke={2} />
 					}}
-					onClick={handleAddFormula}
+					onClick={() => append({...DEFAULT_MATCHING_FORMULA})}
 				/>
 			</Box>
 		</Stack>
 	);
 };
 
-export default HiringProgramFormulaList;
+export default HiringProgramFormulaFormBuilderList;

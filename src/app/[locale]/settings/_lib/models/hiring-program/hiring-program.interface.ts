@@ -31,21 +31,6 @@ export interface IJobseekerFieldOption {
 	option: string;
 }
 
-export interface IJobseekerFieldChild {
-	key: string;
-	label: string;
-	type: string;
-	validations?: {
-		exists?: boolean;
-		isFloat?: boolean;
-	};
-	dropdown_values_key?: string;
-	options?: IJobseekerFieldOption[];
-	config?: {
-		with_order?: boolean;
-	};
-}
-
 export interface IJobseekerField {
 	_id: string;
 	key: string;
@@ -57,9 +42,12 @@ export interface IJobseekerField {
 	};
 	dropdown_values_key?: string;
 	options?: IJobseekerFieldOption[];
-	children?: IJobseekerFieldChild[];
+	children?: IJobseekerField[];
+	placeholder?: string;
 	config?: {
 		with_order?: boolean;
+		custom_hint?: string;
+		custom_hint_variable?: string;
 	};
 }
 
@@ -158,7 +146,6 @@ export interface IHiringProgramFormProps {
 export interface IHiringProgramFormulaItemProps {
 	formulaFieldIndex: number;
 	namePrefix: MatchingFormulaItemPath;
-	jobseekerFields: IJobseekerField[];
 	onRemove: () => void;
 }
 
@@ -174,7 +161,9 @@ export interface IUnifiedFormulaHookProps {
 	jobseekerFields: IJobseekerField[];
 }
 
-export interface IGenericFormulaInputProps extends IUnifiedFormulaHookProps {
+export interface IGenericFormulaInputProps {
+	namePrefix: MatchingFormulaItemPath;
+	formulaFieldIndex: number;
 	useHook: (props: IUnifiedFormulaHookProps) => IGenericFormulaHookReturn;
 }
 

@@ -1,4 +1,4 @@
-import {IJobseekerField, IJobseekerFieldChild} from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {IJobseekerField} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {
 	COMPOSITE_TYPE,
 	DATE_TYPE,
@@ -34,7 +34,7 @@ export const findFieldById = (fields: IJobseekerField[], id?: string): IJobseeke
 /**
  * Find a sub-field (child) by its key within a parent field
  */
-export const findSubFieldByKey = (field: IJobseekerField | undefined, key: string): IJobseekerFieldChild | undefined =>
+export const findSubFieldByKey = (field: IJobseekerField | undefined, key: string): IJobseekerField | undefined =>
 	field?.children?.find((child) => child.key === key);
 
 // ============================================
@@ -78,7 +78,7 @@ export const getFieldTypeInfo = (field?: IJobseekerField): IFieldTypeInfo => ({
 /**
  * Extract type info from a sub-field (child)
  */
-export const getSubFieldTypeInfo = (subField?: IJobseekerFieldChild): IFieldTypeInfo => ({
+export const getSubFieldTypeInfo = (subField?: IJobseekerField): IFieldTypeInfo => ({
 	fieldType: subField?.type,
 	isFloat: subField?.validations?.isFloat,
 	dropdownValuesKey: subField?.dropdown_values_key,

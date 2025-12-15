@@ -64,11 +64,12 @@ export const getLookupOptions = ({
 	const lookupOptions = lookupData?.map((lookup) => ({
 		id: lookup._id,
 		value: lookup._id,
-		label: getFieldTranslation({
-			field: lookup,
-			locale,
-			translationKey: lookupTypeKey
-		})
+		label:
+			getFieldTranslation({
+				field: lookup,
+				locale,
+				translationKey: lookupTypeKey
+			}) || lookup.name
 	}));
 
 	return [...lookupOptions, ...initialOptions];

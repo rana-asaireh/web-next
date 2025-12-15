@@ -1255,6 +1255,10 @@
 	"years_of_experience_to": "سنوات الخبرة إلى",
 	"salary_scale_units": "وحدات سلم الرواتب",
 	"has_value": "له قيمة",
-	"required_field": "حقل اجباري"
+	"required_field": "حقل اجباري",
+	"country":"الدولة"
+  },
+  "fields_list":{
+	"minimum_age_is":"العمر المسموح هو {value}"
   }
 }

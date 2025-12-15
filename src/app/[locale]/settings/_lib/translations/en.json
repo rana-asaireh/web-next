@@ -1248,6 +1248,10 @@
 		"salary_scale_units": "Salary Scale Units",
 		"has_value": "Has Value",
 		"update": "Update",
-		"required_field": "Required Field"
+		"required_field": "Required Field",
+		"country":"Country"
+	},
+	"fields_list": {
+		"minimum_age_is":"Minimum Age is {value}"
 	}
 }
