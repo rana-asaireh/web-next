@@ -16,7 +16,7 @@ const SurveyBuilderLayoutsHeaderActions = (): React.ReactElement => {
 	return (
 		<Flex gap="sm" align="flex-start" direction={{base: 'column', sm: 'row'}} mb="sm" w="100%">
 			<Box w={{base: '100%', sm: '50%', md: 166}}>
-				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL} name="status" />
+				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS} name="status" />
 			</Box>
 			<Box w={{base: '100%', sm: '50%'}}>
 				<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderLayout()}>
