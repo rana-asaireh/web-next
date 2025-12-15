@@ -7,9 +7,9 @@ import {
 	ISurveyBuilderLayoutForm,
 	IUseSurveyBuilderLayoutFormReturn,
 	IUseSurveyBuilderLayoutFormOptions
-} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
+} from '@settings/_lib/models/survey-builder-layout.interface';
 import {getSurveyLayoutFormSchema} from '@settings/_lib/utils/survey-layout-form-schema';
-import {useSurveyBuilderLayoutsActions} from './use-survey-builder-layouts-actions';
+import {useSurveyBuilderLayoutsActions} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layouts-actions';
 
 /**
  * Handles form state and delegates create/update logic to useSurveyBuilderLayoutsActions.

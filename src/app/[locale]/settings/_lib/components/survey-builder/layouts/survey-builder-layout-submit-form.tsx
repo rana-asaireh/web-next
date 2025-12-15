@@ -4,7 +4,7 @@ import React, {useEffect} from 'react';
 import {Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {FormProvider} from 'react-hook-form';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {KbButton, KbCopy, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -13,39 +13,42 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {useSurveyBuilderLayoutForm} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-form';
 import {
-	ISurveyBuilderLayoutFormValues,
+	ISurveyBuilderLayoutForm,
 	ISurveyBuilderLayoutSubmitFormProps
-} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
+} from '@settings/_lib/models/survey-builder-layout.interface';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SurveyBuilderLayoutPreviewModal} from '@settings/_lib/components/survey-builder/layouts/survey-builder-layout-preview-modal';
+import {prepareFormData} from '@bloovo/web-core/utils';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {KbSubmitFormButton} from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFormProps): React.ReactElement => {
+	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const t = useTranslations('survey_builder');
 	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel} =
 		useSurveyBuilderLayoutForm({id});
 	const {isMediumScreen} = useScreen();
 	const [isPreviewOpen, {open: openPreview, close: closePreview}] = useDisclosure(false);
-	const methods = useZodForm<ISurveyBuilderLayoutFormValues>({
+	const methods = useZodForm<ISurveyBuilderLayoutForm>({
 		inputSchema
 	});
 
+	const backRoute = SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST;
+
 	useEffect(() => {
-		const {name, content, active} = selectedLayout || {};
-		if (name && content) {
-			methods.reset({
-				name,
-				content,
-				active
-			});
-		}
+		const formData = {...selectedLayout};
+		prepareFormData(formData, locale, '');
+		methods.reset(formData);
 	}, [selectedLayout]);
 
 	return (
 		<Flex direction="column">
-			<KbBackWithTitle title={title} withBack withLocale />
+			<KbBackWithTitle title={title} withBack withLocale route={backRoute} />
 			<KbListPrimaryCard>
 				<FormProvider {...methods}>
-					<form onSubmit={methods.handleSubmit(onSubmit)}>
+					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm">
 							<KbInputsRenderer inputSchema={inputSchema[0]} />
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
@@ -85,12 +88,11 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 									}}
 									onClick={openPreview}
 								/>
-								<KbButton
-									schema={{
+								<KbSubmitFormButton
+									buttonSchema={{
 										type: 'submit',
 										label: submitLabel,
 										variant: 'filled',
-										fullWidth: isMediumScreen,
 										loading: isSubmitLoading,
 										disabled: !methods.formState.isValid || !methods.formState.isDirty
 									}}

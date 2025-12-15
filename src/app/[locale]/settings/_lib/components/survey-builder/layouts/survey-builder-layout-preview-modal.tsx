@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import {Box, ScrollArea} from '@mantine/core';
+import {ScrollArea} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbDynamicHtml} from '@bloovo/web-core/ui';
 import {useSurveyBuilderLayoutPreviewModal} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layout-preview-modal';
-import {ISurveyBuilderLayoutPreviewModalProps} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
+import {ISurveyBuilderLayoutPreviewModalProps} from '@settings/_lib/models/survey-builder-layout.interface';
 import {useTranslations} from 'next-intl';
 
 export const SurveyBuilderLayoutPreviewModal = ({
@@ -30,18 +30,17 @@ export const SurveyBuilderLayoutPreviewModal = ({
 				submitLabel: t('print')
 			}}
 			opened={opened}
-			setOpened={(value: boolean) => {
-				if (!value) {
-					onClose();
-				}
-			}}
+			setOpened={onClose}
 			onCloseModal={onClose}
 			onSubmitClick={handlePrint}
 		>
 			<ScrollArea h="70vh">
-				<Box px={{base: 'sm', md: 'xl'}}>
-					<KbDynamicHtml template={content} variables={surveyLayoutVariables} ref={previewContentRef} />
-				</Box>
+				<KbDynamicHtml
+					template={content}
+					variables={surveyLayoutVariables}
+					ref={previewContentRef}
+					px={{base: 'sm', md: 'xl'}}
+				/>
 			</ScrollArea>
 		</KbModal>
 	);

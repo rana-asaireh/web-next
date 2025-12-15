@@ -1,4 +1,4 @@
-import {RefObject, useMemo, useRef} from 'react';
+import {RefObject, useRef} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {getFieldTranslation, printDomElement} from '@bloovo/web-core/utils';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
@@ -7,7 +7,7 @@ import {
 	IUseSurveyBuilderLayoutPreviewModalReturn,
 	ISurveyTheme
 } from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
-import {DynamicHtmlVariables, TranslationDetails} from '@bloovo/web-core/ui';
+import {TranslationDetails} from '@bloovo/web-core/ui';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getStreamableFileUrlByNextServer} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
@@ -34,45 +34,39 @@ export const useSurveyBuilderLayoutPreviewModal = ({
 		});
 	};
 
-	const companyName = useMemo(() => {
-		return getFieldTranslation({
-			field: settings,
-			locale,
-			translationKey: 'company_name' as keyof TranslationDetails
-		});
-	}, [settings, locale]);
+	const companyName = getFieldTranslation({
+		field: settings,
+		locale,
+		translationKey: 'company_name' as keyof TranslationDetails
+	});
 
-	// Fetch active theme (we need it for themeContent)
-	const shouldFetchTheme = !themeContent;
 	const {data: activeTheme} = useKbFetch<ISurveyTheme>({
-		url: SURVEY_BUILDER_API_LINKS.GET_ACTIVE_THEME,
-		shouldHitApi: shouldFetchTheme,
-		swrOptions: {
-			revalidateOnMount: shouldFetchTheme
-		}
+		url: SURVEY_BUILDER_API_LINKS.GET_ACTIVE_THEME
 	});
 
 	const effectiveThemeContent = themeContent || activeTheme?.content;
 
-	const logoUrl = useMemo(() => {
+	const getLogoUrl = () => {
 		const localeUpper = locale.toUpperCase();
 		const logoId = settings?.logo?.translations?.[localeUpper] || settings?.logo?.logo;
 		if (!logoId || typeof logoId !== 'string' || !logoId.trim()) return '';
 		const url = getStreamableFileUrlByNextServer({id: logoId});
 
 		return url;
-	}, [settings, locale]);
+	};
 
-	const surveyLayoutVariables = useMemo(() => {
-		if (!content) return '';
+	const getSurveyLayoutVariables = () => {
+		if (!content) return {logo: '', company_name: '', content: ''};
 		const themeStyleTag = effectiveThemeContent ? `<style>${effectiveThemeContent}</style>` : '';
+		const logoUrl = getLogoUrl();
 		const variablesReplacement = getSurveyBuilderLayoutVariables({companyName, logoUrl, themeStyleTag, t});
 
 		return variablesReplacement;
-	}, [content, companyName, logoUrl, effectiveThemeContent]);
+	};
+	const surveyLayoutVariables = getSurveyLayoutVariables();
 
 	return {
-		surveyLayoutVariables: surveyLayoutVariables as DynamicHtmlVariables,
+		surveyLayoutVariables,
 		previewContentRef: previewContentRef as RefObject<HTMLDivElement>,
 		handlePrint,
 		effectiveThemeContent

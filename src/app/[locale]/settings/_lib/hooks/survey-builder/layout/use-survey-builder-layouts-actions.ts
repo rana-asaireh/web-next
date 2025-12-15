@@ -4,15 +4,14 @@ import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {
 	IUseSurveyBuilderLayoutsActionsReturn,
 	ISurveyBuilderLayoutForm
-} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
-import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
+} from '@settings/_lib/models/survey-builder-layout.interface';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {FieldValues} from 'react-hook-form';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useState} from 'react';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
-import {Errors} from '@bloovo/web-core/models';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsActionsReturn => {
@@ -107,33 +106,23 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 		const queryString = params.toString();
 		const revalidateLayoutsList = `${SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS}?${queryString}`;
 
-		try {
-			const actions = surveyBuilderLayoutsActions({id});
-			const actionType = isUpdateMode ? 'update' : 'create';
-			await actions[actionType](formValue);
+		const actions = surveyBuilderLayoutsActions({id});
+		const actionType = isUpdateMode ? 'update' : 'create';
+		await actions[actionType](formValue);
 
-			showSuccessToast({
-				message: isUpdateMode
-					? t('survey_layout_updated_successfully')
-					: t('survey_layout_created_successfully')
-			});
+		showSuccessToast({
+			message: isUpdateMode ? t('survey_layout_updated_successfully') : t('survey_layout_created_successfully')
+		});
 
-			router.push(
-				getRouteWithLocale({
-					route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
-				})
-			);
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [revalidateLayoutsList],
-				revalidate: true
-			});
-		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
-			throw error;
-		}
+		router.push(
+			getRouteWithLocale({
+				route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
+			})
+		);
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [revalidateLayoutsList],
+			revalidate: true
+		});
 	};
 
 	return {

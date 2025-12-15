@@ -2,7 +2,7 @@ import React from 'react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {useTranslations} from 'next-intl';
 import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
-import {ISurveyBuilderLayout} from '@/app/[locale]/settings/_lib/models/survey-builder-layout.interface';
+import {ISurveyBuilderLayout} from '@settings/_lib/models/survey-builder-layout.interface';
 import {useSurveyBuilderLayoutsActions} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-layouts-actions';
 
 export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilderLayout}): React.ReactElement => {
@@ -10,7 +10,7 @@ export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilde
 	const t = useTranslations('survey_builder');
 	const tSettings = useTranslations('settings');
 
-	const {name, active, deleted, _id} = layoutData;
+	const {name, active, deleted} = layoutData;
 
 	return (
 		<KbListSecondaryCard
@@ -20,9 +20,6 @@ export const SurveyBuilderLayoutCard = ({layoutData}: {layoutData: ISurveyBuilde
 			subTitleSchema={{c: active ? 'success' : 'danger'}}
 			item={{
 				...layoutData,
-				_id,
-				name,
-				translations: {},
 				canDeleted: !deleted,
 				canRestore: !!deleted
 			}}
