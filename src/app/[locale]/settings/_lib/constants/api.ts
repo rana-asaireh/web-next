@@ -212,13 +212,13 @@ export const OFFER_API_LINKS = {
 };
 
 export const SURVEY_BUILDER_API_LINKS = {
-	GET_ALL: '/survey',
-	CREATE: '/survey',
-	GET_CATEGORIES: '/evaluation-form-categories',
+	GET_ALL_SURVEYS: '/survey',
+	CREATE_SURVEY: '/survey',
+	GET_SURVEY_CATEGORIES: '/evaluation-form-categories',
 	GET_ACTIVE_LAYOUT: '/survey-layout/active-layout',
-	GET_BY_ID: (id: string): string => `/survey/${id}`,
-	UPDATE: (id: string): string => `/survey/${id}`,
-	DELETE: (id: string, restore = false): string => `/survey/${id}?_restore=${restore}`,
+	GET_SURVEY_BY_ID: (id: string): string => `/survey/${id}`,
+	UPDATE_SURVEY: (id: string): string => `/survey/${id}`,
+	DELETE_SURVEY: (id: string, restore = false): string => `/survey/${id}?_restore=${restore}`,
 	GET_ALL_LAYOUTS: '/survey-layout',
 	GET_LAYOUT_BY_ID: (id: string): string => `/survey-layout/${id}`,
 	CREATE_LAYOUT: '/survey-layout',
