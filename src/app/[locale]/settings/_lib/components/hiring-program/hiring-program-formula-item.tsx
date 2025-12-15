@@ -32,7 +32,7 @@ const HiringProgramFormulaFormBuilderItem = ({
 	return (
 		<Stack>
 			{/* Reset component - handles field dependency resets (side-effect only) */}
-			<HiringProgramFormulaResetItem namePrefix={namePrefix} formulaFieldIndex={formulaFieldIndex} />
+			<HiringProgramFormulaResetItem namePrefix={namePrefix} />
 			{/* Configuration Row */}
 			<Flex justify="space-between">
 				<Flex gap="md">
@@ -87,8 +87,9 @@ const HiringProgramFormulaFormBuilderItem = ({
 				/>
 				{/* 4. Comparison Values: The value(s) to compare against */}
 				<HiringProgramFormulaComparisonValues namePrefix={namePrefix} formulaFieldIndex={formulaFieldIndex} />
-
-				{/* Job Post Configuration Inputs */}
+			</SimpleGrid>
+			{/* Job Post Configuration Inputs */}
+			<SimpleGrid cols={4}>
 				{/* 5. Job Post Dropdown: Selects a field from the Job Post to compare with */}
 				<GenericFormulaInput
 					useHook={useHiringProgramFormulaCompareJobPostDropdown}

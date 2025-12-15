@@ -13,6 +13,7 @@ import {
 } from '@settings/_lib/constants/hiring-program.constants';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 import {getLookupOptions} from '../lookups';
+import {getOptionsThatsMakeSubFieldRequired} from './hiring-program.utils';
 
 // ============================================
 // Form Schemas
@@ -209,13 +210,16 @@ export const getFormulaComparisonValuesSchema = ({
 	size: 'md',
 	creatable: isCreatable,
 	validations: [
-		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
-		{
-			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
-			matchField: 'relation',
-			dependentValues: ['$eq'],
-			message: t('required_field')
-		}
+		...(isRequired
+			? [{rule: VALIDATION_RULES.REQUIRED}]
+			: [
+				{
+					rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+					matchField: 'relation',
+					dependentValues: [...getOptionsThatsMakeSubFieldRequired()],
+					message: t('required_field')
+				}
+			])
 	],
 	dropdownConfig,
 	options: dropdownConfig && optionsTransformer ? optionsTransformer : () => options || []
@@ -288,13 +292,16 @@ export const getJobPostDropdownSchema = ({
 	placeholder: t('select'),
 	searchable: true,
 	validations: [
-		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
-		{
-			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
-			matchField: 'compare_from_job_post',
-			dependentValues: [true],
-			message: t('required_field')
-		}
+		...(isRequired
+			? [{rule: VALIDATION_RULES.REQUIRED}]
+			: [
+				{
+					rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+					matchField: 'compare_from_job_post',
+					dependentValues: [true],
+					message: t('required_field')
+				}
+			])
 	],
 	options: () =>
 		JOB_POST_DROPDOWN_OPTIONS.map((opt) => ({
@@ -322,13 +329,16 @@ export const getSalaryScaleLevelDropdownSchema = ({
 	placeholder: t('select'),
 	searchable: true,
 	validations: [
-		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
-		{
-			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
-			matchField: 'jobpost_dropdown',
-			dependentValues: [SALARY_SCALE_UNITS_KEY],
-			message: t('required_field')
-		}
+		...(isRequired
+			? [{rule: VALIDATION_RULES.REQUIRED}]
+			: [
+				{
+					rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+					matchField: 'jobpost_dropdown',
+					dependentValues: [SALARY_SCALE_UNITS_KEY],
+					message: t('required_field')
+				}
+			])
 	],
 	dropdownConfig: {
 		api: SALARY_SCALE_API_LINKS.GET_LEVELS
@@ -385,13 +395,16 @@ export const getComparisonOrderSchema = ({
 	label: t('comparison_order'),
 	placeholder: t('enter'),
 	validations: [
-		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
-		{
-			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
-			matchField: 'jobpost_dropdown',
-			dependentValues: [SALARY_SCALE_UNITS_KEY],
-			message: t('required_field')
-		}
+		...(isRequired
+			? [{rule: VALIDATION_RULES.REQUIRED}]
+			: [
+				{
+					rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+					matchField: 'jobpost_dropdown',
+					dependentValues: [SALARY_SCALE_UNITS_KEY],
+					message: t('required_field')
+				}
+			])
 	]
 });
 
@@ -427,13 +440,16 @@ export const getJobLevelMismatchOrderSchema = ({
 	label: t('job_level_mismatch_comparison_order'),
 	placeholder: t('enter'),
 	validations: [
-		...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
-		{
-			rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
-			matchField: 'is_job_level_related',
-			dependentValues: [true],
-			message: t('required_field')
-		}
+		...(isRequired
+			? [{rule: VALIDATION_RULES.REQUIRED}]
+			: [
+				{
+					rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+					matchField: 'is_job_level_related',
+					dependentValues: [true],
+					message: t('required_field')
+				}
+			])
 	]
 });
 
