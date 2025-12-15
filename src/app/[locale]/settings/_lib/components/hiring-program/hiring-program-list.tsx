@@ -13,6 +13,7 @@ import {HiringProgramHeaderActions} from '@settings/_lib/components/hiring-progr
 import {useHiringProgramList} from '@settings/_lib/hooks/hiring-program/use-hiring-program-list';
 import {useHiringProgramActions} from '@settings/_lib/hooks/hiring-program/use-hiring-program-actions';
 import {Errors} from '@bloovo/web-core/models';
+import {HIRING_PROGRAM_API_LINKS} from '@settings/_lib/constants/api';
 
 export const HiringProgramList = (): React.ReactElement => {
 	const t = useTranslations('hiring_program');
@@ -37,6 +38,7 @@ export const HiringProgramList = (): React.ReactElement => {
 			error={hiringProgramListError as Errors | null}
 			headerSecondaryChildren={<HiringProgramHeaderActions onClickCreateButton={onClickCreateButton} />}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			searchResetConfig={{keepQueryParams: ['name'], keysToRevalidate: [HIRING_PROGRAM_API_LINKS.GET_ALL]}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{hiringPrograms?.map((item: IHiringProgram) => {
