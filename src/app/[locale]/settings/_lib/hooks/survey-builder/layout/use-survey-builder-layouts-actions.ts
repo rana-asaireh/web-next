@@ -115,11 +115,6 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 			message: isUpdateMode ? t('survey_layout_updated_successfully') : t('survey_layout_created_successfully')
 		});
 
-		// router.push(
-		// 	getRouteWithLocale({
-		// 		route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
-		// 	})
-		// );
 		redirectToPreviousRoute({
 			defaultRoute: getRouteWithLocale({
 				route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
