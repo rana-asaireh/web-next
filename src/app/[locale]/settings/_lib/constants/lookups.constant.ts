@@ -413,6 +413,6 @@ export const LOOKUPS_KEY_TO_API_MAP = {
 	[LOOKUPS.LANGUAGES]: 'languages',
 	[LOOKUPS.DEPARTMENTS]: 'departments',
 	[LOOKUPS.NOTICE_PERIODS]: 'notice-periods',
-	[LOOKUPS.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES]: 'expected-monthly-salary-percentage-ranges',
+	[LOOKUPS.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES]: 'expected-salary-percentage-ranges',
 	[LOOKUPS.CURRENCIES]: 'currencies'
 } as const;
