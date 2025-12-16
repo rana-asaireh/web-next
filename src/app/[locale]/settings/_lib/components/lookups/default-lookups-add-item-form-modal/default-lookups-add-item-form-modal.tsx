@@ -37,6 +37,15 @@ const DefaultAddLookupsItemFormModal = ({
 		validateDependencyFields: true
 	});
 
+	const resetForm = () => {
+		methods.reset();
+	};
+
+	const handleCloseModal = () => {
+		resetForm();
+		close();
+	};
+
 	const handleAddLookupItem = async (fieldData: FieldValues): Promise<void> => {
 		await addItem({
 			fieldData: {
@@ -44,6 +53,7 @@ const DefaultAddLookupsItemFormModal = ({
 				...(selectedItemId && {country_id: selectedItemId})
 			}
 		});
+		resetForm();
 	};
 
 	return (
@@ -61,8 +71,8 @@ const DefaultAddLookupsItemFormModal = ({
 				}}
 				isModalFooterDisabled={loading}
 				opened={opened}
-				setOpened={close}
-				onCloseModal={close}
+				setOpened={handleCloseModal}
+				onCloseModal={handleCloseModal}
 				onSubmitClick={methods.handleSubmit(handleAddLookupItem, handleFormErrors)}
 				allowedUserTypes={[]}
 			>
