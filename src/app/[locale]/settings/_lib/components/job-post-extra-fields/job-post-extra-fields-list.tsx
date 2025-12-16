@@ -8,6 +8,7 @@ import {JobPostExtraFieldsCard} from './job-post-extra-fields-card';
 import {JobPostExtraFieldsHeaderActions} from './job-post-extra-fields-header-actions';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useJobPostExtraFieldsActions} from '@settings/_lib/hooks/job-post-extra-fields/use-job-post-extra-fields-actions';
+import {JOB_POST_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 
 export const JobPostExtraFieldsList = (): React.ReactElement => {
 	const {isLoading, extraFieldsData, errors} = useJobPostExtraFieldsList();
@@ -33,6 +34,9 @@ export const JobPostExtraFieldsList = (): React.ReactElement => {
 				/>
 			}
 			numberOfRightActions={2}
+			searchResetConfig={{
+				keysToRevalidate: [JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL]
+			}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{extraFields?.map((extraField: IInputBuilderData) => (
