@@ -133,17 +133,6 @@
 			}
 		},
 		{
-			"key": "dynamic_document",
-			"translations": {
-				"AR": {
-					"name": " المستند الديناميكي"
-				},
-				"EN": {
-					"name": " Dynamic Documents"
-				}
-			}
-		},
-		{
 			"key": "user_roles_settings",
 			"translations": {
 				"AR": {
@@ -287,17 +276,6 @@
 			}
         },
 		{
-			"key": "exportable_fields",
-			"translations": {
-				"AR": {
-					"name": "الحقول القابلة للتصدير"
-				},
-				"EN": {
-					"name": "Exportable Fields"
-				}
-			}
-		},
-		{
 			"key": "interview_customizing_fields",
 			"translations": {
 				"AR": {
@@ -305,17 +283,6 @@
 				},
 				"EN": {
 					"name": "Customizing Interview Fields"
-				}
-			}
-		},
-		{
-			"key": "question_builder",
-			"translations": {
-				"AR": {
-					"name": "منشئ الأسئلة"
-				},
-				"EN": {
-					"name": "Question Builder"
 				}
 			}
 		},
@@ -404,17 +371,6 @@
 				},
 				"AR": {
 					"name": "الوكالة"
-				}
-			}
-		},
-		{
-			"key": "assessment_builder",
-			"translations": {
-				"EN": {
-					"name": "assessment_builder"
-				},
-				"AR": {
-					"name": "منشئ التقييمات"
 				}
 			}
 		},
@@ -569,17 +525,6 @@
 				},
 				"AR": {
 					"name": "أسماء"
-				}
-			}
-		},
-		{
-			"key": "others",
-			"translations": {
-				"EN": {
-					"name": "others"
-				},
-				"AR": {
-					"name": "آخرون"
 				}
 			}
 		},
@@ -748,17 +693,6 @@
 				}
 			}
 		},
-		{
-			"key": "face_to_face_interview",
-			"translations": {
-				"AR": {
-					"name": "أسئلة المقابلة الوجاهية"
-				},
-				"EN": {
-					"name": "Face to Face Interview Questions"
-				}
-			}
-        },
 		{
 			"key": "users_list",
 			"translations": {
