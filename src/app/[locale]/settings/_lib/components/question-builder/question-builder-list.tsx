@@ -8,23 +8,16 @@ import {useQuestionBuilderCardActions} from '@settings/_lib/hooks/question-build
 import QuestionBuilderHeaderButtons from './question-builder-header-buttons';
 import QuestionBuilderListLoading from './question-builder-list-loading';
 import QuestionBuilderListQuestionCard from './question-builder-list-question-card';
+import {QUESTION_BUILDER_API} from '@settings/_lib/constants/api';
 
 const QuestionBuilderList = (): React.ReactElement => {
-	const {
-		questionBuilderListData,
-		isLoadingQuestionBuilderList,
-		questionBuilderListError
-	} = useQuestionBuilderList();
+	const {questionBuilderListData, isLoadingQuestionBuilderList, questionBuilderListError} = useQuestionBuilderList();
 
 	const {onClickCreateButton} = useQuestionBuilderCardActions();
 
 	return (
 		<KbPrimaryListLayout
-			headerSecondaryChildren={
-				<QuestionBuilderHeaderButtons
-					onClickCreateButton={onClickCreateButton}
-				/>
-			}
+			headerSecondaryChildren={<QuestionBuilderHeaderButtons onClickCreateButton={onClickCreateButton} />}
 			isLoading={isLoadingQuestionBuilderList}
 			page={questionBuilderListData?.page}
 			pages={questionBuilderListData?.totalPages}
@@ -33,13 +26,13 @@ const QuestionBuilderList = (): React.ReactElement => {
 			numberOfRightActions={2}
 			contentLoading={<QuestionBuilderListLoading />}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			searchResetConfig={{
+				keysToRevalidate: [QUESTION_BUILDER_API.LIST]
+			}}
 		>
 			<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
 				{questionBuilderListData?.docs?.map((questionBuilder) => (
-					<QuestionBuilderListQuestionCard
-						key={questionBuilder._id}
-						questionBuilderData={questionBuilder}
-					/>
+					<QuestionBuilderListQuestionCard key={questionBuilder._id} questionBuilderData={questionBuilder} />
 				))}
 			</SimpleGrid>
 		</KbPrimaryListLayout>
