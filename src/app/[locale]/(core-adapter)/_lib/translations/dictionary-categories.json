@@ -716,7 +716,7 @@
 			}
 		},
 		{
-			"key":"survey_builder",
+			"key": "survey_builder",
 			"translations": {
 				"AR": {
 					"name": "منشئ الاستبيانات"
