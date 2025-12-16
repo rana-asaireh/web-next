@@ -285,9 +285,9 @@
 					"name": "Customizing Interview Fields"
 				}
 			}
-		},
-				{
-			"key": "job_post_extra_fields",
+        },
+		{
+			"key": "exportable_fields",
 			"translations": {
 				"AR": {
 					"name": "الحقول الاضافية للوظائف"

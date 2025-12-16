@@ -12,7 +12,8 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.interview-extra-fields.permissions';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewSettingsCustomizingFieldsForm = ({
 	customizedFieldData
@@ -21,13 +22,13 @@ const InterviewSettingsCustomizingFieldsForm = ({
 }): ReactNode => {
 	const tInputBuilder = useTranslations('input_builder');
 
-	const {isLoading, isUpdateMode, submitLabel, onSubmit, methods} =
-		useInterviewCustomizingFieldsForm({customizedFieldData});
+	const {isLoading, isUpdateMode, submitLabel, onSubmit, methods} = useInterviewCustomizingFieldsForm({
+		customizedFieldData
+	});
 
-	const inputBuilderSchema =
-		getInputBuilderSchemaFormInterviewSettingsCustomizingFields({
-			t: tInputBuilder
-		});
+	const inputBuilderSchema = getInputBuilderSchemaFormInterviewSettingsCustomizingFields({
+		t: tInputBuilder
+	});
 
 	const permissionToCheck = isUpdateMode
 		? INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS.canViewInterviewSettingsUpdateCustomizingField()
@@ -38,19 +39,13 @@ const InterviewSettingsCustomizingFieldsForm = ({
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
 					<KbListPrimaryCard>
-						<InputBuilderForm
-							inputBuilderSchema={inputBuilderSchema}
-						/>
+						<InputBuilderForm inputBuilderSchema={inputBuilderSchema} />
 					</KbListPrimaryCard>
 					<KbProtected {...permissionToCheck}>
 						<Flex justify="flex-end">
-							<KbSubmitFormButton
-								buttonSchema={{
-									label: submitLabel,
-									type: 'submit',
-									loading: isLoading
-								}}
-							/>
+							<KbFormButtonWrapper>
+								<KbButton schema={{label: submitLabel, type: 'submit', loading: isLoading}} />
+							</KbFormButtonWrapper>
 						</Flex>
 					</KbProtected>
 				</Stack>
