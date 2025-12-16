@@ -681,18 +681,18 @@
 					"name": "المصادقة"
 				}
 			}
-		},
-		{
-			"key": "job_vacancy_requisition",
-			"translations": {
-				"AR": {
-					"name": "طلب شاغر وظيفي"
-				},
-				"EN": {
-					"name": "Job Vacancy Requisition"
-				}
-			}
-		},
+        },
+        {
+            "key": "job_vacancy_requisition",
+            "translations": {
+                "AR": {
+                    "name": "طلب شاغر وظيفي"
+                },
+                "EN": {
+                    "name": "Job Vacancy Requisition"
+                }
+            }
+        },
 		{
 			"key": "users_list",
 			"translations": {

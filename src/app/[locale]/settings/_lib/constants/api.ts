@@ -237,6 +237,17 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
 
+export const INVIEWS_API_LINKS = {
+	GET_INVIEWS_TARGET_PROFILES: '/target-profile',
+	DELETE_INVIEWS_TARGET_PROFILE: ({targetProfileId}: {targetProfileId: string}): string =>
+		`/target-profile/${targetProfileId}`,
+	GET_TARGET_PROFILE_POST_DESCRIPTIONS: ({targetProfileType}: {targetProfileType: string}): string =>
+		`/integrations/inviews/${targetProfileType}/post-description`,
+	GET_TARGET_PROFILE_TYPES: '/target-profile/types',
+	GET_TARGET_PROFILE_BY_ID: ({id}: {id: string}): string => `/target-profile/${id}`,
+	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
+	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
+};
 export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
@@ -259,18 +270,6 @@ export const OFFER_API_LINKS = {
 	OFFER_LETTER_VARIABLES_TYPE: '/offer-letter-variables/?type=1',
 	OFFER_LETTER_GET_BY_ID: ({id}: {id?: string}): string => `/offer-letters/${id}`,
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
-};
-
-export const INVIEWS_API_LINKS = {
-	GET_INVIEWS_TARGET_PROFILES: '/target-profile',
-	DELETE_INVIEWS_TARGET_PROFILE: ({targetProfileId}: {targetProfileId: string}): string =>
-		`/target-profile/${targetProfileId}`,
-	GET_TARGET_PROFILE_POST_DESCRIPTIONS: ({targetProfileType}: {targetProfileType: string}): string =>
-		`/integrations/inviews/${targetProfileType}/post-description`,
-	GET_TARGET_PROFILE_TYPES: '/target-profile/types',
-	GET_TARGET_PROFILE_BY_ID: ({id}: {id: string}): string => `/target-profile/${id}`,
-	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
-	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
 };
 
 export const ASSESSMENT_BUILDER_API_LINKS = {

@@ -6,7 +6,7 @@ import {Box, Card, Divider, Flex, Stack, Text} from '@mantine/core';
 import InviewsTargetProfileCultureFitList from '@settings/_lib/components/inviews/inviews-target-profile-culture-fit-list';
 import InviewsTargetProfileSubmitForm from '@settings/_lib/components/inviews/inviews-target-profile-submit-form';
 import {useTranslations} from 'next-intl';
-import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
 import useInviewsTargetProfilesActions from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-actions';
 import {FormProvider} from 'react-hook-form';
 import {useTargetProfileTypes} from '@settings/_lib/hooks/inviews/use-target-profile-types';
@@ -19,12 +19,12 @@ import {useInviewsTargetProfilesSync} from '@settings/_lib/hooks/inviews/use-inv
 import {useInviewsTargetProfilesForm} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 import {
 	IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE,
 	IS_PROFESSIONALS_INVIEWS_TARGET_PROFILE_TYPE
 } from '@settings/_lib/constants/inviews.constant';
 import {ITargetProfileSubmission} from '@settings/_lib/models/inviews.interface';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
@@ -143,13 +143,15 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 												.requiredPermissions
 									}
 								>
-									<KbSubmitFormButton
-										buttonSchema={{
-											label: targetProfileData ? t('update') : t('submit'),
-											type: 'submit',
-											loading: submitLoading
-										}}
-									/>
+									<KbFormButtonWrapper>
+										<KbButton
+											schema={{
+												label: targetProfileData ? t('update') : t('submit'),
+												type: 'submit',
+												loading: submitLoading
+											}}
+										/>
+									</KbFormButtonWrapper>
 								</KbProtected>
 							</Flex>
 						</Stack>
