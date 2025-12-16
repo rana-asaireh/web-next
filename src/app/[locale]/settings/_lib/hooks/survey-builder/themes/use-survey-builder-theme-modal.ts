@@ -39,31 +39,10 @@ export const useSurveyBuilderThemeModal = (): {
 	};
 
 	const handlePrint = (element: HTMLElement | null) => {
-		if (element && typeof document !== 'undefined' && typeof window !== 'undefined') {
-			// Create a style element with print media query to force background colors
-			const printStyleId = 'survey-print-color-adjust';
-			let printStyle = document.getElementById(printStyleId) as HTMLStyleElement;
-
-			if (!printStyle) {
-				printStyle = document.createElement('style');
-				printStyle.id = printStyleId;
-				printStyle.setAttribute('media', 'print');
-				printStyle.textContent = `
-					@media print {
-						* {
-							-webkit-print-color-adjust: exact !important;
-							print-color-adjust: exact !important;
-							color-adjust: exact !important;
-						}
-					}
-				`;
-				document.head.appendChild(printStyle);
-			}
-			printDomElement({
-				element,
-				bodyPrintClassName: 'bg-white'
-			});
-		}
+		printDomElement({
+			element,
+			bodyPrintClassName: 'bg-white'
+		});
 	};
 
 	return {

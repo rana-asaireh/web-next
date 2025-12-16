@@ -14,8 +14,8 @@ export const SurveyBuilderThemePreviewCategory = ({
 	const t = useTranslations('survey_builder');
 	const {markingCriteria} = useSurveyBuilderThemeModal();
 	const {criteria} = category;
-	const onlyYesOrNo = criteria.every((criterion) => criterion.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION);
-	const shouldShowMarkingCriteria = !isRadio && !onlyYesOrNo;
+	const isYesOrNoQuestion = criteria.every((criterion) => criterion.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION);
+	const shouldShowMarkingCriteria = !isRadio && !isYesOrNoQuestion;
 
 	return (
 		<Stack gap="md">
@@ -27,7 +27,7 @@ export const SurveyBuilderThemePreviewCategory = ({
 					</Text>
 				</Flex>
 				{shouldShowMarkingCriteria && (
-					<Flex direction="row" gap="xs" justify="space-between">
+					<Flex direction="row" gap="xs" justify="space-around" flex={1}>
 						{markingCriteria.map((criteria) => (
 							<Text key={criteria.value} size="sm">
 								{criteria.name}

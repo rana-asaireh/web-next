@@ -1,7 +1,7 @@
 import React from 'react';
 import {Stack, Text, Flex, Box} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {SurveyBuilderThemePreviewButtonGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-button-group';
+import {SurveyBuilderThemePreviewButtonsGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-buttons-group';
 import {SurveyBuilderThemePreviewRadioGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-radio-group';
 import {KbText} from '@bloovo/web-core/inputs';
 import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/survey-builder-themes.interface';
@@ -14,7 +14,7 @@ export const SurveyBuilderThemePreviewFreeQuestion = ({
 }: ISurveyBuilderThemePreviewQuestionProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const hasMarkingCriteria = markingCriteria.length > 0;
-	const GroupComponent = isRadio ? SurveyBuilderThemePreviewButtonGroup : SurveyBuilderThemePreviewRadioGroup;
+	const GroupComponent = isRadio ? SurveyBuilderThemePreviewButtonsGroup : SurveyBuilderThemePreviewRadioGroup;
 	const markingOptions = markingCriteria.map((mc) => mc.name);
 
 	if (!criterion.display_name) {

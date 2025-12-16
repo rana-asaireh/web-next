@@ -33,11 +33,6 @@ export const SurveyBuilderThemePreviewModal = ({
 				submitLabel: t('print')
 			}}
 			opened={opened}
-			setOpened={(value: boolean) => {
-				if (!value) {
-					onClose();
-				}
-			}}
 			onCloseModal={onClose}
 			onSubmitClick={onPrintClick}
 		>

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import {useSurveyBuilderThemesList} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-list';
 import {SimpleGrid} from '@mantine/core';
