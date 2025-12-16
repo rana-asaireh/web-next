@@ -15,6 +15,7 @@ const LogoAndThemePage = (): ReactNode => {
 	const {
 		isLoadingSettings,
 		isSubmitting,
+		isUploading,
 		methods,
 		defaultLanguage,
 		updateTheme,
@@ -37,21 +38,15 @@ const LogoAndThemePage = (): ReactNode => {
 						(error) => onFormSubmitError({error})
 					)}
 				>
-					<KbTabs
-						key={defaultLangAbbr}
-						activeTab={defaultLangAbbr}
-						tabs={tabs}
-					/>
-					<KbProtected
-						{...BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()}
-					>
+					<KbTabs key={defaultLangAbbr} activeTab={defaultLangAbbr} tabs={tabs} />
+					<KbProtected {...BRANDING_THEME_PERMISSIONS.canUpdateBrandingThemeForm()}>
 						<Flex mt="xl" justify="flex-end">
 							<KbButton
 								schema={{
 									type: 'submit',
 									label: t('branding_theme_settings.update'),
 									loading: isSubmitting,
-									disabled: isSubmitting,
+									disabled: isSubmitting || isUploading,
 									size: 'lg',
 									fullWidth: false
 								}}

@@ -1,8 +1,5 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {
-	IUserRolesList,
-	IUseUserRolesList
-} from '@settings/_lib/models/user-roles.interface';
+import {IUserRolesList, IUseUserRolesList} from '@settings/_lib/models/user-roles.interface';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {useSearchParams} from 'next/navigation';
 

@@ -4,7 +4,11 @@ import React, {ReactElement, useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {Box, Grid, GridCol, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {IRejectAccessRequestStatus, IRejectAccessRequestStatusPayload, IUpdateAccessRequestStatusModalProps} from '@settings/_lib/models/admin-access-requests.interface';
+import {
+	IRejectAccessRequestStatus,
+	IRejectAccessRequestStatusPayload,
+	IUpdateAccessRequestStatusModalProps
+} from '@settings/_lib/models/admin-access-requests.interface';
 import {FormProvider, SubmitHandler} from 'react-hook-form';
 import {useAcceptRejectAccess} from '@settings/_lib/hooks/use-accept-reject-access';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';

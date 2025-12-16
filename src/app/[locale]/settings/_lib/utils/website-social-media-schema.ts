@@ -6,7 +6,13 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 
-export const getWebsiteSocialMediaSchema = ({t, siteKeywordsOptions}: {t: ITranslateFunction; siteKeywordsOptions?: string[]}): InputSchema[] => {
+export const getWebsiteSocialMediaSchema = ({
+	t,
+	siteKeywordsOptions
+}: {
+	t: ITranslateFunction;
+	siteKeywordsOptions?: string[];
+}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,

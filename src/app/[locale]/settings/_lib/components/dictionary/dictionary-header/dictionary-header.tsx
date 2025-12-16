@@ -15,7 +15,13 @@ const DictionaryHeader = ({onClickAddButton}: {onClickAddButton: () => void}): R
 	const {isMediumScreen} = useScreen();
 
 	return (
-		<Flex gap={{base: 'md', sm: 'sm'}} align="center" direction={{base: 'column', lg: 'row'}} justify="space-between" w="100%">
+		<Flex
+			gap={{base: 'md', sm: 'sm'}}
+			align="center"
+			direction={{base: 'column', lg: 'row'}}
+			justify="space-between"
+			w="100%"
+		>
 			<Flex gap="sm" w={{base: '100%', lg: 'auto'}} direction={{base: 'column', sm: 'row'}} mb="sm">
 				<KbProtected {...DICTIONARY_PERMISSIONS.canSyncDictionary()}>
 					<KbButton

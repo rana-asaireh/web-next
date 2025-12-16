@@ -1,6 +1,9 @@
 import {useCallback, useMemo} from 'react';
 import {Control, FieldValues, UseFormSetValue, useWatch} from 'react-hook-form';
-import {IExportableField, IUseExportableFieldsListActionsReturn} from '@settings/_lib/models/exportable-fields.interface';
+import {
+	IExportableField,
+	IUseExportableFieldsListActionsReturn
+} from '@settings/_lib/models/exportable-fields.interface';
 
 /**
  * @description
@@ -40,8 +43,14 @@ export const useExportableFieldsListActions = ({
 	}, [watchedValues]);
 
 	/** set boolean flags for selected items in the included list & excluded list */
-	const hasSelectedIncluded = useMemo(() => includedList.some((item) => selectedIds.has(item._id)), [selectedIds, includedList]);
-	const hasSelectedExcluded = useMemo(() => excludedList.some((item) => selectedIds.has(item._id)), [selectedIds, excludedList]);
+	const hasSelectedIncluded = useMemo(
+		() => includedList.some((item) => selectedIds.has(item._id)),
+		[selectedIds, includedList]
+	);
+	const hasSelectedExcluded = useMemo(
+		() => excludedList.some((item) => selectedIds.has(item._id)),
+		[selectedIds, excludedList]
+	);
 
 	const move = useCallback(
 		(type: 'EXCLUDE_ALL' | 'EXCLUDE_SELECTED' | 'INCLUDE_SELECTED' | 'INCLUDE_ALL') => {

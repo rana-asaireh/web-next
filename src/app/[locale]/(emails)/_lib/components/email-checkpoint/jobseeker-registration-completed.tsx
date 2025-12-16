@@ -14,12 +14,7 @@ const JobseekerRegistrationCompleted = (): ReactNode => {
 		<Flex justify="center" align="center" h="85%">
 			<Card withBorder={true} w={1041} mah={600}>
 				<ScrollArea>
-					<Flex
-						direction="column"
-						justify="center"
-						align="center"
-						p="xl"
-					>
+					<Flex direction="column" justify="center" align="center" p="xl">
 						<Title order={3} textWrap="balance" ta="center">
 							{t('get_the_jobbit_app')}
 						</Title>
@@ -37,13 +32,7 @@ const JobseekerRegistrationCompleted = (): ReactNode => {
 								alt="Jobbit QR code"
 							></Image>
 						</Paper>
-						<Flex
-							justify="center"
-							align="center"
-							mt="lg"
-							gap="md"
-							wrap="wrap"
-						>
+						<Flex justify="center" align="center" mt="lg" gap="md" wrap="wrap">
 							<KbLink href={IOS_APP_LINK}>
 								<Image
 									src={getStreamableFileUrl({

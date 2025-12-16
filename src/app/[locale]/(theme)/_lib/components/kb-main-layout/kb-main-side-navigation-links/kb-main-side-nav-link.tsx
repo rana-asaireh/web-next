@@ -6,7 +6,16 @@ import {getActiveSideMenuLink} from '@theme/_lib/components/kb-main-layout/utils
 import useKbMainLayoutNavigation from '@theme/_lib/components/kb-main-layout/hooks/use-kb-main-layout-navigation';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
-const KbMainNavLink: React.FC<NavLinkItemProps> = ({label, icon, route, requiredPermissions, allowedUserTypes, requiredRoles, isVisible, routesToActivate}) => {
+const KbMainNavLink: React.FC<NavLinkItemProps> = ({
+	label,
+	icon,
+	route,
+	requiredPermissions,
+	allowedUserTypes,
+	requiredRoles,
+	isVisible,
+	routesToActivate
+}) => {
 	const {handleNavLinksRouting, isActive} = useKbMainLayoutNavigation({
 		routesToActivate,
 		route
@@ -20,7 +29,12 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({label, icon, route, required
 	});
 
 	return (
-		<KbProtected allowedUserTypes={allowedUserTypes} requiredPermissions={requiredPermissions} requiredRoles={requiredRoles} isVisible={isVisible}>
+		<KbProtected
+			allowedUserTypes={allowedUserTypes}
+			requiredPermissions={requiredPermissions}
+			requiredRoles={requiredRoles}
+			isVisible={isVisible}
+		>
 			<Tooltip label={label} position="right" transitionProps={{duration: 0}}>
 				<NavLink
 					key={label}
