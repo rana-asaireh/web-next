@@ -21,6 +21,7 @@ export interface ICurrency {
 	_id: string;
 	name: string;
 	symbol: string;
+	abbreviation: string;
 }
 
 export interface ISocialMediaSettings {
@@ -250,7 +251,7 @@ export interface IOrgStructureSettings {
 
 export interface IGeneralSettings {
 	_id: string;
-	default_currency: string;
+	default_currency: ICurrency;
 	default_currency_obj: ICurrency;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: IActiveService;
