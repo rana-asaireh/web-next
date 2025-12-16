@@ -209,7 +209,7 @@ export const getHospitalsSchema = ({
 			});
 		},
 		SWRConfig,
-		validations: [{rule: 'email'}]
+		validations: [{rule: 'arrayOfEmails'}]
 	},
 	{
 		name: 'coordinator_name',
