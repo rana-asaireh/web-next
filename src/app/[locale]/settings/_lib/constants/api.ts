@@ -228,6 +228,10 @@ export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
 	APPROVERS: '/admins'
 };
+export const SORTING_CRITERIA_API_LINKS = {
+	GET_SORTING_CRITERIA_API: '/scoring-criteria',
+	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
+};
 
 export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	CREATE: '/job-extra-fields',
@@ -248,10 +252,7 @@ export const INVIEWS_API_LINKS = {
 	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
 	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
 };
-export const SORTING_CRITERIA_API_LINKS = {
-	GET_SORTING_CRITERIA_API: '/scoring-criteria',
-	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
-};
+
 export const OFFER_API_LINKS = {
 	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,

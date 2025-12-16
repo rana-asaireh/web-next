@@ -120,12 +120,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) => isAllowedToAccessExportableFieldsSettings({user}),
 	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
 		isAllowedToAccessExportableFieldsSettings({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessJobPostExtraFields({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessCreateJobExtraFields({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessUpdateJobExtraFields({user}),
 	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (user: IUserFullData) =>
 		isAllowedToAccessFaceToFaceInterviewList({user}),
 	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE]: (user: IUserFullData) =>
@@ -157,12 +151,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessQuestionBuilderList({user}),
 	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) => isAllowedToAccessAdminUserList({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
 	[INVIEWS_SETTINGS_ROUTES.INVIEWS_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessInviewsTargetProfiles({user, websiteSettings}),
 	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
@@ -187,5 +175,11 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_CREATE]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderLayoutCreate({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE]: (user: IUserFullData) =>
-		isAllowedToAccessSurveyBuilderLayoutUpdate({user})
+		isAllowedToAccessSurveyBuilderLayoutUpdate({user}),
+	[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessJobPostExtraFields({user}),
+	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessCreateJobExtraFields({user}),
+	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateJobExtraFields({user})
 };
