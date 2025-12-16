@@ -36,3 +36,15 @@ export const roboto = Roboto({
 	display: 'swap',
 	adjustFontFallback: false
 });
+export const riyalSaudiFs = localFont({
+	src: [
+		{
+			path: './Saudi_Riyal.ttf',
+			style: 'normal',
+			weight: 'normal'
+		}
+	],
+
+	display: 'swap',
+	adjustFontFallback: false
+});

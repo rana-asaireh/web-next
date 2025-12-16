@@ -21,12 +21,10 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 	const methods = useZodForm<IDynamicDocumentForm>({inputSchema});
 	useEffect(() => {
 		const {name, content} = selectedDoc || {};
-		if (name && content) {
-			methods.reset({
-				name: name,
-				content: content
-			});
-		}
+		methods.reset({
+			name: name,
+			content: content
+		});
 	}, [selectedDoc, methods]);
 
 	return (
@@ -64,7 +62,7 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 										type: 'submit',
 										fullWidth: isMediumScreen,
 										loading: isSubmitLoading,
-										disabled: !methods.formState.isValid || !methods.formState.isDirty
+										disabled: isSubmitLoading
 									}}
 								/>
 							</Group>

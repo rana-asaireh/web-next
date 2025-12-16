@@ -5,8 +5,7 @@ import {usePathname, useRouter} from 'next/navigation';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {excludeLocaleFromPath, getRouteWithLocale, isPageInList} from '@core-adapter/_lib/utils/general';
 import {isAllowedToAccessProtectedRoute, isPublicRoute} from '../utils/routes-management';
-import {AUTH_ROUTES} from '../route-guard-containers';
-import {ROUTES} from '@auth/_lib/constants/routes.constants';
+import {AUTH_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
