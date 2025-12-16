@@ -11,38 +11,21 @@ const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
  * @param target - The target page path within the locale.
  * @returns A Response object that performs the redirection.
  */
-export const redirectToPage = ({
-	url,
-	locale,
-	target
-}: {
-	url: URL;
-	locale: string;
-	target: string;
-}): Response => {
+export const redirectToPage = ({url, locale, target}: {url: URL; locale: string; target: string}): Response => {
 	url.pathname = `/${locale}/${target}`;
 
 	return Response.redirect(url);
 };
 
 // Remove the locale from the pathname
-export const excludeLocaleFromPath = ({
-	pathname
-}: {
-	pathname: string;
-}): string => {
+export const excludeLocaleFromPath = ({pathname}: {pathname: string}): string => {
 	const localePattern = new RegExp(`^/(${locales.join('|')})`);
 
 	return pathname.replace(localePattern, '');
 };
 
-export const isPageInList = ({
-	pathname,
-	pagesList
-}: {
-	pathname: string;
-	pagesList: string[];
-}): boolean => pagesList.some((page) => page.includes(pathname));
+export const isPageInList = ({pathname, pagesList}: {pathname: string; pagesList: string[]}): boolean =>
+	pagesList.some((page) => page.includes(pathname));
 
 export const getFullYear = (): number => {
 	return new Date().getFullYear();
@@ -50,14 +33,12 @@ export const getFullYear = (): number => {
 
 // Determine direction based on locale (e.g., "rtl" for Arabic, "ltr" for English)
 export const getDirection = ({locale}: {locale: string}): string => {
-	const language = Object.values(LANGUAGES).find(
-		(lang) => lang.abbreviation === locale
-	);
+	const language = Object.values(LANGUAGES).find((lang) => lang.abbreviation === locale);
 
 	return language ? language.direction : DIRECTIONS.LTR;
 };
 
-export const getStreamableFileUrl = ({id}: {id?: string}): string => {
+export const getStreamableFileUrlByNextServer = ({id}: {id?: string}): string => {
 	return `${apiBaseUrl}${FILE_API_CONFIG.getFileUrl?.replace('{id}', id || '')}`;
 };
 

@@ -6,15 +6,9 @@ import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {
-	KbBlockquoteMessage,
-	KbListSecondaryCardLoading
-} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import {
-	HEADER_HEIGHT,
-	MAIN_CONTENT_PADDING
-} from '@theme/_lib/constants/theme.constant';
+import {HEADER_HEIGHT, MAIN_CONTENT_PADDING} from '@theme/_lib/constants/theme.constant';
 import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-record-found';
@@ -102,9 +96,7 @@ const KbPrimaryListLayout = ({
 	);
 
 	// Determine if a search is being performed based on the presence of search parameters
-	const isSearching = !!searchParams.get(
-		searchCustomConfigs?.customSearchKey || 'term'
-	);
+	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
 	if (isLoading && !totalDocs) {
 		return (
 			<KbPrimaryListPageLoading
@@ -117,10 +109,7 @@ const KbPrimaryListLayout = ({
 	}
 
 	return (
-		<Stack
-			mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`}
-			gap="xs"
-		>
+		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="xs">
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}
@@ -132,18 +121,11 @@ const KbPrimaryListLayout = ({
 			{isLoading ? contentLoadingComponent : children}
 
 			{!isLoading && !totalDocs && (
-				<Box h="70vh">
-					{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}
-				</Box>
+				<Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>
 			)}
 			{!!pages && !!page && (
 				<Flex justify="flex-end" mt="auto" pt="md">
-					<KbPagination
-						page={page}
-						pages={pages}
-						queryString={queryString}
-						customPageKey={customPageKey}
-					/>
+					<KbPagination page={page} pages={pages} queryString={queryString} customPageKey={customPageKey} />
 				</Flex>
 			)}
 			{error?.message && (

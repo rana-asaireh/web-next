@@ -1,8 +1,4 @@
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	InputSchema
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 
@@ -36,8 +32,7 @@ export interface IAccessRequestStatusModalProps {
 	onSuccess: () => void;
 	selectedRequestItem: IAdminAccessRequestItem | null;
 }
-export interface IUpdateAccessRequestStatusModalProps
-	extends IAccessRequestStatusModalProps {
+export interface IUpdateAccessRequestStatusModalProps extends IAccessRequestStatusModalProps {
 	methods: UseFormReturn<IRejectAccessRequestStatus>;
 	inputSchema: InputSchema[];
 	modalTitle: string;
@@ -56,20 +51,14 @@ export interface IRejectAccessRequestStatusPayload {
 }
 export interface IAdminAccessRequestsCardProps {
 	item: IAdminAccessRequestItem;
-	handleUpdateStatusClick: ({
-		status,
-		accessRequestItem
-	}: IUpdateStatus) => void;
+	handleUpdateStatusClick: ({status, accessRequestItem}: IUpdateStatus) => void;
 }
 export interface IAdminAccessRequestsReturn {
 	isLoadingList: boolean;
 	accessRequestsList: IAdminAccessRequestList | undefined;
 	requestStatus: string;
 	statusOptions: {value: AccessRequestStatusEnum; label: string}[];
-	handleUpdateStatusClick: ({
-		status,
-		accessRequestItem
-	}: IUpdateStatus) => void;
+	handleUpdateStatusClick: ({status, accessRequestItem}: IUpdateStatus) => void;
 	isModalOpened: boolean;
 	closeModal: () => void;
 	onModalSuccess: () => void;
@@ -79,10 +68,7 @@ export interface IAdminAccessRequestsReturn {
 export interface IAdminAcceptAccessRequestsReturn {
 	isLoadingChangeStatus: boolean;
 	error: Errors | null;
-	onSubmitAcceptRejectStatus: ({
-		payload,
-		onSuccess
-	}: ISubmitAcceptRejectStatus) => Promise<void>;
+	onSubmitAcceptRejectStatus: ({payload, onSuccess}: ISubmitAcceptRejectStatus) => Promise<void>;
 }
 export interface ISubmitAcceptRejectStatus {
 	payload: IRejectAccessRequestStatusPayload;

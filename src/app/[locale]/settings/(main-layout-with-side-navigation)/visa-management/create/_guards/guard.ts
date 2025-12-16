@@ -8,18 +8,12 @@ import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.v
  * @returns {boolean} - Returns true if the user is allowed to access visa management create page.
  */
 
-export const isAllowedToAccessVisaManagementCreate = ({
-	user
-}: {
-	user: IUserData;
-}): boolean => {
+export const isAllowedToAccessVisaManagementCreate = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions:
-			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()
-				.requiredPermissions ?? [],
+		requiredPermissions: VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate().requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };

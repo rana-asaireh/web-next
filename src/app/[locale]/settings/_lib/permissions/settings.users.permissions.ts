@@ -27,11 +27,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 				})
 		};
 	},
-	canViewGrantedUsersSettingsPage: ({
-		websiteSettings
-	}: {
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
+	canViewGrantedUsersSettingsPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {

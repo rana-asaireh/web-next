@@ -9,11 +9,7 @@ import {IUserGroupItemProps} from '@users/_lib/models/users-group/users-group.in
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {USERS_GROUP_PERMISSIONS} from '@settings/_lib/permissions/settings.users-group.permissions';
 
-export function UserGroupItem({
-	userGroup,
-	queryString,
-	onEditClick
-}: IUserGroupItemProps): ReactNode {
+export function UserGroupItem({userGroup, queryString, onEditClick}: IUserGroupItemProps): ReactNode {
 	const t = useTranslations('users_group');
 	const locale = useLocale() as Locale;
 	const {onSubmit} = useUserGroupActions({queryString});
@@ -48,11 +44,8 @@ export function UserGroupItem({
 			}
 			requiredPermissions={{
 				add: [],
-				edit: USERS_GROUP_PERMISSIONS.canEditUserGroup()
-					.requiredPermissions!,
-				deleteRestore:
-					USERS_GROUP_PERMISSIONS.canDeleteRestoreUserGroup()
-						.requiredPermissions!
+				edit: USERS_GROUP_PERMISSIONS.canEditUserGroup().requiredPermissions!,
+				deleteRestore: USERS_GROUP_PERMISSIONS.canDeleteRestoreUserGroup().requiredPermissions!
 			}}
 			withBorder={true}
 		/>
