@@ -11,7 +11,15 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({children, subItems})
 		<>
 			{subItems?.length ? (
 				<Flex gap="md" align="flex-start">
-					<Card visibleFrom="md" p="0" miw={276} maw={276} pos="sticky" top={HEADER_HEIGHT + MAIN_CONTENT_PADDING} mah={MAIN_SIDE_NAV_DEFAULT_HEIGHT}>
+					<Card
+						visibleFrom="md"
+						p="0"
+						miw={276}
+						maw={276}
+						pos="sticky"
+						top={HEADER_HEIGHT + MAIN_CONTENT_PADDING}
+						mah={MAIN_SIDE_NAV_DEFAULT_HEIGHT}
+					>
 						<KbSubSideNavigationLinks navList={subItems} />
 					</Card>
 					<Box flex={1} miw={0}>

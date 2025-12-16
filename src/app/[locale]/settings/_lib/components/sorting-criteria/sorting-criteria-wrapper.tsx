@@ -16,7 +16,10 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 	const methodsListForm = useZodForm<ISortingCriteriaSubmitData>({
 		inputSchema
 	});
-	const {selectedSortingCriteria, sortingCriteria, isLoading} = useSortingCriteriaList({methodsListForm, setShowTotalPercentMessage});
+	const {selectedSortingCriteria, sortingCriteria, isLoading} = useSortingCriteriaList({
+		methodsListForm,
+		setShowTotalPercentMessage
+	});
 	const {append, fields, remove} = useFieldArray({
 		control: methodsListForm.control,
 		name: 'criteria'
@@ -37,7 +40,13 @@ export const SortingCriteriaWrapper = (): React.ReactElement => {
 
 	return (
 		<Grid gutter="lg">
-			<AddCriteriaItem appendItem={append} showTotalPercentMessage={showTotalPercentMessage} fields={fields} sortingCriteria={sortingCriteria} isLoading={isLoading} />
+			<AddCriteriaItem
+				appendItem={append}
+				showTotalPercentMessage={showTotalPercentMessage}
+				fields={fields}
+				sortingCriteria={sortingCriteria}
+				isLoading={isLoading}
+			/>
 			{fields.length > 0 && (
 				<SelectedSortingCriteriasList
 					fields={fields}

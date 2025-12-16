@@ -10,7 +10,8 @@ import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 const CreateRolePage = (): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
-	const {form, getPermissionCategories, getGroupedPermissions, isLoading, isSubmitDisabled, handleSubmit} = usePermissionsForm();
+	const {form, getPermissionCategories, getGroupedPermissions, isLoading, isSubmitDisabled, handleSubmit} =
+		usePermissionsForm();
 
 	const backRoute = getRouteWithLocale({
 		route: SETTINGS_ROUTES.USER_ROLES

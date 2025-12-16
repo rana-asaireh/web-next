@@ -16,7 +16,16 @@ import AuditLogLoading from '@settings/_lib/components/audit-log/audit-log-loadi
 const AuditLogPage = (): React.ReactNode => {
 	const t = useTranslations('audit_log');
 	const locale = useLocale();
-	const {data: auditLogs, isLoading, error, handleNextPage, handlePrevPage, canGoNext, canGoPrev, totalDocs} = useAuditLogs({isSecureAuditChanges: false});
+	const {
+		data: auditLogs,
+		isLoading,
+		error,
+		handleNextPage,
+		handlePrevPage,
+		canGoNext,
+		canGoPrev,
+		totalDocs
+	} = useAuditLogs({isSecureAuditChanges: false});
 
 	const tableHead: IKbTableHead = getAuditLogTableHeaderSchema({t});
 
@@ -47,7 +56,15 @@ const AuditLogPage = (): React.ReactNode => {
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
 				<KbTable tableHead={tableHead} tableRows={tableRows} isLoading={isLoading} />
 				{/* Pagination Buttons */}
-				{!isLoading && !!totalDocs && <AuditLogPagination isLoading={isLoading} canGoNext={canGoNext} canGoPrev={canGoPrev} onNext={handleNextPage} onPrev={handlePrevPage} />}
+				{!isLoading && !!totalDocs && (
+					<AuditLogPagination
+						isLoading={isLoading}
+						canGoNext={canGoNext}
+						canGoPrev={canGoPrev}
+						onNext={handleNextPage}
+						onPrev={handlePrevPage}
+					/>
+				)}
 			</Stack>
 		</KbPrimaryListLayout>
 	);

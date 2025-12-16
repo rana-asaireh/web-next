@@ -8,7 +8,10 @@ import {IUseVisaManagement, IUseVisaManagementProps} from '@settings/_lib/models
 import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
 import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
 
-export const useVisaManagement = ({closeDeleteModal, closeRestoreModal}: IUseVisaManagementProps): IUseVisaManagement => {
+export const useVisaManagement = ({
+	closeDeleteModal,
+	closeRestoreModal
+}: IUseVisaManagementProps): IUseVisaManagement => {
 	const [loadingDeleteVisa, setLoadingDeleteVisa] = useState<boolean>(false);
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
@@ -17,7 +20,15 @@ export const useVisaManagement = ({closeDeleteModal, closeRestoreModal}: IUseVis
 	}
 	const router = useRouter();
 
-	const deleteVisa = async ({visaId, restore = false, t}: {visaId: string; restore?: boolean; t: ITranslateFunction}): Promise<void> => {
+	const deleteVisa = async ({
+		visaId,
+		restore = false,
+		t
+	}: {
+		visaId: string;
+		restore?: boolean;
+		t: ITranslateFunction;
+	}): Promise<void> => {
 		setLoadingDeleteVisa(true);
 
 		try {

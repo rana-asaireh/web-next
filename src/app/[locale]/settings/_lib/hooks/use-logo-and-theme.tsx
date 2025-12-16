@@ -17,9 +17,11 @@ import {FieldErrors, FieldValues} from 'react-hook-form';
 import {useLanguages} from '../hooks/use-languages';
 import {ILanguage} from '@settings/_lib/models/language';
 import {useRouter} from 'next/navigation';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {setErrors, resetErrors} = useError();
 	const {settings, isLoadingSettings, reValidateWebsiteSettings} = useWebsiteSettings();
 	const router = useRouter();
@@ -107,6 +109,8 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 								lang: lang.abbreviation
 							})
 					}
+					onFileUploadStart={onFileUploadStart}
+					onFileUploadEnd={onFileUploadEnd}
 				/>
 			)
 		}));
@@ -116,6 +120,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 		settings,
 		isLoadingSettings,
 		isSubmitting,
+		isUploading,
 		methods,
 		languages,
 		defaultLanguage,

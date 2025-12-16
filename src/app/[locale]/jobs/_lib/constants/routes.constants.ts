@@ -27,9 +27,7 @@ export const JOBS_ROUTES = {
 				(permissions &&
 					hasPermissions({
 						userPermissions: permissions,
-						requiredPermissions: [
-							USER_PERMISSIONS.JOB_POST_TAB_VIEW
-						]
+						requiredPermissions: [USER_PERMISSIONS.JOB_POST_TAB_VIEW]
 					}))
 			) {
 				return ADMIN_JOBS_ROUTES.BUDGET_VACANCIES;
@@ -61,12 +59,10 @@ export const JOBS_ROUTES = {
 
 		return JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS;
 	},
-	SUGGESTED_CANDIDATE: (jobId: string): string =>
-		`/jobs/${jobId}/suggested-candidates`,
+	SUGGESTED_CANDIDATE: (jobId: string): string => `/jobs/${jobId}/suggested-candidates`,
 	APPLICATIONS: (jobId: string): string => `/jobs/${jobId}/applications`,
 	ADD_JOB: '/jobs/add-job',
-	APPLICATION_HIRING_PROCESS: (jobApplicationId: string): string =>
-		`/jobs/hiring-process/${jobApplicationId}`,
+	APPLICATION_HIRING_PROCESS: (jobApplicationId: string): string => `/jobs/hiring-process/${jobApplicationId}`,
 	EDIT_JOB: '/jobs/edit-job/[jobId]',
 	ADMIN_JOBS: '/jobs/admin-list'
 };
@@ -79,18 +75,14 @@ export const ADMIN_JOBS_ROUTES = {
 	INTERVIEWS: '/admin/man-power-plan/interviews',
 	INTERVIEWS_UPCOMING: '/admin/man-power-plan/interviews/upcoming',
 	INTERVIEWS_SCHEDULED: '/admin/man-power-plan/interviews/scheduled',
-	INTERVIEWS_SUGGESTED_DATES:
-		'/admin/man-power-plan/interviews/suggested-dates-request',
-	INTERVIEWS_PENDING:
-		'/admin/man-power-plan/interviews/pending-interviews-scheduling',
+	INTERVIEWS_SUGGESTED_DATES: '/admin/man-power-plan/interviews/suggested-dates-request',
+	INTERVIEWS_PENDING: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
 	INTERVIEWS_COMPLETED: '/admin/man-power-plan/interviews/completed',
 	DETAILS: '/admin/man-power-plan/details',
 	SHARED_OFFERS: '/admin/man-power-plan/shared-offers',
 	SHARED_PROFILES: '/admin/man-power-plan/shared-profiles',
-	SHARED_OFFERS_REQUISITIONS:
-		'/admin/man-power-plan/shared-offers/offer-requisitions',
-	SHARED_OFFERS_WITH_CANDIDATES:
-		'/admin/man-power-plan/shared-offers/with-candidates',
+	SHARED_OFFERS_REQUISITIONS: '/admin/man-power-plan/shared-offers/offer-requisitions',
+	SHARED_OFFERS_WITH_CANDIDATES: '/admin/man-power-plan/shared-offers/with-candidates',
 	SHARED_APPLICANTS: '/admin/man-power-plan/shared-applicants'
 } as const;
 
@@ -104,3 +96,9 @@ export const JOBSEEKER_JOB_ROUTES = {
 export const PUBLIC_JOBS_ROUTES = {
 	ALL_PUBLIC_JOBS: '/all-jobs'
 };
+export const JOBS_DYNAMIC_ROUTES = [
+	'/jobs/[jobId]/applications',
+	'/jobs/[jobId]/suggested-candidates',
+	'/jobs/edit-job/[jobId]',
+	'/jobs/hiring-process/[jobApplicationId]'
+];

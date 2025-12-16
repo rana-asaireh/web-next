@@ -16,7 +16,14 @@ import {useLocale, useTranslations} from 'next-intl';
  * - Renders lightweight UI during dragging to keep DnD buttery smooth
  * - Avoids repeated computation of field schema and translation
  */
-const ExportableField = ({field, withActions = false, dragHandle, includedCount, isDragging = false, setIncludedList}: IExportableFieldProps): React.ReactNode => {
+const ExportableField = ({
+	field,
+	withActions = false,
+	dragHandle,
+	includedCount,
+	isDragging = false,
+	setIncludedList
+}: IExportableFieldProps): React.ReactNode => {
 	const t = useTranslations('exportable_fields');
 	const locale = useLocale();
 	const {_id, name, is_exportable, extra, index} = field;
@@ -68,7 +75,11 @@ const ExportableField = ({field, withActions = false, dragHandle, includedCount,
 				{withActions && !isDragging && (
 					<GridCol span={{xs: 6, sm: 12, lg: 6}} py={{lg: 0}}>
 						<Flex align="center" gap="sm" justify="flex-end">
-							<ExportableFieldActions field={field} includedCount={includedCount} setIncludedList={setIncludedList} />
+							<ExportableFieldActions
+								field={field}
+								includedCount={includedCount}
+								setIncludedList={setIncludedList}
+							/>
 							{dragHandle}
 						</Flex>
 					</GridCol>
@@ -86,5 +97,9 @@ const ExportableField = ({field, withActions = false, dragHandle, includedCount,
  */
 export default memo(
 	ExportableField,
-	(prev, next) => prev.field._id === next.field._id && prev.isDragging === next.isDragging && prev.withActions === next.withActions && prev.field.index === next.field.index
+	(prev, next) =>
+		prev.field._id === next.field._id &&
+		prev.isDragging === next.isDragging &&
+		prev.withActions === next.withActions &&
+		prev.field.index === next.field.index
 );

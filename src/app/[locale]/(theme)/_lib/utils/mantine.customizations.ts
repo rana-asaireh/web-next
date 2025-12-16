@@ -1,8 +1,27 @@
 'use client';
 
-import {ActionIcon, Button, Input, InputBase, MantineSize, MantineThemeComponent, Modal, ModalContent, PillsInput, Textarea} from '@mantine/core';
+import {
+	ActionIcon,
+	Button,
+	Input,
+	InputBase,
+	MantineSize,
+	MantineThemeComponent,
+	Modal,
+	ModalContent,
+	PillsInput,
+	Textarea
+} from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
-import {actionIconVariables, buttonVariables, fontSizes, inputVariables, modalVariables, radiusValues, textareaVariables} from './theme.constant';
+import {
+	actionIconVariables,
+	buttonVariables,
+	fontSizes,
+	inputVariables,
+	modalVariables,
+	radiusValues,
+	textareaVariables
+} from './theme.constant';
 import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 
@@ -129,7 +148,10 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 			size: MODAL_SIZE.MD
 		},
 		vars: (_, props) => {
-			const sizeVars = props.size && Object.values(MODAL_SIZE).includes(props.size as Size) ? modalVariables[props.size]() : {};
+			const sizeVars =
+				props.size && Object.values(MODAL_SIZE).includes(props.size as Size)
+					? modalVariables[props.size]()
+					: {};
 
 			return {
 				root: {},
@@ -144,11 +166,7 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
-			label: {
-				fontWeight: 'normal',
-				fontSize: fontSizes.md,
-				color: '#000'
-			},
+			label: {fontWeight: '500', fontSize: fontSizes.md, color: '#000'},
 			error: {
 				fontSize: fontSizes.xs
 			}

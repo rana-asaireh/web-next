@@ -24,7 +24,8 @@ export const excludeLocaleFromPath = ({pathname}: {pathname: string}): string =>
 	return pathname.replace(localePattern, '');
 };
 
-export const isPageInList = ({pathname, pagesList}: {pathname: string; pagesList: string[]}): boolean => pagesList.some((page) => page.includes(pathname));
+export const isPageInList = ({pathname, pagesList}: {pathname: string; pagesList: string[]}): boolean =>
+	pagesList.some((page) => page.includes(pathname));
 
 export const getFullYear = (): number => {
 	return new Date().getFullYear();
