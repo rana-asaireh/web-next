@@ -27,18 +27,15 @@ export const useApplicantData = ({
 		shouldHitApi: !!applicantId && !deleted
 	});
 	const applicantData = data?.data;
-	const [profilePictureData, setProfilePictureData] =
-		useState<IUserProfilePictureData>();
+	const [profilePictureData, setProfilePictureData] = useState<IUserProfilePictureData>();
 
-	const [applicantProfileVideo, setApplicantProfileVideo] =
-		useState<string>();
+	const [applicantProfileVideo, setApplicantProfileVideo] = useState<string>();
 	const [profileImageOverlayData, setProfileImageOverlayData] = useState<{
 		fullName: string | undefined;
 		jobTitle: string | undefined;
 		refId: number | undefined;
 	}>();
-	const [applicantContactInformation, setApplicantContactInformation] =
-		useState<IApplicantContactInformation>();
+	const [applicantContactInformation, setApplicantContactInformation] = useState<IApplicantContactInformation>();
 	const [applicantOtherInformation, setApplicantOtherInformation] = useState<{
 		lastLoginDate: string | undefined;
 		createdAt: string | undefined;

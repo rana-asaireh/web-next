@@ -40,9 +40,7 @@ const InterviewFaceToFaceForm = ({
 			<KbInputsRenderer inputSchema={interviewLocationTypeSchema} />
 			{addressType === INTERVIEW_LOCATIONS_TYPES.MAP && (
 				<>
-					<KbInputsRenderer
-						inputSchema={interviewLocationMapValueSchema}
-					/>
+					<KbInputsRenderer inputSchema={interviewLocationMapValueSchema} />
 					<KbMap address={mapLocationAddress || ''} />
 				</>
 			)}

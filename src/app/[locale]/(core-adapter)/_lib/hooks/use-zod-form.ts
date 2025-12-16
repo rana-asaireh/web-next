@@ -1,10 +1,4 @@
-import {
-	FieldValues,
-	ResolverOptions,
-	useForm,
-	UseFormProps,
-	UseFormReturn
-} from 'react-hook-form';
+import {FieldValues, ResolverOptions, useForm, UseFormProps, UseFormReturn} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {ICreateZodSchema} from '@bloovo/web-core/ui';
 import {createZodSchema} from '@bloovo/web-core/utils';
@@ -36,11 +30,7 @@ export const useZodForm = <TFieldValues extends FieldValues = FieldValues>({
 	fieldsToPreserveValidation,
 	shouldUnregister = false,
 	...rest
-}: ICreateZodSchema &
-	Omit<
-		UseFormProps<TFieldValues>,
-		'resolver'
-	>): UseFormReturn<TFieldValues> => {
+}: ICreateZodSchema & Omit<UseFormProps<TFieldValues>, 'resolver'>): UseFormReturn<TFieldValues> => {
 	const t = useTranslations('core');
 
 	const resolver = async (

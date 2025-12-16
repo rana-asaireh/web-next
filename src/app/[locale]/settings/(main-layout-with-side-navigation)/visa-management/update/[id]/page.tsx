@@ -15,11 +15,7 @@ import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.v
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
-const VisaManagementUpdatePage = ({
-	params
-}: {
-	params: Promise<{id: string}>;
-}): React.ReactNode => {
+const VisaManagementUpdatePage = ({params}: {params: Promise<{id: string}>}): React.ReactNode => {
 	const {id} = use(params);
 	const t = useTranslations('visa_management');
 	const {form, isLoading, onSubmit} = useVisaManagementForm({visaId: id});
@@ -29,30 +25,20 @@ const VisaManagementUpdatePage = ({
 
 	return (
 		<Box>
-			<KbBackWithTitle
-				title={t('update_visa')}
-				withBack={true}
-				route={backRoute}
-			/>
+			<KbBackWithTitle title={t('update_visa')} withBack={true} route={backRoute} />
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 					<KbListPrimaryCard>
 						<VisaManagementForm />
 					</KbListPrimaryCard>
-					<KbProtected
-						{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()}
-					>
+					<KbProtected {...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementUpdate()}>
 						<Flex justify="flex-end" mt="md">
 							<KbButton
 								schema={{
 									label: t('update'),
 									type: 'submit',
-									isLoading:
-										isLoading ||
-										form.formState.isSubmitting,
-									disabled:
-										isLoading ||
-										form.formState.isSubmitting,
+									isLoading: isLoading || form.formState.isSubmitting,
+									disabled: isLoading || form.formState.isSubmitting,
 									fullWidth: false,
 									size: 'lg'
 								}}

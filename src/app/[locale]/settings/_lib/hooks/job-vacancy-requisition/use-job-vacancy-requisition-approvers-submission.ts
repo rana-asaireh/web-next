@@ -56,15 +56,11 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 	const shouldShowApproversListTitle = approversCount > 0;
 
 	// Disable Update button if counter 0 or any field empty
-	const isUpdateDisabled =
-		(approversCount === 0 && !approversDataLength) || hasAnyEmptyRow;
+	const isUpdateDisabled = (approversCount === 0 && !approversDataLength) || hasAnyEmptyRow;
 
 	const formatApproversSubmissionPayload = ({data}: {data: FieldValues}) => {
 		const formattedLevels = (data.approvers ?? [])
-			.filter(
-				(level: {approver_id: string[]}) =>
-					Array.isArray(level.approver_id) && level.approver_id.length
-			)
+			.filter((level: {approver_id: string[]}) => Array.isArray(level.approver_id) && level.approver_id.length)
 			.map((level: {approver_id: string[]}, index: number) => ({
 				approvers: level.approver_id,
 				order: index
@@ -84,22 +80,15 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 			setLoading(true);
 
 			try {
-				await kbFetch(
-					JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_UPDATE,
-					{
-						method: 'PUT',
-						payload
-					}
-				);
+				await kbFetch(JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_UPDATE, {
+					method: 'PUT',
+					payload
+				});
 				showSuccessToast({
-					message: t(
-						'job_vacancy_requisition_approvers_update_message'
-					)
+					message: t('job_vacancy_requisition_approvers_update_message')
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_CREATE
-					]
+					keysToRevalidate: [JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_CREATE]
 				});
 				router.push(
 					getRouteWithLocale({

@@ -3,17 +3,9 @@
 import {useLayoutEffect, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {
-	excludeLocaleFromPath,
-	getRouteWithLocale,
-	isPageInList
-} from '@core-adapter/_lib/utils/general';
-import {
-	isAllowedToAccessProtectedRoute,
-	isPublicRoute
-} from '../utils/routes-management';
-import {AUTH_ROUTES} from '../route-guard-containers';
-import {ROUTES} from '@auth/_lib/constants/routes.constants';
+import {excludeLocaleFromPath, getRouteWithLocale, isPageInList} from '@core-adapter/_lib/utils/general';
+import {isAllowedToAccessProtectedRoute, isPublicRoute} from '../utils/routes-management';
+import {AUTH_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
@@ -58,8 +50,7 @@ export const useLayoutGuard = ({
 	const {settings: websiteSettings} = useWebsiteSettings();
 
 	// Track when permission evaluation is complete to prevent content flash
-	const [isPermissionCheckComplete, setIsPermissionCheckComplete] =
-		useState(false);
+	const [isPermissionCheckComplete, setIsPermissionCheckComplete] = useState(false);
 	const pathname = usePathname();
 	const router = useRouter();
 	const pathnameWithoutLocale = excludeLocaleFromPath({
