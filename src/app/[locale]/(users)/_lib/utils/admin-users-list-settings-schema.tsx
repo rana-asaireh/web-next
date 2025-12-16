@@ -272,12 +272,14 @@ export const getAdminUsersDelegationFormSchema = ({
 	t,
 	isNotSpecified = false,
 	selectedUserRoles = [],
-	delegationFrom
+	delegationFrom,
+	currentUserId
 }: {
 	t: ITranslateFunction;
 	isNotSpecified?: boolean;
 	selectedUserRoles?: string[];
 	delegationFrom?: string | Date;
+	currentUserId?: string;
 }): InputSchema[] => {
 	return [
 		{
@@ -292,14 +294,15 @@ export const getAdminUsersDelegationFormSchema = ({
 				api: `${ADMIN_USERS_APIS.GET_USERS_LIST}?status=active`,
 				searchTermKey: 'name'
 			},
+			// filter out the current user from the options
 			options: ({data}: {data?: unknown}) =>
-				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
-					(adminUser: ITranslatedEntity & {full_name?: string}) => ({
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : [])
+					.map((adminUser: ITranslatedEntity & {full_name?: string}) => ({
 						id: adminUser?._id,
 						value: adminUser?._id,
 						label: adminUser?.full_name || adminUser?.name || adminUser?._id
-					})
-				),
+					}))
+					.filter((option) => option.value !== currentUserId),
 			validations: [{rule: 'required'}]
 		},
 		{

@@ -10,6 +10,7 @@ import {
 	getAdminUserModalBaseSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useTranslations} from 'next-intl';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 /**
  * Manages form state and delegation logic for the admin user modal.
@@ -25,12 +26,12 @@ import {useTranslations} from 'next-intl';
  */
 export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormReturn => {
 	const t = useTranslations('users_list');
-
 	// Initialize schema configurations for different form sections
 	const baseSchema = getAdminUserModalBaseSchema({t});
 	const hiringManagerSchema = getAdminUsersHiringManagerConfigSchema({t});
 	const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
-
+	const {userFullData} = useCurrentUserContext();
+	const {_id: currentUserId} = userFullData || {};
 	// Initialize form with combined schemas from all sections
 	const methods = useZodForm<IUserModalFormValues>({
 		inputSchema: [
@@ -61,7 +62,8 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 				t,
 				isNotSpecified: isDelegationNotSpecified,
 				selectedUserRoles: Array.isArray(selectedUserRoles) ? selectedUserRoles : [],
-				delegationFrom
+				delegationFrom,
+				currentUserId
 			}),
 		[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
 	);
