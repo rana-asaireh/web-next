@@ -23,7 +23,28 @@ jobs:
         
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-        
+
+            # Test API before build
+      - name: Pre-build API health check
+        run: |
+          set -e
+
+          echo "Port-forward API service..."
+          kubectl port-forward svc/api 8001:8001 -n hyrdd &
+          PF_PID=$!
+
+          sleep 5
+
+          echo "Calling API sync endpoint..."
+          curl --fail-with-body \
+            -X PUT \
+            -H 'Content-Type: application/json' \
+            -d @synced-translations-payload.json \
+            http://localhost:8001/api/v1/dictionary/sync
+
+          echo "API check passed ✅"
+          kill $PF_PID
+          
       - name: Build and push
         uses: docker/build-push-action@v6
         env:
