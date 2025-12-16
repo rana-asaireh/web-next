@@ -16,7 +16,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.assessment-builder.permissions';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {ASSESSMENT_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({assessmentData}) => {
 	const isEditMode = !!assessmentData?._id;
@@ -61,13 +62,15 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({assess
 									? SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canUpdateAssessmentBuilder()
 									: SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder())}
 							>
-								<KbSubmitFormButton
-									buttonSchema={{
-										label: submitLabel,
-										type: 'submit',
-										loading: isLoading
-									}}
-								/>
+								<KbFormButtonWrapper>
+									<KbButton
+										schema={{
+											label: submitLabel,
+											type: 'submit',
+											loading: isLoading
+										}}
+									/>
+								</KbFormButtonWrapper>
 							</KbProtected>
 						</Flex>
 					</Grid.Col>
