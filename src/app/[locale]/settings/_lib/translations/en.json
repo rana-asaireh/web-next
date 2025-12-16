@@ -1,5 +1,4 @@
 {
-	"test":{"test1":"monther"},
 	"settings": {
 		"password_and_security": "Password & Security",
 		"mfa_settings": "Multi-Factor Authentication Settings",
