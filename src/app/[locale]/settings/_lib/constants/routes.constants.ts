@@ -150,6 +150,11 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
+export const INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES = {
+	LIST: '/settings/interview-settings/face-to-face-interview',
+	CREATE: '/settings/interview-settings/face-to-face-interview/create',
+	UPDATE: '/settings/interview-settings/face-to-face-interview/update/[id]'
+};
 
 export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
@@ -168,11 +173,6 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
 
-export const INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES = {
-	LIST: '/settings/interview-settings/face-to-face-interview',
-	CREATE: '/settings/interview-settings/face-to-face-interview/create',
-	UPDATE: '/settings/interview-settings/face-to-face-interview/update/[id]'
-};
 export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
 	CREATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/create',
 	UPDATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/update/[id]',
@@ -209,7 +209,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
-	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
@@ -218,6 +217,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE,
+	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
-	ASSESSMENT_BUILDER_ROUTES.UPDATE
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE
 ];

@@ -20,13 +20,10 @@ import {
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbButton} from '@bloovo/web-core/ui';
 
-const FaceToFaceInterviewForm = ({
-	faceToFaceFieldData
-}: {
-	faceToFaceFieldData?: IInputBuilderData;
-}): ReactNode => {
+const FaceToFaceInterviewForm = ({faceToFaceFieldData}: {faceToFaceFieldData?: IInputBuilderData}): ReactNode => {
 	const tInputBuilder = useTranslations('input_builder');
 	const {defaultLanguage} = useLanguages();
 	// Initialize form with validation schema
@@ -51,8 +48,7 @@ const FaceToFaceInterviewForm = ({
 		}
 	});
 
-	const {isLoading, isUpdateMode, submitLabel, onSubmit} =
-		useFaceToFaceInterviewForm({faceToFaceFieldData});
+	const {isLoading, isUpdateMode, submitLabel, onSubmit} = useFaceToFaceInterviewForm({faceToFaceFieldData});
 
 	const inputBuilderSchema = getInputBuilderSchemaFormFaceToFaceInterview({
 		t: tInputBuilder
@@ -67,19 +63,13 @@ const FaceToFaceInterviewForm = ({
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
 					<KbListPrimaryCard>
-						<InputBuilderForm
-							inputBuilderSchema={inputBuilderSchema}
-						/>
+						<InputBuilderForm inputBuilderSchema={inputBuilderSchema} />
 					</KbListPrimaryCard>
 					<KbProtected {...permissionToCheck}>
 						<Flex justify="flex-end">
-							<KbSubmitFormButton
-								buttonSchema={{
-									label: submitLabel,
-									type: 'submit',
-									loading: isLoading
-								}}
-							/>
+							<KbFormButtonWrapper>
+								<KbButton schema={{label: submitLabel, type: 'submit', loading: isLoading}} />
+							</KbFormButtonWrapper>
 						</Flex>
 					</KbProtected>
 				</Stack>

@@ -208,6 +208,13 @@ export const QUESTION_BUILDER_API = {
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
+export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/face-to-face-interview',
+	GET_ALL: '/extra-fields/face-to-face-interview',
+	GET_BY_ID: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
+};
 
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
@@ -221,13 +228,6 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	GET_BY_ID: (id: string): string => `/job-extra-fields/${id}`,
 	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
-};
-export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
-	CREATE: '/extra-fields/face-to-face-interview',
-	GET_ALL: '/extra-fields/face-to-face-interview',
-	GET_BY_ID: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
-	UPDATE: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
-	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
 };
 export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
 	CREATE: '/extra-fields/interview-form',
