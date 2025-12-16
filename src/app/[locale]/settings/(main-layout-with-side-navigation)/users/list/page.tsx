@@ -34,6 +34,9 @@ const UsersListPage = (): React.ReactNode => {
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			contentLoading={<AdminUsersListSkeleton />}
+			searchResetConfig={{
+				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
+			}}
 		>
 			<AdminUsersListWrapper usersListData={settingsUsersListData} />
 		</KbPrimaryListLayout>
