@@ -10,6 +10,7 @@ import {RemindersHeaderActions} from '@settings/_lib/components/reminders/remind
 import {ReminderFormModal} from '@settings/_lib/components/reminders/reminder-form-modal';
 import {TranslationDetails} from '@bloovo/web-core/ui';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {REMINDERS_API_LINKS} from '@settings/_lib/constants/api';
 
 export const RemindersList = (): React.ReactElement => {
 	const t = useTranslations('reminders');
@@ -36,10 +37,11 @@ export const RemindersList = (): React.ReactElement => {
 				page={page}
 				pages={totalPages}
 				totalDocs={totalDocs}
-				headerSecondaryChildren={
-					<RemindersHeaderActions handleCreate={openModal} />
-				}
-				searchResetConfig={{keepQueryParams: ['status', 'term']}}
+				headerSecondaryChildren={<RemindersHeaderActions handleCreate={openModal} />}
+				searchResetConfig={{
+					keepQueryParams: ['status', 'term'],
+					keysToRevalidate: [REMINDERS_API_LINKS.REMINDERS_LIST_API]
+				}}
 			>
 				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 					{reminders?.map((item: IReminder) => (
@@ -48,8 +50,7 @@ export const RemindersList = (): React.ReactElement => {
 							title={getFieldTranslation({
 								locale: locale,
 								field: item?.action,
-								translationKey:
-									'action' as keyof TranslationDetails
+								translationKey: 'action' as keyof TranslationDetails
 							})}
 							subTitle={`${t('created_on')}: ${formatDate({dateString: item.created_at, locale})}`}
 							item={{
@@ -59,16 +60,12 @@ export const RemindersList = (): React.ReactElement => {
 							}}
 							key={item._id}
 							allowedUserTypes={[]}
-							onClickDeleteButton={() =>
-								deleteReminder({id: item._id})
-							}
+							onClickDeleteButton={() => deleteReminder({id: item._id})}
 							actionsModalSchema={{
 								type: 'danger',
 								closeIcon: true
 							}}
-							onClickEditButton={() =>
-								openSelectedRemider({reminderItem: item})
-							}
+							onClickEditButton={() => openSelectedRemider({reminderItem: item})}
 							icon={<IconBell stroke={1.5} size={20} />}
 							requiredPermissions={remindersRequiredPermissions}
 							titleSchema={{fw: 500, fz: 'md'}}
