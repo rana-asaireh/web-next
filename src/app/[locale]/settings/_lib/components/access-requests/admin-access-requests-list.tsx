@@ -6,10 +6,7 @@ import React, {FC} from 'react';
 import {AdminAccessRequestsCard} from '@settings/_lib/components/access-requests/admin-access-requests-card';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
-import {
-	AccessRequestStatusEnum,
-	IAdminAccessRequestItem
-} from '@settings/_lib/models/admin-access-requests.interface';
+import {AccessRequestStatusEnum, IAdminAccessRequestItem} from '@settings/_lib/models/admin-access-requests.interface';
 import {Box, SimpleGrid} from '@mantine/core';
 import {AcceptAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/accept-access-request-modal';
 import {RejectAccessRequestModal} from '@settings/_lib/components/access-requests/admin-access-requests-modal/reject-access-request-modal';
@@ -27,12 +24,7 @@ export const AdminAccessRequestsList: FC = () => {
 		handleUpdateStatusClick,
 		selectedRequestItem
 	} = useAdminAccessRequests();
-	const {
-		page,
-		totalPages,
-		totalDocs,
-		docs: accessRequestsDocs
-	} = accessRequestsList || {};
+	const {page, totalPages, totalDocs, docs: accessRequestsDocs} = accessRequestsList || {};
 	const t = useTranslations('access_requests');
 	const statusOptions = getAccessStatusOptions({t});
 
@@ -47,9 +39,7 @@ export const AdminAccessRequestsList: FC = () => {
 					<Box w={160}>
 						<DropdownStatusSearch
 							options={statusOptions}
-							revalidateApiKey={
-								ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST
-							}
+							revalidateApiKey={ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}
 							name="request_status"
 							defaultSelectedValue=""
 							clearable
@@ -59,17 +49,13 @@ export const AdminAccessRequestsList: FC = () => {
 				searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			>
 				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-					{accessRequestsDocs?.map(
-						(item: IAdminAccessRequestItem) => (
-							<AdminAccessRequestsCard
-								item={item}
-								key={item._id}
-								handleUpdateStatusClick={
-									handleUpdateStatusClick
-								}
-							/>
-						)
-					)}
+					{accessRequestsDocs?.map((item: IAdminAccessRequestItem) => (
+						<AdminAccessRequestsCard
+							item={item}
+							key={item._id}
+							handleUpdateStatusClick={handleUpdateStatusClick}
+						/>
+					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
 			{selectedStatus === AccessRequestStatusEnum.ACCEPTED && (

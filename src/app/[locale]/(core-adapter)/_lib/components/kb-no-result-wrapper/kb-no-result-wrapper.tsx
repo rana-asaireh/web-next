@@ -24,21 +24,14 @@ export const KbNoResultWrapper = ({
 	icon?: React.ReactNode;
 	background?: string;
 }): React.ReactElement => {
-	const imageIcon = icon ?? (
-		<Image
-			src={NoResultIcon}
-			alt="No results"
-			width={152}
-			height={152}
-			priority
-		/>
-	);
+	const imageIcon = icon ?? <Image src={NoResultIcon} alt="No results" width={152} height={152} priority />;
 
 	return (
 		<KbNoResultWrapperCore
 			icon={imageIcon}
 			background={background || 'transparent'}
 			labelSchema={{fw: '500', size: 'lg', c: 'black'}}
+			withShadow={false}
 		/>
 	);
 };

@@ -20,13 +20,8 @@ const LookupsListHeader = ({
 	t: ITranslateFunction;
 }): React.ReactNode => {
 	return (
-		<Flex
-			direction={{base: 'column', xs: 'row'}}
-			gap="sm"
-			w="100%"
-			justify="space-between"
-		>
-			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
+		<Flex direction={{base: 'column', xs: 'row'}} gap="sm" w="100%" justify="space-between">
+			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} name="record_status" />
 			<KbProtected requiredPermissions={requiredPermissions?.add}>
 				<KbButton
 					schema={{
