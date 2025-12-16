@@ -10,6 +10,7 @@ import {
 	getAdminUserModalBaseSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useTranslations} from 'next-intl';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 /**
  * Manages form state and delegation logic for the admin user modal.
@@ -25,12 +26,12 @@ import {useTranslations} from 'next-intl';
  */
 export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormReturn => {
 	const t = useTranslations('users_list');
-
 	// Initialize schema configurations for different form sections
 	const baseSchema = getAdminUserModalBaseSchema({t});
 	const hiringManagerSchema = getAdminUsersHiringManagerConfigSchema({t});
 	const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
-
+	const {userFullData} = useCurrentUserContext();
+	const {_id: currentUserId} = userFullData || {};
 	// Initialize form with combined schemas from all sections
 	const methods = useZodForm<IUserModalFormValues>({
 		inputSchema: [
@@ -61,7 +62,8 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 				t,
 				isNotSpecified: isDelegationNotSpecified,
 				selectedUserRoles: Array.isArray(selectedUserRoles) ? selectedUserRoles : [],
-				delegationFrom
+				delegationFrom,
+				currentUserId
 			}),
 		[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
 	);
@@ -143,7 +145,13 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 	 * Clears all validation errors from delegation-related fields.
 	 */
 	const clearDelegationErrors = () => {
-		methods.clearErrors(['delegation_delegatee', 'delegation_roles', 'delegation_from', 'delegation_to', 'delegation_not_specified']);
+		methods.clearErrors([
+			'delegation_delegatee',
+			'delegation_roles',
+			'delegation_from',
+			'delegation_to',
+			'delegation_not_specified'
+		]);
 	};
 
 	// Validate date range whenever the start date changes
@@ -157,7 +165,10 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 	}, [isDelegated, methods]);
 
 	// Unique key to force delegation roles dropdown re-render when user roles change
-	const delegationRolesKey = useMemo(() => `delegation_roles_${Array.isArray(selectedUserRoles) ? selectedUserRoles.join('_') : 'empty'}`, [selectedUserRoles]);
+	const delegationRolesKey = useMemo(
+		() => `delegation_roles_${Array.isArray(selectedUserRoles) ? selectedUserRoles.join('_') : 'empty'}`,
+		[selectedUserRoles]
+	);
 
 	return {
 		methods,
