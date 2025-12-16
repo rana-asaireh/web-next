@@ -30,6 +30,9 @@ const GrantedUsersPage = (): ReactNode => {
 			numberOfRightActions={1}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			contentLoading={<GrantedUsersSkeleton />}
+			searchResetConfig={{
+				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
+			}}
 		>
 			<GrantedUsersList usersListData={grantedUsersListData} />
 		</KbPrimaryListLayout>

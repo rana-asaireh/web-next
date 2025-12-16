@@ -8,6 +8,7 @@ import {AssessmentBuilderCard} from './assessment-builder-card';
 import {AssessmentBuilderHeaderActions} from './assessment-builder-header-actions';
 import {IAssessment} from '@settings/_lib/models/assessment-builder/assessment-builder.interface';
 import {useAssessmentBuilderActions} from '@settings/_lib/hooks/assessment-builder/use-assessment-builder-actions';
+import {ASSESSMENT_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 
 export const AssessmentBuilderList = (): React.ReactElement => {
 	const {isLoading, assessmentsData, error} = useAssessmentBuilderList();
@@ -24,6 +25,9 @@ export const AssessmentBuilderList = (): React.ReactElement => {
 			error={error}
 			headerSecondaryChildren={<AssessmentBuilderHeaderActions handleCreate={onClickCreateButton} />}
 			numberOfRightActions={2}
+			searchResetConfig={{
+				keysToRevalidate: [ASSESSMENT_BUILDER_API_LINKS.GET_ALL]
+			}}
 			searchCustomConfigs={{customSearchKey: 'query'}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
