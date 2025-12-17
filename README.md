@@ -486,6 +486,35 @@ const NewFeaturePage = () => {
 export default NewFeaturePage;
 ```
 
+**📋 For List Pages**: If your page displays a list of items, use `KbPrimaryListLayout` for consistent layout and functionality:
+
+```tsx
+// src/app/[locale]/settings/users/page.tsx
+'use client';
+
+import React from 'react';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import UsersList from './components/users-list';
+
+const UsersListPage = () => {
+    return (
+        <KbPrimaryListLayout
+            headerSecondaryChildren={<AddUserButton />}
+            filterSchemaProps={filterConfig}
+            error={error}
+            page={page}
+            pages={pages}
+            isLoading={loading}
+            totalDocs={users.length}
+            searchCustomConfigs={{ customSearchKey: 'search' }}
+        >
+        </KbPrimaryListLayout>
+    );
+};
+
+export default UsersListPage;
+```
+
 ### Step 2: Follow Permission System Steps
 
 Follow the [Permission System & Guards](#permission-system--guards) section steps 1-6 to:
