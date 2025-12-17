@@ -4,7 +4,6 @@ import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
 import {useRouter} from 'next/navigation';
-import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 
 /**
  * Custom hook for handling user delegation functionality.
@@ -37,7 +36,6 @@ export const useUserDelegation = (): {
 			payload: {delegation_user: userId}
 		});
 
-		broadcast('delegation-change', {userId});
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
 			currentUserData: userLightData,

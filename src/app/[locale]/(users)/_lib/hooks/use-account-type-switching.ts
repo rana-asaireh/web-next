@@ -4,7 +4,6 @@ import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
 import {useRouter} from 'next/navigation';
-import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 
 /**
  * Custom hook for handling user account type switching functionality.
@@ -30,7 +29,7 @@ export const useAccountTypeSwitching = (): {
 		const apiResponse = await kbFetch<IUserApiResponse>(CURRENT_USER_APIS.SWITCH_USER, {
 			method: 'POST'
 		});
-		broadcast('user-type-change');
+
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
 			currentUserData: userLightData,

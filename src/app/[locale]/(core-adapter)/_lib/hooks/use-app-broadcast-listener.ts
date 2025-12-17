@@ -1,5 +1,3 @@
-'use client';
-
 import {useRouter} from 'next/navigation';
 import {useEffect} from 'react';
 import {mutate} from 'swr';
@@ -9,7 +7,7 @@ import {appChannel} from '@core-adapter/_lib/utils/broadcast';
 import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
 import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
 
-export function KbAppBroadcastListener(): null {
+const useAppBroadcastListener = (): void => {
 	const router = useRouter();
 	const {toggleUserAccountType} = useAccountTypeSwitching();
 	const {delegateUser} = useUserDelegation();
@@ -51,6 +49,6 @@ export function KbAppBroadcastListener(): null {
 			appChannel.onmessage = null;
 		};
 	}, [router]);
+};
 
-	return null;
-}
+export default useAppBroadcastListener;
