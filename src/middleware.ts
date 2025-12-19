@@ -1,22 +1,12 @@
 import createMiddleware from 'next-intl/middleware';
 import {type NextRequest, NextResponse} from 'next/server';
-import {
-	excludeLocaleFromPath,
-	isPageInList,
-	redirectToPage
-} from '@core-adapter/_lib/utils/general';
+import {excludeLocaleFromPath, isPageInList, redirectToPage} from '@core-adapter/_lib/utils/general';
 import {getRouting} from '@/i18n/routing';
 import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
-import {
-	AUTH_ROUTES,
-	PROTECTED_MODULE_ROUTES
-} from '@auth/_lib/route-guard-containers';
-import {
-	LANGUAGES,
-	FETCH_API_INTERCEPTOR_PREFIX
-} from '@core-adapter/_lib/constant/general';
+
+import {LANGUAGES, FETCH_API_INTERCEPTOR_PREFIX} from '@core-adapter/_lib/constant/general';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
-import {ROUTES} from '@auth/_lib/constants/routes.constants';
+import {AUTH_ROUTES, PROTECTED_MODULE_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
 
 /**
@@ -24,9 +14,7 @@ import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
  * @param {NextRequest} request - The incoming Next.js request object.
  * @returns {Response | ReturnType<typeof handleI18nRouting>} - A Response object for redirection or the result of handleI18nRouting.
  */
-const middleware = async (
-	request: NextRequest
-): Promise<Response | ReturnType<typeof handleI18nRouting>> => {
+const middleware = async (request: NextRequest): Promise<Response | ReturnType<typeof handleI18nRouting>> => {
 	const url = request.nextUrl.clone();
 	let pathname = url.pathname;
 
@@ -37,9 +25,7 @@ const middleware = async (
 		LANGUAGES?.en?.abbreviation;
 	// Retrieve the current user cookie value
 	const currentUserCookieValue = request.cookies.get('CURRENT_USER')?.value;
-	const currentUser = JSON.parse(
-		currentUserCookieValue ?? 'null'
-	) as IUserLightData;
+	const currentUser = JSON.parse(currentUserCookieValue ?? 'null') as IUserLightData;
 	if (pathname.includes('/next-api')) {
 		return NextResponse.next();
 	}
@@ -80,9 +66,7 @@ const middleware = async (
 		return handleI18nRouting(request);
 	}
 
-	const isProtectedRoute = PROTECTED_MODULE_ROUTES.some((route) =>
-		pathname.startsWith(route)
-	);
+	const isProtectedRoute = PROTECTED_MODULE_ROUTES.some((route) => pathname.startsWith(route));
 
 	// If the user is authenticated and trying to access an auth route (like login or signup), redirect them to the appropriate page
 	// If the user is authenticated and trying to access a protected route, allow access
@@ -98,8 +82,7 @@ const middleware = async (
 			})
 		});
 	} else {
-		const isAllowedAccessAuthRestrictedPagesRoutes =
-			process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
+		const isAllowedAccessAuthRestrictedPagesRoutes = process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
 		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage) {
 			return redirectToPage({
 				url,

@@ -19,7 +19,8 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 		handleEdit,
 		dynamicDocumentsRequiredPermissions,
 		documentsData,
-		handleCreateDoc
+		handleCreateDoc,
+		documentsError
 	} = useDynamicDocuments();
 
 	const locale = useLocale();
@@ -34,6 +35,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			headerSecondaryChildren={<DynamicDocumentsHeaderActions handleCreateDoc={handleCreateDoc} />}
 			searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			error={documentsError}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{documents?.map((doc: IDynamicDocument) => (

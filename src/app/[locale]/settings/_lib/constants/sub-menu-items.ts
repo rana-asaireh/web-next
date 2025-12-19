@@ -10,9 +10,8 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES,
-	JOB_VACANCY_REQUISITION_ROUTES
+	JOB_VACANCY_REQUISITION_ROUTES,
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -302,7 +301,7 @@ export const getSettingsSideMenuLinks = ({
 			routesToActivate: [
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
-				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
 			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
