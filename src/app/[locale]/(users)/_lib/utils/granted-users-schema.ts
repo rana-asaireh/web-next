@@ -75,7 +75,8 @@ export const getGrantedUsersEditSchema = ({locale, t}: {locale: string; t: ITran
 				}));
 			},
 			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
+				searchTermKey: 'name'
 			}
 		},
 		{
