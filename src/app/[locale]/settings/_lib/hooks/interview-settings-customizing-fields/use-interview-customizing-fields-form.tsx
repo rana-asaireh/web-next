@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {useInterviewCustomizingFieldsActions} from './use-interview-customizing-fields-actions';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {IUseInterviewCustomizingFieldsFormReturn} from '@settings/_lib/models/interview-settings-cutomizing-fields.interface';
@@ -16,7 +16,6 @@ import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-bu
 import {formatInputBuilderItemPayload} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {INTERVIEW_EXTRA_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
-import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
@@ -30,10 +29,10 @@ export const useInterviewCustomizingFieldsForm = ({
 	const [isLoading, setIsLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const isUpdateMode = !!customizedFieldData;
 
-	const {interviewCustomizingActions} =
-		useInterviewCustomizingFieldsActions();
+	const {interviewCustomizingActions} = useInterviewCustomizingFieldsActions();
 
 	const {defaultLanguage} = useLanguages();
 	// Initialize form with validation schema
@@ -77,15 +76,11 @@ export const useInterviewCustomizingFieldsForm = ({
 						: t('interview_extra_field_created_successfully')
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL
-					],
+					keysToRevalidate: [INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL],
 					revalidate: true
 				});
-				handleRouting({
-					router,
-					targetUrl:
-						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
+				redirectToPreviousRoute({
+					defaultRoute: INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
 				});
 			} catch (error) {
 				setErrors(error as Error);
@@ -95,9 +90,7 @@ export const useInterviewCustomizingFieldsForm = ({
 		}
 	};
 
-	const title = customizedFieldData
-		? t('update_interview_extra_field')
-		: t('create_new_interview_extra_field');
+	const title = customizedFieldData ? t('update_interview_extra_field') : t('create_new_interview_extra_field');
 	const submitLabel = isUpdateMode ? t('update') : t('create');
 
 	return {
