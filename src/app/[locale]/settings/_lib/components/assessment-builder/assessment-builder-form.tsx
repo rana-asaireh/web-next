@@ -16,8 +16,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.assessment-builder.permissions';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {ASSESSMENT_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
-import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({assessmentData}) => {
 	const isEditMode = !!assessmentData?._id;

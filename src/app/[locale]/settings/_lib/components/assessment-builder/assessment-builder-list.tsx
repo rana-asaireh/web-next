@@ -23,9 +23,11 @@ export const AssessmentBuilderList = (): React.ReactElement => {
 			pages={totalPages}
 			totalDocs={totalDocs}
 			error={error}
-			searchResetConfig={{keepQueryParams: ['query'], keysToRevalidate: [ASSESSMENT_BUILDER_API_LINKS.GET_ALL]}}
 			headerSecondaryChildren={<AssessmentBuilderHeaderActions handleCreate={onClickCreateButton} />}
 			numberOfRightActions={2}
+			searchResetConfig={{
+				keysToRevalidate: [ASSESSMENT_BUILDER_API_LINKS.GET_ALL]
+			}}
 			searchCustomConfigs={{customSearchKey: 'query'}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">

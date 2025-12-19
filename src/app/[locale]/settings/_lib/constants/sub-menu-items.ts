@@ -10,9 +10,9 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
+	ASSESSMENT_BUILDER_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES,
-	ASSESSMENT_BUILDER_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
