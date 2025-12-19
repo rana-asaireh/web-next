@@ -16,22 +16,14 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.assessment-builder.permissions';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {ASSESSMENT_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {KbButton} from '@bloovo/web-core/ui';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
-const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
-	assessmentData
-}) => {
+const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({assessmentData}) => {
 	const isEditMode = !!assessmentData?._id;
 	const t = useTranslations('assessment_builder');
 
-	const {
-		questionsFields,
-		isLoading,
-		methods,
-		addNewQuestion,
-		removeForm,
-		handleSubmit
-	} = useAssessmentBuilderForm({
+	const {questionsFields, isLoading, methods, addNewQuestion, removeForm, handleSubmit} = useAssessmentBuilderForm({
 		assessmentData
 	});
 
@@ -46,12 +38,7 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Grid>
 					<Grid.Col hiddenFrom="md" span={12}>
-						<KbBackWithTitle
-							withBack
-							withLocale
-							title=""
-							route={ASSESSMENT_BUILDER_ROUTES.LIST}
-						/>
+						<KbBackWithTitle withBack withLocale title="" route={ASSESSMENT_BUILDER_ROUTES.LIST} />
 					</Grid.Col>
 					<Grid.Col
 						span={{base: 12, md: 4}}
@@ -60,9 +47,7 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 							md: '100vh'
 						}}
 					>
-						<AssessmentBuilderNameInputSection
-							editMode={isEditMode}
-						/>
+						<AssessmentBuilderNameInputSection editMode={isEditMode} />
 					</Grid.Col>
 					<Grid.Col span={{base: 12, md: 8}}>
 						<AssessmentBuilderQuestionsSection
@@ -77,13 +62,15 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({
 									? SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canUpdateAssessmentBuilder()
 									: SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder())}
 							>
-								<KbSubmitFormButton
-									buttonSchema={{
-										label: submitLabel,
-										type: 'submit',
-										loading: isLoading
-									}}
-								/>
+								<KbFormButtonWrapper>
+									<KbButton
+										schema={{
+											label: submitLabel,
+											type: 'submit',
+											loading: isLoading
+										}}
+									/>
+								</KbFormButtonWrapper>
 							</KbProtected>
 						</Flex>
 					</Grid.Col>

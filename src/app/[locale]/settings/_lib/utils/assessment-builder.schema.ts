@@ -24,13 +24,17 @@ export const getQuestionDetailsInputsSchemas = ({
 			name: getPrefixedFieldName('time', fieldNamePrefix),
 			label: t('question_time'),
 			inputType: INPUT_TYPE.NUMBER,
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+			min: 0,
+			max: 1440,
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: getPrefixedFieldName('weight', fieldNamePrefix),
 			label: t('question_weight'),
+			min: 0,
+			max: 1000,
 			inputType: INPUT_TYPE.NUMBER,
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+			validations: [{rule: 'required'}]
 		}
 	];
 };
@@ -72,18 +76,23 @@ export const getBasicDetailsSchemas = ({t}: {t: ITranslateFunction}): InputSchem
 			name: 'time',
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('time'),
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+			min: 1,
+			max: 1440,
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: 'score',
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('score'),
+			min: 1,
 			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
 		},
 		{
 			name: 'pass_score',
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('pass_score'),
+			min: 1,
+			max: 1000,
 			validations: [{rule: 'required'}, {rule: 'min', value: 0}]
 		},
 		{
@@ -122,7 +131,9 @@ export const getSingleChoiceSchema = ({t}: {t: ITranslateFunction}): InputSchema
 		children: [
 			{
 				name: 'option',
+				placeholder: t('enter'),
 				inputType: INPUT_TYPE.TEXT_AREA,
+				resize: 'vertical',
 				validations: [{rule: 'required'}]
 			},
 			{

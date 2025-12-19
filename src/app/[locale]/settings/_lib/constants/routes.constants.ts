@@ -148,6 +148,12 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
 
+export const ASSESSMENT_BUILDER_ROUTES = {
+	LIST: '/settings/assessment-builder',
+	CREATE: '/settings/assessment-builder/create',
+	UPDATE: '/settings/assessment-builder/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -155,11 +161,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
-	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	ASSESSMENT_BUILDER_ROUTES.UPDATE
 ];
-
-export const ASSESSMENT_BUILDER_ROUTES = {
-	LIST: '/settings/assessment-builder',
-	CREATE: '/settings/assessment-builder/create',
-	UPDATE: '/settings/assessment-builder/update/[id]'
-};

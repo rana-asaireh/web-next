@@ -1256,6 +1256,7 @@
 		"update": "Update",
 		"confirm": "Confirm",
 		"cancel": "Cancel",
-		"submit": "Submit"
+		"submit": "Submit",
+		"enter":"Enter"
 	}
 }
