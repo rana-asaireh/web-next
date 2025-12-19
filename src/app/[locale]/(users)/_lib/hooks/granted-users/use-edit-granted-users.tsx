@@ -77,16 +77,18 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 
 		if (notSpecified) {
 			// When not_specified becomes true, clear delegation_to value and errors
-			methods.clearErrors('delegation_to');
-			methods.setValue('delegation_to', undefined, {
-				shouldValidate: false,
-				shouldDirty: false,
-				shouldTouch: false
+			// Use resetField to properly reset the field to undefined and clear all state
+			methods.resetField('delegation_to', {
+				defaultValue: '',
+				keepError: false,
+				keepDirty: false,
+				keepTouched: false
 			});
+		} else {
+			// When not_specified becomes false, trigger validation to ensure required rule applies
+			methods.trigger('delegation_to', {shouldFocus: false});
 		}
-		// Note: When not_specified becomes false, validation will be checked on submit
-		// Since the schema is static, we need manual validation check in onSubmit
-	}, [notSpecified]);
+	}, [notSpecified, methods]);
 
 	useEffect(() => {
 		if (!user?.granted_roles) {
@@ -95,10 +97,17 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 
 		const formValues = getGrantedUsersFormValues(user);
 		methods.reset(formValues);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isEditGrantedUsersModalOpened]);
 
 	const onSubmit = async (formData: FieldValues) => {
 		if (!user?._id) return;
+
+		// Ensure delegation_to is undefined when not_specified is true
+		if (formData.not_specified) {
+			methods.clearErrors('delegation_to');
+			formData.delegation_to = undefined;
+		}
 
 		// Manual validation for delegation_to when not_specified is false
 		// This handles cases where not_specified was toggled after modal opened
@@ -126,12 +135,6 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 			return;
 		}
 
-		// Ensure delegation_to is undefined when not_specified is true
-		if (formData.not_specified) {
-			methods.clearErrors('delegation_to');
-			formData.delegation_to = undefined;
-		}
-
 		setIsLoading(true);
 
 		resetErrors();
@@ -154,11 +157,37 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 		}
 	};
 
+	/**
+	 * Wraps handleSubmit to intercept validation errors for delegation_to when not_specified is true.
+	 * This allows the form to submit even when Zod validation fails for delegation_to,
+	 * since the static schema doesn't know about the dynamic not_specified state.
+	 */
+	const handlePreSubmit: typeof methods.handleSubmit = (onValid, onInvalid) => {
+		return methods.handleSubmit(onValid, (errors) => {
+			// On validation error, check if delegation_to error should be ignored
+			// This happens when not_specified is true but Zod schema still has required rule
+			const currentNotSpecified = methods.getValues('not_specified');
+			if (currentNotSpecified && errors.delegation_to) {
+				// Clear the error and manually call onSubmit with current form data
+				// This bypasses Zod validation since we know not_specified is true
+				methods.clearErrors('delegation_to');
+				if (!isLoading && onValid) {
+					onValid(methods.getValues());
+				}
+			} else if (onInvalid) {
+				onInvalid(errors);
+			}
+		});
+	};
+
 	return {
 		isEditGrantedUsersModalOpened,
 		openEditGrantedUsersModal,
 		closeEditGrantedUsersModal,
-		methods,
+		methods: {
+			...methods,
+			handleSubmit: handlePreSubmit
+		},
 		onSubmit,
 		isLoading,
 		baseGrantedUsersEditSchema
