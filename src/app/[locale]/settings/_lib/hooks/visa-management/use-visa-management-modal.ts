@@ -8,12 +8,8 @@ import {
 } from '@settings/_lib/models/visa-management.interface';
 
 export const useVisaManagementModal = (): IVisaManagementModalContextType => {
-	const [
-		showViewDetailsModal,
-		{open: openViewDetails, close: closeViewDetails}
-	] = useDisclosure(false);
-	const [selectedVisa, setSelectedVisa] =
-		useState<IVisaManagementItemGetModel | null>(null);
+	const [showViewDetailsModal, {open: openViewDetails, close: closeViewDetails}] = useDisclosure(false);
+	const [selectedVisa, setSelectedVisa] = useState<IVisaManagementItemGetModel | null>(null);
 
 	const openViewDetailsModal = (visa: IVisaManagementItemGetModel): void => {
 		setSelectedVisa(visa);

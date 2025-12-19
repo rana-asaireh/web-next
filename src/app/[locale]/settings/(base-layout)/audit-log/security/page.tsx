@@ -2,11 +2,7 @@
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import AuditLogWarning from '@settings/_lib/components/audit-log/audit-log-warning';
-import {
-	IKbTableBodyRow,
-	IKbTableHead,
-	KbTableLoading
-} from '@bloovo/web-core/ui';
+import {IKbTableBodyRow, IKbTableHead, KbTableLoading} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import AuditLogPagination from '@settings/_lib/components/audit-log/audit-log-pagination';
@@ -59,11 +55,7 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 		>
 			<Stack gap="md">
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
-				<KbTable
-					tableHead={tableHead}
-					tableRows={tableRows}
-					isLoading={isLoading}
-				/>
+				<KbTable tableHead={tableHead} tableRows={tableRows} isLoading={isLoading} />
 
 				{/* Pagination Buttons */}
 				{!isLoading && !!totalDocs && (

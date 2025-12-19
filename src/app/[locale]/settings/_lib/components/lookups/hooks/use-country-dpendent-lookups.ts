@@ -44,8 +44,7 @@ const useCountryDependentLookups = ({
 	const [selectedCountry, setSelectedCountry] = useState<{
 		item: ILookup | null;
 	}>({item: null});
-	const [selectedLookupValue, setSelectedLookupValue] =
-		useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
+	const [selectedLookupValue, setSelectedLookupValue] = useState<LookupsValues | null>(COUNTRIES_LOOKUP_KEY);
 
 	/**
 	 * Builds a base lookup URL with standard query parameters.
@@ -82,18 +81,10 @@ const useCountryDependentLookups = ({
 	 * - Replaces duplicate keys (latest wins)
 	 * - Keeps everything URL-safe
 	 */
-	const mergeQueryStringIntoParams = ({
-		params,
-		queryString
-	}: {
-		params: URLSearchParams;
-		queryString?: string;
-	}) => {
+	const mergeQueryStringIntoParams = ({params, queryString}: {params: URLSearchParams; queryString?: string}) => {
 		if (!queryString) return;
 
-		const query = new URLSearchParams(
-			queryString.startsWith('?') ? queryString.slice(1) : queryString
-		);
+		const query = new URLSearchParams(queryString.startsWith('?') ? queryString.slice(1) : queryString);
 
 		query.forEach((value, key) => params.set(key, value));
 	};
@@ -134,15 +125,7 @@ const useCountryDependentLookups = ({
 	 * This ensures the final query string always uses the standard targetKey
 	 * while safely handling duplicates or conflicts.
 	 */
-	const remapParam = ({
-		params,
-		key,
-		targetKey
-	}: {
-		params: URLSearchParams;
-		key: string;
-		targetKey: string;
-	}) => {
+	const remapParam = ({params, key, targetKey}: {params: URLSearchParams; key: string; targetKey: string}) => {
 		// always remove the generic key first
 		params.delete(targetKey);
 
@@ -172,14 +155,10 @@ const useCountryDependentLookups = ({
 		params.set('country', selectedId);
 
 		if (queryString) {
-			const query = new URLSearchParams(
-				queryString.startsWith('?') ? queryString.slice(1) : queryString
-			);
+			const query = new URLSearchParams(queryString.startsWith('?') ? queryString.slice(1) : queryString);
 
 			// --- Remove standard keys if they already exist in the query ---
-			['page', 'term', 'record_status'].forEach((key) =>
-				query.delete(key)
-			);
+			['page', 'term', 'record_status'].forEach((key) => query.delete(key));
 
 			// --- Remap possible custom keys to the standard ones ---
 			remapParam({
@@ -216,24 +195,15 @@ const useCountryDependentLookups = ({
 			customSearchKey,
 			customStatusKey
 		});
-	}, [
-		selectedId,
-		dependentMode,
-		lookupType,
-		queryString,
-		customPageKey,
-		customSearchKey,
-		customStatusKey
-	]);
+	}, [selectedId, dependentMode, lookupType, queryString, customPageKey, customSearchKey, customStatusKey]);
 
-	const {data: dependentData, isLoading: dependentLoading} =
-		useKbFetch<ILookups>({
-			url: dependentLookupUrl,
-			shouldHitApi: !!selectedId,
-			swrOptions: {
-				revalidateIfStale: true
-			}
-		});
+	const {data: dependentData, isLoading: dependentLoading} = useKbFetch<ILookups>({
+		url: dependentLookupUrl,
+		shouldHitApi: !!selectedId,
+		swrOptions: {
+			revalidateIfStale: true
+		}
+	});
 
 	const dependentDocs = dependentData?.docs ?? [];
 

@@ -74,8 +74,7 @@ export const USER_PERMISSIONS = {
 	JOB_APPLICATION_SHOW_JOB_DETAILS: 'jobApplication_show_job_Details',
 	JOB_APPLICATION_SHOW_CV: 'jobApplication_show_cv',
 	JOB_APPLICATION_RATE_APPLICANT: 'jobApplication_rate_applicant',
-	JOB_APPLICATION_SHOW_APPLICANT_HISTORY:
-		'jobApplication_show_applicant_history',
+	JOB_APPLICATION_SHOW_APPLICANT_HISTORY: 'jobApplication_show_applicant_history',
 	JOB_APPLICATION_REJECT_APPLICANT: 'jobApplication_reject_applicant',
 	JOB_APPLICATION_SHOW_APPLICANT_CV: 'show_applicant_cv',
 	JOB_APPLICATION_SHARE_WITH_AGENCY: 'jobApplication_share_with_agency',
@@ -147,8 +146,7 @@ export const USER_PERMISSIONS = {
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
 	JOB_POST_TAB_VIEW: 'jobPost_tab_view',
 	JOB_POST_LIST: 'jobPost_list',
-	JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE:
-		'jobPost_update_checklist_approvers',
+	JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE: 'jobPost_update_checklist_approvers',
 	JOB_POST_DETAILS: 'jobPost_details',
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
@@ -177,14 +175,11 @@ export const USER_PERMISSIONS = {
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	JOB_APPLICATION_RANK: 'jobApplication_rank',
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
-	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE:
-		'jobApplication_skip_bulk_feedback_stage',
+	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
 	JOB_APPLICATION_EXPORT: 'jobApplication_export',
-	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE:
-		'jobApplication_move_candidate_to_next_stage',
-	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE:
-		'jobApplication_move_shared_applicant_to_next_stage',
+	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
+	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
@@ -292,40 +287,27 @@ export const USER_PERMISSIONS = {
 	DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES:
 		'dashboardItems_view_expired_jobs_status_and_candidate_searches',
 	DASHBOARD_VIEW_APPLICATION_STATS: 'dashboardItems_view_application_stats',
-	DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES:
-		'dashboardItems_view_jobs_by_countries_and_cities',
+	DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES: 'dashboardItems_view_jobs_by_countries_and_cities',
 	DASHBOARD_VIEW_ACTIVITIES: 'dashboardItems_view_activities',
-	DASHBOARD_VIEW_APPLICANTS_ANALYSIS:
-		'dashboardItems_view_applicants_analysis',
+	DASHBOARD_VIEW_APPLICANTS_ANALYSIS: 'dashboardItems_view_applicants_analysis',
 	DASHBOARD_VIEW_JOBS_DETAILS: 'dashboardItems_view_jobs_details',
 	DASHBOARD_VIEW_OFFERS_DETALIS: 'dashboardItems_view_offers_detalis',
-	DASHBOARD_VIEW_CURRENT_HIRING_STATUS:
-		'dashboardItems_view_current_hiring_status',
+	DASHBOARD_VIEW_CURRENT_HIRING_STATUS: 'dashboardItems_view_current_hiring_status',
 	DASHBOARD_VIEW_RECRUITMENT_FUNNEL: 'dashboardItems_view_recruitment_funnel',
-	DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS:
-		'dashboardItems_view_length_of_recruitment_process',
-	DASHBOARD_VIEW_RECRUITMENT_METRICS:
-		'dashboardItems_view_recruitment_metrics',
-	DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS:
-		'dashboardItems_view_recruitment_conversions',
+	DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS: 'dashboardItems_view_length_of_recruitment_process',
+	DASHBOARD_VIEW_RECRUITMENT_METRICS: 'dashboardItems_view_recruitment_metrics',
+	DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS: 'dashboardItems_view_recruitment_conversions',
 	DASHBOARD_VIEW_EXPIRED_JOBS: 'dashboardItems_view_expired_jobs',
-	DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS:
-		'dashboardItems_view_soon_to_expire_jobs',
-	DASHBOARD_VIEW_RECENTLY_ADDED_JOBS:
-		'dashboardItems_view_recently_added_jobs',
+	DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS: 'dashboardItems_view_soon_to_expire_jobs',
+	DASHBOARD_VIEW_RECENTLY_ADDED_JOBS: 'dashboardItems_view_recently_added_jobs',
 	DASHBOARD_VIEW_BUDGETED_VACANCIES: 'dashboardItems_view_budgeted_vacancies',
-	DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION:
-		'dashboardItems_view_average_time_to_approve_requisition',
-	DASHBOARD_VIEW_REQUESTED_VACANCIES:
-		'dashboardItems_view_requested_vacancies',
-	DASHBOARD_VIEW_JOBS_AND_REQUISITION_TIME_CALCULATION:
-		'dashboardItems_view_jobs_and_requisition_time_calculation',
-	DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN:
-		'dashboardItems_view_job_requisition_breakdown',
+	DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION: 'dashboardItems_view_average_time_to_approve_requisition',
+	DASHBOARD_VIEW_REQUESTED_VACANCIES: 'dashboardItems_view_requested_vacancies',
+	DASHBOARD_VIEW_JOBS_AND_REQUISITION_TIME_CALCULATION: 'dashboardItems_view_jobs_and_requisition_time_calculation',
+	DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN: 'dashboardItems_view_job_requisition_breakdown',
 	DASHBOARD_VIEW_REJECTED_OFFERS: 'dashboardItems_view_rejected_offers',
 	DASHBOARD_SHOW_MY_JOBS: 'dashboard_show_my_jobs',
-	DASHBOARD_VIEW_JOB_SOURCING_CHANNELS:
-		'dashboardItems_view_job_sourcing_channels',
+	DASHBOARD_VIEW_JOB_SOURCING_CHANNELS: 'dashboardItems_view_job_sourcing_channels',
 	DASHBOARD_VIEW_EXPORT_TO_EXCEL: 'dashboardItems_view_export_to_excel',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
 	DASHBOARD_VIEW_LAST_STAGE_STATUS: 'dashboardItems_view_last_stage_status',
@@ -353,13 +335,11 @@ export const USER_PERMISSIONS = {
 	CONTRACT_PERIOD_CREATE: 'contractPeriod_create',
 	CONTRACT_PERIOD_UPDATE: 'contractPeriod_update',
 	CONTRACT_PERIOD_DELETE: 'contractPeriod_delete',
-	JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM:
-		'jobPost_shared_applicants_view_evaluation_form',
+	JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM: 'jobPost_shared_applicants_view_evaluation_form',
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
 	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
 	JOB_OFFER_EXPORT_TO_EXCEL: 'jobOffer_export_to_excel',
-	JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN:
-		'jobOffer_share_with_candidate_from_shared_offers_screen',
+	JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN: 'jobOffer_share_with_candidate_from_shared_offers_screen',
 	AUDIT_LOG_LIST: 'auditLog_list',
 	AUDIT_LOG_SECURITY_LIST: 'auditLog_security_list',
 	CAREER_FAIR_EVENTS_LIST: 'careerFairEvent_list',
@@ -386,12 +366,9 @@ export const USER_PERMISSIONS = {
 	ABILITY_TO_CREATE_TAGS: 'ability_to_create_tags',
 	PUBLISH_JOBS_WITHOUT_APPROVAL: 'publish_job_without_approval',
 	CAREER_FAIR_FEATURE_ENABLED: 'career_fair_feature_enabled',
-	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_CREATE:
-		'expectedMonthlySalaryPercentageRanges_create',
-	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_UPDATE:
-		'expectedMonthlySalaryPercentageRanges_update',
-	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_DELETE:
-		'expectedMonthlySalaryPercentageRanges_delete',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_CREATE: 'expectedMonthlySalaryPercentageRanges_create',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_UPDATE: 'expectedMonthlySalaryPercentageRanges_update',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_DELETE: 'expectedMonthlySalaryPercentageRanges_delete',
 	INVIEWS_TARGETED_PROFILE_LIST: 'inviewsTargetedProfile_list',
 	INVIEWS_TARGETED_PROFILE_CREATE: 'inviewsTargetedProfile_create',
 	INVIEWS_TARGETED_PROFILE_UPDATE: 'inviewsTargetedProfile_update',
@@ -400,15 +377,14 @@ export const USER_PERMISSIONS = {
 	EXTRA_FIELDS_CREATE: 'ExtraFields_create',
 	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
-	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST:
-		'faceToFaceInterviewExtraFields_list',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	INTERVIEW_EXTRA_FIELDS_CREATE: 'interviewFormExtraFields_create',
 	INTERVIEW_EXTRA_FIELDS_UPDATE: 'interviewFormExtraFields_update',
 	INTERVIEW_EXTRA_FIELDS_DELETE: 'interviewFormExtraFields_delete',
-	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
-	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS:
-		'dashboardItems_view_candidate_analytics'
+	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
+	JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES: 'jobPost_list_applicants_weighted_forms_scores'
 };

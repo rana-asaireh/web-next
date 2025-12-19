@@ -8,11 +8,7 @@ import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
-export const DynamicDocumentsHeaderActions = ({
-	handleCreateDoc
-}: {
-	handleCreateDoc: () => void;
-}): React.ReactElement => {
+export const DynamicDocumentsHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
 
 	return (
@@ -25,14 +21,11 @@ export const DynamicDocumentsHeaderActions = ({
 				}}
 			>
 				<DropdownStatusSearch
-					revalidateApiKey={
-						DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST
-					}
+					revalidateApiKey={DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}
+					name="status"
 				/>
 			</Box>
-			<KbProtected
-				{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
-			>
+			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 				<Box
 					w={{
 						base: '100%',

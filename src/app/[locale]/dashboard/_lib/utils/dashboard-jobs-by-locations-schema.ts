@@ -4,11 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
-export const getSegmentedCountryCitySchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbSegmentedControl => {
+export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKbSegmentedControl => {
 	return {
 		name: 'locationType',
 		inputType: INPUT_TYPE.SEGMENTED_CONTROL,
@@ -24,11 +20,7 @@ export const getSegmentedCountryCitySchema = ({
 		]
 	};
 };
-export const getNumberOfJobStatusSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getNumberOfJobStatusSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'jobStatus',
 		inputType: INPUT_TYPE.SELECT,

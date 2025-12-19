@@ -9,13 +9,9 @@ import useLookupValues from '@settings/_lib/components/lookups/hooks/use-lookup-
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {buildLookupPermissionMethods} from '@settings/_lib/permissions/settings.lookups.permissions';
 
-const LookupsPage = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): ReactNode => {
+const LookupsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): ReactNode => {
 	const t = useTranslations('lookups');
-	const {lookupType, lookupValue} =
-		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
-		{};
+	const {lookupType, lookupValue} = useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ?? {};
 
 	const {
 		AddLookupFormComponent,
@@ -54,8 +50,7 @@ const LookupsPage = (props: {
 	const requiredPermissions = {
 		add: lookupPermissions.canAddLookupItem().requiredPermissions,
 		edit: lookupPermissions.canEditLookupItem().requiredPermissions,
-		deleteRestore:
-			lookupPermissions.canDeleteLookupItem().requiredPermissions
+		deleteRestore: lookupPermissions.canDeleteLookupItem().requiredPermissions
 	};
 
 	return (
@@ -74,7 +69,7 @@ const LookupsPage = (props: {
 				onReorder={handleReorder}
 			/>
 
-			{AddLookupFormComponent && isAddLookupModalShown && (
+			{AddLookupFormComponent && (
 				<AddLookupFormComponent
 					t={t}
 					opened={isAddLookupModalShown}
@@ -86,7 +81,7 @@ const LookupsPage = (props: {
 				/>
 			)}
 
-			{EditLookupFormComponent && isEditLookupModalShown && (
+			{EditLookupFormComponent && (
 				<EditLookupFormComponent
 					t={t}
 					opened={isEditLookupModalShown}

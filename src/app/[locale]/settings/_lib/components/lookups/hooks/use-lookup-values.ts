@@ -5,11 +5,7 @@ import {useParams} from 'next/navigation';
 import {useDisclosure} from '@mantine/hooks';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {
-	ILookups,
-	ILookup,
-	IUseLookupValuesReturn
-} from '@settings/_lib/models/lookups.interface';
+import {ILookups, ILookup, IUseLookupValuesReturn} from '@settings/_lib/models/lookups.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import useLookupItemActions from './use-lookup-item-actions';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -56,21 +52,13 @@ const useLookupValues = ({
 	normalizeValue?: LookupsValues;
 	t: ITranslateFunction;
 }): IUseLookupValuesReturn => {
-	const {lookupType, lookupValue} =
-		useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ??
-		{};
+	const {lookupType, lookupValue} = useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ?? {};
 
 	// modal state
-	const [isAddLookupModalShown, {open: openAddModal, close: closeAddModal}] =
-		useDisclosure(false);
-	const [
-		isEditLookupModalShown,
-		{open: openEditModal, close: closeEditModal}
-	] = useDisclosure(false);
+	const [isAddLookupModalShown, {open: openAddModal, close: closeAddModal}] = useDisclosure(false);
+	const [isEditLookupModalShown, {open: openEditModal, close: closeEditModal}] = useDisclosure(false);
 
-	const [selectedItem, setSelectedItem] = useState<
-		ILookup | IKbListCardItem | null
-	>(null);
+	const [selectedItem, setSelectedItem] = useState<ILookup | IKbListCardItem | null>(null);
 
 	// build API url
 	const queryString = convertSearchParamsToQueryString({searchParams});
@@ -95,19 +83,12 @@ const useLookupValues = ({
 		t,
 		normalizeValue
 	});
-	const handleDelete = async ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => {
+	const handleDelete = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
 		await deleteItem({id: item?._id, restore: actionType !== 'delete'});
 	};
 
 	// use drag/drop hook
-	const {draggableItems, setDraggableItems, handleReorder} =
-		useLookupDraggableItems({lookupType, lookupValue});
+	const {draggableItems, setDraggableItems, handleReorder} = useLookupDraggableItems({lookupType, lookupValue});
 
 	return {
 		lookupsData: data,
@@ -121,10 +102,8 @@ const useLookupValues = ({
 		isEditLookupModalShown,
 		selectedItem,
 		draggableItems,
-		setShowAddLookupModal: (val: boolean) =>
-			val ? openAddModal() : closeAddModal(),
-		setShowEditLookupModal: (val: boolean) =>
-			val ? openEditModal() : closeEditModal(),
+		setShowAddLookupModal: (val: boolean) => (val ? openAddModal() : closeAddModal()),
+		setShowEditLookupModal: (val: boolean) => (val ? openEditModal() : closeEditModal()),
 		setSelectedItem,
 		setDraggableItems,
 		handleReorder,

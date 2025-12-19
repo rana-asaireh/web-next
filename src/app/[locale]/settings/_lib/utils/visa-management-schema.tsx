@@ -1,28 +1,17 @@
 import {IconPlus, IconFileExcel} from '@tabler/icons-react';
-import {
-	ITranslateFunction,
-	LANGUAGES_ABBREVIATION
-} from '@bloovo/web-core/models';
+import {ITranslateFunction, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {IKbButton, IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {JOB_TEMPLATES_LINKS, LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-import {
-	IVisaManagementItemGetModel,
-	IVisaDetailItem,
-	IVisaDetails
-} from '../models/visa-management.interface';
+import {IVisaManagementItemGetModel, IVisaDetailItem, IVisaDetails} from '../models/visa-management.interface';
 import {LookupsType} from '../models/lookups.type';
 import {getLookupOptions} from './lookups';
 import {IBaseLookup} from '../models/lookups.interface';
 
-export const getAddNewVisaButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbButton => {
+export const getAddNewVisaButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('create_new_visa_button'),
 		fullWidth: true,
@@ -31,11 +20,7 @@ export const getAddNewVisaButtonSchema = ({
 	};
 };
 
-export const getExportToExcelButtonSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbButton => {
+export const getExportToExcelButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('export_to_excel'),
 		variant: 'light',
@@ -57,10 +42,7 @@ export const getVisaManagementFormSchema = ({
 		name: 'visa_number',
 		label: t('visa_number'),
 		placeholder: t('visa_number'),
-		validations: [
-			{rule: 'required'},
-			{rule: 'max', value: 20, message: t('visa_number_max_length')}
-		],
+		validations: [{rule: 'required'}, {rule: 'max', value: 20, message: t('visa_number_max_length')}],
 		columnsSpan: {base: 12, sm: 6, md: 12, lg: 6}
 	},
 	{
@@ -175,7 +157,8 @@ export const getVisaManagementFormSchema = ({
 		columnsSpan: 12,
 		direction: 'column',
 		resize: 'vertical',
-		autosize: true
+		autosize: true,
+		minRows: 2
 	}
 ];
 
@@ -221,15 +204,7 @@ export const getVisaDetailsSchema = ({
 	visaItem: IVisaManagementItemGetModel;
 	locale: string;
 }): IVisaDetails => {
-	const {
-		allowed_nationality,
-		deleted,
-		visa_end_date,
-		visa_issue_date,
-		visa_job,
-		visa_number,
-		visa_status
-	} = visaItem;
+	const {allowed_nationality, deleted, visa_end_date, visa_issue_date, visa_job, visa_number, visa_status} = visaItem;
 
 	const visaDetailsFirstSection = [
 		{

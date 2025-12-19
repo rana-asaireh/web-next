@@ -28,12 +28,9 @@ export const UpdateAccessRequestStatusModal = ({
 	type
 }: IUpdateAccessRequestStatusModalProps): ReactElement => {
 	const t = useTranslations('access_requests');
-	const {onSubmitAcceptRejectStatus, isLoadingChangeStatus, error} =
-		useAcceptRejectAccess({t});
+	const {onSubmitAcceptRejectStatus, isLoadingChangeStatus, error} = useAcceptRejectAccess({t});
 
-	const handleSubmit: SubmitHandler<IRejectAccessRequestStatus> = async (
-		data: IRejectAccessRequestStatus
-	) => {
+	const handleSubmit: SubmitHandler<IRejectAccessRequestStatus> = async (data: IRejectAccessRequestStatus) => {
 		const payload = {
 			reason: data.reason,
 			_id: selectedRequestItem?._id,
@@ -43,10 +40,7 @@ export const UpdateAccessRequestStatusModal = ({
 		await onSubmitAcceptRejectStatus({payload, onSuccess});
 		methods?.reset({});
 	};
-	const methodsOnSubmit = methods.handleSubmit(
-		handleSubmit,
-		handleFormErrors
-	);
+	const methodsOnSubmit = methods.handleSubmit(handleSubmit, handleFormErrors);
 	useEffect(() => {
 		methods?.reset({});
 	}, [opened]);
@@ -54,10 +48,7 @@ export const UpdateAccessRequestStatusModal = ({
 	return (
 		<KbModal
 			key={status}
-			allowedUserTypes={
-				ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestModal()
-					.allowedUserTypes || []
-			}
+			allowedUserTypes={ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestModal().allowedUserTypes || []}
 			modalSchema={{
 				closeIcon: true,
 				title: t('confirmation'),
@@ -84,9 +75,7 @@ export const UpdateAccessRequestStatusModal = ({
 					{error?.message && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-									{error?.message}
-								</Text>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 							</KbBlockquoteMessage>
 						</Box>
 					)}
