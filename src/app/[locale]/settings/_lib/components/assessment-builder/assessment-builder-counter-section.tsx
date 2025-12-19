@@ -7,9 +7,11 @@ import {IAssessmentBuilderCounterSectionProps} from '@settings/_lib/models/asses
 import AssessmentBuilderDeleteInputBuilderModal from './assessment-builder-delete-input-builder-modal';
 import {KbCounter, KbGradientCard} from '@bloovo/web-core/ui';
 
-const AssessmentBuilderCounterSection: React.FC<
-	IAssessmentBuilderCounterSectionProps
-> = ({value, addNewQuestion, removeForm}) => {
+const AssessmentBuilderCounterSection: React.FC<IAssessmentBuilderCounterSectionProps> = ({
+	value,
+	addNewQuestion,
+	removeForm
+}) => {
 	const t = useTranslations('assessment_builder');
 	const [opened, {open, close}] = useDisclosure(false);
 
@@ -28,6 +30,7 @@ const AssessmentBuilderCounterSection: React.FC<
 				<AssessmentBuilderDeleteInputBuilderModal
 					opened={opened}
 					onClose={close}
+					isLastQuestion
 					onSubmit={() => {
 						removeForm(value - 1);
 						close();
