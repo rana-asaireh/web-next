@@ -3,7 +3,8 @@ import {Stack, Text, Flex, Box} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderThemePreviewButtonsGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-buttons-group';
 import {SurveyBuilderThemePreviewRadioGroup} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-radio-group';
-import {KbText} from '@bloovo/web-core/inputs';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewFreeQuestion = ({
@@ -21,11 +22,18 @@ export const SurveyBuilderThemePreviewFreeQuestion = ({
 		return (
 			<Stack gap="xs">
 				<Flex align="center" gap="md" mb="xs">
-					<Text size="sm" fw={500}>
+					<Text size="md">
 						{t('question')} {index + 1}-
 					</Text>
 					<Box flex={1}>
-						<KbText schema={{name: 'question', size: 'md'}} value="" />
+						<KbInputsRenderer
+							inputSchema={{
+								inputType: INPUT_TYPE.TEXT,
+								name: 'question',
+								size: 'md',
+								disabled: true
+							}}
+						/>
 					</Box>
 				</Flex>
 				{hasMarkingCriteria && <GroupComponent options={markingOptions} />}

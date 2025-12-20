@@ -29,7 +29,7 @@ export const SurveyBuilderThemePreviewCategory = ({
 				{shouldShowMarkingCriteria && (
 					<Flex direction="row" gap="xs" justify="space-around" flex={1}>
 						{markingCriteria.map((criteria) => (
-							<Text key={criteria.value} size="sm">
+							<Text key={criteria.value} size="md">
 								{criteria.name}
 							</Text>
 						))}

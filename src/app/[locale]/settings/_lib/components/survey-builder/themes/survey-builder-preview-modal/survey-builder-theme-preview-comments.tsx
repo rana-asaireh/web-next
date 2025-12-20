@@ -1,6 +1,7 @@
 import React from 'react';
 import {Stack, Text} from '@mantine/core';
-import {KbTextAreaInput} from '@bloovo/web-core/inputs';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
 export const SurveyBuilderThemePreviewComments = ({title}: {title: string}): React.ReactElement => {
 	return (
@@ -8,13 +9,13 @@ export const SurveyBuilderThemePreviewComments = ({title}: {title: string}): Rea
 			<Text size="lg" fw={500}>
 				{title}
 			</Text>
-			<KbTextAreaInput
-				schema={{
+			<KbInputsRenderer
+				inputSchema={{
+					inputType: INPUT_TYPE.TEXT_AREA,
 					name: 'comments',
 					disabled: true,
 					minRows: 5
 				}}
-				value=""
 			/>
 		</Stack>
 	);

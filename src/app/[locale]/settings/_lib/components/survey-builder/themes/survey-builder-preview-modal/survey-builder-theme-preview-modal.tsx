@@ -9,6 +9,7 @@ import {useTranslations} from 'next-intl';
 import {SurveyBuilderThemePreviewComments} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-comments';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
 import {KbSafeCSS} from '@bloovo/web-core/ui';
+import {FormProvider, useForm} from 'react-hook-form';
 
 export const SurveyBuilderThemePreviewModal = ({
 	opened,
@@ -19,6 +20,13 @@ export const SurveyBuilderThemePreviewModal = ({
 	const {categories, markingCriteria, handlePrint} = useSurveyBuilderThemeModal();
 	const isRadio = parseIsRadioFromTheme(themeContent || '');
 	const surveyContentRef = React.useRef<HTMLDivElement>(null);
+	const methods = useForm({
+		defaultValues: {
+			question: '',
+			comments: '',
+			radio_group: ''
+		}
+	});
 
 	const onPrintClick = () => {
 		handlePrint(surveyContentRef.current);
@@ -36,46 +44,48 @@ export const SurveyBuilderThemePreviewModal = ({
 			onCloseModal={onClose}
 			onSubmitClick={onPrintClick}
 		>
-			<Box ref={surveyContentRef} id="survey" className="standard-evaluation-form" px={{base: 'sm', md: 'xl'}}>
-				{/* Apply theme CSS - Theme may set background color (e.g., green for Green Theme) */}
-				{themeContent && <KbSafeCSS css={themeContent} />}
-				{/* form UI */}
-				<Flex direction="column" align="center">
-					<Stack gap="md" w="100%">
-						<Text ta="center" size="24px" my="md" fw={500}>
-							{t('rating_scale')}
-						</Text>
-						<Flex justify="center" gap="xs">
-							{markingCriteria.map((criteria) => (
-								<Text
-									key={criteria.value}
-									size="sm"
-									p="sm"
-									c="white"
-									ta="center"
-									flex={1}
-									bg="primary"
-									bdrs="md"
-								>
-									{criteria.name}
-								</Text>
+			<FormProvider {...methods}>
+				<Box ref={surveyContentRef} id="survey" className="standard-evaluation-form">
+					{/* Apply theme CSS - Theme may set background color (e.g., green for Green Theme) */}
+					{themeContent && <KbSafeCSS css={themeContent} />}
+					{/* form UI */}
+					<Flex direction="column" align="center" px={{base: 'sm', md: 'xl'}}>
+						<Stack gap="md" w="100%">
+							<Text ta="center" size="24px" my="md" fw={500}>
+								{t('rating_scale')}
+							</Text>
+							<Flex justify="center" gap="xs">
+								{markingCriteria.map((criteria) => (
+									<Text
+										key={criteria.value}
+										size="sm"
+										p="sm"
+										c="white"
+										ta="center"
+										flex={1}
+										bg="primary"
+										bdrs="md"
+									>
+										{criteria.name}
+									</Text>
+								))}
+							</Flex>
+							{/* Categories Section */}
+							{categories.map((category) => (
+								<SurveyBuilderThemePreviewCategory
+									key={category._id}
+									category={category}
+									isRadio={isRadio}
+								/>
 							))}
-						</Flex>
-						{/* Categories Section */}
-						{categories.map((category) => (
-							<SurveyBuilderThemePreviewCategory
-								key={category._id}
-								category={category}
-								isRadio={isRadio}
-							/>
-						))}
-						{/* General Comments Section */}
-						<Stack mt="md">
-							<SurveyBuilderThemePreviewComments title={t('general_comments_justification')} />
+							{/* General Comments Section */}
+							<Stack mt="md">
+								<SurveyBuilderThemePreviewComments title={t('general_comments_justification')} />
+							</Stack>
 						</Stack>
-					</Stack>
-				</Flex>
-			</Box>
+					</Flex>
+				</Box>
+			</FormProvider>
 		</KbModal>
 	);
 };

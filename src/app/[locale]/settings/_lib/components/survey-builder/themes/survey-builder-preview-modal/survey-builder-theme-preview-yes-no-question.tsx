@@ -16,7 +16,7 @@ export const SurveyBuilderThemePreviewYesNoQuestion = ({
 	return (
 		<Stack gap="xs">
 			{hasDisplayName && (
-				<Text size="sm" fw={500}>
+				<Text size="lg" fw={500}>
 					{criterion.display_name}
 				</Text>
 			)}
