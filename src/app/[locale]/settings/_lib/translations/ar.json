@@ -886,7 +886,9 @@
 		"minimum_age": "الحد الأدنى للعمر",
 		"input_type_key": "نوع المدخل: {type}",
 		"multiple": "متعدد",
-		"label_in_language":"التسمية باللغة {language}"
+		"label_in_language":"التسمية باللغة {language}",
+		"min_date_today":"أقل قيمة هي تاريخ اليوم",
+		"max_date_today":"أعلى قيمة هي تاريخ اليوم"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
