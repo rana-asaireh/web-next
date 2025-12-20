@@ -294,7 +294,8 @@ export const getDropdownValuesSchema = ({
 			}));
 		},
 		SWRConfig,
-		searchable: false
+		searchable: false,
+		validations: [{rule: 'required'}]
 	};
 };
 

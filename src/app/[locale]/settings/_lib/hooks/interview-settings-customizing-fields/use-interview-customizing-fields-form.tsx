@@ -8,6 +8,7 @@ import {useRouter} from 'next/navigation';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {
+	getDropdownValuesSchema,
 	getInputBuilderSchemasThatNeedValidations,
 	getInputBuilderTranslatedLabelInputSchema,
 	getMinimumAgeSchema
@@ -49,7 +50,11 @@ export const useInterviewCustomizingFieldsForm = ({
 	// Initialize form with validation schema
 	const inputSchema = getInputBuilderSchemasThatNeedValidations({
 		t: tInputBuilder,
-		schemas: [getMinimumAgeSchema({t: tInputBuilder}), ...getLanguagesValidationSchema()]
+		schemas: [
+			getMinimumAgeSchema({t: tInputBuilder}),
+			getDropdownValuesSchema({t: tInputBuilder}),
+			...getLanguagesValidationSchema()
+		]
 	});
 
 	const methods = useZodForm<IInputBuilderData>({
