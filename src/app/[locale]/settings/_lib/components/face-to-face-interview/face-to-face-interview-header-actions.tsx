@@ -8,11 +8,7 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
 
-export const FaceToFaceInterviewHeaderActions = ({
-	handleCreate
-}: {
-	handleCreate: () => void;
-}): React.ReactElement => {
+export const FaceToFaceInterviewHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('face_to_face_interview');
 
 	return (
@@ -24,18 +20,14 @@ export const FaceToFaceInterviewHeaderActions = ({
 			mb="sm"
 			w="100%"
 		>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
+			<Box w={{base: '100%', lg: 'auto'}} miw="100">
 				<DropdownStatusSearch
-					revalidateApiKey={
-						FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.GET_ALL
-					}
+					revalidateApiKey={FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.GET_ALL}
 					name="status"
 				/>
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					{...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewCreate()}
-				>
+			<KbProtected {...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewCreate()}>
+				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
@@ -44,8 +36,8 @@ export const FaceToFaceInterviewHeaderActions = ({
 						}}
 						onClick={handleCreate}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };
