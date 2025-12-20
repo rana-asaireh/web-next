@@ -1,4 +1,4 @@
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, TEXT_LIMIT, VALIDATION_RULES} from '@bloovo/web-core/constants';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -51,6 +51,8 @@ export const getChoicesListSchema = ({t}: {t: ITranslateFunction}): InputSchema 
 			{
 				name: 'option',
 				inputType: INPUT_TYPE.TEXT_AREA,
+				placeholder: t('enter'),
+				resize: 'vertical',
 				validations: [{rule: 'required'}]
 			},
 			{
@@ -97,7 +99,9 @@ export const getPlaceholderSchema = ({
 	return {
 		name: getPrefixedFieldName('placeholder', fieldNamePrefix),
 		label: t('placeholder'),
-		inputType: INPUT_TYPE.TEXT
+		inputType: INPUT_TYPE.TEXT,
+		textLimit: 1000,
+		validations: [{rule: VALIDATION_RULES.MAX, value: TEXT_LIMIT}]
 	};
 };
 
@@ -128,6 +132,8 @@ export const getInputBuilderSchemasThatNeedValidations = ({
 }): InputSchema[] => {
 	return [
 		getInputBuilderLabelInputSchema({t}),
+		getPatternSchema({t}),
+		getPlaceholderSchema({t}),
 		getChoicesListSchema({t}),
 		getInputTypeDropdownSchema({
 			t,
@@ -247,7 +253,9 @@ export const getPatternSchema = ({
 	return {
 		label: t('pattern'),
 		name: getPrefixedFieldName('validations.pattern', fieldNamePrefix),
-		inputType: INPUT_TYPE.TEXT
+		inputType: INPUT_TYPE.TEXT,
+		textLimit: 1000,
+		validations: [{rule: VALIDATION_RULES.MAX, value: TEXT_LIMIT}]
 	};
 };
 
@@ -321,7 +329,7 @@ export const getMinDateSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.min_date', fieldNamePrefix),
-		label: t('min_date'),
+		label: t('min_date_today'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
@@ -335,7 +343,7 @@ export const getMaxDateSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.max_date', fieldNamePrefix),
-		label: t('max_date'),
+		label: t('max_date_today'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
@@ -397,8 +405,12 @@ export const getInputBuilderTranslatedLabelInputSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName(name, fieldNamePrefix),
-		...(label && {label: label}),
+		...(label && {label}),
 		inputType: INPUT_TYPE.TEXT,
-		...(required && {validations: [{rule: 'required'}]})
+		textLimit: 1000,
+		validations: [
+			{rule: VALIDATION_RULES.MAX, value: TEXT_LIMIT},
+			...(required ? [{rule: VALIDATION_RULES.REQUIRED}] : [])
+		]
 	};
 };
