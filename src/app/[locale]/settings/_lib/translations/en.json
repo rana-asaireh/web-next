@@ -1109,7 +1109,9 @@
 		"minimum_age": "Minimum Age",
 		"input_type_key": "Input Type: {type}",
 		"multiple": "Multiple",
-		"label_in_language": "Label in {language}"
+		"label_in_language": "Label in {language}",
+		"min_date_today":"Min Date is Today",
+		"max_date_today":"Max Date is Today"
 	},
 	"banned_candidate": {
 		"candidate_id": "Candidate ID",
