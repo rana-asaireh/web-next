@@ -30,22 +30,26 @@ export const useInterviewCustomizingFieldsForm = ({
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
+	const {interviewCustomizingActions} = useInterviewCustomizingFieldsActions();
+	const {languages} = useLanguages();
 	const isUpdateMode = !!customizedFieldData;
 
-	const {interviewCustomizingActions} = useInterviewCustomizingFieldsActions();
+	const getLanguagesValidationSchema = () => {
+		const schemas = languages.map(({abbreviation, is_default}) =>
+			getInputBuilderTranslatedLabelInputSchema({
+				name: `translations.${abbreviation}.label`,
+				label: 'label',
+				required: is_default
+			})
+		);
 
-	const {defaultLanguage} = useLanguages();
+		return schemas;
+	};
+
 	// Initialize form with validation schema
 	const inputSchema = getInputBuilderSchemasThatNeedValidations({
 		t: tInputBuilder,
-		schemas: [
-			getMinimumAgeSchema({t: tInputBuilder}),
-			getInputBuilderTranslatedLabelInputSchema({
-				name: `translations.${defaultLanguage?.abbreviation}.label`,
-				label: 'label',
-				required: true
-			})
-		]
+		schemas: [getMinimumAgeSchema({t: tInputBuilder}), ...getLanguagesValidationSchema()]
 	});
 
 	const methods = useZodForm<IInputBuilderData>({
