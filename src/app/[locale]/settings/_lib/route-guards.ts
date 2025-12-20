@@ -8,8 +8,8 @@ import {
 	THEME_SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
-	JOB_VACANCY_REQUISITION_ROUTES,
-	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
+	JOB_VACANCY_REQUISITION_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -38,11 +38,11 @@ import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
 import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
-import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
-import {isAllowedToAccessSortingCriteria} from '../(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/_guard/guard';
 import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
+import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessSortingCriteria} from '../(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -85,6 +85,12 @@ export const SETTINGS_GUARDS: IGuards = {
 	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user: IUserFullData) => isAllowedToAccessExportableFieldsSettings({user}),
 	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user: IUserFullData) =>
 		isAllowedToAccessExportableFieldsSettings({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
+	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
+		isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
 	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
@@ -93,11 +99,5 @@ export const SETTINGS_GUARDS: IGuards = {
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessInterviewSettingsCreateCustomizingField({user})
+	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user})
 };

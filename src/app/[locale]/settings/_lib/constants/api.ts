@@ -198,6 +198,13 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
 
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/interview-form/${id}?_restore=${restore}`
+};
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
@@ -209,12 +216,4 @@ export const SORTING_CRITERIA_API_LINKS = {
 };
 export const OFFER_API_LINKS = {
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
-};
-
-export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
-	CREATE: '/extra-fields/interview-form',
-	GET_ALL: '/extra-fields/interview-form',
-	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
-	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
-	DELETE: (id: string, restore = false): string => `/extra-fields/interview-form/${id}?_restore=${restore}`
 };

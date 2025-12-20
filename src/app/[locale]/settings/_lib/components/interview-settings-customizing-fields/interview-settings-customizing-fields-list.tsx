@@ -22,10 +22,12 @@ export const InterviewSettingsCustomizingFieldsList = (): React.ReactElement => 
 			pages={totalPages}
 			totalDocs={totalDocs}
 			error={errors}
-			searchResetConfig={{keysToRevalidate: [INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL]}}
 			headerSecondaryChildren={
 				<InterviewSettingsCustomizingFieldsHeaderActions handleCreate={onClickCreateButton} />
 			}
+			searchResetConfig={{
+				keysToRevalidate: [INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL]
+			}}
 			numberOfRightActions={2}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">

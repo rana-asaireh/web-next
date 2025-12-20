@@ -143,15 +143,14 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
 
-export const JOB_VACANCY_REQUISITION_ROUTES = {
-	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
-	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
-};
-
 export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
 	CREATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/create',
 	UPDATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/update/[id]',
 	LIST_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields'
+};
+export const JOB_VACANCY_REQUISITION_ROUTES = {
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
 
 export const SETTINGS_DYNAMIC_ROUTES = [

@@ -12,7 +12,7 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.interview-extra-fields.permissions';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
-import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 
 const InterviewSettingsCustomizingFieldsForm = ({
@@ -44,13 +44,7 @@ const InterviewSettingsCustomizingFieldsForm = ({
 					<KbProtected {...permissionToCheck}>
 						<Flex justify="flex-end">
 							<KbFormButtonWrapper>
-								<KbButton
-									schema={{
-										label: submitLabel,
-										type: 'submit',
-										loading: isLoading
-									}}
-								/>
+								<KbButton schema={{label: submitLabel, type: 'submit', loading: isLoading}} />
 							</KbFormButtonWrapper>
 						</Flex>
 					</KbProtected>
