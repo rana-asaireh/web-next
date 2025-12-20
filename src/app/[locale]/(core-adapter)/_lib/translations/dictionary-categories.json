@@ -716,13 +716,13 @@
 			}
 		},
 		{
-			"key": "survey_builder_list",
+			"key": "survey_builder",
 			"translations": {
 				"AR": {
-					"name": "قائمة الاستبيانات"
+					"name": "منشئ الاستبيانات"
 				},
 				"EN": {
-					"name": "Survey Builder List"
+					"name": "Survey Builder"
 				}
 			}
 		}

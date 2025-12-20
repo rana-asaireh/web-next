@@ -50,7 +50,7 @@ const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.Re
 					))}
 				</Flex>
 			</KbModal>
-			<KbBadge type="primary" miw="25%" onClick={openViewDetails}>
+			<KbBadge type="primary" w="100%" flex={{base: 'unset', md: 1}} onClick={openViewDetails}>
 				<IconDots color={theme.colors.primary[6]} size={20} />
 			</KbBadge>
 		</>

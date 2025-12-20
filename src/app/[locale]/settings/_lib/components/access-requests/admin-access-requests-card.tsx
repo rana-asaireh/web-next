@@ -25,7 +25,7 @@ export const AdminAccessRequestsCard = ({
 					</ThemeIcon>
 					<Flex gap={0} direction="column" flex={1} miw={0}>
 						<Tooltip label={fullNameAndEmail} disabled={!fullNameAndEmail}>
-							<Text fw={500} truncate={true} lineClamp={1}>
+							<Text fw="bold" truncate={true} lineClamp={1}>
 								{fullNameAndEmail}
 							</Text>
 						</Tooltip>
