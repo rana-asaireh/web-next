@@ -9,7 +9,7 @@ import {ISurveyBuilderListPreviewRecommendationOptionsProps} from '@settings/_li
 export const SurveyBuilderListPreviewRecommendationOptions: React.FC<
 	ISurveyBuilderListPreviewRecommendationOptionsProps
 > = ({recommendationOptions}) => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	return (
 		<Card withBorder p="md">
@@ -19,12 +19,7 @@ export const SurveyBuilderListPreviewRecommendationOptions: React.FC<
 			<Radio.Group>
 				<Stack gap="sm">
 					{recommendationOptions.map((option, index) => (
-						<Radio
-							key={`${index}-${option.name}`}
-							value={option.name}
-							label={option.name}
-							disabled
-						/>
+						<Radio key={`${index}-${option.name}`} value={option.name} label={option.name} disabled />
 					))}
 				</Stack>
 			</Radio.Group>

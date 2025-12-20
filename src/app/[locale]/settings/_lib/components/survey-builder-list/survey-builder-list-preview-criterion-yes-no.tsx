@@ -6,10 +6,10 @@ import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/sur
 /**
  * Renders a yes/no question criterion with Yes and No radio buttons.
  */
-export const SurveyBuilderListPreviewCriterionYesNo: React.FC<
-	ISurveyBuilderListPreviewCriterionProps
-> = ({criterion}) => {
-	const t = useTranslations('survey_builder_list');
+export const SurveyBuilderListPreviewCriterionYesNo: React.FC<ISurveyBuilderListPreviewCriterionProps> = ({
+	criterion
+}) => {
+	const t = useTranslations('survey_builder');
 
 	return (
 		<Box>

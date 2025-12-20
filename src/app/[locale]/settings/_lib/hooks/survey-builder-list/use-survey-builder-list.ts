@@ -19,7 +19,7 @@ export const useSurveyBuilderList = (): {
 		isLoading,
 		error
 	} = useKbFetch<ISurveyList>({
-		url: `${SURVEY_BUILDER_API_LINKS.GET_ALL}?${queryString}`
+		url: `${SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS}?${queryString}`
 	});
 
 	return {

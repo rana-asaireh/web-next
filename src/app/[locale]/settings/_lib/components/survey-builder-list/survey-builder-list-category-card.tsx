@@ -10,13 +10,14 @@ import SurveyBuilderListCategoryCriteriasSection from './survey-builder-list-cat
 import SurveyBuilderListCategoryTotalWeightInput from './survey-builder-list-category-total-weight-input';
 import {useSurveyBuilderListCategoryCard} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-card';
 
-export const SurveyBuilderListCategoryCard: React.FC<
-	ISurveyBuilderListCategoryCardProps
-> = ({categoryIndex, category, onRemove}) => {
-	const t = useTranslations('survey_builder_list');
+export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryCardProps> = ({
+	categoryIndex,
+	category,
+	onRemove
+}) => {
+	const t = useTranslations('survey_builder');
 	const categoryKey = `categories.${categoryIndex}`;
-	const {categoryName, opened, open, close, handleRemove} =
-		useSurveyBuilderListCategoryCard({category, onRemove});
+	const {categoryName, opened, open, close, handleRemove} = useSurveyBuilderListCategoryCard({category, onRemove});
 
 	return (
 		<KbListPrimaryCard>
@@ -35,13 +36,9 @@ export const SurveyBuilderListCategoryCard: React.FC<
 				</Group>
 				<Divider />
 				<Grid gutter="sm">
-					<SurveyBuilderListCategoryTotalWeightInput
-						categoryKey={categoryKey}
-					/>
+					<SurveyBuilderListCategoryTotalWeightInput categoryKey={categoryKey} />
 				</Grid>
-				<SurveyBuilderListCategoryCriteriasSection
-					categoryKey={categoryKey}
-				/>
+				<SurveyBuilderListCategoryCriteriasSection categoryKey={categoryKey} />
 			</Stack>
 			<SurveyBuilderListDeleteModal
 				opened={opened}

@@ -7,10 +7,10 @@ import {IconPlus} from '@tabler/icons-react';
 import {useSurveyBuilderListCategoryCriteriasSection} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-criterias-section';
 import {ISurveyBuilderListCategoryCriteriasSectionProps} from '@settings/_lib/models/survey-builder-list.interface';
 
-const SurveyBuilderListCategoryCriteriasSection: React.FC<
-	ISurveyBuilderListCategoryCriteriasSectionProps
-> = ({categoryKey}) => {
-	const t = useTranslations('survey_builder_list');
+const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCategoryCriteriasSectionProps> = ({
+	categoryKey
+}) => {
+	const t = useTranslations('survey_builder');
 	const {criteriaFields, handleAddCriteria, handleRemoveCriteria} =
 		useSurveyBuilderListCategoryCriteriasSection(categoryKey);
 

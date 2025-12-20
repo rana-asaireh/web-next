@@ -8,10 +8,7 @@ import {
 	getSurveyBuilderRecommendationOptionsSchema,
 	getSurveyBuilderCategoryCriteriaSchema
 } from '@settings/_lib/utils/survey-builder-list.schema';
-import {
-	ISurveyCategory,
-	IUseSurveyBuilderListSchemasReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyCategory, IUseSurveyBuilderListSchemasReturn} from '@settings/_lib/models/survey-builder-list.interface';
 
 /**
  * Custom hook that manages all form schemas for the Survey Builder.
@@ -24,41 +21,24 @@ import {
  * @param formCategories - Array of available categories for selection
  * @returns Object containing all form schemas
  */
-export const useSurveyBuilderListSchemas = (
-	formCategories: ISurveyCategory[]
-): IUseSurveyBuilderListSchemasReturn => {
+export const useSurveyBuilderListSchemas = (formCategories: ISurveyCategory[]): IUseSurveyBuilderListSchemasReturn => {
 	const locale = useLocale() as LanguagesAbbreviations;
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	// Basic details schema (survey name)
-	const basicDetailsSchema = useMemo(
-		() => getSurveyBuilderNameSchema({t}),
-		[]
-	);
+	const basicDetailsSchema = useMemo(() => getSurveyBuilderNameSchema({t}), []);
 
 	// Marking criteria schema (name + value pairs)
-	const markingCriteriaSchema = useMemo(
-		() => getSurveyBuilderMarkingCriteriaSchema({t}),
-		[]
-	);
+	const markingCriteriaSchema = useMemo(() => getSurveyBuilderMarkingCriteriaSchema({t}), []);
 
 	// Recommendation options schema
-	const recommendationOptionsSchema = useMemo(
-		() => getSurveyBuilderRecommendationOptionsSchema({t}),
-		[]
-	);
+	const recommendationOptionsSchema = useMemo(() => getSurveyBuilderRecommendationOptionsSchema({t}), []);
 
 	// Category criteria schema (weight + criteria details)
-	const categoryCriteriaSchema = useMemo(
-		() => getSurveyBuilderCategoryCriteriaSchema({t}),
-		[]
-	);
+	const categoryCriteriaSchema = useMemo(() => getSurveyBuilderCategoryCriteriaSchema({t}), []);
 
 	// Empty categories schema for initial form setup
-	const emptyCategoriesSchema = useMemo(
-		() => getCategorySelectionSchema({t, categories: [], locale}),
-		[]
-	);
+	const emptyCategoriesSchema = useMemo(() => getCategorySelectionSchema({t, categories: [], locale}), []);
 
 	// Combined schema array for useZodForm
 	const inputSchemaForValidation = useMemo(

@@ -6,10 +6,10 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 import {ISurveyBuilderListCategoryTotalWeightInputProps} from '@settings/_lib/models/survey-builder-list.interface';
 
-const SurveyBuilderListCategoryTotalWeightInput: React.FC<
-	ISurveyBuilderListCategoryTotalWeightInputProps
-> = ({categoryKey}) => {
-	const t = useTranslations('survey_builder_list');
+const SurveyBuilderListCategoryTotalWeightInput: React.FC<ISurveyBuilderListCategoryTotalWeightInputProps> = ({
+	categoryKey
+}) => {
+	const t = useTranslations('survey_builder');
 
 	const weightInputSchema = useMemo(() => {
 		const baseSchema = getSurveyBuilderCategoryCriteriaSchema({t});

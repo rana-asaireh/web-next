@@ -17,7 +17,7 @@ export const useSurveyBuilderListAddCategoryModalForm = ({
 	onClose: () => void;
 	onAddCategory: (category: ISurveyCategory) => boolean;
 }): IUseSurveyBuilderListAddCategoryModalFormReturn => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
 	// Initialize form with Zod validation
@@ -27,11 +27,9 @@ export const useSurveyBuilderListAddCategoryModalForm = ({
 	});
 
 	// Handle translation schemas and default language syncing
-	const {
-		translationInputSchemas,
-		isLoadingLanguages,
-		defaultLanguageAbbreviation
-	} = useCategoryTranslationForm({formMethods});
+	const {translationInputSchemas, isLoadingLanguages, defaultLanguageAbbreviation} = useCategoryTranslationForm({
+		formMethods
+	});
 
 	// Modal configuration
 	const modalSchema: IKbModalSchema = {
@@ -41,10 +39,7 @@ export const useSurveyBuilderListAddCategoryModalForm = ({
 		submitLabel: t('add_new_category')
 	};
 
-	const buildCategory = (formValues: {
-		name?: string;
-		translations: ITranslations;
-	}): ISurveyCategory => {
+	const buildCategory = (formValues: {name?: string; translations: ITranslations}): ISurveyCategory => {
 		const categoryName = formValues.name?.trim() || '';
 
 		return {
@@ -76,15 +71,12 @@ export const useSurveyBuilderListAddCategoryModalForm = ({
 					? `translations.${defaultLanguageAbbreviation}.name`
 					: 'name';
 
-				formMethods.setError(
-					defaultLanguageFieldName as Path<IAddCategoryFormValues>,
-					{
-						type: 'manual',
-						message: t('category_already_exists', {
-							name: categoryName
-						})
-					}
-				);
+				formMethods.setError(defaultLanguageFieldName as Path<IAddCategoryFormValues>, {
+					type: 'manual',
+					message: t('category_already_exists', {
+						name: categoryName
+					})
+				});
 			}
 		} finally {
 			setIsSubmitting(false);

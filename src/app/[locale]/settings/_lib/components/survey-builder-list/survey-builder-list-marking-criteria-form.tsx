@@ -15,13 +15,10 @@ const SurveyBuilderListMarkingCriteriaForm = ({
 	onRemove,
 	removeIndex
 }: ISurveyBuilderListMarkingCriteriaFormProps): React.ReactElement => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 	const [opened, {open, close}] = useDisclosure(false);
 
-	const markingCriteriaSchema = useMemo(
-		() => getSurveyBuilderMarkingCriteriaSchema({t}),
-		[t]
-	);
+	const markingCriteriaSchema = useMemo(() => getSurveyBuilderMarkingCriteriaSchema({t}), [t]);
 
 	// Memoize schema objects to prevent new references on every render
 	const nameSchema = useMemo(

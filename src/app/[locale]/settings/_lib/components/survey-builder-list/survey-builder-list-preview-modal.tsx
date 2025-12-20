@@ -16,7 +16,7 @@ export const SurveyBuilderListPreviewModal = ({
 	onPrint,
 	onClose
 }: ISurveyBuilderListPreviewModalProps): React.ReactElement => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 	const previewProps = {
 		categories,
 		markingCriteria,
@@ -40,10 +40,7 @@ export const SurveyBuilderListPreviewModal = ({
 			}}
 		>
 			{layoutContent ? (
-				<SurveyBuilderListPreviewWithLayout
-					layoutContent={layoutContent}
-					{...previewProps}
-				/>
+				<SurveyBuilderListPreviewWithLayout layoutContent={layoutContent} {...previewProps} />
 			) : (
 				<SurveyBuilderListPreview {...previewProps} />
 			)}

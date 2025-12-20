@@ -1,9 +1,10 @@
 import React, {memo} from 'react';
 import {useTranslations} from 'next-intl';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 import {useSurveyBuilderListPreview} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-preview';
 import {SurveyBuilderListPreviewModal} from './survey-builder-list-preview-modal';
 import {ISurveyBuilderListPreviewButtonProps} from '@settings/_lib/models/survey-builder-list.interface';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbButton} from '@bloovo/web-core/ui';
 
 /**
  * Isolated component for survey preview functionality.
@@ -12,10 +13,8 @@ import {ISurveyBuilderListPreviewButtonProps} from '@settings/_lib/models/survey
  * caused by useWatch in useSurveyBuilderListPreview from affecting
  * the entire form performance.
  */
-const SurveyBuilderListPreviewButton: React.FC<
-	ISurveyBuilderListPreviewButtonProps
-> = ({isSubmitting}) => {
-	const t = useTranslations('survey_builder_list');
+const SurveyBuilderListPreviewButton: React.FC<ISurveyBuilderListPreviewButtonProps> = ({isSubmitting}) => {
+	const t = useTranslations('survey_builder');
 
 	const {
 		isPreviewModalOpen,
@@ -26,19 +25,20 @@ const SurveyBuilderListPreviewButton: React.FC<
 		closePreviewModal,
 		handlePrint
 	} = useSurveyBuilderListPreview();
-	const {categories, markingCriteria, recommendationOptions, surveyName} =
-		previewData || {};
+	const {categories, markingCriteria, recommendationOptions, surveyName} = previewData || {};
 
 	return (
 		<>
 			{canShowPreview && (
-				<KbSubmitFormButton
-					buttonSchema={{
-						label: t('survey_preview'),
-						disabled: isSubmitting
-					}}
-					onClick={openPreviewModal}
-				/>
+				<KbFormButtonWrapper>
+					<KbButton
+						schema={{
+							label: t('survey_preview'),
+							disabled: isSubmitting
+						}}
+						onClick={openPreviewModal}
+					/>
+				</KbFormButtonWrapper>
 			)}
 			<SurveyBuilderListPreviewModal
 				opened={isPreviewModalOpen}

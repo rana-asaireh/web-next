@@ -6,10 +6,8 @@ import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/sur
 /**
  * Renders a free question criterion with a text area.
  */
-export const SurveyBuilderListPreviewCriterionFree: React.FC<
-	ISurveyBuilderListPreviewCriterionProps
-> = () => {
-	const t = useTranslations('survey_builder_list');
+export const SurveyBuilderListPreviewCriterionFree: React.FC<ISurveyBuilderListPreviewCriterionProps> = () => {
+	const t = useTranslations('survey_builder');
 
 	return (
 		<Box>

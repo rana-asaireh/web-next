@@ -1,6 +1,6 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.survey-builder-list.permissions';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.survey-builder.permissions';
 
 /**
  * Checks if the user is allowed to access survey builder list page based on path and user type and permission.
@@ -8,18 +8,12 @@ import {SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS} from '@/app/[locale]/settings/
  * @returns {boolean} - Returns true if the user is allowed to access survey builder list page.
  */
 
-export const isAllowedToAccessSurveyBuilderList = ({
-	user
-}: {
-	user: IUserData;
-}): boolean => {
+export const isAllowedToAccessSurveyBuilderList = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions:
-			SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS.canViewSurveyBuilderList()
-				.requiredPermissions ?? [],
+		requiredPermissions: SETTINGS_SURVEY_BUILDER_PERMISSIONS.canViewSurveyBuilderList().requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };

@@ -7,10 +7,12 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {SurveyBuilderListCategorySelection} from './survey-builder-list-category-selection';
 import {ISurveyBuilderListBasicDetailsSectionProps} from '@settings/_lib/models/survey-builder-list.interface';
 
-export const SurveyBuilderListBasicDetailsSection: React.FC<
-	ISurveyBuilderListBasicDetailsSectionProps
-> = ({isLoadingMainCategories, categorySelectionSchema, addCategory}) => {
-	const t = useTranslations('survey_builder_list');
+export const SurveyBuilderListBasicDetailsSection: React.FC<ISurveyBuilderListBasicDetailsSectionProps> = ({
+	isLoadingMainCategories,
+	categorySelectionSchema,
+	addCategory
+}) => {
+	const t = useTranslations('survey_builder');
 	const surveyNameSchema = getSurveyBuilderNameSchema({t});
 
 	return (

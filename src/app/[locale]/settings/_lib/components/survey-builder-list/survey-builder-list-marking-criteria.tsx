@@ -8,9 +8,8 @@ import {useSurveyBuilderListMarkingCriteria} from '@settings/_lib/hooks/survey-b
 import SurveyBuilderListMarkingCriteriaForm from './survey-builder-list-marking-criteria-form';
 
 const SurveyBuilderListMarkingCriteria = (): React.ReactElement | null => {
-	const t = useTranslations('survey_builder_list');
-	const {markingCriteriaFields, handleRemove, handleAppend} =
-		useSurveyBuilderListMarkingCriteria();
+	const t = useTranslations('survey_builder');
+	const {markingCriteriaFields, handleRemove, handleAppend} = useSurveyBuilderListMarkingCriteria();
 
 	return (
 		<KbListPrimaryCard>

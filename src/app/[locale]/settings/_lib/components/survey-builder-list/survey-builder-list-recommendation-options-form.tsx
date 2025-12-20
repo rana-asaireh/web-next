@@ -15,13 +15,10 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 	removeIndex,
 	onRemove
 }: ISurveyBuilderListRecommendationOptionsFormProps): React.ReactElement => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 	const [opened, {open, close}] = useDisclosure(false);
 
-	const recommendationOptionsSchema = useMemo(
-		() => getSurveyBuilderRecommendationOptionsSchema({t}),
-		[t]
-	);
+	const recommendationOptionsSchema = useMemo(() => getSurveyBuilderRecommendationOptionsSchema({t}), [t]);
 	const nameSchema = useMemo(
 		() =>
 			({

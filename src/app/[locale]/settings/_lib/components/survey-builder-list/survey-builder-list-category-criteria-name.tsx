@@ -8,16 +8,19 @@ import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-buil
 import {ISurveyBuilderListCategoryCriteriaNameProps} from '@settings/_lib/models/survey-builder-list.interface';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 
-const SurveyBuilderListCategoryCriteriaName: React.FC<
-	ISurveyBuilderListCategoryCriteriaNameProps
-> = ({categoryKey, criteriaIndex, canRemove, onRemove}) => {
-	const t = useTranslations('survey_builder_list');
+const SurveyBuilderListCategoryCriteriaName: React.FC<ISurveyBuilderListCategoryCriteriaNameProps> = ({
+	categoryKey,
+	criteriaIndex,
+	canRemove,
+	onRemove
+}) => {
+	const t = useTranslations('survey_builder');
 	const {showNameField, fieldNames} = useSurveyBuilderListCriteriaForm({
 		categoryKey,
 		criteriaIndex
 	});
 	const criteriaNameSchema = useMemo(() => {
-		const schema = getSurveyBuilderCategoryCriteriaSchema({t});
+		const schema = getSurveyBuilderCategoryCriteriaSchema({t, isRequired: true});
 		const criteriaSchema = schema.children?.[1];
 
 		return {

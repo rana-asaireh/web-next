@@ -6,11 +6,7 @@ import {
 	ISurveyMarkingCriteria,
 	ISurveyRecommendationOption
 } from '@settings/_lib/models/survey-builder-list.interface';
-import {
-	hasDuplicates,
-	countFreeQuestions,
-	normalizeCategoryName
-} from '@settings/_lib/utils/survey-builder-list.utils';
+import {hasDuplicates, countFreeQuestions, normalizeCategoryName} from '@settings/_lib/utils/survey-builder-list.utils';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
 import {useTranslations} from 'next-intl';
 
@@ -83,7 +79,7 @@ import {useTranslations} from 'next-intl';
 export const useSurveyBuilderListFormValidation = (): {
 	validate: (data: ISurvey) => boolean;
 } => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	// Generic helper to validate uniqueness of extracted field values from an array.
 	const validateUniqueFields = <T>(
@@ -106,9 +102,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	};
 
 	// Validates marking criteria names and values are unique.
-	const validateMarkingCriteria = (
-		markingCriteria: ISurveyMarkingCriteria[]
-	): boolean => {
+	const validateMarkingCriteria = (markingCriteria: ISurveyMarkingCriteria[]): boolean => {
 		return validateUniqueFields(markingCriteria, [
 			{
 				extractor: (m) => m.name,
@@ -122,9 +116,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	};
 
 	// Validates recommendation options names are unique.
-	const validateRecommendationOptions = (
-		recommendationOptions: ISurveyRecommendationOption[]
-	): boolean => {
+	const validateRecommendationOptions = (recommendationOptions: ISurveyRecommendationOption[]): boolean => {
 		return validateUniqueFields(recommendationOptions, [
 			{
 				extractor: (o) => o.name,
@@ -141,9 +133,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	 * Note: Categories with ONLY Yes/No questions should have weight 0 and are excluded
 	 * from the total weight calculation (they don't contribute to scoring).
 	 */
-	const validateTotalCategoryWeights = (
-		categories: ISurveyCategoryWithCriteria[]
-	): boolean => {
+	const validateTotalCategoryWeights = (categories: ISurveyCategoryWithCriteria[]): boolean => {
 		if (!categories || categories.length === 0) {
 			return true; // No categories to validate
 		}
@@ -182,17 +172,13 @@ export const useSurveyBuilderListFormValidation = (): {
 	const isAllYesNoQuestions = (criteria: ICategoryCriteria[]): boolean => {
 		if (!criteria || criteria.length === 0) return false;
 
-		return criteria.every(
-			({type}) => type === CRITERIA_TYPES.YES_OR_NO_QUESTION
-		);
+		return criteria.every(({type}) => type === CRITERIA_TYPES.YES_OR_NO_QUESTION);
 	};
 
 	/**
 	 * Calculates the total weight of weighted questions in a category.
 	 */
-	const calculateWeightedQuestionsTotal = (
-		criteria: ICategoryCriteria[]
-	): number => {
+	const calculateWeightedQuestionsTotal = (criteria: ICategoryCriteria[]): number => {
 		if (!criteria) return 0;
 
 		return criteria.reduce((sum, {type, weight}) => {
@@ -208,17 +194,12 @@ export const useSurveyBuilderListFormValidation = (): {
 	 * Validates that criteria display names are unique within a category.
 	 * Free questions are excluded as they don't have display names.
 	 */
-	const validateCategoryCriteriaNamesUniqueness = (
-		criteria: ICategoryCriteria[]
-	): boolean => {
+	const validateCategoryCriteriaNamesUniqueness = (criteria: ICategoryCriteria[]): boolean => {
 		return validateUniqueFields(criteria, [
 			{
 				extractor: ({type, display_name}) => {
 					// Skip free questions and empty names
-					if (
-						type === CRITERIA_TYPES.FREE_QUESTION ||
-						!display_name?.trim()
-					) {
+					if (type === CRITERIA_TYPES.FREE_QUESTION || !display_name?.trim()) {
 						return undefined;
 					}
 
@@ -233,9 +214,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	/**
 	 * Validates that categories with only Yes/No questions have weight = 0.
 	 */
-	const validateCategoryYesNoOnlyWeight = (
-		category: ISurveyCategoryWithCriteria
-	): boolean => {
+	const validateCategoryYesNoOnlyWeight = (category: ISurveyCategoryWithCriteria): boolean => {
 		const criteria = category.criteria || [];
 		const allYesNo = isAllYesNoQuestions(criteria);
 
@@ -254,9 +233,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	 * Validates that weighted questions within a category sum to 100.
 	 * Rule is waived if any free questions exist.
 	 */
-	const validateCategoryWeightedQuestionsSum = (
-		category: ISurveyCategoryWithCriteria
-	): boolean => {
+	const validateCategoryWeightedQuestionsSum = (category: ISurveyCategoryWithCriteria): boolean => {
 		const criteria = category.criteria || [];
 		const allYesNo = isAllYesNoQuestions(criteria);
 		const numberOfFreeQuestions = countFreeQuestions(criteria);
@@ -277,9 +254,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	 * Orchestrates all inner criteria validations for all categories.
 	 * Calls individual validators following SRP.
 	 */
-	const validateCategoryInnerCriteriaWeights = (
-		categories: ISurveyCategoryWithCriteria[]
-	): boolean => {
+	const validateCategoryInnerCriteriaWeights = (categories: ISurveyCategoryWithCriteria[]): boolean => {
 		if (!categories || categories.length === 0) {
 			return true;
 		}
@@ -309,23 +284,16 @@ export const useSurveyBuilderListFormValidation = (): {
 	// Validates the entire survey form.
 	const validate = (data: ISurvey): boolean => {
 		// Validate marking criteria (uniqueness)
-		const isMarkingCriteriaValid = validateMarkingCriteria(
-			data.survey_marking_criteria
-		);
+		const isMarkingCriteriaValid = validateMarkingCriteria(data.survey_marking_criteria);
 
 		// Validate recommendation options (uniqueness)
-		const isRecommendationOptionsValid = validateRecommendationOptions(
-			data.recommendation_options
-		);
+		const isRecommendationOptionsValid = validateRecommendationOptions(data.recommendation_options);
 
 		// Validate total category weights equal 100
-		const isTotalCategoryWeightsValid = validateTotalCategoryWeights(
-			data.categories
-		);
+		const isTotalCategoryWeightsValid = validateTotalCategoryWeights(data.categories);
 
 		// Validate inner criteria weights per category
-		const isInnerCriteriaWeightsValid =
-			validateCategoryInnerCriteriaWeights(data.categories);
+		const isInnerCriteriaWeightsValid = validateCategoryInnerCriteriaWeights(data.categories);
 
 		return (
 			isMarkingCriteriaValid &&

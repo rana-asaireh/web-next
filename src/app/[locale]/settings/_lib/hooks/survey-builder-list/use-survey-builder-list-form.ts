@@ -1,25 +1,20 @@
 import {useCallback, useState} from 'react';
-
 import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {Errors} from '@bloovo/web-core/models';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
-import {SURVEY_BUILDER_LIST_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	ISurvey,
 	ISurveyCategory,
 	IUseSurveyBuilderListFormReturn
 } from '@settings/_lib/models/survey-builder-list.interface';
-import {
-	checkCategoryExistsByObject,
-	transformSurveyPayload
-} from '@settings/_lib/utils/survey-builder-list.utils';
+import {checkCategoryExistsByObject, transformSurveyPayload} from '@settings/_lib/utils/survey-builder-list.utils';
 import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyCategoryInitialization} from './use-survey-category-initialization';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
@@ -41,22 +36,19 @@ import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/
  * @param surveyData - Existing survey data for edit mode (optional)
  * @returns Form state, handlers, and schemas
  */
-export const useSurveyBuilderListForm = (
-	surveyData?: ISurvey
-): IUseSurveyBuilderListFormReturn => {
+export const useSurveyBuilderListForm = (surveyData?: ISurvey): IUseSurveyBuilderListFormReturn => {
 	const router = useRouter();
-	const t = useTranslations('survey_builder_list');
+	const {redirectToPreviousRoute} = useRouteHistory({router});
+	const t = useTranslations('survey_builder');
 	const {setErrors} = useError();
 	const isEditMode = Boolean(surveyData);
 	const [formCategories, setFormCategories] = useState<ISurveyCategory[]>([]);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {surveyBuilderActions} = useSurveyBuilderListActions();
-	const {data: apiCategories, isLoading: isLoadingMainCategories} =
-		useKbFetch<ISurveyCategory[]>({
-			url: SURVEY_BUILDER_API_LINKS.GET_CATEGORIES
-		});
-	const {inputSchemaForValidation, categorySelectionSchema} =
-		useSurveyBuilderListSchemas(formCategories);
+	const {data: apiCategories, isLoading: isLoadingMainCategories} = useKbFetch<ISurveyCategory[]>({
+		url: SURVEY_BUILDER_API_LINKS.GET_SURVEY_CATEGORIES
+	});
+	const {inputSchemaForValidation, categorySelectionSchema} = useSurveyBuilderListSchemas(formCategories);
 	const form = useZodForm<ISurvey>({
 		inputSchema: inputSchemaForValidation,
 		validateDependencyFields: true,
@@ -84,10 +76,7 @@ export const useSurveyBuilderListForm = (
 	 */
 	const addCategory = useCallback(
 		(category: ISurveyCategory): boolean => {
-			const categoryExists = checkCategoryExistsByObject(
-				category,
-				formCategories
-			);
+			const categoryExists = checkCategoryExistsByObject(category, formCategories);
 			if (categoryExists) {
 				return false;
 			}
@@ -123,21 +112,16 @@ export const useSurveyBuilderListForm = (
 	const handleSubmitSuccess = async (): Promise<void> => {
 		// Revalidate cache
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL]
+			keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS]
 		});
 
 		// Show success message
-		const messageKey = isEditMode
-			? 'survey_updated_successfully'
-			: 'survey_created_successfully';
+		const messageKey = isEditMode ? 'survey_updated_successfully' : 'survey_created_successfully';
 		showSuccessToast({message: t(messageKey)});
 
 		// Navigate to list only when creating (not updating)
 		if (!isEditMode) {
-			handleRouting({
-				targetUrl: SURVEY_BUILDER_LIST_ROUTES.LIST,
-				router
-			});
+			redirectToPreviousRoute({defaultRoute: SETTINGS_SURVEY_BUILDER_ROUTES.LIST});
 		}
 	};
 

@@ -1281,6 +1281,7 @@
 		"question": "السؤال",
 		"comments": "تعليقات",
 		"general_comments_justification":"التعليقات العامة(سبب القبول أو الرفض)",
-		"layout_survey_layout_modal_title":"نموذج الاستبانة"
+		"layout_survey_layout_modal_title":"نموذج الاستبانة",
+		"field_required":"حقل إجباري"
 	}
 }

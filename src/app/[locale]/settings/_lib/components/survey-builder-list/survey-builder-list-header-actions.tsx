@@ -2,7 +2,7 @@ import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder-list.permissions';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
@@ -12,7 +12,7 @@ import {ISurveyBuilderListHeaderActionsProps} from '@settings/_lib/models/survey
 export const SurveyBuilderListHeaderActions = ({
 	handleCreate
 }: ISurveyBuilderListHeaderActionsProps): React.ReactElement => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	return (
 		<Flex
@@ -22,16 +22,11 @@ export const SurveyBuilderListHeaderActions = ({
 			wrap={{base: 'wrap', md: 'nowrap'}}
 			mb="sm"
 		>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
-				<DropdownStatusSearch
-					revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL}
-					name="filter"
-				/>
+			<Box w={{base: '100%', lg: 'auto'}} miw="100">
+				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS} name="filter" />
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					{...SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS.canCreateSurveyBuilderList()}
-				>
+			<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderList()}>
+				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('create_new'),
@@ -40,8 +35,8 @@ export const SurveyBuilderListHeaderActions = ({
 						}}
 						onClick={handleCreate}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

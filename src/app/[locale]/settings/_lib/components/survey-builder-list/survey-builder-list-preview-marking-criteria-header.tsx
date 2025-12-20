@@ -9,7 +9,7 @@ import {ISurveyBuilderListPreviewMarkingCriteriaHeaderProps} from '@settings/_li
 export const SurveyBuilderListPreviewMarkingCriteriaHeader: React.FC<
 	ISurveyBuilderListPreviewMarkingCriteriaHeaderProps
 > = ({markingCriteria}) => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	return (
 		<Card withBorder p="md">

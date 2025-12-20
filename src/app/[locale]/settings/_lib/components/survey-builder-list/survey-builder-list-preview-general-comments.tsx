@@ -7,7 +7,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
  * General comments section for survey preview.
  */
 export const SurveyBuilderListPreviewGeneralComments: React.FC = () => {
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	return (
 		<Card withBorder p="md">

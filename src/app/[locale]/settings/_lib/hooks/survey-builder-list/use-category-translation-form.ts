@@ -21,12 +21,8 @@ export const useCategoryTranslationForm = ({
 	formMethods
 }: IUseCategoryTranslationFormParams): IUseCategoryTranslationFormReturn => {
 	const locale = useLocale();
-	const t = useTranslations('survey_builder_list');
-	const {
-		languages,
-		defaultLanguage,
-		isLoading: isLoadingLanguages
-	} = useLanguages();
+	const t = useTranslations('survey_builder');
+	const {languages, defaultLanguage, isLoading: isLoadingLanguages} = useLanguages();
 
 	// Generate input schemas for each language
 	const translationInputSchemas = useMemo(() => {
@@ -46,9 +42,7 @@ export const useCategoryTranslationForm = ({
 	}, [languages, locale, t]);
 
 	// Get default language field name for watching
-	const defaultLanguageFieldName = defaultLanguage
-		? `translations.${defaultLanguage.abbreviation}.name`
-		: '';
+	const defaultLanguageFieldName = defaultLanguage ? `translations.${defaultLanguage.abbreviation}.name` : '';
 
 	// Debounced setter for name field
 	const setNameFieldValue = useDebouncedCallback((value: string) => {
@@ -61,22 +55,14 @@ export const useCategoryTranslationForm = ({
 
 		const subscription = formMethods.watch((formValues, {name}) => {
 			if (name === defaultLanguageFieldName) {
-				const translations = formValues?.translations as
-					| Record<string, {name?: string}>
-					| undefined;
-				const defaultLanguageValue =
-					translations?.[defaultLanguage.abbreviation]?.name || '';
+				const translations = formValues?.translations as Record<string, {name?: string}> | undefined;
+				const defaultLanguageValue = translations?.[defaultLanguage.abbreviation]?.name || '';
 				setNameFieldValue(defaultLanguageValue);
 			}
 		});
 
 		return () => subscription.unsubscribe();
-	}, [
-		defaultLanguageFieldName,
-		defaultLanguage,
-		formMethods,
-		setNameFieldValue
-	]);
+	}, [defaultLanguageFieldName, defaultLanguage, formMethods, setNameFieldValue]);
 
 	return {
 		translationInputSchemas,

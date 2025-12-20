@@ -9,10 +9,11 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 /**
  * Displays a single category with its criteria.
  */
-export const SurveyBuilderListPreviewCategory: React.FC<
-	ISurveyBuilderListPreviewCategoryProps
-> = ({category, markingCriteria}) => {
-	const t = useTranslations('survey_builder_list');
+export const SurveyBuilderListPreviewCategory: React.FC<ISurveyBuilderListPreviewCategoryProps> = ({
+	category,
+	markingCriteria
+}) => {
+	const t = useTranslations('survey_builder');
 	const locale = useLocale();
 	const categoryName = getFieldTranslation({
 		field: category,

@@ -7,16 +7,17 @@ import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-buil
 import {ISurveyBuilderListCategoryCriteriaWeightProps} from '@settings/_lib/models/survey-builder-list.interface';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 
-const SurveyBuilderListCategoryCriteriaWeight: React.FC<
-	ISurveyBuilderListCategoryCriteriaWeightProps
-> = ({categoryKey, criteriaIndex}) => {
-	const t = useTranslations('survey_builder_list');
+const SurveyBuilderListCategoryCriteriaWeight: React.FC<ISurveyBuilderListCategoryCriteriaWeightProps> = ({
+	categoryKey,
+	criteriaIndex
+}) => {
+	const t = useTranslations('survey_builder');
 	const {showWeightField, fieldNames} = useSurveyBuilderListCriteriaForm({
 		categoryKey,
 		criteriaIndex
 	});
 	const criteriaWeightSchema = useMemo(() => {
-		const schema = getSurveyBuilderCategoryCriteriaSchema({t});
+		const schema = getSurveyBuilderCategoryCriteriaSchema({t, isRequired: true});
 		const criteriaSchema = schema.children?.[1];
 
 		return {

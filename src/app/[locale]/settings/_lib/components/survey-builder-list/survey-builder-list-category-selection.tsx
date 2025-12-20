@@ -9,11 +9,13 @@ import {useDisclosure} from '@mantine/hooks';
 import {SurveyBuilderListAddCategoryModal} from './survey-builder-list-add-category-modal';
 import {ISurveyBuilderListCategorySelectionProps} from '@settings/_lib/models/survey-builder-list.interface';
 
-export const SurveyBuilderListCategorySelection: React.FC<
-	ISurveyBuilderListCategorySelectionProps
-> = ({isLoadingMainCategories, categorySelectionSchema, addCategory}) => {
+export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderListCategorySelectionProps> = ({
+	isLoadingMainCategories,
+	categorySelectionSchema,
+	addCategory
+}) => {
 	const [opened, {open, close}] = useDisclosure(false);
-	const t = useTranslations('survey_builder_list');
+	const t = useTranslations('survey_builder');
 
 	return (
 		<>
@@ -22,9 +24,7 @@ export const SurveyBuilderListCategorySelection: React.FC<
 					{isLoadingMainCategories ? (
 						<SurveyBuilderListCategorySelectionLoading />
 					) : (
-						<KbInputsRenderer
-							inputSchema={categorySelectionSchema}
-						/>
+						<KbInputsRenderer inputSchema={categorySelectionSchema} />
 					)}
 				</Box>
 				<Divider my="sm" />
@@ -41,11 +41,7 @@ export const SurveyBuilderListCategorySelection: React.FC<
 					/>
 				</Box>
 			</Stack>
-			<SurveyBuilderListAddCategoryModal
-				opened={opened}
-				onClose={close}
-				onAddCategory={addCategory}
-			/>
+			<SurveyBuilderListAddCategoryModal opened={opened} onClose={close} onAddCategory={addCategory} />
 		</>
 	);
 };

@@ -5,8 +5,7 @@ import {Flex, Stack} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {ISurveyBuilderListFormProps} from '@settings/_lib/models/survey-builder-list.interface';
-import {SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder-list.permissions';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SurveyBuilderListBasicDetailsSection} from './survey-builder-list-basic-details-section';
 import SurveyBuilderListSelectedCategories from './survey-builder-list-selected-categories';
@@ -15,11 +14,11 @@ import SurveyBuilderListMarkingCriteria from './survey-builder-list-marking-crit
 import SurveyBuilderListRecommendationOptions from './survey-builder-list-recommendation-options';
 import SurveyBuilderListPreviewButton from './survey-builder-list-preview-button';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbButton} from '@bloovo/web-core/ui';
 
-const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({
-	surveyData
-}): React.ReactElement => {
-	const t = useTranslations('survey_builder_list');
+const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({surveyData}): React.ReactElement => {
+	const t = useTranslations('survey_builder');
 	const editMode = !!surveyData;
 
 	const {
@@ -41,35 +40,26 @@ const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({
 						categorySelectionSchema={categorySelectionSchema}
 						addCategory={addCategory}
 					/>
-					<SurveyBuilderListSelectedCategories
-						formCategories={formCategories}
-					/>
+					<SurveyBuilderListSelectedCategories formCategories={formCategories} />
 					<SurveyBuilderListMarkingCriteria />
 					<SurveyBuilderListRecommendationOptions />
-					<Flex
-						mt="md"
-						direction={{base: 'column', md: 'row'}}
-						justify="flex-end"
-						gap="sm"
-					>
+					<Flex mt="md" direction={{base: 'column', md: 'row'}} justify="flex-end" gap="sm">
 						<KbProtected
 							{...(editMode
-								? SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS.canUpdateSurveyBuilderList()
-								: SETTINGS_SURVEY_BUILDER_LIST_PERMISSIONS.canCreateSurveyBuilderList())}
+								? SETTINGS_SURVEY_BUILDER_PERMISSIONS.canUpdateSurveyBuilderList()
+								: SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderList())}
 						>
-							<KbSubmitFormButton
-								buttonSchema={{
-									label: editMode
-										? t('update_survey')
-										: t('create_survey'),
-									type: 'submit',
-									loading: isSubmitting
-								}}
-							/>
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										label: editMode ? t('update_survey') : t('create_survey'),
+										type: 'submit',
+										loading: isSubmitting
+									}}
+								/>
+							</KbFormButtonWrapper>
 						</KbProtected>
-						<SurveyBuilderListPreviewButton
-							isSubmitting={isSubmitting}
-						/>
+						<SurveyBuilderListPreviewButton isSubmitting={isSubmitting} />
 					</Flex>
 				</Stack>
 			</form>

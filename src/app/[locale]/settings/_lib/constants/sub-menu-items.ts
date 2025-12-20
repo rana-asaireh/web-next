@@ -12,7 +12,7 @@ import {
 	THEME_SETTINGS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
-	SURVEY_BUILDER_LIST_ROUTES
+	SETTINGS_SURVEY_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -369,12 +369,12 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('survey_builder_list'),
 					route: getRouteWithLocale({
-						route: SURVEY_BUILDER_LIST_ROUTES.LIST
+						route: SETTINGS_SURVEY_BUILDER_ROUTES.LIST
 					}),
 					routesToActivate: [
-						SURVEY_BUILDER_LIST_ROUTES.LIST,
-						SURVEY_BUILDER_LIST_ROUTES.CREATE,
-						SURVEY_BUILDER_LIST_ROUTES.UPDATE
+						SETTINGS_SURVEY_BUILDER_ROUTES.LIST,
+						SETTINGS_SURVEY_BUILDER_ROUTES.CREATE,
+						SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE
 					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderListPage()
 				},

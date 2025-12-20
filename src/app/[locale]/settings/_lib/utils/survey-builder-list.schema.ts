@@ -1,19 +1,12 @@
 import {INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {
-	ITranslateFunction,
-	LanguagesAbbreviations
-} from '@bloovo/web-core/models';
-import {ISurveyCategory} from '../models/survey-builder-list.interface';
+import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {ISurveyCategory} from '@settings/_lib/models/survey-builder-list.interface';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {CRITERIA_TYPES} from '../constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
 
-export const getSurveyBuilderNameSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getSurveyBuilderNameSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'name',
 		inputType: INPUT_TYPE.TEXT,
@@ -56,9 +49,11 @@ export const getCategorySelectionSchema = ({
 };
 
 export const getSurveyBuilderCategoryCriteriaSchema = ({
-	t
+	t,
+	isRequired
 }: {
 	t: ITranslateFunction;
+	isRequired?: boolean;
 }): InputSchema => {
 	return {
 		name: 'categories',
@@ -85,11 +80,12 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						inputType: INPUT_TYPE.TEXT_AREA,
 						label: t('criteria_name'),
 						validations: [
+							...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
 							{
-								rule: VALIDATION_RULES.CONDITIONAL_REQUIRED,
-								conditionFn: ({itemData}) =>
-									itemData.type ===
-									CRITERIA_TYPES.FREE_QUESTION
+								rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+								matchField: 'type',
+								dependentValues: [CRITERIA_TYPES.FREE_QUESTION],
+								message: t('field_required')
 							}
 						]
 					},
@@ -100,13 +96,12 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						min: 0,
 						max: 100,
 						validations: [
+							...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
 							{
-								rule: VALIDATION_RULES.CONDITIONAL_REQUIRED,
-								conditionFn: ({itemData}) =>
-									itemData.type ===
-										CRITERIA_TYPES.YES_OR_NO_QUESTION ||
-									itemData.type ===
-										CRITERIA_TYPES.FREE_QUESTION
+								rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
+								matchField: 'type',
+								dependentValues: [CRITERIA_TYPES.YES_OR_NO_QUESTION, CRITERIA_TYPES.FREE_QUESTION],
+								message: t('field_required')
 							},
 							{rule: VALIDATION_RULES.MAX, value: 100},
 							{rule: VALIDATION_RULES.MIN, value: 0}
@@ -154,11 +149,7 @@ export const getAddCategoryTranslatedInputSchema = ({
 	};
 };
 
-export const getSurveyBuilderMarkingCriteriaSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getSurveyBuilderMarkingCriteriaSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'survey_marking_criteria',
 		inputType: INPUT_TYPE.COMPOSITE,
@@ -179,11 +170,7 @@ export const getSurveyBuilderMarkingCriteriaSchema = ({
 	};
 };
 
-export const getSurveyBuilderRecommendationOptionsSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getSurveyBuilderRecommendationOptionsSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'recommendation_options',
 		inputType: INPUT_TYPE.COMPOSITE,
