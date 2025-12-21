@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getDynamicDocumentsSchema} from '@settings/_lib/utils/dynamic-document-form-schema';
 import {
@@ -14,8 +14,8 @@ import {useRouter, useSearchParams} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
-import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
 
 export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDynamicDocumentFormReturn => {
 	const t = useTranslations('dynamic_document');
@@ -28,11 +28,12 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 	const revalidateDynamicList = `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}${queryString}`;
 
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
+
+	const {redirectToPreviousRoute} = useRouteHistory({router});
+
 	const {data: selectedDoc} = useKbFetch<IDocument>({
 		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_GET_BY_ID({id}),
-		swrOptions: {
-			revalidateOnMount: isUpdateMode
-		}
+		shouldHitApi: isUpdateMode
 	});
 	const {data: variables} = useKbFetch<IVariablesItem[]>({
 		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_VARIABLES
@@ -78,17 +79,15 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 					isUpdateMode ? 'dynamic_document_updated_successfully' : 'dynamic_document_created_successfully'
 				)
 			});
-			router.push(
-				getRouteWithLocale({
+
+			redirectToPreviousRoute({
+				defaultRoute: getRouteWithLocale({
 					route: ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST
 				})
-			);
+			});
 			await revalidateDynamicDocumentRequestsData();
 		} catch (error) {
-			showDangerToast({
-				title: (error as Errors)?.message,
-				message: ''
-			});
+			throw error;
 		} finally {
 			setSubmitIsLoading(false);
 		}
