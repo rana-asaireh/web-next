@@ -15,7 +15,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useRouteHistory} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 
 export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDynamicDocumentFormReturn => {
 	const t = useTranslations('dynamic_document');
@@ -29,6 +29,7 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 	const revalidateDynamicList = `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}${queryString}`;
 
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
+	const {setErrors, resetErrors} = useError();
 
 	const {data: selectedDoc} = useKbFetch<IDocument>({
 		url: DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_GET_BY_ID({id}),
@@ -68,6 +69,7 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 	async function onSubmit(values: IDynamicDocumentForm) {
 		setSubmitIsLoading(true);
 		try {
+			resetErrors();
 			const {name, content} = values;
 			const actions = dynamicDocumentActions({id});
 			const actionType = isUpdateMode ? 'update' : 'create';
@@ -85,7 +87,7 @@ export const useDynamicDocumentForm = ({id}: ICreateDynamicDocumentProps): IDyna
 			});
 			await revalidateDynamicDocumentRequestsData();
 		} catch (error) {
-			throw error;
+			setErrors(error as Error);
 		} finally {
 			setSubmitIsLoading(false);
 		}
