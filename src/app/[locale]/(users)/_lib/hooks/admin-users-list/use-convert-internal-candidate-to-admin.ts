@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {useDebouncedValue} from '@mantine/hooks';
 import {useWatch} from 'react-hook-form';
+import {z} from 'zod/v4';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUseConvertInternalCandidateToAdminParams} from '@users/_lib/models/admin-users-list.interface';
@@ -38,6 +39,10 @@ export const useConvertInternalCandidateToAdmin = ({
 	 * @returns Whether the email belongs to an internal candidate
 	 */
 	const checkIfCurrentAdminEmailForInternalCandidate = async ({email}: {email: string}) => {
+		// do not call the API if the email is not valid
+		const validationResult = z.email().safeParse(email);
+		if (!validationResult.success) return;
+
 		const {is_internal_candidate} = await kbFetch<{
 			is_internal_candidate: boolean;
 		}>(ADMIN_USERS_APIS.IS_INTERNAL_CANDIDATE, {
@@ -67,7 +72,8 @@ export const useConvertInternalCandidateToAdmin = ({
 	 * @param isCancelled - Cancellation flag for cleanup
 	 */
 	const checkInternalCandidateConversion = (email: string, isCancelled: boolean) => {
-		const canCheck = websiteSettings?.enable_internal_data_hub || websiteSettings?.internal_candidates_as_admin_users;
+		const canCheck =
+			websiteSettings?.enable_internal_data_hub || websiteSettings?.internal_candidates_as_admin_users;
 		if (!canCheck) return;
 		enableConvertInternalCandidateToAdmin({
 			cancelled: isCancelled,
@@ -84,7 +90,12 @@ export const useConvertInternalCandidateToAdmin = ({
 		return () => {
 			cancelled = true;
 		};
-	}, [debouncedEmail, websiteSettings?.enable_internal_data_hub, websiteSettings?.internal_candidates_as_admin_users, methods]);
+	}, [
+		debouncedEmail,
+		websiteSettings?.enable_internal_data_hub,
+		websiteSettings?.internal_candidates_as_admin_users,
+		methods
+	]);
 
 	return {isInternalCandidate};
 };
