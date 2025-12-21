@@ -5,13 +5,13 @@ import {Flex, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {Controller, FormProvider} from 'react-hook-form';
 import {IPermissionsFormProps} from '@settings/_lib/models/permissions.interface';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {PermissionsTabs} from './permissions-tabs';
 import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
-import KbSubmitFormButton from '@/app/[locale]/(core-adapter)/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 export const PermissionsForm = ({
 	form,
@@ -64,14 +64,16 @@ export const PermissionsForm = ({
 					)}
 					{!isViewMode && (
 						<Flex justify="flex-end">
-							<KbSubmitFormButton
-								buttonSchema={{
-									type: 'submit',
-									disabled: isSubmitDisabled || form.formState.isSubmitting,
-									loading: form.formState.isSubmitting,
-									label: t(isUpdate ? 'update_button' : 'create_button')
-								}}
-							/>
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										type: 'submit',
+										disabled: isSubmitDisabled || form.formState.isSubmitting,
+										loading: form.formState.isSubmitting,
+										label: t(isUpdate ? 'update_button' : 'create_button')
+									}}
+								/>
+							</KbFormButtonWrapper>
 						</Flex>
 					)}
 				</KbListPrimaryCard>
