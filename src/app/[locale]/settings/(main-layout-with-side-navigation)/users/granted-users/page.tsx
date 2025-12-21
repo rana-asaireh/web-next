@@ -12,11 +12,7 @@ import GrantedUsersStatus from '@users/_lib/components/granted-users/granted-use
 
 const GrantedUsersPage = (): ReactNode => {
 	const locale = useLocale();
-	const {
-		grantedUsersListData,
-		isLoadingGrantedUsersList,
-		grantedUsersListError
-	} = useGrantedUsers();
+	const {grantedUsersListData, isLoadingGrantedUsersList, grantedUsersListError} = useGrantedUsers();
 	const {page, totalPages, totalDocs} = grantedUsersListData || {};
 
 	return (
@@ -34,6 +30,9 @@ const GrantedUsersPage = (): ReactNode => {
 			numberOfRightActions={1}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			contentLoading={<GrantedUsersSkeleton />}
+			searchResetConfig={{
+				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
+			}}
 		>
 			<GrantedUsersList usersListData={grantedUsersListData} />
 		</KbPrimaryListLayout>

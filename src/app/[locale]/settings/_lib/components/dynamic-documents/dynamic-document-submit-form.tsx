@@ -62,7 +62,7 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 										type: 'submit',
 										fullWidth: isMediumScreen,
 										loading: isSubmitLoading,
-										disabled: !methods.formState.isDirty
+										disabled: isSubmitLoading
 									}}
 								/>
 							</Group>
