@@ -1,6 +1,6 @@
 'use client';
 
-import {ReactNode} from 'react';
+import {ReactNode, useEffect} from 'react';
 import {Grid} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -12,7 +12,15 @@ import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
 import {AdminUserSubmitErrorMessage} from './admin-user-submit-modal-error-message';
 
-const SubmitAdminUserModal = ({opened, onClose, userId}: {opened: boolean; onClose: () => void; userId?: string}): ReactNode => {
+const SubmitAdminUserModal = ({
+	opened,
+	onClose,
+	userId
+}: {
+	opened: boolean;
+	onClose: () => void;
+	userId?: string;
+}): ReactNode => {
 	const {
 		methods,
 		isDelegated,
@@ -33,6 +41,13 @@ const SubmitAdminUserModal = ({opened, onClose, userId}: {opened: boolean; onClo
 		onSuccess: onClose
 	});
 
+	// Reset form when modal closes
+	useEffect(() => {
+		if (!opened) {
+			methods.reset();
+		}
+	}, [opened]);
+
 	return (
 		<KbModal
 			opened={opened}
@@ -52,11 +67,19 @@ const SubmitAdminUserModal = ({opened, onClose, userId}: {opened: boolean; onClo
 				<FormProvider {...methods}>
 					<form onSubmit={onSubmit}>
 						<Grid>
-							<AdminUserBaseFieldsForm baseSchema={baseSchema} hiringManagerSchema={hiringManagerSchema} isHiringManagerSelected={isHiringManagerSelected} />
+							<AdminUserBaseFieldsForm
+								baseSchema={baseSchema}
+								hiringManagerSchema={hiringManagerSchema}
+								isHiringManagerSelected={isHiringManagerSelected}
+							/>
 
 							<DelegationToggle delegationSchema={delegationSchema} />
 
-							<DelegationForm isDelegated={isDelegated} delegationFormSchema={delegationFormSchema} delegationRolesKey={delegationRolesKey} />
+							<DelegationForm
+								isDelegated={isDelegated}
+								delegationFormSchema={delegationFormSchema}
+								delegationRolesKey={delegationRolesKey}
+							/>
 
 							<AdminUserSubmitErrorMessage message={error?.message} />
 						</Grid>
