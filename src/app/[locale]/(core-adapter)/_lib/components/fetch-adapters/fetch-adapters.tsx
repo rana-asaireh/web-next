@@ -77,10 +77,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 					isClient &&
 					!isErrorExceptionApiPath({pathname: url})
 				) {
-					redirectToErrorPage({
-						errorData: errorData as {statusCode: number},
-						url
-					});
+					redirectToErrorPage();
 
 					return Promise.reject(errorData);
 				}
