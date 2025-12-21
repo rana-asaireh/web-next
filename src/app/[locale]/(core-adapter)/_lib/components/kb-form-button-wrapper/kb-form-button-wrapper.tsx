@@ -5,10 +5,10 @@ import {Box} from '@mantine/core';
 
 /**
  * KbFormButtonWrapper component that wraps a KbButton inside a Box container.
- * Useful for form submit buttons with consistent wrapper styling.
+ * Useful for form buttons with consistent wrapper styling.
  *
- * @param {BoxProps} [wrapperSchema] - Optional Mantine Box props for the wrapper
- * @param {IKbButton} buttonSchema - Schema for the KbButton component
+ * @param {ReactNode} children - The KbButton component to be wrapped
+ * @returns {ReactNode} The wrapped KbButton component
  *
  * @example
  * ```tsx
