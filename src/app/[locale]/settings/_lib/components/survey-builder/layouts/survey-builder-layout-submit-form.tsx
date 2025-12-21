@@ -21,7 +21,7 @@ import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 
 export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFormProps): React.ReactElement => {
 	const locale = useLocale() as LANGUAGES_ABBREVIATION;

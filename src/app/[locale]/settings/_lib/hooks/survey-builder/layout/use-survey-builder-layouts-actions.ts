@@ -1,4 +1,4 @@
-import {useRouter, useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {
@@ -19,7 +19,6 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const t = useTranslations('survey_builder');
-	const searchParams = useSearchParams();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const layoutVariables = ['${logo}', '${company_name}', '${content}'];
 
@@ -103,10 +102,6 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 		id?: string;
 		isUpdateMode: boolean;
 	}) => {
-		const params = new URLSearchParams(searchParams);
-		const queryString = params.toString();
-		const revalidateLayoutsList = `${SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS}?${queryString}`;
-
 		const actions = surveyBuilderLayoutsActions({id});
 		const actionType = isUpdateMode ? 'update' : 'create';
 		await actions[actionType](formValue);
@@ -115,14 +110,15 @@ export const useSurveyBuilderLayoutsActions = (): IUseSurveyBuilderLayoutsAction
 			message: isUpdateMode ? t('survey_layout_updated_successfully') : t('survey_layout_created_successfully')
 		});
 
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS],
+			revalidate: true
+		});
+
 		redirectToPreviousRoute({
 			defaultRoute: getRouteWithLocale({
 				route: SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST
 			})
-		});
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [revalidateLayoutsList],
-			revalidate: true
 		});
 	};
 
