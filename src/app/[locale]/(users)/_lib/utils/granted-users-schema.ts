@@ -1,6 +1,6 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {getFieldTranslation, getDataTranslation} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation, getDataTranslation} from '@bloovo/web-core/utils';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -96,41 +96,93 @@ export const getGrantedUsersEditSchema = ({locale, t}: {locale: string; t: ITran
 
 export const getGrantedUsersDelegationFromSchema = ({
 	t,
-	delegationToDate,
+	locale,
+	delegationToDate: _delegationToDate,
 	delegationFromDate
 }: {
 	t: ITranslateFunction;
-	delegationToDate?: Date;
-	delegationFromDate?: Date;
+	locale: string;
+	delegationToDate?: Date | string;
+	delegationFromDate?: Date | string;
 }): InputSchema => {
+	const todayDate = new Date();
+	const formattedTodayDate = formatDate({
+		dateString: todayDate.toISOString(),
+		locale
+	});
+
 	return {
 		name: 'delegation_from',
 		inputType: INPUT_TYPE.DATE_PICKER,
 		label: t('granted_users.from'),
-		validations: [{rule: 'required'}],
-		minDate: new Date(),
-		maxDate: delegationToDate,
 		defaultValue: delegationFromDate,
-		placeholder: t('core.select')
+		placeholder: t('core.select'),
+		validations: [
+			{rule: 'required'},
+			{
+				rule: 'minDate',
+				value: todayDate,
+				message: t('granted_users.minimum_date_is_date', {
+					date: formattedTodayDate
+				})
+			},
+			{
+				rule: 'dateEarlierThan',
+				message: t('granted_users.field_must_be_less_than', {
+					field: t('granted_users.from'),
+					value: ''
+				}),
+				matchField: 'delegation_to',
+				isWithValue: true
+			}
+		]
 	};
 };
 
 export const getGrantedUsersDelegationToSchema = ({
 	t,
+	locale,
 	delegationFromDate,
 	disabled
 }: {
 	t: ITranslateFunction;
-	delegationFromDate?: Date;
+	locale: string;
+	delegationFromDate?: Date | string;
 	disabled: boolean;
 }): InputSchema => {
+	const minDateValue = delegationFromDate || new Date();
+	const minDate = minDateValue instanceof Date ? minDateValue : new Date(minDateValue);
+	const formattedMinDate = formatDate({
+		dateString: minDate.toISOString(),
+		locale
+	});
+
 	return {
 		name: 'delegation_to',
 		inputType: INPUT_TYPE.DATE_PICKER,
 		label: t('granted_users.to'),
-		validations: disabled ? [] : [{rule: 'required'}],
-		minDate: delegationFromDate || new Date(),
 		placeholder: t('core.select'),
-		disabled
+		disabled,
+		validations: disabled
+			? []
+			: [
+				{rule: 'required'},
+				{
+					rule: 'minDate',
+					value: minDate,
+					message: t('granted_users.minimum_date_is_date', {
+						date: formattedMinDate
+					})
+				},
+				{
+					rule: 'dateLaterThan',
+					message: t('granted_users.field_must_be_more_than', {
+						field: t('granted_users.to'),
+						value: ''
+					}),
+					matchField: 'delegation_from',
+					isWithValue: true
+				}
+			]
 	};
 };

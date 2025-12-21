@@ -4,7 +4,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Flex, Grid, Text} from '@mantine/core';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IGrantedUsersEditFormProps} from '@users/_lib/models/granted-users.interface';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {
 	getGrantedUsersDelegationFromSchema,
 	getGrantedUsersDelegationToSchema
@@ -12,11 +12,13 @@ import {
 
 const GrantedFromDateInput = (): React.ReactNode => {
 	const t = useTranslations();
+	const locale = useLocale();
 	const {control} = useFormContext();
 	const delegationToDate = useWatch({control, name: 'delegation_to'});
 	const delegationFromDate = useWatch({control, name: 'delegation_from'});
 	const inputSchema = getGrantedUsersDelegationFromSchema({
 		t,
+		locale,
 		delegationToDate,
 		delegationFromDate
 	});
@@ -30,11 +32,13 @@ const GrantedFromDateInput = (): React.ReactNode => {
 
 const GrantedToDateInput = (): React.ReactNode => {
 	const t = useTranslations();
+	const locale = useLocale();
 	const {control} = useFormContext();
 	const delegationFromDate = useWatch({control, name: 'delegation_from'});
 	const notSpecified = useWatch({control, name: 'not_specified'});
 	const inputSchema = getGrantedUsersDelegationToSchema({
 		t,
+		locale,
 		delegationFromDate,
 		disabled: notSpecified ? true : false
 	});

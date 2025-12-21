@@ -48,12 +48,14 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 			...baseSchema,
 			getGrantedUsersDelegationFromSchema({
 				t,
+				locale,
 				delegationToDate,
 				delegationFromDate
 			}),
 			// Use initial not_specified state to determine if delegation_to should have validation
 			getGrantedUsersDelegationToSchema({
 				t,
+				locale,
 				delegationFromDate,
 				disabled: !!notSpecified // Based on initial state - UI disabled state is handled in the component
 			})
