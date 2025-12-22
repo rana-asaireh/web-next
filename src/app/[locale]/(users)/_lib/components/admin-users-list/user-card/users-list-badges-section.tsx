@@ -5,7 +5,7 @@ import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
-import KbInfoTooltip from '@core-adapter/_lib/components/kb-info-tooltip/KbInfoTooltip';
+import KbInfoTooltip from '@core-adapter/_lib/components/kb-info-tooltip/kb-info-tooltip';
 import {useDisclosure} from '@mantine/hooks';
 import UsersListBadgeDescriptionModal from './users-list-badge-description-modal';
 import {getDataTranslation} from '@bloovo/web-core/utils';
