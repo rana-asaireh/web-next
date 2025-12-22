@@ -7,7 +7,10 @@ import {useTranslations} from 'next-intl';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {AdminAccessRequestsCardAction} from '@settings/_lib/components/access-requests/admin-access-requests-card-action';
 
-export const AdminAccessRequestsCard = ({item, handleUpdateStatusClick}: IAdminAccessRequestsCardProps): ReactElement => {
+export const AdminAccessRequestsCard = ({
+	item,
+	handleUpdateStatusClick
+}: IAdminAccessRequestsCardProps): ReactElement => {
 	const {admin, created_at} = item || {};
 	const {email, full_name} = admin || {};
 	const fullNameAndEmail = `${full_name} - ${email}`;
@@ -22,7 +25,7 @@ export const AdminAccessRequestsCard = ({item, handleUpdateStatusClick}: IAdminA
 					</ThemeIcon>
 					<Flex gap={0} direction="column" flex={1} miw={0}>
 						<Tooltip label={fullNameAndEmail} disabled={!fullNameAndEmail}>
-							<Text fw={500} truncate={true} lineClamp={1}>
+							<Text fw="bold" truncate={true} lineClamp={1}>
 								{fullNameAndEmail}
 							</Text>
 						</Tooltip>

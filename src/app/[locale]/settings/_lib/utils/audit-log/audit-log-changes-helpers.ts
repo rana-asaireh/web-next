@@ -16,7 +16,8 @@ const removeArrayIndices = (fieldKey: string): string => fieldKey.replace(/_\d+/
  * @param fieldKey - Key possibly containing numeric suffixes.
  * @returns Array of numeric indices as strings, or undefined when none.
  */
-const extractArrayIndices = (fieldKey: string): string[] | undefined => fieldKey.match(/_\d+/g)?.map((match) => match.slice(1));
+const extractArrayIndices = (fieldKey: string): string[] | undefined =>
+	fieldKey.match(/_\d+/g)?.map((match) => match.slice(1));
 
 /**
  * Determines the change mode for a before/after value pair.

@@ -9,7 +9,13 @@ import {isEmployerSystem, isSiteManager, isSiteMangerSystem} from '@users/_lib/u
  *     MAIN SETTINGS LOOKUPS PERMISSIONS (page-level visibility)
  * ------------------------------------------------------------------ */
 export const SETTINGS_LOOKUPS_PERMISSIONS = {
-	canViewLookupsValuesPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewLookupsValuesPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 
 		return {
@@ -42,7 +48,11 @@ export const SETTINGS_LOOKUPS_PERMISSIONS = {
 		};
 	},
 
-	canViewExpectedMonthlySalarySettingsPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewExpectedMonthlySalarySettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {upload_cv_expected_salary_percentage_range_enabled} = websiteSettings || {};
 
 		return {

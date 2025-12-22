@@ -8,10 +8,19 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getAuditLogChangesItems} from '@settings/_lib/utils/audit-log/audit-log-changes-helpers';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
-const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({opened, onClose, auditLog, isLoading = false, setOpened}) => {
+const AuditLogChangesModal: React.FC<IAuditLogChangesModalProps> = ({
+	opened,
+	onClose,
+	auditLog,
+	isLoading = false,
+	setOpened
+}) => {
 	const locale = useLocale();
 	const t = useTranslations('audit_log');
-	const modelChanges = getAuditLogChangesItems((auditLog?.changes as IAuditLogChangeMaps) || [], locale.toUpperCase() as LanguagesAbbreviations);
+	const modelChanges = getAuditLogChangesItems(
+		(auditLog?.changes as IAuditLogChangeMaps) || [],
+		locale.toUpperCase() as LanguagesAbbreviations
+	);
 
 	return (
 		<KbModal

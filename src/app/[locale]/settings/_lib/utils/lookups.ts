@@ -1,7 +1,13 @@
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
 import {IBaseLookup} from '../models/lookups.interface';
-import {ILookupItemProps, ILookup, IFormattedLookupsFormPayload, ISharedLookupItemProps, ILookupItemSharedProps} from '@settings/_lib/models/lookups.interface';
+import {
+	ILookupItemProps,
+	ILookup,
+	IFormattedLookupsFormPayload,
+	ISharedLookupItemProps,
+	ILookupItemSharedProps
+} from '@settings/_lib/models/lookups.interface';
 import {LOOKUPS_VALUES_CONFIG, SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
 import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
@@ -68,7 +74,13 @@ export const getLookupOptions = ({
 	return [...lookupOptions, ...initialOptions];
 };
 
-export const getLookupsItemConfig = ({lookupType, lookupValue}: {lookupType: LookupsType; lookupValue: LookupsValues}): ILookupItemProps => {
+export const getLookupsItemConfig = ({
+	lookupType,
+	lookupValue
+}: {
+	lookupType: LookupsType;
+	lookupValue: LookupsValues;
+}): ILookupItemProps => {
 	const typeGroup = LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
 	return typeGroup[lookupValue];
@@ -165,7 +177,16 @@ export const revalidateLookupsList = async (): Promise<void> => {
 /**
  * Returns shared lookup item props used in list/card rendering.
  */
-export const getSharedLookupItemProps = ({item, lookupType, locale, icon, requiredPermissions, withTooltip = true, lookupValue, t}: ILookupItemSharedProps): ISharedLookupItemProps => {
+export const getSharedLookupItemProps = ({
+	item,
+	lookupType,
+	locale,
+	icon,
+	requiredPermissions,
+	withTooltip = true,
+	lookupValue,
+	t
+}: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
 			fileApiConfig: FILE_API_CONFIG,

@@ -12,7 +12,14 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 
 const UserRolesCardActions = ({role, deleted, fixed, onClickEdit}: IUserRolesCardActionsProps): ReactNode => {
-	const {t, requiredPermissions, hasPermission, isAllowedUserTypeToPerformAction, handleRoleAction, getModalTranslations} = useUserRolesCardActions({role});
+	const {
+		t,
+		requiredPermissions,
+		hasPermission,
+		isAllowedUserTypeToPerformAction,
+		handleRoleAction,
+		getModalTranslations
+	} = useUserRolesCardActions({role});
 
 	if (fixed) return null;
 

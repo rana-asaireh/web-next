@@ -4,7 +4,13 @@ import {useMemo, useState, useCallback} from 'react';
 import {useParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {ILookups, ILookup, IUseCountryDependentLookupsProps, IUseCountryDependentLookupsReturn, IDependentLookupUrlGeneratingProps} from '@settings/_lib/models/lookups.interface';
+import {
+	ILookups,
+	ILookup,
+	IUseCountryDependentLookupsProps,
+	IUseCountryDependentLookupsReturn,
+	IDependentLookupUrlGeneratingProps
+} from '@settings/_lib/models/lookups.interface';
 import {BASE_LOOKUPS_API_LINK} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {COUNTRIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
@@ -24,7 +30,14 @@ import {COUNTRIES_LOOKUP_KEY} from '@settings/_lib/constants/lookups.constant';
  * selected values, and helper callbacks.
  */
 
-const useCountryDependentLookups = ({searchParams, dependentMode, customPageKey, customSearchKey, customStatusKey, t}: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
+const useCountryDependentLookups = ({
+	searchParams,
+	dependentMode,
+	customPageKey,
+	customSearchKey,
+	customStatusKey,
+	t
+}: IUseCountryDependentLookupsProps): IUseCountryDependentLookupsReturn => {
 	const {lookupType} = useParams<{lookupType: LookupsType}>() ?? {};
 
 	const queryString = convertSearchParamsToQueryString({searchParams});
@@ -124,7 +137,15 @@ const useCountryDependentLookups = ({searchParams, dependentMode, customPageKey,
 	};
 
 	// Helper method to generate the dependent lookup URL
-	const generateDependentLookupUrl = ({selectedId, dependentMode, lookupType, queryString, customPageKey, customSearchKey, customStatusKey}: IDependentLookupUrlGeneratingProps): string => {
+	const generateDependentLookupUrl = ({
+		selectedId,
+		dependentMode,
+		lookupType,
+		queryString,
+		customPageKey,
+		customSearchKey,
+		customStatusKey
+	}: IDependentLookupUrlGeneratingProps): string => {
 		if (!selectedId) return '';
 
 		const {basePath, params} = buildLookupUrlBase({

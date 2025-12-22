@@ -8,7 +8,13 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
-	canViewUserSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewUserSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {

@@ -74,7 +74,8 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	});
 
 	// For EXPORT operations, use the original audit log data
-	const finalAuditLog = selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT ? selectedAuditLog : auditLogWithChanges;
+	const finalAuditLog =
+		selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT ? selectedAuditLog : auditLogWithChanges;
 
 	return {
 		selectedAuditLog,

@@ -50,7 +50,7 @@ const LookupsSecondaryListHeader = ({
 						}}
 					/>
 				</Box>
-				<DropdownStatusSearch revalidateApiKey={revalidateApiKey} name={customStatusKey} />
+				<DropdownStatusSearch revalidateApiKey={revalidateApiKey} name={customStatusKey || 'record_status'} />
 			</Flex>
 		</Stack>
 	);

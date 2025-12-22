@@ -50,7 +50,7 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 export const BANNED_CANDIDATES_API = {
-	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates',
 	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
 	UPDATE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string =>
 		`/banned-candidates/${candidateId}`,
@@ -206,6 +206,9 @@ export const JOB_VACANCY_REQUISITION_API_LINKS = {
 export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
+};
+export const OFFER_API_LINKS = {
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
 
 export const JOB_POST_EXTRA_FIELDS_API_LINKS = {

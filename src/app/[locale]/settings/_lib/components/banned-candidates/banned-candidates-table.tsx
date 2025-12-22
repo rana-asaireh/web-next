@@ -9,7 +9,16 @@ import {BannedCandidatesActionHeader} from '@settings/_lib/components/banned-can
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 
 export const BannedCandidatesTable = (): React.ReactElement => {
-	const {bannedCandidatesData, isLoading, openModal, bannedCandidatesTableHead, tableBody, isModalOpened, closeModal, initialValues} = useBannedCandidates();
+	const {
+		bannedCandidatesData,
+		isLoading,
+		openModal,
+		bannedCandidatesTableHead,
+		tableBody,
+		isModalOpened,
+		closeModal,
+		initialValues
+	} = useBannedCandidates();
 
 	return (
 		<>
@@ -21,7 +30,12 @@ export const BannedCandidatesTable = (): React.ReactElement => {
 				totalDocs={bannedCandidatesData?.totalDocs}
 				contentLoading={<KbTableLoading />}
 			>
-				<KbTable tableHead={bannedCandidatesTableHead} tableRows={tableBody} isLoading={isLoading} layout="auto" />
+				<KbTable
+					tableHead={bannedCandidatesTableHead}
+					tableRows={tableBody}
+					isLoading={isLoading}
+					layout="auto"
+				/>
 			</KbPrimaryListLayout>
 			<BannedCandidateModal isModalOpened={isModalOpened} closeModal={closeModal} initialValues={initialValues} />
 		</>

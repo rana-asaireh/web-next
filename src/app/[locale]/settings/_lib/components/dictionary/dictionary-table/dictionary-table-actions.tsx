@@ -15,8 +15,10 @@ const DictionaryTableActions = ({translationItem}: {translationItem: IDictionary
 	const t = useTranslations('settings_dictionary');
 	const tCore = useTranslations('core');
 
-	const [isEditDictionaryModalOpen, {open: openEditDictionaryModal, close: closeEditDictionaryModal}] = useDisclosure(false);
-	const [isDeletedDictionaryModalOpen, {open: openDeleteDictionaryModal, close: closeDeleteDictionaryModal}] = useDisclosure(false);
+	const [isEditDictionaryModalOpen, {open: openEditDictionaryModal, close: closeEditDictionaryModal}] =
+		useDisclosure(false);
+	const [isDeletedDictionaryModalOpen, {open: openDeleteDictionaryModal, close: closeDeleteDictionaryModal}] =
+		useDisclosure(false);
 
 	const {isLoadingFormDictionary, deleteTranslationDictionaryItem} = useDictionary();
 
@@ -31,13 +33,27 @@ const DictionaryTableActions = ({translationItem}: {translationItem: IDictionary
 		<>
 			<Flex wrap="nowrap" gap="sm">
 				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryUpdateModal()}>
-					<KbCardActionButton color={LAYOUT_COLORS.HEADING} icon={IconPencilMinus} onClick={openEditDictionaryModal} wrapperSize="35px" />
+					<KbCardActionButton
+						color={LAYOUT_COLORS.HEADING}
+						icon={IconPencilMinus}
+						onClick={openEditDictionaryModal}
+						wrapperSize="35px"
+					/>
 				</KbProtected>
 				<KbProtected {...DICTIONARY_PERMISSIONS.canViewDictionaryDeleteModal()}>
-					<KbCardActionButton color={LAYOUT_COLORS.DANGER_4} icon={IconTrash} onClick={openDeleteDictionaryModal} wrapperSize="35px" />
+					<KbCardActionButton
+						color={LAYOUT_COLORS.DANGER_4}
+						icon={IconTrash}
+						onClick={openDeleteDictionaryModal}
+						wrapperSize="35px"
+					/>
 				</KbProtected>
 			</Flex>
-			<EditTranslationDictionaryItemForm openedEditedDictionary={isEditDictionaryModalOpen} closeEditDictionaryModal={closeEditDictionaryModal} translationItem={translationItem} />
+			<EditTranslationDictionaryItemForm
+				openedEditedDictionary={isEditDictionaryModalOpen}
+				closeEditDictionaryModal={closeEditDictionaryModal}
+				translationItem={translationItem}
+			/>
 			<KbModal
 				opened={isDeletedDictionaryModalOpen}
 				setOpened={openDeleteDictionaryModal}

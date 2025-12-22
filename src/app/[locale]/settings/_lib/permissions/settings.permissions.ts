@@ -10,7 +10,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewAdminSettingsPage: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.ADMIN]
 	}),
-	canViewAccessRequestSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewAccessRequestSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 		const {sso_enabled} = websiteSettings || {};
 
@@ -26,7 +32,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	canEditAccessRequestStatusItem: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMIN_ACCESS_REQUEST_UPDATE_STATUS]
 	}),
-	canViewBannedCandidatesSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewBannedCandidatesSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {permissions: userPermissions} = user || {};
 		const {enable_banned_candidate_screen} = websiteSettings || {};
 
@@ -40,7 +52,11 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		allowedUserTypes: [USER_TYPE.ADMIN]
 	}),
 	canViewSalaryScaleSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE, USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST, USER_PERMISSIONS.SALARY_BENEFITS_LIST]
+		requiredPermissions: [
+			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
+			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
+			USER_PERMISSIONS.SALARY_BENEFITS_LIST
+		]
 	}),
 	canViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
@@ -51,7 +67,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
 	}),
-	canViewJobVacancySettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewJobVacancySettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 		const {job_vacancy_approver_cycle_enabled} = websiteSettings || {};
 
@@ -63,7 +85,13 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 				}) && !!job_vacancy_approver_cycle_enabled
 		};
 	},
-	canViewInviewsSettingsPage: ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewInviewsSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {permissions} = user || {};
 		const {inviews_settings} = websiteSettings || {};
 

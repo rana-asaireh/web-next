@@ -13,7 +13,8 @@ export const isAllowedToAccessSortingCriteria = ({user}: {user: IUserFullData}):
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage().requiredPermissions || [],
+		requiredPermissions:
+			SETTINGS_SORTING_CRITERIA_PERMISSIONS.canViewSortingCriteriaSettingsPage().requiredPermissions || [],
 		userPermissions: permissions
 	});
 };
