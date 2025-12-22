@@ -36,7 +36,13 @@ export const getDashboardFilterButtonSchema = ({t, count}: {t: ITranslateFunctio
 };
 const todayDate = dayjs(new Date()).utc(true).toDate();
 
-export const getDashboardFilterFormBaseSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): InputSchema[] => {
+export const getDashboardFilterFormBaseSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): InputSchema[] => {
 	return [
 		{
 			name: 'date',
@@ -116,7 +122,13 @@ export const getDashboardFilterFormBaseSchema = ({t, lookupType}: {t: ITranslate
 		}
 	];
 };
-export const getDashboardFilterFormSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): InputSchema[] => {
+export const getDashboardFilterFormSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): InputSchema[] => {
 	return [
 		...getDashboardFilterFormBaseSchema({t, lookupType}),
 		{
@@ -133,7 +145,13 @@ export const getDashboardFilterFormSchema = ({t, lookupType}: {t: ITranslateFunc
 		}
 	];
 };
-export const getAdminDashboardFilterFormSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): InputSchema[] => {
+export const getAdminDashboardFilterFormSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): InputSchema[] => {
 	return [
 		...getDashboardFilterFormBaseSchema({
 			t,

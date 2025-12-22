@@ -38,13 +38,16 @@ import {
 	ADMIN_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
-	DYNAMIC_DOCUMENTS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {SYSTEM_USER_ROUTES, FORM_BUILDER_ROUTES, SYSTEM_USER_CUSTOMIZATION_ROUTES} from '@system-admin/_lib/constants/routes.constants';
+import {
+	SYSTEM_USER_ROUTES,
+	FORM_BUILDER_ROUTES,
+	SYSTEM_USER_CUSTOMIZATION_ROUTES
+} from '@system-admin/_lib/constants/routes.constants';
 import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
@@ -52,7 +55,15 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
-export const getMainSideNavLinks = ({t, user, websiteSettings}: {t: ITranslateFunction; user?: IUserFullData; websiteSettings?: IWebsiteSettings}): INavItem[] => {
+export const getMainSideNavLinks = ({
+	t,
+	user,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	user?: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => {
 	// The item will be displayed if any of the following conditions are true:
 	// - The current userType is included in allowedUserTypes
 	// - The current user's permissions satisfy requiredPermissions
@@ -117,7 +128,11 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 			icon: IconCashEdit,
 			route: SYSTEM_USER_ROUTES.FORM_BUILDER,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab(),
-			routesToActivate: [FORM_BUILDER_ROUTES.FIELDS_BUILDER, FORM_BUILDER_ROUTES.FORM_REGISTRATION, FORM_BUILDER_ROUTES.CATEGORIES]
+			routesToActivate: [
+				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
+				FORM_BUILDER_ROUTES.FORM_REGISTRATION,
+				FORM_BUILDER_ROUTES.CATEGORIES
+			]
 		},
 		{
 			label: t('languages'),
@@ -131,7 +146,11 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 			icon: IconSettings2,
 			route: SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab(),
-			routesToActivate: [SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS, SYSTEM_USER_CUSTOMIZATION_ROUTES.ADD_JOB, SYSTEM_USER_CUSTOMIZATION_ROUTES.CV_CUSTOMIZATION]
+			routesToActivate: [
+				SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
+				SYSTEM_USER_CUSTOMIZATION_ROUTES.ADD_JOB,
+				SYSTEM_USER_CUSTOMIZATION_ROUTES.CV_CUSTOMIZATION
+			]
 		}
 	];
 };
@@ -148,7 +167,13 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 	];
 };
 
-export const mainSideNavLinkJobSeekerUser = ({t, websiteSettings}: {t: ITranslateFunction; websiteSettings?: IWebsiteSettings}): INavItem[] => {
+export const mainSideNavLinkJobSeekerUser = ({
+	t,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+}): INavItem[] => {
 	return [
 		{
 			label: t('profile'),
@@ -187,7 +212,15 @@ export const mainSideNavLinkJobSeekerUser = ({t, websiteSettings}: {t: ITranslat
 	];
 };
 
-export const mainSideNavLinkAdminUser = ({t, websiteSettings, user}: {t: ITranslateFunction; websiteSettings?: IWebsiteSettings; user: IUserFullData}): INavItem[] => {
+export const mainSideNavLinkAdminUser = ({
+	t,
+	websiteSettings,
+	user
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+	user: IUserFullData;
+}): INavItem[] => {
 	return [
 		{
 			label: t('dashboard'),
@@ -287,8 +320,8 @@ export const mainSideNavLinkAdminUser = ({t, websiteSettings, user}: {t: ITransl
 				ADMIN_SETTINGS_ROUTES.REMINDERS,
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST,
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
-				DYNAMIC_DOCUMENTS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 				JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION,
+				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 				ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES,
 				SETTINGS_ROUTES.USER_ROLES_CREATE,
 				SETTINGS_ROUTES.USER_ROLES_UPDATE,

@@ -1,4 +1,8 @@
-import {AccessRequestStatusEnum, IAdminAcceptAccessRequestsReturn, ISubmitAcceptRejectStatus} from '@settings/_lib/models/admin-access-requests.interface';
+import {
+	AccessRequestStatusEnum,
+	IAdminAcceptAccessRequestsReturn,
+	ISubmitAcceptRejectStatus
+} from '@settings/_lib/models/admin-access-requests.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_ACCESS_REQUESTS_API} from '@settings/_lib/constants/api';
 import {useState} from 'react';

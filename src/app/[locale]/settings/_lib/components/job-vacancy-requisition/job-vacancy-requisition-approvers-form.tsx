@@ -24,30 +24,21 @@ const JobVacancyRequisitionApproversForm = ({
 		defaultValues: approversData as FieldValues
 	});
 	const approversDataLength = approversData?.approvers?.length || 0;
-	const {
-		onSubmitJobRequestionApprovers,
-		shouldShowApproversListTitle,
-		isUpdateDisabled,
-		isLoading
-	} = useJobVacancyRequisitionApproversSubmission({
-		control: methods.control,
-		approversDataLength,
-		t
-	});
+	const {onSubmitJobRequestionApprovers, shouldShowApproversListTitle, isUpdateDisabled, isLoading} =
+		useJobVacancyRequisitionApproversSubmission({
+			control: methods.control,
+			approversDataLength,
+			t
+		});
 
 	return (
 		<FormProvider {...methods}>
-			<form
-				onSubmit={methods.handleSubmit(onSubmitJobRequestionApprovers)}
-			>
-				<JobVacancyRequisitionApproversWrapper
-					shouldShowApproversListTitle={shouldShowApproversListTitle}
-				/>
+			<form onSubmit={methods.handleSubmit(onSubmitJobRequestionApprovers)}>
+				<JobVacancyRequisitionApproversWrapper shouldShowApproversListTitle={shouldShowApproversListTitle} />
 				<Flex justify="flex-end" mt="xl">
 					<KbProtected
 						requiredPermissions={
-							JOB_VACANCY_REQUISITION_PERMISSIONS.canViewJobVacancySettings()
-								.requiredPermissions
+							JOB_VACANCY_REQUISITION_PERMISSIONS.canViewJobVacancySettings().requiredPermissions
 						}
 					>
 						<KbButton

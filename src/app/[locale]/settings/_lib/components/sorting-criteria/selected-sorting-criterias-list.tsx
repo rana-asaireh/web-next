@@ -15,8 +15,17 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {useScreen} from '@bloovo/web-core/hooks';
 
-export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, showTotalPercentMessage, setShowTotalPercentMessage}: ISelectedSortingCriteriasListProps): React.ReactElement => {
-	const {onSubmitList, isLoading, submitLoading, handleSetShowTotalPercentMessage} = useSortingCriteriaList({methodsListForm, setShowTotalPercentMessage});
+export const SelectedSortingCriteriasList = ({
+	fields,
+	methodsListForm,
+	remove,
+	showTotalPercentMessage,
+	setShowTotalPercentMessage
+}: ISelectedSortingCriteriasListProps): React.ReactElement => {
+	const {onSubmitList, isLoading, submitLoading, handleSetShowTotalPercentMessage} = useSortingCriteriaList({
+		methodsListForm,
+		setShowTotalPercentMessage
+	});
 	const {getFieldArray} = useSubmitCreiterisItem();
 	const t = useTranslations('sorting_criteria');
 	const inputSchema = getInputSchemaListItem({t});
@@ -60,11 +69,20 @@ export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, s
 												</GridCol>
 											)}
 											<GridCol span={isMediumScreen ? 12 : {xxl: 9, md: 8.9, lg: 8}}>
-												<Flex bg="primary.0" px="md" align="center" bdrs="sm" c="var(--mantine-color-gray-9)" mih={43}>
+												<Flex
+													bg="primary.0"
+													px="md"
+													align="center"
+													bdrs="sm"
+													c="var(--mantine-color-gray-9)"
+													mih={43}
+												>
 													<Text>{t(item?.name) || ''}</Text>
 												</Flex>
 											</GridCol>
-											<GridCol span={isMediumScreen ? {xs: 6, base: 12} : {lg: 4, xxl: 3, md: 3.1}}>
+											<GridCol
+												span={isMediumScreen ? {xs: 6, base: 12} : {lg: 4, xxl: 3, md: 3.1}}
+											>
 												<Flex gap="md" w="100%">
 													{inputSchema.map((schema) => {
 														return (
@@ -84,7 +102,14 @@ export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, s
 															</Box>
 														);
 													})}
-													{!isMediumScreen && <KbCardActionButton color={LAYOUT_COLORS.DANGER_4} icon={IconTrash} onClick={() => remove(index)} wrapperSize="43px" />}
+													{!isMediumScreen && (
+														<KbCardActionButton
+															color={LAYOUT_COLORS.DANGER_4}
+															icon={IconTrash}
+															onClick={() => remove(index)}
+															wrapperSize="43px"
+														/>
+													)}
 												</Flex>
 											</GridCol>
 											{isMediumScreen && (
@@ -108,7 +133,9 @@ export const SelectedSortingCriteriasList = ({fields, methodsListForm, remove, s
 									);
 								})}
 								<Flex justify={isMediumScreen ? 'center' : 'end'} mt="lg">
-									<KbProtected {...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}>
+									<KbProtected
+										{...SETTINGS_SORTING_CRITERIA_PERMISSIONS.canUpdateSortingCriteriaSettings()}
+									>
 										<Box
 											w={isMediumScreen ? '100%' : '20%'}
 											h={43}

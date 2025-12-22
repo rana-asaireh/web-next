@@ -13,9 +13,10 @@ const UsersGroupList = (): React.ReactNode => {
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.set('page', '1');
 	const queryString = params.toString();
-	const {usersGroupList, isLoadingUsersGroup, modalState, openCreateModal, openEditModal, closeModal} = useUsersGroupList({
-		queryString
-	});
+	const {usersGroupList, isLoadingUsersGroup, modalState, openCreateModal, openEditModal, closeModal} =
+		useUsersGroupList({
+			queryString
+		});
 
 	const {page, totalPages, totalDocs, docs: usersGroupDocs = []} = usersGroupList || {};
 
@@ -32,7 +33,12 @@ const UsersGroupList = (): React.ReactNode => {
 			{/* Render user groups list in 2-column grid */}
 			<SimpleGrid cols={{base: 1, sm: 2}} spacing="sm">
 				{usersGroupDocs.map((userGroup: IUserGroup) => (
-					<UserGroupItem key={userGroup._id} userGroup={userGroup} queryString={queryString} onEditClick={() => openEditModal({item: userGroup})} />
+					<UserGroupItem
+						key={userGroup._id}
+						userGroup={userGroup}
+						queryString={queryString}
+						onEditClick={() => openEditModal({item: userGroup})}
+					/>
 				))}
 			</SimpleGrid>
 		</KbPrimaryListLayout>

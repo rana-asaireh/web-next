@@ -1,4 +1,8 @@
-import {IDictionaries, IDictionary, IUseDictionary} from '@settings/_lib/components/dictionary/models/dictionary.interface';
+import {
+	IDictionaries,
+	IDictionary,
+	IUseDictionary
+} from '@settings/_lib/components/dictionary/models/dictionary.interface';
 import {FieldValues} from 'react-hook-form';
 import DictionaryTableActions from '@settings/_lib/components/dictionary/dictionary-table/dictionary-table-actions';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -27,9 +31,17 @@ const useDictionary = (): IUseDictionary => {
 	const queryString = params.toString();
 	const dictionaryTranslationApi = `${DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS}?${queryString}`;
 
-	const {data: dictionaryData, isLoading: loadingDictionary} = useKbFetch<IDictionaries>({url: dictionaryTranslationApi});
+	const {data: dictionaryData, isLoading: loadingDictionary} = useKbFetch<IDictionaries>({
+		url: dictionaryTranslationApi
+	});
 
-	const addTranslationDictionaryItem = async ({fieldData, closeAddDictionaryModal}: {fieldData: FieldValues; closeAddDictionaryModal: () => void}): Promise<void> => {
+	const addTranslationDictionaryItem = async ({
+		fieldData,
+		closeAddDictionaryModal
+	}: {
+		fieldData: FieldValues;
+		closeAddDictionaryModal: () => void;
+	}): Promise<void> => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
@@ -50,7 +62,15 @@ const useDictionary = (): IUseDictionary => {
 		}
 	};
 
-	const editTranslationDictionaryItem = async ({fieldData, id, closeEditDictionaryModal}: {fieldData: FieldValues; id: string; closeEditDictionaryModal: () => void}): Promise<void> => {
+	const editTranslationDictionaryItem = async ({
+		fieldData,
+		id,
+		closeEditDictionaryModal
+	}: {
+		fieldData: FieldValues;
+		id: string;
+		closeEditDictionaryModal: () => void;
+	}): Promise<void> => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {
@@ -71,7 +91,13 @@ const useDictionary = (): IUseDictionary => {
 		}
 	};
 
-	const deleteTranslationDictionaryItem = async ({id, closeDeleteDictionaryModal}: {id: string; closeDeleteDictionaryModal: () => void}) => {
+	const deleteTranslationDictionaryItem = async ({
+		id,
+		closeDeleteDictionaryModal
+	}: {
+		id: string;
+		closeDeleteDictionaryModal: () => void;
+	}) => {
 		resetErrors();
 		setLoadingFormDictionary(true);
 		try {

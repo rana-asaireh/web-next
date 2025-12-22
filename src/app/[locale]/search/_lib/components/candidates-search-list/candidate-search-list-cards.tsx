@@ -17,7 +17,11 @@ import CandidateSearchTooltip from '@search/_lib/components/candidate-search/can
 import {KbSelectAllAndCurrentPageButtonWrapper} from '@bloovo/web-core/ui';
 import {convertSearchParamsToQueryString, getTopSearchPrimaryInputSchema} from '@bloovo/web-core/utils';
 
-const CandidateSearchListCards = ({searchParams}: {searchParams: Record<string, string | string[]>}): React.ReactNode => {
+const CandidateSearchListCards = ({
+	searchParams
+}: {
+	searchParams: Record<string, string | string[]>;
+}): React.ReactNode => {
 	const t = useTranslations('candidate');
 	const queryString = convertSearchParamsToQueryString({searchParams});
 	const {data, isLoading} = useKbFetch<ICandidateSearchList>({
@@ -55,7 +59,11 @@ const CandidateSearchListCards = ({searchParams}: {searchParams: Record<string, 
 					/>
 				</GridCol>
 			</Grid>
-			{data?.docs?.length ? <CandidateListCard searchParams={searchParams} /> : isLoading && <CandidateSearchListLoading />}
+			{data?.docs?.length ? (
+				<CandidateListCard searchParams={searchParams} />
+			) : (
+				isLoading && <CandidateSearchListLoading />
+			)}
 		</CandidatesSearchListFormWrapper>
 	);
 };

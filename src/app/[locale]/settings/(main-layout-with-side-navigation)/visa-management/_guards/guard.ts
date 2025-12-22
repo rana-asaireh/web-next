@@ -13,7 +13,8 @@ export const isAllowedToAccessVisaManagementList = ({user}: {user: IUserData}): 
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails().requiredPermissions ?? [],
+		requiredPermissions:
+			VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementSettingsDetails().requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };
