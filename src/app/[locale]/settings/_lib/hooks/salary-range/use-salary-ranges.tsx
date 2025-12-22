@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {useLocale, useTranslations} from 'next-intl';
-import {OFFER_API_LINKS, SALARY_RANGE_API} from '@settings/_lib/constants/api';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	ISalaryRange,
 	ISalaryRangesList,
@@ -32,7 +32,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
 	const {data: salaryRangesData, isLoading: rangesLoading} = useKbFetch<ISalaryRangesList>({
-		url: `${SALARY_RANGE_API.GET_SALARY_RANGES_LIST}?${queryString}`
+		url: `${OFFER_API_LINKS.GET_SALARY_RANGES_LIST}?${queryString}`
 	});
 
 	const getTranslatedUnitName = (unit: ISalaryScaleLevel['units'][0]) =>

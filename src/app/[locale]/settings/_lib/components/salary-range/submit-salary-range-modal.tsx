@@ -48,9 +48,6 @@ export const SubmitSalaryRangeModal = ({
 			}}
 			onSubmitClick={methods.handleSubmit(onSubmit)}
 			opened={isCreateModalOpened}
-			setOpened={() => {
-				onCloseSubmitModal();
-			}}
 			onCloseModal={() => {
 				onCloseSubmitModal();
 			}}

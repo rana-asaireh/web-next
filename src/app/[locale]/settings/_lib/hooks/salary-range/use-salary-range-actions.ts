@@ -1,8 +1,8 @@
 import {FieldValues} from 'react-hook-form';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {SALARY_RANGE_API} from '@settings/_lib/constants/api';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
 import {useState} from 'react';
 import {useError} from '@bloovo/web-core/hooks';
@@ -16,20 +16,20 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 	const salaryRangeActions = () => {
 		return {
 			create: async ({...payload}: FieldValues) => {
-				await kbFetch(SALARY_RANGE_API.CREATE_SALARY_RANGE, {
+				await kbFetch(OFFER_API_LINKS.CREATE_SALARY_RANGE, {
 					method: 'POST',
 					payload
 				});
 			},
 			update: async ({...payload}: FieldValues) => {
-				await kbFetch(SALARY_RANGE_API.UPDATE_SALARY_RANGE({id: payload._id}), {
+				await kbFetch(OFFER_API_LINKS.UPDATE_SALARY_RANGE({id: payload._id}), {
 					method: 'PUT',
 					payload
 				});
 			},
 			delete: async ({...payload}: FieldValues) => {
 				await kbFetch(
-					SALARY_RANGE_API.DELETE_SALARY_RANGE({
+					OFFER_API_LINKS.DELETE_SALARY_RANGE({
 						id: payload._id,
 						isRestore: false
 					}),
@@ -40,7 +40,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 			},
 			restore: async ({...payload}: FieldValues) => {
 				await kbFetch(
-					SALARY_RANGE_API.DELETE_SALARY_RANGE({
+					OFFER_API_LINKS.DELETE_SALARY_RANGE({
 						id: payload._id,
 						isRestore: true
 					}),
@@ -50,7 +50,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 				);
 			},
 			createPosition: async ({...payload}: FieldValues) => {
-				await kbFetch(SALARY_RANGE_API.CREATE_SALARY_POSITION({id: payload._id}), {
+				await kbFetch(OFFER_API_LINKS.CREATE_SALARY_POSITION({id: payload._id}), {
 					method: 'PUT',
 					payload
 				});
@@ -76,11 +76,16 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [SALARY_RANGE_API.GET_SALARY_RANGES_LIST]
+				keysToRevalidate: [OFFER_API_LINKS.GET_SALARY_RANGES_LIST]
 			});
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);
+			if (actionType === 'delete') {
+				showDangerToast({
+					message: (error as Errors)?.message
+				});
+			}
 		} finally {
 			setIsSubmittingSalaryRange(false);
 		}

@@ -9,7 +9,7 @@ import {SalaryRangeActionHeader} from '@settings/_lib/components/salary-range/sa
 import {SalaryRangeDeleteModal} from '@settings/_lib/components/salary-range/salary-range-delete-modal';
 import {SubmitSalaryRangeModal} from '@settings/_lib/components/salary-range/submit-salary-range-modal';
 import {SalaryPositionModal} from '@settings/_lib/components/salary-range/salary-position-modal';
-import {SALARY_RANGE_API} from '@settings/_lib/constants/api';
+import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range';
 
 export const SalaryRangeTable = (): React.ReactElement => {
@@ -39,7 +39,7 @@ export const SalaryRangeTable = (): React.ReactElement => {
 				contentLoading={<KbTableLoading />}
 				filterSchemaProps={{
 					filterSchema: [getCreateSalaryRangeSchema()],
-					apiLink: SALARY_RANGE_API.GET_SALARY_RANGES_LIST
+					apiLink: OFFER_API_LINKS.GET_SALARY_RANGES_LIST
 				}}
 				updateOnSubmit={false}
 				showResetButton={true}

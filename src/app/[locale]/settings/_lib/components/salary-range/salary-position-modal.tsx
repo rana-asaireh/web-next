@@ -50,7 +50,6 @@ export const SalaryPositionModal = ({
 			onSubmitClick={methods.handleSubmit(onSubmit)}
 			isModalFooterDisabled={isSubmittingLoading}
 			onCloseModal={onClosePositionModal}
-			setOpened={onClosePositionModal}
 			opened={isPositionModalOpened}
 		>
 			<FormProvider {...methods}>

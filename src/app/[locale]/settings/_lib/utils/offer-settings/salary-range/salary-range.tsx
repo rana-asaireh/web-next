@@ -2,7 +2,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {KbSaudiRiyal} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-saudi-riyal';
+import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-saudi-riyal';
 import {MAX_SALARY_RANGE_VALUE, MIN_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
 
 export const getSalaryRangeTableHead = ({
@@ -23,7 +23,7 @@ export const getSalaryRangeTableHead = ({
 		})) || []),
 		{
 			key: 'range',
-			value: <KbSaudiRiyal t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />
+			value: <KbCurrencyDisplay t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />
 		},
 		{key: 'actions', value: t('actions')}
 	] as ({value: string; key: string} | {key: string; value: React.JSX.Element})[];
@@ -36,7 +36,12 @@ export const getCreateSalaryRangeSchema = (): InputSchema => {
 		max: MAX_SALARY_RANGE_VALUE,
 		showRangeNumberInput: true,
 		rangeNameFrom: 'range_from',
-		rangeNameTo: 'range_to'
+		rangeNameTo: 'range_to',
+		label: 'Range',
+		filterConfig: {
+			accordianLabel: 'salary_range',
+			isFilterInput: true
+		}
 	};
 };
 
@@ -51,20 +56,20 @@ export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): Inpu
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'min',
-			label: <KbSaudiRiyal t={t} labelSchema={{label: 'min_salary'}} />,
+			label: <KbCurrencyDisplay t={t} labelSchema={{label: 'min_salary'}} />,
 
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'max',
-			label: <KbSaudiRiyal t={t} labelSchema={{label: 'max_salary'}} />,
+			label: <KbCurrencyDisplay t={t} labelSchema={{label: 'max_salary'}} />,
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'average',
-			label: <KbSaudiRiyal t={t} labelSchema={{label: 'average_salary'}} />,
+			label: <KbCurrencyDisplay t={t} labelSchema={{label: 'average_salary'}} />,
 			placeholder: t('enter')
 		}
 	];
