@@ -3,7 +3,7 @@ import {
 	ISalaryRangeCreateFormReturns,
 	IUseSalaryRangeFormProps
 } from '@settings/_lib/models/offer-settings/salary-range.interface';
-import {useSalaryRangeActions} from '@settings/_lib/hooks/salary-range/use-salary-range-actions';
+import {useSalaryRangeActions} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-range-actions';
 import {FieldValues} from 'react-hook-form';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';

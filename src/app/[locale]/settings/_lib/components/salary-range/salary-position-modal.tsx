@@ -3,7 +3,7 @@ import {FormProvider} from 'react-hook-form';
 import {Box, Grid, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ISalaryPositionModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
-import {useSalaryPositionForm} from '@settings/_lib/hooks/salary-range/use-salary-position-form';
+import {useSalaryPositionForm} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-position-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';

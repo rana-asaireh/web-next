@@ -1,6 +1,6 @@
 import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
-import {useSalaryRangeActions} from '@settings/_lib/hooks/salary-range/use-salary-range-actions';
+import {useSalaryRangeActions} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-range-actions';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {ISalaryRange, IUseSalaryPositionFormProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 

@@ -3,7 +3,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {useTranslations} from 'next-intl';
 import {Text} from '@mantine/core';
-import {useSalaryRangeActions} from '@settings/_lib/hooks/salary-range/use-salary-range-actions';
+import {useSalaryRangeActions} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-range-actions';
 import {ISalaryRangeDeleteParams} from '@settings/_lib/models/offer-settings/salary-range.interface';
 
 export const SalaryRangeDeleteModal = ({
