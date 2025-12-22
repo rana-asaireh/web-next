@@ -1220,6 +1220,8 @@
     "enter": "Enter",
     "submit": "Submit",
     "doc_updated_successfully": "Routing Doc updated successfully",
-    "doc_created_successfully": "Routing Doc created successfully"
+    "doc_created_successfully": "Routing Doc created successfully",
+    "routing_docs_title_update": "Update Routing Document",
+    "routing_docs_title_create": "Create New Routing Document"
   }
 }

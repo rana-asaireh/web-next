@@ -1229,7 +1229,9 @@
     "name": "اسم مستند التوجيه",
     "enter": "ادخل",
     "doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
-    "doc_created_successfully": "تم اضافة مستند توجيه بنجاح"
+    "doc_created_successfully": "تم اضافة مستند توجيه بنجاح",
+    "routing_docs_title_update": "تعديل وثيقة التوجيه",
+    "routing_docs_title_create": "انشاء وثيقة التوجيه"
 
   }
 }
