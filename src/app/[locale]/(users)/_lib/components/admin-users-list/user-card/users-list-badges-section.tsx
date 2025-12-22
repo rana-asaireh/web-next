@@ -52,24 +52,22 @@ const UsersListBadgesSection = ({
 									<Text c="primary" size="sm">
 										{getChipTitle(badgeItem)}
 									</Text>
-									<Flex>
-										{badgeItem.fixed && (
-											<>
-												<KbInfoTooltip onClick={openModal} />
-												<UsersListBadgeDescriptionModal
-													description={getDataTranslation({
-														field: badgeItem as ITranslatedEntity,
-														locale,
-														defaultValue: '',
-														translationName: 'description' as keyof TranslationDetails
-													})}
-													opened={opened}
-													openModal={openModal}
-													closeModal={closeModal}
-												/>
-											</>
-										)}
-									</Flex>
+									{badgeItem.fixed && (
+										<Box mx="sm">
+											<KbInfoTooltip onClick={openModal} />
+											<UsersListBadgeDescriptionModal
+												description={getDataTranslation({
+													field: badgeItem as ITranslatedEntity,
+													locale,
+													defaultValue: '',
+													translationName: 'description' as keyof TranslationDetails
+												})}
+												opened={opened}
+												openModal={openModal}
+												closeModal={closeModal}
+											/>
+										</Box>
+									)}
 								</Flex>
 							</KbBadge>
 						))}
