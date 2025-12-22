@@ -29,7 +29,7 @@ const InputBuilderInputTypeDropdown = ({
 	const inputType = useWatch({name: inputSchema.name});
 
 	useEffect(() => {
-		clearErrors();
+		clearErrors(fieldNamePrefix);
 	}, [inputType]);
 
 	return <KbInputsRenderer inputSchema={inputSchema} />;
