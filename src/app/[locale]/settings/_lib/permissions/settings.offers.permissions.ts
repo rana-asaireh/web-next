@@ -37,16 +37,19 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
-	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
+	canViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
 	}),
-	canCreateDynamicDocumentsSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	canCreateSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_CREATE]
 	}),
-	canUpdateDynamicDocumentsSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE]
+	canDeleteSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_DELETE]
 	}),
-	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	canUpdateSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_UPDATE]
+	}),
+	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
 	})
 };

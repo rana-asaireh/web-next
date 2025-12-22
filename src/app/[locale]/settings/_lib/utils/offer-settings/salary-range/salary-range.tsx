@@ -1,43 +1,46 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbTableHead, InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {KbSaudiRiyal} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-saudi-riyal';
+import {MAX_SALARY_RANGE_VALUE, MIN_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
 
-export const getSalaryRangeTableHeadSchema = ({
+export const getSalaryRangeTableHead = ({
 	t,
 	salaryScaleLevels
 }: {
 	t: ITranslateFunction;
 	salaryScaleLevels?: ISalaryScaleLevel[];
-}): IKbTableHead => {
+}): ({value: string; key: string} | {key: string; value: React.JSX.Element})[] => {
 	if (!salaryScaleLevels) {
 		return [];
 	}
-	const columns: IKbTableHead =
-		salaryScaleLevels?.map((level) => ({
-			value: level.name,
-			key: level.name
-		})) || [];
-	columns.push({key: 'range', value: t('range')});
-	columns.push({key: 'range', value: <KbSaudiRiyal t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />});
-	columns.push({key: 'actions', value: t('actions')});
 
-	return columns;
+	return [
+		...(salaryScaleLevels?.map(({name}) => ({
+			value: name,
+			key: name
+		})) || []),
+		{
+			key: 'range',
+			value: <KbSaudiRiyal t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />
+		},
+		{key: 'actions', value: t('actions')}
+	] as ({value: string; key: string} | {key: string; value: React.JSX.Element})[];
 };
 export const getCreateSalaryRangeSchema = (): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.RANGE_SLIDER,
 		name: 'range',
-		min: 0,
-		max: 1000000,
+		min: MIN_SALARY_RANGE_VALUE,
+		max: MAX_SALARY_RANGE_VALUE,
 		showRangeNumberInput: true,
 		rangeNameFrom: 'range_from',
 		rangeNameTo: 'range_to'
 	};
 };
 
-export const getSalaryRangePosition = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,

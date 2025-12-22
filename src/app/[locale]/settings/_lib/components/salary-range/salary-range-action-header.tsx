@@ -4,13 +4,13 @@ import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const SalaryRangeActionHeader = ({onClickAddButton}: {onClickAddButton: () => void}): React.ReactElement => {
-	const t = useTranslations('dynamic_document');
+	const t = useTranslations('settings');
 
 	return (
-		<KbProtected {...ADMIN_SETTINGS_PERMISSIONS.canCreateSalaryRangeSettings()}>
+		<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateSalaryRangeSettings()}>
 			<Box
 				w={{
 					base: '100%',

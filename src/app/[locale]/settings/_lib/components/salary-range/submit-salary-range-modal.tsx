@@ -5,34 +5,27 @@ import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ISubmitSalaryRangeModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {useSalaryRangeForm} from '@settings/_lib/hooks/salary-range/use-salary-range-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useLocale} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
-import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
-import {prepareFormData} from '@bloovo/web-core/utils';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range';
 
 export const SubmitSalaryRangeModal = ({
 	selectedSalaryRange,
-	onCloseCreateModal,
+	onCloseSubmitModal,
 	isCreateModalOpened
 }: ISubmitSalaryRangeModalProps): React.ReactElement => {
-	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel} = useSalaryRangeForm({
-		selectedSalaryRange,
-		closeModal: onCloseCreateModal
-	});
-	const local = useLocale() as LANGUAGES_ABBREVIATION;
+	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel, prepareDefaultValues} =
+		useSalaryRangeForm({
+			selectedSalaryRange,
+			closeModal: onCloseSubmitModal
+		});
 	const inputSchema = getCreateSalaryRangeSchema();
 	const methods = useZodForm({inputSchema: [inputSchema]});
+
 	useEffect(() => {
 		if (selectedSalaryRange) {
-			const {range_from, range_to, units} = selectedSalaryRange;
-			const defaultValues = {
-				range: [range_from, range_to],
-				...Object.fromEntries(units.map((unit) => [unit.level.name, unit._id]))
-			};
-			prepareFormData(defaultValues, local, '');
+			const defaultValues = prepareDefaultValues();
 			methods.reset(defaultValues);
 		} else {
 			methods.reset({});
@@ -41,14 +34,13 @@ export const SubmitSalaryRangeModal = ({
 		return () => {
 			methods.reset({});
 		};
-	}, [selectedSalaryRange, onCloseCreateModal, local]);
+	}, [selectedSalaryRange, onCloseSubmitModal]);
 
 	return (
 		<KbModal
 			modalSchema={{
 				title: modalTitle,
 				size: 'lg',
-				titleSize: 'lg',
 				type: 'submit',
 				closeIcon: true,
 				submitLabel,
@@ -57,12 +49,10 @@ export const SubmitSalaryRangeModal = ({
 			onSubmitClick={methods.handleSubmit(onSubmit)}
 			opened={isCreateModalOpened}
 			setOpened={() => {
-				onCloseCreateModal();
-				methods.reset();
+				onCloseSubmitModal();
 			}}
 			onCloseModal={() => {
-				onCloseCreateModal();
-				methods.reset();
+				onCloseSubmitModal();
 			}}
 			isModalFooterDisabled={isSubmittingSalaryRange}
 		>

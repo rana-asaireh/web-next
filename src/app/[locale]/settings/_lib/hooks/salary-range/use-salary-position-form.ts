@@ -28,12 +28,12 @@ export const useSalaryPositionForm = ({
 				...data,
 				_id
 			},
-			units: units?.map((unit) => unit._id),
+			units: units?.map(({_id}) => _id),
 			range_from,
 			range_to,
 			_id
 		};
-		await createPosition({formValue, actionType: 'create_position' as ActionsType});
+		await createPosition({formValue, actionType: 'createPosition' as ActionsType});
 	};
 
 	return {

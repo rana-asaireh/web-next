@@ -714,6 +714,17 @@
 					"name": "Sorting Criteria"
 				}
 			}
-		}
+		},
+      {
+        "key": "salary_range",
+        "translations": {
+          "AR": {
+            "name": "سلم الرواتب"
+          },
+          "EN": {
+            "name": "Salary Range"
+          }
+        }
+      }
 	]
 }

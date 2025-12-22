@@ -1,6 +1,6 @@
-import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 /**
  * Checks if the user is allowed to access the Salary Range page.
@@ -15,7 +15,7 @@ export const isAllowedToAccessSalaryRange = ({user}: {user: IUserData}): boolean
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions: ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage().requiredPermissions ?? [],
+		requiredPermissions: SETTINGS_OFFERS_PERMISSIONS.canViewSalaryRangeSettingsPage().requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };

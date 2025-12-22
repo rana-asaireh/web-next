@@ -9,7 +9,7 @@ import {
 	ISalaryScaleLevel
 } from '@settings/_lib/models/offer-settings/salary-range.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {getSalaryRangeTableHeadSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
+import {getSalaryRangeTableHead} from '@settings/_lib/utils/offer-settings/salary-range/salary-range';
 import {IKbTableHead, KbTruncatedText} from '@bloovo/web-core/ui';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useDisclosure} from '@mantine/hooks';
@@ -19,11 +19,10 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const t = useTranslations('salary_range');
 	const [isDeleteModalOpened, {open: onOpenDeleteModal, close: onCloseDeleteModal}] = useDisclosure(false);
-	const [isCreateModalOpened, {open: onOpenCreateModal, close: onCloseCreateModal}] = useDisclosure(false);
+	const [isCreateModalOpened, {open: onOpenSubmitModal, close: onCloseSubmitModal}] = useDisclosure(false);
 	const [isPositionModalOpened, {open: onOpenPositionModal, close: onClosePositionModal}] = useDisclosure(false);
 	const currentLang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const [selectedSalaryRange, setSelectedSalaryRange] = useState<ISalaryRange>();
-	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	const term = params.get('term');
@@ -35,33 +34,37 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const {data: salaryRangesData, isLoading: rangesLoading} = useKbFetch<ISalaryRangesList>({
 		url: `${SALARY_RANGE_API.GET_SALARY_RANGES_LIST}?${queryString}`
 	});
+
+	const getTranslatedUnitName = (unit: ISalaryScaleLevel['units'][0]) =>
+		unit.translations?.[currentLang]?.name ?? unit.name;
+
 	const processedLevels =
 		salaryScaleLevels?.map((level) => ({
 			...level,
 			units: level.units.map((unit) => ({
 				...unit,
-				name: unit?.translations?.[currentLang]?.name || unit.name
+				name: getTranslatedUnitName(unit)
 			}))
-		})) || [];
-	const salaryRangeTableHead = getSalaryRangeTableHeadSchema({t, salaryScaleLevels}) as IKbTableHead;
+		})) ?? [];
+	const salaryRangeTableHead = getSalaryRangeTableHead({t, salaryScaleLevels}) as IKbTableHead;
 
 	const openAddModal = () => {
 		setSelectedSalaryRange(undefined);
-		onOpenCreateModal();
+		onOpenSubmitModal();
 	};
 	const deleteSalaryRange = ({item}: {item: ISalaryRange}) => {
 		setSelectedSalaryRange(item);
 		onOpenDeleteModal();
 	};
 	const editSalaryRange = ({item}: {item: ISalaryRange}) => {
-		onOpenCreateModal();
+		onOpenSubmitModal();
 		setSelectedSalaryRange(item);
 	};
 	const positionSalaryRange = ({item}: {item: ISalaryRange}) => {
 		setSelectedSalaryRange(item);
 		onOpenPositionModal();
 	};
-	const tableBody = () => {
+	const salaryRangeTableBody = () => {
 		if (!salaryRangesData?.docs?.length || !processedLevels?.length || !salaryRangeTableHead?.length) return [];
 		const rows =
 			salaryRangesData?.docs?.map((item) => {
@@ -70,7 +73,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 					const translatedUnit =
 						getFieldTranslation({
 							field: unit,
-							locale
+							locale: currentLang
 						}) || '';
 					const range = `${item.range_from} - ${item.range_to}` || '';
 
@@ -103,13 +106,13 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	return {
 		salaryRangesData,
 		salaryRangeTableHead,
-		tableBody: tableBody() || [],
+		tableBody: salaryRangeTableBody() || [],
 		isLoading: levelsLoading || rangesLoading,
 		selectedSalaryRange,
 		openAddModal,
 		onCloseDeleteModal,
 		isDeleteModalOpened,
-		onCloseCreateModal,
+		onCloseSubmitModal,
 		isCreateModalOpened,
 		setSelectedSalaryRange,
 		onClosePositionModal,

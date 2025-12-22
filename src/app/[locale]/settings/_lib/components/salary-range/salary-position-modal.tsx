@@ -1,16 +1,16 @@
 import React, {useEffect} from 'react';
 import {FormProvider} from 'react-hook-form';
-import {Box, Grid, GridCol, Text} from '@mantine/core';
+import {Box, Grid, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ISalaryPositionModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {useSalaryPositionForm} from '@settings/_lib/hooks/salary-range/use-salary-position-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {getSalaryRangePosition} from '@settings/_lib/utils/offer-settings/salary-range/salary-range-schema';
 import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {getSalaryRangePositionSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range';
 
 export const SalaryPositionModal = ({
 	isPositionModalOpened,
@@ -22,8 +22,8 @@ export const SalaryPositionModal = ({
 		onClosePositionModal
 	});
 	const t = useTranslations('salary_range');
-	const inputSchema = getSalaryRangePosition({t});
-	const methods = useZodForm({inputSchema});
+	const salaryRangePositionSchema = getSalaryRangePositionSchema({t});
+	const methods = useZodForm({inputSchema: salaryRangePositionSchema});
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (selectedSalaryRange) {
@@ -56,10 +56,10 @@ export const SalaryPositionModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={onSubmit}>
 					<Grid>
-						{inputSchema?.map((schema) => (
-							<GridCol key={schema.name}>
+						{salaryRangePositionSchema?.map((schema) => (
+							<Grid.Col key={schema.name}>
 								<KbInputsRenderer inputSchema={schema} />
-							</GridCol>
+							</Grid.Col>
 						))}
 					</Grid>
 					{error?.errors && error?.errors?.length > 0 && (

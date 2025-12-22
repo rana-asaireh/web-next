@@ -57,7 +57,7 @@ export interface ISalaryRangesReturns {
 	openAddModal: () => void;
 	onCloseDeleteModal: () => void;
 	isDeleteModalOpened: boolean;
-	onCloseCreateModal: () => void;
+	onCloseSubmitModal: () => void;
 	isCreateModalOpened: boolean;
 	setSelectedSalaryRange: (salaryRange?: ISalaryRange) => void;
 	onClosePositionModal: () => void;
@@ -70,7 +70,7 @@ export interface ISalaryRangeDeleteParams {
 }
 export interface ISubmitSalaryRangeModalProps {
 	selectedSalaryRange?: ISalaryRange;
-	onCloseCreateModal: () => void;
+	onCloseSubmitModal: () => void;
 	isCreateModalOpened: boolean;
 }
 export interface ISalaryPositionModalProps {
@@ -96,10 +96,11 @@ export interface ISalaryRangeCreateFormReturns {
 	isSubmittingSalaryRange: boolean;
 	error: Errors | null;
 	closeLabel: string;
+	prepareDefaultValues: () => {range: number[]} | undefined;
 }
 export interface ISalarySubmitFormProps {
 	formValue: FieldValues;
-	actionType: ActionsType | 'create_position';
+	actionType: ActionsType | 'createPosition';
 }
 export interface IUseSalaryPositionFormProps {
 	title: string;
@@ -107,4 +108,8 @@ export interface IUseSalaryPositionFormProps {
 	onSubmit: (data: FieldValues) => Promise<void>;
 	isSubmittingLoading: boolean;
 	error: Errors | null;
+}
+export interface IUseSalaryRangeFormProps {
+	selectedSalaryRange?: ISalaryRange;
+	closeModal: () => void;
 }

@@ -40,6 +40,7 @@ import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-manageme
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -236,13 +237,13 @@ export const getSettingsSideMenuLinks = ({
 							label: t('salary_range'),
 							route: getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.SALARY_RANGE}),
 							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_RANGE],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage()
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryRangeSettingsPage()
 						},
 						{
 							label: t('benefits_and_deductions'),
 							route: OFFER_SETTINGS_ROUTES.BENEFITS,
 							routesToActivate: [OFFER_SETTINGS_ROUTES.BENEFITS],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
 						}
 					]
 				}
@@ -304,7 +305,7 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
 			],
-			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
+			...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
 			label: t('stages_builder'),

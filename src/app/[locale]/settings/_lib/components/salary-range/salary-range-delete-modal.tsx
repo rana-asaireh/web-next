@@ -27,8 +27,6 @@ export const SalaryRangeDeleteModal = ({
 		<KbModal
 			modalSchema={{
 				title: tLabels('delete'),
-				size: 'md',
-				titleSize: 'lg',
 				type: 'danger',
 				footer: (modalProps) => (
 					<KbModalFooter

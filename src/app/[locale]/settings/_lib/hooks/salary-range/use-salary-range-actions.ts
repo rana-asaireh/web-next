@@ -49,7 +49,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 					}
 				);
 			},
-			create_position: async ({...payload}: FieldValues) => {
+			createPosition: async ({...payload}: FieldValues) => {
 				await kbFetch(SALARY_RANGE_API.CREATE_SALARY_POSITION({id: payload._id}), {
 					method: 'PUT',
 					payload
@@ -62,7 +62,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 		actionType
 	}: {
 		formValue: FieldValues;
-		actionType: ActionsType | 'create_position';
+		actionType: ActionsType | 'createPosition';
 	}) => {
 		setIsSubmittingSalaryRange(true);
 		resetErrors();
@@ -89,7 +89,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 		actionType,
 		groupName
 	}: {
-		actionType: ActionsType | 'create_position';
+		actionType: ActionsType | 'createPosition';
 		groupName: string;
 	}): string => {
 		switch (actionType) {
@@ -101,7 +101,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 				return t('salary_range_deleted_successfully', {groupName});
 			case 'restore':
 				return t('salary_range_restored_successfully', {groupName});
-			case 'create_position':
+			case 'createPosition':
 				return t('create_position_successfully', {groupName});
 		}
 	};
