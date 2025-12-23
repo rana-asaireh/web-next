@@ -8,22 +8,20 @@ import AssessmentBuilderCounterSection from './assessment-builder-counter-sectio
 import AssessmentBuilderInputBuilderSection from './assessment-builder-input-builder-section';
 import {Controller} from 'react-hook-form';
 
-const AssessmentBuilderQuestionsSection: React.FC<
-	IAssessmentBuilderQuestionsSectionProps
-> = ({questionsFields, addNewQuestion, removeForm, control}) => {
+const AssessmentBuilderQuestionsSection: React.FC<IAssessmentBuilderQuestionsSectionProps> = ({
+	questionsFields,
+	addNewQuestion,
+	removeForm,
+	control
+}) => {
 	const t = useTranslations('assessment_builder');
 
 	return (
 		<Box>
+			<Box visibleFrom="md">
+				<KbBackWithTitle withBack withLocale title={t('questions')} route={ASSESSMENT_BUILDER_ROUTES.LIST} />
+			</Box>
 			<Stack>
-				<Box visibleFrom="md">
-					<KbBackWithTitle
-						withBack
-						withLocale
-						title={t('questions')}
-						route={ASSESSMENT_BUILDER_ROUTES.LIST}
-					/>
-				</Box>
 				<AssessmentBuilderCounterSection
 					value={questionsFields?.length || 1}
 					addNewQuestion={addNewQuestion}
@@ -43,9 +41,7 @@ const AssessmentBuilderQuestionsSection: React.FC<
 									assessmentBuilderIndex={index}
 									fieldNamePrefix={`questions.${index}`}
 									removeForm={() => removeForm(index)}
-									showRemoveButton={
-										questionsFields.length > 1
-									}
+									showRemoveButton={questionsFields.length > 1}
 								/>
 							)}
 						/>
