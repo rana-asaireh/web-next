@@ -27,7 +27,8 @@ export const useSurveyBuilderLayoutForm = ({
 	const {error, setErrors} = useError();
 
 	const {data: selectedLayout} = useKbFetch<ISurveyBuilderLayout>({
-		url: SURVEY_BUILDER_API_LINKS.GET_LAYOUT_BY_ID(id!)
+		url: SURVEY_BUILDER_API_LINKS.GET_LAYOUT_BY_ID(id!),
+		shouldHitApi: !!id
 	});
 
 	const {onSubmitLayoutForm, layoutVariables} = useSurveyBuilderLayoutsActions();
