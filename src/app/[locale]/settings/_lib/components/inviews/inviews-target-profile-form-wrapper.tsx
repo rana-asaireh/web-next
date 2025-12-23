@@ -25,7 +25,6 @@ import {
 } from '@settings/_lib/constants/inviews.constant';
 import {ITargetProfileSubmission} from '@settings/_lib/models/inviews.interface';
 import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
-import KbFormButtonWrapper from '@/app/[locale]/(core-adapter)/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
