@@ -87,6 +87,10 @@ export const getLookupsItemConfig = ({
 	return typeGroup[lookupValue];
 };
 
+const isFullTranslationLookup = ({lookupValue}: {lookupValue?: string}): boolean => {
+	return !!lookupValue && ['rejection-reasons', COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS].includes(lookupValue);
+};
+
 /**
  * Generate form data into API payload
  */
@@ -121,13 +125,12 @@ export const generateLookupPayload = ({
 	// Base payload
 	const payload: IFormattedLookupsFormPayload = {
 		name: enNameTranslations.name || enJobPost,
-		translations:
-			lookupValue && ['rejection-reasons', COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS].includes(lookupValue)
-				? translations
-				: {
-					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
-				},
+		translations: isFullTranslationLookup({lookupValue})
+			? translations
+			: {
+				AR: {job_post: arJobPost, job_seeker: arJobSeeker},
+				EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+			},
 		...(nationality_translations && {
 			nationality_translations: {
 				AR: {
