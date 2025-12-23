@@ -33,6 +33,8 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 	const t = useTranslations('routing_docs');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getRoutingDocumentFormSchema({t});
+	const inputSchemaName = inputSchema[0];
+	const inputSchemaContent = inputSchema[1];
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
@@ -55,7 +57,7 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm">
-							<KbInputsRenderer inputSchema={inputSchema[0]} />
+							<KbInputsRenderer inputSchema={inputSchemaName} />
 							<Typography>{t('list_of_variables')}</Typography>
 							<ScrollArea h="200px" type="auto" dir="horizontal" scrollbarSize="7px">
 								<Flex direction="row" wrap="wrap" gap="sm">
@@ -74,7 +76,7 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 									))}
 								</Flex>
 							</ScrollArea>
-							<KbInputsRenderer inputSchema={inputSchema[1]} />
+							<KbInputsRenderer inputSchema={inputSchemaContent} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
