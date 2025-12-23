@@ -1229,6 +1229,8 @@
     "enter": "ادخل",
     "doc_updated_successfully": "تم تحديث خطاب العرض الجديد بنجاح.",
     "doc_created_successfully": "تم إضافة خطاب العرض الجديد بنجاح.",
-    "select": "اختر"
+    "select": "اختر",
+    "edit_offer_letter_title": "تعديل خطاب العرض",
+    "create_offer_letter_title": "انشاء خطاب عرض جديد"
   }
 }

@@ -1221,6 +1221,8 @@
     "submit": "Submit",
     "doc_updated_successfully": "Offer letter has been updated successfully.",
     "doc_created_successfully": "New offer letter has been added successfully.",
-    "select": "Select"
+    "select": "Select",
+    "edit_offer_letter_title": "Edit Offer Letter",
+    "create_offer_letter_title": "Create Offer Letter"
   }
 }

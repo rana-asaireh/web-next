@@ -43,6 +43,7 @@ export interface IOffersLetterFormReturn {
 	goBack: () => void;
 	salaryScaleData?: ISalaryScaleItem[];
 	error: Errors | null;
+	title: string;
 }
 export interface IOfferLetterFormValues {
 	name: string;
@@ -54,4 +55,9 @@ export interface ISalaryScaleItem {
 	order: number;
 	units: ISalaryScaleUnit[];
 	_id: string;
+}
+export interface IOfferLetterPayload {
+	name: string;
+	content: string;
+	salary_scale_units?: string[];
 }
