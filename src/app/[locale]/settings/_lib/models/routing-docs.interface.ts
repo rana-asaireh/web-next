@@ -39,6 +39,7 @@ export interface IRoutingDocumentFormReturn {
 	submitLabel: string;
 	goBack: () => void;
 	error: Errors | null;
+	title: string;
 }
 export interface IRoutingDocumentForm {
 	name: string;

@@ -22,11 +22,13 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IRoutingDocumentForm} from '@settings/_lib/models/routing-docs.interface';
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => {
-	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useRoutingDocumentForm({
-		id
-	});
+	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error, title} =
+		useRoutingDocumentForm({
+			id
+		});
 	const t = useTranslations('routing_docs');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getRoutingDocumentFormSchema({t});
@@ -43,6 +45,7 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 
 	return (
 		<>
+			<KbBackWithTitle title={title} withBack />
 			<KbListPrimaryCard>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>

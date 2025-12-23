@@ -85,6 +85,7 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 				route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			})
 		);
+	const title = isUpdateMode ? t('routing_docs_title_update') : t('routing_docs_title_create');
 
 	return {
 		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
@@ -93,6 +94,7 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 		isSubmitLoading,
 		submitLabel,
 		goBack,
-		error
+		error,
+		title
 	};
 };
