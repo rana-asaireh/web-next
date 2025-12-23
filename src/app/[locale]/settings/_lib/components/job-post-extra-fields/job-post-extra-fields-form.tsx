@@ -12,10 +12,15 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getDropdownValuesSchema, getInputBuilderSchemasThatNeedValidations, getMinimumAgeSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {
+	getDropdownValuesSchema,
+	getInputBuilderSchemasThatNeedValidations,
+	getMinimumAgeSchema
+} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
+import {KbButton} from '@bloovo/web-core/ui';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const JobPostExtraFieldsForm = ({extraFieldData}: {extraFieldData?: IInputBuilderData}): ReactNode => {
 	const tInputBuilder = useTranslations('input_builder');
@@ -38,7 +43,9 @@ const JobPostExtraFieldsForm = ({extraFieldData}: {extraFieldData?: IInputBuilde
 		t: tInputBuilder
 	});
 
-	const permissionToCheck = isUpdateMode ? JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsUpdate() : JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate();
+	const permissionToCheck = isUpdateMode
+		? JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsUpdate()
+		: JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsCreate();
 
 	return (
 		<FormProvider {...methods}>
@@ -49,13 +56,15 @@ const JobPostExtraFieldsForm = ({extraFieldData}: {extraFieldData?: IInputBuilde
 					</KbListPrimaryCard>
 					<KbProtected {...permissionToCheck}>
 						<Flex justify="flex-end">
-							<KbSubmitFormButton
-								buttonSchema={{
-									label: submitLabel,
-									type: 'submit',
-									loading: isLoading
-								}}
-							/>
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										loading: isLoading
+									}}
+								/>
+							</KbFormButtonWrapper>
 						</Flex>
 					</KbProtected>
 				</Stack>
