@@ -5,12 +5,7 @@ import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
-import KbInfoTooltip from '@core-adapter/_lib/components/kb-info-tooltip/kb-info-tooltip';
-import {useDisclosure} from '@mantine/hooks';
-import UsersListBadgeDescriptionModal from './users-list-badge-description-modal';
-import {getDataTranslation} from '@bloovo/web-core/utils';
-import {useLocale} from 'next-intl';
-import {ITranslatedEntity, TranslationDetails} from '@bloovo/web-core/ui';
+import UserListBadgeTitle from '@users/_lib/components/admin-users-list/user-card/user-list-badge-title';
 
 const UsersListBadgesSection = ({
 	title,
@@ -19,10 +14,8 @@ const UsersListBadgesSection = ({
 	noDataAvailableMessage,
 	isClickable = false
 }: IUsersListBadgesSectionProps): ReactNode => {
-	const locale = useLocale();
 	const t = useTranslations('users_list');
-	const [opened, {open: openModal, close: closeModal}] = useDisclosure(false);
-	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} = useBadges({
+	const {dataToDisplay, hasMore, handleRedirectToRoleView} = useBadges({
 		data
 	});
 
@@ -48,27 +41,9 @@ const UsersListBadgesSection = ({
 								type="primary"
 								flex={hasMore ? {base: 'unset', md: 1} : undefined}
 							>
-								<Flex justify="space-between" align="center">
-									<Text c="primary" size="sm">
-										{getChipTitle(badgeItem)}
-									</Text>
-									{badgeItem.fixed && (
-										<Box mx="sm">
-											<KbInfoTooltip onClick={openModal} />
-											<UsersListBadgeDescriptionModal
-												description={getDataTranslation({
-													field: badgeItem as ITranslatedEntity,
-													locale,
-													defaultValue: '',
-													translationName: 'description' as keyof TranslationDetails
-												})}
-												opened={opened}
-												openModal={openModal}
-												closeModal={closeModal}
-											/>
-										</Box>
-									)}
-								</Flex>
+								{/* <Flex justify="space-between" align="center"> */}
+								<UserListBadgeTitle badgeItem={badgeItem} />
+								{/* </Flex> */}
 							</KbBadge>
 						))}
 						{hasMore && <BadgesModal title={modalTitle} data={data} t={t} isClickable={isClickable} />}
