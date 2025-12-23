@@ -1,4 +1,4 @@
-import {INPUT_TYPE, TEXT_LIMIT, VALIDATION_RULES} from '@bloovo/web-core/constants';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -99,9 +99,7 @@ export const getPlaceholderSchema = ({
 	return {
 		name: getPrefixedFieldName('placeholder', fieldNamePrefix),
 		label: t('placeholder'),
-		inputType: INPUT_TYPE.TEXT,
-		textLimit: 1000,
-		validations: [{rule: VALIDATION_RULES.MAX, value: TEXT_LIMIT}]
+		inputType: INPUT_TYPE.TEXT
 	};
 };
 
@@ -253,9 +251,7 @@ export const getPatternSchema = ({
 	return {
 		label: t('pattern'),
 		name: getPrefixedFieldName('validations.pattern', fieldNamePrefix),
-		inputType: INPUT_TYPE.TEXT,
-		textLimit: 1000,
-		validations: [{rule: VALIDATION_RULES.MAX, value: TEXT_LIMIT}]
+		inputType: INPUT_TYPE.TEXT
 	};
 };
 
@@ -408,10 +404,6 @@ export const getInputBuilderTranslatedLabelInputSchema = ({
 		name: getPrefixedFieldName(name, fieldNamePrefix),
 		...(label && {label}),
 		inputType: INPUT_TYPE.TEXT,
-		textLimit: 1000,
-		validations: [
-			{rule: VALIDATION_RULES.MAX, value: TEXT_LIMIT},
-			...(required ? [{rule: VALIDATION_RULES.REQUIRED}] : [])
-		]
+		...(required && {validations: [{rule: 'required'}]})
 	};
 };

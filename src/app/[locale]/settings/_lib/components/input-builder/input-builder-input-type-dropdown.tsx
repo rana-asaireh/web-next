@@ -1,4 +1,4 @@
-import React, {ReactNode, useEffect} from 'react';
+import React, {ReactNode} from 'react';
 import {
 	getInputTypeDropdownSchema,
 	getOptionsFromInputBuilderSchema
@@ -6,7 +6,7 @@ import {
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext} from 'react-hook-form';
 
 const InputBuilderInputTypeDropdown = ({
 	inputBuilderSchema,
@@ -26,13 +26,8 @@ const InputBuilderInputTypeDropdown = ({
 		defaultOptions: [...inputTypesOptions],
 		fieldNamePrefix
 	});
-	const inputType = useWatch({name: inputSchema.name});
 
-	useEffect(() => {
-		clearErrors();
-	}, [inputType]);
-
-	return <KbInputsRenderer inputSchema={inputSchema} />;
+	return <KbInputsRenderer inputSchema={inputSchema} onInputChange={() => clearErrors(fieldNamePrefix)} />;
 };
 
 export default InputBuilderInputTypeDropdown;
