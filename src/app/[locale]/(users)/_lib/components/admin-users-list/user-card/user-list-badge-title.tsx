@@ -2,7 +2,7 @@ import {Center, Flex, Popover, PopoverDropdown, PopoverTarget, Text} from '@mant
 import {IconQuestionMark} from '@tabler/icons-react';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import {getDataTranslation} from '@bloovo/web-core/utils';
-import {ITranslatedEntity, TranslationDetails} from '@bloovo/web-core/ui';
+import {ITranslatedEntity, KbTruncatedText, TranslationDetails} from '@bloovo/web-core/ui';
 import {useLocale} from 'next-intl';
 import {IRole} from '@users/_lib/models/user-data.interface';
 
@@ -15,9 +15,18 @@ const UserListBadgeTitle = ({badgeItem}: {badgeItem: IRole}): React.ReactNode =>
 
 	return (
 		<Flex align="center" gap="sm">
-			<Text c="primary" size="sm">
+			<KbTruncatedText
+				textSchema={{
+					size: 'sm',
+					c: 'primary',
+					fw: 500,
+					maw: '65'
+				}}
+				tooltipText={getChipTitle(badgeItem)}
+			>
 				{getChipTitle(badgeItem)}
-			</Text>
+			</KbTruncatedText>
+
 			{fixed && (
 				<Popover withArrow radius="xs" position="top-end" width="260px">
 					<PopoverTarget>

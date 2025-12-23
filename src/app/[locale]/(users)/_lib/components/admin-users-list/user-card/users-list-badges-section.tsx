@@ -41,9 +41,7 @@ const UsersListBadgesSection = ({
 								type="primary"
 								flex={hasMore ? {base: 'unset', md: 1} : undefined}
 							>
-								{/* <Flex justify="space-between" align="center"> */}
 								<UserListBadgeTitle badgeItem={badgeItem} />
-								{/* </Flex> */}
 							</KbBadge>
 						))}
 						{hasMore && <BadgesModal title={modalTitle} data={data} t={t} isClickable={isClickable} />}
