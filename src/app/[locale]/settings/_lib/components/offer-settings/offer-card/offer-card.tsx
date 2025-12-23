@@ -11,8 +11,8 @@ import {PreviewContentModal} from '@settings/_lib/components/offer-settings/prev
 
 export const OfferCard = ({
 	item,
-	t,
 	requiredPermissions,
+	t,
 	onClickDeleteButton,
 	onClickEditButton
 }: IOfferCard): React.ReactNode => {
@@ -84,10 +84,10 @@ export const OfferCard = ({
 				</Box>
 				<Flex justify="flex-start" align="center" gap="xs" p="md">
 					<KbListSecondaryCardActions
+						requiredPermissions={requiredPermissions}
 						item={item}
 						itemTitle={itemTitle}
 						t={t}
-						requiredPermissions={requiredPermissions}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
 						onClickPreviewButton={openPreviewModalContent}

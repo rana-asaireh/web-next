@@ -31,7 +31,10 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 	});
 	const {data: selectedDoc} = useKbFetch<IRoutingDocItem>({
 		url: OFFER_API_LINKS.ROUTING_DOCS_GET_BY_ID({id}),
-		shouldHitApi: isUpdateMode
+		shouldHitApi: isUpdateMode,
+		swrOptions: {
+			revalidateOnMount: true
+		}
 	});
 
 	const routingDocumentActions = ({id}: {id?: string}) => {
