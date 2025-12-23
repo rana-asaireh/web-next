@@ -6,7 +6,7 @@ import {Box, Card, Divider, Flex, Stack, Text} from '@mantine/core';
 import InviewsTargetProfileCultureFitList from '@settings/_lib/components/inviews/inviews-target-profile-culture-fit-list';
 import InviewsTargetProfileSubmitForm from '@settings/_lib/components/inviews/inviews-target-profile-submit-form';
 import {useTranslations} from 'next-intl';
-import {KbBlockquoteMessage} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
 import useInviewsTargetProfilesActions from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-actions';
 import {FormProvider} from 'react-hook-form';
 import {useTargetProfileTypes} from '@settings/_lib/hooks/inviews/use-target-profile-types';
@@ -19,44 +19,33 @@ import {useInviewsTargetProfilesSync} from '@settings/_lib/hooks/inviews/use-inv
 import {useInviewsTargetProfilesForm} from '@settings/_lib/hooks/inviews/use-inviews-target-profiles-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 import {
 	IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE,
 	IS_PROFESSIONALS_INVIEWS_TARGET_PROFILE_TYPE
 } from '@settings/_lib/constants/inviews.constant';
 import {ITargetProfileSubmission} from '@settings/_lib/models/inviews.interface';
+import KbFormButtonWrapper from '@/app/[locale]/(core-adapter)/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	const t = useTranslations('inviews');
 
-	const {
-		targetProfileData,
-		submitLoading,
-		targetProfileId,
-		error,
-		submitTargetProfile,
-		buildItemsPayload
-	} = useInviewsTargetProfileSubmission({t});
+	const {targetProfileData, submitLoading, targetProfileId, error, submitTargetProfile, buildItemsPayload} =
+		useInviewsTargetProfileSubmission({t});
 
-	const {
+	const {targetProfileTypesOptions, selectedTypeKey, visibleFields, handleSelectedTargetProfileType} =
+		useTargetProfileTypes({
+			initialTypeId: targetProfileData?.target_profile_type as string
+		});
+
+	const {methods, allSchemas, targetProfileFormSchema, selectedProfileType} = useInviewsTargetProfilesForm({
+		t,
+		targetProfileData,
 		targetProfileTypesOptions,
 		selectedTypeKey,
 		visibleFields,
+		targetProfileId,
 		handleSelectedTargetProfileType
-	} = useTargetProfileTypes({
-		initialTypeId: targetProfileData?.target_profile_type as string
 	});
-
-	const {methods, allSchemas, targetProfileFormSchema, selectedProfileType} =
-		useInviewsTargetProfilesForm({
-			t,
-			targetProfileData,
-			targetProfileTypesOptions,
-			selectedTypeKey,
-			visibleFields,
-			targetProfileId,
-			handleSelectedTargetProfileType
-		});
 
 	const {
 		targetProfilePersonalities,
@@ -92,11 +81,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 	return (
 		<Stack gap={0}>
 			<KbBackWithTitle
-				title={
-					targetProfileData
-						? t('update_targeted_profile')
-						: t('create_targeted_profile')
-				}
+				title={targetProfileData ? t('update_targeted_profile') : t('create_targeted_profile')}
 				withBack={true}
 			/>
 
@@ -117,17 +102,11 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 							<Stack px="lg">
 								<InviewsTargetProfilePersonalityNote />
 								<InviewsTargetProfilePersonalityList
-									targetProfilePersonalities={
-										targetProfilePersonalities
-									}
-									isLoadingPersonalities={
-										isLoadingPersonalities
-									}
-									withWeight={IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE(
-										{
-											type: selectedTypeKey
-										}
-									)}
+									targetProfilePersonalities={targetProfilePersonalities}
+									isLoadingPersonalities={isLoadingPersonalities}
+									withWeight={IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE({
+										type: selectedTypeKey
+									})}
 									personalityValues={personalityValues}
 									handleValueChange={handleValueChange}
 								/>
@@ -139,12 +118,8 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 									<InviewsTargetProfileCultureFitNote />
 									<Box px="lg">
 										<InviewsTargetProfileCultureFitList
-											cultureFitResults={
-												cultureFitResults
-											}
-											isLoadingPersonalities={
-												isLoadingPersonalities
-											}
+											cultureFitResults={cultureFitResults}
+											isLoadingPersonalities={isLoadingPersonalities}
 										/>
 									</Box>
 								</>
@@ -153,9 +128,7 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 							{error?.message && (
 								<Box mt="lg">
 									<KbBlockquoteMessage>
-										<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-											{error?.message}
-										</Text>
+										<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 									</KbBlockquoteMessage>
 								</Box>
 							)}
@@ -170,15 +143,15 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 												.requiredPermissions
 									}
 								>
-									<KbSubmitFormButton
-										buttonSchema={{
-											label: targetProfileData
-												? t('update')
-												: t('submit'),
-											type: 'submit',
-											loading: submitLoading
-										}}
-									/>
+									<KbFormButtonWrapper>
+										<KbButton
+											schema={{
+												label: targetProfileData ? t('update') : t('submit'),
+												type: 'submit',
+												loading: submitLoading
+											}}
+										/>
+									</KbFormButtonWrapper>
 								</KbProtected>
 							</Flex>
 						</Stack>
