@@ -1446,8 +1446,8 @@
 		"assessment_deleted_successfully": "Assessment Deleted Successfully",
 		"assessment_restored_successfully": "Assessment Restored Successfully",
 		"question_no": "Question No. {number}",
-		"decrement_title": "Delete Question",
-		"decrement_confirmation_message": "Are you sure you want to delete the last question?",
+		"delete_last_question_confirmation_message": "Are you sure you want to delete the last question?",
+		"delete_question_confirmation_message":" Are you sure you want to delete this question?",
 		"pass_score_must_be_less_score": "Pass score must be less than or equal to the assessment score",
 		"score_not_match_questions_score": "Sum of the questions score must equal the assessment score",
 		"time_not_match_questions_time": "Sum of the questions time must equal the assessment time",
@@ -1475,7 +1475,8 @@
 		"update": "Update",
 		"confirm": "Confirm",
 		"cancel": "Cancel",
-		"submit": "Submit"
+		"submit": "Submit",
+		"enter":"Enter"
 	},
 	"offer_requisition": {
 		"approval_flow": "Approval Flow",

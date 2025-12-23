@@ -1,10 +1,11 @@
 import {InputSchema} from '@bloovo/web-core/ui';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {DURATION_LIMIT, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import AssessmentBuilderSingleChoiceForm from '@settings/_lib/components/assessment-builder/assessment-builder-single-choice-form';
+import {MAX_QUESTION_WEIGHT} from '@settings/_lib/constants/constants';
 
 export const getQuestionDetailsInputsSchemas = ({
 	t,
@@ -24,13 +25,17 @@ export const getQuestionDetailsInputsSchemas = ({
 			name: getPrefixedFieldName('time', fieldNamePrefix),
 			label: t('question_time'),
 			inputType: INPUT_TYPE.NUMBER,
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+			min: 0,
+			max: DURATION_LIMIT,
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: getPrefixedFieldName('weight', fieldNamePrefix),
 			label: t('question_weight'),
+			min: 0,
+			max: MAX_QUESTION_WEIGHT,
 			inputType: INPUT_TYPE.NUMBER,
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+			validations: [{rule: 'required'}]
 		}
 	];
 };
@@ -72,18 +77,23 @@ export const getBasicDetailsSchemas = ({t}: {t: ITranslateFunction}): InputSchem
 			name: 'time',
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('time'),
-			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
+			min: 1,
+			max: DURATION_LIMIT,
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: 'score',
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('score'),
+			min: 1,
 			validations: [{rule: 'required'}, {rule: 'min', value: 1}]
 		},
 		{
 			name: 'pass_score',
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('pass_score'),
+			min: 1,
+			max: MAX_QUESTION_WEIGHT,
 			validations: [{rule: 'required'}, {rule: 'min', value: 0}]
 		},
 		{
@@ -122,7 +132,9 @@ export const getSingleChoiceSchema = ({t}: {t: ITranslateFunction}): InputSchema
 		children: [
 			{
 				name: 'option',
+				placeholder: t('enter'),
 				inputType: INPUT_TYPE.TEXT_AREA,
+				resize: 'vertical',
 				validations: [{rule: 'required'}]
 			},
 			{

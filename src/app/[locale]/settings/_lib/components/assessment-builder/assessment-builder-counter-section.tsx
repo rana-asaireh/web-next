@@ -30,6 +30,7 @@ const AssessmentBuilderCounterSection: React.FC<IAssessmentBuilderCounterSection
 				<AssessmentBuilderDeleteInputBuilderModal
 					opened={opened}
 					onClose={close}
+					isLastQuestion
 					onSubmit={() => {
 						removeForm(value - 1);
 						close();

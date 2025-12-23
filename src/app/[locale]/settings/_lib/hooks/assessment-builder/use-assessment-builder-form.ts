@@ -9,9 +9,8 @@ import {
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {ASSESSMENT_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {Errors} from '@bloovo/web-core/models';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
-import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
 import {ASSESSMENT_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
@@ -34,6 +33,7 @@ export const useAssessmentBuilderForm = ({
 	const t = useTranslations('assessment_builder');
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const {assessmentBuilderActions} = useAssessmentBuilderActions();
 
 	const defaultFormValues: IAssessmentFormPayload = assessmentData
@@ -85,10 +85,7 @@ export const useAssessmentBuilderForm = ({
 				keysToRevalidate: [ASSESSMENT_BUILDER_API_LINKS.GET_ALL],
 				revalidate: true
 			});
-			handleRouting({
-				targetUrl: ASSESSMENT_BUILDER_ROUTES.LIST,
-				router
-			});
+			redirectToPreviousRoute({defaultRoute: ASSESSMENT_BUILDER_ROUTES.LIST});
 			showSuccessToast({
 				message: t(successMessageKey)
 			});

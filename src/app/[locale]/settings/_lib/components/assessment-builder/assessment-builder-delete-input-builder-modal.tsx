@@ -7,6 +7,7 @@ import {IAssessmentBuilderDeleteInputBuilderModalProps} from '@settings/_lib/mod
 
 const AssessmentBuilderDeleteInputBuilderModal: React.FC<IAssessmentBuilderDeleteInputBuilderModalProps> = ({
 	opened,
+	isLastQuestion,
 	onClose,
 	onSubmit
 }) => {
@@ -14,10 +15,14 @@ const AssessmentBuilderDeleteInputBuilderModal: React.FC<IAssessmentBuilderDelet
 
 	const modalSchema: IKbModalSchema = {
 		type: 'danger',
-		title: t('decrement_title'),
+		title: t('delete_title'),
 		closeLabel: t('close'),
 		submitLabel: t('confirm')
 	};
+
+	const deleteQuestionMessage = isLastQuestion
+		? t('delete_last_question_confirmation_message')
+		: t('delete_question_confirmation_message');
 
 	return (
 		<KbModal
@@ -27,7 +32,7 @@ const AssessmentBuilderDeleteInputBuilderModal: React.FC<IAssessmentBuilderDelet
 			onSubmitClick={onSubmit}
 			modalSchema={modalSchema}
 		>
-			<Text>{t('decrement_confirmation_message')}</Text>
+			<Text>{deleteQuestionMessage}</Text>
 		</KbModal>
 	);
 };

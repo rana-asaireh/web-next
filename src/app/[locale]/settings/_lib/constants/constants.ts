@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {IconUser, IconUserScreen, IconUserQuestion, IconUserPlus} from '@tabler/icons-react';
 import {RequisitionStructureType} from '@settings/_lib/models/requisition.type';
 
+export const MAX_QUESTION_WEIGHT = 1000;
 export const COMMON_DROPDOWN_FIELDS = {
 	SECTORS: 'sectors',
 	FUNCTIONAL_AREAS: 'functional-areas',

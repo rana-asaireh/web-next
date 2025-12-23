@@ -96,6 +96,7 @@ export interface IAssessmentBuilderCounterSectionProps {
 
 export interface IAssessmentBuilderDeleteInputBuilderModalProps {
 	opened: boolean;
+	isLastQuestion?: boolean;
 	onClose: () => void;
 	onSubmit: () => void;
 }
