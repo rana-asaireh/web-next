@@ -5,7 +5,7 @@ import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
-import UserListBadgeTitle from '@users/_lib/components/admin-users-list/user-card/user-list-badge-title';
+import UserListBadgeDescription from '@users/_lib/components/admin-users-list/user-card/user-list-badge-description';
 
 const UsersListBadgesSection = ({
 	title,
@@ -15,7 +15,7 @@ const UsersListBadgesSection = ({
 	isClickable = false
 }: IUsersListBadgesSectionProps): ReactNode => {
 	const t = useTranslations('users_list');
-	const {dataToDisplay, hasMore, handleRedirectToRoleView} = useBadges({
+	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} = useBadges({
 		data
 	});
 
@@ -40,9 +40,9 @@ const UsersListBadgesSection = ({
 								miw={{base: '100%', md: '25%'}}
 								type="primary"
 								flex={hasMore ? {base: 'unset', md: 1} : undefined}
-							>
-								<UserListBadgeTitle badgeItem={badgeItem} />
-							</KbBadge>
+								rightSection={badgeItem?.fixed && <UserListBadgeDescription badgeItem={badgeItem} />}
+								title={getChipTitle(badgeItem)}
+							/>
 						))}
 						{hasMore && <BadgesModal title={modalTitle} data={data} t={t} isClickable={isClickable} />}
 					</Flex>

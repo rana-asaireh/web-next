@@ -1,6 +1,6 @@
 'use client';
 
-import {ReactNode, useEffect} from 'react';
+import {ReactNode} from 'react';
 import {Grid} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -41,25 +41,27 @@ const SubmitAdminUserModal = ({
 		onSuccess: onClose
 	});
 
-	// Reset form when modal closes
-	useEffect(() => {
-		if (!opened) {
-			methods.reset();
-		}
-	}, [opened]);
+	const handleCloseModal = () => {
+		methods.reset();
+		onClose();
+	};
+
+	const handleSubmit = () => {
+		onSubmit();
+		methods.reset();
+	};
 
 	return (
 		<KbModal
 			opened={opened}
-			setOpened={onClose}
-			onSubmitClick={onSubmit}
+			onSubmitClick={handleSubmit}
 			isModalFooterDisabled={isSubmitting || isLoadingUserData}
 			modalSchema={{
 				title,
 				submitLabel,
 				closeIcon: true
 			}}
-			onCloseModal={onClose}
+			onCloseModal={handleCloseModal}
 		>
 			{isLoadingUserData ? (
 				<AdminUserFormSkeleton />
