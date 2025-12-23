@@ -341,6 +341,7 @@ export const getRejectionReasonsSchema = ({t}: {t: ITranslateFunction}): InputSc
 		validations: [{rule: 'required'}]
 	}
 ];
+export const getCancellationReasonsSchema = getRejectionReasonsSchema;
 
 export const getCountriesSchema = ({
 	t,

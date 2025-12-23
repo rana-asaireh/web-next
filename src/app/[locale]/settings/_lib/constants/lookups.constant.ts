@@ -11,6 +11,7 @@ import {
 	getLocationsSchema,
 	getJobPostCompanySchema,
 	getRejectionReasonsSchema,
+	getCancellationReasonsSchema,
 	getCountriesSchema
 } from '../utils/lookups-schema';
 import DefaultLookupsListWrapper from '../components/lookups/default-lookups-list-wrapper/default-lookups-list-wrapper';
@@ -221,6 +222,12 @@ const JOB_POST_SPECIAL = {
 		translationKey: 'rejection_reasons',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getRejectionReasonsSchema
+	},
+	[COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS]: {
+		name: COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS,
+		translationKey: 'cancellation_reasons',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getCancellationReasonsSchema
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,

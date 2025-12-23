@@ -15,6 +15,7 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {COMMON_LOOKUPS_FIELDS} from '@settings/_lib/constants/lookups.routes.contstants';
 
 /**
  * Transforms lookup data into dropdown options.
@@ -121,7 +122,7 @@ export const generateLookupPayload = ({
 	const payload: IFormattedLookupsFormPayload = {
 		name: enNameTranslations.name || enJobPost,
 		translations:
-			lookupValue === 'rejection-reasons'
+			lookupValue && ['rejection-reasons', COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS].includes(lookupValue)
 				? translations
 				: {
 					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
