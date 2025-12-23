@@ -1,7 +1,6 @@
 'use client';
 
 import {use} from 'react';
-import {Stack} from '@mantine/core';
 import JobPostExtraFieldsForm from '@settings/_lib/components/job-post-extra-fields/job-post-extra-fields-form';
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
@@ -12,11 +11,7 @@ import {formatInputBuilderItemFormDefaultValue} from '@settings/_lib/utils/input
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import InputBuilderFormLoading from '@settings/_lib/components/input-builder/input-builder-form-loading';
 
-const JobPostExtraFieldsUpdatePage = ({
-	params
-}: {
-	params: Promise<{id: string}>;
-}): React.ReactNode => {
+const JobPostExtraFieldsUpdatePage = ({params}: {params: Promise<{id: string}>}): React.ReactNode => {
 	const {id} = use(params);
 	const t = useTranslations('job_post_extra_fields');
 
@@ -34,7 +29,7 @@ const JobPostExtraFieldsUpdatePage = ({
 	});
 
 	return (
-		<Stack>
+		<>
 			<KbBackWithTitle
 				title={t('update_job_post_extra_field')}
 				withBack={true}
@@ -43,7 +38,7 @@ const JobPostExtraFieldsUpdatePage = ({
 			/>
 
 			<JobPostExtraFieldsForm extraFieldData={formattedData} />
-		</Stack>
+		</>
 	);
 };
 
