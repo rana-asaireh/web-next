@@ -77,6 +77,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 												mih={10}
 												bg="var(--mantine-border-light)"
 												c="misc.4"
+												style={{direction: 'ltr'}}
 											/>
 										))}
 									</Flex>

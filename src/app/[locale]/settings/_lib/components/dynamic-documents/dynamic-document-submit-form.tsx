@@ -48,6 +48,7 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 											mih={10}
 											bg={'var(--mantine-border-light)'}
 											c="misc.4"
+											style={{direction: 'ltr'}}
 										/>
 									))}
 								</Flex>
