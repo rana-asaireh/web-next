@@ -1,17 +1,30 @@
-import React from 'react';
-import {Button} from '@mantine/core';
+import React, {useState} from 'react';
+import {KbRadio} from '@bloovo/web-core/inputs';
 import {ISurveyBuilderThemePreviewButtonGroupProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewButtonsGroup = ({
 	options
 }: ISurveyBuilderThemePreviewButtonGroupProps): React.ReactElement => {
+	const [selectedOption, setSelectedOption] = useState<{value: string}>({
+		value: ''
+	});
+
 	return (
-		<Button.Group>
-			{options.map((option, index) => (
-				<Button key={`${option}-${index}`} variant="default" c="gray" fullWidth size="md">
-					{option}
-				</Button>
-			))}
-		</Button.Group>
+		<KbRadio
+			schema={
+				{
+					name: 'surveyBuilderThemePreviewButtons',
+					type: 'radioCardConnected',
+					size: 'sm',
+					options: options.map((option, index) => ({
+						id: index,
+						value: option,
+						label: option
+					}))
+				} as never
+			}
+			value={selectedOption.value}
+			onChange={setSelectedOption}
+		/>
 	);
 };
