@@ -273,13 +273,13 @@ export const getAdminUsersDelegationFormSchema = ({
 	isNotSpecified = false,
 	selectedUserRoles = [],
 	delegationFrom,
-	currentUserId
+	delegatedUserId
 }: {
 	t: ITranslateFunction;
 	isNotSpecified?: boolean;
 	selectedUserRoles?: string[];
 	delegationFrom?: string | Date;
-	currentUserId?: string;
+	delegatedUserId?: string;
 }): InputSchema[] => {
 	return [
 		{
@@ -302,7 +302,7 @@ export const getAdminUsersDelegationFormSchema = ({
 						value: adminUser?._id,
 						label: adminUser?.full_name || adminUser?.name || adminUser?._id
 					}))
-					.filter((option) => option.value !== currentUserId),
+					.filter((option) => option.value !== delegatedUserId),
 			validations: [{rule: 'required'}]
 		},
 		{
