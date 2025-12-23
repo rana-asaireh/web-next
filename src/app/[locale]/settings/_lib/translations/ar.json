@@ -1175,7 +1175,9 @@
 		"field_created_successfully": "تم إنشاء حقل المقابلة الوجاهية بنجاح",
 		"restore_value_success": "تم استرجاع {value} بنجاح",
 		"delete_value_success": "تم حذف {value} بنجاح",
-		"add_new_button": "إنشاء جديد"
+		"add_new_button": "إنشاء جديد",
+		"submit": "إرسال",
+		"cancel": "إلغاء"
 	},
 	"job_vacancy_requisition": {
 		"job_vacancy_requisition": "طلب شاغر وظيفي",
