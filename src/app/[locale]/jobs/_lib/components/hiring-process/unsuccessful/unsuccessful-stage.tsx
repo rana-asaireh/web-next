@@ -13,7 +13,7 @@ const UnSuccessfulStage = (): React.ReactNode => {
 			<KbPulse />
 			<Text px="xs" ta="center" c={LAYOUT_COLORS.SUB_HEADING}>
 				{t('has_been_move_unsuccessfully', {
-					name: applicant?.fullName
+					name: applicant?.fullName || ''
 				})}
 			</Text>
 		</Stack>

@@ -19,20 +19,27 @@ const nextConfig = {
 				hostname: internalApiBaseUrl.hostname,
 				...(internalApiBaseUrl.port && {port: internalApiBaseUrl.port})
 			}
-		],
-
+		]
 	},
 	productionBrowserSourceMaps: false,
+	reactCompiler: false,
 	experimental: {
 		serverSourceMaps: false,
+		optimizePackageImports: ['@mantine/core', '@mantine/hooks', '@tabler/icons-react'],
 		staleTimes: {
 			// Cache dynamic pages (with server data) for 30 seconds
 			// Improves back/forward navigation without showing very stale data
 			dynamic: 30,
 			// Cache static pages (without server data) for 3 minutes
 			static: 180
-		}
+		},
+		// Enable filesystem caching for `next dev`
+		turbopackFileSystemCacheForDev: true,
+		// Enable filesystem caching for `next build`
+		turbopackFileSystemCacheForBuild: true
 	},
+	// This helps Next.js ignore heavy node_modules during the trace phase
+	bundlePagesRouterDependencies: true,
 	async headers() {
 		// TODO:: added for nginx and will be remove later all headers method
 		return [

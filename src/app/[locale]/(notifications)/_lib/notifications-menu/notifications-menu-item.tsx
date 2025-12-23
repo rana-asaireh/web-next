@@ -63,30 +63,14 @@ const NotificationsMenuItem = ({
 				<Flex gap="sm" direction="column">
 					<Flex align="start">
 						<Box w={24} h={24}>
-							<ThemeIcon
-								size={8}
-								color={
-									!seen
-										? LAYOUT_COLORS.SUCCESS_COLOR
-										: 'misc.2'
-								}
-							/>
+							<ThemeIcon size={8} color={!seen ? LAYOUT_COLORS.SUCCESS_COLOR : 'misc.2'} />
 						</Box>
 						<Flex direction="column">
-							<Text
-								c={!seen ? 'misc.6' : 'misc.3'}
-								fw={!seen ? 'bold' : 'normal'}
-								size="sm"
-							>
+							<Text c={!seen ? 'misc.6' : 'misc.3'} fw={!seen ? 'bold' : 'normal'} size="sm">
 								{notification_title}
 							</Text>
 							<Title>
-								<Text
-									mt="xs"
-									c={!seen ? 'misc.6' : 'misc.3'}
-									fw="normal"
-									size="sm"
-								>
+								<Text mt="xs" c={!seen ? 'misc.6' : 'misc.3'} fw="normal" size="sm">
 									{getTimeFromNow({
 										date: created_at,
 										locale
@@ -96,8 +80,7 @@ const NotificationsMenuItem = ({
 							{notification?.on_behalf?.full_name && (
 								<Text c="warning.5" size="xs">
 									{t('on_behalf_of', {
-										fullName:
-											notification?.on_behalf?.full_name
+										fullName: notification?.on_behalf?.full_name || ''
 									})}
 								</Text>
 							)}
@@ -107,9 +90,7 @@ const NotificationsMenuItem = ({
 			</Box>
 			{isNotificationModalContentOpened && notification_content && (
 				<NotificationsMenuItemContent
-					isNotificationModalContentOpened={
-						isNotificationModalContentOpened
-					}
+					isNotificationModalContentOpened={isNotificationModalContentOpened}
 					notification_content={notification_content}
 					notification_title={notification_title}
 					closeNotificationModalContent={closeNotificationHandler}

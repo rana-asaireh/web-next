@@ -59,10 +59,10 @@ export const SelectedSortingCriteriasList = ({
 														isMediumScreen
 															? 12
 															: {
-																base: 9,
-																md: 7.5,
-																lg: 8
-															}
+																	base: 9,
+																	md: 7.5,
+																	lg: 8
+																}
 													}
 												>
 													<Text fw={500}>{t('selected_criterias')}</Text>
@@ -77,7 +77,7 @@ export const SelectedSortingCriteriasList = ({
 													c="var(--mantine-color-gray-9)"
 													mih={43}
 												>
-													<Text>{t(item?.name) || ''}</Text>
+													<Text>{t(item?.name || '') || ''}</Text>
 												</Flex>
 											</GridCol>
 											<GridCol

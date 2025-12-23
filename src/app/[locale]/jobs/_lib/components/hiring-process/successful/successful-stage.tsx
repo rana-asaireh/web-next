@@ -10,15 +10,10 @@ const SuccessfulStage = (): React.ReactNode => {
 
 	return (
 		<Stack h="100%" pt={{xs: '20vh'}} align="center" component={Card}>
-			<IconCheckbox
-				stroke={1}
-				size={65}
-				radius={16}
-				color="var(--mantine-color-success-5)"
-			/>
+			<IconCheckbox stroke={1} size={65} radius={16} color="var(--mantine-color-success-5)" />
 			<Text px="xs" ta="center" c={LAYOUT_COLORS.SUB_HEADING}>
 				{t('has_been_hired_successfully', {
-					name: applicant?.fullName
+					name: applicant?.fullName || ''
 				})}
 			</Text>
 		</Stack>

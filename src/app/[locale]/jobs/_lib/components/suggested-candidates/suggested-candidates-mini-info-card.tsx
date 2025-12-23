@@ -10,7 +10,6 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {KbListPrimaryMiniInfoCardsWrapper} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
-import Link from 'next/link';
 
 const SuggestedCandidatesMiniInfoCard = ({
 	index,
@@ -24,21 +23,14 @@ const SuggestedCandidatesMiniInfoCard = ({
 		url: JOBS_API_LINKS.SUGGESTED_CANDIDATES_LIST + queryString
 	});
 	const {jobseeker} = data?.docs?.[index] || {};
-	const suggestedCandidatesMiniCardsSchema = suggestedCandidatesMiniInfoCards(
-		{
-			t,
-			nationality:
-				jobseeker?.nationality?.translations ||
-				jobseeker?.nationality?.name,
-			yearsOfExperience: jobseeker?.yearsOfExperience,
-			highestEducation:
-				jobseeker?.highestEducation?.translations ||
-				jobseeker?.highestEducation?.name,
-			expectedMonthSalary: jobseeker?.expectedMonthSalary
-		}
-	);
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const suggestedCandidatesMiniCardsSchema = suggestedCandidatesMiniInfoCards({
+		t,
+		nationality: jobseeker?.nationality?.translations || jobseeker?.nationality?.name,
+		yearsOfExperience: jobseeker?.yearsOfExperience,
+		highestEducation: jobseeker?.highestEducation?.translations || jobseeker?.highestEducation?.name,
+		expectedMonthSalary: jobseeker?.expectedMonthSalary
+	});
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
 		<SimpleGrid cols={{base: 1, sm: 2, xl: 4}} spacing="sm">
@@ -46,11 +38,8 @@ const SuggestedCandidatesMiniInfoCard = ({
 				t={t}
 				miniInfoCards={suggestedCandidatesMiniCardsSchema}
 				hasPermission={hasPermission}
-				isAllowedUserTypeToPerformAction={
-					isAllowedUserTypeToPerformAction
-				}
+				isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
-				component={Link}
 			/>
 		</SimpleGrid>
 	);
