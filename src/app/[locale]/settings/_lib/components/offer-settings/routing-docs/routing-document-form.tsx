@@ -23,6 +23,7 @@ import {IRoutingDocumentForm} from '@settings/_lib/models/routing-docs.interface
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => {
 	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error, title} =
@@ -41,11 +42,15 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 			methods.reset(selectedDoc);
 			methods.clearErrors();
 		}
+
+		return () => {
+			methods.reset({name: '', content: ''});
+		};
 	}, [selectedDoc, methods, local]);
 
 	return (
 		<>
-			<KbBackWithTitle title={title} withBack />
+			<KbBackWithTitle title={title} withBack withLocale route={OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST} />
 			<KbListPrimaryCard>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
