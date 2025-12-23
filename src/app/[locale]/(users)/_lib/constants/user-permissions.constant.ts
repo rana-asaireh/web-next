@@ -383,7 +383,7 @@ export const USER_PERMISSIONS = {
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE: 'faceToFaceInterviewExtraFields_create',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_UPDATE: 'faceToFaceInterviewExtraFields_update',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE: 'faceToFaceInterviewExtraFields_delete',
-	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
+	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewFormExtraFields_list',
 	INTERVIEW_EXTRA_FIELDS_CREATE: 'interviewFormExtraFields_create',
 	INTERVIEW_EXTRA_FIELDS_UPDATE: 'interviewFormExtraFields_update',
 	INTERVIEW_EXTRA_FIELDS_DELETE: 'interviewFormExtraFields_delete',

@@ -1,7 +1,6 @@
 'use client';
 
 import {use} from 'react';
-import {Stack} from '@mantine/core';
 import InterviewSettingsCustomizingFieldsForm from '@settings/_lib/components/interview-settings-customizing-fields/interview-settings-customizing-fields-form';
 import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
@@ -12,11 +11,7 @@ import {formatInputBuilderItemFormDefaultValue} from '@settings/_lib/utils/input
 import {IInputBuilderData} from '@settings/_lib/models/input-builder/input-builder.interface';
 import InputBuilderFormLoading from '@settings/_lib/components/input-builder/input-builder-form-loading';
 
-const InterviewSettingsCustomizingFieldsUpdatePage = ({
-	params
-}: {
-	params: Promise<{id: string}>;
-}): React.ReactNode => {
+const InterviewSettingsCustomizingFieldsUpdatePage = ({params}: {params: Promise<{id: string}>}): React.ReactNode => {
 	const {id} = use(params);
 	const t = useTranslations('interview_customizing_fields');
 
@@ -34,20 +29,16 @@ const InterviewSettingsCustomizingFieldsUpdatePage = ({
 	});
 
 	return (
-		<Stack>
+		<>
 			<KbBackWithTitle
 				title={t('update_interview_extra_field')}
 				withBack={true}
-				route={
-					INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
-				}
+				route={INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS}
 				withLocale
 			/>
 
-			<InterviewSettingsCustomizingFieldsForm
-				customizedFieldData={formattedData}
-			/>
-		</Stack>
+			<InterviewSettingsCustomizingFieldsForm customizedFieldData={formattedData} />
+		</>
 	);
 };
 
