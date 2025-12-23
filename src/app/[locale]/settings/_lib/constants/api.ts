@@ -203,13 +203,6 @@ export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
 	APPROVERS: '/admins'
 };
-export const SORTING_CRITERIA_API_LINKS = {
-	GET_SORTING_CRITERIA_API: '/scoring-criteria',
-	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
-};
-export const OFFER_API_LINKS = {
-	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
-};
 
 export const INVIEWS_API_LINKS = {
 	GET_INVIEWS_TARGET_PROFILES: '/target-profile',
@@ -221,4 +214,11 @@ export const INVIEWS_API_LINKS = {
 	GET_TARGET_PROFILE_BY_ID: ({id}: {id: string}): string => `/target-profile/${id}`,
 	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
 	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
+};
+export const SORTING_CRITERIA_API_LINKS = {
+	GET_SORTING_CRITERIA_API: '/scoring-criteria',
+	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
+};
+export const OFFER_API_LINKS = {
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };

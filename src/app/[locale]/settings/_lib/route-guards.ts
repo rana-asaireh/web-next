@@ -42,6 +42,7 @@ import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/a
 import {isAllowedToAccessInviewsTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/_guards/guard';
 import {isAllowedToAccessInviewsAddTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/add/_guards/guard';
 import {isAllowedToAccessInviewsEditTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/edit/[targetProfileId]/_guards/guard';
+import {isAllowedToAccessSortingCriteria} from '../(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -97,5 +98,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
 		isAllowedToAccessInviewsAddTargetProfiles({user}),
 	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
-		isAllowedToAccessInviewsEditTargetProfiles({user})
+		isAllowedToAccessInviewsEditTargetProfiles({user}),
+	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user})
 };

@@ -148,6 +148,11 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
 
+export const INVIEWS_SETTINGS_ROUTES = {
+	INVIEWS_LIST: '/settings/inviews',
+	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
+	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
+};
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -155,11 +160,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
-	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE
 ];
-
-export const INVIEWS_SETTINGS_ROUTES = {
-	INVIEWS_LIST: '/settings/inviews',
-	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
-	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
-};

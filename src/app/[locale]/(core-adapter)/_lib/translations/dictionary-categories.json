@@ -692,6 +692,28 @@
 					"name": "المصادقة"
 				}
 			}
+        },
+        {
+            "key": "job_vacancy_requisition",
+            "translations": {
+                "AR": {
+                    "name": "طلب شاغر وظيفي"
+                },
+                "EN": {
+                    "name": "Job Vacancy Requisition"
+                }
+            }
+        },
+        {
+            "key": "inviews",
+            "translations": {
+                "AR": {
+                    "name": "إنفيوز"
+                },
+                "EN": {
+                    "name": "Inviews"
+                }
+            }
 		},
 		{
 			"key": "job_vacancy_requisition",
@@ -714,17 +736,6 @@
 					"name": "Sorting Criteria"
 				}
 			}
-        },
-        {
-            "key": "inviews",
-            "translations": {
-                "AR": {
-                    "name": "إنفيوز"
-                },
-                "EN": {
-                    "name": "Inviews"
-                }
-            }
 		}
 	]
 }
