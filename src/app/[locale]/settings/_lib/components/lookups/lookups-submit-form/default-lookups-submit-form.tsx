@@ -4,11 +4,7 @@ import {ReactNode} from 'react';
 import {Stack} from '@mantine/core';
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
-const DefaultLookupsSubmitForm = ({
-	schemaForm
-}: {
-	schemaForm: InputSchema[];
-}): ReactNode => {
+const DefaultLookupsSubmitForm = ({schemaForm}: {schemaForm: InputSchema[]}): ReactNode => {
 	return (
 		<Stack>
 			{schemaForm.map((schema) => (

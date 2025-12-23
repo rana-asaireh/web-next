@@ -8,13 +8,7 @@ import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {Locale} from '@/i18n/i18n-config';
 import {IUserGroupAdmin} from '@users/_lib/models/users-group/users-group.interface';
 
-export const getUsersGroupInputSchema = ({
-	t,
-	locale
-}: {
-	t: ITranslateFunction;
-	locale?: string;
-}): InputSchema[] => {
+export const getUsersGroupInputSchema = ({t, locale}: {t: ITranslateFunction; locale?: string}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,
@@ -106,15 +100,7 @@ export const getUserGroupModalSchema = ({
 	};
 };
 
-export const formatCreatedOn = ({
-	date,
-	locale,
-	t
-}: {
-	date?: Date;
-	locale: Locale;
-	t: ITranslateFunction;
-}): string => {
+export const formatCreatedOn = ({date, locale, t}: {date?: Date; locale: Locale; t: ITranslateFunction}): string => {
 	if (!date) return '';
 
 	return t('created_on', {

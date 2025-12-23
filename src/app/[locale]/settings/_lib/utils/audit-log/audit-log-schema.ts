@@ -1,10 +1,6 @@
 import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	InputSchema,
-	TranslationFunction,
-	IKbTableHead
-} from '@bloovo/web-core/ui';
+import {InputSchema, TranslationFunction, IKbTableHead} from '@bloovo/web-core/ui';
 
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
@@ -19,11 +15,7 @@ export const AUDIT_ACTION_TYPE = {
 	EXPORT: 'EXPORT'
 };
 
-export const getAuditLogFilterSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			name: 'module',
@@ -87,22 +79,16 @@ export const getAuditLogFilterSchema = ({
 			size: 'sm',
 			radius: 'sm',
 			multiple: true,
-			options: Object.values(AUDIT_ACTION_TYPE).map(
-				(actionType: string) => ({
-					id: actionType,
-					label: t(actionType),
-					value: actionType
-				})
-			)
+			options: Object.values(AUDIT_ACTION_TYPE).map((actionType: string) => ({
+				id: actionType,
+				label: t(actionType),
+				value: actionType
+			}))
 		}
 	];
 };
 
-export const getSecurityAuditLogFilterSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getSecurityAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			name: 'date_from',
@@ -143,11 +129,7 @@ export const getSecurityAuditLogFilterSchema = ({
 	];
 };
 
-export const getAuditLogTableHeaderSchema = ({
-	t
-}: {
-	t: TranslationFunction;
-}): IKbTableHead => {
+export const getAuditLogTableHeaderSchema = ({t}: {t: TranslationFunction}): IKbTableHead => {
 	return [
 		{key: 'date_time', value: t('date_and_time')},
 		{key: 'user_type', value: t('user_type')},
@@ -160,11 +142,7 @@ export const getAuditLogTableHeaderSchema = ({
 	];
 };
 
-export const getSecurityAuditLogTableHeaderSchema = ({
-	t
-}: {
-	t: TranslationFunction;
-}): IKbTableHead => {
+export const getSecurityAuditLogTableHeaderSchema = ({t}: {t: TranslationFunction}): IKbTableHead => {
 	return [
 		{key: 'date_time', value: t('date_and_time')},
 		{key: 'user_email', value: t('email_user')},

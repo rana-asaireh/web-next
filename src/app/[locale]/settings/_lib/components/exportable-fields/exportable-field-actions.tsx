@@ -18,14 +18,7 @@ const ExportableFieldActions = ({
 	setIncludedList?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 }): ReactNode => {
 	const t = useTranslations('exportable_fields');
-	const {
-		moveToFirst,
-		moveUp,
-		moveDown,
-		moveToLast,
-		isFirstField,
-		isLastField
-	} = useExportableFieldActions({
+	const {moveToFirst, moveUp, moveDown, moveToLast, isFirstField, isLastField} = useExportableFieldActions({
 		field,
 		includedCount,
 		setIncludedList

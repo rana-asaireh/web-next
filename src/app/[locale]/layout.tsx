@@ -56,10 +56,7 @@ export default async function RootLayout(
 			data-mantine-color-scheme="light"
 		>
 			<body>
-				<NextIntlClientProvider
-					messages={messages}
-					formats={nextIntlFormats}
-				>
+				<NextIntlClientProvider messages={messages} formats={nextIntlFormats}>
 					<FetchAdapters>
 						<SettingsProvider>
 							<DirectionProvider>

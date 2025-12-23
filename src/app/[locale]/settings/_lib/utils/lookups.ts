@@ -8,22 +8,12 @@ import {
 	ISharedLookupItemProps,
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
-import {
-	LOOKUPS_VALUES_CONFIG,
-	SHOW_ON_MAP_KEY
-} from '@settings/_lib/constants/lookups.constant';
+import {LOOKUPS_VALUES_CONFIG, SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
-import {
-	getFieldTranslation,
-	getStreamableFileUrl,
-	isNullable
-} from '@bloovo/web-core/utils';
+import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
-import {
-	BASE_LOOKUPS_API_LINK,
-	SETTINGS_LOOKUPS_API_LINKS
-} from '../constants/api';
+import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 /**
@@ -91,8 +81,7 @@ export const getLookupsItemConfig = ({
 	lookupType: LookupsType;
 	lookupValue: LookupsValues;
 }): ILookupItemProps => {
-	const typeGroup =
-		LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
+	const typeGroup = LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
 	return typeGroup[lookupValue];
 };
@@ -111,12 +100,7 @@ export const generateLookupPayload = ({
 	lookupValue?: LookupsValues;
 	isJobPostLookup?: boolean;
 }): IFormattedLookupsFormPayload => {
-	const {
-		translations = {},
-		nationality_translations,
-		name,
-		country_id
-	} = fieldData;
+	const {translations = {}, nationality_translations, name, country_id} = fieldData;
 	const enTranslations = translations?.EN || {};
 	const arTranslations = translations?.AR || {};
 	const enNationalityTranslations = nationality_translations?.EN || {};
@@ -124,10 +108,8 @@ export const generateLookupPayload = ({
 	const enNameTranslations = translations?.EN || {};
 	const {job_post, job_seeker} = enTranslations;
 	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
-	const {job_post: enNationalityJobPost, job_seeker: enNationalityJobSeeker} =
-		enNationalityTranslations;
-	const {job_post: arNationalityJobPost, job_seeker: arNationalityJobSeeker} =
-		arNationalityTranslations;
+	const {job_post: enNationalityJobPost, job_seeker: enNationalityJobSeeker} = enNationalityTranslations;
+	const {job_post: arNationalityJobPost, job_seeker: arNationalityJobSeeker} = arNationalityTranslations;
 
 	// Base translations handling
 	const enJobPost = job_post || job_seeker || name;
@@ -213,36 +195,25 @@ export const getSharedLookupItemProps = ({
 		})
 		: undefined;
 
-	const lookupItemTypeStatus = item?.[
-		`${lookupType}_enabled` as keyof ILookup
-	] as boolean;
+	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
 
-	const canDeleteLookupItem =
-		lookupType === 'employer'
-			? !!item.deleted
-			: (lookupItemTypeStatus ?? !item.deleted);
+	const canDeleteLookupItem = lookupType === 'employer' ? !!item.deleted : (lookupItemTypeStatus ?? !item.deleted);
 
-	const ageGroupLookupItemSpecialCaseEdit =
-		lookupValue === 'age-groups' && item?.job_post === t?.('any');
+	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
 
 	return {
 		item: {
 			...item,
 			canDeleted: canDeleteLookupItem,
 			canRestore: !canDeleteLookupItem,
-			canEdit: ageGroupLookupItemSpecialCaseEdit
-				? !ageGroupLookupItemSpecialCaseEdit
-				: true
+			canEdit: ageGroupLookupItemSpecialCaseEdit ? !ageGroupLookupItemSpecialCaseEdit : true
 		},
 		icon,
 		iconImageSrc: itemImage,
 		title:
 			getFieldTranslation({
 				field: item,
-				translationKey:
-					lookupValue !== 'rejection-reasons'
-						? (lookupType as keyof TranslationDetails)
-						: 'name',
+				translationKey: lookupValue !== 'rejection-reasons' ? (lookupType as keyof TranslationDetails) : 'name',
 				locale
 			}) || item?.name,
 		requiredPermissions: {
@@ -288,9 +259,7 @@ export const buildLookupUrl = ({
 
 	// Merge queryString overrides (page=2, filters, etc.)
 	if (queryString) {
-		const query = new URLSearchParams(
-			queryString.startsWith('?') ? queryString.slice(1) : queryString
-		);
+		const query = new URLSearchParams(queryString.startsWith('?') ? queryString.slice(1) : queryString);
 		query.forEach((value, key) => params.set(key, value));
 	}
 

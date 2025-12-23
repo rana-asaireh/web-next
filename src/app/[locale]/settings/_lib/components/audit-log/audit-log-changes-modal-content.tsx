@@ -8,9 +8,7 @@ import {
 	IAuditLogChangesModalContentProps
 } from '@settings/_lib/models/audit-log.interface';
 
-const AuditLogChangesModalContent: React.FC<
-	IAuditLogChangesModalContentProps
-> = ({modelChanges}) => {
+const AuditLogChangesModalContent: React.FC<IAuditLogChangesModalContentProps> = ({modelChanges}) => {
 	const ValueBadge = ({
 		value,
 		color,
@@ -20,14 +18,7 @@ const AuditLogChangesModalContent: React.FC<
 		color: string;
 		strikethrough?: boolean;
 	}) => (
-		<Badge
-			color={color}
-			variant="light"
-			size="lg"
-			radius="sm"
-			maw="50%"
-			h="fit-content"
-		>
+		<Badge color={color} variant="light" size="lg" radius="sm" maw="50%" h="fit-content">
 			<Text
 				td={strikethrough ? 'line-through' : undefined}
 				tt="none"

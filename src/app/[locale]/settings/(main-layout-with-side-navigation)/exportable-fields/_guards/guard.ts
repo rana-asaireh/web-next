@@ -8,18 +8,12 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
  * @returns {boolean} - Returns true if the user is allowed to access exportable-fields.
  */
 
-export const isAllowedToAccessExportableFieldsSettings = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessExportableFieldsSettings = ({user}: {user: IUserFullData}): boolean => {
 	if (user) {
 		const {permissions} = user;
 
 		return hasPermissions({
-			requiredPermissions:
-				ADMIN_SETTINGS_PERMISSIONS.canViewExportableFields()
-					.requiredPermissions as string[],
+			requiredPermissions: ADMIN_SETTINGS_PERMISSIONS.canViewExportableFields().requiredPermissions as string[],
 			userPermissions: permissions
 		});
 	}

@@ -3,10 +3,7 @@ import {useDisclosure} from '@mantine/hooks';
 import {downloadFile, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
-import {
-	IAuditLog,
-	IUseAuditLogModalChanges
-} from '@settings/_lib/models/audit-log.interface';
+import {IAuditLog, IUseAuditLogModalChanges} from '@settings/_lib/models/audit-log.interface';
 import {AUDIT_ACTION_TYPE} from '@settings/_lib/utils/audit-log/audit-log-schema';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
@@ -18,9 +15,7 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
  * @returns IUseAuditLogModalChanges with modal controls, selected log, loading state, and view handler.
  */
 export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
-	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(
-		null
-	);
+	const [selectedAuditLog, setSelectedAuditLog] = useState<IAuditLog | null>(null);
 	const [opened, {open, close}] = useDisclosure(false);
 
 	/** Opens the changes modal and sets the selected log. */
@@ -70,13 +65,8 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	}, []);
 
 	// Fetch audit log with changes when modal opens (except for EXPORT operations)
-	const shouldFetch =
-		opened &&
-		selectedAuditLog &&
-		selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT;
-	const url = shouldFetch
-		? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOG_BY_ID(selectedAuditLog._id)}`
-		: '';
+	const shouldFetch = opened && selectedAuditLog && selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT;
+	const url = shouldFetch ? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOG_BY_ID(selectedAuditLog._id)}` : '';
 
 	const {data: auditLogWithChanges, isLoading} = useKbFetch<IAuditLog>({
 		url,
@@ -85,9 +75,7 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 
 	// For EXPORT operations, use the original audit log data
 	const finalAuditLog =
-		selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT
-			? selectedAuditLog
-			: auditLogWithChanges;
+		selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT ? selectedAuditLog : auditLogWithChanges;
 
 	return {
 		selectedAuditLog,

@@ -11,7 +11,7 @@ import {usePathname, useSearchParams} from 'next/navigation';
 
 const DropdownStatusSearch = ({
 	revalidateApiKey,
-	name = 'record_status',
+	name = 'status',
 	options,
 	defaultSelectedValue = 'active',
 	clearable = false
@@ -50,10 +50,7 @@ const DropdownStatusSearch = ({
 
 	return (
 		<FormProvider {...methods}>
-			<KbInputsRenderer
-				inputSchema={inputSchema}
-				onInputChange={() => handleUrlQuery({methods, name})}
-			/>
+			<KbInputsRenderer inputSchema={inputSchema} onInputChange={() => handleUrlQuery({methods, name})} />
 		</FormProvider>
 	);
 };

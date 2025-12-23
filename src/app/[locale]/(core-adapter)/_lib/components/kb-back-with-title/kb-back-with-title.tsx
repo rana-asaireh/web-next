@@ -16,12 +16,7 @@ export const KbBackWithTitle = ({
 	withLocale?: boolean;
 }): React.ReactElement => {
 	return (
-		<Flex
-			w="100%"
-			justify="space-between"
-			align="center"
-			mb={{base: 'sm', sm: 'md'}}
-		>
+		<Flex w="100%" justify="space-between" align="center" mb={{base: 'sm', sm: 'md'}}>
 			<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
 			</Text>
