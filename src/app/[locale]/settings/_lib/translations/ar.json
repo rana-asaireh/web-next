@@ -881,8 +881,6 @@
 		"visible_to_job_seeker": "مرئي للباحث عن عمل ",
 		"accepted_files": "الملفات المقبولة",
 		"is_birth_date": "هل هو تاريخ ميلاد",
-		"max_date": "أقصى تاريخ",
-		"min_date": "أدنى تاريخ",
 		"minimum_age": "الحد الأدنى للعمر",
 		"input_type_key": "نوع المدخل: {type}",
 		"multiple": "متعدد",
