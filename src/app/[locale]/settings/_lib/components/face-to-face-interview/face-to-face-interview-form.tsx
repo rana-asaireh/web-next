@@ -13,6 +13,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '@settings/_lib/permissions/settings.face-to-face-interview.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
+	getDropdownValuesSchema,
 	getInputBuilderSchemasThatNeedValidations,
 	getInputBuilderTranslatedLabelInputSchema,
 	getMinimumAgeSchema
@@ -25,17 +26,26 @@ import {KbButton} from '@bloovo/web-core/ui';
 
 const FaceToFaceInterviewForm = ({faceToFaceFieldData}: {faceToFaceFieldData?: IInputBuilderData}): ReactNode => {
 	const tInputBuilder = useTranslations('input_builder');
-	const {defaultLanguage} = useLanguages();
+	const {languages} = useLanguages();
+
+	const getLanguagesValidationSchema = () => {
+		const schemas = languages.map(({abbreviation, is_default}) =>
+			getInputBuilderTranslatedLabelInputSchema({
+				name: `translations.${abbreviation}.label`,
+				label: 'label',
+				required: is_default
+			})
+		);
+
+		return schemas;
+	};
 	// Initialize form with validation schema
 	const inputSchema = getInputBuilderSchemasThatNeedValidations({
 		t: tInputBuilder,
 		schemas: [
 			getMinimumAgeSchema({t: tInputBuilder}),
-			getInputBuilderTranslatedLabelInputSchema({
-				name: `translations.${defaultLanguage?.abbreviation}.label`,
-				label: 'label',
-				required: true
-			})
+			getDropdownValuesSchema({t: tInputBuilder}),
+			...getLanguagesValidationSchema()
 		]
 	});
 
