@@ -1,13 +1,12 @@
 'use client';
 
-import React, {ReactNode, useEffect} from 'react';
+import {ReactNode, useEffect} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
 import {isErrorExceptionApiPath} from '@errors/_lib/utils/general';
 import {
 	handleBlobErrorResponse,
 	handleSessionError,
-	handleUnauthorizedResponse,
-	redirectToErrorPage
+	handleUnauthorizedResponse
 } from '@core-adapter/_lib/utils/fetch-adapters';
 import {isClient, setGlobalErrorHandler, showDangerToast} from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
@@ -77,7 +76,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 					isClient &&
 					!isErrorExceptionApiPath({pathname: url})
 				) {
-					redirectToErrorPage();
+					showDangerToast({message: message as string});
 
 					return Promise.reject(errorData);
 				}
