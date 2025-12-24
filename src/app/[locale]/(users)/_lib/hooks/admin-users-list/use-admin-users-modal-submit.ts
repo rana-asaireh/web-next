@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys, revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {formatDateByPattern, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {
@@ -152,10 +152,15 @@ export const useAdminUsersModalSubmit = ({
 			const action = userId ? 'update' : 'create';
 			await adminUserActions({id: userId, payload})[action]();
 
-			// Refresh the users list cache
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
-			});
+			// Refresh the users list cache also the granted users list cache
+			await Promise.all([
+				revalidateByBaseApiKeys({
+					keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
+				}),
+				revalidateByExactMatchApiKeys({
+					keysToRevalidate: [`${ADMIN_USERS_APIS.GET_USERS_LIST}?page=1&filter=active&is_delegated=true`]
+				})
+			]);
 			onSuccess?.();
 		} catch (e) {
 			setError(e as Error);

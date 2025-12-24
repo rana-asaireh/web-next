@@ -68,8 +68,11 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 							maw: '200'
 						}}
 						tooltipText={phone_number || t('not_available')}
+						tooltipSchema={{
+							dir: 'ltr'
+						}}
 					>
-						{phone_number || t('not_available')}
+						<Text dir="ltr">{phone_number || t('not_available')}</Text>
 					</KbTruncatedText>
 				</Flex>
 			</Box>

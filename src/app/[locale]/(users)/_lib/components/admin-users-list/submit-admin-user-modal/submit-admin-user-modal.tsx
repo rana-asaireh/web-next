@@ -41,18 +41,27 @@ const SubmitAdminUserModal = ({
 		onSuccess: onClose
 	});
 
+	const handleCloseModal = () => {
+		methods.reset();
+		onClose();
+	};
+
+	const handleSubmit = () => {
+		onSubmit();
+		methods.reset();
+	};
+
 	return (
 		<KbModal
 			opened={opened}
-			setOpened={onClose}
-			onSubmitClick={onSubmit}
+			onSubmitClick={handleSubmit}
 			isModalFooterDisabled={isSubmitting || isLoadingUserData}
 			modalSchema={{
 				title,
 				submitLabel,
 				closeIcon: true
 			}}
-			onCloseModal={onClose}
+			onCloseModal={handleCloseModal}
 		>
 			{isLoadingUserData ? (
 				<AdminUserFormSkeleton />

@@ -10,4 +10,5 @@ export interface IKbBadgeProps {
 	onClick?: () => void;
 	w?: IKbBadgeResponsiveInput;
 	flex?: IKbBadgeResponsiveInput;
+	rightSection?: React.ReactNode;
 }

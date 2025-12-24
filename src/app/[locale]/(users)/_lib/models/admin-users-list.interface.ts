@@ -36,6 +36,7 @@ export interface IUsersListBadgesSectionProps {
 }
 
 export interface IUserModalFormValues {
+	_id?: string;
 	first_name: string;
 	last_name: string;
 	email: string;
