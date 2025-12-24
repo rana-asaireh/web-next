@@ -41,7 +41,6 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 	const buildCompleteSchema = () => {
 		const baseSchema = getGrantedUsersEditSchema({locale, t});
 		const delegationFromDate = initialFormValues.delegation_from as Date | undefined;
-		const delegationToDate = initialFormValues.delegation_to as Date | undefined;
 		const notSpecified = initialFormValues.not_specified as boolean | undefined;
 
 		return [
@@ -49,7 +48,6 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 			getGrantedUsersDelegationFromSchema({
 				t,
 				locale,
-				delegationToDate,
 				delegationFromDate
 			}),
 			// Use initial not_specified state to determine if delegation_to should have validation
@@ -81,16 +79,13 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 			// When not_specified becomes true, clear delegation_to value and errors
 			// Use resetField to properly reset the field to undefined and clear all state
 			methods.resetField('delegation_to', {
-				defaultValue: '',
-				keepError: false,
-				keepDirty: false,
-				keepTouched: false
+				defaultValue: ''
 			});
 		} else {
 			// When not_specified becomes false, trigger validation to ensure required rule applies
 			methods.trigger('delegation_to', {shouldFocus: false});
 		}
-	}, [notSpecified, methods]);
+	}, [notSpecified]);
 
 	useEffect(() => {
 		if (!user?.granted_roles) {
@@ -99,7 +94,6 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 
 		const formValues = getGrantedUsersFormValues(user);
 		methods.reset(formValues);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isEditGrantedUsersModalOpened]);
 
 	const onSubmit = async (formData: FieldValues) => {

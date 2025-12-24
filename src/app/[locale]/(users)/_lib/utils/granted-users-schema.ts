@@ -97,12 +97,10 @@ export const getGrantedUsersEditSchema = ({locale, t}: {locale: string; t: ITran
 export const getGrantedUsersDelegationFromSchema = ({
 	t,
 	locale,
-	delegationToDate: _delegationToDate,
 	delegationFromDate
 }: {
 	t: ITranslateFunction;
 	locale: string;
-	delegationToDate?: Date | string;
 	delegationFromDate?: Date | string;
 }): InputSchema => {
 	const todayDate = new Date();

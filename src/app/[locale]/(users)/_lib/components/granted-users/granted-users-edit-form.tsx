@@ -14,12 +14,10 @@ const GrantedFromDateInput = (): React.ReactNode => {
 	const t = useTranslations();
 	const locale = useLocale();
 	const {control} = useFormContext();
-	const delegationToDate = useWatch({control, name: 'delegation_to'});
 	const delegationFromDate = useWatch({control, name: 'delegation_from'});
 	const inputSchema = getGrantedUsersDelegationFromSchema({
 		t,
 		locale,
-		delegationToDate,
 		delegationFromDate
 	});
 

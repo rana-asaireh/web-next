@@ -15,10 +15,7 @@ export const useGrantedUsers = (): IUseGrantedUsers => {
 		error: grantedUsersListError,
 		isLoading: isLoadingGrantedUsersList
 	} = useKbFetch<IGrantedUsersListResponse>({
-		url: `${ADMIN_USERS_APIS.GET_USERS_LIST}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${ADMIN_USERS_APIS.GET_USERS_LIST}?${queryString}`
 	});
 
 	return {
