@@ -1173,7 +1173,9 @@
 		"interview_extra_field_updated_successfully": "Interview extra field updated successfully",
 		"restore_value_success": "{value} restored successfully",
 		"delete_value_success": "{value} deleted successfully",
-		"add_new_button": "Create New"
+		"add_new_button": "Create New",
+		"submit": "Submit",
+		"cancel": "Cancel"
 	},
 	"question_builder": {
 		"edit_question_builder": "Edit Job Questionnaire",
