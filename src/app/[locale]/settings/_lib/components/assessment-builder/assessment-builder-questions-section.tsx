@@ -18,15 +18,10 @@ const AssessmentBuilderQuestionsSection: React.FC<IAssessmentBuilderQuestionsSec
 
 	return (
 		<Box>
+			<Box visibleFrom="md">
+				<KbBackWithTitle withBack withLocale title={t('questions')} route={ASSESSMENT_BUILDER_ROUTES.LIST} />
+			</Box>
 			<Stack>
-				<Box visibleFrom="md">
-					<KbBackWithTitle
-						withBack
-						withLocale
-						title={t('questions')}
-						route={ASSESSMENT_BUILDER_ROUTES.LIST}
-					/>
-				</Box>
 				<AssessmentBuilderCounterSection
 					value={questionsFields?.length || 1}
 					addNewQuestion={addNewQuestion}

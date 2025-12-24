@@ -99,7 +99,8 @@ export const getBasicDetailsSchemas = ({t}: {t: ITranslateFunction}): InputSchem
 		{
 			name: 'description',
 			inputType: INPUT_TYPE.TEXT_AREA,
-			label: t('description')
+			label: t('description'),
+			resize: 'vertical'
 		}
 	];
 };
