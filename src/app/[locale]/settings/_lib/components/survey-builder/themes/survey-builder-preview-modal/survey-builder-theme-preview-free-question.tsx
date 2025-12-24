@@ -20,7 +20,7 @@ export const SurveyBuilderThemePreviewFreeQuestion = ({
 
 	if (!criterion.display_name) {
 		return (
-			<Stack gap="xs">
+			<Stack gap="xs" className="criterion free_question">
 				<Flex align="center" gap="md" mb="xs">
 					<Text size="md">
 						{t('question')} {index + 1}-
@@ -42,7 +42,7 @@ export const SurveyBuilderThemePreviewFreeQuestion = ({
 	}
 
 	return (
-		<Stack gap="xs">
+		<Stack gap="xs" className="criterion free_question">
 			<Text size="sm" fw={500}>
 				{criterion.display_name}
 			</Text>

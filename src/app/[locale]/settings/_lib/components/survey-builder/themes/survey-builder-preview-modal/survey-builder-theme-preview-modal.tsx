@@ -1,9 +1,8 @@
 import React from 'react';
-import {Box, Text} from '@mantine/core';
+import {Box, Flex, Stack, Text} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {parseIsRadioFromTheme} from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
 import {ISurveyBuilderThemePreviewModalProps} from '@settings/_lib/models/survey-builder-themes.interface';
-import {Flex, Stack} from '@mantine/core';
 import {SurveyBuilderThemePreviewCategory} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-category';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderThemePreviewComments} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-preview-comments';

@@ -18,16 +18,16 @@ export const SurveyBuilderThemePreviewCategory = ({
 	const shouldShowMarkingCriteria = !isRadio && !isYesOrNoQuestion;
 
 	return (
-		<Stack gap="md">
+		<Stack gap="md" className="evaluation-category">
 			{/* Category Header */}
-			<Flex align="center" gap="md">
+			<Flex align="center" gap="md" className="evaluation-category-header">
 				<Flex align="center" justify="center">
 					<Text ta="center" size="24px" my="sm" fw={500}>
 						{category.name}
 					</Text>
 				</Flex>
 				{shouldShowMarkingCriteria && (
-					<Flex direction="row" gap="xs" justify="space-around" flex={1}>
+					<Flex direction="row" gap="xs" justify="space-around" flex={1} className="criteria-header">
 						{markingCriteria.map((criteria) => (
 							<Text key={criteria.value} size="md">
 								{criteria.name}

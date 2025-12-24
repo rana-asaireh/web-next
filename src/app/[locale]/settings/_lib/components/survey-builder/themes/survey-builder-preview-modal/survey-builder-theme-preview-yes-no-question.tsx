@@ -14,7 +14,7 @@ export const SurveyBuilderThemePreviewYesNoQuestion = ({
 	const GroupComponent = isRadio ? SurveyBuilderThemePreviewButtonsGroup : SurveyBuilderThemePreviewRadioGroup;
 
 	return (
-		<Stack gap="xs">
+		<Stack gap="xs" className="criterion yes_or_no_question">
 			{hasDisplayName && (
 				<Text size="lg" fw={500}>
 					{criterion.display_name}

@@ -6,7 +6,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 export const SurveyBuilderThemePreviewComments = ({title}: {title: string}): React.ReactElement => {
 	return (
 		<Stack gap="md">
-			<Text size="lg" fw={500}>
+			<Text size="lg" fw={500} className="section-head">
 				{title}
 			</Text>
 			<KbInputsRenderer

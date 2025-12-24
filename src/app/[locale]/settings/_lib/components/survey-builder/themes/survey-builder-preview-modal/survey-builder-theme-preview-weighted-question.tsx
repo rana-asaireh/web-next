@@ -15,7 +15,7 @@ export const SurveyBuilderThemePreviewWeightedQuestion = ({
 	const markingOptions = markingCriteria.map((mc) => mc.name);
 
 	return (
-		<Stack gap="xs">
+		<Stack gap="xs" className="criterion weighted_question">
 			{hasDisplayName && (
 				<Text size="lg" fw={500}>
 					{criterion.display_name}
