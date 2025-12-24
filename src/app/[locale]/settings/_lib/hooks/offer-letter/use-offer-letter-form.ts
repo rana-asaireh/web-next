@@ -10,6 +10,7 @@ import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	IOfferLetterFormValues,
+	IOfferLetterPayload,
 	IOffersLetterFormReturn,
 	IOffersLetterItem,
 	ISalaryScaleItem
@@ -45,29 +46,13 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 
 	const routingDocumentActions = ({id}: {id?: string}) => {
 		return {
-			create: async ({
-				name,
-				content,
-				salary_scale_units
-			}: {
-				name: string;
-				content: string;
-				salary_scale_units: string[];
-			}) => {
+			create: async ({name, content, salary_scale_units}: IOfferLetterPayload) => {
 				await kbFetch(OFFER_API_LINKS.OFFER_LETTERS_CREATE, {
 					method: 'POST',
 					payload: {name, content, salary_scale_units}
 				});
 			},
-			update: async ({
-				name,
-				content,
-				salary_scale_units
-			}: {
-				name: string;
-				content: string;
-				salary_scale_units: string[];
-			}) => {
+			update: async ({name, content, salary_scale_units}: IOfferLetterPayload) => {
 				await kbFetch(OFFER_API_LINKS.OFFER_LETTERS_UPDATE({id}), {
 					method: 'PUT',
 					payload: {name, content, salary_scale_units}
@@ -85,11 +70,14 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 			const salaryScaleUnits = salaryScaleData?.map((item) => values?.[item.name]).filter(Boolean) || [];
 			const actions = routingDocumentActions({id});
 			const actionType = isUpdateMode ? 'update' : 'create';
-			await actions[actionType]({
+			const payload = {
 				name,
-				content,
-				salary_scale_units: salaryScaleUnits
-			});
+				content
+			} as IOfferLetterPayload;
+			if (salaryScaleUnits?.length > 0) {
+				payload.salary_scale_units = salaryScaleUnits;
+			}
+			await actions[actionType]({...payload});
 
 			showSuccessToast({
 				message: t(isUpdateMode ? 'doc_updated_successfully' : 'doc_created_successfully')
@@ -117,6 +105,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 				route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST
 			})
 		);
+	const title = isUpdateMode ? t('edit_offer_letter_title') : t('create_offer_letter_title');
 
 	return {
 		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
@@ -127,6 +116,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 		submitLabel,
 		goBack,
 		salaryScaleData,
-		error
+		error,
+		title
 	};
 };

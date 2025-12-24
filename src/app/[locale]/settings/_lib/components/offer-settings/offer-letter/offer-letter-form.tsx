@@ -23,9 +23,13 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
 import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
-	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error} = useOfferLetterForm({id});
+	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error, title} = useOfferLetterForm({
+		id
+	});
 	const t = useTranslations('offer_letter');
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const mainOfferLetterInputsSchema = getOfferLetterFormSchema({t});
@@ -45,64 +49,72 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 			prepareFormData(defaultValues, local, '');
 			methods.reset(defaultValues);
 		}
+
+		return () => {
+			methods.reset({});
+		};
 	}, [selectedDoc, local]);
 
 	return (
-		<KbListPrimaryCard>
-			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
-					<SimpleGrid spacing="sm" verticalSpacing="lg">
-						<KbInputsRenderer inputSchema={nameInputSchema} />
-						<Flex gap={'md'} direction={'column'}>
-							<Typography>{t('list_of_variables')}</Typography>
-							<ScrollArea h="150px" type="auto" dir="horizontal" scrollbarSize="7px">
-								<Flex direction="row" wrap="wrap" gap="sm">
-									{variables?.map((name: string) => (
-										<KbCopy
-											key={name}
-											variable={`\${${name}}`}
-											align="center"
-											size="md"
-											radius={4}
-											mih={10}
-											bg="var(--mantine-border-light)"
-											c="misc.4"
-										/>
-									))}
-								</Flex>
-							</ScrollArea>
-						</Flex>
-						<Divider />
-						<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-							<SalaryScaleLevels />
+		<>
+			<KbBackWithTitle title={title} withBack withLocale route={OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST} />
+			<KbListPrimaryCard>
+				<FormProvider {...methods}>
+					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
+						<SimpleGrid spacing="sm" verticalSpacing="lg">
+							<KbInputsRenderer inputSchema={nameInputSchema} />
+							<Flex gap={'md'} direction={'column'}>
+								<Typography>{t('list_of_variables')}</Typography>
+								<ScrollArea h="150px" type="auto" dir="horizontal" scrollbarSize="7px">
+									<Flex direction="row" wrap="wrap" gap="sm">
+										{variables?.map((name: string) => (
+											<KbCopy
+												key={name}
+												variable={`\${${name}}`}
+												align="center"
+												size="md"
+												radius={4}
+												mih={10}
+												bg="var(--mantine-border-light)"
+												c="misc.4"
+												style={{direction: 'ltr'}}
+											/>
+										))}
+									</Flex>
+								</ScrollArea>
+							</Flex>
+							<Divider />
+							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
+								<SalaryScaleLevels />
+							</SimpleGrid>
+							<KbInputsRenderer inputSchema={contentInputSchema} />
 						</SimpleGrid>
-						<KbInputsRenderer inputSchema={contentInputSchema} />
-					</SimpleGrid>
-					<Group justify="flex-end" mt="md">
-						<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
-						<PreviewContentModalWrapper
-							disabled={!methods.formState.isValid}
-							closePreviewModalContent={closePreviewModalContent}
-							openPreviewModalContent={openPreviewModalContent}
-							isPreviewModalContentOpened={isPreviewModalContentOpened}
-						/>
-						<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
-							<KbButton
-								schema={getSubmitButtonSchema({
-									disabled: !methods.formState.isDirty,
-									submitLabel,
-									isSubmitLoading
-								})}
+						<Group justify="flex-end" mt="md">
+							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
+							<PreviewContentModalWrapper
+								disabled={!methods.formState.isValid}
+								closePreviewModalContent={closePreviewModalContent}
+								openPreviewModalContent={openPreviewModalContent}
+								isPreviewModalContentOpened={isPreviewModalContentOpened}
 							/>
-						</KbProtected>
-					</Group>
-					{error?.message && (
-						<KbError>
-							<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
-						</KbError>
-					)}
-				</form>
-			</FormProvider>
-		</KbListPrimaryCard>
+							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
+								<KbButton
+									schema={getSubmitButtonSchema({
+										disabled: !methods.formState.isDirty,
+										submitLabel,
+										isSubmitLoading
+									})}
+								/>
+							</KbProtected>
+						</Group>
+						{error?.message && (
+							<KbError>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
+							</KbError>
+						)}
+					</form>
+				</FormProvider>
+			</KbListPrimaryCard>
+		</>
 	);
 };

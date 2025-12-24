@@ -1361,5 +1361,29 @@
 		"doc_created_successfully": "تم اضافة مستند توجيه بنجاح",
 		"routing_docs_title_update": "تعديل مستندات التوجيه",
 		"routing_docs_title_create": "انشاء مستندات التوجيه"
+	},
+	"offer_letter": {
+		"created_on": "أُنشى في ",
+		"create_new": "إنشاء جديد",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"deleted_doc_success_body": "تم حذف {docName} بنجاح",
+		"preview": "معاينة",
+		"close": "إغلاق",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
+		"restored_doc_success_body": "تم استرجاع {docName} بنجاح",
+		"cancel": "إلغاء",
+		"submit": "إرسال",
+		"save": "حفظ",
+		"update": "تحديث",
+		"list_of_variables": "قائمة المتغيرات",
+		"name": "اسم خطاب العرض",
+		"enter": "ادخل",
+		"doc_updated_successfully": "تم تحديث خطاب العرض الجديد بنجاح.",
+		"doc_created_successfully": "تم إضافة خطاب العرض الجديد بنجاح.",
+		"select": "اختر",
+		"edit_offer_letter_title": "تعديل خطاب العرض",
+		"create_offer_letter_title": "انشاء خطاب عرض جديد"
 	}
 }
