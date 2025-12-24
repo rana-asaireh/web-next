@@ -1,11 +1,11 @@
 import {useEffect, useState} from 'react';
-import {FieldValues, useWatch} from 'react-hook-form';
+import {FieldValues} from 'react-hook-form';
 import {useDisclosure} from '@mantine/hooks';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {
 	getGrantedUsersEditSchema,
-	getGrantedUsersDelegationFromSchema,
-	getGrantedUsersDelegationToSchema
+	getGrantedUsersDelegationPeriodSchema,
+	getGrantedUsersValidationSchema
 } from '@users/_lib/utils/granted-users-schema';
 import {generateUserDelegationPayload, getGrantedUsersFormValues} from '@users/_lib/utils/granted-users-utils';
 import {useLocale, useTranslations} from 'next-intl';
@@ -36,105 +36,37 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 	// Get initial form values
 	const initialFormValues = getGrantedUsersFormValues(user);
 
-	// Build complete schema with all fields including dynamic date fields
-	// Build schema based on initial not_specified state
-	const buildCompleteSchema = () => {
-		const baseSchema = getGrantedUsersEditSchema({locale, t});
-		const delegationFromDate = initialFormValues.delegation_from as Date | undefined;
-		const notSpecified = initialFormValues.not_specified as boolean | undefined;
-
-		return [
-			...baseSchema,
-			getGrantedUsersDelegationFromSchema({
-				t,
-				locale,
-				delegationFromDate
-			}),
-			// Use initial not_specified state to determine if delegation_to should have validation
-			getGrantedUsersDelegationToSchema({
-				t,
-				locale,
-				delegationFromDate,
-				disabled: !!notSpecified // Based on initial state - UI disabled state is handled in the component
-			})
-		];
-	};
-
-	const completeSchema = buildCompleteSchema();
 	const baseGrantedUsersEditSchema = getGrantedUsersEditSchema({locale, t});
+	const initialDelegationFromDate = initialFormValues.delegation_from as Date | undefined;
+
+	const completeSchema = [
+		...baseGrantedUsersEditSchema,
+		getGrantedUsersDelegationPeriodSchema({
+			t,
+			locale,
+			delegationFromDate: initialDelegationFromDate
+		})
+	];
+	const grantedUsersSchema = getGrantedUsersValidationSchema(completeSchema);
 
 	const methods = useZodForm<FieldValues>({
-		inputSchema: completeSchema,
+		inputSchema: grantedUsersSchema,
 		validateDependencyFields: true,
-		defaultValues: initialFormValues
+		defaultValues: initialFormValues,
+		mode: 'onChange'
 	});
-
-	// Watch not_specified to dynamically update validation and field value
-	const notSpecified = useWatch({control: methods.control, name: 'not_specified'});
+	const notSpecified = methods.watch('not_specified');
 
 	useEffect(() => {
-		if (notSpecified === undefined) return;
-
 		if (notSpecified) {
-			// When not_specified becomes true, clear delegation_to value and errors
-			// Use resetField to properly reset the field to undefined and clear all state
-			methods.resetField('delegation_to', {
-				defaultValue: ''
-			});
-		} else {
-			// When not_specified becomes false, trigger validation to ensure required rule applies
-			methods.trigger('delegation_to', {shouldFocus: false});
+			methods.setValue('delegation_to', '');
 		}
 	}, [notSpecified]);
 
-	useEffect(() => {
-		if (!user?.granted_roles) {
-			return;
-		}
-
-		const formValues = getGrantedUsersFormValues(user);
-		methods.reset(formValues);
-	}, [isEditGrantedUsersModalOpened]);
-
 	const onSubmit = async (formData: FieldValues) => {
 		if (!user?._id) return;
-
-		// Ensure delegation_to is undefined when not_specified is true
-		if (formData.not_specified) {
-			methods.clearErrors('delegation_to');
-			formData.delegation_to = undefined;
-		}
-
-		// Manual validation for delegation_to when not_specified is false
-		// This handles cases where not_specified was toggled after modal opened
-		// The schema validation is static, so we need to check the current state
-		if (!formData.not_specified && !formData.delegation_to) {
-			// First mark field as touched so the error will be visible
-			methods.setValue('delegation_to', undefined, {
-				shouldValidate: false,
-				shouldTouch: true,
-				shouldDirty: false
-			});
-
-			// Then set error with proper message - this will display in the UI
-			methods.setError(
-				'delegation_to',
-				{
-					type: 'required',
-					message: t('core.required_validation')
-				},
-				{
-					shouldFocus: true
-				}
-			);
-
-			return;
-		}
-
 		setIsLoading(true);
-
 		resetErrors();
-
 		try {
 			await kbFetch<IAdminUserData>(ADMIN_USERS_APIS.UPDATE_USER_DELEGATION({userId: user._id}), {
 				method: 'PUT',
@@ -153,39 +85,18 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 		}
 	};
 
-	/**
-	 * Wraps handleSubmit to intercept validation errors for delegation_to when not_specified is true.
-	 * This allows the form to submit even when Zod validation fails for delegation_to,
-	 * since the static schema doesn't know about the dynamic not_specified state.
-	 */
-	const handlePreSubmit: typeof methods.handleSubmit = (onValid, onInvalid) => {
-		return methods.handleSubmit(onValid, (errors) => {
-			// On validation error, check if delegation_to error should be ignored
-			// This happens when not_specified is true but Zod schema still has required rule
-			const currentNotSpecified = methods.getValues('not_specified');
-			if (currentNotSpecified && errors.delegation_to) {
-				// Clear the error and manually call onSubmit with current form data
-				// This bypasses Zod validation since we know not_specified is true
-				methods.clearErrors('delegation_to');
-				if (!isLoading && onValid) {
-					onValid(methods.getValues());
-				}
-			} else if (onInvalid) {
-				onInvalid(errors);
-			}
-		});
+	const onCloseGrantedUserModal = () => {
+		methods.reset();
+		closeEditGrantedUsersModal();
 	};
 
 	return {
 		isEditGrantedUsersModalOpened,
 		openEditGrantedUsersModal,
-		closeEditGrantedUsersModal,
-		methods: {
-			...methods,
-			handleSubmit: handlePreSubmit
-		},
+		closeEditGrantedUsersModal: onCloseGrantedUserModal,
+		methods,
 		onSubmit,
 		isLoading,
-		baseGrantedUsersEditSchema
+		grantedUsersSchema
 	};
 };
