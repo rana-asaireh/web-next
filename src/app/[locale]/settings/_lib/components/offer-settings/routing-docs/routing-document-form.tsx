@@ -38,16 +38,10 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
-	useEffect(() => {
-		if (selectedDoc) {
-			prepareFormData(selectedDoc, local, '');
-			methods.reset(selectedDoc);
-			methods.clearErrors();
-		}
 
-		return () => {
-			methods.reset({name: '', content: ''});
-		};
+	useEffect(() => {
+		prepareFormData(selectedDoc || {}, local, '');
+		methods.reset(selectedDoc);
 	}, [selectedDoc, methods, local]);
 
 	return (
