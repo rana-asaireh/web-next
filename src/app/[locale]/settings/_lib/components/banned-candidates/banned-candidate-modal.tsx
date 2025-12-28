@@ -13,8 +13,10 @@ export const BannedCandidateModal = ({
 	closeModal,
 	initialValues
 }: IBannedCandidateModalProps): React.ReactElement => {
-	const {methods, inputSchema, title, isSubmitting, submitLabel, onSubmit} =
-		useBannedCandidateForm({initialValues, closeModal});
+	const {methods, inputSchema, title, isSubmitting, submitLabel, onSubmit} = useBannedCandidateForm({
+		initialValues,
+		closeModal
+	});
 
 	return (
 		<KbModal

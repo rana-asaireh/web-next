@@ -16,11 +16,7 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 
 	const initialFilter = searchParams.get('filter') || 'active';
 
-	const {
-		visaManagementListData,
-		isLoadingVisaManagementList,
-		visaManagementListError
-	} = useVisaManagementList({
+	const {visaManagementListData, isLoadingVisaManagementList, visaManagementListError} = useVisaManagementList({
 		defaultStatus: initialFilter
 	});
 
@@ -31,11 +27,7 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 	return (
 		<Stack>
 			<KbPrimaryListLayout
-				headerSecondaryChildren={
-					<VisaManagementHeaderButtons
-						onClickAddButton={navigateToCreate}
-					/>
-				}
+				headerSecondaryChildren={<VisaManagementHeaderButtons onClickAddButton={navigateToCreate} />}
 				error={visaManagementListError}
 				isLoading={isLoadingVisaManagementList}
 				page={page}
@@ -45,9 +37,7 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 				numberOfRightActions={3}
 				searchCustomConfigs={{customSearchKey: 'visa_number'}}
 			>
-				<VisaManagementList
-					visaManagementListData={visaManagementListData}
-				/>
+				<VisaManagementList visaManagementListData={visaManagementListData} />
 			</KbPrimaryListLayout>
 		</Stack>
 	);

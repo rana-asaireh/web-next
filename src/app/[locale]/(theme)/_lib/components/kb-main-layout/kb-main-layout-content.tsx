@@ -4,16 +4,9 @@ import React from 'react';
 import {Box, Card, Flex} from '@mantine/core';
 import KbSubSideNavigationLinks from './kb-sub-side-navigation-links/kb-sub-side-navigation-links';
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
-import {
-	HEADER_HEIGHT,
-	MAIN_CONTENT_PADDING,
-	MAIN_SIDE_NAV_DEFAULT_HEIGHT
-} from '@theme/_lib/constants/theme.constant';
+import {HEADER_HEIGHT, MAIN_CONTENT_PADDING, MAIN_SIDE_NAV_DEFAULT_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
-const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({
-	children,
-	subItems
-}) => {
+const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	return (
 		<>
 			{subItems?.length ? (

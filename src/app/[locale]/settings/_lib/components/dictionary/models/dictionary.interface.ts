@@ -1,9 +1,5 @@
 import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbTableBodyRow,
-	IKbListCardItem
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbTableBodyRow, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 
@@ -62,10 +58,6 @@ export interface IUseDictionary {
 		id: string;
 		closeDeleteDictionaryModal: () => void;
 	}) => Promise<void>;
-	getDictionaryTableBodyData: ({
-		data
-	}: {
-		data: IDictionary[];
-	}) => IKbTableBodyRow;
+	getDictionaryTableBodyData: ({data}: {data: IDictionary[]}) => IKbTableBodyRow;
 	syncTranslation: () => Promise<void>;
 }

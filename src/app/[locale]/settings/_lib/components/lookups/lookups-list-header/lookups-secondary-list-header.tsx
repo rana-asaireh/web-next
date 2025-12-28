@@ -38,13 +38,7 @@ const LookupsSecondaryListHeader = ({
 				)}
 			</Flex>
 
-			<Flex
-				gap="sm"
-				align="center"
-				justify="space-between"
-				wrap={{base: 'wrap', xs: 'nowrap'}}
-				flex="1 1 auto"
-			>
+			<Flex gap="sm" align="center" justify="space-between" wrap={{base: 'wrap', xs: 'nowrap'}} flex="1 1 auto">
 				<Box w={{base: '100%'}} maw={{lg: '500px'}} flex="1 1 auto">
 					<KbTopSearchPrimaryInput
 						customConfigs={{
@@ -56,10 +50,7 @@ const LookupsSecondaryListHeader = ({
 						}}
 					/>
 				</Box>
-				<DropdownStatusSearch
-					revalidateApiKey={revalidateApiKey}
-					name={customStatusKey}
-				/>
+				<DropdownStatusSearch revalidateApiKey={revalidateApiKey} name={customStatusKey || 'record_status'} />
 			</Flex>
 		</Stack>
 	);

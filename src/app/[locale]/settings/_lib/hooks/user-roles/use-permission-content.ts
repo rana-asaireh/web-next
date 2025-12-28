@@ -52,9 +52,7 @@ export const usePermissionContent = ({
 	 * Returns true if every id in `groupPermissionIds` exists in `selectedPermissions`.
 	 */
 	const checkIsAllSelected = (groupPermissionIds: string[]) => {
-		return groupPermissionIds.every(
-			(id: string) => selectedPermissions?.includes(id) ?? false
-		);
+		return groupPermissionIds.every((id: string) => selectedPermissions?.includes(id) ?? false);
 	};
 
 	/**
@@ -72,9 +70,7 @@ export const usePermissionContent = ({
 		const currentSelected = new Set(selectedPermissions ?? []);
 
 		if (isAllSelected) {
-			groupPermissionIds.forEach((id: string) =>
-				currentSelected.delete(id)
-			);
+			groupPermissionIds.forEach((id: string) => currentSelected.delete(id));
 		} else {
 			groupPermissionIds.forEach((id: string) => currentSelected.add(id));
 		}
@@ -85,20 +81,16 @@ export const usePermissionContent = ({
 	/**
 	 * Maps raw permission entries into `IGroupViewModel` with toggle handlers.
 	 */
-	const mapEntriesToGroups = (
-		entries: Array<[string, IPermission[]]>
-	): IGroupViewModel[] => {
+	const mapEntriesToGroups = (entries: Array<[string, IPermission[]]>): IGroupViewModel[] => {
 		return entries.map(([groupName, perms]) => {
-			const groupPermissionIds =
-				perms.map((permission) => permission._id) || [];
+			const groupPermissionIds = perms.map((permission) => permission._id) || [];
 			const isAllSelected = checkIsAllSelected(groupPermissionIds);
 
 			return {
 				groupName,
 				perms,
 				isAllSelected,
-				onToggleGroup: () =>
-					onToggleGroup({groupPermissionIds, isAllSelected})
+				onToggleGroup: () => onToggleGroup({groupPermissionIds, isAllSelected})
 			};
 		});
 	};
@@ -107,9 +99,7 @@ export const usePermissionContent = ({
 	 * Produces the permission groups (with toggle handlers) for a given category.
 	 */
 	const getGroupsForCategory = (categoryKey: string): IGroupViewModel[] => {
-		const entries = Object.entries(
-			getGroupedPermissions[categoryKey] || {}
-		) as Array<[string, IPermission[]]>;
+		const entries = Object.entries(getGroupedPermissions[categoryKey] || {}) as Array<[string, IPermission[]]>;
 
 		return mapEntriesToGroups(entries);
 	};

@@ -22,9 +22,7 @@ export const AdminAccessRequestsCardAction = ({
 	return (
 		<Flex gap="xs" justify="end">
 			{isPending ? (
-				<KbProtected
-					{...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}
-				>
+				<KbProtected {...ADMIN_SETTINGS_PERMISSIONS.canEditAccessRequestStatusItem()}>
 					<Flex gap="sm">
 						<Box>
 							<KbButton
@@ -62,7 +60,7 @@ export const AdminAccessRequestsCardAction = ({
 				</KbProtected>
 			) : (
 				<Tooltip label={reason} disabled={!reason}>
-					<Typography c={accessRequestStatus[accessStatus]} fw={500}>
+					<Typography c={accessRequestStatus[accessStatus]} fw="bold">
 						{t(accessStatus)}
 					</Typography>
 				</Tooltip>

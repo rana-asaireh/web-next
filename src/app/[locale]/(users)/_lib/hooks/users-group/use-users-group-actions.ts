@@ -72,13 +72,7 @@ export const useUserGroupActions = ({
 		};
 	};
 
-	const onSubmit = async ({
-		formValue,
-		actionType
-	}: {
-		formValue: FieldValues;
-		actionType: ActionsType;
-	}) => {
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
 		setIsSubmittingUserGroup(true);
 		try {
 			const actions = usersGroupActions();
@@ -92,9 +86,7 @@ export const useUserGroupActions = ({
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [
-					USERS_GROUP_APIS.GET_USERS_GROUP({queryString})
-				]
+				keysToRevalidate: [USERS_GROUP_APIS.GET_USERS_GROUP({queryString})]
 			});
 			// optional because on edit/delete theres inner modal in webcore
 			closeModal?.();
@@ -105,13 +97,7 @@ export const useUserGroupActions = ({
 		}
 	};
 
-	const getSuccessMessage = ({
-		actionType,
-		groupName
-	}: {
-		actionType: ActionsType;
-		groupName: string;
-	}): string => {
+	const getSuccessMessage = ({actionType, groupName}: {actionType: ActionsType; groupName: string}): string => {
 		switch (actionType) {
 			case 'create':
 				return t('users_group_created_successfully', {groupName});

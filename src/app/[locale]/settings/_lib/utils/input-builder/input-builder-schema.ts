@@ -29,6 +29,7 @@ export const getInputTypeDropdownSchema = ({
 		label: t('input_type'),
 		name: getPrefixedFieldName('type', fieldNamePrefix),
 		searchable: false,
+		clearable: false,
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		options: () => defaultOptions
@@ -42,11 +43,7 @@ export const getInputTypeDropdownSchema = ({
  * @param {ITranslateFunction} params.t - The translation function for UI labels.
  * @returns {InputSchema} An `InputSchema` configured as a composite field for managing a choices list.
  */
-export const getChoicesListSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getChoicesListSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.COMPOSITE,
 		name: 'options',
@@ -233,10 +230,7 @@ export const getSliderInputSchema = ({
 }): InputSchema => {
 	return {
 		label: t('length_min_max'),
-		name: getPrefixedFieldName(
-			'validations.lengthMinMaxSlider',
-			fieldNamePrefix
-		),
+		name: getPrefixedFieldName('validations.lengthMinMaxSlider', fieldNamePrefix),
 		inputType: INPUT_TYPE.RANGE_SLIDER,
 		showRangeNumberInput: true,
 		max: 1000

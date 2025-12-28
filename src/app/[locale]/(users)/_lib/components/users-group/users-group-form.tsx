@@ -5,11 +5,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Grid, GridCol} from '@mantine/core';
 import {ReactNode} from 'react';
 
-export const UserGroupForm = ({
-	methods
-}: {
-	methods: UseFormReturn<FieldValues>;
-}): ReactNode => {
+export const UserGroupForm = ({methods}: {methods: UseFormReturn<FieldValues>}): ReactNode => {
 	const t = useTranslations();
 	const locale = useLocale();
 	const userGroupsSchema = getUsersGroupInputSchema({
