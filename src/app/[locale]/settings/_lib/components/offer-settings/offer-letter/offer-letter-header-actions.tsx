@@ -27,13 +27,7 @@ export const OfferLetterHeaderActions = ({
 				<DropdownStatusSearch revalidateApiKey={OFFER_API_LINKS.OFFER_LETTERS_LIST} name="status" />
 			</Box>
 			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
-				<Box
-					w={{
-						base: '100%',
-						sm: '50%',
-						md: 166
-					}}
-				>
+				<Box>
 					<KbButton
 						onClick={onClickCreateButton}
 						schema={{
