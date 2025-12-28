@@ -7,7 +7,8 @@ import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/sur
 
 export const SurveyBuilderThemePreviewYesNoQuestion = ({
 	criterion,
-	isRadio
+	isRadio,
+	isPreviewMode
 }: ISurveyBuilderThemePreviewQuestionProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const hasDisplayName = Boolean(criterion.display_name);
@@ -20,7 +21,7 @@ export const SurveyBuilderThemePreviewYesNoQuestion = ({
 					{criterion.display_name}
 				</Text>
 			)}
-			<GroupComponent options={[t('yes'), t('no')]} />
+			<GroupComponent options={[t('yes'), t('no')]} isPreviewMode={isPreviewMode} />
 		</Stack>
 	);
 };

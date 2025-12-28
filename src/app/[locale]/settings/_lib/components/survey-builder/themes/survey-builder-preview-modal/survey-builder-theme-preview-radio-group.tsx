@@ -2,11 +2,12 @@ import React from 'react';
 import {Box} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {ISurveyBuilderThemePreviewRadioGroupProps} from '@settings/_lib/models/survey-builder-themes.interface';
+import {ISurveyBuilderThemePreviewOptionsProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewRadioGroup = ({
-	options
-}: ISurveyBuilderThemePreviewRadioGroupProps): React.ReactElement => {
+	options,
+	isPreviewMode
+}: ISurveyBuilderThemePreviewOptionsProps): React.ReactElement => {
 	return (
 		<Box className="criteria-input">
 			<KbInputsRenderer
@@ -18,7 +19,7 @@ export const SurveyBuilderThemePreviewRadioGroup = ({
 						value: option,
 						label: option
 					})),
-					disabled: true,
+					disabled: isPreviewMode,
 					size: 'sm',
 					direction: 'row'
 				}}

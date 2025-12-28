@@ -1,59 +1,57 @@
-import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
-import {kbFetch, printDomElement} from '@bloovo/web-core/utils';
+import {printDomElement} from '@bloovo/web-core/utils';
+import {
+	ISurveyBuilderTheme,
+	ISurveyBuilderThemePreviewCategory,
+	ISurveyBuilderThemePreviewMarkingCriterion
+} from '@settings/_lib/models/survey-builder-themes.interface';
+import {kbFetch} from '@bloovo/web-core/utils';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	generatePreviewLayoutCategories,
 	generatePreviewLayoutMarkingCriteria
 } from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
-import {
-	ISurveyBuilderActiveLayout,
-	ISurveyBuilderThemePreviewCategory,
-	ISurveyBuilderThemePreviewMarkingCriterion
-} from '@settings/_lib/models/survey-builder-themes.interface';
 
+const categories = generatePreviewLayoutCategories();
+const markingCriteria = generatePreviewLayoutMarkingCriteria();
 export const useSurveyBuilderThemeModal = (): {
 	isPreviewModalOpen: boolean;
 	openPreviewModal: () => void;
 	closePreviewModal: () => void;
-	activeLayout?: ISurveyBuilderActiveLayout;
-	isLoadingLayout: boolean;
+	handlePrint: (element: HTMLElement | null) => void;
+	setThemeAsActive: ({surveyBuilderTheme}: {surveyBuilderTheme: ISurveyBuilderTheme}) => Promise<void>;
 	categories: ISurveyBuilderThemePreviewCategory[];
 	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
-	fetchActiveLayout: () => Promise<void>;
-	handlePrint: (element: HTMLElement | null) => void;
 } => {
 	const [isPreviewModalOpen, {open: openPreviewModal, close: closePreviewModal}] = useDisclosure(false);
-	const [activeLayout, setActiveLayout] = React.useState<ISurveyBuilderActiveLayout | undefined>(undefined);
-	const [isLoadingLayout, setIsLoadingLayout] = React.useState(false);
-	const categories = generatePreviewLayoutCategories();
-	const markingCriteria = generatePreviewLayoutMarkingCriteria();
-	const fetchActiveLayout = async () => {
-		setIsLoadingLayout(true);
-		try {
-			const layout = await kbFetch<ISurveyBuilderActiveLayout>(SURVEY_BUILDER_API_LINKS.GET_ACTIVE_LAYOUT);
-			setActiveLayout(layout);
-		} finally {
-			setIsLoadingLayout(false);
-		}
-	};
 
 	const handlePrint = (element: HTMLElement | null) => {
 		printDomElement({
-			element,
-			bodyPrintClassName: 'bg-white'
+			element
 		});
+	};
+
+	const setThemeAsActive = async ({surveyBuilderTheme}: {surveyBuilderTheme: ISurveyBuilderTheme}) => {
+		const {_id, active} = surveyBuilderTheme;
+		if (active) return;
+		await kbFetch(SURVEY_BUILDER_API_LINKS.SET_THEME_AS_ACTIVE(_id), {
+			method: 'PUT',
+			payload: {
+				...surveyBuilderTheme,
+				active: true
+			}
+		});
+		await revalidateByBaseApiKeys({keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_THEMES]});
 	};
 
 	return {
 		isPreviewModalOpen,
 		openPreviewModal,
 		closePreviewModal,
-		activeLayout,
-		isLoadingLayout,
+		handlePrint,
+		setThemeAsActive,
 		categories,
-		markingCriteria,
-		fetchActiveLayout,
-		handlePrint
+		markingCriteria
 	};
 };

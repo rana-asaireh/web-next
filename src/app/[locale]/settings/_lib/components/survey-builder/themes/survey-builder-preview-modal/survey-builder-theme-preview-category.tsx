@@ -9,7 +9,8 @@ import {SURVEY_QUESTION_TYPES} from '@settings/_lib/utils/survey-builder/theme/s
 
 export const SurveyBuilderThemePreviewCategory = ({
 	category,
-	isRadio
+	isRadio,
+	isPreviewMode
 }: ISurveyBuilderThemePreviewCategoryProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const {markingCriteria} = useSurveyBuilderThemeModal();
@@ -29,7 +30,7 @@ export const SurveyBuilderThemePreviewCategory = ({
 				{shouldShowMarkingCriteria && (
 					<Flex direction="row" gap="xs" justify="space-around" flex={1} className="criteria-header">
 						{markingCriteria.map((criteria) => (
-							<Text key={criteria.value} size="md">
+							<Text key={criteria.name} size="md">
 								{criteria.name}
 							</Text>
 						))}
@@ -46,10 +47,11 @@ export const SurveyBuilderThemePreviewCategory = ({
 						markingCriteria={markingCriteria}
 						isRadio={isRadio}
 						index={criterionIndex}
+						isPreviewMode={isPreviewMode}
 					/>
 				))}
 			</Stack>
-			<SurveyBuilderThemePreviewComments title={t('comments')} />
+			<SurveyBuilderThemePreviewComments title={t('comments')} isPreviewMode={isPreviewMode} />
 
 			<Divider />
 		</Stack>

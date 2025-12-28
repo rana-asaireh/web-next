@@ -9,7 +9,8 @@ export const SurveyBuilderThemePreviewQuestion = ({
 	criterion,
 	isRadio,
 	index,
-	markingCriteria
+	markingCriteria,
+	isPreviewMode
 }: ISurveyBuilderThemePreviewQuestionProps): React.ReactElement | null => {
 	switch (criterion.type) {
 		case SURVEY_QUESTION_TYPES.FREE_QUESTION:
@@ -19,6 +20,7 @@ export const SurveyBuilderThemePreviewQuestion = ({
 					isRadio={isRadio}
 					index={index}
 					markingCriteria={markingCriteria}
+					isPreviewMode={isPreviewMode}
 				/>
 			);
 
@@ -29,6 +31,7 @@ export const SurveyBuilderThemePreviewQuestion = ({
 					isRadio={isRadio}
 					index={index}
 					markingCriteria={markingCriteria}
+					isPreviewMode={isPreviewMode}
 				/>
 			);
 
@@ -39,6 +42,7 @@ export const SurveyBuilderThemePreviewQuestion = ({
 					isRadio={isRadio}
 					index={index}
 					markingCriteria={markingCriteria}
+					isPreviewMode={isPreviewMode}
 				/>
 			);
 

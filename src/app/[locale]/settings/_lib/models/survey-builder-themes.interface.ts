@@ -1,5 +1,7 @@
 import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
 import {IElasticResponse} from '@bloovo/web-core/ui';
+import {UseFormReturn} from 'react-hook-form';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export interface ISurveyBuilderTheme {
 	active: boolean;
@@ -11,6 +13,7 @@ export interface ISurveyBuilderTheme {
 	updated_at: string;
 	updated_by: IUpdatedBy;
 	_id: string;
+	is_radio: boolean;
 }
 
 export interface ISurveyBuilderThemeList extends IElasticResponse {
@@ -21,11 +24,13 @@ export interface ISurveyBuilderThemePreviewModalProps {
 	opened: boolean;
 	onClose: () => void;
 	themeContent: string;
+	isRadio: boolean;
 }
 
 export interface ISurveyBuilderThemePreviewCategoryProps {
 	category: ISurveyBuilderThemePreviewCategory;
 	isRadio: boolean;
+	isPreviewMode?: boolean;
 }
 
 export interface ISurveyBuilderThemePreviewQuestionProps {
@@ -39,15 +44,14 @@ export interface ISurveyBuilderThemePreviewQuestionProps {
 	isRadio: boolean;
 	index: number;
 	buttonOptions?: string[];
+	isPreviewMode?: boolean;
 }
 
-export interface ISurveyBuilderThemePreviewButtonGroupProps {
+export interface ISurveyBuilderThemePreviewOptionsProps {
 	options: string[];
+	isPreviewMode?: boolean;
 }
 
-export interface ISurveyBuilderThemePreviewRadioGroupProps {
-	options: string[];
-}
 export interface ISurveyBuilderThemePreviewCategory {
 	_id: string;
 	name: string;
@@ -63,10 +67,27 @@ export interface ISurveyBuilderThemePreviewCategory {
 
 export interface ISurveyBuilderThemePreviewMarkingCriterion {
 	name: string;
-	value: number;
 }
 
 export interface ISurveyBuilderActiveLayout {
 	_id: string;
+	name: string;
 	content: string;
+	active: boolean;
+	variables: string[];
+	deleted: boolean;
+	created_at: string;
+	updated_at: string;
+	created_by: ICreatedBy;
+	updated_by: IUpdatedBy;
+}
+
+export interface ISurveyBuilderThemeFormProps {
+	methods: UseFormReturn;
+	themeContent: string;
+	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
+	categories: ISurveyBuilderThemePreviewCategory[];
+	isRadio: boolean;
+	t: ITranslateFunction;
+	isPreviewMode?: boolean;
 }

@@ -90,38 +90,13 @@ export const generatePreviewLayoutCategories = (): ISurveyBuilderThemePreviewCat
 export const generatePreviewLayoutMarkingCriteria = (): ISurveyBuilderThemePreviewMarkingCriterion[] => {
 	return [
 		{
-			name: 'Low',
-			value: 1
+			name: 'Low'
 		},
 		{
-			name: 'Mid',
-			value: 2
+			name: 'Mid'
 		},
 		{
-			name: 'Hight',
-			value: 3
+			name: 'Hight'
 		}
 	];
-};
-
-/**
- * Parses the `isRadio` variable from theme content.
- * Based on Angular implementation: checks for `isRadio [true|false]` pattern in theme CSS.
- * When `isRadio` is true, questions render as button-style radios.
- * When `isRadio` is false, questions render as normal radio buttons.
- *
- * @param themeContent - The CSS theme content string
- * @returns boolean indicating whether to use button-style radios (true) or normal radios (false). Defaults to true.
- */
-export const parseIsRadioFromTheme = (themeContent: string): boolean => {
-	if (!themeContent) {
-		return true; // Default to button-style radios
-	}
-	// Match pattern: isRadio true or isRadio false
-	const isRadioMatch = themeContent.match(/isRadio\s+(true|false)/i);
-	if (isRadioMatch && isRadioMatch.length > 1) {
-		return isRadioMatch[1].toLowerCase() === 'true';
-	}
-
-	return true; // Default to button-style radios if not found
 };

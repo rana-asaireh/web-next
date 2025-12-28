@@ -11,7 +11,8 @@ export const SurveyBuilderThemePreviewFreeQuestion = ({
 	criterion,
 	isRadio,
 	index,
-	markingCriteria
+	markingCriteria,
+	isPreviewMode
 }: ISurveyBuilderThemePreviewQuestionProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const hasMarkingCriteria = markingCriteria.length > 0;
@@ -31,12 +32,12 @@ export const SurveyBuilderThemePreviewFreeQuestion = ({
 								inputType: INPUT_TYPE.TEXT,
 								name: 'question',
 								size: 'md',
-								disabled: true
+								disabled: isPreviewMode
 							}}
 						/>
 					</Box>
 				</Flex>
-				{hasMarkingCriteria && <GroupComponent options={markingOptions} />}
+				{hasMarkingCriteria && <GroupComponent options={markingOptions} isPreviewMode={isPreviewMode} />}
 			</Stack>
 		);
 	}

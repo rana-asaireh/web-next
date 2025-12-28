@@ -7,7 +7,8 @@ import {ISurveyBuilderThemePreviewQuestionProps} from '@settings/_lib/models/sur
 export const SurveyBuilderThemePreviewWeightedQuestion = ({
 	criterion,
 	isRadio,
-	markingCriteria
+	markingCriteria,
+	isPreviewMode
 }: ISurveyBuilderThemePreviewQuestionProps): React.ReactElement => {
 	const hasDisplayName = Boolean(criterion.display_name);
 	const hasMarkingCriteria = markingCriteria.length > 0;
@@ -21,7 +22,7 @@ export const SurveyBuilderThemePreviewWeightedQuestion = ({
 					{criterion.display_name}
 				</Text>
 			)}
-			{hasMarkingCriteria && <GroupComponent options={markingOptions} />}
+			{hasMarkingCriteria && <GroupComponent options={markingOptions} isPreviewMode={isPreviewMode} />}
 		</Stack>
 	);
 };

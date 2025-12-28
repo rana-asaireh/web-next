@@ -11,10 +11,10 @@ import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/se
 export const isAllowedToAccessSurveyBuilderThemeList = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
+	const {requiredPermissions = []} = SETTINGS_SURVEY_BUILDER_PERMISSIONS.canViewSurveyBuilderThemeList();
 
 	return hasPermissions({
-		requiredPermissions:
-			SETTINGS_SURVEY_BUILDER_PERMISSIONS.canViewSurveyBuilderThemeList().requiredPermissions ?? [],
+		requiredPermissions,
 		userPermissions: permissions
 	});
 };

@@ -1,11 +1,11 @@
 import React, {useState} from 'react';
 import {Box} from '@mantine/core';
 import {KbRadio} from '@bloovo/web-core/inputs';
-import {ISurveyBuilderThemePreviewButtonGroupProps} from '@settings/_lib/models/survey-builder-themes.interface';
+import {ISurveyBuilderThemePreviewOptionsProps} from '@settings/_lib/models/survey-builder-themes.interface';
 
 export const SurveyBuilderThemePreviewButtonsGroup = ({
 	options
-}: ISurveyBuilderThemePreviewButtonGroupProps): React.ReactElement => {
+}: ISurveyBuilderThemePreviewOptionsProps): React.ReactElement => {
 	const [selectedOption, setSelectedOption] = useState<{value: string}>({
 		value: ''
 	});
