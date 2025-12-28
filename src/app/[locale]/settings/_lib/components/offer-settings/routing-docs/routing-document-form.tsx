@@ -76,7 +76,7 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 								openPreviewModalContent={openPreviewModalContent}
 								isPreviewModalContentOpened={isPreviewModalContentOpened}
 							/>
-							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()}>
 								<KbButton
 									schema={getSubmitButtonSchema({
 										disabled: !methods.formState.isDirty,
