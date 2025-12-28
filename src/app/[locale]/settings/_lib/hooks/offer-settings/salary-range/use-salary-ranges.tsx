@@ -88,11 +88,11 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 									positionSalaryRange={positionSalaryRange}
 								/>
 							) : header.key === 'range' ? (
-								<KbTruncatedText textSchema={{w: 300}} tooltipText={range}>
+								<KbTruncatedText textSchema={{w: '40%'}} tooltipText={range}>
 									{range}
 								</KbTruncatedText>
 							) : (
-								<KbTruncatedText textSchema={{w: range ?? 150}} tooltipText={translatedUnit}>
+								<KbTruncatedText textSchema={{w: range ?? '20%'}} tooltipText={translatedUnit}>
 									{translatedUnit}
 								</KbTruncatedText>
 							)

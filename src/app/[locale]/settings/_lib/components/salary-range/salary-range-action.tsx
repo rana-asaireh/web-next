@@ -13,7 +13,7 @@ export const SalaryRangeAction = ({
 	positionSalaryRange
 }: ISalaryRangeActions): React.ReactElement => {
 	return (
-		<Flex gap="sm">
+		<Flex gap="sm" w="100%" justify="end">
 			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangeSettings()}>
 				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}
