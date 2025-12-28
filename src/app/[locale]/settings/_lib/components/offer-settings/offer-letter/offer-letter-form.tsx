@@ -8,10 +8,8 @@ import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {prepareFormData} from '@bloovo/web-core/utils';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useOfferLetterForm} from '@settings/_lib/hooks/offer-letter/use-offer-letter-form';
 import {
 	getBackButtonSchema,
@@ -31,7 +29,6 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		id
 	});
 	const t = useTranslations('offer_letter');
-	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const mainOfferLetterInputsSchema = getOfferLetterFormSchema({t});
 	const nameInputSchema = mainOfferLetterInputsSchema[0];
 	const contentInputSchema = mainOfferLetterInputsSchema[1];
@@ -40,20 +37,19 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		useDisclosure(false);
 
 	useEffect(() => {
-		if (selectedDoc) {
+		if (selectedDoc && id) {
 			const defaultValues = {
 				name: selectedDoc.name,
 				content: selectedDoc.content,
 				...Object.fromEntries(selectedDoc.salary_scale_units.map((unit) => [unit.level.name, unit._id]))
 			};
-			prepareFormData(defaultValues, local, '');
 			methods.reset(defaultValues);
 		}
 
 		return () => {
 			methods.reset({});
 		};
-	}, [selectedDoc, local]);
+	}, [selectedDoc, id]);
 
 	return (
 		<>
