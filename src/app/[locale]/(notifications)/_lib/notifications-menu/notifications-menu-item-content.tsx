@@ -1,6 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Box} from '@mantine/core';
-import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
+import {KbSafeHtml, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
@@ -23,18 +22,14 @@ const NotificationsMenuItemContent = ({
 				closeIcon: true,
 				type: MODAL_TYPE.INFO as TypeModal,
 				size: 'lg',
-				footer: () => (
-					<KbModalFooter
-						onCloseModal={closeNotificationModalContent}
-					/>
-				)
+				footer: () => <KbModalFooter onCloseModal={closeNotificationModalContent} />
 			}}
 			onCloseModal={closeNotificationModalContent}
 			opened={isNotificationModalContentOpened}
 			setOpened={closeNotificationModalContent}
 			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
-			<Box dangerouslySetInnerHTML={{__html: notification_content}}></Box>
+			<KbSafeHtml html={notification_content} />
 		</KbModal>
 	);
 };
