@@ -5,32 +5,18 @@ import {Stack} from '@mantine/core';
 import {useDebouncedCallback} from '@mantine/hooks';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {DEBOUNCE_TIME_VALUE} from '@bloovo/web-core/constants';
-import {
-	getMinMaxLengthSchema,
-	getSliderInputSchema
-} from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {getMinMaxLengthSchema, getSliderInputSchema} from '@settings/_lib/utils/input-builder/input-builder-schema';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
 import {IInputBuilderBaseComponentProps} from '@settings/_lib/models/input-builder/input-builder.interface';
 
-const InputBuilderValidationLengthMinMax = ({
-	fieldNamePrefix
-}: IInputBuilderBaseComponentProps): ReactNode => {
+const InputBuilderValidationLengthMinMax = ({fieldNamePrefix}: IInputBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {control, setValue} = useFormContext();
 	const lengthMinMaxSchema = getMinMaxLengthSchema({t, fieldNamePrefix});
 	const sliderSchema = getSliderInputSchema({t, fieldNamePrefix});
-	const minInputName = getPrefixedFieldName(
-		'validations.min',
-		fieldNamePrefix
-	);
-	const maxInputName = getPrefixedFieldName(
-		'validations.max',
-		fieldNamePrefix
-	);
-	const minMaxSliderInputName = getPrefixedFieldName(
-		'validations.lengthMinMaxSlider',
-		fieldNamePrefix
-	);
+	const minInputName = getPrefixedFieldName('validations.min', fieldNamePrefix);
+	const maxInputName = getPrefixedFieldName('validations.max', fieldNamePrefix);
+	const minMaxSliderInputName = getPrefixedFieldName('validations.lengthMinMaxSlider', fieldNamePrefix);
 	const lengthMinMax = useWatch({control, name: lengthMinMaxSchema.name});
 	const lengthMinMaxSlider = useWatch({
 		control,

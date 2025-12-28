@@ -16,8 +16,7 @@ const JobVacancyRequisitionCard = ({
 	const t = useTranslations('job_vacancy_requisition');
 	const {translationKey, jobVacancyRequisitionType} = item;
 	const isOrgStructureJobVacancyRequisition =
-		jobVacancyRequisitionType ===
-		REQUISITION_SETTINGS_STRUCTURE_TYPE[0].jobVacancyRequisitionType;
+		jobVacancyRequisitionType === REQUISITION_SETTINGS_STRUCTURE_TYPE[0].jobVacancyRequisitionType;
 	const {isOrgStructure} = useJobVacancyRequisitionApprovers();
 	const shouldHighlightBorder =
 		(isOrgStructure && isOrgStructureJobVacancyRequisition) ||
@@ -30,9 +29,7 @@ const JobVacancyRequisitionCard = ({
 			mih={200}
 			withBorder={shouldHighlightBorder}
 			style={{
-				borderColor: shouldHighlightBorder
-					? 'var(--mantine-primary-color-filled)'
-					: undefined,
+				borderColor: shouldHighlightBorder ? 'var(--mantine-primary-color-filled)' : undefined,
 				cursor: 'pointer'
 			}}
 			onClick={onClick}

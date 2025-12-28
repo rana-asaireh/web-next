@@ -5,11 +5,7 @@ import {useCallback} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IPermissionsForm} from '@settings/_lib/models/permissions.interface';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {useLocale, useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
@@ -28,25 +24,13 @@ export const useSubmitRole = (
 
 	const roleActions = ({id}: {id?: string}) => {
 		return {
-			create: async ({
-				name,
-				permissions
-			}: {
-				name: string;
-				permissions: string[];
-			}) => {
+			create: async ({name, permissions}: {name: string; permissions: string[]}) => {
 				await kbFetch(ROLES_LINKS.CREATE_ROLE, {
 					method: 'POST',
 					payload: {name, permissions, fixed: false}
 				});
 			},
-			update: async ({
-				name,
-				permissions
-			}: {
-				name: string;
-				permissions: string[];
-			}) => {
+			update: async ({name, permissions}: {name: string; permissions: string[]}) => {
 				await kbFetch(ROLES_LINKS.UPDATE_USER_ROLE(id as string), {
 					method: 'PUT',
 					payload: {name, permissions, fixed: false}
@@ -67,14 +51,9 @@ export const useSubmitRole = (
 				});
 
 				showSuccessToast({
-					message: t(
-						isUpdate
-							? 'edited_success_message'
-							: 'created_success_message',
-						{
-							roleName: values.name
-						}
-					)
+					message: t(isUpdate ? 'edited_success_message' : 'created_success_message', {
+						roleName: values.name
+					})
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [ROLES_LINKS.GET_ALL_ROLES],

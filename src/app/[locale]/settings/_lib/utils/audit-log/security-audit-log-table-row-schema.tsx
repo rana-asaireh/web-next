@@ -1,7 +1,4 @@
-import {
-	ITranslateFunction,
-	LanguagesAbbreviations
-} from '@bloovo/web-core/models';
+import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {IKbTableBodyRow, KbTruncatedText} from '@bloovo/web-core/ui';
 import {formatDateTime} from '@bloovo/web-core/utils';
 import {IAuditLog} from '@settings/_lib/models/audit-log.interface';
@@ -25,12 +22,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 				date: new Date(created_at)
 			})
 			: '';
-		const {
-			email,
-			login_count,
-			last_login_date,
-			multi_factor_authentication_enabled
-		} = user ?? {};
+		const {email, login_count, last_login_date, multi_factor_authentication_enabled} = user ?? {};
 
 		const lastLoginFormatted = last_login_date
 			? (formatDateTime({
@@ -39,9 +31,7 @@ export const getSecurityAuditLogTableRowSchema = ({
 			}) as string)
 			: '';
 
-		const mfaText = multi_factor_authentication_enabled
-			? t('enabled')
-			: t('disabled');
+		const mfaText = multi_factor_authentication_enabled ? t('enabled') : t('disabled');
 
 		return [
 			{

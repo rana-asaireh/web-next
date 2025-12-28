@@ -54,3 +54,22 @@
 .phone-unicode {
     unicode-bidi: plaintext;
 }
+
+@media print {
+	.hide-on-print {
+		display: none !important;
+	}
+
+	.print-only {
+		display: block !important;
+		width: 100% !important;
+		position: static !important;
+		padding: 0.5rem !important;
+	}
+}
+
+@media screen {
+	.print-only {
+		display: none !important;
+	}
+}

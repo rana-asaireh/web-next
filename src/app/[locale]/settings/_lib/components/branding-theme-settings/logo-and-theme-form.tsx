@@ -10,7 +10,9 @@ import {useTranslations} from 'next-intl';
 
 const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	inputSchema,
-	isDefaultLanguage = false
+	isDefaultLanguage = false,
+	onFileUploadStart,
+	onFileUploadEnd
 }) => {
 	const t = useTranslations();
 
@@ -18,23 +20,25 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 		<Grid gutter="lg">
 			{inputSchema.map((schema) => (
 				<GridCol span={schema.columnsSpan} key={schema.name} h="250px">
-					<KbInputsRenderer inputSchema={schema} />
+					<KbInputsRenderer
+						inputSchema={schema}
+						onFileUploadStart={onFileUploadStart}
+						onFileUploadEnd={onFileUploadEnd}
+					/>
 				</GridCol>
 			))}
 
 			{isDefaultLanguage && (
 				<GridCol span={12}>
 					<SimpleGrid spacing="lg" cols={{lg: 2}}>
-						{THEME_COLOR_SETTINGS.map(
-							({name, titleKey, descriptionKey}) => (
-								<BrandingThemeColorBox
-									key={name}
-									title={t(titleKey)}
-									description={t(descriptionKey)}
-									name={name}
-								/>
-							)
-						)}
+						{THEME_COLOR_SETTINGS.map(({name, titleKey, descriptionKey}) => (
+							<BrandingThemeColorBox
+								key={name}
+								title={t(titleKey)}
+								description={t(descriptionKey)}
+								name={name}
+							/>
+						))}
 					</SimpleGrid>
 				</GridCol>
 			)}

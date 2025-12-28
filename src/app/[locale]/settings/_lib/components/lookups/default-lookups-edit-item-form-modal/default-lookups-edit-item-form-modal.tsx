@@ -39,9 +39,7 @@ const DefaultEditLookupsItemFormModal = ({
 		reset: methods.reset
 	});
 
-	const handleEditLookupItem = async (
-		fieldData: FieldValues
-	): Promise<void> => {
+	const handleEditLookupItem = async (fieldData: FieldValues): Promise<void> => {
 		await editItem({id: fieldData._id, fieldData});
 	};
 
@@ -59,10 +57,7 @@ const DefaultEditLookupsItemFormModal = ({
 				opened={opened}
 				setOpened={close}
 				onCloseModal={close}
-				onSubmitClick={methods.handleSubmit(
-					handleEditLookupItem,
-					handleFormErrors
-				)}
+				onSubmitClick={methods.handleSubmit(handleEditLookupItem, handleFormErrors)}
 				allowedUserTypes={[]}
 			>
 				<DefaultLookupsSubmitForm

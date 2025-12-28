@@ -4,9 +4,7 @@ import {SimpleGrid} from '@mantine/core';
 import VisaManagementItem from './visa-management-item';
 import {IVisaManagementListProps} from '@settings/_lib/models/visa-management.interface';
 
-const VisaManagementList = ({
-	visaManagementListData
-}: IVisaManagementListProps): React.ReactNode => {
+const VisaManagementList = ({visaManagementListData}: IVisaManagementListProps): React.ReactNode => {
 	const {docs: visaItemsDocs} = visaManagementListData || {
 		docs: [],
 		totalPages: 0,
@@ -16,9 +14,7 @@ const VisaManagementList = ({
 
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-			{visaItemsDocs?.map((visa) => (
-				<VisaManagementItem key={visa._id} visaItem={visa} />
-			))}
+			{visaItemsDocs?.map((visa) => <VisaManagementItem key={visa._id} visaItem={visa} />)}
 		</SimpleGrid>
 	);
 };

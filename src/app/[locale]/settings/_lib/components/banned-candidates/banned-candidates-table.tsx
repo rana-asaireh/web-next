@@ -23,11 +23,7 @@ export const BannedCandidatesTable = (): React.ReactElement => {
 	return (
 		<>
 			<KbPrimaryListLayout
-				headerSecondaryChildren={
-					<BannedCandidatesActionHeader
-						onClickAddButton={openModal}
-					/>
-				}
+				headerSecondaryChildren={<BannedCandidatesActionHeader onClickAddButton={openModal} />}
 				isLoading={isLoading}
 				page={bannedCandidatesData?.page}
 				pages={bannedCandidatesData?.pages}
@@ -41,11 +37,7 @@ export const BannedCandidatesTable = (): React.ReactElement => {
 					layout="auto"
 				/>
 			</KbPrimaryListLayout>
-			<BannedCandidateModal
-				isModalOpened={isModalOpened}
-				closeModal={closeModal}
-				initialValues={initialValues}
-			/>
+			<BannedCandidateModal isModalOpened={isModalOpened} closeModal={closeModal} initialValues={initialValues} />
 		</>
 	);
 };

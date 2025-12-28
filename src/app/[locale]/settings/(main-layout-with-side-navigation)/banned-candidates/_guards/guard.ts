@@ -17,11 +17,10 @@ export const isAllowedToAccessBannedCandidates = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible} =
-		ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
-			user,
-			websiteSettings
-		});
+	const {isVisible} = ADMIN_SETTINGS_PERMISSIONS.canViewBannedCandidatesSettingsPage({
+		user,
+		websiteSettings
+	});
 
 	return !!isVisible;
 };
