@@ -34,7 +34,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 	const {data: offerLetterVariables} = useKbFetch<IVariablesItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTER_VARIABLES_TYPE
 	});
-	const {data: selectedDoc} = useKbFetch<IOffersLetterItem>({
+	const {data: selectedDoc, mutate} = useKbFetch<IOffersLetterItem>({
 		url: OFFER_API_LINKS.OFFER_LETTER_GET_BY_ID({id}),
 		swrOptions: {
 			revalidateOnMount: isUpdateMode
@@ -78,7 +78,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 				payload.salary_scale_units = salaryScaleUnits;
 			}
 			await actions[actionType]({...payload});
-
+			await mutate?.();
 			showSuccessToast({
 				message: t(isUpdateMode ? 'doc_updated_successfully' : 'doc_created_successfully')
 			});
