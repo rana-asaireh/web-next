@@ -46,9 +46,12 @@ const SubmitAdminUserModal = ({
 		onClose();
 	};
 
-	const handleSubmit = () => {
-		onSubmit();
-		methods.reset();
+	const handleSubmit = async () => {
+		await onSubmit();
+		// Only reset if there are no validation errors and no submission errors
+		if (methods.formState.isValid) {
+			methods.reset();
+		}
 	};
 
 	return (

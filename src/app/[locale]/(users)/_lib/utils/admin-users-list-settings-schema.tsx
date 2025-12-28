@@ -185,7 +185,8 @@ export const getAdminUserModalBaseSchema = ({
 			inputType: INPUT_TYPE.TEXT,
 			name: 'employee_number',
 			label: t('modal_employee_number_label'),
-			placeholder: t('modal_enter_placeholder')
+			placeholder: t('modal_enter_placeholder'),
+			validations: [{rule: 'max', value: 3}]
 		},
 		{
 			inputType: INPUT_TYPE.PHONE,
