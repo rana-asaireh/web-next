@@ -8,7 +8,13 @@ import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
 import {IBannedCandidateForm, IBannedCandidateListItem} from '@settings/_lib/models/banned-candidates-interface';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
-export const useBannedCandidateForm = ({initialValues, closeModal}: {initialValues?: IBannedCandidateListItem; closeModal: () => void}): IBannedCandidateForm => {
+export const useBannedCandidateForm = ({
+	initialValues,
+	closeModal
+}: {
+	initialValues?: IBannedCandidateListItem;
+	closeModal: () => void;
+}): IBannedCandidateForm => {
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const t = useTranslations('banned_candidate');
 	const [isSubmitting, setIsSubmitting] = useState(false);

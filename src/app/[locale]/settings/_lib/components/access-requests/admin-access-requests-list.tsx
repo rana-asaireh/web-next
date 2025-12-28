@@ -14,7 +14,16 @@ import {getAccessStatusOptions} from '@settings/_lib/utils/request-access-schema
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 
 export const AdminAccessRequestsList: FC = () => {
-	const {isLoadingList, accessRequestsList, selectedStatus, isModalOpened, closeModal, onModalSuccess, handleUpdateStatusClick, selectedRequestItem} = useAdminAccessRequests();
+	const {
+		isLoadingList,
+		accessRequestsList,
+		selectedStatus,
+		isModalOpened,
+		closeModal,
+		onModalSuccess,
+		handleUpdateStatusClick,
+		selectedRequestItem
+	} = useAdminAccessRequests();
 	const {page, totalPages, totalDocs, docs: accessRequestsDocs} = accessRequestsList || {};
 	const t = useTranslations('access_requests');
 	const statusOptions = getAccessStatusOptions({t});
@@ -28,20 +37,42 @@ export const AdminAccessRequestsList: FC = () => {
 				totalDocs={totalDocs}
 				headerSecondaryChildren={
 					<Box w={160}>
-						<DropdownStatusSearch options={statusOptions} revalidateApiKey={ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST} name="request_status" defaultSelectedValue="" clearable />
+						<DropdownStatusSearch
+							options={statusOptions}
+							revalidateApiKey={ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST}
+							name="request_status"
+							defaultSelectedValue=""
+							clearable
+						/>
 					</Box>
 				}
 				searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			>
 				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-					{accessRequestsDocs?.map((item: IAdminAccessRequestItem) => <AdminAccessRequestsCard item={item} key={item._id} handleUpdateStatusClick={handleUpdateStatusClick} />)}
+					{accessRequestsDocs?.map((item: IAdminAccessRequestItem) => (
+						<AdminAccessRequestsCard
+							item={item}
+							key={item._id}
+							handleUpdateStatusClick={handleUpdateStatusClick}
+						/>
+					))}
 				</SimpleGrid>
 			</KbPrimaryListLayout>
 			{selectedStatus === AccessRequestStatusEnum.ACCEPTED && (
-				<AcceptAccessRequestModal opened={isModalOpened} onClose={closeModal} onSuccess={onModalSuccess} selectedRequestItem={selectedRequestItem} />
+				<AcceptAccessRequestModal
+					opened={isModalOpened}
+					onClose={closeModal}
+					onSuccess={onModalSuccess}
+					selectedRequestItem={selectedRequestItem}
+				/>
 			)}
 			{selectedStatus === AccessRequestStatusEnum.REJECTED && (
-				<RejectAccessRequestModal opened={isModalOpened} onClose={closeModal} onSuccess={onModalSuccess} selectedRequestItem={selectedRequestItem} />
+				<RejectAccessRequestModal
+					opened={isModalOpened}
+					onClose={closeModal}
+					onSuccess={onModalSuccess}
+					selectedRequestItem={selectedRequestItem}
+				/>
 			)}
 		</>
 	);

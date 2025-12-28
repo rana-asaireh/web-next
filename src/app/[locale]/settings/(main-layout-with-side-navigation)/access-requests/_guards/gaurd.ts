@@ -10,7 +10,13 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
  * @returns {boolean} True if the user can view the access request settings page, otherwise false.
  */
 
-export const isAllowedToAccessAdminAccessRequests = ({user, websiteSettings}: {user: IUserFullData; websiteSettings?: IWebsiteSettings}): boolean => {
+export const isAllowedToAccessAdminAccessRequests = ({
+	user,
+	websiteSettings
+}: {
+	user: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): boolean => {
 	return ADMIN_SETTINGS_PERMISSIONS.canViewAccessRequestSettingsPage({
 		user,
 		websiteSettings

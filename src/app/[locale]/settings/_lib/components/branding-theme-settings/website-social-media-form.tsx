@@ -21,7 +21,11 @@ const WebsiteSocialMediaForm = (): React.ReactElement => {
 					{websiteSocialMediaSchema?.map((schema) => (
 						<GridCol key={schema.name} span={12}>
 							<GridCol key={schema.name} span={schema.columnsSpan}>
-								<KbInputsRenderer inputSchema={schema} onFileUploadStart={onFileUploadStart} onFileUploadEnd={onFileUploadEnd} />
+								<KbInputsRenderer
+									inputSchema={schema}
+									onFileUploadStart={onFileUploadStart}
+									onFileUploadEnd={onFileUploadEnd}
+								/>
 							</GridCol>
 						</GridCol>
 					))}

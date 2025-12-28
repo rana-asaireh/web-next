@@ -5,14 +5,25 @@ import {useParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, removeEmptyFields, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 import {generateLookupPayload, revalidateLookupsList} from '@settings/_lib/utils/lookups';
-import {ILookup, IUseLookupItemActionsReturn, IUseLookupValuesActionsProps} from '@settings/_lib/models/lookups.interface';
+import {
+	ILookup,
+	IUseLookupItemActionsReturn,
+	IUseLookupValuesActionsProps
+} from '@settings/_lib/models/lookups.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {SETTINGS_LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {Errors} from '@bloovo/web-core/models';
 import {SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
 
-const useLookupItemActions = ({item, schema, normalizeValue, t, close, reset}: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
+const useLookupItemActions = ({
+	item,
+	schema,
+	normalizeValue,
+	t,
+	close,
+	reset
+}: IUseLookupValuesActionsProps): IUseLookupItemActionsReturn => {
 	const {lookupType, lookupValue} = useParams<{lookupType: LookupsType; lookupValue: LookupsValues}>() ?? {};
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();

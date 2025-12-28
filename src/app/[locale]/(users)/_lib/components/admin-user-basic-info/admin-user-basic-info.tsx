@@ -12,7 +12,12 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 	const theme = useMantineTheme();
 
 	return (
-		<Flex gap="sm" align={{base: 'flex-start', sm: 'center'}} direction={{base: 'column', sm: 'row'}} maw={{base: '50%', sm: 'auto'}}>
+		<Flex
+			gap="sm"
+			align={{base: 'flex-start', sm: 'center'}}
+			direction={{base: 'column', sm: 'row'}}
+			maw={{base: '50%', sm: 'auto'}}
+		>
 			<Center miw={{base: '50px', sm: '70px'}} h={{base: '50px', sm: '70px'}} bg="primary.1" bdrs="md">
 				<IconUser size={isSmallScreen ? 24 : 26} stroke={2} color={theme.colors.primary[6]} />
 			</Center>

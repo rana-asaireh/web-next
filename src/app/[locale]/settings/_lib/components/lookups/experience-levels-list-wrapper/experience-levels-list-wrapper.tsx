@@ -50,9 +50,22 @@ const ExperienceLevelsListWrapper = ({
 				keysToRevalidate: [url as string]
 			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
-			headerSecondaryChildren={<LookupsListHeader t={t} onClickAddButton={onClickAddButton} revalidateApiKey={url as string} requiredPermissions={requiredPermissions} />}
+			headerSecondaryChildren={
+				<LookupsListHeader
+					t={t}
+					onClickAddButton={onClickAddButton}
+					revalidateApiKey={url as string}
+					requiredPermissions={requiredPermissions}
+				/>
+			}
 		>
-			<DraggableLookupsList isLoading={isLoading} items={items} lookupDocsList={lookupDocsList} buildLookupItemSchema={buildLookupItemSchema} onHandleReorder={onHandleReorder} />
+			<DraggableLookupsList
+				isLoading={isLoading}
+				items={items}
+				lookupDocsList={lookupDocsList}
+				buildLookupItemSchema={buildLookupItemSchema}
+				onHandleReorder={onHandleReorder}
+			/>
 		</KbPrimaryListLayout>
 	);
 };

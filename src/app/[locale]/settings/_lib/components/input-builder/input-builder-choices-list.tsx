@@ -7,7 +7,13 @@ const InputBuilderChoicesList = ({fields, prefixedFieldName, remove}: IInputBuil
 	return (
 		<Stack gap="lg">
 			{fields.map((field, index) => (
-				<InputBuilderChoicesItem key={field.id} field={field} fieldPrefix={`${prefixedFieldName}.${index}`} onRemove={() => remove(index)} showRemoveButton={fields.length > 1} />
+				<InputBuilderChoicesItem
+					key={field.id}
+					field={field}
+					fieldPrefix={`${prefixedFieldName}.${index}`}
+					onRemove={() => remove(index)}
+					showRemoveButton={fields.length > 1}
+				/>
 			))}
 		</Stack>
 	);

@@ -2,23 +2,45 @@ import {usePathname, useRouter} from 'next/navigation';
 import {useToggle} from '@mantine/hooks';
 import {useCallback, useEffect} from 'react';
 import {findMatchedDynamicRoute} from '@auth/_lib/utils/routes-management';
-import {INavItem, IUseKbMainLayoutNavigation} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
+import {
+	INavItem,
+	IUseKbMainLayoutNavigation
+} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {isClient} from '@bloovo/web-core/utils';
 import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
 
-const useKbMainLayoutNavigation = ({subItems, routesToActivate, route}: {subItems?: INavItem[]; routesToActivate: string[]; route?: string}): IUseKbMainLayoutNavigation => {
+const useKbMainLayoutNavigation = ({
+	subItems,
+	routesToActivate,
+	route
+}: {
+	subItems?: INavItem[];
+	routesToActivate: string[];
+	route?: string;
+}): IUseKbMainLayoutNavigation => {
 	const pathname = usePathname();
 	const [isDropdownOpen, toggleDropdownMenu] = useToggle();
 	const router = useRouter();
 
-	const getIsActiveRouteDependentOnSubRoute = ({subItems, routesToActivate, route}: {subItems?: INavItem[]; routesToActivate: string[]; route?: string}): boolean => {
+	const getIsActiveRouteDependentOnSubRoute = ({
+		subItems,
+		routesToActivate,
+		route
+	}: {
+		subItems?: INavItem[];
+		routesToActivate: string[];
+		route?: string;
+	}): boolean => {
 		const pathWithoutLocale = excludeLocaleFromPath({
 			pathname
 		});
 
-		const isCurrentRouteActive = !subItems?.length && route && findMatchedDynamicRoute({route, path: pathWithoutLocale});
+		const isCurrentRouteActive =
+			!subItems?.length && route && findMatchedDynamicRoute({route, path: pathWithoutLocale});
 
-		const isActiveDependOnRouteToActivate = routesToActivate?.some((route) => findMatchedDynamicRoute({route, path: pathWithoutLocale}));
+		const isActiveDependOnRouteToActivate = routesToActivate?.some((route) =>
+			findMatchedDynamicRoute({route, path: pathWithoutLocale})
+		);
 
 		if (isCurrentRouteActive || isActiveDependOnRouteToActivate) return true;
 
