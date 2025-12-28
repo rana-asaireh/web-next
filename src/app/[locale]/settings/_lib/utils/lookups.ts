@@ -203,7 +203,7 @@ export const getSharedLookupItemProps = ({
 		: undefined;
 
 	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
-
+	const isJobSeekerSector = lookupValue === COMMON_LOOKUPS_FIELDS.SECTORS && lookupType === 'job_seeker';
 	const canDeleteLookupItem = lookupType === 'employer' ? !!item.deleted : (lookupItemTypeStatus ?? !item.deleted);
 
 	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
