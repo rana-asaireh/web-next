@@ -9,10 +9,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useRoutingDocumentForm} from '@settings/_lib/hooks/routing-docs/use-routing-document-form';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {prepareFormData} from '@bloovo/web-core/utils';
-import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {
 	getBackButtonSchema,
 	getRoutingDocumentFormSchema,
@@ -31,24 +29,16 @@ export const RoutingDocumentForm = ({id}: {id?: string}): React.ReactElement => 
 			id
 		});
 	const t = useTranslations('routing_docs');
-	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	const inputSchema = getRoutingDocumentFormSchema({t});
 	const inputSchemaName = inputSchema[0];
 	const inputSchemaContent = inputSchema[1];
 	const methods = useZodForm<IRoutingDocumentForm>({inputSchema});
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
-	useEffect(() => {
-		if (selectedDoc) {
-			prepareFormData(selectedDoc, local, '');
-			methods.reset(selectedDoc);
-			methods.clearErrors();
-		}
 
-		return () => {
-			methods.reset({name: '', content: ''});
-		};
-	}, [selectedDoc, methods, local]);
+	useEffect(() => {
+		if (selectedDoc && id) methods.reset(selectedDoc);
+	}, [selectedDoc, id]);
 
 	return (
 		<>

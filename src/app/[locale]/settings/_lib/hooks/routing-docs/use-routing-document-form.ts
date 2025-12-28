@@ -31,10 +31,7 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 	});
 	const {data: selectedDoc} = useKbFetch<IRoutingDocItem>({
 		url: OFFER_API_LINKS.ROUTING_DOCS_GET_BY_ID({id}),
-		shouldHitApi: isUpdateMode,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		shouldHitApi: isUpdateMode
 	});
 
 	const routingDocumentActions = ({id}: {id?: string}) => {
@@ -50,6 +47,10 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 					method: 'PUT',
 					payload: {name, content}
 				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [OFFER_API_LINKS.ROUTING_DOCS_UPDATE({id})],
+					revalidate: true
+				});
 			}
 		};
 	};
@@ -62,7 +63,6 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 			const actions = routingDocumentActions({id});
 			const actionType = isUpdateMode ? 'update' : 'create';
 			await actions[actionType]({name, content});
-
 			showSuccessToast({
 				message: t(isUpdateMode ? 'doc_updated_successfully' : 'doc_created_successfully')
 			});
