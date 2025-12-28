@@ -36,9 +36,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 	});
 	const {data: selectedDoc} = useKbFetch<IOffersLetterItem>({
 		url: OFFER_API_LINKS.OFFER_LETTER_GET_BY_ID({id}),
-		swrOptions: {
-			revalidateOnMount: isUpdateMode
-		}
+		shouldHitApi: isUpdateMode
 	});
 	const {data: salaryScaleData} = useKbFetch<ISalaryScaleItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
