@@ -96,7 +96,6 @@ export interface ISalaryRangeCreateFormReturns {
 	isSubmittingSalaryRange: boolean;
 	error: Errors | null;
 	closeLabel: string;
-	prepareDefaultValues: () => {range: number[]} | undefined;
 }
 export interface ISalarySubmitFormProps {
 	formValue: FieldValues;

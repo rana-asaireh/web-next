@@ -41,9 +41,8 @@ const SalaryRangePage = (): React.ReactElement => {
 					filterSchema: [getCreateSalaryRangeSchema()],
 					apiLink: OFFER_API_LINKS.GET_SALARY_RANGES_LIST
 				}}
-				updateOnSubmit={false}
-				showResetButton={true}
 				searchResetConfig={{keepQueryParams: ['term', 'range']}}
+				updateOnSubmit={false}
 			>
 				<KbTable tableHead={salaryRangeTableHead} tableRows={tableBody} isLoading={isLoading} layout="auto" />
 			</KbPrimaryListLayout>

@@ -13,8 +13,7 @@ const KbPrimaryListLayoutHeader = ({
 	searchResetConfig,
 	searchCustomConfigs,
 	subHeaderChildren,
-	updateOnSubmit,
-	showResetButton
+	updateOnSubmit
 }: IKbPrimaryListLayoutHeaderProps): React.ReactNode => {
 	return (
 		<Stack>
@@ -38,7 +37,6 @@ const KbPrimaryListLayoutHeader = ({
 								{...filterSchemaProps}
 								searchParamsUrl={searchParamsUrl}
 								updateOnSubmit={updateOnSubmit}
-								showResetButton={showResetButton}
 							/>
 						</Box>
 					)}

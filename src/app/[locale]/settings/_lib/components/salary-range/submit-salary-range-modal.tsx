@@ -15,17 +15,22 @@ export const SubmitSalaryRangeModal = ({
 	onCloseSubmitModal,
 	isCreateModalOpened
 }: ISubmitSalaryRangeModalProps): React.ReactElement => {
-	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel, prepareDefaultValues} =
-		useSalaryRangeForm({
-			selectedSalaryRange,
-			closeModal: onCloseSubmitModal
-		});
+	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel} = useSalaryRangeForm({
+		selectedSalaryRange,
+		closeModal: onCloseSubmitModal
+	});
 	const inputSchema = getCreateSalaryRangeSchema();
 	const methods = useZodForm({inputSchema: [inputSchema]});
 
 	useEffect(() => {
 		if (selectedSalaryRange) {
-			const defaultValues = prepareDefaultValues();
+			methods.clearErrors();
+			const {range_from, range_to, units} = selectedSalaryRange;
+
+			const defaultValues = {
+				range: [range_from, range_to],
+				...Object.fromEntries(units.map((unit) => [unit.level.name, unit._id]))
+			};
 			methods.reset(defaultValues);
 		} else {
 			methods.reset({});

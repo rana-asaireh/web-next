@@ -43,7 +43,6 @@ export const SalaryPositionModal = ({
 				closeIcon: true,
 				title,
 				type: 'submit',
-				disabled: isSubmittingLoading,
 				submitLabel,
 				size: 'lg'
 			}}
