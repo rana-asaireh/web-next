@@ -15,7 +15,7 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {COMMON_LOOKUPS_FIELDS} from '../constants/lookups.routes.contstants';
+import {COMMON_LOOKUPS_FIELDS} from '@settings/_lib/constants/lookups.routes.contstants';
 
 /**
  * Transforms lookup data into dropdown options.
@@ -87,6 +87,13 @@ export const getLookupsItemConfig = ({
 	return typeGroup[lookupValue];
 };
 
+const isCustomLookupTranslation = ({lookupValue}: {lookupValue?: string}): boolean => {
+	return (
+		!!lookupValue &&
+		[COMMON_LOOKUPS_FIELDS.REJECTION_REASONS, COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS].includes(lookupValue)
+	);
+};
+
 /**
  * Generate form data into API payload
  */
@@ -121,13 +128,12 @@ export const generateLookupPayload = ({
 	// Base payload
 	const payload: IFormattedLookupsFormPayload = {
 		name: enNameTranslations.name || enJobPost,
-		translations:
-			lookupValue === 'rejection-reasons'
-				? translations
-				: {
-					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
-				},
+		translations: isCustomLookupTranslation({lookupValue})
+			? translations
+			: {
+				AR: {job_post: arJobPost, job_seeker: arJobSeeker},
+				EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+			},
 		...(nationality_translations && {
 			nationality_translations: {
 				AR: {
@@ -196,9 +202,10 @@ export const getSharedLookupItemProps = ({
 		})
 		: undefined;
 
-	const isJobSeekerSector = lookupValue === COMMON_LOOKUPS_FIELDS.SECTORS && lookupType === 'job_seeker';
 	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
+
 	const canDeleteLookupItem = lookupType === 'employer' ? !!item.deleted : (lookupItemTypeStatus ?? !item.deleted);
+
 	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
 
 	return {
