@@ -44,21 +44,17 @@ export const useLookupListWrapper = ({
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 
-	const {lookupsData, lookupsLoading, url, lookupType, lookupValue} =
-		useLookupValues({
-			t,
-			searchParams,
-			listOrder,
-			shouldHitLookupsListApi: true
-		});
+	const {lookupsData, lookupsLoading, url, lookupType, lookupValue} = useLookupValues({
+		t,
+		searchParams,
+		listOrder,
+		shouldHitLookupsListApi: true
+	});
 	const lookupDocsList = lookupsData?.docs || [];
 
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
-	const [items, setItems] = useState<ILookup[] | IKbListCardItem[]>(
-		lookupDocsList
-	);
+	const [items, setItems] = useState<ILookup[] | IKbListCardItem[]>(lookupDocsList);
 	useEffect(() => setItems(lookupDocsList), [lookupsData]);
 
 	const buildLookupItemSchema = ({item}: {item: ILookup}) => {
@@ -74,9 +70,7 @@ export const useLookupListWrapper = ({
 			}),
 			withBorder: false,
 			actionsModalSchema: {
-				footer: (props: Partial<IModalProps>) => (
-					<KbModalFooter {...props} modalSchema={{type: 'danger'}} />
-				),
+				footer: (props: Partial<IModalProps>) => <KbModalFooter {...props} modalSchema={{type: 'danger'}} />,
 				type: 'danger' as TypeModal,
 				closeLabel: t('close')
 			},

@@ -7,18 +7,12 @@ import {IUserData} from '@users/_lib/models/user-data.interface';
  * @param {object} params - The parameters including user.
  * @returns {boolean} - Returns true if the user is allowed to access roles page.
  */
-export const isAllowedToAccessCreateRolePage = ({
-	user
-}: {
-	user: IUserData;
-}): boolean => {
+export const isAllowedToAccessCreateRolePage = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 
 	return hasPermissions({
-		requiredPermissions:
-			ROLES_PERMISSIONS.canViewUserRolesCreatePage()
-				.requiredPermissions ?? [],
+		requiredPermissions: ROLES_PERMISSIONS.canViewUserRolesCreatePage().requiredPermissions ?? [],
 		userPermissions: permissions
 	});
 };

@@ -19,7 +19,8 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 		handleEdit,
 		dynamicDocumentsRequiredPermissions,
 		documentsData,
-		handleCreateDoc
+		handleCreateDoc,
+		documentsError
 	} = useDynamicDocuments();
 
 	const locale = useLocale();
@@ -31,13 +32,10 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			page={page}
 			pages={pages}
 			totalDocs={totalDocs}
-			headerSecondaryChildren={
-				<DynamicDocumentsHeaderActions
-					handleCreateDoc={handleCreateDoc}
-				/>
-			}
+			headerSecondaryChildren={<DynamicDocumentsHeaderActions handleCreateDoc={handleCreateDoc} />}
 			searchResetConfig={{keepQueryParams: ['status', 'term']}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			error={documentsError}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{documents?.map((doc: IDynamicDocument) => (
@@ -52,18 +50,14 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 						}}
 						key={doc._id}
 						allowedUserTypes={[]}
-						onClickDeleteButton={() =>
-							handleDeleteConfirm({item: doc})
-						}
+						onClickDeleteButton={() => handleDeleteConfirm({item: doc})}
 						actionsModalSchema={{
 							type: 'danger',
 							closeIcon: true
 						}}
 						onClickEditButton={() => handleEdit({docId: doc._id})}
 						icon={<IconFileText stroke={1.5} size={20} />}
-						requiredPermissions={
-							dynamicDocumentsRequiredPermissions
-						}
+						requiredPermissions={dynamicDocumentsRequiredPermissions}
 						titleSchema={{fw: 500}}
 					/>
 				))}

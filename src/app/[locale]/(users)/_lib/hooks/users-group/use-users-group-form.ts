@@ -1,10 +1,7 @@
 import {useEffect} from 'react';
 import {useLocale} from 'next-intl';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {
-	IUserGroup,
-	IUseUseGroupFormReturn
-} from '@users/_lib/models/users-group/users-group.interface';
+import {IUserGroup, IUseUseGroupFormReturn} from '@users/_lib/models/users-group/users-group.interface';
 import {useUserGroupActions} from './use-users-group-actions';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LookupsType} from '@settings/_lib/models/lookups.type';

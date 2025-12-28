@@ -39,11 +39,7 @@ export const useExportableFieldsListActions = ({
 	 * Build a Set of all selected field IDs (flattened in one line)
 	 */
 	const selectedIds = useMemo(() => {
-		return new Set(
-			watchedValues
-				?.flatMap((value) => (Array.isArray(value) ? value : []))
-				.filter(Boolean)
-		);
+		return new Set(watchedValues?.flatMap((value) => (Array.isArray(value) ? value : [])).filter(Boolean));
 	}, [watchedValues]);
 
 	/** set boolean flags for selected items in the included list & excluded list */
@@ -57,39 +53,27 @@ export const useExportableFieldsListActions = ({
 	);
 
 	const move = useCallback(
-		(
-			type:
-				| 'EXCLUDE_ALL'
-				| 'EXCLUDE_SELECTED'
-				| 'INCLUDE_SELECTED'
-				| 'INCLUDE_ALL'
-		) => {
+		(type: 'EXCLUDE_ALL' | 'EXCLUDE_SELECTED' | 'INCLUDE_SELECTED' | 'INCLUDE_ALL') => {
 			let nextIncluded: IExportableField[] = [];
 			let nextExcluded: IExportableField[] = [];
 			const movedIds: string[] = [];
 
-			const pushInc = (item: IExportableField) =>
-				nextIncluded.push({...item, is_exportable: true});
-			const pushExc = (item: IExportableField) =>
-				nextExcluded.push({...item, is_exportable: false});
+			const pushInc = (item: IExportableField) => nextIncluded.push({...item, is_exportable: true});
+			const pushExc = (item: IExportableField) => nextExcluded.push({...item, is_exportable: false});
 
 			switch (type) {
 				case 'EXCLUDE_ALL':
-					nextExcluded = [...includedList, ...excludedList].map(
-						(item) => ({
-							...item,
-							is_exportable: false
-						})
-					);
+					nextExcluded = [...includedList, ...excludedList].map((item) => ({
+						...item,
+						is_exportable: false
+					}));
 					break;
 
 				case 'INCLUDE_ALL':
-					nextIncluded = [...includedList, ...excludedList].map(
-						(item) => ({
-							...item,
-							is_exportable: true
-						})
-					);
+					nextIncluded = [...includedList, ...excludedList].map((item) => ({
+						...item,
+						is_exportable: true
+					}));
 					break;
 
 				case 'EXCLUDE_SELECTED':
@@ -126,9 +110,7 @@ export const useExportableFieldsListActions = ({
 			setExcludedList(nextExcluded);
 
 			// Uncheck moved fields
-			movedIds.forEach((id) =>
-				setValue(`exportable_field_${id}`, undefined)
-			);
+			movedIds.forEach((id) => setValue(`exportable_field_${id}`, undefined));
 		},
 		[includedList, excludedList, selectedIds]
 	);

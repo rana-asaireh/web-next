@@ -1,10 +1,4 @@
-import {
-	BREAK_POINTS,
-	IItemVars,
-	IVars,
-	IInputVars,
-	createColorShade
-} from '@bloovo/web-core/theme';
+import {BREAK_POINTS, IItemVars, IVars, IInputVars, createColorShade} from '@bloovo/web-core/theme';
 import {MODAL_SIZE} from '@bloovo/web-core/ui';
 import {MantineColorsTuple} from '@mantine/core';
 
@@ -192,6 +186,57 @@ export const modalVariables = {
 		return {
 			root: {
 				'--modal-size': '1140px'
+			}
+		};
+	}
+};
+
+// Add this after the inputVariables object
+export const textareaVariables: {
+	[key: string]: () => IInputVars;
+} = {
+	[BREAK_POINTS.XS]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.XS],
+				'--input-padding': 'calc(var(--input-height-xs) / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.SM]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.SM],
+				'--input-padding': 'calc(var(--input-height-sm) / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.MD]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.MD],
+				'--input-padding': 'calc(var(--input-height-md) / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.LG]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.MD],
+				'--input-padding': 'calc(var(--input-height-lg) / 3)'
+			}
+		};
+	},
+	[BREAK_POINTS.XL]: (): IInputVars => {
+		return {
+			wrapper: {
+				'--input-height': '78.6px',
+				'--input-fz': fontSizes[BREAK_POINTS.XL],
+				'--input-padding': 'calc(var(--input-height-xl) / 3)'
 			}
 		};
 	}

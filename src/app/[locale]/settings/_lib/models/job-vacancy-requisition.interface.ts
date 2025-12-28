@@ -8,11 +8,7 @@ export interface IUseJobVacancyRequisitionModal {
 	jobVacancyRequisitionOrgStructureTypeModalSchema: IKbModalSchema;
 	open: () => void;
 	close: () => void;
-	handleCardClick: ({
-		type
-	}: {
-		type: JobVacancyRequisitionStructureType;
-	}) => void;
+	handleCardClick: ({type}: {type: JobVacancyRequisitionStructureType}) => void;
 	handleConfirm: () => void;
 	handleCancel: () => Promise<void>;
 }
@@ -24,16 +20,8 @@ export interface IUseJobVacancyRequisitionApproversSubmissionReturn {
 }
 export interface IUseJobVacancyRequisitionApproversCounterReturn {
 	value: number;
-	handleIncrement: ({
-		incrementHandler
-	}: {
-		incrementHandler: () => void;
-	}) => void;
-	handleDecrement: ({
-		decrementHandler
-	}: {
-		decrementHandler: () => void;
-	}) => void;
+	handleIncrement: ({incrementHandler}: {incrementHandler: () => void}) => void;
+	handleDecrement: ({decrementHandler}: {decrementHandler: () => void}) => void;
 }
 
 export interface IUseJobVacancyRequisitionApproversListReturn {

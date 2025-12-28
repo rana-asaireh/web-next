@@ -1,7 +1,4 @@
-import {
-	IKbListSecondaryCardActions,
-	KbListSecondaryCard as KbListSecondaryCardCore
-} from '@bloovo/web-core/ui';
+import {IKbListSecondaryCardActions, KbListSecondaryCard as KbListSecondaryCardCore} from '@bloovo/web-core/ui';
 import React from 'react';
 import {KbModalFooter} from '../kb-modal/kb-modal-footer';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
@@ -65,19 +62,17 @@ export const KbListSecondaryCard = ({
 	onClickEditButton,
 	titleSchema,
 	subTitleSchema
-}: Omit<
-	IKbListSecondaryCardActions,
-	'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'
-> & {allowedUserTypes?: string[]}): React.ReactElement => {
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const tLabels = useTranslations('core');
 
 	return (
 		<KbListSecondaryCardCore
 			item={item}
 			icon={icon}
-			titleSchema={{size: 'md', fz: 'md', ...titleSchema}}
+			titleSchema={{size: 'md', fz: 'md', fw: 'bold', ...titleSchema}}
 			subTitleSchema={{c: 'misc.4', ...subTitleSchema}}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={allowedUserTypes}

@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-	InputSchema,
-	IResetConfig,
-	ITopSearchPrimaryConfigs,
-	TopSearchPrimaryInput
-} from '@bloovo/web-core/ui';
+import {InputSchema, IResetConfig, ITopSearchPrimaryConfigs, TopSearchPrimaryInput} from '@bloovo/web-core/ui';
 import {usePathname, useSearchParams, useRouter} from 'next/navigation';
 import {mutate} from 'swr';
 

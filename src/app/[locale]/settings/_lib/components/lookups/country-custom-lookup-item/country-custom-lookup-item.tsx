@@ -1,11 +1,7 @@
 'use client';
 
 import {Flex} from '@mantine/core';
-import {
-	IKbListSecondaryCardActions,
-	KbListSecondaryCardActions,
-	KbTruncatedText
-} from '@bloovo/web-core/ui';
+import {IKbListSecondaryCardActions, KbListSecondaryCardActions, KbTruncatedText} from '@bloovo/web-core/ui';
 
 export const CountryCustomLookupItem = ({
 	item,
@@ -31,9 +27,7 @@ export const CountryCustomLookupItem = ({
 			mih="53px"
 			style={{cursor: 'pointer'}}
 		>
-			<KbTruncatedText textSchema={{fw: 500, size: 'sm', h: '100%'}}>
-				{title}
-			</KbTruncatedText>
+			<KbTruncatedText textSchema={{fw: 500, size: 'sm', h: '100%'}}>{title}</KbTruncatedText>
 
 			{withActions && (
 				<KbListSecondaryCardActions
@@ -46,9 +40,7 @@ export const CountryCustomLookupItem = ({
 					onClickDeleteButton={onClickDeleteButton}
 					onClickEditButton={onClickEditButton}
 					hasPermission={hasPermission}
-					isAllowedUserTypeToPerformAction={
-						isAllowedUserTypeToPerformAction
-					}
+					isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 				/>
 			)}
 		</Flex>

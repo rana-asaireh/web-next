@@ -28,6 +28,7 @@ const NotificationsMenuListHeader = ({
 			<Flex align="center" gap="sm">
 				{isMarkAsReadShown && !!notificationCounter && (
 					<Text
+						size="sm"
 						className="cursor-pointer"
 						c={LAYOUT_COLORS.INFO_HEADING}
 						onClick={markAllNotificationsAsRead}
@@ -35,11 +36,7 @@ const NotificationsMenuListHeader = ({
 						{t('mark_all_as_read')}
 					</Text>
 				)}
-				<IconX
-					size={18}
-					onClick={onCloseDrawer}
-					className="cursor-pointer"
-				/>
+				<IconX size={16} onClick={onCloseDrawer} className="cursor-pointer" />
 			</Flex>
 		</Flex>
 	);

@@ -6,15 +6,8 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {
-	IPermission,
-	IPermissionCategory,
-	IPermissionsForm
-} from '../../models/permissions.interface';
-import {
-	IUsePermissionsForm,
-	IUserRolesItemGetModel
-} from '@settings/_lib/models/user-roles.interface';
+import {IPermission, IPermissionCategory, IPermissionsForm} from '../../models/permissions.interface';
+import {IUsePermissionsForm, IUserRolesItemGetModel} from '@settings/_lib/models/user-roles.interface';
 import {useTranslations} from 'next-intl';
 import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
 import {useSubmitRole} from './use-submit-role';
@@ -42,21 +35,16 @@ import {useSubmitRole} from './use-submit-role';
  * const { form, getPermissionCategories, getGroupedPermissions, isLoading, role } = usePermissionsForm({ id });
  * ```
  */
-export const usePermissionsForm = (props?: {
-	id?: string;
-}): IUsePermissionsForm => {
+export const usePermissionsForm = (props?: {id?: string}): IUsePermissionsForm => {
 	const {id} = props || {id: undefined};
 
-	const {data: rawData, isLoading} = useKbFetch<
-		(Omit<IPermissionCategory, 'key' | 'label'> & {_id: string})[]
-			>({
-				url: ROLES_LINKS.GET_PERMISSIONS
-			});
+	const {data: rawData, isLoading} = useKbFetch<(Omit<IPermissionCategory, 'key' | 'label'> & {_id: string})[]>({
+		url: ROLES_LINKS.GET_PERMISSIONS
+	});
 
-	const {data: role, isLoading: isLoadingRole} =
-		useKbFetch<IUserRolesItemGetModel>({
-			url: id ? ROLES_LINKS.GET_USER_ROLE(id) : ''
-		});
+	const {data: role, isLoading: isLoadingRole} = useKbFetch<IUserRolesItemGetModel>({
+		url: id ? ROLES_LINKS.GET_USER_ROLE(id) : ''
+	});
 	const t = useTranslations('user_roles_settings');
 
 	const inputSchema: InputSchema[] = [{...getPermissionsFormSchema({t})}];
@@ -78,9 +66,7 @@ export const usePermissionsForm = (props?: {
 		const name = formState[0] as string | undefined;
 		const selectedPermissions = formState[1] as string[] | undefined;
 
-		return (
-			!name || !selectedPermissions || selectedPermissions.length === 0
-		);
+		return !name || !selectedPermissions || selectedPermissions.length === 0;
 	}, [formState]);
 
 	/**
@@ -106,26 +92,18 @@ export const usePermissionsForm = (props?: {
 	const permissionCategories = useMemo<IPermissionCategory[]>(() => {
 		if (!rawData) return [];
 
-		return rawData.map(
-			(
-				item: Omit<IPermissionCategory, 'key' | 'label'> & {_id: string}
-			) => ({
-				...item,
-				key: item._id,
-				label: item._id
-			})
-		);
+		return rawData.map((item: Omit<IPermissionCategory, 'key' | 'label'> & {_id: string}) => ({
+			...item,
+			key: item._id,
+			label: item._id
+		}));
 	}, [rawData]);
 
 	/**
 	 * Derives grouped permissions per category, keyed by group name (prefix before "_").
 	 */
 	const getGroupedPermissions = useMemo(() => {
-		if (
-			!Array.isArray(permissionCategories) ||
-			permissionCategories.length === 0
-		)
-			return undefined;
+		if (!Array.isArray(permissionCategories) || permissionCategories.length === 0) return undefined;
 		const result: Record<string, Record<string, IPermission[]>> = {};
 		for (const category of permissionCategories) {
 			const {key, permissions: perms} = category;

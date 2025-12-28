@@ -1,15 +1,6 @@
 'use client';
 
-import {
-	Box,
-	Flex,
-	Popover,
-	PopoverDropdown,
-	PopoverTarget,
-	Stack,
-	Text,
-	Title
-} from '@mantine/core';
+import {Box, Flex, Popover, PopoverDropdown, PopoverTarget, Stack, Text, Title} from '@mantine/core';
 import {KbInputsRenderer, KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import React, {ReactNode} from 'react';
@@ -22,13 +13,8 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
  * @param {IBrandingThemeColorBoxProps} props - Component props.
  * @returns {ReactNode} The rendered component.
  */
-const BrandingThemeColorBox = ({
-	name,
-	title,
-	description
-}: IBrandingThemeColorBoxProps): ReactNode => {
-	const {value, popoverOpened, setPopoverOpened, toggleColorPicker} =
-		useBrandingThemeColorBox({name});
+const BrandingThemeColorBox = ({name, title, description}: IBrandingThemeColorBoxProps): ReactNode => {
+	const {value, popoverOpened, setPopoverOpened, toggleColorPicker} = useBrandingThemeColorBox({name});
 
 	return (
 		<KbListPrimaryCard schema={{shadow: 'none', p: 'md', radius: 'lg'}}>
@@ -43,13 +29,7 @@ const BrandingThemeColorBox = ({
 					</Text>
 				</Stack>
 
-				<Popover
-					opened={popoverOpened}
-					onChange={setPopoverOpened}
-					position="bottom-end"
-					withArrow
-					shadow="md"
-				>
+				<Popover opened={popoverOpened} onChange={setPopoverOpened} position="bottom-end" withArrow shadow="md">
 					<PopoverTarget>
 						<Box
 							miw="67px"

@@ -43,9 +43,7 @@ export const PermissionsForm = ({
 						{t('tabs')}
 					</Text>
 
-					{permissions &&
-						permissions.length > 0 &&
-						getGroupedPermissions && (
+					{permissions && permissions.length > 0 && getGroupedPermissions && (
 						<Controller
 							name="permissions"
 							control={form.control}
@@ -53,9 +51,7 @@ export const PermissionsForm = ({
 								<PermissionsTabs
 									field={field}
 									permissions={permissions}
-									getGroupedPermissions={
-										getGroupedPermissions
-									}
+									getGroupedPermissions={getGroupedPermissions}
 								/>
 							)}
 						/>
@@ -64,13 +60,9 @@ export const PermissionsForm = ({
 						<KbButton
 							schema={{
 								type: 'submit',
-								disabled:
-									isSubmitDisabled ||
-									form.formState.isSubmitting,
+								disabled: isSubmitDisabled || form.formState.isSubmitting,
 								loading: form.formState.isSubmitting,
-								label: t(
-									isUpdate ? 'update_button' : 'create_button'
-								),
+								label: t(isUpdate ? 'update_button' : 'create_button'),
 								fullWidth: false
 							}}
 						/>
