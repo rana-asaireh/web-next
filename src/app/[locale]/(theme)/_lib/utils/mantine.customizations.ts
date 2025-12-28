@@ -9,7 +9,8 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
-	PillsInput
+	PillsInput,
+	Textarea
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
 import {
@@ -18,7 +19,8 @@ import {
 	fontSizes,
 	inputVariables,
 	modalVariables,
-	radiusValues
+	radiusValues,
+	textareaVariables
 } from './theme.constant';
 import {DatePickerInput} from '@mantine/dates';
 import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
@@ -29,16 +31,14 @@ import {MODAL_SIZE, Size} from '@bloovo/web-core/ui';
 export const customizeMantineButton = (): MantineThemeComponent =>
 	Button.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG
+			size: BREAK_POINTS.LG,
+			radius: radiusValues[BREAK_POINTS.MD]
 		},
 		styles: () => ({
 			label: {fontWeight: 'normal', fontSize: fontSizes.md}
 		}),
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return buttonVariables[props.size]();
 			}
 
@@ -55,10 +55,7 @@ export const customizeMantineInputBase = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG as MantineSize
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[props.size]();
 			}
 
@@ -75,10 +72,7 @@ export const customizeMantineInput = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[props.size]();
 			}
 
@@ -95,10 +89,7 @@ export const customizeMantinePillsInput = (): MantineThemeComponent =>
 			size: BREAK_POINTS.LG
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
 				return inputVariables[props.size]();
 			}
 
@@ -116,10 +107,7 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 			radius: BREAK_POINTS.MD
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size as string)
-			) {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size as string)) {
 				return actionIconVariables[props.size]();
 			}
 
@@ -140,14 +128,11 @@ export const customizeMantineModalBase = (): MantineThemeComponent =>
 export const customizeMantineDatePicker = (): MantineThemeComponent =>
 	DatePickerInput.extend({
 		defaultProps: {
-			size: BREAK_POINTS.LG as MantineSize
+			size: BREAK_POINTS.SM as MantineSize
 		},
 		vars: (_, props) => {
-			if (
-				props.size &&
-				Object.values(BREAK_POINTS).includes(props.size)
-			) {
-				return inputVariables[props.size]();
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
+				return inputVariables[BREAK_POINTS.LG]();
 			}
 
 			return {wrapper: {}};
@@ -164,8 +149,7 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 		},
 		vars: (_, props) => {
 			const sizeVars =
-				props.size &&
-				Object.values(MODAL_SIZE).includes(props.size as Size)
+				props.size && Object.values(MODAL_SIZE).includes(props.size as Size)
 					? modalVariables[props.size]()
 					: {};
 
@@ -182,9 +166,23 @@ export const customizeMantineModal = (): MantineThemeComponent =>
 export const customizeMantineInputWrapper = (): MantineThemeComponent =>
 	Input.Wrapper.extend({
 		styles: {
-			label: {fontWeight: 'normal', fontSize: fontSizes.md},
+			label: {fontWeight: '500', fontSize: fontSizes.md, color: '#000'},
 			error: {
 				fontSize: fontSizes.xs
 			}
+		}
+	});
+
+export const customizeMantineTextarea = (): MantineThemeComponent =>
+	Textarea.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
+				return textareaVariables[props.size]();
+			}
+
+			return {wrapper: {}};
 		}
 	});

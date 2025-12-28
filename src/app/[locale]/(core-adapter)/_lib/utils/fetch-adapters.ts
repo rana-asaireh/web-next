@@ -1,32 +1,13 @@
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {refreshTokenSendFetchRequest} from '@auth/_lib/utils/token-management';
-import {
-	HttpResponseStatus,
-	IFetchOptions,
-	ITranslateFunction
-} from '@bloovo/web-core/models';
-import {
-	isClient,
-	setSessionStorage,
-	showDangerToast
-} from '@bloovo/web-core/utils';
-import {isErrorExceptionApiPath} from '@errors/_lib/utils/general';
+import {IFetchOptions, ITranslateFunction} from '@bloovo/web-core/models';
+import {setSessionStorage, showDangerToast} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
 import {clearLoggedInUserData} from '@auth/_lib/utils/authorization-managment';
 import {getRouteWithLocale} from './general';
 
-export const redirectToErrorPage = ({
-	errorData,
-	url
-}: {
-	errorData: {statusCode: number};
-	url: string;
-}): void => {
-	const shouldRedirectTo404 =
-		errorData?.statusCode === HttpResponseStatus.NOT_FOUND &&
-		isClient &&
-		!isErrorExceptionApiPath({pathname: url}) &&
-		window.location.href !== ROUTES.NOT_FOUND;
+export const redirectToErrorPage = (): void => {
+	const shouldRedirectTo404 = window.location.href !== ROUTES.NOT_FOUND;
 	if (shouldRedirectTo404) {
 		window.location.href = getRouteWithLocale({route: ROUTES.NOT_FOUND});
 	}
@@ -92,8 +73,7 @@ export const handleSessionError = async ({
 	});
 
 	const params = new URLSearchParams();
-	if (message === 'session_interrupted')
-		params.set('isSessionInterrupted', 'true');
+	if (message === 'session_interrupted') params.set('isSessionInterrupted', 'true');
 	if (message === 'account_banned') params.set('isAccountBanned', 'true');
 
 	router.push(`${ROUTES.LOGIN}?${params.toString()}`);

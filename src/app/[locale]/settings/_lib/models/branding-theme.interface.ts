@@ -14,11 +14,14 @@ export interface ILogoAndThemeFormValues {
 export interface ILogoAndThemeFormProps {
 	inputSchema: InputSchema[];
 	isDefaultLanguage?: boolean;
+	onFileUploadStart?: ({key}: {key: string}) => void;
+	onFileUploadEnd?: ({key}: {key: string}) => void;
 }
 
 export interface IUseLogoAndTheme {
 	settings: IWebsiteSettings | undefined;
 	isSubmitting: boolean;
+	isUploading: boolean;
 	methods: UseFormReturn<FieldValues>;
 	languages: ILanguage[];
 	defaultLanguage?: ILanguage;
@@ -41,11 +44,17 @@ export interface IUseBrandingThemeColorBox {
 	popoverOpened: boolean;
 	setPopoverOpened: (opened: boolean) => void;
 	toggleColorPicker: () => void;
-	onColorChange: (color: string) => void;
 }
 
 export interface IBrandingThemeTabsProps {
 	value: string;
 	label: string;
 	path: string;
+}
+
+export interface IWebsiteSocialMedia {
+	websiteSocialMediaSchema: InputSchema[];
+	methods: UseFormReturn<IWebsiteSettings>;
+	onSubmit: (data: IWebsiteSettings) => void;
+	isSubmitting: boolean;
 }

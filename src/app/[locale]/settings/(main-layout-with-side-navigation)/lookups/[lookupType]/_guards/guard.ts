@@ -7,11 +7,7 @@ import {SETTINGS_LOOKUPS_PERMISSIONS} from '@settings/_lib/permissions/settings.
  * @returns {boolean} - Returns true if the user is allowed to access LookupsSettings.
  */
 
-export const isAllowedToAccessLookupsSettings = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessLookupsSettings = ({user}: {user: IUserFullData}): boolean => {
 	if (user) {
 		return !!SETTINGS_LOOKUPS_PERMISSIONS.canViewLookupsValuesPage({
 			user

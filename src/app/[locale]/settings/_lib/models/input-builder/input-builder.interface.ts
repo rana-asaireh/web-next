@@ -43,9 +43,7 @@ export type InputBuilderValue = `${InputBuilderTypes}`;
  * It's a record where keys are input builder types and values
  * are either an array of configuration items or an empty object.
  */
-export type IInputBuilderSchema = Partial<
-	Record<InputBuilderValue, () => IInputBuilderItem[]>
->;
+export type IInputBuilderSchema = Partial<Record<InputBuilderValue, () => IInputBuilderItem[]>>;
 // Interfaces for input builder data and validations for api
 export interface IInputBuilderValidations {
 	exists?: boolean;
@@ -55,6 +53,14 @@ export interface IInputBuilderValidations {
 	pattern?: string;
 	min?: number;
 	max?: number;
+	isIn?: string[];
+	minAge?: number;
+	isInteger?: boolean;
+	isPassword?: boolean;
+	number_of_characters?: number;
+	min_date?: 'now' | string | boolean;
+	max_date?: 'now' | string | boolean;
+	maxNumberLength?: number;
 }
 
 export interface IChoiceOption {
@@ -63,18 +69,25 @@ export interface IChoiceOption {
 }
 
 export interface IInputBuilderData {
-	key: string;
+	_id?: string;
+	key?: string;
 	type: InputBuilderTypes;
 	label: string;
 	placeholder?: string;
 	validations: IInputBuilderValidations;
 	options?: IChoiceOption[]; // For single/multiple choice questions
 	vertical?: boolean; // Layout option for choices
+	is_exportable?: boolean;
+	is_importable?: boolean;
+	visible_to_jobseeker?: boolean;
+	deleted?: boolean;
+	multi_select?: boolean;
+	multiple?: boolean;
+	config?: Record<string, unknown>;
 }
 
 // Additional interfaces for form payloads
-export interface IInputBuilderFormValidationsPayload
-	extends IInputBuilderValidations {
+export interface IInputBuilderFormValidationsPayload extends IInputBuilderValidations {
 	lengthMinMaxSlider?: number[];
 	lengthMinMax?: boolean;
 }

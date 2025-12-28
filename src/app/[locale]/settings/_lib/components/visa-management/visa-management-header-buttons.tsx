@@ -2,10 +2,7 @@
 
 import {Box, Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
-import {
-	getAddNewVisaButtonSchema,
-	getExportToExcelButtonSchema
-} from '@settings/_lib/utils/visa-management-schema';
+import {getAddNewVisaButtonSchema, getExportToExcelButtonSchema} from '@settings/_lib/utils/visa-management-schema';
 import {useTranslations} from 'next-intl';
 import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {IVisaManagementHeaderProps} from '@settings/_lib/models/visa-management.interface';
@@ -15,9 +12,7 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {useScreen} from '@bloovo/web-core/hooks';
 
-const VisaManagementHeaderButtons = ({
-	onClickAddButton
-}: IVisaManagementHeaderProps): React.ReactNode => {
+const VisaManagementHeaderButtons = ({onClickAddButton}: IVisaManagementHeaderProps): React.ReactNode => {
 	const t = useTranslations('visa_management');
 	const {isLoadingExport, exportToExcel} = useVisaExport();
 	const {isMediumScreen} = useScreen();
@@ -32,13 +27,14 @@ const VisaManagementHeaderButtons = ({
 		>
 			<Box
 				flex={{base: 1, lg: 'initial'}}
-				w={{base: '100%', lg: 'auto'}}
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
 				miw="100"
 			>
-				<DropdownStatusSearch
-					revalidateApiKey={VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST}
-					name="status"
-				/>
+				<DropdownStatusSearch revalidateApiKey={VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST} name="status" />
 			</Box>
 
 			<Box flex={{base: 1, md: 'initial'}}>
@@ -52,9 +48,7 @@ const VisaManagementHeaderButtons = ({
 					onClick={exportToExcel}
 				/>
 			</Box>
-			<KbProtected
-				{...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}
-			>
+			<KbProtected {...VISA_MANAGEMENT_PERMISSIONS.canViewVisaManagementCreate()}>
 				<Box flex={{base: 1, md: 'initial'}}>
 					<KbButton
 						schema={{

@@ -31,8 +31,7 @@ export const useCountryLookupList = ({
 	const locale = useLocale().toUpperCase();
 	const queryString = convertSearchParamsToQueryString({searchParams});
 
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	// Construct the URL for the countries lookup
 	const url = useMemo(() => {
@@ -55,10 +54,7 @@ export const useCountryLookupList = ({
 			withActions,
 			actionsModalSchema: {
 				footer: (props: Partial<IModalProps>) => (
-					<KbModalFooter
-						{...props}
-						modalSchema={{type: 'danger', closeLabel: t('close')}}
-					/>
+					<KbModalFooter {...props} modalSchema={{type: 'danger', closeLabel: t('close')}} />
 				),
 				size: 'md' as Size,
 				type: 'danger' as TypeModal

@@ -2,45 +2,47 @@ import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import React from 'react';
-import {useScreen} from '@bloovo/web-core/hooks';
-import {Box} from '@mantine/core';
+import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
-export const DynamicDocumentsHeaderActions = ({
-	handleCreateDoc
-}: {
-	handleCreateDoc: () => void;
-}): React.ReactElement => {
+export const DynamicDocumentsHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
-	const {isMediumScreen} = useScreen();
 
 	return (
-		<>
-			<Box w="100%">
+		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+			>
 				<DropdownStatusSearch
-					revalidateApiKey={
-						DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST
-					}
+					revalidateApiKey={DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}
+					name="status"
 				/>
 			</Box>
-			<Box w={{base: '100%', md: 'auto'}}>
-				<KbProtected
-					{...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}
+			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+				<Box
+					w={{
+						base: '100%',
+						sm: '50%',
+						md: 166
+					}}
 				>
 					<KbButton
 						schema={{
 							label: t('create_new'),
 							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg',
-							fullWidth: !!isMediumScreen
+							size: 'lg'
 						}}
 						onClick={handleCreateDoc}
 					/>
-				</KbProtected>
-			</Box>
-		</>
+				</Box>
+			</KbProtected>
+		</Flex>
 	);
 };

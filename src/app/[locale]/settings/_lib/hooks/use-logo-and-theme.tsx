@@ -3,54 +3,37 @@
 import React from 'react';
 import {useCallback, useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {
-	showSuccessToast,
-	kbFetch,
-	showDangerToast
-} from '@bloovo/web-core/utils';
+import {showSuccessToast, kbFetch, showDangerToast} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {IKbTab, ITranslatedEntity} from '@bloovo/web-core/ui';
 import LogoAndThemeForm from '@settings/_lib/components/branding-theme-settings/logo-and-theme-form';
-import {
-	ILogoAndThemeFormValues,
-	IUseLogoAndTheme
-} from '@settings/_lib/models/branding-theme.interface';
+import {ILogoAndThemeFormValues, IUseLogoAndTheme} from '@settings/_lib/models/branding-theme.interface';
 import {THEME_API_URLS} from '../constants/api';
 import {useWebsiteSettings} from './use-website-settings';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {
-	getLogoAndThemeInputOtherLanguagesSchema,
-	getLogoAndThemeInputEnSchema
-} from '../utils/logo-and-theme';
+import {getLogoAndThemeInputOtherLanguagesSchema, getLogoAndThemeInputEnSchema} from '../utils/logo-and-theme';
 import {FieldErrors, FieldValues} from 'react-hook-form';
 import {useLanguages} from '../hooks/use-languages';
 import {ILanguage} from '@settings/_lib/models/language';
+import {useRouter} from 'next/navigation';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {setErrors, resetErrors} = useError();
-	const {settings, isLoadingSettings, reValidateWebsiteSettings} =
-		useWebsiteSettings();
+	const {settings, isLoadingSettings, reValidateWebsiteSettings} = useWebsiteSettings();
+	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
 	const t = useTranslations();
 	const methods = useZodForm({
-		inputSchema: [
-			...getLogoAndThemeInputEnSchema({t}),
-			...getLogoAndThemeInputOtherLanguagesSchema({t})
-		]
+		inputSchema: [...getLogoAndThemeInputEnSchema({t}), ...getLogoAndThemeInputOtherLanguagesSchema({t})]
 	});
 
 	const getInitialFormValues = useCallback((): ILogoAndThemeFormValues => {
 		if (!settings) return {} as ILogoAndThemeFormValues;
-		const {
-			favicon,
-			logo,
-			primary_color,
-			secondary_color,
-			text_color,
-			heading_color
-		} = settings;
+		const {favicon, logo, primary_color, secondary_color, text_color, heading_color} = settings;
 
 		return {
 			favicon,
@@ -87,6 +70,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 				title: t('branding_theme_settings.theme_updated_successfully'),
 				message: ''
 			});
+			router.refresh();
 		} catch (error) {
 			setErrors(error as Error);
 		} finally {
@@ -95,8 +79,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	};
 
 	const onFormSubmitError = ({error}: {error: FieldErrors<FieldValues>}) => {
-		const isDefaultLogoError = !!(error?.logo as ITranslatedEntity)
-			?.translations?.EN;
+		const isDefaultLogoError = !!(error?.logo as ITranslatedEntity)?.translations?.EN;
 		if (isDefaultLogoError) {
 			showDangerToast({
 				t,
@@ -126,6 +109,8 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 								lang: lang.abbreviation
 							})
 					}
+					onFileUploadStart={onFileUploadStart}
+					onFileUploadEnd={onFileUploadEnd}
 				/>
 			)
 		}));
@@ -135,6 +120,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 		settings,
 		isLoadingSettings,
 		isSubmitting,
+		isUploading,
 		methods,
 		languages,
 		defaultLanguage,

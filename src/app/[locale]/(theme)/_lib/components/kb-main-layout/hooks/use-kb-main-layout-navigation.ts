@@ -36,26 +36,18 @@ const useKbMainLayoutNavigation = ({
 		});
 
 		const isCurrentRouteActive =
-			route && findMatchedDynamicRoute({route, path: pathWithoutLocale});
+			!subItems?.length && route && findMatchedDynamicRoute({route, path: pathWithoutLocale});
 
-		const isActiveDependOnRouteToActivate = routesToActivate?.some(
-			(route) => findMatchedDynamicRoute({route, path: pathWithoutLocale})
+		const isActiveDependOnRouteToActivate = routesToActivate?.some((route) =>
+			findMatchedDynamicRoute({route, path: pathWithoutLocale})
 		);
 
-		if (isCurrentRouteActive || isActiveDependOnRouteToActivate)
-			return true;
+		if (isCurrentRouteActive || isActiveDependOnRouteToActivate) return true;
 
-		return (
-			!!subItems?.length &&
-			checkIfAtLeastOneChildIsActive({subItemsList: subItems})
-		);
+		return !!subItems?.length && checkIfAtLeastOneChildIsActive({subItemsList: subItems});
 	};
 
-	const checkIfAtLeastOneChildIsActive = ({
-		subItemsList
-	}: {
-		subItemsList: INavItem[];
-	}) => {
+	const checkIfAtLeastOneChildIsActive = ({subItemsList}: {subItemsList: INavItem[]}) => {
 		return (
 			subItemsList?.some((subItem) =>
 				getIsActiveRouteDependentOnSubRoute({
