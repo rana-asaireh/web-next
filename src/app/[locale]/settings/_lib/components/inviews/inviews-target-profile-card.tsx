@@ -12,13 +12,7 @@ const InviewsTargetProfileCard = ({
 	onClickEditButton
 }: {
 	item: IInviewsTargetProfile;
-	onClickDeleteButton: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 }): ReactNode => {
 	const t = useTranslations('inviews');
@@ -41,15 +35,9 @@ const InviewsTargetProfileCard = ({
 				})
 			})}
 			requiredPermissions={{
-				add:
-					SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-						.requiredPermissions || [],
-				edit:
-					SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
-						.requiredPermissions || [],
-				deleteRestore:
-					SETTINGS_INVIEWS_PERMISSIONS.canDeleteInviewTargetProfiles()
-						.requiredPermissions || []
+				add: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles().requiredPermissions || [],
+				edit: SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles().requiredPermissions || [],
+				deleteRestore: SETTINGS_INVIEWS_PERMISSIONS.canDeleteInviewTargetProfiles().requiredPermissions || []
 			}}
 			onClickDeleteButton={onClickDeleteButton}
 			onClickEditButton={onClickEditButton}

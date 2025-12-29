@@ -30,11 +30,7 @@ export const getInviewTargetProfileFormSchema = ({
 	];
 };
 
-export const getInviewTargetProfileTestPassSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getInviewTargetProfileTestPassSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'test_pass_percentage',
 		label: t('test_pass_percentage'),

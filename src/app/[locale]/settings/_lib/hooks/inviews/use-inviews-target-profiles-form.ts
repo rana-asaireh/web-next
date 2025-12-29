@@ -1,10 +1,7 @@
 import {useEffect} from 'react';
 import {useForm, UseFormReturn, useWatch} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
-import {
-	createZodSchemaForVisibleFields,
-	prepareFormData
-} from '@bloovo/web-core/utils';
+import {createZodSchemaForVisibleFields, prepareFormData} from '@bloovo/web-core/utils';
 import {
 	getInviewTargetProfileFormSchema,
 	getInviewTargetProfileTestPassSchema
@@ -13,10 +10,7 @@ import {
 	IS_MILITARY_INVIEWS_TARGET_PROFILE_TYPE,
 	TEST_PASS_PERCENTAGE_DEFAULT_VALUE
 } from '@settings/_lib/constants/inviews.constant';
-import {
-	ITargetProfileSubmission,
-	IUseInviewsTargetProfilesFormProps
-} from '@settings/_lib/models/inviews.interface';
+import {ITargetProfileSubmission, IUseInviewsTargetProfilesFormProps} from '@settings/_lib/models/inviews.interface';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useLocale} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
@@ -63,10 +57,7 @@ export const useInviewsTargetProfilesForm = ({
 	// Initial default target profile type
 	useEffect(() => {
 		if (targetProfileId || !targetProfileTypesOptions.length) return;
-		methods.setValue(
-			'target_profile_type',
-			targetProfileTypesOptions?.[0]?.value as string
-		);
+		methods.setValue('target_profile_type', targetProfileTypesOptions?.[0]?.value as string);
 	}, [targetProfileTypesOptions]);
 
 	// React to target profile type changes
@@ -88,8 +79,7 @@ export const useInviewsTargetProfilesForm = ({
 			prepareFormData(targetProfileData, locale, '');
 			methods.reset({
 				...targetProfileData,
-				target_profile_type:
-					targetProfileData.target_profile_type as string
+				target_profile_type: targetProfileData.target_profile_type as string
 			});
 		}
 	}, [targetProfileData]);

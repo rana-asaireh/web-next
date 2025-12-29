@@ -8,17 +8,11 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
  * @returns {boolean} - Returns true if the user is allowed to access inviews add target profiles.
  */
 
-export const isAllowedToAccessInviewsAddTargetProfiles = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessInviewsAddTargetProfiles = ({user}: {user: IUserFullData}): boolean => {
 	const {permissions} = user;
 
 	return hasPermissions({
 		userPermissions: permissions,
-		requiredPermissions:
-			SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-				.requiredPermissions || []
+		requiredPermissions: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles().requiredPermissions || []
 	});
 };

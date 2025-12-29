@@ -29,10 +29,7 @@ const InviewsTargetProfilePersonalityList = ({
 					key={personality.key}
 					personality={personality}
 					withWeight={withWeight}
-					initialValue={
-						personalityValues?.[personality.key as string] ??
-						INVIEWS_PERSONALITY_DEFAULT_VALUE
-					}
+					initialValue={personalityValues?.[personality.key as string] ?? INVIEWS_PERSONALITY_DEFAULT_VALUE}
 					onValueChange={handleValueChange}
 				/>
 			))}

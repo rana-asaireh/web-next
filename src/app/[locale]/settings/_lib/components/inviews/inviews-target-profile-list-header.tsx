@@ -18,19 +18,9 @@ const InviewsTargetProfileListHeader = ({
 	t: ITranslateFunction;
 }): React.ReactNode => {
 	return (
-		<Flex
-			direction={{base: 'column', xs: 'row'}}
-			gap="sm"
-			w="100%"
-			justify="space-between"
-		>
-			<DropdownStatusSearch
-				revalidateApiKey={revalidateApiKey}
-				name="status"
-			/>
-			<KbProtected
-				{...SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()}
-			>
+		<Flex direction={{base: 'column', xs: 'row'}} gap="sm" w="100%" justify="space-between">
+			<DropdownStatusSearch revalidateApiKey={revalidateApiKey} name="status" />
+			<KbProtected {...SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()}>
 				<KbButton
 					schema={{
 						label: t('add_new_button'),

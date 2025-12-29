@@ -8,17 +8,11 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
  * @returns {boolean} - Returns true if the user is allowed to access inviews edit target profiles.
  */
 
-export const isAllowedToAccessInviewsEditTargetProfiles = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessInviewsEditTargetProfiles = ({user}: {user: IUserFullData}): boolean => {
 	const {permissions} = user;
 
 	return hasPermissions({
 		userPermissions: permissions,
-		requiredPermissions:
-			SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
-				.requiredPermissions || []
+		requiredPermissions: SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles().requiredPermissions || []
 	});
 };

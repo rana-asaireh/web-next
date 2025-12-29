@@ -20,24 +20,10 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 		: 'linear-gradient(270deg, #4fa98a 1.41%, #f38484 100%)';
 
 	return (
-		<Flex
-			w="100%"
-			h={120}
-			align="center"
-			justify="center"
-			gap={12}
-			m="0 auto"
-		>
+		<Flex w="100%" h={120} align="center" justify="center" gap={12} m="0 auto">
 			<Text>0%</Text>
 
-			<Box
-				h={30}
-				pos="relative"
-				w="100%"
-				bg={gradient}
-				bdrs={35}
-				className={classes.container}
-			>
+			<Box h={30} pos="relative" w="100%" bg={gradient} bdrs={35} className={classes.container}>
 				{/* White cut line (indicator) */}
 				<Box
 					className={classes.cut}
@@ -60,11 +46,7 @@ const InviewsCultureFitCustomSlider = ({value}: {value: number}): ReactNode => {
 					direction="column"
 					align="center"
 				>
-					<Image
-						src={ArrowIcon}
-						alt="slider-arrow"
-						className={classes.arrow}
-					/>
+					<Image src={ArrowIcon} alt="slider-arrow" className={classes.arrow} />
 					<Text>{Math.round(sliderValue)}%</Text>
 				</Flex>
 			</Box>
