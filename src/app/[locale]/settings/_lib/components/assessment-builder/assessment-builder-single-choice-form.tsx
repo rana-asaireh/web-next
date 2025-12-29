@@ -8,18 +8,13 @@ import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-bui
 import AssessmentBuilderSingleChoiceList from './assessment-builder-single-choice-list';
 import {getReactHookFormErrorMessage} from '@bloovo/web-core/utils';
 
-const AssessmentBuilderSingleChoiceForm = ({
-	fieldNamePrefix
-}: IAssessmentBuilderBaseComponentProps): ReactNode => {
+const AssessmentBuilderSingleChoiceForm = ({fieldNamePrefix}: IAssessmentBuilderBaseComponentProps): ReactNode => {
 	const t = useTranslations('input_builder');
 	const {
 		control,
 		formState: {errors}
 	} = useFormContext();
-	const prefixedArrayFieldName = getPrefixedFieldName(
-		'options',
-		fieldNamePrefix
-	);
+	const prefixedArrayFieldName = getPrefixedFieldName('options', fieldNamePrefix);
 	const {fields, append, remove} = useFieldArray({
 		control,
 		name: prefixedArrayFieldName

@@ -360,8 +360,8 @@ export const getSettingsSideMenuLinks = ({
 			]
 		},
 		{
-			label: t('inviews_targeted_profile'),
-			route: ADMIN_SETTINGS_ROUTES.INVIEWS,
+			label: t('inviews'),
+			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.INVIEWS}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.INVIEWS],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewInviewsSettingsPage({
 				user,

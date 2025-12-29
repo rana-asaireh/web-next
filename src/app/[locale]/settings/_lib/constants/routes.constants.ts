@@ -74,7 +74,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	THEME: '/admin/settings/theme',
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
-	INVIEWS: '/admin/inviews',
+	INVIEWS: '/settings/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
 	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
@@ -150,6 +150,11 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
 
+export const INVIEWS_SETTINGS_ROUTES = {
+	INVIEWS_LIST: '/settings/inviews',
+	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
+	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
+};
 export const ASSESSMENT_BUILDER_ROUTES = {
 	LIST: '/settings/assessment-builder',
 	CREATE: '/settings/assessment-builder/create',
@@ -174,6 +179,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
