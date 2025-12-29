@@ -70,6 +70,10 @@ export const useLayoutGuard = ({
 		pageList: AUTH_ROUTES
 	});
 
+	if (pathnameWithoutLocale === '' || pathnameWithoutLocale === '/') {
+		router.replace('/');
+	} //TODO: to be reomved after implementing Landing page
+
 	useLayoutEffect(() => {
 		// Public routes are always accessible
 		// Auth-restricted pages are accessible only if user is not logged in
