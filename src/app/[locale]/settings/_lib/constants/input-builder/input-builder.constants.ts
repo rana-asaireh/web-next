@@ -12,4 +12,12 @@ export enum InputBuilderTypes {
 	EDITOR = 'editor'
 }
 
-export const INPUT_BUILDER_UPLOAD_ACCEPTED_FILES = ['Xlsx', 'Xls', 'Pdf', 'Docx', 'Doc', 'Images', 'Videos'];
+export const INPUT_BUILDER_FILE_TYPES: Record<string, string> = {
+	Xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+	Xls: 'application/vnd.ms-excel',
+	Pdf: 'application/pdf',
+	Docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+	Doc: 'application/msword',
+	Images: 'image/*',
+	Videos: 'video/*'
+};

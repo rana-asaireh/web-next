@@ -725,6 +725,17 @@
 					"name": "Offer Requisition"
 				}
 			}
+		},
+		{
+			"key": "question_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الأسئلة"
+				},
+				"EN": {
+					"name": "Question Builder"
+				}
+			}
 		}
 	]
 }
