@@ -48,5 +48,8 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	}),
+	canViewSalaryScaleStructurePage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
 	})
 };

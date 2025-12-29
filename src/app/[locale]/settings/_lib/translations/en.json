@@ -1200,5 +1200,14 @@
 		"age": "Age",
 		"add_items": "Add Items",
 		"delete": "Delete"
-	}
+	},
+  "salary_scale_structure": {
+"update_levels": "Update Levels",
+    "add_units": "Add Units",
+    "update": "Update",
+    "number_of_levels": "Number of Levels",
+    "list_of_levels": "List of Levels",
+    "level_with_number": "Level {number}",
+    "level_name": "Level Name"
+  }
 }
