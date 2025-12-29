@@ -1,6 +1,7 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -152,3 +153,19 @@ export const QUESTION_BUILDER_ROUTES = {
 	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
 	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
 };
+export const JOB_EXTRA_FIELDS_ROUTES = {
+	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
+	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
+	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
+};
+export const SETTINGS_DYNAMIC_ROUTES = [
+	'/settings/job-templates/edit-job-template/[jobTemplateId]',
+	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	'/settings/roles/update/[id]',
+	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
+	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
+	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+];
