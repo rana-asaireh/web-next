@@ -736,6 +736,39 @@
 					"name": "Sorting Criteria"
 				}
 			}
+		},
+		{
+			"key": "assessment_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ التقييمات"
+				},
+				"EN": {
+					"name": "Assessment Builder"
+				}
+			}
+		},
+		{
+			"key": "offer_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب عرض"
+				},
+				"EN": {
+					"name": "Offer Requisition"
+				}
+			}
+		},
+		{
+			"key": "question_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الأسئلة"
+				},
+				"EN": {
+					"name": "Question Builder"
+				}
+			}
 		}
 	]
 }

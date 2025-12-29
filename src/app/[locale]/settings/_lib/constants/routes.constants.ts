@@ -62,6 +62,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	DROPDOWN_VALUES: '/admin/dropdown-values',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
+	BASE_OFFER_SETTINGS: '/settings/offer-settings',
 	EXTRA_FIELDS: '/admin/extra-fields',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	ALERT_TEMPLATES: '/admin/alert-templates',
@@ -99,7 +100,8 @@ export const JOBSEEKER_SETTINGS_ROUTES = {
 export const OFFER_SETTINGS_ROUTES = {
 	OFFER_LETTER: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter`,
 	ROUTING_DOCS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/routing-docs`,
-	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-requisition`,
+	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition`,
+	OFFER_REQUISITION_TYPE: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition/[structureType]`,
 	SALARY_SCALE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale`,
 	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
 	SALARY_RANGE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/salary-range`,
@@ -153,6 +155,22 @@ export const INVIEWS_SETTINGS_ROUTES = {
 	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
 	EDIT_INVIEWS_TARGET_PROFILE: '/settings/inviews/edit/[targetProfileId]'
 };
+export const ASSESSMENT_BUILDER_ROUTES = {
+	LIST: '/settings/assessment-builder',
+	CREATE: '/settings/assessment-builder/create',
+	UPDATE: '/settings/assessment-builder/update/[id]'
+};
+
+export const QUESTION_BUILDER_ROUTES = {
+	QUESTION_BUILDER_LIST: '/settings/question-builder',
+	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
+	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
+};
+export const JOB_EXTRA_FIELDS_ROUTES = {
+	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
+	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
+	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
+};
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -161,5 +179,9 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
-	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE
+	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
+	ASSESSMENT_BUILDER_ROUTES.UPDATE,
+	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
+	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 ];

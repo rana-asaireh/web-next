@@ -37,7 +37,9 @@ export const OFFERS_SETTINGS_API_LINKS = {
 	GET_OFFER_LETTER: '',
 	EDIT_OFFER_LETTER: '',
 	DELETE_OFFER_LETTER: '',
-	GET_OFFER_LETTERS_VARIABLES: ''
+	GET_OFFER_LETTERS_VARIABLES: '',
+	GET_OFFER_REQUISITION: '/offer-requisitions',
+	UPDATE_OFFER_REQUISITION: '/offer-requisitions'
 };
 
 export const DICTIONARY_LINKS = {
@@ -219,6 +221,29 @@ export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
 };
+
+export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/job-extra-fields',
+	GET_ALL: '/job-extra-fields',
+	GET_BY_ID: (id: string): string => `/job-extra-fields/${id}`,
+	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
+	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
+};
 export const OFFER_API_LINKS = {
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
+};
+
+export const ASSESSMENT_BUILDER_API_LINKS = {
+	GET_ALL: '/assessments',
+	CREATE: '/assessments',
+	GET_BY_ID: (id: string): string => `/assessments/${id}`,
+	UPDATE: (id: string): string => `/assessments/${id}`,
+	DELETE: (id: string, restore = false): string => `/assessments/${id}?_restore=${restore}`
+};
+export const QUESTION_BUILDER_API = {
+	LIST: '/questionnaires',
+	CREATE: '/questionnaires',
+	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
+	UPDATE: (id: string): string => `/questionnaires/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
