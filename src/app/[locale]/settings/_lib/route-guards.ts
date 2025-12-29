@@ -9,6 +9,7 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
+	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
@@ -29,7 +30,9 @@ import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigatio
 import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
 import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
 import {isAllowedToAccessWebsiteSocialMediaSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/website-social-media/_guards/guard';
-import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
+import {isAllowedToAccessQuestionBuilderList} from '@settings/(main-layout-with-side-navigation)/question-builder/_guard/guard';
+import {isAllowedToAccessUpdateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/update/[id]/_guard/guard';
+import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/create/_guard/guard';
 import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
 import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
@@ -94,6 +97,12 @@ export const SETTINGS_GUARDS: IGuards = {
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
+	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessCreateQuestionBuilder({user}),
+	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateQuestionBuilder({user}),
+	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessQuestionBuilderList({user}),
 	[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessJobPostExtraFields({user}),
 	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
