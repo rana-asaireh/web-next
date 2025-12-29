@@ -11,6 +11,8 @@ import {
 	getInputBuilderLabelInputSchema,
 	getPlaceholderSchema
 } from '@settings/_lib/utils/input-builder/input-builder-schema';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
 /**
  * Provides a schema mapping for the Question Builder, defining the components and inputs
@@ -124,4 +126,47 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 			}
 		]
 	};
+};
+
+export const getQuestionBuilderNameInputSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+	return {
+		label: t('name'),
+		inputType: INPUT_TYPE.TEXT,
+		name: 'name',
+		validations: [{rule: 'required'}]
+	};
+};
+
+export const getQuestionsBuilderValidationsSchema = (): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.COMPOSITE,
+			name: 'questions',
+			children: [
+				{
+					name: 'label',
+					validations: [{rule: 'required'}]
+				},
+				{
+					name: 'type',
+					validations: [{rule: 'required'}]
+				},
+				{
+					inputType: INPUT_TYPE.COMPOSITE,
+					name: 'options',
+					children: [
+						{
+							name: 'option',
+							inputType: INPUT_TYPE.TEXT_AREA,
+							validations: [{rule: 'required'}]
+						}
+					]
+				}
+			]
+		},
+		{
+			name: 'name',
+			validations: [{rule: 'required'}]
+		}
+	];
 };
