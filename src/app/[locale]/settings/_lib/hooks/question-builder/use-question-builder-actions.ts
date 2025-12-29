@@ -15,40 +15,24 @@ export const useQuestionBuilderCardActions = (): IUseQuestionBuilderActions => {
 	const [isLoading, setIsLoading] = useState(false);
 	const t = useTranslations('question_builder');
 
-	const questionBuilderCardActions = ({
-		questionsGroupId
-	}: {
-		questionsGroupId?: string;
-	}) => {
+	const questionBuilderCardActions = ({questionsGroupId}: {questionsGroupId?: string}) => {
 		return {
 			delete: async ({...payload}: FieldValues) => {
-				await kbFetch(
-					QUESTION_BUILDER_API.DELETE(questionsGroupId!, false),
-					{
-						method: 'DELETE',
-						payload
-					}
-				);
+				await kbFetch(QUESTION_BUILDER_API.DELETE(questionsGroupId!, false), {
+					method: 'DELETE',
+					payload
+				});
 			},
 			restore: async ({...payload}: FieldValues) => {
-				await kbFetch(
-					QUESTION_BUILDER_API.DELETE(questionsGroupId!, true),
-					{
-						method: 'DELETE',
-						payload
-					}
-				);
+				await kbFetch(QUESTION_BUILDER_API.DELETE(questionsGroupId!, true), {
+					method: 'DELETE',
+					payload
+				});
 			}
 		};
 	};
 
-	const onClickDelete = async ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => {
+	const onClickDelete = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
 		try {
 			setIsLoading(true);
 			const actions = questionBuilderCardActions({
@@ -57,10 +41,7 @@ export const useQuestionBuilderCardActions = (): IUseQuestionBuilderActions => {
 
 			await actions[actionType as 'delete' | 'restore']({});
 
-			const successMessageKey =
-				actionType === 'restore'
-					? 'restore_value_success'
-					: 'delete_value_success';
+			const successMessageKey = actionType === 'restore' ? 'restore_value_success' : 'delete_value_success';
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [QUESTION_BUILDER_API.LIST]
 			});
@@ -80,10 +61,7 @@ export const useQuestionBuilderCardActions = (): IUseQuestionBuilderActions => {
 	};
 
 	const onClickEdit = ({id}: {id: string}) => {
-		const editRoute = QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER.replace(
-			'[id]',
-			id
-		);
+		const editRoute = QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER.replace('[id]', id);
 		handleRouting({router, targetUrl: editRoute});
 	};
 

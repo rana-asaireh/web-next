@@ -5,9 +5,11 @@ import {useTranslations} from 'next-intl';
 import React from 'react';
 import {IQuestionBuilderDeleteInputBuilderModalProps} from '@settings/_lib/models/question-builder/question-builder.interface';
 
-const QuestionBuilderDeleteInputBuilderModal: React.FC<
-	IQuestionBuilderDeleteInputBuilderModalProps
-> = ({opened, onClose, onSubmit}) => {
+const QuestionBuilderDeleteInputBuilderModal: React.FC<IQuestionBuilderDeleteInputBuilderModalProps> = ({
+	opened,
+	onClose,
+	onSubmit
+}) => {
 	const t = useTranslations('question_builder');
 
 	const modalSchema: IKbModalSchema = {

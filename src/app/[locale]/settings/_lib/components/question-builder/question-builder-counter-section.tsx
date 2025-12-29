@@ -8,9 +8,11 @@ import KbCounter from '@core-adapter/_lib/components/kb-counter/kb-counter';
 import {useDisclosure} from '@mantine/hooks';
 import QuestionBuilderDeleteInputBuilderModal from './question-builder-delete-input-builder-modal';
 
-const QuestionBuilderCounterSection: React.FC<
-	IQuestionBuilderCounterSectionProps
-> = ({value, addNewQuestion, removeForm}) => {
+const QuestionBuilderCounterSection: React.FC<IQuestionBuilderCounterSectionProps> = ({
+	value,
+	addNewQuestion,
+	removeForm
+}) => {
 	const t = useTranslations('question_builder');
 	const [opened, {open, close}] = useDisclosure(false);
 

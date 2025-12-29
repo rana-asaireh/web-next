@@ -9,6 +9,7 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
+	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
@@ -39,10 +40,11 @@ import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
-import {isAllowedToAccessSecurityAuditLogListPage} from '../(base-layout)/audit-log/security/_guards/guard';
+import {isAllowedToAccessSecurityAuditLogListPage} from '@settings/(base-layout)/audit-log/security/_guards/guard';
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
-import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
-import {isAllowedToAccessSortingCriteria} from '../(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
+import {isAllowedToAccessOfferRequisition} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-requisition/_guards/guard';
+import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
@@ -97,6 +99,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		websiteSettings?: IWebsiteSettings
 	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
+	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION]: (user: IUserFullData) => isAllowedToAccessOfferRequisition({user}),
+	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE]: (user: IUserFullData) => isAllowedToAccessOfferRequisition({user}),
 	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessCreateQuestionBuilder({user}),
 	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user: IUserFullData) =>

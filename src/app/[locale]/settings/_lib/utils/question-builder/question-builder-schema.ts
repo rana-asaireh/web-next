@@ -128,11 +128,7 @@ export const getInputBuilderSchemaFormQuestionBuilder = ({
 	};
 };
 
-export const getQuestionBuilderNameInputSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema => {
+export const getQuestionBuilderNameInputSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		label: t('name'),
 		inputType: INPUT_TYPE.TEXT,

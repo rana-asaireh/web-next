@@ -37,11 +37,7 @@ export const useQuestionBuilderForm = ({
 	const {setErrors} = useError();
 	const router = useRouter();
 
-	const questionBuilderActions = ({
-		questionsGroupId
-	}: {
-		questionsGroupId?: string;
-	}) => {
+	const questionBuilderActions = ({questionsGroupId}: {questionsGroupId?: string}) => {
 		return {
 			create: async ({...payload}: FieldValues) => {
 				await kbFetch(QUESTION_BUILDER_API.CREATE, {

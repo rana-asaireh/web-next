@@ -948,7 +948,7 @@
 		"jobPost_cancel_job_during_approval": "Job Post - Cancel Job During Approval",
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
-		"jobOffer_show_hiring_process_documents_under_offer":"Job Offer - Show Hiring process Documents Under Offer",
+		"jobOffer_show_hiring_process_documents_under_offer": "Job Offer - Show Hiring process Documents Under Offer",
 		"jobPost_list_applicants_weighted_forms_scores": "View All Applicants Score"
 	},
 	"dynamic_document": {
@@ -1200,6 +1200,29 @@
 		"age": "Age",
 		"add_items": "Add Items",
 		"delete": "Delete"
+	},
+	"offer_requisition": {
+		"approval_flow": "Approval Flow",
+		"approvers_first": "Approvers First",
+		"candidate_first": "Candidate First",
+		"in_range_offer_requisition": "In Range Offer Requisition",
+		"above_range_offer_requisition": "Above Range Offer Requisition",
+		"org_structure_based": "Org-Structure Based",
+		"fixed_based": "Fixed Based",
+		"offer_requisition_modal_content": "Do you want to add a final approver on the pre-determined structure?",
+		"confirmation": "Confirmation",
+		"yes": "Yes",
+		"no": "No",
+		"offer_requisition_approvers_update_message": "Requisition was updated successfully!",
+		"number_of_approvers": "Number of Approvers",
+		"approvers_list": "Approvers List",
+		"approver_with_count": "Approver {count}",
+		"update": "Update",
+		"enable_auto_approval": "Enable Auto Approval",
+		"auto_approval_trigger_after_days": " Auto-approval trigger after (days)",
+		"auto_approval_trigger_success": "Auto-approval trigger updated successfully",
+		"offer_requisition": "Offer Requisition",
+		"offer_requisition_success": "Offer requisition has been updated successfully"
 	},
 	"question_builder": {
 		"edit_question_builder":"Edit Job Questionnaire",
