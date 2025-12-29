@@ -11,7 +11,8 @@ import {
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
-	VISA_MANAGEMENT_SETTINGS_ROUTES
+	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -40,6 +41,7 @@ import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-manageme
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
+import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '../permissions/settings.job-post-extra-fields.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -405,9 +407,11 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('extra_fields_menu_item'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_EXTRA_FIELDS,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_EXTRA_FIELDS],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewJobExtraFieldsSettingsPage()
+			route: getRouteWithLocale({
+				route: JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS
+			}),
+			routesToActivate: [JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS],
+			...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsList()
 		},
 		{
 			label: t('exportable_fields_menu_item'),
