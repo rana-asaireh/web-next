@@ -9,13 +9,13 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
-	QUESTION_BUILDER_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
 	ASSESSMENT_BUILDER_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
+	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -44,12 +44,12 @@ import {
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
-import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '../permissions/settings.job-post-extra-fields.permissions';
-import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
-import {QUESTIONS_BUILDER_PERMISSIONS} from '../permissions/settings.questions-builder.permssions';
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
+import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
+import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
+import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,

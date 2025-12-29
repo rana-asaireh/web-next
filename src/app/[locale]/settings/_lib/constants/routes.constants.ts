@@ -166,18 +166,6 @@ export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
 };
 
-export const QUESTION_BUILDER_ROUTES = {
-	QUESTION_BUILDER_LIST: '/settings/question-builder',
-	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
-	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
-};
-
-export const JOB_EXTRA_FIELDS_ROUTES = {
-	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
-	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
-	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
-};
-
 export const INVIEWS_SETTINGS_ROUTES = {
 	INVIEWS_LIST: '/settings/inviews',
 	ADD_INVIEWS_TARGET_PROFILE: '/settings/inviews/add',
@@ -199,6 +187,16 @@ export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	THEME_LIST: '/settings/survey-builder/theme'
 };
 
+export const QUESTION_BUILDER_ROUTES = {
+	QUESTION_BUILDER_LIST: '/settings/question-builder',
+	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
+	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
+};
+export const JOB_EXTRA_FIELDS_ROUTES = {
+	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
+	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
+	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
+};
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -221,5 +219,14 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
-	SETTINGS_ROUTES.USER_ROLES_VIEW
+	SETTINGS_ROUTES.USER_ROLES_VIEW,
+	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
+	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
+	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
+	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
+	ASSESSMENT_BUILDER_ROUTES.UPDATE,
+	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
+	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 ];

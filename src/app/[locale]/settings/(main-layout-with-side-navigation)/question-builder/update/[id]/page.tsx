@@ -8,9 +8,7 @@ import QuestionBuilderForm from '@settings/_lib/components/question-builder/ques
 import {formatQuestionBuilderFormDefaultData} from '@settings/_lib/utils/question-builder/question-builder';
 import {use} from 'react';
 
-const QuestionBuilderUpdatePage: React.FC<{params: Promise<{id: string}>}> = ({
-	params
-}) => {
+const QuestionBuilderUpdatePage: React.FC<{params: Promise<{id: string}>}> = ({params}) => {
 	const {id} = use(params);
 	const {data: questionsData} = useKbFetch<IQuestionBuilder>({
 		url: QUESTION_BUILDER_API.GET_BY_ID(id)

@@ -8,8 +8,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import OfferRequisitionApproversWrapper from './offer-requisition-approvers-wrapper';
 import {useOfferRequisitionApproversSubmission} from '@settings/_lib/hooks/offer-requisition/use-offer-requisition-approvers-submission';
 import useOfferRequisition from '@settings/_lib/hooks/offer-requisition/use-offer-requisition';
-import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 
 const OfferRequisitionApproversForm = (): ReactNode => {

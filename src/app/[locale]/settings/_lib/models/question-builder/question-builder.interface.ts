@@ -1,14 +1,7 @@
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	InputSchema
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {Control, FieldValues, UseFieldArrayRemove} from 'react-hook-form';
-import {
-	IInputBuilderData,
-	IInputBuilderFormValidationsPayload
-} from '../input-builder/input-builder.interface';
+import {IInputBuilderData, IInputBuilderFormValidationsPayload} from '../input-builder/input-builder.interface';
 
 /**
  * Interface for the complete question builder form data
@@ -102,8 +95,7 @@ export interface IQuestionBuilderFormPayload {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface IQuestionBuilderFormFormattedPayload
-	extends Pick<IQuestionBuilder, 'name' | 'questions'> {}
+export interface IQuestionBuilderFormFormattedPayload extends Pick<IQuestionBuilder, 'name' | 'questions'> {}
 
 export interface IQuestionBuilderCounterSectionProps {
 	value: number;
@@ -136,13 +128,7 @@ export interface IUseQuestionBuilderList {
  */
 export interface IUseQuestionBuilderActions {
 	onClickEdit: ({id}: {id: string}) => void;
-	onClickDelete: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDelete: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
 	isLoading: boolean;
 }

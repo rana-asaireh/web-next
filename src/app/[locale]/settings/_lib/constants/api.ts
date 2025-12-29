@@ -201,13 +201,6 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
 
-export const QUESTION_BUILDER_API = {
-	LIST: '/questionnaires',
-	CREATE: '/questionnaires',
-	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
-	UPDATE: (id: string): string => `/questionnaires/${id}`,
-	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
-};
 export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
 	CREATE: '/extra-fields/face-to-face-interview',
 	GET_ALL: '/extra-fields/face-to-face-interview',
@@ -228,6 +221,7 @@ export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
 	APPROVERS: '/admins'
 };
+
 export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
@@ -296,4 +290,11 @@ export const SURVEY_BUILDER_API_LINKS = {
 	GET_ALL_THEMES: '/survey-theme',
 	GET_ACTIVE_THEME: '/survey-theme/active',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
+};
+export const QUESTION_BUILDER_API = {
+	LIST: '/questionnaires',
+	CREATE: '/questionnaires',
+	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
+	UPDATE: (id: string): string => `/questionnaires/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
