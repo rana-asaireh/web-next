@@ -802,6 +802,17 @@
 					"name": "Customizing Interview Fields"
 				}
 			}
+		},
+		{
+			"key": "job_post_extra_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول الإضافية للوظائف"
+				},
+				"EN": {
+					"name": "Job Post Extra Fields"
+				}
+			}
 		}
 	]
 }
