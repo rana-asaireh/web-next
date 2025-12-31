@@ -507,7 +507,13 @@ const UsersListPage = () => {
             isLoading={loading}
             totalDocs={users.length}
             searchCustomConfigs={{ customSearchKey: 'search' }}
+            searchResetConfig={{
+             keysToRevalidate: [GET_USERS_LIST_API],
+             resetButtonSize: 'md',
+             keepQueryParams: ['role']
+            }}
         >
+            <UsersList />
         </KbPrimaryListLayout>
     );
 };
