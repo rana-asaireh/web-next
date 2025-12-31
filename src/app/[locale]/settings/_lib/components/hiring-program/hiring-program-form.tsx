@@ -11,8 +11,9 @@ import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '@settings/_lib/permissions/se
 import {useHiringProgramForm} from '@settings/_lib/hooks/hiring-program/use-hiring-program-form';
 import {IHiringProgramFormProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import HiringProgramFormBasicDetails from './hiring-program-form-basic-details';
-import KbSubmitFormButton from '@core-adapter/_lib/components/kb-submit-form-button/kb-submit-form-button';
 import HiringProgramFormulaFormBuilderList from './hiring-program-formula-list';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbButton} from '@bloovo/web-core/ui';
 
 /**
  * Complete hiring program form component
@@ -45,13 +46,15 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 				{/* Submit Button */}
 				<KbProtected {...permission}>
 					<Flex justify="flex-end" mt="md">
-						<KbSubmitFormButton
-							buttonSchema={{
-								label: t(isUpdateMode ? 'update' : 'submit'),
-								type: 'submit',
-								loading: isSubmittingHiringProgram
-							}}
-						/>
+						<KbFormButtonWrapper>
+							<KbButton
+								schema={{
+									label: t(isUpdateMode ? 'update' : 'submit'),
+									type: 'submit',
+									loading: isSubmittingHiringProgram
+								}}
+							/>
+						</KbFormButtonWrapper>
 					</Flex>
 				</KbProtected>
 			</form>
