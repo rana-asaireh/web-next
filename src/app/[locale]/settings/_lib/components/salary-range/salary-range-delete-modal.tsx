@@ -1,6 +1,5 @@
 import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {useTranslations} from 'next-intl';
 import {Text} from '@mantine/core';
 import {useSalaryRangeActions} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-range-actions';
@@ -22,21 +21,14 @@ export const SalaryRangeDeleteModal = ({
 			modalSchema={{
 				title: tLabels('delete'),
 				type: 'danger',
-				footer: (modalProps) => (
-					<KbModalFooter
-						{...modalProps}
-						modalSchema={{
-							type: 'danger'
-						}}
-					/>
-				)
+				closeLabel: tLabels('close')
 			}}
 			onSubmitClick={() => handleDelete({actionType: 'delete', formValue: {_id: selectedSalaryRange?._id}})}
 			opened={isDeleteModalOpened}
 			onCloseModal={onCloseDeleteModal}
 			isModalFooterDisabled={isLoadingDelete}
 		>
-			<Text>{t('delete_content')}</Text>
+			<Text mt={'md'}>{t('delete_content')}</Text>
 		</KbModal>
 	);
 };

@@ -13,7 +13,7 @@ import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/sa
 export const SubmitSalaryRangeModal = ({
 	selectedSalaryRange,
 	onCloseSubmitModal,
-	isCreateModalOpened
+	isSubmitModalOpened
 }: ISubmitSalaryRangeModalProps): React.ReactElement => {
 	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel} = useSalaryRangeForm({
 		selectedSalaryRange,
@@ -52,7 +52,7 @@ export const SubmitSalaryRangeModal = ({
 				closeLabel
 			}}
 			onSubmitClick={methods.handleSubmit(onSubmit)}
-			opened={isCreateModalOpened}
+			opened={isSubmitModalOpened}
 			onCloseModal={() => {
 				onCloseSubmitModal();
 			}}

@@ -2,9 +2,9 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-saudi-riyal';
 import {MAX_SALARY_RANGE_VALUE, MIN_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
 import {Box, Text} from '@mantine/core';
+import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-currency-display';
 
 export const getSalaryRangeTableHead = ({
 	t,

@@ -19,7 +19,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const t = useTranslations('salary_range');
 	const [isDeleteModalOpened, {open: onOpenDeleteModal, close: onCloseDeleteModal}] = useDisclosure(false);
-	const [isCreateModalOpened, {open: onOpenSubmitModal, close: onCloseSubmitModal}] = useDisclosure(false);
+	const [isSubmitModalOpened, {open: onOpenSubmitModal, close: onCloseSubmitModal}] = useDisclosure(false);
 	const [isPositionModalOpened, {open: onOpenPositionModal, close: onClosePositionModal}] = useDisclosure(false);
 	const currentLang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const [selectedSalaryRange, setSelectedSalaryRange] = useState<ISalaryRange>();
@@ -113,7 +113,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 		onCloseDeleteModal,
 		isDeleteModalOpened,
 		onCloseSubmitModal,
-		isCreateModalOpened,
+		isSubmitModalOpened,
 		setSelectedSalaryRange,
 		onClosePositionModal,
 		isPositionModalOpened

@@ -58,7 +58,7 @@ export interface ISalaryRangesReturns {
 	onCloseDeleteModal: () => void;
 	isDeleteModalOpened: boolean;
 	onCloseSubmitModal: () => void;
-	isCreateModalOpened: boolean;
+	isSubmitModalOpened: boolean;
 	setSelectedSalaryRange: (salaryRange?: ISalaryRange) => void;
 	onClosePositionModal: () => void;
 	isPositionModalOpened: boolean;
@@ -71,7 +71,7 @@ export interface ISalaryRangeDeleteParams {
 export interface ISubmitSalaryRangeModalProps {
 	selectedSalaryRange?: ISalaryRange;
 	onCloseSubmitModal: () => void;
-	isCreateModalOpened: boolean;
+	isSubmitModalOpened: boolean;
 }
 export interface ISalaryPositionModalProps {
 	isPositionModalOpened: boolean;

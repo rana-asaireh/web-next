@@ -7,10 +7,10 @@ import {useSalaryPositionForm} from '@settings/_lib/hooks/offer-settings/salary-
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {prepareFormData} from '@bloovo/web-core/utils';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getSalaryRangePositionSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 export const SalaryPositionModal = ({
 	isPositionModalOpened,
@@ -28,7 +28,6 @@ export const SalaryPositionModal = ({
 	useEffect(() => {
 		if (selectedSalaryRange) {
 			const {salary_position} = selectedSalaryRange;
-			prepareFormData({...salary_position}, local, '');
 			methods.reset({...salary_position});
 		}
 
@@ -46,13 +45,13 @@ export const SalaryPositionModal = ({
 				submitLabel,
 				size: 'lg'
 			}}
-			onSubmitClick={methods.handleSubmit(onSubmit)}
 			isModalFooterDisabled={isSubmittingLoading}
 			onCloseModal={onClosePositionModal}
 			opened={isPositionModalOpened}
+			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={onSubmit}>
+				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 					<Grid>
 						{salaryRangePositionSchema?.map((schema) => (
 							<Grid.Col key={schema.name}>

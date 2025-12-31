@@ -9,6 +9,7 @@ import {useTranslations} from 'next-intl';
 import KbPrimaryListLayout from '@/app/[locale]/(theme)/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import VisaManagementHeaderButtons from '@settings/_lib/components/visa-management/visa-management-header-buttons';
 import VisaManagementListLoading from '@settings/_lib/components/visa-management/visa-management-list-loading';
+import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 
 const VisaManagementListPageContent = (): React.ReactNode => {
 	const searchParams = useSearchParams();
@@ -36,6 +37,9 @@ const VisaManagementListPageContent = (): React.ReactNode => {
 				contentLoading={<VisaManagementListLoading />}
 				numberOfRightActions={3}
 				searchCustomConfigs={{customSearchKey: 'visa_number'}}
+				searchResetConfig={{
+					keysToRevalidate: [VISA_MANAGEMENT_LINKS.GET_ALL_VISA_LIST]
+				}}
 			>
 				<VisaManagementList visaManagementListData={visaManagementListData} />
 			</KbPrimaryListLayout>
