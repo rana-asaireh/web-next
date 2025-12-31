@@ -9,9 +9,9 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 
 export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
@@ -55,7 +55,7 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 							</ScrollArea>
 							<KbInputsRenderer inputSchema={inputSchema[1]} />
 						</SimpleGrid>
-						<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+						<KbProtected {...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 							<Group justify="flex-end" mt="md">
 								<KbButton
 									schema={{
