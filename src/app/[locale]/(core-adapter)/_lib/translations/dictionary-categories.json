@@ -813,6 +813,17 @@
 					"name": "Job Post Extra Fields"
 				}
 			}
-		}
+		},
+      {
+        "key": "salary_range",
+        "translations": {
+          "AR": {
+            "name": "سلم الرواتب"
+          },
+          "EN": {
+            "name": "Salary Range"
+          }
+        }
+      }
 	]
 }

@@ -54,7 +54,6 @@ import {isAllowedToAccessAssessmentBuilderUpdate} from '@settings/(main-layout-w
 import {isAllowedToAccessAssessmentBuilderCreate} from '@settings/(main-layout-with-side-navigation)/assessment-builder/create/_guard/guard';
 import {isAllowedToAccessAssessmentBuilderList} from '@settings/(main-layout-with-side-navigation)/assessment-builder/_guard/guard';
 import {isAllowedToAccessOfferRequisition} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-requisition/_guards/guard';
-import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
 import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
@@ -77,6 +76,8 @@ import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout
 import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/_guard/guard';
 import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
+import {isAllowedToAccessJobVacancyRequisition} from '../(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessSalaryRange} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/salary-range/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -187,5 +188,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_CREATE]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderLayoutCreate({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE]: (user: IUserFullData) =>
-		isAllowedToAccessSurveyBuilderLayoutUpdate({user})
+		isAllowedToAccessSurveyBuilderLayoutUpdate({user}),
+	[OFFER_SETTINGS_ROUTES.SALARY_RANGE]: (user: IUserFullData) => isAllowedToAccessSalaryRange({user})
 };

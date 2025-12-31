@@ -53,7 +53,7 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 export const BANNED_CANDIDATES_API = {
-	GET_BANNED_CANDIDATES_LIST: '/banned-candidates',
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
 	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
 	UPDATE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string =>
 		`/banned-candidates/${candidateId}`,
@@ -264,7 +264,13 @@ export const OFFER_API_LINKS = {
 	OFFER_LETTERS_VARIABLES: '/application-stages/checklist/variables',
 	OFFER_LETTER_VARIABLES_TYPE: '/offer-letter-variables/?type=1',
 	OFFER_LETTER_GET_BY_ID: ({id}: {id?: string}): string => `/offer-letters/${id}`,
-	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_RANGES_LIST: '/salary-ranges',
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	CREATE_SALARY_RANGE: '/salary-ranges',
+	UPDATE_SALARY_RANGE: ({id}: {id: string}): string => `/salary-ranges/${id}`,
+	DELETE_SALARY_RANGE: ({id}: {id?: string; isRestore: boolean}): string => `/salary-ranges/${id}`,
+	CREATE_SALARY_POSITION: ({id}: {id?: string}): string => `/salary-ranges/${id}`
 };
 
 export const ASSESSMENT_BUILDER_API_LINKS = {

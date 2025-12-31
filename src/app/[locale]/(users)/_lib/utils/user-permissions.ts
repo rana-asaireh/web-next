@@ -4,11 +4,7 @@ import {permission} from '@auth/_lib/utils/permission';
 import {IPermission} from '../models/permissions.interface';
 
 // Method to check if the user has super admin permission
-export const hasSuperAdminPermission = ({
-	userPermissions
-}: {
-	userPermissions: string[] | null;
-}): boolean => {
+export const hasSuperAdminPermission = ({userPermissions}: {userPermissions: string[] | null}): boolean => {
 	return !!userPermissions?.includes(USER_PERMISSIONS.SUPER_ADMIN);
 };
 
@@ -23,42 +19,26 @@ export const hasPermissions = ({
 	if (!userPermissions) return false;
 
 	return (
-		hasSuperAdminPermission({userPermissions}) ||
-		requiredPermissions?.some((permission) =>
-			userPermissions?.includes(permission)
-		)
+		// hasSuperAdminPermission({userPermissions}) ||
+		requiredPermissions?.some((permission) => userPermissions?.includes(permission))
 	);
 };
 
 // Method to get user role keys
-export const getUserRoleKeys = ({
-	userRoles
-}: {
-	userRoles: IRole[];
-}): string[] => {
+export const getUserRoleKeys = ({userRoles}: {userRoles: IRole[]}): string[] => {
 	if (!userRoles) return [];
 
 	return userRoles?.map((role) => role?.key || '') || [];
 };
 
 // Method to check if the user role is one of the required roles
-export const hasRoles = ({
-	requiredRoles,
-	userRoles
-}: {
-	requiredRoles: string[];
-	userRoles: IRole[];
-}): boolean => {
+export const hasRoles = ({requiredRoles, userRoles}: {requiredRoles: string[]; userRoles: IRole[]}): boolean => {
 	const roles = getUserRoleKeys({userRoles});
 
 	return requiredRoles.some((role) => roles.includes(role));
 };
 
-export const extractUserPermissionsKeys = ({
-	permissions
-}: {
-	permissions: IPermission[];
-}): string[] => {
+export const extractUserPermissionsKeys = ({permissions}: {permissions: IPermission[]}): string[] => {
 	return permission({permissionsList: permissions});
 };
 
@@ -66,9 +46,7 @@ export function getAllUserPermissionNames({roles}: {roles: IRole[]}): string[] {
 	if (!Array.isArray(roles)) return [];
 
 	const allPermissions = roles.flatMap(({permissions}) =>
-		Array.isArray(permissions)
-			? permissions.map((permission) => permission.name)
-			: []
+		Array.isArray(permissions) ? permissions.map((permission) => permission.name) : []
 	);
 
 	return Array.from(new Set(allPermissions));

@@ -50,6 +50,7 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -254,7 +255,11 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('salary_scale'),
 					route: OFFER_SETTINGS_ROUTES.SALARY_SCALE,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE, `${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`],
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.SALARY_SCALE,
+						`${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`,
+						OFFER_SETTINGS_ROUTES.SALARY_RANGE
+					],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleSettingsPage(),
 					subItems: [
 						{
@@ -265,15 +270,15 @@ export const getSettingsSideMenuLinks = ({
 						},
 						{
 							label: t('salary_range'),
-							route: OFFER_SETTINGS_ROUTES.SALARY_RANGE,
+							route: getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.SALARY_RANGE}),
 							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_RANGE],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage()
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryRangeSettingsPage()
 						},
 						{
 							label: t('benefits_and_deductions'),
 							route: OFFER_SETTINGS_ROUTES.BENEFITS,
 							routesToActivate: [OFFER_SETTINGS_ROUTES.BENEFITS],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
 						}
 					]
 				}
@@ -347,7 +352,7 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
 			],
-			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
+			...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
 			label: t('stages_builder'),

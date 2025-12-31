@@ -115,8 +115,10 @@
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
 		"accordion_status": "الحالة",
 		"role": "دور المستخدم",
-		"organization_structure": "الهيكل التنظيمي للمستخدم"
-	},
+		"organization_structure": "الهيكل التنظيمي للمستخدم",
+      "salary_range": "Salary Range"
+
+    },
 	"side_navigation": {
 		"profile": "حساب تعريفي",
 		"dashboard": "لوحة التحكم",

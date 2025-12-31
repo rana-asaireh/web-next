@@ -677,6 +677,8 @@
 		"jobPost_suggested_candidates": "المرشحون المقترحون لإعلان الوظيفة",
 		"jobPost_analytics": "تحليلات إعلان الوظيفة",
 		"jobApplication_upload_cv": "رفع السيرة الذاتية في طلب التوظيف",
+		"jobApplication_export_applicants_report":"طلب وظيفة - تصدير تقرير المتقدّمين المقبولين",
+		"jobApplication_bulk_cv_download": "تحميل السير الذاتية للمرشحين المقبولين",
 		"jobPost_change_recruiters": "تغيير الموظفين في إعلان الوظيفة",
 		"jobPost_tab_view": "عرض صفحة الوظائف",
 		"Onboarding officer": "اخصائي التهيئة",
@@ -1553,5 +1555,25 @@
 		"add_new_button": "إنشاء جديد",
 		"submit": "إرسال",
 		"close": "إغلاق"
-	}
+	},
+  "salary_range": {
+    "delete_content": "هل أنت متأكد أنك تريد حذف نطاق الراتب؟",
+    "salary_range_deleted_successfully": "حذف بنجاح",
+    "create_salary_range": "إنشاء نطاق الراتب",
+    "update_salary_range": "تحديث",
+    "ok": "حسنا",
+    "update": "تحديث",
+    "enter": "أدخل",
+    "position_name": "اسم الوظيفة",
+    "min_salary": "الحد الأدنى للراتب",
+    "max_salary": "الحد الأقصى للراتب",
+    "average_salary": "متوسط الراتب",
+    "range": "النطاق",
+    "actions": "عمل",
+    "close": "إغلاق",
+    "edit_salary_position": "تعديل وظيفة الراتب",
+    "salary_range_created_successfully":"تم إنشاء النطاق بنجاح",
+    "salary_range_updated_successfully": "تم تحديث النطاق بنجاح",
+    "create_position_successfully": "تم تحديث وظيفة الراتب بنجاح"
+  }
 }

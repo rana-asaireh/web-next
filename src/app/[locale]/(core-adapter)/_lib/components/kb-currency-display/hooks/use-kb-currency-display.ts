@@ -1,6 +1,6 @@
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
-export const useKbSaudiRiyal = (): {
+export const useKbCurrencyDisplay = (): {
 	isCustomSarCurrency: boolean;
 	decodedCurrency: string;
 } => {

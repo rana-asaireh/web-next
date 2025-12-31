@@ -2,16 +2,18 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const getLevelsFormSchema = ({
 	t,
 	scale,
-	disabled
+	disabled,
+	locale
 }: {
 	t: ITranslateFunction;
 	scale: ISalaryScaleItem;
-	locale: string;
+	locale: LANGUAGES_ABBREVIATION;
 	disabled: boolean;
 }): InputSchema => {
 	return {
@@ -24,8 +26,11 @@ export const getLevelsFormSchema = ({
 		searchable: true,
 		isDebounced: false,
 		options: (): IKbOption[] => {
-			return scale.units?.map(({name, _id}) => ({
-				label: name,
+			return scale.units?.map(({_id}, index) => ({
+				label: getFieldTranslation({
+					field: scale.units[index],
+					locale
+				}),
 				value: _id,
 				id: _id
 			}));
