@@ -15,8 +15,21 @@ export const UsersGroupHeaderSecondaryChildren = ({openCreateModal}: {openCreate
 	const {userFullData} = useCurrentUserContext();
 
 	return (
-		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
-			<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
+			mb="sm"
+			w="100%"
+		>
+			<Box
+				w={{
+					base: '100%',
+					xs: '50%',
+					md: 166
+				}}
+			>
 				<DropdownStatusSearch name="status" revalidateApiKey={USERS_GROUP_APIS.GET_USERS_GROUP({})} />
 			</Box>
 			<KbProtected
@@ -24,7 +37,7 @@ export const UsersGroupHeaderSecondaryChildren = ({openCreateModal}: {openCreate
 					user: userFullData as IUserFullData
 				})}
 			>
-				<Box w={{base: '100%', sm: '50%', lg: 'auto'}}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							leftSection: <IconPlus size={16} />,

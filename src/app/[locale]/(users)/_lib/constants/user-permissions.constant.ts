@@ -177,6 +177,8 @@ export const USER_PERMISSIONS = {
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	JOB_APPLICATION_RANK: 'jobApplication_rank',
+	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
+	JOB_APPLICATION_BULK_CV_DOWNLOAD: 'jobApplication_bulk_cv_download',
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
@@ -385,5 +387,6 @@ export const USER_PERMISSIONS = {
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
-	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics'
+	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
+	JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES: 'jobPost_list_applicants_weighted_forms_scores'
 };
