@@ -7,6 +7,7 @@ import {UserGroupModal} from './users-group-modal';
 import useUsersGroupList from '@users/_lib/hooks/users-group/use-users-group-list';
 import {UsersGroupHeaderSecondaryChildren} from './users-group-header-secoundary-children';
 import {IUserGroup} from '@users/_lib/models/users-group/users-group.interface';
+import {USERS_GROUP_APIS} from '@users/_lib/constants/apis';
 
 const UsersGroupList = (): React.ReactNode => {
 	const searchParams = useSearchParams();
@@ -28,6 +29,9 @@ const UsersGroupList = (): React.ReactNode => {
 			isLoading={isLoadingUsersGroup}
 			totalDocs={totalDocs}
 			numberOfRightActions={2}
+			searchResetConfig={{
+				keysToRevalidate: [USERS_GROUP_APIS.GET_USERS_GROUP({})]
+			}}
 		>
 			<UserGroupModal modalState={modalState} onClose={closeModal} queryString={queryString} />
 			{/* Render user groups list in 2-column grid */}

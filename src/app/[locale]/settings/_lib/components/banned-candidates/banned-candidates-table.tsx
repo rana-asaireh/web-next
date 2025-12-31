@@ -7,6 +7,7 @@ import {KbTableLoading} from '@bloovo/web-core/ui';
 import {useBannedCandidates} from '@settings/_lib/hooks/banned-candidates/use-banned-candidates';
 import {BannedCandidatesActionHeader} from '@settings/_lib/components/banned-candidates/banned-candidates-action-header';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {BANNED_CANDIDATES_API} from '@settings/_lib/constants/api';
 
 export const BannedCandidatesTable = (): React.ReactElement => {
 	const {
@@ -29,6 +30,9 @@ export const BannedCandidatesTable = (): React.ReactElement => {
 				pages={bannedCandidatesData?.pages}
 				totalDocs={bannedCandidatesData?.totalDocs}
 				contentLoading={<KbTableLoading />}
+				searchResetConfig={{
+					keysToRevalidate: [BANNED_CANDIDATES_API.GET_BANNED_CANDIDATES_LIST]
+				}}
 			>
 				<KbTable
 					tableHead={bannedCandidatesTableHead}
