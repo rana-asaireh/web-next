@@ -4,7 +4,7 @@ import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-ran
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {MAX_SALARY_RANGE_VALUE, MIN_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
 import {Box, Text} from '@mantine/core';
-import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-saudi-riyal/kb-currency-display';
+import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-display/kb-currency-display';
 
 export const getSalaryRangeTableHead = ({
 	t,
