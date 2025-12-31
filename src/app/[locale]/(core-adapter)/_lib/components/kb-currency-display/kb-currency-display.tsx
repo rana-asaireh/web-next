@@ -1,7 +1,8 @@
 import {riyalSaudiFs} from '@public/fonts/fonts';
 import {Flex, Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {useKbSaudiRiyal} from '@core-adapter/_lib/components/kb-currency-display/hooks/use-kb-saudi-riyal';
+import {useKbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-display/hooks/use-kb-currency-display';
+
 /**
  * KbCurrencyDisplay displays a translated label and a decoded Saudi Riyal currency value,
  * with optional custom font styling for the currency.
@@ -32,7 +33,7 @@ export const KbCurrencyDisplay = ({
 		fw?: number | string;
 	};
 }): React.ReactElement => {
-	const {isCustomSarCurrency, decodedCurrency} = useKbSaudiRiyal();
+	const {isCustomSarCurrency, decodedCurrency} = useKbCurrencyDisplay();
 	const {label, fz, fw} = {fw: 500, fz: 'md', ...labelSchema};
 
 	return (
