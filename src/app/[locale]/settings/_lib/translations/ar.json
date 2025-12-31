@@ -196,7 +196,6 @@
 	"user_roles_settings": {
 		"title": "أدوار المستخدمين",
 		"add_new_button": "إنشاء جديد",
-		"add_new_button": "إنشاء جديد",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {roleName}؟",
 		"delete_title": "حذف",
 		"restore_content": "هل أنت متأكد من رغبتك في استعادة {roleName}؟",
@@ -1441,5 +1440,18 @@
 		"add_new_button": "إنشاء جديد",
 		"submit": "إرسال",
 		"close": "إغلاق"
+	},
+	"org_structure_settings": {
+		"add_new_button": "إنشاء جديد",
+		"level": "مستوى",
+		"delete_title": "حذف",
+		"restore_title": "استعادة",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"submit": "إرسال",
+		"close": "إغلاق",
+		"total_no_of_levels":"المجموع الكلي لعدد المستويات",
+		"delete_success_message": " تم حذف {name} بنجاح.",
+		"restore_success_message": " تم استعادة {name} بنجاح."
 	}
 }
