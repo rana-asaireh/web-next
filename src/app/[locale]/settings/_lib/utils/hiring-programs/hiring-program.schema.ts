@@ -5,7 +5,7 @@ import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {LOOKUP_LINKS, SALARY_SCALE_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
+import {LOOKUP_LINKS, OFFER_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IStageTemplate,
@@ -380,7 +380,7 @@ export const getSalaryScaleLevelDropdownSchema = ({
 		}
 	],
 	dropdownConfig: {
-		api: SALARY_SCALE_API_LINKS.GET_LEVELS
+		api: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	},
 	options: ({data}): IKbOption[] => {
 		const levels = data as ISalaryScaleLevel[];

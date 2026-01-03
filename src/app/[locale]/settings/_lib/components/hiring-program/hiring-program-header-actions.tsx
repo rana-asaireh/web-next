@@ -29,7 +29,7 @@ export const HiringProgramHeaderActions = ({
 			>
 				<DropdownStatusSearch name="status" revalidateApiKey={HIRING_PROGRAM_API_LINKS.GET_ALL} />
 			</Box>
-			<KbProtected {...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram()}>
+			<KbProtected {...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({})}>
 				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{

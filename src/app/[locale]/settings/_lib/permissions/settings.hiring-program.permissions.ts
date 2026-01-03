@@ -9,19 +9,14 @@ export const SETTINGS_HIRING_PROGRAM_PERMISSIONS = {
 		user,
 		websiteSettings
 	}: {
-		user: IUserFullData;
+		user?: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
-		const {permissions: userPermissions} = user || {};
+		const {permissions: userPermissions = []} = user || {};
 		const {hiring_program_enabled} = websiteSettings || {};
 
 		return {
 			isVisible: !!hiring_program_enabled && hasSuperAdminPermission({userPermissions}),
-			requiredPermissions: [USER_PERMISSIONS.SUPER_ADMIN]
-		};
-	},
-	canCreateUpdateDeleteHiringProgram: (): IKbProtectedItem => {
-		return {
 			requiredPermissions: [USER_PERMISSIONS.SUPER_ADMIN]
 		};
 	}

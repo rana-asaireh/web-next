@@ -1,13 +1,7 @@
-'use client';
-
 import React from 'react';
 import {Stack, Skeleton} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
-/**
- * Loading skeleton for hiring program form
- * SRP: Only handles loading UI
- */
 const HiringProgramFormLoading = (): React.ReactElement => {
 	return (
 		<KbListPrimaryCard>

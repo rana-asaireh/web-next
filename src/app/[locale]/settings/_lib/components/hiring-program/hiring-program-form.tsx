@@ -17,9 +17,6 @@ import {KbButton} from '@bloovo/web-core/ui';
 
 /**
  * Complete hiring program form component
- *
- * SRP: Handles form presentation and user interaction (no data fetching)
- * KISS: Simple, receives data from parent
  */
 const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.ReactElement => {
 	const t = useTranslations('hiring_program');
@@ -28,7 +25,7 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 	const {form, isSubmittingHiringProgram, onSubmit} = useHiringProgramForm({
 		hiringProgramData
 	});
-	const permission = SETTINGS_HIRING_PROGRAM_PERMISSIONS.canCreateUpdateDeleteHiringProgram();
+	const permission = SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({});
 
 	return (
 		<FormProvider {...form}>
