@@ -42,12 +42,12 @@ export const useHiringProgramFormulaComparisonOrder = ({
 	const showComparisonOrder = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;
 
 	// Build: input schema
+	// Note: isRequired is now handled internally via conditionalValidation with dependsOn
 	const comparisonOrderSchema = useMemo(
 		() =>
 			getComparisonOrderSchema({
 				t,
-				namePrefix,
-				isRequired: true
+				namePrefix
 			}),
 		[namePrefix]
 	);

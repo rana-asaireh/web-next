@@ -203,7 +203,6 @@ export const useHiringProgramFormulaComparisonValues = ({
 			isCreatable,
 			dropdownConfig,
 			inputHint,
-			isRequired: true,
 			placeholder: affectingField?.placeholder,
 			optionsTransformer
 		});

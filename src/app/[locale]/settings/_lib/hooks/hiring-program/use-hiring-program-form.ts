@@ -8,6 +8,7 @@ import {
 	IHiringProgramPayload,
 	IUseHiringProgramFormReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
+import {useHiringProgramJobSeekerFieldsList} from './use-hiring-program-job-seeker-fields-list';
 
 export const useHiringProgramForm = ({
 	hiringProgramData
@@ -18,9 +19,10 @@ export const useHiringProgramForm = ({
 	const isUpdateMode = !!hiringProgramId;
 	const t = useTranslations('hiring_program');
 
-	const inputSchema = getHiringProgramFormSchema({t});
 	// Get actions hook with onSuccess callback
 	const {onSubmit: submitHiringProgram, isSubmittingHiringProgram} = useHiringProgramActions();
+	const {jobseekerFields} = useHiringProgramJobSeekerFieldsList();
+	const inputSchema = getHiringProgramFormSchema({t, jobseekerFields: jobseekerFields || []});
 
 	// Initialize form
 	const form = useZodForm<IHiringProgramFormData>({
@@ -32,16 +34,18 @@ export const useHiringProgramForm = ({
 			stage_template: '',
 			matching_formula: []
 		},
-		validateDependencyFields: true
+		validateDependencyFields: true,
+		reValidateMode: 'onSubmit'
 	});
 
 	// Prepare payload for API
 	const preparePayload = (data: IHiringProgramFormData): IHiringProgramPayload => {
-		const {name, translations, ...restData} = data;
+		const {name, translations, stage_template, ...restData} = data;
 
 		return {
 			...restData,
 			name,
+			...(stage_template && {stage_template}),
 			translations: {
 				...translations,
 				EN: {name}

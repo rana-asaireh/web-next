@@ -45,12 +45,12 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 	const showJobLevelMismatch = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY && isJobLevelRelatedValue === true;
 
 	// Build: number input schema
+	// Note: isRequired is now handled internally via conditionalValidation with dependsOn
 	const jobLevelMismatchSchema = useMemo(
 		() =>
 			getJobLevelMismatchOrderSchema({
 				t,
-				namePrefix,
-				isRequired: true
+				namePrefix
 			}),
 		[namePrefix]
 	);

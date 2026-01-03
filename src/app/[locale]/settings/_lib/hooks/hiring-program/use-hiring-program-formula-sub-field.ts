@@ -9,8 +9,7 @@ import {getFormulaSubFieldDropdownSchema} from '@settings/_lib/utils/hiring-prog
 import {
 	buildSubFieldOptions,
 	findFieldById,
-	isCompositeType,
-	isHasValueRelation
+	isCompositeType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
@@ -45,8 +44,8 @@ export const useHiringProgramFormulaSubField = ({
 	const t = useTranslations('hiring_program');
 
 	// Watch field and relation values
-	const [fieldValue, relationValue] = useWatch({
-		name: [`${namePrefix}.field`, `${namePrefix}.relation`]
+	const [fieldValue] = useWatch({
+		name: [`${namePrefix}.field`]
 	});
 
 	// Find selected field object from ID
@@ -55,22 +54,20 @@ export const useHiringProgramFormulaSubField = ({
 	// Scenario: Show only if field type is 'composite'
 	const showSubField = isCompositeType(selectedField);
 
-	// Scenario: Required unless relation is '$hasValue'
-	const isSubFieldRequired = !isHasValueRelation(relationValue);
-
 	// Scenario: Options from field.children, excluding UPLOAD type
 	const subFieldOptions = useMemo(() => buildSubFieldOptions(selectedField), [selectedField]);
 
-	// Build dropdown schema with current options and validation
+	// Build dropdown schema with current options
+	// Note: isRequired is now handled internally via conditionalValidation with dependsOn
 	const subFieldSchema = useMemo(
 		() =>
 			getFormulaSubFieldDropdownSchema({
 				t,
 				namePrefix,
 				options: subFieldOptions,
-				isRequired: isSubFieldRequired
+				jobseekerFields
 			}),
-		[namePrefix, subFieldOptions, isSubFieldRequired]
+		[namePrefix, subFieldOptions, jobseekerFields]
 	);
 
 	return {

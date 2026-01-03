@@ -63,10 +63,10 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	}, [compareFromJobPost, jobseekerFields, fieldValue, subFieldValue]);
 
 	// Build dropdown schema
+	// Note: isRequired is now handled internally via conditionalValidation with dependsOn
 	const compareJobPostDropdownSchema = getJobPostDropdownSchema({
 		t,
-		namePrefix,
-		isRequired: showCompareJobPostDropdown
+		namePrefix
 	});
 
 	return {

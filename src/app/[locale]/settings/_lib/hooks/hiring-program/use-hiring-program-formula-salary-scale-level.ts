@@ -38,12 +38,12 @@ export const useHiringProgramFormulaSalaryScaleLevel = ({
 	const showSalaryScaleLevel = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY;
 
 	// Build: dropdown schema
+	// Note: isRequired is now handled internally via conditionalValidation with dependsOn
 	const salaryScaleLevelSchema = useMemo(
 		() =>
 			getSalaryScaleLevelDropdownSchema({
 				t,
-				namePrefix,
-				isRequired: true
+				namePrefix
 			}),
 		[namePrefix]
 	);

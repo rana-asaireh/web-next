@@ -72,7 +72,10 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`${HIRING_PROGRAM_API_LINKS.GET_ALL}?${queryString}`],
+				keysToRevalidate: [
+					`${HIRING_PROGRAM_API_LINKS.GET_ALL}?${queryString}`,
+					...(formValue?._id ? [HIRING_PROGRAM_API_LINKS.GET_BY_ID(formValue._id)] : [])
+				],
 				revalidate: true
 			});
 			redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: HIRING_PROGRAM_ROUTES.LIST})});

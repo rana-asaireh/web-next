@@ -17,7 +17,7 @@ const HiringProgramFormulaComparisonValues = ({
 	const locale = useLocale();
 	const t = useTranslations('hiring_program');
 	const {jobseekerFields} = useHiringProgramJobSeekerFieldsList();
-	const countrySchema = getFormulaComparisonValuesCountryDropdownSchema({t, locale, namePrefix});
+	const countrySchema = getFormulaComparisonValuesCountryDropdownSchema({t, locale, namePrefix, jobseekerFields});
 	const {show, inputKey, schema, showCountryDropdown, countryValue} = useHiringProgramFormulaComparisonValues({
 		namePrefix,
 		jobseekerFields,
