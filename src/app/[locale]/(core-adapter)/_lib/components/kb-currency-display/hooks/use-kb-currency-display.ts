@@ -1,12 +1,18 @@
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {useLocale} from 'next-intl';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 export const useKbCurrencyDisplay = (): {
 	isCustomSarCurrency: boolean;
 	decodedCurrency: string;
 } => {
 	const {settings} = useWebsiteSettings();
-	const currencySource = settings?.default_currency?.abbreviation || '';
-	const shouldDecode = currencySource.includes('&#x') || currencySource.includes('&');
+	const locale = useLocale().toLocaleUpperCase() as LANGUAGES_ABBREVIATION;
+	const currencySource =
+		locale == 'AR'
+			? settings?.default_currency?.translations[locale]?.name
+			: settings?.default_currency?.abbreviation || '';
+	const shouldDecode = currencySource?.includes('&#x') || currencySource?.includes('&');
 
 	const decodeHtmlEntities = ({str}: {str: string}) => {
 		const parser = new DOMParser();
@@ -14,7 +20,7 @@ export const useKbCurrencyDisplay = (): {
 
 		return doc.body.textContent || '';
 	};
-	const decodedCurrency = shouldDecode ? decodeHtmlEntities({str: currencySource}) : currencySource;
+	const decodedCurrency = shouldDecode ? decodeHtmlEntities({str: currencySource || ''}) : currencySource || '';
 	/**
 	 * Checks if the decoded currency is a Private Use Area character
 	 * Used to identify custom currency symbols (e.g., SAR)
