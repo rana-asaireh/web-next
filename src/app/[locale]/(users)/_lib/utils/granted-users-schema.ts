@@ -175,7 +175,7 @@ export const getGrantedUsersDelegationPeriodSchema = ({
 					},
 					{
 						rule: 'dependentFieldRequired',
-						message: 'test error',
+						message: t('granted_users.dependent_field_required'),
 						matchField: 'not_specified',
 						dependentValues: [false]
 					}
