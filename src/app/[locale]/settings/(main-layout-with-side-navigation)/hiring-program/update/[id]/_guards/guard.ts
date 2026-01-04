@@ -14,7 +14,7 @@ export const isAllowedToAccessHiringProgramUpdate = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	return SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({
+	return SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramSettingsPage({
 		user,
 		websiteSettings
 	}).isVisible!;

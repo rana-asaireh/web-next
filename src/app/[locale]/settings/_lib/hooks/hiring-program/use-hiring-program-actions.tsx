@@ -112,12 +112,7 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 			setIsSubmittingHiringProgram(true);
 			const actions = hiringProgramActions({id: item._id});
 			await actions[actionType as 'delete' | 'restore']({...item});
-
-			const successMessageKey =
-				actionType === 'restore'
-					? 'hiring_program_restored_successfully'
-					: 'hiring_program_deleted_successfully';
-
+			const successMessageKey = getSuccessMessage({actionType: actionType as keyof FormActionHandlers});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [`${HIRING_PROGRAM_API_LINKS.GET_ALL}?${queryString}`]
 			});

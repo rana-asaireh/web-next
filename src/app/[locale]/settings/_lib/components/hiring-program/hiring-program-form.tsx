@@ -25,7 +25,7 @@ const HiringProgramForm = ({hiringProgramData}: IHiringProgramFormProps): React.
 	const {form, isSubmittingHiringProgram, onSubmit} = useHiringProgramForm({
 		hiringProgramData
 	});
-	const permission = SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({});
+	const permission = SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramSettingsPage({});
 
 	return (
 		<FormProvider {...form}>

@@ -29,7 +29,9 @@ export const useHiringProgramForm = ({
 		inputSchema,
 		defaultValues: hiringProgramData || {
 			name: '',
-			arabicName: '',
+			translations: {
+				AR: {name: ''}
+			},
 			internal_hiring: '',
 			stage_template: '',
 			matching_formula: []

@@ -5,7 +5,7 @@ import {hasSuperAdminPermission} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const SETTINGS_HIRING_PROGRAM_PERMISSIONS = {
-	canViewHiringProgramsSettingsPage: ({
+	canViewHiringProgramSettingsPage: ({
 		user,
 		websiteSettings
 	}: {

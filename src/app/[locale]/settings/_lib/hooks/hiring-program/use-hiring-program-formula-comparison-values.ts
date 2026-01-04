@@ -72,7 +72,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 	namePrefix: MatchingFormulaItemPath;
 	jobseekerFields: IJobseekerField[];
 	formulaFieldIndex: number;
-}): IGenericFormulaHookReturn & {showCountryDropdown: boolean; countryValue: string} => {
+}): IGenericFormulaHookReturn & {canShowComparisonValuesAndCountryDropDown: boolean; countryValue: string} => {
 	const t = useTranslations('hiring_program');
 	const tFieldsList = useTranslations();
 	const {formState} = useFormContext<IHiringProgramFormData>();
@@ -141,29 +141,30 @@ export const useHiringProgramFormulaComparisonValues = ({
 	// Step 3: Build options configuration based on field type
 	const isDropdownValuesType = affectingFieldType === 'dropdown_values';
 	const isCreatable = useMemo(() => !isDropdownFieldType(affectingFieldType), [affectingFieldType]);
-	const showCountryDropdown = canShowComparisonValues && ['cities', 'universities'].includes(dropdownValuesKey || '');
+	const canShowComparisonValuesAndCountryDropDown =
+		canShowComparisonValues && ['cities', 'universities'].includes(dropdownValuesKey || '');
 	// Static options for dropdown_list type
 	const staticOptions = useMemo((): IKbOption[] => {
 		if (isDropdownValuesType) return [];
 		// if theres no effective field options, but there are created options, use those
 		const createdOptions = formState.defaultValues?.matching_formula?.[formulaFieldIndex]?.value || [];
 		const isThereAffectingFieldOptions = !!affectingFieldOptions?.length;
-		if (!!createdOptions.length && !isThereAffectingFieldOptions) {
+		if (createdOptions.length > 0 && !isThereAffectingFieldOptions) {
 			return stringArrayToKbOptions({values: createdOptions as string[]});
 		}
 		if (!affectingFieldOptions) return [];
 
-		return affectingFieldOptions.map((opt) => ({
-			id: opt._id,
-			value: opt._id,
-			label: opt.option
+		return affectingFieldOptions.map(({_id, option}) => ({
+			id: _id,
+			value: _id,
+			label: option
 		}));
 	}, [isDropdownValuesType, affectingFieldOptions]);
 
 	// API config for dropdown_values type
 	const dropdownConfig = useMemo(() => {
 		if (!isDropdownValuesType || !dropdownValuesKey) return undefined;
-		if (showCountryDropdown && !countryValue) return undefined;
+		if (canShowComparisonValuesAndCountryDropDown && !countryValue) return undefined;
 
 		const lookupValue = LOOKUPS_KEY_TO_API_MAP[
 			dropdownValuesKey as keyof typeof LOOKUPS_KEY_TO_API_MAP
@@ -174,9 +175,9 @@ export const useHiringProgramFormulaComparisonValues = ({
 				lookupType: 'job_seeker' as LookupsType,
 				lookupValue,
 				queryString: ''
-			})}${showCountryDropdown ? `&country=${countryValue}` : ''}`
+			})}${canShowComparisonValuesAndCountryDropDown ? `&country=${countryValue}` : ''}`
 		};
-	}, [isDropdownValuesType, dropdownValuesKey, countryValue, showCountryDropdown]);
+	}, [isDropdownValuesType, dropdownValuesKey, countryValue, canShowComparisonValuesAndCountryDropDown]);
 
 	// Options transformer for dropdown_values type
 	const optionsTransformer = useMemo(() => {
@@ -210,7 +211,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 
 	return {
 		show: canShowComparisonValues,
-		showCountryDropdown,
+		canShowComparisonValuesAndCountryDropDown,
 		countryValue,
 		schema: comparisonValuesSchema,
 		inputKey: affectingField?.key || ''

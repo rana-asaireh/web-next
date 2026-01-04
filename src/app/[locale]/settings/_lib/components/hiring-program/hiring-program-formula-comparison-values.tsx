@@ -18,18 +18,24 @@ const HiringProgramFormulaComparisonValues = ({
 	const t = useTranslations('hiring_program');
 	const {jobseekerFields} = useHiringProgramJobSeekerFieldsList();
 	const countrySchema = getFormulaComparisonValuesCountryDropdownSchema({t, locale, namePrefix, jobseekerFields});
-	const {show, inputKey, schema, showCountryDropdown, countryValue} = useHiringProgramFormulaComparisonValues({
+	const {
+		show: showComparisonValues,
+		inputKey,
+		schema,
+		canShowComparisonValuesAndCountryDropDown,
+		countryValue
+	} = useHiringProgramFormulaComparisonValues({
 		namePrefix,
 		jobseekerFields,
 		formulaFieldIndex
 	});
 
-	return showCountryDropdown ? (
+	return canShowComparisonValuesAndCountryDropDown ? (
 		<Stack>
 			<KbInputsRenderer key={`${namePrefix}-${inputKey}_country`} inputSchema={{...countrySchema}} />
 			<KbInputsRenderer key={`${namePrefix}-${countryValue}`} inputSchema={{...schema}} />
 		</Stack>
-	) : show ? (
+	) : showComparisonValues ? (
 		<Stack>
 			<KbInputsRenderer key={`${namePrefix}-${inputKey}`} inputSchema={{...schema}} />
 		</Stack>

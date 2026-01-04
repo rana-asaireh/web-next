@@ -128,7 +128,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('hiring_programs'),
 			route: getRouteWithLocale({route: HIRING_PROGRAM_ROUTES.LIST}),
 			routesToActivate: [HIRING_PROGRAM_ROUTES.LIST, HIRING_PROGRAM_ROUTES.CREATE, HIRING_PROGRAM_ROUTES.UPDATE],
-			...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({
+			...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramSettingsPage({
 				user,
 				websiteSettings
 			})

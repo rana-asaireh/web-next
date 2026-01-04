@@ -36,7 +36,6 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 	jobseekerFields
 }: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
-	// const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch field, sub_field, and compare_from_job_post values
 	const [fieldValue, subFieldValue, compareFromJobPost] = useWatch({
