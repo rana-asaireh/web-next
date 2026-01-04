@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
@@ -75,8 +75,15 @@ const KbPrimaryListLayout = ({
 	updateOnSubmit
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
-
+	const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
 	const searchParamsUrl: Record<string, string[]> = {};
+
+	// Track first render - set to true after data is loaded for the first time
+	useEffect(() => {
+		if (!isLoading && !hasLoadedOnce) {
+			setHasLoadedOnce(true);
+		}
+	}, [isLoading, hasLoadedOnce]);
 
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
@@ -98,7 +105,9 @@ const KbPrimaryListLayout = ({
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
-	if (isLoading && !totalDocs) {
+
+	// Show full page loading only on first render
+	if (isLoading && !hasLoadedOnce) {
 		return (
 			<KbPrimaryListPageLoading
 				numberOfCards={numberOfCards}
