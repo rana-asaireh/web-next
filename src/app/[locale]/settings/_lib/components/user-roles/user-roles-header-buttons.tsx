@@ -11,9 +11,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 
-const UserRolesHeaderButtons = ({
-	onClickAddButton
-}: IUserRolesHeaderProps): React.ReactNode => {
+const UserRolesHeaderButtons = ({onClickAddButton}: IUserRolesHeaderProps): React.ReactNode => {
 	const t = useTranslations('user_roles_settings');
 
 	return (
@@ -25,18 +23,16 @@ const UserRolesHeaderButtons = ({
 			mb="sm"
 			w="100%"
 		>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
-				<DropdownStatusSearch
-					revalidateApiKey={ROLES_LINKS.GET_ALL_ROLES}
-					name="status"
-				/>
-			</Box>
-			<KbProtected
-				requiredPermissions={
-					ROLES_PERMISSIONS.canViewUserRolesCreatePage()
-						.requiredPermissions
-				}
+			<Box
+				w={{
+					base: '100%',
+					xs: '50%',
+					md: 166
+				}}
 			>
+				<DropdownStatusSearch revalidateApiKey={ROLES_LINKS.GET_ALL_ROLES} name="status" />
+			</Box>
+			<KbProtected requiredPermissions={ROLES_PERMISSIONS.canViewUserRolesCreatePage().requiredPermissions}>
 				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{

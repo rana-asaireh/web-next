@@ -52,6 +52,9 @@ const SecurityAuditLogPage = (): React.ReactNode => {
 			searchCustomConfigs={{
 				customSearchKey: 'query'
 			}}
+			searchResetConfig={{
+				keysToRevalidate: [AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS_SECURITY]
+			}}
 		>
 			<Stack gap="md">
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
