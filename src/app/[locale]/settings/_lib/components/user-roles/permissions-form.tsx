@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Flex, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
@@ -10,7 +8,7 @@ import {PermissionsTabs} from './permissions-tabs';
 import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
+import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
 import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 export const PermissionsForm = ({
