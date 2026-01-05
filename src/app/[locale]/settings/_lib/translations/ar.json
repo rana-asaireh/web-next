@@ -196,7 +196,6 @@
 	"user_roles_settings": {
 		"title": "أدوار المستخدمين",
 		"add_new_button": "إنشاء جديد",
-		"add_new_button": "إنشاء جديد",
 		"delete_content": "هل أنت متأكد من رغبتك في حذف {roleName}؟",
 		"delete_title": "حذف",
 		"restore_content": "هل أنت متأكد من رغبتك في استعادة {roleName}؟",
@@ -1443,5 +1442,27 @@
 		"add_new_button": "إنشاء جديد",
 		"submit": "إرسال",
 		"close": "إغلاق"
+	},
+	"evaluation_form_layout": {
+		"evaluation_form_layouts": "مخططات نماذج التقييم",
+		"create_new": "إضافة مخطط جديد",
+		"evaluation_form_layout_title_create": "إنشاء مخطط نموذج تقييم جديد",
+		"evaluation_form_layout_title_update": "تحديث مخطط نموذج تقييم",
+		"evaluation_form_layout_created_successfully": "تم إنشاء مخطط نموذج التقييم الجديد بنجاح",
+		"evaluation_form_layout_updated_successfully": "تم تحديث مخطط نموذج التقييم بنجاح",
+		"evaluation_form_layout_deleted_successfully": "تم حذف مخطط نموذج التقييم بنجاح",
+		"evaluation_form_layout_restored_successfully": "تم استعادة مخطط نموذج التقييم بنجاح",
+		"name": "الاسم",
+		"cancel": "إلغاء",
+		"submit": "تأكيد",
+		"enter": "إدخال",
+		"update": "تحديث",
+		"save": "حفظ",
+		"list_of_variables": "قائمة المتغيرات",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"layout_status_toggle_label":"نشط"
 	}
 }

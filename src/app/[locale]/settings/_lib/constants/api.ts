@@ -189,6 +189,16 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string => `/dynamic-documents/${id}`
 };
 
+export const EVALUATION_FORM_LAYOUTS_API_LINKS = {
+	EVALUATION_FORM_LAYOUTS_LIST: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
+		`/evaluation-form-layouts/${_id}?_restore=${deleted}`,
+	EVALUATION_FORM_LAYOUTS_VARIABLES: '/evaluation-form-layouts/variables',
+	EVALUATION_FORM_LAYOUTS_CREATE: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`
+};
+
 export const VISA_MANAGEMENT_LINKS = {
 	GET_ALL_VISA_LIST: '/visa-management',
 	CREATE_VISA: '/visa-management',

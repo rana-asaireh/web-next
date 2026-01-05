@@ -347,7 +347,9 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('evaluation_forms_layouts'),
-					route: EVALUATION_FORM_ROUTES.LAYOUT,
+					route: getRouteWithLocale({
+						route: EVALUATION_FORM_ROUTES.LAYOUT
+					}),
 					routesToActivate: [EVALUATION_FORM_ROUTES.LAYOUT],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormLayoutsPage()
 				},

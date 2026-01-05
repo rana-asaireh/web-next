@@ -1,0 +1,84 @@
+import React, {useEffect} from 'react';
+import {useTranslations} from 'next-intl';
+import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
+import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
+import {FormProvider} from 'react-hook-form';
+import {useEvaluationFormLayoutForm} from '@settings/_lib/hooks/use-evaluation-form-layout-form';
+import {
+	ICreateEvaluationFormLayoutProps,
+	IEvaluationFormLayoutForm
+} from '@settings/_lib/models/evaluation-form-layouts-interface';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {useScreen} from '@bloovo/web-core/hooks';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {SETTINGS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.builder.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {handleFormErrors} from '@bloovo/web-core/error';
+
+export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayoutProps): React.ReactElement => {
+	const t = useTranslations('evaluation_form_layout');
+	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel} =
+		useEvaluationFormLayoutForm({id});
+	const {isMediumScreen} = useScreen();
+	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
+
+	useEffect(() => {
+		const {name, content} = selectedLayout || {};
+		methods.reset({
+			name: name,
+			content: content
+		});
+	}, [selectedLayout, methods]);
+
+	return (
+		<Flex direction="column">
+			<KbBackWithTitle title={title} withBack />
+			<KbListPrimaryCard>
+				<FormProvider {...methods}>
+					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
+						<SimpleGrid spacing="sm">
+							<KbInputsRenderer inputSchema={inputSchema[0]} />
+							<KbInputsRenderer inputSchema={inputSchema[1]} />
+							{variables && variables.length > 0 && (
+								<>
+									<Text fw={500}>{t('list_of_variables')}</Text>
+									<ScrollArea h="200px" type="auto" dir="horizontal" scrollbarSize="7px">
+										<Flex direction="row" wrap="wrap" gap="sm">
+											{variables?.map((name: string) => (
+												<KbCopy
+													key={name}
+													variable={`\${${name}}`}
+													align="center"
+													size="md"
+													radius={4}
+													mih={10}
+													bg={'var(--mantine-border-light)'}
+													c="misc.4"
+												/>
+											))}
+										</Flex>
+									</ScrollArea>
+								</>
+							)}
+							<KbInputsRenderer inputSchema={inputSchema[2]} />
+						</SimpleGrid>
+						<KbProtected {...SETTINGS_BUILDER_PERMISSIONS.canCreateEvaluationFormLayout()}>
+							<Group justify="flex-end" mt="md">
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										fullWidth: isMediumScreen,
+										loading: isSubmitLoading,
+										disabled: isSubmitLoading
+									}}
+								/>
+							</Group>
+						</KbProtected>
+					</form>
+				</FormProvider>
+			</KbListPrimaryCard>
+		</Flex>
+	);
+};

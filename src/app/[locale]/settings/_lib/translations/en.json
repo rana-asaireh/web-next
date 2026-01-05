@@ -1437,5 +1437,27 @@
 		"add_new_button": "Create New",
 		"cancel": "Cancel",
 		"submit": "Submit"
+	},
+	"evaluation_form_layout": {
+		"evaluation_form_layouts": "Evaluation Form Layouts",
+		"create_new": "Add New Layout",
+		"evaluation_form_layout_title_create": "Create New Evaluation Form Layout",
+		"evaluation_form_layout_title_update": "Update Evaluation Form Layout",
+		"evaluation_form_layout_created_successfully": "New evaluation form layout has been created successfully",
+		"evaluation_form_layout_updated_successfully": "Evaluation form layout has been updated successfully",
+		"evaluation_form_layout_deleted_successfully": "Evaluation form layout has been deleted successfully",
+		"evaluation_form_layout_restored_successfully": "Evaluation form layout has been restored successfully",
+		"name": "Name",
+		"cancel": "Cancel",
+		"submit": "Submit",
+		"enter": "Enter",
+		"update": "Update",
+		"save": "Save",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"list_of_variables": "List of Variables",
+		"layout_status_toggle_label":"active"
 	}
 }
