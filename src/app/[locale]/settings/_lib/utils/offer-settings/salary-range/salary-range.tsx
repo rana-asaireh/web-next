@@ -97,13 +97,13 @@ export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): Inpu
 			validations: [
 				{
 					rule: 'greaterThanField',
-					message: t('average_must_be_greater_than_min'),
+					message: t('average_must_be_between_min_and_max'),
 					matchField: 'min',
 					isWithValue: true
 				},
 				{
 					rule: 'lessThanField',
-					message: t('average_must_be_less_than_max'),
+					message: t('average_must_be_between_min_and_max'),
 					matchField: 'max',
 					isWithValue: true
 				}

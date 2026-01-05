@@ -1463,9 +1463,14 @@
     "salary_range_created_successfully":"تم إنشاء النطاق بنجاح",
     "salary_range_updated_successfully": "تم تحديث النطاق بنجاح",
     "create_position_successfully": "تم تحديث وظيفة الراتب بنجاح",
-    "min_must_be_less_than_max": "يجب أن يكون الحد الأدنى للراتب أقل من الحد الأقصى للراتب",
-    "max_must_be_greater_than_min": "يجب أن يكون الحد الأقصى للراتب أكبر من الحد الأدنى للراتب",
-    "average_must_be_greater_than_min": "يجب أن يكون متوسط الراتب أكبر من الحد الأدنى للراتب",
-    "average_must_be_less_than_max": "يجب أن يكون متوسط الراتب أقل من الحد الأقصى للراتب"
-  }
+    "min_must_be_less_than_max": "يجب أن يكون الحد الأدنى للراتب أقل من الحد الأعلى.",
+    "max_must_be_greater_than_min": "يجب أن يكون الحد الأعلى للراتب أكبر من الحد الأدنى.",
+    "average_must_be_between_min_and_max": "يجب أن يكون متوسط الراتب بين الحد الأدنى والحد الأعلى."
+   }
 }
+
+
+
+
+
+
