@@ -1,4 +1,4 @@
-import React, {memo} from 'react';
+import React, {memo, useCallback} from 'react';
 import {IHiringProgramFormulaItemProps} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {ActionIcon, Flex, SimpleGrid, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
@@ -6,6 +6,7 @@ import {IconTrash} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getIsInternalDataHubSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
+import {useFormContext} from 'react-hook-form';
 import GenericFormulaInput from './hiring-program-formula-item-generic-input';
 import {useHiringProgramFormulaField} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-field';
 import {useHiringProgramFormulaSubField} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-sub-field';
@@ -25,14 +26,20 @@ const HiringProgramFormulaFormBuilderItem = ({
 	onRemove
 }: IHiringProgramFormulaItemProps): React.ReactElement => {
 	const t = useTranslations('hiring_program');
+	const {setValue} = useFormContext();
 	// Schema for internal data hub checkbox
 	const internalDataHubSchema = getIsInternalDataHubSchema({t, formulaFieldIndex});
+
+	// Reset value when field or sub_field changes
+	const handleResetComparisonValues = useCallback(() => {
+		setValue(`${namePrefix}.value`, []);
+	}, [setValue, namePrefix]);
 
 	return (
 		<Stack>
 			{/* Configuration Row */}
 			<Flex justify="space-between">
-				<Flex gap="md">
+				<Flex gap="md" direction={{base: 'column', sm: 'row'}}>
 					<KbInputsRenderer inputSchema={internalDataHubSchema} />
 					<GenericFormulaInput
 						namePrefix={namePrefix}
@@ -62,19 +69,21 @@ const HiringProgramFormulaFormBuilderItem = ({
 			</Flex>
 
 			{/* Inputs Grid */}
-			<SimpleGrid cols={4}>
+			<SimpleGrid cols={{lg: 3, md: 2, base: 1}} style={{alignItems: 'baseline'}} spacing="lg">
 				{/* Matching Formula Inputs */}
 				{/* 1. Main Field: Selects the jobseeker field */}
 				<GenericFormulaInput
 					useHook={useHiringProgramFormulaField}
 					formulaFieldIndex={formulaFieldIndex}
 					namePrefix={namePrefix}
+					onInputChange={handleResetComparisonValues}
 				/>
 				{/* 2. Sub Field: Selects specific child field for composite types */}
 				<GenericFormulaInput
 					useHook={useHiringProgramFormulaSubField}
 					namePrefix={namePrefix}
 					formulaFieldIndex={formulaFieldIndex}
+					onInputChange={handleResetComparisonValues}
 				/>
 				{/* 3. Relation: Operator for comparison */}
 				<GenericFormulaInput
@@ -86,7 +95,7 @@ const HiringProgramFormulaFormBuilderItem = ({
 				<HiringProgramFormulaComparisonValues namePrefix={namePrefix} formulaFieldIndex={formulaFieldIndex} />
 			</SimpleGrid>
 			{/* Job Post Configuration Inputs */}
-			<SimpleGrid cols={4}>
+			<SimpleGrid cols={{lg: 3, md: 2, base: 1}} style={{alignItems: 'baseline'}}>
 				{/* 5. Job Post Dropdown: Selects a field from the Job Post to compare with */}
 				<GenericFormulaInput
 					useHook={useHiringProgramFormulaCompareJobPostDropdown}

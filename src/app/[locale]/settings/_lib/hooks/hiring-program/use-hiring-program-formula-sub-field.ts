@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {useWatch} from 'react-hook-form';
+import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {
 	IUnifiedFormulaHookProps,
@@ -11,6 +11,7 @@ import {
 	findInputSchemaById,
 	isCompositeType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {useDidUpdate} from '@mantine/hooks';
 
 /**
  * Hook for managing sub-field input visibility, validation, and options
@@ -42,7 +43,7 @@ export const useHiringProgramFormulaSubField = ({
 	jobseekerFields
 }: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
-
+	const {setValue} = useFormContext();
 	// Watch field and relation values
 	const [fieldValue] = useWatch({
 		name: [`${namePrefix}.field`]
@@ -72,6 +73,12 @@ export const useHiringProgramFormulaSubField = ({
 			}),
 		[namePrefix, subFieldOptions, jobseekerFields]
 	);
+
+	useDidUpdate(() => {
+		if (showSubField) {
+			setValue(`${namePrefix}.sub_field`, '');
+		}
+	}, [showSubField, fieldValue]);
 
 	return {
 		show: showSubField,

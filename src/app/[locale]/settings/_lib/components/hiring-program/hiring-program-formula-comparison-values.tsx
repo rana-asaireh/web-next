@@ -23,7 +23,8 @@ const HiringProgramFormulaComparisonValues = ({
 		inputKey,
 		schema,
 		canShowComparisonValuesAndCountryDropDown,
-		countryValue
+		countryValue,
+		setValue
 	} = useHiringProgramFormulaComparisonValues({
 		namePrefix,
 		jobseekerFields,
@@ -32,13 +33,15 @@ const HiringProgramFormulaComparisonValues = ({
 
 	return canShowComparisonValuesAndCountryDropDown ? (
 		<Stack>
-			<KbInputsRenderer key={`${namePrefix}-${inputKey}_country`} inputSchema={{...countrySchema}} />
+			<KbInputsRenderer
+				key={`${namePrefix}-${inputKey}_country`}
+				onInputChange={() => setValue(`${namePrefix}.value`, [])}
+				inputSchema={{...countrySchema}}
+			/>
 			<KbInputsRenderer key={`${namePrefix}-${countryValue}`} inputSchema={{...schema}} />
 		</Stack>
 	) : showComparisonValues ? (
-		<Stack>
-			<KbInputsRenderer key={`${namePrefix}-${inputKey}`} inputSchema={{...schema}} />
-		</Stack>
+		<KbInputsRenderer key={`${namePrefix}-${inputKey}`} inputSchema={{...schema}} />
 	) : null;
 };
 

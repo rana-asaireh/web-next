@@ -153,6 +153,7 @@ export interface IGenericFormulaInputProps {
 	namePrefix: MatchingFormulaItemPath;
 	formulaFieldIndex: number;
 	useHook: (props: IUnifiedFormulaHookProps) => IGenericFormulaHookReturn;
+	onInputChange?: () => void;
 }
 
 export interface IUseHiringProgramFormulaListReturn {

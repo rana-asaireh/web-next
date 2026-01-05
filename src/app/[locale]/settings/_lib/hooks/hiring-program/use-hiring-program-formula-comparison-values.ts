@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useFormContext, UseFormSetValue, useWatch} from 'react-hook-form';
 import {useTranslations, useLocale} from 'next-intl';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
@@ -21,7 +21,6 @@ import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
-import {useDidUpdate} from '@mantine/hooks';
 
 /**
  * Hook for managing comparison values input
@@ -73,7 +72,11 @@ export const useHiringProgramFormulaComparisonValues = ({
 	namePrefix: MatchingFormulaItemPath;
 	jobseekerFields: IJobseekerField[];
 	formulaFieldIndex: number;
-}): IGenericFormulaHookReturn & {canShowComparisonValuesAndCountryDropDown: boolean; countryValue: string} => {
+}): IGenericFormulaHookReturn & {
+	canShowComparisonValuesAndCountryDropDown: boolean;
+	countryValue: string;
+	setValue: UseFormSetValue<IHiringProgramFormData>;
+} => {
 	const t = useTranslations('hiring_program');
 	const tFieldsList = useTranslations();
 	const {formState, setValue} = useFormContext<IHiringProgramFormData>();
@@ -146,21 +149,39 @@ export const useHiringProgramFormulaComparisonValues = ({
 		canShowComparisonValues && ['cities', 'universities'].includes(dropdownValuesKey || '');
 	// Static options for dropdown_list type
 	const staticOptions = useMemo((): IKbOption[] => {
+		// API type gets options from dropdownConfig, not here
 		if (isDropdownValuesType) return [];
-		// if theres no effective field options, but there are created options, use those
-		const createdOptions = formState.defaultValues?.matching_formula?.[formulaFieldIndex]?.value || [];
+
+		// Get the initial saved formula data
+		const defaultFormula = formState.defaultValues?.matching_formula?.[formulaFieldIndex];
+
+		// Get the initial saved values (could be API IDs or user-created text)
+		const createdOptions = defaultFormula?.value || [];
+
+		// Check if current field has predefined options
 		const isThereAffectingFieldOptions = !!affectingFieldOptions?.length;
-		if (createdOptions.length > 0 && !isThereAffectingFieldOptions) {
+
+		// Get the initial field key (sub_field for composite, field for non-composite)
+		const initialFieldKey = defaultFormula?.sub_field || defaultFormula?.field;
+
+		// Check if user changed the field from initial state
+		const isFieldUnchanged = affectingField?.key === initialFieldKey;
+
+		// Only use saved values as options if field hasn't changed (prevents stale API IDs)
+		if (createdOptions.length > 0 && !isThereAffectingFieldOptions && isFieldUnchanged) {
 			return stringArrayToKbOptions({values: createdOptions as string[]});
 		}
+
+		// No predefined options available
 		if (!affectingFieldOptions) return [];
 
+		// Use field's predefined options (dropdown_list type)
 		return affectingFieldOptions.map(({_id, option}) => ({
 			id: _id,
 			value: _id,
 			label: option
 		}));
-	}, [isDropdownValuesType, affectingFieldOptions]);
+	}, [isDropdownValuesType, affectingFieldOptions, affectingField, formulaFieldIndex, formState.defaultValues]);
 
 	// API config for dropdown_values type
 	const dropdownConfig = useMemo(() => {
@@ -178,7 +199,13 @@ export const useHiringProgramFormulaComparisonValues = ({
 				queryString: ''
 			})}${canShowComparisonValuesAndCountryDropDown ? `&country=${countryValue}` : ''}`
 		};
-	}, [isDropdownValuesType, dropdownValuesKey, countryValue, canShowComparisonValuesAndCountryDropDown]);
+	}, [
+		isDropdownValuesType,
+		dropdownValuesKey,
+		countryValue,
+		canShowComparisonValuesAndCountryDropDown,
+		affectingField
+	]);
 
 	// Options transformer for dropdown_values type
 	const optionsTransformer = useMemo(() => {
@@ -210,17 +237,12 @@ export const useHiringProgramFormulaComparisonValues = ({
 		});
 	}, [namePrefix, staticOptions, isCreatable, dropdownConfig, affectingField, optionsTransformer]);
 
-	useDidUpdate(() => {
-		if (canShowComparisonValuesAndCountryDropDown && countryValue) {
-			setValue(`${namePrefix}.value`, []);
-		}
-	}, [countryValue]);
-
 	return {
 		show: canShowComparisonValues,
 		canShowComparisonValuesAndCountryDropDown,
 		countryValue,
 		schema: comparisonValuesSchema,
-		inputKey: affectingField?.key || ''
+		inputKey: affectingField?.key || '',
+		setValue
 	};
 };
