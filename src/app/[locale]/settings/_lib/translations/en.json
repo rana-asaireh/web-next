@@ -1606,26 +1606,26 @@
 		"cancel": "Cancel",
 		"submit": "Submit"
 	},
-  "salary_range": {
-    "delete_content": "Are you sure you want to delete salary range?",
-    "salary_range_deleted_successfully": "Deleted Successfully",
-    "create_salary_range": "Create New Salary Range",
-    "update_salary_range": "Update",
-    "update": "Update",
-    "ok": "Ok",
-    "enter": "Enter",
-    "position_name": "Position Name",
-    "min_salary": "Min Salary",
-    "max_salary": "Max Salary",
-    "average_salary": "Average Salary",
-    "range": "Range",
-    "actions": "Actions",
-    "close": "Close",
-    "edit_salary_position": "Edit Salary Position",
-    "salary_range_created_successfully":"Range created successfully",
-    "salary_range_updated_successfully": "Range updated successfully",
-    "create_position_successfully": "Salary position updated successfully"
-  },
+	"salary_range": {
+		"delete_content": "Are you sure you want to delete salary range?",
+		"salary_range_deleted_successfully": "Deleted Successfully",
+		"create_salary_range": "Create New Salary Range",
+		"update_salary_range": "Update",
+		"update": "Update",
+		"ok": "Ok",
+		"enter": "Enter",
+		"position_name": "Position Name",
+		"min_salary": "Min Salary",
+		"max_salary": "Max Salary",
+		"average_salary": "Average Salary",
+		"range": "Range",
+		"actions": "Actions",
+		"close": "Close",
+		"edit_salary_position": "Edit Salary Position",
+		"salary_range_created_successfully": "Range created successfully",
+		"salary_range_updated_successfully": "Range updated successfully",
+		"create_position_successfully": "Salary position updated successfully"
+	},
 	"hiring_program": {
 		"hiring_program": "Hiring Program",
 		"hiring_programs": "Hiring Programs",
@@ -1675,9 +1675,9 @@
 		"has_value": "Has Value",
 		"update": "Update",
 		"required_field": "Required Field",
-		"country":"Country"
+		"country": "Country"
 	},
 	"fields_list": {
-		"minimum_age_is":"Minimum Age is {value}"
+		"minimum_age_is": "Minimum Age is {value}"
 	}
 }
