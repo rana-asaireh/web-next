@@ -8,19 +8,24 @@ import {
 } from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {isClient} from '@bloovo/web-core/utils';
 import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 const useKbMainLayoutNavigation = ({
 	subItems,
 	routesToActivate,
-	route
+	route,
+	requiredRoutePermissions
 }: {
 	subItems?: INavItem[];
 	routesToActivate: string[];
 	route?: string;
+	requiredRoutePermissions?: string[];
 }): IUseKbMainLayoutNavigation => {
 	const pathname = usePathname();
 	const [isDropdownOpen, toggleDropdownMenu] = useToggle();
 	const router = useRouter();
+	const {userFullData: user} = useCurrentUserContext();
 
 	const getIsActiveRouteDependentOnSubRoute = ({
 		subItems,
@@ -72,9 +77,20 @@ const useKbMainLayoutNavigation = ({
 		if (subItems) {
 			toggleDropdownMenu();
 		} else if (route && route !== pathname) {
+			if (requiredRoutePermissions && requiredRoutePermissions.length > 0) {
+				const userPermissions = user?.permissions || [];
+				const hasRequiredPermissions = hasPermissions({
+					requiredPermissions: requiredRoutePermissions,
+					userPermissions
+				});
+
+				if (!hasRequiredPermissions) {
+					return;
+				}
+			}
 			router.push(route);
 		}
-	}, [subItems, route, pathname]);
+	}, [subItems, route, pathname, router, requiredRoutePermissions, user]);
 
 	return {
 		isDropdownOpen,

@@ -14,11 +14,13 @@ const KbMainNavLink: React.FC<NavLinkItemProps> = ({
 	allowedUserTypes,
 	requiredRoles,
 	isVisible,
-	routesToActivate
+	routesToActivate,
+	requiredRoutePermissions
 }) => {
 	const {handleNavLinksRouting, isActive} = useKbMainLayoutNavigation({
 		routesToActivate,
-		route
+		route,
+		requiredRoutePermissions
 	});
 
 	const Icon = icon;

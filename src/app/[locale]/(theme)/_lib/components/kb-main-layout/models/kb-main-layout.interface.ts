@@ -11,6 +11,7 @@ export interface INavItem {
 	allowedUserTypes?: string[];
 	isVisible?: boolean;
 	requiredRoles?: string[];
+	requiredRoutePermissions?: string[];
 }
 
 export interface IKbMainLayoutProps {
@@ -37,6 +38,7 @@ export interface NavLinkItemProps {
 	isVisible?: boolean;
 	requiredRoles?: string[];
 	depth?: number;
+	requiredRoutePermissions?: string[];
 }
 
 export interface IUseKbMainLayoutNavigation {
