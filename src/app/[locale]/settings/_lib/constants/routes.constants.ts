@@ -197,6 +197,13 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
+
+export const HIRING_PROGRAM_ROUTES = {
+	LIST: '/settings/hiring-program',
+	CREATE: '/settings/hiring-program/create',
+	UPDATE: '/settings/hiring-program/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -224,6 +231,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	HIRING_PROGRAM_ROUTES.UPDATE,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,

@@ -304,3 +304,19 @@ export const QUESTION_BUILDER_API = {
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
+
+export const HIRING_PROGRAM_API_LINKS = {
+	GET_ALL: '/hiring-programs',
+	CREATE: '/hiring-programs',
+	GET_BY_ID: (id: string): string => `/hiring-programs/${id}`,
+	UPDATE: (id: string): string => `/hiring-programs/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/hiring-programs/${id}?_restore=${restore}`
+};
+
+export const STAGE_TEMPLATES_API_LINKS = {
+	GET_ALL: '/stage-templates'
+};
+
+export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
+	GET_ALL: '/job-seeker-form-fields?page=1&limit=1000&with_upload=true&with_hidden=false&status=active'
+};

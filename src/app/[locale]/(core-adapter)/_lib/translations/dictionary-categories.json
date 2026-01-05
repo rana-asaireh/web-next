@@ -253,16 +253,16 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
 		},
 		{
 			"key": "face_to_face_interview",
@@ -274,7 +274,7 @@
 					"name": "Face to Face Interview Questions"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -285,7 +285,7 @@
 					"name": "Job Post Extra Fields"
 				}
 			}
-        },
+		},
 		{
 			"key": "banned_candidate",
 			"translations": {
@@ -670,18 +670,18 @@
 					"name": "المصادقة"
 				}
 			}
-        },
-        {
-            "key": "job_vacancy_requisition",
-            "translations": {
-                "AR": {
-                    "name": "طلب شاغر وظيفي"
-                },
-                "EN": {
-                    "name": "Job Vacancy Requisition"
-                }
-            }
-        },
+		},
+		{
+			"key": "job_vacancy_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب شاغر وظيفي"
+				},
+				"EN": {
+					"name": "Job Vacancy Requisition"
+				}
+			}
+		},
 		{
 			"key": "users_list",
 			"translations": {
@@ -693,29 +693,29 @@
 				}
 			}
 		},
-        {
-            "key": "inviews",
-            "translations": {
-                "AR": {
-                    "name": "إنفيوز"
-                },
-                "EN": {
-                    "name": "Inviews"
-                }
-            }
-      },
-      {
-        "key": "routing_docs",
-        "translations": {
-          "AR": {
-            "name": "مستندات التوجيه"
-          },
-          "EN": {
-            "name": "Routing Docs"
-          }
-        }
+		{
+			"key": "inviews",
+			"translations": {
+				"AR": {
+					"name": "إنفيوز"
+				},
+				"EN": {
+					"name": "Inviews"
+				}
+			}
 		},
-      {
+		{
+			"key": "routing_docs",
+			"translations": {
+				"AR": {
+					"name": "مستندات التوجيه"
+				},
+				"EN": {
+					"name": "Routing Docs"
+				}
+			}
+		},
+		{
 			"key": "offer_letter",
 			"translations": {
 				"AR": {
@@ -748,16 +748,16 @@
 				}
 			}
 		},
-        {
-            "key": "granted_users",
-            "translations": {
-                "AR": {
-                    "name": "المستخدمين الممنوحين"
-                },
-                "EN": {
-                    "name": "Granted Users"
-                }
-            }
+		{
+			"key": "granted_users",
+			"translations": {
+				"AR": {
+					"name": "المستخدمين الممنوحين"
+				},
+				"EN": {
+					"name": "Granted Users"
+				}
+			}
 		},
 		{
 			"key": "offer_requisition",
@@ -814,16 +814,27 @@
 				}
 			}
 		},
-      {
-        "key": "salary_range",
-        "translations": {
-          "AR": {
-            "name": "سلم الرواتب"
-          },
-          "EN": {
-            "name": "Salary Range"
-          }
-        }
-      }
+		{
+			"key": "salary_range",
+			"translations": {
+				"AR": {
+					"name": "سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Range"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		}
 	]
 }
