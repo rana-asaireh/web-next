@@ -105,7 +105,14 @@
 		"module": "Module",
 		"date_from": "Date from",
 		"date_to": "Date to",
-		"action_type": "Action Type"
+		"action_type": "Action Type",
+		"agency_name": "Agency Name",
+		"country": "Country",
+		"city": "City",
+		"first_name": "First Name",
+		"last_name": "Last Name",
+		"email": "Email",
+		"phone_number": "Phone Number"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

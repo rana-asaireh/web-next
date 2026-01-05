@@ -109,7 +109,14 @@
 		"date_from": "من تاريخ",
 		"date_to": "إلى تاريخ",
 		"action_type": "نوع الإجراء",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"first_name": "الاسم الأول",
+		"last_name": "اسم العائلة",
+		"email": "البريد الإلكتروني",
+		"phone_number": "رقم الهاتف",
+		"country": "دولة",
+		"city": "مدينة",
+		"agency_name": "اسم الوكالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
