@@ -1456,6 +1456,10 @@
     "edit_salary_position": "Edit Salary Position",
     "salary_range_created_successfully":"Range created successfully",
     "salary_range_updated_successfully": "Range updated successfully",
-    "create_position_successfully": "Salary position updated successfully"
+    "create_position_successfully": "Salary position updated successfully",
+    "min_must_be_less_than_max": "Minimum salary must be less than maximum salary",
+    "max_must_be_greater_than_min": "Maximum salary must be greater than minimum salary",
+    "average_must_be_greater_than_min": "Average salary must be greater than minimum salary",
+    "average_must_be_less_than_max": "Average salary must be less than maximum salary"
   }
 }

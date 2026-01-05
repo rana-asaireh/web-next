@@ -65,20 +65,49 @@ export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): Inpu
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'min',
 			label: <KbCurrencyDisplay t={t} labelSchema={{label: 'min_salary'}} />,
-
-			placeholder: t('enter')
+			placeholder: t('enter'),
+			validations: [
+				{
+					rule: 'lessThanField',
+					message: t('min_must_be_less_than_max'),
+					matchField: 'max',
+					isWithValue: true
+				}
+			]
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'max',
 			label: <KbCurrencyDisplay t={t} labelSchema={{label: 'max_salary'}} />,
-			placeholder: t('enter')
+			placeholder: t('enter'),
+			validations: [
+				{
+					rule: 'greaterThanField',
+					message: t('max_must_be_greater_than_min'),
+					matchField: 'min',
+					isWithValue: true
+				}
+			]
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
 			name: 'average',
 			label: <KbCurrencyDisplay t={t} labelSchema={{label: 'average_salary'}} />,
-			placeholder: t('enter')
+			placeholder: t('enter'),
+			validations: [
+				{
+					rule: 'greaterThanField',
+					message: t('average_must_be_greater_than_min'),
+					matchField: 'min',
+					isWithValue: true
+				},
+				{
+					rule: 'lessThanField',
+					message: t('average_must_be_less_than_max'),
+					matchField: 'max',
+					isWithValue: true
+				}
+			]
 		}
 	];
 };

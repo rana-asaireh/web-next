@@ -23,7 +23,10 @@ export const SalaryPositionModal = ({
 	});
 	const t = useTranslations('salary_range');
 	const salaryRangePositionSchema = getSalaryRangePositionSchema({t});
-	const methods = useZodForm({inputSchema: salaryRangePositionSchema});
+	const methods = useZodForm({
+		inputSchema: salaryRangePositionSchema,
+		validateDependencyFields: true
+	});
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (selectedSalaryRange) {
