@@ -9,6 +9,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
+import {getFirstAllowedAdminRoute} from './admin-settings-default-route';
 
 export const getDefaultRoute = ({
 	type,
@@ -94,12 +95,14 @@ export const isAllowedToAccessProtectedRoute = ({
 export const redirectToAuthorizedRoute = async ({
 	router,
 	accessToken,
-	type
+	type,
+	user
 }: {
 	router: AppRouterInstance;
 	accessToken: string;
 	type: string;
 	completed?: boolean;
+	user: IUserFullData;
 }): Promise<void> => {
 	if (!accessToken) {
 		//TODO:: will replace it with the refactored login page when done
@@ -117,7 +120,7 @@ export const redirectToAuthorizedRoute = async ({
 	switch (type) {
 		case USER_TYPE.ADMIN:
 			handleRouting({
-				targetUrl: DEFAULT_ROUTES?.ADMIN,
+				targetUrl: getFirstAllowedAdminRoute({user}) || DEFAULT_ROUTES?.ADMIN,
 				router,
 				withLocale: false
 			});
