@@ -6,7 +6,7 @@ import {
 	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getJobPostDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
-import {findFieldById, isCompositeType} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {findInputSchemaById, isCompositeType} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
 /**
  * Hook for managing compare job post dropdown visibility
@@ -47,7 +47,7 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 		// Must have compare_from_job_post enabled
 		if (!compareFromJobPost) return false;
 
-		const selectedField = findFieldById(jobseekerFields, fieldValue);
+		const selectedField = findInputSchemaById(jobseekerFields, fieldValue);
 		if (!selectedField) return false;
 
 		const isComposite = isCompositeType(selectedField);

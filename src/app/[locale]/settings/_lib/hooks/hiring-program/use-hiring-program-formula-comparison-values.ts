@@ -10,7 +10,7 @@ import {
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
-	findFieldById,
+	findInputSchemaById,
 	findSubFieldByKey,
 	isCompositeType,
 	isDropdownFieldType,
@@ -21,6 +21,7 @@ import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
+import {useDidUpdate} from '@mantine/hooks';
 
 /**
  * Hook for managing comparison values input
@@ -75,7 +76,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 }): IGenericFormulaHookReturn & {canShowComparisonValuesAndCountryDropDown: boolean; countryValue: string} => {
 	const t = useTranslations('hiring_program');
 	const tFieldsList = useTranslations();
-	const {formState} = useFormContext<IHiringProgramFormData>();
+	const {formState, setValue} = useFormContext<IHiringProgramFormData>();
 	const locale = useLocale();
 	const [fieldValue, subFieldValue, relationValue, compareFromJobPost, countryValue] = useWatch({
 		name: [
@@ -88,7 +89,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 	});
 	// Step 1: Resolve effective field based on composite vs non-composite logic
 	const {affectingField, affectingFieldType, affectingFieldOptions, dropdownValuesKey} = useMemo(() => {
-		const selectedField = findFieldById(jobseekerFields, fieldValue);
+		const selectedField = findInputSchemaById(jobseekerFields, fieldValue);
 
 		// Scenario 1: No field selected yet
 		if (!selectedField) {
@@ -208,6 +209,12 @@ export const useHiringProgramFormulaComparisonValues = ({
 			optionsTransformer
 		});
 	}, [namePrefix, staticOptions, isCreatable, dropdownConfig, affectingField, optionsTransformer]);
+
+	useDidUpdate(() => {
+		if (canShowComparisonValuesAndCountryDropDown && countryValue) {
+			setValue(`${namePrefix}.value`, []);
+		}
+	}, [countryValue]);
 
 	return {
 		show: canShowComparisonValues,

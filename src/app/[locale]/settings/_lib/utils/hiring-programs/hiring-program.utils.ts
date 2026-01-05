@@ -28,7 +28,7 @@ export interface IFieldTypeInfo {
 /**
  * Find a jobseeker field by its ID
  */
-export const findFieldById = (fields: IJobseekerField[], id?: string): IJobseekerField | undefined =>
+export const findInputSchemaById = (fields: IJobseekerField[], id?: string): IJobseekerField | undefined =>
 	fields.find((field) => field._id === id);
 
 /**

@@ -1,18 +1,21 @@
 import {useMemo} from 'react';
-import {useWatch} from 'react-hook-form';
+import {useFormContext, useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
+import {useDidUpdate} from '@mantine/hooks';
 import {
 	IUnifiedFormulaHookProps,
-	IGenericFormulaHookReturn
+	IGenericFormulaHookReturn,
+	IHiringProgramFormData
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaRelationDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
-	findFieldById,
+	findInputSchemaById,
 	findSubFieldByKey,
 	getFieldTypeInfo,
 	getRelationOptions,
 	getSubFieldTypeInfo,
 	isCompositeType,
+	isHasValueRelation,
 	shouldShowExtendedRelations
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
@@ -20,7 +23,8 @@ import {
  * Hook for managing relation input options and reset behavior
  *
  * @description Handles the relation dropdown in the matching formula with dynamic options
- * based on the selected field/sub-field type
+ * based on the selected field/sub-field type. Also handles resetting the relation field
+ * when parent fields change.
  *
  * ## Scenarios - Options
  *
@@ -33,12 +37,15 @@ import {
  * | Dates | Extended: [<, >, =, $hasValue, >=, <=] |
  * | Ordered Dropdowns (education_levels, experience_levels ) | Extended: [<, >, =, $hasValue, >=, <=] |
  *
- * ## Scenarios - Reset Behavior
+ * ## Reset Behavior
  *
- * | When | Reset Relation | Reset Value |
- * |------|----------------|-------------|
- * | Main field changes | Only if relation !== $hasValue | Always |
- * | Sub-field changes (composite) | Only if relation !== $hasValue | Always |
+ * The `relation` field is always visible, so it requires manual reset when its dependencies change.
+ * Other fields use `shouldUnregister: true` and are automatically cleared when they unmount.
+ *
+ * | When | Reset Fields |
+ * |------|--------------|
+ * | `field` changes | `relation` (if !== '$hasValue') |
+ * | `sub_field` changes | `relation` (if !== '$hasValue') |
  *
  * @param namePrefix - Name prefix for the formula item
  * @param jobseekerFields - List of available jobseeker fields
@@ -49,6 +56,8 @@ export const useHiringProgramFormulaRelation = ({
 	jobseekerFields
 }: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
+	const {getValues, setValue} = useFormContext<IHiringProgramFormData>();
+
 	// Watch field and sub_field values
 	const [fieldValue, subFieldValue] = useWatch({
 		name: [`${namePrefix}.field`, `${namePrefix}.sub_field`]
@@ -56,7 +65,7 @@ export const useHiringProgramFormulaRelation = ({
 
 	// Derive: field, composite check, and sub-field in one memo
 	const {selectedField, isComposite, selectedSubField} = useMemo(() => {
-		const field = findFieldById(jobseekerFields, fieldValue); // Find field by ID
+		const field = findInputSchemaById(jobseekerFields, fieldValue); // Find field by ID
 		const isComposite = isCompositeType(field); // Check if type === 'composite'
 		const subField = isComposite ? findSubFieldByKey(field, subFieldValue || '') : undefined; // Find sub-field if composite
 
@@ -99,6 +108,24 @@ export const useHiringProgramFormulaRelation = ({
 			}),
 		[namePrefix, relationOptions]
 	);
+
+	// Reset: When main field changes, reset relation (if not '$hasValue')
+	useDidUpdate(() => {
+		const currentRelation = getValues(`${namePrefix}.relation`);
+		if (!isHasValueRelation(currentRelation)) {
+			setValue(`${namePrefix}.relation`, '');
+		}
+	}, [fieldValue]);
+
+	// Reset: When sub_field changes, reset relation (if not '$hasValue')
+	useDidUpdate(() => {
+		if (subFieldValue) {
+			const currentRelation = getValues(`${namePrefix}.relation`);
+			if (!isHasValueRelation(currentRelation)) {
+				setValue(`${namePrefix}.relation`, '');
+			}
+		}
+	}, [subFieldValue]);
 
 	return {
 		show: true,

@@ -20,7 +20,7 @@ import {
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 import {getLookupOptions} from '../lookups';
 import {
-	findFieldById,
+	findInputSchemaById,
 	findSubFieldByKey,
 	getOptionsThatsMakeSubFieldRequired,
 	isCompositeType
@@ -49,6 +49,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t('english_name'),
 			placeholder: t('enter'),
 			columnsSpan: {base: 12, md: 6},
+			shouldUnregister: true,
 			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		},
 		{
@@ -57,6 +58,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t('arabic_name'),
 			placeholder: t('enter'),
 			columnsSpan: {base: 12, md: 6},
+			shouldUnregister: true,
 			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		}
 	];
@@ -71,6 +73,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			columnsSpan: {base: 12, md: 6},
 			searchable: true,
 			clearable: true,
+			shouldUnregister: true,
 			SWRConfig,
 			dropdownConfig: {
 				api: STAGE_TEMPLATES_API_LINKS.GET_ALL,
@@ -100,6 +103,7 @@ export const getHiringProgramBasicInfoSchema = ({
 		inputType: INPUT_TYPE.RADIO,
 		label: t('internal_hiring'),
 		columnsSpan: {base: 12, md: 6},
+		shouldUnregister: true,
 		validations: [{rule: VALIDATION_RULES.REQUIRED}],
 		options: INTERNAL_HIRING_OPTIONS.map((opt) => ({
 			...opt,
@@ -134,6 +138,7 @@ export const getCandidateMatchingFormulaFieldSchema = ({
 	SWRConfig,
 	placeholder: t('select'),
 	searchable: true,
+	shouldUnregister: true,
 	validations: [{rule: VALIDATION_RULES.REQUIRED}],
 	options: () => options
 });
@@ -159,12 +164,13 @@ export const getFormulaSubFieldDropdownSchema = ({
 	label: t('sub_field'),
 	placeholder: t('select'),
 	searchable: true,
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.relation', '$item.field'],
 			rule: 'conditionalValidation',
 			conditionalValidation: ({itemData}) => {
-				const fieldObj = findFieldById(jobseekerFields || [], itemData?.field);
+				const fieldObj = findInputSchemaById(jobseekerFields || [], itemData?.field);
 				const relationValue = itemData?.relation;
 				// Required when field is composite AND relation is not '$hasValue'
 				if (isCompositeType(fieldObj) && relationValue !== '$hasValue') {
@@ -196,6 +202,7 @@ export const getFormulaRelationDropdownSchema = ({
 	label: t('relation'),
 	placeholder: t('select'),
 	searchable: false,
+	shouldUnregister: true,
 	validations: [{rule: VALIDATION_RULES.REQUIRED}],
 	options: () => options
 });
@@ -237,6 +244,7 @@ export const getFormulaComparisonValuesSchema = ({
 	inputHint: inputHint,
 	size: 'md',
 	creatable: isCreatable,
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.relation', '$item.compare_from_job_post'],
@@ -272,7 +280,8 @@ export const getIsInternalDataHubSchema = ({
 }): InputSchema => ({
 	name: `matching_formula.${formulaFieldIndex}.is_internal_data_hub`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('is_internal_data_hub')
+	label: t('is_internal_data_hub'),
+	shouldUnregister: true
 });
 
 /**
@@ -287,7 +296,8 @@ export const getIsRelativeSchema = ({
 }): InputSchema => ({
 	name: `${namePrefix}.is_relative`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('is_relative')
+	label: t('is_relative'),
+	shouldUnregister: true
 });
 
 /**
@@ -302,7 +312,8 @@ export const getCompareFromJobPostSchema = ({
 }): InputSchema => ({
 	name: `${namePrefix}.compare_from_job_post`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('compare_from_job_post')
+	label: t('compare_from_job_post'),
+	shouldUnregister: true
 });
 // ============================================
 // Compare Job Post Schema Generators
@@ -325,6 +336,7 @@ export const getJobPostDropdownSchema = ({
 	SWRConfig,
 	placeholder: t('select'),
 	searchable: true,
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.compare_from_job_post'],
@@ -364,6 +376,7 @@ export const getSalaryScaleLevelDropdownSchema = ({
 	label: t('salary_scale_level'),
 	placeholder: t('select'),
 	searchable: true,
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.jobpost_dropdown'],
@@ -417,6 +430,7 @@ export const getFormulaComparisonValuesCountryDropdownSchema = ({
 	SWRConfig,
 	label: t('country'),
 	placeholder: t('select'),
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.field', '$item.sub_field', '$item.relation', '$item.compare_from_job_post'],
@@ -428,7 +442,7 @@ export const getFormulaComparisonValuesCountryDropdownSchema = ({
 				const compareFromJobPostValue = !!itemData?.compare_from_job_post;
 
 				// Step 1: Resolve effective field to get dropdown_values_key
-				const selectedField = findFieldById(jobseekerFields || [], fieldValue);
+				const selectedField = findInputSchemaById(jobseekerFields || [], fieldValue);
 				if (!selectedField) return {isRequired: false};
 
 				let dropdownValuesKey: string | undefined;
@@ -476,6 +490,8 @@ export const getComparisonOrderSchema = ({
 	inputType: INPUT_TYPE.NUMBER,
 	label: t('comparison_order'),
 	placeholder: t('enter'),
+	showCounter: true,
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.jobpost_dropdown'],
@@ -505,7 +521,8 @@ export const getIsJobLevelRelatedSchema = ({
 }): InputSchema => ({
 	name: `${namePrefix}.is_job_level_related`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('is_job_level_related')
+	label: t('is_job_level_related'),
+	shouldUnregister: true
 });
 
 /**
@@ -523,6 +540,7 @@ export const getJobLevelMismatchOrderSchema = ({
 	inputType: INPUT_TYPE.NUMBER,
 	label: t('job_level_mismatch_comparison_order'),
 	placeholder: t('enter'),
+	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.is_job_level_related'],

@@ -7,7 +7,7 @@ import {
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getIsRelativeSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
-	findFieldById,
+	findInputSchemaById,
 	findSubFieldByKey,
 	isCompositeType,
 	isDateType
@@ -46,7 +46,7 @@ export const useHiringProgramFormulaIsRelative = ({
 
 	// Derive: field state and active field type
 	const {showIsRelative} = useMemo(() => {
-		const selectedField = findFieldById(jobseekerFields, fieldValue);
+		const selectedField = findInputSchemaById(jobseekerFields, fieldValue);
 		if (!selectedField) return {showIsRelative: false};
 
 		const isComposite = isCompositeType(selectedField);

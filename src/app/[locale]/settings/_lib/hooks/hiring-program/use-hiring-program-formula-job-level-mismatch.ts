@@ -34,7 +34,6 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 	namePrefix
 }: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
-	// const {formState, unregister} = useFormContext<IHiringProgramFormData>();
 
 	// Watch jobpost_dropdown and is_job_level_related values
 	const [jobpostDropdownValue, isJobLevelRelatedValue] = useWatch({
@@ -45,7 +44,6 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 	const showJobLevelMismatch = jobpostDropdownValue === SALARY_SCALE_UNITS_KEY && isJobLevelRelatedValue === true;
 
 	// Build: number input schema
-	// Note: isRequired is now handled internally via conditionalValidation with dependsOn
 	const jobLevelMismatchSchema = useMemo(
 		() =>
 			getJobLevelMismatchOrderSchema({

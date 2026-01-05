@@ -1,5 +1,5 @@
-import {ITranslateFunction, ITranslation} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem, IKbListSecondaryCardActions, InputSchema} from '@bloovo/web-core/ui';
+import {ITranslation} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {UseFormReturn, FieldArrayWithId, UseFieldArrayRemove, FieldValues} from 'react-hook-form';
 import {MatchingFormulaItemPath} from './hiring-program.type';
@@ -99,18 +99,6 @@ export interface IUseHiringProgramActionsReturn {
 	onClickDeleteButton: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
 	isSubmittingHiringProgram: boolean;
-}
-
-export interface IHiringProgramCardProps {
-	item: IHiringProgram;
-	onClickEdit: ({item}: {item: IKbListCardItem}) => void;
-}
-
-export interface IUseHiringProgramCardActionsReturn {
-	actionsItem: IKbListSecondaryCardActions['item'];
-	t: ITranslateFunction;
-	handleClickEdit: () => void;
-	handleClickDeleteOrRestore: (actionType: 'delete' | 'restore') => Promise<void>;
 }
 
 export interface IHiringProgramFormData {

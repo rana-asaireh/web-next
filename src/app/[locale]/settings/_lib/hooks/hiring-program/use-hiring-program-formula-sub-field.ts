@@ -8,7 +8,7 @@ import {
 import {getFormulaSubFieldDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
 	buildSubFieldOptions,
-	findFieldById,
+	findInputSchemaById,
 	isCompositeType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
@@ -49,7 +49,10 @@ export const useHiringProgramFormulaSubField = ({
 	});
 
 	// Find selected field object from ID
-	const selectedField = useMemo(() => findFieldById(jobseekerFields, fieldValue), [jobseekerFields, fieldValue]);
+	const selectedField = useMemo(
+		() => findInputSchemaById(jobseekerFields, fieldValue),
+		[jobseekerFields, fieldValue]
+	);
 
 	// Scenario: Show only if field type is 'composite'
 	const showSubField = isCompositeType(selectedField);

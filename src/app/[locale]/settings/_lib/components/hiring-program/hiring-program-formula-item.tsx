@@ -17,7 +17,6 @@ import {useHiringProgramFormulaJobLevelMismatch} from '@settings/_lib/hooks/hiri
 import {useHiringProgramFormulaIsRelative} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-is-relative';
 import {useHiringProgramFormulaCompareFromJobPost} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-compare-from-job-post';
 import {useHiringProgramFormulaIsJobLevelRelated} from '@settings/_lib/hooks/hiring-program/use-hiring-program-formula-is-job-level-related';
-import HiringProgramFormulaResetItem from './hiring-program-formula-item-reset';
 import HiringProgramFormulaComparisonValues from './hiring-program-formula-comparison-values';
 
 const HiringProgramFormulaFormBuilderItem = ({
@@ -31,8 +30,6 @@ const HiringProgramFormulaFormBuilderItem = ({
 
 	return (
 		<Stack>
-			{/* Reset component - handles field dependency resets (side-effect only) */}
-			<HiringProgramFormulaResetItem namePrefix={namePrefix} />
 			{/* Configuration Row */}
 			<Flex justify="space-between">
 				<Flex gap="md">
