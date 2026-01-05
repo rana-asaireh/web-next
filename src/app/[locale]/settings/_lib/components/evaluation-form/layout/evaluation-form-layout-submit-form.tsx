@@ -24,10 +24,11 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
 
 	useEffect(() => {
-		const {name, content} = selectedLayout || {};
+		const {name, content, active} = selectedLayout || {};
 		methods.reset({
-			name: name,
-			content: content
+			name,
+			content,
+			active
 		});
 	}, [selectedLayout, methods]);
 
@@ -48,7 +49,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 											{variables?.map((name: string) => (
 												<KbCopy
 													key={name}
-													variable={`\${${name}}`}
+													variable={name}
 													align="center"
 													size="md"
 													radius={4}

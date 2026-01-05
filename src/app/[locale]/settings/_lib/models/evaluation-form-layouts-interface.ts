@@ -6,7 +6,7 @@ export interface IEvaluationFormLayout extends IKbListCardItem {
 	deleted: boolean;
 	created_at: string;
 	updatedAt: string;
-	active: string;
+	active: boolean;
 	variables: string[];
 }
 
