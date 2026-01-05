@@ -15,7 +15,7 @@
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
-		"@bloovo/web-core": "5.8.0",
+		"@bloovo/web-core": "5.9.0",
 		"@mantine/carousel": "8.3.10",
 		"@mantine/charts": "8.3.10",
 		"@mantine/core": "8.3.10",
@@ -29,7 +29,6 @@
 		"@next/bundle-analyzer": "15.5.7",
 		"@next/eslint-plugin-next": "15.5.7",
 		"@tabler/icons-react": "3.31.0",
-		"@tinymce/tinymce-react": "6.3.0",
 		"@types/google-libphonenumber": "7.4.30",
 		"aos": "2.3.4",
 		"cross-env": "7.0.3",
@@ -50,7 +49,6 @@
 		"sharp": "0.33.4",
 		"socket.io-client": "4.8.1",
 		"swr": "2.3.0",
-		"tinymce": "8.3.1",
 		"zod": "4.0.8"
 	},
 	"devDependencies": {
