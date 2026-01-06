@@ -98,4 +98,5 @@ export interface IJobSeekerDataHubDocument {
 	name: string;
 	type: string; // e.g., 'LevelCode'
 	deleted: boolean;
+	_id: string;
 }
