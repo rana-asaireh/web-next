@@ -8,11 +8,10 @@ import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {decryptUserData, encryptPassword} from '@auth/_lib/utils/user-encryption';
+import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {redirectToAuthorizedRoute} from '../utils/routes-management';
 import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
-import {getAllUserPermissionNames} from '@users/_lib/utils/user-permissions';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const useSignIn = (): {
 	loading: boolean;
@@ -56,7 +55,7 @@ export const useSignIn = (): {
 			});
 			const userData = decryptUserData({user});
 			const {remember = false} = data;
-			const {type, completed, roles} = userData as IUserFullData & {completed?: boolean};
+			const {type, completed} = userData as IUserLightData;
 			if (
 				isAuthenticatedUser({
 					accessToken,
@@ -81,18 +80,12 @@ export const useSignIn = (): {
 					},
 					remember
 				});
-				const permissions = getAllUserPermissionNames({roles: roles || []});
-				const userDataWithPermissions = {
-					...userData,
-					permissions
-				};
 
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
 					type,
-					completed,
-					user: userDataWithPermissions
+					completed
 				});
 			}
 		} catch (error) {
