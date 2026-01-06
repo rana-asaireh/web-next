@@ -214,6 +214,7 @@ export const getFormulaRelationDropdownSchema = ({
  * @param options - Static options for dropdown_list type fields
  * @param dropdownConfig - API config for dropdown_values type fields
  * @param optionsTransformer - Function to transform API response to IKbOption[]
+ * @param paginationCallBack - Function to extract array from API response (for ES format responses)
  */
 export const getFormulaComparisonValuesSchema = ({
 	t,
@@ -223,7 +224,8 @@ export const getFormulaComparisonValuesSchema = ({
 	dropdownConfig,
 	inputHint,
 	placeholder,
-	optionsTransformer
+	optionsTransformer,
+	paginationCallBack
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
@@ -233,6 +235,7 @@ export const getFormulaComparisonValuesSchema = ({
 	placeholder?: string;
 	dropdownConfig?: {api: string};
 	optionsTransformer?: ({data}: IKbOptionsCallBackParams) => IKbOption[];
+	paginationCallBack?: ({data}: {data: unknown}) => unknown[];
 }): InputSchema => ({
 	name: `${namePrefix}.value`,
 	inputType: INPUT_TYPE.DROPDOWN,
@@ -264,7 +267,10 @@ export const getFormulaComparisonValuesSchema = ({
 			}
 		}
 	],
-	dropdownConfig,
+	dropdownConfig: {
+		...dropdownConfig,
+		paginationCallBack
+	},
 	options: dropdownConfig && optionsTransformer ? optionsTransformer : () => options || []
 });
 

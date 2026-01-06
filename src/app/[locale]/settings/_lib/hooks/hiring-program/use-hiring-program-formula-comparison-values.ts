@@ -3,6 +3,7 @@ import {useFormContext, UseFormSetValue, useWatch} from 'react-hook-form';
 import {useTranslations, useLocale} from 'next-intl';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IHiringProgramFormData,
 	IGenericFormulaHookReturn,
@@ -10,59 +11,68 @@ import {
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
-	findInputSchemaById,
-	findSubFieldByKey,
-	isCompositeType,
-	isDropdownFieldType,
-	isHasValueRelation
+	resolveEffectiveField,
+	shouldShowComparisonValues,
+	isEffectiveFieldUnchanged,
+	buildComparisonValuesStaticOptions,
+	buildComparisonValuesDropdownConfig,
+	isPredefinedLookupKey,
+	isCountryDependentDropdownKey,
+	isDropdownFieldType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
-import {LOOKUPS_KEY_TO_API_MAP} from '@settings/_lib/constants/lookups.constant';
-import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
-import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
-import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
+import {getLookupOptions} from '@settings/_lib/utils/lookups';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
+import {IJobSeekerDataHubDocument} from '@users/_lib/models/jobseeker.interface';
 
 /**
- * Hook for managing comparison values input
+ * Hook for managing comparison values input in hiring program formula.
  *
- * @description Consolidated hook that handles:
- * - Effective field resolution (composite vs non-composite)
- * - Visibility determination
- * - Options configuration building
- * - Schema generation
+ * This hook handles the complete lifecycle of the comparison values dropdown:
+ * 1. Resolves the effective field (handles composite vs non-composite fields)
+ * 2. Determines visibility based on relation and compare_from_job_post
+ * 3. Builds appropriate options (static, API-based, or creatable)
+ * 4. Generates the input schema
  *
  * ## Effective Field Resolution
  *
- * | Main Field Type | Sub-field Selected? | Effective Field | Result |
- * |-----------------|---------------------|-----------------|--------|
- * | None selected | N/A | null | No field to compare |
- * | Non-composite (e.g., "Skills") | N/A | Main field | Use main field directly |
- * | Composite (e.g., "Work Experience") | No | null | Waiting for sub-field |
- * | Composite | Yes (e.g., "Job Title") | Sub-field | Use sub-field |
+ * | Main Field Type | Sub-field Selected? | Effective Field |
+ * |-----------------|---------------------|-----------------|
+ * | None selected   | N/A                 | null            |
+ * | Non-composite   | N/A                 | Main field      |
+ * | Composite       | No                  | null            |
+ * | Composite       | Yes                 | Sub-field       |
  *
  * ## Visibility Rules
  *
- * | Condition | Show? |
- * |-----------|-------|
- * | No field selected | No |
- * | Composite, no sub-field selected | No |
- * | relation === '$hasValue' | No |
- * | compare_from_job_post === true | No |
- * | All conditions pass | Yes |
+ * | Condition                        | Show? |
+ * |----------------------------------|-------|
+ * | No field selected                | No    |
+ * | Composite, no sub-field selected | No    |
+ * | relation === '$hasValue'         | No    |
+ * | compare_from_job_post === true   | No    |
+ * | All conditions pass              | Yes   |
  *
  * ## Options Source by Field Type
  *
- * | Field Type | Options Source | API Call? | Creatable? |
- * |------------|----------------|-----------|------------|
- * | dropdown_values | API (based on dropdown_values_key) | Yes | No |
- * | dropdown_list | field.options[] (already loaded) | No | No |
- * | text_input, date, number | Free text (no options) | No | Yes |
+ * | Field Type      | Options Source                         | Creatable? |
+ * |-----------------|----------------------------------------|------------|
+ * | dropdown_values | API (lookups or custom dropdown)       | No         |
+ * | dropdown_list   | field.options[] (predefined)           | No         |
+ * | text_input      | Saved values (update) / Empty (create) | Yes        |
+ * | date            | Saved values (update) / Empty (create) | Yes        |
+ * | number          | Saved values (update) / Empty (create) | Yes        |
  *
- * @param namePrefix - Name prefix for the formula item
+ * @param namePrefix - Form field path prefix (e.g., 'matching_formula.0')
+ * @param formulaFieldIndex - Index of the formula item in the array
  * @param jobseekerFields - List of available jobseeker fields
- * @returns canShowComparisonValues - Whether to render the input
- * @returns comparisonValuesSchema - Schema for the multi-select input
- * @returns inputKey - Unique key for the input (for React key prop)
+ *
+ * @returns show - Whether to render the comparison values input
+ * @returns schema - InputSchema for the comparison values dropdown
+ * @returns inputKey - Unique key for React rendering
+ * @returns canShowComparisonValuesAndCountryDropDown - Whether country dropdown is needed
+ * @returns countryValue - Current country selection
+ * @returns setValue - Form setValue function for clearing values
  */
 export const useHiringProgramFormulaComparisonValues = ({
 	namePrefix,
@@ -81,6 +91,8 @@ export const useHiringProgramFormulaComparisonValues = ({
 	const tFieldsList = useTranslations();
 	const {formState, setValue} = useFormContext<IHiringProgramFormData>();
 	const locale = useLocale();
+
+	// Watch form values for reactivity
 	const [fieldValue, subFieldValue, relationValue, compareFromJobPost, countryValue] = useWatch({
 		name: [
 			`${namePrefix}.field`,
@@ -90,138 +102,135 @@ export const useHiringProgramFormulaComparisonValues = ({
 			`${namePrefix}.country`
 		]
 	});
-	// Step 1: Resolve effective field based on composite vs non-composite logic
-	const {affectingField, affectingFieldType, affectingFieldOptions, dropdownValuesKey} = useMemo(() => {
-		const selectedField = findInputSchemaById(jobseekerFields, fieldValue);
 
-		// Scenario 1: No field selected yet
-		if (!selectedField) {
-			return {
-				affectingField: null,
-				affectingFieldType: undefined,
-				affectingFieldOptions: undefined,
-				dropdownValuesKey: undefined
-			};
-		}
+	// ============================================
+	// Step 1: Resolve Effective Field
+	// ============================================
+	const effectiveFieldInfo = useMemo(
+		() =>
+			resolveEffectiveField({
+				jobseekerFields,
+				fieldValue,
+				subFieldValue
+			}),
+		[jobseekerFields, fieldValue, subFieldValue]
+	);
 
-		// Check if the selected main field is composite (has children/sub-fields)
-		const isComposite = isCompositeType(selectedField);
-
-		// Scenario 2: Composite field selected (e.g., "Work Experience", "Education History")
-		// → Must use the selected sub-field, not the parent composite field
-		if (isComposite) {
-			const selectedSubField = findSubFieldByKey(selectedField, subFieldValue || '');
-
-			return {
-				affectingField: selectedSubField as IJobseekerField | null,
-				affectingFieldType: selectedSubField?.type,
-				affectingFieldOptions: selectedSubField?.options,
-				dropdownValuesKey: selectedSubField?.dropdown_values_key
-			};
-		}
-
-		// Scenario 3: Non-composite field selected (e.g., "First Name", "Age", "Skills")
-		// → Use the main field directly
-		return {
-			affectingField: selectedField,
-			affectingFieldType: selectedField.type,
-			affectingFieldOptions: selectedField.options,
-			dropdownValuesKey: selectedField.dropdown_values_key
-		};
-	}, [jobseekerFields, fieldValue, subFieldValue]);
-	// Step 2: Determine visibility based on all conditions
-	const canShowComparisonValues = useMemo(() => {
-		// No effective field selected → Hidden
-		if (!affectingField) return false;
-		// Relation is $hasValue → Hidden (only checking existence)
-		if (isHasValueRelation(relationValue)) return false;
-		// Comparing from job post → Hidden (values come from job post)
-		if (compareFromJobPost) return false;
-
-		// All conditions pass → Visible
-		return true;
-	}, [affectingField, relationValue, compareFromJobPost]);
-
-	// Step 3: Build options configuration based on field type
-	const isDropdownValuesType = affectingFieldType === 'dropdown_values';
-	const isCreatable = useMemo(() => !isDropdownFieldType(affectingFieldType), [affectingFieldType]);
-	const canShowComparisonValuesAndCountryDropDown =
-		canShowComparisonValues && ['cities', 'universities'].includes(dropdownValuesKey || '');
-	// Static options for dropdown_list type
-	const staticOptions = useMemo((): IKbOption[] => {
-		// API type gets options from dropdownConfig, not here
-		if (isDropdownValuesType) return [];
-
-		// Get the initial saved formula data
-		const defaultFormula = formState.defaultValues?.matching_formula?.[formulaFieldIndex];
-
-		// Get the initial saved values (could be API IDs or user-created text)
-		const createdOptions = defaultFormula?.value || [];
-
-		// Check if current field has predefined options
-		const isThereAffectingFieldOptions = !!affectingFieldOptions?.length;
-
-		// Get the initial field key (sub_field for composite, field for non-composite)
-		const initialFieldKey = defaultFormula?.sub_field || defaultFormula?.field;
-
-		// Check if user changed the field from initial state
-		const isFieldUnchanged = affectingField?.key === initialFieldKey;
-
-		// Only use saved values as options if field hasn't changed (prevents stale API IDs)
-		if (createdOptions.length > 0 && !isThereAffectingFieldOptions && isFieldUnchanged) {
-			return stringArrayToKbOptions({values: createdOptions as string[]});
-		}
-
-		// No predefined options available
-		if (!affectingFieldOptions) return [];
-
-		// Use field's predefined options (dropdown_list type)
-		return affectingFieldOptions.map(({_id, option}) => ({
-			id: _id,
-			value: _id,
-			label: option
-		}));
-	}, [isDropdownValuesType, affectingFieldOptions, affectingField, formulaFieldIndex, formState.defaultValues]);
-
-	// API config for dropdown_values type
-	const dropdownConfig = useMemo(() => {
-		if (!isDropdownValuesType || !dropdownValuesKey) return undefined;
-		if (canShowComparisonValuesAndCountryDropDown && !countryValue) return undefined;
-
-		const lookupValue = LOOKUPS_KEY_TO_API_MAP[
-			dropdownValuesKey as keyof typeof LOOKUPS_KEY_TO_API_MAP
-		] as LookupsValues;
-
-		return {
-			api: `${buildLookupUrl({
-				lookupType: 'job_seeker' as LookupsType,
-				lookupValue,
-				queryString: ''
-			})}${canShowComparisonValuesAndCountryDropDown ? `&country=${countryValue}` : ''}`
-		};
-	}, [
-		isDropdownValuesType,
+	const {
+		field: effectiveField,
+		fieldType,
+		fieldOptions,
 		dropdownValuesKey,
-		countryValue,
-		canShowComparisonValuesAndCountryDropDown,
-		affectingField
-	]);
+		isFromCompositeParent
+	} = effectiveFieldInfo;
 
-	// Options transformer for dropdown_values type
+	// ============================================
+	// Step 2: Determine Visibility
+	// ============================================
+	const canShowComparisonValues = useMemo(
+		() =>
+			shouldShowComparisonValues({
+				effectiveField,
+				relationValue,
+				compareFromJobPost
+			}),
+		[effectiveField, relationValue, compareFromJobPost]
+	);
+
+	// ============================================
+	// Step 3: Determine Field Characteristics
+	// ============================================
+	const isDropdownValuesType = fieldType === 'dropdown_values';
+	const isCreatable = useMemo(() => !isDropdownFieldType(fieldType), [fieldType]);
+	const isPredefinedLookup = useMemo(() => isPredefinedLookupKey(dropdownValuesKey), [dropdownValuesKey]);
+	const isCountryDependentField = useMemo(
+		() => isCountryDependentDropdownKey(dropdownValuesKey),
+		[dropdownValuesKey]
+	);
+
+	// Whether country dropdown should be shown (for cities/universities)
+	const canShowComparisonValuesAndCountryDropDown = canShowComparisonValues && isCountryDependentField;
+
+	// ============================================
+	// Step 4: Check if Field is Unchanged (for default values)
+	// ============================================
+	const defaultFormulaData = formState.defaultValues?.matching_formula?.[formulaFieldIndex];
+	const isFieldUnchanged = useMemo(
+		() =>
+			isEffectiveFieldUnchanged({
+				effectiveField,
+				isFromCompositeParent,
+				defaultFieldId: defaultFormulaData?.field,
+				defaultSubFieldKey: defaultFormulaData?.sub_field
+			}),
+		[effectiveField, isFromCompositeParent, defaultFormulaData?.field, defaultFormulaData?.sub_field]
+	);
+
+	// ============================================
+	// Step 5: Build Static Options
+	// ============================================
+	const staticOptions = useMemo(
+		() =>
+			buildComparisonValuesStaticOptions({
+				isDropdownValuesType,
+				fieldOptions,
+				defaultComparisonValues: defaultFormulaData?.value as string[] | undefined,
+				isFieldUnchanged,
+				isCreatable
+			}),
+		[isDropdownValuesType, fieldOptions, defaultFormulaData?.value, isFieldUnchanged, isCreatable]
+	);
+
+	// ============================================
+	// Step 6: Build Dropdown API Configuration
+	// ============================================
+	const dropdownConfig = useMemo(
+		() =>
+			buildComparisonValuesDropdownConfig({
+				isDropdownValuesType,
+				dropdownValuesKey,
+				isPredefinedLookup,
+				countryValue,
+				isCountryDependentField
+			}),
+		[isDropdownValuesType, dropdownValuesKey, isPredefinedLookup, countryValue, isCountryDependentField]
+	);
+
+	// ============================================
+	// Step 7: Build Options Transformer
+	// ============================================
 	const optionsTransformer = useMemo(() => {
+		// Not needed for non-API dropdowns
 		if (!isDropdownValuesType) return undefined;
 
-		return ({data}: IKbOptionsCallBackParams): IKbOption[] =>
-			getLookupOptions({
-				data,
-				lookupType: 'job_seeker' as LookupsType,
-				locale: locale.toUpperCase()
-			});
-	}, [isDropdownValuesType, locale]);
+		// System lookup - use lookups options transformer
+		if (isPredefinedLookup) {
+			return ({data}: IKbOptionsCallBackParams): IKbOption[] =>
+				getLookupOptions({
+					data,
+					lookupType: 'job_seeker' as LookupsType,
+					locale: locale.toUpperCase()
+				});
+		}
 
-	// Step 4: Build schema
+		// Custom dropdown - transform ES response format
+		return ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+			const dataArray = data as IJobSeekerDataHubDocument[];
+
+			return dataArray.map(({_id, ...item}) => ({
+				id: _id,
+				value: _id,
+				label: getFieldTranslation({field: item, locale, translationKey: 'name'})
+			}));
+		};
+	}, [isDropdownValuesType, isPredefinedLookup, locale]);
+
+	// ============================================
+	// Step 8: Build Input Schema
+	// ============================================
 	const comparisonValuesSchema = useMemo(() => {
-		const {custom_hint, custom_hint_variable} = affectingField?.config || {};
+		// Build input hint from field config
+		const {custom_hint, custom_hint_variable} = effectiveField?.config || {};
 		const inputHint =
 			custom_hint && custom_hint_variable ? `${tFieldsList(custom_hint)} ${custom_hint_variable}` : undefined;
 
@@ -232,17 +241,30 @@ export const useHiringProgramFormulaComparisonValues = ({
 			isCreatable,
 			dropdownConfig,
 			inputHint,
-			placeholder: affectingField?.placeholder,
+			placeholder: effectiveField?.placeholder,
 			optionsTransformer
 		});
-	}, [namePrefix, staticOptions, isCreatable, dropdownConfig, affectingField, optionsTransformer]);
+	}, [
+		t,
+		tFieldsList,
+		namePrefix,
+		staticOptions,
+		isCreatable,
+		dropdownConfig,
+		effectiveField?.config,
+		effectiveField?.placeholder,
+		optionsTransformer
+	]);
 
+	// ============================================
+	// Return Hook Values
+	// ============================================
 	return {
 		show: canShowComparisonValues,
 		canShowComparisonValuesAndCountryDropDown,
 		countryValue,
 		schema: comparisonValuesSchema,
-		inputKey: affectingField?.key || '',
+		inputKey: effectiveField?.key || '',
 		setValue
 	};
 };

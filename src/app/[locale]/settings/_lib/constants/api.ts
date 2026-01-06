@@ -266,3 +266,7 @@ export const STAGE_TEMPLATES_API_LINKS = {
 export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 	GET_ALL: '/job-seeker-form-fields?page=1&limit=1000&with_upload=true&with_hidden=false&status=active'
 };
+
+export const CUSTOM_DROPDOWN_API = {
+	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
+};
