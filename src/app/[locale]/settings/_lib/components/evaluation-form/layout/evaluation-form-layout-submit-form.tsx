@@ -24,7 +24,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
 
 	useEffect(() => {
-		const {name, content, active} = selectedLayout || {};
+		const {name, content, active = false} = selectedLayout || {};
 		methods.reset({
 			name,
 			content,
