@@ -1,4 +1,4 @@
-import {IFileResponseWithInfo} from '@bloovo/web-core/models';
+import {IFileResponseWithInfo, ITranslation} from '@bloovo/web-core/models';
 
 export interface IFormattedLocation {
 	city?: string;
@@ -8,9 +8,7 @@ export interface IFormattedDate {
 	startDate: string;
 	endDate: string;
 }
-export interface IFormattedEducationInformation
-	extends IFormattedLocation,
-		IFormattedDate {
+export interface IFormattedEducationInformation extends IFormattedLocation, IFormattedDate {
 	university: string;
 	fieldOfStudy: string;
 	educationalQualification: string;
@@ -47,9 +45,7 @@ export interface IFormattedPersonalInformation {
 	issuingCountry: string;
 }
 
-export interface IFormattedWorkExperience
-	extends IFormattedLocation,
-		IFormattedDate {
+export interface IFormattedWorkExperience extends IFormattedLocation, IFormattedDate {
 	id: string;
 	company: string;
 	jobTitle: string;
@@ -73,17 +69,13 @@ export interface IFormattedProjects {
 	title: string;
 	description: string;
 }
-export interface IFormattedCertificates
-	extends IFormattedLocation,
-		IFormattedDate {
+export interface IFormattedCertificates extends IFormattedLocation, IFormattedDate {
 	_id: string;
 	courseTitle: string;
 	universityOrSchool: string;
 	certificate: IFileResponseWithInfo;
 }
-export interface IFormattedOtherExperience
-	extends IFormattedLocation,
-		IFormattedDate {
+export interface IFormattedOtherExperience extends IFormattedLocation, IFormattedDate {
 	_id: string;
 	title: string;
 	instituteName: string;
@@ -99,4 +91,11 @@ export interface IFormattedApplicantProfile {
 	projects: IFormattedProjects[];
 	certificates: IFormattedCertificates[];
 	otherExperiences: IFormattedOtherExperience[];
+}
+export interface IJobSeekerDataHubDocument {
+	order: number;
+	translations: ITranslation;
+	name: string;
+	type: string; // e.g., 'LevelCode'
+	deleted: boolean;
 }
