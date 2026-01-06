@@ -68,8 +68,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				modalSchema={{
 					title: t('update_modal_title'),
 					type: 'submit',
-					closeIcon: true,
-					submitLabel: t('submit_label')
+					closeIcon: true
 				}}
 				opened={isEditGrantedUsersModalOpened}
 				setOpened={openEditGrantedUsersModal}

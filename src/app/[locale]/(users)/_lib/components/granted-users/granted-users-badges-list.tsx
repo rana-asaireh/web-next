@@ -8,14 +8,14 @@ import {IGrantedUsersBadgesListProps} from '@users/_lib/models/granted-users.int
 
 const GrantedUsersBadgesList = ({
 	title,
-	data,
+	data = [],
 	modalTitle,
 	noDataAvailableMessage,
 	isClickable = false
 }: IGrantedUsersBadgesListProps): ReactNode => {
 	const t = useTranslations('granted_users');
 	const {dataToDisplay, hasMore, getChipTitle, handleRedirectToRoleView} = useBadges({
-		data: data || []
+		data
 	});
 
 	return (
@@ -29,11 +29,10 @@ const GrantedUsersBadgesList = ({
 				<Flex gap="xs" wrap={{base: 'wrap', md: 'nowrap'}}>
 					{dataToDisplay.map((badgeItem) => (
 						<KbBadge
-							onClick={
-								isClickable && !badgeItem?.fixed && handleRedirectToRoleView
-									? () => handleRedirectToRoleView(badgeItem)
-									: undefined
-							}
+							{...(isClickable &&
+								!badgeItem?.fixed && {
+								onClick: () => handleRedirectToRoleView(badgeItem)
+							})}
 							key={badgeItem?._id || badgeItem?.name}
 							title={getChipTitle(badgeItem)}
 							miw={{base: '100%', md: '25%'}}
@@ -44,7 +43,7 @@ const GrantedUsersBadgesList = ({
 					{hasMore && modalTitle && (
 						<BadgesModal
 							title={modalTitle}
-							data={data || []}
+							data={data}
 							t={t}
 							isClickable={isClickable}
 							w={{base: '100%', md: 'auto'}}

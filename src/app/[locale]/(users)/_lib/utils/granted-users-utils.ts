@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import {FieldValues} from 'react-hook-form';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {IGrantedUserRecord, IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
+import {IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
 import {formatDateByPattern} from '@bloovo/web-core/utils';
 
 /**
@@ -48,26 +48,5 @@ export const getGrantedUsersFormValues = (user: IAdminUserData): FieldValues => 
 		delegation_from: delegation_from ? dayjs(delegation_from).toDate() : new Date(),
 		delegation_to: delegation_to ? dayjs(delegation_to).toDate() : undefined,
 		not_specified: not_specified
-	};
-};
-
-/**
- * Extracts delegation date boundaries and initial not_specified state from user data.
- * Used to set initial date constraints for the delegation form fields.
- *
- * @param granted_roles -  granted_roles information
- * @returns Object with delegationFromDate, delegationToDate
- */
-export const getGrantedUsersDelegationDates = (
-	granted_roles: IGrantedUserRecord
-): {
-	delegationFromDate: Date;
-	delegationToDate?: Date;
-} => {
-	const {delegation_from, delegation_to} = granted_roles;
-
-	return {
-		delegationFromDate: dayjs(delegation_from).toDate(),
-		delegationToDate: delegation_to ? dayjs(delegation_to).toDate() : undefined
 	};
 };
