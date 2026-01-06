@@ -12,6 +12,7 @@ import {
 	isCompositeType,
 	isDateType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {useConditionalUnregister} from './use-conditional-unregister';
 
 /**
  * Hook for managing is_relative switch visibility
@@ -64,6 +65,13 @@ export const useHiringProgramFormulaIsRelative = ({
 
 	// Build switch schema
 	const isRelativeSchema = getIsRelativeSchema({t, namePrefix});
+
+	// Unregister field when visibility changes from true to false
+	// This prevents race condition during field array item deletion
+	useConditionalUnregister({
+		fieldName: `${namePrefix}.is_relative`,
+		show: showIsRelative
+	});
 
 	return {
 		show: showIsRelative,
