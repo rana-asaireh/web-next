@@ -1,9 +1,6 @@
-'use client';
-
-import {useState, useCallback} from 'react';
-import {useSWRConfig} from 'swr';
+import {useState, useEffect} from 'react';
 import {useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast, revalidateByExactMatchApiKeys} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 import {
@@ -12,74 +9,102 @@ import {
 	ISalaryScaleLevelUpdatePayload,
 	IUseSalaryScaleStructureReturn
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
+import {useFieldArray, useForm, useWatch} from 'react-hook-form';
+import {IKbStepperTab} from '@bloovo/web-core/ui';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
-/**
- * Custom hook for managing salary scale structure levels.
- * Handles fetching, updating salary scale levels with proper caching and notifications.
- *
- * @returns {IUseSalaryScaleStructureReturn} Object containing salary scale levels data and operations.
- */
 export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
-	const t = useTranslations('settings');
-	const {mutate} = useSWRConfig();
-	const [isUpdating, setIsUpdating] = useState(false);
+	const t = useTranslations('salary_scale_structure');
+	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
+	const {setErrors, error, resetErrors} = useError();
 
-	const {
-		data: salaryScaleLevels,
-		isLoading,
-		error
-	} = useKbFetch<ISalaryScaleLevel[]>({
+	const methods = useForm<ISalaryScaleLevelFormValues>({
+		defaultValues: {
+			salaryScaleLevelsCounter: 0,
+			levels: [{name: ''}]
+		},
+		mode: 'onChange'
+	});
+
+	const {fields, append, remove} = useFieldArray({
+		control: methods.control,
+		name: 'levels'
+	});
+
+	const {data: salaryScaleLevels} = useKbFetch<ISalaryScaleLevel[]>({
 		url: SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS
 	});
 
-	/**
-	 * Updates salary scale levels with the provided form data.
-	 * Maps form values to API payload format and handles success/error states.
-	 *
-	 * @param {ISalaryScaleLevelFormValues} data - Form values containing levels array.
-	 */
-	const updateSalaryScaleLevels = useCallback(
-		async (data: ISalaryScaleLevelFormValues): Promise<void> => {
-			setIsUpdating(true);
+	const levels = useWatch({control: methods.control, name: 'levels'});
 
-			try {
-				// Map form data to API payload format
-				const payload: ISalaryScaleLevelUpdatePayload = {
-					levels: data.levels.map((level, index) => ({
-						name: level.name,
-						order: index + 1,
-						id: salaryScaleLevels?.find((existingLevel) => existingLevel.order === index + 1)?._id
-					})),
-					main: false
-				};
-				await kbFetch(SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS, {
-					method: 'PUT',
-					payload
-				});
+	const updateSalaryScaleLevels = async (data: ISalaryScaleLevelFormValues): Promise<void> => {
+		resetErrors();
+		setSubmitIsLoading(true);
 
-				// Revalidate cache to refresh the data
-				await revalidateByExactMatchApiKeys({
-					keysToRevalidate: [SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS],
-					revalidate: true,
-					mutate
-				});
+		try {
+			// Map form data to API payload format
+			const payload: ISalaryScaleLevelUpdatePayload = {
+				levels: data.levels.map((level, index) => ({
+					name: level.name,
+					order: index + 1,
+					id: salaryScaleLevels?.find((existingLevel) => existingLevel.order === index + 1)?._id
+				})),
+				main: false
+			};
 
-				showSuccessToast({
-					message: t('offer_settings.salary_scale_updated_successfully'),
-					t
-				});
-			} finally {
-				setIsUpdating(false);
-			}
-		},
-		[salaryScaleLevels, mutate, t]
-	);
+			await kbFetch(SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS, {
+				method: 'PUT',
+				payload
+			});
+
+			// Revalidate cache to refresh the data
+			await revalidateByBaseApiKeys({keysToRevalidate: [SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS]});
+
+			showSuccessToast({
+				message: t('salary_scale_updated_successfully')
+			});
+		} catch (error) {
+			setErrors(error as Errors);
+		} finally {
+			setSubmitIsLoading(false);
+		}
+	};
+
+	// Populate form with existing data when salary scale levels are loaded
+	useEffect(() => {
+		if (salaryScaleLevels && salaryScaleLevels.length > 0) {
+			methods.reset({
+				salaryScaleLevelsCounter: salaryScaleLevels.length,
+				levels: salaryScaleLevels.map((level) => ({
+					name: level.name,
+					id: level._id,
+					order: level.order
+				}))
+			});
+		}
+	}, [salaryScaleLevels, methods]);
+
+	// Generate stepper steps from fields - use levels for name values
+	const stepperSteps: IKbStepperTab[] = fields?.map((field, index) => ({
+		_id: field?.id || `level-${index}`,
+		label: t('level'),
+		subLabel: field?.name ?? ''
+	}));
+
+	const disabledSubmitForm = levels?.some((level) => level.name === '');
 
 	return {
 		salaryScaleLevels: salaryScaleLevels || [],
-		isLoading,
-		isUpdating,
+		isSubmitLoading,
 		error,
-		updateSalaryScaleLevels
+		updateSalaryScaleLevels,
+		methods,
+		stepperSteps,
+		fields,
+		remove,
+		append,
+		disabledSubmitForm
 	};
 };

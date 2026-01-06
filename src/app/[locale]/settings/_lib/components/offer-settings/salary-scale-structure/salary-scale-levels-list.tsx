@@ -34,7 +34,7 @@ const SalaryScaleLevelsList = ({fields}: ISalaryScaleLevelsListProps): ReactNode
 			</Title>
 			<Grid gutter="md">
 				{fields.map((field, index) => (
-					<GridCol key={field.id} span={{base: 12, md: 6}}>
+					<GridCol key={field.id} span={{base: 12, sm: 6}}>
 						<Box bg="gray.0" p="lg" bdrs="lg">
 							<KbInputsRenderer inputSchema={getLevelNameSchema({t, index})} />
 						</Box>

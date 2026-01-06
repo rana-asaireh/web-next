@@ -47,14 +47,14 @@ const ExperienceLevelsListWrapper = ({
 			span={{base: 12}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				keysToRevalidate: [url as string]
+				keysToRevalidate: [url]
 			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
 			headerSecondaryChildren={
 				<LookupsListHeader
 					t={t}
 					onClickAddButton={onClickAddButton}
-					revalidateApiKey={url as string}
+					revalidateApiKey={url}
 					requiredPermissions={requiredPermissions}
 				/>
 			}

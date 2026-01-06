@@ -5,6 +5,7 @@ import {useTranslations} from 'next-intl';
 import {Box} from '@mantine/core';
 import {KbCounter} from '@bloovo/web-core/ui';
 import {ISalaryScaleCounterProps} from '@settings/_lib/models/offer-settings/salary-scale.interface';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 /**
  * SalaryScaleCounter component for managing the number of salary scale levels.
@@ -15,6 +16,7 @@ import {ISalaryScaleCounterProps} from '@settings/_lib/models/offer-settings/sal
  */
 const SalaryScaleCounter = ({fields, append, remove}: ISalaryScaleCounterProps): ReactNode => {
 	const t = useTranslations('salary_scale_structure');
+	const {isSmallScreen} = useScreen();
 	const levelsCount = fields.length;
 
 	/**
@@ -36,7 +38,7 @@ const SalaryScaleCounter = ({fields, append, remove}: ISalaryScaleCounterProps):
 	};
 
 	return (
-		<Box maw={300}>
+		<Box w={isSmallScreen ? '100%' : 300}>
 			<KbCounter
 				label={t('number_of_levels')}
 				value={levelsCount}

@@ -14,29 +14,7 @@ export const getLevelNameSchema = ({t, index}: {t: ITranslateFunction; index: nu
 		inputType: INPUT_TYPE.TEXT,
 		label: `${t('level_with_number', {number: index + 1})}`,
 		name: `levels.${index}.name`,
-		placeholder: t('level_name')
+		placeholder: t('level_name'),
+		validations: [{rule: 'required'}]
 	};
-};
-
-/**
- * Creates and returns an array of `InputSchema` for the salary scale structure form.
- *
- * @param {ITranslateFunction} params.t - The translation function used for labels.
- * @param {number} params.levelsCount - The number of levels to generate schemas for.
- * @returns {InputSchema[]} An array of `InputSchema` objects for the form.
- */
-export const getSalaryScaleStructureSchema = ({
-	t,
-	levelsCount
-}: {
-	t: ITranslateFunction;
-	levelsCount: number;
-}): InputSchema[] => {
-	const schemas: InputSchema[] = [];
-
-	for (let i = 0; i < levelsCount; i++) {
-		schemas.push(getLevelNameSchema({t, index: i}));
-	}
-
-	return schemas;
 };
