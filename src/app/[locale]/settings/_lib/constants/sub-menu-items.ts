@@ -60,16 +60,6 @@ export const getSettingsSideMenuLinks = ({
 
 	return [
 		{
-			label: t('user_roles'),
-			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
-			routesToActivate: [
-				SETTINGS_ROUTES.USER_ROLES,
-				SETTINGS_ROUTES.USER_ROLES_CREATE,
-				SETTINGS_ROUTES.USER_ROLES_UPDATE
-			],
-			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
-		},
-		{
 			label: t('users'),
 			routesToActivate: [
 				USERS_SETTINGS_ROUTES.USERS,
@@ -108,6 +98,18 @@ export const getSettingsSideMenuLinks = ({
 						...USERS_GROUP_PERMISSIONS.canViewUsersGroupSettings({
 							user
 						})
+					},
+					{
+						label: t('user_roles'),
+						route: getRouteWithLocale({
+							route: SETTINGS_ROUTES.USER_ROLES
+						}),
+						routesToActivate: [
+							SETTINGS_ROUTES.USER_ROLES,
+							SETTINGS_ROUTES.USER_ROLES_CREATE,
+							SETTINGS_ROUTES.USER_ROLES_UPDATE
+						],
+						...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 					}
 				]
 			})
