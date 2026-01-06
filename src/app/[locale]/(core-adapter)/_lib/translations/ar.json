@@ -109,7 +109,8 @@
 		"date_from": "من تاريخ",
 		"date_to": "إلى تاريخ",
 		"action_type": "نوع الإجراء",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"created_by": "تم الإنشاء بواسطة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

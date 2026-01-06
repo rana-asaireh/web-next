@@ -1,10 +1,11 @@
 import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, TranslationFunction, IKbTableHead} from '@bloovo/web-core/ui';
+import {InputSchema, TranslationFunction, IKbTableHead, ITranslatedEntity} from '@bloovo/web-core/ui';
 
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {ADMIN_USERS_APIS} from '@/app/[locale]/(users)/_lib/constants/apis';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -17,6 +18,27 @@ export const AUDIT_ACTION_TYPE = {
 
 export const getAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
+		{
+			name: 'created_by',
+			filterConfig: {
+				accordianLabel: 'created_by',
+				isFilterInput: true
+			},
+			SWRConfig,
+			inputType: INPUT_TYPE.DROPDOWN,
+			dropdownConfig: {
+				api: ADMIN_USERS_APIS.GET_USERS,
+				searchTermKey: 'name'
+			},
+			options: ({data}) =>
+				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map(
+					(adminUser: ITranslatedEntity & {full_name?: string}) => ({
+						id: adminUser?._id,
+						value: adminUser?._id,
+						label: adminUser?.full_name || adminUser?.name || adminUser?._id
+					})
+				)
+		},
 		{
 			name: 'module',
 			filterConfig: {
