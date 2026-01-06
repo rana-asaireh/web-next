@@ -223,7 +223,7 @@ export const useHiringProgramFormulaComparisonValues = ({
 	const comparisonValuesSchema = useMemo(() => {
 		const {custom_hint, custom_hint_variable} = affectingField?.config || {};
 		const inputHint =
-			custom_hint && custom_hint_variable ? tFieldsList(custom_hint, {value: custom_hint_variable}) : undefined;
+			custom_hint && custom_hint_variable ? `${tFieldsList(custom_hint)} ${custom_hint_variable}` : undefined;
 
 		return getFormulaComparisonValuesSchema({
 			t,
