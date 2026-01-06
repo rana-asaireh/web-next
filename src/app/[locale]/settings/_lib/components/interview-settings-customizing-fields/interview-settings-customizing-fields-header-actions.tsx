@@ -23,15 +23,24 @@ export const InterviewSettingsCustomizingFieldsHeaderActions = ({
 			wrap={{base: 'wrap', md: 'nowrap'}}
 			mb="sm"
 		>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}} miw="100">
-				<DropdownStatusSearch
-					revalidateApiKey={INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL}
-					name="status"
-				/>
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+			>
+				<DropdownStatusSearch revalidateApiKey={INTERVIEW_EXTRA_FIELDS_API_LINKS.GET_ALL} name="status" />
 			</Box>
-			<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-				<KbProtected
-					{...INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS.canViewInterviewSettingsCreateCustomizingField()}
+			<KbProtected
+				{...INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS.canViewInterviewSettingsCreateCustomizingField()}
+			>
+				<Box
+					w={{
+						base: '100%',
+						sm: '50%',
+						md: 166
+					}}
 				>
 					<KbButton
 						schema={{
@@ -41,8 +50,8 @@ export const InterviewSettingsCustomizingFieldsHeaderActions = ({
 						}}
 						onClick={handleCreate}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };
