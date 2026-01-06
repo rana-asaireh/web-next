@@ -2,9 +2,9 @@ import {useMemo} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AGENCY_APIS} from '../constants/apis';
 import {IAgencyList, IUseAgencyListReturn, IAgencySource} from '../models/agency.interface';
-import {IAggregationBucket, IElasticSearchResponse} from '@core-adapter/_lib/models/elastic-search.interface';
-import {formatElasticResponse} from '@core-adapter/_lib/utils/elastic-search';
 import {transformAggregationToOptions} from '../utils/agency.utils';
+import {normalizeInfiniteDataResponse} from '@bloovo/web-core/utils';
+import {IAggregationBucket} from '@bloovo/web-core/ui';
 
 /**
  * Hook for fetching and managing agency list data.
@@ -14,14 +14,12 @@ import {transformAggregationToOptions} from '../utils/agency.utils';
  * @returns {IUseAgencyListReturn} Object containing agency list data.
  */
 const useAgencyList = ({queryString}: {queryString?: string}): IUseAgencyListReturn => {
-	const {data, isLoading} = useKbFetch<IElasticSearchResponse<IAgencySource>>({
+	const {data, isLoading} = useKbFetch<IAgencyList>({
 		url: AGENCY_APIS.SEARCH({queryString})
 	});
 
 	// Format Elasticsearch response to IElasticResponse-compatible structure
-	const agencyList = formatElasticResponse<IAgencySource>({
-		response: data
-	}) as IAgencyList | undefined;
+	const agencyList = normalizeInfiniteDataResponse<IAgencySource>(data) as IAgencyList | undefined;
 
 	// Transform aggregations to dropdown options
 	const countryOptions = useMemo(

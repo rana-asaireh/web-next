@@ -1,6 +1,5 @@
-import {IKbListCardItem, ITranslations, IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {IKbListCardItem, ITranslations, IKbOption, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {IFormattedElasticResponse} from '@core-adapter/_lib/models/elastic-search.interface';
 
 /**
  * Country interface for agency location
@@ -39,14 +38,10 @@ export interface IAgencySource {
 	profiles_uploaded?: number;
 	job_applications_uploaded?: number;
 	jobs_assigned?: number;
-	login_count?: number;
 	confirmed?: boolean;
 	created_at: string;
 	updated_at: string;
-	last_activity_date?: string;
-	last_login_date?: string;
 	full_name: string;
-	creation_source?: string;
 }
 
 /**
@@ -60,7 +55,7 @@ export interface IAgency extends IKbListCardItem, IAgencySource {
  * Paginated response for agency list
  * Uses IFormattedElasticResponse for proper typing with the formatter utility
  */
-export interface IAgencyList extends IFormattedElasticResponse<IAgencySource> {
+export interface IAgencyList extends IElasticResponse {
 	docs: IAgency[];
 }
 
