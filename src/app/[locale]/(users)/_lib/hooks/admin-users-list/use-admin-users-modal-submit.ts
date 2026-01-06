@@ -161,6 +161,8 @@ export const useAdminUsersModalSubmit = ({
 					keysToRevalidate: [`${ADMIN_USERS_APIS.GET_USERS_LIST}?page=1&filter=active&is_delegated=true`]
 				})
 			]);
+
+			methods.reset();
 			onSuccess?.();
 		} catch (e) {
 			setError(e as Error);

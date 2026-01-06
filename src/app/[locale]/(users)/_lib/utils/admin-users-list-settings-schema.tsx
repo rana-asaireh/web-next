@@ -76,7 +76,8 @@ export const getAdminUsersListFilterSettingsSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES
+				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
+				searchTermKey: 'name'
 			},
 			options: ({data}) => {
 				return (data as ICategory[]).map(({_id, ...category}) => ({
@@ -94,7 +95,8 @@ export const getAdminUsersListFilterSettingsSchema = ({
 			},
 			SWRConfig,
 			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES
+				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES,
+				searchTermKey: 'search'
 			},
 			multiselect: true,
 			options: ({data}) => {
@@ -183,7 +185,8 @@ export const getAdminUserModalBaseSchema = ({
 			inputType: INPUT_TYPE.TEXT,
 			name: 'employee_number',
 			label: t('modal_employee_number_label'),
-			placeholder: t('modal_enter_placeholder')
+			placeholder: t('modal_enter_placeholder'),
+			validations: [{rule: 'max'}]
 		},
 		{
 			inputType: INPUT_TYPE.PHONE,

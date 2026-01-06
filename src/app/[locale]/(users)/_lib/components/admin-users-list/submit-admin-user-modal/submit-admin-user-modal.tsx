@@ -46,9 +46,8 @@ const SubmitAdminUserModal = ({
 		onClose();
 	};
 
-	const handleSubmit = () => {
-		onSubmit();
-		methods.reset();
+	const handleSubmit = async () => {
+		await onSubmit();
 	};
 
 	return (
