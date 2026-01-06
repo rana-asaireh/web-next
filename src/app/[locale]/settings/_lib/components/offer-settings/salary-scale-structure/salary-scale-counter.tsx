@@ -47,6 +47,7 @@ const SalaryScaleCounter = ({fields, append, remove}: ISalaryScaleCounterProps):
 				onDecrement={handleDecrement}
 				disabled={false}
 				size="lg"
+				isRequired={true}
 			/>
 		</Box>
 	);
