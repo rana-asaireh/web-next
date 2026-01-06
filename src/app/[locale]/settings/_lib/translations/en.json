@@ -1439,8 +1439,8 @@
 		"submit": "Submit"
 	},
 	"evaluation_form_layout": {
-		"evaluation_form_layouts": "Evaluation Form Layouts",
-		"create_new": "Add New Layout",
+		"evaluation_form_layout": "Evaluation Form Layout",
+		"create_new": "Create New",
 		"evaluation_form_layout_title_create": "Create New Evaluation Form Layout",
 		"evaluation_form_layout_title_update": "Update Evaluation Form Layout",
 		"evaluation_form_layout_created_successfully": "New evaluation form layout has been created successfully",
@@ -1458,6 +1458,6 @@
 		"restore_title": "Restore",
 		"restore_content": "Are you sure you want to restore {name}?",
 		"list_of_variables": "List of Variables",
-		"layout_status_toggle_label":"active"
+		"layout_status_toggle_label":"Active"
 	}
 }

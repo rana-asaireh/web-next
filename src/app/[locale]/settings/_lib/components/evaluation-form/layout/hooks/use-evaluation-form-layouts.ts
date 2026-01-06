@@ -1,6 +1,6 @@
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '../constants/api';
+import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '../../../../constants/api';
 import {
 	IEvaluationFormLayout,
 	IEvaluationFormLayouts,

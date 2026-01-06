@@ -15,7 +15,7 @@ import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
-import {EVALUATION_FORM_VARIABLES} from '../constants/evaluation-form.constant';
+import {EVALUATION_FORM_VARIABLES} from '../../../../constants/evaluation-form.constant';
 
 export const useEvaluationFormLayoutForm = ({
 	id

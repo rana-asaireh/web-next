@@ -3,7 +3,7 @@ import {useTranslations} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
 import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {useEvaluationFormLayoutForm} from '@settings/_lib/hooks/use-evaluation-form-layout-form';
+import {useEvaluationFormLayoutForm} from '@/app/[locale]/settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layout-form';
 import {
 	ICreateEvaluationFormLayoutProps,
 	IEvaluationFormLayoutForm
@@ -24,7 +24,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
 
 	useEffect(() => {
-		const {name, content, active = false} = selectedLayout || {};
+		const {name, content, active} = selectedLayout || {};
 		methods.reset({
 			name,
 			content,
@@ -62,6 +62,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 									</ScrollArea>
 								</>
 							)}
+							<Text size="md">{t('evaluation_form_layout')}</Text>
 							<KbInputsRenderer inputSchema={inputSchema[2]} />
 						</SimpleGrid>
 						<KbProtected {...SETTINGS_BUILDER_PERMISSIONS.canCreateEvaluationFormLayout()}>
