@@ -24,7 +24,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 		methods,
 		onSubmit,
 		isLoading,
-		baseGrantedUsersEditSchema
+		grantedUsersSchema
 	} = useEditGrantedUsers({user});
 
 	const {granted_roles, roles, admin_org_structures, is_delegated, full_name, _id} = user || {};
@@ -68,8 +68,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				modalSchema={{
 					title: t('update_modal_title'),
 					type: 'submit',
-					closeIcon: true,
-					submitLabel: t('submit_label')
+					closeIcon: true
 				}}
 				opened={isEditGrantedUsersModalOpened}
 				setOpened={openEditGrantedUsersModal}
@@ -77,7 +76,7 @@ const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 				onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 				isModalFooterDisabled={isLoading}
 			>
-				<GrantedUsersEditForm methods={methods} baseGrantedUsersEditSchema={baseGrantedUsersEditSchema} />
+				<GrantedUsersEditForm methods={methods} grantedUsersSchema={grantedUsersSchema} />
 			</KbModal>
 		</KbListPrimaryCard>
 	);

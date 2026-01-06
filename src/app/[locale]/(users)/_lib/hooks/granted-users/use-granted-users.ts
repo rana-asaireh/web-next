@@ -10,7 +10,6 @@ export const useGrantedUsers = (): IUseGrantedUsers => {
 	if (!params.get('filter')) params.append('filter', 'active');
 	if (!params.get('is_delegated')) params.append('is_delegated', 'true');
 	const queryString = params.toString();
-
 	const {
 		data: grantedUsersListData,
 		error: grantedUsersListError,

@@ -39,10 +39,11 @@ export const SETTINGS_USERS_PERMISSIONS = {
 
 		return {
 			isVisible:
+				!!delegation_feature &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
 					userPermissions: permissions || []
-				}) && !!delegation_feature
+				})
 		};
 	},
 	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({

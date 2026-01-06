@@ -62,12 +62,10 @@ import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with
 import {isAllowedToAccessRoutingDocsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/_guards/guard';
 import {isAllowedToAccessRoutingDocsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/create/_guards/guard';
 import {isAllowedToAccessRoutingDocsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/update/_guards/guard';
-import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 import {isAllowedToAccessOfferLetterList} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/_guards/guard';
 import {isAllowedToAccessOfferLetterCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/create/_guards/guard';
 import {isAllowedToAccessOfferLetterUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/update/_guards/guard';
-import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';
@@ -82,6 +80,8 @@ import {isAllowedToAccessSalaryRange} from '@settings/(main-layout-with-side-nav
 import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
+import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
+import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -151,6 +151,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessInviewsAddTargetProfiles({user}),
 	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
 		isAllowedToAccessInviewsEditTargetProfiles({user}),
+	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
 	[ASSESSMENT_BUILDER_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessAssessmentBuilderList({user}),
 	[ASSESSMENT_BUILDER_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessAssessmentBuilderUpdate({user}),

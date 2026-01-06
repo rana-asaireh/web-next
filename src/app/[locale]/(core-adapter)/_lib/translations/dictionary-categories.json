@@ -835,6 +835,17 @@
 					"name": "Hiring Program"
 				}
 			}
-		}
+		},
+        {
+            "key": "granted_users",
+            "translations": {
+                "AR": {
+                    "name": "المستخدمين الممنوحين"
+                },
+                "EN": {
+                    "name": "Granted Users"
+                }
+            }
+        }
 	]
 }

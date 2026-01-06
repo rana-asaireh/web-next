@@ -31,7 +31,7 @@ export interface IGrantedUsersBadgesListProps {
 
 export interface IGrantedUsersEditFormProps {
 	methods: UseFormReturn<FieldValues>;
-	baseGrantedUsersEditSchema: InputSchema[];
+	grantedUsersSchema: InputSchema[];
 }
 
 export interface IUseEditGrantedUsersReturn {
@@ -41,7 +41,7 @@ export interface IUseEditGrantedUsersReturn {
 	methods: UseFormReturn<FieldValues>;
 	onSubmit: (data: FieldValues) => Promise<void>;
 	isLoading: boolean;
-	baseGrantedUsersEditSchema: InputSchema[];
+	grantedUsersSchema: InputSchema[];
 }
 
 export interface IGrantedUserDelegatee {
