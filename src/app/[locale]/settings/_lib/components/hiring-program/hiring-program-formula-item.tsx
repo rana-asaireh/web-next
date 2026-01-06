@@ -69,7 +69,7 @@ const HiringProgramFormulaFormBuilderItem = ({
 			</Flex>
 
 			{/* Inputs Grid */}
-			<SimpleGrid cols={{lg: 3, md: 2, base: 1}} style={{alignItems: 'baseline'}} spacing="lg">
+			<SimpleGrid cols={{lg: 3, md: 2, base: 1}} style={{alignItems: 'baseline'}}>
 				{/* Matching Formula Inputs */}
 				{/* 1. Main Field: Selects the jobseeker field */}
 				<GenericFormulaInput
