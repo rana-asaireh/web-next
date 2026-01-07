@@ -1,4 +1,5 @@
 import {TextProps} from '@mantine/core';
+import {RefObject} from 'react';
 
 export interface IKbStepperTab {
 	_id: string;
@@ -33,4 +34,15 @@ export interface IKbStepperTabsProps extends IKbStepperTabPropsUnit {
 	offsetScrollbars?: boolean | 'x' | 'y';
 	onClick?: ({stageId, index}: {stageId: string; index: number}) => void;
 	backgroundColor?: string;
+}
+export interface IKbStepperTabsMobileProps {
+	tabsList?: IKbStepperTab[];
+	activeStep?: string;
+	scrollableRef: RefObject<HTMLDivElement | null>;
+	disabled?: boolean;
+	showCount?: boolean;
+	targetRef: RefObject<HTMLButtonElement | null>;
+	handleTabClick: ({stageId, index}: {stageId: string; index: number}) => void;
+	tabStyle: React.CSSProperties;
+	withAscCount?: boolean;
 }

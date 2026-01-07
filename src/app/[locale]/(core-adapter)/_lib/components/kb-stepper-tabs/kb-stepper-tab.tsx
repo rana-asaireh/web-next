@@ -4,6 +4,7 @@ import {forwardRef} from 'react';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {IKbStepperTabProps} from '@core-adapter/_lib/components/kb-stepper-tabs/model/kb-stepper-tab.interface';
 import classes from './styles/kb-stepper-tab.module.css';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 // ForwardRef with proper typing
 /**
@@ -71,6 +72,7 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 	},
 	ref
 ) {
+	const {isSmallScreen} = useScreen();
 	const handleTabClicked = () => {
 		if (onClick) {
 			onClick({stageId: _id});
@@ -81,7 +83,7 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		<TabsTab
 			onClick={handleTabClicked}
 			value={_id}
-			leftSection={showIcon && <IconTriangleFilled />}
+			leftSection={showIcon && <IconTriangleFilled width={24} />}
 			disabled={disabled}
 			ref={ref}
 			style={Object.keys(tabStyle).length > 0 ? tabStyle : undefined}
@@ -89,7 +91,7 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 			data-end-of-line={isEndOfLine}
 			className={classes[size]}
 		>
-			<Flex align="center" p="sm" gap="16px" pl={0} w={130} h={53}>
+			<Flex align="center" p="sm" gap="16px" pl={showIcon ? 'sm' : 0} w={{sm: '100%', md: 130}} mih={53}>
 				{withAscCount && (
 					<Text fz="18px" fw={600}>
 						{index + 1}
@@ -102,11 +104,13 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 							fz: 12,
 							fw: 300,
 							ta: 'start',
+							style: isSmallScreen ? {textWrap: 'auto'} : {textWrap: 'inherit', maxWidth: 113},
 							...textSchema
 						}}
 					>
 						{label}
 					</KbTruncatedText>
+
 					<KbTruncatedText
 						tooltipText={subLabel}
 						textSchema={{
@@ -114,6 +118,7 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 							fw: 300,
 							c: '#000000',
 							ta: 'start',
+							style: isSmallScreen ? {textWrap: 'auto'} : {textWrap: 'inherit', maxWidth: 113},
 							...textSchema
 						}}
 					>
@@ -121,9 +126,9 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 					</KbTruncatedText>
 				</Flex>
 			</Flex>
-			{isEndOfLine && (
+			{isEndOfLine && !isSmallScreen && (
 				<div className={classes.arrowRight}>
-					<IconTriangleFilled />
+					<IconTriangleFilled width={24} />
 				</div>
 			)}
 		</TabsTab>
