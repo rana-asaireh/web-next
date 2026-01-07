@@ -8,16 +8,28 @@ export interface IKbStepperTab {
 	count?: number;
 	disabled?: boolean;
 }
-export interface IKbStepperTabProps {
-	tab: IKbStepperTab;
-	showIcon: boolean;
+export interface IKbStepperTabPropsUnit {
 	disabled?: boolean;
 	showCount?: boolean;
-	onClick?: ({stageId}: {stageId: string}) => void;
 	withAscCount?: boolean;
-	index: number;
 	backgroundColor?: string;
 	activeBackgroundColor?: string;
 	textSchema?: TextProps;
 	size: 'sm' | 'md' | 'lg';
+}
+
+export interface IKbStepperTabProps extends IKbStepperTabPropsUnit {
+	tab: IKbStepperTab;
+	showIcon: boolean;
+	onClick?: ({stageId}: {stageId: string}) => void;
+	index: number;
+	isStartOfLine?: boolean;
+	isEndOfLine?: boolean;
+}
+export interface IKbStepperTabsProps extends IKbStepperTabPropsUnit {
+	tabsList?: IKbStepperTab[];
+	activeStep?: string;
+	offsetScrollbars?: boolean | 'x' | 'y';
+	onClick?: ({stageId, index}: {stageId: string; index: number}) => void;
+	backgroundColor?: string;
 }

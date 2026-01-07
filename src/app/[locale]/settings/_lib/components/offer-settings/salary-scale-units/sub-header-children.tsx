@@ -42,14 +42,11 @@ export const SubHeaderChildren = ({
 						tabsList={stepperSteps}
 						activeStep={selectedLevelId}
 						size="lg"
-						showCount={false}
-						withAscCount={true}
-						backgroundColor="#f6f7fb"
 						activeBackgroundColor="var(--mantine-color-primary-filled)"
-						textSchema={{maw: 175}}
 						onClick={handleLevelSelect}
 					/>
 				</Box>
+
 				{isMediumScreen ? (
 					<KbButton
 						schema={{
@@ -65,6 +62,7 @@ export const SubHeaderChildren = ({
 						color={LAYOUT_COLORS.BLACK}
 						icon={IconPencilMinus}
 						onClick={() => handleEditStructure()}
+						iconSize={20}
 					/>
 				)}
 			</Flex>

@@ -45,17 +45,8 @@ const SalaryScaleStructureForm = (): ReactNode => {
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(updateSalaryScaleLevels, handleFormErrors)}>
 						<Stack gap="sm">
-							<Flex>
-								<KbStepperTabs
-									tabsList={stepperSteps}
-									size="lg"
-									showCount={false}
-									disabled={true}
-									withAscCount={true}
-									backgroundColor="#f6f7fb"
-									activeBackgroundColor="#f6f7fb"
-									textSchema={{fw: 300, maw: 175}}
-								/>
+							<Flex w={'100%'}>
+								<KbStepperTabs tabsList={stepperSteps} size="lg" disabled={true} />
 							</Flex>
 							<Flex
 								justify="space-between"
