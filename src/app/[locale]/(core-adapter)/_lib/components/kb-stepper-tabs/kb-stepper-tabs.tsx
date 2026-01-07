@@ -1,9 +1,9 @@
-import {ActionIcon, Box, ScrollArea, Tabs, TabsList, TextProps} from '@mantine/core';
+import {ActionIcon, Box, Tabs, TabsList, TextProps} from '@mantine/core';
 import classes from './styles/kb-stepper-tab.module.css';
 import {IconChevronLeft, IconChevronRight} from '@tabler/icons-react';
 import {useEffect, useState} from 'react';
 
-import {scrollButtonClicked, scrollHandler} from './utils/kb-stepper-tabs-utils';
+import {scrollButtonClicked} from './utils/kb-stepper-tabs-utils';
 import {useScrollIntoView} from '@mantine/hooks';
 import {KbStepperTab} from './kb-stepper-tab';
 import {IKbStepperTab, useShowStepperButton} from '@bloovo/web-core/ui';
@@ -46,7 +46,6 @@ export const KbStepperTabs = ({
 	activeStep,
 	disabled,
 	showCount = true,
-	offsetScrollbars = 'x',
 	onClick,
 	withAscCount = false,
 	backgroundColor,
@@ -87,7 +86,7 @@ export const KbStepperTabs = ({
 	}, [activeStep, tabsList?.length]);
 
 	return (
-		<Box className={`${classes[size]} ${classes.container}`}>
+		<Box className={` ${classes.container}`}>
 			{showLeftButton && (
 				<Box className={classes.leftArrow}>
 					<ActionIcon
@@ -104,48 +103,37 @@ export const KbStepperTabs = ({
 					</ActionIcon>
 				</Box>
 			)}
-			<ScrollArea
-				scrollbarSize={8}
-				offsetScrollbars={offsetScrollbars}
-				type="auto"
-				viewportRef={scrollableRef}
-				viewportProps={{
-					onScroll: (e) => {
-						scrollHandler(e, setShowLeftButton, setShowRightButton);
-					}
-				}}
-				classNames={classes}
-			>
-				<Tabs activateTabWithKeyboard={false} variant="unstyled" value={activeStep} classNames={classes}>
-					<TabsList grow>
-						{tabsList?.map((tab, index) => {
-							const {_id} = tab;
 
-							return (
-								<KbStepperTab
-									key={_id}
-									tab={tab}
-									showIcon={index !== 0}
-									showCount={showCount}
-									disabled={disabled || tab?.disabled}
-									ref={activeStep === _id ? targetRef : undefined}
-									onClick={() =>
-										handleTabClick({
-											stageId: _id,
-											index
-										})
-									}
-									withAscCount={withAscCount}
-									index={index}
-									backgroundColor={backgroundColor}
-									activeBackgroundColor={activeBackgroundColor}
-									textSchema={textSchema}
-								/>
-							);
-						})}
-					</TabsList>
-				</Tabs>
-			</ScrollArea>
+			<Tabs activateTabWithKeyboard={false} variant="unstyled" value={activeStep} classNames={classes}>
+				<TabsList>
+					{tabsList?.map((tab, index) => {
+						const {_id} = tab;
+
+						return (
+							<KbStepperTab
+								key={_id}
+								tab={tab}
+								showIcon={index !== 0}
+								showCount={showCount}
+								disabled={disabled || tab?.disabled}
+								ref={activeStep === _id ? targetRef : undefined}
+								onClick={() =>
+									handleTabClick({
+										stageId: _id,
+										index
+									})
+								}
+								withAscCount={withAscCount}
+								index={index}
+								backgroundColor={backgroundColor}
+								activeBackgroundColor={activeBackgroundColor}
+								textSchema={textSchema}
+								size={size}
+							/>
+						);
+					})}
+				</TabsList>
+			</Tabs>
 			{showRightButton && (
 				<Box className={classes.rightArrow}>
 					<ActionIcon
