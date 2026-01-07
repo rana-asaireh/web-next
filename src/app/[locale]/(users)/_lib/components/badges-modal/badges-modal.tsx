@@ -6,6 +6,7 @@ import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import {IBadgesModalProps} from '@users/_lib/models/user-data.interface';
+import UserListBadgeDescription from '@/app/[locale]/(core-adapter)/_lib/components/admin-users-list/user-card/user-list-badge-description';
 
 const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
@@ -45,6 +46,7 @@ const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.Re
 										? () => handleRedirectToRoleView(item)
 										: undefined
 								}
+								rightSection={item?.fixed && <UserListBadgeDescription badgeItem={item} />}
 							/>
 						</Box>
 					))}

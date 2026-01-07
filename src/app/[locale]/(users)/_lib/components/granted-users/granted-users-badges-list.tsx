@@ -5,6 +5,7 @@ import {useBadges} from '@users/_lib/hooks/use-badge';
 import BadgesModal from '@users/_lib/components/badges-modal/badges-modal';
 import {useTranslations} from 'next-intl';
 import {IGrantedUsersBadgesListProps} from '@users/_lib/models/granted-users.interface';
+import UserListBadgeDescription from '@/app/[locale]/(core-adapter)/_lib/components/admin-users-list/user-card/user-list-badge-description';
 
 const GrantedUsersBadgesList = ({
 	title,
@@ -38,6 +39,7 @@ const GrantedUsersBadgesList = ({
 							miw={{base: '100%', md: '25%'}}
 							flex={hasMore ? {base: 'unset', md: 1} : 'unset'}
 							type="primary"
+							rightSection={badgeItem?.fixed && <UserListBadgeDescription badgeItem={badgeItem} />}
 						/>
 					))}
 					{hasMore && modalTitle && (
