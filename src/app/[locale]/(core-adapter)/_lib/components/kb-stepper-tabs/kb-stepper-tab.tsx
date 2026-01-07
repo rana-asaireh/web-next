@@ -57,17 +57,15 @@ import classes from './styles/kb-stepper-tab.module.css';
 
 export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(function JBStepperTab(
 	{
-		tab: {label, count, _id, subLabel},
+		tab: {label, _id, subLabel},
 		showIcon,
 		disabled,
-		showCount,
 		onClick,
 		withAscCount,
 		index,
-		backgroundColor,
-		activeBackgroundColor,
+		tabStyle,
 		textSchema,
-		size,
+		size = 'lg',
 		isStartOfLine,
 		isEndOfLine
 	},
@@ -79,13 +77,6 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		}
 	};
 
-	const tabStyle = {
-		...(backgroundColor && {'--tab-bg-color': backgroundColor}),
-		...(activeBackgroundColor && {
-			'--tab-active-bg-color': activeBackgroundColor
-		})
-	} as React.CSSProperties;
-
 	return (
 		<TabsTab
 			onClick={handleTabClicked}
@@ -96,9 +87,9 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 			style={Object.keys(tabStyle).length > 0 ? tabStyle : undefined}
 			data-start-of-line={isStartOfLine}
 			data-end-of-line={isEndOfLine}
-			className={`${classes[size]}`}
+			className={classes[size]}
 		>
-			<Flex align="center" p="sm" gap={'16px'} pl={0} w={130}>
+			<Flex align="center" p="sm" gap="16px" pl={0} w={130} h={53}>
 				{withAscCount && (
 					<Text fz="18px" fw={600}>
 						{index + 1}
@@ -116,21 +107,18 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 					>
 						{label}
 					</KbTruncatedText>
-					{subLabel && (
-						<KbTruncatedText
-							tooltipText={subLabel}
-							textSchema={{
-								fz: 12,
-								fw: 300,
-								c: '#000000',
-								ta: 'start',
-								...textSchema
-							}}
-						>
-							{subLabel}
-						</KbTruncatedText>
-					)}
-					{showCount && <Text fw={600}>{count || 0}</Text>}
+					<KbTruncatedText
+						tooltipText={subLabel}
+						textSchema={{
+							fz: 12,
+							fw: 300,
+							c: '#000000',
+							ta: 'start',
+							...textSchema
+						}}
+					>
+						{subLabel}
+					</KbTruncatedText>
 				</Flex>
 			</Flex>
 			{isEndOfLine && (
