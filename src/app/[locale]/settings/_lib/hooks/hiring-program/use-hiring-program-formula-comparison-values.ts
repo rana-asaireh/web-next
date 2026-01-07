@@ -1,4 +1,4 @@
-import {useMemo} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {useFormContext, UseFormSetValue, useWatch} from 'react-hook-form';
 import {useTranslations, useLocale} from 'next-intl';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
@@ -7,7 +7,8 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IHiringProgramFormData,
 	IGenericFormulaHookReturn,
-	IJobseekerField
+	IJobseekerField,
+	IMatchingFormula
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaComparisonValuesSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
@@ -91,7 +92,15 @@ export const useHiringProgramFormulaComparisonValues = ({
 	const t = useTranslations('hiring_program');
 	const tFieldsList = useTranslations();
 	const {formState, setValue} = useFormContext<IHiringProgramFormData>();
+	const [defaultMatchingFormulaItemValue, setDefaultMatchingFormulaItemValue] = useState<IMatchingFormula>();
 	const locale = useLocale();
+
+	useEffect(() => {
+		if (formState.defaultValues) {
+			const defaultFormulaData = formState.defaultValues?.matching_formula?.[formulaFieldIndex];
+			setDefaultMatchingFormulaItemValue(defaultFormulaData as IMatchingFormula);
+		}
+	}, [formState.defaultValues]);
 
 	// Watch form values for reactivity
 	const [fieldValue, subFieldValue, relationValue, compareFromJobPost, countryValue] = useWatch({
@@ -155,16 +164,20 @@ export const useHiringProgramFormulaComparisonValues = ({
 	// ============================================
 	// Step 4: Check if Field is Unchanged (for default values)
 	// ============================================
-	const defaultFormulaData = formState.defaultValues?.matching_formula?.[formulaFieldIndex];
 	const isFieldUnchanged = useMemo(
 		() =>
 			isEffectiveFieldUnchanged({
 				effectiveField,
 				isFromCompositeParent,
-				defaultFieldId: defaultFormulaData?.field,
-				defaultSubFieldKey: defaultFormulaData?.sub_field
+				defaultFieldId: defaultMatchingFormulaItemValue?.field,
+				defaultSubFieldKey: defaultMatchingFormulaItemValue?.sub_field
 			}),
-		[effectiveField, isFromCompositeParent, defaultFormulaData?.field, defaultFormulaData?.sub_field]
+		[
+			effectiveField,
+			isFromCompositeParent,
+			defaultMatchingFormulaItemValue?.field,
+			defaultMatchingFormulaItemValue?.sub_field
+		]
 	);
 
 	// ============================================
@@ -175,11 +188,11 @@ export const useHiringProgramFormulaComparisonValues = ({
 			buildComparisonValuesStaticOptions({
 				isDropdownValuesType,
 				fieldOptions,
-				defaultComparisonValues: defaultFormulaData?.value as string[] | undefined,
+				defaultComparisonValues: defaultMatchingFormulaItemValue?.value as string[] | undefined,
 				isFieldUnchanged,
 				isCreatable
 			}),
-		[isDropdownValuesType, fieldOptions, defaultFormulaData?.value, isFieldUnchanged, isCreatable]
+		[isDropdownValuesType, fieldOptions, defaultMatchingFormulaItemValue?.value, isFieldUnchanged, isCreatable]
 	);
 
 	// ============================================
@@ -265,6 +278,11 @@ export const useHiringProgramFormulaComparisonValues = ({
 	useConditionalUnregister({
 		fieldName: `${namePrefix}.value`,
 		show: canShowComparisonValues
+	});
+
+	useConditionalUnregister({
+		fieldName: `${namePrefix}.country`,
+		show: canShowComparisonValuesAndCountryDropDown
 	});
 
 	// ============================================
