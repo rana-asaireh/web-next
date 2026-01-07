@@ -1,14 +1,15 @@
 .list {
 	display: flex;
-	overflow-x: auto;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	scroll-behavior: smooth;
 	padding-bottom: 0.25rem;
-}
+    gap:16px 0
+ }
 
 @media (max-width: 768px) {
 	.list {
 		flex-direction: row;
+        gap:0
 	}
 }
 
@@ -49,7 +50,7 @@
 				& path {
 					stroke: var(--mantine-color-gray-3);
 					stroke-width: 0.8px;
-					stroke-linejoin: round;
+					/*stroke-linejoin: round;*/
 				}
 			}
 		}
@@ -62,7 +63,7 @@
 			background: var(--tab-bg-color, var(--mantine-color-white));
 			right: 100%;
 			z-index: 1;
-			border-radius: 5px;
+			/*border-radius: 5px;*/
 		}
 		&:focus {
 			z-index: 0;
@@ -178,7 +179,7 @@
 					& path {
                         stroke: var(--mantine-color-gray-3);
                         stroke-width: 0.8px;
-						stroke-linejoin: round;
+						/*stroke-linejoin: round;*/
 					}
 				}
 			}
@@ -193,7 +194,7 @@
 				left: 50%;
 				transform: translateX(-50%);
 				z-index: 1;
-				border-radius: 5px;
+				/*border-radius: 5px;*/
 			}
 		}
 
@@ -225,7 +226,7 @@
 }
 
 .lg .list {
-	height: 3.876rem;
+	height: 4.876rem;
 }
 
 .md .list {

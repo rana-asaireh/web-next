@@ -39,12 +39,23 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const [isModalOpened, {open: setIsModalOpen, close: setIsModalClose}] = useDisclosure(false);
 	const [selectedUnit, setSelectedUnit] = useState<ISalaryScaleUnit | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [stepperSteps, setStepperSteps] = useState<
+		{
+			subLabel: string;
+			_id: string;
+			label: string;
+		}[]
+	>([]);
 	const [selectedLevel, setSelectedLevel] = useState<string>('');
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
 	const {setErrors, error, resetErrors} = useError();
 	// Fetch salary scale levels
 	const {data: salaryScaleLevels, isLoading: isLoadingLevels} = useKbFetch<ISalaryScaleLevel[]>({
-		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`
+		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`,
+		shouldHitApi: true,
+		swrOptions: {
+			revalidateOnMount: true
+		}
 	});
 
 	// Determine selected level
@@ -70,18 +81,25 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	}, [salaryScaleLevels, selectedLevel]);
 
 	// Generate stepper steps from levels (computed directly, no memoization needed)
-	const stepperSteps =
-		salaryScaleLevels?.map((level) => ({
-			subLabel: level?.name || 'Level',
-			_id: level._id,
-			label: t('level')
-		})) || [];
+	const getStepperSteps = () => {
+		const salaryScaleLevelsData =
+			salaryScaleLevels?.map((level) => ({
+				subLabel: level?.name || 'Level',
+				_id: level._id,
+				label: t('level')
+			})) || [];
+		setStepperSteps(salaryScaleLevelsData);
+	};
+	useEffect(() => {
+		if (salaryScaleLevels && salaryScaleLevels?.length > 0) getStepperSteps();
+	}, [salaryScaleLevels]);
 
 	// Fetch units by level
 	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
 		url:
 			`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}` ||
-			''
+			'',
+		shouldHitApi: !!selectedLevel
 	});
 
 	const isLoading = isLoadingLevels || isLoadingUnits;

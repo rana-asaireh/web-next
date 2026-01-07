@@ -71,6 +71,7 @@ export interface ISalaryScaleLevelUpdatePayload {
 
 export interface IUseSalaryScaleStructureReturn {
 	salaryScaleLevels: ISalaryScaleLevel[];
+	isLoading: boolean;
 	isSubmitLoading: boolean;
 	error: Error | null;
 	updateSalaryScaleLevels: (data: ISalaryScaleLevelFormValues) => Promise<void>;

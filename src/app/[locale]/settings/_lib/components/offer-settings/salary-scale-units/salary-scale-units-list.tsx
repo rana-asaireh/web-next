@@ -11,6 +11,7 @@ import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scal
 import SalaryScaleUnitsHeaderActions from './salary-scale-units-header-actions';
 import SalaryScaleUnitSubmitModal from './salary-scale-unit-submit-modal';
 import {SubHeaderChildren} from '@settings/_lib/components/offer-settings/salary-scale-units/sub-header-children';
+import SalaryScaleUnitsListSkeleton from './salary-scale-units-list-skeleton';
 
 /**
  * SalaryScaleUnitsList component renders the complete salary scale units management interface.
@@ -45,60 +46,63 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 
 	return (
 		<>
-			<KbPrimaryListLayout
-				isLoading={isLoading}
-				page={page}
-				pages={pages}
-				totalDocs={totalDocs}
-				headerSecondaryChildren={<SalaryScaleUnitsHeaderActions />}
-				searchResetConfig={{keepQueryParams: ['status', 'term', 'levelId']}}
-				searchCustomConfigs={{customSearchKey: 'term'}}
-				error={error}
-				subHeaderChildren={
-					salaryScaleLevels?.length > 0 && (
-						<SubHeaderChildren
-							selectedLevelIndex={selectedLevelIndex}
-							handleEditStructure={handleEditStructure}
-							handleLevelSelect={handleLevelSelect}
-							handleOpenCreateModal={handleOpenCreateModal}
-							selectedLevelId={selectedLevelId}
-							stepperSteps={stepperSteps}
-						/>
-					)
-				}
-			>
-				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
-					{unitsList?.map((unit: ISalaryScaleUnit) => (
-						<KbListSecondaryCard
-							t={t}
-							title={getFieldTranslation({
-								locale: locale,
-								field: unit
-							})}
-							subTitle={`${t('created_on')} ${formatDate({dateString: unit.created_at, locale})}`}
-							item={{
-								...unit,
-								type: 'salary-scale-unit',
-								canDeleted: !unit?.deleted,
-								canRestore: unit?.deleted,
-								canEdit: !unit?.deleted
-							}}
-							key={unit._id}
-							onClickDeleteButton={() =>
-								onSubmit({item: unit, actionType: unit.deleted ? 'restore' : 'delete'})
-							}
-							actionsModalSchema={{
-								type: 'danger',
-								closeIcon: true
-							}}
-							onClickEditButton={() => handleOpenEditModal({item: unit})}
-							requiredPermissions={unitsRequiredPermissions}
-							titleSchema={{fw: 500}}
-						/>
-					))}
-				</SimpleGrid>
-			</KbPrimaryListLayout>
-
+			{isLoading && !totalDocs ? (
+				<SalaryScaleUnitsListSkeleton />
+			) : (
+				<KbPrimaryListLayout
+					isLoading={isLoading}
+					page={page}
+					pages={pages}
+					totalDocs={totalDocs}
+					headerSecondaryChildren={<SalaryScaleUnitsHeaderActions />}
+					searchResetConfig={{keepQueryParams: ['status', 'term', 'levelId']}}
+					searchCustomConfigs={{customSearchKey: 'term'}}
+					error={error}
+					subHeaderChildren={
+						salaryScaleLevels?.length > 0 && (
+							<SubHeaderChildren
+								selectedLevelIndex={selectedLevelIndex}
+								handleEditStructure={handleEditStructure}
+								handleLevelSelect={handleLevelSelect}
+								handleOpenCreateModal={handleOpenCreateModal}
+								selectedLevelId={selectedLevelId}
+								stepperSteps={stepperSteps}
+							/>
+						)
+					}
+				>
+					<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+						{unitsList?.map((unit: ISalaryScaleUnit) => (
+							<KbListSecondaryCard
+								t={t}
+								title={getFieldTranslation({
+									locale: locale,
+									field: unit
+								})}
+								subTitle={`${t('created_on')} ${formatDate({dateString: unit.created_at, locale})}`}
+								item={{
+									...unit,
+									type: 'salary-scale-unit',
+									canDeleted: !unit?.deleted,
+									canRestore: unit?.deleted,
+									canEdit: !unit?.deleted
+								}}
+								key={unit._id}
+								onClickDeleteButton={() =>
+									onSubmit({item: unit, actionType: unit.deleted ? 'restore' : 'delete'})
+								}
+								actionsModalSchema={{
+									type: 'danger',
+									closeIcon: true
+								}}
+								onClickEditButton={() => handleOpenEditModal({item: unit})}
+								requiredPermissions={unitsRequiredPermissions}
+								titleSchema={{fw: 500}}
+							/>
+						))}
+					</SimpleGrid>
+				</KbPrimaryListLayout>
+			)}
 			<SalaryScaleUnitSubmitModal
 				opened={isModalOpened}
 				onClose={handleCloseModal}

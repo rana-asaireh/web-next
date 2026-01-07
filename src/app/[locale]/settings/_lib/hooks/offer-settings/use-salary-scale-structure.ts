@@ -33,7 +33,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 		name: 'levels'
 	});
 
-	const {data: salaryScaleLevels} = useKbFetch<ISalaryScaleLevel[]>({
+	const {data: salaryScaleLevels, isLoading} = useKbFetch<ISalaryScaleLevel[]>({
 		url: SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS
 	});
 
@@ -97,6 +97,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 
 	return {
 		salaryScaleLevels: salaryScaleLevels || [],
+		isLoading,
 		isSubmitLoading,
 		error,
 		updateSalaryScaleLevels,

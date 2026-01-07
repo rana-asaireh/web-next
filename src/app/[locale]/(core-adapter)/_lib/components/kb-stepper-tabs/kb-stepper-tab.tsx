@@ -1,7 +1,9 @@
 import {Flex, TabsTab, Text} from '@mantine/core';
 import {IconTriangleFilled} from '@tabler/icons-react';
 import {forwardRef} from 'react';
-import {IKbStepperTabProps, KbTruncatedText} from '@bloovo/web-core/ui';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {IKbStepperTabProps} from '@core-adapter/_lib/components/kb-stepper-tabs/model/kb-stepper-tab.interface';
+import classes from './styles/kb-stepper-tab.module.css';
 
 // ForwardRef with proper typing
 /**
@@ -64,7 +66,8 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		index,
 		backgroundColor,
 		activeBackgroundColor,
-		textSchema
+		textSchema,
+		size
 	},
 	ref
 ) {
@@ -85,10 +88,11 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		<TabsTab
 			onClick={handleTabClicked}
 			value={_id}
-			leftSection={showIcon && <IconTriangleFilled />}
+			rightSection={showIcon && <IconTriangleFilled />}
 			disabled={disabled}
 			ref={ref}
 			style={Object.keys(tabStyle).length > 0 ? tabStyle : undefined}
+			className={`${classes[size]}`}
 		>
 			<Flex align="center" gap="md">
 				{withAscCount && (
