@@ -20,14 +20,26 @@ export const FaceToFaceInterviewHeaderActions = ({handleCreate}: {handleCreate: 
 			mb="sm"
 			w="100%"
 		>
-			<Box w={{base: '100%', lg: 'auto'}} miw="100">
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+			>
 				<DropdownStatusSearch
 					revalidateApiKey={FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.GET_ALL}
 					name="status"
 				/>
 			</Box>
 			<KbProtected {...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewCreate()}>
-				<Box w={{base: '100%', lg: 'auto'}}>
+				<Box
+					w={{
+						base: '100%',
+						sm: '50%',
+						md: 166
+					}}
+				>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
