@@ -56,10 +56,6 @@ import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
-import {getSettingsSideMenuLinks} from './constants/sub-menu-items';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -135,45 +131,4 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateJobExtraFields({user}),
 	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateJobExtraFields({user})
-};
-
-const canAccessItem = (item: INavItem, user: IUserFullData): boolean => {
-	const {requiredPermissions, requiredRoles, allowedUserTypes, isVisible} = item;
-
-	if (isVisible) return true;
-
-	const userPermissions = user.permissions ?? [];
-
-	const hasValidPermission = requiredPermissions?.length && hasPermissions({requiredPermissions, userPermissions});
-
-	const hasValidRole = requiredRoles?.length && hasRoles({requiredRoles, userRoles: user.roles});
-
-	const hasValidType = allowedUserTypes?.length && allowedUserTypes.includes(user.type as string);
-
-	return !!(hasValidPermission || hasValidRole || hasValidType);
-};
-
-const findFirstAccessibleRoute = (items: INavItem[], user: IUserFullData): string | undefined => {
-	for (const item of items) {
-		if (!canAccessItem(item, user)) continue;
-
-		if (item.route) return item.route;
-
-		if (item.subItems?.length) {
-			const subRoute = findFirstAccessibleRoute(item.subItems, user);
-			if (subRoute) return subRoute;
-		}
-	}
-
-	return undefined;
-};
-
-export const getDefaultSettingsPage = (
-	t: ITranslateFunction,
-	user: IUserFullData,
-	websiteSettings?: IWebsiteSettings
-): string | undefined => {
-	const settingsItems = getSettingsSideMenuLinks({t, user, websiteSettings});
-
-	return findFirstAccessibleRoute(settingsItems, user);
 };

@@ -2,9 +2,10 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
-import {IUserFullData} from '@/app/[locale]/(users)/_lib/models/user-data.interface';
-import {getDefaultSettingsPage} from '../route-guards';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getSettingsSideMenuLinks} from './sub-menu-items';
+import {findFirstAccessibleRoute} from '@auth/_lib/utils/routes-management';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -41,7 +42,9 @@ export const USERS_SETTINGS_ROUTES = {
 		websiteSettings?: IWebsiteSettings;
 		t: ITranslateFunction;
 	}): string => {
-		return getDefaultSettingsPage(t, user!, websiteSettings) || '';
+		const settingsItems = getSettingsSideMenuLinks({t, user, websiteSettings});
+
+		return findFirstAccessibleRoute(settingsItems, user!) || '';
 	},
 	USER_ROLES: '/admin/roles',
 	USERS_LIST: '/admin/users/list',
