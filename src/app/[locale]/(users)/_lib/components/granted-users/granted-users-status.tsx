@@ -13,7 +13,14 @@ const GrantedUsersStatus = (): React.ReactNode => {
 	const t = useTranslations('settings');
 
 	return (
-		<Box w={{base: '100%', md: 'auto'}}>
+		<Box
+			w={{
+				base: '100%',
+				sm: '50%',
+				md: 166
+			}}
+			miw={100}
+		>
 			<DropdownStatusSearch
 				revalidateApiKey={`${ADMIN_USERS_APIS.GET_USERS_LIST}?is_delegated=true`}
 				name="filter"
