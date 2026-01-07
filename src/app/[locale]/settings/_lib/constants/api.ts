@@ -254,5 +254,6 @@ export const QUESTION_BUILDER_API = {
 export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
-		`/org-structures/${id}?_restore=${restore}`
+		`/org-structures/${id}?_restore=${restore}`,
+	CREATE_ORG_STRUCTURE: '/org-structures'
 };

@@ -12,6 +12,7 @@ import {
 	IUseOrgStructureActions
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useOrgStructureActions = (): IUseOrgStructureActions => {
 	const router = useRouter();
@@ -21,7 +22,7 @@ export const useOrgStructureActions = (): IUseOrgStructureActions => {
 	};
 
 	const onClickAddButton = () => {
-		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_CREATE);
+		router.push(getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE}));
 	};
 
 	const requiredPermissions = {

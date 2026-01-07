@@ -190,6 +190,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 
 export const ORG_STRUCTURE_SETTINGS_ROUTES = {
 	ORG_STRUCTURE: '/settings/org-structure',
-	ORG_STRUCTURE_CREATE: '/admin/org-structure/create',
+	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
 	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
 };
