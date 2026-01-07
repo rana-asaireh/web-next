@@ -21,13 +21,14 @@ import {
 	IOrgStructurePayload,
 	IUseOrgStructureSubmittion
 } from '@settings/_lib/models/org-structure/org-structure.interface';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 
 export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
 	const {defaultLanguage} = useLanguages();
 	const {error, setErrors, resetErrors} = useError();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const [activeTab, setActiveTab] = useState<string>('en');
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
@@ -141,10 +142,11 @@ export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 						revalidate: true
 					});
 
-					const backRoute = getRouteWithLocale({
-						route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
+					redirectToPreviousRoute({
+						defaultRoute: getRouteWithLocale({
+							route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
+						})
 					});
-					router.push(backRoute);
 				} catch (err) {
 					setErrors(err as Error);
 				} finally {

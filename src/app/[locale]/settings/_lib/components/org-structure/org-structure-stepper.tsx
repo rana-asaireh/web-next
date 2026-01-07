@@ -1,8 +1,8 @@
 import React, {ReactNode} from 'react';
-import {KbStepperTabs} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {IOrgStructureFormData} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {FieldArrayWithId} from 'react-hook-form';
+import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 
 const OrgStructureStepper = ({
 	fields,
@@ -24,15 +24,7 @@ const OrgStructureStepper = ({
 
 	if (stepperSteps.length === 0) return null;
 
-	return (
-		<KbStepperTabs
-			tabsList={stepperSteps}
-			size="lg"
-			withAscCount={true}
-			showCount={false}
-			backgroundColor="#f6f7fb"
-		/>
-	);
+	return <KbStepperTabs tabsList={stepperSteps} />;
 };
 
 export default OrgStructureStepper;

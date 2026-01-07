@@ -38,7 +38,7 @@ const OrgStructureForm = (): ReactNode => {
 					<OrgStructureStepper fields={fields} levels={levels} activeTab={activeTab} />
 				</Box>
 				<Divider />
-				<Box px="md">
+				<Box px="md" mb="-1rem">
 					<KbTabs tabs={tabs} activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
 				</Box>
 

@@ -9,7 +9,7 @@ const OrgStructureCreatePage = (): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 
 	return (
-		<Stack gap="sm">
+		<Stack gap={0}>
 			<KbBackWithTitle
 				title={t('create_new_organization_structure')}
 				withBack
