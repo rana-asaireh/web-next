@@ -15,7 +15,7 @@ export interface IKbStepperTabPropsUnit {
 	backgroundColor?: string;
 	activeBackgroundColor?: string;
 	textSchema?: TextProps;
-	size: 'sm' | 'md' | 'lg';
+	size?: 'sm' | 'md' | 'lg';
 }
 
 export interface IKbStepperTabProps extends IKbStepperTabPropsUnit {
@@ -25,6 +25,7 @@ export interface IKbStepperTabProps extends IKbStepperTabPropsUnit {
 	index: number;
 	isStartOfLine?: boolean;
 	isEndOfLine?: boolean;
+	tabStyle: React.CSSProperties;
 }
 export interface IKbStepperTabsProps extends IKbStepperTabPropsUnit {
 	tabsList?: IKbStepperTab[];

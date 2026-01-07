@@ -28,7 +28,6 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 		units,
 		selectedLevelId,
 		selectedLevelIndex,
-		isLoading,
 		isSubmitting,
 		error,
 		stepperSteps,
@@ -40,23 +39,27 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 		handleOpenEditModal,
 		isModalOpened,
 		handleCloseModal,
-		selectedUnit
+		selectedUnit,
+		isLoadingLevels
 	} = useSalaryScaleUnits();
+
 	const {docs: unitsList, totalDocs, page, totalPages: pages} = units || {};
 
 	return (
 		<>
-			{isLoading && !totalDocs ? (
+			{isLoadingLevels ? (
 				<SalaryScaleUnitsListSkeleton />
 			) : (
 				<KbPrimaryListLayout
-					isLoading={isLoading}
 					page={page}
 					pages={pages}
 					totalDocs={totalDocs}
 					headerSecondaryChildren={<SalaryScaleUnitsHeaderActions />}
-					searchResetConfig={{keepQueryParams: ['status', 'term', 'levelId']}}
-					searchCustomConfigs={{customSearchKey: 'term'}}
+					searchResetConfig={{
+						keepQueryParams: ['status', 'name'],
+						keysToRevalidate: []
+					}}
+					searchCustomConfigs={{customSearchKey: 'name'}}
 					error={error}
 					subHeaderChildren={
 						salaryScaleLevels?.length > 0 && (

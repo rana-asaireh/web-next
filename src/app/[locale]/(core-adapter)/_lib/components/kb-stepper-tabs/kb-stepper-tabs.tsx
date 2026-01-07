@@ -118,7 +118,7 @@ export const KbStepperTabs = ({
 		}
 
 		return () => resizeObserver.disconnect();
-	}, [tabsList?.length]);
+	}, [tabsList?.length, activeStep]);
 
 	const handleTabClick = ({stageId, index}: {stageId: string; index: number}) => {
 		if (onClick) {
@@ -129,6 +129,13 @@ export const KbStepperTabs = ({
 	useEffect(() => {
 		scrollIntoView({alignment: 'center'});
 	}, [activeStep, tabsList?.length]);
+
+	const tabStyle = {
+		...(backgroundColor && {'--tab-bg-color': backgroundColor}),
+		...(activeBackgroundColor && {
+			'--tab-active-bg-color': activeBackgroundColor
+		})
+	} as React.CSSProperties;
 
 	return (
 		<Box ref={resizeRef} className={` ${classes.container}`}>
@@ -179,8 +186,7 @@ export const KbStepperTabs = ({
 								}
 								withAscCount={withAscCount}
 								index={index}
-								backgroundColor={backgroundColor}
-								activeBackgroundColor={activeBackgroundColor}
+								tabStyle={tabStyle}
 								textSchema={textSchema}
 								size={size}
 							/>

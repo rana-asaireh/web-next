@@ -51,11 +51,13 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const {setErrors, error, resetErrors} = useError();
 	// Fetch salary scale levels
 	const {data: salaryScaleLevels, isLoading: isLoadingLevels} = useKbFetch<ISalaryScaleLevel[]>({
-		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`,
-		shouldHitApi: true,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
+	});
+
+	// Fetch units by level
+	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
+		url: `${SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
+		shouldHitApi: !!selectedLevel || !!queryString
 	});
 
 	// Determine selected level
@@ -94,16 +96,6 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		if (salaryScaleLevels && salaryScaleLevels?.length > 0) getStepperSteps();
 	}, [salaryScaleLevels]);
 
-	// Fetch units by level
-	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
-		url:
-			`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}` ||
-			'',
-		shouldHitApi: !!selectedLevel
-	});
-
-	const isLoading = isLoadingLevels || isLoadingUnits;
-
 	const handleLevelSelect = ({stageId}: {stageId: string}) => {
 		setSelectedLevel(stageId);
 	};
@@ -125,12 +117,6 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	};
 
 	const revalidateUnitsData = async () => {
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [
-				`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`,
-				`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`
-			]
-		});
 		const selectedLevelId = getSelectedLevelId();
 		setSelectedLevelIndex(getSelectedLevelIndex(selectedLevelId));
 	};
@@ -145,6 +131,9 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					method: 'POST',
 					payload
 				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`]
+				});
 			},
 			update: async ({formValue, unitId}: {formValue: ISalaryScaleUnitFormValues; unitId: string}) => {
 				const payload = transformFormToPayload(formValue);
@@ -152,15 +141,30 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					method: 'PUT',
 					payload
 				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`]
+				});
 			},
 			delete: async ({item}: {item: ISalaryScaleUnit}) => {
 				await kbFetch(SALARY_SCALE_API_LINKS.DELETE_SALARY_SCALE_UNITS(item._id, false), {
 					method: 'DELETE'
 				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}` ||
+							''
+					]
+				});
 			},
 			restore: async ({item}: {item: ISalaryScaleUnit}) => {
 				await kbFetch(SALARY_SCALE_API_LINKS.DELETE_SALARY_SCALE_UNITS(item._id, true), {
 					method: 'DELETE'
+				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}` ||
+							''
+					]
 				});
 			}
 		};
@@ -286,7 +290,8 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		salaryScaleLevels: salaryScaleLevels || [],
 		units,
 		selectedLevelIndex,
-		isLoading,
+		isLoadingLevels,
+		isLoadingUnits,
 		isSubmitting,
 		error,
 		stepperSteps,

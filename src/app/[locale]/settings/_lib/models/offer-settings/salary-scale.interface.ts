@@ -122,7 +122,6 @@ export interface IUseSalaryScaleUnitsReturn {
 	salaryScaleLevels: ISalaryScaleLevel[];
 	units: ISalaryScaleUnitsModel | undefined;
 	selectedLevelIndex: number;
-	isLoading: boolean;
 	isSubmitting: boolean;
 	error: Errors | null;
 	stepperSteps: {_id: string; label: string}[];
@@ -144,6 +143,8 @@ export interface IUseSalaryScaleUnitsReturn {
 	handleCloseModal: () => void;
 	selectedUnit: ISalaryScaleUnit | null;
 	selectedLevelId: string;
+	isLoadingLevels: boolean;
+	isLoadingUnits: boolean;
 }
 
 export interface ISalaryScaleUnitSubmitModalProps {
