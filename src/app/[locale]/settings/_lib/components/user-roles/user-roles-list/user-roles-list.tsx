@@ -14,13 +14,7 @@ const UserRolesList = (props: IUserRolesListProps): ReactNode => {
 
 	return (
 		<SimpleGrid cols={{base: 1, sm: 2, md: 3, xl: 4}} spacing="sm">
-			{roles?.map((role) => (
-				<UserRolesCard
-					role={role}
-					onClickEdit={onClickEdit}
-					key={role._id}
-				/>
-			))}
+			{roles?.map((role) => <UserRolesCard role={role} onClickEdit={onClickEdit} key={role._id} />)}
 		</SimpleGrid>
 	);
 };
