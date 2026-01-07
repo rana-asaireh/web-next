@@ -6,12 +6,12 @@ import OrgStructureForm from '@settings/_lib/components/org-structure/org-struct
 import {useTranslations} from 'next-intl';
 
 const OrgStructureCreatePage = (): ReactNode => {
-	const t = useTranslations();
+	const t = useTranslations('org_structure_settings');
 
 	return (
 		<Stack gap="sm">
 			<KbBackWithTitle
-				title={t('org_structure_settings.create_new_organization_structure')}
+				title={t('create_new_organization_structure')}
 				withBack
 				route={ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}
 			/>
