@@ -260,16 +260,25 @@
 	}
 }
 
-.lg .list {
-	height: 4.876rem;
+.lg {
+	.list {
+		height: 4.876rem;
+		min-height: 4.876rem;
+	}
 }
 
-.md .list {
-	height: 3.125rem;
+.md {
+	.list {
+		height: 3.125rem;
+		min-height: 3.125rem;
+	}
 }
 
-.sm .list {
-	height: 2.5625rem;
+.sm {
+	.list {
+		height: 2.5625rem;
+		min-height: 2.5625rem;
+	}
 }
 
 @media (max-width: 768px) {
