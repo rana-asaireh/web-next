@@ -8,18 +8,26 @@ import {useTranslations} from 'next-intl';
 
 const JobVacancyRequisitionCards = (): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
-	const {opened, jobVacancyRequisitionOrgStructureTypeModalSchema, loading, close, handleCardClick, handleConfirm, handleCancel} = useJobVacancyRequisitionClick({t});
+	const {
+		opened,
+		jobVacancyRequisitionOrgStructureTypeModalSchema,
+		loading,
+		close,
+		handleCardClick,
+		handleConfirm,
+		handleCancel
+	} = useJobVacancyRequisitionClick({t});
 
 	return (
 		<>
 			<SimpleGrid cols={{base: 1, sm: 2}}>
 				{REQUISITION_SETTINGS_STRUCTURE_TYPE.map((item) => (
 					<JobVacancyRequisitionCard
-						key={item.jobVacancyRequisitionType}
+						key={item.requisitionType}
 						item={item}
 						onClick={() =>
 							handleCardClick({
-								type: item.jobVacancyRequisitionType
+								type: item.requisitionType
 							})
 						}
 					/>
@@ -30,7 +38,6 @@ const JobVacancyRequisitionCards = (): ReactNode => {
 				opened={opened}
 				modalSchema={jobVacancyRequisitionOrgStructureTypeModalSchema}
 				isModalFooterDisabled={loading}
-				allowedUserTypes={[]}
 				setOpened={close}
 				onSubmitClick={handleConfirm}
 				onCloseModal={handleCancel}

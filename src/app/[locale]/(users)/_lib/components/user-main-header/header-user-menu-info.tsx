@@ -22,12 +22,7 @@ const HeaderUserMenuInfo: React.FC<IHeaderUserInfo> = ({
 						</Text>
 					</Tooltip>
 					{userRoles && (
-						<Tooltip
-							label={userRoles}
-							position="bottom"
-							w={200}
-							multiline
-						>
+						<Tooltip label={userRoles} position="bottom" maw={200} multiline>
 							<Text fz="sm" c={roleColor} truncate>
 								{userRoles}
 							</Text>
