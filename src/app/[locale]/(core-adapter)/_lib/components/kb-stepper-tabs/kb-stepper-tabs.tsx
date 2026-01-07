@@ -8,6 +8,8 @@ import {useScrollIntoView} from '@mantine/hooks';
 import {KbStepperTab} from './kb-stepper-tab';
 import {useShowStepperButton} from '@bloovo/web-core/ui';
 import {IKbStepperTabsProps} from '@core-adapter/_lib/components/kb-stepper-tabs/model/kb-stepper-tab.interface';
+import {useScreen} from '@bloovo/web-core/hooks';
+import {KbStepperTabMobile} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tab-mobile';
 
 /**
  * Renders a stepper tabs component.
@@ -53,6 +55,7 @@ export const KbStepperTabs = ({
 	activeBackgroundColor = '#f6f7fb',
 	textSchema
 }: IKbStepperTabsProps): React.ReactNode => {
+	const {isMediumScreen} = useScreen();
 	const [showLeftButton, setShowLeftButton] = useState(false);
 	const [showRightButton, setShowRightButton] = useState(false);
 	const {scrollIntoView, targetRef, scrollableRef} = useScrollIntoView<HTMLButtonElement, HTMLDivElement>({
@@ -156,44 +159,59 @@ export const KbStepperTabs = ({
 				</Box>
 			)}
 
-			<Tabs activateTabWithKeyboard={false} variant="unstyled" value={activeStep} classNames={classes}>
-				<TabsList>
-					{tabsList?.map((tab, index) => {
-						const {_id} = tab;
+			{isMediumScreen ? (
+				<KbStepperTabMobile
+					scrollableRef={scrollableRef}
+					activeStep={activeStep}
+					tabsList={tabsList}
+					showCount={showCount}
+					disabled={disabled}
+					targetRef={targetRef}
+					handleTabClick={handleTabClick}
+					tabStyle={tabStyle}
+					withAscCount={withAscCount}
+				/>
+			) : (
+				<Tabs activateTabWithKeyboard={false} variant="unstyled" value={activeStep} classNames={classes}>
+					<TabsList>
+						{tabsList?.map((tab, index) => {
+							const {_id} = tab;
 
-						return (
-							<KbStepperTab
-								key={_id}
-								tab={tab}
-								showIcon={index !== 0 && !wrappedIndices.includes(index)}
-								showCount={showCount}
-								disabled={disabled || tab?.disabled}
-								ref={(node) => {
-									tabsRefs.current.set(index, node);
-									if (activeStep === _id) {
-										if (targetRef) {
-											(targetRef as RefObject<HTMLButtonElement | null>).current = node;
+							return (
+								<KbStepperTab
+									key={_id}
+									tab={tab}
+									showIcon={index !== 0 && !wrappedIndices.includes(index)}
+									showCount={showCount}
+									disabled={disabled || tab?.disabled}
+									ref={(node) => {
+										tabsRefs.current.set(index, node);
+										if (activeStep === _id) {
+											if (targetRef) {
+												(targetRef as RefObject<HTMLButtonElement | null>).current = node;
+											}
 										}
+									}}
+									isStartOfLine={wrappedIndices.includes(index)}
+									isEndOfLine={endOfLineIndices.includes(index)}
+									onClick={() =>
+										handleTabClick({
+											stageId: _id,
+											index
+										})
 									}
-								}}
-								isStartOfLine={wrappedIndices.includes(index)}
-								isEndOfLine={endOfLineIndices.includes(index)}
-								onClick={() =>
-									handleTabClick({
-										stageId: _id,
-										index
-									})
-								}
-								withAscCount={withAscCount}
-								index={index}
-								tabStyle={tabStyle}
-								textSchema={textSchema}
-								size={size}
-							/>
-						);
-					})}
-				</TabsList>
-			</Tabs>
+									withAscCount={withAscCount}
+									index={index}
+									tabStyle={tabStyle}
+									textSchema={textSchema}
+									size={size}
+								/>
+							);
+						})}
+					</TabsList>
+				</Tabs>
+			)}
+
 			{showRightButton && (
 				<Box className={classes.rightArrow}>
 					<ActionIcon
