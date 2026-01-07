@@ -25,7 +25,7 @@ import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {MatchingFormulaItemPath} from '@settings/_lib/models/hiring-program/hiring-program.type';
 import {IJobSeekerDataHubDocument} from '@users/_lib/models/jobseeker.interface';
-import {useConditionalUnregister} from './use-conditional-unregister';
+import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing comparison values input in hiring program formula.
@@ -275,12 +275,12 @@ export const useHiringProgramFormulaComparisonValues = ({
 	// ============================================
 	// Unregister field when visibility changes from true to false
 	// This prevents race condition during field array item deletion
-	useConditionalUnregister({
+	useFieldArrayFieldConditionalUnregister({
 		fieldName: `${namePrefix}.value`,
 		show: canShowComparisonValues
 	});
 
-	useConditionalUnregister({
+	useFieldArrayFieldConditionalUnregister({
 		fieldName: `${namePrefix}.country`,
 		show: canShowComparisonValuesAndCountryDropDown
 	});

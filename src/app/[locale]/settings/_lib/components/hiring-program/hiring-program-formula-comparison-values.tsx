@@ -6,7 +6,6 @@ import {Stack} from '@mantine/core';
 import {getFormulaComparisonValuesCountryDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {useLocale, useTranslations} from 'next-intl';
 import {useHiringProgramJobSeekerFieldsList} from '@settings/_lib/hooks/hiring-program/use-hiring-program-job-seeker-fields-list';
-import {useConditionalUnregister} from '@settings/_lib/hooks/hiring-program/use-conditional-unregister';
 
 const HiringProgramFormulaComparisonValues = ({
 	namePrefix,
@@ -30,13 +29,6 @@ const HiringProgramFormulaComparisonValues = ({
 		namePrefix,
 		jobseekerFields,
 		formulaFieldIndex
-	});
-
-	// Unregister country field when visibility changes from true to false
-	// This prevents race condition during field array item deletion
-	useConditionalUnregister({
-		fieldName: `${namePrefix}.country`,
-		show: canShowComparisonValuesAndCountryDropDown
 	});
 
 	return canShowComparisonValuesAndCountryDropDown ? (

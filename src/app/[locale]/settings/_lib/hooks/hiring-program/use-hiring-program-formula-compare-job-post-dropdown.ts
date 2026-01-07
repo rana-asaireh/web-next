@@ -7,7 +7,7 @@ import {
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getJobPostDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {findInputSchemaById, isCompositeType} from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
-import {useConditionalUnregister} from './use-conditional-unregister';
+import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing compare job post dropdown visibility
@@ -71,7 +71,7 @@ export const useHiringProgramFormulaCompareJobPostDropdown = ({
 
 	// Unregister field when visibility changes from true to false
 	// This prevents race condition during field array item deletion
-	useConditionalUnregister({
+	useFieldArrayFieldConditionalUnregister({
 		fieldName: `${namePrefix}.jobpost_dropdown`,
 		show: showCompareJobPostDropdown
 	});

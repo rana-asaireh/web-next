@@ -7,7 +7,7 @@ import {
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getComparisonOrderSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
-import {useConditionalUnregister} from './use-conditional-unregister';
+import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing comparison_order (Allowed Grade Difference) input visibility
@@ -55,7 +55,7 @@ export const useHiringProgramFormulaComparisonOrder = ({
 
 	// Unregister field when visibility changes from true to false
 	// This prevents race condition during field array item deletion
-	useConditionalUnregister({
+	useFieldArrayFieldConditionalUnregister({
 		fieldName: `${namePrefix}.comparison_order`,
 		show: showComparisonOrder
 	});
