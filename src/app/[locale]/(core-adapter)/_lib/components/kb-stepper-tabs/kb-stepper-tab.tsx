@@ -67,7 +67,9 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		backgroundColor,
 		activeBackgroundColor,
 		textSchema,
-		size
+		size,
+		isStartOfLine,
+		isEndOfLine
 	},
 	ref
 ) {
@@ -88,15 +90,17 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		<TabsTab
 			onClick={handleTabClicked}
 			value={_id}
-			rightSection={showIcon && <IconTriangleFilled />}
+			leftSection={showIcon && <IconTriangleFilled />}
 			disabled={disabled}
 			ref={ref}
 			style={Object.keys(tabStyle).length > 0 ? tabStyle : undefined}
+			data-start-of-line={isStartOfLine}
+			data-end-of-line={isEndOfLine}
 			className={`${classes[size]}`}
 		>
-			<Flex align="center" gap="md">
+			<Flex align="center" p="sm" gap={'16px'} pl={0} w={130}>
 				{withAscCount && (
-					<Text fz="lg" fw={600} mr={4}>
+					<Text fz="18px" fw={600}>
 						{index + 1}
 					</Text>
 				)}
@@ -105,8 +109,8 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 						tooltipText={label}
 						textSchema={{
 							fz: 12,
-							fw: subLabel ? 300 : 600,
-							maw: 175,
+							fw: 300,
+							ta: 'start',
 							...textSchema
 						}}
 					>
@@ -114,12 +118,12 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 					</KbTruncatedText>
 					{subLabel && (
 						<KbTruncatedText
-							tooltipText={label}
+							tooltipText={subLabel}
 							textSchema={{
 								fz: 12,
 								fw: 300,
-								maw: 175,
 								c: '#000000',
+								ta: 'start',
 								...textSchema
 							}}
 						>
@@ -129,6 +133,11 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 					{showCount && <Text fw={600}>{count || 0}</Text>}
 				</Flex>
 			</Flex>
+			{isEndOfLine && (
+				<div className={classes.arrowRight}>
+					<IconTriangleFilled />
+				</div>
+			)}
 		</TabsTab>
 	);
 });

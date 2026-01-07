@@ -1,12 +1,13 @@
-import {ActionIcon, Box, Tabs, TabsList, TextProps} from '@mantine/core';
+import {ActionIcon, Box, Tabs, TabsList} from '@mantine/core';
 import classes from './styles/kb-stepper-tab.module.css';
 import {IconChevronLeft, IconChevronRight} from '@tabler/icons-react';
-import {useEffect, useState} from 'react';
+import {useEffect, useState, useRef, useLayoutEffect, RefObject} from 'react';
 
 import {scrollButtonClicked} from './utils/kb-stepper-tabs-utils';
 import {useScrollIntoView} from '@mantine/hooks';
 import {KbStepperTab} from './kb-stepper-tab';
-import {IKbStepperTab, useShowStepperButton} from '@bloovo/web-core/ui';
+import {useShowStepperButton} from '@bloovo/web-core/ui';
+import {IKbStepperTabsProps} from '@core-adapter/_lib/components/kb-stepper-tabs/model/kb-stepper-tab.interface';
 
 /**
  * Renders a stepper tabs component.
@@ -45,25 +46,13 @@ export const KbStepperTabs = ({
 	size = 'lg',
 	activeStep,
 	disabled,
-	showCount = true,
+	showCount = false,
 	onClick,
-	withAscCount = false,
-	backgroundColor,
-	activeBackgroundColor,
+	withAscCount = true,
+	backgroundColor = '#f6f7fb',
+	activeBackgroundColor = '#f6f7fb',
 	textSchema
-}: {
-	tabsList?: IKbStepperTab[];
-	size?: 'sm' | 'md' | 'lg';
-	activeStep?: string;
-	disabled?: boolean;
-	showCount?: boolean;
-	offsetScrollbars?: boolean | 'x' | 'y';
-	onClick?: ({stageId, index}: {stageId: string; index: number}) => void;
-	withAscCount?: boolean;
-	backgroundColor?: string;
-	activeBackgroundColor?: string;
-	textSchema?: TextProps;
-}): React.ReactNode => {
+}: IKbStepperTabsProps): React.ReactNode => {
 	const [showLeftButton, setShowLeftButton] = useState(false);
 	const [showRightButton, setShowRightButton] = useState(false);
 	const {scrollIntoView, targetRef, scrollableRef} = useScrollIntoView<HTMLButtonElement, HTMLDivElement>({
@@ -74,6 +63,62 @@ export const KbStepperTabs = ({
 		setShowLeftButton,
 		setShowRightButton
 	});
+
+	const [wrappedIndices, setWrappedIndices] = useState<number[]>([]);
+	const [endOfLineIndices, setEndOfLineIndices] = useState<number[]>([]);
+	const tabsRefs = useRef<Map<number, HTMLButtonElement | null>>(new Map());
+	const resizeRef = useRef<HTMLDivElement>(null);
+
+	const checkWrappedTabs = () => {
+		const newStarts: number[] = [];
+		let prevTop = -1;
+
+		// Sort keys to ensure order
+		const indices = Array.from(tabsRefs.current.keys()).sort((a, b) => a - b);
+
+		indices.forEach((index) => {
+			const node = tabsRefs.current.get(index);
+			if (!node) return;
+
+			const currentTop = node.offsetTop;
+
+			if (index === 0) {
+				prevTop = currentTop;
+
+				return;
+			}
+
+			// If current tab is lower than the previous one, it's a new line
+			if (currentTop > prevTop) {
+				newStarts.push(index);
+				prevTop = currentTop; // Update baseline for next items
+			} else if (currentTop < prevTop) {
+				// Should not happen in standard flow, but update baseline just in case
+				prevTop = currentTop;
+			}
+		});
+
+		setWrappedIndices(newStarts);
+		// End of line is the item before a Wrapped item
+		// We also consider the very last item as a potential end of line if strictly needed,
+		// but typically stepper flows end flat. The user specifically asked for "the last one in the row",
+		// which implies rows that break.
+		setEndOfLineIndices(newStarts.map((i) => i - 1));
+	};
+
+	useLayoutEffect(() => {
+		checkWrappedTabs();
+
+		const resizeObserver = new ResizeObserver(() => {
+			checkWrappedTabs();
+		});
+
+		if (resizeRef.current) {
+			resizeObserver.observe(resizeRef.current);
+		}
+
+		return () => resizeObserver.disconnect();
+	}, [tabsList?.length]);
 
 	const handleTabClick = ({stageId, index}: {stageId: string; index: number}) => {
 		if (onClick) {
@@ -86,7 +131,7 @@ export const KbStepperTabs = ({
 	}, [activeStep, tabsList?.length]);
 
 	return (
-		<Box className={` ${classes.container}`}>
+		<Box ref={resizeRef} className={` ${classes.container}`}>
 			{showLeftButton && (
 				<Box className={classes.leftArrow}>
 					<ActionIcon
@@ -113,10 +158,19 @@ export const KbStepperTabs = ({
 							<KbStepperTab
 								key={_id}
 								tab={tab}
-								showIcon={index !== 0}
+								showIcon={index !== 0 && !wrappedIndices.includes(index)}
 								showCount={showCount}
 								disabled={disabled || tab?.disabled}
-								ref={activeStep === _id ? targetRef : undefined}
+								ref={(node) => {
+									tabsRefs.current.set(index, node);
+									if (activeStep === _id) {
+										if (targetRef) {
+											(targetRef as RefObject<HTMLButtonElement | null>).current = node;
+										}
+									}
+								}}
+								isStartOfLine={wrappedIndices.includes(index)}
+								isEndOfLine={endOfLineIndices.includes(index)}
 								onClick={() =>
 									handleTabClick({
 										stageId: _id,
