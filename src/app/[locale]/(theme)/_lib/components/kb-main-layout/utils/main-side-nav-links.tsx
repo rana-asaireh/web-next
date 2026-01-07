@@ -40,7 +40,8 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
-	OFFER_SETTINGS_ROUTES
+	OFFER_SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -53,8 +54,6 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
-import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
-import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -78,89 +77,6 @@ export const getMainSideNavLinks = ({
 		...mainSideNavLinksSystemUser({t}),
 		...mainSideNavLinkAgencyUser({t, user})
 	];
-};
-
-const isSettingsItemAccessibleForUser = ({item, user}: {item: INavItem; user: IUserFullData}): boolean => {
-	const {requiredPermissions, requiredRoles, allowedUserTypes, isVisible} = item;
-
-	if (isVisible) {
-		return true;
-	}
-
-	const hasPermissionsConstraint = Array.isArray(requiredPermissions) && requiredPermissions.length > 0;
-	const hasRolesConstraint = Array.isArray(requiredRoles) && requiredRoles.length > 0;
-	const hasUserTypesConstraint = Array.isArray(allowedUserTypes) && allowedUserTypes.length > 0;
-
-	const userPermissions = user.permissions ?? [];
-
-	const isAllowedPermission = hasPermissionsConstraint
-		? hasPermissions({
-			requiredPermissions: requiredPermissions!,
-			userPermissions
-		})
-		: false;
-
-	const isAllowedRole = hasRolesConstraint
-		? hasRoles({
-			requiredRoles: requiredRoles!,
-			userRoles: user.roles
-		})
-		: false;
-
-	const isAllowedUserType = hasUserTypesConstraint
-		? allowedUserTypes!.includes(user.type as unknown as string)
-		: false;
-
-	return isAllowedPermission || isAllowedRole || isAllowedUserType;
-};
-
-const flattenNavItems = ({items, user}: {items: INavItem[]; user: IUserFullData}): INavItem[] => {
-	const flattened: INavItem[] = [];
-
-	for (const item of items) {
-		if (isSettingsItemAccessibleForUser({item, user})) {
-			flattened.push(item);
-			if (item.subItems && item.subItems.length > 0) {
-				flattened.push(...flattenNavItems({items: item.subItems, user}));
-			}
-		}
-	}
-
-	return flattened;
-};
-
-const findFirstAccessibleRoute = ({items, user}: {items: INavItem[]; user: IUserFullData}): string | undefined => {
-	const flattenedItems = flattenNavItems({items, user});
-
-	for (const item of flattenedItems) {
-		if (item.route) {
-			return item.route;
-		}
-	}
-
-	return undefined;
-};
-
-const getFirstAccessibleSettingsRoute = ({
-	t,
-	user,
-	websiteSettings
-}: {
-	t: ITranslateFunction;
-	user: IUserFullData;
-	websiteSettings?: IWebsiteSettings;
-}): string | undefined => {
-	const settingsItems = getSettingsSideMenuLinks({
-		t,
-		user,
-		websiteSettings
-	});
-	const result = findFirstAccessibleRoute({
-		items: settingsItems,
-		user
-	});
-
-	return result;
 };
 
 export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavItem[] => {
@@ -393,7 +309,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: getFirstAccessibleSettingsRoute({
+			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({
 				t,
 				user,
 				websiteSettings
