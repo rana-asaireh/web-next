@@ -16,7 +16,7 @@ const AssessmentBuilderNameInputSection = ({editMode = false}: {editMode?: boole
 		<Card p="0" pos="sticky" top={HEADER_HEIGHT + MAIN_CONTENT_PADDING} w="100%">
 			<KbListPrimaryCard>
 				<Stack mih={{base: 'auto', md: MAIN_SIDE_NAV_DEFAULT_HEIGHT}}>
-					<Title order={6}>{title}</Title>
+					<Title size="18">{title}</Title>
 					{basicDetailsSchemas.map((schema, index) => (
 						<KbInputsRenderer key={`basic_details_${index}`} inputSchema={schema} />
 					))}
