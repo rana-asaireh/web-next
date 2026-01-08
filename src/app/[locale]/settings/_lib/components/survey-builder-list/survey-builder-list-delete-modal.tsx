@@ -2,7 +2,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React from 'react';
-import {ISurveyBuilderListDeleteModalProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListDeleteModalProps} from '@settings/_lib/models/survey-builder.interface';
 
 export const SurveyBuilderListDeleteModal = ({
 	opened,

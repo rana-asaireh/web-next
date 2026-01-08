@@ -1,7 +1,7 @@
 import React from 'react';
 import {Card, Table, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListPreviewMarkingCriteriaHeaderProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewMarkingCriteriaHeaderProps} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Displays the marking criteria header with scale values.

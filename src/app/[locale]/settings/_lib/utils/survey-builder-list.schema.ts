@@ -1,7 +1,7 @@
 import {INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {ISurveyCategory} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyCategory} from '@settings/_lib/models/survey-builder.interface';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';

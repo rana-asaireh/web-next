@@ -5,7 +5,7 @@ import {
 	ISurveyCategory,
 	ISurveyCategoryWithCriteria,
 	IUseSurveyCategoryInitializationParams
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 import {
 	extractSelectedCategoryIds,
 	mergeCategoriesByName,
@@ -43,10 +43,7 @@ export const useSurveyCategoryInitialization = ({
 		//   - API ID: "60db6790749d4f002582cd4b"
 		//   - Survey ID: "692c724e1ff53d3ee9487e6b"
 		// After merging, we use the API ID for consistency.
-		const mergedCategories = mergeCategoriesByName(
-			apiCategories,
-			surveyData?.categories
-		);
+		const mergedCategories = mergeCategoriesByName(apiCategories, surveyData?.categories);
 		setFormCategories(mergedCategories);
 
 		// Step 2: In edit mode, sync form values to use consistent IDs from merged list
@@ -78,10 +75,7 @@ const syncFormWithMergedCategories = ({
 	form: UseFormReturn<ISurvey>;
 }): void => {
 	// Extract correct IDs by matching category names
-	const correctCategoryIds = extractSelectedCategoryIds(
-		surveyCategories,
-		mergedCategories
-	);
+	const correctCategoryIds = extractSelectedCategoryIds(surveyCategories, mergedCategories);
 	form.setValue('selectedCategories', correctCategoryIds);
 
 	// Update existing categories in form with correct IDs
@@ -106,14 +100,9 @@ const updateCategoryIdsInForm = ({
 	if (!currentCategories?.length) return;
 
 	const updatedCategories = currentCategories.map((category) => {
-		const matchedCategory = findCategoryByName(
-			category.name,
-			mergedCategories
-		);
+		const matchedCategory = findCategoryByName(category.name, mergedCategories);
 
-		return matchedCategory
-			? {...category, _id: matchedCategory._id}
-			: category;
+		return matchedCategory ? {...category, _id: matchedCategory._id} : category;
 	});
 
 	form.setValue('categories', updatedCategories);
@@ -122,13 +111,8 @@ const updateCategoryIdsInForm = ({
 /**
  * Finds a category in the list by name (case-insensitive).
  */
-const findCategoryByName = (
-	name: string,
-	categories: ISurveyCategory[]
-): ISurveyCategory | undefined => {
+const findCategoryByName = (name: string, categories: ISurveyCategory[]): ISurveyCategory | undefined => {
 	const normalizedName = normalizeCategoryName(name);
 
-	return categories.find(
-		({name}) => normalizeCategoryName(name) === normalizedName
-	);
+	return categories.find(({name}) => normalizeCategoryName(name) === normalizedName);
 };

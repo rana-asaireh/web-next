@@ -7,7 +7,7 @@ import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
-import {ISurveyBuilderListHeaderActionsProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListHeaderActionsProps} from '@settings/_lib/models/survey-builder.interface';
 
 export const SurveyBuilderListHeaderActions = ({
 	handleCreate

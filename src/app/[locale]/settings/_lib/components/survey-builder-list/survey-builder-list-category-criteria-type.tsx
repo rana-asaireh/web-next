@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {IconTrash} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-criteria-form';
-import {ISurveyBuilderListCategoryCriteriaTypeProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListCategoryCriteriaTypeProps} from '@settings/_lib/models/survey-builder.interface';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 
 const SurveyBuilderListCategoryCriteriaType: React.FC<ISurveyBuilderListCategoryCriteriaTypeProps> = ({

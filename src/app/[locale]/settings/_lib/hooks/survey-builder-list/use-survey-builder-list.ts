@@ -1,7 +1,7 @@
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
-import {ISurveyList} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyList} from '@settings/_lib/models/survey-builder.interface';
 import {Errors} from '@bloovo/web-core/models';
 
 export const useSurveyBuilderList = (): {

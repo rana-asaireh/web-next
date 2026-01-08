@@ -4,7 +4,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {FormProvider} from 'react-hook-form';
 import {Stack} from '@mantine/core';
 import {useSurveyBuilderListAddCategoryModalForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-add-category-modal-form';
-import {ISurveyBuilderListAddCategoryModalProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListAddCategoryModalProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListAddCategoryModalLoading} from './survey-builder-list-add-category-modal-loading';
 
 export const SurveyBuilderListAddCategoryModal = ({
@@ -12,18 +12,11 @@ export const SurveyBuilderListAddCategoryModal = ({
 	onClose,
 	onAddCategory
 }: ISurveyBuilderListAddCategoryModalProps): React.ReactElement => {
-	const {
-		methods,
-		inputSchemas,
-		isSubmitting,
-		isLoadingLanguages,
-		modalSchema,
-		onSubmit
-	} = useSurveyBuilderListAddCategoryModalForm({onClose, onAddCategory});
+	const {methods, inputSchemas, isSubmitting, isLoadingLanguages, modalSchema, onSubmit} =
+		useSurveyBuilderListAddCategoryModalForm({onClose, onAddCategory});
 
 	return (
 		<KbModal
-			allowedUserTypes={[]}
 			modalSchema={modalSchema}
 			onSubmitClick={methods.handleSubmit(onSubmit)}
 			isModalFooterDisabled={isSubmitting || isLoadingLanguages}
@@ -38,10 +31,7 @@ export const SurveyBuilderListAddCategoryModal = ({
 					) : (
 						<Stack>
 							{inputSchemas.map((schema) => (
-								<KbInputsRenderer
-									key={schema.name}
-									inputSchema={schema}
-								/>
+								<KbInputsRenderer key={schema.name} inputSchema={schema} />
 							))}
 						</Stack>
 					)}

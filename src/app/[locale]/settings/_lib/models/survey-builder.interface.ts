@@ -1,10 +1,4 @@
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	IKbModalSchema,
-	InputSchema,
-	ITranslations
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, IKbModalSchema, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
@@ -101,13 +95,7 @@ export interface IUseSurveyBuilderActionsReturn {
 	surveyBuilderActions: ({id}: {id?: string}) => FormActionHandlers;
 	onClickCreateButton: () => void;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({
-		item,
-		actionType
-	}: {
-		item: IKbListCardItem;
-		actionType: string;
-	}) => Promise<void>;
+	onClickDeleteButton: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
 	isLoading: boolean;
 }
 
@@ -168,21 +156,13 @@ export interface IUseSurveyBuilderListCategoryCriteriasSectionReturn {
 }
 
 export interface IUseSurveyBuilderListMarkingCriteriaReturn {
-	markingCriteriaFields: FieldArrayWithId<
-		ISurvey,
-		'survey_marking_criteria',
-		'id'
-	>[];
+	markingCriteriaFields: FieldArrayWithId<ISurvey, 'survey_marking_criteria', 'id'>[];
 	handleRemove: (index: number) => void;
 	handleAppend: () => void;
 }
 
 export interface IUseSurveyBuilderListRecommendationOptionsReturn {
-	recommendationOptionsFields: FieldArrayWithId<
-		ISurvey,
-		'recommendation_options',
-		'id'
-	>[];
+	recommendationOptionsFields: FieldArrayWithId<ISurvey, 'recommendation_options', 'id'>[];
 	handleRemove: (index: number) => void;
 	handleAppend: () => void;
 }
@@ -262,15 +242,9 @@ export interface ISurveyCategoryFormProps {
 	categorySelectionSchema: InputSchema;
 }
 
-export type ISurveyBuilderListCategorySelectionProps = Omit<
-	ISurveyCategoryFormProps,
-	'formCategories'
->;
+export type ISurveyBuilderListCategorySelectionProps = Omit<ISurveyCategoryFormProps, 'formCategories'>;
 
-export type ISurveyBuilderListBasicDetailsSectionProps = Omit<
-	ISurveyCategoryFormProps,
-	'formCategories'
->;
+export type ISurveyBuilderListBasicDetailsSectionProps = Omit<ISurveyCategoryFormProps, 'formCategories'>;
 
 export interface ISurveyBuilderListCategoryCardProps {
 	categoryIndex: number;
@@ -362,8 +336,7 @@ export interface ISurveyBuilderListPreviewProps {
 	surveyName: string;
 }
 
-export interface ISurveyBuilderListPreviewWithLayoutProps
-	extends ISurveyBuilderListPreviewProps {
+export interface ISurveyBuilderListPreviewWithLayoutProps extends ISurveyBuilderListPreviewProps {
 	layoutContent: string;
 }
 

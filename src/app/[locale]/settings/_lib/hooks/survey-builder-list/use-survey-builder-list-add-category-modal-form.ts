@@ -6,7 +6,7 @@ import {
 	IAddCategoryFormValues,
 	ISurveyCategory,
 	IUseSurveyBuilderListAddCategoryModalFormReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 import {IKbModalSchema, ITranslations} from '@bloovo/web-core/ui';
 import {useCategoryTranslationForm} from './use-category-translation-form';
 

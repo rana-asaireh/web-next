@@ -2,7 +2,7 @@ import React from 'react';
 import {Card, Divider, Group, Stack, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {ISurveyBuilderListPreviewCategoryProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewCategoryProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListPreviewCriterion} from './survey-builder-list-preview-criterion';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 

@@ -8,7 +8,7 @@ import {getAddCategoryTranslatedInputSchema} from '@settings/_lib/utils/survey-b
 import {
 	IUseCategoryTranslationFormParams,
 	IUseCategoryTranslationFormReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Custom hook that manages category translation form logic.

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Box, Group, Radio, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Renders a yes/no question criterion with Yes and No radio buttons.

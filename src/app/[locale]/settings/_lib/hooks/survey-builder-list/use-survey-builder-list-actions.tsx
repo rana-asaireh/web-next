@@ -8,7 +8,7 @@ import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
-import {IUseSurveyBuilderActionsReturn} from '@settings/_lib/models/survey-builder-list.interface';
+import {IUseSurveyBuilderActionsReturn} from '@settings/_lib/models/survey-builder.interface';
 
 export const useSurveyBuilderListActions = (): IUseSurveyBuilderActionsReturn => {
 	const router = useRouter();

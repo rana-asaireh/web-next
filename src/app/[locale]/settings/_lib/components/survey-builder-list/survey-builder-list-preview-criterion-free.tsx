@@ -1,7 +1,7 @@
 import React from 'react';
 import {Box, Text, Textarea} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Renders a free question criterion with a text area.

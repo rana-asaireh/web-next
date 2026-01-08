@@ -13,7 +13,7 @@ import {
 	ISurvey,
 	ISurveyCategory,
 	IUseSurveyBuilderListFormReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 import {checkCategoryExistsByObject, transformSurveyPayload} from '@settings/_lib/utils/survey-builder-list.utils';
 import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyCategoryInitialization} from './use-survey-category-initialization';

@@ -1,14 +1,11 @@
 import {useMemo} from 'react';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
-import {
-	replaceTemplateVariables,
-	splitTemplateOnContent
-} from '@settings/_lib/utils/survey-builder-list.utils';
+import {replaceTemplateVariables, splitTemplateOnContent} from '@settings/_lib/utils/survey-builder-list.utils';
 import {
 	IUseSurveyBuilderListPreviewWithLayoutParams,
 	IUseSurveyBuilderListPreviewWithLayoutReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Hook to process layout template for survey preview.
@@ -31,23 +28,17 @@ export const useSurveyBuilderListPreviewWithLayout = ({
 	const templateVariables = useMemo(
 		() => ({
 			company_name: settings?.company_name || '',
-			logo: logoUrl
-				? `<img src="${logoUrl}" alt="Logo" style="max-height: 60px;" />`
-				: ''
+			logo: logoUrl ? `<img src="${logoUrl}" alt="Logo" style="max-height: 60px;" />` : ''
 		}),
 		[settings?.company_name, logoUrl]
 	);
 
 	// Process layout template - split into header (before survey) and footer (after survey)
-	const {beforeContent: layoutHeader, afterContent: layoutFooter} =
-		useMemo(() => {
-			const processedTemplate = replaceTemplateVariables(
-				layoutContent,
-				templateVariables
-			);
+	const {beforeContent: layoutHeader, afterContent: layoutFooter} = useMemo(() => {
+		const processedTemplate = replaceTemplateVariables(layoutContent, templateVariables);
 
-			return splitTemplateOnContent(processedTemplate);
-		}, [layoutContent, templateVariables]);
+		return splitTemplateOnContent(processedTemplate);
+	}, [layoutContent, templateVariables]);
 
 	return {layoutHeader, layoutFooter};
 };

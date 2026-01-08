@@ -8,7 +8,7 @@ import {
 	getSurveyBuilderRecommendationOptionsSchema,
 	getSurveyBuilderCategoryCriteriaSchema
 } from '@settings/_lib/utils/survey-builder-list.schema';
-import {ISurveyCategory, IUseSurveyBuilderListSchemasReturn} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyCategory, IUseSurveyBuilderListSchemasReturn} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Custom hook that manages all form schemas for the Survey Builder.

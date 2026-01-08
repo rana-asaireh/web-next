@@ -4,7 +4,7 @@ import React, {memo, useMemo} from 'react';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-criteria-form';
-import {ISurveyBuilderListCategoryCriteriaWeightProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListCategoryCriteriaWeightProps} from '@settings/_lib/models/survey-builder.interface';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 
 const SurveyBuilderListCategoryCriteriaWeight: React.FC<ISurveyBuilderListCategoryCriteriaWeightProps> = ({

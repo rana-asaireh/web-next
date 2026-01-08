@@ -5,7 +5,7 @@ import {
 	ISurveyCategoryWithCriteria,
 	ISurveyMarkingCriteria,
 	ISurveyRecommendationOption
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 import {hasDuplicates, countFreeQuestions, normalizeCategoryName} from '@settings/_lib/utils/survey-builder-list.utils';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
 import {useTranslations} from 'next-intl';

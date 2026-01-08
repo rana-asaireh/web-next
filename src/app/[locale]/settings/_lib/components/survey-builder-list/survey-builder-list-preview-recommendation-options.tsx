@@ -1,7 +1,7 @@
 import React from 'react';
 import {Card, Radio, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListPreviewRecommendationOptionsProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewRecommendationOptionsProps} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Recommendation options section for survey preview.

@@ -1,11 +1,11 @@
-import {Box, Divider, Grid} from '@mantine/core';
+import {Box, Divider, Grid, GridCol} from '@mantine/core';
 import React, {memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-category-criteria-form';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useSurveyBuilderListCategoryCriteriasSection} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-criterias-section';
-import {ISurveyBuilderListCategoryCriteriasSectionProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListCategoryCriteriasSectionProps} from '@settings/_lib/models/survey-builder.interface';
 
 const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCategoryCriteriasSectionProps> = ({
 	categoryKey
@@ -19,14 +19,19 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCate
 			<Grid gutter="sm">
 				{criteriaFields.map((criteriaField, criteriaIndex) => {
 					return (
-						<SurveyBuilderListCategoryCriteriaForm
-							key={criteriaField.id}
-							categoryKey={categoryKey}
-							criteriaIndex={criteriaIndex}
-							canRemove={criteriaFields.length > 1}
-							onRemove={handleRemoveCriteria}
-							removeIndex={criteriaIndex}
-						/>
+						<>
+							<GridCol>
+								<Divider my="md" />
+							</GridCol>
+							<SurveyBuilderListCategoryCriteriaForm
+								key={criteriaField.id}
+								categoryKey={categoryKey}
+								criteriaIndex={criteriaIndex}
+								canRemove={criteriaFields.length > 1}
+								onRemove={handleRemoveCriteria}
+								removeIndex={criteriaIndex}
+							/>
+						</>
 					);
 				})}
 			</Grid>

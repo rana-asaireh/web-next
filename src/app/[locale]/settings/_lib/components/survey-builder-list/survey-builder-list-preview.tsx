@@ -1,6 +1,6 @@
 import React from 'react';
 import {Stack, Title} from '@mantine/core';
-import {ISurveyBuilderListPreviewProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListPreviewMarkingCriteriaHeader} from './survey-builder-list-preview-marking-criteria-header';
 import {SurveyBuilderListPreviewCategory} from './survey-builder-list-preview-category';
 import {SurveyBuilderListPreviewGeneralComments} from './survey-builder-list-preview-general-comments';
@@ -11,9 +11,12 @@ import {SurveyBuilderListPreviewRecommendationOptions} from './survey-builder-li
  * Displays a read-only preview of the survey form.
  * This is the main component that composes all preview sub-components.
  */
-export const SurveyBuilderListPreview: React.FC<
-	ISurveyBuilderListPreviewProps
-> = ({categories, markingCriteria, recommendationOptions, surveyName}) => {
+export const SurveyBuilderListPreview: React.FC<ISurveyBuilderListPreviewProps> = ({
+	categories,
+	markingCriteria,
+	recommendationOptions,
+	surveyName
+}) => {
 	return (
 		<Stack gap="lg" id="survey-preview-content">
 			{/* Survey Name */}
@@ -25,9 +28,7 @@ export const SurveyBuilderListPreview: React.FC<
 
 			{/* Marking Criteria Header */}
 			{!!markingCriteria?.length && (
-				<SurveyBuilderListPreviewMarkingCriteriaHeader
-					markingCriteria={markingCriteria}
-				/>
+				<SurveyBuilderListPreviewMarkingCriteriaHeader markingCriteria={markingCriteria} />
 			)}
 
 			{/* Categories */}
@@ -44,9 +45,7 @@ export const SurveyBuilderListPreview: React.FC<
 
 			{/* Recommendation Options */}
 			{!!recommendationOptions?.length && (
-				<SurveyBuilderListPreviewRecommendationOptions
-					recommendationOptions={recommendationOptions}
-				/>
+				<SurveyBuilderListPreviewRecommendationOptions recommendationOptions={recommendationOptions} />
 			)}
 		</Stack>
 	);

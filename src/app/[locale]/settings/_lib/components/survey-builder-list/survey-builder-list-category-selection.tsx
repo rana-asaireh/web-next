@@ -7,7 +7,7 @@ import {IconPlus} from '@tabler/icons-react';
 import {SurveyBuilderListCategorySelectionLoading} from './survey-builder-list-category-selection-loading';
 import {useDisclosure} from '@mantine/hooks';
 import {SurveyBuilderListAddCategoryModal} from './survey-builder-list-add-category-modal';
-import {ISurveyBuilderListCategorySelectionProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListCategorySelectionProps} from '@settings/_lib/models/survey-builder.interface';
 
 export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderListCategorySelectionProps> = ({
 	isLoadingMainCategories,

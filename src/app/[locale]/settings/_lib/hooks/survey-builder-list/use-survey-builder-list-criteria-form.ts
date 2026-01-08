@@ -3,7 +3,7 @@ import {useFormContext, useWatch} from 'react-hook-form';
 import {
 	IUseSurveyBuilderListCriteriaFormParams,
 	IUseSurveyBuilderListCriteriaFormReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
 
 export const useSurveyBuilderListCriteriaForm = ({
@@ -24,8 +24,7 @@ export const useSurveyBuilderListCriteriaForm = ({
 
 	const showNameField = criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
 	const showWeightField =
-		criteriaType !== CRITERIA_TYPES.YES_OR_NO_QUESTION &&
-		criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
+		criteriaType !== CRITERIA_TYPES.YES_OR_NO_QUESTION && criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
 
 	// Clear hidden field values when type changes
 	useEffect(() => {

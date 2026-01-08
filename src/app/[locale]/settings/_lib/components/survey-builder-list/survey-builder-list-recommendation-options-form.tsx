@@ -7,7 +7,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
 import {SurveyBuilderListDeleteModal} from './survey-builder-list-delete-modal';
-import {ISurveyBuilderListRecommendationOptionsFormProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListRecommendationOptionsFormProps} from '@settings/_lib/models/survey-builder.interface';
 
 const SurveyBuilderListRecommendationOptionsForm = ({
 	recommendationOptionIndex,

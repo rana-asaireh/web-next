@@ -1,7 +1,7 @@
 import React from 'react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {useLocale, useTranslations} from 'next-intl';
-import {ISurvey} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurvey} from '@settings/_lib/models/survey-builder.interface';
 import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import {useSurveyBuilderListActions} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-actions';
 import {IconListDetails} from '@tabler/icons-react';
@@ -11,18 +11,15 @@ export const SurveyBuilderListCard = ({survey}: {survey: ISurvey}): React.ReactE
 	const t = useTranslations('survey_builder');
 	const locale = useLocale();
 	const {onClickDeleteButton, onClickEditButton} = useSurveyBuilderListActions();
-
-	const {name, created_at, deleted, _id} = survey;
+	const {name = '', created_at = '', deleted} = survey;
 
 	return (
 		<KbListSecondaryCard
 			t={t}
-			title={name || ''}
-			subTitle={`${t('created_on')}: ${formatDate({dateString: created_at || '', locale})}`}
+			title={name}
+			subTitle={`${t('created_on')}: ${formatDate({dateString: created_at, locale})}`}
 			item={{
 				...survey,
-				_id,
-				name,
 				type: 'survey',
 				translations: {},
 				canDeleted: !deleted,

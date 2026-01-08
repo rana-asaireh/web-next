@@ -4,7 +4,7 @@ import React from 'react';
 import {Flex, Stack} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListFormProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListFormProps} from '@settings/_lib/models/survey-builder.interface';
 import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SurveyBuilderListBasicDetailsSection} from './survey-builder-list-basic-details-section';

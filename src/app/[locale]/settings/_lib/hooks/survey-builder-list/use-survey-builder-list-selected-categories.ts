@@ -4,7 +4,7 @@ import {
 	ISurvey,
 	IUseSurveyBuilderListSelectedCategoriesHookReturn,
 	IUseSurveyBuilderListSelectedCategoriesParams
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 import {createDefaultCategoryFormData} from '@settings/_lib/utils/survey-builder-list.utils';
 
 /**
@@ -45,8 +45,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 	 * Returns IDs that are in currentIds but not in previousIds (newly added).
 	 */
 	const getNewlyAddedIds = useCallback(
-		(currentIds: string[], previousIds: string[]): string[] =>
-			currentIds.filter((id) => !previousIds.includes(id)),
+		(currentIds: string[], previousIds: string[]): string[] => currentIds.filter((id) => !previousIds.includes(id)),
 		[]
 	);
 
@@ -54,8 +53,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 	 * Returns IDs that are in previousIds but not in currentIds (removed).
 	 */
 	const getRemovedIds = useCallback(
-		(currentIds: string[], previousIds: string[]): string[] =>
-			previousIds.filter((id) => !currentIds.includes(id)),
+		(currentIds: string[], previousIds: string[]): string[] => previousIds.filter((id) => !currentIds.includes(id)),
 		[]
 	);
 
@@ -64,8 +62,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 	 * Used to prevent duplicate entries when syncing selections with field array.
 	 */
 	const isCategoryInFieldArray = useCallback(
-		(categoryId: string): boolean =>
-			surveyCategoriesFields.some(({_id}) => _id === categoryId),
+		(categoryId: string): boolean => surveyCategoriesFields.some(({_id}) => _id === categoryId),
 		[surveyCategoriesFields]
 	);
 
@@ -80,9 +77,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 				// Skip if category already exists (prevents duplicates in edit mode)
 				if (isCategoryInFieldArray(categoryId)) return;
 
-				const category = formCategories.find(
-					(cat) => cat._id === categoryId
-				);
+				const category = formCategories.find((cat) => cat._id === categoryId);
 				if (category) {
 					append(createDefaultCategoryFormData(category));
 				}
@@ -98,9 +93,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 	const removeDeselectedCategories = useCallback(
 		(categoryIdsToRemove: string[]): void => {
 			const indicesToRemove = surveyCategoriesFields
-				.map((field, index) =>
-					categoryIdsToRemove.includes(field._id) ? index : -1
-				)
+				.map((field, index) => (categoryIdsToRemove.includes(field._id) ? index : -1))
 				.filter((index) => index !== -1)
 				.reverse();
 			indicesToRemove.forEach((index) => remove(index));
@@ -114,9 +107,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 	 */
 	const removeCategory = useCallback(
 		(categoryId: string): void => {
-			const updatedSelectedIds = formSelectedCategoryIds.filter(
-				(id) => id !== categoryId
-			);
+			const updatedSelectedIds = formSelectedCategoryIds.filter((id) => id !== categoryId);
 			setValue('selectedCategories', updatedSelectedIds);
 		},
 		[formSelectedCategoryIds, setValue]
@@ -132,14 +123,8 @@ export const useSurveyBuilderListSelectedCategories = ({
 		const currentSelectedIds = formSelectedCategoryIds;
 
 		// Calculate what changed since last sync
-		const newlyAddedIds = getNewlyAddedIds(
-			currentSelectedIds,
-			previousSelectedIds
-		);
-		const removedIds = getRemovedIds(
-			currentSelectedIds,
-			previousSelectedIds
-		);
+		const newlyAddedIds = getNewlyAddedIds(currentSelectedIds, previousSelectedIds);
+		const removedIds = getRemovedIds(currentSelectedIds, previousSelectedIds);
 
 		// Sync field array with checkbox selections
 		if (newlyAddedIds.length) addNewCategories(newlyAddedIds);
@@ -147,12 +132,7 @@ export const useSurveyBuilderListSelectedCategories = ({
 
 		// Update ref to track current state for next comparison
 		previousSelectedIdsRef.current = currentSelectedIds;
-	}, [
-		formSelectedCategoryIds,
-		formCategories,
-		addNewCategories,
-		removeDeselectedCategories
-	]);
+	}, [formSelectedCategoryIds, formCategories, addNewCategories, removeDeselectedCategories]);
 
 	return {
 		surveyCategoriesFields,

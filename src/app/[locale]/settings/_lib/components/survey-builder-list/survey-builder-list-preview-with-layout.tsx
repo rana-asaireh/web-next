@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, Stack} from '@mantine/core';
-import {ISurveyBuilderListPreviewWithLayoutProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewWithLayoutProps} from '@settings/_lib/models/survey-builder.interface';
 import {useSurveyBuilderListPreviewWithLayout} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-preview-with-layout';
 import {SurveyBuilderListPreview} from './survey-builder-list-preview';
 
@@ -15,9 +15,7 @@ import {SurveyBuilderListPreview} from './survey-builder-list-preview';
  *
  * @see Angular: survey-layout-preview.component.ts
  */
-export const SurveyBuilderListPreviewWithLayout: React.FC<
-	ISurveyBuilderListPreviewWithLayoutProps
-> = ({
+export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPreviewWithLayoutProps> = ({
 	layoutContent,
 	categories,
 	markingCriteria,
@@ -31,9 +29,7 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<
 	return (
 		<Stack gap="md" id="survey-preview-content">
 			{/* Layout header - content before survey form */}
-			{layoutHeader && (
-				<Box dangerouslySetInnerHTML={{__html: layoutHeader}} />
-			)}
+			{layoutHeader && <Box dangerouslySetInnerHTML={{__html: layoutHeader}} />}
 
 			{/* Survey Form */}
 			<SurveyBuilderListPreview
@@ -44,9 +40,7 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<
 			/>
 
 			{/* Layout footer - content after survey form */}
-			{layoutFooter && (
-				<Box dangerouslySetInnerHTML={{__html: layoutFooter}} />
-			)}
+			{layoutFooter && <Box dangerouslySetInnerHTML={{__html: layoutFooter}} />}
 		</Stack>
 	);
 };

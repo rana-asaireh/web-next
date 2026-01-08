@@ -1,6 +1,6 @@
 import {useCallback} from 'react';
 import {useFieldArray, useFormContext} from 'react-hook-form';
-import {IUseSurveyBuilderListCategoryCriteriasSectionReturn} from '@settings/_lib/models/survey-builder-list.interface';
+import {IUseSurveyBuilderListCategoryCriteriasSectionReturn} from '@settings/_lib/models/survey-builder.interface';
 
 export const useSurveyBuilderListCategoryCriteriasSection = (
 	categoryKey: string

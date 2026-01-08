@@ -5,18 +5,14 @@ import {
 	ISurveyCategoryWithCriteria,
 	ISurveyCategoryPayload,
 	ISurveyPayload
-} from '../models/survey-builder-list.interface';
-import {
-	CRITERIA_TYPES,
-	PRINT_CSS_CLASSES
-} from '../constants/survey-builder-list.constant';
+} from '../models/survey-builder.interface';
+import {CRITERIA_TYPES, PRINT_CSS_CLASSES} from '../constants/survey-builder-list.constant';
 
 /**
  * Normalizes a category or criteria name for comparison.
  * Converts to lowercase and trims whitespace.
  */
-export const normalizeCategoryName = (name: string): string =>
-	name.toLowerCase().trim();
+export const normalizeCategoryName = (name: string): string => name.toLowerCase().trim();
 
 /**
  * Checks if an array contains duplicate values.
@@ -32,10 +28,7 @@ export const hasDuplicates = (values: (string | undefined)[]): boolean => {
  * Checks if a category with the given name already exists.
  * Performs case-insensitive comparison against both main name and translated names.
  */
-const checkCategoryExists = (
-	categoryName: string,
-	categories: ISurveyCategory[]
-): boolean => {
+const checkCategoryExists = (categoryName: string, categories: ISurveyCategory[]): boolean => {
 	const normalizedName = normalizeCategoryName(categoryName);
 
 	return categories.some((cat) => {
@@ -44,8 +37,7 @@ const checkCategoryExists = (
 		if (cat.translations) {
 			return Object.values(cat.translations).some(
 				(translation: TranslationDetails) =>
-					translation?.name &&
-					normalizeCategoryName(translation.name) === normalizedName
+					translation?.name && normalizeCategoryName(translation.name) === normalizedName
 			);
 		}
 
@@ -57,10 +49,7 @@ const checkCategoryExists = (
  * Checks if a category already exists by comparing against existing categories.
  * Used for full ISurveyCategory objects with translations.
  */
-export const checkCategoryExistsByObject = (
-	category: ISurveyCategory,
-	categories: ISurveyCategory[]
-): boolean => {
+export const checkCategoryExistsByObject = (category: ISurveyCategory, categories: ISurveyCategory[]): boolean => {
 	return checkCategoryExists(category.name, categories);
 };
 
@@ -84,9 +73,7 @@ export const mergeCategoriesByName = (
 	// Start with API categories - these are the master data source
 	// Their IDs will be used for any matching categories
 	const merged = [...apiCategories];
-	const existingNames = new Set(
-		apiCategories.map((cat) => normalizeCategoryName(cat.name))
-	);
+	const existingNames = new Set(apiCategories.map((cat) => normalizeCategoryName(cat.name)));
 
 	// Add custom categories from surveyData that don't exist in API
 	// These keep their original survey-specific IDs since there's no API equivalent
@@ -114,9 +101,7 @@ export const extractSelectedCategoryIds = (
 	return surveyCategories
 		.map((surveyCategory) => {
 			const normalizedName = normalizeCategoryName(surveyCategory.name);
-			const matched = mergedCategories.find(
-				(cat) => normalizeCategoryName(cat.name) === normalizedName
-			);
+			const matched = mergedCategories.find((cat) => normalizeCategoryName(cat.name) === normalizedName);
 
 			return matched?._id;
 		})
@@ -127,9 +112,7 @@ export const extractSelectedCategoryIds = (
  * Creates default form data structure for a newly selected category.
  * Includes one empty criterion by default.
  */
-export const createDefaultCategoryFormData = (
-	category: ISurveyCategory
-): ISurveyCategoryWithCriteria => ({
+export const createDefaultCategoryFormData = (category: ISurveyCategory): ISurveyCategoryWithCriteria => ({
 	_id: category._id,
 	name: category.name,
 	translations: category.translations,
@@ -149,14 +132,10 @@ export const createDefaultCategoryFormData = (
  * Counts the number of free questions in a category's criteria.
  * Ported from Angular: criteriaForm.criterias.filter(item => item.type === SURVEY_QUESTION_TYPES.FREE_QUESTION).length
  */
-export const countFreeQuestions = (
-	criteria: ISurveyCategoryWithCriteria['criteria']
-): number => {
+export const countFreeQuestions = (criteria: ISurveyCategoryWithCriteria['criteria']): number => {
 	if (!criteria || !Array.isArray(criteria)) return 0;
 
-	return criteria.filter(
-		(criterion) => criterion.type === CRITERIA_TYPES.FREE_QUESTION
-	).length;
+	return criteria.filter((criterion) => criterion.type === CRITERIA_TYPES.FREE_QUESTION).length;
 };
 
 /**
@@ -166,9 +145,7 @@ export const countFreeQuestions = (
  * - Ensures weight is a number
  * - Cleans up criteria array
  */
-const transformCategory = (
-	category: ISurveyCategoryWithCriteria
-): ISurveyCategoryPayload => {
+const transformCategory = (category: ISurveyCategoryWithCriteria): ISurveyCategoryPayload => {
 	const criteria = category.criteria || [];
 
 	return {
@@ -200,12 +177,10 @@ export const transformSurveyPayload = (formData: ISurvey): ISurveyPayload => {
 	return {
 		name: formData.name,
 		categories: (formData.categories || []).map(transformCategory),
-		survey_marking_criteria: (formData.survey_marking_criteria || []).map(
-			(criteria) => ({
-				name: criteria.name,
-				value: Number(criteria.value) || 0
-			})
-		),
+		survey_marking_criteria: (formData.survey_marking_criteria || []).map((criteria) => ({
+			name: criteria.name,
+			value: Number(criteria.value) || 0
+		})),
 		recommendation_options: formData.recommendation_options || []
 	};
 };
@@ -218,13 +193,9 @@ export const transformSurveyPayload = (formData: ISurvey): ISurveyPayload => {
  * @param variables - Object with variable names as keys and replacement values
  * @returns The processed template with variables replaced
  */
-export const replaceTemplateVariables = (
-	template: string,
-	variables: Record<string, string>
-): string => {
+export const replaceTemplateVariables = (template: string, variables: Record<string, string>): string => {
 	return Object.entries(variables).reduce(
-		(result, [key, value]) =>
-			result.replace(new RegExp(`\\$\\{${key}\\}`, 'g'), value),
+		(result, [key, value]) => result.replace(new RegExp(`\\$\\{${key}\\}`, 'g'), value),
 		template
 	);
 };
@@ -236,9 +207,7 @@ export const replaceTemplateVariables = (
  * @param template - The HTML template string
  * @returns Object with beforeContent and afterContent parts
  */
-export const splitTemplateOnContent = (
-	template: string
-): {beforeContent: string; afterContent: string} => {
+export const splitTemplateOnContent = (template: string): {beforeContent: string; afterContent: string} => {
 	const contentPlaceholder = '${content}';
 	const parts = template.split(contentPlaceholder);
 

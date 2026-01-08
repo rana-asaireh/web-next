@@ -5,7 +5,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IUseSurveyBuilderListCategoryCardParams,
 	IUseSurveyBuilderListCategoryCardReturn
-} from '@settings/_lib/models/survey-builder-list.interface';
+} from '@settings/_lib/models/survey-builder.interface';
 
 export const useSurveyBuilderListCategoryCard = ({
 	category,

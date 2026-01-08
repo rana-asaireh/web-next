@@ -2,7 +2,7 @@ import React, {memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {useSurveyBuilderListPreview} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-preview';
 import {SurveyBuilderListPreviewModal} from './survey-builder-list-preview-modal';
-import {ISurveyBuilderListPreviewButtonProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewButtonProps} from '@settings/_lib/models/survey-builder.interface';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 

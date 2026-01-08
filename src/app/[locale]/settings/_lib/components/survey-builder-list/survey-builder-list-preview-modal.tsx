@@ -1,7 +1,7 @@
 import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListPreviewModalProps} from '@settings/_lib/models/survey-builder-list.interface';
+import {ISurveyBuilderListPreviewModalProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListPreview} from './survey-builder-list-preview';
 import {SurveyBuilderListPreviewWithLayout} from './survey-builder-list-preview-with-layout';
 import '@settings/_lib/styles/survey-builder-list-print.css';
