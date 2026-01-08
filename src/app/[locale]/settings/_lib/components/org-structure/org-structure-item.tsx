@@ -1,13 +1,14 @@
 import {ReactNode} from 'react';
 import {IOrganizationItemProps} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {Box, Group, Text, Stack, Flex} from '@mantine/core';
-import {KbImage, KbListPrimaryCard, KbStepperTabs} from '@bloovo/web-core/ui';
+import {KbImage, KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {formatOrgStructureLevels} from '@settings/_lib/utils/org-structure/org-structure';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import OrgStructureItemActions from './org-structure-item-actions';
 import {useTranslations} from 'next-intl';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
+import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 
 const OrgStructureItem = ({organization, showHeader = true}: IOrganizationItemProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
@@ -45,14 +46,7 @@ const OrgStructureItem = ({organization, showHeader = true}: IOrganizationItemPr
 					</Flex>
 				)}
 
-				<KbStepperTabs
-					showCount={false}
-					withAscCount={true}
-					size="lg"
-					backgroundColor="#f6f7fb"
-					textSchema={{c: '#000'}}
-					tabsList={formatOrgStructureLevels({levels: organization?.levels || [], t})}
-				/>
+				<KbStepperTabs tabsList={formatOrgStructureLevels({levels: organization?.levels || [], t})} />
 			</Flex>
 		</KbListPrimaryCard>
 	);

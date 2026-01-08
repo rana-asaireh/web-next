@@ -1454,6 +1454,7 @@
 		"close": "إغلاق",
 		"total_no_of_levels":"المجموع الكلي لعدد المستويات",
 		"delete_success_message": " تم حذف {name} بنجاح.",
-		"restore_success_message": " تم استعادة {name} بنجاح."
+		"restore_success_message": " تم استعادة {name} بنجاح.",
+		"cancel": "إغلاق"
 	}
 }

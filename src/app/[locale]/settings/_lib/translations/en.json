@@ -1449,6 +1449,7 @@
 		"close": "Close",
 		"total_no_of_levels": "Total No. of Levels",
 		"delete_success_message": "{name} was deleted successfully.",
-		"restore_success_message": "{name} was restored successfully."
+		"restore_success_message": "{name} was restored successfully.",
+		"cancel": "Cancel"
 	}
 }
