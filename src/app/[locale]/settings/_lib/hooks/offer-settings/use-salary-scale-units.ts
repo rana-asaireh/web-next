@@ -18,8 +18,8 @@ import {SalaryScaleUnitActionsType} from '@settings/_lib/models/offer-settings/s
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useDisclosure} from '@mantine/hooks';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError} from '@bloovo/web-core/hooks';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 /**
  * Custom hook for managing salary scale units.
@@ -57,7 +57,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	// Fetch units by level
 	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
 		url: `${SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
-		shouldHitApi: !!selectedLevel || !!queryString
+		shouldHitApi: !!selectedLevel
 	});
 
 	// Determine selected level
@@ -132,7 +132,9 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`]
+					keysToRevalidate: [
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`
+					]
 				});
 			},
 			update: async ({formValue, unitId}: {formValue: ISalaryScaleUnitFormValues; unitId: string}) => {
@@ -142,7 +144,9 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}?${queryString}`]
+					keysToRevalidate: [
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`
+					]
 				});
 			},
 			delete: async ({item}: {item: ISalaryScaleUnit}) => {

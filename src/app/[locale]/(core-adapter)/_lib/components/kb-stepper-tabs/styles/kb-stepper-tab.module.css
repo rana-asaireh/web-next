@@ -157,7 +157,6 @@
 
 			.tabSection svg {
 				fill: var(--mantine-color-white) !important;
-
 			}
 			&::after {
 				background: var(--mantine-color-white) !important;
@@ -179,6 +178,10 @@
 				top: 50%;
 				transform: translateY(-50%);
 				z-index: 11;
+			}
+
+			&:dir(rtl)::before {
+				left: 0;
 			}
 
 			&[data-active]::before {
@@ -234,13 +237,21 @@
 				/*border-radius: 5px;*/
 			}
 		}
-
+		&:dir(rtl) {
+			& + & {
+				.tabSection {
+					left: 0%;
+					right: 0;
+					transform: rotate(180deg);
+				}
+			}
+		}
 		&[data-active] + & {
 			.tabSection {
 				& svg {
 					fill: var(--tab-active-bg-color, var(--mantine-primary-color-filled));
-                    width: 44px;
-                    height: 44px;
+					width: 44px;
+					height: 44px;
 					& path {
 						stroke-width: 0;
 					}
@@ -339,6 +350,12 @@
 	z-index: 10;
 	display: flex;
 	pointer-events: none; /* Let clicks pass through if covered */
+
+	&:dir(rtl) {
+		right: auto;
+		left: -18px;
+		transform: translateY(-50%) rotate(-90deg);
+	}
 }
 
 /* Default styling for non-active tabs */
