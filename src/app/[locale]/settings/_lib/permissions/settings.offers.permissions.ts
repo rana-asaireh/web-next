@@ -50,7 +50,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
 	}),
 	canViewSalaryScaleStructurePage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVEL_LIST]
 	}),
 	// Salary Scale Units Permissions
 	canViewSalaryScaleUnitsPage: (): IKbProtectedItem => ({

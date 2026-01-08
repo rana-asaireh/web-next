@@ -65,8 +65,13 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 			showSuccessToast({
 				message: t('salary_scale_updated_successfully')
 			});
-		} catch (error) {
-			setErrors(error as Errors);
+		} catch (err) {
+			const error = err as Errors & {errors?: Array<{error?: {message?: string}}>};
+			if (Array.isArray(error?.errors) && error.errors.length > 0 && error.errors[0]?.error?.message) {
+				setErrors({message: error.errors[0].error.message} as Errors);
+			} else {
+				setErrors(error as Errors);
+			}
 		} finally {
 			setSubmitIsLoading(false);
 		}

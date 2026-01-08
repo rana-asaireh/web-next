@@ -19,6 +19,7 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const SalaryScaleStructureForm = (): ReactNode => {
 	const router = useRouter();
@@ -57,44 +58,46 @@ const SalaryScaleStructureForm = (): ReactNode => {
 								bdrs="lg"
 							>
 								<SalaryScaleCounter fields={fields} append={append} remove={remove} />
-								<KbButton
-									schema={{
-										label: t('add_units'),
-										leftSection: <IconPlus size={20} stroke={2} />,
-										fullWidth: isSmallScreen,
-										size: 'lg'
-									}}
-									onClick={() =>
-										router.push(
-											getRouteWithLocale({
-												route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS
-											})
-										)
-									}
-								/>
+								<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateSalaryScaleUnits()}>
+									<KbButton
+										schema={{
+											label: t('add_units'),
+											leftSection: <IconPlus size={20} stroke={2} />,
+											fullWidth: isSmallScreen,
+											size: 'lg'
+										}}
+										onClick={() =>
+											router.push(
+												getRouteWithLocale({
+													route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS
+												})
+											)
+										}
+									/>
+								</KbProtected>
 							</Flex>
 
 							{/* Levels List */}
 							<SalaryScaleLevelsList fields={fields} />
 
 							{/* Submit Button */}
-							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryScaleStructure()}>
-								<Flex justify="flex-end">
-									{/*<KbFormButtonWrapper>*/}
-									<KbButton
-										schema={{
-											label: t('update'),
-											type: 'submit',
-											fullWidth: isSmallScreen,
-											loading: isSubmitLoading,
-											disabled: disabledSubmitForm,
-											size: 'lg'
-										}}
-									/>
-									{/*</KbFormButtonWrapper>*/}
-								</Flex>
-							</KbProtected>
+							<Flex justify="flex-end">
+								<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryScaleStructure()}>
+									<KbFormButtonWrapper>
+										<KbButton
+											schema={{
+												label: t('update'),
+												type: 'submit',
+												loading: isSubmitLoading,
+												disabled: disabledSubmitForm,
+												size: 'lg'
+											}}
+										/>
+									</KbFormButtonWrapper>
+								</KbProtected>
+							</Flex>
 						</Stack>
+
 						{error?.message && (
 							<Box mt="lg">
 								<KbBlockquoteMessage>
