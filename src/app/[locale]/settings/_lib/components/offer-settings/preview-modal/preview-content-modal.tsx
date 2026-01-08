@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Box, Text} from '@mantine/core';
+import {Box, ScrollArea, Text} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {useTranslations} from 'next-intl';
@@ -37,7 +37,14 @@ export const PreviewContentModal = ({
 				<Text ta="center" size="md" fz="md" c="black" fw={500}>
 					{previewDocName}
 				</Text>
-				<KbSafeHtml html={previewContent} />
+				<ScrollArea
+					type="auto"
+					dir="horizontal"
+					scrollbarSize="7px"
+					maw={{sm: 'calc(100vw - 160px)', md: 'calc(100vw - 185px)', base: 'calc(100vw - 160px)', lg: 1044}}
+				>
+					<KbSafeHtml html={previewContent} />
+				</ScrollArea>
 			</Box>
 		</KbModal>
 	);
