@@ -49,11 +49,14 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const [selectedLevel, setSelectedLevel] = useState<string>('');
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
 	const {setErrors, error, resetErrors} = useError();
+	const revalidateDataURL = [
+		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`,
+		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
+	];
 	// Fetch salary scale levels
 	const {data: salaryScaleLevels, isLoading: isLoadingLevels} = useKbFetch<ISalaryScaleLevel[]>({
 		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
 	});
-
 	// Fetch units by level
 	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
 		url: `${SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
@@ -119,6 +122,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const revalidateUnitsData = async () => {
 		const selectedLevelId = getSelectedLevelId();
 		setSelectedLevelIndex(getSelectedLevelIndex(selectedLevelId));
+		getStepperSteps();
 	};
 	/**
 	 * Returns an object containing all salary scale unit actions.
@@ -154,10 +158,8 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					method: 'DELETE'
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}` ||
-							''
-					]
+					keysToRevalidate: revalidateDataURL,
+					revalidate: true
 				});
 			},
 			restore: async ({item}: {item: ISalaryScaleUnit}) => {
@@ -165,10 +167,8 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					method: 'DELETE'
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}` ||
-							''
-					]
+					keysToRevalidate: revalidateDataURL,
+					revalidate: true
 				});
 			}
 		};
@@ -308,6 +308,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		isModalOpened,
 		handleCloseModal,
 		selectedUnit,
-		selectedLevelId: getSelectedLevelId()
+		selectedLevelId: getSelectedLevelId(),
+		revalidateDataURL
 	};
 };

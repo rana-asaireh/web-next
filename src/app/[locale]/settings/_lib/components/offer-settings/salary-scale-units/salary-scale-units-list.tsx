@@ -40,7 +40,8 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 		isModalOpened,
 		handleCloseModal,
 		selectedUnit,
-		isLoadingLevels
+		isLoadingLevels,
+		revalidateDataURL
 	} = useSalaryScaleUnits();
 
 	const {docs: unitsList, totalDocs, page, totalPages: pages} = units || {};
@@ -57,7 +58,7 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 					headerSecondaryChildren={<SalaryScaleUnitsHeaderActions />}
 					searchResetConfig={{
 						keepQueryParams: ['status', 'name'],
-						keysToRevalidate: []
+						keysToRevalidate: revalidateDataURL
 					}}
 					searchCustomConfigs={{customSearchKey: 'name'}}
 					error={error}

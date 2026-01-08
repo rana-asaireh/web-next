@@ -145,6 +145,7 @@ export interface IUseSalaryScaleUnitsReturn {
 	selectedLevelId: string;
 	isLoadingLevels: boolean;
 	isLoadingUnits: boolean;
+	revalidateDataURL: string[];
 }
 
 export interface ISalaryScaleUnitSubmitModalProps {
