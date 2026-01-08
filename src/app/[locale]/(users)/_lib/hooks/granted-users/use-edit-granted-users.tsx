@@ -9,7 +9,7 @@ import {
 } from '@users/_lib/utils/granted-users-schema';
 import {generateUserDelegationPayload, getGrantedUsersFormValues} from '@users/_lib/utils/granted-users-utils';
 import {useLocale, useTranslations} from 'next-intl';
-import {kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
@@ -76,7 +76,10 @@ export const useEditGrantedUsers = ({user}: {user: IAdminUserData}): IUseEditGra
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [ADMIN_USERS_APIS.GET_USERS_LIST]
 			});
-
+			showSuccessToast({
+				title: t('granted_users.updated_successfully'),
+				message: ''
+			});
 			closeEditGrantedUsersModal();
 		} catch (error) {
 			setErrors(error as Error);

@@ -87,6 +87,7 @@
 		"to":"To",
 		"minimum_date_is_date":"Minimum date is {date}",
 		"field_must_be_less_than":"{field} must be less than {value}",
-		"field_must_be_more_than":"{field} must be more than {value}"
+		"field_must_be_more_than":"{field} must be more than {value}",
+		"updated_successfully":"User updated successfully"
 	}
 }
