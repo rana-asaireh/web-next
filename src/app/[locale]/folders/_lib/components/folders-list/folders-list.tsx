@@ -31,17 +31,14 @@ export const FoldersList = (): React.ReactElement => {
 
 	// With keepPreviousData: true, when navigating via sidebar, foldersData exists (cached) even when isLoading is true
 	// KbPrimaryListLayout condition: if (isLoading && !totalDocs) show full page loader
-	// The issue: if totalDocs is 0 (empty list), !totalDocs is true, so full page loader shows even with cached data
-	// Solution: When foldersData exists (cached), if totalDocs is 0, we still have cached data, so pass a minimal truthy value
-	// to prevent full page loader, but this won't affect pagination since pages calculation uses actual totalDocs
-	// If foldersData is undefined (no cache), allow totalDocs to be undefined to show full page loader on direct URL entry
+	// Solution: When foldersData exists (cached), if totalDocs is 0, pass 1 to prevent full page loader during revalidation
+	// but pass actual totalDocs (0) when !isLoading to allow empty state to show
+	// If foldersData is undefined (no cache), pass totalDocs as-is (undefined triggers full page loader on direct URL entry)
 	const totalDocsValue =
 		foldersData !== undefined
-			? totalDocs !== undefined && totalDocs !== null
-				? totalDocs === 0
-					? 1
-					: totalDocs
-				: 1 // Cached: use totalDocs, or 1 if 0/undefined/null
+			? isLoading && totalDocs === 0
+				? 1 // Prevent full page loader when revalidating with cached empty data
+				: (totalDocs ?? 0) // Allow empty state when !isLoading
 			: totalDocs; // No cache: use actual totalDocs (undefined triggers full page loader)
 
 	const {handleDeleteOrRestore} = useFolderCardActions();
