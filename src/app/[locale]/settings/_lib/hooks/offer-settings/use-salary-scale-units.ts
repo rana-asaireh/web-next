@@ -115,6 +115,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					name: data.unit_name_en
 				}
 			},
+			parent: data.parent,
 			...(data.approvers?.length && {approvers: data.approvers})
 		};
 	};

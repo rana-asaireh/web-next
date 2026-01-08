@@ -114,6 +114,7 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 				onSubmit={(formValue) => onSubmit({formValue, actionType: selectedUnit ? 'update' : 'create'})}
 				isSubmitting={isSubmitting}
 				error={error}
+				salaryScaleLevels={salaryScaleLevels}
 			/>
 		</>
 	);

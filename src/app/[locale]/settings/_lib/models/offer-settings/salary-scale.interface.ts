@@ -102,6 +102,7 @@ export interface ISalaryScaleUnitFormValues {
 	unit_name_ar: string;
 	unit_name_en: string;
 	approvers?: string[];
+	parent?: string;
 }
 
 export interface ITranslationInput {
@@ -155,6 +156,7 @@ export interface ISalaryScaleUnitSubmitModalProps {
 	onSubmit: (data: ISalaryScaleUnitFormValues) => Promise<void>;
 	isSubmitting: boolean;
 	error: Errors | null;
+	salaryScaleLevels: ISalaryScaleLevel[];
 }
 
 export interface IAdminUser {
@@ -173,6 +175,7 @@ export interface IAdminUsersList {
 export interface IUseSalaryScaleUnitFormProps {
 	selectedUnit?: ISalaryScaleUnit | null;
 	opened?: boolean;
+	salaryScaleLevels: ISalaryScaleLevel[];
 }
 
 export interface IUseSalaryScaleUnitFormReturn {

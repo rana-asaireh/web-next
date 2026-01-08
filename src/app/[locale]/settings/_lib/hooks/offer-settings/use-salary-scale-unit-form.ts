@@ -1,7 +1,8 @@
-import {useEffect} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {useForm} from 'react-hook-form';
+import {useForm, useWatch} from 'react-hook-form';
 import {
+	ISalaryScaleLevel,
 	ISalaryScaleUnitFormValues,
 	IUseSalaryScaleUnitFormProps,
 	IUseSalaryScaleUnitFormReturn
@@ -14,8 +15,11 @@ import {getSalaryScaleUnitFormSchema} from '@settings/_lib/utils/salary-scale/sa
  */
 export const useSalaryScaleUnitForm = ({
 	selectedUnit,
-	opened
+	opened,
+	salaryScaleLevels
 }: IUseSalaryScaleUnitFormProps): IUseSalaryScaleUnitFormReturn => {
+	const [selectedParentUnits, setSelectedParentUnits] = useState<ISalaryScaleLevel | null>(null);
+	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(-1);
 	const t = useTranslations('salary_scale_structure');
 	const isEditMode = !!selectedUnit;
 	const title = isEditMode ? t('update_unit') : t('create_unit');
@@ -27,7 +31,12 @@ export const useSalaryScaleUnitForm = ({
 		approvers: []
 	};
 	const methods = useForm<ISalaryScaleUnitFormValues>({defaultValues});
-
+	const selectedLevel = useWatch({name: 'level', control: methods.control});
+	useEffect(() => {
+		const levelIndex = Number(salaryScaleLevels.findIndex(({_id}) => _id === selectedLevel));
+		setSelectedParentUnits(salaryScaleLevels[levelIndex - 1]);
+		setSelectedLevelIndex(levelIndex);
+	}, [selectedLevel]);
 	// Reset form when modal opens/closes or selectedUnit changes
 	useEffect(() => {
 		if (!opened) {
@@ -42,14 +51,17 @@ export const useSalaryScaleUnitForm = ({
 				level: typeof level === 'string' ? level : level?._id || '',
 				unit_name_ar: translations?.AR?.name || '',
 				unit_name_en: translations?.EN?.name || '',
-				approvers: approvers?.map((approver) => approver._id) || []
+				approvers: approvers?.map((approver) => approver._id) || [],
+				parent: selectedUnit.parent
 			});
 		} else {
 			methods.reset(defaultValues);
 		}
 	}, [selectedUnit, opened]);
 
-	const inputSchemas = getSalaryScaleUnitFormSchema({t});
+	const inputSchemas = useMemo(() => {
+		return getSalaryScaleUnitFormSchema({t, selectedParentUnits, selectedLevelIndex});
+	}, [selectedParentUnits]);
 
 	return {
 		methods,

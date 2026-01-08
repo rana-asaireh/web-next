@@ -23,11 +23,13 @@ export const SalaryScaleUnitSubmitModal = ({
 	selectedUnit,
 	onSubmit,
 	isSubmitting,
-	error
+	error,
+	salaryScaleLevels
 }: ISalaryScaleUnitSubmitModalProps): React.ReactElement => {
 	const {methods, inputSchemas, title, submitLabel} = useSalaryScaleUnitForm({
 		selectedUnit,
-		opened
+		opened,
+		salaryScaleLevels
 	});
 
 	return (
