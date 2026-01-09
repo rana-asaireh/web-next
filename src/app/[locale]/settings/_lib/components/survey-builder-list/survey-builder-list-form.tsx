@@ -17,30 +17,34 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 
-const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({surveyData}): React.ReactElement => {
+const SurveyBuilderListForm: React.FC<ISurveyBuilderListFormProps> = ({surveyData, categories}): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const editMode = !!surveyData;
 
 	const {
 		form,
-		formCategories,
-		isLoadingMainCategories,
 		isSubmitting,
 		categorySelectionSchema,
 		onSubmit,
-		addCategory
-	} = useSurveyBuilderListForm(surveyData);
+		addCategory,
+		onCategoryChange,
+		categoriesFields,
+		removeCategory
+	} = useSurveyBuilderListForm({surveyData, categories});
 
 	return (
 		<FormProvider {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack>
 					<SurveyBuilderListBasicDetailsSection
-						isLoadingMainCategories={isLoadingMainCategories}
 						categorySelectionSchema={categorySelectionSchema}
 						addCategory={addCategory}
+						onCategoryChange={onCategoryChange}
 					/>
-					<SurveyBuilderListSelectedCategories formCategories={formCategories} />
+					<SurveyBuilderListSelectedCategories
+						categoriesFields={categoriesFields}
+						removeCategory={removeCategory}
+					/>
 					<SurveyBuilderListMarkingCriteria />
 					<SurveyBuilderListRecommendationOptions />
 					<Flex mt="md" direction={{base: 'column', md: 'row'}} justify="flex-end" gap="sm">

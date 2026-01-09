@@ -109,26 +109,6 @@ export const extractSelectedCategoryIds = (
 };
 
 /**
- * Creates default form data structure for a newly selected category.
- * Includes one empty criterion by default.
- */
-export const createDefaultCategoryFormData = (category: ISurveyCategory): ISurveyCategoryWithCriteria => ({
-	_id: category._id,
-	name: category.name,
-	translations: category.translations,
-	criteria: [
-		{
-			_id: '',
-			display_name: '',
-			weight: undefined,
-			type: CRITERIA_TYPES.WEIGHTED_QUESTION
-		}
-	],
-	weight: undefined,
-	number_of_free_questions: undefined
-});
-
-/**
  * Counts the number of free questions in a category's criteria.
  * Ported from Angular: criteriaForm.criterias.filter(item => item.type === SURVEY_QUESTION_TYPES.FREE_QUESTION).length
  */
@@ -173,7 +153,7 @@ const transformCategory = (category: ISurveyCategoryWithCriteria): ISurveyCatego
  * @param formData - The raw form data from react-hook-form
  * @returns The transformed payload ready for the API
  */
-export const transformSurveyPayload = (formData: ISurvey): ISurveyPayload => {
+export const prepareSurveyPayload = (formData: ISurvey): ISurveyPayload => {
 	return {
 		name: formData.name,
 		categories: (formData.categories || []).map(transformCategory),

@@ -4,15 +4,14 @@ import {useTranslations} from 'next-intl';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
 import classes from './styles/survey-builder-list-category-selection.module.css';
 import {IconPlus} from '@tabler/icons-react';
-import {SurveyBuilderListCategorySelectionLoading} from './survey-builder-list-category-selection-loading';
 import {useDisclosure} from '@mantine/hooks';
 import {SurveyBuilderListAddCategoryModal} from './survey-builder-list-add-category-modal';
 import {ISurveyBuilderListCategorySelectionProps} from '@settings/_lib/models/survey-builder.interface';
 
 export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderListCategorySelectionProps> = ({
-	isLoadingMainCategories,
 	categorySelectionSchema,
-	addCategory
+	addCategory,
+	onCategoryChange
 }) => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const t = useTranslations('survey_builder');
@@ -21,11 +20,7 @@ export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderListCate
 		<>
 			<Stack>
 				<Box className={classes.checkboxGrid}>
-					{isLoadingMainCategories ? (
-						<SurveyBuilderListCategorySelectionLoading />
-					) : (
-						<KbInputsRenderer inputSchema={categorySelectionSchema} />
-					)}
+					<KbInputsRenderer inputSchema={categorySelectionSchema} onInputChange={onCategoryChange} />
 				</Box>
 				<Divider my="sm" />
 				<Box maw="auto" w={{base: '100%', md: 'fit-content'}}>
@@ -34,7 +29,6 @@ export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderListCate
 							label: t('add_new_category'),
 							variant: 'light',
 							size: 'lg',
-							disabled: isLoadingMainCategories,
 							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={open}

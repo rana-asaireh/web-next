@@ -1,6 +1,6 @@
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useState} from 'react';
-import {useTranslations} from 'next-intl';
+import {useMemo} from 'react';
+import {useLocale, useTranslations} from 'next-intl';
 import {Path} from 'react-hook-form';
 import {
 	IAddCategoryFormValues,
@@ -8,85 +8,90 @@ import {
 	IUseSurveyBuilderListAddCategoryModalFormReturn
 } from '@settings/_lib/models/survey-builder.interface';
 import {IKbModalSchema, ITranslations} from '@bloovo/web-core/ui';
-import {useCategoryTranslationForm} from './use-category-translation-form';
+import {getAddCategoryTranslatedInputSchema} from '@settings/_lib/utils/survey-builder-list.schema';
+import {useLanguages} from '../use-languages';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const useSurveyBuilderListAddCategoryModalForm = ({
 	onClose,
-	onAddCategory
+	onAddCategory,
+	isModalOpen
 }: {
 	onClose: () => void;
 	onAddCategory: (category: ISurveyCategory) => boolean;
+	isModalOpen: boolean;
 }): IUseSurveyBuilderListAddCategoryModalFormReturn => {
 	const t = useTranslations('survey_builder');
-	const [isSubmitting, setIsSubmitting] = useState(false);
+	const locale = useLocale();
+	const {languages, defaultLanguage, isLoading: isLoadingLanguages} = useLanguages({shouldHitApi: isModalOpen});
+	const defaultLanguageAbbreviation = defaultLanguage?.abbreviation as keyof ITranslations | undefined;
+	// Generate input schemas for each language
+	const translationInputSchemas = useMemo(() => {
+		return languages.map((language) => {
+			const languageLabel = getFieldTranslation({
+				field: language,
+				locale
+			});
 
-	// Initialize form with Zod validation
-	const formMethods = useZodForm<IAddCategoryFormValues>({
-		inputSchema: [],
+			return getAddCategoryTranslatedInputSchema({
+				t,
+				languageAbbreviation: language.abbreviation,
+				languageLabel,
+				isDefault: language.is_default
+			});
+		});
+	}, [languages]);
+
+	const methods = useZodForm<IAddCategoryFormValues>({
+		inputSchema: translationInputSchemas,
 		mode: 'onSubmit'
 	});
 
-	// Handle translation schemas and default language syncing
-	const {translationInputSchemas, isLoadingLanguages, defaultLanguageAbbreviation} = useCategoryTranslationForm({
-		formMethods
-	});
-
-	// Modal configuration
 	const modalSchema: IKbModalSchema = {
 		title: t('add_new_category'),
-		disabled: isSubmitting || isLoadingLanguages,
+		disabled: isLoadingLanguages,
 		closeIcon: true,
 		submitLabel: t('add_new_category')
 	};
 
-	const buildCategory = (formValues: {name?: string; translations: ITranslations}): ISurveyCategory => {
-		const categoryName = formValues.name?.trim() || '';
-
+	const buildCategory = ({name, translations}: {translations: ITranslations; name: string}): ISurveyCategory => {
 		return {
-			_id: categoryName.toLowerCase(),
-			name: categoryName,
-			translations: formValues.translations
+			_id: name.toLowerCase(),
+			name: name,
+			translations
 		};
 	};
 
 	// Handle form submission
 	const onSubmit = (formValues: IAddCategoryFormValues) => {
-		setIsSubmitting(true);
-		try {
-			const categoryName = formValues.name?.trim() || '';
-			if (!categoryName) {
-				return;
-			}
+		const categoryName = formValues?.translations?.[defaultLanguageAbbreviation || 'EN']?.name?.trim();
+		if (!categoryName) {
+			return;
+		}
 
-			// Build category object from form values
-			const newCategory = buildCategory(formValues);
-			const isSuccess = onAddCategory(newCategory);
+		// Build category object from form values
+		const newCategory = buildCategory({...formValues, name: categoryName});
+		const isSuccess = onAddCategory(newCategory);
 
-			if (isSuccess) {
-				onClose();
-				formMethods.reset();
-			} else {
-				// Set error on the default language field
-				const defaultLanguageFieldName = defaultLanguageAbbreviation
-					? `translations.${defaultLanguageAbbreviation}.name`
-					: 'name';
-
-				formMethods.setError(defaultLanguageFieldName as Path<IAddCategoryFormValues>, {
+		if (isSuccess) {
+			onClose();
+			methods.reset();
+		} else {
+			methods.setError(
+				`translations.${defaultLanguageAbbreviation || 'EN'}.name` as Path<IAddCategoryFormValues>,
+				{
 					type: 'manual',
 					message: t('category_already_exists', {
 						name: categoryName
 					})
-				});
-			}
-		} finally {
-			setIsSubmitting(false);
+				}
+			);
 		}
 	};
 
 	return {
-		methods: formMethods,
+		methods,
 		inputSchemas: translationInputSchemas,
-		isSubmitting,
 		isLoadingLanguages,
 		modalSchema,
 		onSubmit

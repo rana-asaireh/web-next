@@ -8,9 +8,9 @@ import {SurveyBuilderListCategorySelection} from './survey-builder-list-category
 import {ISurveyBuilderListBasicDetailsSectionProps} from '@settings/_lib/models/survey-builder.interface';
 
 export const SurveyBuilderListBasicDetailsSection: React.FC<ISurveyBuilderListBasicDetailsSectionProps> = ({
-	isLoadingMainCategories,
 	categorySelectionSchema,
-	addCategory
+	addCategory,
+	onCategoryChange
 }) => {
 	const t = useTranslations('survey_builder');
 	const surveyNameSchema = getSurveyBuilderNameSchema({t});
@@ -23,9 +23,9 @@ export const SurveyBuilderListBasicDetailsSection: React.FC<ISurveyBuilderListBa
 				</GridCol>
 				<GridCol span={12}>
 					<SurveyBuilderListCategorySelection
-						isLoadingMainCategories={isLoadingMainCategories}
 						categorySelectionSchema={categorySelectionSchema}
 						addCategory={addCategory}
+						onCategoryChange={onCategoryChange}
 					/>
 				</GridCol>
 			</Grid>

@@ -12,30 +12,28 @@ export const SurveyBuilderListAddCategoryModal = ({
 	onClose,
 	onAddCategory
 }: ISurveyBuilderListAddCategoryModalProps): React.ReactElement => {
-	const {methods, inputSchemas, isSubmitting, isLoadingLanguages, modalSchema, onSubmit} =
-		useSurveyBuilderListAddCategoryModalForm({onClose, onAddCategory});
+	const {methods, inputSchemas, isLoadingLanguages, modalSchema, onSubmit} = useSurveyBuilderListAddCategoryModalForm(
+		{onClose, onAddCategory, isModalOpen: opened}
+	);
 
 	return (
 		<KbModal
 			modalSchema={modalSchema}
 			onSubmitClick={methods.handleSubmit(onSubmit)}
-			isModalFooterDisabled={isSubmitting || isLoadingLanguages}
 			onCloseModal={onClose}
 			setOpened={onClose}
 			opened={opened}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(onSubmit)}>
-					{isLoadingLanguages ? (
-						<SurveyBuilderListAddCategoryModalLoading />
-					) : (
-						<Stack>
-							{inputSchemas.map((schema) => (
-								<KbInputsRenderer key={schema.name} inputSchema={schema} />
-							))}
-						</Stack>
-					)}
-				</form>
+				{isLoadingLanguages ? (
+					<SurveyBuilderListAddCategoryModalLoading />
+				) : (
+					<Stack>
+						{inputSchemas.map((schema) => (
+							<KbInputsRenderer key={schema.name} inputSchema={schema} />
+						))}
+					</Stack>
+				)}
 			</FormProvider>
 		</KbModal>
 	);
