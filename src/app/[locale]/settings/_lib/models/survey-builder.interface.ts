@@ -207,7 +207,6 @@ export interface ISurveyBuilderListAddCategoryModalProps {
 export interface ISurveyBuilderListDeleteModalProps {
 	opened: boolean;
 	message: string;
-	isLoading?: boolean;
 	onClose: () => void;
 	onConfirm: () => void;
 }

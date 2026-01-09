@@ -6,10 +6,9 @@ import {ISurveyBuilderListDeleteModalProps} from '@settings/_lib/models/survey-b
 
 export const SurveyBuilderListDeleteModal = ({
 	opened,
-	onClose,
-	onConfirm,
 	message,
-	isLoading = false
+	onClose,
+	onConfirm
 }: ISurveyBuilderListDeleteModalProps): React.ReactElement => {
 	const t = useTranslations('core');
 
@@ -19,8 +18,6 @@ export const SurveyBuilderListDeleteModal = ({
 			setOpened={onClose}
 			onCloseModal={onClose}
 			onSubmitClick={onConfirm}
-			isModalFooterDisabled={isLoading}
-			allowedUserTypes={[]}
 			modalSchema={{
 				title: t('delete'),
 				submitLabel: t('confirm'),
