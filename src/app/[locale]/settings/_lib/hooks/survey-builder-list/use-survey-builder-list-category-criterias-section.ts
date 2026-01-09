@@ -1,10 +1,9 @@
-import {useCallback} from 'react';
 import {useFieldArray, useFormContext} from 'react-hook-form';
-import {IUseSurveyBuilderListCategoryCriteriasSectionReturn} from '@settings/_lib/models/survey-builder.interface';
+import {IUseSurveyBuilderListCategoryCriteriaSectionReturn} from '@settings/_lib/models/survey-builder.interface';
 
 export const useSurveyBuilderListCategoryCriteriasSection = (
 	categoryKey: string
-): IUseSurveyBuilderListCategoryCriteriasSectionReturn => {
+): IUseSurveyBuilderListCategoryCriteriaSectionReturn => {
 	const {control} = useFormContext();
 
 	const {
@@ -16,20 +15,17 @@ export const useSurveyBuilderListCategoryCriteriasSection = (
 		name: `${categoryKey}.criteria`
 	});
 
-	const handleAddCriteria = useCallback(() => {
+	const handleAddCriteria = () => {
 		appendCriteria({
 			display_name: '',
 			weight: '',
 			type: 'weighted_question'
 		});
-	}, [appendCriteria]);
+	};
 
-	const handleRemoveCriteria = useCallback(
-		(criteriaIndex: number) => {
-			removeCriteria(criteriaIndex);
-		},
-		[removeCriteria]
-	);
+	const handleRemoveCriteria = (criteriaIndex: number) => {
+		removeCriteria(criteriaIndex);
+	};
 
 	return {
 		criteriaFields,

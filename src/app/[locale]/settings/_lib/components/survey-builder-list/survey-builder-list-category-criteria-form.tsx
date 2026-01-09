@@ -1,8 +1,12 @@
-import React, {memo, useCallback} from 'react';
+import React, {memo} from 'react';
 import {ISurveyBuilderListCategoryCriteriaFormProps} from '@settings/_lib/models/survey-builder.interface';
-import SurveyBuilderListCategoryCriteriaType from './survey-builder-list-category-criteria-type';
-import SurveyBuilderListCategoryCriteriaName from './survey-builder-list-category-criteria-name';
-import SurveyBuilderListCategoryCriteriaWeight from './survey-builder-list-category-criteria-weight';
+import {ActionIcon, Grid, GridCol} from '@mantine/core';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {IconTrash} from '@tabler/icons-react';
+import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-criteria-form';
+import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
+import {useTranslations} from 'next-intl';
 
 /**
  * Parent form that renders criteria fields.
@@ -12,29 +16,83 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 	categoryKey,
 	criteriaIndex,
 	canRemove,
-	onRemove,
-	removeIndex
+	removeIndex,
+	onRemove
 }) => {
-	const handleRemove = useCallback(() => {
+	const t = useTranslations('survey_builder');
+	const {showNameField, showWeightField, fieldNames} = useSurveyBuilderListCriteriaForm({
+		categoryKey,
+		criteriaIndex
+	});
+	const criteriaSchemas = getSurveyBuilderCategoryCriteriaSchema({t, isRequired: true})?.children?.[1];
+	const criteriaNameSchema = {...criteriaSchemas?.children?.[0], name: fieldNames.displayName};
+	const criteriaWeightSchema = {...criteriaSchemas?.children?.[1], name: fieldNames.weight};
+	const criteriaTypeSchema = {...criteriaSchemas?.children?.[2], name: fieldNames.type};
+
+	const handleRemove = () => {
 		onRemove(removeIndex);
-	}, [onRemove, removeIndex]);
+	};
 
 	return (
 		<>
-			{/* Each child component includes its own GridCol and handles visibility */}
-			<SurveyBuilderListCategoryCriteriaName
-				categoryKey={categoryKey}
-				criteriaIndex={criteriaIndex}
-				canRemove={canRemove}
-				onRemove={handleRemove}
-			/>
-			<SurveyBuilderListCategoryCriteriaWeight categoryKey={categoryKey} criteriaIndex={criteriaIndex} />
-			<SurveyBuilderListCategoryCriteriaType
-				categoryKey={categoryKey}
-				criteriaIndex={criteriaIndex}
-				canRemove={canRemove}
-				onRemove={handleRemove}
-			/>
+			{!showNameField ? null : (
+				<GridCol>
+					<Grid align="center">
+						<GridCol span={{base: 12, md: 8}}>
+							<KbInputsRenderer inputSchema={criteriaNameSchema} />
+						</GridCol>
+						<GridCol span={{base: 12, md: 6}} ta="end">
+							{canRemove && (
+								<ActionIcon
+									variant="outline"
+									c={LAYOUT_COLORS.DANGER_COLOR}
+									color={LAYOUT_COLORS.DANGER_COLOR}
+									onClick={handleRemove}
+									size="md"
+									mt="sm"
+								>
+									<IconTrash />
+								</ActionIcon>
+							)}
+						</GridCol>
+					</Grid>
+				</GridCol>
+			)}
+			{!showWeightField ? null : (
+				<GridCol span={{base: 12, md: 4}}>
+					<KbInputsRenderer inputSchema={criteriaWeightSchema} />
+				</GridCol>
+			)}
+
+			{/*	When showNameField is true, Name component shows delete button */}
+			{/* When showNameField is false (free question type), this component shows delete button */}
+			{showNameField ? (
+				<GridCol span={{base: 12, md: 4}}>
+					<KbInputsRenderer inputSchema={criteriaTypeSchema} />
+				</GridCol>
+			) : (
+				<GridCol span={12}>
+					<Grid align="center">
+						<GridCol span={{base: 12, md: 4}}>
+							<KbInputsRenderer inputSchema={criteriaTypeSchema} />
+						</GridCol>
+						<GridCol span="auto" ta="end">
+							{canRemove && (
+								<ActionIcon
+									variant="outline"
+									c={LAYOUT_COLORS.DANGER_COLOR}
+									color={LAYOUT_COLORS.DANGER_COLOR}
+									onClick={handleRemove}
+									size="md"
+									mt="sm"
+								>
+									<IconTrash />
+								</ActionIcon>
+							)}
+						</GridCol>
+					</Grid>
+				</GridCol>
+			)}
 		</>
 	);
 };

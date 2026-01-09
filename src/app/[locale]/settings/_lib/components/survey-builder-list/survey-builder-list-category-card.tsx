@@ -7,8 +7,9 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {SurveyBuilderListDeleteModal} from './survey-builder-list-delete-modal';
 import {ISurveyBuilderListCategoryCardProps} from '@settings/_lib/models/survey-builder.interface';
 import SurveyBuilderListCategoryCriteriasSection from './survey-builder-list-category-criterias-section';
-import SurveyBuilderListCategoryTotalWeightInput from './survey-builder-list-category-total-weight-input';
 import {useSurveyBuilderListCategoryCard} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-card';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 
 export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryCardProps> = ({
 	categoryIndex,
@@ -18,6 +19,10 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 	const t = useTranslations('survey_builder');
 	const categoryKey = `categories.${categoryIndex}`;
 	const {categoryName, opened, open, close, handleRemove} = useSurveyBuilderListCategoryCard({category, onRemove});
+	const weightInputSchema = {
+		...getSurveyBuilderCategoryCriteriaSchema({t}).children?.[0],
+		name: `${categoryKey}.weight`
+	};
 
 	return (
 		<KbListPrimaryCard>
@@ -35,7 +40,8 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 					</ActionIcon>
 				</Group>
 				<Divider />
-				<SurveyBuilderListCategoryTotalWeightInput categoryKey={categoryKey} />
+				{/* Category Total weight input */}
+				<KbInputsRenderer inputSchema={weightInputSchema} />
 				<SurveyBuilderListCategoryCriteriasSection categoryKey={categoryKey} />
 			</Stack>
 			<SurveyBuilderListDeleteModal

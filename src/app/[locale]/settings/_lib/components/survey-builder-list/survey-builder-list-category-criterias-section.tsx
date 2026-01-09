@@ -5,9 +5,9 @@ import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-categ
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useSurveyBuilderListCategoryCriteriasSection} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-criterias-section';
-import {ISurveyBuilderListCategoryCriteriasSectionProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderListCategoryCriteriaSectionProps} from '@settings/_lib/models/survey-builder.interface';
 
-const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCategoryCriteriasSectionProps> = ({
+const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCategoryCriteriaSectionProps> = ({
 	categoryKey
 }) => {
 	const t = useTranslations('survey_builder');

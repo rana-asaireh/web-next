@@ -128,11 +128,6 @@ export interface ISurveyBuilderListFormParams {
 	categories: ISurveyCategory[];
 }
 
-export interface ISurveyCategoryBase {
-	name: string;
-	translations?: ITranslations;
-}
-
 export interface IUseSurveyBuilderDataReturn {
 	surveyData: ISurvey | undefined;
 	categories: ISurveyCategory[];
@@ -156,7 +151,7 @@ export interface IUseSurveyBuilderListCriteriaFormReturn {
 	fieldNames: ICriteriaFieldNames;
 }
 
-export interface IUseSurveyBuilderListCategoryCriteriasSectionReturn {
+export interface IUseSurveyBuilderListCategoryCriteriaSectionReturn {
 	criteriaFields: FieldArrayWithId[];
 	handleAddCriteria: () => void;
 	handleRemoveCriteria: (criteriaIndex: number) => void;
@@ -217,11 +212,7 @@ export interface ISurveyBuilderListDeleteModalProps {
 	onConfirm: () => void;
 }
 
-export interface ISurveyBuilderListCategoryCriteriasSectionProps {
-	categoryKey: string;
-}
-
-export interface ISurveyBuilderListCategoryTotalWeightInputProps {
+export interface ISurveyBuilderListCategoryCriteriaSectionProps {
 	categoryKey: string;
 }
 
@@ -261,25 +252,6 @@ export interface ISurveyBuilderListCategoryCriteriaFormProps {
 	canRemove: boolean;
 	onRemove: (index: number) => void;
 	removeIndex: number;
-}
-
-export interface ISurveyBuilderListCategoryCriteriaTypeProps {
-	categoryKey: string;
-	criteriaIndex: number;
-	canRemove: boolean;
-	onRemove: () => void;
-}
-
-export interface ISurveyBuilderListCategoryCriteriaNameProps {
-	categoryKey: string;
-	criteriaIndex: number;
-	canRemove: boolean;
-	onRemove: () => void;
-}
-
-export interface ISurveyBuilderListCategoryCriteriaWeightProps {
-	categoryKey: string;
-	criteriaIndex: number;
 }
 
 export interface ISurveyBuilderListMarkingCriteriaFormProps {
