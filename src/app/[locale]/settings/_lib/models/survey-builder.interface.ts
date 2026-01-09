@@ -157,18 +157,6 @@ export interface IUseSurveyBuilderListCategoryCriteriaSectionReturn {
 	handleRemoveCriteria: (criteriaIndex: number) => void;
 }
 
-export interface IUseSurveyBuilderListMarkingCriteriaReturn {
-	markingCriteriaFields: FieldArrayWithId<ISurvey, 'survey_marking_criteria', 'id'>[];
-	handleRemove: (index: number) => void;
-	handleAppend: () => void;
-}
-
-export interface IUseSurveyBuilderListRecommendationOptionsReturn {
-	recommendationOptionsFields: FieldArrayWithId<ISurvey, 'recommendation_options', 'id'>[];
-	handleRemove: (index: number) => void;
-	handleAppend: () => void;
-}
-
 export interface IUseSurveyBuilderListSchemasReturn {
 	inputSchemaForValidation: InputSchema[];
 	categorySelectionSchema: InputSchema;

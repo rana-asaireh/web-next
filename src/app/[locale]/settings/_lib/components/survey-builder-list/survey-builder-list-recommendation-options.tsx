@@ -4,12 +4,19 @@ import {Box, Divider, Stack, Text} from '@mantine/core';
 import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
-import {useSurveyBuilderListRecommendationOptions} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-recommendation-options';
 import SurveyBuilderListRecommendationOptionsForm from './survey-builder-list-recommendation-options-form';
+import {ISurvey} from '@settings/_lib/models/survey-builder.interface';
+import {useFieldArray} from 'react-hook-form';
 
 const SurveyBuilderListRecommendationOptions = (): React.ReactElement | null => {
 	const t = useTranslations('survey_builder');
-	const {recommendationOptionsFields, handleRemove, handleAppend} = useSurveyBuilderListRecommendationOptions();
+	const {
+		fields: recommendationOptionsFields,
+		append: appendRecommendationOption,
+		remove: removeRecommendationOption
+	} = useFieldArray<ISurvey, 'recommendation_options'>({
+		name: 'recommendation_options'
+	});
 
 	return (
 		<KbListPrimaryCard>
@@ -23,7 +30,7 @@ const SurveyBuilderListRecommendationOptions = (): React.ReactElement | null => 
 						key={recommendationOption.id}
 						recommendationOptionIndex={index}
 						canRemove={!!recommendationOptionsFields.length}
-						onRemove={handleRemove}
+						onRemove={() => removeRecommendationOption(index)}
 						removeIndex={index}
 					/>
 				))}
@@ -36,7 +43,7 @@ const SurveyBuilderListRecommendationOptions = (): React.ReactElement | null => 
 							size: 'lg',
 							leftSection: <IconPlus size={20} stroke={2} />
 						}}
-						onClick={handleAppend}
+						onClick={() => appendRecommendationOption({name: ''})}
 					/>
 				</Box>
 			</Stack>
