@@ -2,7 +2,7 @@ import {useMemo} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {ISurvey, ISurveyCategory, IUseSurveyBuilderDataReturn} from '@settings/_lib/models/survey-builder.interface';
-import {mergeCategoriesByName} from '@settings/_lib/utils/survey-builder-list.utils';
+import {extractSelectedCategoryIds, mergeCategoriesByName} from '@settings/_lib/utils/survey-builder-list.utils';
 
 /**
  * Custom hook that handles survey data fetching for both create and update pages.
@@ -40,10 +40,16 @@ export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn =
 		}));
 	}, [mainCategories, surveyData?.categories]);
 
+	const selectedCategories = useMemo((): string[] => {
+		if (!surveyData?.categories || !categories.length) return [];
+
+		return extractSelectedCategoryIds(surveyData.categories, categories);
+	}, [surveyData?.categories, categories]);
+
 	const isLoading = isLoadingMainCategories || isLoadingSurveyData;
 
 	return {
-		surveyData,
+		surveyData: surveyData ? {...surveyData, selectedCategories} : undefined,
 		categories,
 		isLoading
 	};
