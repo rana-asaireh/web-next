@@ -38,11 +38,11 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 			{!showNameField ? null : (
 				<GridCol>
 					<Grid align="center">
-						<GridCol span={{base: 12, md: 8}}>
+						<GridCol span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
 							<KbInputsRenderer inputSchema={criteriaNameSchema} />
 						</GridCol>
-						<GridCol span={{base: 12, md: 6}} ta="end">
-							{canRemove && (
+						{canRemove && (
+							<GridCol ta="end" span={{base: 12, sm: 1, md: 4}}>
 								<ActionIcon
 									variant="outline"
 									c={LAYOUT_COLORS.DANGER_COLOR}
@@ -53,8 +53,8 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 								>
 									<IconTrash />
 								</ActionIcon>
-							)}
-						</GridCol>
+							</GridCol>
+						)}
 					</Grid>
 				</GridCol>
 			)}
@@ -73,11 +73,11 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 			) : (
 				<GridCol span={12}>
 					<Grid align="center">
-						<GridCol span={{base: 12, md: 4}}>
+						<GridCol span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
 							<KbInputsRenderer inputSchema={criteriaTypeSchema} />
 						</GridCol>
-						<GridCol span="auto" ta="end">
-							{canRemove && (
+						{canRemove && (
+							<GridCol span={{base: 12, sm: 1, md: 4}} ta="end">
 								<ActionIcon
 									variant="outline"
 									c={LAYOUT_COLORS.DANGER_COLOR}
@@ -88,8 +88,8 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 								>
 									<IconTrash />
 								</ActionIcon>
-							)}
-						</GridCol>
+							</GridCol>
+						)}
 					</Grid>
 				</GridCol>
 			)}

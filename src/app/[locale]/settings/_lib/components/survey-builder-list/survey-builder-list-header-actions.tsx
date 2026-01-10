@@ -22,11 +22,23 @@ export const SurveyBuilderListHeaderActions = ({
 			wrap={{base: 'wrap', md: 'nowrap'}}
 			mb="sm"
 		>
-			<Box w={{base: '100%', lg: 'auto'}} miw="100">
+			<Box
+				w={{
+					base: '100%',
+					sm: '50%',
+					md: 166
+				}}
+			>
 				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS} name="filter" />
 			</Box>
 			<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderList()}>
-				<Box w={{base: '100%', lg: 'auto'}}>
+				<Box
+					w={{
+						base: '100%',
+						sm: '50%',
+						md: 166
+					}}
+				>
 					<KbButton
 						schema={{
 							label: t('create_new'),

@@ -1,5 +1,5 @@
 import {Box, Divider, Grid, GridCol} from '@mantine/core';
-import React, {memo} from 'react';
+import React, {Fragment, memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-category-criteria-form';
 import {KbButton} from '@bloovo/web-core/ui';
@@ -19,7 +19,7 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCate
 			<Grid gutter="sm">
 				{criteriaFields.map((criteriaField, criteriaIndex) => {
 					return (
-						<>
+						<Fragment key={criteriaField.id}>
 							<GridCol>
 								<Divider my="md" />
 							</GridCol>
@@ -31,7 +31,7 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCate
 								onRemove={handleRemoveCriteria}
 								removeIndex={criteriaIndex}
 							/>
-						</>
+						</Fragment>
 					);
 				})}
 			</Grid>
