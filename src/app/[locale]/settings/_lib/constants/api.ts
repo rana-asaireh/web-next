@@ -118,7 +118,9 @@ export const LOOKUP_LINKS = {
 	REJECTION_REASONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}`,
 	NOTICE_PERIODS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${BASE_LOOKUPS_API_LINK}/notice-periods?type=${lookupType}`
+		`${BASE_LOOKUPS_API_LINK}/notice-periods?type=${lookupType}`,
+	REFERRAL_RELATIONSHIP: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/referral-relationship?type=${lookupType}`
 };
 
 export const SETTINGS_LOOKUPS_API_LINKS = {

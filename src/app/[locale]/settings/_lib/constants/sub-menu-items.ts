@@ -629,6 +629,16 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		...SETTINGS_LOOKUPS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage({
 			websiteSettings
 		})
+	},
+	{
+		label: t('referral_relationship'),
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewReferralRelationshipSettingsPage({
+			websiteSettings
+		})
 	}
 ];
 
@@ -800,6 +810,16 @@ export const getSettingsJobPostDropdownRoutes = ({
 		}),
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CONTRACT_PERIODS],
 		isVisible: true
+	},
+	{
+		label: t('referral_relationship'),
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewReferralRelationshipSettingsPage({
+			websiteSettings
+		})
 	}
 ];
 
