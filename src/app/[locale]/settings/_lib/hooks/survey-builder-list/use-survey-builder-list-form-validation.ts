@@ -232,6 +232,21 @@ export const useSurveyBuilderListFormValidation = (): {
 	/**
 	 * Validates that weighted questions within a category sum to 100.
 	 * Rule is waived if any free questions exist.
+	 *
+	 * Condition: `!numberOfFreeQuestions && !allYesNo && totalInnerWeight !== 100`
+	 *
+	 * @validation_scenarios
+	 * | Scenario                          | freeQs | allYesNo | innerWeight | Result         |
+	 * |-----------------------------------|--------|----------|-------------|----------------|
+	 * | 2 Weighted (50+50)                | 0      | false    | 100         | ✅ Valid       |
+	 * | 2 Weighted (30+40)                | 0      | false    | 70          | ❌ Error       |
+	 * | 1 Weighted (50) + 1 Free          | 1      | false    | 50          | ✅ Rule waived |
+	 * | 3 Yes/No questions only           | 0      | true     | 0           | ✅ No weights  |
+	 * | 1 Weighted (50) + 1 Yes/No        | 0      | false    | 50          | ❌ Error       |
+	 * | 1 Weighted (100) + 1 Yes/No       | 0      | false    | 100         | ✅ Valid       |
+	 * | 1 Weighted (30) + 1 Free + 1 Y/N  | 1      | false    | 30          | ✅ Rule waived |
+	 *
+	 * @see Angular: submit-survey-form.component.ts#L206
 	 */
 	const validateCategoryWeightedQuestionsSum = (category: ISurveyCategoryWithCriteria): boolean => {
 		const criteria = category.criteria || [];
