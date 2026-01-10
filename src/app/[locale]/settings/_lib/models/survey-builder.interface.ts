@@ -175,6 +175,7 @@ export interface IUseSurveyBuilderListPreviewReturn {
 	} | null;
 	layoutContent?: string;
 	handlePrint: () => void;
+	contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export interface IUseSurveyBuilderListPreviewWithLayoutParams {
@@ -278,6 +279,7 @@ export interface ISurveyBuilderListPreviewModalProps {
 	surveyName: string;
 	layoutContent?: string;
 	onPrint: () => void;
+	contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export interface ISurveyBuilderListPreviewProps {
@@ -289,6 +291,7 @@ export interface ISurveyBuilderListPreviewProps {
 
 export interface ISurveyBuilderListPreviewWithLayoutProps extends ISurveyBuilderListPreviewProps {
 	layoutContent: string;
+	contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export interface ISurveyBuilderListPreviewMarkingCriteriaHeaderProps {

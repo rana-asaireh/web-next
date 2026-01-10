@@ -6,7 +6,7 @@ import {
 	ISurveyCategoryPayload,
 	ISurveyPayload
 } from '../models/survey-builder.interface';
-import {CRITERIA_TYPES, PRINT_CSS_CLASSES} from '../constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '../constants/survey-builder-list.constant';
 
 /**
  * Normalizes a category or criteria name for comparison.
@@ -195,47 +195,4 @@ export const splitTemplateOnContent = (template: string): {beforeContent: string
 		beforeContent: parts[0] || '',
 		afterContent: parts[1] || ''
 	};
-};
-
-/**
- * Prints only the specified element content.
- * Temporarily hides all other page content during printing.
- *
- * @param elementId - The ID of the element to print
- * @see Angular: master-web/src/app/shared/utilities/print.ts
- */
-export const printSurveyContent = (elementId: string): void => {
-	const element = document.getElementById(elementId);
-
-	if (!element) {
-		window.print();
-
-		return;
-	}
-
-	const clonedContent = element.cloneNode(true) as HTMLElement;
-	const originalBodyClass = document.body.className;
-	const bodyChildren = document.querySelectorAll('body > *');
-
-	// Hide all body children
-	bodyChildren.forEach((child) => {
-		child.classList.add(PRINT_CSS_CLASSES.HIDE_ON_PRINT);
-	});
-
-	// Create print container and append cloned content
-	const printContainer = document.createElement('div');
-	printContainer.className = PRINT_CSS_CLASSES.PRINT_ONLY;
-	printContainer.appendChild(clonedContent);
-	document.body.appendChild(printContainer);
-	document.body.className = 'bg-white';
-
-	// Print
-	window.print();
-
-	// Cleanup: restore original state
-	document.body.className = originalBodyClass;
-	printContainer.remove();
-	bodyChildren.forEach((child) => {
-		child.classList.remove(PRINT_CSS_CLASSES.HIDE_ON_PRINT);
-	});
 };

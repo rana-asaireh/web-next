@@ -9,11 +9,6 @@ export const CRITERIA_TYPES = {
 	FREE_QUESTION: 'free_question'
 } as const;
 
-export const PRINT_CSS_CLASSES = {
-	HIDE_ON_PRINT: 'hide-on-print',
-	PRINT_ONLY: 'print-only'
-} as const;
-
 export const SURVEY_BUILDER_LIST_PREVIEW_CRITERION_RENDERERS: Record<
 	string,
 	React.FC<ISurveyBuilderListPreviewCriterionProps>

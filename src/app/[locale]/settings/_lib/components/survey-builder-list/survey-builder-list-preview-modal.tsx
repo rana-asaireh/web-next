@@ -1,10 +1,10 @@
 import React from 'react';
+import {Stack} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
 import {ISurveyBuilderListPreviewModalProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListPreview} from './survey-builder-list-preview';
 import {SurveyBuilderListPreviewWithLayout} from './survey-builder-list-preview-with-layout';
-import '@settings/_lib/styles/survey-builder-list-print.css';
 
 export const SurveyBuilderListPreviewModal = ({
 	opened,
@@ -14,7 +14,8 @@ export const SurveyBuilderListPreviewModal = ({
 	surveyName,
 	layoutContent,
 	onPrint,
-	onClose
+	onClose,
+	contentRef
 }: ISurveyBuilderListPreviewModalProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const previewProps = {
@@ -40,9 +41,15 @@ export const SurveyBuilderListPreviewModal = ({
 			}}
 		>
 			{layoutContent ? (
-				<SurveyBuilderListPreviewWithLayout layoutContent={layoutContent} {...previewProps} />
+				<SurveyBuilderListPreviewWithLayout
+					layoutContent={layoutContent}
+					contentRef={contentRef}
+					{...previewProps}
+				/>
 			) : (
-				<SurveyBuilderListPreview {...previewProps} />
+				<Stack ref={contentRef}>
+					<SurveyBuilderListPreview {...previewProps} />
+				</Stack>
 			)}
 		</KbModal>
 	);

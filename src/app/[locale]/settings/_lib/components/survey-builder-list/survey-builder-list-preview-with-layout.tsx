@@ -1,5 +1,6 @@
 import React from 'react';
-import {Box, Stack} from '@mantine/core';
+import {Stack} from '@mantine/core';
+import {KbSafeHtml} from '@bloovo/web-core/ui';
 import {ISurveyBuilderListPreviewWithLayoutProps} from '@settings/_lib/models/survey-builder.interface';
 import {useSurveyBuilderListPreviewWithLayout} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-preview-with-layout';
 import {SurveyBuilderListPreview} from './survey-builder-list-preview';
@@ -13,6 +14,8 @@ import {SurveyBuilderListPreview} from './survey-builder-list-preview';
  * - ${company_name} - Company name from website settings
  * - ${logo} - Logo image element
  *
+ * Uses KbSafeHtml from web-core for XSS-safe HTML rendering with Shadow DOM isolation.
+ *
  * @see Angular: survey-layout-preview.component.ts
  */
 export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPreviewWithLayoutProps> = ({
@@ -20,16 +23,17 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPrev
 	categories,
 	markingCriteria,
 	recommendationOptions,
-	surveyName
+	surveyName,
+	contentRef
 }) => {
 	const {layoutHeader, layoutFooter} = useSurveyBuilderListPreviewWithLayout({
 		layoutContent
 	});
 
 	return (
-		<Stack gap="md" id="survey-preview-content">
+		<Stack gap="md" ref={contentRef}>
 			{/* Layout header - content before survey form */}
-			{layoutHeader && <Box dangerouslySetInnerHTML={{__html: layoutHeader}} />}
+			{layoutHeader && <KbSafeHtml html={layoutHeader} />}
 
 			{/* Survey Form */}
 			<SurveyBuilderListPreview
@@ -40,7 +44,7 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPrev
 			/>
 
 			{/* Layout footer - content after survey form */}
-			{layoutFooter && <Box dangerouslySetInnerHTML={{__html: layoutFooter}} />}
+			{layoutFooter && <KbSafeHtml html={layoutFooter} />}
 		</Stack>
 	);
 };

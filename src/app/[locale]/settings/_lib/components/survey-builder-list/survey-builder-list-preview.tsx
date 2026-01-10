@@ -18,7 +18,7 @@ export const SurveyBuilderListPreview: React.FC<ISurveyBuilderListPreviewProps> 
 	surveyName
 }) => {
 	return (
-		<Stack gap="lg" id="survey-preview-content">
+		<Stack gap="lg">
 			{/* Survey Name */}
 			{surveyName && (
 				<Title order={3} ta="center">
