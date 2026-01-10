@@ -15,7 +15,7 @@ import {
 	IUseSurveyBuilderListFormReturn
 } from '@settings/_lib/models/survey-builder.interface';
 import {checkCategoryExistsByObject, prepareSurveyPayload} from '@settings/_lib/utils/survey-builder-list.utils';
-import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder.constant';
 import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
 import {useSurveyBuilderListActions} from './use-survey-builder-list-actions';

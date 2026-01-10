@@ -1,6 +1,6 @@
 import React from 'react';
 import {ISurveyBuilderListPreviewCriterionProps} from '@settings/_lib/models/survey-builder.interface';
-import {SURVEY_BUILDER_LIST_PREVIEW_CRITERION_RENDERERS} from '@settings/_lib/constants/survey-builder-list.constant';
+import {SURVEY_BUILDER_LIST_PREVIEW_CRITERION_RENDERERS} from '@settings/_lib/constants/survey-builder.constant';
 
 /**
  * Displays a single criterion based on its type using strategy pattern.

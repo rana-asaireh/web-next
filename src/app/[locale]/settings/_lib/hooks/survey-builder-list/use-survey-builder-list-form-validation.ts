@@ -7,7 +7,7 @@ import {
 	ISurveyRecommendationOption
 } from '@settings/_lib/models/survey-builder.interface';
 import {hasDuplicates, countFreeQuestions, normalizeCategoryName} from '@settings/_lib/utils/survey-builder-list.utils';
-import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder.constant';
 import {useTranslations} from 'next-intl';
 
 /**

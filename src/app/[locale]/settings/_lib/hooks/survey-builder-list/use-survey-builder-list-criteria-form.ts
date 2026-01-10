@@ -3,7 +3,7 @@ import {
 	IUseSurveyBuilderListCriteriaFormParams,
 	IUseSurveyBuilderListCriteriaFormReturn
 } from '@settings/_lib/models/survey-builder.interface';
-import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder.constant';
 import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 export const useSurveyBuilderListCriteriaForm = ({

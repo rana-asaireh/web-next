@@ -6,7 +6,7 @@ import {
 	ISurveyCategoryPayload,
 	ISurveyPayload
 } from '../models/survey-builder.interface';
-import {CRITERIA_TYPES} from '../constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '../constants/survey-builder.constant';
 
 /**
  * Normalizes a category or criteria name for comparison.

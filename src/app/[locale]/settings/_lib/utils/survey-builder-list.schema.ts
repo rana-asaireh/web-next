@@ -4,7 +4,7 @@ import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/model
 import {ISurveyCategory} from '@settings/_lib/models/survey-builder.interface';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.constant';
+import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder.constant';
 
 export const getSurveyBuilderNameSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
