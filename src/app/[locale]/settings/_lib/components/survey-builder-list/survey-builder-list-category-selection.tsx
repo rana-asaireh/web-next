@@ -6,9 +6,9 @@ import classes from './styles/survey-builder-list-category-selection.module.css'
 import {IconPlus} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
 import {SurveyBuilderListAddCategoryModal} from './survey-builder-list-add-category-modal';
-import {ISurveyBuilderListCategorySelectionProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderCategorySectionProps} from '@settings/_lib/models/survey-builder.interface';
 
-export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderListCategorySelectionProps> = ({
+export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderCategorySectionProps> = ({
 	categorySelectionSchema,
 	addCategory,
 	onCategoryChange

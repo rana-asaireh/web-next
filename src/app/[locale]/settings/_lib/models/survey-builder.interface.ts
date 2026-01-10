@@ -115,11 +115,11 @@ export interface IUseSurveyBuilderListFormReturn {
 	form: UseFormReturn<ISurvey>;
 	formCategories: ISurveyCategory[];
 	isSubmitting: boolean;
+	categoriesFields: FieldArrayWithId<ISurvey, 'categories', 'id'>[];
+	categorySelectionSchema: InputSchema;
 	addCategory: (category: ISurveyCategory) => boolean;
 	onSubmit: (data: ISurvey) => Promise<void>;
-	categorySelectionSchema: InputSchema;
 	onCategoryChange: () => void;
-	categoriesFields: FieldArrayWithId<ISurvey, 'categories', 'id'>[];
 	removeCategory: (categoryId: string) => void;
 }
 
@@ -187,14 +187,12 @@ export interface ISurveyBuilderListDeleteModalProps {
 
 export interface ISurveyCategoryFormProps {
 	formCategories: ISurveyCategory[];
-	addCategory: (category: ISurveyCategory) => boolean;
 	categorySelectionSchema: InputSchema;
+	addCategory: (category: ISurveyCategory) => boolean;
 	onCategoryChange: () => void;
 }
 
-export type ISurveyBuilderListCategorySelectionProps = Omit<ISurveyCategoryFormProps, 'formCategories'>;
-
-export type ISurveyBuilderListBasicDetailsSectionProps = Omit<ISurveyCategoryFormProps, 'formCategories'>;
+export type ISurveyBuilderCategorySectionProps = Omit<ISurveyCategoryFormProps, 'formCategories'>;
 
 export interface ISurveyBuilderListCategoryCardProps {
 	categoryIndex: number;

@@ -5,9 +5,9 @@ import {getSurveyBuilderNameSchema} from '@settings/_lib/utils/survey-builder-li
 import {Grid, GridCol} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SurveyBuilderListCategorySelection} from './survey-builder-list-category-selection';
-import {ISurveyBuilderListBasicDetailsSectionProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyBuilderCategorySectionProps} from '@settings/_lib/models/survey-builder.interface';
 
-export const SurveyBuilderListBasicDetailsSection: React.FC<ISurveyBuilderListBasicDetailsSectionProps> = ({
+export const SurveyBuilderListBasicDetailsSection: React.FC<ISurveyBuilderCategorySectionProps> = ({
 	categorySelectionSchema,
 	addCategory,
 	onCategoryChange

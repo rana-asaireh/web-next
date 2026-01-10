@@ -28,25 +28,20 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPrev
 	const {settings} = useWebsiteSettings();
 	const templateVariables = {
 		company_name: settings?.company_name || '',
-		logo: <KbLogo />
+		logo: <KbLogo />,
+		content: (
+			<SurveyBuilderListPreview
+				categories={categories}
+				markingCriteria={markingCriteria}
+				recommendationOptions={recommendationOptions}
+				surveyName={surveyName}
+			/>
+		)
 	};
 
 	return (
 		<Box ref={contentRef}>
-			<KbDynamicHtml
-				template={layoutContent}
-				variables={{
-					...templateVariables,
-					content: (
-						<SurveyBuilderListPreview
-							categories={categories}
-							markingCriteria={markingCriteria}
-							recommendationOptions={recommendationOptions}
-							surveyName={surveyName}
-						/>
-					)
-				}}
-			/>
+			<KbDynamicHtml template={layoutContent} variables={templateVariables} />
 		</Box>
 	);
 };
