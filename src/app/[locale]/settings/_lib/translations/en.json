@@ -1511,6 +1511,7 @@
 		"rating_scale": "Rating Scale",
 		"question": "Question",
 		"comments": "Comments",
+		"enter_question_name": "Enter question name",
 		"general_comments_justification":"General Comments(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
 		"layout_survey_layout_modal_title":"Survey Form",
 		"field_required": "Required Field"

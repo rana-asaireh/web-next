@@ -1,10 +1,13 @@
 import React from 'react';
-import {Card, Table, Text} from '@mantine/core';
+import {Badge, Box, Group, Text, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ISurveyBuilderListPreviewMarkingCriteriaHeaderProps} from '@settings/_lib/models/survey-builder.interface';
 
 /**
- * Displays the marking criteria header with scale values.
+ * Displays the rating scale header with marking criteria as badges.
+ * Matches Angular's standard-survey-form-head component design.
+ *
+ * @see Angular: standard-survey-form-head.component.html
  */
 export const SurveyBuilderListPreviewMarkingCriteriaHeader: React.FC<
 	ISurveyBuilderListPreviewMarkingCriteriaHeaderProps
@@ -12,26 +15,33 @@ export const SurveyBuilderListPreviewMarkingCriteriaHeader: React.FC<
 	const t = useTranslations('survey_builder');
 
 	return (
-		<Card withBorder p="md">
-			<Text fw={600} mb="sm">
-				{t('marking_criteria')}
-			</Text>
-			<Table striped highlightOnHover withTableBorder withColumnBorders>
-				<Table.Thead>
-					<Table.Tr>
-						<Table.Th>{t('criteria_name')}</Table.Th>
-						<Table.Th ta="center">{t('value')}</Table.Th>
-					</Table.Tr>
-				</Table.Thead>
-				<Table.Tbody>
-					{markingCriteria.map((criterion, index) => (
-						<Table.Tr key={index}>
-							<Table.Td>{criterion.name}</Table.Td>
-							<Table.Td ta="center">{criterion.value}</Table.Td>
-						</Table.Tr>
-					))}
-				</Table.Tbody>
-			</Table>
-		</Card>
+		<Box ta="center">
+			{/* Rating Scale Title */}
+			<Title order={4} mb="md">
+				{t('rating_scale')}
+			</Title>
+
+			{/* Marking Criteria Badges - horizontal row like Angular */}
+			<Group justify="center" gap="sm">
+				{markingCriteria.map((criterion, index) => (
+					<Badge
+						key={index}
+						size="lg"
+						radius="md"
+						variant="filled"
+						style={{
+							flex: 1,
+							maxWidth: '150px',
+							padding: '12px 16px',
+							opacity: 0.85
+						}}
+					>
+						<Text size="sm" fw={500} c="white">
+							{criterion.name}
+						</Text>
+					</Badge>
+				))}
+			</Group>
+		</Box>
 	);
 };

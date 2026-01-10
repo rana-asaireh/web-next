@@ -21,10 +21,10 @@ const SurveyBuilderListPreviewButton: React.FC<ISurveyBuilderListPreviewButtonPr
 		canShowPreview,
 		previewData,
 		layoutContent,
+		contentRef,
 		openPreviewModal,
 		closePreviewModal,
-		handlePrint,
-		contentRef
+		handlePrint
 	} = useSurveyBuilderListPreview();
 	const {categories, markingCriteria, recommendationOptions, surveyName} = previewData || {};
 

@@ -172,15 +172,6 @@ export interface IUseSurveyBuilderListPreviewReturn {
 	contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
-export interface IUseSurveyBuilderListPreviewWithLayoutParams {
-	layoutContent: string;
-}
-
-export interface IUseSurveyBuilderListPreviewWithLayoutReturn {
-	layoutHeader: string;
-	layoutFooter: string;
-}
-
 export interface ISurveyBuilderListAddCategoryModalProps {
 	opened: boolean;
 	onClose: () => void;
@@ -287,6 +278,7 @@ export interface ISurveyBuilderListPreviewCategoryProps {
 export interface ISurveyBuilderListPreviewCriterionProps {
 	criterion: ICategoryCriteria;
 	markingCriteria: ISurveyMarkingCriteria[];
+	questionIndex?: number;
 }
 
 export interface ISurveyBuilderListPreviewRecommendationOptionsProps {

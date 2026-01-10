@@ -164,35 +164,3 @@ export const prepareSurveyPayload = (formData: ISurvey): ISurveyPayload => {
 		recommendation_options: formData.recommendation_options || []
 	};
 };
-
-/**
- * Replaces template variables in a layout template string.
- * Variables are in the format ${variable_name}.
- *
- * @param template - The HTML template string
- * @param variables - Object with variable names as keys and replacement values
- * @returns The processed template with variables replaced
- */
-export const replaceTemplateVariables = (template: string, variables: Record<string, string>): string => {
-	return Object.entries(variables).reduce(
-		(result, [key, value]) => result.replace(new RegExp(`\\$\\{${key}\\}`, 'g'), value),
-		template
-	);
-};
-
-/**
- * Splits a layout template on the ${content} placeholder.
- * Returns the parts before and after the content placeholder.
- *
- * @param template - The HTML template string
- * @returns Object with beforeContent and afterContent parts
- */
-export const splitTemplateOnContent = (template: string): {beforeContent: string; afterContent: string} => {
-	const contentPlaceholder = '${content}';
-	const parts = template.split(contentPlaceholder);
-
-	return {
-		beforeContent: parts[0] || '',
-		afterContent: parts[1] || ''
-	};
-};

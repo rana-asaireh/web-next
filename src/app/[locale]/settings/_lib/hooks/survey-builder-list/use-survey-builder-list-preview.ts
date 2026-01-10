@@ -1,4 +1,4 @@
-import {useCallback, useRef} from 'react';
+import {useRef} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {useDisclosure} from '@mantine/hooks';
 import {printDomElement} from '@bloovo/web-core/utils';
@@ -52,21 +52,21 @@ export const useSurveyBuilderListPreview = (): IUseSurveyBuilderListPreviewRetur
 		}
 	};
 
-	const handlePrint = useCallback(() => {
+	const handlePrint = () => {
 		printDomElement({
 			element: contentRef.current,
 			bodyPrintClassName: 'bg-white'
 		});
-	}, []);
+	};
 
 	return {
 		isPreviewModalOpen,
 		canShowPreview,
 		previewData,
 		layoutContent,
+		contentRef,
 		openPreviewModal,
 		closePreviewModal,
-		handlePrint,
-		contentRef
+		handlePrint
 	};
 };

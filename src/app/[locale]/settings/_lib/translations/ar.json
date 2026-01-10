@@ -1517,6 +1517,7 @@
 		"rating_scale": "مقياس التصنيف",
 		"question": "السؤال",
 		"comments": "تعليقات",
+		"enter_question_name": "أدخل اسم السؤال",
 		"general_comments_justification":"التعليقات العامة(سبب القبول أو الرفض)",
 		"layout_survey_layout_modal_title":"نموذج الاستبانة",
 		"field_required":"حقل إجباري"

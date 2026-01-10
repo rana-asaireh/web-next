@@ -1,5 +1,5 @@
 import React from 'react';
-import {Card, Divider, Group, Stack, Text} from '@mantine/core';
+import {Box, Card, Divider, Group, Stack, Text, Textarea} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {ISurveyBuilderListPreviewCategoryProps} from '@settings/_lib/models/survey-builder.interface';
@@ -8,6 +8,9 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 /**
  * Displays a single category with its criteria.
+ * Includes category-level comments section matching Angular implementation.
+ *
+ * @see Angular: standard-survey-form-category.component.html
  */
 export const SurveyBuilderListPreviewCategory: React.FC<ISurveyBuilderListPreviewCategoryProps> = ({
 	category,
@@ -35,14 +38,23 @@ export const SurveyBuilderListPreviewCategory: React.FC<ISurveyBuilderListPrevie
 			</Group>
 			<Divider mb="md" />
 			<Stack gap="md">
-				{category?.criteria?.map((criterion) => (
+				{category?.criteria?.map((criterion, index) => (
 					<SurveyBuilderListPreviewCriterion
 						key={criterion._id}
 						criterion={criterion}
 						markingCriteria={markingCriteria}
+						questionIndex={index}
 					/>
 				))}
 			</Stack>
+
+			{/* Category Comments - matches Angular standard-survey-form-category */}
+			<Box mt="md">
+				<Text fw={600} size="sm" mb="xs">
+					{t('comments')}
+				</Text>
+				<Textarea placeholder={t('enter_comments')} disabled minRows={4} />
+			</Box>
 		</Card>
 	);
 };
