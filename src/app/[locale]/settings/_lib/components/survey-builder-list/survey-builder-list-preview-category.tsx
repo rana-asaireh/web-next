@@ -3,7 +3,7 @@ import {Box, Card, Divider, Group, Stack, Text, Textarea} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {ISurveyBuilderListPreviewCategoryProps} from '@settings/_lib/models/survey-builder.interface';
-import {SurveyBuilderListPreviewCriterion} from './survey-builder-list-preview-criterion';
+import {SurveyBuilderListPreviewCriterionRenderer} from './survey-builder-list-preview-criterion-renderer';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 /**
@@ -39,7 +39,7 @@ export const SurveyBuilderListPreviewCategory: React.FC<ISurveyBuilderListPrevie
 			<Divider mb="md" />
 			<Stack gap="md">
 				{category?.criteria?.map((criterion, index) => (
-					<SurveyBuilderListPreviewCriterion
+					<SurveyBuilderListPreviewCriterionRenderer
 						key={criterion._id}
 						criterion={criterion}
 						markingCriteria={markingCriteria}

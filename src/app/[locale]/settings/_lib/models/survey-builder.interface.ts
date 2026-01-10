@@ -185,10 +185,6 @@ export interface ISurveyBuilderListDeleteModalProps {
 	onConfirm: () => void;
 }
 
-export interface ISurveyBuilderListCategoryCriteriaSectionProps {
-	categoryKey: string;
-}
-
 export interface ISurveyCategoryFormProps {
 	formCategories: ISurveyCategory[];
 	addCategory: (category: ISurveyCategory) => boolean;
@@ -233,10 +229,6 @@ export interface ISurveyBuilderListSelectedCategoriesProps {
 	removeCategory: (categoryId: string) => void;
 }
 
-export interface ISurveyBuilderListHeaderActionsProps {
-	handleCreate: () => void;
-}
-
 export interface ISurveyBuilderListFormProps {
 	surveyData?: ISurvey;
 	categories: ISurveyCategory[];
@@ -266,10 +258,6 @@ export interface ISurveyBuilderListPreviewWithLayoutProps extends ISurveyBuilder
 	contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
-export interface ISurveyBuilderListPreviewMarkingCriteriaHeaderProps {
-	markingCriteria: ISurveyMarkingCriteria[];
-}
-
 export interface ISurveyBuilderListPreviewCategoryProps {
 	category: ISurveyCategoryWithCriteria;
 	markingCriteria: ISurveyMarkingCriteria[];
@@ -279,12 +267,4 @@ export interface ISurveyBuilderListPreviewCriterionProps {
 	criterion: ICategoryCriteria;
 	markingCriteria: ISurveyMarkingCriteria[];
 	questionIndex?: number;
-}
-
-export interface ISurveyBuilderListPreviewRecommendationOptionsProps {
-	recommendationOptions: ISurveyRecommendationOption[];
-}
-
-export interface ISurveyBuilderListPreviewButtonProps {
-	isSubmitting: boolean;
 }

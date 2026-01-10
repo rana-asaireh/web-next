@@ -1,10 +1,10 @@
 import React from 'react';
-import {Stack, Title} from '@mantine/core';
+import {Card, Group, Radio, Stack, Text, Textarea, Title} from '@mantine/core';
+import {useTranslations} from 'next-intl';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {ISurveyBuilderListPreviewProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListPreviewMarkingCriteriaHeader} from './survey-builder-list-preview-marking-criteria-header';
 import {SurveyBuilderListPreviewCategory} from './survey-builder-list-preview-category';
-import {SurveyBuilderListPreviewGeneralComments} from './survey-builder-list-preview-general-comments';
-import {SurveyBuilderListPreviewRecommendationOptions} from './survey-builder-list-preview-recommendation-options';
 
 /**
  * Preview content component for survey builder.
@@ -17,6 +17,8 @@ export const SurveyBuilderListPreview: React.FC<ISurveyBuilderListPreviewProps> 
 	recommendationOptions,
 	surveyName
 }) => {
+	const t = useTranslations('survey_builder');
+
 	return (
 		<Stack gap="lg">
 			{/* Survey Name */}
@@ -40,12 +42,36 @@ export const SurveyBuilderListPreview: React.FC<ISurveyBuilderListPreviewProps> 
 				/>
 			))}
 
-			{/* General Comments */}
-			<SurveyBuilderListPreviewGeneralComments />
+			{/* General Comments - Inlined */}
+			<Card withBorder p="md">
+				<Group gap="xs" mb="xs">
+					<Text fw={600}>{t('general_comments')}</Text>
+					<Text size="sm" c={LAYOUT_COLORS.SUB_HEADING}>
+						{t('justification')}
+					</Text>
+				</Group>
+				<Textarea placeholder={t('enter_comments')} disabled minRows={4} />
+			</Card>
 
-			{/* Recommendation Options */}
+			{/* Recommendation Options - Inlined */}
 			{!!recommendationOptions?.length && (
-				<SurveyBuilderListPreviewRecommendationOptions recommendationOptions={recommendationOptions} />
+				<Card withBorder p="md">
+					<Text fw={600} mb="sm">
+						{t('recommendation')}
+					</Text>
+					<Radio.Group>
+						<Stack gap="sm">
+							{recommendationOptions.map((option, index) => (
+								<Radio
+									key={`${index}-${option.name}`}
+									value={option.name}
+									label={option.name}
+									disabled
+								/>
+							))}
+						</Stack>
+					</Radio.Group>
+				</Card>
 			)}
 		</Stack>
 	);

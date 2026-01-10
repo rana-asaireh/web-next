@@ -4,12 +4,9 @@ import {useTranslations} from 'next-intl';
 import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-category-criteria-form';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
-import {ISurveyBuilderListCategoryCriteriaSectionProps} from '@settings/_lib/models/survey-builder.interface';
 import {useFieldArray} from 'react-hook-form';
 
-const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCategoryCriteriaSectionProps> = ({
-	categoryKey
-}) => {
+const SurveyBuilderListCategoryCriteriasSection: React.FC<{categoryKey: string}> = ({categoryKey}) => {
 	const t = useTranslations('survey_builder');
 	const {
 		fields: criteriaFields,

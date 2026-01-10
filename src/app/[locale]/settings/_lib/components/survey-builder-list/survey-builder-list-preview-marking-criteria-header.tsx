@@ -1,7 +1,7 @@
 import React from 'react';
 import {Badge, Box, Group, Text, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {ISurveyBuilderListPreviewMarkingCriteriaHeaderProps} from '@settings/_lib/models/survey-builder.interface';
+import {ISurveyMarkingCriteria} from '@settings/_lib/models/survey-builder.interface';
 
 /**
  * Displays the rating scale header with marking criteria as badges.
@@ -9,9 +9,9 @@ import {ISurveyBuilderListPreviewMarkingCriteriaHeaderProps} from '@settings/_li
  *
  * @see Angular: standard-survey-form-head.component.html
  */
-export const SurveyBuilderListPreviewMarkingCriteriaHeader: React.FC<
-	ISurveyBuilderListPreviewMarkingCriteriaHeaderProps
-> = ({markingCriteria}) => {
+export const SurveyBuilderListPreviewMarkingCriteriaHeader: React.FC<{markingCriteria: ISurveyMarkingCriteria[]}> = ({
+	markingCriteria
+}) => {
 	const t = useTranslations('survey_builder');
 
 	return (
