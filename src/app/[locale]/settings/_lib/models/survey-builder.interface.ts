@@ -118,7 +118,7 @@ export interface IUseSurveyBuilderListFormReturn {
 	addCategory: (category: ISurveyCategory) => boolean;
 	onSubmit: (data: ISurvey) => Promise<void>;
 	categorySelectionSchema: InputSchema;
-	onCategoryChange: ({inputName}: {inputName: string}) => void;
+	onCategoryChange: () => void;
 	categoriesFields: FieldArrayWithId<ISurvey, 'categories', 'id'>[];
 	removeCategory: (categoryId: string) => void;
 }
@@ -149,12 +149,6 @@ export interface IUseSurveyBuilderListCriteriaFormReturn {
 	showNameField: boolean;
 	showWeightField: boolean;
 	fieldNames: ICriteriaFieldNames;
-}
-
-export interface IUseSurveyBuilderListCategoryCriteriaSectionReturn {
-	criteriaFields: FieldArrayWithId[];
-	handleAddCriteria: () => void;
-	handleRemoveCriteria: (criteriaIndex: number) => void;
 }
 
 export interface IUseSurveyBuilderListSchemasReturn {
@@ -208,7 +202,7 @@ export interface ISurveyCategoryFormProps {
 	formCategories: ISurveyCategory[];
 	addCategory: (category: ISurveyCategory) => boolean;
 	categorySelectionSchema: InputSchema;
-	onCategoryChange: ({inputName}: {inputName: string}) => void;
+	onCategoryChange: () => void;
 }
 
 export type ISurveyBuilderListCategorySelectionProps = Omit<ISurveyCategoryFormProps, 'formCategories'>;
@@ -218,20 +212,7 @@ export type ISurveyBuilderListBasicDetailsSectionProps = Omit<ISurveyCategoryFor
 export interface ISurveyBuilderListCategoryCardProps {
 	categoryIndex: number;
 	category: ISurveyCategory;
-	onRemove: (categoryId: string) => void;
-}
-
-export interface IUseSurveyBuilderListCategoryCardParams {
-	category: ISurveyCategory;
-	onRemove: (categoryId: string) => void;
-}
-
-export interface IUseSurveyBuilderListCategoryCardReturn {
-	categoryName: string;
-	opened: boolean;
-	open: () => void;
-	close: () => void;
-	handleRemove: () => void;
+	onRemove: (categoryName: string) => void;
 }
 
 export interface ISurveyBuilderListCategoryCriteriaFormProps {

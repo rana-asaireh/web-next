@@ -8,10 +8,6 @@ import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-buil
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
 import {useTranslations} from 'next-intl';
 
-/**
- * Parent form that renders criteria fields.
- * No hook needed here - each child manages its own visibility and layout.
- */
 export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListCategoryCriteriaFormProps> = ({
 	categoryKey,
 	criteriaIndex,

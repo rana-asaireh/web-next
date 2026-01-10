@@ -4,15 +4,28 @@ import {useTranslations} from 'next-intl';
 import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-category-criteria-form';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
-import {useSurveyBuilderListCategoryCriteriasSection} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-criterias-section';
 import {ISurveyBuilderListCategoryCriteriaSectionProps} from '@settings/_lib/models/survey-builder.interface';
+import {useFieldArray} from 'react-hook-form';
 
 const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCategoryCriteriaSectionProps> = ({
 	categoryKey
 }) => {
 	const t = useTranslations('survey_builder');
-	const {criteriaFields, handleAddCriteria, handleRemoveCriteria} =
-		useSurveyBuilderListCategoryCriteriasSection(categoryKey);
+	const {
+		fields: criteriaFields,
+		append: appendCriteria,
+		remove: removeCriteria
+	} = useFieldArray({
+		name: `${categoryKey}.criteria`
+	});
+
+	const handleAddCriteria = () => {
+		appendCriteria({
+			display_name: '',
+			weight: '',
+			type: 'weighted_question'
+		});
+	};
 
 	return (
 		<>
@@ -28,7 +41,7 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<ISurveyBuilderListCate
 								categoryKey={categoryKey}
 								criteriaIndex={criteriaIndex}
 								canRemove={criteriaFields.length > 1}
-								onRemove={handleRemoveCriteria}
+								onRemove={() => removeCriteria(criteriaIndex)}
 								removeIndex={criteriaIndex}
 							/>
 						</Fragment>

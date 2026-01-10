@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import {FieldValues, useFieldArray} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
@@ -19,7 +19,7 @@ import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder-list.const
 import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
 import {useSurveyBuilderListActions} from './use-survey-builder-list-actions';
-import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 /**
  * Main form hook for the Survey Builder feature.
@@ -48,6 +48,7 @@ export const useSurveyBuilderListForm = ({
 	const [formCategories, setFormCategories] = useState<ISurveyCategory[]>(categories);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {surveyBuilderActions} = useSurveyBuilderListActions();
+	const prevSelectedCategoryIdsRef = useRef<string[]>(surveyData?.selectedCategories || []);
 	const {inputSchemaForValidation, categorySelectionSchema} = useSurveyBuilderListSchemas(formCategories);
 	const form = useZodForm<ISurvey>({
 		inputSchema: inputSchemaForValidation,
@@ -86,72 +87,68 @@ export const useSurveyBuilderListForm = ({
 		name: 'categories'
 	});
 
-	/**
-	 * Handles category checkbox change events.
-	 * Directly manages the categories field array instead of using useWatch + useEffect.
-	 * This is a simpler pattern inspired by the Angular implementation.
-	 */
-	const onCategoryChange = () => {
-		const selectedIds = form.getValues('selectedCategories') || [];
-		const currentCategoryIds = categoriesFields.map((field) => field._id);
-
-		// Find newly selected categories (in selectedIds but not in field array)
-		const newlySelectedIds = selectedIds.filter((id: string) => !currentCategoryIds.includes(id));
-
-		// Find deselected categories (in field array but not in selectedIds)
-		const deselectedIds = currentCategoryIds.filter((id) => !selectedIds.includes(id));
-
-		// Add newly selected categories
-		newlySelectedIds.forEach((categoryId: string) => {
-			const category = formCategories.find((cat) => cat._id === categoryId);
-			if (category) {
-				append({
-					_id: category._id,
-					name: category.name,
-					translations: category.translations,
-					criteria: [
-						{
-							_id: '',
-							display_name: '',
-							weight: undefined,
-							type: CRITERIA_TYPES.WEIGHTED_QUESTION
-						}
-					],
-					weight: undefined,
-					number_of_free_questions: undefined
-				});
-			}
-		});
-
-		// Remove deselected categories (in reverse to maintain indices)
-		const indicesToRemove = categoriesFields
-			.map((field, index) => (deselectedIds.includes(field._id) ? index : -1))
-			.filter((index) => index !== -1)
-			.reverse();
-		indicesToRemove.forEach((index) => remove(index));
-	};
-
-	/**
-	 * Removes a category from both the field array and selectedCategories.
-	 * Also updates the selectedCategories checkbox state to stay in sync.
-	 */
-	const removeCategory = (categoryId: string): void => {
-		// Remove from field array
+	const removeItemFromFieldArray = (categoryId: string): boolean => {
 		const indexToRemove = categoriesFields.findIndex((field) => field._id === categoryId);
 		if (indexToRemove !== -1) {
 			remove(indexToRemove);
+
+			return true;
 		}
 
-		// Also update selectedCategories to keep checkbox in sync
-		const currentSelectedIds = form.getValues('selectedCategories') || [];
-		const updatedSelectedIds = currentSelectedIds.filter((id) => id !== categoryId);
-		form.setValue('selectedCategories', updatedSelectedIds);
+		return false;
 	};
 
-	/**
-	 * Submits the survey to the API (create or update).
-	 * Uses surveyBuilderActions from the actions hook for API calls.
-	 */
+	const onCategoryChange = () => {
+		const prev = prevSelectedCategoryIdsRef.current;
+		const current = form.getValues('selectedCategories') || [];
+		const isAdd = current.length > prev.length;
+
+		if (isAdd) {
+			// last item in Array is the added one
+			const addedId = current[current.length - 1]; // last one
+			// find add category object by _id
+			const category = formCategories.find((cat) => cat._id === addedId);
+			if (!category) return;
+
+			append({
+				_id: category._id,
+				name: category.name,
+				translations: category.translations,
+				criteria: [
+					{
+						_id: '',
+						display_name: '',
+						weight: undefined,
+						type: CRITERIA_TYPES.WEIGHTED_QUESTION
+					}
+				],
+				weight: undefined,
+				number_of_free_questions: undefined
+			});
+		} else {
+			const removedId = prev.find((id) => !current.includes(id));
+			if (!removedId) return;
+
+			removeItemFromFieldArray(removedId);
+		}
+
+		prevSelectedCategoryIdsRef.current = current;
+	};
+
+	const removeCategory = (categoryId: string): void => {
+		removeItemFromFieldArray(categoryId);
+
+		// Find matching checkbox ID in formCategories (uses synthetic IDs like "category-1-General")
+		const matchedCategory = formCategories.find((cat) => cat._id === categoryId);
+		if (matchedCategory) {
+			const currentSelectedIds = form.getValues('selectedCategories') || [];
+			const updatedSelectedIds = currentSelectedIds.filter((id) => id !== matchedCategory._id);
+			form.setValue('selectedCategories', updatedSelectedIds);
+			// Keep ref in sync to prevent stale state when toggling checkboxes
+			prevSelectedCategoryIdsRef.current = updatedSelectedIds;
+		}
+	};
+
 	const submitSurvey = async (data: ISurvey): Promise<void> => {
 		// Transform payload to match backend expectations
 		const payload = prepareSurveyPayload(data);
@@ -171,16 +168,15 @@ export const useSurveyBuilderListForm = ({
 	 * Handles post-submission success actions.
 	 */
 	const handleSubmitSuccess = async (): Promise<void> => {
-		// Revalidate cache
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS]
+			keysToRevalidate: [
+				SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS,
+				...(surveyData?._id ? [SURVEY_BUILDER_API_LINKS.GET_SURVEY_BY_ID(surveyData._id)] : [])
+			]
 		});
-
-		// Show success message
 		const messageKey = isEditMode ? 'survey_updated_successfully' : 'survey_created_successfully';
 		showSuccessToast({message: t(messageKey)});
 
-		// Navigate to list only when creating (not updating)
 		if (!isEditMode) {
 			redirectToPreviousRoute({defaultRoute: SETTINGS_SURVEY_BUILDER_ROUTES.LIST});
 		}
@@ -194,10 +190,7 @@ export const useSurveyBuilderListForm = ({
 
 		setIsSubmitting(true);
 		try {
-			// Step 2: Submit to API
 			await submitSurvey(data as ISurvey);
-
-			// Step 3: Revalidate cache and show success
 			await handleSubmitSuccess();
 		} catch (error) {
 			setErrors(error as Errors);

@@ -2,7 +2,11 @@ import {useMemo} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {ISurvey, ISurveyCategory, IUseSurveyBuilderDataReturn} from '@settings/_lib/models/survey-builder.interface';
-import {extractSelectedCategoryIds, mergeCategoriesByName} from '@settings/_lib/utils/survey-builder-list.utils';
+import {
+	extractSelectedCategoryIds,
+	mergeCategoriesByName,
+	normalizeCategoryName
+} from '@settings/_lib/utils/survey-builder-list.utils';
 
 /**
  * Custom hook that handles survey data fetching for both create and update pages.
@@ -26,6 +30,7 @@ export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn =
 		url: SURVEY_BUILDER_API_LINKS.GET_SURVEY_CATEGORIES
 	});
 
+	// contains categories from categories list api and categories from survey data with unique _id for form management
 	const categories = useMemo((): ISurveyCategory[] => {
 		if (!mainCategories) return [];
 
@@ -46,10 +51,27 @@ export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn =
 		return extractSelectedCategoryIds(surveyData.categories, categories);
 	}, [surveyData?.categories, categories]);
 
+	// format survey data to include selectedCategories and updated categories with correct ids (from merged list)
+	const formattedSurveyData = useMemo((): ISurvey | undefined => {
+		if (!surveyData) return undefined;
+
+		return {
+			...surveyData,
+			selectedCategories,
+			categories: surveyData.categories.map((category) => {
+				const matchedCategory = categories.find(
+					(cat) => normalizeCategoryName(cat.name) === normalizeCategoryName(category.name)
+				);
+
+				return {...category, _id: matchedCategory?._id ?? category._id};
+			})
+		};
+	}, [surveyData, selectedCategories, categories]);
+
 	const isLoading = isLoadingMainCategories || isLoadingSurveyData;
 
 	return {
-		surveyData: surveyData ? {...surveyData, selectedCategories} : undefined,
+		surveyData: formattedSurveyData,
 		categories,
 		isLoading
 	};

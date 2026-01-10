@@ -1,15 +1,16 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {ActionIcon, Divider, Group, Stack, Text} from '@mantine/core';
 import React, {memo} from 'react';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {IconTrash} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {SurveyBuilderListDeleteModal} from './survey-builder-list-delete-modal';
 import {ISurveyBuilderListCategoryCardProps} from '@settings/_lib/models/survey-builder.interface';
 import SurveyBuilderListCategoryCriteriasSection from './survey-builder-list-category-criterias-section';
-import {useSurveyBuilderListCategoryCard} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-category-card';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
+import {useDisclosure} from '@mantine/hooks';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryCardProps> = ({
 	categoryIndex,
@@ -17,11 +18,22 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 	onRemove
 }) => {
 	const t = useTranslations('survey_builder');
+	const [opened, {open, close}] = useDisclosure(false);
+	const locale = useLocale();
+	const categoryName = getFieldTranslation({
+		field: category,
+		translationKey: 'name',
+		locale
+	});
 	const categoryKey = `categories.${categoryIndex}`;
-	const {categoryName, opened, open, close, handleRemove} = useSurveyBuilderListCategoryCard({category, onRemove});
 	const weightInputSchema = {
 		...getSurveyBuilderCategoryCriteriaSchema({t}).children?.[0],
 		name: `${categoryKey}.weight`
+	};
+
+	const handleRemove = () => {
+		onRemove(category._id);
+		close();
 	};
 
 	return (
