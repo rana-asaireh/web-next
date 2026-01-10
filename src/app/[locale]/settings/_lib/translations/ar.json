@@ -1462,6 +1462,8 @@
 		"criteria_name": "اسم المعيار",
 		"weight": "الوزن",
 		"type": "النوع",
+		"submit":"إرسال",
+		"cancel":"إلغاء",
 		"weighted_question": "سؤال بوزن",
 		"weight_description": "يجب أن يكون الوزن الإجمالي 100 أو أقل",
 		"add_more": "إضافة المزيد",

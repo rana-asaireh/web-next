@@ -1487,6 +1487,8 @@
 		"recommendation": "Recommendation",
 		"yes": "Yes",
 		"no": "No",
+		"submit": "Submit",
+		"cancel": "Cancel",
 		"enter_answer": "Enter your answer...",
 		"enter_comments": "Enter your comments...",
 		"create_survey_layout": "Create New Layout",
