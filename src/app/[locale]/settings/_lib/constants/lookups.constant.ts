@@ -157,13 +157,6 @@ const JOB_POST_SPECIAL = {
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getJobPostSectorsSchema
 	},
-	[COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP]: {
-		name: COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP,
-		translationKey: 'referral_relationship',
-		permissionsKey: 'referral_relationship',
-		...SHARED_LOOKUPS_COMPONENTS,
-		formInputsSchema: getDefaultLookupSchemaBaseForm
-	},
 	departments: {
 		name: 'departments',
 		translationKey: 'departments',
