@@ -3,7 +3,7 @@
 	flex-wrap: wrap;
 	scroll-behavior: smooth;
 	padding-bottom: 0.25rem;
-	gap: 8px 0;
+	gap: 4px 0;
 }
 
 @media (max-width: 768px) {
@@ -29,10 +29,9 @@
 	border: 1px solid var(--mantine-color-gray-2);
 	background-color: var(--tab-bg-color, var(--mantine-color-white));
 	min-width: 136px;
-	border-radius: 4px;
 
 	&:first-of-type {
-		border-radius: 8px 0 0px 8px;
+		border-radius: 4px 0 0px 4px;
 	}
 
 	&:last-of-type {
@@ -43,7 +42,7 @@
 		border-left-width: 0;
 		.tabSection {
 			position: absolute;
-			left: 0;
+			left: 6px;
 			transform: rotate(90deg);
 			& svg {
 				position: absolute;
@@ -61,7 +60,7 @@
 			border-width: 5px;
 			height: 23px;
 			background: var(--tab-bg-color, var(--mantine-color-white));
-			right: 101%;
+			right: 100%;
 			z-index: 1;
 		}
 		&:focus {
@@ -157,6 +156,7 @@
 
 			.tabSection svg {
 				fill: var(--mantine-color-white) !important;
+
 			}
 			&::after {
 				background: var(--mantine-color-white) !important;
@@ -223,14 +223,13 @@
 			&::after {
 				content: '';
 				position: absolute;
-				width: 12px;
+				width: 22px;
 				height: 12px;
 				background: var(--tab-bg-color, var(--mantine-color-white));
-				top: -6px;
+				top: -12px;
 				left: 50%;
 				transform: translateX(-50%);
 				z-index: 1;
-				/*border-radius: 5px;*/
 			}
 		}
 
@@ -238,6 +237,8 @@
 			.tabSection {
 				& svg {
 					fill: var(--tab-active-bg-color, var(--mantine-primary-color-filled));
+                    width: 44px;
+                    height: 44px;
 					& path {
 						stroke-width: 0;
 					}
@@ -330,7 +331,7 @@
 /* Outgoing arrow for the last item in a row (desktop only) */
 .arrowRight {
 	position: absolute;
-	right: -15px; /* Adjust based on exact geometry */
+	right: -18px; /* Adjust based on exact geometry */
 	top: 50%;
 	transform: translateY(-50%) rotate(90deg);
 	z-index: 10;
@@ -341,8 +342,8 @@
 /* Default styling for non-active tabs */
 .arrowRight svg {
 	fill: var(--tab-bg-color, var(--mantine-color-white));
-	width: 20px; /* Standardize size similar to Tabler icons */
-	height: 20px;
+	width: 26px; /* Standardize size similar to Tabler icons */
+	height: 26px;
 }
 .arrowRight svg path {
 	stroke: var(--mantine-color-gray-3);
