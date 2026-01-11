@@ -28,19 +28,10 @@ export const scrollButtonClicked = (
 	{current}: MutableRefObject<HTMLDivElement | null>
 ): void => {
 	if (current) {
-		if (scrollDirection === 'left') {
-			current.scrollTo({
-				left: current.scrollLeft - 150,
-				top: 0,
-				behavior: 'smooth'
-			});
-		}
-		if (scrollDirection === 'right') {
-			current.scrollTo({
-				left: current.scrollLeft + 150,
-				top: 0,
-				behavior: 'smooth'
-			});
-		}
+		current.scrollTo({
+			left: scrollDirection === 'left' ? current.scrollLeft - 150 : current.scrollLeft + 150,
+			top: 0,
+			behavior: 'smooth'
+		});
 	}
 };
