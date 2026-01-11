@@ -75,7 +75,7 @@ export const FoldersList = (): React.ReactElement => {
 		>
 			<FolderModal state={modalState} onClose={() => setModalState({isOpen: false})} />
 			<Stack mt="sm">
-				<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="md">
+				<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="sm">
 					{folders.map((folder: IFolder) => (
 						<FolderCard
 							key={folder._id}
