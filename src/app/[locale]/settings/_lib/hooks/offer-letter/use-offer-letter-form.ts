@@ -16,6 +16,7 @@ import {
 	ISalaryScaleItem
 } from '@settings/_lib/models/offer-letter.interface';
 import {useError} from '@bloovo/web-core/hooks';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn => {
 	const isUpdateMode = !!id;
@@ -106,6 +107,9 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 			})
 		);
 	const title = isUpdateMode ? t('edit_offer_letter_title') : t('create_offer_letter_title');
+	const createUpdatePermissions = isUpdateMode
+		? SETTINGS_OFFERS_PERMISSIONS.canUpdateOffersLetterSettings()
+		: SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings();
 
 	return {
 		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
@@ -117,6 +121,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 		goBack,
 		salaryScaleData,
 		error,
-		title
+		title,
+		createUpdatePermissions
 	};
 };

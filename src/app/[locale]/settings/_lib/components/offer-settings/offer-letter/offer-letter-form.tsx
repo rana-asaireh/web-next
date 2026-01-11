@@ -6,7 +6,6 @@ import {FormProvider} from 'react-hook-form';
 import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -25,7 +24,17 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
-	const {variables, selectedDoc, onSubmit, isSubmitLoading, submitLabel, goBack, error, title} = useOfferLetterForm({
+	const {
+		variables,
+		selectedDoc,
+		onSubmit,
+		isSubmitLoading,
+		submitLabel,
+		goBack,
+		error,
+		title,
+		createUpdatePermissions
+	} = useOfferLetterForm({
 		id
 	});
 	const t = useTranslations('offer_letter');
@@ -93,7 +102,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 								openPreviewModalContent={openPreviewModalContent}
 								isPreviewModalContentOpened={isPreviewModalContentOpened}
 							/>
-							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateOffersLetterSettings()}>
+							<KbProtected {...createUpdatePermissions}>
 								<KbButton
 									schema={getSubmitButtonSchema({
 										disabled: !methods.formState.isDirty,

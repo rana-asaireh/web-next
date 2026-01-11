@@ -1,6 +1,7 @@
 import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 export interface IOffersLetterItem extends IKbListCardItem {
 	created_at: string;
@@ -44,6 +45,7 @@ export interface IOffersLetterFormReturn {
 	salaryScaleData?: ISalaryScaleItem[];
 	error: Errors | null;
 	title: string;
+	createUpdatePermissions: IKbProtectedItem;
 }
 export interface IOfferLetterFormValues {
 	name: string;
