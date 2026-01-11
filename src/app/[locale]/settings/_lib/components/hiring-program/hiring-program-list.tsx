@@ -9,7 +9,7 @@ import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {IHiringProgram} from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '@settings/_lib/permissions/settings.hiring-program.permissions';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {HiringProgramHeaderActions} from '@settings/_lib/components/hiring-program/hiring-program-header-actions';
+import {HiringProgramHeader} from '@settings/_lib/components/hiring-program/hiring-program-header';
 import {useHiringProgramList} from '@settings/_lib/hooks/hiring-program/use-hiring-program-list';
 import {useHiringProgramActions} from '@settings/_lib/hooks/hiring-program/use-hiring-program-actions';
 import {Errors} from '@bloovo/web-core/models';
@@ -36,7 +36,7 @@ export const HiringProgramList = (): React.ReactElement => {
 			pages={totalPages}
 			totalDocs={totalDocs}
 			error={hiringProgramListError as Errors | null}
-			headerSecondaryChildren={<HiringProgramHeaderActions onClickCreateButton={onClickCreateButton} />}
+			headerSecondaryChildren={<HiringProgramHeader onClickCreateButton={onClickCreateButton} />}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			searchResetConfig={{keepQueryParams: ['name'], keysToRevalidate: [HIRING_PROGRAM_API_LINKS.GET_ALL]}}
 		>
