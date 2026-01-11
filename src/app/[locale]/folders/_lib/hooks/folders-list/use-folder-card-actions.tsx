@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
-import {IFolder} from '@folders/_lib/models/folder.interface';
+import {IFolder} from '@folders/_lib/models/folders-list.interface';
 
 export const useFolderCardActions = (): {
 	handleDeleteOrRestore: (args: {item: IFolder; actionType: 'delete' | 'restore'}) => Promise<void>;
@@ -24,7 +24,7 @@ export const useFolderCardActions = (): {
 		});
 
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [FOLDERS_APIS.GET_ALL('')],
+			keysToRevalidate: [FOLDERS_APIS.GET_ALL],
 			revalidate: true
 		});
 

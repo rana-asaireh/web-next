@@ -1,23 +1,19 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-// import {hasPermissions} from '@users/_lib/utils/user-permissions';
-// import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
 
 /**
- * Checks if the user is allowed to access the folders list page.
+ * Checks if the user is allowed to access folders list page based on path and user type and permission.
  * @param {object} params - The parameters including user.
- * @param {IUserFullData} params.user - The user data.
- * @returns {boolean} - Returns true if the user has FOLDERS_LIST permission.
+ * @returns {boolean} - Returns true if the user is allowed to access folders list page.
  */
-export const isAllowedToAccessFoldersList = ({user: _user}: {user: IUserFullData}): boolean => {
-	// TODO: Implement proper permission check
-	// if (user && user.permissions) {
-	// 	return hasPermissions({
-	// 		requiredPermissions: [USER_PERMISSIONS.FOLDERS_LIST],
-	// 		userPermissions: (user.permissions || []) as string[]
-	// 	});
-	// }
-	// return false;
+export const isAllowedToAccessFoldersList = ({user}: {user: IUserFullData}): boolean => {
+	if (!user || !user?.permissions) return false;
+	const {permissions} = user;
+	const {requiredPermissions = []} = FOLDERS_PERMISSIONS.canViewFolderPage();
 
-	// Temporarily return true for testing - will be replaced with proper permission check
-	return true;
+	return hasPermissions({
+		requiredPermissions: requiredPermissions,
+		userPermissions: permissions
+	});
 };

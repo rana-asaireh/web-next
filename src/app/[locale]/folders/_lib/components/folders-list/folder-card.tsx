@@ -3,13 +3,14 @@
 import React from 'react';
 import {Box, Divider, Flex, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import {formatDate} from '@bloovo/web-core/utils';
+import {formatDateTime} from '@bloovo/web-core/utils';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
-import {IFolder} from '@folders/_lib/models/folder.interface';
+import {IFolder} from '@folders/_lib/models/folders-list.interface';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
-import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
+import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
 import {Locale} from '@/i18n/i18n-config';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import classes from '@folders/_lib/styles/folder-card.module.css';
 
 interface FolderCardProps {
@@ -86,7 +87,7 @@ export const FolderCard = ({folder, onEditClick, onDeleteClick}: FolderCardProps
 
 				<Divider className={classes.divider} />
 
-				<Box mt="xs" className={classes.meta}>
+				<Box className={classes.meta} mt="sm">
 					{(created_by?.full_name || created_at) && (
 						<>
 							<Text fw={600} size="sm">
@@ -94,7 +95,14 @@ export const FolderCard = ({folder, onEditClick, onDeleteClick}: FolderCardProps
 							</Text>
 							<Text size="sm" c="gray.6">
 								{created_by?.full_name && <span>{created_by.full_name} </span>}
-								{created_at && <span>{formatDate({dateString: created_at, locale})}</span>}
+								{created_at && (
+									<span>
+										{formatDateTime({
+											locale: locale.toUpperCase() as LanguagesAbbreviations,
+											date: new Date(created_at)
+										})}
+									</span>
+								)}
 							</Text>
 						</>
 					)}
@@ -108,7 +116,14 @@ export const FolderCard = ({folder, onEditClick, onDeleteClick}: FolderCardProps
 								{(updated_by?.full_name || created_by?.full_name) && (
 									<span>{updated_by?.full_name || created_by?.full_name} </span>
 								)}
-								{updated_at && <span>{formatDate({dateString: updated_at, locale})}</span>}
+								{updated_at && (
+									<span>
+										{formatDateTime({
+											locale: locale.toUpperCase() as LanguagesAbbreviations,
+											date: new Date(updated_at)
+										})}
+									</span>
+								)}
 							</Text>
 						</>
 					)}

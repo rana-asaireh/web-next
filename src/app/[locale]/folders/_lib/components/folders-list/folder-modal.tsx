@@ -7,8 +7,8 @@ import {useForm} from 'react-hook-form';
 import {IKbModalSchema} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useFolderActions} from '@folders/_lib/hooks/use-folder-actions';
-import {IFolder} from '@folders/_lib/models/folder.interface';
+import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {IFolder} from '@folders/_lib/models/folders-list.interface';
 
 interface IFolderModalState {
 	isOpen: boolean;
@@ -50,7 +50,8 @@ export const FolderModal = ({state, onClose}: FolderModalProps): React.ReactElem
 			id: folder?._id,
 			payload: values,
 			successMessageKey: isEditMode ? 'folder_updated_successfully' : 'folder_added_successfully',
-			closeModal: onClose
+			closeModal: onClose,
+			originalData: isEditMode ? folder : undefined
 		});
 	};
 

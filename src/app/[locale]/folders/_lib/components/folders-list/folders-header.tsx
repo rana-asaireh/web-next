@@ -7,7 +7,7 @@ import {IconPlus} from '@tabler/icons-react';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
+import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FOLDERS_QUERY_KEYS} from '@folders/_lib/constants/constant';
@@ -27,7 +27,7 @@ export const FoldersHeader = ({onClickCreateButton}: {onClickCreateButton: () =>
 				miw={100}
 			>
 				<DropdownStatusSearch
-					revalidateApiKey={FOLDERS_APIS.GET_ALL('')}
+					revalidateApiKey={FOLDERS_APIS.GET_ALL}
 					name={FOLDERS_QUERY_KEYS.STATUS}
 					defaultSelectedValue="active"
 				/>

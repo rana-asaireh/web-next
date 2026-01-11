@@ -3,13 +3,13 @@
 import React, {useState} from 'react';
 import {SimpleGrid, Skeleton, Stack} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {useFoldersList} from '@folders/_lib/hooks/use-folders-list';
-import {IFolder} from '@folders/_lib/models/folder.interface';
+import {useFoldersList} from '@folders/_lib/hooks/folders-list/use-folders-list';
+import {IFolder} from '@folders/_lib/models/folders-list.interface';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FoldersHeader} from '@folders/_lib/components/folders-list/folders-header';
 import {FolderCard} from '@folders/_lib/components/folders-list/folder-card';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCardActions} from '@folders/_lib/hooks/use-folder-card-actions';
+import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
 
 const FoldersSkeleton = (): React.ReactElement => {
 	return (
@@ -68,7 +68,7 @@ export const FoldersList = (): React.ReactElement => {
 			numberOfCards={folders.length || 8}
 			numberOfRightActions={2}
 			searchResetConfig={{
-				keysToRevalidate: [FOLDERS_APIS.GET_ALL('')]
+				keysToRevalidate: [FOLDERS_APIS.GET_ALL]
 			}}
 			searchCustomConfigs={{customSearchKey: 'term'}}
 			customPageKey="page"

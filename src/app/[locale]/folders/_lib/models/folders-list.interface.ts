@@ -1,3 +1,5 @@
+import {IElasticResponse} from '@bloovo/web-core/ui';
+
 export interface IFolder {
 	_id: string;
 	name: string;
@@ -16,9 +18,6 @@ export interface IFolder {
 	deleted?: boolean;
 }
 
-export interface IFolderList {
+export interface IFolderList extends IElasticResponse {
 	docs: IFolder[];
-	totalDocs: number;
-	page: number;
-	limit: number;
 }

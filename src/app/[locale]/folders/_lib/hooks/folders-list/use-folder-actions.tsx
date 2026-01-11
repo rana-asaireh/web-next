@@ -8,6 +8,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {Errors} from '@bloovo/web-core/models';
+import {IFolder} from '@folders/_lib/models/folders-list.interface';
 
 export const useFolderActions = (): {
 	isLoading: boolean;
@@ -17,6 +18,7 @@ export const useFolderActions = (): {
 		payload: FieldValues;
 		successMessageKey: string;
 		closeModal?: () => void;
+		originalData?: IFolder;
 	}) => Promise<void>;
 	folderActions: ({id}: {id?: string}) => FormActionHandlers;
 } => {
@@ -57,21 +59,38 @@ export const useFolderActions = (): {
 		id,
 		payload,
 		successMessageKey,
-		closeModal
+		closeModal,
+		originalData
 	}: {
 		actionType: keyof FormActionHandlers;
 		id?: string;
 		payload: FieldValues;
 		successMessageKey: string;
 		closeModal?: () => void;
+		originalData?: IFolder;
 	}): Promise<void> => {
+		// Check if update action with no changes
+		if (actionType === 'update' && originalData) {
+			const originalName = originalData.name?.trim() || '';
+			const newName = payload?.name?.trim() || '';
+			if (originalName === newName) {
+				// No changes detected, show message and return early
+				showSuccessToast({
+					message: t('no_changes_found')
+				});
+				closeModal?.();
+
+				return;
+			}
+		}
+
 		setIsLoading(true);
 		try {
 			const actions = folderActions({id});
 			await actions[actionType](payload);
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [FOLDERS_APIS.GET_ALL('')],
+				keysToRevalidate: [FOLDERS_APIS.GET_ALL],
 				revalidate: true
 			});
 

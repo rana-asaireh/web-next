@@ -5,7 +5,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {Errors} from '@bloovo/web-core/models';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FOLDERS_QUERY_KEYS} from '@folders/_lib/constants/constant';
-import {IFolderList} from '@folders/_lib/models/folder.interface';
+import {IFolderList} from '@folders/_lib/models/folders-list.interface';
 
 export const useFoldersList = (): {
 	foldersData?: IFolderList;
@@ -16,7 +16,7 @@ export const useFoldersList = (): {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 
-	if (!params.get(FOLDERS_QUERY_KEYS.PAGE)) params.set(FOLDERS_QUERY_KEYS.PAGE, '1');
+	if (!params.get(FOLDERS_QUERY_KEYS.PAGE)) params.append(FOLDERS_QUERY_KEYS.PAGE, '1');
 	if (!params.get(FOLDERS_QUERY_KEYS.STATUS)) params.set(FOLDERS_QUERY_KEYS.STATUS, 'active');
 
 	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
@@ -33,7 +33,7 @@ export const useFoldersList = (): {
 		isLoading,
 		error
 	} = useKbFetch<IFolderList>({
-		url: FOLDERS_APIS.GET_ALL(queryString)
+		url: `${FOLDERS_APIS.GET_ALL}?${queryString}`
 	});
 
 	return {
