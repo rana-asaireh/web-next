@@ -10,6 +10,7 @@ import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError} from '@bloovo/web-core/hooks';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFormReturn => {
 	const isUpdateMode = !!id;
@@ -89,6 +90,9 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 			})
 		);
 	const title = isUpdateMode ? t('routing_docs_title_update') : t('routing_docs_title_create');
+	const createUpdatePermissions = isUpdateMode
+		? SETTINGS_OFFERS_PERMISSIONS.canUpdateRoutingDocsSettings()
+		: SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings();
 
 	return {
 		variables: [...(offerLetterVariables?.map(({name}: {name: string}) => name) || []), ...(variables || [])],
@@ -98,6 +102,7 @@ export const useRoutingDocumentForm = ({id}: {id?: string}): IRoutingDocumentFor
 		submitLabel,
 		goBack,
 		error,
-		title
+		title,
+		createUpdatePermissions
 	};
 };
