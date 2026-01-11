@@ -1,5 +1,6 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 export interface IRoutingDocItem extends IKbListCardItem {
 	created_at: string;
@@ -40,6 +41,7 @@ export interface IRoutingDocumentFormReturn {
 	goBack: () => void;
 	error: Errors | null;
 	title: string;
+	createUpdatePermissions: IKbProtectedItem;
 }
 export interface IRoutingDocumentForm {
 	name: string;
