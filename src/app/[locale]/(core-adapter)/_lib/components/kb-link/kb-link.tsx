@@ -1,5 +1,6 @@
 import React from 'react';
 import {IKbLink, KbLink as KbLinkCore} from '@bloovo/web-core/ui';
+import Link from 'next/link';
 
 /**
  * KbLink component.
@@ -24,5 +25,5 @@ import {IKbLink, KbLink as KbLinkCore} from '@bloovo/web-core/ui';
  */
 
 export const KbLink = (props: IKbLink): React.ReactElement => {
-	return <KbLinkCore {...props} />;
+	return <KbLinkCore {...props} component={Link} />;
 };

@@ -11,6 +11,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {KbListPrimaryMiniInfoCardsWrapper} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
+import Link from 'next/link';
 
 const ApplicationMiniInfoCard = ({index, queryString}: {index: number; queryString?: string}): React.ReactNode => {
 	const t = useTranslations('jobs');
@@ -41,6 +42,7 @@ const ApplicationMiniInfoCard = ({index, queryString}: {index: number; queryStri
 				hasPermission={hasPermission}
 				isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
+				component={Link}
 			/>
 		</SimpleGrid>
 	);
