@@ -153,6 +153,7 @@ export interface IGenericFormulaInputProps {
 	namePrefix: MatchingFormulaItemPath;
 	formulaFieldIndex: number;
 	useHook: (props: IUnifiedFormulaHookProps) => IGenericFormulaHookReturn;
+	onInputChange?: () => void;
 }
 
 export interface IUseHiringProgramFormulaListReturn {
@@ -161,4 +162,80 @@ export interface IUseHiringProgramFormulaListReturn {
 	isLoadingJobseekerFields: boolean;
 	handleAddFormula: () => void;
 	handleRemoveFormula: UseFieldArrayRemove;
+}
+
+export interface IFieldTypeInfo {
+	fieldType?: string;
+	isFloat?: boolean;
+	dropdownValuesKey?: string;
+	hasOrder?: boolean;
+}
+
+// ============================================
+// Comparison Values Utility Interfaces
+// ============================================
+
+/**
+ * Represents the resolved effective field for comparison values.
+ *
+ * This interface captures the result of resolving which field should be used
+ * for building comparison values options. The resolution logic differs based
+ * on whether the selected field is composite (has children) or non-composite.
+ *
+ * Resolution Rules:
+ * | Main Field Type | Sub-field Selected? | Effective Field |
+ * |-----------------|---------------------|-----------------|
+ * | None selected   | N/A                 | null            |
+ * | Non-composite   | N/A                 | Main field      |
+ * | Composite       | No                  | null            |
+ * | Composite       | Yes                 | Sub-field       |
+ */
+export interface IEffectiveFieldInfo {
+	/** The resolved field to use for building comparison values (null if not resolvable) */
+	field: IJobseekerField | null;
+	/** The type of the effective field (e.g., 'dropdown_values', 'dropdown_list', 'text_input', 'date') */
+	fieldType?: string;
+	/** Predefined options for dropdown_list type fields */
+	fieldOptions?: IJobseekerFieldOption[];
+	/** API key for dropdown_values type fields (e.g., 'skills', 'cities', 'education_levels') */
+	dropdownValuesKey?: string;
+	/** True if the effective field is a sub-field of a composite parent */
+	isFromCompositeParent: boolean;
+	/**
+	 * Unique identifier for the effective field.
+	 * - For non-composite fields: the field's _id
+	 * - For composite sub-fields: the sub-field's key
+	 *
+	 * Used to check if the field has changed from the initially saved value.
+	 */
+	fieldIdentifier?: string;
+}
+
+/**
+ * Parameters for checking if the effective field is unchanged from saved data.
+ */
+export interface IIsEffectiveFieldUnchangedParams {
+	effectiveField: IJobseekerField | null;
+	isFromCompositeParent: boolean;
+	/** Field ID from formState.defaultValues */
+	defaultFieldId?: string;
+	/** Sub-field key from formState.defaultValues */
+	defaultSubFieldKey?: string;
+}
+
+export interface IBuildComparisonValuesStaticOptionsParams {
+	isDropdownValuesType: boolean;
+	fieldOptions?: IJobseekerFieldOption[];
+	/** Comparison values from formState.defaultValues */
+	defaultComparisonValues?: string[];
+	isFieldUnchanged: boolean;
+	isCreatable: boolean;
+}
+
+export interface IBuildComparisonValuesDropdownConfigParams {
+	isDropdownValuesType: boolean;
+	dropdownValuesKey?: string;
+	isPredefinedLookup: boolean;
+	countryValue?: string;
+	isCountryDependentField: boolean;
 }

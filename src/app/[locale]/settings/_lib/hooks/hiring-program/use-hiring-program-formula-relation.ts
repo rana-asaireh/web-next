@@ -1,11 +1,9 @@
 import {useMemo} from 'react';
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {useDidUpdate} from '@mantine/hooks';
 import {
 	IUnifiedFormulaHookProps,
-	IGenericFormulaHookReturn,
-	IHiringProgramFormData
+	IGenericFormulaHookReturn
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getFormulaRelationDropdownSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {
@@ -15,7 +13,6 @@ import {
 	getRelationOptions,
 	getSubFieldTypeInfo,
 	isCompositeType,
-	isHasValueRelation,
 	shouldShowExtendedRelations
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
 
@@ -53,10 +50,10 @@ import {
  */
 export const useHiringProgramFormulaRelation = ({
 	namePrefix,
+	formulaFieldIndex,
 	jobseekerFields
 }: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
-	const {getValues, setValue} = useFormContext<IHiringProgramFormData>();
 
 	// Watch field and sub_field values
 	const [fieldValue, subFieldValue] = useWatch({
@@ -70,7 +67,7 @@ export const useHiringProgramFormulaRelation = ({
 		const subField = isComposite ? findSubFieldByKey(field, subFieldValue || '') : undefined; // Find sub-field if composite
 
 		return {selectedField: field, isComposite, selectedSubField: subField};
-	}, [jobseekerFields, fieldValue, subFieldValue]);
+	}, [jobseekerFields, fieldValue, subFieldValue, formulaFieldIndex]);
 
 	// Derive: field selection state and extended relations flag
 	const {hasFieldSelected, showExtendedRelations} = useMemo(() => {
@@ -87,7 +84,7 @@ export const useHiringProgramFormulaRelation = ({
 			hasFieldSelected,
 			showExtendedRelations: shouldShowExtendedRelations(fieldType) // Numbers, dates, ordered dropdowns
 		};
-	}, [selectedField, isComposite, selectedSubField]);
+	}, [selectedField, isComposite, selectedSubField, formulaFieldIndex]);
 
 	// Derive: relation options based on field state
 	const relationOptions = useMemo(() => {
@@ -108,24 +105,6 @@ export const useHiringProgramFormulaRelation = ({
 			}),
 		[namePrefix, relationOptions]
 	);
-
-	// Reset: When main field changes, reset relation (if not '$hasValue')
-	useDidUpdate(() => {
-		const currentRelation = getValues(`${namePrefix}.relation`);
-		if (!isHasValueRelation(currentRelation)) {
-			setValue(`${namePrefix}.relation`, '');
-		}
-	}, [fieldValue]);
-
-	// Reset: When sub_field changes, reset relation (if not '$hasValue')
-	useDidUpdate(() => {
-		if (subFieldValue) {
-			const currentRelation = getValues(`${namePrefix}.relation`);
-			if (!isHasValueRelation(currentRelation)) {
-				setValue(`${namePrefix}.relation`, '');
-			}
-		}
-	}, [subFieldValue]);
 
 	return {
 		show: true,

@@ -11,6 +11,7 @@ import {
 	findInputSchemaById,
 	isCompositeType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing sub-field input visibility, validation, and options
@@ -28,9 +29,8 @@ import {
  *
  * ## Reset Behavior
  *
- * | When | Action |
- * |------|--------|
- * | Main field changes | Reset sub_field to empty |
+ * Sub-field reset is handled via `onInputChange` in the parent component (hiring-program-formula-item.tsx)
+ * to avoid issues with field array index shifts during item deletion.
  *
  * @param namePrefix - Name prefix for the formula item
  * @param jobseekerFields - List of available jobseeker fields
@@ -42,8 +42,7 @@ export const useHiringProgramFormulaSubField = ({
 	jobseekerFields
 }: IUnifiedFormulaHookProps): IGenericFormulaHookReturn => {
 	const t = useTranslations('hiring_program');
-
-	// Watch field and relation values
+	// Watch field value
 	const [fieldValue] = useWatch({
 		name: [`${namePrefix}.field`]
 	});
@@ -72,6 +71,13 @@ export const useHiringProgramFormulaSubField = ({
 			}),
 		[namePrefix, subFieldOptions, jobseekerFields]
 	);
+
+	// Unregister field when visibility changes from true to false
+	// This prevents race condition during field array item deletion
+	useFieldArrayFieldConditionalUnregister({
+		fieldName: `${namePrefix}.sub_field`,
+		show: showSubField
+	});
 
 	return {
 		show: showSubField,

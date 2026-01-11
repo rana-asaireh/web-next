@@ -7,6 +7,7 @@ import {
 } from '@settings/_lib/models/hiring-program/hiring-program.interface';
 import {getJobLevelMismatchOrderSchema} from '@settings/_lib/utils/hiring-programs/hiring-program.schema';
 import {SALARY_SCALE_UNITS_KEY} from '@settings/_lib/constants/hiring-program.constants';
+import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing job_level_mismatch_comparison_order input visibility
@@ -52,6 +53,13 @@ export const useHiringProgramFormulaJobLevelMismatch = ({
 			}),
 		[namePrefix]
 	);
+
+	// Unregister field when visibility changes from true to false
+	// This prevents race condition during field array item deletion
+	useFieldArrayFieldConditionalUnregister({
+		fieldName: `${namePrefix}.job_level_mismatch_comparison_order`,
+		show: showJobLevelMismatch
+	});
 
 	return {
 		show: showJobLevelMismatch,

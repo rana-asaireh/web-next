@@ -1627,6 +1627,6 @@
 		"country": "الدولة"
 	},
 	"fields_list": {
-		"minimum_age_is": "العمر المسموح هو {value}"
+		"minimum_age_is": "العمر المسموح هو"
 	}
 }

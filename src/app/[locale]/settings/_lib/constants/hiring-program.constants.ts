@@ -43,6 +43,12 @@ export const JOB_POST_DROPDOWN_OPTIONS = [
 	'salary_scale_units'
 ];
 
+/**
+ * Dropdown values keys that require country selection first.
+ * These lookups are country-dependent and need a country filter.
+ */
+export const COUNTRY_DEPENDENT_DROPDOWN_KEYS = ['cities', 'universities'] as const;
+
 // ============================================
 // Default Values
 // ============================================

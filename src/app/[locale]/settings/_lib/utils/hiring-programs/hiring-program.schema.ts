@@ -49,7 +49,6 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t('english_name'),
 			placeholder: t('enter'),
 			columnsSpan: {base: 12, md: 6},
-			shouldUnregister: true,
 			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		},
 		{
@@ -58,7 +57,6 @@ export const getHiringProgramBasicInfoSchema = ({
 			label: t('arabic_name'),
 			placeholder: t('enter'),
 			columnsSpan: {base: 12, md: 6},
-			shouldUnregister: true,
 			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		}
 	];
@@ -73,7 +71,6 @@ export const getHiringProgramBasicInfoSchema = ({
 			columnsSpan: {base: 12, md: 6},
 			searchable: true,
 			clearable: true,
-			shouldUnregister: true,
 			SWRConfig,
 			dropdownConfig: {
 				api: STAGE_TEMPLATES_API_LINKS.GET_ALL,
@@ -103,7 +100,6 @@ export const getHiringProgramBasicInfoSchema = ({
 		inputType: INPUT_TYPE.RADIO,
 		label: t('internal_hiring'),
 		columnsSpan: {base: 12, md: 6},
-		shouldUnregister: true,
 		validations: [{rule: VALIDATION_RULES.REQUIRED}],
 		options: INTERNAL_HIRING_OPTIONS.map((opt) => ({
 			...opt,
@@ -138,7 +134,6 @@ export const getCandidateMatchingFormulaFieldSchema = ({
 	SWRConfig,
 	placeholder: t('select'),
 	searchable: true,
-	shouldUnregister: true,
 	validations: [{rule: VALIDATION_RULES.REQUIRED}],
 	options: () => options
 });
@@ -164,7 +159,6 @@ export const getFormulaSubFieldDropdownSchema = ({
 	label: t('sub_field'),
 	placeholder: t('select'),
 	searchable: true,
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.relation', '$item.field'],
@@ -202,7 +196,6 @@ export const getFormulaRelationDropdownSchema = ({
 	label: t('relation'),
 	placeholder: t('select'),
 	searchable: false,
-	shouldUnregister: true,
 	validations: [{rule: VALIDATION_RULES.REQUIRED}],
 	options: () => options
 });
@@ -214,6 +207,7 @@ export const getFormulaRelationDropdownSchema = ({
  * @param options - Static options for dropdown_list type fields
  * @param dropdownConfig - API config for dropdown_values type fields
  * @param optionsTransformer - Function to transform API response to IKbOption[]
+ * @param paginationCallBack - Function to extract array from API response (for ES format responses)
  */
 export const getFormulaComparisonValuesSchema = ({
 	t,
@@ -223,7 +217,8 @@ export const getFormulaComparisonValuesSchema = ({
 	dropdownConfig,
 	inputHint,
 	placeholder,
-	optionsTransformer
+	optionsTransformer,
+	paginationCallBack
 }: {
 	t: ITranslateFunction;
 	namePrefix: MatchingFormulaItemPath;
@@ -233,6 +228,7 @@ export const getFormulaComparisonValuesSchema = ({
 	placeholder?: string;
 	dropdownConfig?: {api: string};
 	optionsTransformer?: ({data}: IKbOptionsCallBackParams) => IKbOption[];
+	paginationCallBack?: ({data}: {data: unknown}) => unknown[];
 }): InputSchema => ({
 	name: `${namePrefix}.value`,
 	inputType: INPUT_TYPE.DROPDOWN,
@@ -244,7 +240,6 @@ export const getFormulaComparisonValuesSchema = ({
 	inputHint: inputHint,
 	size: 'md',
 	creatable: isCreatable,
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.relation', '$item.compare_from_job_post'],
@@ -264,7 +259,10 @@ export const getFormulaComparisonValuesSchema = ({
 			}
 		}
 	],
-	dropdownConfig,
+	dropdownConfig: {
+		...dropdownConfig,
+		paginationCallBack
+	},
 	options: dropdownConfig && optionsTransformer ? optionsTransformer : () => options || []
 });
 
@@ -280,8 +278,7 @@ export const getIsInternalDataHubSchema = ({
 }): InputSchema => ({
 	name: `matching_formula.${formulaFieldIndex}.is_internal_data_hub`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('is_internal_data_hub'),
-	shouldUnregister: true
+	label: t('is_internal_data_hub')
 });
 
 /**
@@ -296,8 +293,7 @@ export const getIsRelativeSchema = ({
 }): InputSchema => ({
 	name: `${namePrefix}.is_relative`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('is_relative'),
-	shouldUnregister: true
+	label: t('is_relative')
 });
 
 /**
@@ -312,8 +308,7 @@ export const getCompareFromJobPostSchema = ({
 }): InputSchema => ({
 	name: `${namePrefix}.compare_from_job_post`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('compare_from_job_post'),
-	shouldUnregister: true
+	label: t('compare_from_job_post')
 });
 // ============================================
 // Compare Job Post Schema Generators
@@ -336,7 +331,6 @@ export const getJobPostDropdownSchema = ({
 	SWRConfig,
 	placeholder: t('select'),
 	searchable: true,
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.compare_from_job_post'],
@@ -376,7 +370,6 @@ export const getSalaryScaleLevelDropdownSchema = ({
 	label: t('salary_scale_level'),
 	placeholder: t('select'),
 	searchable: true,
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.jobpost_dropdown'],
@@ -430,7 +423,6 @@ export const getFormulaComparisonValuesCountryDropdownSchema = ({
 	SWRConfig,
 	label: t('country'),
 	placeholder: t('select'),
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.field', '$item.sub_field', '$item.relation', '$item.compare_from_job_post'],
@@ -491,7 +483,6 @@ export const getComparisonOrderSchema = ({
 	label: t('comparison_order'),
 	placeholder: t('enter'),
 	showCounter: true,
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.jobpost_dropdown'],
@@ -521,8 +512,7 @@ export const getIsJobLevelRelatedSchema = ({
 }): InputSchema => ({
 	name: `${namePrefix}.is_job_level_related`,
 	inputType: INPUT_TYPE.SWITCH,
-	label: t('is_job_level_related'),
-	shouldUnregister: true
+	label: t('is_job_level_related')
 });
 
 /**
@@ -540,7 +530,6 @@ export const getJobLevelMismatchOrderSchema = ({
 	inputType: INPUT_TYPE.NUMBER,
 	label: t('job_level_mismatch_comparison_order'),
 	placeholder: t('enter'),
-	shouldUnregister: true,
 	validations: [
 		{
 			dependsOn: ['$item.is_job_level_related'],

@@ -1678,6 +1678,6 @@
 		"country": "Country"
 	},
 	"fields_list": {
-		"minimum_age_is": "Minimum Age is {value}"
+		"minimum_age_is":"Minimum Age is"
 	}
 }

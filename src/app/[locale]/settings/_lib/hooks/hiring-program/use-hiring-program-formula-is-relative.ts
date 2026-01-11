@@ -12,6 +12,7 @@ import {
 	isCompositeType,
 	isDateType
 } from '@settings/_lib/utils/hiring-programs/hiring-program.utils';
+import {useFieldArrayFieldConditionalUnregister} from '@bloovo/web-core/hooks';
 
 /**
  * Hook for managing is_relative switch visibility
@@ -64,6 +65,13 @@ export const useHiringProgramFormulaIsRelative = ({
 
 	// Build switch schema
 	const isRelativeSchema = getIsRelativeSchema({t, namePrefix});
+
+	// Unregister field when visibility changes from true to false
+	// This prevents race condition during field array item deletion
+	useFieldArrayFieldConditionalUnregister({
+		fieldName: `${namePrefix}.is_relative`,
+		show: showIsRelative
+	});
 
 	return {
 		show: showIsRelative,
