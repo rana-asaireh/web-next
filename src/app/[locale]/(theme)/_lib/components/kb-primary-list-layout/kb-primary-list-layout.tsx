@@ -1,11 +1,11 @@
 'use client';
 
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import {useSearchParams} from 'next/navigation';
 import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, isNullable} from '@bloovo/web-core/utils';
 import {KbBlockquoteMessage, KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {HEADER_HEIGHT, MAIN_CONTENT_PADDING} from '@theme/_lib/constants/theme.constant';
@@ -75,16 +75,7 @@ const KbPrimaryListLayout = ({
 	updateOnSubmit
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
-	const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
 	const searchParamsUrl: Record<string, string[]> = {};
-
-	// Track first render - set to true after data is loaded for the first time
-	useEffect(() => {
-		if (!isLoading && !hasLoadedOnce) {
-			setHasLoadedOnce(true);
-		}
-	}, [isLoading, hasLoadedOnce]);
-
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
 			if (searchParamsUrl[key]) {
@@ -107,7 +98,7 @@ const KbPrimaryListLayout = ({
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
 
 	// Show full page loading only on first render
-	if (isLoading && !hasLoadedOnce) {
+	if (isLoading && !isNullable({value: totalDocs}) && !totalDocs) {
 		return (
 			<KbPrimaryListPageLoading
 				numberOfCards={numberOfCards}

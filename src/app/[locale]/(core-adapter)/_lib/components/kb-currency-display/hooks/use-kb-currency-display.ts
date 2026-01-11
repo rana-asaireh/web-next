@@ -1,6 +1,7 @@
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useLocale} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const useKbCurrencyDisplay = (): {
 	isCustomSarCurrency: boolean;
@@ -10,7 +11,7 @@ export const useKbCurrencyDisplay = (): {
 	const locale = useLocale().toLocaleUpperCase() as LANGUAGES_ABBREVIATION;
 	const currencySource =
 		locale == 'AR'
-			? settings?.default_currency?.translations[locale]?.name
+			? getFieldTranslation({locale, field: settings?.default_currency})
 			: settings?.default_currency?.abbreviation || '';
 	const shouldDecode = currencySource?.includes('&#x') || currencySource?.includes('&');
 
