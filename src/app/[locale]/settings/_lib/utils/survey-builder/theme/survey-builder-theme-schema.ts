@@ -90,13 +90,16 @@ export const generatePreviewLayoutCategories = (): ISurveyBuilderThemePreviewCat
 export const generatePreviewLayoutMarkingCriteria = (): ISurveyBuilderThemePreviewMarkingCriterion[] => {
 	return [
 		{
-			name: 'Low'
+			name: 'Low',
+			value: 1
 		},
 		{
-			name: 'Mid'
+			name: 'Mid',
+			value: 2
 		},
 		{
-			name: 'Hight'
+			name: 'Hight',
+			value: 3
 		}
 	];
 };

@@ -1,7 +1,6 @@
 import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
 import {IElasticResponse} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export interface ISurveyBuilderTheme {
 	active: boolean;
@@ -67,6 +66,7 @@ export interface ISurveyBuilderThemePreviewCategory {
 
 export interface ISurveyBuilderThemePreviewMarkingCriterion {
 	name: string;
+	value: number;
 }
 
 export interface ISurveyBuilderActiveLayout {
@@ -87,7 +87,4 @@ export interface ISurveyBuilderThemeFormProps {
 	themeContent: string;
 	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
 	categories: ISurveyBuilderThemePreviewCategory[];
-	isRadio: boolean;
-	t: ITranslateFunction;
-	isPreviewMode?: boolean;
 }

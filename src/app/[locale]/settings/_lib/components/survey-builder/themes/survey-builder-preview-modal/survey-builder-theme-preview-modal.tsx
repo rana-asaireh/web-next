@@ -1,5 +1,4 @@
 import React from 'react';
-import {ScrollArea} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ISurveyBuilderThemePreviewModalProps} from '@settings/_lib/models/survey-builder-themes.interface';
 import {useTranslations} from 'next-intl';
@@ -20,8 +19,8 @@ export const SurveyBuilderThemePreviewModal = ({
 	const {handlePrint, categories, markingCriteria} = useSurveyBuilderThemeModal();
 	const {activeLayout} = useSurveyBuilderActiveLayout();
 	const {layoutParts} = useSurveyBuilderThemePreviewLayout({activeLayout});
-	const surveyContentRef = React.useRef<HTMLDivElement>(null);
 	const methods = useForm({});
+	const surveyContentRef = React.useRef<HTMLDivElement>(null);
 
 	// If we have an active layout, render it with the form embedded
 	if (activeLayout && layoutParts) {
@@ -35,23 +34,20 @@ export const SurveyBuilderThemePreviewModal = ({
 				}}
 				opened={opened}
 				onCloseModal={onClose}
-				onSubmitClick={() => handlePrint(surveyContentRef.current)}
+				onSubmitClick={() => handlePrint(surveyContentRef?.current)}
 			>
-				<ScrollArea h="70vh">
-					<div ref={surveyContentRef}>
-						{layoutParts.beforeContent && <KbSafeHtml html={layoutParts.beforeContent} />}
-						<SurveyBuilderThemeForm
-							methods={methods}
-							themeContent={themeContent}
-							markingCriteria={markingCriteria}
-							categories={categories}
-							isRadio={isRadio}
-							t={t}
-							isPreviewMode={true}
-						/>
-						{layoutParts.afterContent && <KbSafeHtml html={layoutParts.afterContent} />}
-					</div>
-				</ScrollArea>
+				{/* <ScrollArea h="70vh"> */}
+				<div ref={surveyContentRef}>
+					{layoutParts.beforeContent && <KbSafeHtml html={layoutParts.beforeContent} />}
+					<SurveyBuilderThemeForm
+						methods={methods}
+						themeContent={themeContent}
+						markingCriteria={markingCriteria}
+						categories={categories}
+					/>
+					{layoutParts.afterContent && <KbSafeHtml html={layoutParts.afterContent} />}
+				</div>
+				{/* </ScrollArea> */}
 			</KbModal>
 		);
 	}
@@ -69,15 +65,17 @@ export const SurveyBuilderThemePreviewModal = ({
 			onCloseModal={onClose}
 			onSubmitClick={() => handlePrint(surveyContentRef.current)}
 		>
-			<SurveyBuilderThemeForm
-				methods={methods}
-				themeContent={themeContent}
-				markingCriteria={markingCriteria}
-				categories={categories}
-				isRadio={isRadio}
-				t={t}
-				isPreviewMode={true}
-			/>
+			<div ref={surveyContentRef}>
+				<SurveyBuilderThemeForm
+					methods={methods}
+					themeContent={themeContent}
+					markingCriteria={markingCriteria}
+					categories={categories}
+					isRadio={isRadio}
+					t={t}
+					isPreviewMode={true}
+				/>
+			</div>
 		</KbModal>
 	);
 };
