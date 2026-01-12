@@ -32,15 +32,22 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 
 	return (
 		<>
-			<Flex gap={{base: 'md', sm: 'sm'}} align="center" direction={{base: 'column', md: 'row'}} justify="space-between" w="100%">
+			<Flex
+				gap={{base: 'md', sm: 'sm'}}
+				align="center"
+				direction={{base: 'column', md: 'row'}}
+				justify="space-between"
+				w="100%"
+				wrap={{base: 'nowrap', md: 'wrap', xl: 'nowrap'}}
+			>
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportAdminUsers()}>
-					<Box bg="white" w={{base: '100%', md: 'auto'}}>
+					<Box bg="white" w={{base: '100%', md: '49%', xl: 'auto'}}>
 						<KbButton schema={getImportAdminUsersButtonSchema({t})} onClick={openImportModal} />
 					</Box>
 				</KbProtected>
 
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canDownloadAdminUsersTemplate()}>
-					<Box w={{base: '100%', md: 'auto'}}>
+					<Box w={{base: '100%', md: '49%', xl: 'auto'}}>
 						<KbButton
 							schema={getAdminUsersDownloadTemplateButtonSchema({
 								t,
@@ -51,7 +58,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 					</Box>
 				</KbProtected>
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canExportAdminUsersToExcel()}>
-					<Box bg="#fff" w={{base: '100%', md: 'auto'}}>
+					<Box bg="#fff" w={{base: '100%', md: '49%', xl: 'auto'}}>
 						<KbButton
 							schema={getAdminUsersExportToExcelButtonSchema({
 								t,
@@ -62,7 +69,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 					</Box>
 				</KbProtected>
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canCreateAdminUser()}>
-					<Box w={{base: '100%', md: 'auto'}}>
+					<Box w={{base: '100%', md: '49%', xl: 'auto'}}>
 						<KbButton
 							schema={getAdminUsersAddNewUsersListButtonSchema({
 								t
