@@ -87,7 +87,7 @@ export const generatePreviewLayoutCategories = (): ISurveyBuilderThemePreviewCat
  * Generates preview marking criteria for survey theme preview.
  * Returns mock marking criteria to demonstrate the theme.
  */
-export const generatePreviewLayoutMarkingCriteria = (): ISurveyBuilderThemePreviewMarkingCriterion[] => {
+export const getLevelMarkingCriteriaOptions = (): ISurveyBuilderThemePreviewMarkingCriterion[] => {
 	return [
 		{
 			name: 'Low',

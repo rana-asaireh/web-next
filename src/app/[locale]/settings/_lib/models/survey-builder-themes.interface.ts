@@ -26,31 +26,6 @@ export interface ISurveyBuilderThemePreviewModalProps {
 	isRadio: boolean;
 }
 
-export interface ISurveyBuilderThemePreviewCategoryProps {
-	category: ISurveyBuilderThemePreviewCategory;
-	isRadio: boolean;
-	isPreviewMode?: boolean;
-}
-
-export interface ISurveyBuilderThemePreviewQuestionProps {
-	criterion: {
-		_id?: string;
-		display_name?: string;
-		type: string;
-		weight?: number;
-	};
-	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
-	isRadio: boolean;
-	index: number;
-	buttonOptions?: string[];
-	isPreviewMode?: boolean;
-}
-
-export interface ISurveyBuilderThemePreviewOptionsProps {
-	options: string[];
-	isPreviewMode?: boolean;
-}
-
 export interface ISurveyBuilderThemePreviewCategory {
 	_id: string;
 	name: string;
@@ -85,6 +60,4 @@ export interface ISurveyBuilderActiveLayout {
 export interface ISurveyBuilderThemeFormProps {
 	methods: UseFormReturn;
 	themeContent: string;
-	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
-	categories: ISurveyBuilderThemePreviewCategory[];
 }

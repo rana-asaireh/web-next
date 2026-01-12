@@ -10,11 +10,11 @@ import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	generatePreviewLayoutCategories,
-	generatePreviewLayoutMarkingCriteria
+	getLevelMarkingCriteriaOptions
 } from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
 
 const categories = generatePreviewLayoutCategories();
-const markingCriteria = generatePreviewLayoutMarkingCriteria();
+const markingCriteria = getLevelMarkingCriteriaOptions();
 export const useSurveyBuilderThemeModal = (): {
 	isPreviewModalOpen: boolean;
 	openPreviewModal: () => void;

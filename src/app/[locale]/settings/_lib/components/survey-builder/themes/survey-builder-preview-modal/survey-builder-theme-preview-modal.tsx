@@ -12,47 +12,15 @@ import {KbSafeHtml} from '@bloovo/web-core/ui';
 export const SurveyBuilderThemePreviewModal = ({
 	opened,
 	onClose,
-	themeContent,
-	isRadio
+	themeContent
 }: ISurveyBuilderThemePreviewModalProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
-	const {handlePrint, categories, markingCriteria} = useSurveyBuilderThemeModal();
+	const {handlePrint} = useSurveyBuilderThemeModal();
 	const {activeLayout} = useSurveyBuilderActiveLayout();
 	const {layoutParts} = useSurveyBuilderThemePreviewLayout({activeLayout});
-	const methods = useForm({});
 	const surveyContentRef = React.useRef<HTMLDivElement>(null);
+	const methods = useForm({});
 
-	// If we have an active layout, render it with the form embedded
-	if (activeLayout && layoutParts) {
-		return (
-			<KbModal
-				modalSchema={{
-					title: t('survey_form'),
-					size: 'xl',
-					closeIcon: true,
-					submitLabel: t('print')
-				}}
-				opened={opened}
-				onCloseModal={onClose}
-				onSubmitClick={() => handlePrint(surveyContentRef?.current)}
-			>
-				{/* <ScrollArea h="70vh"> */}
-				<div ref={surveyContentRef}>
-					{layoutParts.beforeContent && <KbSafeHtml html={layoutParts.beforeContent} />}
-					<SurveyBuilderThemeForm
-						methods={methods}
-						themeContent={themeContent}
-						markingCriteria={markingCriteria}
-						categories={categories}
-					/>
-					{layoutParts.afterContent && <KbSafeHtml html={layoutParts.afterContent} />}
-				</div>
-				{/* </ScrollArea> */}
-			</KbModal>
-		);
-	}
-
-	// Fallback to original implementation if no layout
 	return (
 		<KbModal
 			modalSchema={{
@@ -66,15 +34,9 @@ export const SurveyBuilderThemePreviewModal = ({
 			onSubmitClick={() => handlePrint(surveyContentRef.current)}
 		>
 			<div ref={surveyContentRef}>
-				<SurveyBuilderThemeForm
-					methods={methods}
-					themeContent={themeContent}
-					markingCriteria={markingCriteria}
-					categories={categories}
-					isRadio={isRadio}
-					t={t}
-					isPreviewMode={true}
-				/>
+				{layoutParts?.beforeContent && <KbSafeHtml html={layoutParts?.beforeContent} />}
+				<SurveyBuilderThemeForm methods={methods} themeContent={themeContent} />
+				{layoutParts?.afterContent && <KbSafeHtml html={layoutParts?.afterContent} />}
 			</div>
 		</KbModal>
 	);
