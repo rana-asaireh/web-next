@@ -1,8 +1,7 @@
 import {Box, Divider, Stack} from '@mantine/core';
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
-import classes from './styles/survey-builder-list-category-selection.module.css';
+import {KbInputsRenderer, KbButton, KbCheckboxCardWrapper} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
 import {SurveyBuilderListAddCategoryModal} from './survey-builder-list-add-category-modal';
@@ -19,9 +18,9 @@ export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderCategory
 	return (
 		<>
 			<Stack>
-				<Box className={classes.checkboxGrid}>
+				<KbCheckboxCardWrapper>
 					<KbInputsRenderer inputSchema={categorySelectionSchema} onInputChange={onCategoryChange} />
-				</Box>
+				</KbCheckboxCardWrapper>
 				<Divider my="sm" />
 				<Box maw="auto" w={{base: '100%', md: 'fit-content'}}>
 					<KbButton
