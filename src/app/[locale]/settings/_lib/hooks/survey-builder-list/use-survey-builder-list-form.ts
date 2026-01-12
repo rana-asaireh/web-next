@@ -14,7 +14,7 @@ import {
 	ISurveyBuilderListFormParams,
 	IUseSurveyBuilderListFormReturn
 } from '@settings/_lib/models/survey-builder.interface';
-import {checkCategoryExistsByObject, prepareSurveyPayload} from '@settings/_lib/utils/survey-builder-list.utils';
+import {checkCategoryExists, prepareSurveyPayload} from '@settings/_lib/utils/survey-builder-list.utils';
 import {CRITERIA_TYPES} from '@settings/_lib/constants/survey-builder.constant';
 import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
@@ -68,7 +68,7 @@ export const useSurveyBuilderListForm = ({
 	 * Returns false if a category with the same name already exists.
 	 */
 	const addCategory = (category: ISurveyCategory): boolean => {
-		const categoryExists = checkCategoryExistsByObject(category, formCategories);
+		const categoryExists = checkCategoryExists(category.name, formCategories);
 		if (categoryExists) {
 			return false;
 		}
@@ -152,8 +152,6 @@ export const useSurveyBuilderListForm = ({
 	const submitSurvey = async (data: ISurvey): Promise<void> => {
 		// Transform payload to match backend expectations
 		const payload = prepareSurveyPayload(data);
-
-		// Get actions with survey ID for update mode
 		const actions = surveyBuilderActions({id: surveyData?._id});
 
 		// Call appropriate action based on mode

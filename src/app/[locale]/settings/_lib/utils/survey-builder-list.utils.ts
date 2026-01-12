@@ -1,4 +1,3 @@
-import {TranslationDetails} from '@bloovo/web-core/ui';
 import {
 	ISurvey,
 	ISurveyCategory,
@@ -26,31 +25,16 @@ export const hasDuplicates = (values: (string | undefined)[]): boolean => {
 
 /**
  * Checks if a category with the given name already exists.
- * Performs case-insensitive comparison against both main name and translated names.
+ * Performs case-insensitive comparison against both main name;
  */
-const checkCategoryExists = (categoryName: string, categories: ISurveyCategory[]): boolean => {
+export const checkCategoryExists = (categoryName: string, categories: ISurveyCategory[]): boolean => {
 	const normalizedName = normalizeCategoryName(categoryName);
 
 	return categories.some((cat) => {
 		if (normalizeCategoryName(cat.name) === normalizedName) return true;
 
-		if (cat.translations) {
-			return Object.values(cat.translations).some(
-				(translation: TranslationDetails) =>
-					translation?.name && normalizeCategoryName(translation.name) === normalizedName
-			);
-		}
-
 		return false;
 	});
-};
-
-/**
- * Checks if a category already exists by comparing against existing categories.
- * Used for full ISurveyCategory objects with translations.
- */
-export const checkCategoryExistsByObject = (category: ISurveyCategory, categories: ISurveyCategory[]): boolean => {
-	return checkCategoryExists(category.name, categories);
 };
 
 /**

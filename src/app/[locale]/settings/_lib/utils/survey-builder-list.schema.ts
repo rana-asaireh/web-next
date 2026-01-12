@@ -67,11 +67,7 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 				max: 100,
 				inputHint: t('weight_description'),
 				inputHintType: 'warning',
-				validations: [
-					{rule: VALIDATION_RULES.REQUIRED},
-					{rule: VALIDATION_RULES.MAX, value: 100},
-					{rule: VALIDATION_RULES.MIN, value: 0}
-				]
+				validations: [{rule: VALIDATION_RULES.REQUIRED}]
 			},
 			{
 				name: 'criteria',
@@ -86,7 +82,7 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 							{
 								rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
 								matchField: 'type',
-								dependentValues: [CRITERIA_TYPES.FREE_QUESTION],
+								dependentValues: [CRITERIA_TYPES.WEIGHTED_QUESTION, CRITERIA_TYPES.YES_OR_NO_QUESTION],
 								message: t('field_required')
 							}
 						]
@@ -104,11 +100,9 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 							{
 								rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
 								matchField: 'type',
-								dependentValues: [CRITERIA_TYPES.YES_OR_NO_QUESTION, CRITERIA_TYPES.FREE_QUESTION],
+								dependentValues: [CRITERIA_TYPES.YES_OR_NO_QUESTION, CRITERIA_TYPES.WEIGHTED_QUESTION],
 								message: t('field_required')
-							},
-							{rule: VALIDATION_RULES.MAX, value: 100},
-							{rule: VALIDATION_RULES.MIN, value: 0}
+							}
 						]
 					},
 					{
@@ -167,6 +161,8 @@ export const getSurveyBuilderMarkingCriteriaSchema = ({t}: {t: ITranslateFunctio
 			{
 				name: 'value',
 				inputType: INPUT_TYPE.NUMBER,
+				min: 0,
+				max: 100,
 				label: t('value'),
 				validations: [{rule: VALIDATION_RULES.REQUIRED}]
 			}

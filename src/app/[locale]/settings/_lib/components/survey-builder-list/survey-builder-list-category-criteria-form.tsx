@@ -36,9 +36,11 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 				<Stack gap="md">
 					{showCriteriaNameField && <KbInputsRenderer inputSchema={schemas.name} />}
 					<Grid>
-						<Grid.Col span={{base: 12, md: 6}}>
-							{showWeightField && <KbInputsRenderer inputSchema={schemas.weight} />}
-						</Grid.Col>
+						{showWeightField && (
+							<Grid.Col span={{base: 12, md: 6}}>
+								<KbInputsRenderer inputSchema={schemas.weight} />
+							</Grid.Col>
+						)}
 						<Grid.Col span={{base: 12, md: 6}}>
 							<KbInputsRenderer inputSchema={schemas.type} />
 						</Grid.Col>

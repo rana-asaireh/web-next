@@ -2,6 +2,7 @@ import {IElasticResponse, IKbListCardItem, IKbModalSchema, InputSchema, ITransla
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
+import {RefObject} from 'react';
 
 export interface ISurveyCategory {
 	_id: string;
@@ -169,7 +170,7 @@ export interface IUseSurveyBuilderListPreviewReturn {
 	};
 	layoutContent?: string;
 	handlePrint: () => void;
-	contentRef: React.RefObject<HTMLDivElement | null>;
+	contentRef: RefObject<HTMLDivElement | null>;
 }
 
 export interface ISurveyBuilderListAddCategoryModalProps {
@@ -241,7 +242,7 @@ export interface ISurveyBuilderListPreviewModalProps {
 	surveyName: string;
 	layoutContent?: string;
 	onPrint: () => void;
-	contentRef: React.RefObject<HTMLDivElement | null>;
+	contentRef: RefObject<HTMLDivElement | null>;
 }
 
 export interface ISurveyBuilderListPreviewProps {
@@ -253,5 +254,5 @@ export interface ISurveyBuilderListPreviewProps {
 
 export interface ISurveyBuilderListPreviewWithLayoutProps extends ISurveyBuilderListPreviewProps {
 	layoutContent: string;
-	contentRef: React.RefObject<HTMLDivElement | null>;
+	contentRef: RefObject<HTMLDivElement | null>;
 }

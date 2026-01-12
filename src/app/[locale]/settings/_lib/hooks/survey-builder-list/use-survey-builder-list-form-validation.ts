@@ -12,69 +12,53 @@ import {useTranslations} from 'next-intl';
 
 /**
  * Custom validation hook for Survey Builder forms.
- * Implements complex business logic validation rules.
  *
  * @description
- * This hook validates survey form data before submission, ensuring data integrity
- * and adherence to business rules. All validation errors are displayed via toast
- * notifications for consistent user feedback.
+ * Validates survey form data before submission, ensuring data integrity
+ * and adherence to business rules. Errors are displayed via toast notifications.
  *
- * @validation_scenarios
+ * @validation_rules
  *
- * **1. Marking Criteria Validation**
- * - Names must be unique across all marking criteria
- * - Values must be unique across all marking criteria
- * - Example: Cannot have two criteria named "Excellent" or with value "90"
+ * **1. Marking Criteria**
+ * - Names must be unique (no duplicates)
+ * - Values must be unique (no duplicates)
  *
- * **2. Recommendation Options Validation**
- * - Names must be unique across all recommendation options
- * - Example: Cannot have two options named "Hire Immediately"
+ * **2. Recommendation Options**
+ * - Names must be unique (no duplicates)
  *
- * **3. Category Existence Validation**
- * - At least one category must be selected/created
- * - Survey cannot be submitted without any categories
+ * **3. Category Existence**
+ * - At least one category must be selected
  *
- * **4. Category Weight Validation (Total = 100)**
- * - Sum of all scorable category weights must equal 100
- * - Categories with ONLY Yes/No questions are excluded from this total (weight should be 0)
- * - Categories with ONLY Free questions are excluded from this total
- * - Example: Category A (50) + Category B (50) = 100 ✓
- * - Example: Category A (Yes/No only, weight 0) + Category B (100) = 100 ✓
+ * **4. Total Category Weights**
+ * - Sum of ALL category weights must equal exactly 100
+ * - All categories are included in the sum (including all-FREE categories)
+ * - All-YES_NO categories must have weight 0, but still count toward total
  *
- * **5. Inner Criteria Weight Validation (Per Category = 100)**
- * - Within each category, weighted question weights must sum to 100
- * - Exception: If category contains ANY free questions, this rule is waived
- * - Yes/No questions don't have weights and are excluded from calculation
- * - Example Category:
- *   - Criterion A: Weighted (60)
- *   - Criterion B: Weighted (40)
- *   - Total: 100 ✓
- * - Example Category (with free question):
- *   - Criterion A: Weighted (50)
- *   - Criterion B: Free Question (no weight)
- *   - Total: No validation (free question present) ✓
+ * **5. Inner Criteria Weights (Per Category)**
+ * - Weighted question weights must sum to 100 within each category
+ * - EXCEPTION: If category has AT LEAST ONE free question, this rule is waived
+ * - Yes/No questions have no weight and don't affect the sum
  *
- * **6. Yes/No-Only Category Validation**
- * - If a category contains ONLY Yes/No questions, its weight MUST be 0
- * - These categories are informational and don't contribute to scoring
- * - Example:
- *   - Category "Background Check" with only Yes/No questions → weight must be 0
+ * **6. Yes/No-Only Category**
+ * - If ALL questions in a category are Yes/No type, category weight MUST be 0
+ * - This rule only applies when 100% of questions are Yes/No
  *
- * **7. Criteria Name Uniqueness (Within Category)** ⚠️ Enhancement
- * - Criteria display names must be unique within the same category
- * - Free questions are excluded (they don't have display names)
- * - Comparison is case-insensitive
- * - Example Category:
- *   - ❌ Criterion 1: "Communication Skills", Criterion 2: "communication skills"
- *   - ✓ Criterion 1: "Communication Skills", Criterion 2: "Leadership Skills"
+ * **7. Criteria Name Uniqueness (Enhancement)**
+ * - Criteria names must be unique within the same category
+ * - Free questions excluded (no display names)
+ * - Case-insensitive comparison
  *
  * @question_types
- * - **Weighted Question**: Has a weight, contributes to category score
- * - **Yes/No Question**: Binary answer, no weight, informational
- * - **Free Question**: Text answer, no weight, waives inner weight validation
+ * - **Weighted**: Has weight, contributes to inner sum, must total 100
+ * - **Yes/No**: No weight, if ALL in category → category weight must be 0
+ * - **Free**: No weight, if ANY in category → inner sum rule is waived
  *
- * @returns Object containing validate function that checks all scenarios
+ * @key_points
+ * - Total weights = 100 is ALWAYS required (no exceptions)
+ * - ONE free question relaxes inner weight validation
+ * - ALL questions must be Yes/No for zero-weight rule
  *
+ * @returns Object containing validate function
  */
 export const useSurveyBuilderListFormValidation = (): {
 	validate: (data: ISurvey) => boolean;
@@ -139,23 +123,26 @@ export const useSurveyBuilderListFormValidation = (): {
 		}
 
 		// Filter out categories with only Yes/No questions (weight should be 0, not part of 100% total)
-		const scorableCategories = categories.filter(({criteria}) => {
-			const allYesNo = isAllYesNoQuestions(criteria || []);
-
-			// Include category in total if it's not all Yes/No questions
-			return !allYesNo;
+		const categoriesThatNeedTotalWeightValidation = categories.filter(({criteria}) => {
+			// Only categories with at least one weighted or free question are considered scorable
+			// categories with only Yes/No questions are excluded from total weight calculation
+			// since they should have total weight 0 if all questions are Yes/No
+			return isHaveInnerWeightedQuestionsOrFreeQuestions(criteria || []);
 		});
 
 		// If all categories are Yes/No only, no weight validation needed
-		if (scorableCategories.length === 0) {
+		if (categoriesThatNeedTotalWeightValidation.length === 0) {
 			return true;
 		}
 
-		const totalWeight = scorableCategories.reduce((sum, {weight}) => {
-			return sum + (Number(weight) || 0);
-		}, 0);
+		const allCategoriesWeightTotalWeight = categoriesThatNeedTotalWeightValidation.reduce(
+			(allCategoriesWeightTotalWeight, {weight: categoryTotalWeight}) => {
+				return allCategoriesWeightTotalWeight + (Number(categoryTotalWeight) || 0);
+			},
+			0
+		);
 
-		if (totalWeight !== 100) {
+		if (allCategoriesWeightTotalWeight !== 100) {
 			showDangerToast({
 				message: t('total_category_weight_should_equal_100')
 			});
@@ -175,10 +162,18 @@ export const useSurveyBuilderListFormValidation = (): {
 		return criteria.every(({type}) => type === CRITERIA_TYPES.YES_OR_NO_QUESTION);
 	};
 
+	const isHaveInnerWeightedQuestionsOrFreeQuestions = (criteria: ICategoryCriteria[]): boolean => {
+		if (!criteria || criteria.length === 0) return false;
+
+		return criteria.some(
+			({type}) => type === CRITERIA_TYPES.WEIGHTED_QUESTION || type === CRITERIA_TYPES.FREE_QUESTION
+		);
+	};
+
 	/**
 	 * Calculates the total weight of weighted questions in a category.
 	 */
-	const calculateWeightedQuestionsTotal = (criteria: ICategoryCriteria[]): number => {
+	const calculateInnerTotalCategoryWeightedQuestions = (criteria: ICategoryCriteria[]): number => {
 		if (!criteria) return 0;
 
 		return criteria.reduce((sum, {type, weight}) => {
@@ -229,32 +224,14 @@ export const useSurveyBuilderListFormValidation = (): {
 		return true;
 	};
 
-	/**
-	 * Validates that weighted questions within a category sum to 100.
-	 * Rule is waived if any free questions exist.
-	 *
-	 * Condition: `!numberOfFreeQuestions && !allYesNo && totalInnerWeight !== 100`
-	 *
-	 * @validation_scenarios
-	 * | Scenario                          | freeQs | allYesNo | innerWeight | Result         |
-	 * |-----------------------------------|--------|----------|-------------|----------------|
-	 * | 2 Weighted (50+50)                | 0      | false    | 100         | ✅ Valid       |
-	 * | 2 Weighted (30+40)                | 0      | false    | 70          | ❌ Error       |
-	 * | 1 Weighted (50) + 1 Free          | 1      | false    | 50          | ✅ Rule waived |
-	 * | 3 Yes/No questions only           | 0      | true     | 0           | ✅ No weights  |
-	 * | 1 Weighted (50) + 1 Yes/No        | 0      | false    | 50          | ❌ Error       |
-	 * | 1 Weighted (100) + 1 Yes/No       | 0      | false    | 100         | ✅ Valid       |
-	 * | 1 Weighted (30) + 1 Free + 1 Y/N  | 1      | false    | 30          | ✅ Rule waived |
-	 *
-	 * @see Angular: submit-survey-form.component.ts#L206
-	 */
-	const validateCategoryWeightedQuestionsSum = (category: ISurveyCategoryWithCriteria): boolean => {
+	const validateCategoryTotalWeightedFromInnerWeightedQuestionsSum = (
+		category: ISurveyCategoryWithCriteria
+	): boolean => {
 		const criteria = category.criteria || [];
-		const allYesNo = isAllYesNoQuestions(criteria);
 		const numberOfFreeQuestions = countFreeQuestions(criteria);
-		const totalInnerWeight = calculateWeightedQuestionsTotal(criteria);
+		const totalInnerWeight = calculateInnerTotalCategoryWeightedQuestions(criteria);
 
-		if (!numberOfFreeQuestions && !allYesNo && totalInnerWeight !== 100) {
+		if (numberOfFreeQuestions == 0 && totalInnerWeight !== 100) {
 			showDangerToast({
 				message: t('inner_weights_should_equal_100')
 			});
@@ -277,17 +254,22 @@ export const useSurveyBuilderListFormValidation = (): {
 		for (const category of categories) {
 			const criteria = category.criteria || [];
 
-			// Validate Yes/No-only category weight
+			// If category has only Yes/No questions
+			// the category total weight must be 0
 			if (!validateCategoryYesNoOnlyWeight(category)) {
 				return false;
 			}
 
-			// Validate weighted questions sum to 100
-			if (!validateCategoryWeightedQuestionsSum(category)) {
+			// If category has weighted questions,
+			// their weights must sum to 100
+			// If free questions exist in the category
+			// inner weight sum validation is waived ( no validation )
+			if (!validateCategoryTotalWeightedFromInnerWeightedQuestionsSum(category)) {
 				return false;
 			}
 
 			// Validate criteria name uniqueness
+			// Per each category
 			if (!validateCategoryCriteriaNamesUniqueness(criteria)) {
 				return false;
 			}
