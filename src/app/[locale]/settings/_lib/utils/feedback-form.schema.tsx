@@ -104,8 +104,8 @@ export const getFeedbackFormGeneralCommentsSchema = ({
 			label: (
 				<Flex>
 					<Text fz="18px" fw={500}>
-						{t('general_comments')}{' '}
-					</Text>{' '}
+						{t('general_comments')}
+					</Text>
 					<Text>{t('justification')}</Text>
 				</Flex>
 			),

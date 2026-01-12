@@ -4,17 +4,8 @@ import {Box, Divider, Stack, Text} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {getCategoryCommentSchema} from '@settings/_lib/utils/feedback-form.schema';
-import {CRITERIA_QUESTION_TYPES} from '@settings/_lib/constants/feedback-form.constant';
-import {FeedbackFormCategoriesFreeQuestions} from './feedback-form-categories-free-questions';
-import {FeedbackFormCategoriesYesNoQuestions} from './feedback-form-categories-yes-no-questions';
-import {FeedbackFormCategoriesWeightedQuestions} from './feedback-form-categories-weighted-questions';
 import {IFeedbackFormCategoriesProps} from '@settings/_lib/models/feedback-form.interface';
-
-const QUESTION_TYPE_COMPONENTS = {
-	[CRITERIA_QUESTION_TYPES.FREE_QUESTION]: FeedbackFormCategoriesFreeQuestions,
-	[CRITERIA_QUESTION_TYPES.YES_OR_NO_QUESTION]: FeedbackFormCategoriesYesNoQuestions,
-	[CRITERIA_QUESTION_TYPES.WEIGHTED_QUESTION]: FeedbackFormCategoriesWeightedQuestions
-} as const;
+import {QUESTION_TYPE_COMPONENTS} from '@settings/_lib/constants/feedback-form.constant';
 
 export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 	categories,
