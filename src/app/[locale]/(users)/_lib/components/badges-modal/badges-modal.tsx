@@ -40,7 +40,7 @@ const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.Re
 								type="primary"
 								w="100%"
 								onClick={
-									isClickable && handleRedirectToRoleView
+									isClickable && !item?.fixed && handleRedirectToRoleView
 										? () => handleRedirectToRoleView(item)
 										: undefined
 								}
