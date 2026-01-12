@@ -1,6 +1,6 @@
 import React, {memo} from 'react';
 import {ISurveyBuilderListCategoryCriteriaFormProps} from '@settings/_lib/models/survey-builder.interface';
-import {ActionIcon, Grid, GridCol} from '@mantine/core';
+import {ActionIcon, Grid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
@@ -32,13 +32,13 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 	return (
 		<>
 			{!showNameField ? null : (
-				<GridCol>
+				<Grid.Col>
 					<Grid align="center">
-						<GridCol span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
+						<Grid.Col span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
 							<KbInputsRenderer inputSchema={criteriaNameSchema} />
-						</GridCol>
+						</Grid.Col>
 						{canRemove && (
-							<GridCol ta="end" span={{base: 12, sm: 1, md: 4}}>
+							<Grid.Col ta="end" span={{base: 12, sm: 1, md: 4}}>
 								<ActionIcon
 									variant="outline"
 									c={LAYOUT_COLORS.DANGER_COLOR}
@@ -49,31 +49,31 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 								>
 									<IconTrash />
 								</ActionIcon>
-							</GridCol>
+							</Grid.Col>
 						)}
 					</Grid>
-				</GridCol>
+				</Grid.Col>
 			)}
 			{!showWeightField ? null : (
-				<GridCol span={{base: 12, md: 4}}>
+				<Grid.Col span={{base: 12, md: 4}}>
 					<KbInputsRenderer inputSchema={criteriaWeightSchema} />
-				</GridCol>
+				</Grid.Col>
 			)}
 
 			{/*	When showNameField is true, Name component shows delete button */}
 			{/* When showNameField is false (free question type), this component shows delete button */}
 			{showNameField ? (
-				<GridCol span={{base: 12, md: 4}}>
+				<Grid.Col span={{base: 12, md: 4}}>
 					<KbInputsRenderer inputSchema={criteriaTypeSchema} />
-				</GridCol>
+				</Grid.Col>
 			) : (
-				<GridCol span={12}>
+				<Grid.Col span={12}>
 					<Grid align="center">
-						<GridCol span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
+						<Grid.Col span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
 							<KbInputsRenderer inputSchema={criteriaTypeSchema} />
-						</GridCol>
+						</Grid.Col>
 						{canRemove && (
-							<GridCol span={{base: 12, sm: 1, md: 4}} ta="end">
+							<Grid.Col span={{base: 12, sm: 1, md: 4}} ta="end">
 								<ActionIcon
 									variant="outline"
 									c={LAYOUT_COLORS.DANGER_COLOR}
@@ -84,10 +84,10 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 								>
 									<IconTrash />
 								</ActionIcon>
-							</GridCol>
+							</Grid.Col>
 						)}
 					</Grid>
-				</GridCol>
+				</Grid.Col>
 			)}
 		</>
 	);

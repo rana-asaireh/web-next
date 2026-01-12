@@ -70,24 +70,17 @@ export const mergeCategoriesByName = (
 ): ISurveyCategory[] => {
 	if (!apiCategories) return [];
 
-	// Start with API categories - these are the master data source
-	// Their IDs will be used for any matching categories
-	const merged = [...apiCategories];
 	const existingNames = new Set(apiCategories.map((cat) => normalizeCategoryName(cat.name)));
 
-	// Add custom categories from surveyData that don't exist in API
-	// These keep their original survey-specific IDs since there's no API equivalent
-	surveyCategories?.forEach((surveyCategory) => {
-		if (!existingNames.has(normalizeCategoryName(surveyCategory.name))) {
-			merged.push({
-				_id: surveyCategory._id,
-				name: surveyCategory.name,
-				translations: surveyCategory.translations
-			});
-		}
-	});
+	const customCategories = (surveyCategories ?? [])
+		.filter((cat) => !existingNames.has(normalizeCategoryName(cat.name)))
+		.map((cat) => ({
+			_id: cat._id,
+			name: cat.name,
+			translations: cat.translations
+		}));
 
-	return merged;
+	return [...apiCategories, ...customCategories];
 };
 
 /**

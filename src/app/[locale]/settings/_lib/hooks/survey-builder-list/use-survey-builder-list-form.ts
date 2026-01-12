@@ -107,7 +107,7 @@ export const useSurveyBuilderListForm = ({
 			// last item in Array is the added one
 			const addedId = current[current.length - 1]; // last one
 			// find add category object by _id
-			const category = formCategories.find((cat) => cat._id === addedId);
+			const category = formCategories.find(({_id}) => _id === addedId);
 			if (!category) return;
 
 			append({

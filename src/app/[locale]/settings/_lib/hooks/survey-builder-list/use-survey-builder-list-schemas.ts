@@ -1,4 +1,3 @@
-import {useMemo} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {
@@ -26,48 +25,35 @@ export const useSurveyBuilderListSchemas = (formCategories: ISurveyCategory[]): 
 	const t = useTranslations('survey_builder');
 
 	// Basic details schema (survey name)
-	const basicDetailsSchema = useMemo(() => getSurveyBuilderNameSchema({t}), []);
+	const basicDetailsSchema = getSurveyBuilderNameSchema({t});
 
 	// Marking criteria schema (name + value pairs)
-	const markingCriteriaSchema = useMemo(() => getSurveyBuilderMarkingCriteriaSchema({t}), []);
+	const markingCriteriaSchema = getSurveyBuilderMarkingCriteriaSchema({t});
 
 	// Recommendation options schema
-	const recommendationOptionsSchema = useMemo(() => getSurveyBuilderRecommendationOptionsSchema({t}), []);
+	const recommendationOptionsSchema = getSurveyBuilderRecommendationOptionsSchema({t});
 
 	// Category criteria schema (weight + criteria details)
-	const categoryCriteriaSchema = useMemo(() => getSurveyBuilderCategoryCriteriaSchema({t}), []);
+	const categoryCriteriaSchema = getSurveyBuilderCategoryCriteriaSchema({t});
 
 	// Empty categories schema for initial form setup
-	const emptyCategoriesSchema = useMemo(() => getCategorySelectionSchema({t, categories: [], locale}), []);
+	const emptyCategoriesSchema = getCategorySelectionSchema({t, categories: [], locale});
 
 	// Combined schema array for useZodForm
-	const inputSchemaForValidation = useMemo(
-		() => [
-			basicDetailsSchema,
-			markingCriteriaSchema,
-			recommendationOptionsSchema,
-			categoryCriteriaSchema,
-			emptyCategoriesSchema
-		],
-		[
-			basicDetailsSchema,
-			markingCriteriaSchema,
-			recommendationOptionsSchema,
-			categoryCriteriaSchema,
-			emptyCategoriesSchema
-		]
-	);
+	const inputSchemaForValidation = [
+		basicDetailsSchema,
+		markingCriteriaSchema,
+		recommendationOptionsSchema,
+		categoryCriteriaSchema,
+		emptyCategoriesSchema
+	];
 
 	// Dynamic category selection schema (updates when categories change)
-	const categorySelectionSchema = useMemo(
-		() =>
-			getCategorySelectionSchema({
-				t,
-				categories: formCategories,
-				locale
-			}),
-		[formCategories, locale, t]
-	);
+	const categorySelectionSchema = getCategorySelectionSchema({
+		t,
+		categories: formCategories,
+		locale
+	});
 
 	return {
 		inputSchemaForValidation,

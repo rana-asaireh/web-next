@@ -1,4 +1,4 @@
-import {ActionIcon, Grid, GridCol} from '@mantine/core';
+import {ActionIcon, Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -24,11 +24,11 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 
 	return (
 		<Grid m={0} align="center">
-			<GridCol span={{base: 12, sm: 8}}>
+			<Grid.Col span={{base: 12, sm: 8}}>
 				<KbInputsRenderer inputSchema={nameSchema} />
-			</GridCol>
+			</Grid.Col>
 			{canRemove && (
-				<GridCol span={{base: 12, sm: 4}} ta="end">
+				<Grid.Col span={{base: 12, sm: 4}} ta="end">
 					<ActionIcon
 						variant="outline"
 						c={LAYOUT_COLORS.DANGER_COLOR}
@@ -39,7 +39,7 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 					>
 						<IconTrash />
 					</ActionIcon>
-				</GridCol>
+				</Grid.Col>
 			)}
 			<SurveyBuilderListDeleteModal
 				opened={opened}

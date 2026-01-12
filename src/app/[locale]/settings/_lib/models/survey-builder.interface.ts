@@ -255,14 +255,3 @@ export interface ISurveyBuilderListPreviewWithLayoutProps extends ISurveyBuilder
 	layoutContent: string;
 	contentRef: React.RefObject<HTMLDivElement | null>;
 }
-
-export interface ISurveyBuilderListPreviewCategoryProps {
-	category: ISurveyCategoryWithCriteria;
-	markingCriteria: ISurveyMarkingCriteria[];
-}
-
-export interface ISurveyBuilderListPreviewCriterionProps {
-	criterion: ICategoryCriteria;
-	markingCriteria: ISurveyMarkingCriteria[];
-	questionIndex?: number;
-}

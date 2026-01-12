@@ -1,4 +1,4 @@
-import {Box, Divider, Grid, GridCol} from '@mantine/core';
+import {Box, Divider, Grid} from '@mantine/core';
 import React, {Fragment, memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-category-criteria-form';
@@ -30,9 +30,9 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<{categoryKey: string}>
 				{criteriaFields.map((criteriaField, criteriaIndex) => {
 					return (
 						<Fragment key={criteriaField.id}>
-							<GridCol>
+							<Grid.Col>
 								<Divider my="md" />
-							</GridCol>
+							</Grid.Col>
 							<SurveyBuilderListCategoryCriteriaForm
 								key={criteriaField.id}
 								categoryKey={categoryKey}

@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-	Box,
-	Divider,
-	Flex,
-	Grid,
-	GridCol,
-	Skeleton,
-	Stack
-} from '@mantine/core';
+import {Box, Divider, Flex, Grid, Skeleton, Stack} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SurveyBuilderListCategorySelectionLoading} from './survey-builder-list-category-selection-loading';
 
@@ -18,27 +10,24 @@ export const SurveyBuilderListFormLoading: React.FC = () => {
 			<KbListPrimaryCard>
 				<Grid>
 					{/* Survey Name Input */}
-					<GridCol span={{base: 12, lg: 6}}>
+					<Grid.Col span={{base: 12, lg: 6}}>
 						<Stack gap="xs">
 							<Skeleton height={20} width="30%" radius="sm" />
 							<Skeleton height={40} radius="sm" />
 						</Stack>
-					</GridCol>
+					</Grid.Col>
 
 					{/* Category Selection Section */}
-					<GridCol span={12}>
+					<Grid.Col span={12}>
 						<Stack gap="md">
 							<Skeleton height={20} width="20%" radius="sm" />
 							<SurveyBuilderListCategorySelectionLoading />
 							<Divider my="sm" />
-							<Box
-								maw="auto"
-								w={{base: '100%', md: 'fit-content'}}
-							>
+							<Box maw="auto" w={{base: '100%', md: 'fit-content'}}>
 								<Skeleton height={40} width={200} radius="sm" />
 							</Box>
 						</Stack>
-					</GridCol>
+					</Grid.Col>
 				</Grid>
 			</KbListPrimaryCard>
 
@@ -47,18 +36,18 @@ export const SurveyBuilderListFormLoading: React.FC = () => {
 				<Stack gap="md">
 					<Skeleton height={20} width="25%" radius="sm" />
 					<Grid>
-						<GridCol span={{base: 12, md: 6}}>
+						<Grid.Col span={{base: 12, md: 6}}>
 							<Stack gap="xs">
 								<Skeleton height={20} width="20%" radius="sm" />
 								<Skeleton height={40} radius="sm" />
 							</Stack>
-						</GridCol>
-						<GridCol span={{base: 12, md: 6}}>
+						</Grid.Col>
+						<Grid.Col span={{base: 12, md: 6}}>
 							<Stack gap="xs">
 								<Skeleton height={20} width="20%" radius="sm" />
 								<Skeleton height={40} radius="sm" />
 							</Stack>
-						</GridCol>
+						</Grid.Col>
 					</Grid>
 					<Box maw="auto" w={{base: '100%', md: 'fit-content'}}>
 						<Skeleton height={36} width={150} radius="sm" />

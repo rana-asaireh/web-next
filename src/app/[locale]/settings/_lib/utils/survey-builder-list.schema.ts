@@ -66,6 +66,7 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 				min: 0,
 				max: 100,
 				inputHint: t('weight_description'),
+				inputHintType: 'warning',
 				validations: [
 					{rule: VALIDATION_RULES.REQUIRED},
 					{rule: VALIDATION_RULES.MAX, value: 100},
