@@ -1,28 +1,15 @@
 'use client';
 
-import React, {useState} from 'react';
-import {SimpleGrid, Skeleton, Stack} from '@mantine/core';
+import React from 'react';
+import {SimpleGrid, Stack} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useFoldersList} from '@folders/_lib/hooks/folders-list/use-folders-list';
 import {IFolder} from '@folders/_lib/models/folders-list.interface';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FoldersHeader} from '@folders/_lib/components/folders-list/folders-header';
 import {FolderCard} from '@folders/_lib/components/folders-list/folder-card';
-import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
 import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
-
-const FoldersSkeleton = (): React.ReactElement => {
-	return (
-		<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="md">
-			{Array.from({length: 8}).map((_, index) => (
-				<Stack key={index} gap="xs">
-					<Skeleton height={24} radius="sm" />
-					<Skeleton height={80} radius="md" />
-				</Stack>
-			))}
-		</SimpleGrid>
-	);
-};
+import FoldersSkeleton from '@folders/_lib/components/folders-list/folders-skeleton';
 
 export const FoldersList = (): React.ReactElement => {
 	const {foldersData, isLoading, error} = useFoldersList();
@@ -43,46 +30,26 @@ export const FoldersList = (): React.ReactElement => {
 
 	const {handleDeleteOrRestore} = useFolderCardActions();
 
-	const [modalState, setModalState] = useState<{
-		isOpen: boolean;
-		folder?: IFolder;
-	}>({isOpen: false});
-
-	const handleEditClick = ({item}: {item: IFolder}) => {
-		setModalState({isOpen: true, folder: item});
-	};
-
-	const onClickCreateButton = () => {
-		setModalState({isOpen: true, folder: undefined});
-	};
-
 	return (
 		<KbPrimaryListLayout
-			headerSecondaryChildren={<FoldersHeader onClickCreateButton={onClickCreateButton} />}
+			headerSecondaryChildren={<FoldersHeader />}
 			isLoading={isLoading}
 			error={error}
 			page={page}
 			pages={totalPages}
 			totalDocs={totalDocsValue}
 			contentLoading={<FoldersSkeleton />}
-			numberOfCards={folders.length || 8}
 			numberOfRightActions={2}
 			searchResetConfig={{
-				keysToRevalidate: [FOLDERS_APIS.GET_ALL]
+				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS]
 			}}
 			searchCustomConfigs={{customSearchKey: 'term'}}
 			customPageKey="page"
 		>
-			<FolderModal state={modalState} onClose={() => setModalState({isOpen: false})} />
 			<Stack mt="sm">
 				<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="sm">
 					{folders.map((folder: IFolder) => (
-						<FolderCard
-							key={folder._id}
-							folder={folder}
-							onEditClick={handleEditClick}
-							onDeleteClick={handleDeleteOrRestore}
-						/>
+						<FolderCard key={folder._id} folder={folder} onDeleteClick={handleDeleteOrRestore} />
 					))}
 				</SimpleGrid>
 			</Stack>

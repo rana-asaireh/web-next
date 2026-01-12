@@ -9,11 +9,11 @@ import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permis
  */
 export const isAllowedToAccessFoldersList = ({user}: {user: IUserFullData}): boolean => {
 	if (!user || !user?.permissions) return false;
-	const {permissions} = user;
+	const {permissions: userPermissions} = user;
 	const {requiredPermissions = []} = FOLDERS_PERMISSIONS.canViewFolderPage();
 
 	return hasPermissions({
-		requiredPermissions: requiredPermissions,
-		userPermissions: permissions
+		requiredPermissions,
+		userPermissions
 	});
 };

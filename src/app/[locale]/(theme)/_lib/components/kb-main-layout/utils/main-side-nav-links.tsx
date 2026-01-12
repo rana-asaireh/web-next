@@ -26,7 +26,7 @@ import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fa
 import {MULTI_EMPLOYER_PERMISSIONS} from '@multi-employer/_lib/permissions/multi-employer.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {CANDIDATE_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
-import {FOLDERS_PERMISSIONS} from '@/app/[locale]/folders/_lib/permissions/folders-list.permissions';
+import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';

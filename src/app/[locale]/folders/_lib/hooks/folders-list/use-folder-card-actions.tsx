@@ -19,12 +19,12 @@ export const useFolderCardActions = (): {
 		actionType: 'delete' | 'restore';
 	}): Promise<void> => {
 		const isRestore = actionType === 'restore';
-		await kbFetch(FOLDERS_APIS.DELETE(item._id, isRestore), {
+		await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(item._id, isRestore), {
 			method: 'DELETE'
 		});
 
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [FOLDERS_APIS.GET_ALL],
+			keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
 			revalidate: true
 		});
 

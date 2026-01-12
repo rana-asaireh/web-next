@@ -33,7 +33,7 @@ export const useFoldersList = (): {
 		isLoading,
 		error
 	} = useKbFetch<IFolderList>({
-		url: `${FOLDERS_APIS.GET_ALL}?${queryString}`
+		url: `${FOLDERS_APIS.GET_ALL_FOLDERS}?${queryString}`
 	});
 
 	return {

@@ -28,25 +28,25 @@ export const useFolderActions = (): {
 	const folderActions = ({id}: {id?: string}): FormActionHandlers => {
 		return {
 			create: async ({...payload}: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.CREATE, {
+				await kbFetch(FOLDERS_APIS.CREATE_FOLDERS, {
 					method: 'POST',
 					payload
 				});
 			},
 			update: async ({...payload}: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.UPDATE(id!), {
+				await kbFetch(FOLDERS_APIS.UPDATE_FOLDERS(id!), {
 					method: 'PUT',
 					payload
 				});
 			},
 			delete: async ({...payload}: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.DELETE(id!, false), {
+				await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, false), {
 					method: 'DELETE',
 					payload
 				});
 			},
 			restore: async ({...payload}: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.DELETE(id!, true), {
+				await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, true), {
 					method: 'DELETE',
 					payload
 				});
@@ -90,7 +90,7 @@ export const useFolderActions = (): {
 			await actions[actionType](payload);
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [FOLDERS_APIS.GET_ALL],
+				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
 				revalidate: true
 			});
 
