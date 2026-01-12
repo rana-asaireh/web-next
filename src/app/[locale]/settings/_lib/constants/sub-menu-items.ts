@@ -76,7 +76,7 @@ export const getSettingsSideMenuLinks = ({
 					{
 						label: t('users'),
 						route: USERS_SETTINGS_ROUTES.USERS_LIST,
-						routesToActivate: [],
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
 						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
 							websiteSettings,
 							user
