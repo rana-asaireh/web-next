@@ -22,21 +22,17 @@ const nextConfig = {
 		]
 	},
 	productionBrowserSourceMaps: false,
-	reactCompiler: false,
+	reactCompiler: true,
 	experimental: {
 		serverSourceMaps: false,
-		optimizePackageImports: ['@mantine/core', '@mantine/hooks', '@tabler/icons-react'],
+		optimizePackageImports: ['@mantine/core', '@mantine/hooks', '@tabler/icons-react', '@bloovo/web-core'],
 		staleTimes: {
 			// Cache dynamic pages (with server data) for 30 seconds
 			// Improves back/forward navigation without showing very stale data
 			dynamic: 30,
 			// Cache static pages (without server data) for 3 minutes
 			static: 180
-		},
-		// Enable filesystem caching for `next dev`
-		turbopackFileSystemCacheForDev: true,
-		// Enable filesystem caching for `next build`
-		turbopackFileSystemCacheForBuild: true
+		}
 	},
 	// This helps Next.js ignore heavy node_modules during the trace phase
 	bundlePagesRouterDependencies: true,

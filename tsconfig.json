@@ -51,8 +51,7 @@
 		"**/*.tsx",
 		".next/types/**/*.ts",
 		"src",
-		"scripts/generate-synced-translation.ts",
-		".next/dev/types/**/*.ts"
+		"scripts/generate-synced-translation.ts"
 	],
 	"exclude": ["node_modules"]
 }

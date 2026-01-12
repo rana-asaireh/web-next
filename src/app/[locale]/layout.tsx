@@ -4,7 +4,7 @@ import '@mantine/dropzone/styles.css';
 import '@mantine/notifications/styles.css';
 import 'react-international-phone/style.css';
 import './globals.css';
-import {DirectionProvider, Notification} from '@mantine/core';
+import {DirectionProvider} from '@mantine/core';
 import {getMessages} from 'next-intl/server';
 import {Formats, NextIntlClientProvider} from 'next-intl';
 import {fsAlbert, roboto} from '@public/fonts/fonts';
@@ -17,6 +17,7 @@ import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
 import {SettingsProvider} from '@/providers/settings-provider';
 import '@mantine/dates/styles.css';
+import {Notifications} from '@mantine/notifications';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
@@ -61,7 +62,7 @@ export default async function RootLayout(
 							<DirectionProvider>
 								<SocketProvider>
 									{children}
-									<Notification w={300} />
+									<Notifications w={300} />
 									<KbToastTrigger />
 								</SocketProvider>
 							</DirectionProvider>
