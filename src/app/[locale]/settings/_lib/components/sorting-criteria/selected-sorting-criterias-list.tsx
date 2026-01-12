@@ -51,6 +51,8 @@ export const SelectedSortingCriteriasList = ({
 						<FormProvider {...methodsListForm}>
 							<form onSubmit={methodsListForm.handleSubmit(onSubmitList)}>
 								{fields?.map((item, index) => {
+									const safeName = item.name ?? '';
+
 									return (
 										<Grid key={item.id} mt={index == 0 ? '' : 'sm'} gutter="md">
 											{isMediumScreen && (
@@ -77,7 +79,7 @@ export const SelectedSortingCriteriasList = ({
 													c="var(--mantine-color-gray-9)"
 													mih={43}
 												>
-													<Text>{t(item?.name || '') || ''}</Text>
+													<Text>{t(safeName) || ''}</Text>
 												</Flex>
 											</GridCol>
 											<GridCol

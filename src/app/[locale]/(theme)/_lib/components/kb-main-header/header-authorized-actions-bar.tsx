@@ -30,7 +30,7 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 						radius="sm"
 						p="md"
 					>
-						{t('acting_on_behalf_of', {fullName: full_name || ''})}
+						{t('acting_on_behalf_of', {fullName: full_name})}
 					</Badge>
 				)}
 				<Box visibleFrom="md" pe="md">

@@ -80,7 +80,7 @@ const NotificationsMenuItem = ({
 							{notification?.on_behalf?.full_name && (
 								<Text c="warning.5" size="xs">
 									{t('on_behalf_of', {
-										fullName: notification?.on_behalf?.full_name || ''
+										fullName: notification?.on_behalf?.full_name
 									})}
 								</Text>
 							)}
