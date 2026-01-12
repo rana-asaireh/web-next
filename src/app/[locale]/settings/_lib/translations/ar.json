@@ -932,6 +932,7 @@
 		"coordinator_phone": "هاتف المنسق",
 		"address": "العنوان",
 		"show_on_map": "عرض على الخريطة",
+		"referral_relationship": "نوع العلاقة مع المرشح",
 		"name": "الاسم",
 		"alpha_num_hint": "لا يمكن ان تحتوي القيمة إﻻ على احرف وارقام فقط",
 		"lookup_levels_hint": "انقر باستمرار لتغيير ترتيب القيم",
