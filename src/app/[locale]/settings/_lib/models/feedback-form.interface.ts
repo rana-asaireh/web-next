@@ -1,4 +1,4 @@
-import {ITranslations} from '@bloovo/web-core/ui';
+import {IKbOption, ITranslations} from '@bloovo/web-core/ui';
 
 export interface ICategoryCriteria {
 	_id: string;
@@ -25,10 +25,26 @@ export interface IRecommendationOption {
 	name: string;
 }
 
-export interface IFeedBackFormProps {
+export interface IFeedbackFormCategoriesProps {
 	categories: ISurveyCategoryWithCriteria[];
 	markingCriteria: IMarkingCriteria[];
-	recommendationOptions: IRecommendationOption[];
+	isPreviewMode?: boolean;
+}
+
+export interface IFeedBackFormProps extends IFeedbackFormCategoriesProps {
+	recommendationOptions?: IRecommendationOption[];
 	title: string;
+}
+
+export interface IFeedBackCriteriaProps {
+	categoryIndex: number;
+	criteriaIndex: number;
+	displayName: string;
+	options: IKbOption[];
+	isPreviewMode?: boolean;
+}
+
+export interface IFeedbackFormRecommendationOptionsProps {
+	recommendationOptions: IRecommendationOption[];
 	isPreviewMode?: boolean;
 }
