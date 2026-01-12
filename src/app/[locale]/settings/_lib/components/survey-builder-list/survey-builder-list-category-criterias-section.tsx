@@ -1,4 +1,4 @@
-import {Box, Divider, Grid} from '@mantine/core';
+import {Box, Divider} from '@mantine/core';
 import React, {Fragment, memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-category-criteria-form';
@@ -26,25 +26,21 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<{categoryKey: string}>
 
 	return (
 		<>
-			<Grid gutter="sm">
-				{criteriaFields.map((criteriaField, criteriaIndex) => {
-					return (
-						<Fragment key={criteriaField.id}>
-							<Grid.Col>
-								<Divider my="md" />
-							</Grid.Col>
-							<SurveyBuilderListCategoryCriteriaForm
-								key={criteriaField.id}
-								categoryKey={categoryKey}
-								criteriaIndex={criteriaIndex}
-								canRemove={criteriaFields.length > 1}
-								onRemove={() => removeCriteria(criteriaIndex)}
-								removeIndex={criteriaIndex}
-							/>
-						</Fragment>
-					);
-				})}
-			</Grid>
+			{criteriaFields.map((criteriaField, criteriaIndex) => {
+				return (
+					<Fragment key={criteriaField.id}>
+						<Divider my="sm" />
+						<SurveyBuilderListCategoryCriteriaForm
+							key={criteriaField.id}
+							categoryKey={categoryKey}
+							criteriaIndex={criteriaIndex}
+							canRemove={criteriaFields.length > 1}
+							onRemove={() => removeCriteria(criteriaIndex)}
+							removeIndex={criteriaIndex}
+						/>
+					</Fragment>
+				);
+			})}
 			<Divider />
 			<Box w={{base: '100%', md: 'fit-content'}}>
 				<KbButton

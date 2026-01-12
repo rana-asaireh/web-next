@@ -6,7 +6,7 @@ import {getSurveyBuilderRecommendationOptionsSchema} from '@settings/_lib/utils/
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
-import {SurveyBuilderListDeleteModal} from './survey-builder-list-delete-modal';
+import {SurveyBuilderListCategoryDeleteModal} from './survey-builder-list-category-delete-modal';
 import {ISurveyBuilderListRecommendationOptionsFormProps} from '@settings/_lib/models/survey-builder.interface';
 
 const SurveyBuilderListRecommendationOptionsForm = ({
@@ -23,12 +23,12 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 	};
 
 	return (
-		<Grid m={0} align="center">
-			<Grid.Col span={{base: 12, sm: 8}}>
+		<Grid justify="space-between" m={0} align="center">
+			<Grid.Col span={{base: 12, md: 4}}>
 				<KbInputsRenderer inputSchema={nameSchema} />
 			</Grid.Col>
 			{canRemove && (
-				<Grid.Col span={{base: 12, sm: 4}} ta="end">
+				<Grid.Col span={{base: 12, md: 4}} ta="end" style={{justifyContent: 'flex-end'}}>
 					<ActionIcon
 						variant="outline"
 						c={LAYOUT_COLORS.DANGER_COLOR}
@@ -41,7 +41,7 @@ const SurveyBuilderListRecommendationOptionsForm = ({
 					</ActionIcon>
 				</Grid.Col>
 			)}
-			<SurveyBuilderListDeleteModal
+			<SurveyBuilderListCategoryDeleteModal
 				opened={opened}
 				onClose={close}
 				onConfirm={() => {

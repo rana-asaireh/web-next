@@ -25,7 +25,7 @@ const SurveyBuilderListPreviewButton: React.FC<{isSubmitting: boolean}> = ({isSu
 		closePreviewModal,
 		handlePrint
 	} = useSurveyBuilderListPreview();
-	const {categories, markingCriteria, recommendationOptions, surveyName} = previewData || {};
+	const {categories, markingCriteria, recommendationOptions, surveyName} = previewData;
 
 	return (
 		<>
@@ -43,10 +43,10 @@ const SurveyBuilderListPreviewButton: React.FC<{isSubmitting: boolean}> = ({isSu
 			<SurveyBuilderListPreviewModal
 				opened={isPreviewModalOpen}
 				onClose={closePreviewModal}
-				categories={categories || []}
-				markingCriteria={markingCriteria || []}
-				recommendationOptions={recommendationOptions || []}
-				surveyName={surveyName || ''}
+				categories={categories}
+				markingCriteria={markingCriteria}
+				recommendationOptions={recommendationOptions}
+				surveyName={surveyName}
 				layoutContent={layoutContent}
 				onPrint={handlePrint}
 				contentRef={contentRef}

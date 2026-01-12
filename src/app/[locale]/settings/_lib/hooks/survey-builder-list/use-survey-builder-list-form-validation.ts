@@ -105,11 +105,11 @@ export const useSurveyBuilderListFormValidation = (): {
 	const validateMarkingCriteria = (markingCriteria: ISurveyMarkingCriteria[]): boolean => {
 		return validateUniqueFields(markingCriteria, [
 			{
-				extractor: (m) => m.name,
+				extractor: ({name}) => name,
 				errorKey: 'marking_criteria_names_must_be_unique'
 			},
 			{
-				extractor: (m) => m.value?.toString(),
+				extractor: ({value}) => value?.toString(),
 				errorKey: 'marking_criteria_values_must_be_unique'
 			}
 		]);
@@ -119,7 +119,7 @@ export const useSurveyBuilderListFormValidation = (): {
 	const validateRecommendationOptions = (recommendationOptions: ISurveyRecommendationOption[]): boolean => {
 		return validateUniqueFields(recommendationOptions, [
 			{
-				extractor: (o) => o.name,
+				extractor: ({name}) => name,
 				errorKey: 'recommendation_option_names_must_be_unique'
 			}
 		]);

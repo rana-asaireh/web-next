@@ -1,12 +1,12 @@
 import React, {memo} from 'react';
-import {ISurveyBuilderListCategoryCriteriaFormProps} from '@settings/_lib/models/survey-builder.interface';
-import {ActionIcon, Grid} from '@mantine/core';
+import {Grid, ActionIcon, Stack} from '@mantine/core';
+import {IconTrash} from '@tabler/icons-react';
+import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IconTrash} from '@tabler/icons-react';
+import {ISurveyBuilderListCategoryCriteriaFormProps} from '@settings/_lib/models/survey-builder.interface';
 import {useSurveyBuilderListCriteriaForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-criteria-form';
 import {getSurveyBuilderCategoryCriteriaSchema} from '@settings/_lib/utils/survey-builder-list.schema';
-import {useTranslations} from 'next-intl';
 
 export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListCategoryCriteriaFormProps> = ({
 	categoryKey,
@@ -16,80 +16,52 @@ export const SurveyBuilderListCategoryCriteriaForm: React.FC<ISurveyBuilderListC
 	onRemove
 }) => {
 	const t = useTranslations('survey_builder');
-	const {showNameField, showWeightField, fieldNames} = useSurveyBuilderListCriteriaForm({
+
+	const {showCriteriaNameField, showWeightField, fieldNames} = useSurveyBuilderListCriteriaForm({
 		categoryKey,
 		criteriaIndex
 	});
-	const criteriaSchemas = getSurveyBuilderCategoryCriteriaSchema({t, isRequired: true})?.children?.[1];
-	const criteriaNameSchema = {...criteriaSchemas?.children?.[0], name: fieldNames.displayName};
-	const criteriaWeightSchema = {...criteriaSchemas?.children?.[1], name: fieldNames.weight};
-	const criteriaTypeSchema = {...criteriaSchemas?.children?.[2], name: fieldNames.type};
 
-	const handleRemove = () => {
-		onRemove(removeIndex);
+	const criteriaSchemas = getSurveyBuilderCategoryCriteriaSchema({t, isRequired: true})?.children?.[1];
+
+	const schemas = {
+		name: {...criteriaSchemas?.children?.[0], name: fieldNames.displayName},
+		weight: {...criteriaSchemas?.children?.[1], name: fieldNames.weight},
+		type: {...criteriaSchemas?.children?.[2], name: fieldNames.type}
 	};
 
 	return (
-		<>
-			{!showNameField ? null : (
-				<Grid.Col>
-					<Grid align="center">
-						<Grid.Col span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
-							<KbInputsRenderer inputSchema={criteriaNameSchema} />
+		<Grid>
+			<Grid.Col span={{base: 12, md: 10, lg: 8}}>
+				<Stack gap="md">
+					{showCriteriaNameField && <KbInputsRenderer inputSchema={schemas.name} />}
+					<Grid>
+						<Grid.Col span={{base: 12, md: 6}}>
+							{showWeightField && <KbInputsRenderer inputSchema={schemas.weight} />}
 						</Grid.Col>
-						{canRemove && (
-							<Grid.Col ta="end" span={{base: 12, sm: 1, md: 4}}>
-								<ActionIcon
-									variant="outline"
-									c={LAYOUT_COLORS.DANGER_COLOR}
-									color={LAYOUT_COLORS.DANGER_COLOR}
-									onClick={handleRemove}
-									size="md"
-									mt="sm"
-								>
-									<IconTrash />
-								</ActionIcon>
-							</Grid.Col>
-						)}
+						<Grid.Col span={{base: 12, md: 6}}>
+							<KbInputsRenderer inputSchema={schemas.type} />
+						</Grid.Col>
 					</Grid>
-				</Grid.Col>
-			)}
-			{!showWeightField ? null : (
-				<Grid.Col span={{base: 12, md: 4}}>
-					<KbInputsRenderer inputSchema={criteriaWeightSchema} />
-				</Grid.Col>
-			)}
+				</Stack>
+			</Grid.Col>
 
-			{/*	When showNameField is true, Name component shows delete button */}
-			{/* When showNameField is false (free question type), this component shows delete button */}
-			{showNameField ? (
-				<Grid.Col span={{base: 12, md: 4}}>
-					<KbInputsRenderer inputSchema={criteriaTypeSchema} />
-				</Grid.Col>
-			) : (
-				<Grid.Col span={12}>
-					<Grid align="center">
-						<Grid.Col span={{base: 12, sm: canRemove ? 11 : 12, md: 8}}>
-							<KbInputsRenderer inputSchema={criteriaTypeSchema} />
-						</Grid.Col>
-						{canRemove && (
-							<Grid.Col span={{base: 12, sm: 1, md: 4}} ta="end">
-								<ActionIcon
-									variant="outline"
-									c={LAYOUT_COLORS.DANGER_COLOR}
-									color={LAYOUT_COLORS.DANGER_COLOR}
-									onClick={handleRemove}
-									size="md"
-									mt="sm"
-								>
-									<IconTrash />
-								</ActionIcon>
-							</Grid.Col>
-						)}
-					</Grid>
+			{/* RIGHT SIDE – DELETE ACTION */}
+			{canRemove && (
+				<Grid.Col span={{base: 12, md: 2, lg: 4}} ta="end">
+					<ActionIcon
+						variant="outline"
+						c={LAYOUT_COLORS.DANGER_COLOR}
+						color={LAYOUT_COLORS.DANGER_COLOR}
+						onClick={() => onRemove(removeIndex)}
+						size="md"
+						mt={showCriteriaNameField ? 'md' : 0}
+					>
+						<IconTrash />
+					</ActionIcon>
 				</Grid.Col>
 			)}
-		</>
+		</Grid>
 	);
 };
 

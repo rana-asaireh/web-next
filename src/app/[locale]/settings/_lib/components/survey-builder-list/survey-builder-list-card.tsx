@@ -20,8 +20,6 @@ export const SurveyBuilderListCard = ({survey}: {survey: ISurvey}): React.ReactE
 			subTitle={`${t('created_on')}: ${formatDate({dateString: created_at, locale})}`}
 			item={{
 				...survey,
-				type: 'survey',
-				translations: {},
 				canDeleted: !deleted,
 				canRestore: !!deleted
 			}}

@@ -6,7 +6,7 @@ import {getSurveyBuilderMarkingCriteriaSchema} from '../../utils/survey-builder-
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
-import {SurveyBuilderListDeleteModal} from './survey-builder-list-delete-modal';
+import {SurveyBuilderListCategoryDeleteModal} from './survey-builder-list-category-delete-modal';
 import {ISurveyBuilderListMarkingCriteriaFormProps} from '@settings/_lib/models/survey-builder.interface';
 
 const SurveyBuilderListMarkingCriteriaForm = ({
@@ -46,7 +46,7 @@ const SurveyBuilderListMarkingCriteriaForm = ({
 					</ActionIcon>
 				</Grid.Col>
 			)}
-			<SurveyBuilderListDeleteModal
+			<SurveyBuilderListCategoryDeleteModal
 				opened={opened}
 				onClose={close}
 				onConfirm={() => {

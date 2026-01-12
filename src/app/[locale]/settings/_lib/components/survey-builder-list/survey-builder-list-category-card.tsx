@@ -1,10 +1,10 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {ActionIcon, Divider, Group, Stack, Text} from '@mantine/core';
+import {ActionIcon, Divider, Grid, Group, Stack, Text} from '@mantine/core';
 import React, {memo} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {IconTrash} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {SurveyBuilderListDeleteModal} from './survey-builder-list-delete-modal';
+import {SurveyBuilderListCategoryDeleteModal} from './survey-builder-list-category-delete-modal';
 import {ISurveyBuilderListCategoryCardProps} from '@settings/_lib/models/survey-builder.interface';
 import SurveyBuilderListCategoryCriteriasSection from './survey-builder-list-category-criterias-section';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -26,7 +26,7 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 		locale
 	});
 	const categoryKey = `categories.${categoryIndex}`;
-	const weightInputSchema = {
+	const totalWeightInputSchema = {
 		...getSurveyBuilderCategoryCriteriaSchema({t}).children?.[0],
 		name: `${categoryKey}.weight`
 	};
@@ -53,10 +53,14 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 				</Group>
 				<Divider />
 				{/* Category Total weight input */}
-				<KbInputsRenderer inputSchema={weightInputSchema} />
+				<Grid>
+					<Grid.Col span={{base: 12, md: 10, lg: 8}}>
+						<KbInputsRenderer inputSchema={totalWeightInputSchema} />
+					</Grid.Col>
+				</Grid>
 				<SurveyBuilderListCategoryCriteriasSection categoryKey={categoryKey} />
 			</Stack>
-			<SurveyBuilderListDeleteModal
+			<SurveyBuilderListCategoryDeleteModal
 				opened={opened}
 				onClose={close}
 				onConfirm={handleRemove}

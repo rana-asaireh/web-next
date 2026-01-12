@@ -37,7 +37,7 @@ export interface ISurveyRecommendationOption {
 	name: string;
 }
 
-export interface ISurvey {
+export interface ISurvey extends IKbListCardItem {
 	_id: string;
 	name: string;
 	categories: ISurveyCategoryWithCriteria[];
@@ -146,7 +146,7 @@ export interface ICriteriaFieldNames {
 }
 
 export interface IUseSurveyBuilderListCriteriaFormReturn {
-	showNameField: boolean;
+	showCriteriaNameField: boolean;
 	showWeightField: boolean;
 	fieldNames: ICriteriaFieldNames;
 }
@@ -166,7 +166,7 @@ export interface IUseSurveyBuilderListPreviewReturn {
 		markingCriteria: ISurveyMarkingCriteria[];
 		recommendationOptions: ISurveyRecommendationOption[];
 		surveyName: string;
-	} | null;
+	};
 	layoutContent?: string;
 	handlePrint: () => void;
 	contentRef: React.RefObject<HTMLDivElement | null>;

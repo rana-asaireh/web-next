@@ -16,13 +16,13 @@ export const useSurveyBuilderListCriteriaForm = ({
 		displayName: `${categoryKey}.criteria.${criteriaIndex}.display_name`
 	};
 	const criteriaType = useWatch({name: fieldNames.type});
-	const showNameField = criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
+	const showCriteriaNameField = criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
 	const showWeightField =
 		criteriaType !== CRITERIA_TYPES.YES_OR_NO_QUESTION && criteriaType !== CRITERIA_TYPES.FREE_QUESTION;
 
 	useFieldArrayFieldConditionalUnregister({
 		fieldName: fieldNames.displayName,
-		show: showNameField
+		show: showCriteriaNameField
 	});
 
 	useFieldArrayFieldConditionalUnregister({
@@ -31,7 +31,7 @@ export const useSurveyBuilderListCriteriaForm = ({
 	});
 
 	return {
-		showNameField,
+		showCriteriaNameField,
 		showWeightField,
 		fieldNames
 	};

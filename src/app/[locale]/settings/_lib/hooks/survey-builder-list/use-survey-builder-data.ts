@@ -1,7 +1,11 @@
-import {useMemo} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
-import {ISurvey, ISurveyCategory, IUseSurveyBuilderDataReturn} from '@settings/_lib/models/survey-builder.interface';
+import {
+	ISurvey,
+	ISurveyCategory,
+	ISurveyCategoryWithCriteria,
+	IUseSurveyBuilderDataReturn
+} from '@settings/_lib/models/survey-builder.interface';
 import {
 	extractSelectedCategoryIds,
 	mergeCategoriesByName,
@@ -22,7 +26,7 @@ import {
  */
 export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn => {
 	const {data: surveyData, isLoading: isLoadingSurveyData} = useKbFetch<ISurvey>({
-		url: SURVEY_BUILDER_API_LINKS.GET_SURVEY_BY_ID(id || ''),
+		url: SURVEY_BUILDER_API_LINKS.GET_SURVEY_BY_ID(id!),
 		shouldHitApi: !!id
 	});
 
@@ -31,31 +35,26 @@ export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn =
 	});
 
 	// contains categories from categories list api and categories from survey data with unique _id for form management
-	const categories = useMemo((): ISurveyCategory[] => {
+	const getMergedUniqueCategories = (
+		mainCategories?: ISurveyCategory[],
+		surveyCategories?: ISurveyCategoryWithCriteria[]
+	): ISurveyCategory[] => {
 		if (!mainCategories) return [];
 
-		// Merge categories from API and survey data (unique by name)
-		const mergedCategories = mergeCategoriesByName(mainCategories, surveyData?.categories);
+		const mergedCategories = mergeCategoriesByName(mainCategories, surveyCategories);
 
-		// Return categories with generated _id for form management
 		return mergedCategories.map(({name, translations}, index) => ({
 			_id: `category-${index}-${name}`,
 			name,
 			translations
 		}));
-	}, [mainCategories, surveyData?.categories]);
+	};
 
-	const selectedCategories = useMemo((): string[] => {
-		if (!surveyData?.categories || !categories.length) return [];
-
-		return extractSelectedCategoryIds(surveyData.categories, categories);
-	}, [surveyData?.categories, categories]);
-
+	const categories = getMergedUniqueCategories(mainCategories, surveyData?.categories);
+	const selectedCategories = extractSelectedCategoryIds(surveyData?.categories, categories);
 	// format survey data to include selectedCategories and updated categories with correct ids (from merged list)
-	const formattedSurveyData = useMemo((): ISurvey | undefined => {
-		if (!surveyData) return undefined;
-
-		return {
+	const formattedSurveyData = surveyData
+		? {
 			...surveyData,
 			selectedCategories,
 			categories: surveyData.categories.map((category) => {
@@ -65,8 +64,8 @@ export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn =
 
 				return {...category, _id: matchedCategory?._id ?? category._id};
 			})
-		};
-	}, [surveyData, selectedCategories, categories]);
+		}
+		: ({} as ISurvey);
 
 	const isLoading = isLoadingMainCategories || isLoadingSurveyData;
 

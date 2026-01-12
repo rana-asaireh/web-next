@@ -8,7 +8,7 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
 
-export const SurveyBuilderListHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
+export const SurveyBuilderListHeader = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 
 	return (
@@ -26,7 +26,7 @@ export const SurveyBuilderListHeaderActions = ({handleCreate}: {handleCreate: ()
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS} name="filter" />
+				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS} name="status" />
 			</Box>
 			<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderList()}>
 				<Box

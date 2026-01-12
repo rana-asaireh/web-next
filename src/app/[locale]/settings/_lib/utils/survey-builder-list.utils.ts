@@ -88,8 +88,8 @@ export const mergeCategoriesByName = (
  * Returns IDs from merged list to ensure consistency.
  */
 export const extractSelectedCategoryIds = (
-	surveyCategories: ISurveyCategoryWithCriteria[],
-	mergedCategories: ISurveyCategory[]
+	surveyCategories: ISurveyCategoryWithCriteria[] = [],
+	mergedCategories: ISurveyCategory[] = []
 ): string[] => {
 	return surveyCategories
 		.map((surveyCategory) => {

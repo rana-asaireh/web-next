@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import React from 'react';
 import {ISurveyBuilderListDeleteModalProps} from '@settings/_lib/models/survey-builder.interface';
 
-export const SurveyBuilderListDeleteModal = ({
+export const SurveyBuilderListCategoryDeleteModal = ({
 	opened,
 	message,
 	onClose,
@@ -15,7 +15,6 @@ export const SurveyBuilderListDeleteModal = ({
 	return (
 		<KbModal
 			opened={opened}
-			setOpened={onClose}
 			onCloseModal={onClose}
 			onSubmitClick={onConfirm}
 			modalSchema={{
