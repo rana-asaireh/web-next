@@ -99,7 +99,7 @@
 		"deleted": "محذوف",
 		"close": "إغلاق",
 		"confirm": "تأكيد",
-      "preview": "معاينة"
+		"preview": "معاينة"
 	},
 	"filter": {
 		"search": "بحث",
@@ -116,9 +116,9 @@
 		"accordion_status": "الحالة",
 		"role": "دور المستخدم",
 		"organization_structure": "الهيكل التنظيمي للمستخدم",
-        "salary_range": " نطاق الراتب"
-
-    },
+		"salary_range": " نطاق الراتب",
+		"created_by": "تم الإنشاء بواسطة"
+	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
 		"dashboard": "لوحة التحكم",

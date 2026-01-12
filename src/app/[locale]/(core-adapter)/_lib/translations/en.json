@@ -112,7 +112,8 @@
 		"accordion_status": "Status",
 		"role": "Role",
 		"organization_structure": "Organization Structure",
-		"salary_range": "Salary Range"
+		"salary_range": "Salary Range",
+		"created_by": "Created By"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
