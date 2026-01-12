@@ -2,9 +2,9 @@ import React from 'react';
 import {Box} from '@mantine/core';
 import {KbDynamicHtml} from '@bloovo/web-core/ui';
 import {ISurveyBuilderListPreviewWithLayoutProps} from '@settings/_lib/models/survey-builder.interface';
-import {SurveyBuilderListPreview} from './survey-builder-list-preview';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
+import {FeedBackForm} from '../feedback-form/feedback-form';
 
 /**
  * Renders survey preview within a layout template.
@@ -30,11 +30,12 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPrev
 		company_name: settings?.company_name || '',
 		logo: <KbLogo />,
 		content: (
-			<SurveyBuilderListPreview
+			<FeedBackForm
 				categories={categories}
 				markingCriteria={markingCriteria}
 				recommendationOptions={recommendationOptions}
-				surveyName={surveyName}
+				title={surveyName}
+				isPreviewMode
 			/>
 		)
 	};

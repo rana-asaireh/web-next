@@ -3,8 +3,8 @@ import {Stack} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTranslations} from 'next-intl';
 import {ISurveyBuilderListPreviewModalProps} from '@settings/_lib/models/survey-builder.interface';
-import {SurveyBuilderListPreview} from './survey-builder-list-preview';
 import {SurveyBuilderListPreviewWithLayout} from './survey-builder-list-preview-with-layout';
+import {FeedBackForm} from '@settings/_lib/components/feedback-form/feedback-form';
 
 export const SurveyBuilderListPreviewModal = ({
 	opened,
@@ -48,7 +48,7 @@ export const SurveyBuilderListPreviewModal = ({
 				/>
 			) : (
 				<Stack ref={contentRef}>
-					<SurveyBuilderListPreview {...previewProps} />
+					<FeedBackForm {...previewProps} title={surveyName} isPreviewMode />
 				</Stack>
 			)}
 		</KbModal>
