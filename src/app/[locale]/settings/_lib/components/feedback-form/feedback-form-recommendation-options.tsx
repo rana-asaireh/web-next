@@ -10,7 +10,7 @@ export const FeedbackFormRecommendationOptions: React.FC<IFeedbackFormRecommenda
 }) => {
 	const t = useTranslations('survey_builder');
 
-	if (recommendationOptions.length === 0) {
+	if (!recommendationOptions.length) {
 		return null;
 	}
 
