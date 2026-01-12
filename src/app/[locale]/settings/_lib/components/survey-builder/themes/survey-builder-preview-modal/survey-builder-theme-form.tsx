@@ -22,7 +22,6 @@ export const SurveyBuilderThemeForm = ({methods, themeContent}: ISurveyBuilderTh
 				<FeedBackForm
 					categories={categories as ISurveyCategoryWithCriteria[]}
 					markingCriteria={markingCriteria as IMarkingCriteria[]}
-					recommendationOptions={[]}
 					title={''}
 					isPreviewMode={true}
 				/>
