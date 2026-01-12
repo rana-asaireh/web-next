@@ -36,13 +36,14 @@ const SkillsLookupsListWrapper = ({
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				canReset: true
+				canReset: true,
+				keysToRevalidate: [url]
 			}}
 			headerSecondaryChildren={
 				<LookupsListHeader
 					t={t}
 					onClickAddButton={onClickAddButton}
-					revalidateApiKey={url as string}
+					revalidateApiKey={url}
 					requiredPermissions={requiredPermissions}
 				/>
 			}
