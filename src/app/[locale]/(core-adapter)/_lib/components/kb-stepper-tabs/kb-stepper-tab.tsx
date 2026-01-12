@@ -100,7 +100,7 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		>
 			<Flex align="center" p="sm" gap="md" pl={showIcon ? 'sm' : 0} w={{sm: '100%', md: 130}} mih={53}>
 				{withAscCount && (
-					<Text fz="18px" fw={600}>
+					<Text fz="18px" fw={600} c={'black'}>
 						{index + 1}
 					</Text>
 				)}
