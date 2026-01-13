@@ -14,7 +14,6 @@ import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permis
 import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import classes from '@folders/_lib/styles/folder-card.module.css';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
 import {useFolderCardActions} from '@folders/_lib/components/folders-list/hooks/use-folder-card-actions';
 
@@ -63,29 +62,34 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 						</Flex>
 					</Flex>
 
-					<KbLink
-						href={FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(_id, 'active_complete')}
-						underline="hover"
-						styleProps={{
-							className: classes.folderName
-						}}
-					>
-						<Box
-							style={{
-								maxWidth: '100%',
-								overflow: 'hidden',
-								textOverflow: 'ellipsis',
-								whiteSpace: 'nowrap',
-								display: 'inline-block',
-								fontSize: 'calc((var(--mantine-font-size-md) + var(--mantine-font-size-lg)) / 2)',
-								transform: 'translateY(-0.3em)'
-							}}
-						>
-							<KbTruncatedText tooltipText={name} textSchema={{fw: 600}}>
-								{name || ''}
-							</KbTruncatedText>
-						</Box>
-					</KbLink>
+					<>
+						<style>{`
+							.folderName-${_id}:hover * {
+								text-decoration: underline;
+								text-decoration-color: black;
+								text-decoration-thickness: 1.5px;
+								text-underline-offset: 4px;
+							}
+						`}</style>
+						<KbLink href={FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(_id, 'active_complete')} underline="hover">
+							<Box
+								className={`folderName-${_id}`}
+								style={{
+									maxWidth: '100%',
+									overflow: 'hidden',
+									textOverflow: 'ellipsis',
+									whiteSpace: 'nowrap',
+									display: 'inline-block',
+									fontSize: 'calc((var(--mantine-font-size-md) + var(--mantine-font-size-lg)) / 2)',
+									transform: 'translateY(-0.3em)'
+								}}
+							>
+								<KbTruncatedText tooltipText={name} textSchema={{fw: 600}}>
+									{name || ''}
+								</KbTruncatedText>
+							</Box>
+						</KbLink>
+					</>
 
 					<Divider color="gray.3" mx={-16} mb="sm" w="calc(100% + 2 * var(--mantine-spacing-md))" />
 
