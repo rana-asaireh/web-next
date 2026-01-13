@@ -139,7 +139,7 @@ export const useSurveyBuilderListForm = ({
 		removeItemFromFieldArray(categoryId);
 
 		// Find matching checkbox ID in formCategories (uses synthetic IDs like "category-1-General")
-		const matchedCategory = formCategories.find((cat) => cat._id === categoryId);
+		const matchedCategory = formCategories.find(({_id}) => _id === categoryId);
 		if (matchedCategory) {
 			const currentSelectedIds = form.getValues('selectedCategories') || [];
 			const updatedSelectedIds = currentSelectedIds.filter((id) => id !== matchedCategory._id);
