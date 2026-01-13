@@ -2,22 +2,14 @@
 
 import React from 'react';
 import {Box, Divider, Flex, SimpleGrid, Skeleton, Stack} from '@mantine/core';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import classes from '@folders/_lib/styles/folder-card.module.css';
 
 const FoldersSkeleton = (): React.ReactElement => {
 	return (
 		<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="sm">
 			{Array.from({length: 8}).map((_, index) => (
-				<KbListPrimaryCard
-					key={index}
-					schema={{
-						withBorder: true,
-						radius: 'md',
-						shadow: 'sm',
-						p: 'md'
-					}}
-				>
+				<KbListPrimaryCard key={index}>
 					<Flex direction="column" gap="xs" className={classes.card}>
 						<Flex justify="space-between" align="flex-start">
 							<Box className={classes.folderShape}>

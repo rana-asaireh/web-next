@@ -1,62 +1,37 @@
 'use client';
 
-import React, {useState} from 'react';
+import React from 'react';
 import {Box, Divider, Flex, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {formatDateTime} from '@bloovo/web-core/utils';
+import {KbTruncatedText, IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
-import {IFolder} from '@folders/_lib/models/folders-list.interface';
-import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {IFolderCardProps} from '@folders/_lib/models/folders-list.interface';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
+import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import classes from '@folders/_lib/styles/folder-card.module.css';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
+import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
 
-interface FolderCardProps {
-	folder: IFolder;
-	onDeleteClick: ({item, actionType}: {item: IFolder; actionType: 'delete' | 'restore'}) => Promise<void>;
-}
-
-export const FolderCard = ({folder, onDeleteClick}: FolderCardProps): React.ReactElement => {
+export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
+	const {handleClickEdit, handleClickDeleteOrRestore, modalState, handleCloseModal} = useFolderCardActions({folder});
 	const t = useTranslations('folders');
 	const locale = useLocale() as Locale;
 	const {name, created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
-	const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-
-	const handleOpenFolder = () => {
-		window.location.href = FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(_id, 'active_complete');
-	};
-
-	const handleEditClick = () => {
-		setIsEditModalOpen(true);
-	};
-
-	const handleCloseModal = () => {
-		setIsEditModalOpen(false);
-	};
 
 	const createdLabel = created_by?.full_name ? t('created_by') : t('created_at');
 	const updatedLabel = updated_by?.full_name ? t('last_modified_by') : t('last_modified_at');
 
-	const MAX_FOLDER_NAME_LENGTH = 34;
-	const displayName =
-		name && name.length > MAX_FOLDER_NAME_LENGTH ? `${name.substring(0, MAX_FOLDER_NAME_LENGTH)}...` : name || '';
-
 	return (
 		<>
-			<KbListPrimaryCard
-				schema={{
-					withBorder: true,
-					radius: 'md',
-					shadow: 'sm',
-					p: 'md'
-				}}
-			>
-				<Flex direction="column" gap="xs" className={classes.card}>
+			<KbListPrimaryCard>
+				<Flex direction="column" gap="xs" style={{cursor: 'default'}}>
 					<Flex justify="space-between" align="flex-start">
-						<Box className={classes.folderShape}>
+						<Box pt={4}>
 							<div className={classes['folder-head']} />
 							<div className={classes.folder} />
 						</Box>
@@ -67,20 +42,17 @@ export const FolderCard = ({folder, onDeleteClick}: FolderCardProps): React.Reac
 									edit: FOLDERS_PERMISSIONS.canUpdateFolder().requiredPermissions!,
 									deleteRestore: FOLDERS_PERMISSIONS.canDeleteFolder().requiredPermissions!
 								}}
-								item={{
-									...folder,
-									canDeleted: !deleted,
-									canRestore: deleted,
-									canEdit: !deleted,
-									type: '',
-									translations: {}
-								}}
-								itemTitle={name}
-								allowedUserTypes={[]}
+								item={
+									{
+										...folder,
+										canDeleted: !deleted,
+										canRestore: deleted
+									} as unknown as IKbListSecondaryCardActions['item']
+								}
 								t={t}
-								onClickEditButton={handleEditClick}
+								onClickEditButton={() => handleClickEdit()}
 								onClickDeleteButton={({actionType}) =>
-									onDeleteClick({item: folder, actionType: actionType as 'delete' | 'restore'})
+									handleClickDeleteOrRestore(actionType as 'delete' | 'restore')
 								}
 								actionsModalSchema={{
 									type: 'danger',
@@ -91,13 +63,33 @@ export const FolderCard = ({folder, onDeleteClick}: FolderCardProps): React.Reac
 						</Flex>
 					</Flex>
 
-					<Text fw={600} className={classes.folderName} title={name} onClick={handleOpenFolder}>
-						{displayName}
-					</Text>
+					<KbLink
+						href={FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(_id, 'active_complete')}
+						underline="hover"
+						styleProps={{
+							className: classes.folderName
+						}}
+					>
+						<Box
+							style={{
+								maxWidth: '100%',
+								overflow: 'hidden',
+								textOverflow: 'ellipsis',
+								whiteSpace: 'nowrap',
+								display: 'inline-block',
+								fontSize: 'calc((var(--mantine-font-size-md) + var(--mantine-font-size-lg)) / 2)',
+								transform: 'translateY(-0.3em)'
+							}}
+						>
+							<KbTruncatedText tooltipText={name} textSchema={{fw: 600}}>
+								{name || ''}
+							</KbTruncatedText>
+						</Box>
+					</KbLink>
 
-					<Divider className={classes.divider} />
+					<Divider color="gray.3" mx={-16} mb="sm" w="calc(100% + 2 * var(--mantine-spacing-md))" />
 
-					<Box className={classes.meta}>
+					<Box fz="sm">
 						{(created_by?.full_name || created_at) && (
 							<>
 								<Text fw={600} size="sm">
@@ -140,7 +132,7 @@ export const FolderCard = ({folder, onDeleteClick}: FolderCardProps): React.Reac
 					</Box>
 				</Flex>
 			</KbListPrimaryCard>
-			<FolderModal state={{isOpen: isEditModalOpen, folder}} onClose={handleCloseModal} />
+			<FolderModal state={modalState} onClose={handleCloseModal} />
 		</>
 	);
 };

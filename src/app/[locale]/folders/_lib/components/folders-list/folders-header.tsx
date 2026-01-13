@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useState} from 'react';
+import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconPlus} from '@tabler/icons-react';
@@ -12,19 +12,12 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FOLDERS_QUERY_KEYS} from '@folders/_lib/constants/constant';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
+import {useFolderCreateActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
 
 export const FoldersHeader = (): React.ReactElement => {
 	const t = useTranslations('folders');
 	const {isMediumScreen} = useScreen();
-	const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-
-	const handleCreateClick = () => {
-		setIsCreateModalOpen(true);
-	};
-
-	const handleCloseModal = () => {
-		setIsCreateModalOpen(false);
-	};
+	const {modalState, handleCreateClick, handleCloseModal} = useFolderCreateActions();
 
 	return (
 		<>
@@ -57,7 +50,7 @@ export const FoldersHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<FolderModal state={{isOpen: isCreateModalOpen, folder: undefined}} onClose={handleCloseModal} />
+			<FolderModal state={modalState} onClose={handleCloseModal} />
 		</>
 	);
 };

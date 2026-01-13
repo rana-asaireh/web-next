@@ -64,7 +64,8 @@ export const KbModalFooter = (
 				schema={{
 					...closeButtonProps,
 					radius: 'md',
-					variant: 'light'
+					variant: 'light',
+					disabled: isModalFooterDisabled
 				}}
 				onClick={onCloseModal}
 				onMouseDown={(e) => {

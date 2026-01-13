@@ -1,40 +1,92 @@
 'use client';
 
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
+import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {IFolder} from '@folders/_lib/models/folders-list.interface';
+import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 
-export const useFolderCardActions = (): {
-	handleDeleteOrRestore: (args: {item: IFolder; actionType: 'delete' | 'restore'}) => Promise<void>;
+export const useFolderCardActions = ({
+	folder
+}: {
+	folder: IFolder;
+}): {
+	handleClickEdit: () => void;
+	handleClickDeleteOrRestore: (actionType: 'delete' | 'restore') => Promise<void>;
+	handleOpenFolder: () => void;
+	modalState: {isOpen: boolean; folder?: IFolder};
+	handleCloseModal: () => void;
 } => {
+	const router = useRouter();
 	const t = useTranslations('folders');
+	const {folderActions} = useFolderActions();
+	const [modalState, setModalState] = useState<{
+		isOpen: boolean;
+		folder?: IFolder;
+	}>({isOpen: false});
 
-	const handleDeleteOrRestore = async ({
-		item,
-		actionType
-	}: {
-		item: IFolder;
-		actionType: 'delete' | 'restore';
-	}): Promise<void> => {
-		const isRestore = actionType === 'restore';
-		await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(item._id, isRestore), {
-			method: 'DELETE'
-		});
+	const handleClickEdit = (): void => {
+		setModalState({isOpen: true, folder});
+	};
+
+	const handleCloseModal = (): void => {
+		setModalState({isOpen: false});
+	};
+
+	const handleClickDeleteOrRestore = async (actionType: 'delete' | 'restore'): Promise<void> => {
+		const actions = folderActions({id: folder._id});
+		await actions[actionType]({});
 
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
 			revalidate: true
 		});
 
-		const successMessageKey = isRestore ? 'folder_restored_successfully' : 'folder_deleted_successfully';
+		const successMessageKey =
+			actionType === 'restore' ? 'folder_restored_successfully' : 'folder_deleted_successfully';
 		showSuccessToast({
-			message: t(successMessageKey, item?.name ? {name: String(item.name)} : {})
+			message: t(successMessageKey, folder?.name ? {name: String(folder.name)} : {})
 		});
 	};
 
+	const handleOpenFolder = (): void => {
+		router.push(FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(folder._id, 'active_complete'));
+	};
+
 	return {
-		handleDeleteOrRestore
+		handleClickEdit,
+		handleClickDeleteOrRestore,
+		handleOpenFolder,
+		modalState,
+		handleCloseModal
+	};
+};
+
+export const useFolderCreateActions = (): {
+	handleCreateClick: () => void;
+	modalState: {isOpen: boolean; folder?: IFolder};
+	handleCloseModal: () => void;
+} => {
+	const [modalState, setModalState] = useState<{
+		isOpen: boolean;
+		folder?: IFolder;
+	}>({isOpen: false});
+
+	const handleCreateClick = (): void => {
+		setModalState({isOpen: true, folder: undefined});
+	};
+
+	const handleCloseModal = (): void => {
+		setModalState({isOpen: false});
+	};
+
+	return {
+		handleCreateClick,
+		modalState,
+		handleCloseModal
 	};
 };
