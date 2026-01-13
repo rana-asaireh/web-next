@@ -100,7 +100,7 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 							{
 								rule: VALIDATION_RULES.DEPENDENT_FIELD_REQUIRED,
 								matchField: 'type',
-								dependentValues: [CRITERIA_TYPES.YES_OR_NO_QUESTION, CRITERIA_TYPES.WEIGHTED_QUESTION],
+								dependentValues: [CRITERIA_TYPES.WEIGHTED_QUESTION],
 								message: t('field_required')
 							}
 						]
