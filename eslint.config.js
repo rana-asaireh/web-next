@@ -51,8 +51,12 @@ export default [
 
 		rules: {
 			// === Prettier ===
-			'prettier/prettier': 'error',
-
+			'prettier/prettier': [
+				'error',
+				{
+					endOfLine: 'auto'
+				}
+			],
 			// === Next.js ===
 			'next/no-html-link-for-pages': ['error', './src'],
 			'next/no-img-element': 'error',
