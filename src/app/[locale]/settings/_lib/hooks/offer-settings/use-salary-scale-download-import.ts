@@ -2,15 +2,20 @@ import {downloadBlob, kbFetch} from '@bloovo/web-core/utils';
 import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
+import {getArrayBufferFromInput, getExcelCellTextValue} from '@core-adapter/_lib/utils/excel';
 
+const HEADER_MAPPING: Record<string, {key: string; isTranslation?: boolean}> = {
+	'unit name (english)': {key: 'en', isTranslation: true},
+	'unit name': {key: 'ar', isTranslation: true},
+	'parent unit': {key: 'parent'},
+	'approvers / optional': {key: 'approvers'}
+};
 export const useSalaryScaleDownloadImport = (): {
 	downloadTemplate: () => Promise<void>;
 	startDownload: boolean;
 	importHandler: (data: FieldValues) => Promise<void>;
-	data: FieldValues;
 } => {
 	const [startDownload, setStartDownload] = useState(false);
-	const [data, setData] = useState<FieldValues>({});
 
 	const downloadTemplate = async () => {
 		setStartDownload(true);
@@ -30,15 +35,84 @@ export const useSalaryScaleDownloadImport = (): {
 			setStartDownload(false);
 		}
 	};
+
+	const extractHeaders = (values: unknown[]): string[] => {
+		return values.slice(2).map((cell) => getExcelCellTextValue({cell})?.toLowerCase() || '');
+	};
+
+	const buildRowData = (values: unknown[], headers: string[]): Record<string, unknown> => {
+		const translations: Record<string, string> = {};
+		const otherFields: Record<string, string> = {};
+
+		headers.forEach((header, index) => {
+			if (!header) return;
+			const cellValue = getExcelCellTextValue({cell: values[index + 2]}) || '';
+			const mapping = HEADER_MAPPING[header];
+
+			if (mapping?.isTranslation) {
+				translations[mapping.key] = cellValue;
+			} else if (mapping) {
+				otherFields[mapping.key] = cellValue;
+			} else {
+				otherFields[header] = cellValue;
+			}
+		});
+
+		return {
+			name: getExcelCellTextValue({cell: values[2]}) || '',
+			translations,
+			...otherFields
+		};
+	};
+
+	const getDataFromExcelFile = async ({file}: {file: File}) => {
+		const ExcelJS = await import('exceljs');
+		const workbook = new ExcelJS.Workbook();
+		const buffer = await getArrayBufferFromInput({input: file});
+		await workbook.xlsx.load(buffer);
+		const sheet = workbook.worksheets[0];
+
+		const result: Record<string, Array<Record<string, unknown>>> = {};
+		let headers: string[] = [];
+
+		sheet.eachRow((row: unknown, index: number) => {
+			const values = ((row as import('exceljs').Row).values || []) as unknown[];
+
+			if (index === 1) {
+				headers = extractHeaders(values);
+
+				return;
+			}
+
+			const level = getExcelCellTextValue({cell: values[1]});
+			const nameEn = getExcelCellTextValue({cell: values[2]});
+
+			if (!level || !nameEn) return;
+
+			if (!result[level]) {
+				result[level] = [];
+			}
+
+			result[level].push(buildRowData(values, headers));
+		});
+
+		return result;
+	};
+
 	const importHandler = async (data: FieldValues) => {
-		// Implement import logic here
-		setData(data);
+		const file = data?.salaryScaleStructure as File;
+		const result = await getDataFromExcelFile({file});
+		// eslint-disable-next-line no-console
+		console.log('result', result);
+		// await kbFetch(SALARY_SCALE_API_LINKS.IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE(unitId), {
+		// 	method: 'PUT',
+		// 	payload
+		// });
 	};
 
 	return {
 		downloadTemplate,
 		startDownload,
-		importHandler,
-		data
+		importHandler
 	};
 };
