@@ -118,12 +118,12 @@ export const useSurveyBuilderListForm = ({
 					{
 						_id: '',
 						display_name: '',
-						weight: undefined,
+						weight: 0,
 						type: CRITERIA_TYPES.WEIGHTED_QUESTION
 					}
 				],
-				weight: undefined,
-				number_of_free_questions: undefined
+				weight: 0,
+				number_of_free_questions: 0
 			});
 		} else {
 			const removedId = prev.find((id) => !current.includes(id));
