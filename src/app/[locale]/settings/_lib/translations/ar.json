@@ -1443,5 +1443,12 @@
 		"add_new_button": "إنشاء جديد",
 		"submit": "إرسال",
 		"close": "إغلاق"
+	},
+	"stages_builder": {
+		"stages_builder": "منشئ المراحل",
+		"create_new": "إنشاء جديد",
+		"deleted_successfully": "تم حذف المرحلة بنجاح",
+		"close": "إغلاق",
+		"submit": "إرسال"
 	}
 }

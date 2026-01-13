@@ -780,6 +780,17 @@
 					"name": "Job Post Extra Fields"
 				}
 			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
+				}
+			}
 		}
 	]
 }

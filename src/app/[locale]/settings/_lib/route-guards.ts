@@ -56,6 +56,8 @@ import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
+import {isAllowedToAccessStagesBuilderList} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {STAGES_BUILDER_ROUTES} from './constants/stages-builder/stages-builder-list/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -130,5 +132,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessCreateJobExtraFields({user}),
 	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessUpdateJobExtraFields({user})
+		isAllowedToAccessUpdateJobExtraFields({user}),
+	[STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST]: (user: IUserFullData) => isAllowedToAccessStagesBuilderList({user})
 };
