@@ -1,7 +1,7 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {SimpleGrid, Stack, Text, Title} from '@mantine/core';
-import {KbInputsRenderer, KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IFeedBackFormProps} from '@settings/_lib/models/feedback-form.interface';
 import {getFeedbackFormGeneralCommentsSchema} from '@settings/_lib/utils/feedback-form.schema';
 import {FeedbackFormCategories} from './feedback-form-categories';
@@ -17,46 +17,36 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 	const t = useTranslations('survey_builder');
 
 	return (
-		<KbListPrimaryCard
-			schema={{
-				p: 'md',
-				shadow: 'none',
-				withBorder: false,
-				bdrs: 'lg',
-				h: '100%'
-			}}
-		>
+		<Stack>
+			{/* Rating scale header */}
 			<Stack>
-				{/* Rating scale header */}
-				<Stack>
-					<Title order={3} ta="center">
-						{title}
-					</Title>
-					<SimpleGrid className="print-grid" cols={{base: 12, md: markingCriteria.length}} spacing="sm">
-						{markingCriteria.map(({name}, index) => (
-							<Text key={`rating-scale-${index}`} c="white" ta="center" p="sm" bdrs="md" bg="primary">
-								{name}
-							</Text>
-						))}
-					</SimpleGrid>
-				</Stack>
-
-				{/* Categories */}
-				<FeedbackFormCategories
-					categories={categories}
-					markingCriteria={markingCriteria}
-					isPreviewMode={isPreviewMode}
-				/>
-
-				{/* General comments */}
-				<KbInputsRenderer inputSchema={getFeedbackFormGeneralCommentsSchema({t, disabled: isPreviewMode})} />
-
-				{/* Recommendation options */}
-				<FeedbackFormRecommendationOptions
-					recommendationOptions={recommendationOptions}
-					isPreviewMode={isPreviewMode}
-				/>
+				<Title order={3} ta="center">
+					{title}
+				</Title>
+				<SimpleGrid className="print-grid" cols={{base: 12, md: markingCriteria.length}} spacing="sm">
+					{markingCriteria.map(({name}, index) => (
+						<Text key={`rating-scale-${index}`} c="white" ta="center" p="sm" bdrs="md" bg="primary">
+							{name}
+						</Text>
+					))}
+				</SimpleGrid>
 			</Stack>
-		</KbListPrimaryCard>
+
+			{/* Categories */}
+			<FeedbackFormCategories
+				categories={categories}
+				markingCriteria={markingCriteria}
+				isPreviewMode={isPreviewMode}
+			/>
+
+			{/* General comments */}
+			<KbInputsRenderer inputSchema={getFeedbackFormGeneralCommentsSchema({t, disabled: isPreviewMode})} />
+
+			{/* Recommendation options */}
+			<FeedbackFormRecommendationOptions
+				recommendationOptions={recommendationOptions}
+				isPreviewMode={isPreviewMode}
+			/>
+		</Stack>
 	);
 };
