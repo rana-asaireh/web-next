@@ -10,7 +10,7 @@
 		"moduleResolution": "bundler",
 		"resolveJsonModule": true,
 		"isolatedModules": true,
-		"jsx": "preserve",
+		"jsx": "react-jsx",
 		"incremental": true,
 		"plugins": [
 			{
@@ -40,8 +40,7 @@
 			"@agency/*": ["./src/app/[locale]/agency/*"],
 			"@career/*": ["./src/app/[locale]/career-fair-events/*"],
 			"@multi-employer/*": ["./src/app/[locale]/multi-employer/*"],
-			"@system-admin/*": ["./src/app/[locale]/system-admin/*"],
-
+			"@system-admin/*": ["./src/app/[locale]/system-admin/*"]
 		},
 		"types": ["jest", "@testing-library/jest-dom"],
 		"target": "ES2017"
