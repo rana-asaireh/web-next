@@ -61,7 +61,7 @@ export const getCategoryCommentSchema = ({
 	t: ITranslateFunction;
 }): InputSchema => {
 	return {
-		name: `submitted_survey.categories.${categoryIndex}.comments`,
+		name: `submitted_survey.categories.${categoryIndex}.comment`,
 		inputType: INPUT_TYPE.TEXT_AREA,
 		label: (
 			<Text fz="18px" fw={500}>
