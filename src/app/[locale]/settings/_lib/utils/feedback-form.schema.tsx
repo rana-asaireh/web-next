@@ -1,5 +1,4 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {RadioType} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {Flex, Text} from '@mantine/core';
@@ -35,7 +34,8 @@ export const getCriteriaOptions = ({
 	return {
 		name: `submitted_survey.categories.${categoryIndex}.criteria.${criteriaIndex}.value`,
 		inputType: INPUT_TYPE.RADIO,
-		type: 'radioCardConnected' as RadioType,
+		type: 'radioCard',
+		isConnected: true,
 		...(label
 			? {
 				label: (
@@ -128,7 +128,8 @@ export const getFeedbackFormRecommendationOptionsSchema = ({
 		return {
 			name: 'submitted_survey.selected_recommendation_option',
 			inputType: INPUT_TYPE.RADIO,
-			type: 'radioCardConnected' as RadioType,
+			type: 'radioCard',
+			isConnected: true,
 			label: t('recommendation'),
 			size: 'sm',
 			options,
