@@ -229,9 +229,13 @@ export const useSurveyBuilderListFormValidation = (): {
 	): boolean => {
 		const criteria = category.criteria || [];
 		const numberOfFreeQuestions = countFreeQuestions(criteria);
+		const allYesNo = isAllYesNoQuestions(criteria);
 		const totalInnerWeight = calculateInnerTotalCategoryWeightedQuestions(criteria);
 
-		if (numberOfFreeQuestions == 0 && totalInnerWeight !== 100) {
+		// If free questions exist, no inner weight sum validation needed
+		// If all questions are Yes/No, no inner weight sum validation needed
+		// Only validate when there are weighted questions or mixed weighted questions and yes/no questions and no free questions
+		if (numberOfFreeQuestions == 0 && !allYesNo && totalInnerWeight !== 100) {
 			showDangerToast({
 				message: t('inner_weights_should_equal_100')
 			});
