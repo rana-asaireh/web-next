@@ -32,8 +32,8 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 			<KbListPrimaryCard>
 				<Flex direction="column" gap="xs" style={{cursor: 'default'}}>
 					<Flex justify="space-between" align="flex-start">
-						<ThemeIcon size={60} radius="md" variant="filled" color="primary">
-							<IconFolder size={32} />
+						<ThemeIcon size={60} radius="md" variant="filled" color="primary" mb="sm">
+							<IconFolder size={50} />
 						</ThemeIcon>
 						<Flex gap={4}>
 							<KbListSecondaryCardActions
