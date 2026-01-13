@@ -15,7 +15,6 @@ import {FeedBackForm} from '../feedback-form/feedback-form';
  * - ${company_name} - Company name from website settings
  * - ${logo} - Logo image element
  *
- * @see Angular: survey-layout-preview.component.ts
  */
 export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPreviewWithLayoutProps> = ({
 	layoutContent,
