@@ -1486,6 +1486,8 @@
 		"recommendation": "Recommendation",
 		"yes": "Yes",
 		"no": "No",
+		"submit": "Submit",
+		"cancel": "Cancel",
 		"enter_answer": "Enter your answer...",
 		"enter_comments": "Enter your comments...",
 		"create_survey_layout": "Create New Layout",
@@ -1508,8 +1510,12 @@
 		"rating_scale": "Rating Scale",
 		"question": "Question",
 		"comments": "Comments",
+		"enter_question_name": "Enter question name",
 		"general_comments_justification": "General Comments(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
-		"layout_survey_layout_modal_title": "Survey Form"
+		"layout_survey_layout_modal_title": "Survey Form",
+		"field_required": "Required Field",
+		"question_number": "Question {number}",
+		"comment": "Comment"
 	},
 	"routing_docs": {
 		"created_on": "Created On",
@@ -1678,6 +1684,6 @@
 		"country": "Country"
 	},
 	"fields_list": {
-		"minimum_age_is":"Minimum Age is"
+		"minimum_age_is": "Minimum Age is"
 	}
 }
