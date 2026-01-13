@@ -1,5 +1,5 @@
 import {INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema, KbTruncatedText} from '@bloovo/web-core/ui';
 import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ISurveyCategory} from '@settings/_lib/models/survey-builder.interface';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -37,14 +37,22 @@ export const getCategorySelectionSchema = ({
 		],
 		spacing: 'sm',
 		checkboxSpan: {base: 12, md: 6, xl: 3},
-		options: categories.map((category: ISurveyCategory) => ({
-			id: category._id,
-			value: category._id,
-			label: getFieldTranslation({
+		options: categories.map((category: ISurveyCategory) => {
+			const categoryName = getFieldTranslation({
 				field: category,
 				locale
-			})
-		}))
+			});
+
+			return {
+				id: category._id,
+				value: category._id,
+				label: (
+					<KbTruncatedText tooltipText={categoryName} textSchema={{lineClamp: 1, truncate: false}}>
+						{categoryName}
+					</KbTruncatedText>
+				)
+			};
+		})
 	};
 };
 

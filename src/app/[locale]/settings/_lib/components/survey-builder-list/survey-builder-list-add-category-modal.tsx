@@ -21,7 +21,6 @@ export const SurveyBuilderListAddCategoryModal = ({
 			modalSchema={modalSchema}
 			onSubmitClick={methods.handleSubmit(onSubmit)}
 			onCloseModal={onClose}
-			setOpened={onClose}
 			opened={opened}
 		>
 			<FormProvider {...methods}>
