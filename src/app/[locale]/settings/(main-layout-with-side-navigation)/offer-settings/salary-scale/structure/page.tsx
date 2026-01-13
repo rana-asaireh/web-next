@@ -18,7 +18,7 @@ import {useSalaryScaleDownloadImport} from '@settings/_lib/hooks/offer-settings/
 const SalaryScaleStructure = (): ReactNode => {
 	const t = useTranslations('salary_scale_structure');
 	const inputSchema = getSalaryScaleStructureSchema({t});
-	const {downloadTemplate, startDownload, importHandler} = useSalaryScaleDownloadImport();
+	const {downloadTemplate, startDownload, importHandler, startImport, error} = useSalaryScaleDownloadImport();
 
 	return (
 		<>
@@ -28,9 +28,10 @@ const SalaryScaleStructure = (): ReactNode => {
 				importHandler={importHandler}
 				onClickDownload={downloadTemplate}
 				inputSchema={inputSchema}
-				isSubmitting={false}
+				isSubmitting={startImport}
 				importModalTitle={t('import_salary_scale_structure')}
 				startDownload={startDownload}
+				error={error}
 			/>
 			<KbListPrimaryCard schema={{shadow: 'none', p: 'lg', radius: 'lg', bd: 'none'}}>
 				<KbBackWithTitle title={t('update_levels')} />

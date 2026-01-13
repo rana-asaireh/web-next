@@ -1,12 +1,13 @@
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {FormProvider} from 'react-hook-form';
-import {Grid, GridCol} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {Box, Grid, GridCol, Text} from '@mantine/core';
+import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import React from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import {IDownloadImportModalProps} from '@core-adapter/_lib/model/download-import-template.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const DownloadImportModal = ({
 	isModalOpened,
@@ -14,7 +15,8 @@ export const DownloadImportModal = ({
 	importHandler,
 	inputSchema,
 	isSubmitting,
-	importModalTitle
+	importModalTitle,
+	error
 }: IDownloadImportModalProps): React.ReactElement => {
 	const methods = useZodForm({
 		inputSchema: inputSchema
@@ -40,18 +42,17 @@ export const DownloadImportModal = ({
 					<Grid>
 						{inputSchema?.map((schema) => (
 							<GridCol key={schema.name}>
-								<KbInputsRenderer
-									inputSchema={schema}
-									// onFileUploadStart={() => {
-									//   handleFileUploadStart();
-									//   clearErrors();
-									// }}
-									// onFileUploadEnd={handleFileUploadEnd}
-									// onFileDeleted={clearErrors}
-								/>
+								<KbInputsRenderer inputSchema={schema} />
 							</GridCol>
 						))}
 					</Grid>
+					{error?.message && (
+						<Box mt="lg">
+							<KbBlockquoteMessage>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
+							</KbBlockquoteMessage>
+						</Box>
+					)}
 				</form>
 			</FormProvider>
 		</KbModal>

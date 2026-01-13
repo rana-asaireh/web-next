@@ -13,7 +13,8 @@ export const DownloadImportTemplate = ({
 	inputSchema,
 	isSubmitting,
 	importModalTitle,
-	startDownload
+	startDownload,
+	error
 }: IDownloadImportTemplateProps): React.ReactElement => {
 	const [isModalOpened, {open: openModal, close: closeModal}] = useDisclosure(false);
 
@@ -48,6 +49,7 @@ export const DownloadImportTemplate = ({
 				inputSchema={inputSchema}
 				isSubmitting={isSubmitting}
 				importModalTitle={importModalTitle}
+				error={error}
 			/>
 		</>
 	);

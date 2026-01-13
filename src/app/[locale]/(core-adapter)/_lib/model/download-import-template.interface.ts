@@ -6,6 +6,7 @@ export interface IDownloadImportBaseProps {
 	inputSchema: InputSchema[];
 	isSubmitting: boolean;
 	importModalTitle: string;
+	error: Error | null;
 }
 
 export interface IDownloadImportModalProps extends IDownloadImportBaseProps {

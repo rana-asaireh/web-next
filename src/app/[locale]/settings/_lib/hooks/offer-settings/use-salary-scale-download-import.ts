@@ -3,6 +3,7 @@ import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {getArrayBufferFromInput, getExcelCellTextValue} from '@core-adapter/_lib/utils/excel';
+import {useError} from '@bloovo/web-core/hooks';
 
 const HEADER_MAPPING: Record<string, {key: string; isTranslation?: boolean}> = {
 	'unit name (english)': {key: 'en', isTranslation: true},
@@ -14,8 +15,13 @@ export const useSalaryScaleDownloadImport = (): {
 	downloadTemplate: () => Promise<void>;
 	startDownload: boolean;
 	importHandler: (data: FieldValues) => Promise<void>;
+	error: Error | null;
+	startImport: boolean;
 } => {
+	const {setErrors, resetErrors, error} = useError();
+
 	const [startDownload, setStartDownload] = useState(false);
+	const [startImport, setStartImport] = useState(false);
 
 	const downloadTemplate = async () => {
 		setStartDownload(true);
@@ -100,19 +106,27 @@ export const useSalaryScaleDownloadImport = (): {
 	};
 
 	const importHandler = async (data: FieldValues) => {
-		const file = data?.salaryScaleStructure as File;
-		const result = await getDataFromExcelFile({file});
-		// eslint-disable-next-line no-console
-		console.log('result', result);
-		// await kbFetch(SALARY_SCALE_API_LINKS.IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE(unitId), {
-		// 	method: 'PUT',
-		// 	payload
-		// });
+		try {
+			resetErrors();
+			setStartImport(true);
+			const file = data?.salaryScaleStructure as File;
+			const result = await getDataFromExcelFile({file});
+			await kbFetch(SALARY_SCALE_API_LINKS.IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE, {
+				method: 'POST',
+				payload: result
+			});
+		} catch (error) {
+			setErrors(error as Error);
+		} finally {
+			setStartImport(false);
+		}
 	};
 
 	return {
 		downloadTemplate,
 		startDownload,
-		importHandler
+		importHandler,
+		error,
+		startImport
 	};
 };
