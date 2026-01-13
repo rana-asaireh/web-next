@@ -8,8 +8,6 @@ import importPlugin from 'eslint-plugin-import';
 
 export default [
 	{
-		files: ['**/*.{js,jsx,ts,tsx}'],
-
 		ignores: [
 			'node_modules/',
 			'.next/',
@@ -18,7 +16,10 @@ export default [
 			'test/',
 			'src/core/ui/components/kb-inputs/kb-editor/languages/',
 			'*.stories.tsx'
-		],
+		]
+	},
+	{
+		files: ['**/*.{js,jsx,ts,tsx}'],
 
 		languageOptions: {
 			parser: tsParser,
@@ -51,7 +52,12 @@ export default [
 
 		rules: {
 			// === Prettier ===
-			'prettier/prettier': 'error',
+			'prettier/prettier': [
+				'error',
+				{
+					endOfLine: 'auto'
+				}
+			],
 
 			// === Next.js ===
 			'next/no-html-link-for-pages': ['error', './src'],

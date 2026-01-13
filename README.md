@@ -373,7 +373,7 @@ export const RECRUITMENT_PERMISSIONS = {
             requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATE_MANAGE],
             allowedUserTypes: [USER_TYPE.ADMIN, USER_TYPE.EMPLOYER]
         };
-    },
+    }}
 ```
 
 #### Step 4: Create Page Guard Function

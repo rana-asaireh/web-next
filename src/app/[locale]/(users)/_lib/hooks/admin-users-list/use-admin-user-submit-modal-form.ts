@@ -2,7 +2,6 @@ import {useEffect, useMemo} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {IUserModalFormValues, IUseAdminUserSubmitModalFormReturn} from '@users/_lib/models/admin-users-list.interface';
-import dayjs from 'dayjs';
 import {
 	getAdminUsersDelegationFormSchema,
 	getAdminUsersDelegationToggleSchema,
@@ -118,27 +117,6 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 	}, [isDelegationNotSpecified, methods]);
 
 	/**
-	 * Validates that the delegation start date is before the end date.
-	 * Clears the end date if the range becomes invalid.
-	 */
-	const validateDelegationDateRange = () => {
-		const currentDelegationTo = methods.getValues('delegation_to');
-		if (!currentDelegationTo) return;
-
-		const fromDate = dayjs(delegationFrom);
-		const toDate = dayjs(currentDelegationTo);
-
-		const isInvalidDate = fromDate.isAfter(toDate) || fromDate.isSame(toDate);
-
-		if (isInvalidDate) {
-			methods.clearErrors('delegation_to');
-			methods.setValue('delegation_to', '', {
-				shouldValidate: false
-			});
-		}
-	};
-
-	/**
 	 * Clears all validation errors from delegation-related fields.
 	 */
 	const clearDelegationErrors = () => {
@@ -150,11 +128,6 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 			'delegation_not_specified'
 		]);
 	};
-
-	// Validate date range whenever the start date changes
-	useEffect(() => {
-		if (delegationFrom) validateDelegationDateRange();
-	}, [delegationFrom, methods]);
 
 	// Reset delegation errors when delegation is disabled
 	useEffect(() => {
