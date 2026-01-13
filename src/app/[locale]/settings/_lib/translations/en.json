@@ -1477,6 +1477,8 @@
     "restore_content": "Are you sure you want to restore this unit?",
     "delete_title": "Delete",
     "delete_content": "Are you sure you want to delete this unit?",
-    "parent": "Parent"
+    "parent": "Parent",
+    "download_template": "Download Template",
+    "import_salary_scale_structure": "import Salary Scale Structure"
   }
 }

@@ -1,4 +1,4 @@
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {FILE_UPLOAD_CATEGORY, FILE_UPLOAD_PREVIEW_ACTIONS, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
@@ -32,4 +32,30 @@ export const getLevelsFormSchema = ({
 		},
 		disabled
 	};
+};
+export const getSalaryScaleStructureSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+	return [
+		{
+			name: 'salaryScaleStructure',
+			inputType: INPUT_TYPE.FILE_UPLOAD,
+			label: t('Salary Scale Structure'),
+			placeholder: t('Upload Salary Scale Structure'),
+			fileInputType: 'DROPZONE',
+			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
+			accept: ['.xlsx', '.xls'],
+			variant: 'outline',
+			validations: [{rule: 'required'}],
+			dropzoneProps: {
+				maxFiles: 1,
+				maxSize: 10
+			},
+			fileApiConfig: {
+				uploadFileUrl: '/files?public=true',
+				uploadedFileIdKey: 'file_key',
+				getFileUrl: '/files?fileKey={id}'
+			},
+			fileUploadPreviewActions: [FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD],
+			multiple: false
+		}
+	];
 };

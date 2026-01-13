@@ -240,7 +240,9 @@ export const SALARY_SCALE_API_LINKS = {
 	DELETE_SALARY_SCALE_UNITS: (unitId: string, restore: boolean): string =>
 		`/salary-scale-units/${unitId}?_restore=${restore}`,
 	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
-	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`
+	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`,
+	BULK_SALARY_SCALE_TEMPLATE: '/salary-scale-units/bulk-salary-scale-template',
+	BULK_SALARY_SCALE_TEMPLATE_FILE: '/files?fileKey=[file_name]'
 };
 
 export const ADMINS_API_LINKS = {

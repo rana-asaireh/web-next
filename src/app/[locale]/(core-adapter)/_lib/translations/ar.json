@@ -98,8 +98,10 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"confirm": "تأكيد"
-	},
+		"confirm": "تأكيد",
+        "import": "Import"
+
+    },
 	"filter": {
 		"search": "بحث",
 		"reset": "إعادة ضبط",

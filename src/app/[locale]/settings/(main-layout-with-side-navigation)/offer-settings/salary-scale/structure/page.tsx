@@ -5,6 +5,9 @@ import {useTranslations} from 'next-intl';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import SalaryScaleStructureForm from '@settings/_lib/components/offer-settings/salary-scale-structure/salary-scale-structure-form';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {DownloadImportTemplate} from '@core-adapter/_lib/components/download-import-templete/download-import-template';
+import {getSalaryScaleStructureSchema} from '@settings/_lib/utils/offer-settings/salary-scale-level-schema';
+import {useSalaryScaleDownloadImport} from '@settings/_lib/hooks/offer-settings/use-salary-scale-download-import';
 
 /**
  * SalaryScaleStructure page component.
@@ -14,12 +17,26 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
  */
 const SalaryScaleStructure = (): ReactNode => {
 	const t = useTranslations('salary_scale_structure');
+	const inputSchema = getSalaryScaleStructureSchema({t});
+	const {downloadTemplate, startDownload, importHandler} = useSalaryScaleDownloadImport();
 
 	return (
-		<KbListPrimaryCard schema={{shadow: 'none', p: 'lg', radius: 'lg', bd: 'none'}}>
-			<KbBackWithTitle title={t('update_levels')} />
-			<SalaryScaleStructureForm />
-		</KbListPrimaryCard>
+		<>
+			<DownloadImportTemplate
+				downloadLabel={t('download_template')}
+				importLabel={t('import_salary_scale_structure')}
+				importHandler={importHandler}
+				onClickDownload={downloadTemplate}
+				inputSchema={inputSchema}
+				isSubmitting={false}
+				importModalTitle={t('import_salary_scale_structure')}
+				startDownload={startDownload}
+			/>
+			<KbListPrimaryCard schema={{shadow: 'none', p: 'lg', radius: 'lg', bd: 'none'}}>
+				<KbBackWithTitle title={t('update_levels')} />
+				<SalaryScaleStructureForm />
+			</KbListPrimaryCard>
+		</>
 	);
 };
 

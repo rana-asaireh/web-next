@@ -1478,6 +1478,8 @@
     "enter": "أدخل",
     "select": "اختر",
     "created_on": "أُنشى في ",
-    "parent": "أصل الوحدة"
+    "parent": "أصل الوحدة",
+    "download_template": "Download Template",
+    "import_salary_scale_structure": "import Salary Scale Structure"
   }
 }
