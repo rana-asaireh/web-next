@@ -1,57 +1,113 @@
 {
-	"compilerOptions": {
-		"lib": ["dom", "dom.iterable", "esnext"],
-		"allowJs": true,
-		"skipLibCheck": true,
-		"strict": true,
-		"noEmit": true,
-		"esModuleInterop": true,
-		"module": "esnext",
-		"moduleResolution": "bundler",
-		"resolveJsonModule": true,
-		"isolatedModules": true,
-		"jsx": "react-jsx",
-		"incremental": true,
-		"plugins": [
-			{
-				"name": "next"
-			}
-		],
-		"paths": {
-			"@/*": ["./src/*"],
-			"@public/*": ["./public/*"],
-			"@app/*": ["./src/app/*"],
-			"@auth/*": ["./src/app/[locale]/auth/*"],
-			"@admin/*": ["./src/app/[locale]/(users)/admin/*"],
-			"@locale/*": ["./src/app/[locale]/*"],
-			"@emails/*": ["./src/app/[locale]/(emails)/*"],
-			"@users/*": ["./src/app/[locale]/(users)/*"],
-			"@jobs/*": ["./src/app/[locale]/jobs/*"],
-			"@settings/*": ["./src/app/[locale]/settings/*"],
-			"@search/*": ["./src/app/[locale]/search/*"],
-			"@dashboard/*": ["./src/app/[locale]/dashboard/*"],
-			"@public-module/*": ["./src/app/[locale]/public/*"],
-			"@errors/*": ["./src/app/[locale]/(errors)/*"],
-			"@core-adapter/*": ["./src/app/[locale]/(core-adapter)/*"],
-			"@notifications/*": ["./src/app/[locale]/(notifications)/*"],
-			"@providers/*": ["./src/providers/*"],
-			"@folders/*": ["./src/app/[locale]/folders/*"],
-			"@theme/*": ["./src/app/[locale]/(theme)/*"],
-			"@agency/*": ["./src/app/[locale]/agency/*"],
-			"@career/*": ["./src/app/[locale]/career-fair-events/*"],
-			"@multi-employer/*": ["./src/app/[locale]/multi-employer/*"],
-			"@system-admin/*": ["./src/app/[locale]/system-admin/*"]
-		},
-		"types": ["jest", "@testing-library/jest-dom"],
-		"target": "ES2017"
-	},
-	"include": [
-		"next-env.d.ts",
-		"**/*.ts",
-		"**/*.tsx",
-		".next/types/**/*.ts",
-		"src",
-		"scripts/generate-synced-translation.ts"
-	],
-	"exclude": ["node_modules"]
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@public/*": [
+        "./public/*"
+      ],
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@auth/*": [
+        "./src/app/[locale]/auth/*"
+      ],
+      "@admin/*": [
+        "./src/app/[locale]/(users)/admin/*"
+      ],
+      "@locale/*": [
+        "./src/app/[locale]/*"
+      ],
+      "@emails/*": [
+        "./src/app/[locale]/(emails)/*"
+      ],
+      "@users/*": [
+        "./src/app/[locale]/(users)/*"
+      ],
+      "@jobs/*": [
+        "./src/app/[locale]/jobs/*"
+      ],
+      "@settings/*": [
+        "./src/app/[locale]/settings/*"
+      ],
+      "@search/*": [
+        "./src/app/[locale]/search/*"
+      ],
+      "@dashboard/*": [
+        "./src/app/[locale]/dashboard/*"
+      ],
+      "@public-module/*": [
+        "./src/app/[locale]/public/*"
+      ],
+      "@errors/*": [
+        "./src/app/[locale]/(errors)/*"
+      ],
+      "@core-adapter/*": [
+        "./src/app/[locale]/(core-adapter)/*"
+      ],
+      "@notifications/*": [
+        "./src/app/[locale]/(notifications)/*"
+      ],
+      "@providers/*": [
+        "./src/providers/*"
+      ],
+      "@folders/*": [
+        "./src/app/[locale]/folders/*"
+      ],
+      "@theme/*": [
+        "./src/app/[locale]/(theme)/*"
+      ],
+      "@agency/*": [
+        "./src/app/[locale]/agency/*"
+      ],
+      "@career/*": [
+        "./src/app/[locale]/career-fair-events/*"
+      ],
+      "@multi-employer/*": [
+        "./src/app/[locale]/multi-employer/*"
+      ],
+      "@system-admin/*": [
+        "./src/app/[locale]/system-admin/*"
+      ]
+    },
+    "types": [
+      "jest",
+      "@testing-library/jest-dom"
+    ],
+    "target": "ES2017"
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src",
+    "scripts/generate-synced-translation.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
