@@ -10,9 +10,8 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
-import {FOLDERS_QUERY_KEYS} from '@folders/_lib/constants/constant';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCreateActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
+import {useFolderCreateActions} from '@folders/_lib/components/folders-list/hooks/use-folder-card-actions';
 
 export const FoldersHeader = (): React.ReactElement => {
 	const t = useTranslations('folders');
@@ -32,7 +31,7 @@ export const FoldersHeader = (): React.ReactElement => {
 				>
 					<DropdownStatusSearch
 						revalidateApiKey={FOLDERS_APIS.GET_ALL_FOLDERS}
-						name={FOLDERS_QUERY_KEYS.STATUS}
+						name="status"
 						defaultSelectedValue="active"
 					/>
 				</Box>

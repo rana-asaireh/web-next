@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import {Box, Divider, Flex, Text} from '@mantine/core';
+import {Box, Divider, Flex, Text, ThemeIcon} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
+import {IconFolder} from '@tabler/icons-react';
 import {formatDateTime} from '@bloovo/web-core/utils';
 import {KbTruncatedText, IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
@@ -15,7 +16,7 @@ import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import classes from '@folders/_lib/styles/folder-card.module.css';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
+import {useFolderCardActions} from '@folders/_lib/components/folders-list/hooks/use-folder-card-actions';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 	const {handleClickEdit, handleClickDeleteOrRestore, modalState, handleCloseModal} = useFolderCardActions({folder});
@@ -31,10 +32,9 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 			<KbListPrimaryCard>
 				<Flex direction="column" gap="xs" style={{cursor: 'default'}}>
 					<Flex justify="space-between" align="flex-start">
-						<Box pt={4}>
-							<div className={classes['folder-head']} />
-							<div className={classes.folder} />
-						</Box>
+						<ThemeIcon size={60} radius="md" variant="filled" color="primary">
+							<IconFolder size={32} />
+						</ThemeIcon>
 						<Flex gap={4}>
 							<KbListSecondaryCardActions
 								requiredPermissions={{

@@ -9,7 +9,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {useFolderActions} from '@folders/_lib/components/folders-list/hooks/use-folder-actions';
 import {IFolderModalProps, IFolderFormValues} from '@folders/_lib/models/folders-list.interface';
 
 export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactElement => {

@@ -4,7 +4,6 @@ import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {Errors} from '@bloovo/web-core/models';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
-import {FOLDERS_QUERY_KEYS} from '@folders/_lib/constants/constant';
 import {IFolderList} from '@folders/_lib/models/folders-list.interface';
 
 export const useFoldersList = (): {
@@ -16,13 +15,13 @@ export const useFoldersList = (): {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 
-	if (!params.get(FOLDERS_QUERY_KEYS.PAGE)) params.append(FOLDERS_QUERY_KEYS.PAGE, '1');
-	if (!params.get(FOLDERS_QUERY_KEYS.STATUS)) params.set(FOLDERS_QUERY_KEYS.STATUS, 'active');
+	if (!params.get('page')) params.append('page', '1');
+	if (!params.get('status')) params.set('status', 'active');
 
 	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
-	const term = params.get(FOLDERS_QUERY_KEYS.TERM);
+	const term = params.get('term');
 	if (term) {
-		params.delete(FOLDERS_QUERY_KEYS.TERM);
+		params.delete('term');
 		params.set('name', term);
 	}
 

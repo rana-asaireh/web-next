@@ -8,7 +8,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {IFolder} from '@folders/_lib/models/folders-list.interface';
-import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {useFolderActions} from '@/app/[locale]/folders/_lib/components/folders-list/hooks/use-folder-actions';
 
 export const useFolderCardActions = ({
 	folder
