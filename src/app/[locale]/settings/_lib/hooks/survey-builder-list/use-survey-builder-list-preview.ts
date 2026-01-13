@@ -23,7 +23,7 @@ import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form
  * @returns Preview state and handlers
  */
 export const useSurveyBuilderListPreview = (): IUseSurveyBuilderListPreviewReturn => {
-	const {control, formState, getValues, trigger} = useFormContext<ISurvey>();
+	const {control, getValues, trigger} = useFormContext<ISurvey>();
 	const [isPreviewModalOpen, {open, close}] = useDisclosure(false);
 	const contentRef = useRef<HTMLDivElement>(null);
 	const categories = useWatch({
@@ -47,10 +47,11 @@ export const useSurveyBuilderListPreview = (): IUseSurveyBuilderListPreviewRetur
 	};
 
 	const openPreviewModal = () => {
-		trigger();
-		if (formState.isValid && validate(formData)) {
-			open();
-		}
+		trigger().then((isValid) => {
+			if (isValid && validate(formData)) {
+				open();
+			}
+		});
 	};
 
 	const handlePrint = () => {
