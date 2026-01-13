@@ -4,7 +4,7 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import nextPlugin from '@next/eslint-plugin-next';
 import prettierPlugin from 'eslint-plugin-prettier';
-import importPlugin from 'eslint-plugin-import'; // 1. Import the plugin
+import importPlugin from 'eslint-plugin-import';
 
 export default [
 	{
@@ -35,7 +35,7 @@ export default [
 			'react-hooks': reactHooksPlugin,
 			next: nextPlugin,
 			prettier: prettierPlugin,
-			import: importPlugin // 2. Register the "import" namespace
+			import: importPlugin
 		},
 
 		settings: {
