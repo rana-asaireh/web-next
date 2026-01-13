@@ -93,7 +93,6 @@ export default [
 			'react-hooks/exhaustive-deps': 'warn',
 
 			// === Formatting ===
-			indent: ['error', 'tab', {SwitchCase: 1}],
 
 			'padding-line-between-statements': [
 				'error',
