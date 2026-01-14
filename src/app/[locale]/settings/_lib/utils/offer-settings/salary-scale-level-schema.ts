@@ -3,6 +3,7 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 
 export const getLevelsFormSchema = ({
 	t,
@@ -42,18 +43,15 @@ export const getSalaryScaleStructureSchema = ({t}: {t: ITranslateFunction}): Inp
 			placeholder: t('upload_salary_scale_structure'),
 			fileInputType: 'DROPZONE',
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
-			accept: ['.xlsx', '.xls'],
+			accept: ['.xlsx'],
 			variant: 'outline',
 			validations: [{rule: 'required'}],
 			dropzoneProps: {
 				maxFiles: 1,
-				maxSize: 10
+				maxSize: 10,
+				deleteOnSubmit: true
 			},
-			fileApiConfig: {
-				uploadFileUrl: '/files?public=true',
-				uploadedFileIdKey: 'file_key',
-				getFileUrl: '/files?fileKey={id}'
-			},
+			fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
 			fileUploadPreviewActions: [FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD],
 			multiple: false
 		}

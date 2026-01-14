@@ -18,4 +18,5 @@ export interface IDownloadImportTemplateProps extends IDownloadImportBaseProps {
 	importLabel: string;
 	onClickDownload: () => void;
 	startDownload: boolean;
+	resetErrors: () => void;
 }

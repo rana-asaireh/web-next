@@ -5,10 +5,11 @@ import {FieldValues} from 'react-hook-form';
 import {getArrayBufferFromInput, getExcelCellTextValue} from '@core-adapter/_lib/utils/excel';
 import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 const HEADER_MAPPING: Record<string, {key: string; isTranslation?: boolean}> = {
 	'unit name (english)': {key: 'en', isTranslation: true},
-	'unit name': {key: 'ar', isTranslation: true},
+	'unit name (arabic)': {key: 'ar', isTranslation: true},
 	'parent unit': {key: 'parent'},
 	'approvers / optional': {key: 'approvers'}
 };
@@ -18,6 +19,7 @@ export const useSalaryScaleDownloadImport = (): {
 	importHandler: (data: FieldValues) => Promise<void>;
 	error: Error | null;
 	startImport: boolean;
+	resetErrors: () => void;
 } => {
 	const {setErrors, resetErrors, error} = useError();
 	const t = useTranslations('salary_scale_structure');
@@ -117,6 +119,8 @@ export const useSalaryScaleDownloadImport = (): {
 				method: 'POST',
 				payload: result
 			});
+			await revalidateByBaseApiKeys({keysToRevalidate: [SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS]});
+
 			showSuccessToast({
 				message: t('import_successful')
 			});
@@ -132,6 +136,7 @@ export const useSalaryScaleDownloadImport = (): {
 		startDownload,
 		importHandler,
 		error,
-		startImport
+		startImport,
+		resetErrors
 	};
 };

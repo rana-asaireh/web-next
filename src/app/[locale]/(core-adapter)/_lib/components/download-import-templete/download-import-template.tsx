@@ -14,7 +14,8 @@ export const DownloadImportTemplate = ({
 	isSubmitting,
 	importModalTitle,
 	startDownload,
-	error
+	error,
+	resetErrors
 }: IDownloadImportTemplateProps): React.ReactElement => {
 	const [isModalOpened, {open: openModal, close: closeModal}] = useDisclosure(false);
 
@@ -39,7 +40,10 @@ export const DownloadImportTemplate = ({
 						leftSection: <IconArrowBarUp />,
 						size: 'lg'
 					}}
-					onClick={openModal}
+					onClick={() => {
+						resetErrors();
+						openModal();
+					}}
 				/>
 			</Flex>
 			<DownloadImportModal

@@ -1,5 +1,5 @@
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {FormProvider} from 'react-hook-form';
+import {FieldValues, FormProvider} from 'react-hook-form';
 import {Box, Grid, GridCol, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import React from 'react';
@@ -22,6 +22,11 @@ export const DownloadImportModal = ({
 		inputSchema: inputSchema
 	});
 	const tCore = useTranslations('core');
+	const onSubmit = async (values: FieldValues) => {
+		await importHandler(values);
+		closeModal();
+		methods.reset({});
+	};
 
 	return (
 		<KbModal
@@ -31,14 +36,14 @@ export const DownloadImportModal = ({
 				type: 'submit',
 				submitLabel: tCore('import')
 			}}
-			onSubmitClick={methods.handleSubmit(importHandler, handleFormErrors)}
+			onSubmitClick={methods.handleSubmit((values) => onSubmit(values), handleFormErrors)}
 			isModalFooterDisabled={isSubmitting}
 			onCloseModal={closeModal}
 			setOpened={closeModal}
 			opened={isModalOpened}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(importHandler, handleFormErrors)}>
+				<form onSubmit={methods.handleSubmit((values) => onSubmit(values), handleFormErrors)}>
 					<Grid>
 						{inputSchema?.map((schema) => (
 							<GridCol key={schema.name}>
