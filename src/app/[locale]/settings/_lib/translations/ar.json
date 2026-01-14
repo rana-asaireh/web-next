@@ -1480,6 +1480,10 @@
     "created_on": "أُنشى في ",
     "parent": "أصل الوحدة",
     "download_template": "Download Template",
-    "import_salary_scale_structure": "import Salary Scale Structure"
+    "import_salary_scale_structure": "import Salary Scale Structure",
+    "salary_scale_structure": "Salary Scale Structure",
+    "import_successful": "Salary scale structure imported successfully",
+    "import_failed": "Salary scale structure import failed",
+    "upload_salary_scale_structure": "Upload Salary Scale Structure"
   }
 }

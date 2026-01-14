@@ -38,8 +38,8 @@ export const getSalaryScaleStructureSchema = ({t}: {t: ITranslateFunction}): Inp
 		{
 			name: 'salaryScaleStructure',
 			inputType: INPUT_TYPE.FILE_UPLOAD,
-			label: t('Salary Scale Structure'),
-			placeholder: t('Upload Salary Scale Structure'),
+			label: t('salary_scale_structure'),
+			placeholder: t('upload_salary_scale_structure'),
 			fileInputType: 'DROPZONE',
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
 			accept: ['.xlsx', '.xls'],

@@ -1,9 +1,10 @@
-import {downloadBlob, kbFetch} from '@bloovo/web-core/utils';
+import {downloadBlob, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {getArrayBufferFromInput, getExcelCellTextValue} from '@core-adapter/_lib/utils/excel';
 import {useError} from '@bloovo/web-core/hooks';
+import {useTranslations} from 'next-intl';
 
 const HEADER_MAPPING: Record<string, {key: string; isTranslation?: boolean}> = {
 	'unit name (english)': {key: 'en', isTranslation: true},
@@ -19,6 +20,7 @@ export const useSalaryScaleDownloadImport = (): {
 	startImport: boolean;
 } => {
 	const {setErrors, resetErrors, error} = useError();
+	const t = useTranslations('salary_scale_structure');
 
 	const [startDownload, setStartDownload] = useState(false);
 	const [startImport, setStartImport] = useState(false);
@@ -114,6 +116,9 @@ export const useSalaryScaleDownloadImport = (): {
 			await kbFetch(SALARY_SCALE_API_LINKS.IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE, {
 				method: 'POST',
 				payload: result
+			});
+			showSuccessToast({
+				message: t('import_successful')
 			});
 		} catch (error) {
 			setErrors(error as Error);
