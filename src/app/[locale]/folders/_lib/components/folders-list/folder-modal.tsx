@@ -9,15 +9,14 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useFolderActions} from '@folders/_lib/components/folders-list/hooks/use-folder-actions';
-import {IFolderModalProps, IFolderFormValues} from '@folders/_lib/models/folders-list.interface';
+import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {IFolderModalProps, IFolderFormValues} from '@folders/_lib/models/folder.interface';
 
 export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactElement => {
 	const t = useTranslations('folders');
 	const {folder, isOpen} = state;
 	const isEditMode = !!folder?._id;
 	const {isLoading, submitFolderFun} = useFolderActions();
-
 	const inputSchema: InputSchema[] = useMemo(
 		() => [
 			{
@@ -34,28 +33,23 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 		],
 		[t]
 	);
-
 	const methods = useZodForm<IFolderFormValues>({
 		inputSchema,
 		defaultValues: {
-			name: folder?.name || ''
+			name: folder?.name ?? ''
 		}
 	});
-
-	const {handleSubmit, reset, formState} = methods;
+	const {handleSubmit, reset} = methods;
 
 	useEffect(() => {
 		if (isOpen) {
 			reset({
-				name: folder?.name || ''
+				name: folder?.name ?? ''
 			});
 		}
 	}, [isOpen, folder, reset]);
 
 	const onSubmit = async (values: IFolderFormValues) => {
-		if (isSubmitDisabled) {
-			return;
-		}
 		await submitFolderFun({
 			actionType: isEditMode ? 'update' : 'create',
 			id: folder?._id,
@@ -66,21 +60,16 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 			folder
 		});
 	};
-
-	const isSubmitDisabled = isEditMode && !formState.isDirty;
-
 	const modalSchema: IKbModalSchema = {
-		title: t('folder'),
+		title: isEditMode ? t('update') : `${t('create_new')} ${t('folder')}`,
 		type: 'submit',
 		closeIcon: true,
 		closeLabel: t('close'),
-		submitLabel: isEditMode ? t('update') : t('create'),
-		disabled: isSubmitDisabled
+		submitLabel: isEditMode ? t('update') : t('create')
 	};
 
 	return (
 		<KbModal
-			allowedUserTypes={[]}
 			modalSchema={modalSchema}
 			opened={isOpen}
 			onCloseModal={onClose}
@@ -88,9 +77,11 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 			isModalFooterDisabled={isLoading}
 		>
 			<FormProvider {...methods}>
-				<Stack gap="md">
-					<KbInputsRenderer inputSchema={inputSchema[0]} />
-				</Stack>
+				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)} noValidate>
+					<Stack gap="md">
+						<KbInputsRenderer inputSchema={inputSchema[0]} />
+					</Stack>
+				</form>
 			</FormProvider>
 		</KbModal>
 	);

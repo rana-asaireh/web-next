@@ -7,11 +7,11 @@ import {IconPlus} from '@tabler/icons-react';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folders-list.permissions';
+import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCreateActions} from '@folders/_lib/components/folders-list/hooks/use-folder-card-actions';
+import {useFolderCreateActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
 
 export const FoldersHeader = (): React.ReactElement => {
 	const t = useTranslations('folders');
