@@ -129,3 +129,8 @@ export interface IBadgesModalProps {
 	isClickable?: boolean;
 	w?: MantineStyleProps['w'];
 }
+
+export interface ICreatedBy
+	extends Pick<IUserData, '_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'> {
+	at: string;
+}

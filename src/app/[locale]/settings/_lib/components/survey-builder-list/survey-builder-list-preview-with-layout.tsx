@@ -1,0 +1,47 @@
+import React from 'react';
+import {Box} from '@mantine/core';
+import {KbDynamicHtml} from '@bloovo/web-core/ui';
+import {ISurveyBuilderListPreviewWithLayoutProps} from '@settings/_lib/models/survey-builder.interface';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
+import {FeedBackForm} from '../feedback-form/feedback-form';
+
+/**
+ * Renders survey preview within a layout template.
+ * Uses KbDynamicHtml to replace template variables and inject the survey form as React component.
+ *
+ * Template Variables:
+ * - ${content} - Where the survey form is rendered (React component injection)
+ * - ${company_name} - Company name from website settings
+ * - ${logo} - Logo image element
+ *
+ */
+export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPreviewWithLayoutProps> = ({
+	layoutContent,
+	categories,
+	markingCriteria,
+	recommendationOptions,
+	surveyName,
+	contentRef
+}) => {
+	const {settings} = useWebsiteSettings();
+	const templateVariables = {
+		company_name: settings?.company_name || '',
+		logo: <KbLogo />,
+		content: (
+			<FeedBackForm
+				categories={categories}
+				markingCriteria={markingCriteria}
+				recommendationOptions={recommendationOptions}
+				title={surveyName}
+				isPreviewMode
+			/>
+		)
+	};
+
+	return (
+		<Box ref={contentRef}>
+			<KbDynamicHtml template={layoutContent} variables={templateVariables} />
+		</Box>
+	);
+};

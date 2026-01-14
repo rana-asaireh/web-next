@@ -427,8 +427,14 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('survey_builder_list'),
-					route: SURVEY_BUILDER_ROUTES.LIST,
-					routesToActivate: [SURVEY_BUILDER_ROUTES.LIST],
+					route: getRouteWithLocale({
+						route: SETTINGS_SURVEY_BUILDER_ROUTES.LIST
+					}),
+					routesToActivate: [
+						SETTINGS_SURVEY_BUILDER_ROUTES.LIST,
+						SETTINGS_SURVEY_BUILDER_ROUTES.CREATE,
+						SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE
+					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderListPage()
 				},
 				{

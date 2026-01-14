@@ -280,6 +280,14 @@ export const ASSESSMENT_BUILDER_API_LINKS = {
 	UPDATE: (id: string): string => `/assessments/${id}`,
 	DELETE: (id: string, restore = false): string => `/assessments/${id}?_restore=${restore}`
 };
+export const QUESTION_BUILDER_API = {
+	LIST: '/questionnaires',
+	CREATE: '/questionnaires',
+	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
+	UPDATE: (id: string): string => `/questionnaires/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
+};
+
 export const SURVEY_BUILDER_API_LINKS = {
 	GET_ALL_SURVEYS: '/survey',
 	CREATE_SURVEY: '/survey',
@@ -296,13 +304,6 @@ export const SURVEY_BUILDER_API_LINKS = {
 	GET_ALL_THEMES: '/survey-theme',
 	GET_ACTIVE_THEME: '/survey-theme/active',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
-};
-export const QUESTION_BUILDER_API = {
-	LIST: '/questionnaires',
-	CREATE: '/questionnaires',
-	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
-	UPDATE: (id: string): string => `/questionnaires/${id}`,
-	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
 
 export const HIRING_PROGRAM_API_LINKS = {

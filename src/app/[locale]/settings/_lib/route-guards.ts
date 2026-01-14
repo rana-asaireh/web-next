@@ -9,11 +9,11 @@ import {
 	THEME_SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
-	SETTINGS_SURVEY_BUILDER_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	HIRING_PROGRAM_ROUTES,
+	SETTINGS_SURVEY_BUILDER_ROUTES,
 	ASSESSMENT_BUILDER_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
@@ -82,6 +82,9 @@ import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-na
 import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
+import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/_guards/guard';
+import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
+import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -203,5 +206,8 @@ export const SETTINGS_GUARDS: IGuards = {
 	[HIRING_PROGRAM_ROUTES.CREATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessHiringProgramCreate({user, websiteSettings}),
 	[HIRING_PROGRAM_ROUTES.UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-		isAllowedToAccessHiringProgramUpdate({user, websiteSettings})
+		isAllowedToAccessHiringProgramUpdate({user, websiteSettings}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderList({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderCreate({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderUpdate({user})
 };
