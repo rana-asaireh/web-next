@@ -5,7 +5,7 @@ import {SurveyBuilderListCategoryCriteriaForm} from './survey-builder-list-categ
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useFieldArray} from 'react-hook-form';
-import SurveyBuilderListCategoryCriteriasTotalWeightWarning from './survey-builder-list-category-criterias-total-weight-warning';
+import SurveyBuilderListCategoryCriteriasTotalWeightWarningMessage from './survey-builder-list-category-criterias-total-weight-warning-message';
 
 const SurveyBuilderListCategoryCriteriasSection: React.FC<{categoryKey: string}> = ({categoryKey}) => {
 	const t = useTranslations('survey_builder');
@@ -42,7 +42,7 @@ const SurveyBuilderListCategoryCriteriasSection: React.FC<{categoryKey: string}>
 					</Fragment>
 				);
 			})}
-			<SurveyBuilderListCategoryCriteriasTotalWeightWarning categoryKey={categoryKey} />
+			<SurveyBuilderListCategoryCriteriasTotalWeightWarningMessage categoryKey={categoryKey} />
 			<Divider />
 			<Box w={{base: '100%', md: 'fit-content'}}>
 				<KbButton
