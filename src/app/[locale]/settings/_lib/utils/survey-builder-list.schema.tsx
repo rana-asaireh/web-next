@@ -101,8 +101,6 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						label: t('weight'),
 						min: 0,
 						max: 100,
-						inputHint: t('inner_weights_should_equal_100'),
-						inputHintType: 'warning',
 						validations: [
 							...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
 							{

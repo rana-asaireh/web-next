@@ -62,6 +62,10 @@ import {useTranslations} from 'next-intl';
  */
 export const useSurveyBuilderListFormValidation = (): {
 	validate: (data: ISurvey) => boolean;
+	validateCategoryInnerCriteriaWeights: (
+		categories: ISurveyCategoryWithCriteria[],
+		showToastMessage?: boolean
+	) => boolean;
 } => {
 	const t = useTranslations('survey_builder');
 
@@ -209,14 +213,18 @@ export const useSurveyBuilderListFormValidation = (): {
 	/**
 	 * Validates that categories with only Yes/No questions have weight = 0.
 	 */
-	const validateCategoryYesNoOnlyWeight = (category: ISurveyCategoryWithCriteria): boolean => {
+	const validateCategoryYesNoOnlyWeight = (
+		category: ISurveyCategoryWithCriteria,
+		showToastMessage: boolean = true
+	): boolean => {
 		const criteria = category.criteria || [];
 		const allYesNo = isAllYesNoQuestions(criteria);
 
 		if (allYesNo && Number(category.weight) !== 0) {
-			showDangerToast({
-				message: t('category_with_yes_no_questions_only_weight_error')
-			});
+			if (showToastMessage)
+				showDangerToast({
+					message: t('category_with_yes_no_questions_only_weight_error')
+				});
 
 			return false;
 		}
@@ -225,7 +233,8 @@ export const useSurveyBuilderListFormValidation = (): {
 	};
 
 	const validateCategoryTotalWeightedFromInnerWeightedQuestionsSum = (
-		category: ISurveyCategoryWithCriteria
+		category: ISurveyCategoryWithCriteria,
+		showToastMessage: boolean = true
 	): boolean => {
 		const criteria = category.criteria || [];
 		const numberOfFreeQuestions = countFreeQuestions(criteria);
@@ -236,9 +245,10 @@ export const useSurveyBuilderListFormValidation = (): {
 		// If all questions are Yes/No, no inner weight sum validation needed
 		// Only validate when there are weighted questions or mixed weighted questions and yes/no questions and no free questions
 		if (numberOfFreeQuestions == 0 && !allYesNo && totalInnerWeight !== 100) {
-			showDangerToast({
-				message: t('inner_weights_should_equal_100')
-			});
+			if (showToastMessage)
+				showDangerToast({
+					message: t('inner_weights_should_equal_100')
+				});
 
 			return false;
 		}
@@ -250,7 +260,10 @@ export const useSurveyBuilderListFormValidation = (): {
 	 * Orchestrates all inner criteria validations for all categories.
 	 * Calls individual validators following SRP.
 	 */
-	const validateCategoryInnerCriteriaWeights = (categories: ISurveyCategoryWithCriteria[]): boolean => {
+	const validateCategoryInnerCriteriaWeights = (
+		categories: ISurveyCategoryWithCriteria[],
+		showToastMessage: boolean = true
+	): boolean => {
 		if (!categories || categories.length === 0) {
 			return true;
 		}
@@ -260,7 +273,7 @@ export const useSurveyBuilderListFormValidation = (): {
 
 			// If category has only Yes/No questions
 			// the category total weight must be 0
-			if (!validateCategoryYesNoOnlyWeight(category)) {
+			if (!validateCategoryYesNoOnlyWeight(category, showToastMessage)) {
 				return false;
 			}
 
@@ -268,7 +281,7 @@ export const useSurveyBuilderListFormValidation = (): {
 			// their weights must sum to 100
 			// If free questions exist in the category
 			// inner weight sum validation is waived ( no validation )
-			if (!validateCategoryTotalWeightedFromInnerWeightedQuestionsSum(category)) {
+			if (!validateCategoryTotalWeightedFromInnerWeightedQuestionsSum(category, showToastMessage)) {
 				return false;
 			}
 
@@ -304,5 +317,5 @@ export const useSurveyBuilderListFormValidation = (): {
 		);
 	};
 
-	return {validate};
+	return {validate, validateCategoryInnerCriteriaWeights};
 };
