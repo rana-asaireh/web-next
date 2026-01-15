@@ -39,14 +39,14 @@ export const useAssessmentBuilderForm = ({
 	const defaultFormValues: IAssessmentFormPayload = assessmentData
 		? assessmentData
 		: {
-			questions: [
-				{
-					input_definition: {
-						type: InputBuilderTypes.SINGLE_CHOICES
+				questions: [
+					{
+						input_definition: {
+							type: InputBuilderTypes.SINGLE_CHOICES
+						}
 					}
-				}
-			]
-		};
+				]
+			};
 
 	const methods = useZodForm<IAssessmentFormPayload>({
 		inputSchema: getAssessmentBuilderValidationsSchema({t}),

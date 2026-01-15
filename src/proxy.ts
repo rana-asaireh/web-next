@@ -14,9 +14,20 @@ import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
  * @param {NextRequest} request - The incoming Next.js request object.
  * @returns {Response | ReturnType<typeof handleI18nRouting>} - A Response object for redirection or the result of handleI18nRouting.
  */
-const middleware = async (request: NextRequest): Promise<Response | ReturnType<typeof handleI18nRouting>> => {
+const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof handleI18nRouting>> => {
 	const url = request.nextUrl.clone();
 	let pathname = url.pathname;
+
+	if (
+		pathname.startsWith('/_next') ||
+		pathname.includes('turbopack') ||
+		pathname.includes('node_modules') ||
+		pathname.endsWith('.js') ||
+		pathname.endsWith('.map') ||
+		pathname.startsWith('/api/')
+	) {
+		return NextResponse.next();
+	}
 
 	//here check first for 'lang' params  to check the lang in server side api call , then we will check the cookies
 	const locale =
@@ -104,19 +115,13 @@ const middleware = async (request: NextRequest): Promise<Response | ReturnType<t
 	return handleI18nRouting(request);
 };
 
+export default proxy;
+
 /**
  * Configuration for the middleware matcher to specify URL patterns.
  */
-export const config = {
-	matcher: [
-		// Enable a redirect to a matching locale at the root
-		'/',
-		// Set a cookie to remember the previous locale for all requests that have a locale prefix
-		'/(ar|en)/:path*',
-
-		// Enable redirects that add missing locales (e.g. `/pathnames` -> `/en/pathnames`)
-		'/((?!_next|_vercel|.*\\..*).*)'
-	]
+export const routes = {
+	proxy: {
+		matcher: ['/', '/(ar|en)/:path*', '/((?!_next|_vercel|.*\\..*).*)']
+	}
 };
-
-export {middleware};
