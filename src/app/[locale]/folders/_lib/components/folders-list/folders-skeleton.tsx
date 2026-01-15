@@ -7,7 +7,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 const FoldersSkeleton = (): React.ReactElement => {
 	return (
 		<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="sm">
-			{Array.from({length: 8}).map((_, index) => (
+			{Array.from({length: 12}).map((_, index) => (
 				<KbListPrimaryCard key={index}>
 					<Flex direction="column" gap="xs" style={{cursor: 'default'}} mb="sm">
 						<Flex justify="space-between" align="flex-start">

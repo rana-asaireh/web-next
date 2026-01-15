@@ -28,7 +28,6 @@ export const FoldersList = (): React.ReactElement => {
 				keepQueryParams: ['status', 'term'],
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS]
 			}}
-			customPageKey="page"
 		>
 			<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="sm">
 				{folders.map((folder: IFolder) => (

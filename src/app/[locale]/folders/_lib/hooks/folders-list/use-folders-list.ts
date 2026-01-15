@@ -15,20 +15,20 @@ export const useFoldersList = (): {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
-	if (!params.get('status')) params.set('status', 'active');
+	// if (!params.get('status')) params.set('status', 'active');
 	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
-	const term = params.get('term');
-	if (term) {
-		params.delete('term');
-		params.set('name', term);
-	}
+	// const term = params.get('term');
+	// if (term) {
+	// 	params.delete('term');
+	// 	params.set('name', term);
+	// }
 	const queryString = params.toString();
 	const {
 		data: foldersData,
 		isLoading,
 		error
 	} = useKbFetch<IFolderList>({
-		url: `${FOLDERS_APIS.GET_ALL_FOLDERS}?${queryString}`
+		url: `${FOLDERS_APIS.GET_ALL_FOLDERS}?${queryString}&limit=12`
 	});
 
 	return {
