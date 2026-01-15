@@ -34,7 +34,7 @@ const SurveyBuilderListRecommendationOptions = (): React.ReactElement | null => 
 						removeIndex={index}
 					/>
 				))}
-				<Divider />
+				<Divider mt="xs" />
 				<Box w={{base: '100%', md: 'fit-content'}}>
 					<KbButton
 						schema={{

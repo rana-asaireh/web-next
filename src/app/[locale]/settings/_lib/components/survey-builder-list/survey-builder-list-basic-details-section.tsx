@@ -2,7 +2,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import React from 'react';
 import {getSurveyBuilderNameSchema} from '@settings/_lib/utils/survey-builder-list.schema';
-import {Grid} from '@mantine/core';
+import {Divider, Grid} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SurveyBuilderListCategorySelection} from './survey-builder-list-category-selection';
 import {ISurveyBuilderCategorySectionProps} from '@settings/_lib/models/survey-builder.interface';
@@ -18,8 +18,11 @@ export const SurveyBuilderListBasicDetailsSection: React.FC<ISurveyBuilderCatego
 	return (
 		<KbListPrimaryCard>
 			<Grid>
-				<Grid.Col span={{base: 12, lg: 6}}>
+				<Grid.Col span={{base: 12, lg: 4}}>
 					<KbInputsRenderer inputSchema={surveyNameSchema} />
+				</Grid.Col>
+				<Grid.Col span={12}>
+					<Divider mt="sm" />
 				</Grid.Col>
 				<Grid.Col span={12}>
 					<SurveyBuilderListCategorySelection

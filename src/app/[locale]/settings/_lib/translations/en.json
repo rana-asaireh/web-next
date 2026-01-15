@@ -1448,7 +1448,7 @@
 		"update_survey": "Update Survey",
 		"survey_name": "Survey Name",
 		"create_survey": "Create Survey",
-		"select_categories": "Select Categories",
+		"select_category": "Select Category",
 		"at_least_one_category_required": "At least one category is required",
 		"add_new_category": "Add New Category",
 		"category_already_exists": "Category {name} already exists",

@@ -28,7 +28,7 @@ export const getCategorySelectionSchema = ({
 	return {
 		name: 'selectedCategories',
 		inputType: INPUT_TYPE.CHECKBOX,
-		label: t('select_categories'),
+		label: t('select_category'),
 		validations: [
 			{
 				rule: VALIDATION_RULES.REQUIRED,
