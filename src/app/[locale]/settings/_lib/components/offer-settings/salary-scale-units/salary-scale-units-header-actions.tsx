@@ -5,6 +5,7 @@ import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 
 /**
  * SalaryScaleUnitsHeaderActions component renders the header actions for the salary scale units list.
@@ -23,7 +24,7 @@ export const SalaryScaleUnitsHeaderActions = (): React.ReactElement => {
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch revalidateApiKey={'/salary-scale-levels/'} name="status" />
+				<DropdownStatusSearch revalidateApiKey={SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS} name="status" />
 			</Box>
 			<KbBack route={OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE} withLocale={true} />
 		</Flex>

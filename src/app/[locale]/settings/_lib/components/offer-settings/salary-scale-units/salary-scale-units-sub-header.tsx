@@ -9,7 +9,7 @@ import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 
-export const SubHeaderChildren = ({
+export const SalaryScaleUnitsSubHeader = ({
 	stepperSteps,
 	selectedLevelId,
 	handleLevelSelect,

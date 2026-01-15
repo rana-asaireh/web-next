@@ -24,8 +24,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 		defaultValues: {
 			salaryScaleLevelsCounter: 0,
 			levels: [{name: ''}]
-		},
-		mode: 'onChange'
+		}
 	});
 
 	const {fields, append, remove} = useFieldArray({
@@ -67,8 +66,9 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 			});
 		} catch (err) {
 			const error = err as Errors & {errors?: Array<{error?: {message?: string}}>};
-			if (Array.isArray(error?.errors) && error.errors.length > 0 && error.errors[0]?.error?.message) {
-				setErrors({message: error.errors[0].error.message} as Errors);
+			const nestedMessage = error?.errors?.[0]?.error?.message;
+			if (nestedMessage) {
+				setErrors({message: nestedMessage} as Errors);
 			} else {
 				setErrors(error as Errors);
 			}
