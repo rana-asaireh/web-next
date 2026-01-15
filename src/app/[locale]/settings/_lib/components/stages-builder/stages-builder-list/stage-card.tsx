@@ -3,15 +3,16 @@
 import React from 'react';
 import {Box, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
+import {IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
+import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {IStage} from '@settings/_lib/models/stages-builder/stage.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 
 interface StageCardProps {
 	stage: IStage;
 	index: number;
 	onEditClick: (stage: IStage) => void;
-	onDeleteClick: (stage: IStage, restore: boolean) => Promise<void>;
+	onDeleteClick: (stage: IStage, actionType: 'delete' | 'restore') => Promise<void>;
 }
 
 export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardProps): React.ReactElement => {
@@ -23,7 +24,7 @@ export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardP
 	};
 
 	const handleDelete = async ({actionType}: {actionType: 'delete' | 'restore'}): Promise<void> => {
-		await onDeleteClick(stage, actionType === 'restore');
+		await onDeleteClick(stage, actionType);
 	};
 
 	return (
@@ -34,30 +35,31 @@ export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardP
 				</Text>
 			</Box>
 			<Box flex={1}>
-				<KbListSecondaryCard
-					item={{
-						...stage,
-						canDeleted: !deleted && !fixed,
-						canRestore: deleted,
-						canEdit: !deleted,
-						type: '',
-						translations: {}
-					}}
-					title={name}
+				<KbListSecondaryCardActions
 					requiredPermissions={{
-						edit: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE],
-						deleteRestore: [USER_PERMISSIONS.STAGE_BUILDER_DELETE]
+						add: [],
+						edit: SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilder().requiredPermissions!,
+						deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStagesBuilder().requiredPermissions!
 					}}
-					allowedUserTypes={[]}
+					item={
+						{
+							...stage,
+							canDeleted: !deleted && !fixed,
+							canRestore: deleted,
+							canEdit: !deleted,
+							type: '',
+							translations: {}
+						} as unknown as IKbListSecondaryCardActions['item']
+					}
+					itemTitle={name}
 					t={t}
-					onClickEditButton={handleEdit}
-					onClickDeleteButton={handleDelete}
+					onClickEditButton={() => handleEdit()}
+					onClickDeleteButton={({actionType}) => handleDelete({actionType})}
 					actionsModalSchema={{
 						type: 'danger',
 						closeLabel: t('close'),
 						submitLabel: t('submit')
 					}}
-					withTooltip={true}
 				/>
 			</Box>
 		</Flex>

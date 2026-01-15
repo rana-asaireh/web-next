@@ -1,25 +1,15 @@
 'use client';
 
 import React from 'react';
-import {Stack, Skeleton} from '@mantine/core';
+import {Stack} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {useStagesList} from '@/app/[locale]/settings/_lib/components/stages-builder/stages-builder-list/hooks/use-stages-list';
+import {useStagesList} from '@/app/[locale]/settings/_lib/hooks/stages-builder/use-stages-list';
 import {IStage} from '@settings/_lib/models/stages-builder/stage.interface';
 import {STAGES_BUILDER_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
 import {StagesHeader} from './stages-header';
 import {StageCard} from './stage-card';
-import {useStageCardActions} from '@/app/[locale]/settings/_lib/components/stages-builder/stages-builder-list/hooks/use-stage-card-actions';
-import {useStageActions} from '@/app/[locale]/settings/_lib/components/stages-builder/stages-builder-list/hooks/use-stage-actions';
-
-const StagesSkeleton = (): React.ReactElement => {
-	return (
-		<Stack gap="xs">
-			{Array.from({length: 8}).map((_, index) => (
-				<Skeleton key={index} height={60} radius="md" />
-			))}
-		</Stack>
-	);
-};
+import {useStageCardActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/use-stage-card-actions';
+import StagesSkeleton from './stages-skeleton';
 
 export const StagesList = (): React.ReactElement => {
 	const {stagesData, isLoading, error} = useStagesList();
@@ -35,16 +25,11 @@ export const StagesList = (): React.ReactElement => {
 				: 1
 			: totalDocs;
 
-	const {handleEdit} = useStageCardActions();
-	const {deleteStage} = useStageActions();
-
-	const handleDeleteClick = async (stage: IStage, restore: boolean): Promise<void> => {
-		await deleteStage(stage._id, restore);
-	};
+	const {handleEdit, handleClickDeleteOrRestore} = useStageCardActions();
 
 	return (
 		<KbPrimaryListLayout
-			headerSecondaryChildren={<StagesHeader onClickCreateButton={() => undefined} />}
+			headerSecondaryChildren={<StagesHeader />}
 			isLoading={isLoading}
 			error={error}
 			page={page}
@@ -65,7 +50,7 @@ export const StagesList = (): React.ReactElement => {
 						stage={stage}
 						index={index}
 						onEditClick={handleEdit}
-						onDeleteClick={handleDeleteClick}
+						onDeleteClick={handleClickDeleteOrRestore}
 					/>
 				))}
 			</Stack>

@@ -13,16 +13,13 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 		],
 		isVisible: isSiteEmployer({user})
 	}),
-	canCreateStagesBuilder: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_CREATE],
-		isVisible: isSiteEmployer({user})
+	canCreateStagesBuilder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_CREATE]
 	}),
-	canUpdateStageBuilder: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE],
-		isVisible: isSiteEmployer({user})
+	canUpdateStageBuilder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE]
 	}),
-	canDeleteStagesBuilder: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
-		isVisible: isSiteEmployer({user})
+	canDeleteStagesBuilder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE]
 	})
 };

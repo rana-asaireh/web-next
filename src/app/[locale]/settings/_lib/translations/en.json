@@ -1522,6 +1522,7 @@
 		"stages_builder": "Stages Builder",
 		"create_new": "Create New",
 		"deleted_successfully": "Stage deleted successfully",
+		"restored_successfully": "Stage restored successfully",
 		"close": "Close",
 		"submit": "Submit"
 	}

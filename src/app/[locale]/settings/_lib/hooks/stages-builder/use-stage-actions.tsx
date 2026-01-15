@@ -1,21 +1,49 @@
 'use client';
 
 import {useState} from 'react';
+import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {STAGES_BUILDER_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export const useStageActions = (): {
 	isLoading: boolean;
+	stageActions: ({id}: {id?: string}) => FormActionHandlers;
 	deleteStage: (id: string, restore?: boolean) => Promise<void>;
 	updateStageOrder: (id: string, order: number) => Promise<void>;
 } => {
 	const [isLoading, setIsLoading] = useState(false);
 	const {setErrors} = useError();
 	const t = useTranslations('stages_builder');
+
+	const stageActions = ({id}: {id?: string}): FormActionHandlers => {
+		return {
+			delete: async ({...payload}: FieldValues) => {
+				await kbFetch(STAGES_BUILDER_APIS.DELETE(id!, false), {
+					method: 'DELETE',
+					payload
+				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')],
+					revalidate: true
+				});
+			},
+			restore: async ({...payload}: FieldValues) => {
+				await kbFetch(STAGES_BUILDER_APIS.DELETE(id!, true), {
+					method: 'DELETE',
+					payload
+				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')],
+					revalidate: true
+				});
+			}
+		};
+	};
 
 	const deleteStage = async (id: string, restore = false): Promise<void> => {
 		setIsLoading(true);
@@ -59,6 +87,7 @@ export const useStageActions = (): {
 
 	return {
 		isLoading,
+		stageActions,
 		deleteStage,
 		updateStageOrder
 	};

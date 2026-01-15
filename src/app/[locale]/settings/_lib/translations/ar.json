@@ -1528,6 +1528,7 @@
 		"stages_builder": "منشئ المراحل",
 		"create_new": "إنشاء جديد",
 		"deleted_successfully": "تم حذف المرحلة بنجاح",
+		"restored_successfully": "تم استعادة المرحلة بنجاح",
 		"close": "إغلاق",
 		"submit": "إرسال"
 	}
