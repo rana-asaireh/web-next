@@ -227,14 +227,6 @@ export const SORTING_CRITERIA_API_LINKS = {
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
 };
 
-export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
-	CREATE: '/job-extra-fields',
-	GET_ALL: '/job-extra-fields',
-	GET_BY_ID: (id: string): string => `/job-extra-fields/${id}`,
-	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
-	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
-};
-
 export const INVIEWS_API_LINKS = {
 	GET_INVIEWS_TARGET_PROFILES: '/target-profile',
 	DELETE_INVIEWS_TARGET_PROFILE: ({targetProfileId}: {targetProfileId: string}): string =>
@@ -247,6 +239,13 @@ export const INVIEWS_API_LINKS = {
 	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
 };
 
+export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/job-extra-fields',
+	GET_ALL: '/job-extra-fields',
+	GET_BY_ID: (id: string): string => `/job-extra-fields/${id}`,
+	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
+	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
+};
 export const OFFER_API_LINKS = {
 	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,

@@ -1,7 +1,7 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {useFormContext} from 'react-hook-form';
+import {useFormContext, useWatch} from 'react-hook-form';
 import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const PreviewContentModalWrapper = ({
@@ -16,9 +16,9 @@ export const PreviewContentModalWrapper = ({
 	isPreviewModalContentOpened: boolean;
 }): React.ReactElement => {
 	const t = useTranslations('core');
-	const {getValues} = useFormContext();
-	const previewContent = getValues('content') || '';
-	const previewDocName = getValues('name') || '';
+	const {control} = useFormContext();
+	const previewContent = useWatch({control, name: 'content'});
+	const previewDocName = useWatch({control, name: 'name'});
 
 	return (
 		<>
