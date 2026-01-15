@@ -1,16 +1,13 @@
 import {useState, useEffect} from 'react';
 import {IProcessLogComment} from '../models/process-logs.interface';
 import {PROCESS_LOG_FILE_ACTIONS} from '@jobs/_lib/constants/hiring-process';
-import {useLocale} from 'next-intl';
+import {TranslationValues, useLocale} from 'next-intl';
 import {formatProcessLogValueBasedOnType} from '@jobs/_lib/utils/process-logs';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ITranslations} from '@bloovo/web-core/ui';
-import {
-	getFieldTranslation,
-	convertArrayToString
-} from '@bloovo/web-core/utils';
+import {getFieldTranslation, convertArrayToString} from '@bloovo/web-core/utils';
 
 export const useLogsDetails = ({
 	log,
@@ -73,17 +70,14 @@ export const useLogsDetails = ({
 	const getActionText = () => {
 		// Define available actions
 		const processLogActions: Record<string, () => string> = {
-			moved_from: () =>
-				`${t('moved_from')} ${logSource} ${t('to')} ${logDestination}`
+			moved_from: () => `${t('moved_from')} ${logSource} ${t('to')} ${logDestination}`
 		};
 
 		if (processLogActions[action as keyof typeof processLogActions]) {
-			return processLogActions[
-				action as keyof typeof processLogActions
-			]();
+			return processLogActions[action as keyof typeof processLogActions]();
 		}
 
-		return t(action, processLogActionsValues);
+		return t(action, processLogActionsValues as TranslationValues);
 	};
 
 	return {
