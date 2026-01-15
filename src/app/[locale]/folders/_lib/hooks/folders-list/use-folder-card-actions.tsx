@@ -1,12 +1,10 @@
 'use client';
 
 import {useState} from 'react';
-import {useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {showSuccessToast} from '@bloovo/web-core/utils';
-import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
-import {IFolder} from '@/app/[locale]/folders/_lib/models/folder.interface';
-import {useFolderActions} from '@/app/[locale]/folders/_lib/hooks/folders-list/use-folder-actions';
+import {IFolder} from '@folders/_lib/models/folder.interface';
+import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 
 export const useFolderCardActions = ({
 	folder
@@ -15,11 +13,9 @@ export const useFolderCardActions = ({
 }): {
 	handleClickEdit: () => void;
 	handleClickDeleteOrRestore: (actionType: 'delete' | 'restore') => Promise<void>;
-	handleOpenFolder: () => void;
 	modalState: {isOpen: boolean; folder?: IFolder};
 	handleCloseModal: () => void;
 } => {
-	const router = useRouter();
 	const t = useTranslations('folders');
 	const {folderActions} = useFolderActions();
 	const [modalState, setModalState] = useState<{
@@ -41,14 +37,10 @@ export const useFolderCardActions = ({
 			message: t(successMessageKey, folder?.name ? {name: String(folder.name)} : {})
 		});
 	};
-	const handleOpenFolder = (): void => {
-		router.push(FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(folder._id, 'active_complete'));
-	};
 
 	return {
 		handleClickEdit,
 		handleClickDeleteOrRestore,
-		handleOpenFolder,
 		modalState,
 		handleCloseModal
 	};

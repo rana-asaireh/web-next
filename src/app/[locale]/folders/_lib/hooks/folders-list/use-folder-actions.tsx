@@ -3,13 +3,13 @@
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast, showWarningToast} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {IUseFolderActionsReturn, ISubmitFolderFunArgs} from '@/app/[locale]/folders/_lib/models/folder.interface';
+import {IUseFolderActionsReturn, ISubmitFolderArgs} from '@folders/_lib/models/folder.interface';
 
 export const useFolderActions = (): IUseFolderActionsReturn => {
 	const [isLoading, setIsLoading] = useState(false);
@@ -61,30 +61,20 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 			}
 		};
 	};
-	const submitFolderFun = async ({
+	const submitFolder = async ({
 		actionType,
-		id,
 		payload,
 		successMessageKey,
 		closeModal,
 		resetForm,
 		folder
-	}: ISubmitFolderFunArgs): Promise<void> => {
+	}: ISubmitFolderArgs): Promise<void> => {
 		if (isLoading) {
-			return;
-		}
-		// Check if updating without changes
-		if (actionType === 'update' && folder && payload?.name === folder.name) {
-			showWarningToast({
-				message: t('no_changes_found')
-			});
-			closeModal?.();
-
 			return;
 		}
 		setIsLoading(true);
 		try {
-			const actions = folderActions({id, successMessageKey});
+			const actions = folderActions({id: payload._id, successMessageKey});
 			await actions[actionType](payload);
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
@@ -105,7 +95,7 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 
 	return {
 		isLoading,
-		submitFolderFun,
+		submitFolder,
 		folderActions
 	};
 };

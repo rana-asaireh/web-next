@@ -4,7 +4,7 @@ import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {Errors} from '@bloovo/web-core/models';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
-import {IFolderList} from '@/app/[locale]/folders/_lib/models/folder.interface';
+import {IFolderList} from '@folders/_lib/models/folder.interface';
 
 export const useFoldersList = (): {
 	foldersData?: IFolderList;

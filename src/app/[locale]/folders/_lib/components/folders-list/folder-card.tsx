@@ -10,7 +10,6 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {IFolderCardProps} from '@folders/_lib/models/folder.interface';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
-import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
@@ -24,6 +23,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 	const {name = '', created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
 	const createdLabel = created_by?.full_name ? t('created_by') : t('created_at');
 	const updatedLabel = updated_by?.full_name ? t('last_modified_by') : t('last_modified_at');
+	const [hovered, setHovered] = React.useState(false);
 
 	return (
 		<>
@@ -47,6 +47,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 										canRestore: deleted
 									} as unknown as IKbListSecondaryCardActions['item']
 								}
+								itemTitle={name}
 								t={t}
 								onClickEditButton={() => handleClickEdit()}
 								onClickDeleteButton={({actionType}) =>
@@ -60,18 +61,37 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							/>
 						</Flex>
 					</Flex>
-					<KbLink href={FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(_id, 'active_complete')} underline="hover">
-						<Box component="span" style={{display: 'inline-block', maxWidth: '100%'}}>
-							<KbTruncatedText tooltipText={name} textSchema={{fw: 600}}>
+					{/* <KbLink href={FOLDER_ROUTES.FOLDER_DETAILS_ANGULAR(_id, 'active_complete')} underline="hover"> */}
+					{/* <Box component="span" style={{display: 'inline-block', maxWidth: '100%'}}> */}
+					{/* <KbTruncatedText tooltipText={name} textSchema={{fw: 600}}>
 								{name}
-							</KbTruncatedText>
-						</Box>
-					</KbLink>
-				</Flex>
-				<CardSection inheritPadding={false}>
-					<Divider color="gray.3" mb="sm" />
-				</CardSection>
-				<Flex direction="column" gap="xs" style={{cursor: 'default'}}>
+							</KbTruncatedText> */}
+					{/* </Box> */}
+					{/* </KbLink> */}
+					{/* </Flex> */}
+					<Box
+						style={{display: 'inline-flex', maxWidth: '100%'}}
+						onMouseEnter={() => setHovered(true)}
+						onMouseLeave={() => setHovered(false)}
+					>
+						<KbLink href={`/admin/talent-acquisition/folders/folder/${_id}?status=active_complete`}>
+							<Box
+								style={{
+									textDecoration: hovered ? 'underline' : 'none',
+									display: 'inline-block',
+									width: '100%'
+								}}
+							>
+								<KbTruncatedText tooltipText={name} textSchema={{fw: 600}}>
+									{name}
+								</KbTruncatedText>
+							</Box>
+						</KbLink>
+					</Box>
+					<CardSection inheritPadding={false}>
+						<Divider color="gray.3" mb="sm" />
+					</CardSection>
+					{/* <Flex direction="column" gap="xs" style={{cursor: 'default'}}> */}
 					{(created_by?.full_name || created_at) && (
 						<>
 							<Text fw={600} size="sm">

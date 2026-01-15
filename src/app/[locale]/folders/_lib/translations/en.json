@@ -20,9 +20,7 @@
     "cancel": "Cancel",
     "update": "Update",
     "create": "Create",
-    "submit": "Submit",
-    "folder_name_exists": "Folder Name Exists",
-    "no_changes_found": "No changes found"
+    "submit": "Submit"
   }
 }
 

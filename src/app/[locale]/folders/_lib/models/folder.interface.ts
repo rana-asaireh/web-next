@@ -8,7 +8,6 @@ export interface IFolder {
 	parent?: string;
 	created_at: string;
 	updated_at: string;
-	__v: number;
 	created_by?: {
 		full_name?: string;
 		at?: string;
@@ -40,11 +39,11 @@ export interface IFolderModalProps {
 
 export interface IFolderFormValues {
 	name: string;
+	_id?: string;
 }
 
-export interface ISubmitFolderFunArgs {
+export interface ISubmitFolderArgs {
 	actionType: keyof FormActionHandlers;
-	id?: string;
 	payload: FieldValues;
 	successMessageKey: string;
 	closeModal?: () => void;
@@ -54,6 +53,6 @@ export interface ISubmitFolderFunArgs {
 
 export interface IUseFolderActionsReturn {
 	isLoading: boolean;
-	submitFolderFun: (args: ISubmitFolderFunArgs) => Promise<void>;
+	submitFolder: (args: ISubmitFolderArgs) => Promise<void>;
 	folderActions: ({id}: {id?: string}) => FormActionHandlers;
 }

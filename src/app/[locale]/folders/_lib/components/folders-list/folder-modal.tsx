@@ -1,7 +1,6 @@
 'use client';
 
-import React, {useEffect, useMemo} from 'react';
-import {Stack} from '@mantine/core';
+import React, {useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {IKbModalSchema, KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
@@ -16,25 +15,20 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 	const t = useTranslations('folders');
 	const {folder, isOpen} = state;
 	const isEditMode = !!folder?._id;
-	const {isLoading, submitFolderFun} = useFolderActions();
-	const inputSchema: InputSchema[] = useMemo(
-		() => [
+	const {isLoading, submitFolder} = useFolderActions();
+	const inputSchema: InputSchema = {
+		inputType: INPUT_TYPE.TEXT,
+		name: 'name',
+		label: t('folder_name'),
+		placeholder: t('enter'),
+		validations: [
 			{
-				inputType: INPUT_TYPE.TEXT,
-				name: 'name',
-				label: t('folder_name'),
-				placeholder: t('enter'),
-				validations: [
-					{
-						rule: 'required'
-					}
-				]
+				rule: 'required'
 			}
-		],
-		[t]
-	);
+		]
+	};
 	const methods = useZodForm<IFolderFormValues>({
-		inputSchema,
+		inputSchema: [inputSchema],
 		defaultValues: {
 			name: folder?.name ?? ''
 		}
@@ -48,12 +42,13 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 			});
 		}
 	}, [isOpen, folder, reset]);
-
 	const onSubmit = async (values: IFolderFormValues) => {
-		await submitFolderFun({
+		await submitFolder({
 			actionType: isEditMode ? 'update' : 'create',
-			id: folder?._id,
-			payload: values,
+			payload: {
+				...values,
+				_id: folder?._id
+			},
 			successMessageKey: isEditMode ? 'folder_updated_successfully' : 'folder_added_successfully',
 			closeModal: onClose,
 			resetForm: reset,
@@ -77,10 +72,8 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 			isModalFooterDisabled={isLoading}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)} noValidate>
-					<Stack gap="md">
-						<KbInputsRenderer inputSchema={inputSchema[0]} />
-					</Stack>
+				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
+					<KbInputsRenderer inputSchema={inputSchema} />
 				</form>
 			</FormProvider>
 		</KbModal>
