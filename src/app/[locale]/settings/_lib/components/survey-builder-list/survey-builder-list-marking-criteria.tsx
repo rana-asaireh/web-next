@@ -21,7 +21,7 @@ const SurveyBuilderListMarkingCriteria = (): React.ReactElement | null => {
 	return (
 		<KbListPrimaryCard>
 			<Stack>
-				<Text fw={500} c="black">
+				<Text fw="bold" c="black">
 					{t('marking_criteria')}
 				</Text>
 				<Divider />

@@ -21,7 +21,7 @@ const SurveyBuilderListRecommendationOptions = (): React.ReactElement | null => 
 	return (
 		<KbListPrimaryCard>
 			<Stack>
-				<Text fw={500} c="black">
+				<Text fw="bold" c="black">
 					{t('recommendation_options')}
 				</Text>
 				{!!recommendationOptionsFields.length && <Divider />}
