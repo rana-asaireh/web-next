@@ -37,7 +37,7 @@ export const KbCurrencyDisplay = ({
 	const {label, fz, fw} = {fw: 500, fz: 'md', ...labelSchema};
 
 	return (
-		<Flex>
+		<Flex gap={5}>
 			{label && (
 				<Text span fz={fz} fw={fw}>
 					{t(label)}

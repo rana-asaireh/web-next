@@ -5,7 +5,7 @@ import {useSearchParams} from 'next/navigation';
 import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, isNullable} from '@bloovo/web-core/utils';
 import {KbBlockquoteMessage, KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {HEADER_HEIGHT, MAIN_CONTENT_PADDING} from '@theme/_lib/constants/theme.constant';
@@ -75,9 +75,7 @@ const KbPrimaryListLayout = ({
 	updateOnSubmit
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
-
 	const searchParamsUrl: Record<string, string[]> = {};
-
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
 			if (searchParamsUrl[key]) {
@@ -98,7 +96,8 @@ const KbPrimaryListLayout = ({
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
-	if (isLoading && !totalDocs) {
+	// Show full page loading only on first render
+	if (isLoading && isNullable({value: totalDocs})) {
 		return (
 			<KbPrimaryListPageLoading
 				numberOfCards={numberOfCards}

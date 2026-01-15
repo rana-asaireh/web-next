@@ -19,7 +19,7 @@ export const hasPermissions = ({
 	if (!userPermissions) return false;
 
 	return (
-		// hasSuperAdminPermission({userPermissions}) ||
+		hasSuperAdminPermission({userPermissions}) ||
 		requiredPermissions?.some((permission) => userPermissions?.includes(permission))
 	);
 };

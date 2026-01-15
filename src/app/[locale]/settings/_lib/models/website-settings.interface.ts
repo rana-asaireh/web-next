@@ -1,3 +1,5 @@
+import {ITranslations} from '@bloovo/web-core/ui';
+
 export const ENABLE_SHARE_WITH_CLIENT_KEY = 'share_with_client';
 
 export interface IDropdownListItem {
@@ -22,6 +24,7 @@ export interface ICurrency {
 	name: string;
 	symbol: string;
 	abbreviation: string;
+	translations: ITranslations;
 }
 
 export interface ISocialMediaSettings {

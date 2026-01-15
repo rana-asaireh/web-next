@@ -36,7 +36,10 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	});
 
 	const getTranslatedUnitName = (unit: ISalaryScaleLevel['units'][0]) =>
-		unit.translations?.[currentLang]?.name ?? unit.name;
+		getFieldTranslation({
+			field: unit,
+			locale: currentLang
+		}) ?? unit.name;
 
 	const processedLevels =
 		salaryScaleLevels?.map((level) => ({
@@ -88,9 +91,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 									positionSalaryRange={positionSalaryRange}
 								/>
 							) : header.key === 'range' ? (
-								<KbTruncatedText textSchema={{w: '40%'}} tooltipText={range}>
-									{range}
-								</KbTruncatedText>
+								<KbTruncatedText tooltipText={range}>{range}</KbTruncatedText>
 							) : (
 								<KbTruncatedText textSchema={{w: range ?? '20%'}} tooltipText={translatedUnit}>
 									{translatedUnit}
