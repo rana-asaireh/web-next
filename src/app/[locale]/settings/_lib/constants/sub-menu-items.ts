@@ -73,11 +73,9 @@ export const getSettingsSideMenuLinks = ({
 				USERS_SETTINGS_ROUTES.USERS_GROUP,
 				USERS_SETTINGS_ROUTES.USERS_LIST
 			],
-			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-				user,
-				websiteSettings
-			}).requiredPermissions,
-			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
+			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({user, websiteSettings})
+				.requiredPermissions,
+			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({
 				user,
 				websiteSettings
 			}).isVisible && {
@@ -87,7 +85,8 @@ export const getSettingsSideMenuLinks = ({
 						route: getRouteWithLocale({
 							route: USERS_SETTINGS_ROUTES.USERS_LIST
 						}),
-						routesToActivate: [],
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
+
 						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
 							websiteSettings,
 							user
