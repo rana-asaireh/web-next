@@ -8,7 +8,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
-	canViewUserSettingList: ({
+	canViewUserSettingsList: ({
 		user,
 		websiteSettings
 	}: {
