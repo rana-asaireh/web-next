@@ -1443,9 +1443,16 @@
 		"submit": "إرسال",
 		"close": "إغلاق"
 	},
+	"evaluation_form": {
+		"name": "الاسم",
+		"role": "الدور",
+		"date": "التاريخ",
+		"interviewer_information": "معلومات المحاور"
+	},
 	"evaluation_form_layout": {
 		"evaluation_form_layout": "تنسيق نموذج التقييم",
 		"create_new": "إنشاء جديد",
+		"preview": "Preview",
 		"evaluation_form_layout_title_create": "إنشاء تنسيق نموذج تقييم جديد",
 		"evaluation_form_layout_title_update": "تحديث تنسيق نموذج تقييم",
 		"evaluation_form_layout_created_successfully": "تم إنشاء تنسيق نموذج التقييم بنجاح",
@@ -1463,7 +1470,11 @@
 		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
 		"restore_title": "استعادة",
 		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
-		"layout_status_toggle_label":"نشط"
+		"layout_status_toggle_label":"نشط",
+		"view_evaluation":"عرض التقييم",
+		"close":"إغلاق",
+		"average_score": "متوسط الدرجة",
+		"print": "طباعة"
 	},
 	"survey_builder":{
 		"create_new": "إنشاء جديد",

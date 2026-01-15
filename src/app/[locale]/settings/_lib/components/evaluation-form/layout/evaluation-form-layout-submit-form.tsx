@@ -12,9 +12,9 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {SETTINGS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.builder.permissions';
-import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {useDisclosure} from '@mantine/hooks';
+import {EvaluationFormLayoutPreviewModal} from './evaluation-form-layout-preview-modal';
 
 export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayoutProps): React.ReactElement => {
 	const t = useTranslations('evaluation_form_layout');
@@ -22,6 +22,8 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 		useEvaluationFormLayoutForm({id});
 	const {isMediumScreen} = useScreen();
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
+	const [isPreviewOpened, {open: openPreview, close: closePreview}] = useDisclosure(false);
+	const contentValue = methods.watch('content');
 
 	useEffect(() => {
 		const {name, content, active} = selectedLayout || {};
@@ -44,7 +46,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 							{variables && variables.length > 0 && (
 								<>
 									<Text fw={500}>{t('list_of_variables')}</Text>
-									<ScrollArea h="200px" type="auto" dir="horizontal" scrollbarSize="7px">
+									<ScrollArea h="100px" type="auto" dir="horizontal" scrollbarSize="7px">
 										<Flex direction="row" wrap="wrap" gap="sm">
 											{variables?.map((name: string) => (
 												<KbCopy
@@ -65,22 +67,30 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 							<Text size="md">{t('evaluation_form_layout')}</Text>
 							<KbInputsRenderer inputSchema={inputSchema[2]} />
 						</SimpleGrid>
-						<KbProtected {...SETTINGS_BUILDER_PERMISSIONS.canCreateEvaluationFormLayout()}>
-							<Group justify="flex-end" mt="md">
-								<KbButton
-									schema={{
-										label: submitLabel,
-										type: 'submit',
-										fullWidth: isMediumScreen,
-										loading: isSubmitLoading,
-										disabled: isSubmitLoading
-									}}
-								/>
-							</Group>
-						</KbProtected>
+						<Group justify="flex-end" mt="md">
+							<KbButton
+								schema={{
+									label: t('preview'),
+									type: 'button',
+									variant: 'outline',
+									fullWidth: isMediumScreen
+								}}
+								onClick={openPreview}
+							/>
+							<KbButton
+								schema={{
+									label: submitLabel,
+									type: 'submit',
+									fullWidth: isMediumScreen,
+									loading: isSubmitLoading,
+									disabled: isSubmitLoading
+								}}
+							/>
+						</Group>
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>
+			<EvaluationFormLayoutPreviewModal opened={isPreviewOpened} onClose={closePreview} content={contentValue} />
 		</Flex>
 	);
 };

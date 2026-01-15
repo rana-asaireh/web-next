@@ -1,6 +1,21 @@
 import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 
+export interface IEvaluationFormLayoutPreviewModalProps {
+	opened: boolean;
+	onClose: () => void;
+	content: string;
+}
+
+export interface IUseEvaluationFormLayoutPreview {
+	evaluationFormLayoutVariables: {
+		logo: React.ReactNode;
+		content: React.ReactNode;
+	};
+	contentRef: React.RefObject<HTMLDivElement | null>;
+	handlePrint: () => void;
+}
+
 export interface IEvaluationFormLayout extends IKbListCardItem {
 	content: string;
 	deleted: boolean;

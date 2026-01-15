@@ -1438,8 +1438,15 @@
 		"cancel": "Cancel",
 		"submit": "Submit"
 	},
+	"evaluation_form":{
+		"name":"Name",
+		"role":"Role",
+		"date":"Date",
+		"interviewer_information" : "Interviewer Information"
+	},
 	"evaluation_form_layout": {
 		"evaluation_form_layout": "Evaluation Form Layout",
+		"preview": "Preview",
 		"create_new": "Create New",
 		"evaluation_form_layout_title_create": "Create New Evaluation Form Layout",
 		"evaluation_form_layout_title_update": "Update Evaluation Form Layout",
@@ -1458,7 +1465,11 @@
 		"restore_title": "Restore",
 		"restore_content": "Are you sure you want to restore {name}?",
 		"list_of_variables": "List of Variables",
-		"layout_status_toggle_label":"Active"
+		"layout_status_toggle_label":"Active",
+		"view_evaluation":"View Evaluation",
+		"close":"Close",
+		"average_score": "Average Score",
+		"print": "Print"
 	},
 	"survey_builder":{
 		"create_new": "Create New",

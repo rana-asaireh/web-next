@@ -6,13 +6,17 @@ import {IFeedBackFormProps} from '@settings/_lib/models/feedback-form.interface'
 import {getFeedbackFormGeneralCommentsSchema} from '@settings/_lib/utils/feedback-form.schema';
 import {FeedbackFormCategories} from './feedback-form-categories';
 import {FeedbackFormRecommendationOptions} from './feedback-form-recommendation-options';
+import {InterviewerInformation} from './interviewer-information';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 	categories = [],
 	markingCriteria = [],
 	recommendationOptions = [],
 	title = '',
-	isPreviewMode = false
+	isPreviewMode = false,
+	canShowScore = false,
+	isInterviwerInformationShown = false
 }) => {
 	const t = useTranslations('survey_builder');
 
@@ -37,6 +41,7 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 				categories={categories}
 				markingCriteria={markingCriteria}
 				isPreviewMode={isPreviewMode}
+				canShowScore={canShowScore}
 			/>
 
 			{/* General comments */}
@@ -47,6 +52,11 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 				recommendationOptions={recommendationOptions}
 				isPreviewMode={isPreviewMode}
 			/>
+
+			{/* Interviewer information */}
+			<KbProtected isVisible={isInterviwerInformationShown}>
+				<InterviewerInformation isPreviewMode={isPreviewMode} />
+			</KbProtected>
 		</Stack>
 	);
 };
