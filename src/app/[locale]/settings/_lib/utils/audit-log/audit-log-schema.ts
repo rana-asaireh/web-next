@@ -1,7 +1,6 @@
 import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, TranslationFunction, IKbTableHead} from '@bloovo/web-core/ui';
-
+import {InputSchema, IKbTableHead} from '@bloovo/web-core/ui';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -129,7 +128,7 @@ export const getSecurityAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): I
 	];
 };
 
-export const getAuditLogTableHeaderSchema = ({t}: {t: TranslationFunction}): IKbTableHead => {
+export const getAuditLogTableHeaderSchema = ({t}: {t: ITranslateFunction}): IKbTableHead => {
 	return [
 		{key: 'date_time', value: t('date_and_time')},
 		{key: 'user_type', value: t('user_type')},
@@ -142,7 +141,7 @@ export const getAuditLogTableHeaderSchema = ({t}: {t: TranslationFunction}): IKb
 	];
 };
 
-export const getSecurityAuditLogTableHeaderSchema = ({t}: {t: TranslationFunction}): IKbTableHead => {
+export const getSecurityAuditLogTableHeaderSchema = ({t}: {t: ITranslateFunction}): IKbTableHead => {
 	return [
 		{key: 'date_time', value: t('date_and_time')},
 		{key: 'user_email', value: t('email_user')},
