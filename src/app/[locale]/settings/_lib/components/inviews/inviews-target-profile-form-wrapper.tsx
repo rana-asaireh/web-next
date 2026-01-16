@@ -138,9 +138,9 @@ const InviewsTargetProfilesFormWrapper = (): ReactNode => {
 									requiredPermissions={
 										targetProfileData
 											? SETTINGS_INVIEWS_PERMISSIONS.canEditInviewTargetProfiles()
-												.requiredPermissions
+													.requiredPermissions
 											: SETTINGS_INVIEWS_PERMISSIONS.canAddInviewTargetProfiles()
-												.requiredPermissions
+													.requiredPermissions
 									}
 								>
 									<KbFormButtonWrapper>
