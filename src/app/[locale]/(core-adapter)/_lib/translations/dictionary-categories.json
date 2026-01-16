@@ -791,6 +791,17 @@
 					"name": "Survey Builder"
 				}
 			}
+		},
+		{
+			"key": "org_structure_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات هيكل المنظمة"
+				},
+				"EN": {
+					"name": "Org Structure Settings"
+				}
+			}
 		}
 	]
 }

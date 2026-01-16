@@ -44,7 +44,7 @@ import {KbStepperTabMobile} from '@core-adapter/_lib/components/kb-stepper-tabs/
  */
 
 export const KbStepperTabs = ({
-	tabsList,
+	tabsList = [],
 	size = 'lg',
 	activeStep,
 	disabled,

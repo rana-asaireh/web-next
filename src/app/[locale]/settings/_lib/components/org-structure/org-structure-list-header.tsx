@@ -5,11 +5,15 @@ import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
-import {useOrgStructureActions} from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
+import {
+	useOrgStructureActions,
+	useOrgStructureItemActions
+} from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
 
 const OrgStructureListHeader = (): React.ReactNode => {
 	const t = useTranslations('org_structure_settings');
-	const {onClickAddButton, requiredPermissions} = useOrgStructureActions();
+	const {onClickAddButton} = useOrgStructureActions();
+	const {requiredPermissions} = useOrgStructureItemActions({});
 
 	return (
 		<Flex

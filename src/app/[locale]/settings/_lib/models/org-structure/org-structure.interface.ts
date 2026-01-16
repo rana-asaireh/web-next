@@ -7,7 +7,6 @@ export interface IOrganizationItemProps {
 	activeStep?: string;
 	allowClick?: boolean;
 	clickableUntil?: number;
-	showHeader?: boolean;
 	onStepChange?: (stepIndex: number) => void;
 }
 
@@ -38,18 +37,16 @@ export interface IOrgStructureItemActionsProps {
 }
 
 export interface IOrgStructureActionsHookReturn {
-	hasPermission: ({requiredPermissions}: {requiredPermissions: string[]}) => boolean;
-	isAllowedUserTypeToPerformAction: ({userTypes}: {userTypes: string[]}) => boolean;
-	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
-}
-
-export interface IUseOrgStructureActions {
 	requiredPermissions: {
 		add: string[];
 		edit: string[];
 		deleteRestore: string[];
 	};
+	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
+}
+
+export interface IUseOrgStructureActions {
 	onClickEdit: (org: IOrgStructure) => void;
 	onClickAddButton: () => void;
 }

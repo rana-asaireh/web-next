@@ -6,12 +6,14 @@ export const formatOrgStructureLevels = ({
 	levels,
 	t
 }: {
-	levels: IOrgLevel[];
+	levels?: IOrgLevel[];
 	t: ITranslateFunction;
 }): IKbStepperTab[] => {
-	return levels.map((level, index) => ({
-		_id: `${index}`,
-		label: t('level'),
-		subLabel: level.name
-	}));
+	return (
+		levels?.map((level, index) => ({
+			_id: `${index}`,
+			label: t('level'),
+			subLabel: level.name
+		})) || []
+	);
 };
