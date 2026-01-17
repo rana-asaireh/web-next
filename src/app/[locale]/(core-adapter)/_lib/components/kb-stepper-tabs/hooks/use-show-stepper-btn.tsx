@@ -10,9 +10,8 @@ export const useShowStepperButton = ({
 	setShowLeftButton: Dispatch<SetStateAction<boolean>>;
 	setShowRightButton: Dispatch<SetStateAction<boolean>>;
 }): void => {
-	useEffect(() => {
-		if (!tabListRef.current) return;
-		const resizeObserver = new ResizeObserver(() => {
+	const handleResizeSteeper = () => {
+		return new ResizeObserver(() => {
 			if (!tabListRef.current) {
 				return;
 			}
@@ -27,6 +26,11 @@ export const useShowStepperButton = ({
 				setShowLeftButton(true);
 			}
 		});
+	};
+
+	useEffect(() => {
+		if (!tabListRef.current) return;
+		const resizeObserver = handleResizeSteeper();
 		resizeObserver.observe(tabListRef.current);
 
 		return () => resizeObserver.disconnect();

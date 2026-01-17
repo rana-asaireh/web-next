@@ -2,9 +2,10 @@
 	"name": "master-web-v2",
 	"version": "0.1.0",
 	"private": true,
+	"type": "module",
 	"scripts": {
-		"dev": "next dev --turbopack",
-		"build": "npm run sync-translations && next build",
+		"dev": "next dev",
+		"build": "npm run sync-translations &&  next build --webpack",
 		"start": "next start",
 		"prepare": "husky install",
 		"pre-commit": "lint-staged",
@@ -14,7 +15,7 @@
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
-		"@bloovo/web-core": "5.9.0",
+		"@bloovo/web-core": "6.1.0",
 		"@mantine/carousel": "8.3.10",
 		"@mantine/charts": "8.3.10",
 		"@mantine/core": "8.3.10",
@@ -25,11 +26,12 @@
 		"@mantine/modals": "8.3.10",
 		"@mantine/notifications": "8.3.10",
 		"@mantine/nprogress": "8.3.10",
-		"@next/bundle-analyzer": "15.5.7",
-		"@next/eslint-plugin-next": "15.5.7",
+		"@next/bundle-analyzer": "16.1.1",
+		"@next/eslint-plugin-next": "16.1.1",
 		"@tabler/icons-react": "3.31.0",
 		"@types/google-libphonenumber": "7.4.30",
 		"aos": "2.3.4",
+		"babel-plugin-react-compiler": "1.0.0",
 		"cross-env": "7.0.3",
 		"dayjs": "1.11.11",
 		"embla-carousel-autoplay": "8.5.1",
@@ -37,8 +39,8 @@
 		"google-libphonenumber": "3.2.35",
 		"html-react-parser": "5.2.0",
 		"merge-stream": "2.0.0",
-		"next": "15.5.9",
-		"next-intl": "3.26.3",
+		"next": "16.1.1",
+		"next-intl": "4.6.1",
 		"react": "19.2.3",
 		"react-dom": "19.2.3",
 		"react-hook-form": "7.65.0",
@@ -62,14 +64,15 @@
 		"@types/aos": "3.0.7",
 		"@types/jest": "29.5.12",
 		"@types/node": "~20.14.0",
-		"@types/react": "19.2.3",
+		"@types/react": "19.2.7",
 		"@types/react-dom": "19.2.3",
 		"@typescript-eslint/eslint-plugin": "8.18.2",
 		"@typescript-eslint/parser": "8.18.2",
 		"babel-jest": "29.7.0",
-		"eslint": "8.57.0",
-		"eslint-config-next": "15.5.7",
+		"eslint": "9.39.2",
+		"eslint-config-next": "16.1.0",
 		"eslint-config-prettier": "9.1.0",
+		"eslint-plugin-import": "2.32.0",
 		"eslint-plugin-prettier": "5.2.1",
 		"eslint-plugin-react": "7.37.3",
 		"husky": "9.0.11",
@@ -82,7 +85,7 @@
 		"ts-jest": "29.1.4",
 		"ts-node": "10.9.2",
 		"tsx": "4.19.4",
-		"typescript": "5"
+		"typescript": "5.7.3"
 	},
 	"lint-staged": {
 		"*.{js,jsx,ts,tsx}": [
@@ -91,7 +94,7 @@
 		]
 	},
 	"overrides": {
-		"@types/react": "19.2.3",
+		"@types/react": "19.2.7",
 		"@types/react-dom": "19.2.3"
 	}
 }

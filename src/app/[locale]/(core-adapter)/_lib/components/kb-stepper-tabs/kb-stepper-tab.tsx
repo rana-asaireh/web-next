@@ -1,9 +1,10 @@
-import {Flex, TabsTab, Text} from '@mantine/core';
+import {Flex, TabsTab, Text, TextProps} from '@mantine/core';
 import {IconTriangleFilled} from '@tabler/icons-react';
 import {forwardRef} from 'react';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {IKbStepperTabProps} from '@core-adapter/_lib/components/kb-stepper-tabs/model/kb-stepper-tab.interface';
 import classes from './styles/kb-stepper-tab.module.css';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 // ForwardRef with proper typing
 /**
@@ -71,6 +72,14 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 	},
 	ref
 ) {
+	const {isSmallScreen} = useScreen();
+	const textStyle = {
+		fz: 12,
+		fw: 300,
+		ta: 'start',
+		style: isSmallScreen ? {textWrap: 'auto'} : {textWrap: 'inherit', maxWidth: 113},
+		...textSchema
+	} as TextProps;
 	const handleTabClicked = () => {
 		if (onClick) {
 			onClick({stageId: _id});
@@ -81,7 +90,7 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 		<TabsTab
 			onClick={handleTabClicked}
 			value={_id}
-			leftSection={showIcon && <IconTriangleFilled />}
+			leftSection={showIcon && <IconTriangleFilled width={24} />}
 			disabled={disabled}
 			ref={ref}
 			style={Object.keys(tabStyle).length > 0 ? tabStyle : undefined}
@@ -89,41 +98,31 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 			data-end-of-line={isEndOfLine}
 			className={classes[size]}
 		>
-			<Flex align="center" p="sm" gap="16px" pl={0} w={130} h={53}>
+			<Flex align="center" p="sm" gap="md" pl={showIcon ? 'sm' : 0} w={{sm: '100%', md: 130}} mih={53}>
 				{withAscCount && (
-					<Text fz="18px" fw={600}>
+					<Text fz="18px" fw={600} c={'black'}>
 						{index + 1}
 					</Text>
 				)}
 				<Flex direction="column" align="flex-start">
-					<KbTruncatedText
-						tooltipText={label}
-						textSchema={{
-							fz: 12,
-							fw: 300,
-							ta: 'start',
-							...textSchema
-						}}
-					>
+					<KbTruncatedText tooltipText={label} textSchema={textStyle}>
 						{label}
 					</KbTruncatedText>
+
 					<KbTruncatedText
 						tooltipText={subLabel}
 						textSchema={{
-							fz: 12,
-							fw: 300,
-							c: '#000000',
-							ta: 'start',
-							...textSchema
+							...textStyle,
+							c: 'primary.2'
 						}}
 					>
 						{subLabel}
 					</KbTruncatedText>
 				</Flex>
 			</Flex>
-			{isEndOfLine && (
+			{isEndOfLine && !isSmallScreen && (
 				<div className={classes.arrowRight}>
-					<IconTriangleFilled />
+					<IconTriangleFilled width={24} />
 				</div>
 			)}
 		</TabsTab>
