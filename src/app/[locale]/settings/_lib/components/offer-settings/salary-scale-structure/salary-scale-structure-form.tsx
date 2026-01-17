@@ -18,12 +18,12 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {KbStepperTabs} from '@core-adapter/_lib/components/kstepper-tabs2/kb-stepper-tabs';
 
 const SalaryScaleStructureForm = (): ReactNode => {
 	const router = useRouter();
-	const {isSmallScreen} = useScreen();
+	const {isMediumScreen} = useScreen();
 	const t = useTranslations('salary_scale_structure');
 	const {
 		isLoading,
@@ -46,9 +46,9 @@ const SalaryScaleStructureForm = (): ReactNode => {
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(updateSalaryScaleLevels, handleFormErrors)}>
 						<Stack gap="sm">
-							<Flex w={'100%'}>
-								<KbStepperTabs tabsList={stepperSteps} size="lg" disabled={true} />
-							</Flex>
+							<Box w={isMediumScreen ? '100%' : '90%'}>
+								<KbStepperTabs tabsList={stepperSteps} disabled={true} />
+							</Box>
 							<Flex
 								justify="space-between"
 								wrap="wrap"
@@ -63,7 +63,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 										schema={{
 											label: t('add_units'),
 											leftSection: <IconPlus size={20} stroke={2} />,
-											fullWidth: isSmallScreen,
+											fullWidth: isMediumScreen,
 											size: 'lg'
 										}}
 										onClick={() =>

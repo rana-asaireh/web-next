@@ -71,7 +71,7 @@ export interface IUseSalaryScaleStructureReturn extends ISalaryScaleCounterProps
 	error: Error | null;
 	updateSalaryScaleLevels: (data: ISalaryScaleLevelFormValues) => Promise<void>;
 	methods: UseFormReturn<ISalaryScaleLevelFormValues>;
-	stepperSteps: {_id: string; label: string}[];
+	stepperSteps: {_id: string; label: string; subLabel: string}[];
 	disabledSubmitForm: boolean;
 }
 
@@ -102,7 +102,7 @@ export interface IUseSalaryScaleUnitsReturn {
 	selectedLevelIndex: number;
 	isSubmitting: boolean;
 	error: Errors | null;
-	stepperSteps: {_id: string; label: string}[];
+	stepperSteps: {_id: string; label: string; subLabel: string}[];
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	onSubmit: (params: {
 		formValue?: ISalaryScaleUnitFormValues;

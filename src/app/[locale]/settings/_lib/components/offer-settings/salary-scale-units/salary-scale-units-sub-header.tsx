@@ -7,7 +7,7 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
-import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
+import {KbStepperTabs} from '@core-adapter/_lib/components/kstepper-tabs2/kb-stepper-tabs';
 
 export const SalaryScaleUnitsSubHeader = ({
 	stepperSteps,
@@ -17,7 +17,7 @@ export const SalaryScaleUnitsSubHeader = ({
 	selectedLevelIndex,
 	handleOpenCreateModal
 }: {
-	stepperSteps: {_id: string; label: string}[];
+	stepperSteps: {_id: string; label: string; subLabel: string}[];
 	selectedLevelId: string;
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	selectedLevelIndex: number;
@@ -40,10 +40,9 @@ export const SalaryScaleUnitsSubHeader = ({
 				<Box w={isMediumScreen ? '100%' : '90%'}>
 					<KbStepperTabs
 						tabsList={stepperSteps}
-						activeStep={selectedLevelId}
-						size="lg"
-						activeBackgroundColor="var(--mantine-color-primary-filled)"
 						onClick={handleLevelSelect}
+						activeBackgroundColor="var(--mantine-color-primary-filled)"
+						activeStep={selectedLevelId}
 					/>
 				</Box>
 

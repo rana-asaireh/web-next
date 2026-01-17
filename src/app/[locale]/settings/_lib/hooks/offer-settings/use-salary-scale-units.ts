@@ -61,9 +61,9 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	});
 
 	// Determine selected level
-	const getSelectedLevelIndex = (selectedLevelId: string) => {
+	const getSelectedLevelIndex = (selectedLevelId: number) => {
 		if (!salaryScaleLevels?.length || !selectedLevelId) return 0;
-		const index = salaryScaleLevels.findIndex((l) => l._id === selectedLevelId);
+		const index = salaryScaleLevels.findIndex((l) => Number(l._id) === selectedLevelId);
 
 		return index >= 0 ? index : 0;
 	};
@@ -121,7 +121,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	};
 
 	const revalidateUnitsData = async () => {
-		const selectedLevelId = getSelectedLevelId();
+		const selectedLevelId = Number(getSelectedLevelId());
 		setSelectedLevelIndex(getSelectedLevelIndex(selectedLevelId));
 		getStepperSteps();
 	};
@@ -303,7 +303,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		isModalOpened,
 		handleCloseModal,
 		selectedUnit,
-		selectedLevelId: getSelectedLevelId(),
+		selectedLevelId: selectedLevel,
 		revalidateDataURL
 	};
 };
