@@ -1,4 +1,4 @@
-import {Flex, TabsTab, Text} from '@mantine/core';
+import {Flex, TabsTab, Text, TextProps} from '@mantine/core';
 import {IconTriangleFilled} from '@tabler/icons-react';
 import {forwardRef} from 'react';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
@@ -73,6 +73,13 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 	ref
 ) {
 	const {isSmallScreen} = useScreen();
+	const textStyle = {
+		fz: 12,
+		fw: 300,
+		ta: 'start',
+		style: isSmallScreen ? {textWrap: 'auto'} : {textWrap: 'inherit', maxWidth: 113},
+		...textSchema
+	} as TextProps;
 	const handleTabClicked = () => {
 		if (onClick) {
 			onClick({stageId: _id});
@@ -91,35 +98,22 @@ export const KbStepperTab = forwardRef<HTMLButtonElement, IKbStepperTabProps>(fu
 			data-end-of-line={isEndOfLine}
 			className={classes[size]}
 		>
-			<Flex align="center" p="sm" gap="16px" pl={showIcon ? 'sm' : 0} w={{sm: '100%', md: 130}} mih={53}>
+			<Flex align="center" p="sm" gap="md" pl={showIcon ? 'sm' : 0} w={{sm: '100%', md: 130}} mih={53}>
 				{withAscCount && (
-					<Text fz="18px" fw={600}>
+					<Text fz="18px" fw={600} c={'black'}>
 						{index + 1}
 					</Text>
 				)}
 				<Flex direction="column" align="flex-start">
-					<KbTruncatedText
-						tooltipText={label}
-						textSchema={{
-							fz: 12,
-							fw: 300,
-							ta: 'start',
-							style: isSmallScreen ? {textWrap: 'auto'} : {textWrap: 'inherit', maxWidth: 113},
-							...textSchema
-						}}
-					>
+					<KbTruncatedText tooltipText={label} textSchema={textStyle}>
 						{label}
 					</KbTruncatedText>
 
 					<KbTruncatedText
 						tooltipText={subLabel}
 						textSchema={{
-							fz: 12,
-							fw: 300,
-							c: '#000000',
-							ta: 'start',
-							style: isSmallScreen ? {textWrap: 'auto'} : {textWrap: 'inherit', maxWidth: 113},
-							...textSchema
+							...textStyle,
+							c: 'primary.2'
 						}}
 					>
 						{subLabel}
