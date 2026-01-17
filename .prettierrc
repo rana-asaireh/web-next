@@ -7,6 +7,6 @@
 	"tabWidth": 4,
 	"bracketSpacing": false,
 	"proseWrap": "never",
-	"jsxBracketSameLine": false,
-    "endOfLine": "auto"
+	"bracketSameLine":false,
+	"endOfLine": "auto"
 }

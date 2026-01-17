@@ -58,7 +58,6 @@ export default [
 					endOfLine: 'auto'
 				}
 			],
-
 			// === Next.js ===
 			'next/no-html-link-for-pages': ['error', './src'],
 			'next/no-img-element': 'error',
