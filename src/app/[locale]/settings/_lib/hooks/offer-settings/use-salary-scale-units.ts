@@ -178,7 +178,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	/**
 	 * Returns the appropriate success message based on action type.
 	 */
-	const getSuccessMessage = ({actionType, unitName}: {actionType: ActionsType; unitName?: string}): string => {
+	const getSuccessMessage = ({actionType, unitName = ''}: {actionType: ActionsType; unitName?: string}): string => {
 		switch (actionType) {
 			case 'create':
 				return t('unit_created_successfully', {unitName});
