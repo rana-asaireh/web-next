@@ -15,9 +15,16 @@ export const useStagesList = (): {
 } => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
 
-	if (!params.get(STAGES_BUILDER_QUERY_KEYS.PAGE)) params.set(STAGES_BUILDER_QUERY_KEYS.PAGE, '1');
-	if (!params.get(STAGES_BUILDER_QUERY_KEYS.STATUS)) params.set(STAGES_BUILDER_QUERY_KEYS.STATUS, 'active');
+	// Map 'filter' (from URL) to 'status' (for API) - Angular uses 'status' in API call
+	const filter = params.get(STAGES_BUILDER_QUERY_KEYS.STATUS);
+	if (filter) {
+		params.delete(STAGES_BUILDER_QUERY_KEYS.STATUS);
+		params.set('status', filter);
+	} else {
+		params.set('status', 'active');
+	}
 
 	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
 	const term = params.get(STAGES_BUILDER_QUERY_KEYS.TERM);
@@ -43,7 +50,7 @@ export const useStagesList = (): {
 		isLoading,
 		error
 	} = useKbFetch<IStagesList>({
-		url: STAGES_BUILDER_APIS.GET_LIST(queryString)
+		url: `${STAGES_BUILDER_APIS.GET_ALL_STAGES}?${queryString}`
 	});
 
 	return {

@@ -22,13 +22,19 @@ export const useStageActions = (): {
 
 	const stageActions = ({id}: {id?: string}): FormActionHandlers => {
 		return {
+			create: async ({..._payload}: FieldValues) => {
+				// TODO: Implement create logic
+			},
+			update: async ({..._payload}: FieldValues) => {
+				// TODO: Implement update logic
+			},
 			delete: async ({...payload}: FieldValues) => {
-				await kbFetch(STAGES_BUILDER_APIS.DELETE(id!, false), {
+				await kbFetch(STAGES_BUILDER_APIS.DELETE(id!), {
 					method: 'DELETE',
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')],
+					keysToRevalidate: [STAGES_BUILDER_APIS.GET_ALL_STAGES],
 					revalidate: true
 				});
 			},
@@ -38,7 +44,7 @@ export const useStageActions = (): {
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')],
+					keysToRevalidate: [STAGES_BUILDER_APIS.GET_ALL_STAGES],
 					revalidate: true
 				});
 			}
@@ -57,7 +63,7 @@ export const useStageActions = (): {
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')],
+				keysToRevalidate: [STAGES_BUILDER_APIS.GET_ALL_STAGES],
 				revalidate: true
 			});
 		} catch (error) {
@@ -71,11 +77,12 @@ export const useStageActions = (): {
 		setIsLoading(true);
 		try {
 			await kbFetch(STAGES_BUILDER_APIS.UPDATE_ORDER(id, order), {
-				method: 'PUT'
+				method: 'PUT',
+				payload: {}
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')],
+				keysToRevalidate: [STAGES_BUILDER_APIS.GET_ALL_STAGES],
 				revalidate: true
 			});
 		} catch (error) {

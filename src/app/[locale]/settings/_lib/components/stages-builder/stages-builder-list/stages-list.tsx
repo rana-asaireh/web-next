@@ -13,17 +13,7 @@ import StagesSkeleton from './stages-skeleton';
 
 export const StagesList = (): React.ReactElement => {
 	const {stagesData, isLoading, error} = useStagesList();
-	const {docs: stages = [], totalDocs, page = 1, limit = 1} = stagesData || {};
-	const totalPages = stagesData && totalDocs && limit ? Math.ceil(totalDocs / limit) : 0;
-
-	const totalDocsValue =
-		stagesData !== undefined
-			? totalDocs !== undefined && totalDocs !== null
-				? totalDocs === 0
-					? 1
-					: totalDocs
-				: 1
-			: totalDocs;
+	const {docs: stages = [], totalDocs, page = 1, totalPages = 0} = stagesData || {};
 
 	const {handleEdit, handleClickDeleteOrRestore} = useStageCardActions();
 
@@ -34,14 +24,13 @@ export const StagesList = (): React.ReactElement => {
 			error={error}
 			page={page}
 			pages={totalPages}
-			totalDocs={totalDocsValue}
+			totalDocs={totalDocs}
 			contentLoading={<StagesSkeleton />}
 			numberOfRightActions={1}
 			searchResetConfig={{
-				keysToRevalidate: [STAGES_BUILDER_APIS.GET_LIST('')]
+				keepQueryParams: ['filter', 'term'],
+				keysToRevalidate: [STAGES_BUILDER_APIS.GET_ALL_STAGES]
 			}}
-			searchCustomConfigs={{customSearchKey: 'term'}}
-			customPageKey="page"
 		>
 			<Stack gap="xs" mt="sm">
 				{stages.map((stage: IStage, index: number) => (
