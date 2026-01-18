@@ -1,23 +1,19 @@
 'use client';
 
-import {useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {IStage} from '@settings/_lib/models/stages-builder/stage.interface';
-import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/stages-builder-list/routes.constants';
-import {useStageActions} from '@settings/_lib/hooks/stages-builder/use-stage-actions';
+import {useStageActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-list/use-stage-actions';
 
 export const useStageCardActions = (): {
 	handleEdit: (stage: IStage) => void;
 	handleClickDeleteOrRestore: (stage: IStage, actionType: 'delete' | 'restore') => Promise<void>;
 } => {
-	const searchParams = useSearchParams();
-	const templateId = searchParams.get('template');
 	const t = useTranslations('stages_builder');
 	const {stageActions} = useStageActions();
 
 	const handleEdit = (stage: IStage): void => {
-		const editUrl = STAGES_BUILDER_ROUTES.STAGES_BUILDER_UPDATE(stage._id, templateId || undefined);
+		const editUrl = `/admin/stages-builder/update/${stage._id}`;
 		window.location.href = editUrl;
 	};
 

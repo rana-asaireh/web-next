@@ -3,44 +3,27 @@
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-// import {useSearchParams} from 'next/navigation';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
-// import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/stages-builder-list/routes.constants';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
-import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {STAGES_BUILDER_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 export const StagesHeader = (): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {isMediumScreen} = useScreen();
-	// const searchParams = useSearchParams();
-	// const templateId = searchParams.get('template');
+	const {userFullData} = useCurrentUserContext();
+	const user =
+		userFullData ?? ({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canCreateStagesBuilder>[0]['user']);
 
 	const handleCreateClick = (): void => {
-		// const createUrl = STAGES_BUILDER_ROUTES.STAGES_BUILDER_CREATE(templateId || undefined);
-		// window.location.href = createUrl;
+		window.location.href = '/admin/stages-builder/create';
 	};
 
 	return (
 		<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
-			<Box
-				w={{
-					base: '100%',
-					sm: '50%',
-					md: 166
-				}}
-				miw={100}
-			>
-				<DropdownStatusSearch
-					revalidateApiKey={STAGES_BUILDER_APIS.GET_ALL_STAGES}
-					name="filter"
-					defaultSelectedValue="active"
-				/>
-			</Box>
-			<KbProtected {...SETTINGS_STAGE_BUILDER_PERMISSIONS.canCreateStagesBuilder()}>
+			<KbProtected {...SETTINGS_STAGE_BUILDER_PERMISSIONS.canCreateStagesBuilder({user})}>
 				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{

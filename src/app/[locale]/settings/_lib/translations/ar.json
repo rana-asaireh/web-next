@@ -1528,8 +1528,15 @@
 		"stages_builder": "منشئ المراحل",
 		"create_new": "إنشاء جديد",
 		"deleted_successfully": "تم حذف المرحلة بنجاح",
-		"restored_successfully": "تم استعادة المرحلة بنجاح",
 		"close": "إغلاق",
-		"submit": "إرسال"
+		"submit": "إرسال",
+		"created_on": "أُنشئ في",
+		"delete_title": "حذف القالب",
+		"delete_content": "هل أنت متأكد أنك تريد حذف القالب؟",
+		"restore_title": "استعادة القالب",
+		"restore_content": "هل أنت متأكد انك تريد استعادة القالب؟",
+		"template_en_name": "اسم القالب بالانجليزية",
+		"template_ar_name": "اسم القالب بالعربية",
+		"template_created_msg": "تم إنشاء القالب بنجاح!"
 	}
 }

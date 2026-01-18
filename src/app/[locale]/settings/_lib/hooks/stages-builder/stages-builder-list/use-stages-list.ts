@@ -17,15 +17,6 @@ export const useStagesList = (): {
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 
-	// Map 'filter' (from URL) to 'status' (for API) - Angular uses 'status' in API call
-	const filter = params.get(STAGES_BUILDER_QUERY_KEYS.STATUS);
-	if (filter) {
-		params.delete(STAGES_BUILDER_QUERY_KEYS.STATUS);
-		params.set('status', filter);
-	} else {
-		params.set('status', 'active');
-	}
-
 	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
 	const term = params.get(STAGES_BUILDER_QUERY_KEYS.TERM);
 	if (term) {
@@ -36,12 +27,6 @@ export const useStagesList = (): {
 	// Add sort and limit as per Angular implementation
 	params.set('sort', 'order:asc');
 	params.set('limit', '4000');
-
-	// Add template if exists
-	const template = params.get(STAGES_BUILDER_QUERY_KEYS.TEMPLATE);
-	if (template) {
-		params.set('template', template);
-	}
 
 	const queryString = params.toString();
 

@@ -3,10 +3,10 @@
 import React from 'react';
 import {Box, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
-import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
+import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {IStage} from '@settings/_lib/models/stages-builder/stage.interface';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 interface StageCardProps {
 	stage: IStage;
@@ -17,6 +17,9 @@ interface StageCardProps {
 
 export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
+	const {userFullData} = useCurrentUserContext();
+	const user =
+		userFullData ?? ({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilder>[0]['user']);
 	const {name, fixed, deleted} = stage;
 
 	const handleEdit = (): void => {
@@ -28,19 +31,14 @@ export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardP
 	};
 
 	return (
-		<Flex align="center" gap="sm" w="100%" bg="white" p="md" style={{borderRadius: 'var(--mantine-radius-md)'}}>
+		<Flex align="center" gap="sm" w="100%">
 			<Box w={30}>
 				<Text fw={500} size="sm" c="gray.7">
 					{index + 1}
 				</Text>
 			</Box>
 			<Box flex={1}>
-				<KbListSecondaryCardActions
-					requiredPermissions={{
-						add: [],
-						edit: SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilder().requiredPermissions!,
-						deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStagesBuilder().requiredPermissions!
-					}}
+				<KbListSecondaryCard
 					item={
 						{
 							...stage,
@@ -48,18 +46,28 @@ export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardP
 							canRestore: deleted,
 							canEdit: !deleted,
 							type: '',
-							translations: {}
-						} as unknown as IKbListSecondaryCardActions['item']
+							translations: stage.translations || {}
+						} as Parameters<typeof KbListSecondaryCard>[0]['item']
 					}
-					itemTitle={name}
+					title={name}
+					requiredPermissions={{
+						add: [],
+						edit: SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilder({user}).requiredPermissions!,
+						deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStagesBuilder({user})
+							.requiredPermissions!
+					}}
+					allowedUserTypes={[]}
 					t={t}
 					onClickEditButton={() => handleEdit()}
-					onClickDeleteButton={({actionType}) => handleDelete({actionType})}
+					onClickDeleteButton={({actionType}) =>
+						handleDelete({actionType: actionType as 'delete' | 'restore'})
+					}
 					actionsModalSchema={{
 						type: 'danger',
 						closeLabel: t('close'),
 						submitLabel: t('submit')
 					}}
+					withBorder={true}
 				/>
 			</Box>
 		</Flex>

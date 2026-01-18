@@ -1522,8 +1522,15 @@
 		"stages_builder": "Stages Builder",
 		"create_new": "Create New",
 		"deleted_successfully": "Stage deleted successfully",
-		"restored_successfully": "Stage restored successfully",
 		"close": "Close",
-		"submit": "Submit"
+		"submit": "Submit",
+		"created_on": "Created On",
+		"delete_title": "Delete template",
+		"delete_content": "Are you sure you want to delete this template?",
+		"restore_title": "Restore template",
+		"restore_content": "Are you sure you want to restore this template?",
+		"template_en_name": "Template name in English",
+		"template_ar_name": "Template name in Arabic",
+		"template_created_msg": "New template was created succesfully!"
 	}
 }

@@ -3,12 +3,12 @@
 import React from 'react';
 import {Stack} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {useStagesList} from '@/app/[locale]/settings/_lib/hooks/stages-builder/use-stages-list';
+import {useStagesList} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-list/use-stages-list';
 import {IStage} from '@settings/_lib/models/stages-builder/stage.interface';
 import {STAGES_BUILDER_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
 import {StagesHeader} from './stages-header';
 import {StageCard} from './stage-card';
-import {useStageCardActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/use-stage-card-actions';
+import {useStageCardActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-list/use-stage-card-actions';
 import StagesSkeleton from './stages-skeleton';
 
 export const StagesList = (): React.ReactElement => {

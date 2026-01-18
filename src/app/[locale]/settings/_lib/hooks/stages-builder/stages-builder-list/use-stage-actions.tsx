@@ -2,8 +2,7 @@
 
 import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
-import {useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
@@ -18,15 +17,14 @@ export const useStageActions = (): {
 } => {
 	const [isLoading, setIsLoading] = useState(false);
 	const {setErrors} = useError();
-	const t = useTranslations('stages_builder');
 
 	const stageActions = ({id}: {id?: string}): FormActionHandlers => {
 		return {
 			create: async ({..._payload}: FieldValues) => {
-				// TODO: Implement create logic
+				// TODO: Implement create logic - handled by Angular routes
 			},
 			update: async ({..._payload}: FieldValues) => {
-				// TODO: Implement update logic
+				// TODO: Implement update logic - handled by Angular routes
 			},
 			delete: async ({...payload}: FieldValues) => {
 				await kbFetch(STAGES_BUILDER_APIS.DELETE(id!), {
@@ -56,10 +54,6 @@ export const useStageActions = (): {
 		try {
 			await kbFetch(STAGES_BUILDER_APIS.DELETE(id, restore), {
 				method: 'DELETE'
-			});
-
-			showSuccessToast({
-				message: t('deleted_successfully')
 			});
 
 			await revalidateByBaseApiKeys({

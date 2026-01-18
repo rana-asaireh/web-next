@@ -18,6 +18,8 @@ export interface IStage {
 	[key: string]: unknown;
 }
 
+export interface IStageTemplate extends IStage {}
+
 export interface IStagesList {
 	docs: IStage[];
 	totalDocs: number;
@@ -26,5 +28,17 @@ export interface IStagesList {
 	hasNextPage: boolean;
 	hasPrevPage: boolean;
 	totalPages: number;
+	pagingCounter: number;
+}
+
+export interface IStagesTemplateList {
+	docs: IStageTemplate[];
+	totalDocs: number;
+	page: number;
+	limit: number;
+	hasNextPage: boolean;
+	hasPrevPage: boolean;
+	pages: number;
+	totalPages?: number;
 	pagingCounter: number;
 }
