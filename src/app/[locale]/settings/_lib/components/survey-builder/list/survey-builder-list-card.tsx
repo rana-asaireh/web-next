@@ -3,7 +3,7 @@ import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-seconda
 import {useLocale, useTranslations} from 'next-intl';
 import {ISurvey} from '@settings/_lib/models/survey-builder.interface';
 import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
-import {useSurveyBuilderListActions} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-actions';
+import {useSurveyBuilderListActions} from '@settings/_lib/hooks/survey-builder/use-survey-builder-list-actions';
 import {IconListDetails} from '@tabler/icons-react';
 import {formatDate} from '@bloovo/web-core/utils';
 

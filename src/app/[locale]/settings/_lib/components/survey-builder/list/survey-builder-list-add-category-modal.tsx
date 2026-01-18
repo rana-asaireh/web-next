@@ -3,7 +3,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {FormProvider} from 'react-hook-form';
 import {Stack} from '@mantine/core';
-import {useSurveyBuilderListAddCategoryModalForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-add-category-modal-form';
+import {useSurveyBuilderListAddCategoryModalForm} from '@settings/_lib/hooks/survey-builder/use-survey-builder-list-add-category-modal-form';
 import {ISurveyBuilderListAddCategoryModalProps} from '@settings/_lib/models/survey-builder.interface';
 import {SurveyBuilderListAddCategoryModalLoading} from './survey-builder-list-add-category-modal-loading';
 

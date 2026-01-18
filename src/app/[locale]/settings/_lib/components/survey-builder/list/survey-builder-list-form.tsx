@@ -9,7 +9,7 @@ import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/se
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SurveyBuilderListBasicDetailsSection} from './survey-builder-list-basic-details-section';
 import SurveyBuilderListSelectedCategories from './survey-builder-list-selected-categories';
-import {useSurveyBuilderListForm} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-form';
+import {useSurveyBuilderListForm} from '@settings/_lib/hooks/survey-builder/use-survey-builder-list-form';
 import SurveyBuilderListMarkingCriteria from './survey-builder-list-marking-criteria';
 import SurveyBuilderListRecommendationOptions from './survey-builder-list-recommendation-options';
 import SurveyBuilderListPreviewButton from './survey-builder-list-preview-button';
