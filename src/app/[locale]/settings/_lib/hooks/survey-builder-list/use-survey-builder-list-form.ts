@@ -109,7 +109,8 @@ export const useSurveyBuilderListForm = ({
 			// find add category object by _id
 			const category = formCategories.find(({_id}) => _id === addedId);
 			if (!category) return;
-
+			// if i put 0 as default, it put it in input as initial value, so i use this hack
+			const defaultEmptyNumberField = '' as unknown as number;
 			append({
 				_id: category._id,
 				name: category.name,
@@ -118,12 +119,12 @@ export const useSurveyBuilderListForm = ({
 					{
 						_id: '',
 						display_name: '',
-						weight: 0,
+						weight: defaultEmptyNumberField,
 						type: CRITERIA_TYPES.WEIGHTED_QUESTION
 					}
 				],
-				weight: 0,
-				number_of_free_questions: 0
+				weight: defaultEmptyNumberField,
+				number_of_free_questions: defaultEmptyNumberField
 			});
 		} else {
 			const removedId = prev.find((id) => !current.includes(id));

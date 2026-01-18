@@ -40,7 +40,7 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 		<KbListPrimaryCard>
 			<Stack>
 				<Group justify="space-between">
-					<Text fw={500}>{categoryName}</Text>
+					<Text fw="bold">{categoryName}</Text>
 					<ActionIcon
 						variant="outline"
 						c={LAYOUT_COLORS.DANGER_COLOR}
@@ -54,7 +54,7 @@ export const SurveyBuilderListCategoryCard: React.FC<ISurveyBuilderListCategoryC
 				<Divider />
 				{/* Category Total weight input */}
 				<Grid>
-					<Grid.Col span={{base: 12, md: 10, lg: 8}}>
+					<Grid.Col span={{base: 12, md: 4}}>
 						<KbInputsRenderer inputSchema={totalWeightInputSchema} />
 					</Grid.Col>
 				</Grid>

@@ -21,7 +21,7 @@ const SurveyBuilderListMarkingCriteria = (): React.ReactElement | null => {
 	return (
 		<KbListPrimaryCard>
 			<Stack>
-				<Text fw={500} c="black">
+				<Text fw="bold" c="black">
 					{t('marking_criteria')}
 				</Text>
 				<Divider />
@@ -34,7 +34,7 @@ const SurveyBuilderListMarkingCriteria = (): React.ReactElement | null => {
 						removeIndex={index}
 					/>
 				))}
-				<Divider />
+				<Divider mt="xs" />
 				<Box w={{base: '100%', md: 'fit-content'}}>
 					<KbButton
 						schema={{

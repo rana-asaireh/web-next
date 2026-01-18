@@ -28,7 +28,7 @@ export const getCategorySelectionSchema = ({
 	return {
 		name: 'selectedCategories',
 		inputType: INPUT_TYPE.CHECKBOX,
-		label: t('select_categories'),
+		label: t('select_category'),
 		validations: [
 			{
 				rule: VALIDATION_RULES.REQUIRED,
@@ -101,8 +101,6 @@ export const getSurveyBuilderCategoryCriteriaSchema = ({
 						label: t('weight'),
 						min: 0,
 						max: 100,
-						inputHint: t('inner_weights_should_equal_100'),
-						inputHintType: 'warning',
 						validations: [
 							...(isRequired ? [{rule: VALIDATION_RULES.REQUIRED}] : []),
 							{
