@@ -39,9 +39,8 @@ const AgencyList = (): React.ReactNode => {
 			totalDocs={totalDocs}
 			numberOfRightActions={2}
 			contentLoading={<AgencyListLoading />}
-			searchResetConfig={{keysToRevalidate: [AGENCY_APIS.SEARCH({})]}}
+			searchResetConfig={{keysToRevalidate: [AGENCY_APIS.SEARCH()]}}
 		>
-			{/* Render agencies list in 2-column grid */}
 			<SimpleGrid mt="md" cols={{base: 1, sm: 2}} spacing="sm">
 				{agencyDocs.map((agency: IAgency) => (
 					<AgencyListItem key={agency._id} agency={agency} queryString={queryString} />

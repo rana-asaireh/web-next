@@ -2,10 +2,10 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, IKbOption} from '@bloovo/web-core/ui';
-import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
-import {getLookupOptions} from '@settings/_lib/utils/lookups';
+import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {LOOKUPS} from '@/app/[locale]/settings/_lib/constants/lookups.constant';
 
 /**
  * Returns the filter schema for agency list page
@@ -96,7 +96,6 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		label: t('name'),
 		placeholder: t('enter_agency_name'),
-		columnsSpan: {base: 12, md: 6},
 		validations: [{rule: 'required'}]
 	},
 	{
@@ -104,13 +103,14 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('country'),
 		placeholder: t('country'),
-		columnsSpan: {base: 12, md: 6},
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		dropdownConfig: {
-			api: `${LOOKUP_LINKS.COUNTRIES({
-				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
-			})}&sort=job_post:asc`
+			api: buildLookupUrl({
+				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+				lookupValue: LOOKUPS.COUNTRIES,
+				listOrder: 'job_post:asc'
+			})
 		},
 		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 			return getLookupOptions({
@@ -125,13 +125,16 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('city'),
 		placeholder: t('city'),
-		columnsSpan: {base: 12, md: 6},
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		dropdownConfig: {
-			api: `${LOOKUP_LINKS.CITIES({
-				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
-			})}&sort=job_post:asc`
+			api: buildLookupUrl({
+				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+				lookupValue: LOOKUPS.CITIES,
+				listOrder: 'job_post:asc'
+			}),
+			affectingFieldKey: 'country',
+			affectingFieldQueryParamKey: 'country'
 		},
 		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 			return getLookupOptions({
@@ -146,7 +149,6 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		label: t('first_name'),
 		placeholder: t('enter_first_name'),
-		columnsSpan: {base: 12, md: 6},
 		validations: [{rule: 'required'}]
 	},
 	{
@@ -154,7 +156,6 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		label: t('last_name'),
 		placeholder: t('enter_last_name'),
-		columnsSpan: {base: 12, md: 6},
 		validations: [{rule: 'required'}]
 	},
 	{
@@ -162,7 +163,6 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.TEXT,
 		label: t('email_id'),
 		placeholder: t('enter_email'),
-		columnsSpan: {base: 12, md: 6},
 		disabled: isEditMode,
 		validations: [{rule: 'required'}, {rule: 'email'}]
 	},
@@ -171,7 +171,6 @@ export const getAgencyFormSchema = ({
 		inputType: INPUT_TYPE.PHONE,
 		label: t('phone_number'),
 		placeholder: t('enter_phone'),
-		columnsSpan: {base: 12, md: 6},
 		validations: [{rule: 'required'}]
 	}
 ];

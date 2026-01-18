@@ -1,7 +1,7 @@
-import type {FC} from 'react';
+import {ReactNode} from 'react';
 import AgencyList from '@agency/_lib/components/agency-list';
 
-const AgencyListPage: FC = () => {
+const AgencyListPage = (): ReactNode => {
 	return <AgencyList />;
 };
 

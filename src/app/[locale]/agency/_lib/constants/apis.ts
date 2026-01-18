@@ -1,5 +1,5 @@
 export const AGENCY_APIS = {
-	SEARCH: ({queryString}: {queryString?: string}): string =>
+	SEARCH: ({queryString}: {queryString?: string} = {}): string =>
 		`/agencies/search${queryString ? `?${queryString}` : ''}`,
 	GET_ALL: '/agencies/search',
 	GET_BY_ID: ({agencyId}: {agencyId: string}): string => `/agencies/${agencyId}`,

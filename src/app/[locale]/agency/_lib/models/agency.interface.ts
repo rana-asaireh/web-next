@@ -1,25 +1,6 @@
-import {IKbListCardItem, ITranslations, IKbOption, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
+import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
+import {IKbListCardItem, IKbOption, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-
-/**
- * Country interface for agency location
- */
-export interface IAgencyCountry {
-	_id: string;
-	job_post?: string;
-	job_seeker?: string;
-	translations?: ITranslations;
-}
-
-/**
- * City interface for agency location
- */
-export interface IAgencyCity {
-	_id: string;
-	job_post?: string;
-	job_seeker?: string;
-	translations?: ITranslations;
-}
 
 /**
  * Agency source interface - represents the raw _source data from Elasticsearch
@@ -31,8 +12,8 @@ export interface IAgencySource {
 	last_name: string;
 	email: string;
 	phone_number: string;
-	country: IAgencyCountry;
-	city: IAgencyCity;
+	country: IBaseLookup;
+	city: IBaseLookup;
 	type: string;
 	deleted: boolean;
 	profiles_uploaded?: number;
@@ -79,15 +60,6 @@ export interface IAgencyListItemProps {
  * Props for AgencyListHeader component
  */
 export interface IAgencyListHeaderProps {
-	queryString: string;
-}
-
-/**
- * Props for AgencyModal component
- */
-export interface IAgencyModalProps {
-	modalState: IAgencyModalState;
-	onClose: () => void;
 	queryString: string;
 }
 
@@ -153,6 +125,7 @@ export interface IUseAgencyFormModalReturn {
 	form: UseFormReturn<IAgencyFormData>;
 	inputSchema: InputSchema[];
 	isSubmitting: boolean;
-	handleSubmit: () => void;
 	isEditMode: boolean;
+	handleSubmit: () => void;
+	handleClose: () => void;
 }

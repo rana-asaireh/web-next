@@ -1,4 +1,3 @@
-import {useCallback} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -8,8 +7,9 @@ import {
 	IAgencyFormData,
 	IUseAgencyFormModalProps,
 	IUseAgencyFormModalReturn
-} from '../models/agency.interface';
-import {getAgencyFormSchema} from '../utils/agency.schema';
+} from '@agency/_lib/models/agency.interface';
+import {getAgencyFormSchema} from '@agency/_lib/utils/agency.schema';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
  * Hook for managing agency form modal logic
@@ -27,6 +27,9 @@ export const useAgencyFormModal = ({
 	onClose
 }: IUseAgencyFormModalProps): IUseAgencyFormModalReturn => {
 	const t = useTranslations('agency');
+	const {settings} = useWebsiteSettings();
+	const {default_values} = settings || {};
+	const {job_post_country_of_residence = {_id: ''}} = default_values || {};
 	const locale = useLocale();
 	const isEditMode = !!agency?._id;
 	const inputSchema = getAgencyFormSchema({t, locale, isEditMode});
@@ -38,7 +41,7 @@ export const useAgencyFormModal = ({
 				last_name: '',
 				email: '',
 				phone_number: '',
-				country: '',
+				country: job_post_country_of_residence._id,
 				city: ''
 			};
 		}
@@ -55,12 +58,17 @@ export const useAgencyFormModal = ({
 		defaultValues: getDefaultValues(agency)
 	});
 
+	const handleClose = () => {
+		form.reset(getDefaultValues(agency));
+		onClose();
+	};
+
 	const {onSubmit: submitAction, isSubmitting} = useAgencyListActions({
 		queryString,
-		closeModal: onClose
+		closeModal: handleClose
 	});
 
-	const handleSubmit = useCallback(() => {
+	const handleSubmit = () => {
 		const onFormSubmit = async (formData: IAgencyFormData) => {
 			const actionType = isEditMode ? 'update' : 'create';
 			const payload = isEditMode ? {...formData, _id: agency?._id} : formData;
@@ -72,14 +80,15 @@ export const useAgencyFormModal = ({
 		};
 
 		return form.handleSubmit(onFormSubmit, handleFormErrors)();
-	}, [form, isEditMode, agency, submitAction]);
+	};
 
 	return {
 		form,
 		inputSchema,
 		isSubmitting,
 		isEditMode,
-		handleSubmit
+		handleSubmit,
+		handleClose
 	};
 };
 

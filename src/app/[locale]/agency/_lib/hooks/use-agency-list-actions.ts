@@ -3,9 +3,9 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {AGENCY_APIS} from '../constants/apis';
+import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {IUseAgencyListActionsReturn, AgencyActionType} from '../models/agency.interface';
+import {IUseAgencyListActionsReturn, AgencyActionType, IAgency} from '@agency/_lib/models/agency.interface';
 import {useError} from '@bloovo/web-core/hooks';
 
 /**
@@ -62,7 +62,7 @@ export const useAgencyListActions = ({
 			await actions[actionType](formValue);
 
 			showSuccessToast({
-				message: getSuccessMessage({actionType})
+				message: getSuccessMessage({actionType, agency: formValue as IAgency})
 			});
 
 			await revalidateByBaseApiKeys({
@@ -77,16 +77,16 @@ export const useAgencyListActions = ({
 		}
 	};
 
-	const getSuccessMessage = ({actionType}: {actionType: AgencyActionType}): string => {
+	const getSuccessMessage = ({actionType, agency}: {actionType: AgencyActionType; agency: IAgency}): string => {
 		switch (actionType) {
 			case 'create':
-				return t('created_successfully');
+				return t('create_value_success', {value: agency.name});
 			case 'update':
-				return t('updated_successfully');
+				return t('update_value_success', {value: agency.name});
 			case 'delete':
-				return t('deleted_successfully');
+				return t('delete_value_success', {value: agency.name});
 			case 'restore':
-				return t('restored_successfully');
+				return t('restore_value_success', {value: agency.name});
 			default:
 				return '';
 		}

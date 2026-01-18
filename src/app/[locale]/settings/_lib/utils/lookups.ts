@@ -232,12 +232,12 @@ export const getSharedLookupItemProps = ({
 export const buildLookupUrl = ({
 	lookupType,
 	lookupValue,
-	queryString,
+	queryString = '',
 	listOrder = 'created_at:desc'
 }: {
 	lookupType?: LookupsType;
 	lookupValue?: LookupsValues;
-	queryString: string;
+	queryString?: string;
 	listOrder?: string;
 }): string => {
 	// Base API path

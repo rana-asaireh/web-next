@@ -20,8 +20,8 @@ export const transformAggregationToOptions = (
 			value: bucket.key,
 			label: (
 				<Text>
-					{name}{' '}
-					<Text component="span" c="primary">
+					{name}
+					<Text component="span" c="primary" mx="xs">
 						({count})
 					</Text>
 				</Text>

@@ -5,42 +5,29 @@ import {useDisclosure} from '@mantine/hooks';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import useAgencyListActions from '../hooks/use-agency-list-actions';
-import {AgencyActionType, IAgencyListItemProps} from '../models/agency.interface';
+import useAgencyListActions from '@agency/_lib/hooks/use-agency-list-actions';
+import {AgencyActionType, IAgencyListItemProps} from '@agency/_lib/models/agency.interface';
 import AgencyFormModal from './agency-form-modal';
-import {handleRouting} from '@auth/_lib/utils/routes-management';
-import {useRouter} from 'next/navigation';
+import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
+import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
+import Link from 'next/link';
 
 export function AgencyListItem({agency, queryString}: IAgencyListItemProps): ReactNode {
 	const t = useTranslations('agency');
+	const tCore = useTranslations('core');
 	const {dir} = useDirection();
 	const locale = useLocale();
 	const {onSubmit} = useAgencyListActions({queryString});
 	const [opened, {open, close}] = useDisclosure(false);
-	const router = useRouter();
-	const cityName = agency.city ? getFieldTranslation({field: agency.city, locale, translationKey: 'job_post'}) : '';
-	const countryName = agency.country
-		? getFieldTranslation({field: agency.country, locale, translationKey: 'job_post'})
-		: '';
-	const location = [cityName, countryName].filter(Boolean).join(', ');
-
-	const redirectToAgencyDetails = () => {
-		handleRouting({
-			router,
-			//TODO: to be changed when refactor details page
-			targetUrl: `/admin/agency/details/${agency._id}`,
-			withLocale: false
-		});
-	};
+	const cityName = getFieldTranslation({field: agency.city, locale, translationKey: 'job_post'});
+	const countryName = getFieldTranslation({field: agency.country, locale, translationKey: 'job_post'});
 
 	return (
 		<>
 			<KbListPrimaryCard>
 				<Stack gap="md">
-					{/* Header: Agency name with action buttons */}
 					<Flex justify="space-between" align="baseline" gap="sm">
 						<Box flex={1} miw={0}>
 							<KbTruncatedText
@@ -57,8 +44,7 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 							item={{
 								...agency,
 								canDeleted: !agency?.deleted,
-								canRestore: agency?.deleted,
-								canEdit: true
+								canRestore: agency?.deleted
 							}}
 							itemTitle={agency.name}
 							t={t}
@@ -67,7 +53,6 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 								closeLabel: t('close'),
 								submitLabel: t('submit')
 							}}
-							allowedUserTypes={[]}
 							onClickEditButton={open}
 							onClickDeleteButton={({item, actionType}) =>
 								onSubmit({
@@ -77,34 +62,37 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 							}
 							requiredPermissions={{
 								add: [],
-								edit: [USER_PERMISSIONS.AGENCY_UPDATE],
-								deleteRestore: [USER_PERMISSIONS.AGENCY_DELETE]
+								edit: AGENCY_PERMISSIONS.canUpdateAgency().requiredPermissions!,
+								deleteRestore: AGENCY_PERMISSIONS.canDeleteRestoreAgency().requiredPermissions!
 							}}
 						/>
 					</Flex>
 
 					<Divider />
-
-					{/* Info Section: Location, Email, Phone */}
-					<Stack gap="xs" onClick={redirectToAgencyDetails} style={{cursor: 'pointer'}}>
-						{location && (
-							<Text size="sm" c={LAYOUT_COLORS.HEADING}>
-								{location}
-							</Text>
-						)}
-						{agency.email && (
-							<Text size="sm" c={LAYOUT_COLORS.HEADING}>
-								{agency.email}
-							</Text>
-						)}
-						{agency.phone_number && (
-							<Text dir="ltr" ta={dir === 'ltr' ? 'start' : 'end'} size="sm" c={LAYOUT_COLORS.HEADING}>
-								{agency.phone_number}
-							</Text>
-						)}
-					</Stack>
-
-					{/* Stats Section: Jobs Assigned & Profiles Uploaded */}
+					<Link href={AGENCY_ROUTES.AGENCY_DETAILS({agencyId: agency._id})} style={{textDecoration: 'none'}}>
+						<Stack gap="xs">
+							{location && (
+								<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+									{tCore('location_text', {countryName, cityName})}
+								</Text>
+							)}
+							{agency.email && (
+								<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+									{agency.email}
+								</Text>
+							)}
+							{agency.phone_number && (
+								<Text
+									className="phone-unicode"
+									ta={dir === 'ltr' ? 'start' : 'end'}
+									size="sm"
+									c={LAYOUT_COLORS.HEADING}
+								>
+									{agency.phone_number}
+								</Text>
+							)}
+						</Stack>
+					</Link>
 					<SimpleGrid cols={2} spacing="sm">
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
@@ -122,7 +110,6 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 				</Stack>
 			</KbListPrimaryCard>
 
-			{/* Edit Agency Modal */}
 			<AgencyFormModal opened={opened} onClose={close} agency={agency} queryString={queryString} />
 		</>
 	);

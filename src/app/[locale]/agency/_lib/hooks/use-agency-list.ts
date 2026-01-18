@@ -1,8 +1,8 @@
 import {useMemo} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {AGENCY_APIS} from '../constants/apis';
-import {IAgencyList, IUseAgencyListReturn, IAgencySource} from '../models/agency.interface';
-import {transformAggregationToOptions} from '../utils/agency.utils';
+import {AGENCY_APIS} from '@agency/_lib/constants/apis';
+import {IAgencyList, IUseAgencyListReturn, IAgencySource} from '@agency/_lib/models/agency.interface';
+import {transformAggregationToOptions} from '@agency/_lib/utils/agency';
 import {normalizeInfiniteDataResponse} from '@bloovo/web-core/utils';
 import {IAggregationBucket} from '@bloovo/web-core/ui';
 
