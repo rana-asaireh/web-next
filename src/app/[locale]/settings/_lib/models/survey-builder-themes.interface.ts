@@ -23,7 +23,6 @@ export interface ISurveyBuilderThemePreviewModalProps {
 	opened: boolean;
 	onClose: () => void;
 	themeContent: string;
-	isRadio: boolean;
 }
 
 export interface ISurveyBuilderThemePreviewCategory {

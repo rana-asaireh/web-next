@@ -1,28 +1,16 @@
 import {useDisclosure} from '@mantine/hooks';
 import {printDomElement} from '@bloovo/web-core/utils';
-import {
-	ISurveyBuilderTheme,
-	ISurveyBuilderThemePreviewCategory,
-	ISurveyBuilderThemePreviewMarkingCriterion
-} from '@settings/_lib/models/survey-builder-themes.interface';
+import {ISurveyBuilderTheme} from '@settings/_lib/models/survey-builder-themes.interface';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {
-	generatePreviewLayoutCategories,
-	getLevelMarkingCriteriaOptions
-} from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
 
-const categories = generatePreviewLayoutCategories();
-const markingCriteria = getLevelMarkingCriteriaOptions();
 export const useSurveyBuilderThemeModal = (): {
 	isPreviewModalOpen: boolean;
 	openPreviewModal: () => void;
 	closePreviewModal: () => void;
 	handlePrint: (element: HTMLElement | null) => void;
 	setThemeAsActive: ({surveyBuilderTheme}: {surveyBuilderTheme: ISurveyBuilderTheme}) => Promise<void>;
-	categories: ISurveyBuilderThemePreviewCategory[];
-	markingCriteria: ISurveyBuilderThemePreviewMarkingCriterion[];
 } => {
 	const [isPreviewModalOpen, {open: openPreviewModal, close: closePreviewModal}] = useDisclosure(false);
 
@@ -50,8 +38,6 @@ export const useSurveyBuilderThemeModal = (): {
 		openPreviewModal,
 		closePreviewModal,
 		handlePrint,
-		setThemeAsActive,
-		categories,
-		markingCriteria
+		setThemeAsActive
 	};
 };

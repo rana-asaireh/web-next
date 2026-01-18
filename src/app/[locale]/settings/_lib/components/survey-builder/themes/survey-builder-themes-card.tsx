@@ -17,8 +17,7 @@ const SurveyBuilderThemesCard = ({
 	const t = useTranslations('settings');
 
 	const {isPreviewModalOpen, openPreviewModal, closePreviewModal, setThemeAsActive} = useSurveyBuilderThemeModal();
-	const handlePreviewClick = (e: React.MouseEvent) => {
-		e.stopPropagation();
+	const handlePreviewClick = () => {
 		openPreviewModal();
 	};
 
@@ -38,10 +37,8 @@ const SurveyBuilderThemesCard = ({
 									checked={active}
 									readOnly
 									size="xs"
-									styles={{
-										root: {cursor: 'pointer'},
-										label: {cursor: 'pointer'},
-										radio: {cursor: 'pointer'}
+									classNames={{
+										radio: 'cursor-pointer'
 									}}
 								/>
 							</Center>

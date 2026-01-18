@@ -3,11 +3,9 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ISurveyBuilderThemePreviewModalProps} from '@settings/_lib/models/survey-builder-themes.interface';
 import {useTranslations} from 'next-intl';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
-import {useForm} from 'react-hook-form';
-import {SurveyBuilderThemeForm} from '@settings/_lib/components/survey-builder/themes/survey-builder-preview-modal/survey-builder-theme-form';
 import {useSurveyBuilderActiveLayout} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-active-layout';
 import {useSurveyBuilderThemePreviewLayout} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-preview-layout';
-import {KbSafeHtml} from '@bloovo/web-core/ui';
+import {KbDynamicHtml} from '@bloovo/web-core/ui';
 
 export const SurveyBuilderThemePreviewModal = ({
 	opened,
@@ -17,9 +15,8 @@ export const SurveyBuilderThemePreviewModal = ({
 	const t = useTranslations('survey_builder');
 	const {handlePrint} = useSurveyBuilderThemeModal();
 	const {activeLayout} = useSurveyBuilderActiveLayout();
-	const {layoutParts} = useSurveyBuilderThemePreviewLayout({activeLayout});
+	const {surveyBuilderThemeVariables} = useSurveyBuilderThemePreviewLayout({themeContent});
 	const surveyContentRef = React.useRef<HTMLDivElement>(null);
-	const methods = useForm({});
 
 	return (
 		<KbModal
@@ -34,9 +31,10 @@ export const SurveyBuilderThemePreviewModal = ({
 			onSubmitClick={() => handlePrint(surveyContentRef.current)}
 		>
 			<div ref={surveyContentRef}>
-				{layoutParts?.beforeContent && <KbSafeHtml html={layoutParts?.beforeContent} />}
-				<SurveyBuilderThemeForm methods={methods} themeContent={themeContent} />
-				{layoutParts?.afterContent && <KbSafeHtml html={layoutParts?.afterContent} />}
+				<KbDynamicHtml
+					template={activeLayout?.content || themeContent}
+					variables={surveyBuilderThemeVariables}
+				/>
 			</div>
 		</KbModal>
 	);
