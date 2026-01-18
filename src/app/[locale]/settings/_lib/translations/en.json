@@ -1571,6 +1571,8 @@
 		"total_no_of_levels": "Total No. of Levels",
 		"delete_success_message": "{name} was deleted successfully.",
 		"restore_success_message": "{name} was restored successfully.",
-		"cancel": "Cancel"
+		"cancel": "Cancel",
+		"download_org_structure_template": "Download Template",
+		"import_org_structure": "Import Org"
   }
 }

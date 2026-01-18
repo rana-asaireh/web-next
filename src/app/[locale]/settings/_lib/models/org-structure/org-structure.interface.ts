@@ -1,5 +1,4 @@
-import {ITranslation} from '@bloovo/web-core/models';
-import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 
 export interface IOrganizationItemProps {
@@ -14,13 +13,11 @@ export interface IOrgStructureResponse extends IElasticResponse {
 	docs: IOrgStructure[];
 }
 
-export interface IOrgStructure {
+export interface IOrgStructure extends IKbListCardItem {
 	_id: string;
-	name: string;
 	deleted: boolean;
 	levels: IOrgLevel[];
 	logo: IOrgLogo;
-	translations: ITranslation;
 }
 
 export interface IOrgLevel {

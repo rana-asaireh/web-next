@@ -45,7 +45,7 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 					</Flex>
 				)}
 
-				<KbStepperTabs tabsList={formatOrgStructureLevels({levels: organization?.levels, t})} />
+				<KbStepperTabs tabsList={formatOrgStructureLevels({levels: organization?.levels, t})} disabled />
 			</Flex>
 		</KbListPrimaryCard>
 	);

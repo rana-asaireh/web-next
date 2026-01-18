@@ -1573,6 +1573,8 @@
 		"total_no_of_levels":"المجموع الكلي لعدد المستويات",
 		"delete_success_message": " تم حذف {name} بنجاح.",
 		"restore_success_message": " تم استعادة {name} بنجاح.",
-		"cancel": "إغلاق"
+		"cancel": "إغلاق",
+		"download_org_structure_template": "تحميل القالب",
+		"import_org_structure": "استيراد الهيكل التنظيمي"
   }
 }
