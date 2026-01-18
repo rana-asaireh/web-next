@@ -28,7 +28,7 @@ export const SurveyBuilderThemePreviewModal = ({
 			}}
 			opened={opened}
 			onCloseModal={onClose}
-			onSubmitClick={() => handlePrint(surveyContentRef.current)}
+			onSubmitClick={() => handlePrint(surveyContentRef.current as HTMLElement)}
 		>
 			<div ref={surveyContentRef}>
 				<KbDynamicHtml
