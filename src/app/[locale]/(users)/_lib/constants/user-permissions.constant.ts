@@ -174,6 +174,8 @@ export const USER_PERMISSIONS = {
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	JOB_APPLICATION_RANK: 'jobApplication_rank',
+	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
+	JOB_APPLICATION_BULK_CV_DOWNLOAD: 'jobApplication_bulk_cv_download',
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',

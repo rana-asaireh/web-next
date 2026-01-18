@@ -36,6 +36,9 @@ const DictionaryPage = (): React.ReactNode => {
 					filterSchema: getDictionaryFilterFormSchema({t, locale}),
 					apiLink: DICTIONARY_LINKS.GET_DICTIONARY_CATEGORIES
 				}}
+				searchResetConfig={{
+					keysToRevalidate: [DICTIONARY_LINKS.GET_DICTIONARY_TRANSLATIONS]
+				}}
 				contentLoading={<KbTableLoading />}
 			>
 				<DictionaryTable isLoading={loadingDictionary} />

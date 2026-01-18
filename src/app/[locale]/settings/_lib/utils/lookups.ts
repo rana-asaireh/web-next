@@ -15,6 +15,7 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {COMMON_LOOKUPS_FIELDS} from '../constants/lookups.routes.contstants';
 
 /**
  * Transforms lookup data into dropdown options.
@@ -124,9 +125,9 @@ export const generateLookupPayload = ({
 			lookupValue === 'rejection-reasons'
 				? translations
 				: {
-					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
-				},
+						AR: {job_post: arJobPost, job_seeker: arJobSeeker},
+						EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+					},
 		...(nationality_translations && {
 			nationality_translations: {
 				AR: {
@@ -189,16 +190,15 @@ export const getSharedLookupItemProps = ({
 }: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
-			fileApiConfig: FILE_API_CONFIG,
-			id: item.icon.trim(),
-			isServerSide: true
-		})
+				fileApiConfig: FILE_API_CONFIG,
+				id: item.icon.trim(),
+				isServerSide: true
+			})
 		: undefined;
 
+	const isJobSeekerSector = lookupValue === COMMON_LOOKUPS_FIELDS.SECTORS && lookupType === 'job_seeker';
 	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
-
 	const canDeleteLookupItem = lookupType === 'employer' ? !!item.deleted : (lookupItemTypeStatus ?? !item.deleted);
-
 	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
 
 	return {
@@ -209,7 +209,7 @@ export const getSharedLookupItemProps = ({
 			canEdit: ageGroupLookupItemSpecialCaseEdit ? !ageGroupLookupItemSpecialCaseEdit : true
 		},
 		icon,
-		iconImageSrc: itemImage,
+		iconImageSrc: isJobSeekerSector ? undefined : itemImage,
 		title:
 			getFieldTranslation({
 				field: item,
