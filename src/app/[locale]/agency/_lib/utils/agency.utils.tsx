@@ -1,5 +1,4 @@
-import {IKbOption} from '@bloovo/web-core/ui';
-import {IAggregationBucket} from '@core-adapter/_lib/models/elastic-search.interface';
+import {IAggregationBucket, IKbOption} from '@bloovo/web-core/ui';
 import {Text} from '@mantine/core';
 
 /**
