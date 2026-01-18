@@ -8,6 +8,7 @@ import {useTranslations} from 'next-intl';
 import {IDownloadImportModalProps} from '@core-adapter/_lib/model/download-import-template.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const DownloadImportModal = ({
 	isModalOpened,
@@ -21,6 +22,7 @@ export const DownloadImportModal = ({
 	const methods = useZodForm({
 		inputSchema: inputSchema
 	});
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const tCore = useTranslations('core');
 	const onSubmit = async (values: FieldValues) => {
 		await importHandler(values);
@@ -34,7 +36,8 @@ export const DownloadImportModal = ({
 				closeIcon: true,
 				title: importModalTitle,
 				type: 'submit',
-				submitLabel: tCore('import')
+				submitLabel: tCore('import'),
+				disabled: isSubmitting || isUploading
 			}}
 			onSubmitClick={methods.handleSubmit((values) => onSubmit(values), handleFormErrors)}
 			isModalFooterDisabled={isSubmitting}
@@ -47,7 +50,11 @@ export const DownloadImportModal = ({
 					<Grid>
 						{inputSchema?.map((schema) => (
 							<GridCol key={schema.name}>
-								<KbInputsRenderer inputSchema={schema} />
+								<KbInputsRenderer
+									inputSchema={schema}
+									onFileUploadStart={onFileUploadStart}
+									onFileUploadEnd={onFileUploadEnd}
+								/>
 							</GridCol>
 						))}
 					</Grid>

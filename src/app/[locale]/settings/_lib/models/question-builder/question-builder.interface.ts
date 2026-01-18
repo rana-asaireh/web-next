@@ -94,7 +94,6 @@ export interface IQuestionBuilderFormPayload {
 	questions: IInputBuilderFormQuestionsPayLoad[];
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface IQuestionBuilderFormFormattedPayload extends Pick<IQuestionBuilder, 'name' | 'questions'> {}
 
 export interface IQuestionBuilderCounterSectionProps {
