@@ -63,6 +63,7 @@
 		"user_created_successfully":"User created successfully",
 		"user_updated_successfully":"User updated successfully",
 		"convert_to_admin_checkbox_label":"Convert to Admin",
-		"convert_to_admin_label":"This candidate already exists as an internal user"
+		"convert_to_admin_label":"This candidate already exists as an internal user",
+		"cancel":"Cancel"
 	}
 }
