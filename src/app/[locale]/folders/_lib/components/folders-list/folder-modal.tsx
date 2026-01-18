@@ -3,30 +3,25 @@
 import React, {useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
-import {IKbModalSchema, KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 import {IFolderModalProps, IFolderFormValues} from '@folders/_lib/models/folder.interface';
+import {getFolderInputSchema, getFolderModalSchema} from '@folders/_lib/constants/folder.schema';
 
-export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactElement => {
+export const FolderModal = ({
+	folder,
+	isOpen,
+	modalTitle,
+	submitLabel,
+	onClose
+}: IFolderModalProps): React.ReactElement => {
 	const t = useTranslations('folders');
-	const {folder, isOpen} = state;
 	const isEditMode = !!folder?._id;
 	const {isLoading, submitFolder} = useFolderActions();
-	const inputSchema: InputSchema = {
-		inputType: INPUT_TYPE.TEXT,
-		name: 'name',
-		label: t('folder_name'),
-		placeholder: t('enter'),
-		validations: [
-			{
-				rule: 'required'
-			}
-		]
-	};
+	const inputSchema = getFolderInputSchema({t});
 	const methods = useZodForm<IFolderFormValues>({
 		inputSchema: [inputSchema],
 		defaultValues: {
@@ -49,19 +44,15 @@ export const FolderModal = ({state, onClose}: IFolderModalProps): React.ReactEle
 				...values,
 				_id: folder?._id
 			},
-			successMessageKey: isEditMode ? 'folder_updated_successfully' : 'folder_added_successfully',
+			message: isEditMode
+				? t('folder_updated_successfully', values?.name ? {name: String(values.name)} : {})
+				: t('folder_added_successfully', values?.name ? {name: String(values.name)} : {}),
 			closeModal: onClose,
 			resetForm: reset,
 			folder
 		});
 	};
-	const modalSchema: IKbModalSchema = {
-		title: isEditMode ? t('update') : `${t('create_new')} ${t('folder')}`,
-		type: 'submit',
-		closeIcon: true,
-		closeLabel: t('close'),
-		submitLabel: isEditMode ? t('update') : t('create')
-	};
+	const modalSchema = getFolderModalSchema({t, modalTitle, submitLabel});
 
 	return (
 		<KbModal

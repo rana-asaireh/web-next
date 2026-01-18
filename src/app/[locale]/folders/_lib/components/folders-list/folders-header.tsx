@@ -11,12 +11,12 @@ import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions'
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCreateActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
+import {useFolderCreateActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 
 export const FoldersHeader = (): React.ReactElement => {
 	const t = useTranslations('folders');
 	const {isMediumScreen} = useScreen();
-	const {modalState, handleCreateClick, handleCloseModal} = useFolderCreateActions();
+	const {isOpen, selectedFolder, handleCreateClick, handleCloseModal} = useFolderCreateActions();
 
 	return (
 		<>
@@ -29,11 +29,7 @@ export const FoldersHeader = (): React.ReactElement => {
 					}}
 					miw={100}
 				>
-					<DropdownStatusSearch
-						revalidateApiKey={FOLDERS_APIS.GET_ALL_FOLDERS}
-						name="status"
-						defaultSelectedValue="active"
-					/>
+					<DropdownStatusSearch revalidateApiKey={FOLDERS_APIS.GET_ALL_FOLDERS} />
 				</Box>
 				<KbProtected {...FOLDERS_PERMISSIONS.canCreateFolder()}>
 					<Box w={{base: '100%', lg: 'auto'}}>
@@ -49,7 +45,13 @@ export const FoldersHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<FolderModal state={modalState} onClose={handleCloseModal} />
+			<FolderModal
+				folder={selectedFolder}
+				isOpen={isOpen}
+				modalTitle={`${t('create_new')} ${t('folder')}`}
+				submitLabel={t('create')}
+				onClose={handleCloseModal}
+			/>
 		</>
 	);
 };

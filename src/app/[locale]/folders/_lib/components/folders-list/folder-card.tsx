@@ -4,7 +4,7 @@ import React from 'react';
 import {Box, CardSection, Divider, Flex, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {formatDateTime} from '@bloovo/web-core/utils';
-import {KbTruncatedText, IKbListSecondaryCardActions} from '@bloovo/web-core/ui';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
@@ -14,11 +14,12 @@ import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-card-actions';
+import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 import FolderIcon from '@folders/_lib/components/folders-list/folder-icon';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
-	const {handleClickEdit, handleClickDeleteOrRestore, modalState, handleCloseModal} = useFolderCardActions({folder});
+	const {handleClickEdit, handleClickDeleteOrRestore, isOpen, selectedFolder, handleCloseModal} =
+		useFolderCardActions({folder});
 	const t = useTranslations('folders');
 	const locale = useLocale() as Locale;
 	const {name = '', created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
@@ -28,9 +29,9 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 	return (
 		<>
 			<KbListPrimaryCard>
-				<Flex direction="column" gap="xs" style={{cursor: 'default'}}>
+				<Flex direction="column" gap="xs">
 					<Flex justify="space-between" align="flex-start">
-						<Box c="var(--mantine-color-primary-5)" style={{display: 'flex', alignItems: 'flex-start'}}>
+						<Box c="var(--mantine-color-primary-5)">
 							<FolderIcon />
 						</Box>
 						<Flex gap={4}>
@@ -40,13 +41,13 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 									edit: FOLDERS_PERMISSIONS.canUpdateFolder().requiredPermissions!,
 									deleteRestore: FOLDERS_PERMISSIONS.canDeleteFolder().requiredPermissions!
 								}}
-								item={
-									{
-										...folder,
-										canDeleted: !deleted,
-										canRestore: deleted
-									} as unknown as IKbListSecondaryCardActions['item']
-								}
+								item={{
+									...folder,
+									type: folder.type || 'folder',
+									translations: folder.translations || {},
+									canDeleted: !deleted,
+									canRestore: deleted
+								}}
 								itemTitle={name}
 								t={t}
 								onClickEditButton={() => handleClickEdit()}
@@ -67,7 +68,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 						</KbTruncatedText>
 					</KbLink>
 					<CardSection inheritPadding={false}>
-						<Divider color="gray.3" mb="sm" />
+						<Divider color="gray.3" mb="sm" mt="sm" />
 					</CardSection>
 					{(created_by?.full_name || created_at) && (
 						<>
@@ -75,15 +76,12 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 								{createdLabel}
 							</Text>
 							<Text size="sm" c="gray.6">
-								{created_by?.full_name && <span>{created_by.full_name} </span>}
-								{created_at && (
-									<span>
-										{formatDateTime({
-											locale: locale.toUpperCase() as LanguagesAbbreviations,
-											date: new Date(created_at)
-										})}
-									</span>
-								)}
+								{created_by?.full_name}{' '}
+								{created_at &&
+									formatDateTime({
+										locale: locale.toUpperCase() as LanguagesAbbreviations,
+										date: new Date(created_at)
+									})}
 							</Text>
 						</>
 					)}
@@ -93,23 +91,24 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 								{updatedLabel}
 							</Text>
 							<Text size="sm" c="gray.6">
-								{(updated_by?.full_name || created_by?.full_name) && (
-									<span>{updated_by?.full_name || created_by?.full_name} </span>
-								)}
-								{updated_at && (
-									<span>
-										{formatDateTime({
-											locale: locale.toUpperCase() as LanguagesAbbreviations,
-											date: new Date(updated_at)
-										})}
-									</span>
-								)}
+								{updated_by?.full_name || created_by?.full_name}{' '}
+								{updated_at &&
+									formatDateTime({
+										locale: locale.toUpperCase() as LanguagesAbbreviations,
+										date: new Date(updated_at)
+									})}
 							</Text>
 						</>
 					)}
 				</Flex>
 			</KbListPrimaryCard>
-			<FolderModal state={modalState} onClose={handleCloseModal} />
+			<FolderModal
+				folder={selectedFolder}
+				isOpen={isOpen}
+				modalTitle={t('update')}
+				submitLabel={t('update')}
+				onClose={handleCloseModal}
+			/>
 		</>
 	);
 };

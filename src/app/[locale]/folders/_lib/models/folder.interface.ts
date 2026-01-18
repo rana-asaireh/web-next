@@ -1,10 +1,8 @@
-import {IElasticResponse} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
-export interface IFolder {
-	_id: string;
-	name: string;
+export interface IFolder extends IKbListCardItem {
 	parent?: string;
 	created_at: string;
 	updated_at: string;
@@ -18,7 +16,6 @@ export interface IFolder {
 	};
 	deleted?: boolean;
 }
-
 export interface IFolderList extends IElasticResponse {
 	docs: IFolder[];
 }
@@ -27,13 +24,11 @@ export interface IFolderCardProps {
 	folder: IFolder;
 }
 
-export interface IFolderModalState {
-	isOpen: boolean;
-	folder?: IFolder;
-}
-
 export interface IFolderModalProps {
-	state: IFolderModalState;
+	folder?: IFolder;
+	isOpen: boolean;
+	modalTitle: string;
+	submitLabel: string;
 	onClose: () => void;
 }
 
@@ -45,9 +40,9 @@ export interface IFolderFormValues {
 export interface ISubmitFolderArgs {
 	actionType: keyof FormActionHandlers;
 	payload: FieldValues;
-	successMessageKey: string;
+	message: string;
 	closeModal?: () => void;
-	resetForm?: (values: IFolderFormValues) => void;
+	resetForm?: () => void;
 	folder?: IFolder;
 }
 

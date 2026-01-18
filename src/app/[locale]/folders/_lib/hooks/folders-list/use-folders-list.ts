@@ -15,13 +15,6 @@ export const useFoldersList = (): {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
-	// if (!params.get('status')) params.set('status', 'active');
-	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
-	// const term = params.get('term');
-	// if (term) {
-	// 	params.delete('term');
-	// 	params.set('name', term);
-	// }
 	const queryString = params.toString();
 	const {
 		data: foldersData,
