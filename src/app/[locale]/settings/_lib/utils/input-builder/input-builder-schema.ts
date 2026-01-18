@@ -4,8 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
-import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {INPUT_BUILDER_UPLOAD_ACCEPTED_FILES} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {INPUT_BUILDER_FILE_TYPES} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 /**
@@ -311,9 +310,11 @@ export const getAcceptedFilesDropdownSchema = ({
 		searchable: false,
 		multiselect: true,
 		options: () =>
-			stringArrayToKbOptions({
-				values: INPUT_BUILDER_UPLOAD_ACCEPTED_FILES
-			})
+			Object.entries(INPUT_BUILDER_FILE_TYPES).map(([label, mimeType]) => ({
+				id: mimeType,
+				value: mimeType,
+				label
+			}))
 	};
 };
 

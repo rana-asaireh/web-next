@@ -12,19 +12,17 @@ import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserProvider} from '@/providers/current-user-provider';
 import {setLocalStorage} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
+import {useIPInfo} from '@settings/_lib/hooks/use-ip-info';
 
 /**
  * SettingsProvider component that wraps the application and provides Mantine theme
  */
-export const SettingsProvider = ({
-	children
-}: {
-	children: ReactNode;
-}): ReactNode => {
+export const SettingsProvider = ({children}: {children: ReactNode}): ReactNode => {
 	const router = useRouter();
 	const locale = useLocale();
 
 	const {settings, isLoadingSettings, settingsError} = useWebsiteSettings();
+	useIPInfo({settings});
 
 	// Redirect to 404 if settings are not available
 	useEffect(() => {
@@ -57,9 +55,7 @@ export const SettingsProvider = ({
 
 	return (
 		<MantineProvider theme={mergedTheme} forceColorScheme="light">
-			<UserProvider isLoadingSettings={isLoadingSettings}>
-				{children}
-			</UserProvider>
+			<UserProvider isLoadingSettings={isLoadingSettings}>{children}</UserProvider>
 		</MantineProvider>
 	);
 };

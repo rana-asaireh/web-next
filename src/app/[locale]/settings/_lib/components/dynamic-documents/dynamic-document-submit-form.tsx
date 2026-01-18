@@ -11,6 +11,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
@@ -32,7 +33,7 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 			<KbBackWithTitle title={title} withBack />
 			<KbListPrimaryCard>
 				<FormProvider {...methods}>
-					<form onSubmit={methods.handleSubmit(onSubmit)}>
+					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm">
 							<KbInputsRenderer inputSchema={inputSchema[0]} />
 							<Text fw={500}>{t('list_of_variables')}</Text>
@@ -62,7 +63,7 @@ export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): Re
 										type: 'submit',
 										fullWidth: isMediumScreen,
 										loading: isSubmitLoading,
-										disabled: !methods.formState.isDirty
+										disabled: isSubmitLoading
 									}}
 								/>
 							</Group>
