@@ -3,9 +3,9 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ISurveyBuilderThemePreviewModalProps} from '@settings/_lib/models/survey-builder-themes.interface';
 import {useTranslations} from 'next-intl';
 import {useSurveyBuilderThemeModal} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-modal';
-import {useSurveyBuilderActiveLayout} from '@settings/_lib/hooks/survey-builder/layout/use-survey-builder-active-layout';
 import {useSurveyBuilderThemePreviewLayout} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme-preview-layout';
 import {KbDynamicHtml} from '@bloovo/web-core/ui';
+import {useSurveyBuilderTheme} from '@settings/_lib/hooks/survey-builder/themes/use-survey-builder-theme';
 
 export const SurveyBuilderThemePreviewModal = ({
 	opened,
@@ -14,7 +14,7 @@ export const SurveyBuilderThemePreviewModal = ({
 }: ISurveyBuilderThemePreviewModalProps): React.ReactElement => {
 	const t = useTranslations('survey_builder');
 	const {handlePrint} = useSurveyBuilderThemeModal();
-	const {activeLayout} = useSurveyBuilderActiveLayout();
+	const {activeLayout} = useSurveyBuilderTheme();
 	const {surveyBuilderThemeVariables} = useSurveyBuilderThemePreviewLayout({themeContent});
 	const surveyContentRef = React.useRef<HTMLDivElement>(null);
 

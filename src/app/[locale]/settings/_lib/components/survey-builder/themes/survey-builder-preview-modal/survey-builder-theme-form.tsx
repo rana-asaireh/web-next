@@ -8,7 +8,7 @@ import {IMarkingCriteria, ISurveyCategoryWithCriteria} from '@settings/_lib/mode
 import {
 	getLevelMarkingCriteriaOptions,
 	generatePreviewLayoutCategories
-} from '@settings/_lib/utils/survey-builder/theme/survey-builder-theme-schema';
+} from '@settings/_lib/utils/survey-builder/survey-builder-theme-schema';
 import {KbSafeCSS} from '@bloovo/web-core/ui';
 
 const markingCriteria = getLevelMarkingCriteriaOptions();

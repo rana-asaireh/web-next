@@ -9,12 +9,12 @@ export const useSurveyBuilderThemeModal = (): {
 	isPreviewModalOpen: boolean;
 	openPreviewModal: () => void;
 	closePreviewModal: () => void;
-	handlePrint: (element: HTMLElement | null) => void;
+	handlePrint: (element: HTMLElement) => void;
 	setThemeAsActive: ({surveyBuilderTheme}: {surveyBuilderTheme: ISurveyBuilderTheme}) => Promise<void>;
 } => {
 	const [isPreviewModalOpen, {open: openPreviewModal, close: closePreviewModal}] = useDisclosure(false);
 
-	const handlePrint = (element: HTMLElement | null) => {
+	const handlePrint = (element: HTMLElement) => {
 		printDomElement({
 			element
 		});
