@@ -1,12 +1,12 @@
 import {InputError, SimpleGrid, Stack} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getOrgStructureLevelSchema} from '@settings/_lib/utils/org-structure-schema';
+import {getOrgStructureLevelSchema} from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {useTranslations} from 'next-intl';
 import {FieldArrayWithId} from 'react-hook-form';
 import {IOrgStructureFormData} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {ReactNode} from 'react';
 
-const OrgStructureLevelList = ({
+const OrgStructureLevelsList = ({
 	fields,
 	activeTab
 }: {
@@ -35,4 +35,4 @@ const OrgStructureLevelList = ({
 	);
 };
 
-export default OrgStructureLevelList;
+export default OrgStructureLevelsList;

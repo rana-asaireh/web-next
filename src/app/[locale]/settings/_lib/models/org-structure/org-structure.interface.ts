@@ -1,5 +1,5 @@
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations, IKbTab} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
@@ -108,7 +108,7 @@ export interface IOrgStructurePayload {
 	translations: ITranslations;
 }
 
-export interface IUseOrgStructureSubmittion {
+export interface IUseOrgStructureSubmission {
 	t: ITranslateFunction;
 	methods: UseFormReturn<IOrgStructureFormData>;
 	levelsCount: number;
@@ -118,7 +118,7 @@ export interface IUseOrgStructureSubmittion {
 	activeStep: string | number;
 	isLoading: boolean;
 	error: Error | null;
-	tabs: {label: string; value: string}[];
+	languages: IKbTab[];
 	nameEnSchema: InputSchema;
 	nameArSchema: InputSchema;
 	logoSchema: InputSchema;

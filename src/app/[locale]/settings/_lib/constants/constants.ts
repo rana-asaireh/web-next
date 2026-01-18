@@ -42,14 +42,3 @@ export const REQUISITION_SETTINGS_STRUCTURE_TYPE: {
 		translationKey: 'fixed_based'
 	}
 ];
-
-export const LANGUAGES_TABS = [
-	{
-		value: 'en',
-		label: 'English'
-	},
-	{
-		value: 'ar',
-		label: 'العربية'
-	}
-];
