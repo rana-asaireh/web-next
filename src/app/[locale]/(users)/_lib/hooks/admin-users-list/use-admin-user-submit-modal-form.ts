@@ -143,6 +143,7 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 	return {
 		methods,
 		delegationFormSchema,
-		delegationRolesKey
+		delegationRolesKey,
+		isDelegated
 	};
 };

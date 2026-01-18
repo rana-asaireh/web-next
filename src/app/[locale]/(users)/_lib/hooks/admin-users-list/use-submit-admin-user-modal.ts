@@ -37,7 +37,7 @@ export const useSubmitAdminUserModal = (args: IUseUserModal): IUseSubmitAdminUse
 		delegationSchema: config.delegationSchema,
 		delegationFormSchema: config.delegationFormSchema,
 		delegationRolesKey: config.delegationRolesKey,
-		isDelegated: config.isDelegated(),
+		isDelegated: config.isDelegated,
 		isHiringManagerSelected: config.isHiringManagerSelected,
 		isInternalCandidate: config.isInternalCandidate,
 		isSubmitting: submit.isSubmitting,
