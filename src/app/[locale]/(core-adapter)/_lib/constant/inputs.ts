@@ -16,3 +16,9 @@ export const FILE_API_CONFIG: IFileUploadApiConfig = {
 	uploadedFileIdKey: 'file_key',
 	getFileUrl: '/files?fileKey={id}'
 };
+
+export const FILE_API_CONFIG_PUBLIC_BUCKET: IFileUploadApiConfig = {
+	uploadFileUrl: '/files?public=true',
+	uploadedFileIdKey: 'file_key',
+	getFileUrl: '/files?fileKey={id}'
+};

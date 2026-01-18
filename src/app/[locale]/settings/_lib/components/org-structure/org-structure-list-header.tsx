@@ -9,11 +9,14 @@ import {
 	useOrgStructureActions,
 	useOrgStructureItemActions
 } from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
+import {useOrgStructureImport} from '@settings/_lib/hooks/org-structure/use-org-structure-import';
+import {OrgStructureImportModal} from './org-structure-import-modal';
 
 const OrgStructureListHeader = (): React.ReactNode => {
 	const t = useTranslations('org_structure_settings');
-	const {onClickAddButton} = useOrgStructureActions();
+	const {onClickAddButton, onClickDownloadTemplateButton} = useOrgStructureActions();
 	const {requiredPermissions} = useOrgStructureItemActions({});
+	const {setOpened} = useOrgStructureImport();
 
 	return (
 		<Flex
@@ -31,7 +34,7 @@ const OrgStructureListHeader = (): React.ReactNode => {
 					rightSection: <IconFileDownload size={20} stroke={2} />,
 					size: 'lg'
 				}}
-				onClick={onClickAddButton}
+				onClick={() => setOpened(true)}
 			/>
 			<KbButton
 				schema={{
@@ -39,7 +42,7 @@ const OrgStructureListHeader = (): React.ReactNode => {
 					rightSection: <IconDownload size={20} stroke={2} />,
 					size: 'lg'
 				}}
-				onClick={onClickAddButton}
+				onClick={onClickDownloadTemplateButton}
 			/>
 			<Box
 				w={{
@@ -62,6 +65,7 @@ const OrgStructureListHeader = (): React.ReactNode => {
 					/>
 				</Box>
 			</KbProtected>
+			<OrgStructureImportModal />
 		</Flex>
 	);
 };

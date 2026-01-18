@@ -1,5 +1,5 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ITabItem} from '@bloovo/web-core/ui';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IOrgLevel} from '@settings/_lib/models/org-structure/org-structure.interface';
 
 export const formatOrgStructureLevels = ({levels, t}: {levels?: IOrgLevel[]; t: ITranslateFunction}): ITabItem[] => {
