@@ -92,8 +92,8 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 	}, [salaryScaleLevels, methods]);
 
 	// Generate stepper steps from fields - use levels for name values
-	const stepperSteps: IkbWorkflowTabItem[] = fields?.map((field, index) => ({
-		_id: field?.id || `level-${index}`,
+	const stepperSteps: IkbWorkflowTabItem[] = fields?.map((field) => ({
+		_id: field?.id,
 		label: t('level'),
 		subLabel: field?.name ?? ''
 	}));
