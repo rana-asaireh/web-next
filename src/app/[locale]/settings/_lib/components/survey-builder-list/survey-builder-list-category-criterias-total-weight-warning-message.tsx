@@ -12,11 +12,15 @@ const SurveyBuilderListCategoryCriteriasTotalWeightWarningMessage = ({
 	const t = useTranslations('survey_builder');
 	const {validateCategoryInnerCriteriaWeights} = useSurveyBuilderListFormValidation();
 	const {getValues} = useFormContext();
-	useWatch({
+	const criterias = useWatch({
 		name: `${categoryKey}.criteria`
 	});
 
-	const categoryValue = getValues(categoryKey);
+	const categoryValue = {
+		...getValues(categoryKey),
+		criteria: criterias
+	};
+
 	const isValidInnerWeights = validateCategoryInnerCriteriaWeights([{...categoryValue}], false);
 
 	return (
