@@ -21,7 +21,7 @@ export interface ISalaryScaleUnit extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
-	level?: string | ISalaryScaleLevel;
+	level?: ISalaryScaleLevel;
 	translations: ITranslations;
 	deleted: boolean;
 	created_at: string;
