@@ -34,7 +34,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 		remove,
 		append,
 		error,
-		disabledSubmitForm
+		isSubmitFormDisabled
 	} = useSalaryScaleStructure();
 
 	return (
@@ -86,7 +86,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 												label: t('update'),
 												type: 'submit',
 												loading: isSubmitLoading,
-												disabled: disabledSubmitForm,
+												disabled: isSubmitFormDisabled,
 												size: 'lg'
 											}}
 										/>

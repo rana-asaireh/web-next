@@ -86,7 +86,7 @@ export const getSalaryScaleUnitFormSchema = ({
 							}));
 						}
 					} as InputSchema
-			]
+				]
 			: []),
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -94,7 +94,6 @@ export const getSalaryScaleUnitFormSchema = ({
 			name: 'approvers',
 			label: t('approvers'),
 			placeholder: t('select'),
-			validations: [{rule: 'required'}],
 			isDebounced: true,
 			multiselect: true,
 			dropdownConfig: {

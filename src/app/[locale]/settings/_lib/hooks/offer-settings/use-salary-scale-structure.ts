@@ -98,7 +98,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 		subLabel: field?.name ?? ''
 	}));
 
-	const disabledSubmitForm = levels?.some((level) => level.name === '');
+	const isSubmitFormDisabled = levels?.some((level) => level.name === '');
 
 	return {
 		salaryScaleLevels: salaryScaleLevels || [],
@@ -111,6 +111,6 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 		fields,
 		remove,
 		append,
-		disabledSubmitForm
+		isSubmitFormDisabled
 	};
 };

@@ -72,7 +72,7 @@ export interface IUseSalaryScaleStructureReturn extends ISalaryScaleCounterProps
 	updateSalaryScaleLevels: (data: ISalaryScaleLevelFormValues) => Promise<void>;
 	methods: UseFormReturn<ISalaryScaleLevelFormValues>;
 	stepperSteps: ITabItem[];
-	disabledSubmitForm: boolean;
+	isSubmitFormDisabled: boolean;
 }
 
 export interface ISalaryScaleLevelsListProps {

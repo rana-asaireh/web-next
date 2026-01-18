@@ -119,6 +119,8 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		const selectedLevelId = getSelectedLevelId();
 		setSelectedLevelIndex(getSelectedLevelIndex(selectedLevelId));
 		getStepperSteps();
+		setIsModalClose();
+		setSelectedUnit(null);
 	};
 	/**
 	 * Returns an object containing all salary scale unit actions.
@@ -144,9 +146,8 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`
-					]
+					keysToRevalidate: revalidateDataURL,
+					revalidate: true
 				});
 			},
 			delete: async ({item}: {item: ISalaryScaleUnit}) => {
@@ -233,8 +234,6 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 				})
 			});
 			await revalidateUnitsData();
-			setIsModalClose();
-			setSelectedUnit(null);
 		} catch (err) {
 			setErrors(err as Errors);
 		} finally {
