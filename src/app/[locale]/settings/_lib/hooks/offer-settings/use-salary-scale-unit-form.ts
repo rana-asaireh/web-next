@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useForm, useWatch} from 'react-hook-form';
 import {
@@ -7,7 +7,7 @@ import {
 	IUseSalaryScaleUnitFormProps,
 	IUseSalaryScaleUnitFormReturn
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {getSalaryScaleUnitFormSchema} from '@settings/_lib/utils/salary-scale/salary-scale-unit-form-schema';
+import {getSalaryScaleUnitFormSchema} from '@settings/_lib/utils/offer-settings/salary-scale/salary-scale-schema';
 
 /**
  * Custom hook for managing salary scale unit form state and logic.
@@ -18,7 +18,7 @@ export const useSalaryScaleUnitForm = ({
 	opened,
 	salaryScaleLevels
 }: IUseSalaryScaleUnitFormProps): IUseSalaryScaleUnitFormReturn => {
-	const [selectedParentUnits, setSelectedParentUnits] = useState<ISalaryScaleLevel | null>(null);
+	const [selectedParentUnit, setSelectedParentUnit] = useState<ISalaryScaleLevel | null>(null);
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(-1);
 	const t = useTranslations('salary_scale_structure');
 	const isEditMode = !!selectedUnit;
@@ -30,21 +30,17 @@ export const useSalaryScaleUnitForm = ({
 		unit_name_en: '',
 		approvers: []
 	};
+
+	const inputSchemas = getSalaryScaleUnitFormSchema({t, selectedParentUnit, selectedLevelIndex});
+
 	const methods = useForm<ISalaryScaleUnitFormValues>({defaultValues});
 	const selectedLevel = useWatch({name: 'level', control: methods.control});
 	useEffect(() => {
 		const levelIndex = Number(salaryScaleLevels.findIndex(({_id}) => _id === selectedLevel));
-		setSelectedParentUnits(salaryScaleLevels[levelIndex - 1]);
+		setSelectedParentUnit(salaryScaleLevels[levelIndex - 1]);
 		setSelectedLevelIndex(levelIndex);
 	}, [selectedLevel]);
-	// Reset form when modal opens/closes or selectedUnit changes
-	useEffect(() => {
-		if (!opened) {
-			methods.reset(defaultValues);
-
-			return;
-		}
-
+	const setSelectedUnitFormValues = () => {
 		if (selectedUnit) {
 			const {level, translations, approvers} = selectedUnit;
 			methods.reset({
@@ -57,11 +53,16 @@ export const useSalaryScaleUnitForm = ({
 		} else {
 			methods.reset(defaultValues);
 		}
-	}, [selectedUnit, opened]);
+	};
+	// Reset form when modal opens/closes or selectedUnit changes
+	useEffect(() => {
+		if (!opened) {
+			methods.reset(defaultValues);
 
-	const inputSchemas = useMemo(() => {
-		return getSalaryScaleUnitFormSchema({t, selectedParentUnits, selectedLevelIndex});
-	}, [selectedParentUnits]);
+			return;
+		}
+		setSelectedUnitFormValues();
+	}, [selectedUnit, opened]);
 
 	return {
 		methods,

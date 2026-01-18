@@ -1,5 +1,5 @@
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {KbButton, KbCardActionButton} from '@bloovo/web-core/ui';
+import {ITabItem, KbButton, KbCardActionButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconPencilMinus, IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -7,9 +7,8 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
-import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 
-export const SubHeaderChildren = ({
+export const SalaryScaleUnitsSubHeader = ({
 	stepperSteps,
 	selectedLevelId,
 	handleLevelSelect,
@@ -17,7 +16,7 @@ export const SubHeaderChildren = ({
 	selectedLevelIndex,
 	handleOpenCreateModal
 }: {
-	stepperSteps: {_id: string; label: string}[];
+	stepperSteps: ITabItem[];
 	selectedLevelId: string;
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	selectedLevelIndex: number;
@@ -38,12 +37,11 @@ export const SubHeaderChildren = ({
 				direction={{base: 'column', md: 'row'}}
 			>
 				<Box w={isMediumScreen ? '100%' : '90%'}>
-					<KbStepperTabs
+					<KbWorkflowStepper
 						tabsList={stepperSteps}
-						activeStep={selectedLevelId}
-						size="lg"
-						activeBackgroundColor="var(--mantine-color-primary-filled)"
 						onClick={handleLevelSelect}
+						activeBackgroundColor="var(--mantine-color-primary-filled)"
+						activeStep={selectedLevelId}
 					/>
 				</Box>
 

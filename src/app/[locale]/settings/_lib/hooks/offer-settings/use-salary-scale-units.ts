@@ -7,19 +7,19 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {
-	ISalaryScaleLevel,
 	ISalaryScaleUnit,
 	ISalaryScaleUnitsModel,
 	ISalaryScaleUnitFormValues,
 	IUseSalaryScaleUnitsReturn,
 	ISalaryScaleUnitSubmitPayload
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {SalaryScaleUnitActionsType} from '@settings/_lib/models/offer-settings/salary-scale.types';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useDisclosure} from '@mantine/hooks';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {useSalaryScaleStructure} from '@settings/_lib/hooks/offer-settings/use-salary-scale-structure';
 
 /**
  * Custom hook for managing salary scale units.
@@ -35,28 +35,25 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	if (!params.get('page')) params.append('page', '1');
 
 	const queryString = params.toString();
-
+	const {salaryScaleLevels, isLoading: isLoadingLevels} = useSalaryScaleStructure();
 	const [isModalOpened, {open: setIsModalOpen, close: setIsModalClose}] = useDisclosure(false);
 	const [selectedUnit, setSelectedUnit] = useState<ISalaryScaleUnit | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [stepperSteps, setStepperSteps] = useState<
 		{
-			subLabel: string;
 			_id: string;
 			label: string;
+			subLabel: string;
 		}[]
 	>([]);
 	const [selectedLevel, setSelectedLevel] = useState<string>('');
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
 	const {setErrors, error, resetErrors} = useError();
 	const revalidateDataURL = [
-		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`,
+		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
 		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
 	];
-	// Fetch salary scale levels
-	const {data: salaryScaleLevels, isLoading: isLoadingLevels} = useKbFetch<ISalaryScaleLevel[]>({
-		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
-	});
+
 	// Fetch units by level
 	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
 		url: `${SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
@@ -87,16 +84,18 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 
 	// Generate stepper steps from levels (computed directly, no memoization needed)
 	const getStepperSteps = () => {
-		const salaryScaleLevelsData =
-			salaryScaleLevels?.map((level) => ({
-				subLabel: level?.name || 'Level',
-				_id: level._id,
-				label: t('level')
-			})) || [];
-		setStepperSteps(salaryScaleLevelsData);
+		if (salaryScaleLevels && salaryScaleLevels?.length > 0) {
+			const salaryScaleLevelsData =
+				salaryScaleLevels?.map(({_id, name}) => ({
+					subLabel: name || 'Level',
+					_id: _id,
+					label: t('level')
+				})) || [];
+			setStepperSteps(salaryScaleLevelsData);
+		}
 	};
 	useEffect(() => {
-		if (salaryScaleLevels && salaryScaleLevels?.length > 0) getStepperSteps();
+		getStepperSteps();
 	}, [salaryScaleLevels]);
 
 	const handleLevelSelect = ({stageId}: {stageId: string}) => {
@@ -104,19 +103,20 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	};
 
 	const transformFormToPayload = (data: ISalaryScaleUnitFormValues): ISalaryScaleUnitSubmitPayload => {
+		const {unit_name_en, unit_name_ar, approvers} = data;
+
 		return {
-			level: data.level,
-			name: data.unit_name_en,
+			...data,
+			name: unit_name_en,
 			translations: {
 				AR: {
-					name: data.unit_name_ar
+					name: unit_name_ar
 				},
 				EN: {
-					name: data.unit_name_en
+					name: unit_name_en
 				}
 			},
-			parent: data.parent,
-			...(data.approvers?.length && {approvers: data.approvers})
+			...(approvers?.length && {approvers})
 		};
 	};
 
@@ -138,7 +138,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`
 					]
 				});
 			},
@@ -150,7 +150,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL.replace('[levelId]', selectedLevel)}?${queryString}`
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`
 					]
 				});
 			},
@@ -178,13 +178,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	/**
 	 * Returns the appropriate success message based on action type.
 	 */
-	const getSuccessMessage = ({
-		actionType,
-		unitName
-	}: {
-		actionType: SalaryScaleUnitActionsType;
-		unitName?: string;
-	}): string => {
+	const getSuccessMessage = ({actionType, unitName}: {actionType: ActionsType; unitName: string}): string => {
 		switch (actionType) {
 			case 'create':
 				return t('unit_created_successfully', {unitName});
@@ -206,7 +200,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		item
 	}: {
 		formValue?: ISalaryScaleUnitFormValues;
-		actionType: SalaryScaleUnitActionsType;
+		actionType: ActionsType;
 		item?: ISalaryScaleUnit;
 	}) => {
 		resetErrors();
@@ -240,7 +234,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 			showSuccessToast({
 				message: getSuccessMessage({
 					actionType,
-					unitName: formValue?.unit_name_en
+					unitName: formValue?.unit_name_en || ''
 				})
 			});
 			await revalidateUnitsData();

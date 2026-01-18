@@ -1,7 +1,7 @@
-import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, ITabItem, ITranslations} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {FieldArrayWithId, UseFieldArrayAppend, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
-import {SalaryScaleUnitActionsType} from './salary-scale.types';
+import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
 export interface ISalaryScaleItem {
 	_id: string;
@@ -17,7 +17,7 @@ export interface ISalaryScaleLevel {
 	units: ISalaryScaleUnit[];
 }
 
-export interface ISalaryScaleUnit {
+export interface ISalaryScaleUnit extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
@@ -40,17 +40,8 @@ export interface ICreatedBy {
 	name: string;
 }
 
-export interface ISalaryScaleUnitsModel {
+export interface ISalaryScaleUnitsModel extends IElasticResponse {
 	docs: ISalaryScaleUnit[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage?: number | null;
-	nextPage?: number | null;
 }
 
 export interface ISalaryScaleLevelFormValues {
@@ -68,30 +59,22 @@ export interface ISalaryScaleLevelUpdatePayload {
 	levels: ISalaryScaleLevelInput[];
 	main: boolean;
 }
-
-export interface IUseSalaryScaleStructureReturn {
+export interface ISalaryScaleCounterProps {
+	fields: FieldArrayWithId<ISalaryScaleLevelFormValues, 'levels', 'id'>[];
+	append: UseFieldArrayAppend<ISalaryScaleLevelFormValues, 'levels'>;
+	remove: UseFieldArrayRemove;
+}
+export interface IUseSalaryScaleStructureReturn extends ISalaryScaleCounterProps {
 	salaryScaleLevels: ISalaryScaleLevel[];
 	isLoading: boolean;
 	isSubmitLoading: boolean;
 	error: Error | null;
 	updateSalaryScaleLevels: (data: ISalaryScaleLevelFormValues) => Promise<void>;
 	methods: UseFormReturn<ISalaryScaleLevelFormValues>;
-	stepperSteps: {_id: string; label: string}[];
-	fields: FieldArrayWithId<ISalaryScaleLevelFormValues, 'levels', 'id'>[];
-	append: UseFieldArrayAppend<ISalaryScaleLevelFormValues, 'levels'>;
-	remove: UseFieldArrayRemove;
+	stepperSteps: ITabItem[];
 	disabledSubmitForm: boolean;
 }
-export interface ISalaryScaleCounterProps {
-	fields: FieldArrayWithId<ISalaryScaleLevelFormValues, 'levels', 'id'>[];
-	append: UseFieldArrayAppend<ISalaryScaleLevelFormValues, 'levels'>;
-	remove: UseFieldArrayRemove;
-}
-export interface ISalaryScaleStructureFormProps {
-	isLoading: boolean;
-	isUpdating: boolean;
-	onSubmit: (data: ISalaryScaleLevelFormValues) => Promise<void>;
-}
+
 export interface ISalaryScaleLevelsListProps {
 	fields: FieldArrayWithId<ISalaryScaleLevelFormValues, 'levels', 'id'>[];
 }
@@ -103,12 +86,6 @@ export interface ISalaryScaleUnitFormValues {
 	unit_name_en: string;
 	approvers?: string[];
 	parent?: string;
-}
-
-export interface ITranslationInput {
-	[key: string]: {
-		name: string;
-	};
 }
 
 export interface ISalaryScaleUnitSubmitPayload {
@@ -129,7 +106,7 @@ export interface IUseSalaryScaleUnitsReturn {
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	onSubmit: (params: {
 		formValue?: ISalaryScaleUnitFormValues;
-		actionType: SalaryScaleUnitActionsType;
+		actionType: ActionsType;
 		item?: ISalaryScaleUnit;
 	}) => Promise<void>;
 	unitsRequiredPermissions: {
@@ -159,19 +136,6 @@ export interface ISalaryScaleUnitSubmitModalProps {
 	salaryScaleLevels: ISalaryScaleLevel[];
 }
 
-export interface IAdminUser {
-	_id: string;
-	full_name: string;
-	email: string;
-}
-
-export interface IAdminUsersList {
-	docs: IAdminUser[];
-	totalDocs: number;
-	limit: number;
-	page: number;
-	totalPages: number;
-}
 export interface IUseSalaryScaleUnitFormProps {
 	selectedUnit?: ISalaryScaleUnit | null;
 	opened?: boolean;

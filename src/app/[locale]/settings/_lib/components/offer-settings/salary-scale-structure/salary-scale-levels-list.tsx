@@ -2,10 +2,10 @@
 
 import React, {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
-import {Box, Grid, GridCol, Stack, Text, Title} from '@mantine/core';
+import {Box, Grid, Stack, Text, Title} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {getLevelNameSchema} from '@settings/_lib/utils/salary-scale/salary-scale-schema';
+import {getLevelNameSchema} from '@settings/_lib/utils/offer-settings/salary-scale/salary-scale-schema';
 import {ISalaryScaleLevelsListProps} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 
 /**
@@ -34,11 +34,11 @@ const SalaryScaleLevelsList = ({fields}: ISalaryScaleLevelsListProps): ReactNode
 			</Title>
 			<Grid gutter="md">
 				{fields.map((field, index) => (
-					<GridCol key={field.id} span={{base: 12, sm: 6}}>
+					<Grid.Col key={field.id} span={{base: 12, sm: 6}}>
 						<Box bg="gray.0" p="lg" bdrs="lg">
 							<KbInputsRenderer inputSchema={getLevelNameSchema({t, index})} />
 						</Box>
-					</GridCol>
+					</Grid.Col>
 				))}
 			</Grid>
 		</Stack>

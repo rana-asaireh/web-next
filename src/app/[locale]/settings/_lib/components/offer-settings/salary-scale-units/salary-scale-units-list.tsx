@@ -10,7 +10,7 @@ import {useSalaryScaleUnits} from '@settings/_lib/hooks/offer-settings/use-salar
 import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import SalaryScaleUnitsHeaderActions from './salary-scale-units-header-actions';
 import SalaryScaleUnitSubmitModal from './salary-scale-unit-submit-modal';
-import {SubHeaderChildren} from '@settings/_lib/components/offer-settings/salary-scale-units/sub-header-children';
+import {SalaryScaleUnitsSubHeader} from '@settings/_lib/components/offer-settings/salary-scale-units/salary-scale-units-sub-header';
 import SalaryScaleUnitsListSkeleton from './salary-scale-units-list-skeleton';
 
 /**
@@ -64,7 +64,7 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 					error={error}
 					subHeaderChildren={
 						salaryScaleLevels?.length > 0 && (
-							<SubHeaderChildren
+							<SalaryScaleUnitsSubHeader
 								selectedLevelIndex={selectedLevelIndex}
 								handleEditStructure={handleEditStructure}
 								handleLevelSelect={handleLevelSelect}
@@ -86,7 +86,6 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 								subTitle={`${t('created_on')} ${formatDate({dateString: unit.created_at, locale})}`}
 								item={{
 									...unit,
-									type: 'salary-scale-unit',
 									canDeleted: !unit?.deleted,
 									canRestore: unit?.deleted,
 									canEdit: !unit?.deleted
@@ -101,7 +100,6 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 								}}
 								onClickEditButton={() => handleOpenEditModal({item: unit})}
 								requiredPermissions={unitsRequiredPermissions}
-								titleSchema={{fw: 500}}
 							/>
 						))}
 					</SimpleGrid>

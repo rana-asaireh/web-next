@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
-import {Box, Grid, GridCol, Text} from '@mantine/core';
+import {Box, Grid, Text} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useSalaryScaleUnitForm} from '@settings/_lib/hooks/offer-settings/use-salary-scale-unit-form';
@@ -26,6 +26,7 @@ export const SalaryScaleUnitSubmitModal = ({
 	error,
 	salaryScaleLevels
 }: ISalaryScaleUnitSubmitModalProps): React.ReactElement => {
+	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
 	const {methods, inputSchemas, title, submitLabel} = useSalaryScaleUnitForm({
 		selectedUnit,
 		opened,
@@ -49,17 +50,15 @@ export const SalaryScaleUnitSubmitModal = ({
 				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 					<Grid gutter="md">
 						{inputSchemas.map((schema) => (
-							<GridCol key={schema.name}>
+							<Grid.Col key={schema.name}>
 								<KbInputsRenderer inputSchema={schema} />
-							</GridCol>
+							</Grid.Col>
 						))}
 					</Grid>
-					{(error?.message || error?.errors?.[0]?.error?.message) && (
+					{errorMassage && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-									{error?.message || error?.errors?.[0]?.error?.message}
-								</Text>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{errorMassage}</Text>
 							</KbBlockquoteMessage>
 						</Box>
 					)}
