@@ -19,8 +19,7 @@ const AgencyList = (): React.ReactNode => {
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.set('page', '1');
 	const queryString = params.toString();
-
-	const {agencyList, isLoading, countryOptions, cityOptions} = useAgencyList({
+	const {agencyList, isLoading} = useAgencyList({
 		queryString
 	});
 
@@ -30,7 +29,7 @@ const AgencyList = (): React.ReactNode => {
 		<KbPrimaryListLayout
 			headerSecondaryChildren={<AgencyListHeader queryString={queryString} />}
 			filterSchemaProps={{
-				filterSchema: getAgencyListFilterSchema({t, countryOptions, cityOptions}),
+				filterSchema: getAgencyListFilterSchema({t, agencyList}),
 				apiLink: AGENCY_APIS.GET_ALL
 			}}
 			page={page}

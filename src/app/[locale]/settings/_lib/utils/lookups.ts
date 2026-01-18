@@ -233,12 +233,14 @@ export const buildLookupUrl = ({
 	lookupType,
 	lookupValue,
 	queryString = '',
-	listOrder = 'created_at:desc'
+	listOrder = 'created_at:asc',
+	pageLimit = '10'
 }: {
 	lookupType?: LookupsType;
 	lookupValue?: LookupsValues;
 	queryString?: string;
 	listOrder?: string;
+	pageLimit?: string;
 }): string => {
 	// Base API path
 	const baseLink = SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
@@ -254,7 +256,7 @@ export const buildLookupUrl = ({
 
 	// Add default parameters
 	params.set('sort', listOrder);
-	params.set('limit', '50');
+	params.set('limit', pageLimit);
 	params.set('page', '1');
 
 	// Merge queryString overrides (page=2, filters, etc.)

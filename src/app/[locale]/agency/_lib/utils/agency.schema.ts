@@ -1,11 +1,13 @@
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, IKbOption} from '@bloovo/web-core/ui';
+import {InputSchema, IKbOption, IAggregationBucket} from '@bloovo/web-core/ui';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
-import {LOOKUPS} from '@/app/[locale]/settings/_lib/constants/lookups.constant';
+import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
+import {IAgencyList} from '@agency/_lib/models/agency.interface';
+import {transformAggregationToOptions} from '@core-adapter/_lib/utils/elastic-search';
 
 /**
  * Returns the filter schema for agency list page
@@ -16,19 +18,20 @@ import {LOOKUPS} from '@/app/[locale]/settings/_lib/constants/lookups.constant';
  */
 export const getAgencyListFilterSchema = ({
 	t,
-	countryOptions,
-	cityOptions
+	agencyList
 }: {
 	t: ITranslateFunction;
-	countryOptions: IKbOption[];
-	cityOptions: IKbOption[];
+	agencyList?: IAgencyList;
 }): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'country',
 		multiselect: true,
 		SWRConfig,
-		options: () => countryOptions,
+		options: () =>
+			transformAggregationToOptions(
+				agencyList?.aggregations?.country as {buckets?: IAggregationBucket[]} | undefined
+			),
 		filterConfig: {
 			accordianLabel: 'country',
 			isFilterInput: true
@@ -39,7 +42,10 @@ export const getAgencyListFilterSchema = ({
 		name: 'city',
 		multiselect: true,
 		SWRConfig,
-		options: () => cityOptions,
+		options: () =>
+			transformAggregationToOptions(
+				agencyList?.aggregations?.city as {buckets?: IAggregationBucket[]} | undefined
+			),
 		filterConfig: {
 			accordianLabel: 'city',
 			isFilterInput: true
@@ -108,8 +114,7 @@ export const getAgencyFormSchema = ({
 		dropdownConfig: {
 			api: buildLookupUrl({
 				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
-				lookupValue: LOOKUPS.COUNTRIES,
-				listOrder: 'job_post:asc'
+				lookupValue: LOOKUPS.COUNTRIES
 			})
 		},
 		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
@@ -130,11 +135,9 @@ export const getAgencyFormSchema = ({
 		dropdownConfig: {
 			api: buildLookupUrl({
 				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
-				lookupValue: LOOKUPS.CITIES,
-				listOrder: 'job_post:asc'
+				lookupValue: LOOKUPS.CITIES
 			}),
-			affectingFieldKey: 'country',
-			affectingFieldQueryParamKey: 'country'
+			affectingFieldKey: 'country'
 		},
 		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 			return getLookupOptions({

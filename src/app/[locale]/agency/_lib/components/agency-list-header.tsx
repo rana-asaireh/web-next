@@ -48,7 +48,6 @@ export const AgencyListHeader = ({queryString}: IAgencyListHeaderProps): ReactNo
 				</KbProtected>
 			</Flex>
 
-			{/* Create Agency Modal */}
 			<AgencyFormModal opened={opened} onClose={close} queryString={queryString} />
 		</>
 	);

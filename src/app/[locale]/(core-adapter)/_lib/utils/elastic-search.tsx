@@ -1,5 +1,10 @@
+import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IAggregationBucket, IKbOption} from '@bloovo/web-core/ui';
 import {Text} from '@mantine/core';
+
+export const getElasticSearchDropDownPaginationCallback = ({data}: {data: unknown}): unknown[] => {
+	return (data as IElasticResponse)?.hits?.hits?.map((hit) => hit) || [];
+};
 
 /**
  * Transforms aggregation buckets from API response to dropdown options

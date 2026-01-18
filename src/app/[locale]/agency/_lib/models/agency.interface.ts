@@ -1,5 +1,5 @@
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
-import {IKbListCardItem, IKbOption, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
+import {IKbListCardItem, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 
 /**
@@ -41,14 +41,6 @@ export interface IAgencyList extends IElasticResponse {
 }
 
 /**
- * Agency modal state
- */
-export interface IAgencyModalState {
-	isOpen: boolean;
-	agency?: IAgency;
-}
-
-/**
  * Props for AgencyListItem component
  */
 export interface IAgencyListItemProps {
@@ -69,8 +61,6 @@ export interface IAgencyListHeaderProps {
 export interface IUseAgencyListReturn {
 	agencyList: IAgencyList | undefined;
 	isLoading: boolean;
-	countryOptions: IKbOption[];
-	cityOptions: IKbOption[];
 }
 
 /**

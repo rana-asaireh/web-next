@@ -27,8 +27,7 @@ export const useAgencyFormModal = ({
 	onClose
 }: IUseAgencyFormModalProps): IUseAgencyFormModalReturn => {
 	const t = useTranslations('agency');
-	const {settings} = useWebsiteSettings();
-	const {default_values} = settings || {};
+	const {settings: {default_values} = {}} = useWebsiteSettings();
 	const {job_post_country_of_residence = {_id: ''}} = default_values || {};
 	const locale = useLocale();
 	const isEditMode = !!agency?._id;
