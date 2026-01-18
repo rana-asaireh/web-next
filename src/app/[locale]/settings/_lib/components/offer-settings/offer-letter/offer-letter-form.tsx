@@ -19,9 +19,10 @@ import {IOfferLetterFormValues} from '@settings/_lib/models/offer-letter.interfa
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal-wrapper';
 import {useDisclosure} from '@mantine/hooks';
-import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {getLevelsFormSchema} from '@settings/_lib/utils/offer-settings/salary-scale-level-schema';
+import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {
@@ -33,32 +34,42 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		goBack,
 		error,
 		title,
-		createUpdatePermissions
-	} = useOfferLetterForm({
-		id
-	});
+		createUpdatePermissions,
+		salaryScaleData
+	} = useOfferLetterForm({id});
+
 	const t = useTranslations('offer_letter');
-	const mainOfferLetterInputsSchema = getOfferLetterFormSchema({t});
-	const nameInputSchema = mainOfferLetterInputsSchema[0];
-	const contentInputSchema = mainOfferLetterInputsSchema[1];
-	const methods = useZodForm<IOfferLetterFormValues>({inputSchema: mainOfferLetterInputsSchema});
+
+	const mainSchema = getOfferLetterFormSchema({t});
+	const levelSchemas = getLevelsFormSchema({t, salaryScaleData, previousValues: []});
+	const inputSchema = [...mainSchema, ...levelSchemas];
+
+	const methods = useZodForm<IOfferLetterFormValues>({
+		inputSchema,
+		validateDependencyFields: true
+	});
+
 	const [isPreviewModalContentOpened, {open: openPreviewModalContent, close: closePreviewModalContent}] =
 		useDisclosure(false);
 
 	useEffect(() => {
-		if (selectedDoc && id) {
-			const defaultValues = {
+		if (selectedDoc && id && salaryScaleData) {
+			// Build salary_scale_units object: {L1: "id1", L2: "id2", L3: "id3"}
+			const salaryScaleUnitsObj: Record<string, string> = {};
+			selectedDoc.salary_scale_units?.forEach((unit) => {
+				if (unit.level?.name) {
+					salaryScaleUnitsObj[unit.level.name] = unit._id;
+				}
+			});
+			methods.reset({
 				name: selectedDoc.name,
 				content: selectedDoc.content,
-				...Object.fromEntries(selectedDoc.salary_scale_units.map((unit) => [unit.level.name, unit._id]))
-			};
-			methods.reset(defaultValues);
+				salary_scale_units: salaryScaleUnitsObj
+			});
 		}
 
-		return () => {
-			methods.reset({});
-		};
-	}, [selectedDoc, id]);
+		return () => methods.reset({});
+	}, [selectedDoc, id, salaryScaleData]);
 
 	return (
 		<>
@@ -67,8 +78,8 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm" verticalSpacing="lg">
-							<KbInputsRenderer inputSchema={nameInputSchema} />
-							<Flex gap={'md'} direction={'column'}>
+							<KbInputsRenderer inputSchema={mainSchema[0]} />
+							<Flex gap="md" direction="column">
 								<Typography>{t('list_of_variables')}</Typography>
 								<ScrollArea h="150px" type="auto" dir="horizontal" scrollbarSize="7px">
 									<Flex direction="row" wrap="wrap" gap="sm">
@@ -90,9 +101,9 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 							</Flex>
 							<Divider />
 							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								<SalaryScaleLevels />
+								<SalaryScaleLevels salaryScaleData={salaryScaleData} />
 							</SimpleGrid>
-							<KbInputsRenderer inputSchema={contentInputSchema} />
+							<KbInputsRenderer inputSchema={mainSchema[1]} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />

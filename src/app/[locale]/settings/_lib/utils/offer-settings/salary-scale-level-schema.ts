@@ -1,7 +1,7 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
-import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
+import {ISalaryScaleItem, ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 const mapUnitToOption = ({name, _id}: {name: string; _id: string}): IKbOption => ({
@@ -9,46 +9,54 @@ const mapUnitToOption = ({name, _id}: {name: string; _id: string}): IKbOption =>
 	value: _id,
 	id: _id
 });
+
+const filterUnitsByParent = (
+	units: ISalaryScaleUnit[],
+	previousValues: (string | null | undefined)[]
+): ISalaryScaleUnit[] => {
+	// First level has no parent filter - show all units
+	if (previousValues.length === 0) return units;
+
+	// Get all valid (non-null/undefined/empty) previous selected values
+	const validPreviousValues = previousValues.filter(
+		(value): value is string => value !== null && value !== undefined && value !== ''
+	);
+
+	// If no valid previous values, return all units (or empty based on your needs)
+	if (validPreviousValues.length === 0) return units;
+
+	// Filter units where parent matches any of the previously selected values
+	// or units that have no parent (they are root-level items available to all)
+	return units.filter((unit) => !unit.parent || validPreviousValues.includes(unit.parent));
+};
+
 export const getLevelsFormSchema = ({
 	t,
-	scale,
-	disabled,
-	watchedValues,
-	isFirstField
+	salaryScaleData,
+	previousValues
 }: {
 	t: ITranslateFunction;
-	scale: ISalaryScaleItem;
-	locale: string;
-	disabled: boolean;
-	watchedValues: string[];
-	isFirstField?: boolean;
-}): InputSchema => {
-	const units = scale.units ?? [];
-	const options = (): IKbOption[] => {
-		if (isFirstField) {
-			return units.map(mapUnitToOption);
-		}
-		if (!watchedValues.length) {
-			return [];
-		}
+	salaryScaleData?: ISalaryScaleItem[];
+	previousValues?: (string | null | undefined)[];
+}): InputSchema[] => {
+	if (!salaryScaleData?.length) return [];
 
-		return units
-			.filter(
-				(unit): unit is typeof unit & {parent: string} => !!unit.parent && watchedValues.includes(unit.parent)
-			)
-			.map(mapUnitToOption);
-	};
+	return salaryScaleData.map((item, index) => {
+		// Pass all previous values up to this index for filtering
+		const prevValues = index === 0 ? [] : previousValues?.slice(0, index) || [];
+		const filteredUnits = filterUnitsByParent(item.units, prevValues);
 
-	return {
-		inputType: INPUT_TYPE.DROPDOWN,
-		name: scale.name,
-		label: scale.name,
-		placeholder: t('select'),
-		SWRConfig,
-		columnsSpan: 12,
-		searchable: true,
-		isDebounced: false,
-		options,
-		disabled
-	};
+		return {
+			inputType: INPUT_TYPE.DROPDOWN,
+			name: `salary_scale_units.${item.name}`, // salary_scale_units.L1, salary_scale_units.L2
+			label: item.name,
+			placeholder: t('select'),
+			SWRConfig,
+			columnsSpan: 6,
+			searchable: true,
+			isDebounced: false,
+			clearable: true,
+			options: () => filteredUnits.map(mapUnitToOption)
+		} as InputSchema;
+	});
 };

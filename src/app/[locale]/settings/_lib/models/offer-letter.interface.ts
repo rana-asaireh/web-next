@@ -50,7 +50,7 @@ export interface IOffersLetterFormReturn {
 export interface IOfferLetterFormValues {
 	name: string;
 	content: string;
-	[key: string]: string;
+	[key: string]: string | Record<string, string>;
 }
 export interface ISalaryScaleItem {
 	name: string;

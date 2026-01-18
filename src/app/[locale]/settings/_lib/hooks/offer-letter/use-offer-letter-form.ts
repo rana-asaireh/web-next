@@ -29,16 +29,20 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 	if (!params.get('status')) params.append('status', 'active');
 	const queryString = params.toString();
 	const t = useTranslations('offer_letter');
+
 	const {data: variables} = useKbFetch<string[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_VARIABLES
 	});
+
 	const {data: offerLetterVariables} = useKbFetch<IVariablesItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTER_VARIABLES_TYPE
 	});
+
 	const {data: selectedDoc} = useKbFetch<IOffersLetterItem>({
 		url: OFFER_API_LINKS.OFFER_LETTER_GET_BY_ID({id}),
 		shouldHitApi: isUpdateMode
 	});
+
 	const {data: salaryScaleData} = useKbFetch<ISalaryScaleItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
@@ -67,27 +71,29 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 	const onSubmit = async (values: IOfferLetterFormValues) => {
 		resetErrors();
 		setSubmitIsLoading(true);
+
 		try {
-			const {name, content} = values;
-			const salaryScaleUnits = salaryScaleData?.map((item) => values?.[item.name]).filter(Boolean) || [];
-			const actions = routingDocumentActions({id});
-			const actionType = isUpdateMode ? 'update' : 'create';
-			const payload = {
+			const {name, content, salary_scale_units} = values;
+
+			// salary_scale_units is {L1: "id1", L2: "id2", L3: "id3"}
+			// Transform to ["id1", "id2", "id3"] using salaryScaleData order
+			const unitsArray = Object.values(salary_scale_units || {}).filter(Boolean) as string[];
+
+			const payload: IOfferLetterPayload = {
 				name,
-				content
-			} as IOfferLetterPayload;
-			if (salaryScaleUnits?.length > 0) {
-				payload.salary_scale_units = salaryScaleUnits;
-			}
-			await actions[actionType]({...payload});
+				content,
+				salary_scale_units: unitsArray
+			};
+
+			const actions = routingDocumentActions({id});
+			await actions[isUpdateMode ? 'update' : 'create'](payload);
+
 			showSuccessToast({
 				message: t(isUpdateMode ? 'doc_updated_successfully' : 'doc_created_successfully')
 			});
-			router.push(
-				getRouteWithLocale({
-					route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST
-				})
-			);
+
+			router.push(getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST}));
+
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [`${OFFER_API_LINKS.OFFER_LETTERS_LIST}${queryString}`],
 				revalidate: true
