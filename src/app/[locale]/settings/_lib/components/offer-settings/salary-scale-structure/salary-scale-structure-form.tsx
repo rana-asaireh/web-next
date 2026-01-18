@@ -5,7 +5,7 @@ import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {Box, Flex, Stack, Text} from '@mantine/core';
 import {IconPlus} from '@tabler/icons-react';
-import {KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import SalaryScaleCounter from './salary-scale-counter';
 import SalaryScaleLevelsList from './salary-scale-levels-list';
@@ -18,7 +18,6 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const SalaryScaleStructureForm = (): ReactNode => {
@@ -47,7 +46,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 					<form onSubmit={methods.handleSubmit(updateSalaryScaleLevels, handleFormErrors)}>
 						<Stack gap="sm">
 							<Flex w={'100%'}>
-								<KbStepperTabs tabsList={stepperSteps} size="lg" disabled={true} />
+								<KbWorkflowStepper tabsList={stepperSteps} disabled={true} />
 							</Flex>
 							<Flex
 								justify="space-between"
