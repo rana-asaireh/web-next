@@ -4,10 +4,13 @@ import {useTranslations} from 'next-intl';
 import {useAdminUsersListCardActions} from '@users/_lib/hooks/admin-users-list/use-admin-users-list-card-actions';
 import SubmitAdminUserModal from '@users/_lib/components/admin-users-list/submit-admin-user-modal/submit-admin-user-modal';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 
 const UsersListCardActions = ({user}: {user: IAdminUserData & {deleted?: boolean}}): ReactNode => {
 	const t = useTranslations('users_list');
-	const {requiredPermissions, handleUserListAction, isEditModalOpen, closeEditModal, handleClickDeleteOrRestore} = useAdminUsersListCardActions({user});
+	const {userLightData} = useCurrentUser();
+	const {requiredPermissions, handleUserListAction, isEditModalOpen, closeEditModal, handleClickDeleteOrRestore} =
+		useAdminUsersListCardActions({user});
 
 	return (
 		<>
@@ -15,7 +18,7 @@ const UsersListCardActions = ({user}: {user: IAdminUserData & {deleted?: boolean
 				requiredPermissions={requiredPermissions}
 				item={{
 					...user,
-					canDeleted: !user?.deleted,
+					canDeleted: !user?.deleted && userLightData?.email !== user.email,
 					canRestore: user?.deleted
 				}}
 				itemTitle={user.full_name}
@@ -23,7 +26,9 @@ const UsersListCardActions = ({user}: {user: IAdminUserData & {deleted?: boolean
 				onClickDeleteButton={({actionType}) => handleClickDeleteOrRestore({actionType})}
 				onClickEditButton={() => handleUserListAction({actionType: 'edit'})}
 			/>
-			{isEditModalOpen && <SubmitAdminUserModal opened={isEditModalOpen} onClose={closeEditModal} userId={user._id} />}
+			{isEditModalOpen && (
+				<SubmitAdminUserModal opened={isEditModalOpen} onClose={closeEditModal} userId={user._id} />
+			)}
 		</>
 	);
 };
