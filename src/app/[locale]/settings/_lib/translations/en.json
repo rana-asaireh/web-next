@@ -1442,7 +1442,8 @@
 		"offer_requisition": "Offer Requisition",
 		"offer_requisition_success": "Offer requisition has been updated successfully"
 	},
-	"survey_builder": {
+	
+	"survey_builder":{
 		"create_new": "Create New",
 		"name": "Name",
 		"created_on": "Created On",

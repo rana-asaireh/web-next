@@ -5,7 +5,6 @@ import {
 	ADMIN_SETTINGS_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	EVALUATION_FORM_ROUTES,
-	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
@@ -444,8 +443,8 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('surveys_themes'),
-					route: SURVEY_BUILDER_ROUTES.THEME,
-					routesToActivate: [SURVEY_BUILDER_ROUTES.THEME],
+					route: getRouteWithLocale({route: SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST}),
+					routesToActivate: [SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderThemePage()
 				}
 			]
