@@ -1,6 +1,6 @@
 'use client';
 
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {Container, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import AddJob from '../_lib/components/submit-job/add-job';
