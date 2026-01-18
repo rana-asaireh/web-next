@@ -24,8 +24,7 @@ const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps):
 				item={{
 					...org,
 					canDeleted: !deleted,
-					canRestore: deleted,
-					type: 'Organization'
+					canRestore: deleted
 				}}
 				t={getModalTranslations as ITranslateFunction}
 				onClickDeleteButton={({actionType, item: _item}) => handleOrgStructureAction({actionType})}

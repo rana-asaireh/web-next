@@ -1,7 +1,7 @@
 import {useRouter} from 'next/navigation';
 import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {TranslationValues, useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {downloadFile, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useOrgStructureActions = (): IUseOrgStructureActions => {
@@ -24,9 +25,32 @@ export const useOrgStructureActions = (): IUseOrgStructureActions => {
 		router.push(getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE}));
 	};
 
+	const onClickDownloadTemplateButton = async () => {
+		const {file_key} = await kbFetch<{file_key: string}>(ORG_STRUCTURE_API_LINKS.DOWNLOAD_ORG_STRUCTURE_TEMPLATE);
+		if (file_key) {
+			const fileUrl = (FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key);
+			await downloadFile({
+				fileUrl,
+				fileName: 'org-structure-template.xlsx'
+			});
+		}
+	};
+
+	const onClickDownloadTemplateButton = async () => {
+		const {file_key} = await kbFetch<{file_key: string}>(ORG_STRUCTURE_API_LINKS.DOWNLOAD_ORG_STRUCTURE_TEMPLATE);
+		if (file_key) {
+			const fileUrl = (FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key);
+			await downloadFile({
+				fileUrl,
+				fileName: 'org-structure-template.xlsx'
+			});
+		}
+	};
+
 	return {
 		onClickEdit,
-		onClickAddButton
+		onClickAddButton,
+		onClickDownloadTemplateButton
 	};
 };
 

@@ -7,9 +7,9 @@ import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import OrgStructureItemActions from './org-structure-item-actions';
 import {useTranslations} from 'next-intl';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
-import {KbStepperTabs} from '@core-adapter/_lib/components/kb-stepper-tabs/kb-stepper-tabs';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {IconBuilding} from '@tabler/icons-react';
+import {KbWorkflowStepper} from '@bloovo/web-core/ui';
 
 const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
@@ -45,7 +45,7 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 					</Flex>
 				)}
 
-				<KbStepperTabs tabsList={formatOrgStructureLevels({levels: organization?.levels, t})} />
+				<KbWorkflowStepper tabsList={formatOrgStructureLevels({levels: organization?.levels, t})} disabled />
 			</Flex>
 		</KbListPrimaryCard>
 	);
