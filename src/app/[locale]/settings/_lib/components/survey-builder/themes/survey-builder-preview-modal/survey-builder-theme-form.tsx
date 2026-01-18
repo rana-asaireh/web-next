@@ -17,15 +17,16 @@ const categories = generatePreviewLayoutCategories();
 export const SurveyBuilderThemeForm = ({methods, themeContent}: ISurveyBuilderThemeFormProps): React.ReactElement => {
 	return (
 		<FormProvider {...methods}>
-			<Box className="standard-evaluation-form">
-				{themeContent && <KbSafeCSS css={themeContent} />}
-				<FeedBackForm
-					categories={categories as ISurveyCategoryWithCriteria[]}
-					markingCriteria={markingCriteria as IMarkingCriteria[]}
-					title={''}
-					isPreviewMode={true}
-				/>
-			</Box>
+			<form>
+				<Box className="standard-evaluation-form">
+					{themeContent && <KbSafeCSS css={themeContent} />}
+					<FeedBackForm
+						categories={categories as ISurveyCategoryWithCriteria[]}
+						markingCriteria={markingCriteria as IMarkingCriteria[]}
+						isPreviewMode={true}
+					/>
+				</Box>
+			</form>
 		</FormProvider>
 	);
 };
