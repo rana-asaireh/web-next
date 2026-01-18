@@ -69,7 +69,6 @@ const SurveyBuilderThemesCard = ({
 				opened={isPreviewModalOpen}
 				onClose={closePreviewModal}
 				themeContent={surveyBuilderTheme.content}
-				isRadio={surveyBuilderTheme?.is_radio}
 			/>
 		</>
 	);
