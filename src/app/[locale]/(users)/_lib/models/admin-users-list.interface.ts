@@ -168,7 +168,7 @@ export interface IUseUserModalConfigReturn {
 	delegationSchema: InputSchema;
 	delegationFormSchema: InputSchema[];
 	delegationRolesKey: string;
-	isDelegated: boolean;
+	isDelegated: () => boolean;
 	isHiringManagerSelected: (roles: string[] | string | undefined) => boolean;
 	isInternalCandidate: boolean;
 	isLoadingUserData: boolean;

@@ -9,7 +9,11 @@ import {useHiringManagerRole} from '@users/_lib/hooks/admin-users-list/use-hirin
 import {useEditAdminUserFormInitializer} from '@users/_lib/hooks/admin-users-list/use-edit-admin-user-form-initializer';
 import {useHiringManagerToggleGuard} from '@users/_lib/hooks/admin-users-list/use-hiring-manager-toggle-guard';
 import {IUseUserModal, IUseUserModalConfigReturn} from '@users/_lib/models/admin-users-list.interface';
-import {getAdminUsersDelegationToggleSchema, getAdminUsersHiringManagerConfigSchema, getAdminUserModalBaseSchema} from '@users/_lib/utils/admin-users-list-settings-schema';
+import {
+	getAdminUsersDelegationToggleSchema,
+	getAdminUsersHiringManagerConfigSchema,
+	getAdminUserModalBaseSchema
+} from '@users/_lib/utils/admin-users-list-settings-schema';
 
 /**
  * Configures the admin user modal for create/edit operations.
@@ -33,7 +37,10 @@ export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalC
 
 	// Retrieves the current user data to check site manager permissions
 	const {userFullData} = useCurrentUser();
-	const isSiteManager = useMemo(() => (userFullData ? isSiteManagerUtil({user: userFullData}) : false), [userFullData]);
+	const isSiteManager = useMemo(
+		() => (userFullData ? isSiteManagerUtil({user: userFullData}) : false),
+		[userFullData]
+	);
 
 	// Initializes form methods and delegation-related schema configuration
 	const {methods, delegationFormSchema, delegationRolesKey} = useAdminUserSubmitModalForm();
@@ -98,6 +105,8 @@ export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalC
 	const createSuccessMessage = t('user_created_successfully');
 	const updateSuccessMessage = t('user_updated_successfully');
 
+	const isDelegated = () => !!methods.getValues('is_delegated');
+
 	return {
 		methods,
 		baseSchema,
@@ -105,7 +114,7 @@ export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalC
 		delegationSchema,
 		delegationFormSchema,
 		delegationRolesKey,
-		isDelegated: !!methods.getValues('is_delegated'),
+		isDelegated: () => isDelegated(),
 		isHiringManagerSelected,
 		isInternalCandidate,
 		isLoadingUserData,
