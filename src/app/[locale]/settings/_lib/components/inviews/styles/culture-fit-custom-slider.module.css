@@ -1,0 +1,18 @@
+.container {
+  overflow: visible;
+  cursor: pointer;
+}
+
+.cut {
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.marker {
+  transform: translateX(-50%);
+}
+
+.arrow {
+  position: relative;
+  top: 5px;
+}
