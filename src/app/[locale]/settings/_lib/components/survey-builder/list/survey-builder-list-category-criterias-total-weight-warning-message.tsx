@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {useFormContext, useWatch} from 'react-hook-form';
-import {useSurveyBuilderListFormValidation} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-form-validation';
+import {useSurveyBuilderListFormValidation} from '@settings/_lib/hooks/survey-builder/use-survey-builder-list-form-validation';
 import {Text} from '@mantine/core';
 
 const SurveyBuilderListCategoryCriteriasTotalWeightWarningMessage = ({

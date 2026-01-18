@@ -3,11 +3,11 @@
 import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {useSurveyBuilderList} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list';
+import {useSurveyBuilderList} from '@settings/_lib/hooks/survey-builder/use-survey-builder-list';
 import {SurveyBuilderListCard} from './survey-builder-list-card';
 import {SurveyBuilderListHeader} from './survey-builder-list-header';
 import {ISurvey} from '@settings/_lib/models/survey-builder.interface';
-import {useSurveyBuilderListActions} from '@settings/_lib/hooks/survey-builder-list/use-survey-builder-list-actions';
+import {useSurveyBuilderListActions} from '@settings/_lib/hooks/survey-builder/use-survey-builder-list-actions';
 import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
 
 export const SurveyBuilderList = (): React.ReactElement => {

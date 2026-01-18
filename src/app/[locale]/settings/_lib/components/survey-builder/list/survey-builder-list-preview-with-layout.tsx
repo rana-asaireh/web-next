@@ -4,7 +4,7 @@ import {KbDynamicHtml} from '@bloovo/web-core/ui';
 import {ISurveyBuilderListPreviewWithLayoutProps} from '@settings/_lib/models/survey-builder.interface';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
-import {FeedBackForm} from '../feedback-form/feedback-form';
+import {FeedBackForm} from '../../feedback-form/feedback-form';
 
 /**
  * Renders survey preview within a layout template.

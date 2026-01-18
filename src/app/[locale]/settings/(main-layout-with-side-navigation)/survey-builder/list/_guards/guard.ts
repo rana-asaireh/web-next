@@ -1,6 +1,6 @@
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IUserData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.survey-builder.permissions';
+import {SETTINGS_SURVEY_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.survey-builder.permissions';
 
 /**
  * Checks if the user is allowed to access survey builder list page based on path and user type and permission.

@@ -55,16 +55,16 @@ export const useSurveyBuilderData = (id?: string): IUseSurveyBuilderDataReturn =
 	// format survey data to include selectedCategories and updated categories with correct ids (from merged list)
 	const formattedSurveyData = surveyData
 		? {
-			...surveyData,
-			selectedCategories,
-			categories: surveyData.categories.map((category) => {
-				const matchedCategory = categories.find(
-					(cat) => normalizeCategoryName(cat.name) === normalizeCategoryName(category.name)
-				);
+				...surveyData,
+				selectedCategories,
+				categories: surveyData.categories.map((category) => {
+					const matchedCategory = categories.find(
+						(cat) => normalizeCategoryName(cat.name) === normalizeCategoryName(category.name)
+					);
 
-				return {...category, _id: matchedCategory?._id ?? category._id};
-			})
-		}
+					return {...category, _id: matchedCategory?._id ?? category._id};
+				})
+			}
 		: ({} as ISurvey);
 
 	const isLoading = isLoadingMainCategories || isLoadingSurveyData;

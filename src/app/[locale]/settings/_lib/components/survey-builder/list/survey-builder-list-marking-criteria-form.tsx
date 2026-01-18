@@ -2,7 +2,7 @@ import {ActionIcon, Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React, {memo} from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getSurveyBuilderMarkingCriteriaSchema} from '../../utils/survey-builder-list.schema';
+import {getSurveyBuilderMarkingCriteriaSchema} from '../../../utils/survey-builder-list.schema';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconTrash} from '@tabler/icons-react';
 import {useDisclosure} from '@mantine/hooks';
