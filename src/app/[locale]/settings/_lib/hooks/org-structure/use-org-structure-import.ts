@@ -4,7 +4,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
-import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/org-structure.schema';
+import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {
 	IOrgImportUnit,
 	IOrgStructureBulkImportFormData,

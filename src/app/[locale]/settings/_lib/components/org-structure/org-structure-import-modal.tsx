@@ -7,7 +7,7 @@ import {Box, SimpleGrid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useOrgStructureImport} from '@settings/_lib/hooks/org-structure/use-org-structure-import';
-import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/org-structure.schema';
+import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
