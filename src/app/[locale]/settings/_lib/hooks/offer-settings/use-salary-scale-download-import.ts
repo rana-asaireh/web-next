@@ -72,9 +72,7 @@ export const useSalaryScaleDownloadImport = (): {
 			const cellValue = getExcelCellTextValue({cell: values[index + 2]}) || '';
 			const mapping = isRTL ? HEADER_ARABIC_MAPPING[header] : HEADER_MAPPING[header];
 			if (!mapping) {
-				setErrors(
-					new Error('Invalid file. Please upload a file that matches the required format and try again')
-				);
+				setErrors(new Error(t('invalid_file')));
 
 				return;
 			}

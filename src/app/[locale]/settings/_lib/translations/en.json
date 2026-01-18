@@ -1560,6 +1560,7 @@
       "salary_scale_structure": "Salary Scale Structure",
       "import_successful": "Salary scale structure imported successfully",
       "import_failed": "Salary scale structure import failed",
-      "upload_salary_scale_structure": "Upload Salary Scale"
+      "upload_salary_scale_structure": "Upload Salary Scale",
+		"invalid_file": "Invalid file. Please upload a file that matches the required format and try again."
 	}
 }

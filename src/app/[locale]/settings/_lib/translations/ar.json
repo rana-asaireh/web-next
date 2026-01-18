@@ -1566,7 +1566,7 @@
       "salary_scale_structure": "هيكل سلم الرواتب",
       "import_successful": "تم استيراد هيكل سلم الرواتب بنجاح",
       "import_failed": "فشل استيراد هيكل سلم الرواتب",
-      "upload_salary_scale_structure": "رفع هيكل سلم الرواتب"
-
+      "upload_salary_scale_structure": "رفع هيكل سلم الرواتب",
+		"invalid_file": "الملف غير صالح. يرجى رفع ملف يتوافق مع التنسيق المطلوب والمحاولة مرة أخرى.",
 	}
 }
