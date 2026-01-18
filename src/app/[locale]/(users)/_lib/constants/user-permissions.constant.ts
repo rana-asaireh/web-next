@@ -11,6 +11,7 @@ export const USER_PERMISSIONS = {
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
 	ADMINS_DELETE: 'admins_delete',
+	ADMINS_EXPORT: 'admins_export',
 	ROLES_LIST: 'roles_list',
 	ROLES_DELETE: 'roles_delete',
 	ROLES_CREATE: 'roles_create',
