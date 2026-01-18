@@ -102,7 +102,7 @@ export interface IUseSalaryScaleUnitsReturn {
 	selectedLevelIndex: number;
 	isSubmitting: boolean;
 	error: Errors | null;
-	stepperSteps: {_id: string; label: string}[];
+	stepperSteps: ITabItem[];
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	onSubmit: (params: {
 		formValue?: ISalaryScaleUnitFormValues;

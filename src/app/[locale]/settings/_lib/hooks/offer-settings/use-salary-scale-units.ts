@@ -20,6 +20,7 @@ import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useSalaryScaleStructure} from '@settings/_lib/hooks/offer-settings/use-salary-scale-structure';
+import {ITabItem} from '@bloovo/web-core/ui';
 
 /**
  * Custom hook for managing salary scale units.
@@ -39,13 +40,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const [isModalOpened, {open: setIsModalOpen, close: setIsModalClose}] = useDisclosure(false);
 	const [selectedUnit, setSelectedUnit] = useState<ISalaryScaleUnit | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [stepperSteps, setStepperSteps] = useState<
-		{
-			_id: string;
-			label: string;
-			subLabel: string;
-		}[]
-	>([]);
+	const [stepperSteps, setStepperSteps] = useState<ITabItem[]>([]);
 	const [selectedLevel, setSelectedLevel] = useState<string>('');
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
 	const {setErrors, error, resetErrors} = useError();
