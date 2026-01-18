@@ -26,8 +26,8 @@ export const DownloadImportModal = ({
 	const tCore = useTranslations('core');
 	const onSubmit = async (values: FieldValues) => {
 		await importHandler(values);
-		closeModal();
-		methods.reset({});
+		// closeModal();
+		// methods.reset({});
 	};
 
 	return (

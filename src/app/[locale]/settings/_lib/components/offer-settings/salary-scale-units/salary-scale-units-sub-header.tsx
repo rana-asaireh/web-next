@@ -1,5 +1,5 @@
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {ITabItem, KbButton, KbCardActionButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
+import {IkbWorkflowTabItem, KbButton, KbCardActionButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconPencilMinus, IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -16,7 +16,7 @@ export const SalaryScaleUnitsSubHeader = ({
 	selectedLevelIndex,
 	handleOpenCreateModal
 }: {
-	stepperSteps: ITabItem[];
+	stepperSteps: IkbWorkflowTabItem[];
 	selectedLevelId: string;
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	selectedLevelIndex: number;

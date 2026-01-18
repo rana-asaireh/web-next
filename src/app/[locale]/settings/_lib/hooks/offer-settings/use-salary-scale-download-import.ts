@@ -6,13 +6,24 @@ import {getArrayBufferFromInput, getExcelCellTextValue} from '@core-adapter/_lib
 import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useDirection} from '@mantine/core';
 
 const HEADER_MAPPING: Record<string, {key: string; isTranslation?: boolean}> = {
+	'Salary Scale Level': {key: 'Salary Scale Level'},
 	'unit name (english)': {key: 'en', isTranslation: true},
 	'unit name (arabic)': {key: 'ar', isTranslation: true},
 	'parent unit': {key: 'parent'},
 	'approvers / optional': {key: 'approvers'}
 };
+
+const HEADER_ARABIC_MAPPING: Record<string, {key: string; isTranslation?: boolean}> = {
+	'سلم الرواتب': {key: 'سلم الرواتب'},
+	'اسم الوحدة (إنجليزي)': {key: 'en', isTranslation: true},
+	'اسم الوحدة (عربي)': {key: 'ar', isTranslation: true},
+	'اصل الوحدة': {key: 'parent'},
+	'الموافقون / اختياري': {key: 'approvers'}
+};
+
 export const useSalaryScaleDownloadImport = (): {
 	downloadTemplate: () => Promise<void>;
 	startDownload: boolean;
@@ -22,6 +33,8 @@ export const useSalaryScaleDownloadImport = (): {
 	resetErrors: () => void;
 } => {
 	const {setErrors, resetErrors, error} = useError();
+	const {dir} = useDirection();
+	const isRTL = dir === 'rtl';
 	const t = useTranslations('salary_scale_structure');
 
 	const [startDownload, setStartDownload] = useState(false);
@@ -47,7 +60,7 @@ export const useSalaryScaleDownloadImport = (): {
 	};
 
 	const extractHeaders = (values: unknown[]): string[] => {
-		return values.slice(2).map((cell) => getExcelCellTextValue({cell})?.toLowerCase() || '');
+		return values.slice(2).map((cell) => getExcelCellTextValue({cell})?.toLowerCase?.() || '');
 	};
 
 	const buildRowData = (values: unknown[], headers: string[]): Record<string, unknown> => {
@@ -57,14 +70,18 @@ export const useSalaryScaleDownloadImport = (): {
 		headers.forEach((header, index) => {
 			if (!header) return;
 			const cellValue = getExcelCellTextValue({cell: values[index + 2]}) || '';
-			const mapping = HEADER_MAPPING[header];
+			const mapping = isRTL ? HEADER_ARABIC_MAPPING[header] : HEADER_MAPPING[header];
+			if (!mapping) {
+				setErrors(
+					new Error('Invalid file. Please upload a file that matches the required format and try again')
+				);
 
+				return;
+			}
 			if (mapping?.isTranslation) {
 				translations[mapping.key] = cellValue;
-			} else if (mapping) {
-				otherFields[mapping.key] = cellValue;
 			} else {
-				otherFields[header] = cellValue;
+				otherFields[mapping.key] = cellValue;
 			}
 		});
 

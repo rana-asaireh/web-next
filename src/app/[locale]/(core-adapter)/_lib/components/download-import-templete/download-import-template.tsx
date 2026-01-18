@@ -1,6 +1,7 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import {Flex} from '@mantine/core';
-import {IconArrowBarToDown, IconArrowBarUp} from '@tabler/icons-react';
+import {IconDownload, IconFileDownload} from '@tabler/icons-react';
+
 import {DownloadImportModal} from '@core-adapter/_lib/components/download-import-templete/download-import-modal';
 import {useDisclosure} from '@mantine/hooks';
 import {IDownloadImportTemplateProps} from '@core-adapter/_lib/model/download-import-template.interface';
@@ -26,10 +27,10 @@ export const DownloadImportTemplate = ({
 					schema={{
 						label: downloadLabel,
 						fullWidth: false,
-						leftSection: <IconArrowBarToDown />,
 						size: 'lg',
 						loading: startDownload,
-						disabled: startDownload
+						disabled: startDownload,
+						rightSection: <IconFileDownload size={20} stroke={2} />
 					}}
 					onClick={onClickDownload}
 				/>
@@ -37,7 +38,7 @@ export const DownloadImportTemplate = ({
 					schema={{
 						label: importLabel,
 						fullWidth: false,
-						leftSection: <IconArrowBarUp />,
+						rightSection: <IconDownload size={20} stroke={2} />,
 						size: 'lg'
 					}}
 					onClick={() => {

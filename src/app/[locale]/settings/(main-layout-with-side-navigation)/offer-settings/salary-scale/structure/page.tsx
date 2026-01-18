@@ -18,6 +18,7 @@ import {useSalaryScaleDownloadImport} from '@settings/_lib/hooks/offer-settings/
 const SalaryScaleStructure = (): ReactNode => {
 	const t = useTranslations('salary_scale_structure');
 	const inputSchema = getSalaryScaleStructureSchema({t});
+
 	const {downloadTemplate, startDownload, importHandler, startImport, error, resetErrors} =
 		useSalaryScaleDownloadImport();
 

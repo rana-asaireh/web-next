@@ -34,7 +34,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 		remove,
 		append,
 		error,
-		disabledSubmitForm
+		isSubmitFormDisabled
 	} = useSalaryScaleStructure();
 
 	return (
@@ -45,9 +45,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(updateSalaryScaleLevels, handleFormErrors)}>
 						<Stack gap="sm">
-							<Flex w={'100%'}>
-								<KbWorkflowStepper tabsList={stepperSteps} disabled={true} />
-							</Flex>
+							<KbWorkflowStepper tabsList={stepperSteps} disabled={true} />
 							<Flex
 								justify="space-between"
 								wrap="wrap"
@@ -88,7 +86,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 												label: t('update'),
 												type: 'submit',
 												loading: isSubmitLoading,
-												disabled: disabledSubmitForm,
+												disabled: isSubmitFormDisabled,
 												size: 'lg'
 											}}
 										/>
