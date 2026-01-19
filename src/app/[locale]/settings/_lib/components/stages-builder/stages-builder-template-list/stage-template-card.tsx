@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {useTranslations, useLocale} from 'next-intl';
-import {IconHierarchy} from '@tabler/icons-react';
+import {IconSitemap} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
@@ -49,7 +49,7 @@ export const StageTemplateCard = ({
 					translations: stage.translations || {}
 				} as Parameters<typeof KbListSecondaryCard>[0]['item']
 			}
-			icon={<IconHierarchy />}
+			icon={<IconSitemap />}
 			title={name}
 			subTitle={formattedCreatedOn}
 			requiredPermissions={{

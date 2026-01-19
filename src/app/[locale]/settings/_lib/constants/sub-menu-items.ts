@@ -311,10 +311,15 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('stages_builder'),
-			route: getRouteWithLocale({
-				route: STAGES_BUILDER_ROUTES.STAGES_BUILDER
-			}),
-			routesToActivate: [STAGES_BUILDER_ROUTES.STAGES_BUILDER],
+			route: (() => {
+				const route = STAGES_BUILDER_ROUTES.STAGES_BUILDER(websiteSettings);
+
+				return route.startsWith('/admin') ? route : getRouteWithLocale({route});
+			})(),
+			routesToActivate: [
+				STAGES_BUILDER_ROUTES.STAGES_BUILDER_Template_List,
+				STAGES_BUILDER_ROUTES.STAGES_BUILDER_List
+			],
 			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({
 				user
 			})

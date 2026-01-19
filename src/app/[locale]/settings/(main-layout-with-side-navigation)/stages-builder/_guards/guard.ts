@@ -10,7 +10,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
  * @returns {boolean} - Returns true if the user is allowed to access stages builder settings.
  */
 
-export const isAllowedToAccessStagesBuilderList = ({user}: {user: IUserFullData}): boolean => {
+export const isAllowedToAccessStagesBuilder = ({user}: {user: IUserFullData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
 	const {isVisible} = SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({user}) || {};
