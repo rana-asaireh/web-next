@@ -2,13 +2,12 @@ import React from 'react';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {isNullable} from '@bloovo/web-core/utils';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {getLevelsFormSchema} from '@settings/_lib/utils/offer-settings/salary-scale-level-schema';
 
 export const SalaryScaleLevels = ({salaryScaleData}: {salaryScaleData?: ISalaryScaleItem[]}): React.ReactElement => {
-	const t = useTranslations();
-	const {setValue, getValues, control} = useFormContext();
+	const t = useTranslations('core');
+	const {setValue, control} = useFormContext();
 
 	// Get field names first (without filtering)
 	const fieldNames = salaryScaleData?.map((item) => `salary_scale_units.${item.name}`) || [];
@@ -18,8 +17,7 @@ export const SalaryScaleLevels = ({salaryScaleData}: {salaryScaleData?: ISalaryS
 	const levelSchemas = getLevelsFormSchema({t, salaryScaleData, previousValues: watchedValues});
 
 	const resetDependentFields = (inputName: string, schemaIndex: number) => {
-		const value = getValues(inputName);
-		if (isNullable({value}) && levelSchemas[schemaIndex + 1]) {
+		if (levelSchemas[schemaIndex + 1]) {
 			for (let i = schemaIndex + 1; i < levelSchemas.length; i++) {
 				setValue(levelSchemas[i].name, null);
 			}
