@@ -28,7 +28,7 @@ import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
  *
  * @returns {IUseSalaryScaleUnitsReturn} Object containing salary scale units data and operations.
  */
-export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
+export const useSalaryScaleUnitsActions = (): IUseSalaryScaleUnitsReturn => {
 	const t = useTranslations('salary_scale_structure');
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -78,7 +78,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		if (salaryScaleLevels && salaryScaleLevels?.length > 0) {
 			const salaryScaleLevelsData =
 				salaryScaleLevels?.map(({_id, name}) => ({
-					subLabel: name || 'Level',
+					subLabel: name,
 					_id: _id,
 					label: t('level')
 				})) || [];

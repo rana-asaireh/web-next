@@ -6,7 +6,7 @@ import {SimpleGrid} from '@mantine/core';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import {useSalaryScaleUnits} from '@settings/_lib/hooks/offer-settings/use-salary-scale-units';
+import {useSalaryScaleUnitsActions} from '@settings/_lib/hooks/offer-settings/use-salary-scale-units-actions';
 import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import SalaryScaleUnitsHeaderActions from './salary-scale-units-header-actions';
 import SalaryScaleUnitSubmitModal from './salary-scale-unit-submit-modal';
@@ -42,7 +42,7 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 		selectedUnit,
 		isLoadingLevels,
 		revalidateDataURL
-	} = useSalaryScaleUnits();
+	} = useSalaryScaleUnitsActions();
 
 	const {docs: unitsList, totalDocs, page, totalPages: pages} = units || {};
 

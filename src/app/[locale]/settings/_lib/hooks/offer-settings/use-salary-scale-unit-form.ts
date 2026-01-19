@@ -28,7 +28,8 @@ export const useSalaryScaleUnitForm = ({
 		level: '',
 		unit_name_ar: '',
 		unit_name_en: '',
-		approvers: []
+		approvers: [],
+		parent: ''
 	};
 
 	const inputSchemas = getSalaryScaleUnitFormSchema({t, selectedParentUnit, selectedLevelIndex});
@@ -39,6 +40,7 @@ export const useSalaryScaleUnitForm = ({
 		const levelIndex = Number(salaryScaleLevels.findIndex(({_id}) => _id === selectedLevel));
 		setSelectedParentUnit(salaryScaleLevels[levelIndex - 1]);
 		setSelectedLevelIndex(levelIndex);
+		methods.setValue('parent', '');
 	};
 
 	const setSelectedUnitFormValues = () => {
