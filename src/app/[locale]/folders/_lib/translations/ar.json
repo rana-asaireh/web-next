@@ -1,6 +1,7 @@
 {
   "folders": {
     "create_new": "إنشاء جديد",
+    "create_new_folder": "إنشاء مجلد جديد",
     "folder": "المجلد",
     "folder_name": "اسم المجلد",
     "enter": "أدخل",

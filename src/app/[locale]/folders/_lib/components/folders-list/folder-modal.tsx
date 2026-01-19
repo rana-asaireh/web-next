@@ -20,7 +20,7 @@ export const FolderModal = ({
 }: IFolderModalProps): React.ReactElement => {
 	const t = useTranslations('folders');
 	const isEditMode = !!folder?._id;
-	const {isLoading, submitFolder} = useFolderActions();
+	const {isLoadingSubmitFolder, submitFolder} = useFolderActions();
 	const inputSchema = getFolderInputSchema({t});
 	const methods = useZodForm<IFolderFormValues>({
 		inputSchema: [inputSchema],
@@ -31,12 +31,12 @@ export const FolderModal = ({
 	const {handleSubmit, reset} = methods;
 
 	useEffect(() => {
-		if (isOpen) {
+		if (isOpen && isEditMode) {
 			reset({
 				name: folder?.name ?? ''
 			});
 		}
-	}, [isOpen, folder, reset]);
+	}, [isOpen, isEditMode, folder, reset]);
 	const onSubmit = async (values: IFolderFormValues) => {
 		await submitFolder({
 			actionType: isEditMode ? 'update' : 'create',
@@ -44,9 +44,6 @@ export const FolderModal = ({
 				...values,
 				_id: folder?._id
 			},
-			message: isEditMode
-				? t('folder_updated_successfully', values?.name ? {name: String(values.name)} : {})
-				: t('folder_added_successfully', values?.name ? {name: String(values.name)} : {}),
 			closeModal: onClose,
 			resetForm: reset,
 			folder
@@ -60,7 +57,7 @@ export const FolderModal = ({
 			opened={isOpen}
 			onCloseModal={onClose}
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
-			isModalFooterDisabled={isLoading}
+			isModalFooterDisabled={isLoadingSubmitFolder}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>

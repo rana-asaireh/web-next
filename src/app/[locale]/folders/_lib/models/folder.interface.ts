@@ -40,14 +40,19 @@ export interface IFolderFormValues {
 export interface ISubmitFolderArgs {
 	actionType: keyof FormActionHandlers;
 	payload: FieldValues;
-	message: string;
 	closeModal?: () => void;
 	resetForm?: () => void;
 	folder?: IFolder;
 }
 
 export interface IUseFolderActionsReturn {
-	isLoading: boolean;
+	isLoadingSubmitFolder: boolean;
 	submitFolder: (args: ISubmitFolderArgs) => Promise<void>;
 	folderActions: ({id}: {id?: string}) => FormActionHandlers;
+	isOpen: boolean;
+	selectedFolder: IFolder | undefined;
+	handleCloseModal: () => void;
+	handleCreateClick: () => void;
+	handleClickEdit: (folder: IFolder) => void;
+	handleClickDeleteOrRestore: (folder: IFolder, actionType: 'delete' | 'restore') => Promise<void>;
 }

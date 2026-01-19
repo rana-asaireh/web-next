@@ -14,12 +14,11 @@ import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
-import {useFolderCardActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 import FolderIcon from '@folders/_lib/components/folders-list/folder-icon';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
-	const {handleClickEdit, handleClickDeleteOrRestore, isOpen, selectedFolder, handleCloseModal} =
-		useFolderCardActions({folder});
+	const {handleClickEdit, handleClickDeleteOrRestore, isOpen, selectedFolder, handleCloseModal} = useFolderActions();
 	const t = useTranslations('folders');
 	const locale = useLocale() as Locale;
 	const {name = '', created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
@@ -31,44 +30,43 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 			<KbListPrimaryCard>
 				<Flex direction="column" gap="xs">
 					<Flex justify="space-between" align="flex-start">
-						<Box c="var(--mantine-color-primary-5)">
+						<Box c="primary">
 							<FolderIcon />
 						</Box>
-						<Flex gap={4}>
-							<KbListSecondaryCardActions
-								requiredPermissions={{
-									add: [],
-									edit: FOLDERS_PERMISSIONS.canUpdateFolder().requiredPermissions!,
-									deleteRestore: FOLDERS_PERMISSIONS.canDeleteFolder().requiredPermissions!
-								}}
-								item={{
-									...folder,
-									type: folder.type || 'folder',
-									translations: folder.translations || {},
-									canDeleted: !deleted,
-									canRestore: deleted
-								}}
-								itemTitle={name}
-								t={t}
-								onClickEditButton={() => handleClickEdit()}
-								onClickDeleteButton={({actionType}) =>
-									handleClickDeleteOrRestore(actionType as 'delete' | 'restore')
-								}
-								actionsModalSchema={{
-									type: 'danger',
-									closeLabel: t('close'),
-									submitLabel: t('submit')
-								}}
-							/>
-						</Flex>
+						<KbListSecondaryCardActions
+							requiredPermissions={{
+								add: [],
+								edit: FOLDERS_PERMISSIONS.canUpdateFolder().requiredPermissions!,
+								deleteRestore: FOLDERS_PERMISSIONS.canDeleteFolder().requiredPermissions!
+							}}
+							item={{
+								...folder,
+								canDeleted: !deleted,
+								canRestore: deleted
+							}}
+							itemTitle={name}
+							t={t}
+							onClickEditButton={() => handleClickEdit(folder)}
+							onClickDeleteButton={({actionType}) =>
+								handleClickDeleteOrRestore(folder, actionType as 'delete' | 'restore')
+							}
+							actionsModalSchema={{
+								closeLabel: t('close'),
+								submitLabel: t('submit')
+							}}
+						/>
 					</Flex>
-					<KbLink href={FOLDER_ROUTES.FOLDER_DETAILS(_id, 'active_complete')} underline="hover">
-						<KbTruncatedText tooltipText={name} textSchema={{fw: 600, maw: 'fit-content'}}>
+					<KbLink
+						href={FOLDER_ROUTES.FOLDER_DETAILS(_id, 'active_complete')}
+						underline="hover"
+						styleProps={{c: 'misc.6'}}
+					>
+						<KbTruncatedText tooltipText={name} textSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}>
 							{name}
 						</KbTruncatedText>
 					</KbLink>
 					<CardSection inheritPadding={false}>
-						<Divider color="gray.3" mb="sm" mt="sm" />
+						<Divider my="sm" />
 					</CardSection>
 					{(created_by?.full_name || created_at) && (
 						<>

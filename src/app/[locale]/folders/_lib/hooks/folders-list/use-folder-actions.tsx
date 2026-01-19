@@ -13,9 +13,15 @@ import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {IUseFolderActionsReturn, ISubmitFolderArgs, IFolder} from '@folders/_lib/models/folder.interface';
 
 export const useFolderActions = (): IUseFolderActionsReturn => {
-	const [isLoading, setIsLoading] = useState(false);
+	const [isLoadingSubmitFolder, setIsLoadingSubmitFolder] = useState(false);
 	const {setErrors} = useError();
-	const folderActions = ({id, message}: {id?: string; message?: string}): FormActionHandlers => {
+	const t = useTranslations('folders');
+
+	// Modal state management (shared for create and edit)
+	const [isOpen, {open, close}] = useDisclosure(false);
+	const [selectedFolder, setSelectedFolder] = useState<IFolder | undefined>(undefined);
+
+	const folderActions = ({id}: {id?: string}): FormActionHandlers => {
 		const handleDeleteOrRestore = async (restore: boolean, payload: FieldValues): Promise<void> => {
 			await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, restore), {
 				method: 'DELETE',
@@ -33,22 +39,24 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 					method: 'POST',
 					payload: actionPayload
 				});
-				if (message) {
-					showSuccessToast({
-						message
-					});
-				}
+				showSuccessToast({
+					message: t(
+						'folder_added_successfully',
+						actionPayload?.name ? {name: String(actionPayload.name)} : {}
+					)
+				});
 			},
 			update: async (actionPayload: FieldValues) => {
 				await kbFetch(FOLDERS_APIS.UPDATE_FOLDERS(id!), {
 					method: 'PUT',
 					payload: actionPayload
 				});
-				if (message) {
-					showSuccessToast({
-						message
-					});
-				}
+				showSuccessToast({
+					message: t(
+						'folder_updated_successfully',
+						actionPayload?.name ? {name: String(actionPayload.name)} : {}
+					)
+				});
 			},
 			delete: async ({...payload}: FieldValues) => {
 				await handleDeleteOrRestore(false, payload);
@@ -58,67 +66,37 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 			}
 		};
 	};
-	const submitFolder = async ({
-		actionType,
-		payload,
-		message,
-		closeModal,
-		resetForm,
-		folder: _folder
-	}: ISubmitFolderArgs): Promise<void> => {
-		if (isLoading) {
-			return;
-		}
-		setIsLoading(true);
+	const submitFolder = async ({actionType, payload, closeModal, resetForm}: ISubmitFolderArgs): Promise<void> => {
+		setIsLoadingSubmitFolder(true);
 		try {
-			const actions = folderActions({id: payload._id, message});
+			const actions = folderActions({id: payload._id});
 			await actions[actionType](payload);
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
 				revalidate: true
 			});
-			if (resetForm) {
-				resetForm();
-			}
+			resetForm?.();
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);
 		} finally {
-			setIsLoading(false);
+			setIsLoadingSubmitFolder(false);
 		}
 	};
 
-	return {
-		isLoading,
-		submitFolder,
-		folderActions
+	// Create actions
+	const handleCreateClick = (): void => {
+		setSelectedFolder(undefined);
+		open();
 	};
-};
 
-export const useFolderCardActions = ({
-	folder
-}: {
-	folder: IFolder;
-}): {
-	handleClickEdit: () => void;
-	handleClickDeleteOrRestore: (actionType: 'delete' | 'restore') => Promise<void>;
-	isOpen: boolean;
-	selectedFolder: IFolder | undefined;
-	handleCloseModal: () => void;
-} => {
-	const t = useTranslations('folders');
-	const {folderActions} = useFolderActions();
-	const [opened, {open, close}] = useDisclosure(false);
-	const [selectedFolder, setSelectedFolder] = useState<IFolder | undefined>(undefined);
-	const handleClickEdit = (): void => {
+	// Edit/Delete actions
+	const handleClickEdit = (folder: IFolder): void => {
 		setSelectedFolder(folder);
 		open();
 	};
-	const handleCloseModal = (): void => {
-		close();
-		setSelectedFolder(undefined);
-	};
-	const handleClickDeleteOrRestore = async (actionType: 'delete' | 'restore'): Promise<void> => {
+
+	const handleClickDeleteOrRestore = async (folder: IFolder, actionType: 'delete' | 'restore'): Promise<void> => {
 		const actions = folderActions({id: folder._id});
 		await actions[actionType]({});
 		const successMessageKey =
@@ -128,36 +106,20 @@ export const useFolderCardActions = ({
 		});
 	};
 
-	return {
-		handleClickEdit,
-		handleClickDeleteOrRestore,
-		isOpen: opened,
-		selectedFolder,
-		handleCloseModal
-	};
-};
-
-export const useFolderCreateActions = (): {
-	handleCreateClick: () => void;
-	isOpen: boolean;
-	selectedFolder: IFolder | undefined;
-	handleCloseModal: () => void;
-} => {
-	const [opened, {open, close}] = useDisclosure(false);
-	const [selectedFolder, setSelectedFolder] = useState<IFolder | undefined>(undefined);
-	const handleCreateClick = (): void => {
-		setSelectedFolder(undefined);
-		open();
-	};
 	const handleCloseModal = (): void => {
 		close();
 		setSelectedFolder(undefined);
 	};
 
 	return {
-		handleCreateClick,
-		isOpen: opened,
+		isLoadingSubmitFolder,
+		submitFolder,
+		folderActions,
+		isOpen,
 		selectedFolder,
-		handleCloseModal
+		handleCloseModal,
+		handleCreateClick,
+		handleClickEdit,
+		handleClickDeleteOrRestore
 	};
 };
