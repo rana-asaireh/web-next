@@ -10,7 +10,7 @@ import {
 	IUseSalaryScaleStructureReturn
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {useFieldArray, useForm, useWatch} from 'react-hook-form';
-import {IkbWorkflowTabItem} from '@bloovo/web-core/ui';
+import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
@@ -48,7 +48,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 				levels: data.levels.map((level, index) => ({
 					name: level.name,
 					order: index + 1,
-					id: salaryScaleLevels?.find((existingLevel) => existingLevel.order === index + 1)?._id
+					id: level.id
 				})),
 				main: false
 			};
@@ -92,7 +92,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 	}, [salaryScaleLevels, methods]);
 
 	// Generate stepper steps from fields - use levels for name values
-	const stepperSteps: IkbWorkflowTabItem[] = fields?.map((field) => ({
+	const stepperSteps: IkbWorkflowStepItem[] = fields?.map((field) => ({
 		_id: field?.id,
 		label: t('level'),
 		subLabel: field?.name ?? ''

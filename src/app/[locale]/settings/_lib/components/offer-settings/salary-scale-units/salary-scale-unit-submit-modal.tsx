@@ -27,7 +27,7 @@ export const SalaryScaleUnitSubmitModal = ({
 	salaryScaleLevels
 }: ISalaryScaleUnitSubmitModalProps): React.ReactElement => {
 	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
-	const {methods, inputSchemas, title, submitLabel} = useSalaryScaleUnitForm({
+	const {methods, inputSchemas, title, submitLabel, showParentUnitsList} = useSalaryScaleUnitForm({
 		selectedUnit,
 		opened,
 		salaryScaleLevels
@@ -51,7 +51,12 @@ export const SalaryScaleUnitSubmitModal = ({
 					<Grid gutter="md">
 						{inputSchemas.map((schema) => (
 							<Grid.Col key={schema.name}>
-								<KbInputsRenderer inputSchema={schema} />
+								<KbInputsRenderer
+									inputSchema={schema}
+									onInputChange={({inputName}) => {
+										if (inputName === 'level') showParentUnitsList();
+									}}
+								/>
 							</Grid.Col>
 						))}
 					</Grid>

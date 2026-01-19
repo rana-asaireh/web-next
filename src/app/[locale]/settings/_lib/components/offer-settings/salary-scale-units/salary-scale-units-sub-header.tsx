@@ -1,5 +1,5 @@
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {IkbWorkflowTabItem, KbButton, KbCardActionButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
+import {IkbWorkflowStepItem, KbButton, KbCardActionButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconPencilMinus, IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -16,7 +16,7 @@ export const SalaryScaleUnitsSubHeader = ({
 	selectedLevelIndex,
 	handleOpenCreateModal
 }: {
-	stepperSteps: IkbWorkflowTabItem[];
+	stepperSteps: IkbWorkflowStepItem[];
 	selectedLevelId: string;
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	selectedLevelIndex: number;
@@ -38,9 +38,9 @@ export const SalaryScaleUnitsSubHeader = ({
 			>
 				<Box w={isMediumScreen ? '100%' : '90%'}>
 					<KbWorkflowStepper
-						tabsList={stepperSteps}
+						stepsList={stepperSteps}
 						onClick={handleLevelSelect}
-						activeBackgroundColor="var(--mantine-color-primary-filled)"
+						activeStepBackground="var(--mantine-color-primary-filled)"
 						activeStep={selectedLevelId}
 					/>
 				</Box>
@@ -65,7 +65,7 @@ export const SalaryScaleUnitsSubHeader = ({
 				)}
 			</Flex>
 			<Flex justify="space-between" align="center">
-				<Text fw={500} fz="md">
+				<Text fw={500} fz="md" c="misc.4">
 					{t('list_of_level', {index: selectedLevelIndex + 1})}
 				</Text>
 				<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateSalaryScaleUnits()}>
