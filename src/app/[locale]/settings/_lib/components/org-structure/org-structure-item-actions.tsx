@@ -2,21 +2,20 @@
 
 import {ReactNode} from 'react';
 import {Flex} from '@mantine/core';
-import {KbListSecondaryCardActions} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IOrgStructureItemActionsProps} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {
-	useOrgStructureActions,
+	useOrgStructureHeaderButtonsActions,
 	useOrgStructureItemActions
 } from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
 import {useTranslations} from 'next-intl';
+import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
 const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
-	const {hasPermission, isAllowedUserTypeToPerformAction, handleOrgStructureAction, getModalTranslations} =
-		useOrgStructureItemActions({org});
-	const {onClickEdit, requiredPermissions} = useOrgStructureActions();
+	const {handleOrgStructureAction, getModalTranslations, requiredPermissions} = useOrgStructureItemActions({org});
+	const {onClickEdit} = useOrgStructureHeaderButtonsActions();
 
 	return (
 		<Flex justify="center" mt="md">
@@ -25,15 +24,11 @@ const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps):
 				item={{
 					...org,
 					canDeleted: !deleted,
-					canRestore: deleted,
-					type: 'Organization'
+					canRestore: deleted
 				}}
-				allowedUserTypes={[]}
 				t={getModalTranslations as ITranslateFunction}
 				onClickDeleteButton={({actionType, item: _item}) => handleOrgStructureAction({actionType})}
 				onClickEditButton={({item: _item}) => onClickEdit(org)}
-				hasPermission={hasPermission}
-				isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 				actionsModalSchema={{
 					footer: (props) => (
 						<KbModalFooter

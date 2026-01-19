@@ -12,19 +12,12 @@ import {KbListPrimaryMiniInfoCardsWrapper} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import Link from 'next/link';
 
-const JobCardFooter = ({
-	index,
-	queryString
-}: {
-	index: number;
-	queryString?: string;
-}): React.ReactNode => {
+const JobCardFooter = ({index, queryString}: {index: number; queryString?: string}): React.ReactNode => {
 	const t = useTranslations('jobs');
 	const {data} = useKbFetch<IJobsList>({
 		url: `${JOBS_API_LINKS.JOBS_LIST}${queryString}`
 	});
-	const {jobInformation, views, applicantsCount, closedVacanciesCount, _id} =
-		data?.docs?.[index] || {};
+	const {jobInformation, views, applicantsCount, closedVacanciesCount, _id} = data?.docs?.[index] || {};
 	const miniInfoCards = getJobMiniInfoCards({
 		t,
 		numberOfVacancies: jobInformation?.numberOfVacancies,
@@ -37,8 +30,7 @@ const JobCardFooter = ({
 		closedVacanciesCount,
 		jobId: _id || ''
 	});
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
 		<SimpleGrid cols={{sm: 2, lg: 4, xl: 5}} spacing="sm">
@@ -46,9 +38,7 @@ const JobCardFooter = ({
 				t={t}
 				miniInfoCards={miniInfoCards}
 				hasPermission={hasPermission}
-				isAllowedUserTypeToPerformAction={
-					isAllowedUserTypeToPerformAction
-				}
+				isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}
 				allowedUserTypes={[USER_TYPE.ADMIN]}
 				component={Link}
 			/>

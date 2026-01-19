@@ -1,5 +1,5 @@
-import {ITranslation, ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations, IKbTab} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
@@ -9,7 +9,6 @@ export interface IOrganizationItemProps {
 	activeStep?: string;
 	allowClick?: boolean;
 	clickableUntil?: number;
-	showHeader?: boolean;
 	onStepChange?: (stepIndex: number) => void;
 }
 
@@ -17,13 +16,11 @@ export interface IOrgStructureResponse extends IElasticResponse {
 	docs: IOrgStructure[];
 }
 
-export interface IOrgStructure {
+export interface IOrgStructure extends IKbListCardItem {
 	_id: string;
-	name: string;
 	deleted: boolean;
 	levels: IOrgLevel[];
 	logo: IOrgLogo;
-	translations: ITranslation;
 }
 
 export interface IOrgLevel {
@@ -40,20 +37,58 @@ export interface IOrgStructureItemActionsProps {
 }
 
 export interface IOrgStructureActionsHookReturn {
-	hasPermission: ({requiredPermissions}: {requiredPermissions: string[]}) => boolean;
-	isAllowedUserTypeToPerformAction: ({userTypes}: {userTypes: string[]}) => boolean;
-	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
-}
-
-export interface IUseOrgStructureActions {
 	requiredPermissions: {
 		add: string[];
 		edit: string[];
 		deleteRestore: string[];
 	};
+	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
+}
+
+export interface IUseOrgStructureActions {
 	onClickEdit: (org: IOrgStructure) => void;
 	onClickAddButton: () => void;
+	onClickDownloadTemplateButton: () => void;
+	onClickDownloadImportButton?: () => void;
+}
+
+export interface IOrgStructureBulkImportFormData {
+	org_name: {
+		name: string;
+		name_ar: string;
+	};
+	file: File | Blob;
+}
+
+export interface IExcelRow {
+	[key: number]: string | number | undefined;
+}
+
+export interface IOrgImportUnit {
+	name: string;
+	translation: {
+		EN: string;
+		AR: string;
+	};
+}
+
+export interface IOrgStructureBulkImportPayload {
+	org_name: {
+		name: string;
+		translation: {
+			EN: string;
+			AR: string;
+		};
+	};
+	rows: (string[] | IOrgImportUnit[])[];
+}
+
+export interface IUseOrgStructureImport {
+	isSubmitting: boolean;
+	methods: UseFormReturn<IOrgStructureBulkImportFormData>;
+	error: Errors | null;
+	onSubmit: (values: IOrgStructureBulkImportFormData) => Promise<void>;
 }
 
 export interface IOrgStructureFormData {
@@ -70,13 +105,10 @@ export interface IOrgStructurePayload {
 	levels: {name: string; order: number}[];
 	logo: {logo: string; translations: {EN: string}};
 	main: boolean;
-	translations: {
-		AR: {name: string};
-		EN: {name: string};
-	};
+	translations: ITranslations;
 }
 
-export interface IUseOrgStructureSubmittion {
+export interface IUseOrgStructureSubmission {
 	t: ITranslateFunction;
 	methods: UseFormReturn<IOrgStructureFormData>;
 	levelsCount: number;
@@ -86,7 +118,7 @@ export interface IUseOrgStructureSubmittion {
 	activeStep: string | number;
 	isLoading: boolean;
 	error: Error | null;
-	tabs: {label: string; value: string}[];
+	languages: IKbTab[];
 	nameEnSchema: InputSchema;
 	nameArSchema: InputSchema;
 	logoSchema: InputSchema;

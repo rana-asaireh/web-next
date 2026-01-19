@@ -2,34 +2,34 @@ import {useState, useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {useFieldArray, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {IKbTab} from '@bloovo/web-core/ui';
 import {
 	getOrgStructureNameEnSchema,
 	getOrgStructureNameArSchema,
 	getOrgStructureLogoSchema,
 	getOrgStructureCounterSchema
-} from '@settings/_lib/utils/org-structure-schema';
+} from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
-import {LANGUAGES_TABS} from '@settings/_lib/constants/constants';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	IOrgStructureFormData,
 	IOrgStructurePayload,
-	IUseOrgStructureSubmittion
+	IUseOrgStructureSubmission
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 
-export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
+export const useOrgStructureSubmission = (): IUseOrgStructureSubmission => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
-	const {defaultLanguage} = useLanguages();
+	const {languages, defaultLanguage} = useLanguages();
 	const {error, setErrors, resetErrors} = useError();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
-	const [activeTab, setActiveTab] = useState<string>('en');
+	const [activeTab, setActiveTab] = useState<string>('EN');
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
 
@@ -69,14 +69,12 @@ export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 
 	const synchronizeLevels = ({targetCount}: {targetCount: number}) => {
 		const currentLength = fields.length;
-		if (targetCount > currentLength) {
-			for (let i = currentLength; i < targetCount; i++) {
-				append({name_en: '', name_ar: ''});
-			}
-		} else if (targetCount < currentLength) {
-			for (let i = currentLength - 1; i >= targetCount; i--) {
-				remove(i);
-			}
+		const diff = targetCount - currentLength;
+
+		if (diff > 0) {
+			append({name_en: '', name_ar: ''});
+		} else if (diff < 0) {
+			remove(currentLength - 1);
 		}
 	};
 
@@ -86,23 +84,18 @@ export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 
 	const handleLevelsCountChange = ({type}: {type: 'increment' | 'decrement'}) => {
 		const current = levelsCount || 0;
-		let next = current;
-		if (type === 'increment') next = current + 1;
-		if (type === 'decrement' && current > 1) next = current - 1;
-
-		if (next !== current) {
-			setValue('orgLevelsCounter', next);
-		}
+		const next = type === 'increment' ? current + 1 : current - 1;
+		setValue('orgLevelsCounter', next);
 	};
 
 	const generateOrgStructurePayload = ({data}: {data: IOrgStructureFormData}): IOrgStructurePayload => {
-		const rootName = defaultLangAbbr === 'ar' ? data.name_ar : data.name;
+		const rootName = defaultLangAbbr === 'AR' ? data.name_ar : data.name;
 
 		return {
 			name: rootName,
 			orgLevelsCounter: data.orgLevelsCounter,
 			levels: data.levels.map((level, index) => ({
-				name: defaultLangAbbr === 'ar' ? level.name_ar : level.name_en,
+				name: defaultLangAbbr === 'AR' ? level.name_ar : level.name_en,
 				order: index + 1
 			})),
 			logo: {
@@ -133,7 +126,6 @@ export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 					});
 
 					showSuccessToast({
-						t,
 						message: t('new_org_structure_form_added_successfully')
 					});
 
@@ -161,6 +153,13 @@ export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 		await actions.create();
 	};
 
+	const getLanguageTabs = (): IKbTab[] => {
+		return languages.map((lang) => ({
+			label: lang.native_name,
+			value: lang.abbreviation
+		}));
+	};
+
 	return {
 		t,
 		methods,
@@ -171,7 +170,7 @@ export const useOrgStructureSubmittion = (): IUseOrgStructureSubmittion => {
 		activeStep,
 		isLoading,
 		error,
-		tabs: LANGUAGES_TABS,
+		languages: getLanguageTabs(),
 		nameEnSchema,
 		nameArSchema,
 		logoSchema,

@@ -1,12 +1,12 @@
 'use client';
 
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {Stack, Flex, Divider, Card, Box} from '@mantine/core';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {KbInputsRenderer, KbCounter, KbButton} from '@bloovo/web-core/ui';
-import {useOrgStructureSubmittion} from '@settings/_lib/hooks/org-structure/use-org-structure-submittion';
+import {useOrgStructureSubmission} from '@settings/_lib/hooks/org-structure/use-org-structure-submission';
 import OrgStructureStepper from './org-structure-stepper';
-import OrgStructureLevelList from './org-structure-level-list';
+import OrgStructureLevelsList from './org-structure-levels-list';
 import {SimpleGrid, InputLabel} from '@mantine/core';
 import {FormProvider, Controller} from 'react-hook-form';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -21,7 +21,7 @@ const OrgStructureForm = (): ReactNode => {
 		activeTab,
 		fields,
 		levels,
-		tabs,
+		languages,
 		nameEnSchema,
 		nameArSchema,
 		logoSchema,
@@ -29,7 +29,8 @@ const OrgStructureForm = (): ReactNode => {
 		handleLevelsCountChange,
 		setActiveTab,
 		onSubmit
-	} = useOrgStructureSubmittion();
+	} = useOrgStructureSubmission();
+	const englishActiveTab = activeTab === 'EN';
 
 	return (
 		<Card radius="md" px={0}>
@@ -39,7 +40,7 @@ const OrgStructureForm = (): ReactNode => {
 				</Box>
 				<Divider />
 				<Box px="md" mb="-1rem">
-					<KbTabs tabs={tabs} activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
+					<KbTabs tabs={languages} activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
 				</Box>
 
 				<FormProvider {...methods}>
@@ -50,13 +51,13 @@ const OrgStructureForm = (): ReactNode => {
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
-								{activeTab === 'en' ? (
+								{englishActiveTab ? (
 									<KbInputsRenderer inputSchema={nameEnSchema} key="name" />
 								) : (
 									<KbInputsRenderer inputSchema={nameArSchema} key="name_ar" />
 								)}
 
-								{activeTab === 'en' && (
+								{englishActiveTab && (
 									<Stack gap="0">
 										<InputLabel fw="normal" required>
 											{t('number_of_levels')}
@@ -78,16 +79,16 @@ const OrgStructureForm = (): ReactNode => {
 								)}
 							</SimpleGrid>
 
-							{fields.length > 0 && activeTab === 'en' && (
-								<OrgStructureLevelList fields={fields} activeTab={activeTab} />
+							{fields.length > 0 && englishActiveTab && (
+								<OrgStructureLevelsList fields={fields} activeTab={activeTab} />
 							)}
 
-							<Flex justify="flex-end" p="md">
-								<KbProtected
-									requiredPermissions={
-										SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
-									}
-								>
+							<KbProtected
+								requiredPermissions={
+									SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
+								}
+							>
+								<Flex justify="flex-end" p="md">
 									<KbFormButtonWrapper>
 										<KbButton
 											schema={{
@@ -97,8 +98,8 @@ const OrgStructureForm = (): ReactNode => {
 											}}
 										/>
 									</KbFormButtonWrapper>
-								</KbProtected>
-							</Flex>
+								</Flex>
+							</KbProtected>
 						</Stack>
 					</form>
 				</FormProvider>

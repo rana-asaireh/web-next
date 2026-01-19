@@ -17,7 +17,7 @@ const OrgStructureList = (): ReactNode => {
 			isLoading={isLoading}
 			totalDocs={orgStructures?.docs?.length}
 			page={orgStructures?.page}
-			pages={orgStructures?.pages}
+			pages={orgStructures?.totalPages}
 			numberOfCards={30}
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{

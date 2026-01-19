@@ -3,6 +3,39 @@ import {INPUT_TYPE, FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY} from '@bloovo/web-cor
 import {InputSchema} from '@bloovo/web-core/ui';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
+import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {MIME_TYPES} from '@mantine/dropzone';
+
+export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'org_name.name',
+			label: t('org_name_en'),
+			placeholder: t('enter'),
+			validations: [{rule: 'required'}]
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'org_name.name_ar',
+			label: t('org_name_ar'),
+			placeholder: t('enter')
+		},
+		{
+			inputType: INPUT_TYPE.FILE_UPLOAD,
+			name: 'file',
+			fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
+			fileInputType: FILE_INPUT_TYPE.DROPZONE,
+			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
+			accept: [MIME_TYPES.xlsx, MIME_TYPES.xls],
+			validations: [{rule: 'required'}],
+			dropzoneProps: {
+				maxSize: 10,
+				deleteOnSubmit: true
+			}
+		}
+	];
+};
 
 export const getOrgStructureNameEnSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
@@ -60,7 +93,7 @@ export const getOrgStructureLevelSchema = ({
 	index: number;
 	lang: string;
 }): InputSchema => {
-	const isEnglish = lang === 'en';
+	const isEnglish = lang === 'EN';
 	const nameField = isEnglish ? 'name_en' : 'name_ar';
 
 	return {

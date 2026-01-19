@@ -232,6 +232,21 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
+export const SALARY_SCALE_API_LINKS = {
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	UPDATE_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_SCALE_UNITS_BY_LEVEL: ({levelId}: {levelId: string}): string => `/salary-scale-levels/${levelId}/units`,
+	GET_SALARY_SCALE_UNITS: '/salary-scale-units',
+	DELETE_SALARY_SCALE_UNITS: (unitId: string, restore: boolean): string =>
+		`/salary-scale-units/${unitId}?_restore=${restore}`,
+	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
+	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`
+};
+
+export const ADMINS_API_LINKS = {
+	GET_ADMINS_LIST: '/admins'
+};
+
 export const OFFER_API_LINKS = {
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
@@ -255,5 +270,7 @@ export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
 		`/org-structures/${id}?_restore=${restore}`,
-	CREATE_ORG_STRUCTURE: '/org-structures'
+	CREATE_ORG_STRUCTURE: '/org-structures',
+	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
+	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
 };
