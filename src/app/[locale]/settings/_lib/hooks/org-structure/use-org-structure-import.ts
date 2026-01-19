@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {Dispatch, SetStateAction, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -12,15 +12,15 @@ import {
 	IUseOrgStructureImport
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useError} from '@bloovo/web-core/hooks';
-import useSWR from 'swr';
 import * as XLSX from 'xlsx';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 
-export const useOrgStructureImport = (): IUseOrgStructureImport => {
+export const useOrgStructureImport = ({
+	setOpened
+}: {
+	setOpened: Dispatch<SetStateAction<boolean>>;
+}): IUseOrgStructureImport => {
 	const t = useTranslations('org_structure_settings');
-	const {data: opened, mutate: setOpened} = useSWR('ORG_IMPORT_MODAL_STATE', null, {
-		fallbackData: false
-	});
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors, resetErrors, error} = useError();
@@ -28,13 +28,15 @@ export const useOrgStructureImport = (): IUseOrgStructureImport => {
 	const methods = useZodForm<IOrgStructureBulkImportFormData>({
 		inputSchema: getImportOrgStructureSchema({t}),
 		defaultValues: {
-			name: '',
-			name_ar: '',
+			org_name: {
+				name: '',
+				name_ar: ''
+			},
 			file: undefined as unknown as File
 		}
 	});
 
-	const parseExcelFile = (file: File | Blob): Promise<unknown[][]> => {
+	const parseExcelFile = ({file}: {file: File | Blob}): Promise<unknown[][]> => {
 		return new Promise((resolve, reject) => {
 			const reader = new FileReader();
 			reader.onload = (e) => {
@@ -55,10 +57,13 @@ export const useOrgStructureImport = (): IUseOrgStructureImport => {
 		});
 	};
 
-	const transformExcelData = (
-		data: unknown[][],
-		formValues: IOrgStructureBulkImportFormData
-	): IOrgStructureBulkImportPayload | null => {
+	const transformExcelData = ({
+		data,
+		formValues
+	}: {
+		data: unknown[][];
+		formValues: IOrgStructureBulkImportFormData;
+	}): IOrgStructureBulkImportPayload | null => {
 		if (!data || !data.length) return null;
 
 		const headers = data[0] as string[];
@@ -112,10 +117,10 @@ export const useOrgStructureImport = (): IUseOrgStructureImport => {
 
 		return {
 			org_name: {
-				name: formValues.name,
+				name: formValues.org_name.name,
 				translation: {
-					EN: formValues.name,
-					AR: formValues.name_ar
+					EN: formValues.org_name.name,
+					AR: formValues.org_name.name_ar
 				}
 			},
 			rows
@@ -127,23 +132,17 @@ export const useOrgStructureImport = (): IUseOrgStructureImport => {
 		resetErrors();
 
 		try {
-			if (!values.file) {
-				throw new Error(t('file_is_required'));
-			}
-
 			let file: File | Blob;
 
-			// If file is a string, it means it was auto-uploaded and we have the key
 			if (typeof values.file === 'string') {
 				const fileUrl = (FILE_API_CONFIG_PUBLIC_BUCKET.getFileUrl as string).replace('{id}', values.file);
-				// Fetch blob using kbFetch. Pass fileUrl as the path so it prepends /be-api correctly.
 				file = await kbFetch<Blob>(fileUrl);
 			} else {
 				file = values.file;
 			}
 
-			const excelData = await parseExcelFile(file);
-			const payload = transformExcelData(excelData, values);
+			const excelData = await parseExcelFile({file});
+			const payload = transformExcelData({data: excelData, formValues: values});
 
 			if (payload) {
 				await kbFetch(ORG_STRUCTURE_API_LINKS.BULK_ORG_STRUCTURE_IMPORT, {
@@ -161,6 +160,7 @@ export const useOrgStructureImport = (): IUseOrgStructureImport => {
 				});
 
 				setOpened(false);
+				resetErrors();
 				methods.reset();
 			}
 		} catch (error) {
@@ -171,11 +171,9 @@ export const useOrgStructureImport = (): IUseOrgStructureImport => {
 	};
 
 	return {
-		opened: !!opened,
 		isSubmitting,
 		methods,
 		error,
-		setOpened,
 		onSubmit
 	};
 };

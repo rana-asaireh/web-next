@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, {Dispatch, SetStateAction} from 'react';
 import {useTranslations} from 'next-intl';
 import {KbBlockquoteMessage, KbInputsRenderer, TypeModal} from '@bloovo/web-core/ui';
 import {Box, SimpleGrid, Text} from '@mantine/core';
@@ -11,10 +11,16 @@ import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/or
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-export const OrgStructureImportModal = (): React.ReactElement => {
+export const OrgStructureImportModal = ({
+	opened,
+	setOpened
+}: {
+	opened: boolean;
+	setOpened: Dispatch<SetStateAction<boolean>>;
+}): React.ReactElement => {
 	const t = useTranslations('org_structure_settings');
 	const inputSchema = getImportOrgStructureSchema({t});
-	const {setOpened, onSubmit, opened, isSubmitting, methods, error} = useOrgStructureImport();
+	const {onSubmit, isSubmitting, methods, error} = useOrgStructureImport({setOpened});
 	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
 
 	const modalSchema = {

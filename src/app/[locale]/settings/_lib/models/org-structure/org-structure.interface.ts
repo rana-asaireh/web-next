@@ -53,8 +53,10 @@ export interface IUseOrgStructureActions {
 }
 
 export interface IOrgStructureBulkImportFormData {
-	name: string;
-	name_ar: string;
+	org_name: {
+		name: string;
+		name_ar: string;
+	};
 	file: File | Blob;
 }
 
@@ -82,10 +84,8 @@ export interface IOrgStructureBulkImportPayload {
 }
 
 export interface IUseOrgStructureImport {
-	opened: boolean;
 	isSubmitting: boolean;
 	methods: UseFormReturn<IOrgStructureBulkImportFormData>;
 	error: Errors | null;
-	setOpened: (opened: boolean) => void;
 	onSubmit: (values: IOrgStructureBulkImportFormData) => Promise<void>;
 }
