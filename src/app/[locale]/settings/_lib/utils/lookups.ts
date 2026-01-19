@@ -132,9 +132,9 @@ export const generateLookupPayload = ({
 		translations: isCustomLookupTranslation({lookupValue})
 			? translations
 			: {
-				AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-				EN: {job_post: enJobPost, job_seeker: enJobSeeker}
-			},
+					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
+					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+				},
 		...(nationality_translations && {
 			nationality_translations: {
 				AR: {
@@ -197,10 +197,10 @@ export const getSharedLookupItemProps = ({
 }: ILookupItemSharedProps): ISharedLookupItemProps => {
 	const itemImage = item?.icon
 		? getStreamableFileUrl({
-			fileApiConfig: FILE_API_CONFIG,
-			id: item.icon.trim(),
-			isServerSide: true
-		})
+				fileApiConfig: FILE_API_CONFIG,
+				id: item.icon.trim(),
+				isServerSide: true
+			})
 		: undefined;
 
 	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
@@ -240,13 +240,15 @@ export const getSharedLookupItemProps = ({
 export const buildLookupUrl = ({
 	lookupType,
 	lookupValue,
-	queryString,
-	listOrder = 'created_at:desc'
+	queryString = '',
+	listOrder = 'created_at:asc',
+	pageLimit = '10'
 }: {
 	lookupType?: LookupsType;
 	lookupValue?: LookupsValues;
-	queryString: string;
+	queryString?: string;
 	listOrder?: string;
+	pageLimit?: string;
 }): string => {
 	// Base API path
 	const baseLink = SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
@@ -262,7 +264,7 @@ export const buildLookupUrl = ({
 
 	// Add default parameters
 	params.set('sort', listOrder);
-	params.set('limit', '50');
+	params.set('limit', pageLimit);
 	params.set('page', '1');
 
 	// Merge queryString overrides (page=2, filters, etc.)
