@@ -10,11 +10,10 @@ import {
 	IUseOrgStructureActions
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
-export const useOrgStructureActions = (): IUseOrgStructureActions => {
+export const useOrgStructureHeaderButtonsActions = (): IUseOrgStructureActions => {
 	const router = useRouter();
 
 	const onClickEdit = (org: IOrgStructure) => {
@@ -46,34 +45,36 @@ export const useOrgStructureActions = (): IUseOrgStructureActions => {
 export const useOrgStructureItemActions = ({org}: {org?: IOrgStructure}): IOrgStructureActionsHookReturn => {
 	const t = useTranslations('org_structure_settings');
 
+	const successMessageKeyMap = {
+		delete: 'delete_success_message',
+		restore: 'restore_success_message'
+	};
+
 	async function handleOrgStructureAction({actionType}: {actionType: string}) {
-		const actions = orgStructureCardActions(t, org);
+		const actions = orgStructureActions({org});
 		await actions[actionType as keyof typeof actions]();
 
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE]
 		});
+
+		showSuccessToast({
+			message: t(successMessageKeyMap[actionType as keyof typeof successMessageKeyMap], {name: org?.name ?? ''})
+		});
 	}
 
-	function orgStructureCardActions(t: ITranslateFunction, org?: IOrgStructure) {
+	function orgStructureActions({org}: {org?: IOrgStructure}) {
 		const orgId = org?._id ?? '';
-		const orgName = org?.name ?? '';
 
 		return {
 			delete: async () => {
 				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId, restore: false}), {
 					method: 'DELETE'
 				});
-				showSuccessToast({
-					message: t('delete_success_message', {name: orgName})
-				});
 			},
 			restore: async () => {
 				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId, restore: true}), {
 					method: 'DELETE'
-				});
-				showSuccessToast({
-					message: t('restore_success_message', {name: orgName})
 				});
 			}
 		};

@@ -6,7 +6,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IOrgStructureItemActionsProps} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {
-	useOrgStructureActions,
+	useOrgStructureHeaderButtonsActions,
 	useOrgStructureItemActions
 } from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
 import {useTranslations} from 'next-intl';
@@ -15,7 +15,7 @@ import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-
 const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 	const {handleOrgStructureAction, getModalTranslations, requiredPermissions} = useOrgStructureItemActions({org});
-	const {onClickEdit} = useOrgStructureActions();
+	const {onClickEdit} = useOrgStructureHeaderButtonsActions();
 
 	return (
 		<Flex justify="center" mt="md">

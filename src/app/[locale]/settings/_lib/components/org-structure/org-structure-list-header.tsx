@@ -6,7 +6,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconDownload, IconFileDownload, IconPlus} from '@tabler/icons-react';
 import {
-	useOrgStructureActions,
+	useOrgStructureHeaderButtonsActions,
 	useOrgStructureItemActions
 } from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
 import {OrgStructureImportModal} from './org-structure-import-modal';
@@ -14,7 +14,7 @@ import {useState} from 'react';
 
 const OrgStructureListHeader = (): React.ReactNode => {
 	const t = useTranslations('org_structure_settings');
-	const {onClickAddButton, onClickDownloadTemplateButton} = useOrgStructureActions();
+	const {onClickAddButton, onClickDownloadTemplateButton} = useOrgStructureHeaderButtonsActions();
 	const {requiredPermissions} = useOrgStructureItemActions({});
 	const [opened, setOpened] = useState(false);
 
