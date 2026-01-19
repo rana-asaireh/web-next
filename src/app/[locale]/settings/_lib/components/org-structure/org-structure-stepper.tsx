@@ -24,7 +24,7 @@ const OrgStructureStepper = ({
 
 	if (stepperSteps.length === 0) return null;
 
-	return <KbWorkflowStepper tabsList={stepperSteps} />;
+	return <KbWorkflowStepper stepsList={stepperSteps} />;
 };
 
 export default OrgStructureStepper;
