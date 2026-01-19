@@ -3,8 +3,7 @@
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {Errors} from '@bloovo/web-core/models';
-import {STAGES_BUILDER_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
-import {STAGES_BUILDER_QUERY_KEYS} from '@settings/_lib/constants/stages-builder/stages-builder-list/constant';
+import {STAGES_BUILDER_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
 import {IStagesList} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const useStagesList = (): {
@@ -18,9 +17,9 @@ export const useStagesList = (): {
 	if (!params.get('page')) params.append('page', '1');
 
 	// Map 'term' to 'name' for API compatibility (Angular uses 'name' parameter)
-	const term = params.get(STAGES_BUILDER_QUERY_KEYS.TERM);
+	const term = params.get('term');
 	if (term) {
-		params.delete(STAGES_BUILDER_QUERY_KEYS.TERM);
+		params.delete('term');
 		params.set('name', term);
 	}
 

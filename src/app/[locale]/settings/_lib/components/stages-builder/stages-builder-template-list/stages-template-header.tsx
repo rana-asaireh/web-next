@@ -9,7 +9,7 @@ import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {STAGES_TEMPLATE_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useStageTemplateCreateActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-card-actions';

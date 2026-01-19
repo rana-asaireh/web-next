@@ -9,28 +9,9 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useStageActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-actions';
-import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
+import {useStageActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-actions';
 import {showSuccessToast} from '@bloovo/web-core/utils';
-
-interface IStageTemplateModalProps {
-	state: {
-		isOpen: boolean;
-		template?: IStageTemplate;
-	};
-	onClose: () => void;
-}
-
-interface IStageTemplateFormValues {
-	translations: {
-		AR: {
-			name: string;
-		};
-		EN: {
-			name: string;
-		};
-	};
-}
+import {IStageTemplateModalProps, IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const StageTemplateModal = ({state, onClose}: IStageTemplateModalProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');

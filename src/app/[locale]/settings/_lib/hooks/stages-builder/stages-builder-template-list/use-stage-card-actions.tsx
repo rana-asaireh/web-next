@@ -5,7 +5,7 @@ import {useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
-import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/stages-builder-list/routes.constants';
+import {STAGES_BUILDER_ROUTES} from '@/app/[locale]/settings/_lib/constants/stages-builder/routes.constants';
 import {useStageActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-actions';
 
 export const useStageCardActions = (): {

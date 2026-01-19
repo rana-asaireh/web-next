@@ -3,7 +3,7 @@
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {Errors} from '@bloovo/web-core/models';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {STAGES_TEMPLATE_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
 import {IStagesTemplateList} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const useStagesList = (): {

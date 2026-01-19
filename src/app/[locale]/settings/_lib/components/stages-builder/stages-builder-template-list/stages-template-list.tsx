@@ -5,7 +5,7 @@ import {SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useStagesList} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stages-list';
 import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {STAGES_TEMPLATE_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
 import {StagesTemplateHeader} from './stages-template-header';
 import {StageTemplateCard} from './stage-template-card';
 import {useStageCardActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-card-actions';

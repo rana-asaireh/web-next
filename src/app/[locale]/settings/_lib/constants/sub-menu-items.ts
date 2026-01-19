@@ -16,7 +16,7 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/stages-builder-list/routes.constants';
+import {STAGES_BUILDER_ROUTES} from '@/app/[locale]/settings/_lib/constants/stages-builder/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
@@ -312,9 +312,9 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('stages_builder'),
 			route: getRouteWithLocale({
-				route: STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST
+				route: STAGES_BUILDER_ROUTES.STAGES_BUILDER
 			}),
-			routesToActivate: [STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST],
+			routesToActivate: [STAGES_BUILDER_ROUTES.STAGES_BUILDER],
 			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({
 				user
 			})

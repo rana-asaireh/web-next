@@ -18,15 +18,15 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 			isVisible: isSiteEmployer({user}) || isSuperAdmin({userPermissions})
 		};
 	},
-	canCreateStagesBuilder: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canCreateStagesBuilderList: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_CREATE],
 		isVisible: isSiteEmployer({user})
 	}),
-	canUpdateStageBuilder: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canUpdateStagesBuilderList: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE],
 		isVisible: isSiteEmployer({user})
 	}),
-	canDeleteStagesBuilder: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canDeleteStagesBuilderList: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
 		isVisible: isSiteEmployer({user})
 	}),

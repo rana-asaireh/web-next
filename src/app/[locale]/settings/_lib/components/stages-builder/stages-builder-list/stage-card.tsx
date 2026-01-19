@@ -4,28 +4,20 @@ import React from 'react';
 import {Box, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import {IStage} from '@settings/_lib/models/stages-builder/stage.interface';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {IStageCardProps} from '@settings/_lib/models/stages-builder/stage.interface';
 
-interface StageCardProps {
-	stage: IStage;
-	index: number;
-	onEditClick: (stage: IStage) => void;
-	onDeleteClick: (stage: IStage, actionType: 'delete' | 'restore') => Promise<void>;
-}
-
-export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardProps): React.ReactElement => {
+export const StageCard = ({stage, index, onEditClick, onDeleteClick}: IStageCardProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {userFullData} = useCurrentUserContext();
 	const user =
-		userFullData ?? ({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilder>[0]['user']);
+		userFullData ??
+		({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStagesBuilderList>[0]['user']);
 	const {name, fixed, deleted} = stage;
-
 	const handleEdit = (): void => {
 		onEditClick(stage);
 	};
-
 	const handleDelete = async ({actionType}: {actionType: 'delete' | 'restore'}): Promise<void> => {
 		await onDeleteClick(stage, actionType);
 	};
@@ -52,8 +44,9 @@ export const StageCard = ({stage, index, onEditClick, onDeleteClick}: StageCardP
 					title={name}
 					requiredPermissions={{
 						add: [],
-						edit: SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilder({user}).requiredPermissions!,
-						deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStagesBuilder({user})
+						edit: SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStagesBuilderList({user})
+							.requiredPermissions!,
+						deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStagesBuilderList({user})
 							.requiredPermissions!
 					}}
 					allowedUserTypes={[]}

@@ -7,10 +7,7 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {
-	STAGES_TEMPLATE_APIS,
-	STAGES_BUILDER_APIS
-} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {STAGES_TEMPLATE_APIS, STAGES_BUILDER_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export const useStageActions = (): {
@@ -26,7 +23,7 @@ export const useStageActions = (): {
 	const stageActions = ({id}: {id?: string}): FormActionHandlers => {
 		return {
 			create: async ({...payload}: FieldValues) => {
-				await kbFetch(STAGES_TEMPLATE_APIS.CREATE, {
+				await kbFetch(STAGES_TEMPLATE_APIS.CREATE_Template, {
 					method: 'POST',
 					payload
 				});
@@ -36,7 +33,7 @@ export const useStageActions = (): {
 				});
 			},
 			update: async ({...payload}: FieldValues) => {
-				await kbFetch(STAGES_TEMPLATE_APIS.UPDATE(id!), {
+				await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_Template(id!), {
 					method: 'PUT',
 					payload
 				});
@@ -46,7 +43,7 @@ export const useStageActions = (): {
 				});
 			},
 			delete: async ({...payload}: FieldValues) => {
-				await kbFetch(STAGES_TEMPLATE_APIS.DELETE(id!, false), {
+				await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, false), {
 					method: 'DELETE',
 					payload
 				});
@@ -56,7 +53,7 @@ export const useStageActions = (): {
 				});
 			},
 			restore: async ({...payload}: FieldValues) => {
-				await kbFetch(STAGES_TEMPLATE_APIS.DELETE(id!, true), {
+				await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, true), {
 					method: 'DELETE',
 					payload
 				});
@@ -71,7 +68,7 @@ export const useStageActions = (): {
 	const deleteStage = async (id: string, restore = false): Promise<void> => {
 		setIsLoading(true);
 		try {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE(id, restore), {
+			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id, restore), {
 				method: 'DELETE'
 			});
 
@@ -93,7 +90,7 @@ export const useStageActions = (): {
 	const updateStageOrder = async (id: string, order: number): Promise<void> => {
 		setIsLoading(true);
 		try {
-			await kbFetch(STAGES_BUILDER_APIS.UPDATE_ORDER(id, order), {
+			await kbFetch(STAGES_BUILDER_APIS.UPDATE_Stage_ORDER(id, order), {
 				method: 'PUT',
 				payload: {}
 			});

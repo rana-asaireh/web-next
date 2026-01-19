@@ -42,3 +42,35 @@ export interface IStagesTemplateList {
 	totalPages?: number;
 	pagingCounter: number;
 }
+
+export interface IStageCardProps {
+	stage: IStage;
+	index: number;
+	onEditClick: (stage: IStage) => void;
+	onDeleteClick: (stage: IStage, actionType: 'delete' | 'restore') => Promise<void>;
+}
+
+export interface IStageCardTemplateProps {
+	stage: IStageTemplate;
+	_index: number;
+	onEditClick: (stage: IStageTemplate) => void;
+	onDeleteClick: (stage: IStageTemplate, actionType: 'delete' | 'restore') => Promise<void>;
+}
+
+export interface IStageTemplateModalProps {
+	state: {
+		isOpen: boolean;
+		template?: IStageTemplate;
+	};
+	onClose: () => void;
+}
+export interface IStageTemplateFormValues {
+	translations: {
+		AR: {
+			name: string;
+		};
+		EN: {
+			name: string;
+		};
+	};
+}

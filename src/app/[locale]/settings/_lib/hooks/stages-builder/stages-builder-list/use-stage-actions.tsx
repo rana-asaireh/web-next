@@ -6,7 +6,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {STAGES_BUILDER_APIS} from '@settings/_lib/constants/stages-builder/stages-builder-list/apis';
+import {STAGES_BUILDER_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export const useStageActions = (): {
