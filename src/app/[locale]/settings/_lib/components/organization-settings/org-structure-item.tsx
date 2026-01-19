@@ -25,7 +25,7 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 		<KbListPrimaryCard>
 			<Flex direction="column" justify="center">
 				{organization && (
-					<Flex justify="space-between">
+					<Flex justify="space-between" gap="lg">
 						<Group gap="md" pb="md" align="center" wrap="nowrap">
 							<Box w={80} miw={80} h={80}>
 								<Avatar size={80} radius="sm" variant="default" src={logoSrc}>
@@ -34,7 +34,9 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 							</Box>
 
 							<Stack gap="0">
-								<Text fw="bold">{organization.name}</Text>
+								<Text fw="bold" className="break-word">
+									{organization.name}
+								</Text>
 								<Text c={miscColors[9]} fz="sm">
 									{t('total_no_of_levels')}: {organization.levels.length}
 								</Text>

@@ -6,15 +6,16 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconDownload, IconFileDownload, IconPlus} from '@tabler/icons-react';
 import {
-	useOrgStructureActions,
+	useOrganizationSettingsActions,
 	useOrgStructureItemActions
-} from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
-import {OrgStructureImportModal} from './org-structure-import-modal';
+} from '@settings/_lib/hooks/organization-settings/use-org-structure-actions';
 import {useState} from 'react';
+import {OrganizationSettingsImportModal} from './organization-settings-import-modal';
 
-const OrgStructureListHeader = (): React.ReactNode => {
+const OrganizationSettingsListHeader = (): React.ReactNode => {
 	const t = useTranslations('org_structure_settings');
-	const {onClickAddButton, onClickDownloadTemplateButton} = useOrgStructureActions();
+	const {onClickAddButton, onClickDownloadTemplateButton, isDownloadingOrganizationSettingsTemplate} =
+		useOrganizationSettingsActions();
 	const {requiredPermissions} = useOrgStructureItemActions({});
 	const [opened, setOpened] = useState(false);
 
@@ -40,7 +41,8 @@ const OrgStructureListHeader = (): React.ReactNode => {
 				schema={{
 					label: t('download_org_structure_template'),
 					rightSection: <IconDownload size={20} stroke={2} />,
-					size: 'lg'
+					size: 'lg',
+					loading: isDownloadingOrganizationSettingsTemplate
 				}}
 				onClick={onClickDownloadTemplateButton}
 			/>
@@ -65,9 +67,9 @@ const OrgStructureListHeader = (): React.ReactNode => {
 					/>
 				</Box>
 			</KbProtected>
-			<OrgStructureImportModal opened={opened} setOpened={setOpened} />
+			<OrganizationSettingsImportModal opened={opened} setOpened={setOpened} />
 		</Flex>
 	);
 };
 
-export default OrgStructureListHeader;
+export default OrganizationSettingsListHeader;

@@ -12,9 +12,11 @@ import {
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {useTransition} from 'react';
 
-export const useOrgStructureActions = (): IUseOrgStructureActions => {
+export const useOrganizationSettingsActions = (): IUseOrgStructureActions => {
 	const router = useRouter();
+	const [isDownloadingOrganizationSettingsTemplate, startTransition] = useTransition();
 
 	const onClickEdit = (org: IOrgStructure) => {
 		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE.replace('[id]', org._id));
@@ -24,18 +26,23 @@ export const useOrgStructureActions = (): IUseOrgStructureActions => {
 		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_CREATE);
 	};
 
-	const onClickDownloadTemplateButton = async () => {
-		const {file_key} = await kbFetch<{file_key: string}>(ORG_STRUCTURE_API_LINKS.DOWNLOAD_ORG_STRUCTURE_TEMPLATE);
-		if (file_key) {
-			const fileUrl = `/be-api/${(FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key)}`;
-			await downloadFile({
-				fileUrl,
-				fileName: 'org-structure-template.xlsx'
-			});
-		}
+	const onClickDownloadTemplateButton = () => {
+		startTransition(async () => {
+			const {file_key} = await kbFetch<{file_key: string}>(
+				ORG_STRUCTURE_API_LINKS.DOWNLOAD_ORG_STRUCTURE_TEMPLATE
+			);
+			if (file_key) {
+				const fileUrl = `/be-api/${(FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key)}`;
+				await downloadFile({
+					fileUrl,
+					fileName: 'org-structure-template.xlsx'
+				});
+			}
+		});
 	};
 
 	return {
+		isDownloadingOrganizationSettingsTemplate,
 		onClickEdit,
 		onClickAddButton,
 		onClickDownloadTemplateButton

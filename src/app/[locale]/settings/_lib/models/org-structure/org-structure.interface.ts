@@ -46,10 +46,10 @@ export interface IOrgStructureActionsHookReturn {
 }
 
 export interface IUseOrgStructureActions {
+	isDownloadingOrganizationSettingsTemplate: boolean;
 	onClickEdit: (org: IOrgStructure) => void;
 	onClickAddButton: () => void;
 	onClickDownloadTemplateButton: () => void;
-	onClickDownloadImportButton?: () => void;
 }
 
 export interface IOrgStructureBulkImportFormData {
