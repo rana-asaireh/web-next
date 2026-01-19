@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {useForm, useWatch} from 'react-hook-form';
+import {useForm} from 'react-hook-form';
 import {
 	ISalaryScaleLevel,
 	ISalaryScaleUnitFormValues,
@@ -28,18 +28,21 @@ export const useSalaryScaleUnitForm = ({
 		level: '',
 		unit_name_ar: '',
 		unit_name_en: '',
-		approvers: []
+		approvers: [],
+		parent: ''
 	};
 
 	const inputSchemas = getSalaryScaleUnitFormSchema({t, selectedParentUnit, selectedLevelIndex});
 
 	const methods = useForm<ISalaryScaleUnitFormValues>({defaultValues});
-	const selectedLevel = useWatch({name: 'level', control: methods.control});
-	useEffect(() => {
+	const showParentUnitsList = () => {
+		const selectedLevel = methods.getValues('level');
 		const levelIndex = Number(salaryScaleLevels.findIndex(({_id}) => _id === selectedLevel));
 		setSelectedParentUnit(salaryScaleLevels[levelIndex - 1]);
 		setSelectedLevelIndex(levelIndex);
-	}, [selectedLevel]);
+		methods.setValue('parent', '');
+	};
+
 	const setSelectedUnitFormValues = () => {
 		if (selectedUnit) {
 			const {level, translations, approvers} = selectedUnit;
@@ -68,6 +71,7 @@ export const useSalaryScaleUnitForm = ({
 		methods,
 		inputSchemas,
 		title,
-		submitLabel
+		submitLabel,
+		showParentUnitsList
 	};
 };

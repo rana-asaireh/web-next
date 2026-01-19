@@ -29,7 +29,7 @@ const SalaryScaleLevelsList = ({fields}: ISalaryScaleLevelsListProps): ReactNode
 
 	return (
 		<Stack gap="md">
-			<Title order={6} c="dark">
+			<Title order={6} c="misc.4">
 				{t('list_of_levels')}
 			</Title>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">

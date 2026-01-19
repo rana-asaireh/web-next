@@ -1,4 +1,4 @@
-import {IElasticResponse, IKbListCardItem, InputSchema, IkbWorkflowTabItem, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, IkbWorkflowStepItem, ITranslations} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {FieldArrayWithId, UseFieldArrayAppend, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
@@ -71,7 +71,7 @@ export interface IUseSalaryScaleStructureReturn extends ISalaryScaleCounterProps
 	error: Error | null;
 	updateSalaryScaleLevels: (data: ISalaryScaleLevelFormValues) => Promise<void>;
 	methods: UseFormReturn<ISalaryScaleLevelFormValues>;
-	stepperSteps: IkbWorkflowTabItem[];
+	stepperSteps: IkbWorkflowStepItem[];
 	isSubmitFormDisabled: boolean;
 }
 
@@ -102,7 +102,7 @@ export interface IUseSalaryScaleUnitsReturn {
 	selectedLevelIndex: number;
 	isSubmitting: boolean;
 	error: Errors | null;
-	stepperSteps: IkbWorkflowTabItem[];
+	stepperSteps: IkbWorkflowStepItem[];
 	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	onSubmit: (params: {
 		formValue?: ISalaryScaleUnitFormValues;
@@ -147,4 +147,5 @@ export interface IUseSalaryScaleUnitFormReturn {
 	inputSchemas: InputSchema[];
 	title: string;
 	submitLabel: string;
+	showParentUnitsList: () => void;
 }

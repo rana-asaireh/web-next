@@ -20,7 +20,7 @@ import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useSalaryScaleStructure} from '@settings/_lib/hooks/offer-settings/use-salary-scale-structure';
-import {IkbWorkflowTabItem} from '@bloovo/web-core/ui';
+import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
 
 /**
  * Custom hook for managing salary scale units.
@@ -28,7 +28,7 @@ import {IkbWorkflowTabItem} from '@bloovo/web-core/ui';
  *
  * @returns {IUseSalaryScaleUnitsReturn} Object containing salary scale units data and operations.
  */
-export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
+export const useSalaryScaleUnitsActions = (): IUseSalaryScaleUnitsReturn => {
 	const t = useTranslations('salary_scale_structure');
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -40,7 +40,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const [isModalOpened, {open: setIsModalOpen, close: setIsModalClose}] = useDisclosure(false);
 	const [selectedUnit, setSelectedUnit] = useState<ISalaryScaleUnit | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [stepperSteps, setStepperSteps] = useState<IkbWorkflowTabItem[]>([]);
+	const [stepperSteps, setStepperSteps] = useState<IkbWorkflowStepItem[]>([]);
 	const [selectedLevel, setSelectedLevel] = useState<string>('');
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
 	const {setErrors, error, resetErrors} = useError();
@@ -63,11 +63,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		return index >= 0 ? index : 0;
 	};
 	const getSelectedLevelId = () => {
-		if (selectedLevel && salaryScaleLevels?.find((l) => l._id === selectedLevel)) {
-			return selectedLevel;
-		}
-
-		return salaryScaleLevels?.[0]?._id || '';
+		return selectedLevel || salaryScaleLevels?.[0]?._id || '';
 	};
 	// Initialize selectedLevel when levels data loads
 	useEffect(() => {
@@ -82,7 +78,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		if (salaryScaleLevels && salaryScaleLevels?.length > 0) {
 			const salaryScaleLevelsData =
 				salaryScaleLevels?.map(({_id, name}) => ({
-					subLabel: name || 'Level',
+					subLabel: name,
 					_id: _id,
 					label: t('level')
 				})) || [];
