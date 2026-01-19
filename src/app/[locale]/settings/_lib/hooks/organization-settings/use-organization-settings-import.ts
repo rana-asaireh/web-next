@@ -12,8 +12,8 @@ import {
 	IUseOrgStructureImport
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useError} from '@bloovo/web-core/hooks';
-import * as XLSX from 'xlsx';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
 
 export const useOrganizationSettingsImport = ({
 	setOpened
@@ -36,25 +36,23 @@ export const useOrganizationSettingsImport = ({
 		}
 	});
 
-	const parseExcelFile = ({file}: {file: File | Blob}): Promise<unknown[][]> => {
-		return new Promise((resolve, reject) => {
-			const reader = new FileReader();
-			reader.onload = (e) => {
-				try {
-					const data = new Uint8Array(e.target?.result as ArrayBuffer);
-					const workbook = XLSX.read(data, {type: 'array'});
-					const firstSheetName = workbook.SheetNames[0];
-					const worksheet = workbook.Sheets[firstSheetName];
-					const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1}) as unknown[][];
-					resolve(jsonData);
-				} catch (error) {
-					setErrors(error as Error);
-					reject(error);
-				}
-			};
-			reader.onerror = (error) => reject(error);
-			reader.readAsArrayBuffer(file);
+	const parseExcelFile = async ({file}: {file: File | Blob}): Promise<unknown[][]> => {
+		// @ts-ignore
+		const ExcelJS = await import('exceljs');
+		const workbook = new ExcelJS.Workbook();
+		const buffer = await getArrayBufferFromInput({input: file as File});
+		await workbook.xlsx.load(buffer);
+		const worksheet = workbook.worksheets[0];
+
+		const jsonData: unknown[][] = [];
+		worksheet.eachRow((row: import('exceljs').Row, _rowIndex: number) => {
+			const rowValues = (row.values as unknown[]) || [];
+			// ExcelJS values are 1-based (index 0 is empty/undefined).
+			// We slice(1) to get a 0-based array of actual cell values.
+			jsonData.push(rowValues.slice(1));
 		});
+
+		return jsonData;
 	};
 
 	/**
