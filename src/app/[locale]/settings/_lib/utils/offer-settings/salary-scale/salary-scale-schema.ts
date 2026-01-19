@@ -3,7 +3,8 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {ADMINS_API_LINKS, SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
+import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 
 /**
  * Creates and returns an `InputSchema` for the level name text input field.
@@ -97,7 +98,7 @@ export const getSalaryScaleUnitFormSchema = ({
 			isDebounced: true,
 			multiselect: true,
 			dropdownConfig: {
-				api: ADMINS_API_LINKS.GET_ADMINS_LIST,
+				api: ADMIN_USERS_APIS.GET_ADMINS_LIST,
 				searchTermKey: 'name'
 			},
 			options: ({data}) => {

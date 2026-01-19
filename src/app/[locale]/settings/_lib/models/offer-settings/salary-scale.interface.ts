@@ -149,3 +149,23 @@ export interface IUseSalaryScaleUnitFormReturn {
 	submitLabel: string;
 	showParentUnitsList: () => void;
 }
+
+export interface ISalaryScaleDownloadImportReturn {
+	downloadSalaryScaleTemplate: () => Promise<void>;
+	startDownload: boolean;
+	importHandler: (data: ISalaryScaleDownloadImportSchema) => Promise<void>;
+	error: Error | null;
+	isStartImport: boolean;
+	openModal: () => void;
+	isModalOpened: boolean;
+	closeModal: () => void;
+}
+
+export interface IDownloadImportModalProps {
+	isModalOpened: boolean;
+	closeModal: () => void;
+}
+
+export interface ISalaryScaleDownloadImportSchema {
+	salaryScaleStructure: File;
+}
