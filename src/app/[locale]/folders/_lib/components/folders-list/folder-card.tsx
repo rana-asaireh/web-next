@@ -18,7 +18,8 @@ import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-acti
 import FolderIcon from '@folders/_lib/components/folders-list/folder-icon';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
-	const {handleClickEdit, handleClickDeleteOrRestore, isOpen, selectedFolder, handleCloseModal} = useFolderActions();
+	const {handleClickEdit, handleClickDeleteOrRestore, isOpenFolderModal, selectedFolder, handleCloseModal} =
+		useFolderActions();
 	const t = useTranslations('folders');
 	const locale = useLocale() as Locale;
 	const {name = '', created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
@@ -102,7 +103,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 			</KbListPrimaryCard>
 			<FolderModal
 				folder={selectedFolder}
-				isOpen={isOpen}
+				isOpenFolderModal={isOpenFolderModal}
 				modalTitle={t('update')}
 				submitLabel={t('update')}
 				onClose={handleCloseModal}

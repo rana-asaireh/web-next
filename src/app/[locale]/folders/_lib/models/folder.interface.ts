@@ -16,6 +16,7 @@ export interface IFolder extends IKbListCardItem {
 	};
 	deleted?: boolean;
 }
+
 export interface IFolderList extends IElasticResponse {
 	docs: IFolder[];
 }
@@ -26,7 +27,7 @@ export interface IFolderCardProps {
 
 export interface IFolderModalProps {
 	folder?: IFolder;
-	isOpen: boolean;
+	isOpenFolderModal: boolean;
 	modalTitle: string;
 	submitLabel: string;
 	onClose: () => void;
@@ -42,14 +43,13 @@ export interface ISubmitFolderArgs {
 	payload: FieldValues;
 	closeModal?: () => void;
 	resetForm?: () => void;
-	folder?: IFolder;
 }
 
 export interface IUseFolderActionsReturn {
 	isLoadingSubmitFolder: boolean;
 	submitFolder: (args: ISubmitFolderArgs) => Promise<void>;
 	folderActions: ({id}: {id?: string}) => FormActionHandlers;
-	isOpen: boolean;
+	isOpenFolderModal: boolean;
 	selectedFolder: IFolder | undefined;
 	handleCloseModal: () => void;
 	handleCreateClick: () => void;

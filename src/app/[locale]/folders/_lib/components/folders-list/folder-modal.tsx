@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useEffect} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -21,32 +21,39 @@ export const FolderModal = ({
 	const t = useTranslations('folders');
 	const isEditMode = !!folder?._id;
 	const {isLoadingSubmitFolder, submitFolder} = useFolderActions();
+	const folderId = folder?._id;
+	const folderName = folder?.name ?? '';
+	const prevIsOpenRef = useRef(false);
+
 	const inputSchema = getFolderInputSchema({t});
 	const methods = useZodForm<IFolderFormValues>({
 		inputSchema: [inputSchema],
 		defaultValues: {
-			name: folder?.name ?? ''
+			name: folderName
 		}
 	});
 	const {handleSubmit, reset} = methods;
 
 	useEffect(() => {
-		if (isOpen && isEditMode) {
+		// Only reset when modal opens (transitions from closed to open)
+		if (isOpen && !prevIsOpenRef.current) {
 			reset({
-				name: folder?.name ?? ''
+				name: folderName
 			});
 		}
-	}, [isOpen, isEditMode, folder, reset]);
+		prevIsOpenRef.current = isOpen;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOpen, folderId, folderName]);
+
 	const onSubmit = async (values: IFolderFormValues) => {
 		await submitFolder({
 			actionType: isEditMode ? 'update' : 'create',
 			payload: {
 				...values,
-				_id: folder?._id
+				_id: folderId
 			},
 			closeModal: onClose,
-			resetForm: reset,
-			folder
+			resetForm: reset
 		});
 	};
 	const modalSchema = getFolderModalSchema({t, modalTitle, submitLabel});
