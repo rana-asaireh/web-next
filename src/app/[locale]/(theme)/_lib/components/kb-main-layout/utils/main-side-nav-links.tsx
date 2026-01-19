@@ -54,6 +54,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -270,8 +271,10 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
-			route: AGENCY_ROUTES.AGENCY_LIST,
-			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
+			route: getRouteWithLocale({
+				route: AGENCY_ROUTES.AGENCY_LIST
+			}),
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
 			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
