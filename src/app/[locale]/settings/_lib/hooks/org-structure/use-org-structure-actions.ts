@@ -28,7 +28,7 @@ export const useOrgStructureActions = (): IUseOrgStructureActions => {
 	const onClickDownloadTemplateButton = async () => {
 		const {file_key} = await kbFetch<{file_key: string}>(ORG_STRUCTURE_API_LINKS.DOWNLOAD_ORG_STRUCTURE_TEMPLATE);
 		if (file_key) {
-			const fileUrl = (FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key);
+			const fileUrl = `/be-api/${(FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key)}`;
 			await downloadFile({
 				fileUrl,
 				fileName: 'org-structure-template.xlsx'

@@ -10,14 +10,14 @@ export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): Input
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'name',
+			name: 'org_name.name',
 			label: t('org_name_en'),
 			placeholder: t('enter'),
 			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'name_ar',
+			name: 'org_name.name_ar',
 			label: t('org_name_ar'),
 			placeholder: t('enter')
 		},

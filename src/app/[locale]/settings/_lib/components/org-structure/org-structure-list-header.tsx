@@ -9,14 +9,14 @@ import {
 	useOrgStructureActions,
 	useOrgStructureItemActions
 } from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
-import {useOrgStructureImport} from '@settings/_lib/hooks/org-structure/use-org-structure-import';
 import {OrgStructureImportModal} from './org-structure-import-modal';
+import {useState} from 'react';
 
 const OrgStructureListHeader = (): React.ReactNode => {
 	const t = useTranslations('org_structure_settings');
 	const {onClickAddButton, onClickDownloadTemplateButton} = useOrgStructureActions();
 	const {requiredPermissions} = useOrgStructureItemActions({});
-	const {setOpened} = useOrgStructureImport();
+	const [opened, setOpened] = useState(false);
 
 	return (
 		<Flex
@@ -65,7 +65,7 @@ const OrgStructureListHeader = (): React.ReactNode => {
 					/>
 				</Box>
 			</KbProtected>
-			<OrgStructureImportModal />
+			<OrgStructureImportModal opened={opened} setOpened={setOpened} />
 		</Flex>
 	);
 };
