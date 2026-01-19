@@ -1438,13 +1438,7 @@
 		"cancel": "Cancel",
 		"submit": "Submit"
 	},
-	"evaluation_form":{
-		"name":"Name",
-		"role":"Role",
-		"date":"Date",
-		"interviewer_information" : "Interviewer Information"
-	},
-	"evaluation_form_layout": {
+	"evaluation_form": {
 		"evaluation_form_layout": "Evaluation Form Layout",
 		"preview": "Preview",
 		"create_new": "Create New",
@@ -1469,7 +1463,10 @@
 		"view_evaluation":"View Evaluation",
 		"close":"Close",
 		"average_score": "Average Score",
-		"print": "Print"
+		"print": "Print",
+		"role":"Role",
+		"date":"Date",
+		"interviewer_information" : "Interviewer Information"
 	},
 	"survey_builder":{
 		"create_new": "Create New",

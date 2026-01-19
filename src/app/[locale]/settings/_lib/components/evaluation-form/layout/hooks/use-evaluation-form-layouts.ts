@@ -8,7 +8,7 @@ import {
 } from '@settings/_lib/models/evaluation-form-layouts-interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.builder.permissions';
 import {useSWRConfig} from 'swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -17,7 +17,7 @@ export const useEvaluationFormLayouts = (): IEvaluationFormLayouts => {
 	const router = useRouter();
 	const {mutate} = useSWRConfig();
 
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
@@ -33,7 +33,7 @@ export const useEvaluationFormLayouts = (): IEvaluationFormLayouts => {
 	const handleEdit = ({layoutId}: {layoutId: string}) => {
 		router.push(
 			getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE.replace(
+				route: EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE.replace(
 					'[evaluationFormLayoutId]',
 					layoutId
 				)
@@ -43,7 +43,7 @@ export const useEvaluationFormLayouts = (): IEvaluationFormLayouts => {
 	const handleCreateLayout = () => {
 		router.push(
 			getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE
+				route: EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE
 			})
 		);
 	};

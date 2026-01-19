@@ -13,7 +13,8 @@ import {
 	ASSESSMENT_BUILDER_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	JOB_EXTRA_FIELDS_ROUTES
+	JOB_EXTRA_FIELDS_ROUTES,
+	EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -85,11 +86,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateDynamicDocument({user}),
-	[ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_LIST]: (user: IUserFullData) =>
-		isAllowedToAccessEvaluationFormLayoutsList({user}),
-	[ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE]: (user: IUserFullData) =>
+	[EVALUATION_FORM_ROUTES.LAYOUT]: (user: IUserFullData) => isAllowedToAccessEvaluationFormLayoutsList({user}),
+	[EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE]: (user: IUserFullData) =>
 		isAllowedToAccessCreateEvaluationFormLayout({user}),
-	[ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE]: (user: IUserFullData) =>
+	[EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateEvaluationFormLayout({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessCreateQuestionBuilder({user}),
 	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>

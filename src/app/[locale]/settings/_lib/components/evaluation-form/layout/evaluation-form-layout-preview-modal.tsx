@@ -13,7 +13,7 @@ export const EvaluationFormLayoutPreviewModal = ({
 	onClose,
 	content
 }: IEvaluationFormLayoutPreviewModalProps): React.ReactElement => {
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 	const {evaluationFormLayoutVariables, contentRef, handlePrint} = useEvaluationFormLayoutPreview();
 
 	return (

@@ -1,3 +1,4 @@
+import {ISurveyCategoryWithCriteria} from '../models/feedback-form.interface';
 import {CRITERIA_QUESTION_TYPES} from './feedback-form.constant';
 
 export const EVALUATION_FORM_VARIABLES = [
@@ -19,43 +20,92 @@ export const EVALUATION_FORM_VARIABLES = [
 	'${Candidate_Application_Id}'
 ];
 
-export const sampleEvaluationFormCategories = [
+export const sampleEvaluationFormCategories: ISurveyCategoryWithCriteria[] = [
 	{
 		_id: '1',
-		name: 'Technical Skills',
+		name: 'Weighted questions',
+		weight: 30,
 		criteria: [
-			{_id: 'c1', display_name: 'JavaScript Proficiency', type: CRITERIA_QUESTION_TYPES.YES_OR_NO_QUESTION},
 			{
-				_id: 'c2',
-				display_name: 'React Knowledge',
+				_id: 'Q1',
+				display_name: 'Question 1',
 				type: CRITERIA_QUESTION_TYPES.WEIGHTED_QUESTION,
-				weight: 100
+				weight: 30
+			},
+			{
+				_id: 'Q2',
+				display_name: 'Question 2',
+				type: CRITERIA_QUESTION_TYPES.WEIGHTED_QUESTION,
+				weight: 30
+			},
+			{
+				_id: 'Q3',
+				display_name: 'Question 3',
+				type: CRITERIA_QUESTION_TYPES.WEIGHTED_QUESTION,
+				weight: 40
 			}
-		],
-		weight: 50
+		]
 	},
 	{
 		_id: '2',
-		name: 'Soft Skills',
+		name: 'Yes or no questions',
+		weight: 30,
 		criteria: [
 			{
-				_id: 'c3',
-				display_name: 'Communication',
-				type: CRITERIA_QUESTION_TYPES.WEIGHTED_QUESTION,
-				weight: 100
+				_id: 'Q1',
+				display_name: 'Question 1',
+				type: CRITERIA_QUESTION_TYPES.YES_OR_NO_QUESTION
 			},
-			{_id: 'c4', display_name: 'Problem Solving', type: CRITERIA_QUESTION_TYPES.YES_OR_NO_QUESTION}
-		],
-		weight: 50
+			{
+				_id: 'Q2',
+				display_name: 'Question 2',
+				type: CRITERIA_QUESTION_TYPES.YES_OR_NO_QUESTION
+			},
+			{
+				_id: 'Q3',
+				display_name: 'Question 3',
+				type: CRITERIA_QUESTION_TYPES.YES_OR_NO_QUESTION
+			}
+		]
+	},
+	{
+		_id: '3',
+		name: 'Free questions',
+		number_of_free_questions: 3,
+		weight: 40,
+		criteria: [
+			{
+				_id: 'Q1',
+				display_name: 'Question 1',
+				type: CRITERIA_QUESTION_TYPES.FREE_QUESTION
+			},
+			{
+				_id: 'Q2',
+				display_name: 'Question 2',
+				type: CRITERIA_QUESTION_TYPES.FREE_QUESTION
+			},
+			{
+				_id: 'Q3',
+				display_name: 'Question 3',
+				type: CRITERIA_QUESTION_TYPES.FREE_QUESTION
+			}
+		]
 	}
 ];
 
 export const sampleEvaluationFormMarkingCriteria = [
-	{name: 'Excellent', value: 100},
-	{name: 'Good', value: 80},
-	{name: 'Fair', value: 60},
-	{name: 'Poor', value: 40},
-	{name: 'Very Poor', value: 20}
+	{
+		name: 'Low',
+		value: 20
+	},
+	{
+		name: 'Mid',
+		value: 50
+	},
+	{
+		name: 'High',
+		value: 100
+	}
 ];
 
 export const sampleEvaluationFormRecommendationOptions = [

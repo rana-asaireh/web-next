@@ -1444,12 +1444,6 @@
 		"close": "إغلاق"
 	},
 	"evaluation_form": {
-		"name": "الاسم",
-		"role": "الدور",
-		"date": "التاريخ",
-		"interviewer_information": "معلومات المحاور"
-	},
-	"evaluation_form_layout": {
 		"evaluation_form_layout": "تنسيق نموذج التقييم",
 		"create_new": "إنشاء جديد",
 		"preview": "Preview",
@@ -1474,7 +1468,10 @@
 		"view_evaluation":"عرض التقييم",
 		"close":"إغلاق",
 		"average_score": "متوسط الدرجة",
-		"print": "طباعة"
+		"print": "طباعة",
+		"role": "الدور",
+		"date": "التاريخ",
+		"interviewer_information": "معلومات المحاور"
 	},
 	"survey_builder":{
 		"create_new": "إنشاء جديد",

@@ -7,13 +7,11 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.builder.permissions';
+import {useEvaluationFormLayouts} from './hooks/use-evaluation-form-layouts';
 
-export const EvaluationFormLayoutsHeaderActions = ({
-	handleCreateLayout
-}: {
-	handleCreateLayout: () => void;
-}): React.ReactElement => {
-	const t = useTranslations('evaluation_form_layout');
+export const EvaluationFormLayoutsHeaderActions = (): React.ReactElement => {
+	const t = useTranslations('evaluation_form');
+	const {handleCreateLayout} = useEvaluationFormLayouts();
 
 	return (
 		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>

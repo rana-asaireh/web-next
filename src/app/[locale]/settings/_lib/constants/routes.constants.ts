@@ -84,10 +84,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	DICTIONARY: '/admin/dictionary',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	AUDIT_LOG: '/admin/audit-log',
-	AUDIT_LOG_SECURITY: '/admin/audit-log/security',
-	EVALUATION_FORM_LAYOUTS_LIST: '/settings/evaluation-form/layout/list',
-	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
-	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create'
+	AUDIT_LOG_SECURITY: '/admin/audit-log/security'
 };
 
 export const JOBSEEKER_SETTINGS_ROUTES = {
@@ -122,8 +119,10 @@ export const EXTRA_FIELDS_ROUTES = {
 
 export const EVALUATION_FORM_ROUTES = {
 	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
-	LAYOUT: ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_LIST,
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`
+	LAYOUT: '/settings/evaluation-form/layout/list',
+	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
+	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create'
 };
 
 export const SURVEY_BUILDER_ROUTES = {
@@ -187,5 +186,5 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
-	ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE
+	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE
 ];

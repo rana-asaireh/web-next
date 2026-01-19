@@ -3,7 +3,7 @@
 import {useTranslations} from 'next-intl';
 import {SimpleGrid} from '@mantine/core';
 import React from 'react';
-import {useEvaluationFormLayouts} from '@/app/[locale]/settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layouts';
+import {useEvaluationFormLayouts} from '@settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layouts';
 import {IEvaluationFormLayout} from '@settings/_lib/models/evaluation-form-layouts-interface';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
@@ -11,17 +11,10 @@ import {EvaluationFormLayoutsHeaderActions} from '@settings/_lib/components/eval
 import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
 
 export const EvaluationFormLayoutsList = (): React.ReactElement => {
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 	const tSettings = useTranslations('settings');
-	const {
-		isLoading,
-		handleDeleteConfirm,
-		handleEdit,
-		layoutsRequiredPermissions,
-		layoutsData,
-		handleCreateLayout,
-		layoutsError
-	} = useEvaluationFormLayouts();
+	const {isLoading, handleDeleteConfirm, handleEdit, layoutsRequiredPermissions, layoutsData, layoutsError} =
+		useEvaluationFormLayouts();
 
 	const {docs: layouts, totalDocs, page, pages} = layoutsData || {};
 
@@ -31,7 +24,7 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 			page={page}
 			pages={pages}
 			totalDocs={totalDocs}
-			headerSecondaryChildren={<EvaluationFormLayoutsHeaderActions handleCreateLayout={handleCreateLayout} />}
+			headerSecondaryChildren={<EvaluationFormLayoutsHeaderActions />}
 			searchResetConfig={{
 				keepQueryParams: ['status', 'term'],
 				keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
@@ -43,7 +36,6 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 				{layouts?.map((layout: IEvaluationFormLayout) => (
 					<KbListSecondaryCard
 						t={t}
-						title={layout.name}
 						subTitle={layout.active ? tSettings('active') : tSettings('inactive')}
 						subTitleSchema={{c: layout.active ? 'success' : 'danger'}}
 						item={{
@@ -52,12 +44,7 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 							canRestore: layout?.deleted
 						}}
 						key={layout._id}
-						allowedUserTypes={[]}
 						onClickDeleteButton={() => handleDeleteConfirm({item: layout})}
-						actionsModalSchema={{
-							type: 'danger',
-							closeIcon: true
-						}}
 						onClickEditButton={() => handleEdit({layoutId: layout._id})}
 						requiredPermissions={layoutsRequiredPermissions}
 						titleSchema={{fw: 500}}

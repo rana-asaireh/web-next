@@ -11,7 +11,7 @@ import {
 import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
@@ -20,7 +20,7 @@ import {EVALUATION_FORM_VARIABLES} from '../../../../constants/evaluation-form.c
 export const useEvaluationFormLayoutForm = ({
 	id
 }: ICreateEvaluationFormLayoutProps): IEvaluationFormLayoutFormReturn => {
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 	const router = useRouter();
 	const isUpdateMode = !!id;
 	const inputSchema = getEvaluationFormLayoutsSchema({t});
@@ -83,7 +83,7 @@ export const useEvaluationFormLayoutForm = ({
 
 			redirectToPreviousRoute({
 				defaultRoute: getRouteWithLocale({
-					route: ADMIN_SETTINGS_ROUTES.EVALUATION_FORM_LAYOUTS_LIST
+					route: EVALUATION_FORM_ROUTES.LAYOUT
 				})
 			});
 			await revalidateEvaluationFormLayoutsRequestsData();

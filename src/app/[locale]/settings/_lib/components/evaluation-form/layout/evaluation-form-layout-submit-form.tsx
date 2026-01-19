@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
 import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
@@ -17,13 +17,17 @@ import {useDisclosure} from '@mantine/hooks';
 import {EvaluationFormLayoutPreviewModal} from './evaluation-form-layout-preview-modal';
 
 export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayoutProps): React.ReactElement => {
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel} =
 		useEvaluationFormLayoutForm({id});
 	const {isMediumScreen} = useScreen();
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
 	const [isPreviewOpened, {open: openPreview, close: closePreview}] = useDisclosure(false);
-	const contentValue = methods.watch('content');
+	const [previewContent, setPreviewContent] = useState('');
+	const handleOpenPreview = () => {
+		setPreviewContent(methods.getValues('content') || '');
+		openPreview();
+	};
 
 	useEffect(() => {
 		const {name, content, active} = selectedLayout || {};
@@ -75,7 +79,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 									variant: 'outline',
 									fullWidth: isMediumScreen
 								}}
-								onClick={openPreview}
+								onClick={handleOpenPreview}
 							/>
 							<KbButton
 								schema={{
@@ -90,7 +94,11 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>
-			<EvaluationFormLayoutPreviewModal opened={isPreviewOpened} onClose={closePreview} content={contentValue} />
+			<EvaluationFormLayoutPreviewModal
+				opened={isPreviewOpened}
+				onClose={closePreview}
+				content={previewContent}
+			/>
 		</Flex>
 	);
 };

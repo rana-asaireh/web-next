@@ -15,7 +15,7 @@ export const EvaluationFormLayoutPreviewFooter = ({
 	currentScore?: number;
 	onPrint: () => void;
 }): React.ReactElement => {
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 
 	return (
 		<Group w={`100%`} gap="sm" align="center">

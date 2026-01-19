@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 export const AverageScore = ({currentScore}: {currentScore: number}): React.ReactElement => {
-	const t = useTranslations('evaluation_form_layout');
+	const t = useTranslations('evaluation_form');
 	const {settings} = useWebsiteSettings();
 	const fullMark = settings?.enable_line_score_evaluation_form ? settings?.evaluation_form_score : 100;
 
