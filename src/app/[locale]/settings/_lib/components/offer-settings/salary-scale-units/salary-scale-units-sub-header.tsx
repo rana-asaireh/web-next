@@ -1,5 +1,5 @@
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {KbButton, KbCardActionButton} from '@bloovo/web-core/ui';
+import {KbButton, KbCardActionButton, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IconPencilMinus, IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -7,7 +7,6 @@ import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.o
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
-import {KbStepperTabs} from '@core-adapter/_lib/components/kstepper-tabs2/kb-stepper-tabs';
 
 export const SalaryScaleUnitsSubHeader = ({
 	stepperSteps,
@@ -38,10 +37,10 @@ export const SalaryScaleUnitsSubHeader = ({
 				direction={{base: 'column', md: 'row'}}
 			>
 				<Box w={isMediumScreen ? '100%' : '90%'}>
-					<KbStepperTabs
-						tabsList={stepperSteps}
+					<KbWorkflowStepper
+						stepsList={stepperSteps}
 						onClick={handleLevelSelect}
-						activeBackgroundColor="var(--mantine-color-primary-filled)"
+						activeStepBackground="var(--mantine-color-primary-filled)"
 						activeStep={selectedLevelId}
 					/>
 				</Box>
