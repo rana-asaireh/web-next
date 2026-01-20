@@ -8,5 +8,13 @@
 	},
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
+	},
+	"job_templates": {
+		"created_on": "أُنشى في ",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"create_new": "إنشاء جديد"
 	}
 }

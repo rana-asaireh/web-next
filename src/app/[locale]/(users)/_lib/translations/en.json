@@ -8,5 +8,13 @@
 	},
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
+	},
+	"job_templates": {
+		"created_on": "Created on",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"create_new": "Create New"
 	}
 }

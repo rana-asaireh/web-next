@@ -43,3 +43,14 @@ export const ADMIN_USERS_APIS = {
 	GET_USERS_BY_ROLE: ({roleId, status = 'active'}: {roleId?: string; status?: string}): string =>
 		`/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`
 };
+
+export const JOB_TEMPLATES_APIS = {
+	GET_JOB_TEMPLATES_LIST: '/job-templates',
+	DELETE_JOB_TEMPLATES_LIST: ({
+		jobTemplateId: jobTemplateId,
+		isRestore
+	}: {
+		jobTemplateId: string;
+		isRestore?: boolean;
+	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`
+};
