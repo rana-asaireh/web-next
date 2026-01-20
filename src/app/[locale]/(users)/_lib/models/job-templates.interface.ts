@@ -37,3 +37,18 @@ export interface IJobTemplatesActionsReturns {
 	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
+export interface IOrgItems {
+	name: string;
+	_id: string;
+}
+export interface IDownloadJobTemplatesForm {
+	orgStructureId: string;
+}
+export interface IJobTemplatesHeaderReturns {
+	isDownloadModalOpened: boolean;
+	openDownloadModal: () => void;
+	closeDownloadModal: () => void;
+	onDownloadSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
+	isSubmitting: boolean;
+	error: Error | null;
+}

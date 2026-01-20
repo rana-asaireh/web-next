@@ -7,7 +7,7 @@ import {formatDate} from '@bloovo/web-core/utils';
 import {IconBriefcaseFilled} from '@tabler/icons-react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {useJobTemplates} from '@users/_lib/hooks/use-job-templates';
+import {useJobTemplates} from '@users/_lib/hooks/job-templates/use-job-templates';
 import {JobTemplatesHeaderActions} from '@users/_lib/components/job-templates/job-templates-header-actions';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {JOB_TEMPLATES_APIS} from '@users/_lib/constants/apis';

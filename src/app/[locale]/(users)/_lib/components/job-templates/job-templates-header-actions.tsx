@@ -1,29 +1,23 @@
 import {useTranslations} from 'next-intl';
-import {KbButton} from '@bloovo/web-core/ui';
-import {IconPlus} from '@tabler/icons-react';
+import {IconDownload, IconFileDownload, IconPlus} from '@tabler/icons-react';
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {JOB_TEMPLATES_APIS} from '@users/_lib/constants/apis';
+import {useJobTemplatesHeader} from '@users/_lib/hooks/job-templates/use-job-templates-header';
+import {KbButton} from '@bloovo/web-core/ui';
+import {JobTemplatesDownloadModal} from '@users/_lib/components/job-templates/job-templates-download-modal';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');
+	const {isDownloadModalOpened, openDownloadModal, closeDownloadModal, onDownloadSubmit, isSubmitting, error} =
+		useJobTemplatesHeader();
 
 	return (
-		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
-			<Box
-				w={{
-					base: '100%',
-					sm: '50%',
-					md: 137
-				}}
-			>
-				<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} name="status" />
-			</Box>
-
-			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+		<>
+			<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
 				<Box
 					w={{
 						base: '100%',
@@ -31,16 +25,52 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 						md: 137
 					}}
 				>
+					<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} name="status" />
+				</Box>
+				<Flex gap="md" justify="flex-end" mb="md">
 					<KbButton
 						schema={{
-							label: t('create_new'),
-							leftSection: <IconPlus size={20} stroke={2} />,
+							fullWidth: false,
+							size: 'lg',
+							children: <IconFileDownload size={20} stroke={2} />
+						}}
+						onClick={openDownloadModal}
+					/>
+
+					<KbButton
+						schema={{
+							fullWidth: false,
+							children: <IconDownload size={20} stroke={2} />,
 							size: 'lg'
 						}}
-						onClick={handleCreateDoc}
 					/>
-				</Box>
-			</KbProtected>
-		</Flex>
+				</Flex>
+				<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+					<Box
+						w={{
+							base: '100%',
+							sm: '50%',
+							md: 137
+						}}
+					>
+						<KbButton
+							schema={{
+								label: t('create_new'),
+								leftSection: <IconPlus size={20} stroke={2} />,
+								size: 'lg'
+							}}
+							onClick={handleCreateDoc}
+						/>
+					</Box>
+				</KbProtected>
+			</Flex>
+			<JobTemplatesDownloadModal
+				isDownloadModalOpened={isDownloadModalOpened}
+				closeDownloadModal={closeDownloadModal}
+				onSubmit={onDownloadSubmit}
+				isSubmitting={isSubmitting}
+				error={error}
+			/>
+		</>
 	);
 };

@@ -52,5 +52,9 @@ export const JOB_TEMPLATES_APIS = {
 	}: {
 		jobTemplateId: string;
 		isRestore?: boolean;
-	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`
+	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`,
+	GET_ORGANIZATIONS_LIST: '/org-structures/current-user?populate=false',
+	GET_JOB_TEMPLATES_ORG_TEMPLATE: ({orgStructureId}: {orgStructureId: string}): string =>
+		`/job-templates/bulk-job-template-download?org_structure=${orgStructureId}`,
+	GET_FILE_BLOB: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`
 };
