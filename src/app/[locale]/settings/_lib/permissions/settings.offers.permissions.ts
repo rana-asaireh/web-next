@@ -128,5 +128,22 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
-	})
+	}),
+	canUpdateSalaryRangePositionSettings: ({
+		user,
+		websiteSettings
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {enable_salary_position} = websiteSettings || {};
+
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_LIST],
+					userPermissions: user?.permissions || []
+				}) && !!enable_salary_position
+		};
+	}
 };

@@ -2,16 +2,18 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {MAX_SALARY_RANGE_VALUE, MIN_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
-import {Box, Text} from '@mantine/core';
+import {MAX_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
+import {Text} from '@mantine/core';
 import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-display/kb-currency-display';
 
 export const getSalaryRangeTableHead = ({
 	t,
-	salaryScaleLevels
+	salaryScaleLevels,
+	salaryScaleRangePermission
 }: {
 	t: ITranslateFunction;
 	salaryScaleLevels?: ISalaryScaleLevel[];
+	salaryScaleRangePermission?: string[];
 }): ({value: string; key: string} | {key: string; value: React.JSX.Element})[] => {
 	if (!salaryScaleLevels) {
 		return [];
@@ -19,28 +21,25 @@ export const getSalaryRangeTableHead = ({
 
 	return [
 		...(salaryScaleLevels?.map(({name}) => ({
-			value: name,
+			value: <Text>{name}</Text>,
 			key: name
 		})) || []),
 		{
 			key: 'range',
 			value: <KbCurrencyDisplay t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />
 		},
-		{
-			key: 'actions',
-			value: (
-				<Box w="100%">
-					<Text ta={'end'}>{t('actions')}</Text>
-				</Box>
-			)
-		}
+		salaryScaleRangePermission &&
+			salaryScaleRangePermission?.length > 0 && {
+				key: 'actions',
+				value: <Text>{t('actions')}</Text>
+			}
 	] as ({value: string; key: string} | {key: string; value: React.JSX.Element})[];
 };
 export const getCreateSalaryRangeSchema = (): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.RANGE_SLIDER,
 		name: 'range',
-		min: MIN_SALARY_RANGE_VALUE,
+		min: 1,
 		max: MAX_SALARY_RANGE_VALUE,
 		showRangeNumberInput: true,
 		rangeNameFrom: 'range_from',
@@ -73,7 +72,9 @@ export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): Inpu
 					matchField: 'max',
 					isWithValue: true
 				}
-			]
+			],
+			min: 1,
+			max: MAX_SALARY_RANGE_VALUE
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
@@ -87,7 +88,9 @@ export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): Inpu
 					matchField: 'min',
 					isWithValue: true
 				}
-			]
+			],
+			min: 1,
+			max: MAX_SALARY_RANGE_VALUE
 		},
 		{
 			inputType: INPUT_TYPE.NUMBER,
@@ -107,7 +110,9 @@ export const getSalaryRangePositionSchema = ({t}: {t: ITranslateFunction}): Inpu
 					matchField: 'max',
 					isWithValue: true
 				}
-			]
+			],
+			min: 1,
+			max: MAX_SALARY_RANGE_VALUE
 		}
 	];
 };

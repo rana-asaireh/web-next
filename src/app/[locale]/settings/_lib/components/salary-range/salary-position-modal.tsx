@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import {FormProvider} from 'react-hook-form';
 import {Box, Grid, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {ISalaryPositionModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
+import {ISalaryPosition, ISalaryPositionModalProps} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {useSalaryPositionForm} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-position-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useLocale, useTranslations} from 'next-intl';
@@ -23,14 +23,20 @@ export const SalaryPositionModal = ({
 	});
 	const t = useTranslations('salary_range');
 	const salaryRangePositionSchema = getSalaryRangePositionSchema({t});
-	const methods = useZodForm({
+	const methods = useZodForm<ISalaryPosition>({
 		inputSchema: salaryRangePositionSchema,
-		validateDependencyFields: true
+		validateDependencyFields: true,
+		defaultValues: {
+			name: '',
+			min: null,
+			max: null,
+			average: null
+		}
 	});
 	const local = useLocale() as LANGUAGES_ABBREVIATION;
 	useEffect(() => {
 		if (selectedSalaryRange) {
-			const {salary_position} = selectedSalaryRange;
+			const {salary_position} = selectedSalaryRange || {};
 			methods.reset({...salary_position});
 		}
 
