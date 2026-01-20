@@ -1,4 +1,4 @@
-import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 
 export interface IEvaluationFormLayoutPreviewModalProps {
@@ -51,15 +51,14 @@ export interface IEvaluationFormLayoutForm {
 
 export interface ICreateEvaluationFormLayoutProps {
 	id?: string;
+	title?: string;
+	submitLabel?: string;
 }
 
 export interface IEvaluationFormLayoutFormReturn {
 	variables?: string[];
 	isUpdateMode: boolean;
 	onSubmit: (values: IEvaluationFormLayoutForm) => void;
-	inputSchema: InputSchema[];
 	isSubmitLoading: boolean;
 	selectedLayout?: IEvaluationFormLayout;
-	title: string;
-	submitLabel: string;
 }

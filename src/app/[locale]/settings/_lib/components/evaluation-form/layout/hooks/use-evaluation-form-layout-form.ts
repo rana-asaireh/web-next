@@ -1,7 +1,6 @@
 import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {getEvaluationFormLayoutsSchema} from '@settings/_lib/utils/evaluation-form-layout-schema';
 import {
 	ICreateEvaluationFormLayoutProps,
 	IEvaluationFormLayout,
@@ -23,7 +22,6 @@ export const useEvaluationFormLayoutForm = ({
 	const t = useTranslations('evaluation_form');
 	const router = useRouter();
 	const isUpdateMode = !!id;
-	const inputSchema = getEvaluationFormLayoutsSchema({t});
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	const queryString = params.toString();
@@ -93,17 +91,12 @@ export const useEvaluationFormLayoutForm = ({
 			setSubmitIsLoading(false);
 		}
 	}
-	const title = id ? t('evaluation_form_layout_title_update') : t('evaluation_form_layout_title_create');
-	const submitLabel = isUpdateMode ? t('update') : t('save');
 
 	return {
 		variables,
 		isUpdateMode,
 		onSubmit,
-		inputSchema,
 		isSubmitLoading,
-		selectedLayout,
-		title,
-		submitLabel
+		selectedLayout
 	};
 };

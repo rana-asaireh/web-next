@@ -26,8 +26,6 @@ export const EvaluationFormLayoutPreviewModal = ({
 				closeLabel: t('close')
 			}}
 			opened={opened}
-			setOpened={onClose}
-			allowedUserTypes={[]}
 			onCloseModal={onClose}
 			additionalFooterChildren={<EvaluationFormLayoutPreviewFooter onPrint={handlePrint} />}
 		>

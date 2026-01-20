@@ -24,17 +24,10 @@ export const EvaluationFormLayoutsHeaderActions = (): React.ReactElement => {
 			>
 				<DropdownStatusSearch
 					revalidateApiKey={EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST}
-					name="status"
 				/>
 			</Box>
 			<KbProtected {...SETTINGS_BUILDER_PERMISSIONS.canCreateEvaluationFormLayout()}>
-				<Box
-					w={{
-						base: '100%',
-						sm: '50%',
-						md: 166
-					}}
-				>
+				<Box>
 					<KbButton
 						schema={{
 							label: t('create_new'),

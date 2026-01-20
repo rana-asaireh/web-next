@@ -15,13 +15,22 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useDisclosure} from '@mantine/hooks';
 import {EvaluationFormLayoutPreviewModal} from './evaluation-form-layout-preview-modal';
+import {getEvaluationFormLayoutsSchema} from '../../../utils/evaluation-form-layout-schema';
+import {EVALUATION_FORM_ROUTES} from '../../../constants/routes.constants';
 
-export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayoutProps): React.ReactElement => {
+export const EvaluationFormLayoutSubmitForm = ({
+	id,
+	title = '',
+	submitLabel = ''
+}: ICreateEvaluationFormLayoutProps): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
-	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedLayout, title, submitLabel} =
-		useEvaluationFormLayoutForm({id});
+	const {onSubmit, variables, isSubmitLoading, selectedLayout} = useEvaluationFormLayoutForm({
+		id
+	});
 	const {isMediumScreen} = useScreen();
-	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema});
+	const evaluationFormInputsSchema = getEvaluationFormLayoutsSchema({t});
+
+	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema: evaluationFormInputsSchema});
 	const [isPreviewOpened, {open: openPreview, close: closePreview}] = useDisclosure(false);
 	const [previewContent, setPreviewContent] = useState('');
 	const handleOpenPreview = () => {
@@ -40,17 +49,17 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 
 	return (
 		<Flex direction="column">
-			<KbBackWithTitle title={title} withBack />
+			<KbBackWithTitle title={title} withBack route={EVALUATION_FORM_ROUTES.LAYOUT} withLocale />
 			<KbListPrimaryCard>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm">
-							<KbInputsRenderer inputSchema={inputSchema[0]} />
-							<KbInputsRenderer inputSchema={inputSchema[1]} />
-							{variables && variables.length > 0 && (
+							<KbInputsRenderer inputSchema={evaluationFormInputsSchema[0]} />
+							<KbInputsRenderer inputSchema={evaluationFormInputsSchema[1]} />
+							{variables?.length && (
 								<>
 									<Text fw={500}>{t('list_of_variables')}</Text>
-									<ScrollArea h="100px" type="auto" dir="horizontal" scrollbarSize="7px">
+									<ScrollArea h="100px" type="auto" scrollbarSize="7px">
 										<Flex direction="row" wrap="wrap" gap="sm">
 											{variables?.map((name: string) => (
 												<KbCopy
@@ -69,7 +78,7 @@ export const EvaluationFormLayoutSubmitForm = ({id}: ICreateEvaluationFormLayout
 								</>
 							)}
 							<Text size="md">{t('evaluation_form_layout')}</Text>
-							<KbInputsRenderer inputSchema={inputSchema[2]} />
+							<KbInputsRenderer inputSchema={evaluationFormInputsSchema[2]} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton

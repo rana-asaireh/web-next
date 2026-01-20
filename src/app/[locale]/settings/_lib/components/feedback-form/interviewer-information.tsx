@@ -3,10 +3,7 @@ import {Box, Grid, GridCol, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getInterviewerInformationSchema} from '@settings/_lib/utils/feedback-form.schema';
-
-interface IInterviewerInformationProps {
-	isPreviewMode?: boolean;
-}
+import {IInterviewerInformationProps} from '@settings/_lib/models/feedback-form.interface';
 
 export const InterviewerInformation: React.FC<IInterviewerInformationProps> = ({isPreviewMode = false}) => {
 	const t = useTranslations('evaluation_form');

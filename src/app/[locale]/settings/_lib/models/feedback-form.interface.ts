@@ -52,3 +52,7 @@ export interface IFeedbackFormRecommendationOptionsProps {
 	recommendationOptions: IRecommendationOption[];
 	isPreviewMode?: boolean;
 }
+
+export interface IInterviewerInformationProps {
+	isPreviewMode?: boolean;
+}

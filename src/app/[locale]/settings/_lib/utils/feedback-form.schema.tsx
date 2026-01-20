@@ -44,15 +44,15 @@ export const getCriteriaOptions = ({
 		isConnected: true,
 		...(label
 			? {
-				label: (
-					<Text fz="h5" fw={500}>
-						{label}
-						<KbProtected isVisible={canShowScore}>
-							<ConvertedWeight textSchema={{fz: 'h5', fw: 500}} weight={weight!} />
-						</KbProtected>
-					</Text>
-				)
-			}
+					label: (
+						<Text fz="h5" fw={500}>
+							{label}
+							<KbProtected isVisible={canShowScore}>
+								<ConvertedWeight textSchema={{fz: 'h5', fw: 500}} weight={weight!} />
+							</KbProtected>
+						</Text>
+					)
+				}
 			: {}),
 		size: 'sm',
 		disabled,
@@ -159,20 +159,23 @@ export const getInterviewerInformationSchema = ({
 			name: 'first_name',
 			inputType: INPUT_TYPE.TEXT,
 			label: t('name'),
-			disabled
+			disabled,
+			columnsSpan: 6
 		},
 
 		{
 			name: 'role',
 			inputType: INPUT_TYPE.TEXT,
 			label: t('role'),
-			disabled
+			disabled,
+			columnsSpan: 6
 		},
 		{
 			name: 'date',
 			inputType: INPUT_TYPE.DATE_PICKER,
 			label: t('date'),
-			disabled
+			disabled,
+			columnsSpan: 6
 		}
 	];
 };

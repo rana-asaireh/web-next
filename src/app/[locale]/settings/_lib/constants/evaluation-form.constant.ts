@@ -116,3 +116,5 @@ export const sampleEvaluationFormRecommendationOptions = [
 ];
 
 export const sampleEvaluationFormTitle = 'Interview Evaluation Form';
+
+export const DEFAULT_EVALUATION_FORM_SCORE = 100;
