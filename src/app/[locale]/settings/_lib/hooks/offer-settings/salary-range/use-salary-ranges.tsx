@@ -15,6 +15,7 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useDisclosure} from '@mantine/hooks';
 import {SalaryRangeAction} from '@settings/_lib/components/salary-range/salary-range-action';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 
 export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const t = useTranslations('salary_range');
@@ -49,7 +50,15 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 				name: getTranslatedUnitName(unit)
 			}))
 		})) ?? [];
-	const salaryRangeTableHead = getSalaryRangeTableHead({t, salaryScaleLevels}) as IKbTableHead;
+	const salaryScaleRangePermission =
+		SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangeSettings().requiredPermissions ||
+		SETTINGS_OFFERS_PERMISSIONS.canDeleteSalaryRangeSettings().requiredPermissions ||
+		SETTINGS_OFFERS_PERMISSIONS.canCreateSalaryRangeSettings().requiredPermissions;
+	const salaryRangeTableHead = getSalaryRangeTableHead({
+		t,
+		salaryScaleLevels,
+		salaryScaleRangePermission
+	}) as IKbTableHead;
 
 	const openAddModal = () => {
 		setSelectedSalaryRange(undefined);

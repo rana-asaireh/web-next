@@ -25,7 +25,8 @@ const SalaryRangePage = (): React.ReactElement => {
 		onCloseSubmitModal,
 		isSubmitModalOpened,
 		onClosePositionModal,
-		isPositionModalOpened
+		isPositionModalOpened,
+		setSelectedSalaryRange
 	} = useSalaryRanges();
 
 	return (
@@ -61,7 +62,10 @@ const SalaryRangePage = (): React.ReactElement => {
 			/>
 			<SalaryPositionModal
 				isPositionModalOpened={isPositionModalOpened}
-				onClosePositionModal={onClosePositionModal}
+				onClosePositionModal={() => {
+					onClosePositionModal();
+					setSelectedSalaryRange(undefined);
+				}}
 				selectedSalaryRange={selectedSalaryRange}
 			/>
 		</>

@@ -10,12 +10,13 @@ export interface ISalaryRange {
 	range_to: number;
 	created_at?: string;
 	updated_at?: string;
-	salary_position: {
-		average: number;
-		max: number;
-		min: number;
-		name: string;
-	};
+	salary_position: ISalaryPosition;
+}
+export interface ISalaryPosition {
+	average: number | null;
+	max: number | null;
+	min: number | null;
+	name: string;
 }
 
 export interface ISalaryRangeUnit {

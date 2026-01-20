@@ -781,6 +781,17 @@
 				}
 			}
 		},
+		{
+			"key": "survey_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الاستبيانات"
+				},
+				"EN": {
+					"name": "Survey Builder"
+				}
+			}
+		},
       {
         "key": "salary_range",
         "translations": {

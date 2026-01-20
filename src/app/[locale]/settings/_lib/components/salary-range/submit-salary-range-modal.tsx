@@ -20,7 +20,7 @@ export const SubmitSalaryRangeModal = ({
 		closeModal: onCloseSubmitModal
 	});
 	const inputSchema = getCreateSalaryRangeSchema();
-	const methods = useZodForm({inputSchema: [inputSchema]});
+	const methods = useZodForm({inputSchema: [inputSchema], defaultValues: {}});
 
 	useEffect(() => {
 		if (selectedSalaryRange) {
@@ -39,7 +39,7 @@ export const SubmitSalaryRangeModal = ({
 		return () => {
 			methods.reset({});
 		};
-	}, [selectedSalaryRange, onCloseSubmitModal]);
+	}, [selectedSalaryRange, isSubmitModalOpened]);
 
 	return (
 		<KbModal
@@ -55,6 +55,7 @@ export const SubmitSalaryRangeModal = ({
 			opened={isSubmitModalOpened}
 			onCloseModal={() => {
 				onCloseSubmitModal();
+				methods.reset({});
 			}}
 			isModalFooterDisabled={isSubmittingSalaryRange}
 		>

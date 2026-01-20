@@ -22,7 +22,6 @@ export const useSalaryPositionForm = ({
 
 	const onSubmit = async (data: FieldValues) => {
 		const {_id, units, range_from, range_to} = selectedSalaryRange || {};
-
 		const formValue = {
 			salary_position: {
 				...data,
