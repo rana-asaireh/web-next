@@ -171,6 +171,12 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
+export const SETTINGS_EVALUATION_FORM_ROUTES = {
+	LIST: '/settings/evaluation-form/list',
+	CREATE: '/settings/evaluation-form/list/create',
+	UPDATE: '/settings/evaluation-form/list/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -183,5 +189,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
-	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	SETTINGS_EVALUATION_FORM_ROUTES.UPDATE
 ];

@@ -250,3 +250,12 @@ export const QUESTION_BUILDER_API = {
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
+export const EVALUATION_FORM_API_LINKS = {
+	GET_ALL: '/evaluation-forms',
+	CREATE: '/evaluation-forms',
+	GET_MAIN_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	GET_BY_ID: (id: string): string => `/evaluation-forms/${id}`,
+	UPDATE: (id: string): string => `/evaluation-forms/${id}`,
+	DELETE: (id: string, restore = false): string => `/evaluation-forms/${id}?_restore=${restore}`
+};
