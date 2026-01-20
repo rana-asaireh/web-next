@@ -692,6 +692,28 @@
 					"name": "المصادقة"
 				}
 			}
+        },
+        {
+            "key": "job_vacancy_requisition",
+            "translations": {
+                "AR": {
+                    "name": "طلب شاغر وظيفي"
+                },
+                "EN": {
+                    "name": "Job Vacancy Requisition"
+                }
+            }
+        },
+        {
+            "key": "inviews",
+            "translations": {
+                "AR": {
+                    "name": "إنفيوز"
+                },
+                "EN": {
+                    "name": "Inviews"
+                }
+            }
 		},
 		{
 			"key": "job_vacancy_requisition",
@@ -712,6 +734,61 @@
 				},
 				"EN": {
 					"name": "Sorting Criteria"
+				}
+			}
+		},
+		{
+			"key": "assessment_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ التقييمات"
+				},
+				"EN": {
+					"name": "Assessment Builder"
+				}
+			}
+		},
+		{
+			"key": "offer_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب عرض"
+				},
+				"EN": {
+					"name": "Offer Requisition"
+				}
+			}
+		},
+		{
+			"key": "question_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الأسئلة"
+				},
+				"EN": {
+					"name": "Question Builder"
+				}
+			}
+		},
+		{
+			"key": "job_post_extra_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول الإضافية للوظائف"
+				},
+				"EN": {
+					"name": "Job Post Extra Fields"
+				}
+			}
+		},
+		{
+			"key": "survey_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الاستبيانات"
+				},
+				"EN": {
+					"name": "Survey Builder"
 				}
 			}
 		}

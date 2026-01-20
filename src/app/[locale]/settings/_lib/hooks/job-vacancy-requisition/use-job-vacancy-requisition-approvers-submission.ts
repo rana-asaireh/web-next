@@ -74,7 +74,7 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		};
 	};
 
-	const onSubmitJobRequestionApprovers = useCallback(
+	const onSubmitJobRequisitionApprovers = useCallback(
 		async (data: FieldValues) => {
 			const payload = formatApproversSubmissionPayload({data});
 			setLoading(true);
@@ -106,6 +106,6 @@ export const useJobVacancyRequisitionApproversSubmission = ({
 		shouldShowApproversListTitle,
 		isUpdateDisabled,
 		isLoading,
-		onSubmitJobRequestionApprovers
+		onSubmitJobRequisitionApprovers
 	};
 };

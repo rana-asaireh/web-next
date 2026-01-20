@@ -209,7 +209,7 @@ export const getHospitalsSchema = ({
 			});
 		},
 		SWRConfig,
-		validations: [{rule: 'email'}]
+		validations: [{rule: 'arrayOfEmails'}]
 	},
 	{
 		name: 'coordinator_name',
@@ -220,7 +220,6 @@ export const getHospitalsSchema = ({
 		name: 'coordinator_phone_number',
 		label: t('coordinator_phone'),
 		inputType: INPUT_TYPE.PHONE,
-		size: 'lg',
 		radius: 'md'
 	},
 	{
