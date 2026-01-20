@@ -45,7 +45,7 @@ export const StageTemplateCard = ({stage, onEditClick, onDeleteClick}: IStageCar
 				} as Parameters<typeof KbListSecondaryCard>[0]['item']
 			}
 			icon={<IconSitemap />}
-			// title={name}
+			titleSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}
 			subTitle={formattedCreatedOn}
 			requiredPermissions={{
 				add: [],
@@ -63,6 +63,7 @@ export const StageTemplateCard = ({stage, onEditClick, onDeleteClick}: IStageCar
 				submitLabel: t('submit')
 			}}
 			withBorder={true}
+			withTooltip={true}
 		/>
 	);
 };
