@@ -4,7 +4,6 @@ import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export interface IFolder extends IKbListCardItem {
 	parent?: string;
-	name: string;
 	created_at: string;
 	updated_at: string;
 	created_by?: {
