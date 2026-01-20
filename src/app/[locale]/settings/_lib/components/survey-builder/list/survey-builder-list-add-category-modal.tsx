@@ -24,15 +24,17 @@ export const SurveyBuilderListAddCategoryModal = ({
 			opened={opened}
 		>
 			<FormProvider {...methods}>
-				{isLoadingLanguages ? (
-					<SurveyBuilderListAddCategoryModalLoading />
-				) : (
-					<Stack>
-						{inputSchemas.map((schema) => (
-							<KbInputsRenderer key={schema.name} inputSchema={schema} />
-						))}
-					</Stack>
-				)}
+				<form onSubmit={methods.handleSubmit(onSubmit)}>
+					{isLoadingLanguages ? (
+						<SurveyBuilderListAddCategoryModalLoading />
+					) : (
+						<Stack>
+							{inputSchemas.map((schema) => (
+								<KbInputsRenderer key={schema.name} inputSchema={schema} />
+							))}
+						</Stack>
+					)}
+				</form>
 			</FormProvider>
 		</KbModal>
 	);
