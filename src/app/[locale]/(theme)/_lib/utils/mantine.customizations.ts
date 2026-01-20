@@ -9,6 +9,7 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
+	Pill,
 	PillsInput,
 	Textarea
 } from '@mantine/core';
@@ -94,6 +95,16 @@ export const customizeMantinePillsInput = (): MantineThemeComponent =>
 			}
 
 			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Pills
+ */
+export const customizeMantinePill = (): MantineThemeComponent =>
+	Pill.extend({
+		defaultProps: {
+			bdrs: 'sm'
 		}
 	});
 
