@@ -45,10 +45,10 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 		try {
 			// Map form data to API payload format
 			const payload: ISalaryScaleLevelUpdatePayload = {
-				levels: data.levels.map((level, index) => ({
-					name: level.name,
+				levels: data.levels.map(({name, id}, index) => ({
+					name: name,
 					order: index + 1,
-					id: level.id
+					id: id
 				})),
 				main: false
 			};
@@ -82,22 +82,21 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 		if (salaryScaleLevels && salaryScaleLevels.length > 0) {
 			methods.reset({
 				salaryScaleLevelsCounter: salaryScaleLevels.length,
-				levels: salaryScaleLevels.map((level) => ({
-					name: level.name,
-					id: level._id,
-					order: level.order
+				levels: salaryScaleLevels.map(({name, _id, order}) => ({
+					name: name,
+					id: _id,
+					order: order
 				}))
 			});
 		}
 	}, [salaryScaleLevels, methods]);
 
 	// Generate stepper steps from fields - use levels for name values
-	const stepperSteps: IkbWorkflowStepItem[] = fields?.map((field) => ({
-		_id: field?.id,
+	const stepperSteps: IkbWorkflowStepItem[] = fields?.map(({name, id}) => ({
+		_id: id,
 		label: t('level'),
-		subLabel: field?.name ?? ''
+		subLabel: name ?? ''
 	}));
-
 	const isSubmitFormDisabled = levels?.some((level) => level.name === '');
 
 	return {

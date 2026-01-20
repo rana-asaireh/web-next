@@ -7,8 +7,17 @@ import {useSalaryScaleDownloadImport} from '@settings/_lib/hooks/offer-settings/
 
 export const SalaryScaleDownloadImportHeader = (): React.ReactElement => {
 	const t = useTranslations('salary_scale_structure');
-	const {downloadSalaryScaleTemplate, startDownload, openModal, isModalOpened, closeModal} =
-		useSalaryScaleDownloadImport();
+	const {
+		downloadSalaryScaleTemplate,
+		startDownload,
+		openModal,
+		isModalOpened,
+		closeModal,
+		importHandler,
+		isStartImport,
+		error,
+		resetErrors
+	} = useSalaryScaleDownloadImport();
 
 	return (
 		<>
@@ -34,7 +43,14 @@ export const SalaryScaleDownloadImportHeader = (): React.ReactElement => {
 					onClick={openModal}
 				/>
 			</Flex>
-			<SalaryScaleDownloadImportModal isModalOpened={isModalOpened} closeModal={closeModal} />
+			<SalaryScaleDownloadImportModal
+				isModalOpened={isModalOpened}
+				closeModal={closeModal}
+				importHandler={importHandler}
+				isStartImport={isStartImport}
+				error={error}
+				resetErrors={resetErrors}
+			/>
 		</>
 	);
 };

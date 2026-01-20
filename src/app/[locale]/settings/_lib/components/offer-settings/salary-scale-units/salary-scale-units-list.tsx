@@ -12,6 +12,7 @@ import SalaryScaleUnitsHeaderActions from './salary-scale-units-header-actions';
 import SalaryScaleUnitSubmitModal from './salary-scale-unit-submit-modal';
 import {SalaryScaleUnitsSubHeader} from '@settings/_lib/components/offer-settings/salary-scale-units/salary-scale-units-sub-header';
 import SalaryScaleUnitsListSkeleton from './salary-scale-units-list-skeleton';
+import {useSalaryScaleUnits} from '@settings/_lib/hooks/offer-settings/use-salary-scale-units';
 
 /**
  * SalaryScaleUnitsList component renders the complete salary scale units management interface.
@@ -22,27 +23,25 @@ import SalaryScaleUnitsListSkeleton from './salary-scale-units-list-skeleton';
 export const SalaryScaleUnitsList = (): React.ReactElement => {
 	const t = useTranslations('salary_scale_structure');
 	const locale = useLocale();
-
 	const {
-		salaryScaleLevels,
-		units,
-		selectedLevelId,
-		selectedLevelIndex,
-		isSubmitting,
-		error,
-		stepperSteps,
-		handleLevelSelect,
-		onSubmit,
 		unitsRequiredPermissions,
 		handleEditStructure,
 		handleOpenCreateModal,
 		handleOpenEditModal,
 		isModalOpened,
 		handleCloseModal,
+		units,
+		selectedLevelId,
+		selectedLevelIndex,
+		stepperSteps,
+		handleLevelSelect,
+		selectedLevel,
 		selectedUnit,
-		isLoadingLevels,
-		revalidateDataURL
-	} = useSalaryScaleUnitsActions();
+		revalidateUnitsData
+	} = useSalaryScaleUnits();
+
+	const {salaryScaleLevels, isSubmitting, error, onSubmit, isLoadingLevels, revalidateDataURL} =
+		useSalaryScaleUnitsActions({selectedUnit, selectedLevel, revalidateUnitsData});
 
 	const {docs: unitsList, totalDocs, page, totalPages: pages} = units || {};
 

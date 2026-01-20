@@ -2,7 +2,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {FormProvider} from 'react-hook-form';
 import {Box, Text} from '@mantine/core';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
-import React from 'react';
+import React, {useEffect} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -13,11 +13,14 @@ import {
 	ISalaryScaleDownloadImportSchema
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {getSalaryScaleStructureSchema} from '@settings/_lib/utils/offer-settings/salary-scale-level-schema';
-import {useSalaryScaleDownloadImport} from '@settings/_lib/hooks/offer-settings/use-salary-scale-download-import';
 
 export const SalaryScaleDownloadImportModal = ({
 	isModalOpened,
-	closeModal
+	closeModal,
+	importHandler,
+	isStartImport,
+	error,
+	resetErrors
 }: IDownloadImportModalProps): React.ReactElement => {
 	const t = useTranslations('salary_scale_structure');
 	const inputSchema = getSalaryScaleStructureSchema({t});
@@ -26,7 +29,11 @@ export const SalaryScaleDownloadImportModal = ({
 	});
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const tCore = useTranslations('core');
-	const {importHandler, isStartImport, error} = useSalaryScaleDownloadImport();
+
+	useEffect(() => {
+		methods.reset();
+		resetErrors();
+	}, [isModalOpened]);
 
 	return (
 		<KbModal

@@ -1,26 +1,19 @@
-import {useState, useEffect} from 'react';
-import {useSearchParams, useRouter} from 'next/navigation';
+import {useTransition} from 'react';
+import {useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {
 	ISalaryScaleUnit,
-	ISalaryScaleUnitsModel,
 	ISalaryScaleUnitFormValues,
-	IUseSalaryScaleUnitsReturn,
-	ISalaryScaleUnitSubmitPayload
+	ISalaryScaleUnitSubmitPayload,
+	IUseSalaryScaleUnitsActionReturn
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {useDisclosure} from '@mantine/hooks';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useSalaryScaleStructure} from '@settings/_lib/hooks/offer-settings/use-salary-scale-structure';
-import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
 
 /**
  * Custom hook for managing salary scale units.
@@ -28,70 +21,28 @@ import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
  *
  * @returns {IUseSalaryScaleUnitsReturn} Object containing salary scale units data and operations.
  */
-export const useSalaryScaleUnitsActions = (): IUseSalaryScaleUnitsReturn => {
+export const useSalaryScaleUnitsActions = ({
+	selectedUnit,
+	selectedLevel,
+	revalidateUnitsData
+}: {
+	selectedUnit: ISalaryScaleUnit | null;
+	selectedLevel: string;
+	revalidateUnitsData: () => Promise<void>;
+}): IUseSalaryScaleUnitsActionReturn => {
 	const t = useTranslations('salary_scale_structure');
-	const router = useRouter();
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
-
 	const queryString = params.toString();
-	const {salaryScaleLevels, isLoading: isLoadingLevels} = useSalaryScaleStructure();
-	const [isModalOpened, {open: setIsModalOpen, close: setIsModalClose}] = useDisclosure(false);
-	const [selectedUnit, setSelectedUnit] = useState<ISalaryScaleUnit | null>(null);
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [stepperSteps, setStepperSteps] = useState<IkbWorkflowStepItem[]>([]);
-	const [selectedLevel, setSelectedLevel] = useState<string>('');
-	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
-	const {setErrors, error, resetErrors} = useError();
+
 	const revalidateDataURL = [
 		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
 		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
 	];
-
-	// Fetch units by level
-	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
-		url: `${SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
-		shouldHitApi: !!selectedLevel
-	});
-
-	// Determine selected level
-	const getSelectedLevelIndex = (selectedLevelId: string) => {
-		if (!salaryScaleLevels?.length || !selectedLevelId) return 0;
-		const index = salaryScaleLevels.findIndex((l) => l._id === selectedLevelId);
-
-		return index >= 0 ? index : 0;
-	};
-	const getSelectedLevelId = () => {
-		return selectedLevel || salaryScaleLevels?.[0]?._id || '';
-	};
-	// Initialize selectedLevel when levels data loads
-	useEffect(() => {
-		if (salaryScaleLevels?.length && !selectedLevel) {
-			setSelectedLevel(salaryScaleLevels[0]._id);
-			setSelectedLevelIndex(0);
-		}
-	}, [salaryScaleLevels, selectedLevel]);
-
-	// Generate stepper steps from levels (computed directly, no memoization needed)
-	const getStepperSteps = () => {
-		if (salaryScaleLevels && salaryScaleLevels?.length > 0) {
-			const salaryScaleLevelsData =
-				salaryScaleLevels?.map(({_id, name}) => ({
-					subLabel: name,
-					_id: _id,
-					label: t('level')
-				})) || [];
-			setStepperSteps(salaryScaleLevelsData);
-		}
-	};
-	useEffect(() => {
-		getStepperSteps();
-	}, [salaryScaleLevels]);
-
-	const handleLevelSelect = ({stageId}: {stageId: string}) => {
-		setSelectedLevel(stageId);
-	};
+	const {salaryScaleLevels, isLoading: isLoadingLevels} = useSalaryScaleStructure();
+	const [isSubmitting, setIsSubmitting] = useTransition();
+	const {setErrors, error, resetErrors} = useError();
 
 	const transformFormToPayload = (data: ISalaryScaleUnitFormValues): ISalaryScaleUnitSubmitPayload => {
 		const {unit_name_en, unit_name_ar, approvers} = data;
@@ -109,14 +60,6 @@ export const useSalaryScaleUnitsActions = (): IUseSalaryScaleUnitsReturn => {
 			},
 			...(approvers?.length && {approvers})
 		};
-	};
-
-	const revalidateUnitsData = async () => {
-		const selectedLevelId = getSelectedLevelId();
-		setSelectedLevelIndex(getSelectedLevelIndex(selectedLevelId));
-		getStepperSteps();
-		setIsModalClose();
-		setSelectedUnit(null);
 	};
 	/**
 	 * Returns an object containing all salary scale unit actions.
@@ -197,104 +140,53 @@ export const useSalaryScaleUnitsActions = (): IUseSalaryScaleUnitsReturn => {
 		item?: ISalaryScaleUnit;
 	}) => {
 		resetErrors();
-		setIsSubmitting(true);
-		try {
-			const actions = salaryScaleUnitActions();
+		setIsSubmitting(async () => {
+			try {
+				const actions = salaryScaleUnitActions();
 
-			switch (actionType) {
-				case 'create':
-					if (formValue) {
-						await actions.create({formValue});
-					}
-					break;
-				case 'update':
-					if (formValue && selectedUnit) {
-						await actions.update({formValue, unitId: selectedUnit._id});
-					}
-					break;
-				case 'delete':
-					if (item) {
-						await actions.delete({item});
-					}
-					break;
-				case 'restore':
-					if (item) {
-						await actions.restore({item});
-					}
-					break;
+				switch (actionType) {
+					case 'create':
+						if (formValue) {
+							await actions.create({formValue});
+						}
+						break;
+					case 'update':
+						if (formValue && selectedUnit) {
+							await actions.update({formValue, unitId: selectedUnit._id});
+						}
+						break;
+					case 'delete':
+						if (item) {
+							await actions.delete({item});
+						}
+						break;
+					case 'restore':
+						if (item) {
+							await actions.restore({item});
+						}
+						break;
+				}
+
+				showSuccessToast({
+					message: getSuccessMessage({
+						actionType,
+						unitName: formValue?.unit_name_en || ''
+					})
+				});
+				await revalidateUnitsData();
+				resetErrors();
+			} catch (err) {
+				setErrors(err as Errors);
 			}
-
-			showSuccessToast({
-				message: getSuccessMessage({
-					actionType,
-					unitName: formValue?.unit_name_en || ''
-				})
-			});
-			await revalidateUnitsData();
-		} catch (err) {
-			setErrors(err as Errors);
-		} finally {
-			setIsSubmitting(false);
-		}
-	};
-
-	const unitsRequiredPermissions = {
-		add: SETTINGS_OFFERS_PERMISSIONS.canCreateSalaryScaleUnits().requiredPermissions || [],
-		deleteRestore: SETTINGS_OFFERS_PERMISSIONS.canDeleteSalaryScaleUnits().requiredPermissions || [],
-		edit: SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryScaleUnits().requiredPermissions || []
-	};
-	const handleEditStructure = () => {
-		router.push(
-			getRouteWithLocale({
-				route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
-			})
-		);
-	};
-
-	/**
-	 * Opens modal for creating a new unit
-	 */
-	const handleOpenCreateModal = () => {
-		setSelectedUnit(null);
-		setIsModalOpen();
-	};
-
-	/**
-	 * Opens modal for editing an existing unit
-	 */
-	const handleOpenEditModal = ({item}: {item: ISalaryScaleUnit}) => {
-		setSelectedUnit(item);
-		setIsModalOpen();
-	};
-
-	/**
-	 * Closes the modal
-	 */
-	const handleCloseModal = () => {
-		setIsModalClose();
-		setSelectedUnit(null);
-		resetErrors();
+		});
 	};
 
 	return {
 		salaryScaleLevels: salaryScaleLevels || [],
-		units,
-		selectedLevelIndex,
 		isLoadingLevels,
-		isLoadingUnits,
 		isSubmitting,
 		error,
-		stepperSteps,
-		handleLevelSelect,
 		onSubmit,
-		unitsRequiredPermissions,
-		handleEditStructure,
-		handleOpenCreateModal,
-		handleOpenEditModal,
-		isModalOpened,
-		handleCloseModal,
-		selectedUnit,
-		selectedLevelId: getSelectedLevelId(),
 		revalidateDataURL
 	};
 };

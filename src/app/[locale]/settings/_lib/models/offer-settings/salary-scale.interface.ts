@@ -96,19 +96,19 @@ export interface ISalaryScaleUnitSubmitPayload {
 	approvers?: string[];
 }
 
-export interface IUseSalaryScaleUnitsReturn {
+export interface IUseSalaryScaleUnitsActionReturn {
 	salaryScaleLevels: ISalaryScaleLevel[];
-	units: ISalaryScaleUnitsModel | undefined;
-	selectedLevelIndex: number;
+	isLoadingLevels: boolean;
 	isSubmitting: boolean;
 	error: Errors | null;
-	stepperSteps: IkbWorkflowStepItem[];
-	handleLevelSelect: (params: {stageId: string; index: number}) => void;
 	onSubmit: (params: {
 		formValue?: ISalaryScaleUnitFormValues;
 		actionType: ActionsType;
 		item?: ISalaryScaleUnit;
 	}) => Promise<void>;
+	revalidateDataURL: string[];
+}
+export interface IUseSalaryScaleUnitsReturn {
 	unitsRequiredPermissions: {
 		add: string[];
 		deleteRestore: string[];
@@ -119,11 +119,15 @@ export interface IUseSalaryScaleUnitsReturn {
 	handleOpenEditModal: (params: {item: ISalaryScaleUnit}) => void;
 	isModalOpened: boolean;
 	handleCloseModal: () => void;
-	selectedUnit: ISalaryScaleUnit | null;
+	units: ISalaryScaleUnitsModel | undefined;
 	selectedLevelId: string;
-	isLoadingLevels: boolean;
+	selectedLevelIndex: number;
+	stepperSteps: IkbWorkflowStepItem[];
+	handleLevelSelect: (params: {stageId: string; index: number}) => void;
+	selectedLevel: string;
+	selectedUnit: ISalaryScaleUnit | null;
 	isLoadingUnits: boolean;
-	revalidateDataURL: string[];
+	revalidateUnitsData: () => Promise<void>;
 }
 
 export interface ISalaryScaleUnitSubmitModalProps {
@@ -159,11 +163,16 @@ export interface ISalaryScaleDownloadImportReturn {
 	openModal: () => void;
 	isModalOpened: boolean;
 	closeModal: () => void;
+	resetErrors: () => void;
 }
 
 export interface IDownloadImportModalProps {
 	isModalOpened: boolean;
 	closeModal: () => void;
+	importHandler: (data: ISalaryScaleDownloadImportSchema) => Promise<void>;
+	isStartImport: boolean;
+	error: Error | null;
+	resetErrors: () => void;
 }
 
 export interface ISalaryScaleDownloadImportSchema {

@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {Box, SimpleGrid, Stack, Text, Title} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {getLevelNameSchema} from '@settings/_lib/utils/offer-settings/salary-scale/salary-scale-schema';
+import {getLevelNameSchema} from '@settings/_lib/utils/offer-settings/salary-scale-schema';
 import {ISalaryScaleLevelsListProps} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 
 /**

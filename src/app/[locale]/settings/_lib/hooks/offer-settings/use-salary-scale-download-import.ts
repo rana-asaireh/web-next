@@ -5,16 +5,15 @@ import {getArrayBufferFromInput, getExcelCellTextValue} from '@core-adapter/_lib
 import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useDirection} from '@mantine/core';
-import {buildRowData, extractHeaders} from '@settings/_lib/utils/offer-settings/salary-scale/salary-scale-structure';
+import {buildRowData, extractHeaders} from '@settings/_lib/utils/offer-settings/salary-scale-structure';
 import {HEADER_ARABIC_MAPPING, HEADER_MAPPING} from '@settings/_lib/constants/offer-settings.constant';
 import {ISalaryScaleDownloadImportReturn} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {useDisclosure} from '@mantine/hooks';
+import {useDirection} from '@mantine/core';
 
 export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn => {
 	const {setErrors, error, resetErrors} = useError();
-	const [isModalOpened, {open: openModal, close: closeModal}] = useDisclosure(false);
-
+	const [isModalOpened, {open: openModal, close: closeImportModal}] = useDisclosure(false);
 	const {dir} = useDirection();
 	const isRTL = dir === 'rtl';
 	const t = useTranslations('salary_scale_structure');
@@ -54,11 +53,9 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 
 				return;
 			}
-
 			const level = getExcelCellTextValue({cell: rowCellsValues[1]});
-			const nameEn = getExcelCellTextValue({cell: rowCellsValues[2]});
 
-			if (!level || !nameEn) return;
+			if (!level) return;
 
 			if (!result[level]) {
 				result[level] = [];
@@ -77,26 +74,36 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 
 		return result;
 	};
-
 	const importHandler = async (data: {salaryScaleStructure: File}) => {
 		try {
 			resetErrors();
 			setIsStartImport(true);
 			const file = data?.salaryScaleStructure;
-			const result = await getDataFromExcelFile({file});
-
+			const payload = await getDataFromExcelFile({file});
 			await kbFetch(SALARY_SCALE_API_LINKS.IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE, {
 				method: 'POST',
-				payload: result
+				payload
 			});
 			await revalidateByBaseApiKeys({keysToRevalidate: [SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS]});
 
 			showSuccessToast({
 				message: t('import_successful')
 			});
-			closeModal();
+			closeImportModal();
 		} catch (error) {
-			setErrors(error as Error);
+			// Example: handle error structure if it matches expected shape
+			let errMsg = '';
+			if (
+				typeof error === 'object' &&
+				error !== null &&
+				'errors' in error &&
+				Array.isArray((error as {errors?: {error?: {message?: string}}[]}).errors) &&
+				(error as {errors: {error: {message: string}}[]}).errors[0]?.error?.message
+			) {
+				errMsg = (error as {errors: {error: {message: string}}[]}).errors[0].error.message;
+			}
+
+			setErrors(new Error(errMsg));
 		} finally {
 			setIsStartImport(false);
 		}
@@ -111,8 +118,9 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 		openModal,
 		isModalOpened,
 		closeModal: () => {
-			closeModal();
+			closeImportModal();
 			resetErrors();
-		}
+		},
+		resetErrors
 	};
 };

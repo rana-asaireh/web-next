@@ -7,7 +7,7 @@ import {
 	IUseSalaryScaleUnitFormProps,
 	IUseSalaryScaleUnitFormReturn
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {getSalaryScaleUnitFormSchema} from '@settings/_lib/utils/offer-settings/salary-scale/salary-scale-schema';
+import {getSalaryScaleUnitFormSchema} from '@settings/_lib/utils/offer-settings/salary-scale-schema';
 
 /**
  * Custom hook for managing salary scale unit form state and logic.
@@ -47,9 +47,9 @@ export const useSalaryScaleUnitForm = ({
 		if (selectedUnit) {
 			const {level, translations, approvers} = selectedUnit;
 			methods.reset({
-				level: typeof level === 'string' ? level : level?._id || '',
-				unit_name_ar: translations?.AR?.name || '',
-				unit_name_en: translations?.EN?.name || '',
+				level: level?._id,
+				unit_name_ar: translations?.AR?.name,
+				unit_name_en: translations?.EN?.name,
 				approvers: approvers?.map((approver) => approver._id) || [],
 				parent: selectedUnit.parent
 			});
@@ -65,7 +65,7 @@ export const useSalaryScaleUnitForm = ({
 			return;
 		}
 		setSelectedUnitFormValues();
-	}, [selectedUnit, opened]);
+	}, [opened]);
 
 	return {
 		methods,
