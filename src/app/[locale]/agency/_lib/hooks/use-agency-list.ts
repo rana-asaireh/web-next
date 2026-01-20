@@ -1,7 +1,6 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
-import {IAgencyList, IUseAgencyListReturn, IAgencySource} from '@agency/_lib/models/agency.interface';
-import {normalizeInfiniteDataResponse} from '@bloovo/web-core/utils';
+import {IAgencyList, IUseAgencyListReturn} from '@agency/_lib/models/agency.interface';
 
 /**
  * Hook for fetching and managing agency list data.
@@ -11,10 +10,9 @@ import {normalizeInfiniteDataResponse} from '@bloovo/web-core/utils';
  * @returns {IUseAgencyListReturn} Object containing agency list data.
  */
 const useAgencyList = ({queryString}: {queryString?: string}): IUseAgencyListReturn => {
-	const {data, isLoading} = useKbFetch<IAgencyList>({
+	const {data: agencyList, isLoading} = useKbFetch<IAgencyList>({
 		url: AGENCY_APIS.SEARCH({queryString})
 	});
-	const agencyList = normalizeInfiniteDataResponse<IAgencySource>(data) as IAgencyList | undefined;
 
 	return {
 		agencyList,

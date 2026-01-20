@@ -29,7 +29,7 @@ const AgencyList = (): React.ReactNode => {
 		<KbPrimaryListLayout
 			headerSecondaryChildren={<AgencyListHeader queryString={queryString} />}
 			filterSchemaProps={{
-				filterSchema: getAgencyListFilterSchema({t, agencyList}),
+				filterSchema: getAgencyListFilterSchema({t}),
 				apiLink: AGENCY_APIS.GET_ALL
 			}}
 			page={page}
