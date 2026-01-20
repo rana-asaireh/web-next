@@ -31,7 +31,7 @@ export interface IUsersListBadgesSectionProps {
 	title: string;
 	data: IRole[];
 	modalTitle: string;
-	noDataAvailableMessage: string;
+	noDataAvailableMessage?: string;
 	isClickable?: boolean;
 }
 

@@ -11,7 +11,7 @@ const UsersListBadgesSection = ({
 	title,
 	data,
 	modalTitle,
-	noDataAvailableMessage,
+	noDataAvailableMessage = '',
 	isClickable = false
 }: IUsersListBadgesSectionProps): ReactNode => {
 	const t = useTranslations('users_list');
