@@ -3,20 +3,20 @@
 import React from 'react';
 import {SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {useStagesList} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stages-list';
+import {useStagesTemplateList} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stages-template-list';
 import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
-import {STAGES_TEMPLATE_APIS} from '@/app/[locale]/settings/_lib/constants/stages-builder/apis';
-import {StagesTemplateHeader} from './stages-template-header';
-import {StageTemplateCard} from './stage-template-card';
-import {useStageCardActions} from '@/app/[locale]/settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-card-actions';
-import StagesSkeleton from './stages-template-skeleton';
+import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/stages-builder/apis';
+import {StagesTemplateHeader} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stages-template-header';
+import {StageTemplateCard} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-card';
+import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
+import StagesSkeleton from '@settings/_lib/components/stages-builder/stages-builder-template-list/stages-template-skeleton';
 
 export const StagesTemplateList = (): React.ReactElement => {
-	const {stagesData, isLoading, error} = useStagesList();
+	const {stagesData, isLoading, error} = useStagesTemplateList();
 	const {docs: stages = [], totalDocs, page = 1, pages, totalPages} = stagesData || {};
 	const pagesValue = pages || totalPages || 0;
 
-	const {handleEdit, handleClickDeleteOrRestore} = useStageCardActions();
+	const {handleEdit, handleDeleteOrRestore} = useStageTemplateActions();
 
 	return (
 		<KbPrimaryListLayout
@@ -34,13 +34,12 @@ export const StagesTemplateList = (): React.ReactElement => {
 			}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm" mt="sm">
-				{stages.map((stage: IStageTemplate, index: number) => (
+				{stages.map((stage: IStageTemplate) => (
 					<StageTemplateCard
 						key={stage._id}
 						stage={stage}
-						_index={index}
 						onEditClick={handleEdit}
-						onDeleteClick={handleClickDeleteOrRestore}
+						onDeleteClick={handleDeleteOrRestore}
 					/>
 				))}
 			</SimpleGrid>

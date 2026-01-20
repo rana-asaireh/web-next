@@ -10,23 +10,18 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {formatDate} from '@bloovo/web-core/utils';
 import {IStageCardTemplateProps} from '@settings/_lib/models/stages-builder/stage.interface';
 
-export const StageTemplateCard = ({
-	stage,
-	_index,
-	onEditClick,
-	onDeleteClick
-}: IStageCardTemplateProps): React.ReactElement => {
+export const StageTemplateCard = ({stage, onEditClick, onDeleteClick}: IStageCardTemplateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
-	const {name, fixed, deleted, created_at} = stage;
+	const {deleted, created_on} = stage;
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData} = useCurrentUserContext();
 	const user =
 		userFullData ??
 		({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate>[0]['user']);
-	const formattedCreatedOn = created_at
+	const formattedCreatedOn = created_on
 		? `${t('created_on')}: ${formatDate({
-				dateString: created_at as string | Date,
+				dateString: created_on as string | Date,
 				locale
 			})}`
 		: '';
@@ -42,7 +37,7 @@ export const StageTemplateCard = ({
 			item={
 				{
 					...stage,
-					canDeleted: !deleted && !fixed,
+					canDeleted: !deleted,
 					canRestore: deleted,
 					canEdit: !deleted,
 					type: '',
@@ -50,7 +45,7 @@ export const StageTemplateCard = ({
 				} as Parameters<typeof KbListSecondaryCard>[0]['item']
 			}
 			icon={<IconSitemap />}
-			title={name}
+			// title={name}
 			subTitle={formattedCreatedOn}
 			requiredPermissions={{
 				add: [],
@@ -64,7 +59,6 @@ export const StageTemplateCard = ({
 			onClickEditButton={() => handleEdit()}
 			onClickDeleteButton={({actionType}) => handleDelete({actionType: actionType as 'delete' | 'restore'})}
 			actionsModalSchema={{
-				type: 'danger',
 				closeLabel: t('close'),
 				submitLabel: t('submit')
 			}}
