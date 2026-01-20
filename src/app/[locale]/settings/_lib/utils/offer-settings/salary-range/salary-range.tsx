@@ -3,7 +3,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {ISalaryScaleLevel} from '@settings/_lib/models/offer-settings/salary-range.interface';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {MAX_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
-import {Box, Text} from '@mantine/core';
+import {Text} from '@mantine/core';
 import {KbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-display/kb-currency-display';
 
 export const getSalaryRangeTableHead = ({
@@ -21,7 +21,7 @@ export const getSalaryRangeTableHead = ({
 
 	return [
 		...(salaryScaleLevels?.map(({name}) => ({
-			value: name,
+			value: <Text>{name}</Text>,
 			key: name
 		})) || []),
 		{
@@ -31,11 +31,7 @@ export const getSalaryRangeTableHead = ({
 		salaryScaleRangePermission &&
 			salaryScaleRangePermission?.length > 0 && {
 				key: 'actions',
-				value: (
-					<Box w="100%">
-						<Text ta={'end'}>{t('actions')}</Text>
-					</Box>
-				)
+				value: <Text>{t('actions')}</Text>
 			}
 	] as ({value: string; key: string} | {key: string; value: React.JSX.Element})[];
 };

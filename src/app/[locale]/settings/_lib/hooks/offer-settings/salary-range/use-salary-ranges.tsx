@@ -16,6 +16,8 @@ import {useDisclosure} from '@mantine/hooks';
 import {SalaryRangeAction} from '@settings/_lib/components/salary-range/salary-range-action';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const t = useTranslations('salary_range');
@@ -35,6 +37,8 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const {data: salaryRangesData, isLoading: rangesLoading} = useKbFetch<ISalaryRangesList>({
 		url: `${OFFER_API_LINKS.GET_SALARY_RANGES_LIST}?${queryString}`
 	});
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const {userFullData: user} = useCurrentUserContext();
 
 	const getTranslatedUnitName = (unit: ISalaryScaleLevel['units'][0]) =>
 		getFieldTranslation({
@@ -53,7 +57,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const salaryScaleRangePermission =
 		SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangeSettings().requiredPermissions ||
 		SETTINGS_OFFERS_PERMISSIONS.canDeleteSalaryRangeSettings().requiredPermissions ||
-		SETTINGS_OFFERS_PERMISSIONS.canCreateSalaryRangeSettings().requiredPermissions;
+		SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangePositionSettings({websiteSettings, user}).requiredPermissions;
 	const salaryRangeTableHead = getSalaryRangeTableHead({
 		t,
 		salaryScaleLevels,
@@ -81,7 +85,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 		const rows =
 			salaryRangesData?.docs?.map((item) => {
 				return salaryRangeTableHead?.map((header) => {
-					const unit = item.units.find((unit) => unit.level.name === header.value);
+					const unit = item.units.find((unit) => unit.level.name === header.key);
 					const translatedUnit =
 						getFieldTranslation({
 							field: unit,
@@ -100,9 +104,11 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 									positionSalaryRange={positionSalaryRange}
 								/>
 							) : header.key === 'range' ? (
-								<KbTruncatedText tooltipText={range}>{range}</KbTruncatedText>
+								<KbTruncatedText tooltipText={range} textSchema={{maw: 240}}>
+									{range}
+								</KbTruncatedText>
 							) : (
-								<KbTruncatedText textSchema={{w: range ?? '20%'}} tooltipText={translatedUnit}>
+								<KbTruncatedText textSchema={{maw: 240, miw: 150}} tooltipText={translatedUnit}>
 									{translatedUnit}
 								</KbTruncatedText>
 							)
