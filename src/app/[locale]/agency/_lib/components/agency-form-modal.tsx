@@ -34,7 +34,7 @@ const AgencyFormModal = ({opened, onClose, agency, queryString}: IAgencyFormModa
 			onSubmitClick={handleSubmit}
 		>
 			<FormProvider {...form}>
-				<form>
+				<form onSubmit={handleSubmit}>
 					<Grid gutter="md">
 						{inputSchema.map((schema) => (
 							<Grid.Col key={schema.name} span={{base: 12, md: 6}}>
