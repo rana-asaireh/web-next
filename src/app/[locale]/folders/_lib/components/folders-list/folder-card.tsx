@@ -18,8 +18,7 @@ import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-acti
 import FolderIcon from '@folders/_lib/components/folders-list/folder-icon';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
-	const {handleClickEdit, handleClickDeleteOrRestore, isOpenFolderModal, selectedFolder, handleCloseModal} =
-		useFolderActions();
+	const {handleClickEdit, submitFolder, isOpenFolderModal, selectedFolder, handleCloseModal} = useFolderActions();
 	const t = useTranslations('folders');
 	const locale = useLocale() as Locale;
 	const {name = '', created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
@@ -49,7 +48,13 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							t={t}
 							onClickEditButton={() => handleClickEdit(folder)}
 							onClickDeleteButton={({actionType}) =>
-								handleClickDeleteOrRestore(folder, actionType as 'delete' | 'restore')
+								submitFolder({
+									actionType: actionType as 'delete' | 'restore',
+									payload: {
+										_id: folder._id,
+										name: folder.name
+									}
+								})
 							}
 							actionsModalSchema={{
 								closeLabel: t('close'),

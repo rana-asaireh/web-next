@@ -31,12 +31,11 @@ export const FolderModal = ({
 	const {handleSubmit, reset} = methods;
 
 	useEffect(() => {
-		if (isOpenFolderModal && isEditMode) {
-			reset({
-				name: folder?.name ?? ''
-			});
-		}
-	}, [isOpenFolderModal, folder]);
+		if (!isOpenFolderModal) return;
+		reset({
+			name: isEditMode ? (folder?.name ?? '') : ''
+		});
+	}, [isOpenFolderModal, isEditMode, folder?.name, reset]);
 
 	const onSubmit = async (values: IFolderFormValues) => {
 		await submitFolder({

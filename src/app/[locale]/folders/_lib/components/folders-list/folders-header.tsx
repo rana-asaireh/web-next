@@ -16,7 +16,7 @@ import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-acti
 export const FoldersHeader = (): React.ReactElement => {
 	const t = useTranslations('folders');
 	const {isMediumScreen} = useScreen();
-	const {isOpenFolderModal, selectedFolder, handleCreateClick, handleCloseModal} = useFolderActions();
+	const {isOpenFolderModal, handleCreateClick, handleCloseModal} = useFolderActions();
 
 	return (
 		<>
@@ -46,7 +46,6 @@ export const FoldersHeader = (): React.ReactElement => {
 				</KbProtected>
 			</Flex>
 			<FolderModal
-				folder={selectedFolder}
 				isOpenFolderModal={isOpenFolderModal}
 				modalTitle={t('create_new_folder')}
 				submitLabel={t('create')}

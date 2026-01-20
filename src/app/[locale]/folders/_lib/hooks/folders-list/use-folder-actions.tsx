@@ -12,24 +12,15 @@ import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {IUseFolderActionsReturn, ISubmitFolderArgs, IFolder} from '@folders/_lib/models/folder.interface';
 
-export const useFolderActions = (): IUseFolderActionsReturn & {
-	// modal state
-	isOpenFolderModal: boolean;
-	selectedFolder: IFolder | undefined;
-	// UI handlers
-	handleCreateClick: () => void;
-	handleClickEdit: (folder: IFolder) => void;
-	handleCloseModal: () => void;
-	handleClickDeleteOrRestore: (folder: IFolder, actionType: 'delete' | 'restore') => Promise<void>;
-} => {
+export const useFolderActions = (): IUseFolderActionsReturn => {
 	const t = useTranslations('folders');
 	const {setErrors} = useError();
 	const [isLoadingSubmitFolder, setIsLoadingSubmitFolder] = useState(false);
 	const [selectedFolder, setSelectedFolder] = useState<IFolder | undefined>(undefined);
-	const [isOpenFolderModal, {open, close}] = useDisclosure(false);
+	const [isOpenFolderModal, {open: openFolderModal, close: closeFolderModal}] = useDisclosure(false);
 	// API ACTIONS
 	const folderActions = ({id}: {id?: string}): FormActionHandlers => {
-		const handleClickDeleteOrRestore = async (restore: boolean, payload: FieldValues): Promise<void> => {
+		const deleteOrRestoreFolder = async (restore: boolean, payload: FieldValues): Promise<void> => {
 			await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, restore), {
 				method: 'DELETE',
 				payload
@@ -60,10 +51,16 @@ export const useFolderActions = (): IUseFolderActionsReturn & {
 				});
 			},
 			delete: async (payload: FieldValues) => {
-				await handleClickDeleteOrRestore(false, payload);
+				await deleteOrRestoreFolder(false, payload);
+				showSuccessToast({
+					message: t('folder_deleted_successfully', payload?.name ? {name: String(payload.name)} : {})
+				});
 			},
 			restore: async (payload: FieldValues) => {
-				await handleClickDeleteOrRestore(true, payload);
+				await deleteOrRestoreFolder(true, payload);
+				showSuccessToast({
+					message: t('folder_restored_successfully', payload?.name ? {name: String(payload.name)} : {})
+				});
 			}
 		};
 	};
@@ -88,23 +85,15 @@ export const useFolderActions = (): IUseFolderActionsReturn & {
 	// UI HANDLERS (merged)
 	const handleCreateClick = (): void => {
 		setSelectedFolder(undefined);
-		open();
+		openFolderModal();
 	};
 	const handleClickEdit = (folder: IFolder): void => {
 		setSelectedFolder(folder);
-		open();
+		openFolderModal();
 	};
 	const handleCloseModal = (): void => {
-		close();
+		closeFolderModal();
 		setSelectedFolder(undefined);
-	};
-	const handleClickDeleteOrRestore = async (folder: IFolder, actionType: 'delete' | 'restore'): Promise<void> => {
-		const actions = folderActions({id: folder._id});
-		await actions[actionType]({});
-		const successKey = actionType === 'restore' ? 'folder_restored_successfully' : 'folder_deleted_successfully';
-		showSuccessToast({
-			message: t(successKey, folder?.name ? {name: String(folder.name)} : {})
-		});
 	};
 
 	return {
@@ -118,7 +107,6 @@ export const useFolderActions = (): IUseFolderActionsReturn & {
 		// merged handlers
 		handleCreateClick,
 		handleCloseModal,
-		handleClickEdit,
-		handleClickDeleteOrRestore
+		handleClickEdit
 	};
 };

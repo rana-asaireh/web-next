@@ -54,5 +54,4 @@ export interface IUseFolderActionsReturn {
 	handleCloseModal: () => void;
 	handleCreateClick: () => void;
 	handleClickEdit: (folder: IFolder) => void;
-	handleClickDeleteOrRestore: (folder: IFolder, actionType: 'delete' | 'restore') => Promise<void>;
 }
