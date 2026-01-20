@@ -43,7 +43,7 @@ export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalC
 	);
 
 	// Initializes form methods and delegation-related schema configuration
-	const {methods, delegationFormSchema, delegationRolesKey} = useAdminUserSubmitModalForm();
+	const {methods, delegationFormSchema, delegationRolesKey, isDelegated} = useAdminUserSubmitModalForm();
 
 	// Fetches the hiring manager role ID for role-based logic
 	const {hiringManagerRoleId} = useHiringManagerRole();
@@ -112,7 +112,7 @@ export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalC
 		delegationSchema,
 		delegationFormSchema,
 		delegationRolesKey,
-		isDelegated: !!methods.getValues('is_delegated'),
+		isDelegated,
 		isHiringManagerSelected,
 		isInternalCandidate,
 		isLoadingUserData,

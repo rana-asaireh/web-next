@@ -31,7 +31,7 @@ export interface IUsersListBadgesSectionProps {
 	title: string;
 	data: IRole[];
 	modalTitle: string;
-	noDataAvailableMessage: string;
+	noDataAvailableMessage?: string;
 	isClickable?: boolean;
 }
 
@@ -100,6 +100,7 @@ export interface IUseAdminUserSubmitModalFormReturn {
 	methods: UseFormReturn<IUserModalFormValues>;
 	delegationFormSchema: InputSchema[];
 	delegationRolesKey: string;
+	isDelegated: boolean;
 }
 
 export interface IUseImportAdminUsersModal {
