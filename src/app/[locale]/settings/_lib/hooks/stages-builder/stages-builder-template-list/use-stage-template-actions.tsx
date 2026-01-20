@@ -1,142 +1,128 @@
 'use client';
 
-import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {useRouter} from 'next/navigation';
-import {useTranslations} from 'next-intl';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {useTranslations, useLocale} from 'next-intl';
+import {kbFetch, showSuccessToast, getFieldTranslation} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/stages-builder/apis';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/routes.constants';
-import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
+import {
+	IStageTemplate,
+	ISubmitStageTemplateArgs,
+	IUseStageTemplateActionsReturn
+} from '@settings/_lib/models/stages-builder/stage.interface';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {useDisclosure} from '@mantine/hooks';
 
-export const useStageTemplateActions = (): {
-	isLoading: boolean;
-	stageActions: ({id}: {id?: string}) => FormActionHandlers;
-	// card actions
-	handleEdit: (stage: IStageTemplate) => void;
-	handleDeleteOrRestore: (stage: IStageTemplate, actionType: 'delete' | 'restore') => Promise<void>;
-	// modal actions
-	modalState: {
-		isOpen: boolean;
-		template?: IStageTemplate;
-	};
-	handleCreateClick: () => void;
-	handleCloseModal: () => void;
-} => {
-	/* ----------------------------------
-	 * state
-	 * ---------------------------------- */
-	const [isLoading, setIsLoading] = useState(false);
-	const [modalState, setModalState] = useState<{
-		isOpen: boolean;
-		template?: IStageTemplate;
-	}>({isOpen: false});
-
-	const router = useRouter();
+export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const t = useTranslations('stages_builder');
+	const locale = useLocale();
 	const {setErrors} = useError();
-
-	/* ----------------------------------
-	 * CRUD actions (forms)
-	 * ---------------------------------- */
-	const stageActions = ({id}: {id?: string}): FormActionHandlers => ({
+	const router = useRouter();
+	const [isOpenTemplateModal, {open: openTemplateModal, close: closeTemplateModal}] = useDisclosure(false);
+	const getSuccessMessage = ({
+		actionType,
+		name
+	}: {
+		actionType: ISubmitStageTemplateArgs['actionType'];
+		name: string;
+	}): string => {
+		switch (actionType) {
+			case 'create':
+				return t('added_successfully', {name});
+			case 'delete':
+				return t('deleted_successfully', {name});
+			case 'restore':
+				return t('restored_successfully', {name});
+			default:
+				return '';
+		}
+	};
+	const stageTemplateActions = ({id}: {id?: string}): FormActionHandlers => ({
 		create: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.CREATE_Template, {
 				method: 'POST',
 				payload
 			});
-
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates],
-				revalidate: true
-			});
 		},
-
 		update: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_Template(id!), {
 				method: 'PUT',
 				payload
 			});
-
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates],
-				revalidate: true
-			});
 		},
-
-		delete: async () => {
+		delete: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, false), {
-				method: 'DELETE'
-			});
-
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates],
-				revalidate: true
+				method: 'DELETE',
+				payload
 			});
 		},
-
-		restore: async () => {
+		restore: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, true), {
-				method: 'DELETE'
-			});
-
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates],
-				revalidate: true
+				method: 'DELETE',
+				payload
 			});
 		}
 	});
-
-	/* ----------------------------------
-	 * card actions
-	 * ---------------------------------- */
-	const handleEdit = (stage: IStageTemplate): void => {
-		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_Template_UPDATE(stage._id));
-	};
-
-	const handleDeleteOrRestore = async (stage: IStageTemplate, actionType: 'delete' | 'restore'): Promise<void> => {
-		setIsLoading(true);
-
+	const submitStageTemplate = async ({
+		actionType,
+		payload,
+		closeModal,
+		resetForm
+	}: ISubmitStageTemplateArgs): Promise<void> => {
 		try {
-			const actions = stageActions({id: stage._id});
-			await actions[actionType]({});
-
-			const successKey = actionType === 'restore' ? 'restored_successfully' : 'deleted_successfully';
-
+			const actions = stageTemplateActions({id: payload._id});
+			await actions[actionType](payload);
 			showSuccessToast({
-				message: t(successKey, stage?.name ? {name: String(stage.name)} : {})
+				message: getSuccessMessage({
+					actionType,
+					name: payload.name
+				})
 			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates],
+				revalidate: true
+			});
+			resetForm?.();
+			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);
-		} finally {
-			setIsLoading(false);
 		}
 	};
 
-	/* ----------------------------------
-	 * modal actions (create)
-	 * ---------------------------------- */
 	const handleCreateClick = (): void => {
-		setModalState({isOpen: true, template: undefined});
+		openTemplateModal();
 	};
-
 	const handleCloseModal = (): void => {
-		setModalState({isOpen: false});
+		closeTemplateModal();
+	};
+	const handleEditClick = (stage: IStageTemplate): void => {
+		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_Template_UPDATE(stage._id));
+	};
+	const handleDeleteClick = async (params: {actionType: string; item: IKbListCardItem}): Promise<void> => {
+		const {actionType, item} = params;
+		const stageItem = item as IStageTemplate;
+		const itemName = getFieldTranslation({locale, field: item}) || item.name || '';
+		await submitStageTemplate({
+			actionType: actionType as ISubmitStageTemplateArgs['actionType'],
+			payload: {
+				...stageItem,
+				name: itemName
+			}
+		});
 	};
 
 	return {
-		isLoading,
-		stageActions,
-
-		handleEdit,
-		handleDeleteOrRestore,
-
-		modalState,
+		isOpenTemplateModal,
+		submitStageTemplate,
+		stageTemplateActions,
 		handleCreateClick,
-		handleCloseModal
+		handleCloseModal,
+		handleDeleteClick,
+		handleEditClick
 	};
 };

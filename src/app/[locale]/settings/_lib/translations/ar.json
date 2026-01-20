@@ -1525,9 +1525,12 @@
 		"comment": "تعليقات"
 	},
 	"stages_builder": {
+		"create": "إنشاء",
 		"create_new": "إنشاء جديد",
 		"create_new_template": "إنشاء قالب جديد",
-		"deleted_successfully": "تم حذف القالب بنجاح",
+		"added_successfully": "تم إضافة القالب {name} بنجاح",
+		"deleted_successfully": "تم حذف القالب {name} بنجاح",
+		"restored_successfully": "تم استعادة القالب {name} بنجاح",
 		"close": "إغلاق",
 		"submit": "إرسال",
 		"cancel": "إلغاء",

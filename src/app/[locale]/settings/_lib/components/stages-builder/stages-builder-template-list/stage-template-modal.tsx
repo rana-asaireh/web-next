@@ -9,17 +9,41 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
-import {showSuccessToast} from '@bloovo/web-core/utils';
-import {IStageTemplateModalProps, IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
-import {getInputSchema, getModalSchema} from '@settings/_lib/constants/stages-builder/stages.schema';
+import {
+	IStageTemplateModalProps,
+	IStageTemplateFormValues,
+	IStageTemplate
+} from '@settings/_lib/models/stages-builder/stage.interface';
+import {
+	getStageTemplateENInputSchema,
+	getStageTemplateARInputSchema,
+	getModalStageTemplateSchema
+} from '@settings/_lib/constants/stages-builder/stages.schema';
 
-export const StageTemplateModal = ({state, onClose}: IStageTemplateModalProps): React.ReactElement => {
+export const StageTemplateModal = ({
+	isOpenTemplateModal,
+	onClose,
+	template
+}: IStageTemplateModalProps & {template?: IStageTemplate}): React.ReactElement => {
 	const t = useTranslations('stages_builder');
-	const {template, isOpen} = state;
-	const {isLoading, stageActions} = useStageTemplateActions();
+	const isEditMode = isOpenTemplateModal;
+	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
+	const enSchema = getStageTemplateENInputSchema({t});
+	const arSchema = getStageTemplateARInputSchema({t});
 	const methods = useZodForm<IStageTemplateFormValues>({
-		inputSchema: getInputSchema(t),
+		inputSchema: [enSchema, arSchema],
 		defaultValues: {
+			translations: {
+				EN: {name: template?.translations?.EN?.name ?? ''},
+				AR: {name: template?.translations?.AR?.name ?? ''}
+			}
+		}
+	});
+	const {handleSubmit, reset} = methods;
+
+	useEffect(() => {
+		if (!isOpenTemplateModal) return;
+		reset({
 			translations: {
 				AR: {
 					name: template?.translations?.AR?.name ?? ''
@@ -28,63 +52,35 @@ export const StageTemplateModal = ({state, onClose}: IStageTemplateModalProps): 
 					name: template?.translations?.EN?.name ?? ''
 				}
 			}
-		}
-	});
-	const {handleSubmit, reset} = methods;
-
-	useEffect(() => {
-		if (isOpen) {
-			reset({
-				translations: {
-					AR: {
-						name: template?.translations?.AR?.name ?? ''
-					},
-					EN: {
-						name: template?.translations?.EN?.name ?? ''
-					}
-				}
-			});
-		}
-	}, [isOpen, template, reset]);
+		});
+	}, [isOpenTemplateModal, isEditMode, template, reset]);
 
 	const onSubmit = async (values: IStageTemplateFormValues) => {
-		const {translations} = values;
-		// Use EN name as primary name, fallback to AR if EN is empty
-		const name = translations?.EN?.name || translations?.AR?.name || '';
-		const payload = {
-			name,
-			translations: {
-				AR: {
-					name: translations?.AR?.name || ''
-				},
-				EN: {
-					name: translations?.EN?.name || ''
-				}
-			}
-		};
-		const actions = stageActions({id: template?._id});
-		await actions.create(payload);
-		showSuccessToast({
-			message: t('template_created_msg')
+		const name = values.translations.EN.name || values.translations.AR.name;
+		await submitStageTemplate({
+			actionType: 'create',
+			payload: {
+				...values,
+				name
+			},
+			closeModal: onClose,
+			resetForm: reset
 		});
-		onClose();
-		reset();
 	};
 
 	return (
 		<KbModal
-			modalSchema={getModalSchema(t)}
-			opened={isOpen}
+			modalSchema={getModalStageTemplateSchema(t)}
+			opened={isOpenTemplateModal}
 			onCloseModal={onClose}
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
-			isModalFooterDisabled={isLoading}
+			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
 					<Stack gap="md">
-						{getInputSchema(t).map((schema) => (
-							<KbInputsRenderer key={schema.name} inputSchema={schema} />
-						))}
+						<KbInputsRenderer inputSchema={enSchema} />
+						<KbInputsRenderer inputSchema={arSchema} />
 					</Stack>
 				</form>
 			</FormProvider>

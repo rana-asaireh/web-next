@@ -23,7 +23,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 	const user =
 		userFullData ??
 		({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canCreateStagesBuilderTemplate>[0]['user']);
-	const {modalState, handleCreateClick, handleCloseModal} = useStageTemplateActions();
+	const {isOpenTemplateModal, handleCreateClick, handleCloseModal} = useStageTemplateActions();
 
 	return (
 		<>
@@ -38,7 +38,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 				>
 					<DropdownStatusSearch
 						revalidateApiKey={STAGES_TEMPLATE_APIS.GET_ALL_Templates}
-						name="filter"
+						name="status"
 						defaultSelectedValue="active"
 					/>
 				</Box>
@@ -58,7 +58,12 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<StageTemplateModal state={modalState} onClose={handleCloseModal} />
+			<StageTemplateModal
+				isOpenTemplateModal={isOpenTemplateModal}
+				onClose={handleCloseModal}
+				modalTitle={t('create_new_template')}
+				submitLabel={t('create')}
+			/>
 		</>
 	);
 };

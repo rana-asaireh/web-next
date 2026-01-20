@@ -16,7 +16,7 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {STAGES_BUILDER_ROUTES} from '@/app/[locale]/settings/_lib/constants/stages-builder/routes.constants';
+import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
@@ -26,7 +26,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '../permissions/settings.permissions';
 import {SETTINGS_USERS_PERMISSIONS} from '../permissions/settings.users.permissions';
 import {SETTINGS_INTERVIEWS_PERMISSIONS} from '../permissions/settings.interivews.permissions';
 import {SETTINGS_OFFERS_PERMISSIONS} from '../permissions/settings.offers.permissions';
-import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '../permissions/settings.stages-builder.permissions';
+import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 import {SETTINGS_NOTIFICATIONS_PERMISSIONS} from '../permissions/settings.notifications.permissions';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hiring-program.permissions';
 import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';

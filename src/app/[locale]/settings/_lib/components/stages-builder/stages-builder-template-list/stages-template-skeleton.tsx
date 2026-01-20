@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Card, Flex, Skeleton, SimpleGrid, ThemeIcon} from '@mantine/core';
+import {Card, Flex, Skeleton, SimpleGrid, ThemeIcon} from '@mantine/core';
 
 const StagesTemplateSkeleton = (): React.ReactElement => {
 	return (
@@ -16,12 +16,12 @@ const StagesTemplateSkeleton = (): React.ReactElement => {
 							<Skeleton height={20} width="60%" radius="sm" mb={4} />
 							<Skeleton height={16} width="40%" radius="sm" />
 						</Flex>
-						<Box>
+						<Flex>
 							<Flex gap="sm" justify="end">
 								<Skeleton height={32} width={32} radius="sm" />
 								<Skeleton height={32} width={32} radius="sm" />
 							</Flex>
-						</Box>
+						</Flex>
 					</Flex>
 				</Card>
 			))}

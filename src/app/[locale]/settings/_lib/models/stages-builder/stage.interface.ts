@@ -1,13 +1,14 @@
+import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {FieldValues} from 'react-hook-form';
 
 export interface IStageTemplate extends IKbListCardItem {
 	deleted: boolean;
 	deletable: boolean;
-	created_on?: string | Date;
+	created_at?: string | Date;
 	translations: {
 		EN?: {name: string};
 		AR?: {name: string};
-		[key: string]: {name: string} | undefined;
 	};
 }
 
@@ -16,16 +17,14 @@ export interface IStagesTemplateList extends IElasticResponse {
 }
 
 export interface IStageCardTemplateProps {
-	stage: IStageTemplate;
-	onEditClick: (stage: IStageTemplate) => void;
-	onDeleteClick: (stage: IStageTemplate, actionType: 'delete' | 'restore') => Promise<void>;
+	template: IStageTemplate;
 }
 
 export interface IStageTemplateModalProps {
-	state: {
-		isOpen: boolean;
-		template?: IStageTemplate;
-	};
+	template?: IStageTemplate;
+	isOpenTemplateModal: boolean;
+	modalTitle: string;
+	submitLabel: string;
 	onClose: () => void;
 }
 
@@ -38,4 +37,23 @@ export interface IStageTemplateFormValues {
 			name: string;
 		};
 	};
+	name: string;
+}
+
+export interface ISubmitStageTemplateArgs {
+	actionType: keyof FormActionHandlers;
+	payload: FieldValues & {_id?: string; name: string};
+	closeModal?: () => void;
+	resetForm?: () => void;
+}
+
+export interface IUseStageTemplateActionsReturn {
+	isLoadingSubmitStageTemplate?: boolean;
+	isOpenTemplateModal: boolean;
+	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
+	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers;
+	handleCreateClick: () => void;
+	handleCloseModal: () => void;
+	handleDeleteClick: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	handleEditClick: (stage: IStageTemplate) => void;
 }

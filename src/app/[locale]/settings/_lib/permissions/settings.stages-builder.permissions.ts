@@ -45,7 +45,7 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 
 		return {
 			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE],
-			isVisible: (isSiteEmployer({user}) || isSuperAdmin({userPermissions})) && !!stage_templates_enabled
+			isVisible: !!stage_templates_enabled && (isSiteEmployer({user}) || isSuperAdmin({userPermissions}))
 		};
 	},
 	canDeleteStageBuilderTemplate: ({

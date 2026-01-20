@@ -9,41 +9,32 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {formatDate} from '@bloovo/web-core/utils';
 import {IStageCardTemplateProps} from '@settings/_lib/models/stages-builder/stage.interface';
+import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
 
-export const StageTemplateCard = ({stage, onEditClick, onDeleteClick}: IStageCardTemplateProps): React.ReactElement => {
+export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
-	const {deleted, created_on} = stage;
+	const {deleted, created_at} = template;
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData} = useCurrentUserContext();
 	const user =
 		userFullData ??
 		({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate>[0]['user']);
-	const formattedCreatedOn = created_on
+	const formattedCreatedOn = created_at
 		? `${t('created_on')}: ${formatDate({
-				dateString: created_on as string | Date,
+				dateString: created_at,
 				locale
 			})}`
 		: '';
-	const handleEdit = (): void => {
-		onEditClick(stage);
-	};
-	const handleDelete = async ({actionType}: {actionType: 'delete' | 'restore'}): Promise<void> => {
-		await onDeleteClick(stage, actionType);
-	};
+	const {handleEditClick, handleDeleteClick} = useStageTemplateActions();
 
 	return (
 		<KbListSecondaryCard
-			item={
-				{
-					...stage,
-					canDeleted: !deleted,
-					canRestore: deleted,
-					canEdit: !deleted,
-					type: '',
-					translations: stage.translations || {}
-				} as Parameters<typeof KbListSecondaryCard>[0]['item']
-			}
+			item={{
+				...template,
+				canDeleted: !deleted,
+				canRestore: deleted
+			}}
 			icon={<IconSitemap />}
 			titleSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}
 			subTitle={formattedCreatedOn}
@@ -54,10 +45,9 @@ export const StageTemplateCard = ({stage, onEditClick, onDeleteClick}: IStageCar
 				deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStageBuilderTemplate({user, websiteSettings})
 					.requiredPermissions!
 			}}
-			allowedUserTypes={[]}
 			t={t}
-			onClickEditButton={() => handleEdit()}
-			onClickDeleteButton={({actionType}) => handleDelete({actionType: actionType as 'delete' | 'restore'})}
+			onClickEditButton={() => handleEditClick(template)}
+			onClickDeleteButton={handleDeleteClick}
 			actionsModalSchema={{
 				closeLabel: t('close'),
 				submitLabel: t('submit')
