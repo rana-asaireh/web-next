@@ -1,37 +1,24 @@
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema, IKbOption, IAggregationBucket} from '@bloovo/web-core/ui';
+import {InputSchema, IKbOption} from '@bloovo/web-core/ui';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
-import {IAgencyList} from '@agency/_lib/models/agency.interface';
-import {transformAggregationToOptions} from '@core-adapter/_lib/utils/elastic-search';
 
 /**
  * Returns the filter schema for agency list page
  * @param t - Translation function
- * @param countryOptions - Country dropdown options from aggregations
- * @param cityOptions - City dropdown options from aggregations
  * @returns Array of InputSchema for filters
  */
-export const getAgencyListFilterSchema = ({
-	t,
-	agencyList
-}: {
-	t: ITranslateFunction;
-	agencyList?: IAgencyList;
-}): InputSchema[] => [
+export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'country',
 		multiselect: true,
 		SWRConfig,
-		options: () =>
-			transformAggregationToOptions(
-				agencyList?.aggregations?.country as {buckets?: IAggregationBucket[]} | undefined
-			),
+		options: () => [],
 		filterConfig: {
 			accordianLabel: 'country',
 			isFilterInput: true
@@ -42,10 +29,7 @@ export const getAgencyListFilterSchema = ({
 		name: 'city',
 		multiselect: true,
 		SWRConfig,
-		options: () =>
-			transformAggregationToOptions(
-				agencyList?.aggregations?.city as {buckets?: IAggregationBucket[]} | undefined
-			),
+		options: () => [],
 		filterConfig: {
 			accordianLabel: 'city',
 			isFilterInput: true
