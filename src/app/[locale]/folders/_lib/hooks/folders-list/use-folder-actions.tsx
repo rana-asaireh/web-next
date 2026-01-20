@@ -18,27 +18,31 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 	const [isLoadingSubmitFolder, setIsLoadingSubmitFolder] = useState(false);
 	const [selectedFolder, setSelectedFolder] = useState<IFolder | undefined>(undefined);
 	const [isOpenFolderModal, {open: openFolderModal, close: closeFolderModal}] = useDisclosure(false);
+	const getSuccessMessage = ({
+		actionType,
+		name
+	}: {
+		actionType: ISubmitFolderArgs['actionType'];
+		name: string;
+	}): string => {
+		switch (actionType) {
+			case 'create':
+				return t('folder_added_successfully', {name});
+			case 'update':
+				return t('folder_updated_successfully', {name});
+			case 'delete':
+				return t('folder_deleted_successfully', {name});
+			case 'restore':
+				return t('folder_restored_successfully', {name});
+		}
+	};
 	// API ACTIONS
 	const folderActions = ({id}: {id?: string}): FormActionHandlers => {
-		const deleteOrRestoreFolder = async (restore: boolean, payload: FieldValues): Promise<void> => {
-			await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, restore), {
-				method: 'DELETE',
-				payload
-			});
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
-				revalidate: true
-			});
-		};
-
 		return {
 			create: async (payload: FieldValues) => {
 				await kbFetch(FOLDERS_APIS.CREATE_FOLDERS, {
 					method: 'POST',
 					payload
-				});
-				showSuccessToast({
-					message: t('folder_added_successfully', {name: payload.name})
 				});
 			},
 			update: async (payload: FieldValues) => {
@@ -46,20 +50,17 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 					method: 'PUT',
 					payload
 				});
-				showSuccessToast({
-					message: t('folder_updated_successfully', {name: payload.name})
-				});
 			},
 			delete: async (payload: FieldValues) => {
-				await deleteOrRestoreFolder(false, payload);
-				showSuccessToast({
-					message: t('folder_deleted_successfully', payload?.name ? {name: String(payload.name)} : {})
+				await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, false), {
+					method: 'DELETE',
+					payload
 				});
 			},
 			restore: async (payload: FieldValues) => {
-				await deleteOrRestoreFolder(true, payload);
-				showSuccessToast({
-					message: t('folder_restored_successfully', payload?.name ? {name: String(payload.name)} : {})
+				await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, true), {
+					method: 'DELETE',
+					payload
 				});
 			}
 		};
@@ -70,6 +71,12 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 		try {
 			const actions = folderActions({id: payload._id});
 			await actions[actionType](payload);
+			showSuccessToast({
+				message: getSuccessMessage({
+					actionType,
+					name: payload.name
+				})
+			});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
 				revalidate: true
