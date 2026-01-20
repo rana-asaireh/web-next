@@ -8,25 +8,21 @@ import {
 	IEvaluationFormLayoutFormReturn
 } from '@settings/_lib/models/evaluation-form-layouts-interface';
 import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
-import {useRouter, useSearchParams} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
-import {EVALUATION_FORM_VARIABLES} from '../../../../constants/evaluation-form.constant';
+import {EVALUATION_FORM_VARIABLES} from '@settings/_lib/constants/evaluation-form.constant';
 
 export const useEvaluationFormLayoutForm = ({
-	id
+	id,
+	methods
 }: ICreateEvaluationFormLayoutProps): IEvaluationFormLayoutFormReturn => {
 	const t = useTranslations('evaluation_form');
 	const router = useRouter();
 	const isUpdateMode = !!id;
-	const searchParams = useSearchParams();
-	const params = new URLSearchParams(searchParams);
-	const queryString = params.toString();
-	const revalidateLayoutsList = `${EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST}?${queryString}`;
-
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
 
@@ -36,12 +32,17 @@ export const useEvaluationFormLayoutForm = ({
 		url: EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_GET_BY_ID({id}),
 		shouldHitApi: isUpdateMode
 	});
-
-	const variables: string[] = EVALUATION_FORM_VARIABLES;
-
+	useEffect(() => {
+		const {name, content, active} = selectedLayout || {};
+		methods?.reset({
+			name,
+			content,
+			active
+		});
+	}, [selectedLayout, methods]);
 	const revalidateEvaluationFormLayoutsRequestsData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [revalidateLayoutsList],
+			keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST],
 			revalidate: true
 		});
 	};
@@ -79,12 +80,12 @@ export const useEvaluationFormLayoutForm = ({
 				)
 			});
 
+			await revalidateEvaluationFormLayoutsRequestsData();
 			redirectToPreviousRoute({
 				defaultRoute: getRouteWithLocale({
 					route: EVALUATION_FORM_ROUTES.LAYOUT
 				})
 			});
-			await revalidateEvaluationFormLayoutsRequestsData();
 		} catch (error) {
 			setErrors(error as Error);
 		} finally {
@@ -93,7 +94,6 @@ export const useEvaluationFormLayoutForm = ({
 	}
 
 	return {
-		variables,
 		isUpdateMode,
 		onSubmit,
 		isSubmitLoading,

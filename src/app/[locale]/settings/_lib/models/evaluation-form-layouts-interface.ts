@@ -1,5 +1,6 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
+import {UseFormReturn} from 'react-hook-form';
 
 export interface IEvaluationFormLayoutPreviewModalProps {
 	opened: boolean;
@@ -53,10 +54,10 @@ export interface ICreateEvaluationFormLayoutProps {
 	id?: string;
 	title?: string;
 	submitLabel?: string;
+	methods?: UseFormReturn<IEvaluationFormLayoutForm>;
 }
 
 export interface IEvaluationFormLayoutFormReturn {
-	variables?: string[];
 	isUpdateMode: boolean;
 	onSubmit: (values: IEvaluationFormLayoutForm) => void;
 	isSubmitLoading: boolean;

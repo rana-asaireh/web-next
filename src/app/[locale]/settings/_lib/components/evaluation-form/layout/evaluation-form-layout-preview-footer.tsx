@@ -18,22 +18,11 @@ export const EvaluationFormLayoutPreviewFooter = ({
 	const t = useTranslations('evaluation_form');
 
 	return (
-		<Group w={`100%`} gap="sm" align="center">
-			<Box
-				bg="white"
-				px="md"
-				py="xs"
-				style={{
-					borderRadius: 'var(--mantine-radius-md)',
-					border: '1px solid var(--mantine-color-gray-3)',
-					display: 'flex',
-					alignItems: 'center',
-					height: '36px'
-				}}
-			>
+		<Group flex="1" gap="sm" align="center">
+			<Box h="36px" bg="white" px="md" py="xs" bdrs="md">
 				<AverageScore currentScore={currentScore} />
 			</Box>
-			<Box style={{height: '36px', display: 'flex', alignItems: 'center'}}>
+			<Box>
 				<KbButton
 					schema={{
 						label: t('print'),

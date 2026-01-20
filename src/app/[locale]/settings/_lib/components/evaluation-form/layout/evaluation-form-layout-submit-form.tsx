@@ -1,9 +1,9 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
 import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {useEvaluationFormLayoutForm} from '@/app/[locale]/settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layout-form';
+import {useEvaluationFormLayoutForm} from '@settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layout-form';
 import {
 	ICreateEvaluationFormLayoutProps,
 	IEvaluationFormLayoutForm
@@ -15,8 +15,9 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useDisclosure} from '@mantine/hooks';
 import {EvaluationFormLayoutPreviewModal} from './evaluation-form-layout-preview-modal';
-import {getEvaluationFormLayoutsSchema} from '../../../utils/evaluation-form-layout-schema';
-import {EVALUATION_FORM_ROUTES} from '../../../constants/routes.constants';
+import {getEvaluationFormLayoutsSchema} from '@settings/_lib/utils/evaluation-form-layout-schema';
+import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {EVALUATION_FORM_VARIABLES} from '@settings/_lib/constants/evaluation-form.constant';
 
 export const EvaluationFormLayoutSubmitForm = ({
 	id,
@@ -24,28 +25,21 @@ export const EvaluationFormLayoutSubmitForm = ({
 	submitLabel = ''
 }: ICreateEvaluationFormLayoutProps): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
-	const {onSubmit, variables, isSubmitLoading, selectedLayout} = useEvaluationFormLayoutForm({
-		id
-	});
+	const variables: string[] = EVALUATION_FORM_VARIABLES;
 	const {isMediumScreen} = useScreen();
 	const evaluationFormInputsSchema = getEvaluationFormLayoutsSchema({t});
 
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema: evaluationFormInputsSchema});
+	const {onSubmit, isSubmitLoading} = useEvaluationFormLayoutForm({
+		id,
+		methods
+	});
 	const [isPreviewOpened, {open: openPreview, close: closePreview}] = useDisclosure(false);
 	const [previewContent, setPreviewContent] = useState('');
 	const handleOpenPreview = () => {
 		setPreviewContent(methods.getValues('content') || '');
 		openPreview();
 	};
-
-	useEffect(() => {
-		const {name, content, active} = selectedLayout || {};
-		methods.reset({
-			name,
-			content,
-			active
-		});
-	}, [selectedLayout, methods]);
 
 	return (
 		<Flex direction="column">

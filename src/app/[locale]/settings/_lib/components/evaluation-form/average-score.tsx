@@ -14,7 +14,7 @@ export const AverageScore = ({currentScore}: {currentScore: number}): React.Reac
 		: DEFAULT_EVALUATION_FORM_SCORE;
 
 	return (
-		<Text size="sm" fw={700}>
+		<Text size="md" fw={700}>
 			{t('average_score')}:
 			<Text ms="xs" c={'primary'} span fw={400}>
 				{Number(currentScore || 0).toFixed(2)} / {Number(fullMark || 0).toFixed(2)}
