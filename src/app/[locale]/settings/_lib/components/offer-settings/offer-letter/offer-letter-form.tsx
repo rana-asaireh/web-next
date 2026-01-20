@@ -9,7 +9,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useOfferLetterForm} from '@settings/_lib/hooks/offer-letter/use-offer-letter-form';
+import {useOfferLetterForm} from '@settings/_lib/hooks/offer-settings/offer-letter/use-offer-letter-form';
 import {
 	getBackButtonSchema,
 	getOfferLetterFormSchema,
