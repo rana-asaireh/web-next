@@ -15,10 +15,11 @@ export const SubmitSalaryRangeModal = ({
 	onCloseSubmitModal,
 	isSubmitModalOpened
 }: ISubmitSalaryRangeModalProps): React.ReactElement => {
-	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel} = useSalaryRangeForm({
-		selectedSalaryRange,
-		closeModal: onCloseSubmitModal
-	});
+	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel, salaryScaleData} =
+		useSalaryRangeForm({
+			selectedSalaryRange,
+			closeModal: onCloseSubmitModal
+		});
 	const inputSchema = getCreateSalaryRangeSchema();
 	const methods = useZodForm({inputSchema: [inputSchema], defaultValues: {}});
 
@@ -62,7 +63,7 @@ export const SubmitSalaryRangeModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit)}>
 					<SimpleGrid spacing="md" cols={1}>
-						<SalaryScaleLevels />
+						<SalaryScaleLevels salaryScaleData={salaryScaleData} />
 						<KbInputsRenderer inputSchema={inputSchema} />
 					</SimpleGrid>
 					{error?.errors && error?.errors?.length > 0 && (

@@ -2,6 +2,7 @@ import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {Errors} from '@bloovo/web-core/models';
+import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 
 export interface ISalaryRange {
 	_id: string;
@@ -97,6 +98,7 @@ export interface ISalaryRangeCreateFormReturns {
 	isSubmittingSalaryRange: boolean;
 	error: Errors | null;
 	closeLabel: string;
+	salaryScaleData?: ISalaryScaleItem[];
 }
 export interface ISalarySubmitFormProps {
 	formValue: FieldValues;
