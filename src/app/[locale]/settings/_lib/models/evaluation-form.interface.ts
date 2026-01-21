@@ -205,15 +205,8 @@ export interface IUseEvaluationFormListPreviewReturn {
 	openPreviewModal: () => void;
 	closePreviewModal: () => void;
 	canShowPreview: boolean;
-	previewData: {
-		categories: IEvaluationFormCategoryWithCriteria[];
-		markingCriteria: IEvaluationFormMarkingCriteria[];
-		recommendationOptions: IEvaluationFormRecommendationOption[];
-		evaluationFormName: string;
-	};
+	evaluationFormData?: IEvaluationForm;
 	layoutContent?: string;
-	handlePrint: () => void;
-	contentRef: RefObject<HTMLDivElement | null>;
 }
 
 export interface ICreateEvaluationFormLayoutProps {
