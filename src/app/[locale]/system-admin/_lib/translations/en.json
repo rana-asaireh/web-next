@@ -1,0 +1,37 @@
+{
+	"subscription_expiry": {
+		"subscription_expiry_date": "Subscription Expiry Date",
+		"display_the_notification": "Display the Notification",
+		"days_after_expiry": "Days After Expiry",
+		"enable_expired_system": "Enable Expired System",
+		"enable_display_notification": "Enable Display Notification",
+		"user_role": "User Role",
+		"select": "Select",
+		"start_date": "Start Date",
+		"end_date": "End Date",
+		"update": "Update",
+		"settings_updated_successfully": "Subscription expiry settings updated successfully",
+		"contact_emails": "Contact Emails",
+		"email_id": "Email ID",
+		"account_manager": "Account Manager",
+		"add_contact_email": "Add more contact email",
+		"minimum_date_is_date": "Minimum Date is {date,date,dayMonthYear}",
+		"field_must_be_more_than": "{field} must be more than",
+		"field_must_be_less_than": "{field} must be less than",
+		"phone_number": "Phone Number",
+		"name": "Name",
+		"enter": "Enter",
+		"set_reminder": "Set Reminder",
+		"will_start_before": "Will Start Before",
+		"will_repeat_every": "Will Repeat Every",
+		"reminder_unit_label": "Hour / Day / Month",
+		"hour_day_month": "Hour/Day/Month",
+		"start_from_value": "Start From Value",
+		"time_value": "Time Value",
+		"hour": "Hour/s",
+		"day": "Day/s",
+		"month": "Month/s",
+		"year": "Year/s"
+
+	}
+}

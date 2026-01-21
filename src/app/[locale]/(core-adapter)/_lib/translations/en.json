@@ -239,7 +239,8 @@
 		"edit_landing_page": "Edit Landing Page",
 		"sms_settings": "SMS Settings",
 		"login_providers": "Login Providers",
-		"customization": "Customization"
+		"customization": "Customization",
+		"subscription_expiry": "Subscription Expiry"
 	},
 	"others": {
 		"offline_error": "You're offline. Please check your internet connection.",

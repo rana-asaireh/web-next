@@ -6,7 +6,8 @@ export const SYSTEM_USER_ROUTES = {
 	SMS_SETTINGS: '/system-admin/sms-settings',
 	LOGIN_PROVIDERS: '/system-admin/login-providers',
 	FORM_BUILDER: '/system-admin/form-builder/fields-builder',
-	LANGUAGES: '/system-admin/languages'
+	LANGUAGES: '/system-admin/languages',
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry'
 };
 
 export const SYSTEM_USER_CUSTOMIZATION_ROUTES = {

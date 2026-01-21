@@ -251,7 +251,8 @@
 		"edit_landing_page": "تحرير الصفحة الرئيسية",
 		"sms_settings": "إعدادات الرسائل",
 		"login_providers": "مزودات تسجيل الدخول",
-		"customization": "المخصص"
+		"customization": "المخصص",
+		"subscription_expiry": "Subscription Expiry"
 	},
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",

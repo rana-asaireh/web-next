@@ -13,6 +13,7 @@ import {
 	IconSettings,
 	IconSettings2,
 	IconTool,
+	IconCalendarCancel,
 	IconUser,
 	IconWorld
 } from '@tabler/icons-react';
@@ -54,6 +55,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -140,6 +142,15 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 			route: SYSTEM_USER_ROUTES.LANGUAGES,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
 			routesToActivate: []
+		},
+		{
+			label: t('subscription_expiry'),
+			icon: IconCalendarCancel,
+			route: getRouteWithLocale({
+				route: SYSTEM_USER_ROUTES.SUBSCRIPTION_EXPIRY
+			}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewSubscriptionExpiry(),
+			routesToActivate: [SYSTEM_USER_ROUTES.SUBSCRIPTION_EXPIRY]
 		},
 		{
 			label: t('customization'),
