@@ -47,7 +47,6 @@ export const OfferLetterList = (): React.ReactElement => {
 							...doc,
 							canDeleted: !doc?.deleted,
 							canRestore: doc?.deleted,
-							canPreview: true,
 							canEdit: !doc?.deleted
 						}}
 						requiredPermissions={offerLetterRequiredPermissions}
