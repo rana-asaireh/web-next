@@ -8,7 +8,10 @@ import {
 	getSubscriptionExpiryRolesSchema
 } from '@system-admin/_lib/utils/subscription-expiry-schema';
 import useSubscriptionExpiryContactEmails from './use-subscription-expiry-contact-emails';
-import {ISubscriptionExpiryFormValues} from '@system-admin/_lib/models/subscription-expiry.interface';
+import {
+	ISubscriptionExpiry,
+	ISubscriptionExpiryFormValues
+} from '@system-admin/_lib/models/subscription-expiry.interface';
 import {getRepeatSchema, getStartFromSchema} from '@settings/_lib/utils/reminder-schema';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
@@ -16,7 +19,7 @@ export const useSubscriptionExpiryForm = (): {
 	methods: UseFormReturn<ISubscriptionExpiryFormValues>;
 } => {
 	const {settings} = useWebsiteSettings();
-	const subscriptionExpiryData = settings?.subscription_expiry || {};
+	const subscriptionExpiryData = (settings?.subscription_expiry as ISubscriptionExpiry) || {};
 
 	const t = useTranslations('subscription_expiry');
 	const locale = useLocale();
@@ -41,10 +44,12 @@ export const useSubscriptionExpiryForm = (): {
 
 	const methods = useZodForm<ISubscriptionExpiryFormValues>({
 		inputSchema: formSchemas,
-		defaultValues: {
-			...subscriptionExpiryData,
-			contact_emails: buildContactEmailFields(subscriptionExpiryData?.contact_emails)
-		},
+		defaultValues: subscriptionExpiryData
+			? {
+					...subscriptionExpiryData,
+					contact_emails: buildContactEmailFields(subscriptionExpiryData.contact_emails)
+				}
+			: undefined,
 		validateDependencyFields: true
 	});
 
