@@ -778,6 +778,14 @@ export const getSettingsJobPostDropdownRoutes = ({
 		isVisible: true
 	},
 	{
+		label: t('cancellation_reasons'),
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS],
+		isVisible: true
+	},
+	{
 		label: t('hospitals'),
 		route: getRouteWithLocale({
 			route: JOB_POST_LOOKUPS_ROUTES.HOSPITALS

@@ -48,4 +48,5 @@ export type LookupsValues =
 	| 'locations'
 	| 'expected-salary-percentage-ranges'
 	| 'rejection-reasons'
+	| 'cancellation-reasons'
 	| 'company';
