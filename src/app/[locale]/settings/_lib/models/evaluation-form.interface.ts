@@ -3,6 +3,14 @@ import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {RefObject} from 'react';
+import {Errors} from '@bloovo/web-core/models';
+
+export interface IEvaluationFormPreviewModalProps {
+	opened: boolean;
+	onClose: () => void;
+	content: string;
+	evaluationFormData?: IEvaluationForm;
+}
 
 export interface IEvaluationFormCategory {
 	_id: string;
@@ -39,6 +47,15 @@ export interface IEvaluationFormRecommendationOption {
 	name: string;
 }
 
+export interface IUseEvaluationFormLayoutPreview {
+	evaluationFormLayoutVariables: {
+		logo: React.ReactNode;
+		content: React.ReactNode;
+	};
+	contentRef: React.RefObject<HTMLDivElement | null>;
+	handlePrint: () => void;
+}
+
 export interface IEvaluationForm extends IKbListCardItem {
 	_id: string;
 	name: string;
@@ -52,8 +69,21 @@ export interface IEvaluationForm extends IKbListCardItem {
 	created_by: ICreatedBy;
 }
 
+export interface IEvaluationFormLayout extends IKbListCardItem {
+	content: string;
+	deleted: boolean;
+	created_at: string;
+	updatedAt: string;
+	active: boolean;
+	variables: string[];
+}
+
 export interface IEvaluationFormList extends IElasticResponse {
 	docs: IEvaluationForm[];
+}
+
+export interface IEvaluationFormLayoutsList extends IElasticResponse {
+	docs: IEvaluationFormLayout[];
 }
 
 export interface IEvaluationFormCriteriaPayload {
@@ -83,14 +113,24 @@ export interface IEvaluationFormPayload {
 	recommendation_options: IEvaluationFormRecommendationOption[];
 }
 
-export interface IEvaluationFormLayout {
-	_id: string;
+export interface IEvaluationFormLayouts {
+	isLoading: boolean;
+	handleDeleteConfirm: ({item}: {item: IEvaluationFormLayout}) => Promise<void>;
+	handleEdit: ({layoutId}: {layoutId: string}) => void;
+	layoutsData?: IEvaluationFormLayoutsList;
+	layoutsRequiredPermissions: {
+		add: string[];
+		deleteRestore: string[];
+		edit: string[];
+	};
+	handleCreateLayout: () => void;
+	layoutsError?: Errors | null;
+}
+
+export interface IEvaluationFormLayoutForm {
 	name: string;
 	content: string;
 	active: boolean;
-	deleted: boolean;
-	created_at: string;
-	updated_at: string;
 }
 
 export interface IUseEvaluationFormActionsReturn {
@@ -176,6 +216,13 @@ export interface IUseEvaluationFormListPreviewReturn {
 	layoutContent?: string;
 	handlePrint: () => void;
 	contentRef: RefObject<HTMLDivElement | null>;
+}
+
+export interface ICreateEvaluationFormLayoutProps {
+	id?: string;
+	title?: string;
+	submitLabel?: string;
+	methods?: UseFormReturn<IEvaluationFormLayoutForm>;
 }
 
 export interface IEvaluationFormListAddCategoryModalProps {
@@ -266,4 +313,11 @@ export interface IEvaluationFormListPreviewProps {
 export interface IEvaluationFormListPreviewWithLayoutProps extends IEvaluationFormListPreviewProps {
 	layoutContent: string;
 	contentRef: RefObject<HTMLDivElement | null>;
+}
+
+export interface IEvaluationFormLayoutFormReturn {
+	isUpdateMode: boolean;
+	onSubmit: (values: IEvaluationFormLayoutForm) => void;
+	isSubmitLoading: boolean;
+	selectedLayout?: IEvaluationFormLayout;
 }

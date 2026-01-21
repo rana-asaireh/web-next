@@ -29,11 +29,13 @@ export interface IFeedbackFormCategoriesProps {
 	categories: ISurveyCategoryWithCriteria[];
 	markingCriteria: IMarkingCriteria[];
 	isPreviewMode?: boolean;
+	canShowScore?: boolean;
 }
 
 export interface IFeedBackFormProps extends IFeedbackFormCategoriesProps {
 	recommendationOptions?: IRecommendationOption[];
 	title: string;
+	isInterviwerInformationShown?: boolean;
 }
 
 export interface IFeedBackCriteriaProps {
@@ -42,9 +44,15 @@ export interface IFeedBackCriteriaProps {
 	displayName: string;
 	options: IKbOption[];
 	isPreviewMode?: boolean;
+	canShowScore?: boolean;
+	weight?: number;
 }
 
 export interface IFeedbackFormRecommendationOptionsProps {
 	recommendationOptions: IRecommendationOption[];
+	isPreviewMode?: boolean;
+}
+
+export interface IInterviewerInformationProps {
 	isPreviewMode?: boolean;
 }
