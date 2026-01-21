@@ -1,4 +1,4 @@
-import {ISubscriptionExpiry} from '@system-admin/_lib/components/subscription-expiry/models/subscription-expiry.interface';
+import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
 
 export const ENABLE_SHARE_WITH_CLIENT_KEY = 'share_with_client';
 
