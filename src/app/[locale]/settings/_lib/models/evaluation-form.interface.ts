@@ -8,7 +8,7 @@ import {Errors} from '@bloovo/web-core/models';
 export interface IEvaluationFormPreviewModalProps {
 	opened: boolean;
 	onClose: () => void;
-	content: string;
+	content?: string;
 	evaluationFormData?: IEvaluationForm;
 }
 
@@ -57,8 +57,6 @@ export interface IUseEvaluationFormLayoutPreview {
 }
 
 export interface IEvaluationForm extends IKbListCardItem {
-	_id: string;
-	name: string;
 	categories: IEvaluationFormCategoryWithCriteria[];
 	selectedCategories?: string[];
 	evaluation_marking_criteria: IEvaluationFormMarkingCriteria[];
