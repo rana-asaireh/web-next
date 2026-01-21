@@ -4,8 +4,7 @@ import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {KbDynamicHtml, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
-import {useEvaluationFormPreview} from '../../hooks/evaluation-form/use-evaluation-form-preview';
-import {EvaluationFormLayoutPreviewFooter} from './layout/evaluation-form-layout-preview-footer';
+import {useEvaluationFormPreview} from '@settings/_lib/hooks/evaluation-form/use-evaluation-form-preview';
 import {IEvaluationForm, IEvaluationFormPreviewModalProps} from '@settings/_lib/models/evaluation-form.interface';
 import {
 	sampleEvaluationFormCategories,
@@ -14,6 +13,7 @@ import {
 	sampleEvaluationFormTitle
 } from '@settings/_lib/constants/evaluation-form.constant';
 import {Box} from '@mantine/core';
+import {EvaluationFormPreviewFooter} from '@settings/_lib/components/evaluation-form/evaluation-form-preview-footer';
 
 export const EvaluationFormPreviewModal = ({
 	opened,
@@ -42,7 +42,7 @@ export const EvaluationFormPreviewModal = ({
 			}}
 			opened={opened}
 			onCloseModal={onClose}
-			additionalFooterChildren={<EvaluationFormLayoutPreviewFooter onPrint={handlePrint} />}
+			additionalFooterChildren={<EvaluationFormPreviewFooter onPrint={handlePrint} />}
 		>
 			<Box ref={contentRef}>
 				<KbDynamicHtml

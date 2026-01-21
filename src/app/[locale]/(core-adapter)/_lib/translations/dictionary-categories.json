@@ -802,6 +802,17 @@
 					"name": "Survey Builder"
 				}
 			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
 		}
 	]
 }

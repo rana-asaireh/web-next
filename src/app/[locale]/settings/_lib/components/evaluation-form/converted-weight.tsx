@@ -4,7 +4,7 @@ import React from 'react';
 import {Text, TextProps} from '@mantine/core';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {DEFAULT_EVALUATION_FORM_SCORE} from '../../constants/evaluation-form.constant';
+import {DEFAULT_EVALUATION_FORM_SCORE} from '@settings/_lib/constants/evaluation-form.constant';
 
 export const ConvertedWeight = ({
 	weight,

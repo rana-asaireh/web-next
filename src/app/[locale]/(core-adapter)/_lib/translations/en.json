@@ -151,6 +151,7 @@
 		"certificates": "Certificates",
 		"age_groups": "Age Groups",
 		"rejection_reasons": "Rejection Reasons",
+		"cancellation_reasons": "Cancellation Reasons",
 		"hospitals": "Hospitals",
 		"contract_types": "Contract Types",
 		"contract_periods": "Contract Periods",

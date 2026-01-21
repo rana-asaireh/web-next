@@ -4,7 +4,7 @@ import React from 'react';
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {DEFAULT_EVALUATION_FORM_SCORE} from '../../constants/evaluation-form.constant';
+import {DEFAULT_EVALUATION_FORM_SCORE} from '@settings/_lib/constants/evaluation-form.constant';
 
 export const AverageScore = ({currentScore}: {currentScore: number}): React.ReactElement => {
 	const t = useTranslations('evaluation_form');

@@ -3,11 +3,11 @@ import {useTranslations} from 'next-intl';
 import {SimpleGrid, Stack, Text, Title} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IFeedBackFormProps} from '@settings/_lib/models/feedback-form.interface';
-import {getFeedbackFormGeneralCommentsSchema} from '@settings/_lib/utils/feedback-form.schema';
 import {FeedbackFormCategories} from './feedback-form-categories';
 import {FeedbackFormRecommendationOptions} from './feedback-form-recommendation-options';
-import {InterviewerInformation} from './interviewer-information';
+import {InterviewerInformation} from '@settings/_lib/components/feedback-form/interviewer-information';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {getFeedbackFormGeneralCommentsSchema} from '../../utils/feedback-form.schema';
 
 export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 	categories = [],

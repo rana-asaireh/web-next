@@ -1,17 +1,12 @@
 'use client';
 
-import {useRef} from 'react';
+import React, {useRef} from 'react';
 import {useForm, FormProvider} from 'react-hook-form';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {FeedBackForm} from '@settings/_lib/components/feedback-form/feedback-form';
-
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {printDomElement} from '@bloovo/web-core/utils';
-
-import {
-	IEvaluationForm,
-	IUseEvaluationFormLayoutPreview
-} from '@/app/[locale]/settings/_lib/models/evaluation-form.interface';
+import {IEvaluationForm, IUseEvaluationFormLayoutPreview} from '@settings/_lib/models/evaluation-form.interface';
 
 export const useEvaluationFormPreview = ({
 	evaluationFormData
