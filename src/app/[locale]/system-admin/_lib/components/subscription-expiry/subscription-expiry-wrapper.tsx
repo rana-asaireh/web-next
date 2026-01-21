@@ -23,9 +23,9 @@ import SubscriptionExpiryAccountManager from '@system-admin/_lib/components/subs
 import SubscriptionExpiryRepeatReminder from '@system-admin/_lib/components/subscription-expiry/subscription-expiry-repeat-reminder';
 
 const SubscriptionExpiryWrapper = (): ReactNode => {
-	const {data, onSubmit, isLoading, error} = useSubscriptionExpiry();
+	const {onSubmit, isLoading, error} = useSubscriptionExpiry();
 	const t = useTranslations('subscription_expiry');
-	const {methods} = useSubscriptionExpiryForm(data);
+	const {methods} = useSubscriptionExpiryForm();
 
 	const handleFormSubmit = async (values: ISubscriptionExpiryFormValues): Promise<void> => {
 		const payload: ISubscriptionExpiryPayload = {
