@@ -17,7 +17,7 @@ export const COMMON_LOOKUPS_FIELDS = {
 export const LOOKUPS_VALUES_ROUTES = {
 	JOB_SEEKER: '/settings/lookups/job_seeker',
 	JOB_POST: '/settings/lookups/job_post',
-	MULTI_EMPLOYER: '/admin/dropdown-values/multi-employer',
+	MULTI_EMPLOYER: '/settings/lookups/employer',
 	LOOKUPS_DYNAMIC_ROUTE: '/settings/lookups/[lookupType]/[lookupValue]'
 };
 

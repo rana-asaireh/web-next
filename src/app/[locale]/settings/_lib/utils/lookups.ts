@@ -1,7 +1,10 @@
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
-import {IKbOption} from '@bloovo/web-core/ui';
-import {IBaseLookup} from '../models/lookups.interface';
+import {IKbOption, InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
+import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
+	IBaseLookup,
 	ILookupItemProps,
 	ILookup,
 	IFormattedLookupsFormPayload,
@@ -9,12 +12,8 @@ import {
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {LOOKUPS_VALUES_CONFIG, SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
-import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
-import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
-import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {LookupsType, LookupsValues} from '../models/lookups.type';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {COMMON_LOOKUPS_FIELDS} from '@settings/_lib/constants/lookups.routes.contstants';
 
 /**
@@ -84,7 +83,7 @@ export const getLookupsItemConfig = ({
 }): ILookupItemProps => {
 	const typeGroup = LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
-	return typeGroup[lookupValue];
+	return (typeGroup as Partial<Record<LookupsValues, ILookupItemProps>>)?.[lookupValue] as ILookupItemProps;
 };
 
 const isCustomLookupTranslation = ({lookupValue}: {lookupValue?: string}): boolean => {

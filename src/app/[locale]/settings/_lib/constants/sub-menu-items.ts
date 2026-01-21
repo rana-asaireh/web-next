@@ -814,19 +814,25 @@ export const getSettingsJobPostDropdownRoutes = ({
 export const getSettingsMultiEmployerDropdownRoutes = ({t}: {t: ITranslateFunction}): INavItem[] => [
 	{
 		label: t('company_sizes'),
-		route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_SIZES,
+		route: getRouteWithLocale({
+			route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_SIZES
+		}),
 		routesToActivate: [MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_SIZES],
 		isVisible: true
 	},
 	{
 		label: t('company_classifications'),
-		route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_CLASSIFICATIONS,
+		route: getRouteWithLocale({
+			route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_CLASSIFICATIONS
+		}),
 		routesToActivate: [MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_CLASSIFICATIONS],
 		isVisible: true
 	},
 	{
 		label: t('company_types'),
-		route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_TYPES,
+		route: getRouteWithLocale({
+			route: MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_TYPES
+		}),
 		routesToActivate: [MULTI_EMPLOYER_LOOKUPS_ROUTES.COMPANY_TYPES],
 		isVisible: true
 	}
