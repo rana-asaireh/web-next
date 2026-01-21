@@ -232,13 +232,6 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
-export const SALARY_SCALE_API_LINKS = {
-	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels'
-};
-
-export const ADMINS_API_LINKS = {
-	GET_ADMINS_LIST: '/admins'
-};
 
 export const OFFER_API_LINKS = {
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'

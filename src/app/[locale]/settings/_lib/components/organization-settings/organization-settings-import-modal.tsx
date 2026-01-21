@@ -20,7 +20,7 @@ export const OrganizationSettingsImportModal = ({
 }): React.ReactElement => {
 	const t = useTranslations('org_structure_settings');
 	const inputSchema = getImportOrgStructureSchema({t});
-	const {onSubmit, isSubmitting, methods, error} = useOrganizationSettingsImport({setOpened});
+	const {onSubmit, resetErrors, isSubmitting, methods, error} = useOrganizationSettingsImport({setOpened});
 	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
 
 	const modalSchema = {
@@ -37,7 +37,10 @@ export const OrganizationSettingsImportModal = ({
 			modalSchema={modalSchema}
 			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isSubmitting}
-			onCloseModal={() => setOpened(false)}
+			onCloseModal={() => {
+				setOpened(false);
+				resetErrors();
+			}}
 			setOpened={setOpened}
 			opened={opened}
 		>

@@ -14,6 +14,7 @@ import {
 import {useError} from '@bloovo/web-core/hooks';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
+import {extractHeaders, extractUnitData} from '@settings/_lib/utils/org-structure/org-structure';
 
 export const useOrganizationSettingsImport = ({
 	setOpened
@@ -21,7 +22,6 @@ export const useOrganizationSettingsImport = ({
 	setOpened: Dispatch<SetStateAction<boolean>>;
 }): IUseOrgStructureImport => {
 	const t = useTranslations('org_structure_settings');
-	const DATA_START_COL_INDEX = 2;
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors, resetErrors, error} = useError();
 
@@ -32,89 +32,26 @@ export const useOrganizationSettingsImport = ({
 				name: '',
 				name_ar: ''
 			},
-			file: undefined as unknown as File
+			file: undefined
 		}
 	});
 
-	const parseExcelFile = async ({file}: {file: File | Blob}): Promise<unknown[][]> => {
-		// @ts-ignore
+	const parseExcelFile = async ({file}: {file: File | Blob}): Promise<(string | number)[][]> => {
 		const ExcelJS = await import('exceljs');
 		const workbook = new ExcelJS.Workbook();
 		const buffer = await getArrayBufferFromInput({input: file as File});
 		await workbook.xlsx.load(buffer);
 		const worksheet = workbook.worksheets[0];
 
-		const jsonData: unknown[][] = [];
-		worksheet.eachRow((row: import('exceljs').Row, _rowIndex: number) => {
-			const rowValues = (row.values as unknown[]) || [];
+		const jsonData: (string | number)[][] = [];
+		worksheet.eachRow((row: import('exceljs').Row) => {
+			const rowValues = (row.values as (string | number)[]) || [];
 			// ExcelJS values are 1-based (index 0 is empty/undefined).
 			// We slice(1) to get a 0-based array of actual cell values.
 			jsonData.push(rowValues.slice(1));
 		});
 
 		return jsonData;
-	};
-
-	/**
-	 * Extracts organization structure levels from a list of headers.
-	 *
-	 * It assumes that each level occupies two columns (typically EN/AR pairs) in the header array.
-	 * It iterates through the headers with a step of 2, cleaning the header name by removing
-	 * common language suffixes (e.g., "_en", " en", "(EN)", "(AR)") to derive a normalized level name.
-	 *
-	 * @param headers - An array of header strings from the imported data.
-	 * @returns An array of cleaned level names extracted from the headers.
-	 */
-	const extractHeaders = ({headers}: {headers: string[]}): string[] => {
-		const levels: string[] = [];
-		// Each level has 2 columns (EN/AR) according to user requirement
-		for (let i = 0; i < headers.length; i += 2) {
-			if (headers[i]) {
-				// Extract clean level name (removing common EN/AR suffixes if present)
-				const levelName = headers[i]
-					.toString()
-					.replace(/(_en| en| en|إنجليزي)$/i, '')
-					.replace(/\(\s*(EN|AR)\s*\)/i, '')
-					.trim();
-				levels.push(levelName);
-			}
-		}
-
-		return levels;
-	};
-
-	/**
-	 * Extracts organization unit data from a specific position in a row array.
-	 *
-	 * This helper function processes a row of data, looking for name pairs (English and Arabic)
-	 * based on the provided index. It assumes a structure where English and Arabic names are
-	 * adjacent in the row (e.g., index 0 corresponds to columns 0 and 1, index 1 to columns 2 and 3).
-	 *
-	 * @param row - An array of strings, numbers, or undefined values representing a row of data (e.g., from a CSV or spreadsheet).
-	 * @param index - The zero-based logical index of the unit to extract (internal index, not column index).
-	 * @returns An `IOrgImportUnit` object containing the name and translations if found, otherwise `null`.
-	 */
-	const extractUnitData = ({
-		row,
-		index
-	}: {
-		row: (string | number | undefined)[];
-		index: number;
-	}): IOrgImportUnit | null => {
-		const en = row[index * DATA_START_COL_INDEX];
-		const ar = row[index * DATA_START_COL_INDEX + 1];
-
-		if (en || ar) {
-			return {
-				name: (en || ar || '').toString(),
-				translation: {
-					EN: (en || '').toString(),
-					AR: (ar || '').toString()
-				}
-			};
-		}
-
-		return null;
 	};
 
 	const transformExcelData = ({
@@ -126,27 +63,24 @@ export const useOrganizationSettingsImport = ({
 	}): IOrgStructureBulkImportPayload | null => {
 		if (!data || !data.length) return null;
 
-		const headers = data[0] as string[];
+		const headers = data[0] as (string | number)[];
 		const levels = extractHeaders({headers});
 
 		const rows: (string[] | IOrgImportUnit[])[] = [levels];
 
-		for (let i = 1; i < data.length; i++) {
-			const row = data[i] as (string | number | undefined)[];
+		for (let sheetRow = 1; sheetRow < data.length; sheetRow++) {
+			const row = data[sheetRow] as (string | number | undefined)[];
 			if (!row || row.length === 0) continue;
 
 			const rowItems: IOrgImportUnit[] = [];
 			let rowHasData = false;
 
-			for (let j = 0; j < levels.length; j++) {
-				const unitData = extractUnitData({row, index: j});
+			for (let rowCell = 0; rowCell < levels.length; rowCell++) {
+				const unitData = extractUnitData({row, index: rowCell});
 
 				if (unitData) {
 					rowHasData = true;
 					rowItems.push(unitData);
-				} else {
-					// stop processing levels for this row when we hit an empty level
-					break;
 				}
 			}
 
@@ -174,12 +108,8 @@ export const useOrganizationSettingsImport = ({
 		try {
 			let file: File | Blob;
 
-			if (typeof values.file === 'string') {
-				const fileUrl = (FILE_API_CONFIG_PUBLIC_BUCKET.getFileUrl as string).replace('{id}', values.file);
-				file = await kbFetch<Blob>(fileUrl);
-			} else {
-				file = values.file;
-			}
+			const fileUrl = (FILE_API_CONFIG_PUBLIC_BUCKET.getFileUrl as string).replace('{id}', values.file);
+			file = await kbFetch<Blob>(fileUrl);
 
 			const excelData = await parseExcelFile({file});
 			const payload = transformExcelData({data: excelData, formValues: values});
@@ -200,7 +130,6 @@ export const useOrganizationSettingsImport = ({
 				});
 
 				setOpened(false);
-				resetErrors();
 				methods.reset();
 			}
 		} catch (error) {
@@ -214,6 +143,7 @@ export const useOrganizationSettingsImport = ({
 		isSubmitting,
 		methods,
 		error,
+		resetErrors,
 		onSubmit
 	};
 };
