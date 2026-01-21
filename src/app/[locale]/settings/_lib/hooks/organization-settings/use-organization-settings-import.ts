@@ -58,7 +58,7 @@ export const useOrganizationSettingsImport = ({
 		data,
 		formValues
 	}: {
-		data: unknown[][];
+		data: (string | number)[][];
 		formValues: IOrgStructureBulkImportFormData;
 	}): IOrgStructureBulkImportPayload | null => {
 		if (!data || !data.length) return null;
