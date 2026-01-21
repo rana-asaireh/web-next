@@ -50,7 +50,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 			const defaultValues = {
 				name: selectedDoc.name,
 				content: selectedDoc.content,
-				...Object.fromEntries(selectedDoc.salary_scale_units.map((unit) => [unit.level.name, unit._id]))
+				...Object.fromEntries(selectedDoc.salary_scale_units.map((unit) => [unit?.level?.name, unit._id]))
 			};
 			methods.reset(defaultValues);
 		}
