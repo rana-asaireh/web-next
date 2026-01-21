@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import {useEvaluationFormLayouts} from '@settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layouts';
-import {IEvaluationFormLayout} from '@settings/_lib/models/evaluation-form-layouts-interface';
+import {IEvaluationFormLayout} from '@settings/_lib/models/evaluation-form.interface';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {EvaluationFormLayoutsHeaderActions} from '@settings/_lib/components/evaluation-form/layout/evaluation-form-layouts-header-actions';

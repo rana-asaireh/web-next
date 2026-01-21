@@ -1,3 +1,4 @@
+import {IEvaluationFormMarkingCriteria, IEvaluationFormRecommendationOption} from '../models/evaluation-form.interface';
 import {ISurveyCategoryWithCriteria} from '../models/feedback-form.interface';
 import {CRITERIA_QUESTION_TYPES} from './feedback-form.constant';
 
@@ -93,7 +94,7 @@ export const sampleEvaluationFormCategories: ISurveyCategoryWithCriteria[] = [
 	}
 ];
 
-export const sampleEvaluationFormMarkingCriteria = [
+export const sampleEvaluationFormMarkingCriteria: IEvaluationFormMarkingCriteria[] = [
 	{
 		name: 'Low',
 		value: 20
@@ -108,7 +109,7 @@ export const sampleEvaluationFormMarkingCriteria = [
 	}
 ];
 
-export const sampleEvaluationFormRecommendationOptions = [
+export const sampleEvaluationFormRecommendationOptions: IEvaluationFormRecommendationOption[] = [
 	{name: 'Strongly Recommend'},
 	{name: 'Recommend'},
 	{name: 'Maybe'},

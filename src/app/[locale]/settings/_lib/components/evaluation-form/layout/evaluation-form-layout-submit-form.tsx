@@ -7,14 +7,14 @@ import {useEvaluationFormLayoutForm} from '@settings/_lib/components/evaluation-
 import {
 	ICreateEvaluationFormLayoutProps,
 	IEvaluationFormLayoutForm
-} from '@settings/_lib/models/evaluation-form-layouts-interface';
+} from '@settings/_lib/models/evaluation-form.interface';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useDisclosure} from '@mantine/hooks';
-import {EvaluationFormLayoutPreviewModal} from './evaluation-form-layout-preview-modal';
+import {EvaluationFormPreviewModal} from '@settings/_lib/components/evaluation-form/evaluation-form-preview-modal';
 import {getEvaluationFormLayoutsSchema} from '@settings/_lib/utils/evaluation-form-layout-schema';
 import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {EVALUATION_FORM_VARIABLES} from '@settings/_lib/constants/evaluation-form.constant';
@@ -97,11 +97,7 @@ export const EvaluationFormLayoutSubmitForm = ({
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>
-			<EvaluationFormLayoutPreviewModal
-				opened={isPreviewOpened}
-				onClose={closePreview}
-				content={previewContent}
-			/>
+			<EvaluationFormPreviewModal opened={isPreviewOpened} onClose={closePreview} content={previewContent} />
 		</Flex>
 	);
 };

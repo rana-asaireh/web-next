@@ -5,7 +5,7 @@ import {
 	IEvaluationFormLayout,
 	IEvaluationFormLayouts,
 	IEvaluationFormLayoutsList
-} from '@settings/_lib/models/evaluation-form-layouts-interface';
+} from '@settings/_lib/models/evaluation-form.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';

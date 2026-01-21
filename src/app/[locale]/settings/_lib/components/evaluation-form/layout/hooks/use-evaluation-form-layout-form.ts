@@ -6,7 +6,7 @@ import {
 	IEvaluationFormLayout,
 	IEvaluationFormLayoutForm,
 	IEvaluationFormLayoutFormReturn
-} from '@settings/_lib/models/evaluation-form-layouts-interface';
+} from '@settings/_lib/models/evaluation-form.interface';
 import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';

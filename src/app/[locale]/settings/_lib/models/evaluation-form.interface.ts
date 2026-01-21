@@ -1,11 +1,47 @@
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {UseFormReturn} from 'react-hook-form';
 
-export interface IEvaluationFormLayoutPreviewModalProps {
+export interface IEvaluationFormPreviewModalProps {
 	opened: boolean;
 	onClose: () => void;
 	content: string;
+	evaluationFormData?: IEvaluationForm;
+}
+
+export interface IEvaluationForm extends IKbListCardItem {
+	_id: string;
+	name: string;
+	categories: IEvaluationFormCategoryWithCriteria[];
+	selectedCategories?: string[];
+	evaluation_marking_criteria: IEvaluationFormMarkingCriteria[];
+	recommendation_options: IEvaluationFormRecommendationOption[];
+}
+
+export interface IEvaluationFormCategoryWithCriteria {
+	_id: string;
+	name: string;
+	translations?: ITranslations;
+	criteria: ICategoryCriteria[];
+	weight?: number;
+	number_of_free_questions?: number;
+}
+
+export interface ICategoryCriteria {
+	_id: string;
+	display_name: string;
+	weight?: number;
+	type: string;
+	optional?: boolean;
+}
+
+export interface IEvaluationFormMarkingCriteria {
+	name: string;
+	value?: number;
+}
+
+export interface IEvaluationFormRecommendationOption {
+	name: string;
 }
 
 export interface IUseEvaluationFormLayoutPreview {
