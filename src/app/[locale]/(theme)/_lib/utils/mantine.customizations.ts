@@ -118,7 +118,7 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 			radius: BREAK_POINTS.MD
 		},
 		vars: (_, props) => {
-			if (props.size && Object.values(BREAK_POINTS).includes(props.size as string)) {
+			if (props.size && actionIconVariables[props.size]) {
 				return actionIconVariables[props.size]();
 			}
 

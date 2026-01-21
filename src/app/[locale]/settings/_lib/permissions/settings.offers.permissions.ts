@@ -50,9 +50,6 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canUpdateDynamicDocumentsSettings: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE]
 	}),
-	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
-	}),
 	canCreateRoutingDocsSettings: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_CREATE]
 	}),
@@ -145,5 +142,27 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 					userPermissions: user?.permissions || []
 				}) && !!enable_salary_position
 		};
-	}
+	},
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	}),
+	canViewSalaryScaleStructurePage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVEL_LIST]
+	}),
+	// Salary Scale Units Permissions
+	canViewSalaryScaleUnitsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_LIST]
+	}),
+	canCreateSalaryScaleUnits: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_CREATE]
+	}),
+	canUpdateSalaryScaleUnits: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_UPDATE]
+	}),
+	canDeleteSalaryScaleUnits: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_DELETE]
+	}),
+	canUpdateSalaryScaleStructure: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+	})
 };

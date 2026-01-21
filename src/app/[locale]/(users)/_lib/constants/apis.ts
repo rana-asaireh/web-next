@@ -53,7 +53,8 @@ export const ADMIN_USERS_APIS = {
 	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate',
 	IMPORT_USERS: '/admins/bulk-users-update',
 	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
-	GET_USERS: '/admins'
+	GET_USERS: '/admins',
+	GET_ADMINS_LIST: '/admins'
 };
 
 export const USERS_APIS = {

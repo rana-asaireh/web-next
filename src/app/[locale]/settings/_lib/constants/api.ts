@@ -250,6 +250,20 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
+export const SALARY_SCALE_API_LINKS = {
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	UPDATE_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_SCALE_UNITS_BY_LEVEL: ({levelId}: {levelId: string}): string => `/salary-scale-levels/${levelId}/units`,
+	GET_SALARY_SCALE_UNITS: '/salary-scale-units',
+	DELETE_SALARY_SCALE_UNITS: (unitId: string, restore: boolean): string =>
+		`/salary-scale-units/${unitId}?_restore=${restore}`,
+	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
+	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`,
+	BULK_SALARY_SCALE_TEMPLATE: '/salary-scale-units/bulk-salary-scale-template',
+	BULK_SALARY_SCALE_TEMPLATE_FILE: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
+	IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE: '/salary-scale-units/bulk-salary-scale-import'
+};
+
 export const OFFER_API_LINKS = {
 	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
