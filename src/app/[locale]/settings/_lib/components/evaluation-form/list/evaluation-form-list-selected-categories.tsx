@@ -9,7 +9,9 @@ import {InputError, Stack} from '@mantine/core';
  */
 const EvaluationFormListSelectedCategories: React.FC<IEvaluationFormListSelectedCategoriesProps> = ({
 	categoriesFields,
-	removeCategory
+	removeCategory,
+	moveCategoryUp,
+	moveCategoryDown
 }) => {
 	return (
 		<Stack>
@@ -20,6 +22,10 @@ const EvaluationFormListSelectedCategories: React.FC<IEvaluationFormListSelected
 						categoryIndex={index}
 						category={evaluationFormCategory}
 						onRemove={removeCategory}
+						onMoveUp={moveCategoryUp}
+						onMoveDown={moveCategoryDown}
+						isFirstItem={index === 0}
+						isLastItem={index === categoriesFields.length - 1}
 					/>
 				);
 			})}

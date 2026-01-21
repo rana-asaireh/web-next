@@ -112,7 +112,8 @@ const transformCategory = (category: IEvaluationFormCategoryWithCriteria): IEval
 		criteria: criteria.map((criterion) => ({
 			display_name: criterion.display_name,
 			weight: Number(criterion.weight) || 0,
-			type: criterion.type
+			type: criterion.type,
+			optional: !!criterion.optional
 		})),
 		number_of_free_questions: countFreeQuestions(criteria)
 	};

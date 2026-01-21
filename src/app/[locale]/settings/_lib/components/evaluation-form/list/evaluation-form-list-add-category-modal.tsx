@@ -23,15 +23,17 @@ export const EvaluationFormListAddCategoryModal = ({
 			opened={opened}
 		>
 			<FormProvider {...methods}>
-				{isLoadingLanguages ? (
-					<EvaluationFormListAddCategoryModalLoading />
-				) : (
-					<Stack>
-						{inputSchemas.map((schema) => (
-							<KbInputsRenderer key={schema.name} inputSchema={schema} />
-						))}
-					</Stack>
-				)}
+				<form onSubmit={methods.handleSubmit(onSubmit)}>
+					{isLoadingLanguages ? (
+						<EvaluationFormListAddCategoryModalLoading />
+					) : (
+						<Stack>
+							{inputSchemas.map((schema) => (
+								<KbInputsRenderer key={schema.name} inputSchema={schema} />
+							))}
+						</Stack>
+					)}
+				</form>
 			</FormProvider>
 		</KbModal>
 	);

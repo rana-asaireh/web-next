@@ -38,7 +38,7 @@ const EvaluationFormListRecommendationOptions = (): React.ReactElement | null =>
 				<Box w={{base: '100%', md: 'fit-content'}}>
 					<KbButton
 						schema={{
-							label: t('add_more'),
+							label: recommendationOptionsFields?.length > 0 ? t('add_more') : t('add'),
 							variant: 'light',
 							size: 'lg',
 							leftSection: <IconPlus size={20} stroke={2} />

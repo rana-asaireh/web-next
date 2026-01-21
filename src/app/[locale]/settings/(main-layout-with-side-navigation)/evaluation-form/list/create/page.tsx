@@ -17,7 +17,7 @@ const CreateEvaluationFormPage = (): React.ReactNode => {
 	return (
 		<>
 			<KbBackWithTitle
-				title={t('create_evaluation_form')}
+				title={t('create_new_evaluation_form')}
 				withBack
 				withLocale
 				route={SETTINGS_EVALUATION_FORM_ROUTES.LIST}

@@ -125,6 +125,12 @@ export const getEvaluationFormCategoryCriteriaSchema = ({
 								value: type,
 								id: type
 							}))
+					},
+					{
+						name: 'optional',
+						inputType: INPUT_TYPE.SWITCH,
+						size: 'sm',
+						label: t('optional')
 					}
 				]
 			}
@@ -167,7 +173,7 @@ export const getEvaluationFormMarkingCriteriaSchema = ({t}: {t: ITranslateFuncti
 			{
 				name: 'value',
 				inputType: INPUT_TYPE.NUMBER,
-				min: 0,
+				min: 1,
 				max: 100,
 				label: t('value'),
 				validations: [{rule: VALIDATION_RULES.REQUIRED}]

@@ -13,7 +13,8 @@ export const useEvaluationFormListCriteriaForm = ({
 	const fieldNames = {
 		type: `${categoryKey}.criteria.${criteriaIndex}.type`,
 		weight: `${categoryKey}.criteria.${criteriaIndex}.weight`,
-		displayName: `${categoryKey}.criteria.${criteriaIndex}.display_name`
+		displayName: `${categoryKey}.criteria.${criteriaIndex}.display_name`,
+		optional: `${categoryKey}.criteria.${criteriaIndex}.optional`
 	};
 	const criteriaType = useWatch({name: fieldNames.type});
 	const showCriteriaNameField = criteriaType !== CRITERIA_TYPES.FREE_QUESTION;

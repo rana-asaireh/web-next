@@ -81,7 +81,8 @@ export const useEvaluationFormListForm = ({
 	const {
 		fields: categoriesFields,
 		append,
-		remove
+		remove,
+		move
 	} = useFieldArray({
 		control: form.control,
 		name: 'categories'
@@ -150,6 +151,18 @@ export const useEvaluationFormListForm = ({
 		}
 	};
 
+	const moveCategoryUp = (index: number): void => {
+		if (index > 0) {
+			move(index, index - 1);
+		}
+	};
+
+	const moveCategoryDown = (index: number): void => {
+		if (index < categoriesFields.length - 1) {
+			move(index, index + 1);
+		}
+	};
+
 	const submitEvaluationForm = async (data: IEvaluationForm): Promise<void> => {
 		// Transform payload to match backend expectations
 		const payload = prepareEvaluationFormPayload(data);
@@ -207,6 +220,8 @@ export const useEvaluationFormListForm = ({
 		addCategory,
 		onSubmit,
 		onCategoryChange,
-		removeCategory
+		removeCategory,
+		moveCategoryUp,
+		moveCategoryDown
 	};
 };

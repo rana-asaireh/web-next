@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Flex, Stack} from '@mantine/core';
+import {Box, Flex, Stack} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {IEvaluationFormListFormProps} from '@settings/_lib/models/evaluation-form.interface';
@@ -14,7 +14,6 @@ import EvaluationFormListMarkingCriteria from './evaluation-form-list-marking-cr
 import EvaluationFormListRecommendationOptions from './evaluation-form-list-recommendation-options';
 import EvaluationFormListPreviewButton from './evaluation-form-list-preview-button';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 
 const EvaluationFormListForm: React.FC<IEvaluationFormListFormProps> = ({
@@ -28,11 +27,13 @@ const EvaluationFormListForm: React.FC<IEvaluationFormListFormProps> = ({
 		form,
 		isSubmitting,
 		categorySelectionSchema,
+		categoriesFields,
 		onSubmit,
 		addCategory,
 		onCategoryChange,
-		categoriesFields,
-		removeCategory
+		removeCategory,
+		moveCategoryUp,
+		moveCategoryDown
 	} = useEvaluationFormListForm({evaluationFormData, categories});
 
 	return (
@@ -47,26 +48,28 @@ const EvaluationFormListForm: React.FC<IEvaluationFormListFormProps> = ({
 					<EvaluationFormListSelectedCategories
 						categoriesFields={categoriesFields}
 						removeCategory={removeCategory}
+						moveCategoryUp={moveCategoryUp}
+						moveCategoryDown={moveCategoryDown}
 					/>
 					<EvaluationFormListMarkingCriteria />
 					<EvaluationFormListRecommendationOptions />
 					<Flex mt="md" direction={{base: 'column', md: 'row'}} justify="flex-end" gap="sm">
+						<EvaluationFormListPreviewButton isSubmitting={isSubmitting} />
 						<KbProtected
 							{...(editMode
 								? SETTINGS_EVALUATION_FORM_PERMISSIONS.canUpdateEvaluationFormList()
 								: SETTINGS_EVALUATION_FORM_PERMISSIONS.canCreateEvaluationFormList())}
 						>
-							<KbFormButtonWrapper>
+							<Box w={{base: '100%', md: 'fit-content'}}>
 								<KbButton
 									schema={{
-										label: editMode ? t('update_evaluation_form') : t('create_evaluation_form'),
+										label: editMode ? t('update_evaluation_form') : t('create_new_evaluation_form'),
 										type: 'submit',
 										loading: isSubmitting
 									}}
 								/>
-							</KbFormButtonWrapper>
+							</Box>
 						</KbProtected>
-						<EvaluationFormListPreviewButton isSubmitting={isSubmitting} />
 					</Flex>
 				</Stack>
 			</form>

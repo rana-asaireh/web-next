@@ -18,6 +18,7 @@ export interface ICategoryCriteria {
 	display_name: string;
 	weight?: number;
 	type: string;
+	optional?: boolean;
 }
 
 export interface IEvaluationFormCategoryWithCriteria {
@@ -59,6 +60,7 @@ export interface IEvaluationFormCriteriaPayload {
 	display_name: string;
 	weight: number;
 	type: string;
+	optional?: boolean;
 }
 
 export interface IEvaluationFormCategoryPayload {
@@ -122,6 +124,8 @@ export interface IUseEvaluationFormListFormReturn {
 	onSubmit: (data: IEvaluationForm) => Promise<void>;
 	onCategoryChange: () => void;
 	removeCategory: (categoryId: string) => void;
+	moveCategoryUp: (index: number) => void;
+	moveCategoryDown: (index: number) => void;
 }
 
 export interface IEvaluationFormListFormParams {
@@ -144,6 +148,7 @@ export interface ICriteriaFieldNames {
 	type: string;
 	weight: string;
 	displayName: string;
+	optional: string;
 }
 
 export interface IUseEvaluationFormListCriteriaFormReturn {
@@ -198,7 +203,11 @@ export type IEvaluationFormCategorySectionProps = Omit<IEvaluationFormCategoryFo
 export interface IEvaluationFormListCategoryCardProps {
 	categoryIndex: number;
 	category: IEvaluationFormCategory;
+	isFirstItem: boolean;
+	isLastItem: boolean;
 	onRemove: (categoryName: string) => void;
+	onMoveUp: (index: number) => void;
+	onMoveDown: (index: number) => void;
 }
 
 export interface IEvaluationFormListCategoryCriteriaFormProps {
@@ -226,6 +235,8 @@ export interface IEvaluationFormListRecommendationOptionsFormProps {
 export interface IEvaluationFormListSelectedCategoriesProps {
 	categoriesFields: FieldArrayWithId<IEvaluationForm, 'categories', 'id'>[];
 	removeCategory: (categoryId: string) => void;
+	moveCategoryUp: (index: number) => void;
+	moveCategoryDown: (index: number) => void;
 }
 
 export interface IEvaluationFormListFormProps {

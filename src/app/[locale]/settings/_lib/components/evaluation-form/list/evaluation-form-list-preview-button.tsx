@@ -2,8 +2,8 @@ import React, {memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {useEvaluationFormListPreview} from '@settings/_lib/hooks/evaluation-form/use-evaluation-form-list-preview';
 import {EvaluationFormListPreviewModal} from './evaluation-form-list-preview-modal';
-import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
+import {Box} from '@mantine/core';
 
 /**
  * Isolated component for evaluation form preview functionality.
@@ -26,15 +26,16 @@ const EvaluationFormListPreviewButton: React.FC<{isSubmitting: boolean}> = ({isS
 	return (
 		<>
 			{canShowPreview && (
-				<KbFormButtonWrapper>
+				<Box w={{base: '100%', md: 'fit-content'}}>
 					<KbButton
 						schema={{
 							label: t('evaluation_form_preview'),
-							disabled: isSubmitting
+							disabled: isSubmitting,
+							variant: 'light'
 						}}
 						onClick={openPreviewModal}
 					/>
-				</KbFormButtonWrapper>
+				</Box>
 			)}
 			<EvaluationFormListPreviewModal
 				opened={isPreviewModalOpen}

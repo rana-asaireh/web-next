@@ -1,5 +1,5 @@
 import React, {memo} from 'react';
-import {Grid, ActionIcon, Stack} from '@mantine/core';
+import {Grid, ActionIcon, Stack, Box} from '@mantine/core';
 import {IconTrash} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -27,7 +27,8 @@ export const EvaluationFormListCategoryCriteriaForm: React.FC<IEvaluationFormLis
 	const schemas = {
 		name: {...criteriaSchemas?.children?.[0], name: fieldNames.displayName},
 		weight: {...criteriaSchemas?.children?.[1], name: fieldNames.weight},
-		type: {...criteriaSchemas?.children?.[2], name: fieldNames.type}
+		type: {...criteriaSchemas?.children?.[2], name: fieldNames.type},
+		optional: {...criteriaSchemas?.children?.[3], name: fieldNames.optional}
 	};
 
 	return (
@@ -45,6 +46,9 @@ export const EvaluationFormListCategoryCriteriaForm: React.FC<IEvaluationFormLis
 							<KbInputsRenderer inputSchema={schemas.type} />
 						</Grid.Col>
 					</Grid>
+					<Box mt="sm">
+						<KbInputsRenderer inputSchema={schemas.optional} />
+					</Box>
 				</Stack>
 			</Grid.Col>
 

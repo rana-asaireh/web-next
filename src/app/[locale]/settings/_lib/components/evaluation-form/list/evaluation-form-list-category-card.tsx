@@ -1,8 +1,8 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {ActionIcon, Divider, Grid, Group, Stack, Text} from '@mantine/core';
+import {ActionIcon, Divider, Grid, Group, Stack, Text, Tooltip} from '@mantine/core';
 import React, {memo} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {IconTrash} from '@tabler/icons-react';
+import {IconTrash, IconArrowUp, IconArrowDown} from '@tabler/icons-react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {EvaluationFormListCategoryDeleteModal} from './evaluation-form-list-category-delete-modal';
 import {IEvaluationFormListCategoryCardProps} from '@settings/_lib/models/evaluation-form.interface';
@@ -15,7 +15,11 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 export const EvaluationFormListCategoryCard: React.FC<IEvaluationFormListCategoryCardProps> = ({
 	categoryIndex,
 	category,
-	onRemove
+	isFirstItem,
+	isLastItem,
+	onRemove,
+	onMoveUp,
+	onMoveDown
 }) => {
 	const t = useTranslations('evaluation_form');
 	const [opened, {open, close}] = useDisclosure(false);
@@ -36,20 +40,40 @@ export const EvaluationFormListCategoryCard: React.FC<IEvaluationFormListCategor
 		close();
 	};
 
+	const showMoveButtons = !isFirstItem || !isLastItem;
+
 	return (
 		<KbListPrimaryCard>
 			<Stack>
 				<Group justify="space-between">
 					<Text fw="bold">{categoryName}</Text>
-					<ActionIcon
-						variant="outline"
-						c={LAYOUT_COLORS.DANGER_COLOR}
-						color={LAYOUT_COLORS.DANGER_COLOR}
-						onClick={open}
-						size="md"
-					>
-						<IconTrash />
-					</ActionIcon>
+					<Group gap="xs">
+						{showMoveButtons && !isFirstItem && (
+							<Tooltip label={t('move_up')}>
+								<ActionIcon variant="light" onClick={() => onMoveUp(categoryIndex)} size="md">
+									<IconArrowUp size={18} />
+								</ActionIcon>
+							</Tooltip>
+						)}
+						{showMoveButtons && !isLastItem && (
+							<Tooltip label={t('move_down')}>
+								<ActionIcon variant="light" onClick={() => onMoveDown(categoryIndex)} size="md">
+									<IconArrowDown size={18} />
+								</ActionIcon>
+							</Tooltip>
+						)}
+						<Tooltip label={t('delete_section')}>
+							<ActionIcon
+								variant="outline"
+								c={LAYOUT_COLORS.DANGER_COLOR}
+								color={LAYOUT_COLORS.DANGER_COLOR}
+								onClick={open}
+								size="md"
+							>
+								<IconTrash />
+							</ActionIcon>
+						</Tooltip>
+					</Group>
 				</Group>
 				<Divider />
 				{/* Category Total weight input */}
