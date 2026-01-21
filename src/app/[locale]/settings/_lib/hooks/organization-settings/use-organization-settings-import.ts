@@ -65,7 +65,6 @@ export const useOrganizationSettingsImport = ({
 
 		const headers = data[0] as (string | number)[];
 		const levels = extractHeaders({headers});
-
 		const rows: (string[] | IOrgImportUnit[])[] = [levels];
 
 		for (let sheetRow = 1; sheetRow < data.length; sheetRow++) {
