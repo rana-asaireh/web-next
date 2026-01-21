@@ -11,6 +11,7 @@ import {AdminUserFormSkeleton} from './admin-user-form-skeleton';
 import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
 import {AdminUserSubmitErrorMessage} from './admin-user-submit-modal-error-message';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 const SubmitAdminUserModal = ({
 	opened,
@@ -41,6 +42,8 @@ const SubmitAdminUserModal = ({
 		onSuccess: onClose
 	});
 
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const {delegation_feature} = websiteSettings || {};
 	const handleCloseModal = () => {
 		methods.reset();
 		onClose();
@@ -74,13 +77,15 @@ const SubmitAdminUserModal = ({
 								isHiringManagerSelected={isHiringManagerSelected}
 							/>
 
-							<DelegationToggle delegationSchema={delegationSchema} />
+							{delegation_feature && <DelegationToggle delegationSchema={delegationSchema} />}
 
-							<DelegationForm
-								isDelegated={isDelegated}
-								delegationFormSchema={delegationFormSchema}
-								delegationRolesKey={delegationRolesKey}
-							/>
+							{delegation_feature && (
+								<DelegationForm
+									isDelegated={isDelegated}
+									delegationFormSchema={delegationFormSchema}
+									delegationRolesKey={delegationRolesKey}
+								/>
+							)}
 
 							<AdminUserSubmitErrorMessage message={error?.message} />
 						</Grid>
