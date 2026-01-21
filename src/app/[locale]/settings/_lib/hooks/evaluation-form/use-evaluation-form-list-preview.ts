@@ -1,7 +1,5 @@
-import {useRef} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
 import {useDisclosure} from '@mantine/hooks';
-import {printDomElement} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	IEvaluationForm,
@@ -25,7 +23,6 @@ import {useEvaluationFormListFormValidation} from './use-evaluation-form-list-fo
 export const useEvaluationFormListPreview = (): IUseEvaluationFormListPreviewReturn => {
 	const {control, getValues, trigger} = useFormContext<IEvaluationForm>();
 	const [isPreviewModalOpen, {open, close}] = useDisclosure(false);
-	const contentRef = useRef<HTMLDivElement>(null);
 	const categories = useWatch({
 		control: control,
 		name: 'categories'
@@ -34,41 +31,26 @@ export const useEvaluationFormListPreview = (): IUseEvaluationFormListPreviewRet
 		url: EVALUATION_FORM_API_LINKS.GET_ACTIVE_LAYOUT,
 		shouldHitApi: isPreviewModalOpen
 	});
-	const formData = getValues();
+	const evaluationFormData = getValues();
 	const canShowPreview = categories && categories.length > 0;
 	const {validate} = useEvaluationFormListFormValidation();
 	const closePreviewModal = close;
 	const layoutContent = layoutData?.content;
-	const previewData = {
-		categories: formData.categories || [],
-		markingCriteria: formData.evaluation_marking_criteria || [],
-		recommendationOptions: formData.recommendation_options || [],
-		evaluationFormName: formData.name || ''
-	};
 
 	const openPreviewModal = () => {
 		trigger().then((isValid) => {
-			if (isValid && validate(formData)) {
+			if (isValid && validate(evaluationFormData)) {
 				open();
 			}
-		});
-	};
-
-	const handlePrint = () => {
-		printDomElement({
-			element: contentRef.current,
-			bodyPrintClassName: 'bg-white'
 		});
 	};
 
 	return {
 		isPreviewModalOpen,
 		canShowPreview,
-		previewData,
+		evaluationFormData,
 		layoutContent,
-		contentRef,
 		openPreviewModal,
-		closePreviewModal,
-		handlePrint
+		closePreviewModal
 	};
 };

@@ -1,9 +1,9 @@
 import React, {memo} from 'react';
 import {useTranslations} from 'next-intl';
 import {useEvaluationFormListPreview} from '@settings/_lib/hooks/evaluation-form/use-evaluation-form-list-preview';
-import {EvaluationFormListPreviewModal} from './evaluation-form-list-preview-modal';
 import {KbButton} from '@bloovo/web-core/ui';
 import {Box} from '@mantine/core';
+import {EvaluationFormPreviewModal} from '@settings/_lib/components/evaluation-form/evaluation-form-preview-modal';
 
 /**
  * Isolated component for evaluation form preview functionality.
@@ -11,17 +11,8 @@ import {Box} from '@mantine/core';
 const EvaluationFormListPreviewButton: React.FC<{isSubmitting: boolean}> = ({isSubmitting}) => {
 	const t = useTranslations('evaluation_form');
 
-	const {
-		isPreviewModalOpen,
-		canShowPreview,
-		previewData,
-		layoutContent,
-		contentRef,
-		openPreviewModal,
-		closePreviewModal,
-		handlePrint
-	} = useEvaluationFormListPreview();
-	const {categories, markingCriteria, recommendationOptions, evaluationFormName} = previewData;
+	const {isPreviewModalOpen, canShowPreview, layoutContent, evaluationFormData, openPreviewModal, closePreviewModal} =
+		useEvaluationFormListPreview();
 
 	return (
 		<>
@@ -37,16 +28,12 @@ const EvaluationFormListPreviewButton: React.FC<{isSubmitting: boolean}> = ({isS
 					/>
 				</Box>
 			)}
-			<EvaluationFormListPreviewModal
+
+			<EvaluationFormPreviewModal
 				opened={isPreviewModalOpen}
 				onClose={closePreviewModal}
-				categories={categories}
-				markingCriteria={markingCriteria}
-				recommendationOptions={recommendationOptions}
-				evaluationFormName={evaluationFormName}
-				layoutContent={layoutContent}
-				onPrint={handlePrint}
-				contentRef={contentRef}
+				content={layoutContent}
+				evaluationFormData={evaluationFormData}
 			/>
 		</>
 	);
