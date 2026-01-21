@@ -48,8 +48,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 							item={{
 								...doc,
 								canDeleted: !doc?.deleted,
-								canRestore: doc?.deleted,
-								canPreview: true
+								canRestore: doc?.deleted
 							}}
 							requiredPermissions={routingDocsRequiredPermissions}
 							t={t}

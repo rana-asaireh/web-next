@@ -1,13 +1,15 @@
 import {Box, Divider, Flex, Text} from '@mantine/core';
 import {useLocale} from 'next-intl';
 import React from 'react';
-import {KbImage, KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui';
+import {KbCardActionButton, KbImage, KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {IOfferCard} from '@settings/_lib/models/offer-card.interface';
 import OfferLetter from '@public/images/offer-letter.png';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useDisclosure} from '@mantine/hooks';
 import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {IconEye} from '@tabler/icons-react';
 
 export const OfferCard = ({
 	item,
@@ -90,7 +92,14 @@ export const OfferCard = ({
 						t={t}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
-						onClickPreviewButton={openPreviewModalContent}
+						extraActions={
+							<KbCardActionButton
+								color={LAYOUT_COLORS.HEADING}
+								icon={IconEye}
+								onClick={openPreviewModalContent}
+								tooltipTitle="View"
+							/>
+						}
 					/>
 				</Flex>
 			</Flex>
