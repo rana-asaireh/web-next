@@ -170,6 +170,7 @@
 		"certifications": "Certification",
 		"age_groups": "Age Group",
 		"rejection_reasons": "Rejection Reason",
+		"cancellation_reasons": "Cancellation Reasons",
 		"hospitals": "Hospital",
 		"contract_types": "Contract Type",
 		"contract_periods": "Contract Period",
