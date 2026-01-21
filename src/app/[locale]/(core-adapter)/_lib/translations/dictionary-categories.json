@@ -836,16 +836,27 @@
 				}
 			}
 		},
-        {
-            "key": "granted_users",
-            "translations": {
-                "AR": {
-                    "name": "المستخدمين الممنوحين"
-                },
-                "EN": {
-                    "name": "Granted Users"
-                }
-            }
-        }
+		{
+			"key": "granted_users",
+			"translations": {
+				"AR": {
+					"name": "المستخدمين الممنوحين"
+				},
+				"EN": {
+					"name": "Granted Users"
+				}
+			}
+		},
+		{
+			"key": "salary_scale_structure",
+			"translations": {
+				"AR": {
+					"name": "هيكل سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Scale Structure"
+				}
+			}
+		}
 	]
 }
