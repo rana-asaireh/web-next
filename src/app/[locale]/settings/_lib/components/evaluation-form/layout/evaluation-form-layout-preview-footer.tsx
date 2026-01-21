@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Group} from '@mantine/core';
+import {Box, Flex, Group} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPrinter} from '@tabler/icons-react';
@@ -19,9 +19,9 @@ export const EvaluationFormLayoutPreviewFooter = ({
 
 	return (
 		<Group flex="1" gap="sm" align="center">
-			<Box h="36px" bg="white" px="md" py="xs" bdrs="md">
+			<Flex align="center" h="36px" bg="white" px="md" py="xs" bdrs="md">
 				<AverageScore currentScore={currentScore} />
-			</Box>
+			</Flex>
 			<Box>
 				<KbButton
 					schema={{
