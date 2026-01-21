@@ -1492,7 +1492,12 @@
 	"salary_scale_units": "وحدات سلم الرواتب",
 	"has_value": "له قيمة",
 	"required_field": "حقل اجباري",
-	"country":"الدولة"
+	"country":"الدولة",
+	"update":"تحديث",
+	"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+	"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+	"delete":"حذف",
+	"restore":"استعادة"
   },
   "fields_list":{
 	"minimum_age_is":"العمر المسموح هو"
