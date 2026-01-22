@@ -171,6 +171,10 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
+export const SETTINGS_EVALUATION_FORM_ROUTES = {
+	LIST_THEMES: '/settings/evaluation-form/theme'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',

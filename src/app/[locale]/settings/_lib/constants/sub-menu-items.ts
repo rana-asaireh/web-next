@@ -14,7 +14,8 @@ import {
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	JOB_EXTRA_FIELDS_ROUTES
+	JOB_EXTRA_FIELDS_ROUTES,
+	SETTINGS_EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -46,6 +47,7 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
+import {SETTINGS_EVALUATION_FORM_PERMISSIONS} from '@settings/_lib/permissions/settings.evaluation-form.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -336,7 +338,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('evaluation_forms_new'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.EVALUATION_FORM, `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/*`],
+			routesToActivate: [SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES],
 			...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage(),
 			subItems: [
 				{
@@ -353,9 +355,11 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('evaluation_forms_themes'),
-					route: EVALUATION_FORM_ROUTES.THEME,
-					routesToActivate: [EVALUATION_FORM_ROUTES.THEME],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormThemePage()
+					route: getRouteWithLocale({
+						route: SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES
+					}),
+					routesToActivate: [SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES],
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormThemeList()
 				}
 			]
 		},

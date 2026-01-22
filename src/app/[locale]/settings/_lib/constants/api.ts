@@ -250,3 +250,9 @@ export const QUESTION_BUILDER_API = {
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
+
+export const EVALUATION_FORM_API_LINKS = {
+	GET_ALL_THEMES: '/evaluation-form-themes',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
+};
