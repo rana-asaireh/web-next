@@ -52,5 +52,8 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	}),
 	canExportAdminUsersToExcel: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_EXPORT]
+	}),
+	canImportAdminUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_IMPORT]
 	})
 };
