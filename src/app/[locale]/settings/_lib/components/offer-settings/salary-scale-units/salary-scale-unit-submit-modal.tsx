@@ -72,5 +72,3 @@ export const SalaryScaleUnitSubmitModal = ({
 		</KbModal>
 	);
 };
-
-export default SalaryScaleUnitSubmitModal;
