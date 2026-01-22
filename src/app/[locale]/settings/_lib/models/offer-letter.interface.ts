@@ -1,6 +1,10 @@
 import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
-import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
+import {
+	ISalaryScaleLevel,
+	ISalaryScaleUnit,
+	ISalaryScaleUnitBase
+} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 export interface IOffersLetterItem extends IKbListCardItem {
@@ -8,7 +12,10 @@ export interface IOffersLetterItem extends IKbListCardItem {
 	content: string;
 	name: string;
 	deleted?: boolean;
-	salary_scale_units: ISalaryScaleUnit[];
+	salary_scale_units: ISalaryScaleUnitOfferItem[];
+}
+export interface ISalaryScaleUnitOfferItem extends ISalaryScaleUnitBase {
+	level?: ISalaryScaleLevel;
 }
 export interface IOffersLetterDoc extends IElasticResponse {
 	docs: IOffersLetterItem[];

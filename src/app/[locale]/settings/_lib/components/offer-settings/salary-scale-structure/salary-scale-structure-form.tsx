@@ -76,7 +76,13 @@ const SalaryScaleStructureForm = (): ReactNode => {
 
 							{/* Levels List */}
 							<SalaryScaleLevelsList fields={fields} />
-
+							{error?.message && (
+								<Box mt="lg">
+									<KbBlockquoteMessage>
+										<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
+									</KbBlockquoteMessage>
+								</Box>
+							)}
 							{/* Submit Button */}
 							<Flex justify="flex-end">
 								<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryScaleStructure()}>
@@ -94,14 +100,6 @@ const SalaryScaleStructureForm = (): ReactNode => {
 								</KbProtected>
 							</Flex>
 						</Stack>
-
-						{error?.message && (
-							<Box mt="lg">
-								<KbBlockquoteMessage>
-									<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
-								</KbBlockquoteMessage>
-							</Box>
-						)}
 					</form>
 				</FormProvider>
 			)}

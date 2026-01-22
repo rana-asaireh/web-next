@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useForm} from 'react-hook-form';
 import {
@@ -29,25 +29,31 @@ export const useSalaryScaleUnitForm = ({
 		unit_name_ar: '',
 		unit_name_en: '',
 		approvers: [],
-		parent: ''
+		parent: undefined
 	};
 
-	const inputSchemas = getSalaryScaleUnitFormSchema({t, selectedParentUnit, selectedLevelIndex});
+	const inputSchemas = useMemo(
+		() => getSalaryScaleUnitFormSchema({t, selectedParentUnit, selectedLevelIndex}),
+		[selectedLevelIndex, opened, selectedParentUnit]
+	);
 
 	const methods = useForm<ISalaryScaleUnitFormValues>({defaultValues});
-	const showParentUnitsList = () => {
-		const selectedLevel = methods.getValues('level');
+	const handleSelectedParentUnit = ({selectedLevel}: {selectedLevel?: string}) => {
 		const levelIndex = Number(salaryScaleLevels.findIndex(({_id}) => _id === selectedLevel));
 		setSelectedParentUnit(salaryScaleLevels[levelIndex - 1]);
 		setSelectedLevelIndex(levelIndex);
+	};
+	const showParentUnitsList = () => {
+		const selectedLevel = methods.getValues('level');
+		handleSelectedParentUnit({selectedLevel});
 		methods.setValue('parent', '');
 	};
-
 	const setSelectedUnitFormValues = () => {
 		if (selectedUnit) {
 			const {level, translations, approvers} = selectedUnit;
+			handleSelectedParentUnit({selectedLevel: level});
 			methods.reset({
-				level: level?._id,
+				level,
 				unit_name_ar: translations?.AR?.name,
 				unit_name_en: translations?.EN?.name,
 				approvers: approvers?.map((approver) => approver._id) || [],
