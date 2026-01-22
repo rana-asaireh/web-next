@@ -18,7 +18,7 @@ import {EvaluationFormPreviewFooter} from '@settings/_lib/components/evaluation-
 export const EvaluationFormPreviewModal = ({
 	opened,
 	onClose,
-	content,
+	content = '${content}',
 	evaluationFormData = {
 		categories: sampleEvaluationFormCategories,
 		name: sampleEvaluationFormTitle,
