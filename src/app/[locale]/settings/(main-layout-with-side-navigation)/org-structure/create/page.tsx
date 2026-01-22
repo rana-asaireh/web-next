@@ -2,8 +2,8 @@ import React, {ReactNode} from 'react';
 import {Stack} from '@mantine/core';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import OrgStructureForm from '@settings/_lib/components/org-structure/org-structure-form';
 import {useTranslations} from 'next-intl';
+import OrgStructureForm from '@settings/_lib/components/organization-settings/org-structure-form';
 
 const OrgStructureCreatePage = (): ReactNode => {
 	const t = useTranslations('org_structure_settings');

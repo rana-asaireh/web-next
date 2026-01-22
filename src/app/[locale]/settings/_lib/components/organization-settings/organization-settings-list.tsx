@@ -1,16 +1,16 @@
 'use client';
 
 import {ReactNode} from 'react';
-import useOrgStructure from '@settings/_lib/hooks/org-structure/use-org-structure';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {SimpleGrid} from '@mantine/core';
 import OrgStructureItem from './org-structure-item';
-import OrgStructureListHeader from './org-structure-list-header';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
-import OrgStructureListLoading from './org-structure-list-loading';
+import OrganizationSettingsListLoading from './organization-settings-list-loading';
+import OrganizationSettingsListHeader from './organization-settings-list-header';
+import useOrganizationSettings from '@settings/_lib/hooks/organization-settings/use-organization-settings';
 
 const OrgStructureList = (): ReactNode => {
-	const {orgStructures, isLoading} = useOrgStructure();
+	const {orgStructures, isLoading} = useOrganizationSettings();
 
 	return (
 		<KbPrimaryListLayout
@@ -27,8 +27,8 @@ const OrgStructureList = (): ReactNode => {
 			searchCustomConfigs={{
 				customSearchKey: 'name'
 			}}
-			headerSecondaryChildren={<OrgStructureListHeader />}
-			contentLoading={<OrgStructureListLoading />}
+			headerSecondaryChildren={<OrganizationSettingsListHeader />}
+			contentLoading={<OrganizationSettingsListLoading />}
 		>
 			{!!orgStructures?.docs?.length && (
 				<SimpleGrid spacing="sm" cols={1}>

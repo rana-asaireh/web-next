@@ -4,7 +4,7 @@ import {ReactNode} from 'react';
 import {Box, Flex, Group, Skeleton, Stack, SimpleGrid} from '@mantine/core';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
-const OrgStructureListLoading = (): ReactNode => {
+const OrganizationSettingsListLoading = (): ReactNode => {
 	return (
 		<SimpleGrid spacing="sm" cols={1}>
 			{Array.from({length: 10}).map((_, index) => (
@@ -48,4 +48,4 @@ const OrgStructureListLoading = (): ReactNode => {
 	);
 };
 
-export default OrgStructureListLoading;
+export default OrganizationSettingsListLoading;

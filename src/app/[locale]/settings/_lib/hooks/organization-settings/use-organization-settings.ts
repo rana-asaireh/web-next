@@ -3,7 +3,7 @@ import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {IOrgStructureResponse} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useSearchParams} from 'next/navigation';
 
-const useOrgStructure = (): {
+const useOrganizationSettings = (): {
 	orgStructures: IOrgStructureResponse | undefined;
 	isLoading: boolean;
 } => {
@@ -24,4 +24,4 @@ const useOrgStructure = (): {
 	};
 };
 
-export default useOrgStructure;
+export default useOrganizationSettings;

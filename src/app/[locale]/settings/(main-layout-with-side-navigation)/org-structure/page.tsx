@@ -1,5 +1,5 @@
 import {ReactNode} from 'react';
-import OrgStructureList from '@settings/_lib/components/org-structure/org-structure-list';
+import OrgStructureList from '@settings/_lib/components/organization-settings/organization-settings-list';
 
 const OrgStructureSettingsPage = (): ReactNode => {
 	return <OrgStructureList />;

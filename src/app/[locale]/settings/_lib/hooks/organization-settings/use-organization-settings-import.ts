@@ -12,16 +12,16 @@ import {
 	IUseOrgStructureImport
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useError} from '@bloovo/web-core/hooks';
-import * as XLSX from 'xlsx';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
+import {extractHeaders, extractUnitData} from '@settings/_lib/utils/org-structure/org-structure';
 
-export const useOrgStructureImport = ({
+export const useOrganizationSettingsImport = ({
 	setOpened
 }: {
 	setOpened: Dispatch<SetStateAction<boolean>>;
 }): IUseOrgStructureImport => {
 	const t = useTranslations('org_structure_settings');
-
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors, resetErrors, error} = useError();
 
@@ -32,81 +32,54 @@ export const useOrgStructureImport = ({
 				name: '',
 				name_ar: ''
 			},
-			file: undefined as unknown as File
+			file: undefined
 		}
 	});
 
-	const parseExcelFile = ({file}: {file: File | Blob}): Promise<unknown[][]> => {
-		return new Promise((resolve, reject) => {
-			const reader = new FileReader();
-			reader.onload = (e) => {
-				try {
-					const data = new Uint8Array(e.target?.result as ArrayBuffer);
-					const workbook = XLSX.read(data, {type: 'array'});
-					const firstSheetName = workbook.SheetNames[0];
-					const worksheet = workbook.Sheets[firstSheetName];
-					const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1}) as unknown[][];
-					resolve(jsonData);
-				} catch (error) {
-					setErrors(error as Error);
-					reject(error);
-				}
-			};
-			reader.onerror = (error) => reject(error);
-			reader.readAsArrayBuffer(file);
+	const parseExcelFile = async ({file}: {file: File | Blob}): Promise<(string | number)[][]> => {
+		const ExcelJS = await import('exceljs');
+		const workbook = new ExcelJS.Workbook();
+		const buffer = await getArrayBufferFromInput({input: file as File});
+		await workbook.xlsx.load(buffer);
+		const worksheet = workbook.worksheets[0];
+
+		const jsonData: (string | number)[][] = [];
+		worksheet.eachRow((row: import('exceljs').Row) => {
+			const rowValues = (row.values as (string | number)[]) || [];
+			// ExcelJS values are 1-based (index 0 is empty/undefined).
+			// We slice(1) to get a 0-based array of actual cell values.
+			jsonData.push(rowValues.slice(1));
 		});
+
+		return jsonData;
 	};
 
 	const transformExcelData = ({
 		data,
 		formValues
 	}: {
-		data: unknown[][];
+		data: (string | number)[][];
 		formValues: IOrgStructureBulkImportFormData;
 	}): IOrgStructureBulkImportPayload | null => {
 		if (!data || !data.length) return null;
 
-		const headers = data[0] as string[];
-		const levels: string[] = [];
-
-		// Each level has 2 columns (EN/AR) according to user requirement
-		for (let i = 0; i < headers.length; i += 2) {
-			if (headers[i]) {
-				// Extract clean level name (removing common EN/AR suffixes if present)
-				const levelName = headers[i]
-					.toString()
-					.replace(/(_en| en| en|إنجليزي)$/i, '')
-					.replace(/\(\s*(EN|AR)\s*\)/i, '')
-					.trim();
-				levels.push(levelName);
-			}
-		}
-
+		const headers = data[0] as (string | number)[];
+		const levels = extractHeaders({headers});
 		const rows: (string[] | IOrgImportUnit[])[] = [levels];
 
-		for (let i = 1; i < data.length; i++) {
-			const row = data[i] as (string | number | undefined)[];
+		for (let sheetRow = 1; sheetRow < data.length; sheetRow++) {
+			const row = data[sheetRow] as (string | number | undefined)[];
 			if (!row || row.length === 0) continue;
 
 			const rowItems: IOrgImportUnit[] = [];
 			let rowHasData = false;
 
-			for (let j = 0; j < levels.length; j++) {
-				const en = row[j * 2];
-				const ar = row[j * 2 + 1];
+			for (let rowCell = 0; rowCell < levels.length; rowCell++) {
+				const unitData = extractUnitData({row, index: rowCell});
 
-				if (en || ar) {
+				if (unitData) {
 					rowHasData = true;
-					rowItems.push({
-						name: (en || ar || '').toString(),
-						translation: {
-							EN: (en || '').toString(),
-							AR: (ar || '').toString()
-						}
-					});
-				} else {
-					// Logic: stop processing levels for this row when we hit an empty level
-					break;
+					rowItems.push(unitData);
 				}
 			}
 
@@ -134,12 +107,8 @@ export const useOrgStructureImport = ({
 		try {
 			let file: File | Blob;
 
-			if (typeof values.file === 'string') {
-				const fileUrl = (FILE_API_CONFIG_PUBLIC_BUCKET.getFileUrl as string).replace('{id}', values.file);
-				file = await kbFetch<Blob>(fileUrl);
-			} else {
-				file = values.file;
-			}
+			const fileUrl = (FILE_API_CONFIG_PUBLIC_BUCKET.getFileUrl as string).replace('{id}', values.file);
+			file = await kbFetch<Blob>(fileUrl);
 
 			const excelData = await parseExcelFile({file});
 			const payload = transformExcelData({data: excelData, formValues: values});
@@ -160,7 +129,6 @@ export const useOrgStructureImport = ({
 				});
 
 				setOpened(false);
-				resetErrors();
 				methods.reset();
 			}
 		} catch (error) {
@@ -174,6 +142,7 @@ export const useOrgStructureImport = ({
 		isSubmitting,
 		methods,
 		error,
+		resetErrors,
 		onSubmit
 	};
 };

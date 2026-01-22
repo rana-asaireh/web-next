@@ -234,13 +234,8 @@ export const getSettingsSideMenuLinks = ({
 					subItems: [
 						{
 							label: t('salary_scale_structure'),
-							route: getRouteWithLocale({
-								route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
-							}),
-							routesToActivate: [
-								OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
-								OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS
-							],
+							route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
+							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE],
 							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleStructureSettingsPage()
 						},
 						{

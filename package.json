@@ -36,6 +36,7 @@
 		"dayjs": "1.11.11",
 		"embla-carousel-autoplay": "8.5.1",
 		"embla-carousel-react": "8.5.1",
+		"exceljs": "4.4.0",
 		"google-libphonenumber": "3.2.35",
 		"html-react-parser": "5.2.0",
 		"merge-stream": "2.0.0",
@@ -49,7 +50,6 @@
 		"sharp": "0.33.4",
 		"socket.io-client": "4.8.1",
 		"swr": "2.3.0",
-		"xlsx": "^0.18.5",
 		"zod": "4.0.8"
 	},
 	"devDependencies": {
