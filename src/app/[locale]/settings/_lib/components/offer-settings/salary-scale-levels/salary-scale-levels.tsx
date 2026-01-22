@@ -32,6 +32,7 @@ export const SalaryScaleLevels = ({salaryScaleData}: {salaryScaleData?: ISalaryS
 					index={index}
 					resetDependentFields={resetDependentFields}
 					previousSchema={levelSchemas[index - 1]}
+					key={schema.name}
 				/>
 			))}
 		</>
