@@ -5,10 +5,10 @@ import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
-import {JOB_TEMPLATES_APIS} from '@users/_lib/constants/apis';
-import {useJobTemplatesHeader} from '@users/_lib/hooks/job-templates/use-job-templates-header';
 import {KbButton} from '@bloovo/web-core/ui';
-import {JobTemplatesDownloadModal} from '@users/_lib/components/job-templates/job-templates-download-modal';
+import {useJobTemplatesHeader} from '@settings/_lib/hooks/job-templates/use-job-templates-header';
+import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates/job-templates-download-modal';
+import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');

@@ -1,9 +1,9 @@
 import {InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {JOB_TEMPLATES_APIS} from '@users/_lib/constants/apis';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IOrgItems} from '@users/_lib/models/job-templates.interface';
+import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 
 export const getJobTemplatesDownloadSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [

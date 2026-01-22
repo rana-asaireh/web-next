@@ -3,10 +3,10 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {FormProvider} from 'react-hook-form';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getJobTemplatesDownloadSchema} from '@users/_lib/utils/job-templates/job-templates';
 import {useTranslations} from 'next-intl';
 import {IDownloadJobTemplatesForm} from '@users/_lib/models/job-templates.interface';
 import {Box, Text} from '@mantine/core';
+import {getJobTemplatesDownloadSchema} from '@settings/_lib/utils/job-templates/job-templates';
 
 export const JobTemplatesDownloadModal = ({
 	closeDownloadModal,

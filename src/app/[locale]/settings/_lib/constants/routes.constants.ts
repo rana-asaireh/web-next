@@ -185,3 +185,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 ];
+export const JOB_TEMPLATES_ROUTES = {
+	JOB_TEMPLATES: '/settings/job-templates',
+	JOB_TEMPLATES_CREATE: '/admin/job-templates/create',
+	JOB_TEMPLATES_UPDATE: ({jobTemplateId}: {jobTemplateId: string}): string => `/admin/job-templates/${jobTemplateId}`
+};

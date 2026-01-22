@@ -7,9 +7,7 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
-const SettingsMainLayout: React.FC<{children: React.ReactNode}> = ({
-	children
-}) => {
+const SettingsMainLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
 
@@ -20,11 +18,7 @@ const SettingsMainLayout: React.FC<{children: React.ReactNode}> = ({
 		websiteSettings
 	});
 
-	return (
-		<KbProtectedMainLayout subItems={settingsSideMenuLinks}>
-			{children}
-		</KbProtectedMainLayout>
-	);
+	return <KbProtectedMainLayout subItems={settingsSideMenuLinks}>{children}</KbProtectedMainLayout>;
 };
 
 export default SettingsMainLayout;

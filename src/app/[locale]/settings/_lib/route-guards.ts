@@ -13,7 +13,8 @@ import {
 	ASSESSMENT_BUILDER_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	JOB_EXTRA_FIELDS_ROUTES
+	JOB_EXTRA_FIELDS_ROUTES,
+	JOB_TEMPLATES_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -56,6 +57,7 @@ import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
+import {isAllowedToAccessJobTemplatePage} from '@settings/(main-layout-with-side-navigation)/job-templates/_guard/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -130,5 +132,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessCreateJobExtraFields({user}),
 	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
-		isAllowedToAccessUpdateJobExtraFields({user})
+		isAllowedToAccessUpdateJobExtraFields({user}),
+	[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessJobTemplatePage({user})
 };

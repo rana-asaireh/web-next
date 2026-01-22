@@ -1,5 +1,5 @@
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {JOB_TEMPLATES_GUARD, USERS_GUARD} from '@users/_lib/route-guards';
+import {USERS_GUARD} from '@users/_lib/route-guards';
 import {DASHBOARD_GUARDS} from '@dashboard/_lib/route-guards';
 import {JOBS_GUARD} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
@@ -42,8 +42,7 @@ export const PROTECTED_ROUTES: IGuards = {
 	...USERS_GUARD,
 	...DASHBOARD_GUARDS,
 	...SEARCH_GUARDS,
-	...SETTINGS_GUARDS,
-	...JOB_TEMPLATES_GUARD
+	...SETTINGS_GUARDS
 };
 
 export const PROTECTED_MODULE_ROUTES = [

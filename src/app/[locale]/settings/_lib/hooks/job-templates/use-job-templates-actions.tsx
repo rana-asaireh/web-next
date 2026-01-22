@@ -3,11 +3,11 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {JOB_TEMPLATES_APIS, USERS_GROUP_APIS} from '@users/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useError} from '@bloovo/web-core/hooks';
 import {IJobTemplatesActionsProps, IJobTemplatesActionsReturns} from '@users/_lib/models/job-templates.interface';
+import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 
 export const useJobTemplatesActions = ({
 	queryString,
@@ -19,23 +19,6 @@ export const useJobTemplatesActions = ({
 
 	const jobTemplatesActions = () => {
 		return {
-			create: async ({...payload}: FieldValues) => {
-				await kbFetch(USERS_GROUP_APIS.CREATE_USERS_GROUP, {
-					method: 'POST',
-					payload
-				});
-			},
-			update: async ({...payload}: FieldValues) => {
-				await kbFetch(
-					USERS_GROUP_APIS.UPDATE_USERS_GROUP({
-						userId: payload._id
-					}),
-					{
-						method: 'PUT',
-						payload
-					}
-				);
-			},
 			delete: async ({...payload}: FieldValues) => {
 				await kbFetch(
 					JOB_TEMPLATES_APIS.DELETE_JOB_TEMPLATES_LIST({
@@ -60,8 +43,8 @@ export const useJobTemplatesActions = ({
 			}
 		};
 	};
-
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
+	// will handle actionType as ActionsType when implement create and update actions
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: 'delete' | 'restore'}) => {
 		setIsSubmittingJobTemplates(true);
 		try {
 			const actions = jobTemplatesActions();
@@ -77,7 +60,6 @@ export const useJobTemplatesActions = ({
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}?${queryString}`]
 			});
-			// optional because on edit/delete theres inner modal in webcore
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);

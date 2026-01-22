@@ -2,8 +2,8 @@ import {useDisclosure} from '@mantine/hooks';
 import {useTransition} from 'react';
 import {IDownloadJobTemplatesForm, IJobTemplatesHeaderReturns} from '@users/_lib/models/job-templates.interface';
 import {downloadBlob, kbFetch} from '@bloovo/web-core/utils';
-import {JOB_TEMPLATES_APIS} from '@users/_lib/constants/apis';
 import {useError} from '@bloovo/web-core/hooks';
+import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 
 export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 	const [isDownloadModalOpened, {open: openDownloadModal, close: closeDownloadModal}] = useDisclosure(false);
@@ -20,7 +20,7 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 					file_key: string;
 				};
 				const fileBlob = await kbFetch<Blob>(JOB_TEMPLATES_APIS.GET_FILE_BLOB({file_key}));
-				downloadBlob({blob: fileBlob, name: 'bulk-job-template-upload'});
+				downloadBlob({blob: fileBlob, name: `${file_key}`});
 				closeDownloadModal();
 			} catch (error) {
 				setErrors(error as Error);

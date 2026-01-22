@@ -250,3 +250,17 @@ export const QUESTION_BUILDER_API = {
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
 };
+export const JOB_TEMPLATES_APIS = {
+	GET_JOB_TEMPLATES_LIST: '/job-templates',
+	DELETE_JOB_TEMPLATES_LIST: ({
+		jobTemplateId: jobTemplateId,
+		isRestore
+	}: {
+		jobTemplateId: string;
+		isRestore?: boolean;
+	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`,
+	GET_ORGANIZATIONS_LIST: '/org-structures/current-user?populate=false',
+	GET_JOB_TEMPLATES_ORG_TEMPLATE: ({orgStructureId}: {orgStructureId: string}): string =>
+		`/job-templates/bulk-job-template-download?org_structure=${orgStructureId}`,
+	GET_FILE_BLOB: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`
+};

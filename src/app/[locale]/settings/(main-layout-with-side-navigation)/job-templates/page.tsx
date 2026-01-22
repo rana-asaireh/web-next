@@ -7,10 +7,9 @@ import {formatDate} from '@bloovo/web-core/utils';
 import {IconBriefcaseFilled} from '@tabler/icons-react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {useJobTemplates} from '@users/_lib/hooks/job-templates/use-job-templates';
-import {JobTemplatesHeaderActions} from '@users/_lib/components/job-templates/job-templates-header-actions';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
-import {JOB_TEMPLATES_APIS} from '@users/_lib/constants/apis';
+import {useJobTemplates} from '@settings/_lib/hooks/job-templates/use-job-templates';
+import {JobTemplatesHeaderActions} from '@settings/_lib/components/job-templates/job-templates-header-actions';
+import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 
 const JobTemplates = (): React.ReactElement => {
 	const locale = useLocale();
@@ -55,7 +54,7 @@ const JobTemplates = (): React.ReactElement => {
 						onClickDeleteButton={({item, actionType}) =>
 							onSubmit({
 								formValue: item,
-								actionType: actionType as ActionsType
+								actionType: actionType as 'delete' | 'restore'
 							})
 						}
 						actionsModalSchema={{
