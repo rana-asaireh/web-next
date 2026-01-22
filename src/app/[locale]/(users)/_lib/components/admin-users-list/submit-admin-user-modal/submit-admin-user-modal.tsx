@@ -10,7 +10,6 @@ import {AdminUserBaseFieldsForm} from './admin-user-base-fields-form';
 import {AdminUserFormSkeleton} from './admin-user-form-skeleton';
 import {DelegationToggle} from './delegation-toggle';
 import {DelegationForm} from './delegation-form';
-import {AdminUserSubmitErrorMessage} from './admin-user-submit-modal-error-message';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 const SubmitAdminUserModal = ({
@@ -27,7 +26,6 @@ const SubmitAdminUserModal = ({
 		isDelegated,
 		isSubmitting,
 		isLoadingUserData,
-		error,
 		onSubmit,
 		submitLabel,
 		title,
@@ -86,8 +84,6 @@ const SubmitAdminUserModal = ({
 									delegationRolesKey={delegationRolesKey}
 								/>
 							)}
-
-							<AdminUserSubmitErrorMessage message={error?.message} />
 						</Grid>
 					</form>
 				</FormProvider>

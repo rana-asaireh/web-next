@@ -42,7 +42,6 @@ export const useSubmitAdminUserModal = (args: IUseUserModal): IUseSubmitAdminUse
 		isInternalCandidate: config.isInternalCandidate,
 		isSubmitting: submit.isSubmitting,
 		isLoadingUserData: config.isLoadingUserData,
-		error: submit.error,
 		onSubmit: submit.onSubmit,
 		submitLabel: config.submitLabel,
 		title: config.title

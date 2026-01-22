@@ -36,7 +36,6 @@ export const useAdminUsersModalSubmit = ({
 }: IUseUserModalSubmitArgs): IUseUserModalSubmitReturn => {
 	// Submission state tracking
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [error, setError] = useState<Error | null>(null);
 	const {setErrors} = useError();
 
 	/**
@@ -132,7 +131,6 @@ export const useAdminUsersModalSubmit = ({
 	const handleFormSubmit = async (data: IUserModalFormValues) => {
 		if (data.delegation_not_specified) setDefaultDelegationPeriod();
 		setIsSubmitting(true);
-		setError(null);
 		try {
 			// Build the final payload with default values and transformed fields
 			const payload: IUserModalFormValues & {
@@ -167,7 +165,6 @@ export const useAdminUsersModalSubmit = ({
 			methods.reset();
 			onSuccess?.();
 		} catch (e) {
-			setError(e as Error);
 			setErrors(e as Error);
 		} finally {
 			setIsSubmitting(false);
@@ -254,7 +251,6 @@ export const useAdminUsersModalSubmit = ({
 
 	return {
 		isSubmitting,
-		error,
 		onSubmit
 	};
 };

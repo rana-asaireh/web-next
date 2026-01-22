@@ -84,7 +84,6 @@ export interface IUseSubmitAdminUserModalReturn {
 	isDelegated: boolean;
 	isSubmitting: boolean;
 	isLoadingUserData: boolean;
-	error: Error | null;
 	isHiringManagerSelected: (roles: string[] | string | undefined) => boolean;
 	isInternalCandidate: boolean;
 	onSubmit: (e?: BaseSyntheticEvent) => Promise<void>;
@@ -189,7 +188,6 @@ export interface IUseUserModalSubmitArgs {
 }
 export interface IUseUserModalSubmitReturn {
 	isSubmitting: boolean;
-	error: Error | null;
 	onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 
