@@ -34,20 +34,24 @@ export const useSalaryScaleUnitForm = ({
 
 	const inputSchemas = useMemo(
 		() => getSalaryScaleUnitFormSchema({t, selectedParentUnit, selectedLevelIndex}),
-		[selectedLevelIndex, selectedUnit]
+		[selectedLevelIndex, opened, selectedParentUnit]
 	);
 
 	const methods = useForm<ISalaryScaleUnitFormValues>({defaultValues});
-	const showParentUnitsList = () => {
-		const selectedLevel = methods.getValues('level');
+	const handleSelectedParentUnit = ({selectedLevel}: {selectedLevel?: string}) => {
 		const levelIndex = Number(salaryScaleLevels.findIndex(({_id}) => _id === selectedLevel));
 		setSelectedParentUnit(salaryScaleLevels[levelIndex - 1]);
 		setSelectedLevelIndex(levelIndex);
+	};
+	const showParentUnitsList = () => {
+		const selectedLevel = methods.getValues('level');
+		handleSelectedParentUnit({selectedLevel});
 		methods.setValue('parent', '');
 	};
 	const setSelectedUnitFormValues = () => {
 		if (selectedUnit) {
 			const {level, translations, approvers} = selectedUnit;
+			handleSelectedParentUnit({selectedLevel: level});
 			methods.reset({
 				level,
 				unit_name_ar: translations?.AR?.name,
