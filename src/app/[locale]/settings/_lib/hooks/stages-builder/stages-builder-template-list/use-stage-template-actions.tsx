@@ -59,8 +59,11 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 				payload
 			});
 		},
-		update: async (_payload: FieldValues) => {
-			// Update is handled via navigation to edit page, not through this action
+		update: async (payload: FieldValues) => {
+			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_Template(id!), {
+				method: 'PUT',
+				payload
+			});
 		},
 		delete: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, false), {
