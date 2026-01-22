@@ -89,5 +89,8 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	}),
 	canEditGrantedUsers: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
+	}),
+	canImportAdminUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_IMPORT]
 	})
 };
