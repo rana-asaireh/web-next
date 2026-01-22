@@ -160,5 +160,9 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canUpdateSalaryScaleStructure: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+	}),
+	// Salary Scale Units Permissions
+	canViewSalaryScaleUnitsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_LIST]
 	})
 };
