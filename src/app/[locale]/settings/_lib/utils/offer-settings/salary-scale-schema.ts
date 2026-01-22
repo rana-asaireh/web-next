@@ -19,7 +19,7 @@ export const getLevelNameSchema = ({t, index}: {t: ITranslateFunction; index: nu
 		label: `${t('level_with_number', {number: index + 1})}`,
 		name: `levels.${index}.name`,
 		placeholder: t('level_name'),
-		validations: [{rule: 'required'}, {rule: 'max', value: 256}]
+		validations: [{rule: 'required'}]
 	};
 };
 export const getSalaryScaleUnitFormSchema = ({
