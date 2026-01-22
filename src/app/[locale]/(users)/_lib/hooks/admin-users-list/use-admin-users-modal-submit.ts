@@ -36,7 +36,7 @@ export const useAdminUsersModalSubmit = ({
 }: IUseUserModalSubmitArgs): IUseUserModalSubmitReturn => {
 	// Submission state tracking
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const {setErrors} = useError();
+	const {setErrors, error} = useError();
 
 	/**
 	 * Transforms delegation form values into the API payload structure.
@@ -251,6 +251,7 @@ export const useAdminUsersModalSubmit = ({
 
 	return {
 		isSubmitting,
+		error,
 		onSubmit
 	};
 };
