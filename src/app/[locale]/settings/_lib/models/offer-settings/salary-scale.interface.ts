@@ -16,17 +16,18 @@ export interface ISalaryScaleLevel {
 	deleted: boolean;
 	units: ISalaryScaleUnit[];
 }
-
-export interface ISalaryScaleUnit extends IKbListCardItem {
+export interface ISalaryScaleUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
-	level?: string;
 	translations: ITranslations;
 	deleted: boolean;
 	created_at: string;
 	created_by?: ICreatedBy;
 	approvers?: IApprover[];
+}
+export interface ISalaryScaleUnit extends ISalaryScaleUnitBase {
+	level?: string;
 }
 
 export interface IApprover {
@@ -85,7 +86,7 @@ export interface ISalaryScaleUnitFormValues {
 	unit_name_ar: string;
 	unit_name_en: string;
 	approvers?: string[];
-	parent?: string | null;
+	parent?: string;
 }
 
 export interface ISalaryScaleUnitSubmitPayload {
