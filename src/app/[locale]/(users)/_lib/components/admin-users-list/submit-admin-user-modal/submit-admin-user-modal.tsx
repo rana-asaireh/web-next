@@ -86,8 +86,9 @@ const SubmitAdminUserModal = ({
 									delegationRolesKey={delegationRolesKey}
 								/>
 							)}
+
+							<AdminUserSubmitErrorMessage message={error?.message} />
 						</Grid>
-						<AdminUserSubmitErrorMessage message={error?.message} />
 					</form>
 				</FormProvider>
 			)}
