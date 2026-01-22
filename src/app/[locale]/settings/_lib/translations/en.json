@@ -1556,7 +1556,7 @@
 		"delete_content": "Are you sure you want to delete {name}?",
 		"parent": "Parent",
       "download_template": "Download Template",
-      "import_salary_scale_structure": "import Salary Scale Structure",
+      "import_salary_scale_structure": "Import Salary Scale Structure",
       "salary_scale_structure": "Salary Scale Structure",
       "import_successful": "Salary scale structure imported successfully",
       "import_failed": "Salary scale structure import failed",
