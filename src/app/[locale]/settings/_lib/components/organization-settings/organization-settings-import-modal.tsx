@@ -6,12 +6,12 @@ import {KbBlockquoteMessage, KbInputsRenderer, TypeModal} from '@bloovo/web-core
 import {Box, SimpleGrid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useOrgStructureImport} from '@settings/_lib/hooks/org-structure/use-org-structure-import';
 import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {useOrganizationSettingsImport} from '@settings/_lib/hooks/organization-settings/use-organization-settings-import';
 
-export const OrgStructureImportModal = ({
+export const OrganizationSettingsImportModal = ({
 	opened,
 	setOpened
 }: {
@@ -20,7 +20,7 @@ export const OrgStructureImportModal = ({
 }): React.ReactElement => {
 	const t = useTranslations('org_structure_settings');
 	const inputSchema = getImportOrgStructureSchema({t});
-	const {onSubmit, isSubmitting, methods, error} = useOrgStructureImport({setOpened});
+	const {onSubmit, resetErrors, isSubmitting, methods, error} = useOrganizationSettingsImport({setOpened});
 	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
 
 	const modalSchema = {
@@ -37,7 +37,10 @@ export const OrgStructureImportModal = ({
 			modalSchema={modalSchema}
 			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isSubmitting}
-			onCloseModal={() => setOpened(false)}
+			onCloseModal={() => {
+				setOpened(false);
+				resetErrors();
+			}}
 			setOpened={setOpened}
 			opened={opened}
 		>

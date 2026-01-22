@@ -4,7 +4,6 @@ import {ReactNode} from 'react';
 import {Stack, Flex, Divider, Card, Box} from '@mantine/core';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {KbInputsRenderer, KbCounter, KbButton} from '@bloovo/web-core/ui';
-import {useOrgStructureSubmission} from '@settings/_lib/hooks/org-structure/use-org-structure-submission';
 import OrgStructureStepper from './org-structure-stepper';
 import OrgStructureLevelsList from './org-structure-levels-list';
 import {SimpleGrid, InputLabel} from '@mantine/core';
@@ -13,6 +12,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {useOrgStructureSubmission} from '@settings/_lib/hooks/organization-settings/use-org-structure-submission';
 
 const OrgStructureForm = (): ReactNode => {
 	const {

@@ -8,7 +8,7 @@ import {IOrgStructureItemActionsProps} from '@settings/_lib/models/org-structure
 import {
 	useOrgStructureHeaderButtonsActions,
 	useOrgStructureItemActions
-} from '@settings/_lib/hooks/org-structure/use-org-structure-actions';
+} from '@settings/_lib/hooks/organization-settings/use-org-structure-actions';
 import {useTranslations} from 'next-intl';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 

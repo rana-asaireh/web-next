@@ -50,22 +50,6 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
 	}),
 	canViewSalaryScaleStructurePage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVEL_LIST]
-	}),
-	// Salary Scale Units Permissions
-	canViewSalaryScaleUnitsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_LIST]
-	}),
-	canCreateSalaryScaleUnits: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_CREATE]
-	}),
-	canUpdateSalaryScaleUnits: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_UPDATE]
-	}),
-	canDeleteSalaryScaleUnits: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_DELETE]
-	}),
-	canUpdateSalaryScaleStructure: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
 	})
 };

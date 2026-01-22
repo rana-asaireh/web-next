@@ -47,10 +47,10 @@ export interface IOrgStructureActionsHookReturn {
 }
 
 export interface IUseOrgStructureActions {
+	isDownloadingOrganizationSettingsTemplate: boolean;
 	onClickEdit: (org: IOrgStructure) => void;
 	onClickAddButton: () => void;
 	onClickDownloadTemplateButton: () => void;
-	onClickDownloadImportButton?: () => void;
 }
 
 export interface IOrgStructureBulkImportFormData {
@@ -58,11 +58,7 @@ export interface IOrgStructureBulkImportFormData {
 		name: string;
 		name_ar: string;
 	};
-	file: File | Blob;
-}
-
-export interface IExcelRow {
-	[key: number]: string | number | undefined;
+	file: string;
 }
 
 export interface IOrgImportUnit {
@@ -88,6 +84,7 @@ export interface IUseOrgStructureImport {
 	isSubmitting: boolean;
 	methods: UseFormReturn<IOrgStructureBulkImportFormData>;
 	error: Errors | null;
+	resetErrors: () => void;
 	onSubmit: (values: IOrgStructureBulkImportFormData) => Promise<void>;
 }
 
