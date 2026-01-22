@@ -73,11 +73,9 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 		setSubmitIsLoading(true);
 
 		try {
-			const {name, content, salary_scale_units} = values;
+			const {name, content, ...rest} = values;
 
-			// salary_scale_units is {L1: "id1", L2: "id2", L3: "id3"}
-			// Transform to ["id1", "id2", "id3"] using salaryScaleData order
-			const unitsArray = Object.values(salary_scale_units || {}).filter(Boolean) as string[];
+			const unitsArray = Object.values(rest || {}).filter(Boolean) as string[];
 
 			const payload: IOfferLetterPayload = {
 				name,

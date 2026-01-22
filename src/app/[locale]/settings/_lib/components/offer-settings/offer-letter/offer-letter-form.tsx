@@ -64,7 +64,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 			methods.reset({
 				name: selectedDoc.name,
 				content: selectedDoc.content,
-				salary_scale_units: salaryScaleUnitsObj
+				...salaryScaleUnitsObj
 			});
 		}
 

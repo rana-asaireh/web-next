@@ -48,7 +48,7 @@ export const getLevelsFormSchema = ({
 
 		return {
 			inputType: INPUT_TYPE.DROPDOWN,
-			name: `salary_scale_units.${item.name}`, // salary_scale_units.L1, salary_scale_units.L2
+			name: item.name,
 			label: item.name,
 			placeholder: t('select'),
 			SWRConfig,
