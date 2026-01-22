@@ -1536,6 +1536,9 @@
 		"restore_content": "Are you sure you want to restore this template?",
 		"template_en_name": "Name in English",
 		"template_ar_name": "Name in Arabic",
-		"template_created_msg": "New template was created succesfully!"
+		"template_created_msg": "New template was created succesfully!",
+		"copy": "Copy",
+		"copy_template": "Copy Template",
+		"copied_successfully": "Template {name} copied successfully"
 	}
 }

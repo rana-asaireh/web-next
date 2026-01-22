@@ -23,19 +23,20 @@ import {
 export const StageTemplateModal = ({
 	isOpenTemplateModal,
 	onClose,
-	template
-}: IStageTemplateModalProps & {template?: IStageTemplate}): React.ReactElement => {
+	template,
+	isCopy
+}: IStageTemplateModalProps & {template?: IStageTemplate; isCopy?: boolean}): React.ReactElement => {
 	const t = useTranslations('stages_builder');
-	const isEditMode = isOpenTemplateModal;
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
+	const isCopyMode = isCopy && !!template;
 	const enSchema = getStageTemplateENInputSchema({t});
 	const arSchema = getStageTemplateARInputSchema({t});
 	const methods = useZodForm<IStageTemplateFormValues>({
 		inputSchema: [enSchema, arSchema],
 		defaultValues: {
 			translations: {
-				EN: {name: template?.translations?.EN?.name ?? ''},
-				AR: {name: template?.translations?.AR?.name ?? ''}
+				EN: {name: ''},
+				AR: {name: ''}
 			}
 		}
 	});
@@ -46,31 +47,47 @@ export const StageTemplateModal = ({
 		reset({
 			translations: {
 				AR: {
-					name: template?.translations?.AR?.name ?? ''
+					name: ''
 				},
 				EN: {
-					name: template?.translations?.EN?.name ?? ''
+					name: ''
 				}
 			}
 		});
-	}, [isOpenTemplateModal, isEditMode, template, reset]);
+	}, [isOpenTemplateModal, reset]);
 
 	const onSubmit = async (values: IStageTemplateFormValues) => {
 		const name = values.translations.EN.name || values.translations.AR.name;
-		await submitStageTemplate({
-			actionType: 'create',
-			payload: {
-				...values,
-				name
-			},
-			closeModal: onClose,
-			resetForm: reset
-		});
+		if (isCopyMode && template) {
+			await submitStageTemplate({
+				actionType: 'copy',
+				payload: {
+					stage_template_id: template._id || '',
+					name,
+					translations: {
+						EN: {name: values.translations.EN.name},
+						AR: {name: values.translations.AR.name}
+					}
+				},
+				closeModal: onClose,
+				resetForm: reset
+			});
+		} else {
+			await submitStageTemplate({
+				actionType: 'create',
+				payload: {
+					...values,
+					name
+				},
+				closeModal: onClose,
+				resetForm: reset
+			});
+		}
 	};
 
 	return (
 		<KbModal
-			modalSchema={getModalStageTemplateSchema(t)}
+			modalSchema={getModalStageTemplateSchema(t, isCopyMode)}
 			opened={isOpenTemplateModal}
 			onCloseModal={onClose}
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}

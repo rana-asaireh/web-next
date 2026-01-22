@@ -10,6 +10,7 @@ export interface IStageTemplate extends IKbListCardItem {
 		EN?: {name: string};
 		AR?: {name: string};
 	};
+	stages?: FieldValues;
 }
 
 export interface IStagesTemplateList extends IElasticResponse {
@@ -38,10 +39,11 @@ export interface IStageTemplateFormValues {
 		};
 	};
 	name: string;
+	stages?: FieldValues;
 }
 
 export interface ISubmitStageTemplateArgs {
-	actionType: keyof FormActionHandlers;
+	actionType: keyof FormActionHandlers | 'copy';
 	payload: FieldValues & {_id?: string; name: string};
 	closeModal?: () => void;
 	resetForm?: () => void;
@@ -50,10 +52,12 @@ export interface ISubmitStageTemplateArgs {
 export interface IUseStageTemplateActionsReturn {
 	isLoadingSubmitStageTemplate?: boolean;
 	isOpenTemplateModal: boolean;
+	selectedTemplate?: IStageTemplate;
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
 	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers;
 	handleCreateClick: () => void;
 	handleCloseModal: () => void;
 	handleDeleteClick: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	handleEditClick: (stage: IStageTemplate) => void;
+	handleCopyClick: (template: IStageTemplate) => void;
 }

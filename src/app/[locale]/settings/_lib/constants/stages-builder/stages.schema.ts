@@ -18,8 +18,8 @@ export const getStageTemplateARInputSchema = ({t}: {t: ITranslateFunction}): Inp
 	validations: [{rule: 'required'}]
 });
 
-export const getModalStageTemplateSchema = (t: (key: string) => string): IKbModalSchema => ({
-	title: t('create_new_template'),
+export const getModalStageTemplateSchema = (t: (key: string) => string, isCopy = false): IKbModalSchema => ({
+	title: isCopy ? t('copy_template') : t('create_new_template'),
 	type: 'submit',
 	closeIcon: true,
 	closeLabel: t('close'),

@@ -17,12 +17,14 @@ import {
 } from '@settings/_lib/models/stages-builder/stage.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {useDisclosure} from '@mantine/hooks';
+import {useState} from 'react';
 
 export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
 	const {setErrors} = useError();
 	const router = useRouter();
+	const [selectedTemplate, setSelectedTemplate] = useState<IStageTemplate | undefined>(undefined);
 	const [isOpenTemplateModal, {open: openTemplateModal, close: closeTemplateModal}] = useDisclosure(false);
 	const getSuccessMessage = ({
 		actionType,
@@ -38,22 +40,27 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 				return t('deleted_successfully', {name});
 			case 'restore':
 				return t('restored_successfully', {name});
+			case 'copy':
+				return t('copied_successfully', {name});
 			default:
 				return '';
 		}
 	};
-	const stageTemplateActions = ({id}: {id?: string}): FormActionHandlers => ({
+	const stageTemplateActions = ({
+		id
+	}: {
+		id?: string;
+	}): FormActionHandlers & {
+		copy: (payload: FieldValues) => Promise<void>;
+	} => ({
 		create: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.CREATE_Template, {
 				method: 'POST',
 				payload
 			});
 		},
-		update: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_Template(id!), {
-				method: 'PUT',
-				payload
-			});
+		update: async (_payload: FieldValues) => {
+			// Update is handled via navigation to edit page, not through this action
 		},
 		delete: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, false), {
@@ -64,6 +71,12 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		restore: async (payload: FieldValues) => {
 			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, true), {
 				method: 'DELETE',
+				payload
+			});
+		},
+		copy: async (payload: FieldValues) => {
+			await kbFetch(STAGES_TEMPLATE_APIS.COPY_Template, {
+				method: 'POST',
 				payload
 			});
 		}
@@ -90,15 +103,38 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 			resetForm?.();
 			closeModal?.();
 		} catch (error) {
-			setErrors(error as Errors);
+			// For copy action, map "name" errors to translation fields cause the backend returns {"errors": [{ "param": "name", "msg": "Name already exists" }]}
+			if (actionType === 'copy' && error instanceof Errors && error.errors) {
+				setErrors(
+					new Errors({
+						errors: error.errors
+							.map((err) =>
+								err.property === 'name'
+									? [
+											{property: 'translations.EN.name', error: err.error},
+											{property: 'translations.AR.name', error: err.error}
+										]
+									: err
+							)
+							.flat()
+					})
+				);
+			} else {
+				setErrors(error as Errors);
+			}
 		}
 	};
-
 	const handleCreateClick = (): void => {
+		setSelectedTemplate(undefined);
+		openTemplateModal();
+	};
+	const handleCopyClick = (template: IStageTemplate): void => {
+		setSelectedTemplate(template);
 		openTemplateModal();
 	};
 	const handleCloseModal = (): void => {
 		closeTemplateModal();
+		setSelectedTemplate(undefined);
 	};
 	const handleEditClick = (stage: IStageTemplate): void => {
 		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_Template_UPDATE(stage._id));
@@ -118,11 +154,13 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 
 	return {
 		isOpenTemplateModal,
+		selectedTemplate,
 		submitStageTemplate,
 		stageTemplateActions,
 		handleCreateClick,
 		handleCloseModal,
 		handleDeleteClick,
-		handleEditClick
+		handleEditClick,
+		handleCopyClick
 	};
 };

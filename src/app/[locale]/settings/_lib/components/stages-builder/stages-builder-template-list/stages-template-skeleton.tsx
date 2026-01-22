@@ -20,6 +20,7 @@ const StagesTemplateSkeleton = (): React.ReactElement => {
 							<Flex gap="sm" justify="end">
 								<Skeleton height={32} width={32} radius="sm" />
 								<Skeleton height={32} width={32} radius="sm" />
+								<Skeleton height={32} width={32} radius="sm" />
 							</Flex>
 						</Flex>
 					</Flex>

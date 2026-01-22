@@ -1542,6 +1542,9 @@
 		"restore_content": "هل أنت متأكد انك تريد استعادة القالب؟",
 		"template_en_name": "الاسم باللغة الإنجليزية",
 		"template_ar_name": "الاسم باللغة العربية",
-		"template_created_msg": "تم إنشاء القالب بنجاح!"
+		"template_created_msg": "تم إنشاء القالب بنجاح!",
+		"copy": "نسخ",
+		"copy_template": "نسخ القالب",
+		"copied_successfully": "تم نسخ القالب {name} بنجاح"
 	}
 }
