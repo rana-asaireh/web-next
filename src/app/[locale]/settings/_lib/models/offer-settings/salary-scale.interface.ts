@@ -24,10 +24,6 @@ export interface ISalaryScaleUnit extends IKbListCardItem {
 	parent?: string;
 	level?: ISalaryScaleLevel;
 	translations: ITranslations;
-	deleted: boolean;
-	created_at: string;
-	created_by?: ICreatedBy;
-	approvers?: IApprover[];
 }
 
 export interface IApprover {

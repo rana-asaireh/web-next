@@ -208,6 +208,7 @@ export const QUESTION_BUILDER_ROUTES = {
 	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
 	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
 };
+
 export const JOB_EXTRA_FIELDS_ROUTES = {
 	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
@@ -245,3 +246,9 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 ];
+
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	ORG_STRUCTURE_CREATE: '/admin/org-structure/create',
+	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
+};

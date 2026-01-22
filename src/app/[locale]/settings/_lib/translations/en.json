@@ -16,7 +16,8 @@
 		"update": "Update",
 		"close": "Close",
 		"enter": "Enter",
-		"role": "Role"
+		"role": "Role",
+		"created_on": "Created On"
 	},
 	"settings_dictionary": {
 		"add_new_button": "Create New",
@@ -1738,5 +1739,26 @@
 		"import_failed": "Salary scale structure import failed",
 		"upload_salary_scale_structure": "Upload Salary Scale",
 		"invalid_file": "Invalid file. Please upload a file that matches the required format and try again."
+	},
+	"org_structure_settings": {
+		"add_new_button": "Create New",
+		"level": "Level",
+		"delete_title": "Delete",
+		"restore_title": "Restore",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"submit": "Submit",
+		"close": "Close",
+		"total_no_of_levels": "Total No. of Levels",
+		"delete_success_message": "{name} was deleted successfully.",
+		"restore_success_message": "{name} was restored successfully.",
+		"cancel": "Cancel",
+		"download_org_structure_template": "Download Template",
+		"import_org_structure": "Import Org Structure",
+		"bulk_import_success_message": "Organization structure imported successfully",
+		"org_name_en": "Org Structure Name (EN)",
+		"org_name_ar": "Org Structure Name (AR)",
+		"import": "Import",
+		"enter": "Enter Name"
 	}
 }

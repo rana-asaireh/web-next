@@ -342,3 +342,11 @@ export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
+
+export const ORG_STRUCTURE_API_LINKS = {
+	GET_ORG_STRUCTURE: '/org-structures',
+	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
+		`/org-structures/${id}?_restore=${restore}`,
+	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
+	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
+};

@@ -1746,5 +1746,26 @@
 		"import_failed": "فشل استيراد هيكل سلم الرواتب",
 		"upload_salary_scale_structure": "رفع هيكل سلم الرواتب",
 		"invalid_file": "الملف غير صالح. يرجى رفع ملف يتوافق مع التنسيق المطلوب والمحاولة مرة أخرى."
+	},
+	"org_structure_settings": {
+		"add_new_button": "إنشاء جديد",
+		"level": "مستوى",
+		"delete_title": "حذف",
+		"restore_title": "استعادة",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"submit": "إرسال",
+		"close": "إغلاق",
+		"total_no_of_levels": "المجموع الكلي لعدد المستويات",
+		"delete_success_message": " تم حذف {name} بنجاح.",
+		"restore_success_message": " تم استعادة {name} بنجاح.",
+		"cancel": "إغلاق",
+		"download_org_structure_template": "تحميل القالب",
+		"import_org_structure": "استيراد الهيكل التنظيمي",
+		"bulk_import_success_message": "تم استيراد الهيكل التنظيمي بنجاح",
+		"org_name_en": "الاسم بالإنجليزية",
+		"org_name_ar": "الاسم بالعربية",
+		"import": "استيراد",
+		"enter": "أدخل الاسم"
 	}
 }

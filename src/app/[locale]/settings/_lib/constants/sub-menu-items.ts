@@ -16,7 +16,8 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
-	HIRING_PROGRAM_ROUTES
+	HIRING_PROGRAM_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -149,8 +150,8 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('organization_settings'),
-			route: ADMIN_SETTINGS_ROUTES.ORG_STRUCTURE,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.ORG_STRUCTURE],
+			route: getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}),
+			routesToActivate: [ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE],
 			...SETTINGS_ORGANIZATIONS_PERMISSIONS.canViewOrganizationSettingsPage()
 		},
 		{
@@ -268,13 +269,8 @@ export const getSettingsSideMenuLinks = ({
 					subItems: [
 						{
 							label: t('salary_scale_structure'),
-							route: getRouteWithLocale({
-								route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
-							}),
-							routesToActivate: [
-								OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
-								OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS
-							],
+							route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
+							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE],
 							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleStructureSettingsPage()
 						},
 						{
