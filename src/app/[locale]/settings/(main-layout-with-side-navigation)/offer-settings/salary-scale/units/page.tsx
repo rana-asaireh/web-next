@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {SalaryScaleUnitsList} from '@settings/_lib/components/offer-settings/salary-scale-units';
+import {SalaryScaleUnitsList} from '@settings/_lib/components/offer-settings/salary-scale-units/salary-scale-units-list';
 
 /**
  * SalaryScaleUnits page component.
