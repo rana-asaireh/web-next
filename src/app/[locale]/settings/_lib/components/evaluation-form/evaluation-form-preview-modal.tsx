@@ -14,12 +14,11 @@ import {
 } from '@settings/_lib/constants/evaluation-form.constant';
 import {Box} from '@mantine/core';
 import {EvaluationFormPreviewFooter} from '@settings/_lib/components/evaluation-form/evaluation-form-preview-footer';
-import {FeedBackForm} from '@settings/_lib/components/feedback-form/feedback-form';
 
 export const EvaluationFormPreviewModal = ({
 	opened,
 	onClose,
-	content,
+	content = '${content}',
 	evaluationFormData = {
 		categories: sampleEvaluationFormCategories,
 		name: sampleEvaluationFormTitle,
@@ -31,7 +30,6 @@ export const EvaluationFormPreviewModal = ({
 	const {evaluationFormLayoutVariables, contentRef, handlePrint} = useEvaluationFormPreview({
 		evaluationFormData
 	});
-	const {name: surveyName, categories, evaluation_marking_criteria, recommendation_options} = evaluationFormData;
 
 	return (
 		<KbModal
@@ -46,25 +44,13 @@ export const EvaluationFormPreviewModal = ({
 			onCloseModal={onClose}
 			additionalFooterChildren={<EvaluationFormPreviewFooter onPrint={handlePrint} />}
 		>
-			{content ? (
-				<Box ref={contentRef}>
-					<KbDynamicHtml
-						template={content}
-						variables={evaluationFormLayoutVariables}
-						px={{base: 'sm', md: 'xl'}}
-					/>
-				</Box>
-			) : (
-				<Box ref={contentRef}>
-					<FeedBackForm
-						categories={categories}
-						markingCriteria={evaluation_marking_criteria}
-						recommendationOptions={recommendation_options}
-						title={surveyName}
-						isPreviewMode
-					/>
-				</Box>
-			)}
+			<Box ref={contentRef}>
+				<KbDynamicHtml
+					template={content}
+					variables={evaluationFormLayoutVariables}
+					px={{base: 'sm', md: 'xl'}}
+				/>
+			</Box>
 		</KbModal>
 	);
 };
