@@ -1,4 +1,4 @@
-import {IElasticResponse, IKbListCardItem, InputSchema, IkbWorkflowStepItem, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, IkbWorkflowStepItem} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {FieldArrayWithId, UseFieldArrayAppend, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
@@ -20,7 +20,10 @@ export interface ISalaryScaleUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
-	translations: ITranslations;
+	translations: {
+		EN: {name: string};
+		AR: {name: string};
+	};
 	deleted: boolean;
 	created_at: string;
 	created_by?: ICreatedBy;
@@ -84,8 +87,7 @@ export interface ISalaryScaleLevelsListProps {
 // Salary Scale Units Interfaces
 export interface ISalaryScaleUnitFormValues {
 	level: string;
-	unit_name_ar: string;
-	unit_name_en: string;
+	translations: Record<string, {name: string}>;
 	approvers?: string[];
 	parent?: string;
 }

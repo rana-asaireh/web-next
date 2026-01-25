@@ -56,14 +56,14 @@ export const getSalaryScaleUnitFormSchema = ({
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'unit_name_ar',
+			name: 'translations.AR.name',
 			label: t('unit_name_ar'),
 			placeholder: t('enter'),
 			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'unit_name_en',
+			name: 'translations.EN.name',
 			label: t('unit_name_en'),
 			placeholder: t('enter'),
 			validations: [{rule: 'required'}]
