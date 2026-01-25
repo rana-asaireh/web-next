@@ -16,7 +16,7 @@ import {setLocalStorage} from '@bloovo/web-core/utils';
 export const useSystemLanguageSelector = (): {
 	currentLang: ISystemLanguage;
 	targetLang: ISystemLanguage;
-	onToggleLanguage: () => void;
+	changeLanguage: ({locale}: {locale: string}) => void;
 } => {
 	const locale = useLocale();
 	const {switchLocale} = useLocaleSwitch();
@@ -34,13 +34,9 @@ export const useSystemLanguageSelector = (): {
 	const targetLocale = locale === LANGUAGES.ar.abbreviation ? LANGUAGES.en.abbreviation : LANGUAGES.ar.abbreviation;
 	const targetLang = LANGUAGES?.[targetLocale as keyof typeof LANGUAGES];
 
-	const onToggleLanguage = () => {
-		changeLanguage({locale: targetLocale});
-	};
-
 	return {
 		currentLang,
 		targetLang,
-		onToggleLanguage
+		changeLanguage
 	};
 };

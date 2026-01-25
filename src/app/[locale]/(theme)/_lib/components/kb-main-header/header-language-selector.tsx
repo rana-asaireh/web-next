@@ -10,7 +10,7 @@ import {getHeaderLanguageSelectorSchema} from '@theme/_lib/utils/header';
 
 export const HeaderLanguageSelector: React.FC = () => {
 	const t = useTranslations('core');
-	const {targetLang, onToggleLanguage} = useSystemLanguageSelector();
+	const {targetLang, changeLanguage} = useSystemLanguageSelector();
 
 	return (
 		<KbButton
@@ -18,7 +18,7 @@ export const HeaderLanguageSelector: React.FC = () => {
 				t,
 				targetLang
 			})}
-			onClick={onToggleLanguage}
+			onClick={() => changeLanguage({locale: targetLang.abbreviation})}
 		/>
 	);
 };

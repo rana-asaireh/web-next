@@ -33,7 +33,7 @@ export const getHeaderLanguageSelectorSchema = ({
 		color: 'misc.2',
 		size: 'md',
 		children: (
-			<Text pe="xs" fw="500" c="misc.6">
+			<Text fw="500" c="misc.6">
 				{t(targetLang?.name)}
 			</Text>
 		)
