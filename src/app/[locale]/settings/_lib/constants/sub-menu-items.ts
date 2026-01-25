@@ -89,8 +89,10 @@ export const getSettingsSideMenuLinks = ({
 				subItems: [
 					{
 						label: t('users'),
-						route: USERS_SETTINGS_ROUTES.USERS_LIST,
-						routesToActivate: [],
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.USERS_LIST
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
 						isVisible: true
 					},
 					{
@@ -781,6 +783,14 @@ export const getSettingsJobPostDropdownRoutes = ({
 			route: JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS
 		}),
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS],
+		isVisible: true
+	},
+	{
+		label: t('cancellation_reasons'),
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS],
 		isVisible: true
 	},
 	{

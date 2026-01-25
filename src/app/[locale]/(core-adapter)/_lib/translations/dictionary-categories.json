@@ -815,6 +815,17 @@
 			}
 		},
 		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "قائمة المستخدمين"
+				},
+				"EN": {
+					"name": "Users List"
+				}
+			}
+		},
+		{
 			"key": "interview_customizing_fields",
 			"translations": {
 				"AR": {

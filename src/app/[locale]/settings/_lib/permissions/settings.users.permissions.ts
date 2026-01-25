@@ -33,5 +33,27 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		return {
 			isVisible: !!delegation_feature
 		};
-	}
+	},
+	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST]
+	}),
+	//users list permissions
+	canViewAdminUsersListPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
+	}),
+	canUpdateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
+	}),
+	canDeleteAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_DELETE]
+	}),
+	canCreateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
+	}),
+	canExportAdminUsersToExcel: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_EXPORT]
+	}),
+	canImportAdminUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_IMPORT]
+	})
 };
