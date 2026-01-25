@@ -408,6 +408,17 @@
 			}
 		},
 		{
+			"key": "folders",
+			"translations": {
+				"EN": {
+					"name": "Folders"
+				},
+				"AR": {
+					"name": "المجلدات"
+				}
+			}
+		},
+		{
 			"key": "forget_password",
 			"translations": {
 				"EN": {
