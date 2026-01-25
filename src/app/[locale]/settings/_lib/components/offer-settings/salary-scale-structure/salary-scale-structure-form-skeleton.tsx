@@ -14,8 +14,6 @@ const SalaryScaleStructureFormSkeleton = (): ReactNode => {
 					))}
 				</Group>
 			</Flex>
-
-			{/* Counter and Button Section Skeleton */}
 			<Flex
 				justify="space-between"
 				wrap="wrap"
@@ -31,8 +29,6 @@ const SalaryScaleStructureFormSkeleton = (): ReactNode => {
 				</Group>
 				<Skeleton height={48} width={150} radius="md" />
 			</Flex>
-
-			{/* Levels List Skeleton */}
 			<Stack gap="sm">
 				{[...Array(3)].map((_, index) => (
 					<Box

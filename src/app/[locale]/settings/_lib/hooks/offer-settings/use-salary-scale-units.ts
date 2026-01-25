@@ -31,7 +31,6 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const [stepperSteps, setStepperSteps] = useState<IkbWorkflowStepItem[]>([]);
 	const [selectedLevelIndex, setSelectedLevelIndex] = useState<number>(0);
 	const [selectedUnit, setSelectedUnit] = useState<ISalaryScaleUnit | null>(null);
-
 	const revalidateUnitsData = async () => {
 		const selectedLevelId = getSelectedLevelId();
 		setSelectedLevelIndex(getSelectedLevelIndex(selectedLevelId));
@@ -51,6 +50,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	}, [salaryScaleLevels, selectedLevel]);
 	const handleLevelSelect = ({stageId}: {stageId: string}) => {
 		setSelectedLevel(stageId);
+		setSelectedLevelIndex(getSelectedLevelIndex(stageId));
 	};
 	// Fetch units by level
 	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
@@ -96,25 +96,19 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 		);
 	};
 
-	/**
-	 * Opens modal for creating a new unit
-	 */
+	/** Opens modal for creating a new unit*/
 	const handleOpenCreateModal = () => {
 		setSelectedUnit(null);
 		setIsModalOpen();
 	};
 
-	/**
-	 * Opens modal for editing an existing unit
-	 */
+	/** Opens modal for editing an existing unit*/
 	const handleOpenEditModal = ({item}: {item: ISalaryScaleUnit}) => {
 		setSelectedUnit(item);
 		setIsModalOpen();
 	};
 
-	/**
-	 * Closes the modal
-	 */
+	/** Closes the modal */
 	const handleCloseModal = () => {
 		setIsModalClose();
 		setSelectedUnit(null);

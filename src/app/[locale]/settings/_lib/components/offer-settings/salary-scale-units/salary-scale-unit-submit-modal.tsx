@@ -26,7 +26,6 @@ export const SalaryScaleUnitSubmitModal = ({
 	error,
 	salaryScaleLevels
 }: ISalaryScaleUnitSubmitModalProps): React.ReactElement => {
-	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
 	const {methods, inputSchemas, title, submitLabel, showParentUnitsList} = useSalaryScaleUnitForm({
 		selectedUnit,
 		opened,
@@ -60,10 +59,10 @@ export const SalaryScaleUnitSubmitModal = ({
 							</Grid.Col>
 						))}
 					</Grid>
-					{errorMassage && (
+					{error?.message && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{errorMassage}</Text>
+								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 							</KbBlockquoteMessage>
 						</Box>
 					)}
@@ -72,5 +71,3 @@ export const SalaryScaleUnitSubmitModal = ({
 		</KbModal>
 	);
 };
-
-export default SalaryScaleUnitSubmitModal;

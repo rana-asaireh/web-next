@@ -19,9 +19,7 @@ const SalaryScaleCounter = ({fields, append, remove}: ISalaryScaleCounterProps):
 	const {isSmallScreen} = useScreen();
 	const levelsCount = fields.length;
 
-	/**
-	 * Handles increment action - adds a new level to the array.
-	 */
+	/** Handles increment action - adds a new level to the array. */
 	const handleIncrement = ({incrementHandler}: {value: number; incrementHandler: () => void}): void => {
 		append({name: ''});
 		incrementHandler();

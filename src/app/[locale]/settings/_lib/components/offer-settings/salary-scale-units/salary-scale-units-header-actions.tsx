@@ -11,7 +11,6 @@ import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
  * SalaryScaleUnitsHeaderActions component renders the header actions for the salary scale units list.
  * Includes status filter dropdown, create button, and edit structure button.
  *
- * @param {ISalaryScaleUnitsHeaderActionsProps} props - Component props.
  * @returns {React.ReactElement} The rendered header actions component.
  */
 export const SalaryScaleUnitsHeaderActions = (): React.ReactElement => {
@@ -30,5 +29,3 @@ export const SalaryScaleUnitsHeaderActions = (): React.ReactElement => {
 		</Flex>
 	);
 };
-
-export default SalaryScaleUnitsHeaderActions;

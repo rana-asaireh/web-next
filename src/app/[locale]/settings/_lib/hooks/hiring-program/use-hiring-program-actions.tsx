@@ -89,13 +89,13 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 	const getSuccessMessage = ({actionType}: {actionType: keyof FormActionHandlers}): string => {
 		switch (actionType) {
 			case 'create':
-				return t('hiring_program_created_successfully');
+				return 'hiring_program_created_successfully';
 			case 'update':
-				return t('hiring_program_updated_successfully');
+				return 'hiring_program_updated_successfully';
 			case 'delete':
-				return t('hiring_program_deleted_successfully');
+				return 'hiring_program_deleted_successfully';
 			case 'restore':
-				return t('hiring_program_restored_successfully');
+				return 'hiring_program_restored_successfully';
 		}
 	};
 

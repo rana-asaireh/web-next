@@ -24,6 +24,7 @@ export const SalaryScaleUnitsSubHeader = ({
 	handleOpenCreateModal: () => void;
 }): React.ReactElement => {
 	const t = useTranslations('salary_scale_structure');
+
 	const {isMediumScreen} = useScreen();
 
 	return (

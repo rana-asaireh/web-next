@@ -868,6 +868,17 @@
 					"name": "Salary Scale Structure"
 				}
 			}
+		},
+		{
+			"key": "org_structure_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات هيكل المنظمة"
+				},
+				"EN": {
+					"name": "Org Structure Settings"
+				}
+			}
 		}
 	]
 }

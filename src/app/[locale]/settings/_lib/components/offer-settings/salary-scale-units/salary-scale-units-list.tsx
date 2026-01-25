@@ -8,11 +8,11 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {useSalaryScaleUnitsActions} from '@settings/_lib/hooks/offer-settings/use-salary-scale-units-actions';
 import {ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import SalaryScaleUnitsHeaderActions from './salary-scale-units-header-actions';
-import SalaryScaleUnitSubmitModal from './salary-scale-unit-submit-modal';
 import {SalaryScaleUnitsSubHeader} from '@settings/_lib/components/offer-settings/salary-scale-units/salary-scale-units-sub-header';
 import SalaryScaleUnitsListSkeleton from './salary-scale-units-list-skeleton';
 import {useSalaryScaleUnits} from '@settings/_lib/hooks/offer-settings/use-salary-scale-units';
+import {SalaryScaleUnitsHeaderActions} from '@settings/_lib/components/offer-settings/salary-scale-units/salary-scale-units-header-actions';
+import {SalaryScaleUnitSubmitModal} from '@settings/_lib/components/offer-settings/salary-scale-units/salary-scale-unit-submit-modal';
 
 /**
  * SalaryScaleUnitsList component renders the complete salary scale units management interface.
@@ -116,5 +116,3 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 		</>
 	);
 };
-
-export default SalaryScaleUnitsList;

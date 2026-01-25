@@ -8,6 +8,7 @@ import {
 	IUseUserModalSubmitArgs,
 	IUseUserModalSubmitReturn
 } from '@users/_lib/models/admin-users-list.interface';
+import {useError} from '@bloovo/web-core/hooks';
 
 /**
  * Handles form submission logic for the admin user create/edit modal.
@@ -35,7 +36,7 @@ export const useAdminUsersModalSubmit = ({
 }: IUseUserModalSubmitArgs): IUseUserModalSubmitReturn => {
 	// Submission state tracking
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [error, setError] = useState<Error | null>(null);
+	const {setErrors, error} = useError();
 
 	/**
 	 * Transforms delegation form values into the API payload structure.
@@ -130,7 +131,6 @@ export const useAdminUsersModalSubmit = ({
 	const handleFormSubmit = async (data: IUserModalFormValues) => {
 		if (data.delegation_not_specified) setDefaultDelegationPeriod();
 		setIsSubmitting(true);
-		setError(null);
 		try {
 			// Build the final payload with default values and transformed fields
 			const payload: IUserModalFormValues & {
@@ -165,7 +165,7 @@ export const useAdminUsersModalSubmit = ({
 			methods.reset();
 			onSuccess?.();
 		} catch (e) {
-			setError(e as Error);
+			setErrors(e as Error);
 		} finally {
 			setIsSubmitting(false);
 		}

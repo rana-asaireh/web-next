@@ -40,19 +40,23 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				w="100%"
 				wrap={{base: 'nowrap', md: 'wrap', xl: 'nowrap'}}
 			>
-				<Box bg="white" w={{base: '100%', md: '49%', xl: 'auto'}}>
-					<KbButton schema={getImportAdminUsersButtonSchema({t})} onClick={openImportModal} />
-				</Box>
+				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportAdminUsers()}>
+					<Box bg="white" w={{base: '100%', md: '49%', xl: 'auto'}}>
+						<KbButton schema={getImportAdminUsersButtonSchema({t})} onClick={openImportModal} />
+					</Box>
+				</KbProtected>
 
-				<Box w={{base: '100%', md: '49%', xl: 'auto'}}>
-					<KbButton
-						schema={getAdminUsersDownloadTemplateButtonSchema({
-							t,
-							loading: isDownloadTemplateLoading
-						})}
-						onClick={handleDownloadTemplate}
-					/>
-				</Box>
+				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportAdminUsers()}>
+					<Box w={{base: '100%', md: '49%', xl: 'auto'}}>
+						<KbButton
+							schema={getAdminUsersDownloadTemplateButtonSchema({
+								t,
+								loading: isDownloadTemplateLoading
+							})}
+							onClick={handleDownloadTemplate}
+						/>
+					</Box>
+				</KbProtected>
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canExportAdminUsersToExcel()}>
 					<Box bg="#fff" w={{base: '100%', md: '49%', xl: 'auto'}}>
 						<KbButton

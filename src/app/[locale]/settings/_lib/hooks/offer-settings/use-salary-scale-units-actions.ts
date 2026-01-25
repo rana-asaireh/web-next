@@ -45,7 +45,7 @@ export const useSalaryScaleUnitsActions = ({
 	const {setErrors, error, resetErrors} = useError();
 
 	const transformFormToPayload = (data: ISalaryScaleUnitFormValues): ISalaryScaleUnitSubmitPayload => {
-		const {unit_name_en, unit_name_ar, approvers} = data;
+		const {unit_name_en, unit_name_ar, approvers, parent} = data;
 
 		return {
 			...data,
@@ -58,6 +58,7 @@ export const useSalaryScaleUnitsActions = ({
 					name: unit_name_en
 				}
 			},
+			...(parent ? {parent} : {parent: undefined}),
 			...(approvers?.length && {approvers})
 		};
 	};
@@ -143,7 +144,6 @@ export const useSalaryScaleUnitsActions = ({
 		setIsSubmitting(async () => {
 			try {
 				const actions = salaryScaleUnitActions();
-
 				switch (actionType) {
 					case 'create':
 						if (formValue) {
