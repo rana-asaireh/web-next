@@ -21,7 +21,12 @@ export const buildRowData = (
 		const cellValue = getExcelCellTextValue({cell: values[index + DATA_START_COL_INDEX]}) || '';
 		const mapping = isRTL ? HEADER_ARABIC_MAPPING[header] : HEADER_MAPPING[header];
 		if (mapping?.isTranslation) {
-			translations[mapping.key] = cellValue;
+			// if there is no arabic translation, use english translation as value
+			if (mapping.key === 'ar' && cellValue === '') {
+				translations['ar'] = translations['en'];
+			} else {
+				translations[mapping.key] = cellValue;
+			}
 		} else {
 			otherFields[mapping.key] = cellValue;
 		}
