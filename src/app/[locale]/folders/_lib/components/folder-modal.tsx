@@ -7,7 +7,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {useFolderActions} from '@folders/_lib/hooks/use-folder-actions';
 import {IFolderModalProps, IFolderFormValues} from '@folders/_lib/models/folder.interface';
 import {getFolderInputSchema, getFolderModalSchema} from '@folders/_lib/utils/folder-schema';
 

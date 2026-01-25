@@ -14,7 +14,7 @@ import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {FolderModal} from '@folders/_lib/components/folder-modal';
-import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
+import {useFolderActions} from '@folders/_lib/hooks/use-folder-actions';
 import FolderIcon from '@folders/_lib/components/folder-icon';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
