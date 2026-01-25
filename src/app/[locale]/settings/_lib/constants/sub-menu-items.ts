@@ -68,9 +68,9 @@ export const getSettingsSideMenuLinks = ({
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
 				USERS_SETTINGS_ROUTES.USERS_GROUP
 			],
-			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingList({user, websiteSettings})
+			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({user, websiteSettings})
 				.requiredPermissions,
-			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingList({
+			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({
 				user,
 				websiteSettings
 			}).isVisible && {
