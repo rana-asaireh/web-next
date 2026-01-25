@@ -16,10 +16,9 @@ export const PermissionsForm = ({
 	getGroupedPermissions,
 	isLoading,
 	isUpdate,
-	id: _id,
-	role: _role,
 	isSubmitDisabled,
-	handleSubmit
+	handleSubmit,
+	isViewMode = false
 }: IPermissionsFormProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
 	if (isLoading) {
@@ -33,7 +32,12 @@ export const PermissionsForm = ({
 				<KbListPrimaryCard>
 					<Grid>
 						<Grid.Col span={inputSchema.columnsSpan}>
-							<KbInputsRenderer inputSchema={inputSchema} />
+							<KbInputsRenderer
+								inputSchema={{
+									...inputSchema,
+									disabled: isViewMode
+								}}
+							/>
 						</Grid.Col>
 					</Grid>
 
@@ -50,21 +54,24 @@ export const PermissionsForm = ({
 									field={field}
 									permissions={permissions}
 									getGroupedPermissions={getGroupedPermissions}
+									disabled={isViewMode}
 								/>
 							)}
 						/>
 					)}
-					<Flex justify="flex-end">
-						<KbButton
-							schema={{
-								type: 'submit',
-								disabled: isSubmitDisabled || form.formState.isSubmitting,
-								loading: form.formState.isSubmitting,
-								label: t(isUpdate ? 'update_button' : 'create_button'),
-								fullWidth: false
-							}}
-						/>
-					</Flex>
+					{!isViewMode && (
+						<Flex justify="flex-end">
+							<KbButton
+								schema={{
+									type: 'submit',
+									disabled: isSubmitDisabled || form.formState.isSubmitting,
+									loading: form.formState.isSubmitting,
+									label: t(isUpdate ? 'update_button' : 'create_button'),
+									fullWidth: false
+								}}
+							/>
+						</Flex>
+					)}
 				</KbListPrimaryCard>
 			</form>
 		</FormProvider>

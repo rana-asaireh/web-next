@@ -52,10 +52,12 @@ import {isAllowedToAccessAssessmentBuilderCreate} from '@settings/(main-layout-w
 import {isAllowedToAccessAssessmentBuilderList} from '@settings/(main-layout-with-side-navigation)/assessment-builder/_guard/guard';
 import {isAllowedToAccessOfferRequisition} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-requisition/_guards/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessViewRolePage} from '@/app/[locale]/settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
+import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -92,6 +94,7 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessVisaManagementCreate({user}),
 	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user: IUserFullData) =>
 		isAllowedToAccessVisaManagementUpdate({user}),
+	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) => isAllowedToAccessAdminUserList({user}),
 	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user: IUserFullData) => isAllowedToAccessUsersGroupSettings({user}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user: IUserFullData) =>
 		isAllowedToAccessSecurityAuditLogListPage({user}),
@@ -113,6 +116,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
 		isAllowedToAccessInviewsEditTargetProfiles({user}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
+	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user: IUserFullData) => isAllowedToAccessViewRolePage({user}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
 	[ASSESSMENT_BUILDER_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessAssessmentBuilderList({user}),
 	[ASSESSMENT_BUILDER_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessAssessmentBuilderUpdate({user}),

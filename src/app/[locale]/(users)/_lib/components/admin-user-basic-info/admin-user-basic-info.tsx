@@ -12,12 +12,7 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 	const theme = useMantineTheme();
 
 	return (
-		<Flex
-			gap="sm"
-			align={{base: 'flex-start', sm: 'center'}}
-			direction={{base: 'column', sm: 'row'}}
-			maw={{base: '50%', sm: 'auto'}}
-		>
+		<Flex gap="sm" align={{base: 'flex-start', sm: 'center'}} direction={{base: 'column', sm: 'row'}}>
 			<Center miw={{base: '50px', sm: '70px'}} h={{base: '50px', sm: '70px'}} bg="primary.1" bdrs="md">
 				<IconUser size={isSmallScreen ? 24 : 26} stroke={2} color={theme.colors.primary[6]} />
 			</Center>
@@ -29,7 +24,7 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 							fw: 500,
 							lh: '1.2',
 							c: 'misc.5',
-							maw: {base: '250', sm: '300'}
+							maw: '250'
 						}}
 						tooltipText={full_name}
 					>
@@ -46,7 +41,7 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 							size: 'sm',
 							lh: '1.2',
 							c: 'misc.4',
-							maw: {base: '200', sm: '250'}
+							maw: '200'
 						}}
 						tooltipText={job_title || t('not_available')}
 					>
@@ -57,23 +52,27 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 					<Text lh="1.2" size="sm" c="misc.5">
 						{t('email')}
 					</Text>
-					<Text lh="1.2" size="sm" c="misc.4">
+					<Text lh="1.2" size="sm" c="misc.4" maw="200">
 						{email || t('not_available')}
 					</Text>
 				</Flex>
 				<Flex gap="xs" lh="1.2">
-					<Text lh="1.2" size="sm" c="misc.5" w="97">
+					<Text lh="1.2" size="sm" c="misc.5">
 						{t('phone_number')}
 					</Text>
 					<KbTruncatedText
 						textSchema={{
 							size: 'sm',
 							lh: '1.2',
-							c: 'misc.4'
+							c: 'misc.4',
+							maw: '200'
 						}}
 						tooltipText={phone_number || t('not_available')}
+						tooltipSchema={{
+							dir: 'ltr'
+						}}
 					>
-						{phone_number || t('not_available')}
+						<Text dir="ltr">{phone_number || t('not_available')}</Text>
 					</KbTruncatedText>
 				</Flex>
 			</Box>

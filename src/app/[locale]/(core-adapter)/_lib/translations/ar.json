@@ -98,6 +98,7 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
+		"no_spaces_only": "لا مسافات فقط",
 		"confirm": "تأكيد"
 	},
 	"filter": {
@@ -109,7 +110,10 @@
 		"date_from": "من تاريخ",
 		"date_to": "إلى تاريخ",
 		"action_type": "نوع الإجراء",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"accordion_role": "دور المستخدم",
+		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
+		"accordion_status": "الحالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
