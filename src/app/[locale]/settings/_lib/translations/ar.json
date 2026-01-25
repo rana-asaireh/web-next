@@ -798,7 +798,8 @@
 		"jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
 		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
-		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين"
+		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين",
+		"admins_import_users":"استيراد المستخدمين"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -883,12 +884,12 @@
 		"visible_to_job_seeker": "مرئي للباحث عن عمل ",
 		"accepted_files": "الملفات المقبولة",
 		"is_birth_date": "هل هو تاريخ ميلاد",
-		"max_date": "أقصى تاريخ",
-		"min_date": "أدنى تاريخ",
 		"minimum_age": "الحد الأدنى للعمر",
 		"input_type_key": "نوع المدخل: {type}",
 		"multiple": "متعدد",
-		"label_in_language": "التسمية باللغة {language}"
+		"label_in_language": "التسمية باللغة {language}",
+		"min_date_today":"أقل قيمة هي تاريخ اليوم",
+		"max_date_today":"أعلى قيمة هي تاريخ اليوم"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
@@ -958,6 +959,7 @@
 		"certifications": "شهادة",
 		"age_groups": "فئة عمرية",
 		"rejection_reasons": "سبب رفض",
+		"cancellation_reasons": "سبب الالغاء",
 		"hospitals": "مستشفى",
 		"contract_types": "نوع عقد",
 		"contract_periods": "فترة عقد",
@@ -1159,6 +1161,28 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
+    },
+	"face_to_face_interview": {
+		"face_to_face_interview": "الحقول الإضافية للمقابلات الحضورية",
+		"create_new_field": "إنشاء حقل إضافي جديد للمقابلة الحضورية",
+		"update_field": "تحديث حقل المقابلة الحضورية",
+		"add_new_field": "إضافة حقل جديد",
+		"create": "إنشاء",
+		"update": "تحديث",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"field_restored_successfully": "تم استرجاع حقل المقابلة الحضورية بنجاح",
+		"field_deleted_successfully": "تم حذف حقل المقابلة الحضورية بنجاح",
+		"field_added_successfully": "تمت إضافة حقل المقابلة الحضورية بنجاح",
+		"field_updated_successfully": "تم تحديث حقل المقابلة الحضورية بنجاح",
+		"field_created_successfully": "تم إنشاء حقل المقابلة الحضورية بنجاح",
+		"restore_value_success": "تم استرجاع {value} بنجاح",
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"add_new_button": "إنشاء جديد",
+		"submit": "إرسال",
+		"cancel": "إلغاء"
 	},
 	"job_vacancy_requisition": {
 		"job_vacancy_requisition": "طلب شاغر وظيفي",

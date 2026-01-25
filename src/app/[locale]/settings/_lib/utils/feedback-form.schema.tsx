@@ -38,12 +38,12 @@ export const getCriteriaOptions = ({
 		isConnected: true,
 		...(label
 			? {
-				label: (
-					<Text fz="h5" fw={500}>
-						{label}
-					</Text>
-				)
-			}
+					label: (
+						<Text fz="h5" fw={500}>
+							{label}
+						</Text>
+					)
+				}
 			: {}),
 		size: 'sm',
 		disabled,

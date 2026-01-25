@@ -11,6 +11,7 @@ import {
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	ASSESSMENT_BUILDER_ROUTES,
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
@@ -42,6 +43,7 @@ import {
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
+import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
@@ -87,8 +89,10 @@ export const getSettingsSideMenuLinks = ({
 				subItems: [
 					{
 						label: t('users'),
-						route: USERS_SETTINGS_ROUTES.USERS_LIST,
-						routesToActivate: [],
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.USERS_LIST
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
 						isVisible: true
 					},
 					{
@@ -275,9 +279,15 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('face_to_face_interview'),
-					route: EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW,
-					routesToActivate: [EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW],
-					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFaceToFaceSettingsPage()
+					route: getRouteWithLocale({
+						route: INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
+					}),
+					routesToActivate: [
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST,
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE,
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE
+					],
+					...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewList()
 				}
 			]
 		},
@@ -785,6 +795,14 @@ export const getSettingsJobPostDropdownRoutes = ({
 			route: JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS
 		}),
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS],
+		isVisible: true
+	},
+	{
+		label: t('cancellation_reasons'),
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS],
 		isVisible: true
 	},
 	{

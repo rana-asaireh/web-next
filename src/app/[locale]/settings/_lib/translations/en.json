@@ -170,6 +170,7 @@
 		"certifications": "Certification",
 		"age_groups": "Age Group",
 		"rejection_reasons": "Rejection Reason",
+		"cancellation_reasons": "Cancellation Reasons",
 		"hospitals": "Hospital",
 		"contract_types": "Contract Type",
 		"contract_periods": "Contract Period",
@@ -951,7 +952,8 @@
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobOffer_show_hiring_process_documents_under_offer": "Job Offer - Show Hiring process Documents Under Offer",
-		"jobPost_list_applicants_weighted_forms_scores": "View All Applicants Score"
+		"jobPost_list_applicants_weighted_forms_scores": "View All Applicants Score",
+		"admins_import_users":"Admins - Import Users"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
@@ -1107,12 +1109,12 @@
 		"visible_to_job_seeker": "Visible To Job Seeker",
 		"accepted_files": "Accepted Files",
 		"is_birth_date": "Is Birth Date",
-		"max_date": "Max Date",
-		"min_date": "Min Date",
 		"minimum_age": "Minimum Age",
 		"input_type_key": "Input Type: {type}",
 		"multiple": "Multiple",
-		"label_in_language": "Label in {language}"
+		"label_in_language": "Label in {language}",
+		"min_date_today":"Min Date is Today",
+		"max_date_today":"Max Date is Today"
 	},
 	"banned_candidate": {
 		"candidate_id": "Candidate ID",
@@ -1153,6 +1155,28 @@
 		"include_selected": "Include Selected",
 		"updated_successfully_message": "Updated Successfully!",
 		"failed_to_update_message": "Update Failed"
+	},
+	"face_to_face_interview": {
+		"face_to_face_interview": "Face to Face Interview Extra Fields",
+		"create_new_field": "Create New Face to Face Interview Field",
+		"update_field": "Update Face to Face Interview Field",
+		"add_new_field": "Add New Field",
+		"create": "Create",
+		"update": "Update",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"field_restored_successfully": "Face to face interview field restored successfully",
+		"field_deleted_successfully": "Face to face interview field deleted successfully",
+		"field_added_successfully": "Face to face interview field added successfully",
+		"field_updated_successfully": "Face to face interview field updated successfully",
+		"field_created_successfully": "Face to face interview field created successfully",
+		"restore_value_success": "{value} restored successfully",
+		"delete_value_success": "{value} deleted successfully",
+		"add_new_button": "Create New",
+		"submit": "Submit",
+		"cancel": "Cancel"
 	},
 	"job_vacancy_requisition": {
 		"job_vacancy_requisition": "Job Vacancy Requisition",
