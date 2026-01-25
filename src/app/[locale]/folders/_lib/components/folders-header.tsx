@@ -10,7 +10,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
-import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
+import {FolderModal} from '@folders/_lib/components/folder-modal';
 import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 
 export const FoldersHeader = (): React.ReactElement => {

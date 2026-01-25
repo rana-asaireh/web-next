@@ -35,7 +35,6 @@ export interface IFolderModalProps {
 
 export interface IFolderFormValues {
 	name: string;
-	_id?: string;
 }
 
 export interface ISubmitFolderArgs {
@@ -48,7 +47,7 @@ export interface ISubmitFolderArgs {
 export interface IUseFolderActionsReturn {
 	isLoadingSubmitFolder: boolean;
 	submitFolder: (args: ISubmitFolderArgs) => Promise<void>;
-	folderActions: ({id}: {id?: string}) => FormActionHandlers;
+	folderActions: ({id}: {id: string}) => FormActionHandlers;
 	isOpenFolderModal: boolean;
 	selectedFolder: IFolder | undefined;
 	handleCloseModal: () => void;

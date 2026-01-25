@@ -37,28 +37,28 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 		}
 	};
 	// API ACTIONS
-	const folderActions = ({id}: {id?: string}): FormActionHandlers => {
+	const folderActions = ({id}: {id: string}): FormActionHandlers => {
 		return {
 			create: async (payload: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.CREATE_FOLDERS, {
+				await kbFetch(FOLDERS_APIS.CREATE_FOLDER, {
 					method: 'POST',
 					payload
 				});
 			},
 			update: async (payload: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.UPDATE_FOLDERS(id!), {
+				await kbFetch(FOLDERS_APIS.UPDATE_FOLDER(id), {
 					method: 'PUT',
 					payload
 				});
 			},
 			delete: async (payload: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, false), {
+				await kbFetch(FOLDERS_APIS.DELETE_FOLDER(id, false), {
 					method: 'DELETE',
 					payload
 				});
 			},
 			restore: async (payload: FieldValues) => {
-				await kbFetch(FOLDERS_APIS.DELETE_FOLDERS(id!, true), {
+				await kbFetch(FOLDERS_APIS.DELETE_FOLDER(id, true), {
 					method: 'DELETE',
 					payload
 				});

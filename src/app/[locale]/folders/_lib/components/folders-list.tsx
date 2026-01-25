@@ -6,9 +6,9 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {useFoldersList} from '@folders/_lib/hooks/folders-list/use-folders-list';
 import {IFolder} from '@folders/_lib/models/folder.interface';
 import {FOLDERS_APIS} from '@folders/_lib/constants/apis';
-import {FoldersHeader} from '@folders/_lib/components/folders-list/folders-header';
-import {FolderCard} from '@folders/_lib/components/folders-list/folder-card';
-import FoldersSkeleton from '@folders/_lib/components/folders-list/folders-skeleton';
+import {FoldersHeader} from '@folders/_lib/components/folders-header';
+import {FolderCard} from '@folders/_lib/components/folder-card';
+import FoldersSkeleton from '@folders/_lib/components/folders-skeleton';
 
 export const FoldersList = (): React.ReactElement => {
 	const {foldersData, isLoading, error} = useFoldersList();

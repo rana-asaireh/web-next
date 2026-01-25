@@ -9,7 +9,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
 import {IFolderModalProps, IFolderFormValues} from '@folders/_lib/models/folder.interface';
-import {getFolderInputSchema, getFolderModalSchema} from '@folders/_lib/constants/folder.schema';
+import {getFolderInputSchema, getFolderModalSchema} from '@folders/_lib/utils/folder-schema';
 
 export const FolderModal = ({
 	folder,
@@ -33,15 +33,15 @@ export const FolderModal = ({
 	useEffect(() => {
 		if (!isOpenFolderModal) return;
 		reset({
-			name: isEditMode ? (folder?.name ?? '') : ''
+			name: folder?.name ?? ''
 		});
-	}, [isOpenFolderModal, isEditMode, folder?.name, reset]);
+	}, [isOpenFolderModal, isEditMode, folder?.name]);
 
-	const onSubmit = async (values: IFolderFormValues) => {
+	const onSubmit = async ({name}: IFolderFormValues) => {
 		await submitFolder({
 			actionType: isEditMode ? 'update' : 'create',
 			payload: {
-				...values,
+				name,
 				_id: folder?._id
 			},
 			closeModal: onClose,

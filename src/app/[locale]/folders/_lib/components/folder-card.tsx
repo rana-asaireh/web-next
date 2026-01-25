@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, CardSection, Divider, Flex, Text} from '@mantine/core';
+import {Box, Card, Divider, Flex, Text} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {formatDateTime} from '@bloovo/web-core/utils';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
@@ -13,9 +13,9 @@ import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions'
 import {FOLDER_ROUTES} from '@folders/_lib/constants/routes.constants';
 import {Locale} from '@/i18n/i18n-config';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {FolderModal} from '@folders/_lib/components/folders-list/folder-modal';
+import {FolderModal} from '@folders/_lib/components/folder-modal';
 import {useFolderActions} from '@folders/_lib/hooks/folders-list/use-folder-actions';
-import FolderIcon from '@folders/_lib/components/folders-list/folder-icon';
+import FolderIcon from '@folders/_lib/components/folder-icon';
 
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 	const {handleClickEdit, submitFolder, isOpenFolderModal, selectedFolder, handleCloseModal} = useFolderActions();
@@ -36,8 +36,8 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 						<KbListSecondaryCardActions
 							requiredPermissions={{
 								add: [],
-								edit: FOLDERS_PERMISSIONS.canUpdateFolder().requiredPermissions!,
-								deleteRestore: FOLDERS_PERMISSIONS.canDeleteFolder().requiredPermissions!
+								edit: FOLDERS_PERMISSIONS.canUpdateFolder().requiredPermissions || [],
+								deleteRestore: FOLDERS_PERMISSIONS.canDeleteFolder().requiredPermissions || []
 							}}
 							item={{
 								...folder,
@@ -62,25 +62,21 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							}}
 						/>
 					</Flex>
-					<KbLink
-						href={FOLDER_ROUTES.FOLDER_DETAILS(_id, 'active_complete')}
-						underline="hover"
-						styleProps={{c: 'misc.6'}}
-					>
+					<KbLink href={FOLDER_ROUTES.FOLDER_DETAILS(_id)} underline="hover" styleProps={{c: 'misc.6'}}>
 						<KbTruncatedText tooltipText={name} textSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}>
 							{name}
 						</KbTruncatedText>
 					</KbLink>
-					<CardSection inheritPadding={false}>
+					<Card.Section inheritPadding={false}>
 						<Divider my="sm" />
-					</CardSection>
+					</Card.Section>
 					{(created_by?.full_name || created_at) && (
 						<>
 							<Text fw={600} size="sm">
 								{createdLabel}
 							</Text>
 							<Text size="sm" c="gray.6">
-								{created_by?.full_name}{' '}
+								{created_by?.full_name}
 								{created_at &&
 									formatDateTime({
 										locale: locale.toUpperCase() as LanguagesAbbreviations,
@@ -95,7 +91,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 								{updatedLabel}
 							</Text>
 							<Text size="sm" c="gray.6">
-								{updated_by?.full_name || created_by?.full_name}{' '}
+								{updated_by?.full_name || created_by?.full_name}
 								{updated_at &&
 									formatDateTime({
 										locale: locale.toUpperCase() as LanguagesAbbreviations,

@@ -265,7 +265,7 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage()
+			...FOLDERS_PERMISSIONS.canViewFoldersPage()
 		},
 		{
 			label: t('agencies'),
