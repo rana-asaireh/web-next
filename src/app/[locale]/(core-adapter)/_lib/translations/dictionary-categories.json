@@ -298,6 +298,28 @@
 			}
 		},
 		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
+				}
+			}
+        },
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
+		},
+		{
 			"key": "banned_candidate",
 			"translations": {
 				"AR": {
@@ -822,6 +844,17 @@
 				},
 				"EN": {
 					"name": "Users List"
+				}
+			}
+		},
+		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
 				}
 			}
 		}

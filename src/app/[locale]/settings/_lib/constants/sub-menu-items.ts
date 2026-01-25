@@ -4,7 +4,6 @@ import {
 	USERS_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
@@ -12,6 +11,7 @@ import {
 	THEME_SETTINGS_ROUTES,
 	ASSESSMENT_BUILDER_ROUTES,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
@@ -45,6 +45,7 @@ import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-manageme
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
+import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
@@ -265,9 +266,15 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('interview_fields'),
-					route: EXTRA_FIELDS_ROUTES.INTERVIEW_FORM,
-					routesToActivate: [EXTRA_FIELDS_ROUTES.INTERVIEW_FORM],
-					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFieldSettingsPage()
+					route: getRouteWithLocale({
+						route: INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
+					}),
+					routesToActivate: [
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS,
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS,
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS
+					],
+					...INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS.canViewInterviewSettingsCustomizingFieldsList()
 				},
 				{
 					label: t('face_to_face_interview'),
