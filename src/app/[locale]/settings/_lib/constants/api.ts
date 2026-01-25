@@ -202,6 +202,13 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
+export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/face-to-face-interview',
+	GET_ALL: '/extra-fields/face-to-face-interview',
+	GET_BY_ID: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
+};
 
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
