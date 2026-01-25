@@ -17,8 +17,8 @@ export const ChangePassword = (): React.ReactNode => {
 	const changePasswordSchema = getChangePasswordSchema({t: tAuth});
 	const methods = useZodForm({
 		inputSchema: changePasswordSchema,
-		validateDependencyFields: true,
-		mode: 'onChange' // Enable validation on change so isValid updates in real-time
+		validateDependencyFields: true
+		// mode: 'onChange' // Enable validation on change so isValid updates in real-time
 	});
 	const {changePassword, loading, error} = useChangePasswordForm({methods, t: tAuth});
 

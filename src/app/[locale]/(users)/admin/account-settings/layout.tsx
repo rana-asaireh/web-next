@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
@@ -32,9 +30,11 @@ const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) =
 				>
 					<Stack gap="sm" style={{flex: 1}}>
 						<Stack px="lg" pt="lg" gap="md">
-							<Title order={2}>{t('account_settings')}</Title>
+							<Title order={2} fz="md" fw="bolder">
+								{t('account_settings')}
+							</Title>
 						</Stack>
-						<Divider my="sm" />
+						<Divider my="xs" />
 						<Stack px="lg" pb="lg" gap="md" style={{flex: 1}}>
 							<AccountSettingsTabs />
 							{children}
