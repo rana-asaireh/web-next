@@ -1539,6 +1539,7 @@
 		"org_name_en": "Org Structure Name (EN)",
 		"org_name_ar": "Org Structure Name (AR)",
 		"import": "Import",
-		"enter": "Enter Name"
+		"enter": "Enter Name",
+		"imported_file_is_empty": "The imported file is empty"
 	}
 }
