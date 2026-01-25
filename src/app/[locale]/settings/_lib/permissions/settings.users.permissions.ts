@@ -8,6 +8,25 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
+	canViewUserSettingsList: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {delegation_feature} = websiteSettings || {};
+
+		return {
+			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST, USER_PERMISSIONS.ROLES_LIST],
+			isVisible:
+				delegation_feature ||
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST, USER_PERMISSIONS.ROLES_LIST],
+					userPermissions: user.permissions || []
+				})
+		};
+	},
 	canViewUserSettingsPage: ({
 		user,
 		websiteSettings

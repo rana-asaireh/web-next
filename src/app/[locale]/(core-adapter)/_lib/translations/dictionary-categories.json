@@ -276,6 +276,28 @@
             }
 		},
 		{
+			"key": "face_to_face_interview",
+			"translations": {
+				"AR": {
+					"name": "أسئلة المقابلة الوجاهية"
+				},
+				"EN": {
+					"name": "Face to Face Interview Questions"
+				}
+			}
+        },
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
+		},
+		{
 			"key": "interview_customizing_fields",
 			"translations": {
 				"AR": {
