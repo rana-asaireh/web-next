@@ -27,7 +27,7 @@ const HeaderUserMenuMobileDrawer = (): ReactNode => {
 			</Group>
 			<KbDrawer onClose={close} withHeader={false} opened={opened} size="sm">
 				<HeaderUserMenuMobileHeaderDrawer close={close} userRoles={userRoles} />
-				<Box p="md">
+				<Box p="md" style={{'--cutout-card-bg': 'var(--mantine-color-white)'}}>
 					<SubscriptionExpiry />
 					<HeaderUserMenuList
 						menuItems={userMenuItems}
