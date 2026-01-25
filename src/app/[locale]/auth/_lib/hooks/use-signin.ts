@@ -7,10 +7,7 @@ import {ISignInPayload} from '@auth/_lib/models/signin.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {kbFetch} from '@bloovo/web-core/utils';
-import {
-	decryptUserData,
-	encryptPassword
-} from '@auth/_lib/utils/user-encryption';
+import {decryptUserData, encryptPassword} from '@auth/_lib/utils/user-encryption';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {redirectToAuthorizedRoute} from '../utils/routes-management';
 import {IUserApiResponse} from '@users/_lib/models/user.interface';
@@ -19,13 +16,7 @@ import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managm
 export const useSignIn = (): {
 	loading: boolean;
 	error: Errors | null;
-	signIn: ({
-		data,
-		recaptchaToken
-	}: {
-		data: ISignInPayload;
-		recaptchaToken: string;
-	}) => Promise<void>;
+	signIn: ({data, recaptchaToken}: {data: ISignInPayload; recaptchaToken: string}) => Promise<void>;
 } => {
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
@@ -50,13 +41,7 @@ export const useSignIn = (): {
 		})) as IUserApiResponse;
 	};
 
-	const signIn = async ({
-		data,
-		recaptchaToken
-	}: {
-		data: ISignInPayload;
-		recaptchaToken: string;
-	}): Promise<void> => {
+	const signIn = async ({data, recaptchaToken}: {data: ISignInPayload; recaptchaToken: string}): Promise<void> => {
 		resetErrors();
 		setLoading(true);
 		try {
@@ -95,13 +80,12 @@ export const useSignIn = (): {
 					},
 					remember
 				});
+
 				redirectToAuthorizedRoute({
 					router,
 					accessToken,
 					type,
 					completed
-					// TODO:: will back and will return later when added permission
-					// permissions
 				});
 			}
 		} catch (error) {
