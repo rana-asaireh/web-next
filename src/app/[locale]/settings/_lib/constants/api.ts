@@ -210,6 +210,13 @@ export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
 	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
 };
 
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/interview-form/${id}?_restore=${restore}`
+};
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
@@ -264,4 +271,22 @@ export const QUESTION_BUILDER_API = {
 	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
+};
+
+export const SURVEY_BUILDER_API_LINKS = {
+	GET_ALL_SURVEYS: '/survey',
+	CREATE_SURVEY: '/survey',
+	GET_SURVEY_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/survey-layout/active-layout',
+	GET_SURVEY_BY_ID: (id: string): string => `/survey/${id}`,
+	UPDATE_SURVEY: (id: string): string => `/survey/${id}`,
+	DELETE_SURVEY: (id: string, restore = false): string => `/survey/${id}?_restore=${restore}`,
+	GET_ALL_LAYOUTS: '/survey-layout',
+	GET_LAYOUT_BY_ID: (id: string): string => `/survey-layout/${id}`,
+	CREATE_LAYOUT: '/survey-layout',
+	UPDATE_LAYOUT: (id: string): string => `/survey-layout/${id}`,
+	DELETE_LAYOUT: (id: string, restore = false): string => `/survey-layout/${id}?_restore=${restore}`,
+	GET_ALL_THEMES: '/survey-theme',
+	GET_ACTIVE_THEME: '/survey-theme/active',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
 };

@@ -1,28 +1,16 @@
-import {
-	IconCaretDown,
-	IconEyeFilled,
-	IconHome2,
-	IconLogout2,
-	IconSettings,
-	IconUserFilled
-} from '@tabler/icons-react';
+import {IconCaretDown, IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
 import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
-import {
-	IAdminUserData,
-	IJobseekerUserData
-} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {
-	handleRouting,
-	redirectToDefaultPage
-} from '@auth/_lib/utils/routes-management';
+import {handleRouting, redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -30,10 +18,7 @@ import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
  * @param userId - The ID of the current user to be filtered out.
  * @returns A new list of delegation users without the current user.
  */
-const filterDelegationUsers = (
-	delegationUsersList: IAdminUserData['delegated_users'],
-	userId: string
-) => {
+const filterDelegationUsers = (delegationUsersList: IAdminUserData['delegated_users'], userId: string) => {
 	return delegationUsersList?.filter(({user}) => user._id !== userId) || [];
 };
 
@@ -54,9 +39,7 @@ export const getHeaderLanguageSelectorSchema = ({
 		variant,
 		color,
 		size: 'md',
-		rightSection: (
-			<IconCaretDown size="8" fill={iconColor} color={iconColor} />
-		),
+		rightSection: <IconCaretDown size="8" fill={iconColor} color={iconColor} />,
 		children: (
 			<Text pe="xs" c={iconColor}>
 				{t(currentLang?.name)}
@@ -107,10 +90,7 @@ export const getMainHeaderUserMenuItems = ({
 	} = userFullData as IAdminUserData & IJobseekerUserData;
 	const isJobseeker = isJobSeeker({userType});
 	const isAdminUser = isAdmin({userType});
-	const canSwitchUserAccountType = !!(
-		jobseekerViewEnabled &&
-		(isAdminUser || (isJobseeker && is_user_switched))
-	);
+	const canSwitchUserAccountType = !!(jobseekerViewEnabled && (isAdminUser || (isJobseeker && is_user_switched)));
 	const isProfileCompleted = !!(completed && confirmation_date);
 	const isDelegated = !!delegatee;
 
@@ -122,118 +102,99 @@ export const getMainHeaderUserMenuItems = ({
 	// 2. Either has available delegation users OR is currently delegated to another user
 	// 3. Delegation feature is enabled
 	// Note: If user is delegated, menu shows "back to my account" option even with no other delegations
-	const showDelegationMenu =
-		!isJobseeker &&
-		(!!delegationUsers?.length || isDelegated) &&
-		isDelegationFeatureEnabled;
+	const showDelegationMenu = !isJobseeker && (!!delegationUsers?.length || isDelegated) && isDelegationFeatureEnabled;
 	const showGoToSystem = isAdminUser && isPublicPage;
 	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
 		...(canSwitchUserAccountType
 			? [
-				{
-					key: 'switchUser',
-					label: isJobseeker
-						? t('switch_to_admin')
-						: t('switch_to_jobseeker'),
-					icon: (
-						<IconEyeFilled
-							{...DEFAULT_USER_HEADER_ICONS_STYLES}
-						/>
-					),
-					onClick: switchUser
-				}
-			]
+					{
+						key: 'switchUser',
+						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
+						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick: () => {
+							broadcast('user-type-change');
+							switchUser();
+						}
+					}
+				]
 			: []),
 		...(showDelegationMenu
 			? [
-				{
-					key: 'delegations',
-					label: t('users_delegations'),
-					icon: (
-						<IconUserFilled
-							{...DEFAULT_USER_HEADER_ICONS_STYLES}
-						/>
-					),
-					subItems: [
-						...(isDelegated
-							? [
-								{
-									key: 'mainAccount',
-									label: t('back_to_my_account'),
-									onClick: () => delegateUser({}),
-									highlighted: true
-								}
-							]
-							: []),
-						...(delegationUsers?.map(
-							({user: {_id, full_name}}) => ({
+					{
+						key: 'delegations',
+						label: t('users_delegations'),
+						icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						subItems: [
+							...(isDelegated
+								? [
+										{
+											key: 'mainAccount',
+											label: t('back_to_my_account'),
+											onClick: () => {
+												broadcast('delegation-change', {userId});
+												delegateUser({});
+											},
+											highlighted: true
+										}
+									]
+								: []),
+							...(delegationUsers?.map(({user: {_id, full_name}}) => ({
 								key: _id,
 								label: full_name,
 								onClick: () => delegateUser({userId: _id})
-							})
-						) ?? [])
-					]
-				}
-			]
+							})) ?? [])
+						]
+					}
+				]
 			: []),
 		...(showGoToSystem
 			? [
-				{
-					key: 'toSystem',
-					label: t('to_the_system'),
-					icon: (
-						<IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />
-					),
-					onClick: () =>
-						redirectToDefaultPage({
-							userType,
-							router,
-							withLocale: false
-						})
-				}
-			]
+					{
+						key: 'toSystem',
+						label: t('to_the_system'),
+						icon: <IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick: () =>
+							redirectToDefaultPage({
+								userType,
+								router,
+								withLocale: false
+							})
+					}
+				]
 			: []),
 		...(isJobseeker
 			? [
-				{
-					key: 'profile',
-					label: t('profile'),
-					icon: (
-						<IconUserFilled
-							{...DEFAULT_USER_HEADER_ICONS_STYLES}
-						/>
-					),
-					onClick: () => {
-						redirectToDefaultPage({
-							userType: USER_TYPE.JOBSEEKER,
-							router,
-							withLocale: false
-						});
+					{
+						key: 'profile',
+						label: t('profile'),
+						icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick: () => {
+							redirectToDefaultPage({
+								userType: USER_TYPE.JOBSEEKER,
+								router,
+								withLocale: false
+							});
+						}
 					}
-				}
-			]
+				]
 			: []),
 		...(showSettings
 			? [
-				{
-					key: 'settings',
-					label: t('settings'),
-					icon: (
-						<IconSettings
-							{...DEFAULT_USER_HEADER_ICONS_STYLES}
-						/>
-					),
-					onClick() {
-						handleRouting({
-							targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
-							router,
-							withLocale: false
-						});
+					{
+						key: 'settings',
+						label: t('settings'),
+						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick() {
+							handleRouting({
+								targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
+								router,
+								withLocale: false
+							});
+						}
 					}
-				}
-			]
+				]
 			: []),
 		{
 			key: 'signOut',
@@ -251,10 +212,7 @@ export const getMainHeaderUserMenuItems = ({
  * @param action - The action function to execute
  * @param onClose - Function to close the menu/drawer
  */
-export const handleMenuItemClick = (
-	action?: () => void,
-	onClose?: () => void
-): void => {
+export const handleMenuItemClick = (action?: () => void, onClose?: () => void): void => {
 	if (action) {
 		action();
 	}
