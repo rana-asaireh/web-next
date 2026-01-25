@@ -25,7 +25,6 @@ export const FoldersList = (): React.ReactElement => {
 			contentLoading={<FoldersSkeleton />}
 			numberOfRightActions={2}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'term'],
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS]
 			}}
 		>
