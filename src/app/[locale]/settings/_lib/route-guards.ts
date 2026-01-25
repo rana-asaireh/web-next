@@ -73,6 +73,7 @@ import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-n
 import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/_guards/guard';
 import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
+import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -90,6 +91,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.USER_ROLES]: (user: IUserFullData) => isAllowedToAccessRoles({user}),
 	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user: IUserFullData) => isAllowedToAccessCreateRolePage({user}),
 	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user: IUserFullData) => isAllowedToAccessUpdateRolePage({user}),
+	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user: IUserFullData) => isAllowedToAccessViewRolePage({user}),
 	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user: IUserFullData) => isAllowedToAccessThemeSettings({user}),
 	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user: IUserFullData) =>
 		isAllowedToAccessWebsiteSocialMediaSettings({user}),
@@ -142,6 +144,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessInviewsAddTargetProfiles({user}),
 	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user: IUserFullData) =>
 		isAllowedToAccessInviewsEditTargetProfiles({user}),
+	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),
 	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user: IUserFullData) => isAllowedToAccessViewRolePage({user}),
 	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user: IUserFullData) => isAllowedToAccessSortingCriteria({user}),

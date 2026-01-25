@@ -65,5 +65,30 @@
 		"convert_to_admin_checkbox_label":"Convert to Admin",
 		"convert_to_admin_label":"This candidate already exists as an internal user",
 		"cancel":"Cancel"
+	},
+	"granted_users":{
+		"job_title":"Job Title",
+		"email":"Email",
+		"phone_number":"Phone Number",
+		"roles_title":"User Roles Title",
+		"org_structures_title":"Organization Structures",
+		"delegated_to":"Delegated to",
+		"delegated_roles_title":"Delegate User Roles Title",
+		"delegate_period":"Delegate Period",
+		"start_date":"Start Date",
+		"end_date":"End Date",
+		"not_specified":"Not Specified",
+		"update_modal_title":"Edit User Delegation",
+		"delegation_period_label":"Delegate Period",
+		"submit_label":"Update",
+		"close":"Close",
+		"no_org_structures_assigned":"No organization structure assigned",
+		"not_available":"N/A",
+		"from":"From",
+		"to":"To",
+		"minimum_date_is_date":"Minimum date is {date}",
+		"field_must_be_less_than":"{field} must be less than {value}",
+		"field_must_be_more_than":"{field} must be more than {value}",
+		"updated_successfully":"User updated successfully"
 	}
 }

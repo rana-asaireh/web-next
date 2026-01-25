@@ -15,11 +15,10 @@ export const isAllowedToAccessRoutingDocsList = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible} =
-		SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
-			user,
-			websiteSettings
-		});
+	const {isVisible} = SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
+		user,
+		websiteSettings
+	});
 
 	return !!isVisible;
 };

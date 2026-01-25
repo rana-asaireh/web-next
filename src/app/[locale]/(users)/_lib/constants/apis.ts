@@ -51,5 +51,6 @@ export const ADMIN_USERS_APIS = {
 	DELETE_RESTORE_USER: ({id, restore}: {id: string; restore: boolean}): string => `/admins/${id}?_restore=${restore}`,
 	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate',
 	IMPORT_USERS: '/admins/bulk-users-update',
-	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template'
+	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
+	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`
 };

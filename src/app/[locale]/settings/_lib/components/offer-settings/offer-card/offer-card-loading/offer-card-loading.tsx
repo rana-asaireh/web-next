@@ -1,13 +1,4 @@
-import {
-	Card,
-	Flex,
-	GridCol,
-	Grid,
-	Skeleton,
-	Stack,
-	GridColProps,
-	Box
-} from '@mantine/core';
+import {Card, Flex, GridCol, Grid, Skeleton, Stack, GridColProps, Box} from '@mantine/core';
 import React from 'react';
 
 export const OfferCardLoading = ({
@@ -28,24 +19,11 @@ export const OfferCardLoading = ({
 							</Box>
 							<Box p="md" pb={0}>
 								<Stack gap={6}>
-									<Skeleton
-										height={14}
-										width="70%"
-										radius="sm"
-									/>
-									<Skeleton
-										height={10}
-										width="50%"
-										radius="sm"
-									/>
+									<Skeleton height={14} width="70%" radius="sm" />
+									<Skeleton height={10} width="50%" radius="sm" />
 								</Stack>
 							</Box>
-							<Flex
-								justify="flex-start"
-								align="center"
-								gap="xs"
-								p="md"
-							>
+							<Flex justify="flex-start" align="center" gap="xs" p="md">
 								<Skeleton height={32} width={32} radius="sm" />
 								<Skeleton height={32} width={32} radius="sm" />
 								<Skeleton height={32} width={32} radius="sm" />

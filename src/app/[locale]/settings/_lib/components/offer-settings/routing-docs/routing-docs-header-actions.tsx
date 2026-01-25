@@ -24,15 +24,10 @@ export const RoutingDocsHeaderActions = ({
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch
-					revalidateApiKey={OFFER_API_LINKS.ROUTING_DOCS_LIST}
-					name={'status'}
-				/>
+				<DropdownStatusSearch revalidateApiKey={OFFER_API_LINKS.ROUTING_DOCS_LIST} name={'status'} />
 			</Box>
 			<Box>
-				<KbProtected
-					{...SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()}
-				>
+				<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()}>
 					<KbButton
 						onClick={onClickCreateButton}
 						schema={{
