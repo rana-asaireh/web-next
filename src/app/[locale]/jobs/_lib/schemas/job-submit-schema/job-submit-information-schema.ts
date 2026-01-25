@@ -1,5 +1,11 @@
-/* eslint-disable max-lines */
-import {INPUT_TYPE, MAXIMUM_VACANCY, EXPERIENCE_LIMIT, VALIDATION_RULES, MIN_SALARY_LIMIT, SALARY_LIMIT} from '@bloovo/web-core/constants';
+import {
+	INPUT_TYPE,
+	MAXIMUM_VACANCY,
+	EXPERIENCE_LIMIT,
+	VALIDATION_RULES,
+	MIN_SALARY_LIMIT,
+	SALARY_LIMIT
+} from '@bloovo/web-core/constants';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {KbFieldWithCheckbox} from '@bloovo/web-core/ui';
@@ -11,7 +17,13 @@ import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 
 const todayDate = dayjs(new Date()).toDate();
 const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
-export const getJobInformationSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): IJobSubmitSchema => {
+export const getJobInformationSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): IJobSubmitSchema => {
 	return {
 		title: t('job_information'),
 		fields: [
@@ -105,7 +117,13 @@ export const getJobInformationSchema = ({t, lookupType}: {t: ITranslateFunction;
 		]
 	};
 };
-export const getJobAdditionalInformationSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType: UserType}): IJobSubmitSchema => {
+export const getJobAdditionalInformationSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType: UserType;
+}): IJobSubmitSchema => {
 	return {
 		title: '',
 		fields: [

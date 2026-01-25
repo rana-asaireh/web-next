@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Flex, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
@@ -10,9 +8,18 @@ import {PermissionsTabs} from './permissions-tabs';
 import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {getPermissionsFormSchema} from '../../utils/permissions-form-schema';
+import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
 
-export const PermissionsForm = ({form, permissions, getGroupedPermissions, isLoading, isUpdate, id: _id, role: _role, isSubmitDisabled, handleSubmit}: IPermissionsFormProps): React.ReactElement => {
+export const PermissionsForm = ({
+	form,
+	permissions,
+	getGroupedPermissions,
+	isLoading,
+	isUpdate,
+	isSubmitDisabled,
+	handleSubmit,
+	isViewMode = false
+}: IPermissionsFormProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
 	if (isLoading) {
 		return <PermissionsFormSkeleton />;
@@ -25,7 +32,12 @@ export const PermissionsForm = ({form, permissions, getGroupedPermissions, isLoa
 				<KbListPrimaryCard>
 					<Grid>
 						<Grid.Col span={inputSchema.columnsSpan}>
-							<KbInputsRenderer inputSchema={inputSchema} />
+							<KbInputsRenderer
+								inputSchema={{
+									...inputSchema,
+									disabled: isViewMode
+								}}
+							/>
 						</Grid.Col>
 					</Grid>
 
@@ -37,20 +49,29 @@ export const PermissionsForm = ({form, permissions, getGroupedPermissions, isLoa
 						<Controller
 							name="permissions"
 							control={form.control}
-							render={({field}) => <PermissionsTabs field={field} permissions={permissions} getGroupedPermissions={getGroupedPermissions} />}
+							render={({field}) => (
+								<PermissionsTabs
+									field={field}
+									permissions={permissions}
+									getGroupedPermissions={getGroupedPermissions}
+									disabled={isViewMode}
+								/>
+							)}
 						/>
 					)}
-					<Flex justify="flex-end">
-						<KbButton
-							schema={{
-								type: 'submit',
-								disabled: isSubmitDisabled || form.formState.isSubmitting,
-								loading: form.formState.isSubmitting,
-								label: t(isUpdate ? 'update_button' : 'create_button'),
-								fullWidth: false
-							}}
-						/>
-					</Flex>
+					{!isViewMode && (
+						<Flex justify="flex-end">
+							<KbButton
+								schema={{
+									type: 'submit',
+									disabled: isSubmitDisabled || form.formState.isSubmitting,
+									loading: form.formState.isSubmitting,
+									label: t(isUpdate ? 'update_button' : 'create_button'),
+									fullWidth: false
+								}}
+							/>
+						</Flex>
+					)}
 				</KbListPrimaryCard>
 			</form>
 		</FormProvider>

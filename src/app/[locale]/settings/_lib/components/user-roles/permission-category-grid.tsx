@@ -6,7 +6,13 @@ import {IPermissionCategoryGridProps} from '@settings/_lib/models/permissions.in
 import {PermissionIcon} from './permission-icon';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-export const PermissionCategoryGrid = ({permissions, activeTab, setActiveTab, t, field}: IPermissionCategoryGridProps): React.ReactElement => (
+export const PermissionCategoryGrid = ({
+	permissions,
+	activeTab,
+	setActiveTab,
+	t,
+	field
+}: IPermissionCategoryGridProps): React.ReactElement => (
 	<Grid>
 		{permissions.map(({key, permissions, icon, label}) => {
 			const isActive = activeTab === key;

@@ -37,6 +37,9 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param span - Grid span configuration for loading cards (e.g. {sm: 12, lg: 6})
  * @param searchResetConfig- Configuration for resetting search parameters
  * @param searchCustomConfigs - Custom configurations for search functionality
+ * @param customPageKey - Custom query parameter key for pagination (default is 'page')
+ * @param numberOfLoadingActions - Number of loading actions in card to display during loading state
+ *
  *
  * example usage:
  * ```tsx
@@ -71,7 +74,8 @@ const KbPrimaryListLayout = ({
 	span = {sm: 12, lg: 6},
 	searchResetConfig,
 	searchCustomConfigs,
-	customPageKey = 'page'
+	customPageKey = 'page',
+	numberOfLoadingActions
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
@@ -91,12 +95,26 @@ const KbPrimaryListLayout = ({
 		searchParams: searchParamsUrl
 	});
 
-	const contentLoadingComponent = contentLoading || <KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />;
+	const contentLoadingComponent = contentLoading || (
+		<KbListSecondaryCardLoading
+			span={span}
+			numberOfCards={numberOfCards}
+			numberOfActions={numberOfLoadingActions}
+		/>
+	);
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
 	if (isLoading && !totalDocs) {
-		return <KbPrimaryListPageLoading numberOfCards={numberOfCards} numberOfRightActions={numberOfRightActions} contentLoading={contentLoading} cardSpan={span} />;
+		return (
+			<KbPrimaryListPageLoading
+				numberOfCards={numberOfCards}
+				numberOfRightActions={numberOfRightActions}
+				contentLoading={contentLoading}
+				cardSpan={span}
+				numberOfActions={numberOfLoadingActions}
+			/>
+		);
 	}
 
 	return (
@@ -111,7 +129,9 @@ const KbPrimaryListLayout = ({
 			/>
 			{isLoading ? contentLoadingComponent : children}
 
-			{!isLoading && !totalDocs && <Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>}
+			{!isLoading && !totalDocs && (
+				<Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>
+			)}
 			{!!pages && !!page && (
 				<Flex justify="flex-end" mt="auto" pt="md">
 					<KbPagination page={page} pages={pages} queryString={queryString} customPageKey={customPageKey} />

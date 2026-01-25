@@ -10,10 +10,19 @@ import {IconFileText} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {formatDate} from '@bloovo/web-core/utils';
 import {DynamicDocumentsHeaderActions} from '@settings/_lib/components/dynamic-documents/dynamic-documents-header-actions';
+import {DYNAMIC_DOCUMENTS_API_LINKS} from '@settings/_lib/constants/api';
 
 export const DynamicDocumentsList = (): React.ReactElement => {
 	const t = useTranslations('dynamic_document');
-	const {isLoading, handleDeleteConfirm, handleEdit, dynamicDocumentsRequiredPermissions, documentsData, handleCreateDoc} = useDynamicDocuments();
+	const {
+		isLoading,
+		handleDeleteConfirm,
+		handleEdit,
+		dynamicDocumentsRequiredPermissions,
+		documentsData,
+		handleCreateDoc,
+		documentsError
+	} = useDynamicDocuments();
 
 	const locale = useLocale();
 	const {docs: documents, totalDocs, page, pages} = documentsData || {};
@@ -25,8 +34,12 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			pages={pages}
 			totalDocs={totalDocs}
 			headerSecondaryChildren={<DynamicDocumentsHeaderActions handleCreateDoc={handleCreateDoc} />}
-			searchResetConfig={{keepQueryParams: ['status', 'term']}}
+			searchResetConfig={{
+				keepQueryParams: ['status', 'term'],
+				keysToRevalidate: [DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST]
+			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
+			error={documentsError}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{documents?.map((doc: IDynamicDocument) => (

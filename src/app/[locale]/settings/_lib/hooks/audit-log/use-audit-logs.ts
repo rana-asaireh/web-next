@@ -25,7 +25,9 @@ export const useAuditLogs = ({isSecureAuditChanges}: {isSecureAuditChanges: bool
 	const params = useMemo(() => new URLSearchParams(searchParams), [searchParams]);
 	const queryString = params.toString();
 
-	const url = isSecureAuditChanges ? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS_SECURITY}?${queryString}` : `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS}?${queryString}`;
+	const url = isSecureAuditChanges
+		? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS_SECURITY}?${queryString}`
+		: `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS}?${queryString}`;
 
 	const {data, error, isLoading} = useKbFetch<IAuditLog[]>({
 		url: url

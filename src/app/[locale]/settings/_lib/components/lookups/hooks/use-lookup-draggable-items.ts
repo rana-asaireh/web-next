@@ -22,7 +22,13 @@ import {Errors} from '@bloovo/web-core/models';
  */
 const ORDER_BASE = 1;
 
-export const useLookupDraggableItems = ({lookupType, lookupValue}: {lookupType?: LookupsType; lookupValue?: LookupsValues}): IUseLookupDraggableItemsReturn => {
+export const useLookupDraggableItems = ({
+	lookupType,
+	lookupValue
+}: {
+	lookupType?: LookupsType;
+	lookupValue?: LookupsValues;
+}): IUseLookupDraggableItemsReturn => {
 	const [draggableItems, setDraggableItems] = useState<ILookup[]>([]);
 
 	/* ---------------------------------------------------------------------------
@@ -40,7 +46,13 @@ export const useLookupDraggableItems = ({lookupType, lookupValue}: {lookupType?:
        dragged item shifts by more, so we never accidentally pick the neighbor.
      Returns: { movedItem, newIndex } or { undefined, -1 } if no change
      --------------------------------------------------------------------------- */
-	const findMovedItemByMaxIndexDelta = ({newItems, originalItems}: {newItems: ILookup[]; originalItems: ILookup[]}): {movedItem: ILookup | undefined; newIndex: number} => {
+	const findMovedItemByMaxIndexDelta = ({
+		newItems,
+		originalItems
+	}: {
+		newItems: ILookup[];
+		originalItems: ILookup[];
+	}): {movedItem: ILookup | undefined; newIndex: number} => {
 		if (!newItems.length || !originalItems.length) {
 			return {movedItem: undefined, newIndex: -1};
 		}

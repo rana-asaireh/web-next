@@ -11,6 +11,8 @@ export const USER_PERMISSIONS = {
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
 	ADMINS_DELETE: 'admins_delete',
+	ADMINS_EXPORT: 'admins_export',
+	ADMINS_IMPORT: 'admins_import_users',
 	ROLES_LIST: 'roles_list',
 	ROLES_DELETE: 'roles_delete',
 	ROLES_CREATE: 'roles_create',
@@ -174,6 +176,8 @@ export const USER_PERMISSIONS = {
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	JOB_APPLICATION_RANK: 'jobApplication_rank',
+	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
+	JOB_APPLICATION_BULK_CV_DOWNLOAD: 'jobApplication_bulk_cv_download',
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
@@ -280,9 +284,12 @@ export const USER_PERMISSIONS = {
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
-	DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING: 'dashboardItems_view_published_jobs_breakdown_and_active_jobs_ageing',
-	DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS: 'dashboardItems_view_active_vacancies_breakdown_and_vacancy_analysis',
-	DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES: 'dashboardItems_view_expired_jobs_status_and_candidate_searches',
+	DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING:
+		'dashboardItems_view_published_jobs_breakdown_and_active_jobs_ageing',
+	DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS:
+		'dashboardItems_view_active_vacancies_breakdown_and_vacancy_analysis',
+	DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES:
+		'dashboardItems_view_expired_jobs_status_and_candidate_searches',
 	DASHBOARD_VIEW_APPLICATION_STATS: 'dashboardItems_view_application_stats',
 	DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES: 'dashboardItems_view_jobs_by_countries_and_cities',
 	DASHBOARD_VIEW_ACTIVITIES: 'dashboardItems_view_activities',
@@ -374,10 +381,17 @@ export const USER_PERMISSIONS = {
 	EXTRA_FIELDS_CREATE: 'ExtraFields_create',
 	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
 	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
-	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE: 'faceToFaceInterviewExtraFields_create',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_UPDATE: 'faceToFaceInterviewExtraFields_update',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE: 'faceToFaceInterviewExtraFields_delete',
+	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewFormExtraFields_list',
+	INTERVIEW_EXTRA_FIELDS_CREATE: 'interviewFormExtraFields_create',
+	INTERVIEW_EXTRA_FIELDS_UPDATE: 'interviewFormExtraFields_update',
+	INTERVIEW_EXTRA_FIELDS_DELETE: 'interviewFormExtraFields_delete',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
-	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics'
+	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
+	JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES: 'jobPost_list_applicants_weighted_forms_scores'
 };

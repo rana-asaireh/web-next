@@ -27,7 +27,11 @@ const formatDateValidationsDefaultValues = ({inputBuilderItem}: {inputBuilderIte
 /**
  * Format input builder item default values for the form
  */
-export const formatInputBuilderItemFormDefaultValue = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderData}): IInputBuilderFormPayload => {
+export const formatInputBuilderItemFormDefaultValue = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderData;
+}): IInputBuilderFormPayload => {
 	const {lengthMinMax, lengthMinMaxSlider} = formatLengthMinMaxDefaultValues({
 		inputBuilderItem
 	});
@@ -123,9 +127,9 @@ const formatDateValidationsPayload = ({inputBuilderItem}: {inputBuilderItem: IIn
 			is_birth_date,
 			...(is_birth_date
 				? {
-					custom_hint: 'fields_list.minimum_age_is',
-					custom_hint_variable: minAge || null
-				}
+						custom_hint: 'fields_list.minimum_age_is',
+						custom_hint_variable: minAge || null
+					}
 				: {custom_hint: undefined, custom_hint_variable: undefined})
 		},
 		dateValidations: {
@@ -138,7 +142,11 @@ const formatDateValidationsPayload = ({inputBuilderItem}: {inputBuilderItem: IIn
 /**
  * Format data from react-hook-form into API payload
  */
-export const formatInputBuilderItemPayload = ({inputBuilderItem}: {inputBuilderItem: IInputBuilderFormPayload}): IInputBuilderData => {
+export const formatInputBuilderItemPayload = ({
+	inputBuilderItem
+}: {
+	inputBuilderItem: IInputBuilderFormPayload;
+}): IInputBuilderData => {
 	const lengthMinMax = formatLengthMinMaxPayload({inputBuilderItem});
 	const {dateConfig, dateValidations} = formatDateValidationsPayload({
 		inputBuilderItem

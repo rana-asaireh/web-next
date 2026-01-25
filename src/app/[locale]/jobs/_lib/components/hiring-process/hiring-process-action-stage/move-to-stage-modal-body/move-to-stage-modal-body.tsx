@@ -25,7 +25,7 @@ export const MoveToStageModalBody = ({
 		<Stack mt="lg">
 			<Text fw="bold">
 				{t('are_you_sure_you_want_to_move_this_candidate_to_stage', {
-					stageName: nextStage
+					stageName: nextStage ?? ''
 				})}
 			</Text>
 			<KbInputsRenderer inputSchema={notifyCandidate}></KbInputsRenderer>

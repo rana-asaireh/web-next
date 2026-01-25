@@ -8,7 +8,15 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import AlphabetFilter from '@settings/_lib/components/alphabet-filter/alphabet-filter';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 
-const CertificationsLookupsListWrapper = ({searchParams, icon, requiredPermissions, t, onClickAddButton, onClickEditButton, onClickDeleteButton}: ILookupListWrapperProps): React.ReactNode => {
+const CertificationsLookupsListWrapper = ({
+	searchParams,
+	icon,
+	requiredPermissions,
+	t,
+	onClickAddButton,
+	onClickEditButton,
+	onClickDeleteButton
+}: ILookupListWrapperProps): React.ReactNode => {
 	const {data, url, isLoading, lookupDocsList, buildLookupItemSchema} = useLookupListWrapper({
 		searchParams,
 		icon,
@@ -28,9 +36,16 @@ const CertificationsLookupsListWrapper = ({searchParams, icon, requiredPermissio
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				canReset: true
+				keysToRevalidate: [url]
 			}}
-			headerSecondaryChildren={<LookupsListHeader t={t} onClickAddButton={onClickAddButton} revalidateApiKey={url as string} requiredPermissions={requiredPermissions} />}
+			headerSecondaryChildren={
+				<LookupsListHeader
+					t={t}
+					onClickAddButton={onClickAddButton}
+					revalidateApiKey={url}
+					requiredPermissions={requiredPermissions}
+				/>
+			}
 			subHeaderChildren={
 				<Box mb="md">
 					<AlphabetFilter />

@@ -1,15 +1,6 @@
-import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {IApplicant} from '@jobs/_lib/models/applicant.interface';
 import {useState} from 'react';
-import {generateUserProfileTemplate} from '@users/_lib/utils/user-profile-template-utils/generate-user-profile-template';
-import {useFileUpload} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	getStreamableFileUrl,
-	previewFile,
-	kbFetch,
-	showDangerToast
-} from '@bloovo/web-core/utils';
+import {showDangerToast} from '@bloovo/web-core/utils';
 
 const useDownloadProfile = ({
 	t
@@ -17,52 +8,42 @@ const useDownloadProfile = ({
 	t: ITranslateFunction;
 }): {
 	isLoadingDownloadProfile: boolean;
-	submitDownloadProfile: ({
-		candidateId
-	}: {
-		candidateId: string;
-	}) => Promise<void>;
+	submitDownloadProfile: ({candidateId}: {candidateId: string}) => Promise<void>;
 } => {
-	const [isLoadingDownloadProfile, setIsLoadingDownloadProfile] =
-		useState(false);
+	const [isLoadingDownloadProfile, setIsLoadingDownloadProfile] = useState(false);
 
-	const {uploadFormFileToServer} = useFileUpload();
+	// const previewTemplateProfile = async ({
+	// 	file,
+	// 	fileName
+	// }: {
+	// 	file: Blob;
+	// 	fileName: string;
+	// }): Promise<void> => {
+	// 	const {_id} = await uploadFormFileToServer({
+	// 		file,
+	// 		fileName
+	// 	});
+	// 	if (_id) {
+	// 		const fileUrl = getStreamableFileUrl({id: _id});
+	// 		if (fileUrl) {
+	// 			await previewFile({fileUrl});
+	// 		}
+	// 	}
+	// };
 
-	const previewTemplateProfile = async ({
-		file,
-		fileName
-	}: {
-		file: Blob;
-		fileName: string;
-	}): Promise<void> => {
-		const {_id} = await uploadFormFileToServer({
-			file,
-			fileName
-		});
-		if (_id) {
-			const fileUrl = getStreamableFileUrl({id: _id});
-			if (fileUrl) {
-				await previewFile({fileUrl});
-			}
-		}
-	};
-
-	const submitDownloadProfile = async ({
-		candidateId
-	}: {
-		candidateId: string;
-	}): Promise<void> => {
+	const submitDownloadProfile = async ({candidateId: _candidateId}: {candidateId: string}): Promise<void> => {
 		setIsLoadingDownloadProfile(true);
 		try {
-			const {data} = await kbFetch<{data: IApplicant}>(
-				`${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${candidateId}`
-			);
-			const blobResponse = await generateUserProfileTemplate();
-			if (!blobResponse) return;
-			await previewTemplateProfile({
-				file: blobResponse,
-				fileName: data?.fullName
-			});
+			//todo: will do when refactor download profile page
+			// const {data} = await kbFetch<{data: IApplicant}>(
+			// 	`${JOBS_API_LINKS.GET_APPLICANT_BY_ID}?id=${candidateId}`
+			// );
+			// const blobResponse = await generateUserProfileTemplate();
+			// if (!blobResponse) return;
+			// await previewTemplateProfile({
+			// 	file: blobResponse,
+			// 	fileName: data?.fullName
+			// });
 		} catch {
 			showDangerToast({
 				title: t('download_profile_error_title'),

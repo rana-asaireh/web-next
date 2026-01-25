@@ -8,27 +8,20 @@ import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUseJobVacancyRequisitionModal} from '@settings/_lib/models/job-vacancy-requisition.interface';
 import {JOB_VACANCY_REQUISITION_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {JobVacancyRequisitionStructureType} from '@settings/_lib/models/job-vacancy-requisition.type';
+import {RequisitionStructureType} from '@settings/_lib/models/requisition.type';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * Manages modal state and click logic for Job Vacancy Requisition cards.
  */
-export const useJobVacancyRequisitionClick = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IUseJobVacancyRequisitionModal => {
+export const useJobVacancyRequisitionClick = ({t}: {t: ITranslateFunction}): IUseJobVacancyRequisitionModal => {
 	const router = useRouter();
 	const [opened, {open, close}] = useDisclosure(false);
 	const [loading, setLoading] = useState(false);
 
 	const handleCardClick = useCallback(
-		({type}: {type: JobVacancyRequisitionStructureType}) => {
-			const isJobVacancyRequisitionFixedType =
-				type ===
-				REQUISITION_SETTINGS_STRUCTURE_TYPE[1]
-					.jobVacancyRequisitionType;
+		({type}: {type: RequisitionStructureType}) => {
+			const isJobVacancyRequisitionFixedType = type === REQUISITION_SETTINGS_STRUCTURE_TYPE[1].requisitionType;
 
 			if (isJobVacancyRequisitionFixedType) {
 				// fixed based → navigate directly
@@ -67,20 +60,13 @@ export const useJobVacancyRequisitionClick = ({
 		});
 	}, [close]);
 
-	const handleSubmitJobVacancyRequisitionApprovers = async ({
-		payload
-	}: {
-		payload: unknown;
-	}): Promise<void> => {
+	const handleSubmitJobVacancyRequisitionApprovers = async ({payload}: {payload: unknown}): Promise<void> => {
 		setLoading(true);
 		try {
-			await kbFetch(
-				JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_UPDATE,
-				{
-					method: 'PUT',
-					payload
-				}
-			);
+			await kbFetch(JOB_VACANCY_REQUISITION_API_LINKS.JOB_VACANCY_REQUISITION_UPDATE, {
+				method: 'PUT',
+				payload
+			});
 		} finally {
 			setLoading(false);
 		}

@@ -4,8 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
-import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {INPUT_BUILDER_UPLOAD_ACCEPTED_FILES} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {INPUT_BUILDER_FILE_TYPES} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 /**
@@ -15,7 +14,15 @@ import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
  * @param {IKbOption[]} [params.defaultOptions] - An optional array of `IKbOption` to populate the dropdown. If not provided, it defaults to `InputBuilderTypes`.
  * @returns {InputSchema} An `InputSchema` object configured for a dropdown input.
  */
-export const getInputTypeDropdownSchema = ({t, defaultOptions, fieldNamePrefix}: {t: ITranslateFunction; defaultOptions: IKbOption[]; fieldNamePrefix?: string}): InputSchema => {
+export const getInputTypeDropdownSchema = ({
+	t,
+	defaultOptions,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	defaultOptions: IKbOption[];
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('input_type'),
@@ -43,6 +50,8 @@ export const getChoicesListSchema = ({t}: {t: ITranslateFunction}): InputSchema 
 			{
 				name: 'option',
 				inputType: INPUT_TYPE.TEXT_AREA,
+				placeholder: t('enter'),
+				resize: 'vertical',
 				validations: [{rule: 'required'}]
 			},
 			{
@@ -62,7 +71,15 @@ export const getChoicesListSchema = ({t}: {t: ITranslateFunction}): InputSchema 
  * @param {ITranslateFunction} params.t - The translation function for the field label.
  * @returns {InputSchema} A configured `InputSchema` for a label text area.
  */
-export const getInputBuilderLabelInputSchema = ({name = 'label', t, fieldNamePrefix}: {name?: string; t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getInputBuilderLabelInputSchema = ({
+	name = 'label',
+	t,
+	fieldNamePrefix
+}: {
+	name?: string;
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName(name, fieldNamePrefix),
 		label: t('label'),
@@ -71,7 +88,13 @@ export const getInputBuilderLabelInputSchema = ({name = 'label', t, fieldNamePre
 	};
 };
 
-export const getPlaceholderSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getPlaceholderSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('placeholder', fieldNamePrefix),
 		label: t('placeholder'),
@@ -97,9 +120,17 @@ export const getPlaceholderSchema = ({t, fieldNamePrefix}: {t: ITranslateFunctio
  *   schemas: [getDescriptionInputSchema({ t }), getPlaceholderInputSchema({ t })]
  * });
  */
-export const getInputBuilderSchemasThatNeedValidations = ({t, schemas}: {t: ITranslateFunction; schemas?: InputSchema[]}): InputSchema[] => {
+export const getInputBuilderSchemasThatNeedValidations = ({
+	t,
+	schemas
+}: {
+	t: ITranslateFunction;
+	schemas?: InputSchema[];
+}): InputSchema[] => {
 	return [
 		getInputBuilderLabelInputSchema({t}),
+		getPatternSchema({t}),
+		getPlaceholderSchema({t}),
 		getChoicesListSchema({t}),
 		getInputTypeDropdownSchema({
 			t,
@@ -109,7 +140,13 @@ export const getInputBuilderSchemasThatNeedValidations = ({t, schemas}: {t: ITra
 	];
 };
 
-export const getIsRequiredSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getIsRequiredSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.exists', fieldNamePrefix),
 		label: t('is_required'),
@@ -117,7 +154,13 @@ export const getIsRequiredSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction
 	};
 };
 
-export const getNumberSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getNumberSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.isFloat', fieldNamePrefix),
 		label: t('number'),
@@ -125,7 +168,13 @@ export const getNumberSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fi
 	};
 };
 
-export const getIsUniqueSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getIsUniqueSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.isUnique', fieldNamePrefix),
 		label: t('is_unique'),
@@ -133,7 +182,13 @@ export const getIsUniqueSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; 
 	};
 };
 
-export const getIsEmailSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getIsEmailSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.isEmail', fieldNamePrefix),
 		label: t('email'),
@@ -141,7 +196,13 @@ export const getIsEmailSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; f
 	};
 };
 
-export const getVerticalSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getVerticalSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('config.vertical', fieldNamePrefix),
 		label: t('vertical'),
@@ -149,7 +210,13 @@ export const getVerticalSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; 
 	};
 };
 
-export const getMinMaxLengthSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getMinMaxLengthSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		label: t('length_min_max'),
 		name: getPrefixedFieldName('validations.lengthMinMax', fieldNamePrefix),
@@ -157,7 +224,13 @@ export const getMinMaxLengthSchema = ({t, fieldNamePrefix}: {t: ITranslateFuncti
 	};
 };
 
-export const getSliderInputSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getSliderInputSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		label: t('length_min_max'),
 		name: getPrefixedFieldName('validations.lengthMinMaxSlider', fieldNamePrefix),
@@ -167,7 +240,13 @@ export const getSliderInputSchema = ({t, fieldNamePrefix}: {t: ITranslateFunctio
 	};
 };
 
-export const getPatternSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getPatternSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		label: t('pattern'),
 		name: getPrefixedFieldName('validations.pattern', fieldNamePrefix),
@@ -175,7 +254,13 @@ export const getPatternSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; f
 	};
 };
 
-export const getOptionsFromInputBuilderSchema = ({inputBuilderSchema, t}: {inputBuilderSchema: IInputBuilderSchema; t: ITranslateFunction}): IKbOption[] => {
+export const getOptionsFromInputBuilderSchema = ({
+	inputBuilderSchema,
+	t
+}: {
+	inputBuilderSchema: IInputBuilderSchema;
+	t: ITranslateFunction;
+}): IKbOption[] => {
 	return Object.keys(inputBuilderSchema).map((key) => ({
 		id: key,
 		value: key,
@@ -183,7 +268,13 @@ export const getOptionsFromInputBuilderSchema = ({inputBuilderSchema, t}: {input
 	}));
 };
 
-export const getDropdownValuesSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getDropdownValuesSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('dropdown_values_key', fieldNamePrefix),
 		label: t('dropdown_values'),
@@ -198,11 +289,18 @@ export const getDropdownValuesSchema = ({t, fieldNamePrefix}: {t: ITranslateFunc
 			}));
 		},
 		SWRConfig,
-		searchable: false
+		searchable: false,
+		validations: [{rule: 'required'}]
 	};
 };
 
-export const getAcceptedFilesDropdownSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getAcceptedFilesDropdownSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.isIn', fieldNamePrefix),
 		label: t('accepted_files'),
@@ -212,29 +310,49 @@ export const getAcceptedFilesDropdownSchema = ({t, fieldNamePrefix}: {t: ITransl
 		searchable: false,
 		multiselect: true,
 		options: () =>
-			stringArrayToKbOptions({
-				values: INPUT_BUILDER_UPLOAD_ACCEPTED_FILES
-			})
+			Object.entries(INPUT_BUILDER_FILE_TYPES).map(([label, mimeType]) => ({
+				id: mimeType,
+				value: mimeType,
+				label
+			}))
 	};
 };
 
-export const getMinDateSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getMinDateSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.min_date', fieldNamePrefix),
-		label: t('min_date'),
+		label: t('min_date_today'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
-export const getMaxDateSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getMaxDateSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.max_date', fieldNamePrefix),
-		label: t('max_date'),
+		label: t('max_date_today'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
 
-export const getIsBirthDateSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getIsBirthDateSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('config.is_birth_date', fieldNamePrefix),
 		label: t('is_birth_date'),
@@ -242,7 +360,13 @@ export const getIsBirthDateSchema = ({t, fieldNamePrefix}: {t: ITranslateFunctio
 	};
 };
 
-export const getMinimumAgeSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getMinimumAgeSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.minAge', fieldNamePrefix),
 		label: t('minimum_age'),
@@ -252,7 +376,13 @@ export const getMinimumAgeSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction
 	};
 };
 
-export const getMultipleSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; fieldNamePrefix?: string}): InputSchema => {
+export const getMultipleSchema = ({
+	t,
+	fieldNamePrefix
+}: {
+	t: ITranslateFunction;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName('multiple', fieldNamePrefix),
 		label: t('multiple'),
@@ -260,10 +390,20 @@ export const getMultipleSchema = ({t, fieldNamePrefix}: {t: ITranslateFunction; 
 	};
 };
 
-export const getInputBuilderTranslatedLabelInputSchema = ({name, label, required, fieldNamePrefix}: {name: string; label?: string; required: boolean; fieldNamePrefix?: string}): InputSchema => {
+export const getInputBuilderTranslatedLabelInputSchema = ({
+	name,
+	label,
+	required,
+	fieldNamePrefix
+}: {
+	name: string;
+	label?: string;
+	required: boolean;
+	fieldNamePrefix?: string;
+}): InputSchema => {
 	return {
 		name: getPrefixedFieldName(name, fieldNamePrefix),
-		...(label && {label: label}),
+		...(label && {label}),
 		inputType: INPUT_TYPE.TEXT,
 		...(required && {validations: [{rule: 'required'}]})
 	};

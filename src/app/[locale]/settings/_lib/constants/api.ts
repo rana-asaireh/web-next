@@ -5,7 +5,8 @@ export const SETTINGS_API_LINKS = {
 	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
 	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
-	ASSESSMENT_INVITATION: ''
+	ASSESSMENT_INVITATION: '',
+	IP_INFO: '/ipinfo'
 };
 
 export const JOB_TEMPLATES_LINKS = {
@@ -37,7 +38,9 @@ export const OFFERS_SETTINGS_API_LINKS = {
 	GET_OFFER_LETTER: '',
 	EDIT_OFFER_LETTER: '',
 	DELETE_OFFER_LETTER: '',
-	GET_OFFER_LETTERS_VARIABLES: ''
+	GET_OFFER_LETTERS_VARIABLES: '',
+	GET_OFFER_REQUISITION: '/offer-requisitions',
+	UPDATE_OFFER_REQUISITION: '/offer-requisitions'
 };
 
 export const DICTIONARY_LINKS = {
@@ -50,10 +53,12 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 export const BANNED_CANDIDATES_API = {
-	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates',
 	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
-	UPDATE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string => `/banned-candidates/${candidateId}`,
-	DELETE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string => `/banned-candidates/${candidateId}`
+	UPDATE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string =>
+		`/banned-candidates/${candidateId}`,
+	DELETE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string =>
+		`/banned-candidates/${candidateId}`
 };
 
 export const ADMIN_ACCESS_REQUESTS_API = {
@@ -64,38 +69,83 @@ export const ADMIN_ACCESS_REQUESTS_API = {
 export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 
 export const LOOKUP_LINKS = {
-	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
-	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}}`,
-	SECTORS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/sectors?type=${lookupType}}`,
-	COMPANY_CLASSIFICATIONS: ({lookupType}: {lookupType?: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/company-classifications?type=${lookupType}}`,
-	COMPANY_TYPES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/company-types?type=${lookupType}}`,
-	COMPANY_SIZES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/company-sizes?type=${lookupType}}`,
-	FUNCTIONAL_AREAS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/functional-areas?type=${lookupType}}`,
-	EDUCATIONAL_LEVELS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/educational-levels?type=${lookupType}}`,
-	EXPERIENCE_LEVELS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/experience-levels?type=${lookupType}}`,
-	SKILLS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/skills?type=${lookupType}}`,
-	CERTIFICATES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/certifications?type=${lookupType}}`,
-	GENDERS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/genders?type=${lookupType}}`,
-	MARITAL_STATUS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/marital-statuses?type=${lookupType}}`,
-	VISA_STATUS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/visa-statuses?type=${lookupType}}`,
-	LANGUAGES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/languages?type=${lookupType}}`,
-	VISA_STATUSES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/visa-statuses?type=${lookupType}}`,
-	AGE_GROUP: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/age-groups?type=${lookupType}}`,
-	LOCATIONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/locations?type=${lookupType}}`,
-	BENEFITS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/benefits?type=${lookupType}}`,
-	JOB_TYPES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/job-types?type=${lookupType}}`,
-	CURRENCIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/currencies?type=${lookupType}}`,
-	TIME_ZONE: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/time-zone?type=${lookupType}}`,
-	COMPANIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/companies?type=${lookupType}}`,
-	REJECTION_REASONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string => `${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}}`
+	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
+	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}`,
+	SECTORS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/sectors?type=${lookupType}`,
+	COMPANY_CLASSIFICATIONS: ({lookupType}: {lookupType?: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/company-classifications?type=${lookupType}`,
+	COMPANY_TYPES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/company-types?type=${lookupType}`,
+	COMPANY_SIZES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/company-sizes?type=${lookupType}`,
+	FUNCTIONAL_AREAS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/functional-areas?type=${lookupType}`,
+	EDUCATIONAL_LEVELS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/educational-levels?type=${lookupType}`,
+	EXPERIENCE_LEVELS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/experience-levels?type=${lookupType}`,
+	SKILLS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/skills?type=${lookupType}`,
+	CERTIFICATES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/certifications?type=${lookupType}`,
+	GENDERS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/genders?type=${lookupType}`,
+	MARITAL_STATUS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/marital-statuses?type=${lookupType}`,
+	VISA_STATUS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/visa-statuses?type=${lookupType}`,
+	LANGUAGES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/languages?type=${lookupType}`,
+	VISA_STATUSES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/visa-statuses?type=${lookupType}`,
+	AGE_GROUP: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/age-groups?type=${lookupType}`,
+	LOCATIONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/locations?type=${lookupType}`,
+	BENEFITS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/benefits?type=${lookupType}`,
+	JOB_TYPES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/job-types?type=${lookupType}`,
+	CURRENCIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/currencies?type=${lookupType}`,
+	TIME_ZONE: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/time-zone?type=${lookupType}`,
+	COMPANIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/companies?type=${lookupType}`,
+	REJECTION_REASONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}`,
+	NOTICE_PERIODS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/notice-periods?type=${lookupType}`
 };
 
 export const SETTINGS_LOOKUPS_API_LINKS = {
-	GET_LOOKUPS: ({lookupType, lookupValue}: {lookupType: LookupsType; lookupValue: LookupsValues}): string => `${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}`,
-	ADD_LOOKUP: ({lookupType, lookupValue}: {lookupType: LookupsType; lookupValue: LookupsValues}): string => `/${lookupValue}?type=${lookupType}`,
-	EDIT_LOOKUP: ({lookupType, lookupValue, id}: {lookupType: LookupsType; lookupValue: LookupsValues; id: string}): string => `/${lookupValue}/${id}?type=${lookupType}`,
-	DELETE_LOOKUP: ({lookupType, lookupValue, id, restore = false}: {lookupType: LookupsType; lookupValue: LookupsValues; id: string; restore?: boolean}): string =>
-		`/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
+	GET_LOOKUPS: ({lookupType, lookupValue}: {lookupType: LookupsType; lookupValue: LookupsValues}): string =>
+		`${BASE_LOOKUPS_API_LINK}/${lookupValue}?type=${lookupType}`,
+	ADD_LOOKUP: ({lookupType, lookupValue}: {lookupType: LookupsType; lookupValue: LookupsValues}): string =>
+		`/${lookupValue}?type=${lookupType}`,
+	EDIT_LOOKUP: ({
+		lookupType,
+		lookupValue,
+		id
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+		id: string;
+	}): string => `/${lookupValue}/${id}?type=${lookupType}`,
+	DELETE_LOOKUP: ({
+		lookupType,
+		lookupValue,
+		id,
+		restore = false
+	}: {
+		lookupType: LookupsType;
+		lookupValue: LookupsValues;
+		id: string;
+		restore?: boolean;
+	}): string => `/${lookupValue}/${id}?type=${lookupType}&_restore=${restore}`
 };
 
 export const AUDIT_LOG_API_LINKS = {
@@ -130,7 +180,8 @@ export const THEME_API_URLS = {
 
 export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_LIST: '/dynamic-documents',
-	DYNAMIC_DOCUMENTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string => `/dynamic-documents/${_id}?_restore=${deleted}`,
+	DYNAMIC_DOCUMENTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
+		`/dynamic-documents/${_id}?_restore=${deleted}`,
 	DYNAMIC_DOCUMENTS_VARIABLES: '/dynamic-documents/variables',
 	DYNAMIC_DOCUMENTS_APPLICATION_STAGES_VARIABLES: '/application-stages/checklist/variables',
 	DYNAMIC_DOCUMENTS_CREATE: '/dynamic-documents',
@@ -151,13 +202,83 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
+export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/face-to-face-interview',
+	GET_ALL: '/extra-fields/face-to-face-interview',
+	GET_BY_ID: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
+};
 
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/interview-form/${id}?_restore=${restore}`
+};
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
 	APPROVERS: '/admins'
 };
+
+export const INVIEWS_API_LINKS = {
+	GET_INVIEWS_TARGET_PROFILES: '/target-profile',
+	DELETE_INVIEWS_TARGET_PROFILE: ({targetProfileId}: {targetProfileId: string}): string =>
+		`/target-profile/${targetProfileId}`,
+	GET_TARGET_PROFILE_POST_DESCRIPTIONS: ({targetProfileType}: {targetProfileType: string}): string =>
+		`/integrations/inviews/${targetProfileType}/post-description`,
+	GET_TARGET_PROFILE_TYPES: '/target-profile/types',
+	GET_TARGET_PROFILE_BY_ID: ({id}: {id: string}): string => `/target-profile/${id}`,
+	CREATE_INVIEWS_TARGET_PROFILE: '/target-profile',
+	UPDATE_INVIEWS_TARGET_PROFILE: ({id}: {id: string}): string => `/target-profile/${id}`
+};
 export const SORTING_CRITERIA_API_LINKS = {
 	GET_SORTING_CRITERIA_API: '/scoring-criteria',
 	GET_SELECTED_SORTING_CRITERIA_API: '/scoring-criteria/selected'
+};
+
+export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/job-extra-fields',
+	GET_ALL: '/job-extra-fields',
+	GET_BY_ID: (id: string): string => `/job-extra-fields/${id}`,
+	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
+	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
+};
+export const OFFER_API_LINKS = {
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
+};
+
+export const ASSESSMENT_BUILDER_API_LINKS = {
+	GET_ALL: '/assessments',
+	CREATE: '/assessments',
+	GET_BY_ID: (id: string): string => `/assessments/${id}`,
+	UPDATE: (id: string): string => `/assessments/${id}`,
+	DELETE: (id: string, restore = false): string => `/assessments/${id}?_restore=${restore}`
+};
+export const QUESTION_BUILDER_API = {
+	LIST: '/questionnaires',
+	CREATE: '/questionnaires',
+	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
+	UPDATE: (id: string): string => `/questionnaires/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
+};
+
+export const SURVEY_BUILDER_API_LINKS = {
+	GET_ALL_SURVEYS: '/survey',
+	CREATE_SURVEY: '/survey',
+	GET_SURVEY_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/survey-layout/active-layout',
+	GET_SURVEY_BY_ID: (id: string): string => `/survey/${id}`,
+	UPDATE_SURVEY: (id: string): string => `/survey/${id}`,
+	DELETE_SURVEY: (id: string, restore = false): string => `/survey/${id}?_restore=${restore}`,
+	GET_ALL_LAYOUTS: '/survey-layout',
+	GET_LAYOUT_BY_ID: (id: string): string => `/survey-layout/${id}`,
+	CREATE_LAYOUT: '/survey-layout',
+	UPDATE_LAYOUT: (id: string): string => `/survey-layout/${id}`,
+	DELETE_LAYOUT: (id: string, restore = false): string => `/survey-layout/${id}?_restore=${restore}`,
+	GET_ALL_THEMES: '/survey-theme',
+	GET_ACTIVE_THEME: '/survey-theme/active',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
 };

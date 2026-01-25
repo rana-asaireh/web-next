@@ -47,12 +47,25 @@ const ExperienceLevelsListWrapper = ({
 			span={{base: 12}}
 			searchResetConfig={{
 				keepQueryParams: ['record_status'],
-				keysToRevalidate: [url as string]
+				keysToRevalidate: [url]
 			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
-			headerSecondaryChildren={<LookupsListHeader t={t} onClickAddButton={onClickAddButton} revalidateApiKey={url as string} requiredPermissions={requiredPermissions} />}
+			headerSecondaryChildren={
+				<LookupsListHeader
+					t={t}
+					onClickAddButton={onClickAddButton}
+					revalidateApiKey={url}
+					requiredPermissions={requiredPermissions}
+				/>
+			}
 		>
-			<DraggableLookupsList isLoading={isLoading} items={items} lookupDocsList={lookupDocsList} buildLookupItemSchema={buildLookupItemSchema} onHandleReorder={onHandleReorder} />
+			<DraggableLookupsList
+				isLoading={isLoading}
+				items={items}
+				lookupDocsList={lookupDocsList}
+				buildLookupItemSchema={buildLookupItemSchema}
+				onHandleReorder={onHandleReorder}
+			/>
 		</KbPrimaryListLayout>
 	);
 };

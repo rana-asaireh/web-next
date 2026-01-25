@@ -11,7 +11,15 @@ import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 // -------------------------------------
 // BASE DEFAULT LOOKUP SCHEMA
 // -------------------------------------
-export const getDefaultLookupSchemaBaseForm = ({t, lookupType, hint}: {t: ITranslateFunction; lookupType?: LookupsType; hint?: string}): InputSchema[] => [
+export const getDefaultLookupSchemaBaseForm = ({
+	t,
+	lookupType,
+	hint
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+	hint?: string;
+}): InputSchema[] => [
 	{
 		name: `translations.AR.${lookupType}`,
 		valuePath: `translations.AR.${lookupType}`,
@@ -37,7 +45,15 @@ export const getDefaultLookupSchemaBaseForm = ({t, lookupType, hint}: {t: ITrans
 // -------------------------------------
 
 // Experience Level (adds range fields)
-export const getExperienceLevelSchema = ({t, lookupType, hint}: {t: ITranslateFunction; lookupType?: LookupsType; hint?: string}): InputSchema[] => [
+export const getExperienceLevelSchema = ({
+	t,
+	lookupType,
+	hint
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+	hint?: string;
+}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({
 		t,
 		lookupType,
@@ -122,7 +138,13 @@ export const getAgeGroupSchema = ({t}: {t: ITranslateFunction}): InputSchema[] =
 ];
 
 // Job Post Sectors (adds icon upload)
-export const getJobPostSectorsSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
+export const getJobPostSectorsSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
@@ -137,7 +159,13 @@ export const getJobPostSectorsSchema = ({t, lookupType}: {t: ITranslateFunction;
 	}
 ];
 
-export const getBenefitsSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
+export const getBenefitsSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'icon',
@@ -153,7 +181,15 @@ export const getBenefitsSchema = ({t, lookupType}: {t: ITranslateFunction; looku
 ];
 
 // Hospitals (adds contact details, map toggle)
-export const getHospitalsSchema = ({t, lookupType, ccStackholdersOptions}: {t: ITranslateFunction; lookupType?: LookupsType; ccStackholdersOptions?: string[]}): InputSchema[] => [
+export const getHospitalsSchema = ({
+	t,
+	lookupType,
+	ccStackholdersOptions
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+	ccStackholdersOptions?: string[];
+}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'email',
@@ -173,7 +209,7 @@ export const getHospitalsSchema = ({t, lookupType, ccStackholdersOptions}: {t: I
 			});
 		},
 		SWRConfig,
-		validations: [{rule: 'email'}]
+		validations: [{rule: 'arrayOfEmails'}]
 	},
 	{
 		name: 'coordinator_name',
@@ -184,7 +220,6 @@ export const getHospitalsSchema = ({t, lookupType, ccStackholdersOptions}: {t: I
 		name: 'coordinator_phone_number',
 		label: t('coordinator_phone'),
 		inputType: INPUT_TYPE.PHONE,
-		size: 'lg',
 		radius: 'md'
 	},
 	{
@@ -233,7 +268,13 @@ export const getLocationsSchema = ({t}: {t: ITranslateFunction}): InputSchema[] 
 ];
 
 // Job Post Company (adds icon upload)
-export const getJobPostCompanySchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
+export const getJobPostCompanySchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({t, lookupType}),
 	{
 		name: 'logo',
@@ -299,8 +340,15 @@ export const getRejectionReasonsSchema = ({t}: {t: ITranslateFunction}): InputSc
 		validations: [{rule: 'required'}]
 	}
 ];
+export const getJobCancellationReasonsSchema = getRejectionReasonsSchema;
 
-export const getCountriesSchema = ({t, lookupType}: {t: ITranslateFunction; lookupType?: LookupsType}): InputSchema[] => [
+export const getCountriesSchema = ({
+	t,
+	lookupType
+}: {
+	t: ITranslateFunction;
+	lookupType?: LookupsType;
+}): InputSchema[] => [
 	...getDefaultLookupSchemaBaseForm({
 		t,
 		lookupType

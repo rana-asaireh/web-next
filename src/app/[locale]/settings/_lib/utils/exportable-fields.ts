@@ -13,7 +13,11 @@ import {
 	IconChevronsUp,
 	IconChevronUp
 } from '@tabler/icons-react';
-import {IExportableFieldAction, IExportableFieldsListActionsProps, IGetExportableFieldActionsProps} from '../models/exportable-fields.interface';
+import {
+	IExportableFieldAction,
+	IExportableFieldsListActionsProps,
+	IGetExportableFieldActionsProps
+} from '../models/exportable-fields.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const getExportableFieldSchema = ({fieldId}: {fieldId: string}): InputSchema => {
@@ -26,7 +30,13 @@ export const getExportableFieldSchema = ({fieldId}: {fieldId: string}): InputSch
 	};
 };
 
-export const getExportableFieldActions = ({t, moveToFirst, moveUp, moveDown, moveToLast}: IGetExportableFieldActionsProps): IExportableFieldAction[] => [
+export const getExportableFieldActions = ({
+	t,
+	moveToFirst,
+	moveUp,
+	moveDown,
+	moveToLast
+}: IGetExportableFieldActionsProps): IExportableFieldAction[] => [
 	{
 		icon: IconChevronsUp,
 		tooltip: t('move_to_first'),
@@ -57,7 +67,15 @@ export const getExportableFieldActions = ({t, moveToFirst, moveUp, moveDown, mov
 
 export const getExportableFieldsListActions = (
 	t: ITranslateFunction,
-	{onExcludeAll, onExcludeSelected, onIncludeSelected, onIncludeAll, isStacked, disabledExcludeSelected, disabledIncludeSelected}: IExportableFieldsListActionsProps
+	{
+		onExcludeAll,
+		onExcludeSelected,
+		onIncludeSelected,
+		onIncludeAll,
+		isStacked,
+		disabledExcludeSelected,
+		disabledIncludeSelected
+	}: IExportableFieldsListActionsProps
 ): IExportableFieldAction[] => {
 	// When stacked: “exclude” means move DOWN; “include” means move UP
 	const ExcludeAllIcon = isStacked ? IconChevronsDown : IconChevronsRight;

@@ -10,14 +10,13 @@ const JobVacancyRequisitionCard = ({
 	item,
 	onClick
 }: {
-	item: {translationKey: string; jobVacancyRequisitionType: string};
+	item: {translationKey: string; requisitionType: string};
 	onClick: () => void;
 }): ReactNode => {
 	const t = useTranslations('job_vacancy_requisition');
-	const {translationKey, jobVacancyRequisitionType} = item;
+	const {translationKey, requisitionType} = item;
 	const isOrgStructureJobVacancyRequisition =
-		jobVacancyRequisitionType ===
-		REQUISITION_SETTINGS_STRUCTURE_TYPE[0].jobVacancyRequisitionType;
+		requisitionType === REQUISITION_SETTINGS_STRUCTURE_TYPE[0].requisitionType;
 	const {isOrgStructure} = useJobVacancyRequisitionApprovers();
 	const shouldHighlightBorder =
 		(isOrgStructure && isOrgStructureJobVacancyRequisition) ||
@@ -30,9 +29,7 @@ const JobVacancyRequisitionCard = ({
 			mih={200}
 			withBorder={shouldHighlightBorder}
 			style={{
-				borderColor: shouldHighlightBorder
-					? 'var(--mantine-primary-color-filled)'
-					: undefined,
+				...(shouldHighlightBorder && {borderColor: 'var(--mantine-primary-color-filled)'}),
 				cursor: 'pointer'
 			}}
 			onClick={onClick}

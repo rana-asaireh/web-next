@@ -43,6 +43,9 @@ import {useTranslations} from 'next-intl';
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
  * @param {Function} [props.onClickEditButton] - Callback function when edit button is clicked
+ * @param {Object} [props.titleSchema] - Schema for customizing the title text style
+ * @param {Object} [props.subTitleSchema] - Schema for customizing the subtitle text style
+ * @param {ReactNode} [props.extraActions] - Additional action components to render on the card
  *
  * @returns {React.ReactElement} The rendered KbListSecondaryCard component
  */
@@ -61,8 +64,11 @@ export const KbListSecondaryCard = ({
 	onClickDeleteButton,
 	onClickEditButton,
 	titleSchema,
-	subTitleSchema
-}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {allowedUserTypes?: string[]}): React.ReactElement => {
+	subTitleSchema,
+	extraActions
+}: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
+	allowedUserTypes?: string[];
+}): React.ReactElement => {
 	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const tLabels = useTranslations('core');
 
@@ -70,7 +76,7 @@ export const KbListSecondaryCard = ({
 		<KbListSecondaryCardCore
 			item={item}
 			icon={icon}
-			titleSchema={{size: 'md', fz: 'md', ...titleSchema}}
+			titleSchema={{size: 'md', fz: 'md', fw: 'bold', ...titleSchema}}
 			subTitleSchema={{c: 'misc.4', ...subTitleSchema}}
 			requiredPermissions={requiredPermissions}
 			allowedUserTypes={allowedUserTypes}
@@ -80,6 +86,7 @@ export const KbListSecondaryCard = ({
 			withTooltip={withTooltip}
 			iconImageSrc={iconImageSrc}
 			background={background}
+			extraActions={extraActions}
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (

@@ -37,20 +37,35 @@ export const getServerBaseUrl = async (): Promise<string> => {
  * The function fetches SEO settings from the server, processes them, and constructs a metadata object that can be used
  * to enhance the SEO and social sharing properties of a webpage.
  */
-export const generateMetadata = async ({defaultLogo, defaultTitle}: {defaultLogo: StaticImageData; defaultTitle: string}): Promise<Metadata> => {
+export const generateMetadata = async ({
+	defaultLogo,
+	defaultTitle
+}: {
+	defaultLogo: StaticImageData;
+	defaultTitle: string;
+}): Promise<Metadata> => {
 	try {
 		const baseUrl = await getServerBaseUrl();
 		const metaDataResponse = await fetchServerApi<IWebsiteSettings>({
 			url: SETTINGS_API_LINKS.SETTINGS
 		});
-		const {default_social_sharing_image, main_site_title, site_description: description, site_keywords: keywords, favicon, company_name} = metaDataResponse || {};
+		const {
+			default_social_sharing_image,
+			main_site_title,
+			site_description: description,
+			site_keywords: keywords,
+			favicon,
+			company_name
+		} = metaDataResponse || {};
 
-		const logoUrl = favicon ? getStreamableFileUrlByNextServer({id: favicon}) : new URL((defaultLogo ?? DefaultFavIco)?.src, baseUrl)?.toString();
+		const logoUrl = favicon
+			? getStreamableFileUrlByNextServer({id: favicon})
+			: new URL((defaultLogo ?? DefaultFavIco)?.src, baseUrl)?.toString();
 
 		const openGraphUrl = default_social_sharing_image
 			? getStreamableFileUrlByNextServer({
-				id: default_social_sharing_image
-			})
+					id: default_social_sharing_image
+				})
 			: logoUrl; // Use logo as fallback for OG image
 		const title = main_site_title || company_name || defaultTitle;
 		const titleResult = {

@@ -1,5 +1,5 @@
-import {Errors} from '@bloovo/web-core/models';
-import {IElasticResponse, TranslationFunction} from '@bloovo/web-core/ui';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IPermission, IPermissionCategory, IPermissionsForm} from './permissions.interface';
 import {ITranslation} from '@bloovo/web-core/models';
 import {TranslationValues} from 'next-intl';
@@ -59,7 +59,7 @@ export interface IUseUserRolesActions {
 }
 
 export interface IUserRoleActionsHookResult {
-	t: TranslationFunction;
+	t: ITranslateFunction;
 	requiredPermissions: {
 		add: string[];
 		edit: string[];

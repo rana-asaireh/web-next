@@ -1,5 +1,11 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem, IKbListSecondaryCardActions, InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {
+	IElasticResponse,
+	IKbListCardItem,
+	IKbListSecondaryCardActions,
+	InputSchema,
+	ITranslations
+} from '@bloovo/web-core/ui';
 import {AddLookupFormProps, EditLookupFormProps, LookupsType, LookupsValues} from './lookups.type';
 import {FieldValues, UseFormReset} from 'react-hook-form';
 import {Dispatch, ReactNode, SetStateAction} from 'react';
@@ -125,7 +131,11 @@ export interface ILookupModalDefaultProps {
 	SubmitLookupFormComponent: React.ComponentType<{schemaForm: InputSchema[]}>;
 	close: () => void;
 	t: ITranslateFunction;
-	formInputsSchema: (args: {t: ITranslateFunction; lookupType: LookupsType; ccStackholdersOptions?: string[]}) => InputSchema[];
+	formInputsSchema: (args: {
+		t: ITranslateFunction;
+		lookupType: LookupsType;
+		ccStackholdersOptions?: string[];
+	}) => InputSchema[];
 	opened: boolean;
 	item?: ILookup;
 	lookupType?: LookupsType;
@@ -158,7 +168,8 @@ export interface IUseLookupListWrapperReturn {
 	setItems: Dispatch<SetStateAction<ILookup[]>>;
 	buildLookupItemSchema: (args: {item: ILookup | IKbListCardItem}) => IKbListSecondaryCardActions;
 }
-export interface IUseCustomLookupListWrapperReturn extends Omit<IUseLookupListWrapperReturn, 'items' | 'setItems' | 'isLoading' | 'lookupDocsList'> {
+export interface IUseCustomLookupListWrapperReturn
+	extends Omit<IUseLookupListWrapperReturn, 'items' | 'setItems' | 'isLoading' | 'lookupDocsList'> {
 	_?: unknown;
 }
 export interface IUseCountryDependentLookupsReturn {

@@ -6,10 +6,13 @@ import {MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {KbBadge} from '@core-adapter/_lib/components/kb-badge/kb-badge';
 import {useBadges} from '@users/_lib/hooks/use-badge';
 import {IBadgesModalProps} from '@users/_lib/models/user-data.interface';
+import UserListBadgeDescription from '@users/_lib/components/admin-users-list/user-card/user-list-badge-description';
 
 const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.ReactElement => {
 	const theme = useMantineTheme();
-	const {getChipTitle, openViewDetails, closeViewDetails, showViewDetailsModal, handleRedirectToRoleView} = useBadges({data});
+	const {getChipTitle, openViewDetails, closeViewDetails, showViewDetailsModal, handleRedirectToRoleView} = useBadges(
+		{data}
+	);
 
 	return (
 		<>
@@ -21,8 +24,6 @@ const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.Re
 					closeLabel: t('close')
 				}}
 				opened={showViewDetailsModal}
-				setOpened={openViewDetails}
-				allowedUserTypes={[]}
 				onCloseModal={closeViewDetails}
 			>
 				<Flex gap="sm" w="100%" wrap="wrap">
@@ -34,12 +35,22 @@ const BadgesModal = ({title, data, isClickable, t}: IBadgesModalProps): React.Re
 								flexGrow: 1
 							}}
 						>
-							<KbBadge title={getChipTitle(item)} type="primary" w="100%" onClick={isClickable && handleRedirectToRoleView ? () => handleRedirectToRoleView(item) : undefined} />
+							<KbBadge
+								title={getChipTitle(item)}
+								type="primary"
+								w="100%"
+								onClick={
+									isClickable && !item?.fixed && handleRedirectToRoleView
+										? () => handleRedirectToRoleView(item)
+										: undefined
+								}
+								rightSection={item?.fixed && <UserListBadgeDescription badgeItem={item} />}
+							/>
 						</Box>
 					))}
 				</Flex>
 			</KbModal>
-			<KbBadge type="primary" miw="25%" onClick={openViewDetails}>
+			<KbBadge type="primary" w="100%" flex={{base: 'unset', md: 1}} onClick={openViewDetails}>
 				<IconDots color={theme.colors.primary[6]} size={20} />
 			</KbBadge>
 		</>

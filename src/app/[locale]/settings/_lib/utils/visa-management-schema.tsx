@@ -30,7 +30,13 @@ export const getExportToExcelButtonSchema = ({t}: {t: ITranslateFunction}): IKbB
 	};
 };
 
-export const getVisaManagementFormSchema = ({t, locale}: {t: ITranslateFunction; locale: LANGUAGES_ABBREVIATION}): InputSchema[] => [
+export const getVisaManagementFormSchema = ({
+	t,
+	locale
+}: {
+	t: ITranslateFunction;
+	locale: LANGUAGES_ABBREVIATION;
+}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'visa_number',
@@ -156,7 +162,15 @@ export const getVisaManagementFormSchema = ({t, locale}: {t: ITranslateFunction;
 	}
 ];
 
-export const getVisaBasicInfoSchema = ({t, visaItem, locale}: {t: ITranslateFunction; visaItem: IVisaManagementItemGetModel; locale: LANGUAGES_ABBREVIATION}): IVisaDetailItem[] => [
+export const getVisaBasicInfoSchema = ({
+	t,
+	visaItem,
+	locale
+}: {
+	t: ITranslateFunction;
+	visaItem: IVisaManagementItemGetModel;
+	locale: LANGUAGES_ABBREVIATION;
+}): IVisaDetailItem[] => [
 	{
 		label: t('visa_number'),
 		value: String(visaItem.visa_number)
@@ -165,23 +179,31 @@ export const getVisaBasicInfoSchema = ({t, visaItem, locale}: {t: ITranslateFunc
 		label: t('issue_date'),
 		value: visaItem.visa_issue_date
 			? formatDate({
-				dateString: visaItem.visa_issue_date,
-				locale
-			})
+					dateString: visaItem.visa_issue_date,
+					locale
+				})
 			: '-'
 	},
 	{
 		label: t('end_date'),
 		value: visaItem.visa_end_date
 			? formatDate({
-				dateString: visaItem.visa_end_date,
-				locale
-			})
+					dateString: visaItem.visa_end_date,
+					locale
+				})
 			: '-'
 	}
 ];
 
-export const getVisaDetailsSchema = ({t, visaItem, locale}: {t: ITranslateFunction; visaItem: IVisaManagementItemGetModel; locale: string}): IVisaDetails => {
+export const getVisaDetailsSchema = ({
+	t,
+	visaItem,
+	locale
+}: {
+	t: ITranslateFunction;
+	visaItem: IVisaManagementItemGetModel;
+	locale: string;
+}): IVisaDetails => {
 	const {allowed_nationality, deleted, visa_end_date, visa_issue_date, visa_job, visa_number, visa_status} = visaItem;
 
 	const visaDetailsFirstSection = [
@@ -202,14 +224,14 @@ export const getVisaDetailsSchema = ({t, visaItem, locale}: {t: ITranslateFuncti
 			value:
 				allowed_nationality && allowed_nationality.length > 0
 					? allowed_nationality
-						?.map((nat) =>
-							getFieldTranslation({
-								field: nat,
-								locale,
-								translationKey: 'job_post'
-							})
-						)
-						.join(', ')
+							?.map((nat) =>
+								getFieldTranslation({
+									field: nat,
+									locale,
+									translationKey: 'job_post'
+								})
+							)
+							.join(', ')
 					: '-'
 		}
 	];
@@ -218,18 +240,18 @@ export const getVisaDetailsSchema = ({t, visaItem, locale}: {t: ITranslateFuncti
 			label: t('issue_date'),
 			value: visa_issue_date
 				? formatDate({
-					dateString: visa_issue_date,
-					locale
-				})
+						dateString: visa_issue_date,
+						locale
+					})
 				: '-'
 		},
 		{
 			label: t('end_date'),
 			value: visa_end_date
 				? formatDate({
-					dateString: visa_end_date,
-					locale
-				})
+						dateString: visa_end_date,
+						locale
+					})
 				: '-'
 		},
 		{

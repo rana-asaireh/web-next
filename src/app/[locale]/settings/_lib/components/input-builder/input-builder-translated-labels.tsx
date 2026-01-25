@@ -17,7 +17,10 @@ const InputBuilderTranslatedLabels: React.FC<IInputBuilderBaseComponentProps> = 
 	const locale = useLocale();
 	const t = useTranslations('input_builder');
 	const {control, setValue} = useFormContext();
-	const defaultLanguageInputName = getPrefixedFieldName(`translations.${defaultLanguage?.abbreviation}.label`, fieldNamePrefix);
+	const defaultLanguageInputName = getPrefixedFieldName(
+		`translations.${defaultLanguage?.abbreviation}.label`,
+		fieldNamePrefix
+	);
 	const defaultLanguageInputValue = useWatch({
 		control,
 		name: defaultLanguageInputName

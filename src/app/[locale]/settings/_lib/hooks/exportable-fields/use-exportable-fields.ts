@@ -3,7 +3,11 @@
 import {useEffect, useState} from 'react';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
-import {IExportableField, IExportableFieldsResponse, IUseExportableFieldsReturn} from '@settings/_lib/models/exportable-fields.interface';
+import {
+	IExportableField,
+	IExportableFieldsResponse,
+	IUseExportableFieldsReturn
+} from '@settings/_lib/models/exportable-fields.interface';
 import {EXPORTABLE_FIELDS_API_LINKS} from '@settings/_lib/constants/api';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 

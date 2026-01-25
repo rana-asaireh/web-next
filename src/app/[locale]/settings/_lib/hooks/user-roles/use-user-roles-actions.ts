@@ -1,4 +1,8 @@
-import {IUserRoleActionsHookResult, IUserRolesItemGetModel, IUseUserRolesActions} from '@settings/_lib/models/user-roles.interface';
+import {
+	IUserRoleActionsHookResult,
+	IUserRolesItemGetModel,
+	IUseUserRolesActions
+} from '@settings/_lib/models/user-roles.interface';
 import {useRouter} from 'next/navigation';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -7,8 +11,8 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {ROLES_PERMISSIONS} from '@settings/_lib/permissions/settings.roles.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {TranslationFunction} from '@bloovo/web-core/ui';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const useUserRolesActions = (): IUseUserRolesActions => {
 	const router = useRouter();
@@ -52,7 +56,7 @@ export const useUserRolesCardActions = ({role}: {role: IUserRolesItemGetModel}):
 		});
 	}
 
-	function userRoleCardActions(role: IUserRolesItemGetModel, t: TranslationFunction) {
+	function userRoleCardActions(role: IUserRolesItemGetModel, t: ITranslateFunction) {
 		return {
 			delete: async () => {
 				await kbFetch(ROLES_LINKS.DELETE_USER_ROLE(role._id), {
@@ -79,7 +83,7 @@ export const useUserRolesCardActions = ({role}: {role: IUserRolesItemGetModel}):
 			restore_content: () => t('restore_content', {roleName: role.name})
 		};
 
-		return overrides[key]?.() ?? t(key as never, values as {[key: string]: string});
+		return overrides[key]?.() ?? t(key, values);
 	};
 
 	return {
