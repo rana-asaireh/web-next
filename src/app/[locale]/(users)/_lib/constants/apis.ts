@@ -45,5 +45,12 @@ export const ADMIN_USERS_APIS = {
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',
 	GET_ORG_STRUCTURES: '/org-structures/current-user',
+	EXPORT_USERS_LIST_TO_EXCEL: '/admins/export',
+	CREATE_USER: '/admins',
+	UPDATE_USER: ({id}: {id: string}): string => `/admins/${id}`,
+	DELETE_RESTORE_USER: ({id, restore}: {id: string; restore: boolean}): string => `/admins/${id}?_restore=${restore}`,
+	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate',
+	IMPORT_USERS: '/admins/bulk-users-update',
+	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
 	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`
 };

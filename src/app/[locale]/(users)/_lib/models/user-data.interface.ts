@@ -1,4 +1,4 @@
-import {ITranslations} from '@bloovo/web-core/ui';
+import {IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 import {UserType} from '@users/_lib/models/user.type';
 import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -36,7 +36,7 @@ export interface IJobseekerUserData extends IUserData {
 	confirmation_date: string;
 	is_user_switched: boolean;
 }
-export interface IAdminUserData extends IUserData {
+export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type'> {
 	phone_number: string;
 	full_name: string;
 	admin_org_structures: IRole[];

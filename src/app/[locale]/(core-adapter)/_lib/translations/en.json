@@ -107,7 +107,11 @@
 		"date_to": "Date to",
 		"action_type": "Action Type",
 		"role": "Role",
-		"organization_structure": "Organization Structure"
+		"organization_structure": "Organization Structure",
+		"category": "Category",
+		"accordion_role": "Role",
+		"accordion_organization_structure": "Organization Structure",
+		"accordion_status": "Status"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
@@ -153,6 +157,7 @@
 		"certificates": "Certificates",
 		"age_groups": "Age Groups",
 		"rejection_reasons": "Rejection Reasons",
+		"cancellation_reasons": "Cancellation Reasons",
 		"hospitals": "Hospitals",
 		"contract_types": "Contract Types",
 		"contract_periods": "Contract Periods",
