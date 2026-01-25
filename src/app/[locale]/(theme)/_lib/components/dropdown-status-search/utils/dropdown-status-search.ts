@@ -3,11 +3,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
-export const getDefaultOptions = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IKbOption[] => [
+export const getDefaultOptions = ({t}: {t: ITranslateFunction}): IKbOption[] => [
 	{id: 'all', value: 'all', label: t('all')},
 	{id: 'active', value: 'active', label: t('active')},
 	{id: 'deleted', value: 'deleted', label: t('deleted')}

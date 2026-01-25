@@ -10,8 +10,19 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 const AdminUsersImportModal = ({opened, onClose}: {opened: boolean; onClose: () => void}): React.ReactNode => {
 	const t = useTranslations('users_list');
-	const {methods, inputsSchema, isLoading, errorsList, onSubmit, getFormattedErrorMessage, clearErrors, isUploadingFile, resetForm, handleFileUploadStart, handleFileUploadEnd} =
-		useImportUsersModal();
+	const {
+		methods,
+		inputsSchema,
+		isLoading,
+		errorsList,
+		onSubmit,
+		getFormattedErrorMessage,
+		clearErrors,
+		isUploadingFile,
+		resetForm,
+		handleFileUploadStart,
+		handleFileUploadEnd
+	} = useImportUsersModal();
 
 	const handleModalClose = () => {
 		resetForm();

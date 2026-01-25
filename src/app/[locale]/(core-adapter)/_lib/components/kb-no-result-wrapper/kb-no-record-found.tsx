@@ -18,9 +18,23 @@ import NoRecordIcon from '@public/svg/no-record-found.svg';
  * < KbNoRecordFound icon={<CustomIcon />} background="red" / >
  */
 
-export const KbNoRecordFound = ({icon, background}: {icon?: React.ReactNode; background?: string}): React.ReactElement => {
+export const KbNoRecordFound = ({
+	icon,
+	background
+}: {
+	icon?: React.ReactNode;
+	background?: string;
+}): React.ReactElement => {
 	const t = useTranslations('core');
 	const imageIcon = icon ?? <Image src={NoRecordIcon} alt="No records found" width={152} height={152} priority />;
 
-	return <KbNoResultWrapperCore icon={imageIcon} label={t('no_records_found')} background={background || 'transparent'} labelSchema={{fw: '500', size: 'lg'}} withShadow={false} />;
+	return (
+		<KbNoResultWrapperCore
+			icon={imageIcon}
+			label={t('no_records_found')}
+			background={background || 'transparent'}
+			labelSchema={{fw: '500', size: 'lg'}}
+			withShadow={false}
+		/>
+	);
 };

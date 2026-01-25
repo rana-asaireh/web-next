@@ -16,7 +16,13 @@ import {IUserModalFormValues, IUserDetailsApiResponse} from '@users/_lib/models/
  * @param options.methods - React Hook Form methods instance
  * @returns Object containing isLoadingUserData flag indicating fetch in progress.
  */
-export const useEditAdminUserFormInitializer = ({userId, methods}: {userId?: string; methods: UseFormReturn<IUserModalFormValues>}): {isLoadingUserData: boolean} => {
+export const useEditAdminUserFormInitializer = ({
+	userId,
+	methods
+}: {
+	userId?: string;
+	methods: UseFormReturn<IUserModalFormValues>;
+}): {isLoadingUserData: boolean} => {
 	// Tracks loading state while fetching user data
 	const [isLoadingUserData, setIsLoadingUserData] = useState(false);
 

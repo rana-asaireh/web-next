@@ -1,11 +1,7 @@
 import {Grid, Skeleton, Stack} from '@mantine/core';
 import {ReactNode} from 'react';
 
-const SkeletonInput = ({
-	span
-}: {
-	span?: number | {base: number; md: number};
-}): ReactNode => (
+const SkeletonInput = ({span}: {span?: number | {base: number; md: number}}): ReactNode => (
 	<Grid.Col span={span}>
 		<Stack gap="xs">
 			<Skeleton height={16} width="40%" radius="sm" />

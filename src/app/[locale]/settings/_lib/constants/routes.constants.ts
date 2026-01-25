@@ -176,6 +176,15 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
+export const SETTINGS_SURVEY_BUILDER_ROUTES = {
+	LIST: '/settings/survey-builder/list',
+	CREATE: '/settings/survey-builder/list/create',
+	UPDATE: '/settings/survey-builder/list/update/[id]',
+	LAYOUT_LIST: '/settings/survey-builder/layout',
+	LAYOUT_CREATE: '/settings/survey-builder/layout/create',
+	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
+	THEME_LIST: '/settings/survey-builder/theme'
+};
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -185,6 +194,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE,
+	SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,

@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-	Box,
-	Center,
-	Flex,
-	Group,
-	Skeleton,
-	Stack,
-	SimpleGrid
-} from '@mantine/core';
+import {Box, Center, Flex, Group, Skeleton, Stack, SimpleGrid} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const AdminUsersListSkeleton = (): React.ReactNode => {

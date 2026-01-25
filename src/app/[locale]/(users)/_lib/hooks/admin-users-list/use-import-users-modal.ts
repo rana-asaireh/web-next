@@ -8,7 +8,10 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {IImportAdminUserError} from '@users/_lib/models/import-admin-users.interface';
 import {IUseImportAdminUsersModal} from '@users/_lib/models/admin-users-list.interface';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {getErrorMessagesForUsersImport, getDataFromExcelFileForUsersImport} from '@users/_lib/utils/admin-users-list-settings';
+import {
+	getErrorMessagesForUsersImport,
+	getDataFromExcelFileForUsersImport
+} from '@users/_lib/utils/admin-users-list-settings';
 import {getImportAdminUsersModalSchema} from '@users/_lib/utils/admin-users-list-settings-schema';
 
 /**

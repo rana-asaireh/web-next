@@ -1,7 +1,4 @@
-import {
-	IBulkAdminUserPayload,
-	IImportAdminUserError
-} from '@users/_lib/models/import-admin-users.interface';
+import {IBulkAdminUserPayload, IImportAdminUserError} from '@users/_lib/models/import-admin-users.interface';
 import {IErrorMessage} from '@bloovo/web-core/models';
 import {
 	getExcelCellTextValue,
@@ -62,9 +59,7 @@ export const getDataFromExcelFileForUsersImport = async ({
 			not_specified:
 				typeof not_specified === 'boolean'
 					? not_specified
-					: String(
-						getExcelCellTextValue({cell: not_specified})
-					)?.toUpperCase() === 'TRUE',
+					: String(getExcelCellTextValue({cell: not_specified}))?.toUpperCase() === 'TRUE',
 			delegate_period_from: getExcelCellTextValue({
 				cell: delegate_period_from
 			}),
@@ -80,26 +75,20 @@ export const getDataFromExcelFileForUsersImport = async ({
 	return users;
 };
 
-export const getErrorMessagesForUsersImport = (
-	errors: IErrorMessage[]
-): IImportAdminUserError[] => {
+export const getErrorMessagesForUsersImport = (errors: IErrorMessage[]): IImportAdminUserError[] => {
 	const mappedErrors: IImportAdminUserError[] = errors.map((err) => {
 		// Case 1: Converted Errors from global handler -> { property, error: { message, rule } }
 		if (
 			err &&
 			typeof err === 'object' &&
-			typeof (err as {error?: {message?: string}})?.error?.message ===
-				'string'
+			typeof (err as {error?: {message?: string}})?.error?.message === 'string'
 		) {
 			return {
 				message: (err as {error: {message: string}}).error.message
 			};
 		}
 		// Case 2: Raw API shape -> { msg?: string, message?: string, line?: number, ... }
-		const maybeMsg =
-			(err as {msg?: string})?.msg ||
-			(err as {message?: string})?.message ||
-			'';
+		const maybeMsg = (err as {msg?: string})?.msg || (err as {message?: string})?.message || '';
 		const maybeLine = (err as {line?: number})?.line;
 
 		return {

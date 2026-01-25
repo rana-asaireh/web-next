@@ -1,0 +1,85 @@
+import {useRouter} from 'next/navigation';
+import {FieldValues} from 'react-hook-form';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {useState} from 'react';
+import {useTranslations} from 'next-intl';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
+import {SETTINGS_SURVEY_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
+import {IUseSurveyBuilderActionsReturn} from '@settings/_lib/models/survey-builder.interface';
+
+export const useSurveyBuilderListActions = (): IUseSurveyBuilderActionsReturn => {
+	const router = useRouter();
+	const [isLoading, setIsLoading] = useState(false);
+	const t = useTranslations('survey_builder');
+
+	const surveyBuilderActions = ({id}: {id?: string}) => {
+		return {
+			create: async (payload: FieldValues) => {
+				await kbFetch(SURVEY_BUILDER_API_LINKS.CREATE_SURVEY, {
+					method: 'POST',
+					payload
+				});
+			},
+			update: async (payload: FieldValues) => {
+				await kbFetch(SURVEY_BUILDER_API_LINKS.UPDATE_SURVEY(id!), {
+					method: 'PUT',
+					payload
+				});
+			},
+			delete: async (payload: FieldValues) => {
+				await kbFetch(SURVEY_BUILDER_API_LINKS.DELETE_SURVEY(id!, false), {
+					method: 'DELETE',
+					payload
+				});
+			},
+			restore: async (payload: FieldValues) => {
+				await kbFetch(SURVEY_BUILDER_API_LINKS.DELETE_SURVEY(id!, true), {
+					method: 'DELETE',
+					payload
+				});
+			}
+		};
+	};
+
+	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
+		handleRouting({
+			targetUrl: SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE.replace('[id]', item._id),
+			router
+		});
+	};
+
+	const onClickDeleteButton = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
+		try {
+			setIsLoading(true);
+			const actions = surveyBuilderActions({id: item._id});
+			await actions[actionType as 'delete' | 'restore']({...item});
+
+			const successMessageKey = actionType === 'restore' ? 'restore_value_success' : 'delete_value_success';
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS]
+			});
+			showSuccessToast({
+				message: t(successMessageKey, {value: item.name})
+			});
+		} finally {
+			setIsLoading(false);
+		}
+	};
+	const onClickCreateButton = () => {
+		handleRouting({
+			targetUrl: SETTINGS_SURVEY_BUILDER_ROUTES.CREATE,
+			router
+		});
+	};
+
+	return {
+		surveyBuilderActions,
+		onClickEditButton,
+		onClickDeleteButton,
+		onClickCreateButton,
+		isLoading
+	};
+};

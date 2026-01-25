@@ -4,7 +4,11 @@ import {Fragment, ReactNode} from 'react';
 import {useWatch} from 'react-hook-form';
 import {IAdminUserBaseFieldsFormProps} from '@users/_lib/models/admin-users-list.interface';
 
-export const AdminUserBaseFieldsForm = ({baseSchema, hiringManagerSchema, isHiringManagerSelected}: IAdminUserBaseFieldsFormProps): ReactNode => {
+export const AdminUserBaseFieldsForm = ({
+	baseSchema,
+	hiringManagerSchema,
+	isHiringManagerSelected
+}: IAdminUserBaseFieldsFormProps): ReactNode => {
 	const selectedRoles = useWatch({name: 'roles'});
 	const isHiringManager = isHiringManagerSelected(selectedRoles);
 
@@ -12,7 +16,10 @@ export const AdminUserBaseFieldsForm = ({baseSchema, hiringManagerSchema, isHiri
 		<>
 			{baseSchema.map((schema) => (
 				<Fragment key={schema.name}>
-					<Grid.Col span={schema.columnsSpan} p={schema.name === 'convert_internal_candidate' ? 0 : undefined}>
+					<Grid.Col
+						span={schema.columnsSpan}
+						p={schema.name === 'convert_internal_candidate' ? 0 : undefined}
+					>
 						{schema.name === 'convert_internal_candidate' ? (
 							<Box pos="relative">
 								<Flex justify="flex-end" pos="absolute" top={10} right={0}>

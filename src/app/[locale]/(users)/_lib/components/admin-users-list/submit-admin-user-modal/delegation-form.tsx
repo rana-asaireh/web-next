@@ -3,7 +3,15 @@ import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ReactNode} from 'react';
 
-export const DelegationForm = ({isDelegated, delegationFormSchema, delegationRolesKey}: {isDelegated: boolean; delegationFormSchema: InputSchema[]; delegationRolesKey: string}): ReactNode => {
+export const DelegationForm = ({
+	isDelegated,
+	delegationFormSchema,
+	delegationRolesKey
+}: {
+	isDelegated: boolean;
+	delegationFormSchema: InputSchema[];
+	delegationRolesKey: string;
+}): ReactNode => {
 	if (!isDelegated || !delegationFormSchema || delegationFormSchema.length === 0) {
 		return null;
 	}

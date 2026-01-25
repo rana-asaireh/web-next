@@ -1,5 +1,10 @@
 import {useState} from 'react';
-import {convertSearchParamsToQueryString, downloadFile, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
+import {
+	convertSearchParamsToQueryString,
+	downloadFile,
+	showDangerToast,
+	showSuccessToast
+} from '@bloovo/web-core/utils';
 import {useSearchParams} from 'next/navigation';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {useTranslations} from 'next-intl';
