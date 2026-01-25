@@ -21,7 +21,7 @@ export const getSubscriptionExpiryRolesSchema = ({
 		label: t('user_role'),
 		placeholder: t('select'),
 		validations: [{rule: 'required'}],
-		searchable: false,
+		searchable: true,
 		clearable: true,
 		multiselect: true,
 		options: ({data}) => {

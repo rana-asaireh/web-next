@@ -269,8 +269,6 @@ export interface IGeneralSettings {
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;
 	subscription_expiry: ISubscriptionExpiry;
-	enable_expired_system: boolean;
-	system_remaining_days: number;
 	multi_employer_enabled: boolean;
 	ai_powered_cv_download: boolean;
 	prevent_agencies_from_adding_existing_candidates: boolean;

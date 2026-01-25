@@ -1,20 +1,20 @@
 {
   "subscription_expiry": {
-    "subscription_expiry_date": "Subscription Expiry Date",
-    "display_the_notification": "Display the Notification",
-    "days_after_expiry": "Days After Expiry",
-    "enable_expired_system": "Enable Expired System",
-    "enable_display_notification": "Enable Display Notification",
-    "user_role": "User Role",
+    "subscription_expiry_date": "تاريخ انتهاء الاشتراك",
+    "display_the_notification": "عرض الإشعار",
+    "days_after_expiry": "عدد الأيام بعد الانتهاء",
+    "enable_expired_system": "تفعيل النظام بعد انتهاء الاشتراك",
+    "enable_display_notification": "تفعيل عرض الإشعارات",
+    "user_role": "دور المستخدم",
     "select": "اختار",
     "start_date": "تاريخ البدء",
     "end_date": "تاريخ الانتهاء",
     "update": "تحديث",
-    "settings_updated_successfully": "Subscription expiry settings updated successfully",
-    "contact_emails": "Contact Emails",
+    "settings_updated_successfully": "تم تحديث إعدادات انتهاء الاشتراك بنجاح",
+    "contact_emails": "بريد التواصل",
     "email_id": "عنوان البريد الإلكتروني",
-    "account_manager": "Account Manager",
-    "add_contact_email": "Add Contact Email",
+    "account_manager": "مدير الحساب",
+    "add_contact_email": "إضافة بريد تواصل",
     "minimum_date_is_date": "الحد الأدنى للتاريخ هو {date,date,dayMonthYear}",
     "field_must_be_less_than": "{field} يجب ان يكون اقل من",
     "field_must_be_more_than": "{field} يجب ان يكون اكبر من",
@@ -31,8 +31,8 @@
     "day": "يوم",
     "month": "شهر",
     "year": "سنة",
-    "subscription_details": "Subscription Details",
-    "expiry_date": "Expiry Date",
-    "mob": "Mob"
+    "subscription_details": "تفاصيل الاشتراك",
+    "expiry_date": "تاريخ الانتهاء",
+    "mob": "الجوال"
   }
 }

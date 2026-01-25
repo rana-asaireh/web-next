@@ -11,6 +11,7 @@ import HeaderUserMenuMobileHeaderDrawer from './header-user-menu-mobile-header-d
 import {handleMenuItemClick} from '@theme/_lib/utils/header';
 import HeaderUserMenuList from './header-user-menu-list';
 import {HeaderLanguageSelector} from '@theme/_lib/components/kb-main-header/header-language-selector';
+import SubscriptionExpiry from '@theme/_lib/components/kb-main-header/subscription-expiry';
 
 const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
@@ -22,36 +23,21 @@ const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	return (
 		<>
 			<Group gap="sm" onClick={open} className="cursor-pointer">
-				<HeaderUserMenuAvatar
-					profilePicture={profile_picture}
-					isApiLoading={loading}
-					withArrow={false}
-				/>
+				<HeaderUserMenuAvatar profilePicture={profile_picture} isApiLoading={loading} withArrow={false} />
 			</Group>
-			<KbDrawer
-				onClose={close}
-				withHeader={false}
-				opened={opened}
-				size="sm"
-			>
-				<HeaderUserMenuMobileHeaderDrawer
-					close={close}
-					userRoles={userRoles}
-				/>
+			<KbDrawer onClose={close} withHeader={false} opened={opened} size="sm">
+				<HeaderUserMenuMobileHeaderDrawer close={close} userRoles={userRoles} />
 				<Box p="md">
+					<SubscriptionExpiry />
 					<HeaderUserMenuList
 						menuItems={userMenuItems}
-						onItemClick={(action) =>
-							handleMenuItemClick(action, close)
-						}
+						onItemClick={(action) => handleMenuItemClick(action, close)}
 						onSubMenuToggle={(key) => {
 							if (key === 'delegations') {
 								toggleSubMenu();
 							}
 						}}
-						openedSubMenuKey={
-							subMenuOpened ? 'delegations' : undefined
-						}
+						openedSubMenuKey={subMenuOpened ? 'delegations' : undefined}
 						isMobile={true}
 						showDividers={true}
 					/>

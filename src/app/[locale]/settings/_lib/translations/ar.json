@@ -16,7 +16,14 @@
 		"update": "تحديث",
 		"close": "إغلاق",
 		"role": "الدور",
-		"enter": "أدخل"
+		"enter": "أدخل",
+		"subscription_details": "تفاصيل الاشتراك",
+		"expiry_date": "تاريخ الانتهاء",
+		"mob": "الجوال",
+		"account_manager": "مدير الحساب",
+		"start_date": "وقت البدء",
+		"email": "البريد الإلكتروني",
+		"value_days_remaining": "متبقي {value} يوم"
 	},
 	"settings_dictionary": {
 		"title": "القاموس",

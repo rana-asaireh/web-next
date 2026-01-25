@@ -1,0 +1,110 @@
+'use client';
+
+import {Divider, Text} from '@mantine/core';
+import {useLocale, useTranslations} from 'next-intl';
+import React, {ReactNode} from 'react';
+import {Group, Flex, Stack} from '@mantine/core';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {formatDate, getDaysDifference} from '@bloovo/web-core/utils';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@theme/permissions/subscription-expiry.permission';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import KbCutoutCard from '@theme/_lib/components/kb-cutout-card/kb-cutout-card';
+
+const SubscriptionExpiry = (): ReactNode => {
+	const locale = useLocale();
+	const t = useTranslations('settings');
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const {userFullData: user} = useCurrentUserContext();
+	const subscriptionExpiryData = (websiteSettings?.subscription_expiry as ISubscriptionExpiry) || {};
+
+	return (
+		<KbProtected
+			{...SUBSCRIPTION_EXPIRY_PERMISSIONS.canViewSubscriptionExpiry({
+				user,
+				websiteSettings
+			})}
+		>
+			<Flex
+				justify="flex-start"
+				direction={{base: 'column', md: 'row'}}
+				align={{base: 'start', md: 'center'}}
+				gap="sm"
+			>
+				<KbCutoutCard>
+					<Stack p={'sm'} gap={0}>
+						<Text fw="bold" size="sm">
+							{t('subscription_details')}
+						</Text>
+
+						<Divider w="123px" />
+
+						<Group gap="xs">
+							<Text size="xs">{t('start_date')}:</Text>
+							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+								{formatDate({
+									dateString: subscriptionExpiryData?.start_date,
+									locale: locale as LanguagesAbbreviations
+								})}
+							</Text>
+						</Group>
+
+						<Flex wrap="nowrap" gap="xs">
+							<Text size="xs">{t('expiry_date')}:</Text>
+							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+								{formatDate({
+									dateString: subscriptionExpiryData?.end_date,
+									locale: locale as LanguagesAbbreviations
+								})}
+							</Text>
+
+							<Text size="xs">
+								(
+								<Text component="span" c="red">
+									{t('value_days_remaining', {
+										value: getDaysDifference({endDate: subscriptionExpiryData?.end_date})
+									})}
+								</Text>
+								)
+							</Text>
+						</Flex>
+					</Stack>
+				</KbCutoutCard>
+
+				{/* ===== Account Manager ===== */}
+				<Stack gap={0}>
+					<Text fw="bold" size="sm">
+						{t('account_manager')}
+					</Text>
+
+					<Text size="xs">{subscriptionExpiryData?.account_manager?.name}</Text>
+
+					<Flex>
+						<Flex wrap="nowrap" gap="xs">
+							<Text size="xs">{t('mob')}:</Text>
+							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+								{subscriptionExpiryData?.account_manager?.phone}
+							</Text>
+						</Flex>
+
+						<Text size="xs" px={2}>
+							|
+						</Text>
+
+						<Flex wrap="nowrap" gap="xs">
+							<Text size="xs">{t('email')}:</Text>
+							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+								{subscriptionExpiryData?.account_manager?.email}
+							</Text>
+						</Flex>
+					</Flex>
+				</Stack>
+			</Flex>
+		</KbProtected>
+	);
+};
+
+export default SubscriptionExpiry;

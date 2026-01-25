@@ -67,7 +67,7 @@ const SubscriptionExpiryContactEmails = (): ReactNode => {
 				<KbButton
 					schema={{
 						label: t('add_contact_email'),
-						variant: 'light',
+						variant: 'outline',
 						leftSection: <IconPlus size={16} />,
 						fullWidth: false,
 						type: 'button'

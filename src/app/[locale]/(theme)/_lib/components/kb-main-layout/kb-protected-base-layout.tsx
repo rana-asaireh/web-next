@@ -10,11 +10,8 @@ import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import KbMainSideNavigationLinks from './kb-main-side-navigation-links/kb-main-side-navigation-links';
 import KbMainFooter from '../kb-main-footer/kb-main-footer';
-import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import KbSystemBanner from './kb-system-banner';
-import {isAdmin} from '@users/_lib/utils/user-type';
 import KbMaintenanceBanner from './kb-maintenance-banner';
 import KbTestingModeBanner from './kb-testing-mode-banner';
 
@@ -38,15 +35,6 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 		websiteSettings
 	});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
-	const {settings} = useWebsiteSettings();
-	const {enable_expired_system = false, system_remaining_days} = settings || {};
-
-	const shouldShowSystemExpirationDateBanner =
-		user &&
-		isAdmin({userType: user.type}) &&
-		enable_expired_system &&
-		system_remaining_days &&
-		system_remaining_days <= 14;
 
 	const navbarConfiguration = {
 		width: 84,
@@ -55,12 +43,13 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 	};
 
 	const {ref: bannersRef, height: bannersHeight} = useElementSize();
+	const {ref: headerRef, height: headerHeight} = useElementSize();
 
 	return (
 		<>
 			<AppShell
 				bg={LAYOUT_COLORS.BODY_BG}
-				header={{height: HEADER_HEIGHT + bannersHeight}}
+				header={{height: bannersHeight + headerHeight}}
 				navbar={navbarConfiguration}
 				transitionDuration={500}
 				transitionTimingFunction="ease-in-out"
@@ -69,11 +58,8 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 					<Box ref={bannersRef}>
 						<KbMaintenanceBanner />
 						{<KbTestingModeBanner />}
-						{shouldShowSystemExpirationDateBanner && (
-							<KbSystemBanner remainingDays={system_remaining_days} />
-						)}
 					</Box>
-					<Container fluid>
+					<Container fluid ref={headerRef} style={{'--cutout-card-bg': 'var(--mantine-color-white)'}}>
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>
 				</AppShell.Header>
