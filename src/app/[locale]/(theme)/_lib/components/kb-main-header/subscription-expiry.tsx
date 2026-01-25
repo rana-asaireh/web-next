@@ -5,7 +5,6 @@ import {useLocale, useTranslations} from 'next-intl';
 import React, {ReactNode} from 'react';
 import {Group, Flex, Stack} from '@mantine/core';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {formatDate, getDaysDifference} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
@@ -44,7 +43,7 @@ const SubscriptionExpiry = (): ReactNode => {
 
 						<Group gap="xs">
 							<Text size="xs">{t('start_date')}:</Text>
-							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+							<Text size="xs" c="dimmed">
 								{formatDate({
 									dateString: subscriptionExpiryData?.start_date,
 									locale: locale as LanguagesAbbreviations
@@ -54,7 +53,7 @@ const SubscriptionExpiry = (): ReactNode => {
 
 						<Flex wrap="nowrap" gap="xs">
 							<Text size="xs">{t('expiry_date')}:</Text>
-							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+							<Text size="xs" c="dimmed">
 								{formatDate({
 									dateString: subscriptionExpiryData?.end_date,
 									locale: locale as LanguagesAbbreviations
@@ -80,12 +79,14 @@ const SubscriptionExpiry = (): ReactNode => {
 						{t('account_manager')}
 					</Text>
 
-					<Text size="xs">{subscriptionExpiryData?.account_manager?.name}</Text>
+					<Text size="xs" c="dimmed">
+						{subscriptionExpiryData?.account_manager?.name}
+					</Text>
 
 					<Flex>
 						<Flex wrap="nowrap" gap="xs">
 							<Text size="xs">{t('mob')}:</Text>
-							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+							<Text size="xs" c="dimmed">
 								{subscriptionExpiryData?.account_manager?.phone}
 							</Text>
 						</Flex>
@@ -96,7 +97,7 @@ const SubscriptionExpiry = (): ReactNode => {
 
 						<Flex wrap="nowrap" gap="xs">
 							<Text size="xs">{t('email')}:</Text>
-							<Text size="xs" c={LAYOUT_COLORS.HEADING}>
+							<Text size="xs" c="dimmed">
 								{subscriptionExpiryData?.account_manager?.email}
 							</Text>
 						</Flex>
