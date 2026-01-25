@@ -95,7 +95,8 @@
 		"active": "Active",
 		"deleted": "Deleted",
 		"close": "Close",
-		"confirm": "Confirm"
+		"confirm": "Confirm",
+      "preview": "Preview"
 	},
 	"filter": {
 		"search": "Search",
