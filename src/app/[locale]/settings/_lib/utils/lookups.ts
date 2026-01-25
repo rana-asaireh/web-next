@@ -203,22 +203,29 @@ export const getSharedLookupItemProps = ({
 
 	const isJobSeekerSector = lookupValue === COMMON_LOOKUPS_FIELDS.SECTORS && lookupType === 'job_seeker';
 	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
-	const canDeleteLookupItem = lookupType === 'employer' ? !!item.deleted : (lookupItemTypeStatus ?? !item.deleted);
+	// For employer lookups, the `deleted` flag determines whether the action is delete or restore:
+	// - active (not deleted) => can delete
+	// - deleted => can restore
+	const isDeleted = item.deleted === true;
+	const isNotDeleted = isDeleted === false;
+	const canDeleteLookupItem = lookupType === 'employer' ? isNotDeleted : (lookupItemTypeStatus ?? isNotDeleted);
 	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
+	const isRejectionReasonsLookup = lookupValue === 'rejection-reasons';
+	const canEditLookupItem = ageGroupLookupItemSpecialCaseEdit === false;
 
 	return {
 		item: {
 			...item,
 			canDeleted: canDeleteLookupItem,
-			canRestore: !canDeleteLookupItem,
-			canEdit: ageGroupLookupItemSpecialCaseEdit ? !ageGroupLookupItemSpecialCaseEdit : true
+			canRestore: canDeleteLookupItem === false,
+			canEdit: canEditLookupItem
 		},
 		icon,
 		iconImageSrc: isJobSeekerSector ? undefined : itemImage,
 		title:
 			getFieldTranslation({
 				field: item,
-				translationKey: lookupValue !== 'rejection-reasons' ? (lookupType as keyof TranslationDetails) : 'name',
+				translationKey: isRejectionReasonsLookup ? 'name' : (lookupType as keyof TranslationDetails),
 				locale
 			}) || item?.name,
 		requiredPermissions: {
