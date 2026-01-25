@@ -39,7 +39,6 @@ export const RemindersList = (): React.ReactElement => {
 				totalDocs={totalDocs}
 				headerSecondaryChildren={<RemindersHeaderActions handleCreate={openModal} />}
 				searchResetConfig={{
-					keepQueryParams: ['status', 'term'],
 					keysToRevalidate: [REMINDERS_API_LINKS.REMINDERS_LIST_API]
 				}}
 			>

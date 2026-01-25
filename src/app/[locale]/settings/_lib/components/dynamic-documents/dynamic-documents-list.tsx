@@ -35,7 +35,6 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			totalDocs={totalDocs}
 			headerSecondaryChildren={<DynamicDocumentsHeaderActions handleCreateDoc={handleCreateDoc} />}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'term'],
 				keysToRevalidate: [DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST]
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
