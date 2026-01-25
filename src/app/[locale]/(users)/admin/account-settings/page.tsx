@@ -6,12 +6,12 @@ import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
+import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export default async function AccountSettingsPage({params}: {params: Promise<{locale: string}>}): Promise<never> {
 	const {locale} = await params;
 	const t = await getTranslations();
-
 	const userLightData = await getCurrentUser();
 	let websiteSettings: IWebsiteSettings | undefined;
 
@@ -54,12 +54,7 @@ export default async function AccountSettingsPage({params}: {params: Promise<{lo
 	const firstVisibleTab = allTabs.find((tab) => tab.showCondition === true);
 
 	if (!firstVisibleTab) {
-		const loginActivityTab = allTabs.find((tab) => tab.value === 'login-activity');
-		if (loginActivityTab) {
-			redirect(loginActivityTab.path);
-		}
-
-		return null;
+		redirect(`/${locale}${ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY}`);
 	}
 
 	redirect(firstVisibleTab.path);
