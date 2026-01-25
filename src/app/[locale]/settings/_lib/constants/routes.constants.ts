@@ -2,6 +2,9 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -29,6 +32,17 @@ export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 };
 
 export const USERS_SETTINGS_ROUTES = {
+	ADMIN_SETTINGS: ({
+		user,
+		websiteSettings,
+		t
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+		t: ITranslateFunction;
+	}): string => {
+		return getDefaultSettingsPage(t, user!, websiteSettings) || '';
+	},
 	USER_ROLES: '/admin/roles',
 	USERS_LIST: '/settings/users/list',
 	USERS: '/admin/users',
