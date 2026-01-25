@@ -29,6 +29,14 @@
 		"agency": "Agency",
 		"system": "System",
 		"back_to_my_account": "Back to My Account",
-		"comma": ", "
+		"comma": ", ",
+		"new_password": "New Password",
+		"confirm_new_password": "Confirm New Password",
+		"passwords_must_match": "Passwords must match",
+		"set_password": "Set Password",
+		"current_password": "Current Password",
+		"enter": "Enter",
+		"new_password_must_be_different_current_password": "New password must be different from current password"
+
 	}
 }

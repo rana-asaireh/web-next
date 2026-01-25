@@ -43,3 +43,7 @@ export const ADMIN_USERS_APIS = {
 	GET_USERS_BY_ROLE: ({roleId, status = 'active'}: {roleId?: string; status?: string}): string =>
 		`/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`
 };
+
+export const ACCOUNT_SETTINGS_APIS = {
+	CHANGE_PASSWORD: '/users/change-password'
+};

@@ -8,5 +8,20 @@
 	},
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
+	},
+	"account_settings": {
+		"account_settings": "Account Settings",
+		"change_password": "Change Password",
+		"change_profile_picture": "Change Profile Picture",
+		"security_settings": "Security Settings",
+		"login_activity": "Login Activity",
+		"integration_settings": "Integration Settings",
+		"update_employer_profile": "Update Employer Profile",
+		"privacy_settings": "Privacy Settings",
+		"new_password": "New Password",
+		"confirm_new_password": "Confirm New Password",
+		"passwords_must_match": "Passwords must match",
+		"set_password": "Set Password",
+		"password_changed_successfully": "Password Changed Successfully"
 	}
 }

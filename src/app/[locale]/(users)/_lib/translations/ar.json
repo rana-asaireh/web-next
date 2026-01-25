@@ -8,5 +8,20 @@
 	},
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
+	},
+	"account_settings": {
+		"account_settings": "إعدادات الحساب",
+		"change_password": "تغيير كلمة المرور",
+		"change_profile_picture": "تغيير صورة الملف الشخصي",
+		"security_settings": "إعدادات الأمان",
+		"login_activity": "نشاط تسجيل الدخول",
+		"integration_settings": "إعدادات التكامل",
+		"update_employer_profile": "تحديث ملف صاحب العمل الشخصي",
+		"privacy_settings": "إعدادات الخصوصية",
+		"new_password": "كلمة المرور الجديدة",
+		"confirm_new_password": "تأكيد كلمة المرور الجديدة",
+		"passwords_must_match": "يجب أن تتطابق كلمات المرور",
+		"set_password": "تعيين كلمة المرور",
+		"password_changed_successfully": "تم تغيير كلمة المرور بنجاح"
 	}
 }
