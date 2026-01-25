@@ -798,7 +798,8 @@
 		"jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
 		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
-		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين"
+		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين",
+		"admins_import_users":"استيراد المستخدمين"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -958,6 +959,7 @@
 		"certifications": "شهادة",
 		"age_groups": "فئة عمرية",
 		"rejection_reasons": "سبب رفض",
+		"cancellation_reasons": "سبب الالغاء",
 		"hospitals": "مستشفى",
 		"contract_types": "نوع عقد",
 		"contract_periods": "فترة عقد",

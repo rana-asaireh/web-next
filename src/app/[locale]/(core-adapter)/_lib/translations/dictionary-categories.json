@@ -791,6 +791,17 @@
 					"name": "Survey Builder"
 				}
 			}
+		},
+		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "قائمة المستخدمين"
+				},
+				"EN": {
+					"name": "Users List"
+				}
+			}
 		}
 	]
 }

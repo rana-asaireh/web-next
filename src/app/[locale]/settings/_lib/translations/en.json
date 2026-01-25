@@ -170,6 +170,7 @@
 		"certifications": "Certification",
 		"age_groups": "Age Group",
 		"rejection_reasons": "Rejection Reason",
+		"cancellation_reasons": "Cancellation Reasons",
 		"hospitals": "Hospital",
 		"contract_types": "Contract Type",
 		"contract_periods": "Contract Period",
@@ -951,7 +952,8 @@
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobOffer_show_hiring_process_documents_under_offer": "Job Offer - Show Hiring process Documents Under Offer",
-		"jobPost_list_applicants_weighted_forms_scores": "View All Applicants Score"
+		"jobPost_list_applicants_weighted_forms_scores": "View All Applicants Score",
+		"admins_import_users":"Admins - Import Users"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
