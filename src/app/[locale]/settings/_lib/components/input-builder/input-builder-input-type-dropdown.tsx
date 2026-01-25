@@ -6,6 +6,7 @@ import {
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
+import {useFormContext} from 'react-hook-form';
 
 const InputBuilderInputTypeDropdown = ({
 	inputBuilderSchema,
@@ -15,6 +16,7 @@ const InputBuilderInputTypeDropdown = ({
 	fieldNamePrefix?: string;
 }): ReactNode => {
 	const t = useTranslations('input_builder');
+	const {clearErrors} = useFormContext();
 	const inputTypesOptions = getOptionsFromInputBuilderSchema({
 		inputBuilderSchema,
 		t
@@ -25,7 +27,7 @@ const InputBuilderInputTypeDropdown = ({
 		fieldNamePrefix
 	});
 
-	return <KbInputsRenderer inputSchema={inputSchema} />;
+	return <KbInputsRenderer inputSchema={inputSchema} onInputChange={() => clearErrors(fieldNamePrefix)} />;
 };
 
 export default InputBuilderInputTypeDropdown;

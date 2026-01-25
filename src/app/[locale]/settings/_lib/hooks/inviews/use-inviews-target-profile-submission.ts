@@ -12,10 +12,7 @@ import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {useState} from 'react';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {
-	revalidateByBaseApiKeys,
-	revalidateByExactMatchApiKeys
-} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys, revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
@@ -25,11 +22,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  * Exposes loading, errors, existing profile data, and submission handler.
  */
 
-const useInviewsTargetProfileSubmission = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IUseInviewsTargetProfileSubmissionReturn => {
+const useInviewsTargetProfileSubmission = ({t}: {t: ITranslateFunction}): IUseInviewsTargetProfileSubmissionReturn => {
 	const params = useParams();
 	const {resetErrors, setErrors, error} = useError();
 	const router = useRouter();
@@ -74,33 +67,23 @@ const useInviewsTargetProfileSubmission = ({
 	const inviewsTargetProfileActions = ({id}: {id?: string}) => {
 		return {
 			create: async (payload: ITargetProfileSubmission) => {
-				return await kbFetch(
-					INVIEWS_API_LINKS.CREATE_INVIEWS_TARGET_PROFILE,
-					{
-						method: 'POST',
-						payload
-					}
-				);
+				return await kbFetch(INVIEWS_API_LINKS.CREATE_INVIEWS_TARGET_PROFILE, {
+					method: 'POST',
+					payload
+				});
 			},
 			update: async (payload: ITargetProfileSubmission) => {
 				if (!id) return;
 
-				return await kbFetch(
-					INVIEWS_API_LINKS.UPDATE_INVIEWS_TARGET_PROFILE({id}),
-					{
-						method: 'PUT',
-						payload
-					}
-				);
+				return await kbFetch(INVIEWS_API_LINKS.UPDATE_INVIEWS_TARGET_PROFILE({id}), {
+					method: 'PUT',
+					payload
+				});
 			}
 		};
 	};
 
-	const submitTargetProfile = async ({
-		payload
-	}: {
-		payload: ITargetProfileSubmission;
-	}) => {
+	const submitTargetProfile = async ({payload}: {payload: ITargetProfileSubmission}) => {
 		resetErrors();
 		const actions = inviewsTargetProfileActions({id: targetProfileId});
 
@@ -110,9 +93,7 @@ const useInviewsTargetProfileSubmission = ({
 				id: targetProfileId
 			});
 			const createUrl = INVIEWS_API_LINKS.CREATE_INVIEWS_TARGET_PROFILE;
-			const response = targetProfileId
-				? await actions.update(payload)
-				: await actions.create(payload);
+			const response = targetProfileId ? await actions.update(payload) : await actions.create(payload);
 
 			if (response) {
 				showSuccessToast({
@@ -121,16 +102,12 @@ const useInviewsTargetProfileSubmission = ({
 						: t('targeted_profile_created_successfully')
 				});
 				await revalidateByExactMatchApiKeys({
-					keysToRevalidate: [
-						`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`
-					]
+					keysToRevalidate: [`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`]
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [editUrl, createUrl]
 				});
-				router.push(
-					getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.INVIEWS})
-				);
+				router.push(getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.INVIEWS}));
 			}
 		} catch (error) {
 			setErrors(error as Errors);

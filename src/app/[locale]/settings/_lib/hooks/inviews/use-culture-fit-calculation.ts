@@ -1,9 +1,6 @@
 import {useCallback, useState} from 'react';
 import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
-import {
-	ITargetProfilePersonality,
-	ICultureFitResult
-} from '@settings/_lib/models/inviews.interface';
+import {ITargetProfilePersonality, ICultureFitResult} from '@settings/_lib/models/inviews.interface';
 
 /**
  * @description
@@ -20,9 +17,7 @@ const useCultureFitCalculation = ({
 	}) => Record<string, ICultureFitResult> | undefined;
 } => {
 	// State to store calculated results
-	const [cultureFitResults, setCultureFitResults] = useState<
-		Record<string, ICultureFitResult>
-	>({});
+	const [cultureFitResults, setCultureFitResults] = useState<Record<string, ICultureFitResult>>({});
 
 	/**
 	 * @description
@@ -43,9 +38,7 @@ const useCultureFitCalculation = ({
 			90: [0, 1],
 			100: [1, 1]
 		};
-		const [evenResult, oddResult] = lookup[Math.floor(value / 10) * 10] || [
-			2, 2
-		];
+		const [evenResult, oddResult] = lookup[Math.floor(value / 10) * 10] || [2, 2];
 
 		return value % 2 === 0 ? evenResult : oddResult;
 	}, []);
@@ -56,8 +49,7 @@ const useCultureFitCalculation = ({
 	 */
 	const randomLow = useCallback(
 		(value: number, total: number) => {
-			const result =
-				value - seeder(value) - seeder(Math.floor(total / 5));
+			const result = value - seeder(value) - seeder(Math.floor(total / 5));
 			if (result < 10) return 15;
 			if (result > 40) return 35;
 
@@ -72,8 +64,7 @@ const useCultureFitCalculation = ({
 	 */
 	const randomHigh = useCallback(
 		(value: number, total: number) => {
-			const result =
-				value + seeder(value) + seeder(Math.floor(total / 5));
+			const result = value + seeder(value) + seeder(Math.floor(total / 5));
 			if (result <= 40) return 77;
 			if (result > 90) return 90;
 
@@ -99,12 +90,9 @@ const useCultureFitCalculation = ({
 			level_2: number;
 			level_3: number;
 		}): INVIEWS_LEVEL => {
-			if ((value >= 0 && value <= level_1) || value === 0)
-				return INVIEWS_LEVEL.LOW;
-			else if (value > level_1 && value <= level_2)
-				return INVIEWS_LEVEL.MID;
-			else if (value > level_2 && value <= level_3)
-				return INVIEWS_LEVEL.HIGH;
+			if ((value >= 0 && value <= level_1) || value === 0) return INVIEWS_LEVEL.LOW;
+			else if (value > level_1 && value <= level_2) return INVIEWS_LEVEL.MID;
+			else if (value > level_2 && value <= level_3) return INVIEWS_LEVEL.HIGH;
 
 			return INVIEWS_LEVEL.VERY_HIGH;
 		},
@@ -139,15 +127,7 @@ const useCultureFitCalculation = ({
 	 * Reduces duplication across all dimensions.
 	 */
 	const computeFit = useCallback(
-		({
-			condition,
-			value,
-			sum
-		}: {
-			condition: boolean;
-			value: number;
-			sum: number;
-		}): ICultureFitResult => ({
+		({condition, value, sum}: {condition: boolean; value: number; sum: number}): ICultureFitResult => ({
 			value: condition ? randomHigh(value, sum) : randomLow(value, sum),
 			level: condition ? INVIEWS_LEVEL.HIGH : INVIEWS_LEVEL.LOW
 		}),
@@ -187,8 +167,7 @@ const useCultureFitCalculation = ({
 				openness
 			});
 
-			const sum =
-				agreeableness + conscientiousness + extroversion + openness;
+			const sum = agreeableness + conscientiousness + extroversion + openness;
 
 			// Build final culture-fit results using unified computeFit()
 			const results: Record<string, ICultureFitResult> = {
@@ -201,9 +180,7 @@ const useCultureFitCalculation = ({
 
 				// If openness is low/mid → prefers stability and predictability
 				stability: computeFit({
-					condition:
-						levels.openness === INVIEWS_LEVEL.MID ||
-						levels.openness === INVIEWS_LEVEL.LOW,
+					condition: levels.openness === INVIEWS_LEVEL.MID || levels.openness === INVIEWS_LEVEL.LOW,
 					value: openness,
 					sum
 				}),
@@ -224,9 +201,7 @@ const useCultureFitCalculation = ({
 
 				// If agreeableness is mid/low → competitive and assertive
 				competition: computeFit({
-					condition:
-						levels.agreeableness === INVIEWS_LEVEL.MID ||
-						levels.agreeableness === INVIEWS_LEVEL.LOW,
+					condition: levels.agreeableness === INVIEWS_LEVEL.MID || levels.agreeableness === INVIEWS_LEVEL.LOW,
 					value: agreeableness,
 					sum
 				}),

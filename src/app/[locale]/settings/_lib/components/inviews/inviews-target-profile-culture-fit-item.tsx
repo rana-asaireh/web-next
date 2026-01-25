@@ -35,11 +35,7 @@ const InviewsTargetProfileCultureFitItem = ({
 					<Title
 						order={6}
 						fz="sm"
-						c={
-							isCultureFitLevelHigh
-								? LAYOUT_COLORS.SUCCESS_COLOR
-								: LAYOUT_COLORS.DANGER_COLOR
-						}
+						c={isCultureFitLevelHigh ? LAYOUT_COLORS.SUCCESS_COLOR : LAYOUT_COLORS.DANGER_COLOR}
 						ta="center"
 					>
 						{t(keywordKey)}

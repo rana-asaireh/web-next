@@ -4,8 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IInputBuilderSchema} from '@settings/_lib/models/input-builder/input-builder.interface';
 import {getPrefixedFieldName} from '@settings/_lib/utils/input-builder/input-builder.utils';
-import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {INPUT_BUILDER_UPLOAD_ACCEPTED_FILES} from '@settings/_lib/constants/input-builder/input-builder.constants';
+import {INPUT_BUILDER_FILE_TYPES} from '@settings/_lib/constants/input-builder/input-builder.constants';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 /**
@@ -51,6 +50,8 @@ export const getChoicesListSchema = ({t}: {t: ITranslateFunction}): InputSchema 
 			{
 				name: 'option',
 				inputType: INPUT_TYPE.TEXT_AREA,
+				placeholder: t('enter'),
+				resize: 'vertical',
 				validations: [{rule: 'required'}]
 			},
 			{
@@ -128,6 +129,8 @@ export const getInputBuilderSchemasThatNeedValidations = ({
 }): InputSchema[] => {
 	return [
 		getInputBuilderLabelInputSchema({t}),
+		getPatternSchema({t}),
+		getPlaceholderSchema({t}),
 		getChoicesListSchema({t}),
 		getInputTypeDropdownSchema({
 			t,
@@ -286,7 +289,8 @@ export const getDropdownValuesSchema = ({
 			}));
 		},
 		SWRConfig,
-		searchable: false
+		searchable: false,
+		validations: [{rule: 'required'}]
 	};
 };
 
@@ -306,9 +310,11 @@ export const getAcceptedFilesDropdownSchema = ({
 		searchable: false,
 		multiselect: true,
 		options: () =>
-			stringArrayToKbOptions({
-				values: INPUT_BUILDER_UPLOAD_ACCEPTED_FILES
-			})
+			Object.entries(INPUT_BUILDER_FILE_TYPES).map(([label, mimeType]) => ({
+				id: mimeType,
+				value: mimeType,
+				label
+			}))
 	};
 };
 
@@ -321,7 +327,7 @@ export const getMinDateSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.min_date', fieldNamePrefix),
-		label: t('min_date'),
+		label: t('min_date_today'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
@@ -335,7 +341,7 @@ export const getMaxDateSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName('validations.max_date', fieldNamePrefix),
-		label: t('max_date'),
+		label: t('max_date_today'),
 		inputType: INPUT_TYPE.SWITCH
 	};
 };
@@ -397,7 +403,7 @@ export const getInputBuilderTranslatedLabelInputSchema = ({
 }): InputSchema => {
 	return {
 		name: getPrefixedFieldName(name, fieldNamePrefix),
-		...(label && {label: label}),
+		...(label && {label}),
 		inputType: INPUT_TYPE.TEXT,
 		...(required && {validations: [{rule: 'required'}]})
 	};

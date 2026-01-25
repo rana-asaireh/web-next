@@ -51,12 +51,10 @@ const InviewsTargetProfilePersonalityItem = ({
 					{withWeight && (
 						<GridCol span={{xs: 4}}>
 							<KbInputsRenderer
-								inputSchema={getInviewTargetProfilePersonalityWeightSchema(
-									{
-										t,
-										personalityName: key?.toLowerCase()
-									}
-								)}
+								inputSchema={getInviewTargetProfilePersonalityWeightSchema({
+									t,
+									personalityName: key?.toLowerCase()
+								})}
 							/>
 						</GridCol>
 					)}

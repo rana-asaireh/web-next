@@ -29,21 +29,17 @@ const useInviewsTargetProfilesActions = ({
 	targetProfileData?: IInviewsTargetProfile | null;
 	selectedTypeId?: string;
 }): IUseInviewsTargetProfilesActionsReturn => {
-	const [personalityValues, setPersonalityValues] = useState<
-		Record<string, number>
-	>({});
-	const [displayedCultureFits, setDisplayedCultureFits] = useState<
-		Record<string, ICultureFitResult>
-	>(INITIAL_CULTURE_FIT_RESULTS);
+	const [personalityValues, setPersonalityValues] = useState<Record<string, number>>({});
+	const [displayedCultureFits, setDisplayedCultureFits] =
+		useState<Record<string, ICultureFitResult>>(INITIAL_CULTURE_FIT_RESULTS);
 
 	/**
 	 * @description
 	 * Fetches target profile personality definitions based on selected profile type.
 	 */
-	const {
-		data: targetProfilePersonalities,
-		isLoading: isLoadingPersonalities
-	} = useKbFetch<ITargetProfilePersonality[]>({
+	const {data: targetProfilePersonalities, isLoading: isLoadingPersonalities} = useKbFetch<
+		ITargetProfilePersonality[]
+	>({
 		url: INVIEWS_API_LINKS.GET_TARGET_PROFILE_POST_DESCRIPTIONS({
 			targetProfileType: selectedProfileType || 'PROFESSIONALS'
 		}),
@@ -68,8 +64,7 @@ const useInviewsTargetProfilesActions = ({
 		const values: Record<string, number> = {};
 		Object.entries(items).forEach(([key, val]) => {
 			values[key] = val.value ?? 50;
-			if (val.weight || val.weight === 0)
-				values[`${key}_weight`] = val.weight;
+			if (val.weight || val.weight === 0) values[`${key}_weight`] = val.weight;
 		});
 
 		return values;
@@ -81,12 +76,10 @@ const useInviewsTargetProfilesActions = ({
 	 */
 	const loadMilitaryDefaults = (): Record<string, number> => {
 		const values: Record<string, number> = {};
-		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(
-			([key, val]) => {
-				values[key] = val.value;
-				values[`${key}_weight`] = val.weight;
-			}
-		);
+		Object.entries(MILITARY_TRAITS_LEVELS_DEFAULTS).forEach(([key, val]) => {
+			values[key] = val.value;
+			values[`${key}_weight`] = val.weight;
+		});
 
 		return values;
 	};
@@ -95,9 +88,7 @@ const useInviewsTargetProfilesActions = ({
 	 * @description
 	 * Loads default backend personality values (defaulted to 50).
 	 */
-	const loadBackendDefaults = (
-		list: ITargetProfilePersonality[]
-	): Record<string, number> => {
+	const loadBackendDefaults = (list: ITargetProfilePersonality[]): Record<string, number> => {
 		const values: Record<string, number> = {};
 		list.forEach((item) => {
 			values[item.key as string] = 50;
@@ -123,19 +114,14 @@ const useInviewsTargetProfilesActions = ({
 			targetProfilePersonalities?: ITargetProfilePersonality[] | null;
 			selectedProfileType?: string;
 		}) => {
-			if (
-				!targetProfilePersonalities?.length &&
-				!targetProfileData?.items
-			)
-				return;
+			if (!targetProfilePersonalities?.length && !targetProfileData?.items) return;
 
 			let values: Record<string, number> = {};
 
 			if (
 				targetProfileData?.items &&
 				!!Object.keys(targetProfileData.items).length &&
-				targetProfileData.target_profile_type ===
-					(selectedTypeId ?? targetProfileData.target_profile_type)
+				targetProfileData.target_profile_type === (selectedTypeId ?? targetProfileData.target_profile_type)
 			) {
 				values = loadExistingProfileValues(targetProfileData.items);
 			} else if (
@@ -171,14 +157,10 @@ const useInviewsTargetProfilesActions = ({
 		}) => {
 			setPersonalityValues((prev) => {
 				// Only retain valid api data traits and weights
-				const validCultureFitTraitsKeys = new Set(
-					(targetProfilePersonalities || []).map((item) => item.key)
-				);
+				const validCultureFitTraitsKeys = new Set((targetProfilePersonalities || []).map((item) => item.key));
 				const filteredCultureFitTraits = Object.fromEntries(
 					Object.entries(prev).filter(
-						([key]) =>
-							validCultureFitTraitsKeys.has(key) ||
-							key.endsWith('_weight')
+						([key]) => validCultureFitTraitsKeys.has(key) || key.endsWith('_weight')
 					)
 				);
 
@@ -221,12 +203,7 @@ const useInviewsTargetProfilesActions = ({
 			targetProfilePersonalities,
 			selectedProfileType
 		});
-	}, [
-		targetProfileData,
-		targetProfilePersonalities,
-		selectedProfileType,
-		initializePersonalityValues
-	]);
+	}, [targetProfileData, targetProfilePersonalities, selectedProfileType, initializePersonalityValues]);
 
 	/**
 	 * @description

@@ -1,10 +1,5 @@
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	IElasticResponse,
-	IKbListCardItem,
-	IKbOption,
-	ITranslations
-} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, IKbOption, ITranslations} from '@bloovo/web-core/ui';
 import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
 
 export interface IInviewsTargetProfiles extends IElasticResponse {
@@ -64,13 +59,7 @@ export interface IUseInviewsTargetProfileReturn {
 	apiUrl: string;
 	onClickAddButton: () => void;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 }
 
 export interface IPersonalityLevels {
@@ -117,9 +106,7 @@ export interface IUseInviewsTargetProfileSubmissionReturn {
 	submitLoading: boolean;
 	targetProfileId?: string;
 	error: Errors | null;
-	submitTargetProfile: (params: {
-		payload: ITargetProfileSubmission;
-	}) => Promise<void>;
+	submitTargetProfile: (params: {payload: ITargetProfileSubmission}) => Promise<void>;
 	buildItemsPayload: (params: {
 		personalityValues: Record<string, number>;
 		formValues: Record<string, unknown>;

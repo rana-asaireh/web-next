@@ -1,8 +1,5 @@
 import {useState, useEffect, useCallback} from 'react';
-import {
-	IPersonalityLevelPercentages,
-	ITargetProfilePersonality
-} from '@settings/_lib/models/inviews.interface';
+import {IPersonalityLevelPercentages, ITargetProfilePersonality} from '@settings/_lib/models/inviews.interface';
 import {InviewsPersonalityLevel} from '@settings/_lib/models/inviews.type';
 import {INVIEWS_LEVEL} from '@settings/_lib/constants/inviews.constant';
 
@@ -43,8 +40,7 @@ const useInviewsPersonality = ({
 		setLevel(
 			getInviewsPersonalityDynamicLevels({
 				value,
-				percentages:
-					personality.percentages_for_level as IPersonalityLevelPercentages
+				percentages: personality.percentages_for_level as IPersonalityLevelPercentages
 			})
 		);
 	}, [value, personality.percentages_for_level]);

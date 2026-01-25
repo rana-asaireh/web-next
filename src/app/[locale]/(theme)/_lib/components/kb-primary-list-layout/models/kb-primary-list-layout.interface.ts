@@ -18,15 +18,16 @@ export interface IKbPrimaryListLayoutProps {
 	numberOfCards?: number;
 	numberOfRightActions?: number;
 	span?: GridColProps['span'];
-	searchResetConfig?: IResetConfig;
+	searchResetConfig: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	customPageKey?: string;
+	numberOfLoadingActions?: number;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;
 	filterSchemaProps?: Omit<IKbDrawerFilterWrapperProps, 'searchParamsUrl'>;
 	searchParamsUrl: Record<string, string | string[]>;
-	searchResetConfig?: IResetConfig;
+	searchResetConfig: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	subHeaderChildren?: ReactNode;
 }

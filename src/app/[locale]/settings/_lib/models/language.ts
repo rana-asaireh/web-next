@@ -1,4 +1,4 @@
-import {Errors} from '@bloovo/web-core/models';
+import {Errors, ITranslation} from '@bloovo/web-core/models';
 
 export interface ILanguage {
 	_id: string;
@@ -6,6 +6,7 @@ export interface ILanguage {
 	native_name: string;
 	abbreviation: string;
 	is_default: boolean;
+	translations: ITranslation;
 }
 
 export interface IUseLanguages {

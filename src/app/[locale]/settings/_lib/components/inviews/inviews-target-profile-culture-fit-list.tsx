@@ -35,9 +35,7 @@ const InviewsTargetProfileCultureFitList = ({
 					<InviewsTargetProfileCultureFitItem
 						key={key}
 						name={key}
-						value={
-							result?.value ?? INVIEWS_CULTURE_FIT_DEFAULT_VALUE
-						}
+						value={result?.value ?? INVIEWS_CULTURE_FIT_DEFAULT_VALUE}
 						level={result?.level ?? INVIEWS_LEVEL.LOW}
 					/>
 				);

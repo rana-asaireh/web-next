@@ -1,10 +1,7 @@
 import {useState, useMemo, useCallback, useEffect} from 'react';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {
-	IInviewsTargetProfileTypes,
-	ITargetProfileType
-} from '@settings/_lib/models/inviews.interface';
+import {IInviewsTargetProfileTypes, ITargetProfileType} from '@settings/_lib/models/inviews.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
 import {IKbOption} from '@bloovo/web-core/ui';
@@ -32,8 +29,7 @@ export const useTargetProfileTypes = ({
 		url: INVIEWS_API_LINKS.GET_TARGET_PROFILE_TYPES
 	});
 
-	const [selectedTypeKey, setSelectedTypeKey] =
-		useState<string>('PROFESSIONALS');
+	const [selectedTypeKey, setSelectedTypeKey] = useState<string>('PROFESSIONALS');
 
 	useEffect(() => {
 		const matchedTargetProfileType = data?.docs?.find(

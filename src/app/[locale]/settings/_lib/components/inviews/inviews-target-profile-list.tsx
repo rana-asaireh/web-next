@@ -10,21 +10,10 @@ import {IInviewsTargetProfile} from '@settings/_lib/models/inviews.interface';
 import {INVIEWS_API_LINKS} from '@settings/_lib/constants/api';
 import InviewsTargetProfileCard from './inviews-target-profile-card';
 
-const InviewTargetProfileList = ({
-	searchParams
-}: {
-	searchParams: Record<string, string | string[]>;
-}): ReactNode => {
+const InviewTargetProfileList = ({searchParams}: {searchParams: Record<string, string | string[]>}): ReactNode => {
 	const t = useTranslations('inviews');
-	const {
-		isLoading,
-		targetProfiles,
-		data,
-		apiUrl,
-		onClickAddButton,
-		onClickDeleteButton,
-		onClickEditButton
-	} = useInviewsTargetProfile({searchParams, t});
+	const {isLoading, targetProfiles, data, apiUrl, onClickAddButton, onClickDeleteButton, onClickEditButton} =
+		useInviewsTargetProfile({searchParams, t});
 
 	return (
 		<KbPrimaryListLayout
@@ -36,19 +25,13 @@ const InviewTargetProfileList = ({
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
 				keepQueryParams: ['status', 'name'],
-				keysToRevalidate: [
-					`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`
-				]
+				keysToRevalidate: [`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`]
 			}}
 			searchCustomConfigs={{
 				customSearchKey: 'name'
 			}}
 			headerSecondaryChildren={
-				<InviewsTargetProfileListHeader
-					t={t}
-					onClickAddButton={onClickAddButton}
-					revalidateApiKey={apiUrl}
-				/>
+				<InviewsTargetProfileListHeader t={t} onClickAddButton={onClickAddButton} revalidateApiKey={apiUrl} />
 			}
 		>
 			{!!targetProfiles?.length && (
