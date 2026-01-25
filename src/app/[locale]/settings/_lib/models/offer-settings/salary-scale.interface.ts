@@ -39,6 +39,7 @@ export interface IApprover {
 export interface ICreatedBy {
 	_id: string;
 	name: string;
+	at: string;
 }
 
 export interface ISalaryScaleUnitsModel extends IElasticResponse {
