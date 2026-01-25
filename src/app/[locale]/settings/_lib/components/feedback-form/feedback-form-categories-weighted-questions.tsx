@@ -9,7 +9,7 @@ export const FeedbackFormCategoriesWeightedQuestions: React.FC<IFeedBackCriteria
 	displayName,
 	options,
 	isPreviewMode = false,
-	canShowScore = false,
+	isScoreShown = false,
 	weight
 }) => {
 	return (
@@ -20,7 +20,7 @@ export const FeedbackFormCategoriesWeightedQuestions: React.FC<IFeedBackCriteria
 				criteriaIndex,
 				disabled: isPreviewMode,
 				options,
-				canShowScore,
+				isScoreShown,
 				weight
 			})}
 		/>

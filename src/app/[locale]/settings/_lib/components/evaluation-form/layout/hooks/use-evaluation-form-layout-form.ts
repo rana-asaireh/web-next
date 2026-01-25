@@ -42,8 +42,7 @@ export const useEvaluationFormLayoutForm = ({
 	}, [selectedLayout, methods]);
 	const revalidateEvaluationFormLayoutsRequestsData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST],
-			revalidate: true
+			keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
 		});
 	};
 

@@ -55,8 +55,7 @@ export const useEvaluationFormLayouts = (): IEvaluationFormLayouts => {
 			method: 'DELETE'
 		});
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST],
-			revalidate: true
+			keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
 		});
 		showSuccessToast({
 			message: t(

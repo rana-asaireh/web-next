@@ -23,17 +23,24 @@ export const useEvaluationFormPreview = ({
 		});
 	};
 
+	const {
+		categories,
+		evaluation_marking_criteria: markingCriteria,
+		recommendation_options: recommendationOptions,
+		name: title
+	} = evaluationFormData;
+
 	const evaluationFormLayoutVariables = {
 		logo: <KbLogo />,
 		content: (
 			<FormProvider {...methods}>
 				<FeedBackForm
-					categories={evaluationFormData.categories}
-					markingCriteria={evaluationFormData.evaluation_marking_criteria}
-					recommendationOptions={evaluationFormData.recommendation_options}
-					title={evaluationFormData.name}
+					categories={categories}
+					markingCriteria={markingCriteria}
+					recommendationOptions={recommendationOptions}
+					title={title}
 					isPreviewMode
-					canShowScore={!settings?.hide_evaluation_question_weight}
+					isScoreShown={!settings?.hide_evaluation_question_weight}
 					isInterviwerInformationShown={true}
 				/>
 			</FormProvider>

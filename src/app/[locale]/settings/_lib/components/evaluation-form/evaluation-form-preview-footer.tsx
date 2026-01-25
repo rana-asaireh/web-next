@@ -9,16 +9,16 @@ import {AverageScore} from '@settings/_lib/components/evaluation-form/average-sc
 
 export const EvaluationFormPreviewFooter = ({
 	currentScore = 0,
-	onPrint
+	handlePrint
 }: {
 	currentScore?: number;
-	onPrint: () => void;
+	handlePrint: () => void;
 }): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
 
 	return (
 		<Group flex="1" gap="sm" align="center">
-			<Flex align="center" h="36px" bg="white" px="md" py="xs" bdrs="md">
+			<Flex align="center" h="36px" bg="#ffffff" px="md" py="xs" bdrs="md">
 				<AverageScore currentScore={currentScore} />
 			</Flex>
 			<Box>
@@ -28,7 +28,7 @@ export const EvaluationFormPreviewFooter = ({
 						variant: 'light',
 						leftSection: <IconPrinter size={20} stroke={2} />
 					}}
-					onClick={onPrint}
+					onClick={handlePrint}
 				/>
 			</Box>
 		</Group>
