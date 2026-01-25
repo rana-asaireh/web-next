@@ -4,20 +4,13 @@ import {Box, Card, Divider, Grid, GridCol, Text} from '@mantine/core';
 import {ReactNode} from 'react';
 import OfferLetterVariablesList from '@settings/_lib/components/offer-letters/offer-letter-variables-list';
 import {FormProvider} from 'react-hook-form';
-import {
-	getOfferLetterEditorSchema,
-	getOfferLetterNameSchema
-} from '@settings/_lib/utils/offer-letter-schema';
+import {getOfferLetterEditorSchema, getOfferLetterNameSchema} from '@settings/_lib/utils/offer-letter-schema';
 import {useTranslations} from 'next-intl';
 import OfferLetterEditor from '../offer-letter-editor';
 import useOfferLetter from '../hooks/use-offer-letter';
 import {IOfferLetterPayload} from '../models/offer-letter.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {
-	KbInputsRenderer,
-	KbBlockquoteMessage,
-	KbButton
-} from '@bloovo/web-core/ui';
+import {KbInputsRenderer, KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const CreateOfferLetterForm = (): ReactNode => {
@@ -41,9 +34,7 @@ const CreateOfferLetterForm = (): ReactNode => {
 					<GridCol span={{sm: 5, md: 3.5}}>
 						<Card shadow="sm" radius="md" px={0}>
 							<Box px="lg" mb="md">
-								<KbInputsRenderer
-									inputSchema={offerLetterNameSchema}
-								/>
+								<KbInputsRenderer inputSchema={offerLetterNameSchema} />
 							</Box>
 							<Divider />
 							<OfferLetterVariablesList />
@@ -56,9 +47,7 @@ const CreateOfferLetterForm = (): ReactNode => {
 							{error?.message && (
 								<Box mt="md">
 									<KbBlockquoteMessage>
-										<Text c={LAYOUT_COLORS.DANGER_COLOR}>
-											{error?.message}
-										</Text>
+										<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 									</KbBlockquoteMessage>
 								</Box>
 							)}
