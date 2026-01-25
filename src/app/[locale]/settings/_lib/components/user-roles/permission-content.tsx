@@ -76,7 +76,7 @@ export const PermissionContent = ({
 										schema={{
 											type: 'checkbox',
 											name: group.groupName,
-											disabled,
+											disabled: isViewMode,
 											options: group.perms.map(({_id, name}) => ({
 												id: _id,
 												value: _id,
