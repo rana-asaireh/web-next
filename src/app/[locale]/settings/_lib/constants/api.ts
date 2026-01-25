@@ -254,9 +254,23 @@ export const QUESTION_BUILDER_API = {
 
 export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
+	GET_ORG_STRUCTURE_BY_ID: (id: string): string => `/org-structures/${id}`,
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
 		`/org-structures/${id}?_restore=${restore}`,
 	CREATE_ORG_STRUCTURE: '/org-structures',
+	UPDATE_ORG_STRUCTURE: (id: string): string => `/org-structures/${id}`,
+	PATCH_ORG_STRUCTURE: (id: string): string => `/org-structures/${id}`,
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
+};
+
+export const ORG_STRUCTURE_UNIT_API_LINKS = {
+	GET_UNITS: (id: string): string => `/org-structures/${id}/units`,
+	GET_CHILDREN: (id: string): string => `/org-structure-units/${id}/children`,
+	GET_UNITS_BY_LEVEL: (levelId: string): string => `/org-structure-units/level/${levelId}`,
+	GET_UNIT_PARENTS: (levelId: string): string => `/org-structure-units/unit-parents/${levelId}`,
+	CREATE_UNIT: '/org-structure-units',
+	UPDATE_UNIT: ({unitId}: {unitId: string}): string => `/org-structure-units/${unitId}`,
+	DELETE_UNIT: ({unitId, restore = false}: {unitId: string; restore?: boolean}): string =>
+		`/org-structure-units/${unitId}?_restore=${restore}`
 };

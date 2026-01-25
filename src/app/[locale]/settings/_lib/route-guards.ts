@@ -58,7 +58,9 @@ import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-s
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
+import {isAllowedToAccessCreateOrganizationStructure} from '@settings/(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
+import {isAllowedToAccessOrganizationUnitsUpdate} from '@settings/(main-layout-with-side-navigation)/org-structure/units/[id]/_guards/guard';
+import {isAllowedToAccessUpdateOrganizationStructure} from '@settings/(main-layout-with-side-navigation)/org-structure/update/[orgId]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -137,5 +139,9 @@ export const SETTINGS_GUARDS: IGuards = {
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessOrganizationStructureSettings({user}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE]: (user: IUserFullData) =>
-		isAllowedToAccessCreateOrganizationStructure({user})
+		isAllowedToAccessCreateOrganizationStructure({user}),
+	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessOrganizationUnitsUpdate({user}),
+	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateOrganizationStructure({user})
 };

@@ -1,9 +1,9 @@
-import {useRouter} from 'next/navigation';
-import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {TranslationValues, useTranslations} from 'next-intl';
 import {downloadFile, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useParams, useRouter} from 'next/navigation';
+import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {TranslationValues, useTranslations} from 'next-intl';
 import {
 	IOrgStructure,
 	IOrgStructureActionsHookReturn,
@@ -17,9 +17,17 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 export const useOrgStructureHeaderButtonsActions = (): IUseOrgStructureActions => {
 	const router = useRouter();
 	const [isDownloadingOrganizationSettingsTemplate, startTransition] = useTransition();
+	const params = useParams();
+	const orgId = params?.id as string | undefined;
 
 	const onClickEdit = (org: IOrgStructure) => {
-		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE.replace('[id]', org._id));
+		router.push(
+			getRouteWithLocale({
+				route: !!orgId
+					? ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE.replace('[id]', org._id)
+					: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE.replace('[id]', org._id)
+			})
+		);
 	};
 
 	const onClickAddButton = () => {

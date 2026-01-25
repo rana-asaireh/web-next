@@ -173,6 +173,13 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
 
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
+	ORG_STRUCTURE_UNITS_UPDATE: '/settings/org-structure/units/[id]',
+	ORG_STRUCTURE_UPDATE: '/settings/org-structure/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -185,11 +192,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
-	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 ];
-
-export const ORG_STRUCTURE_SETTINGS_ROUTES = {
-	ORG_STRUCTURE: '/settings/org-structure',
-	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
-	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
-};

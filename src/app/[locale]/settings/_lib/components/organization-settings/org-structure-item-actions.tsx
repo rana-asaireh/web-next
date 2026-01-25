@@ -12,7 +12,7 @@ import {
 import {useTranslations} from 'next-intl';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 
-const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps): ReactNode => {
+const OrgStructureItemActions = ({org, deleted, withDeleteButton = true}: IOrgStructureItemActionsProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 	const {handleOrgStructureAction, getModalTranslations, requiredPermissions} = useOrgStructureItemActions({org});
 	const {onClickEdit} = useOrgStructureHeaderButtonsActions();
@@ -23,7 +23,7 @@ const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps):
 				requiredPermissions={requiredPermissions}
 				item={{
 					...org,
-					canDeleted: !deleted,
+					canDeleted: !deleted && withDeleteButton,
 					canRestore: deleted
 				}}
 				t={getModalTranslations as ITranslateFunction}

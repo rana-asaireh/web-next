@@ -25,12 +25,15 @@ const OrgStructureForm = (): ReactNode => {
 		nameEnSchema,
 		nameArSchema,
 		logoSchema,
+		logoArSchema,
 		isLoading,
+		orgId,
 		handleLevelsCountChange,
 		setActiveTab,
 		onSubmit
 	} = useOrgStructureSubmission();
 	const englishActiveTab = activeTab === 'EN';
+	const isEditMode = Boolean(orgId);
 
 	return (
 		<Card radius="md" px={0}>
@@ -47,7 +50,11 @@ const OrgStructureForm = (): ReactNode => {
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<Stack gap="lg" px="md">
 							<Box w={{base: '100%', md: '66.25%'}}>
-								<KbInputsRenderer inputSchema={logoSchema} />
+								{englishActiveTab ? (
+									<KbInputsRenderer inputSchema={logoSchema} key="logo" />
+								) : (
+									<KbInputsRenderer inputSchema={logoArSchema} key="logo_ar" />
+								)}
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
@@ -68,7 +75,7 @@ const OrgStructureForm = (): ReactNode => {
 											render={({field}) => (
 												<KbCounter
 													{...field}
-													value={field.value ?? 1}
+													value={field.value ?? 0}
 													min={1}
 													onIncrement={() => handleLevelsCountChange({type: 'increment'})}
 													onDecrement={() => handleLevelsCountChange({type: 'decrement'})}
@@ -85,7 +92,9 @@ const OrgStructureForm = (): ReactNode => {
 
 							<KbProtected
 								requiredPermissions={
-									SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
+									isEditMode
+										? SETTINGS_ORGANIZATIONS_PERMISSIONS.canUpdateOrganization().requiredPermissions
+										: SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
 								}
 							>
 								<Flex justify="flex-end" p="md">
@@ -93,7 +102,7 @@ const OrgStructureForm = (): ReactNode => {
 										<KbButton
 											schema={{
 												type: 'submit',
-												label: t('create'),
+												label: isEditMode ? t('update') : t('create'),
 												loading: isLoading
 											}}
 										/>

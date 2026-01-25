@@ -72,18 +72,33 @@ export const useOrganizationSettingsImport = ({
 			if (!row || row.length === 0) continue;
 
 			const rowItems: IOrgImportUnit[] = [];
-			let rowHasData = false;
+			let lastIndexWithData = -1;
 
+			// Find the last index that has data to determine how many levels to include
 			for (let rowCell = 0; rowCell < levels.length; rowCell++) {
 				const unitData = extractUnitData({row, index: rowCell});
-
 				if (unitData) {
-					rowHasData = true;
-					rowItems.push(unitData);
+					lastIndexWithData = rowCell;
 				}
 			}
 
-			if (rowHasData) {
+			// If any data was found, fill rowItems up to lastIndexWithData
+			if (lastIndexWithData !== -1) {
+				for (let rowCell = 0; rowCell <= lastIndexWithData; rowCell++) {
+					const unitData = extractUnitData({row, index: rowCell});
+					if (unitData) {
+						rowItems.push(unitData);
+					} else {
+						// Fill intermediate empty levels with empty strings
+						rowItems.push({
+							name: '',
+							translation: {
+								EN: '',
+								AR: ''
+							}
+						});
+					}
+				}
 				rows.push(rowItems);
 			}
 		}
