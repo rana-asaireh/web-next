@@ -264,6 +264,28 @@
 				}
 			}
 		},
+        {
+            "key": "exportable_fields",
+            "translations": {
+                "AR": {
+                    "name": "الحقول القابلة للتصدير"
+                },
+                "EN": {
+                    "name": "Exportable Fields"
+                }
+            }
+		},
+		{
+			"key": "face_to_face_interview",
+			"translations": {
+				"AR": {
+					"name": "أسئلة المقابلة الوجاهية"
+				},
+				"EN": {
+					"name": "Face to Face Interview Questions"
+				}
+			}
+        },
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -778,6 +800,28 @@
 				},
 				"EN": {
 					"name": "Job Post Extra Fields"
+				}
+			}
+		},
+		{
+			"key": "survey_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ الاستبيانات"
+				},
+				"EN": {
+					"name": "Survey Builder"
+				}
+			}
+		},
+		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "قائمة المستخدمين"
+				},
+				"EN": {
+					"name": "Users List"
 				}
 			}
 		}
