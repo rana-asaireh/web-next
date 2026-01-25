@@ -25,7 +25,6 @@ export const StagesTemplateList = (): React.ReactElement => {
 			contentLoading={<StagesSkeleton />}
 			numberOfRightActions={1}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'query'],
 				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates]
 			}}
 			searchCustomConfigs={{
