@@ -39,7 +39,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
 			isVisible:
-				delegation_feature ||
+				!!delegation_feature &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
 					userPermissions: user.permissions || []
