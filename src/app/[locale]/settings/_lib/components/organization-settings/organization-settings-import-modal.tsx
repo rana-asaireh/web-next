@@ -3,7 +3,7 @@
 import React, {Dispatch, SetStateAction} from 'react';
 import {useTranslations} from 'next-intl';
 import {KbBlockquoteMessage, KbInputsRenderer, TypeModal} from '@bloovo/web-core/ui';
-import {Box, SimpleGrid, Text} from '@mantine/core';
+import {Box, SimpleGrid, Stack, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getImportOrgStructureSchema} from '@settings/_lib/utils/org-structure/org-structure-schema';
@@ -45,9 +45,11 @@ export const OrganizationSettingsImportModal = ({
 			opened={opened}
 		>
 			<FormProvider {...methods}>
-				<SimpleGrid cols={1}>
-					{inputSchema?.map((schema) => <KbInputsRenderer key={schema.name} inputSchema={schema} />)}
-				</SimpleGrid>
+				<Stack mb="md">
+					<SimpleGrid cols={1}>
+						{inputSchema?.map((schema) => <KbInputsRenderer key={schema.name} inputSchema={schema} />)}
+					</SimpleGrid>
+				</Stack>
 			</FormProvider>
 			{error && (
 				<Box mt="lg">

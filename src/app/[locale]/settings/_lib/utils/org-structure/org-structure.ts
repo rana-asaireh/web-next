@@ -19,6 +19,61 @@ export const formatOrgStructureLevels = ({
 	);
 };
 
+const LANG_SUFFIX_REGEX = /(_en|_ar| en| ar|إنجليزي|عربي|\(\s*(EN|AR)\s*\))$/i;
+
+/**
+ * Removes language suffix from a header string to get the base level name.
+ *
+ * @param header - The header string to clean.
+ * @returns The cleaned base name without language suffix.
+ */
+export const cleanHeaderName = ({header}: {header: string | number}): string => {
+	return header.toString().replace(LANG_SUFFIX_REGEX, '').trim();
+};
+
+/**
+ * Validates that the header array has proper paired structure.
+ *
+ * Rules:
+ * - Headers must come in pairs (even total count)
+ * - Each pair must have the same base name (only language suffix differs)
+ *
+ * @param headers - An array of header strings from the imported data.
+ * @returns An object with isValid flag and optional error message with the mismatched pair index.
+ */
+export const validateHeaders = ({
+	headers
+}: {
+	headers: (string | number)[];
+}): {isValid: boolean; errorIndex?: number; expectedName?: string; actualName?: string} => {
+	if (headers.length % 2 !== 0) {
+		return {isValid: false, errorIndex: headers.length - 1};
+	}
+
+	for (let i = 0; i < headers.length; i += 2) {
+		const enHeader = headers[i];
+		const arHeader = headers[i + 1];
+
+		if (!enHeader || !arHeader) {
+			return {isValid: false, errorIndex: i};
+		}
+
+		const enBaseName = cleanHeaderName({header: enHeader});
+		const arBaseName = cleanHeaderName({header: arHeader});
+
+		if (enBaseName.toLowerCase() !== arBaseName.toLowerCase()) {
+			return {
+				isValid: false,
+				errorIndex: i,
+				expectedName: enBaseName,
+				actualName: arBaseName
+			};
+		}
+	}
+
+	return {isValid: true};
+};
+
 /**
  * Extracts organization structure levels from a list of headers.
  *
@@ -30,12 +85,10 @@ export const formatOrgStructureLevels = ({
  * @returns An array of cleaned level names extracted from the headers.
  */
 export const extractHeaders = ({headers}: {headers: (string | number)[]}): string[] => {
-	const LANG_SUFFIX_REGEX = /(_en|_ar| en| ar|إنجليزي|عربي|\(\s*(EN|AR)\s*\))$/i;
-
 	return headers
 		.filter((_, i) => i % 2 === 0) // Take every other header (EN columns)
 		.filter(Boolean)
-		.map((header) => header.toString().replace(LANG_SUFFIX_REGEX, '').trim());
+		.map((header) => cleanHeaderName({header}));
 };
 
 /**
@@ -61,7 +114,7 @@ export const extractUnitData = ({
 
 	if (en || ar) {
 		return {
-			name: (en || ar || '').toString(),
+			name: (en || '').toString(),
 			translation: {
 				EN: (en || '').toString(),
 				AR: (ar || '').toString()

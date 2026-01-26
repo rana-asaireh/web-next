@@ -1543,6 +1543,8 @@
 		"org_name_ar": "الاسم بالعربية",
 		"import": "استيراد",
 		"enter": "أدخل الاسم",
-		"imported_file_is_empty": "الملف المستورد فارغ"
+		"imported_file_is_empty": "الملف المستورد فارغ",
+		"header_mismatch_error": "عدم تطابق العنوان: المتوقع '{expected}' ولكن وجد '{actual}'. يجب أن يكون لكل زوج من الأعمدة نفس الاسم الأساسي (مثل 'Division_en', 'Division_ar')",
+		"invalid_header_format": "تنسيق العنوان غير صالح. يجب أن تأتي العناوين في أزواج بأسماء متطابقة (مثل 'Level1_en', 'Level1_ar')"
 	}
 }

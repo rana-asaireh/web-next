@@ -14,7 +14,7 @@ import {
 import {useError} from '@bloovo/web-core/hooks';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
-import {extractHeaders, extractUnitData} from '@settings/_lib/utils/org-structure/org-structure';
+import {extractHeaders, extractUnitData, validateHeaders} from '@settings/_lib/utils/org-structure/org-structure';
 
 export const useOrganizationSettingsImport = ({
 	setOpened
@@ -68,6 +68,22 @@ export const useOrganizationSettingsImport = ({
 		}
 
 		const headers = data[0] as (string | number)[];
+
+		// Validate that paired columns have matching base names
+		const headerValidation = validateHeaders({headers});
+		if (!headerValidation.isValid) {
+			const errorMessage =
+				headerValidation.expectedName && headerValidation.actualName
+					? t('header_mismatch_error', {
+							expected: headerValidation.expectedName,
+							actual: headerValidation.actualName
+						})
+					: t('invalid_header_format');
+			setErrors(new Error(errorMessage));
+
+			return null;
+		}
+
 		const levels = extractHeaders({headers});
 		const rows: (string[] | IOrgImportUnit[])[] = [levels];
 
