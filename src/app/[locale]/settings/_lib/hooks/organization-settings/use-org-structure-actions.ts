@@ -20,13 +20,13 @@ import {
 	IOrgStructure,
 	IOrgStructureFormData,
 	IOrgStructurePayload,
-	IUseOrgStructureSubmission
+	IUseOrgStructureActionsReturn
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
 
-export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureSubmission => {
+export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();

@@ -3,6 +3,7 @@ import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations, IKbTab} f
 import {TranslationValues} from 'next-intl';
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
+import {OrgStructureActionType} from './org-structure.type';
 
 export interface IOrganizationItemProps {
 	organization?: IOrgStructure;
@@ -95,7 +96,7 @@ export interface IOrgStructurePayload {
 	translations: ITranslations;
 }
 
-export interface IUseOrgStructureSubmission {
+export interface IUseOrgStructureActionsReturn {
 	t: ITranslateFunction;
 	methods: UseFormReturn<IOrgStructureFormData>;
 	levelsCount: number;
@@ -119,6 +120,6 @@ export interface IUseOrgStructureSubmission {
 		edit: string[];
 		deleteRestore: string[];
 	};
-	handleOrgStructureAction: ({actionType}: {actionType: 'delete' | 'restore'}) => Promise<void>;
+	handleOrgStructureAction: ({actionType}: {actionType: OrgStructureActionType}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
