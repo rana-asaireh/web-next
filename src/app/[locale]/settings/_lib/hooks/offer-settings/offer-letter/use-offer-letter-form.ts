@@ -80,7 +80,7 @@ export const useOfferLetterForm = ({id}: {id?: string}): IOffersLetterFormReturn
 			const payload: IOfferLetterPayload = {
 				name,
 				content,
-				salary_scale_units: unitsArray
+				...(unitsArray?.length > 0 ? {salary_scale_units: unitsArray} : undefined)
 			};
 
 			const actions = routingDocumentActions({id});
