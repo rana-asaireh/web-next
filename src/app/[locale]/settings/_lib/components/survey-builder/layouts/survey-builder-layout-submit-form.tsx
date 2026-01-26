@@ -3,7 +3,7 @@
 import React, {useEffect} from 'react';
 import {Box, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
-import {FormProvider} from 'react-hook-form';
+import {FormProvider, useWatch} from 'react-hook-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {KbBlockquoteMessage, KbButton, KbCopy, KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -31,6 +31,11 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 	const [isPreviewOpen, {open: openPreview, close: closePreview}] = useDisclosure(false);
 	const methods = useZodForm<ISurveyBuilderLayoutForm>({
 		inputSchema
+	});
+
+	const watchedContent = useWatch({
+		control: methods.control,
+		name: 'content'
 	});
 
 	const backRoute = SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST;
@@ -109,11 +114,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 				)}
 			</KbListPrimaryCard>
 
-			<SurveyBuilderLayoutPreviewModal
-				opened={isPreviewOpen}
-				onClose={closePreview}
-				content={methods.getValues('content')}
-			/>
+			<SurveyBuilderLayoutPreviewModal opened={isPreviewOpen} onClose={closePreview} content={watchedContent} />
 		</Flex>
 	);
 };
