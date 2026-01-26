@@ -1,0 +1,24 @@
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
+
+/**
+ * Checks if the user is allowed to access routing docs based on path and user details.
+ * @param {object} params - The parameters including path and user.
+ * @returns {boolean} - Returns true if the user is allowed to access routing docs.
+ */
+
+export const isAllowedToAccessRoutingDocsCreate = ({
+	user,
+	websiteSettings
+}: {
+	user: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): boolean => {
+	const {isVisible} = SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocs({
+		user,
+		websiteSettings
+	});
+
+	return !!isVisible;
+};

@@ -2,6 +2,9 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -29,10 +32,21 @@ export const JOB_TEMPLATE_SETTINGS_ROUTES = {
 };
 
 export const USERS_SETTINGS_ROUTES = {
+	ADMIN_SETTINGS: ({
+		user,
+		websiteSettings,
+		t
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+		t: ITranslateFunction;
+	}): string => {
+		return getDefaultSettingsPage(t, user!, websiteSettings) || '';
+	},
 	USER_ROLES: '/admin/roles',
-	USERS_LIST: '/admin/users/list',
+	USERS_LIST: '/settings/users/list',
 	USERS: '/admin/users',
-	GRANTED_USERS: '/admin/users/granted-users',
+	GRANTED_USERS: '/settings/users/granted-users',
 	USERS_GROUP: '/settings/users/users-group',
 	USER_ROLES_UPDATE: '/admin/roles/update',
 	USER_ROLES_CREATE: '/admin/roles/create'
@@ -99,7 +113,9 @@ export const JOBSEEKER_SETTINGS_ROUTES = {
 
 export const OFFER_SETTINGS_ROUTES = {
 	OFFER_LETTER: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/offer-letter`,
-	ROUTING_DOCS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/routing-docs`,
+	ROUTING_DOCS_LIST: `/settings/offer-settings/routing-docs`,
+	ROUTING_DOCS_CREATE: `/settings/offer-settings/routing-docs/create`,
+	ROUTING_DOCS_UPDATE: `/settings/offer-settings/routing-docs/update/[routingDocId]`,
 	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition`,
 	OFFER_REQUISITION_TYPE: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition/[structureType]`,
 	SALARY_SCALE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale`,
@@ -144,7 +160,17 @@ export const VISA_MANAGEMENT_SETTINGS_ROUTES = {
 	CREATE_VISA: `/settings/visa-management/create`,
 	UPDATE_VISA: `/settings/visa-management/update/[id]`
 };
+export const INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES = {
+	LIST: '/settings/interview-settings/face-to-face-interview',
+	CREATE: '/settings/interview-settings/face-to-face-interview/create',
+	UPDATE: '/settings/interview-settings/face-to-face-interview/update/[id]'
+};
 
+export const INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES = {
+	CREATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/create',
+	UPDATE_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields/update/[id]',
+	LIST_INTERVIEW_EXTRA_FIELDS: '/settings/interview-settings/customizing-interview-fields'
+};
 export const JOB_VACANCY_REQUISITION_ROUTES = {
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_APPROVERS: '/settings/job-vacancy-requisition/[structureType]'
@@ -171,6 +197,15 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
+export const SETTINGS_SURVEY_BUILDER_ROUTES = {
+	LIST: '/settings/survey-builder/list',
+	CREATE: '/settings/survey-builder/list/create',
+	UPDATE: '/settings/survey-builder/list/update/[id]',
+	LAYOUT_LIST: '/settings/survey-builder/layout',
+	LAYOUT_CREATE: '/settings/survey-builder/layout/create',
+	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
+	THEME_LIST: '/settings/survey-builder/theme'
+};
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -179,9 +214,14 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE,
+	SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS,
+	SETTINGS_ROUTES.USER_ROLES_VIEW,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
-	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 ];

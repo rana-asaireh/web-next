@@ -1,15 +1,13 @@
 'use client';
 
-import React, {ReactNode, useEffect} from 'react';
+import {ReactNode, useEffect} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
-import {isErrorExceptionApiPath} from '@errors/_lib/utils/general';
 import {
 	handleBlobErrorResponse,
 	handleSessionError,
-	handleUnauthorizedResponse,
-	redirectToErrorPage
+	handleUnauthorizedResponse
 } from '@core-adapter/_lib/utils/fetch-adapters';
-import {isClient, setGlobalErrorHandler, showDangerToast} from '@bloovo/web-core/utils';
+import {setGlobalErrorHandler, showDangerToast} from '@bloovo/web-core/utils';
 import {Errors, HttpResponseStatus} from '@bloovo/web-core/models';
 import {IErrorDataResponse, IGlobalErrorHandlerParams} from '@core-adapter/_lib/model/fetch.interface';
 import {convertApiErrorToInputError} from '@errors/_lib/utils/general';
@@ -30,7 +28,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 		let isHandlingSessionError = false;
 
 		setGlobalErrorHandler(
-			async ({fetchUrl, fetchOptions, errorData, apiPrefix, url}: IGlobalErrorHandlerParams): Promise<never> => {
+			async ({fetchUrl, fetchOptions, errorData, apiPrefix}: IGlobalErrorHandlerParams): Promise<never> => {
 				const {status, status_code, message: errMessage} = (errorData as IErrorDataResponse) || {};
 				const statusCode = status_code || status;
 				const message = errMessage || t('api_error');
@@ -71,30 +69,18 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					return Promise.reject(errorData);
 				}
-				// 5. Handle 404 not found
-				else if (
-					statusCode === HttpResponseStatus.NOT_FOUND &&
-					isClient &&
-					!isErrorExceptionApiPath({pathname: url})
-				) {
-					redirectToErrorPage();
-
-					return Promise.reject(errorData);
-				}
-				// 6. Handle structured validation errors
+				// 5. Handle structured validation errors
 				else if (statusCode === HttpResponseStatus.INPUT_VALIDATION_ERROR) {
 					const {errors} = convertApiErrorToInputError(errorData as IFieldError) as Errors;
 
 					return Promise.reject(new Errors({errors}));
 				}
-				// 7. General fallback API error
+				// 6. General fallback API error
 				else if (
 					statusCode &&
-					![
-						HttpResponseStatus.INPUT_VALIDATION_ERROR,
-						HttpResponseStatus.NOT_FOUND,
-						HttpResponseStatus.NOT_AUTHORIZED
-					].includes(statusCode) &&
+					![HttpResponseStatus.INPUT_VALIDATION_ERROR, HttpResponseStatus.NOT_AUTHORIZED].includes(
+						statusCode
+					) &&
 					!isGeneralError
 				) {
 					showDangerToast({message: message as string});

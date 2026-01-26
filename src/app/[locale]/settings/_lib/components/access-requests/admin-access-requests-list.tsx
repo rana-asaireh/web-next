@@ -47,7 +47,6 @@ export const AdminAccessRequestsList: FC = () => {
 					</Box>
 				}
 				searchResetConfig={{
-					keepQueryParams: ['status', 'term'],
 					keysToRevalidate: [ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST]
 				}}
 			>

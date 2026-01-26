@@ -31,13 +31,10 @@ export const useUserDelegation = (): {
 	const delegateUser = async ({userId}: {userId?: string}) => {
 		if (!userLightData) return;
 
-		const apiResponse = await kbFetch<IUserApiResponse>(
-			CURRENT_USER_APIS.DELEGATE_USER,
-			{
-				method: 'POST',
-				payload: {delegation_user: userId}
-			}
-		);
+		const apiResponse = await kbFetch<IUserApiResponse>(CURRENT_USER_APIS.DELEGATE_USER, {
+			method: 'POST',
+			payload: {delegation_user: userId}
+		});
 
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
