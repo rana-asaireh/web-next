@@ -95,7 +95,8 @@
 		"active": "Active",
 		"deleted": "Deleted",
 		"close": "Close",
-		"confirm": "Confirm"
+		"confirm": "Confirm",
+      "preview": "Preview"
 	},
 	"filter": {
 		"search": "Search",
@@ -106,6 +107,12 @@
 		"date_from": "Date from",
 		"date_to": "Date to",
 		"action_type": "Action Type",
+		"role": "Role",
+		"organization_structure": "Organization Structure",
+		"category": "Category",
+		"accordion_role": "Role",
+		"accordion_organization_structure": "Organization Structure",
+		"accordion_status": "Status",
       "salary_range": "Salary Range"
 
     },
@@ -153,6 +160,7 @@
 		"certificates": "Certificates",
 		"age_groups": "Age Groups",
 		"rejection_reasons": "Rejection Reasons",
+		"cancellation_reasons": "Cancellation Reasons",
 		"hospitals": "Hospitals",
 		"contract_types": "Contract Types",
 		"contract_periods": "Contract Periods",
@@ -182,6 +190,7 @@
 		"interview_fields": "Customizing Interview Fields ",
 		"face_to_face_interview": "Face to Face Interview Questions ",
 		"extra_fields_menu_item": "Job Post Extra Fields ",
+		"interview_extra_fields_menu_item": "Interview Extra Fields",
 		"job_vacancy": "Job Vacancy Requisition",
 		"alert_templates": "Alert Templates",
 		"job_templates": "Job Templates",

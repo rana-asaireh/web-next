@@ -63,7 +63,8 @@ export const handleSessionError = async ({
 }): Promise<void> => {
 	setSessionStorage({
 		name: 'routeToRedirect',
-		value: `${pathname}${window.location.search}`
+		value: `${pathname}${window.location.search}`,
+		withStringify: false
 	});
 
 	await clearLoggedInUserData();

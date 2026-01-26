@@ -15,7 +15,7 @@ RUN npm install && rm ~/.npmrc
 COPY . ./
 RUN npm run build 
 
-FROM node:18.20.2-slim AS Production
+FROM node:20.15.1-slim AS Production
 
 RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list
 RUN apt-get update &&\
