@@ -15,7 +15,7 @@
     "sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
   },
   "dependencies": {
-    "@bloovo/web-core": "file:../web-core/bloovo-web-core-6.1.0.tgz",
+    "@bloovo/web-core": "6.3.0",
     "@mantine/carousel": "8.3.10",
     "@mantine/charts": "8.3.10",
     "@mantine/core": "8.3.10",
@@ -36,7 +36,7 @@
     "dayjs": "1.11.11",
     "embla-carousel-autoplay": "8.5.1",
     "embla-carousel-react": "8.5.1",
-    "exceljs": "^4.4.0",
+    "exceljs": "4.4.0",
     "google-libphonenumber": "3.2.35",
     "html-react-parser": "5.2.0",
     "merge-stream": "2.0.0",

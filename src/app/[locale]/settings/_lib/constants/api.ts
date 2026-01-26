@@ -202,7 +202,21 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
+export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/face-to-face-interview',
+	GET_ALL: '/extra-fields/face-to-face-interview',
+	GET_BY_ID: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
+};
 
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/interview-form/${id}?_restore=${restore}`
+};
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
@@ -247,6 +261,14 @@ export const SALARY_SCALE_API_LINKS = {
 };
 
 export const OFFER_API_LINKS = {
+	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
+	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
+	ROUTING_DOCS_CREATE: '/routing-docs',
+	ROUTING_DOCS_UPDATE: ({id}: {id?: string}): string => `/routing-docs/${id}`,
+	DELETE_ROUTING_DOC: ({docId, deleted}: {docId: string; deleted?: boolean}): string =>
+		`/routing-docs/${docId}?_restore=${deleted}`,
+	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
+	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
 
@@ -263,4 +285,22 @@ export const QUESTION_BUILDER_API = {
 	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
+};
+
+export const SURVEY_BUILDER_API_LINKS = {
+	GET_ALL_SURVEYS: '/survey',
+	CREATE_SURVEY: '/survey',
+	GET_SURVEY_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/survey-layout/active-layout',
+	GET_SURVEY_BY_ID: (id: string): string => `/survey/${id}`,
+	UPDATE_SURVEY: (id: string): string => `/survey/${id}`,
+	DELETE_SURVEY: (id: string, restore = false): string => `/survey/${id}?_restore=${restore}`,
+	GET_ALL_LAYOUTS: '/survey-layout',
+	GET_LAYOUT_BY_ID: (id: string): string => `/survey-layout/${id}`,
+	CREATE_LAYOUT: '/survey-layout',
+	UPDATE_LAYOUT: (id: string): string => `/survey-layout/${id}`,
+	DELETE_LAYOUT: (id: string, restore = false): string => `/survey-layout/${id}?_restore=${restore}`,
+	GET_ALL_THEMES: '/survey-theme',
+	GET_ACTIVE_THEME: '/survey-theme/active',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
 };

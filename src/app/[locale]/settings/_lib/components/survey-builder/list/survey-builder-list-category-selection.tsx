@@ -1,0 +1,40 @@
+import {Box, Divider, Stack} from '@mantine/core';
+import React from 'react';
+import {useTranslations} from 'next-intl';
+import {KbInputsRenderer, KbButton, KbCheckboxCardWrapper} from '@bloovo/web-core/ui';
+import {IconPlus} from '@tabler/icons-react';
+import {useDisclosure} from '@mantine/hooks';
+import {SurveyBuilderListAddCategoryModal} from './survey-builder-list-add-category-modal';
+import {ISurveyBuilderCategorySectionProps} from '@settings/_lib/models/survey-builder.interface';
+
+export const SurveyBuilderListCategorySelection: React.FC<ISurveyBuilderCategorySectionProps> = ({
+	categorySelectionSchema,
+	addCategory,
+	onCategoryChange
+}) => {
+	const [opened, {open, close}] = useDisclosure(false);
+	const t = useTranslations('survey_builder');
+
+	return (
+		<>
+			<Stack>
+				<KbCheckboxCardWrapper>
+					<KbInputsRenderer inputSchema={categorySelectionSchema} onInputChange={onCategoryChange} />
+				</KbCheckboxCardWrapper>
+				<Divider my="sm" />
+				<Box maw="auto" w={{base: '100%', md: 'fit-content'}}>
+					<KbButton
+						schema={{
+							label: t('add_new_category'),
+							variant: 'light',
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
+						}}
+						onClick={open}
+					/>
+				</Box>
+			</Stack>
+			<SurveyBuilderListAddCategoryModal opened={opened} onClose={close} onAddCategory={addCategory} />
+		</>
+	);
+};
