@@ -31,7 +31,8 @@ export const useSalaryScaleUnitForm = ({
 		translations: {
 			AR: {name: ''},
 			EN: {name: ''}
-		}
+		},
+		name: ''
 	};
 
 	const inputSchemas = useMemo(
@@ -52,13 +53,14 @@ export const useSalaryScaleUnitForm = ({
 	};
 	const setSelectedUnitFormValues = () => {
 		if (selectedUnit) {
-			const {level, translations, approvers} = selectedUnit;
+			const {level, translations, approvers, name} = selectedUnit;
 			handleSelectedParentUnit({selectedLevel: level});
 			methods.reset({
 				level,
 				translations,
 				approvers: approvers?.map((approver) => approver._id) || [],
-				parent: selectedUnit.parent
+				parent: selectedUnit.parent,
+				name
 			});
 		} else {
 			methods.reset(defaultValues);

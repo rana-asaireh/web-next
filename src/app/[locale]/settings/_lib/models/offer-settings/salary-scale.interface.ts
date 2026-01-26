@@ -90,6 +90,7 @@ export interface ISalaryScaleUnitFormValues {
 	translations: Record<string, {name: string}>;
 	approvers?: string[];
 	parent?: string;
+	name: string;
 }
 
 export interface ISalaryScaleUnitSubmitPayload {

@@ -49,7 +49,10 @@ export const useSalaryScaleUnitsActions = ({
 
 		return {
 			...data,
-			name: data.translations.EN.name,
+			translations: {
+				EN: {name: data.name},
+				AR: {name: data.translations.AR.name}
+			},
 			...(parent ? {parent} : {parent: undefined}),
 			...(approvers?.length && {approvers})
 		};
