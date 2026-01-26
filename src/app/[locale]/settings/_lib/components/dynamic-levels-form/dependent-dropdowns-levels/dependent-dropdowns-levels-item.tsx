@@ -1,8 +1,8 @@
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
-import React from 'react';
 import {useFormContext} from 'react-hook-form';
+import React from 'react';
 
-export const SalaryScaleLevelsItem = ({
+export const DependentDropdownsLevelsItem = ({
 	schema,
 	previousSchema,
 	index,

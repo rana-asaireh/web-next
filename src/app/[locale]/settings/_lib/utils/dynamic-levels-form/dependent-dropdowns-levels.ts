@@ -1,8 +1,11 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {
+	IDependentDropdownsItem,
+	IDependentDropdownsUnit
+} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
-import {ISalaryScaleItem, ISalaryScaleUnit} from '@settings/_lib/models/offer-settings/salary-scale.interface';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 
 const mapUnitToOption = ({name, _id}: {name: string; _id: string}): IKbOption => ({
 	label: name,
@@ -11,9 +14,9 @@ const mapUnitToOption = ({name, _id}: {name: string; _id: string}): IKbOption =>
 });
 
 const filterUnitsByParent = (
-	units: ISalaryScaleUnit[],
+	units: IDependentDropdownsUnit[],
 	previousValues: (string | null | undefined)[]
-): ISalaryScaleUnit[] => {
+): IDependentDropdownsUnit[] => {
 	// First level has no parent filter - show all units
 	if (previousValues.length === 0) return units;
 
@@ -36,7 +39,7 @@ export const getLevelsFormSchema = ({
 	previousValues
 }: {
 	t: ITranslateFunction;
-	salaryScaleData?: ISalaryScaleItem[];
+	salaryScaleData?: IDependentDropdownsItem[];
 	previousValues?: (string | null | undefined)[];
 }): InputSchema[] => {
 	if (!salaryScaleData?.length) return [];
