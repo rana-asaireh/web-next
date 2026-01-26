@@ -1,25 +1,17 @@
 import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {useFormContext} from 'react-hook-form';
 import React from 'react';
+import {useDependentDropdownsLevels} from '@settings/_lib/hooks/dynamic-levels-form/dependent-dropdowns-levels/use-dependent-dropdowns-levels';
 
 export const DependentDropdownsLevelsItem = ({
 	itemSchema,
 	previousSchemaName,
-	index,
-	resetDependentFields
+	index
 }: {
 	itemSchema: InputSchema;
-	previousSchemaName: string | null;
+	previousSchemaName?: string | null;
 	index: number;
-	resetDependentFields: ({index}: {index: number}) => void;
 }): React.ReactElement => {
-	const {getValues} = useFormContext();
-	const isFieldDisabled = () => {
-		if (!previousSchemaName) return false;
-		const value = getValues(previousSchemaName);
-
-		return !value;
-	};
+	const {resetDependentFields, isFieldDisabled} = useDependentDropdownsLevels({previousSchemaName});
 
 	return (
 		<KbInputsRenderer
