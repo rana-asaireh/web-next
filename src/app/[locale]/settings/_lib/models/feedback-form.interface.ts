@@ -29,7 +29,7 @@ export interface IFeedbackFormCategoriesProps {
 	categories: ISurveyCategoryWithCriteria[];
 	markingCriteria: IMarkingCriteria[];
 	isPreviewMode?: boolean;
-	canShowScore?: boolean;
+	isScoreShown?: boolean;
 }
 
 export interface IFeedBackFormProps extends IFeedbackFormCategoriesProps {
@@ -44,7 +44,7 @@ export interface IFeedBackCriteriaProps {
 	displayName: string;
 	options: IKbOption[];
 	isPreviewMode?: boolean;
-	canShowScore?: boolean;
+	isScoreShown?: boolean;
 	weight?: number;
 }
 

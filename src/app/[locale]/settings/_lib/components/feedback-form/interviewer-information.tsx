@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Grid, GridCol, Text} from '@mantine/core';
+import {Box, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IInterviewerInformationProps} from '@settings/_lib/models/feedback-form.interface';
@@ -19,9 +19,9 @@ export const InterviewerInformation: React.FC<IInterviewerInformationProps> = ({
 			</Text>
 			<Grid gutter="md">
 				{schema.map((item) => (
-					<GridCol key={item.name} span={item.columnsSpan}>
+					<Grid.Col key={item.name} span={item.columnsSpan}>
 						<KbInputsRenderer inputSchema={item} />
-					</GridCol>
+					</Grid.Col>
 				))}
 			</Grid>
 		</Box>

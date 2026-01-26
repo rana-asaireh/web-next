@@ -1,6 +1,9 @@
-import {IEvaluationFormMarkingCriteria, IEvaluationFormRecommendationOption} from '../models/evaluation-form.interface';
-import {ISurveyCategoryWithCriteria} from '../models/feedback-form.interface';
-import {CRITERIA_QUESTION_TYPES} from './feedback-form.constant';
+import {
+	IEvaluationFormMarkingCriteria,
+	IEvaluationFormRecommendationOption
+} from '@settings/_lib/models/evaluation-form.interface';
+import {CRITERIA_QUESTION_TYPES} from '@settings/_lib/constants/feedback-form.constant';
+import {ISurveyCategoryWithCriteria} from '@settings/_lib/models/feedback-form.interface';
 
 export const EVALUATION_FORM_VARIABLES = [
 	'${logo}',

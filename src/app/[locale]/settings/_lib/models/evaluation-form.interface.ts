@@ -2,7 +2,6 @@ import {IElasticResponse, IKbListCardItem, IKbModalSchema, InputSchema, ITransla
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {RefObject} from 'react';
 import {Errors} from '@bloovo/web-core/models';
 
 export interface IEvaluationFormPreviewModalProps {
@@ -282,28 +281,11 @@ export interface IEvaluationFormListFormProps {
 	categories: IEvaluationFormCategory[];
 }
 
-export interface IEvaluationFormListPreviewModalProps {
-	opened: boolean;
-	onClose: () => void;
-	categories: IEvaluationFormCategoryWithCriteria[];
-	markingCriteria: IEvaluationFormMarkingCriteria[];
-	recommendationOptions: IEvaluationFormRecommendationOption[];
-	evaluationFormName: string;
-	layoutContent?: string;
-	onPrint: () => void;
-	contentRef: RefObject<HTMLDivElement | null>;
-}
-
 export interface IEvaluationFormListPreviewProps {
 	categories: IEvaluationFormCategoryWithCriteria[];
 	markingCriteria: IEvaluationFormMarkingCriteria[];
 	recommendationOptions: IEvaluationFormRecommendationOption[];
 	evaluationFormName: string;
-}
-
-export interface IEvaluationFormListPreviewWithLayoutProps extends IEvaluationFormListPreviewProps {
-	layoutContent: string;
-	contentRef: RefObject<HTMLDivElement | null>;
 }
 
 export interface IEvaluationFormLayoutFormReturn {
