@@ -56,7 +56,6 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 					totalDocs={totalDocs}
 					headerSecondaryChildren={<SalaryScaleUnitsHeaderActions />}
 					searchResetConfig={{
-						keepQueryParams: ['status', 'name'],
 						keysToRevalidate: revalidateDataURL
 					}}
 					searchCustomConfigs={{customSearchKey: 'name'}}
