@@ -52,7 +52,7 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 
 	/**
 	 * If operation is EXPORT, download the file; otherwise open the modal and
-	 * allow fetching detailed change data.
+	 * allow fetching detailed change data only if changes are not already present.
 	 */
 	const handleViewChanges = useCallback((auditLog: IAuditLog) => {
 		if (auditLog.operation === AUDIT_ACTION_TYPE.EXPORT) {
@@ -64,18 +64,28 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 		}
 	}, []);
 
-	// Fetch audit log with changes when modal opens (except for EXPORT operations)
-	const shouldFetch = opened && selectedAuditLog && selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT;
-	const url = shouldFetch ? `${AUDIT_LOG_API_LINKS.GET_AUDIT_LOG_BY_ID(selectedAuditLog._id)}` : '';
+	// Fetch audit log with changes when modal opens, but only if changes are not already present
+	const shouldFetch =
+		opened &&
+		selectedAuditLog &&
+		selectedAuditLog.operation !== AUDIT_ACTION_TYPE.EXPORT &&
+		!selectedAuditLog.changes;
+
+	const url = shouldFetch ? AUDIT_LOG_API_LINKS.GET_AUDIT_LOG_BY_ID(selectedAuditLog._id) : '';
 
 	const {data: auditLogWithChanges, isLoading} = useKbFetch<IAuditLog>({
 		url,
-		shouldHitApi: shouldFetch || false
+		shouldHitApi: !!shouldFetch
 	});
 
-	// For EXPORT operations, use the original audit log data
-	const finalAuditLog =
-		selectedAuditLog?.operation === AUDIT_ACTION_TYPE.EXPORT ? selectedAuditLog : auditLogWithChanges;
+	// Use the original audit log if changes already exist, otherwise use fetched data
+	const getFinalAuditLog = (): IAuditLog | null => {
+		if (!selectedAuditLog) return null;
+		if (selectedAuditLog.operation === AUDIT_ACTION_TYPE.EXPORT) return selectedAuditLog;
+		if (selectedAuditLog.changes) return selectedAuditLog;
+
+		return auditLogWithChanges || null;
+	};
 
 	return {
 		selectedAuditLog,
@@ -84,7 +94,7 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 		openModal,
 		setOpened: open,
 		closeModal,
-		auditLogWithChanges: finalAuditLog || null,
+		auditLogWithChanges: getFinalAuditLog(),
 		handleViewChanges
 	};
 };
