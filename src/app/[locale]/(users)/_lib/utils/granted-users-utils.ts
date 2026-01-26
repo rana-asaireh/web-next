@@ -18,17 +18,17 @@ export const generateUserDelegationPayload = (formData: FieldValues): IUserDeleg
 		roles: formData.roles || [],
 		delegation_from: formData.delegation_from
 			? formatDateByPattern({
-				date: formData.delegation_from,
-				pattern: 'YYYY-MM-DD'
-			})
+					date: formData.delegation_from,
+					pattern: 'YYYY-MM-DD'
+				})
 			: '',
 		...(!notSpecified &&
 			formData.delegation_to && {
-			delegation_to: formatDateByPattern({
-				date: formData.delegation_to,
-				pattern: 'YYYY-MM-DD'
-			})
-		}),
+				delegation_to: formatDateByPattern({
+					date: formData.delegation_to,
+					pattern: 'YYYY-MM-DD'
+				})
+			}),
 		not_specified: notSpecified
 	};
 };

@@ -24,9 +24,9 @@ const GrantedUsersDelegatePeriod = ({grantedRoles}: {grantedRoles: IGrantedUserR
 	const endDate = grantedRoles.not_specified
 		? t('not_specified')
 		: formatDate({
-			dateString: grantedRoles.delegation_to,
-			locale
-		});
+				dateString: grantedRoles.delegation_to,
+				locale
+			});
 
 	return (
 		<Stack gap={4}>
