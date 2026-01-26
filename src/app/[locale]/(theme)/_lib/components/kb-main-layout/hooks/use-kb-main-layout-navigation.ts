@@ -74,7 +74,7 @@ const useKbMainLayoutNavigation = ({
 		} else if (route && route !== pathname) {
 			router.push(route);
 		}
-	}, [subItems, route, pathname]);
+	}, [subItems, route, pathname, router]);
 
 	return {
 		isDropdownOpen,

@@ -3,6 +3,7 @@ import {useLocaleSwitch} from '@bloovo/web-core/hooks';
 import {useLocale} from 'next-intl';
 import {ISystemLanguage} from '@theme/_lib/model/langauge.interface';
 import {setLocalStorage} from '@bloovo/web-core/utils';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 
 /**
  * Custom hook to manage system language toggling (Arabic/English).
@@ -28,6 +29,7 @@ export const useSystemLanguageSelector = (): {
 			withStringify: false
 		});
 		switchLocale({locale});
+		broadcast('locale-change', {newLocale: locale});
 	};
 
 	const currentLang = LANGUAGES?.[locale as keyof typeof LANGUAGES] ?? LANGUAGES.en;
