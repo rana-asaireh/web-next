@@ -36,16 +36,6 @@ export interface IOrgStructureItemActionsProps {
 	deleted: boolean;
 }
 
-export interface IOrgStructureActionsHookReturn {
-	requiredPermissions: {
-		add: string[];
-		edit: string[];
-		deleteRestore: string[];
-	};
-	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
-}
-
 export interface IUseOrgStructureActions {
 	isDownloadingOrganizationSettingsTemplate: boolean;
 	onClickEdit: (org: IOrgStructure) => void;
@@ -124,4 +114,11 @@ export interface IUseOrgStructureSubmission {
 	setActiveStep: Dispatch<SetStateAction<string | number>>;
 	handleLevelsCountChange: ({type}: {type: 'increment' | 'decrement'}) => void;
 	onSubmit: (data: IOrgStructureFormData) => Promise<void>;
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	handleOrgStructureAction: ({actionType}: {actionType: 'delete' | 'restore'}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
