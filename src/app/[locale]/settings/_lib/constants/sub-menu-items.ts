@@ -16,7 +16,6 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
-	SETTINGS_SURVEY_BUILDER_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
