@@ -44,7 +44,7 @@ export const useEvaluationFormLayoutsActions = (): IUseEvaluationFormActionsRetu
 		};
 	};
 
-	const handleEdit = ({item}: {item: IKbListCardItem}) => {
+	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
 		handleRouting({
 			targetUrl: EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE.replace(
 				'[evaluationFormLayoutId]',
@@ -54,7 +54,7 @@ export const useEvaluationFormLayoutsActions = (): IUseEvaluationFormActionsRetu
 		});
 	};
 
-	const handleDeleteConfirm = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
+	const onClickDeleteButton = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
 		try {
 			setIsLoading(true);
 			const actions = evaluationFormActions({id: item._id});
@@ -75,7 +75,7 @@ export const useEvaluationFormLayoutsActions = (): IUseEvaluationFormActionsRetu
 		}
 	};
 
-	const handleCreateLayout = () => {
+	const onClickCreateButton = () => {
 		handleRouting({
 			targetUrl: EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE,
 			router
@@ -84,9 +84,9 @@ export const useEvaluationFormLayoutsActions = (): IUseEvaluationFormActionsRetu
 
 	return {
 		evaluationFormActions: evaluationFormActions as IUseEvaluationFormActionsReturn['evaluationFormActions'],
-		handleEdit,
-		handleDeleteConfirm,
-		handleCreateLayout,
+		onClickEditButton,
+		onClickDeleteButton,
+		onClickCreateButton,
 		isLoading
 	};
 };

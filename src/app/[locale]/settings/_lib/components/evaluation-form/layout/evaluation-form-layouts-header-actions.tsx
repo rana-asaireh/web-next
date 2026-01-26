@@ -11,7 +11,7 @@ import {KbButton} from '@bloovo/web-core/ui';
 
 export const EvaluationFormLayoutsHeaderActions = (): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
-	const {handleCreateLayout} = useEvaluationFormLayoutsActions();
+	const {onClickCreateButton} = useEvaluationFormLayoutsActions();
 
 	return (
 		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
@@ -32,7 +32,7 @@ export const EvaluationFormLayoutsHeaderActions = (): React.ReactElement => {
 							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg'
 						}}
-						onClick={handleCreateLayout}
+						onClick={onClickCreateButton}
 					/>
 				</Box>
 			</KbProtected>
