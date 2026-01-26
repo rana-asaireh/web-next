@@ -1,8 +1,8 @@
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const SETTINGS_OFFERS_PERMISSIONS = {
 	canViewOfferSettingsPage: (): IKbProtectedItem => ({
@@ -13,26 +13,35 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			USER_PERMISSIONS.OFFER_REQUISITION_CREATE,
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
 			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
-			USER_PERMISSIONS.SALARY_BENEFITS_LIST
+			USER_PERMISSIONS.SALARY_BENEFITS_LIST,
+			USER_PERMISSIONS.ROUTING_DOC_CREATE,
+			USER_PERMISSIONS.ROUTING_DOC_UPDATE,
+			USER_PERMISSIONS.ROUTING_DOC_LIST
 		]
 	}),
-
-	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
-				userPermissions: user?.permissions
-			})
-		};
-	},
-	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
+	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
-	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
+	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
 	}),
-	canDeleteOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
+	canCreateDynamicDocumentsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
+	}),
+	canUpdateDynamicDocumentsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE]
+	}),
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	}),
+	canCreateRoutingDocsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_CREATE]
+	}),
+	canUpdateRoutingDocsSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_UPDATE]
+	}),
+	canDeleteRoutingDocs: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_DELETE]
 	}),
 	canViewRoutingDocsSettingsPage: ({
 		user,
@@ -51,20 +60,55 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 				}) && !!show_routing_docs
 		};
 	},
+	canUpdateRoutingDocs: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {show_routing_docs} = websiteSettings || {};
 
-	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_UPDATE],
+					userPermissions: user?.permissions
+				}) && !!show_routing_docs
+		};
+	},
+	canCreateRoutingDocs: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {show_routing_docs} = websiteSettings || {};
+
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_CREATE],
+					userPermissions: user?.permissions
+				}) && !!show_routing_docs
+		};
+	},
+	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
 	}),
-	canViewDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_LIST]
+	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
 	}),
-	canCreateDynamicDocumentsSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_CREATE]
-	}),
-	canUpdateDynamicDocumentsSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_UPDATE]
-	}),
-	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	canDeleteOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
 	})
 };
