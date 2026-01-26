@@ -6,9 +6,9 @@ import {
 import {useSalaryRangeActions} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-range-actions';
 import {FieldValues} from 'react-hook-form';
 import {MAX_SALARY_RANGE_VALUE, MIN_SALARY_RANGE_VALUE} from '@settings/_lib/constants/constants';
-import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
 
 export const useSalaryRangeForm = ({
 	selectedSalaryRange,
@@ -18,7 +18,7 @@ export const useSalaryRangeForm = ({
 	const isEdit = Boolean(selectedSalaryRange);
 	const {onSubmit: submitForm, isSubmittingSalaryRange, error} = useSalaryRangeActions({closeModal});
 
-	const {data: salaryScaleData} = useKbFetch<ISalaryScaleItem[]>({
+	const {data: salaryScaleData} = useKbFetch<IDependentDropdownsItem[]>({
 		url: OFFER_API_LINKS.OFFER_LETTERS_SALARY_SCALE_LEVELS
 	});
 
