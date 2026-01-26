@@ -15,7 +15,7 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
 	const tSettings = useTranslations('settings');
 	const {isLoading, layoutsRequiredPermissions, layoutsData, layoutsError} = useEvaluationFormLayouts();
-	const {handleEdit, handleDeleteConfirm} = useEvaluationFormLayoutsActions();
+	const {onClickEditButton, onClickDeleteButton} = useEvaluationFormLayoutsActions();
 	const {docs: layouts, totalDocs, page, pages} = layoutsData || {};
 
 	return (
@@ -44,9 +44,9 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 						}}
 						key={layout._id}
 						onClickDeleteButton={() =>
-							handleDeleteConfirm({item: layout, actionType: layout.deleted ? 'restore' : 'delete'})
+							onClickDeleteButton({item: layout, actionType: layout.deleted ? 'restore' : 'delete'})
 						}
-						onClickEditButton={() => handleEdit({item: layout})}
+						onClickEditButton={() => onClickEditButton({item: layout})}
 						requiredPermissions={layoutsRequiredPermissions}
 						titleSchema={{fw: 500}}
 					/>
