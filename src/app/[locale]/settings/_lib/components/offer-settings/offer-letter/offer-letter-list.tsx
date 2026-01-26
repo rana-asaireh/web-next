@@ -32,7 +32,6 @@ export const OfferLetterList = (): React.ReactElement => {
 			totalDocs={totalDocs}
 			headerSecondaryChildren={<OfferLetterHeaderActions onClickCreateButton={onClickCreateButton} />}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'name'],
 				keysToRevalidate: [OFFER_API_LINKS.OFFER_LETTERS_LIST]
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
