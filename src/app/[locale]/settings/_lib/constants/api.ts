@@ -202,7 +202,21 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
+export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/face-to-face-interview',
+	GET_ALL: '/extra-fields/face-to-face-interview',
+	GET_BY_ID: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/face-to-face-interview/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/face-to-face-interview/${id}?_restore=${restore}`
+};
 
+export const INTERVIEW_EXTRA_FIELDS_API_LINKS = {
+	CREATE: '/extra-fields/interview-form',
+	GET_ALL: '/extra-fields/interview-form',
+	GET_BY_ID: (id: string): string => `/extra-fields/interview-form/${id}`,
+	UPDATE: (id: string): string => `/extra-fields/interview-form/${id}`,
+	DELETE: (id: string, restore = false): string => `/extra-fields/interview-form/${id}?_restore=${restore}`
+};
 export const JOB_VACANCY_REQUISITION_API_LINKS = {
 	JOB_VACANCY_REQUISITION_UPDATE: '/requisitions/job-vacancy',
 	JOB_VACANCY_REQUISITION_CREATE: '/requisitions/job-vacancy',
@@ -233,6 +247,14 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
 export const OFFER_API_LINKS = {
+	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
+	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
+	ROUTING_DOCS_CREATE: '/routing-docs',
+	ROUTING_DOCS_UPDATE: ({id}: {id?: string}): string => `/routing-docs/${id}`,
+	DELETE_ROUTING_DOC: ({docId, deleted}: {docId: string; deleted?: boolean}): string =>
+		`/routing-docs/${docId}?_restore=${deleted}`,
+	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
+	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
 };
 
