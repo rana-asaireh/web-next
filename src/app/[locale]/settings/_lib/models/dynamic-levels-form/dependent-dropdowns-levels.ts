@@ -6,14 +6,14 @@ export interface IDependentDropdownsItem {
 	order: number;
 	units: IDependentDropdownsUnit[];
 }
-export interface ISalaryScaleLevel {
+export interface IDependentDropdownLevel {
 	_id: string;
 	name: string;
 	order: number;
 	deleted: boolean;
 	units: IDependentDropdownsUnit[];
 }
-export interface ISalaryScaleUnitBase extends IKbListCardItem {
+export interface IDependentDropdownsUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
@@ -23,7 +23,7 @@ export interface ISalaryScaleUnitBase extends IKbListCardItem {
 	created_by?: ICreatedBy;
 	approvers?: IApprover[];
 }
-export interface IDependentDropdownsUnit extends ISalaryScaleUnitBase {
+export interface IDependentDropdownsUnit extends IDependentDropdownsUnitBase {
 	level?: string;
 }
 export interface IApprover {

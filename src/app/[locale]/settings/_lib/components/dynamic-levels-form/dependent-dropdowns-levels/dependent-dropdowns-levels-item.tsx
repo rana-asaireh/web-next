@@ -3,20 +3,20 @@ import {useFormContext} from 'react-hook-form';
 import React from 'react';
 
 export const DependentDropdownsLevelsItem = ({
-	schema,
-	previousSchema,
+	itemSchema,
+	previousSchemaName,
 	index,
 	resetDependentFields
 }: {
-	schema: InputSchema;
-	previousSchema: InputSchema;
+	itemSchema: InputSchema;
+	previousSchemaName: string | null;
 	index: number;
 	resetDependentFields: ({index}: {index: number}) => void;
 }): React.ReactElement => {
 	const {getValues} = useFormContext();
 	const isFieldDisabled = () => {
-		if (!previousSchema) return false;
-		const value = getValues(previousSchema?.name);
+		if (!previousSchemaName) return false;
+		const value = getValues(previousSchemaName);
 
 		return !value;
 	};
@@ -24,8 +24,8 @@ export const DependentDropdownsLevelsItem = ({
 	return (
 		<KbInputsRenderer
 			onInputChange={() => resetDependentFields({index})}
-			inputSchema={{...schema, disabled: isFieldDisabled()}}
-			key={schema.name}
+			inputSchema={{...itemSchema, disabled: isFieldDisabled()}}
+			key={itemSchema.name}
 		/>
 	);
 };
