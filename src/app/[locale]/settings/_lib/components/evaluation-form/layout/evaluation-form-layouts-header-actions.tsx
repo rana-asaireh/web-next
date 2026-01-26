@@ -1,17 +1,17 @@
 import {useTranslations} from 'next-intl';
-import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
+import {EVALUATION_FORM_API_LINKS} from '@settings/_lib/constants/api';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.builder.permissions';
-import {useEvaluationFormLayouts} from './hooks/use-evaluation-form-layouts';
+import {useEvaluationFormLayoutsActions} from './hooks/use-evaluation-form-layouts-actions';
+import {SETTINGS_EVALUATION_FORM_PERMISSIONS} from '@settings/_lib/permissions/settings.evaluation-form.permissions';
+import {KbButton} from '@bloovo/web-core/ui';
 
 export const EvaluationFormLayoutsHeaderActions = (): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
-	const {handleCreateLayout} = useEvaluationFormLayouts();
+	const {handleCreateLayout} = useEvaluationFormLayoutsActions();
 
 	return (
 		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
@@ -22,11 +22,9 @@ export const EvaluationFormLayoutsHeaderActions = (): React.ReactElement => {
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch
-					revalidateApiKey={EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST}
-				/>
+				<DropdownStatusSearch revalidateApiKey={EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST} />
 			</Box>
-			<KbProtected {...SETTINGS_BUILDER_PERMISSIONS.canCreateEvaluationFormLayout()}>
+			<KbProtected {...SETTINGS_EVALUATION_FORM_PERMISSIONS.canCreateEvaluationFormLayout()}>
 				<Box>
 					<KbButton
 						schema={{

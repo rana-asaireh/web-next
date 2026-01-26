@@ -1,7 +1,9 @@
+'use client';
+
 import React, {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
-import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
+import {Flex, ScrollArea, SimpleGrid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useEvaluationFormLayoutForm} from '@settings/_lib/components/evaluation-form/layout/hooks/use-evaluation-form-layout-form';
 import {
@@ -9,7 +11,6 @@ import {
 	IEvaluationFormLayoutForm
 } from '@settings/_lib/models/evaluation-form.interface';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -18,6 +19,7 @@ import {EvaluationFormPreviewModal} from '@settings/_lib/components/evaluation-f
 import {getEvaluationFormLayoutsSchema} from '@settings/_lib/utils/evaluation-form-layout-schema';
 import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {EVALUATION_FORM_VARIABLES} from '@settings/_lib/constants/evaluation-form.constant';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 export const EvaluationFormLayoutSubmitForm = ({
 	id,
@@ -26,9 +28,7 @@ export const EvaluationFormLayoutSubmitForm = ({
 }: ICreateEvaluationFormLayoutProps): React.ReactElement => {
 	const t = useTranslations('evaluation_form');
 	const variables: string[] = EVALUATION_FORM_VARIABLES;
-	const {isMediumScreen} = useScreen();
 	const evaluationFormInputsSchema = getEvaluationFormLayoutsSchema({t});
-
 	const methods = useZodForm<IEvaluationFormLayoutForm>({inputSchema: evaluationFormInputsSchema});
 	const {onSubmit, isSubmitLoading} = useEvaluationFormLayoutForm({
 		id,
@@ -74,26 +74,28 @@ export const EvaluationFormLayoutSubmitForm = ({
 							<Text size="md">{t('evaluation_form_layout')}</Text>
 							<KbInputsRenderer inputSchema={evaluationFormInputsSchema[2]} />
 						</SimpleGrid>
-						<Group justify="flex-end" mt="md">
-							<KbButton
-								schema={{
-									label: t('preview'),
-									type: 'button',
-									variant: 'outline',
-									fullWidth: isMediumScreen
-								}}
-								onClick={handleOpenPreview}
-							/>
-							<KbButton
-								schema={{
-									label: submitLabel,
-									type: 'submit',
-									fullWidth: isMediumScreen,
-									loading: isSubmitLoading,
-									disabled: isSubmitLoading
-								}}
-							/>
-						</Group>
+						<Flex justify="flex-end" gap="sm" mt="md">
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										label: t('preview'),
+										type: 'button',
+										variant: 'outline'
+									}}
+									onClick={handleOpenPreview}
+								/>
+							</KbFormButtonWrapper>
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										loading: isSubmitLoading,
+										disabled: isSubmitLoading
+									}}
+								/>
+							</KbFormButtonWrapper>
+						</Flex>
 					</form>
 				</FormProvider>
 			</KbListPrimaryCard>

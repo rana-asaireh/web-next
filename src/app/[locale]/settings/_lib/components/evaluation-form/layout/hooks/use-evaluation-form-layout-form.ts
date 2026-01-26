@@ -7,7 +7,7 @@ import {
 	IEvaluationFormLayoutForm,
 	IEvaluationFormLayoutFormReturn
 } from '@settings/_lib/models/evaluation-form.interface';
-import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
+import {EVALUATION_FORM_API_LINKS} from '@settings/_lib/constants/api';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
@@ -25,11 +25,10 @@ export const useEvaluationFormLayoutForm = ({
 	const isUpdateMode = !!id;
 	const [isSubmitLoading, setSubmitIsLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
-
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 
 	const {data: selectedLayout} = useKbFetch<IEvaluationFormLayout>({
-		url: EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_GET_BY_ID({id}),
+		url: EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_GET_BY_ID({id}),
 		shouldHitApi: isUpdateMode
 	});
 	useEffect(() => {
@@ -42,20 +41,20 @@ export const useEvaluationFormLayoutForm = ({
 	}, [selectedLayout, methods]);
 	const revalidateEvaluationFormLayoutsRequestsData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
+			keysToRevalidate: [EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
 		});
 	};
 
 	function evaluationFormLayoutActions({id}: {id?: string}) {
 		return {
 			create: async ({name, content, active}: {name: string; content: string; active: boolean}) => {
-				await kbFetch(EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_CREATE, {
+				await kbFetch(EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_CREATE, {
 					method: 'POST',
 					payload: {name, content, active, variables: EVALUATION_FORM_VARIABLES}
 				});
 			},
 			update: async ({name, content, active}: {name: string; content: string; active: boolean}) => {
-				await kbFetch(EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_UPDATE({id}), {
+				await kbFetch(EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_UPDATE({id}), {
 					method: 'PUT',
 					payload: {name, content, active, variables: EVALUATION_FORM_VARIABLES}
 				});

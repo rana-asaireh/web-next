@@ -29,19 +29,6 @@ export const SETTINGS_BUILDER_PERMISSIONS = {
 	canViewSurveyBuilderLayoutPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SURVEY_LAYOUTS_LIST]
 	}),
-
-	canViewEvaluationFormLayoutBuilderPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST]
-	}),
-	canCreateEvaluationFormLayout: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_CREATE]
-	}),
-	canUpdateEvaluationFormLayout: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_UPDATE]
-	}),
-	canDeleteEvaluationFormLayout: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_DELETE]
-	}),
 	canViewSurveyBuilderThemePage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SURVEY_THEME_LIST]
 	}),
