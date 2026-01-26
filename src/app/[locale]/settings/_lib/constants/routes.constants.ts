@@ -141,7 +141,7 @@ export const EXTRA_FIELDS_ROUTES = {
 export const EVALUATION_FORM_ROUTES = {
 	CREATE: '/settings/evaluation-form/list/create',
 	UPDATE: '/settings/evaluation-form/list/update/[id]',
-	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
+	LIST: '/settings/evaluation-form/list',
 	LAYOUT: '/settings/evaluation-form/layout/list',
 	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
 	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
