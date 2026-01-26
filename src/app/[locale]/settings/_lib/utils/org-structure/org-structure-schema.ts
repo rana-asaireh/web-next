@@ -2,7 +2,6 @@ import {FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-cor
 import {InputSchema} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
-import {MIME_TYPES} from '@mantine/dropzone';
 
 export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
@@ -25,7 +24,7 @@ export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): Input
 			fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
-			accept: [MIME_TYPES.xlsx, MIME_TYPES.xls],
+			accept: ['.xlsx', '.xls'],
 			validations: [{rule: 'required'}],
 			dropzoneProps: {
 				maxSize: 10,
