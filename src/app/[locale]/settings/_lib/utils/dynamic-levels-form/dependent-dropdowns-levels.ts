@@ -35,16 +35,16 @@ const filterUnitsByParent = (
 
 export const getLevelsFormSchema = ({
 	t,
-	salaryScaleData,
+	dependentDropdownsData,
 	previousValues
 }: {
 	t: ITranslateFunction;
-	salaryScaleData?: IDependentDropdownsItem[];
+	dependentDropdownsData?: IDependentDropdownsItem[];
 	previousValues?: (string | null | undefined)[];
 }): InputSchema[] => {
-	if (!salaryScaleData?.length) return [];
+	if (!dependentDropdownsData?.length) return [];
 
-	return salaryScaleData.map((item, index) => {
+	return dependentDropdownsData.map((item, index) => {
 		// Pass all previous values up to this index for filtering
 		const prevValues = index === 0 ? [] : previousValues?.slice(0, index) || [];
 		const filteredUnits = filterUnitsByParent(item.units, prevValues);
