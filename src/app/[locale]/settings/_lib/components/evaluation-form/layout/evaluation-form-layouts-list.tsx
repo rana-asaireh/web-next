@@ -26,7 +26,6 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 			totalDocs={totalDocs}
 			headerSecondaryChildren={<EvaluationFormLayoutsHeaderActions />}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'term'],
 				keysToRevalidate: [EVALUATION_FORM_LAYOUTS_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
