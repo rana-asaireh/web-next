@@ -26,7 +26,7 @@ export const getCriteriaOptions = ({
 	criteriaIndex,
 	options,
 	disabled,
-	canShowScore,
+	isScoreShown,
 	weight
 }: {
 	label: string;
@@ -34,7 +34,7 @@ export const getCriteriaOptions = ({
 	criteriaIndex: number;
 	disabled?: boolean;
 	options: IKbOption[];
-	canShowScore?: boolean;
+	isScoreShown?: boolean;
 	weight?: number;
 }): InputSchema => {
 	return {
@@ -47,8 +47,8 @@ export const getCriteriaOptions = ({
 					label: (
 						<Text fz="h5" fw={500}>
 							{label}
-							<KbProtected isVisible={canShowScore}>
-								<ConvertedWeight textSchema={{fz: 'h5', fw: 500}} weight={weight!} />
+							<KbProtected isVisible={isScoreShown}>
+								<ConvertedWeight textSchema={{fz: 'h5'}} weight={weight!} />
 							</KbProtected>
 						</Text>
 					)

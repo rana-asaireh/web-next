@@ -189,6 +189,18 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string => `/dynamic-documents/${id}`
 };
 
+export const EVALUATION_FORM_API_LINKS = {
+	EVALUATION_FORM_LAYOUTS_LIST: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
+		`/evaluation-form-layouts/${_id}?_restore=${deleted}`,
+	EVALUATION_FORM_LAYOUTS_CREATE: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	GET_ALL_THEMES: '/evaluation-form-themes',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
+};
+
 export const VISA_MANAGEMENT_LINKS = {
 	GET_ALL_VISA_LIST: '/visa-management',
 	CREATE_VISA: '/visa-management',
@@ -249,10 +261,4 @@ export const QUESTION_BUILDER_API = {
 	GET_BY_ID: (id: string): string => `/questionnaires/${id}`,
 	UPDATE: (id: string): string => `/questionnaires/${id}`,
 	DELETE: (id: string, restore: boolean): string => `/questionnaires/${id}?_restore=${restore}`
-};
-
-export const EVALUATION_FORM_API_LINKS = {
-	GET_ALL_THEMES: '/evaluation-form-themes',
-	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
-	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
 };

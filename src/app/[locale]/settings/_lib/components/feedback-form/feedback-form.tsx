@@ -13,9 +13,8 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 	categories = [],
 	markingCriteria = [],
 	recommendationOptions = [],
-	title = '',
 	isPreviewMode = false,
-	canShowScore = false,
+	isScoreShown = false,
 	isInterviwerInformationShown = false
 }) => {
 	const t = useTranslations('survey_builder');
@@ -24,12 +23,12 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 		<Stack>
 			{/* Rating scale header */}
 			<Stack>
-				<Title order={3} ta="center">
-					{title}
+				<Title c="#000000" order={5}>
+					{t('rating_scale')}
 				</Title>
 				<SimpleGrid className="print-grid" cols={{base: 12, md: markingCriteria.length}} spacing="sm">
 					{markingCriteria.map(({name}, index) => (
-						<Text key={`rating-scale-${index}`} c="white" ta="center" p="sm" bdrs="md" bg="primary">
+						<Text key={`rating-scale-${index}`} c="#000000" ta="center" p="sm" bdrs="md" bg="primary">
 							{name}
 						</Text>
 					))}
@@ -41,7 +40,7 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 				categories={categories}
 				markingCriteria={markingCriteria}
 				isPreviewMode={isPreviewMode}
-				canShowScore={canShowScore}
+				isScoreShown={isScoreShown}
 			/>
 
 			{/* General comments */}

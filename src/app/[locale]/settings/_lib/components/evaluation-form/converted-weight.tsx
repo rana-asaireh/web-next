@@ -8,7 +8,7 @@ import {DEFAULT_EVALUATION_FORM_SCORE} from '@settings/_lib/constants/evaluation
 
 export const ConvertedWeight = ({
 	weight,
-	textSchema = {fw: 400}
+	textSchema = {}
 }: {
 	weight: number;
 	textSchema?: TextProps;

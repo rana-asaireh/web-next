@@ -13,7 +13,7 @@ export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 	categories,
 	markingCriteria,
 	isPreviewMode = false,
-	canShowScore = true
+	isScoreShown = true
 }) => {
 	const t = useTranslations('survey_builder');
 	const locale = useLocale();
@@ -22,7 +22,7 @@ export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 		label: (
 			<Text>
 				{name}
-				<KbProtected isVisible={canShowScore}>
+				<KbProtected isVisible={isScoreShown}>
 					<ConvertedWeight weight={value!} />
 				</KbProtected>
 			</Text>
@@ -40,8 +40,8 @@ export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 							field: category,
 							locale
 						})}
-						<KbProtected isVisible={canShowScore}>
-							<ConvertedWeight textSchema={{fz: 'h4', fw: 600}} weight={category.weight!} />
+						<KbProtected isVisible={isScoreShown}>
+							<ConvertedWeight textSchema={{fz: 'h4'}} weight={category.weight!} />
 						</KbProtected>
 					</Text>
 					<Stack gap="md">
@@ -57,7 +57,7 @@ export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 									categoryIndex={categoryIndex}
 									criteriaIndex={criteriaIndex}
 									displayName={display_name}
-									canShowScore={canShowScore}
+									isScoreShown={isScoreShown}
 									options={weightedOptions}
 									isPreviewMode={isPreviewMode}
 									weight={weight}

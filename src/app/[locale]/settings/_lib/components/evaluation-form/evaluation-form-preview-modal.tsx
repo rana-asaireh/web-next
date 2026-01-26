@@ -3,7 +3,7 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {KbDynamicHtml, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
+import {KbDynamicHtml} from '@bloovo/web-core/ui';
 import {useEvaluationFormPreview} from '@settings/_lib/hooks/evaluation-form/use-evaluation-form-preview';
 import {IEvaluationForm, IEvaluationFormPreviewModalProps} from '@settings/_lib/models/evaluation-form.interface';
 import {
@@ -37,12 +37,12 @@ export const EvaluationFormPreviewModal = ({
 				title: t('view_evaluation'),
 				size: 'xl',
 				closeIcon: true,
-				type: MODAL_TYPE.INFO as TypeModal,
+				type: 'info',
 				closeLabel: t('close')
 			}}
 			opened={opened}
 			onCloseModal={onClose}
-			additionalFooterChildren={<EvaluationFormPreviewFooter onPrint={handlePrint} />}
+			additionalFooterChildren={<EvaluationFormPreviewFooter handlePrint={handlePrint} />}
 		>
 			<Box ref={contentRef}>
 				<KbDynamicHtml
