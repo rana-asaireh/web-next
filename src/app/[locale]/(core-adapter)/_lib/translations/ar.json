@@ -99,11 +99,10 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"confirm": "تأكيد",
 		"preview": "معاينة",
-        "import": "استيراد"
-
-    },
+        "import": "استيراد",
+		"confirm": "تأكيد"
+	},
 	"filter": {
 		"search": "بحث",
 		"reset": "إعادة ضبط",
@@ -116,7 +115,6 @@
 		"close": "اغلاق",
 		"accordion_role": "دور المستخدم",
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
-		"accordion_status": "الحالة",
 		"role": "دور المستخدم",
 		"organization_structure": "الهيكل التنظيمي للمستخدم",
 		"salary_range": " نطاق الراتب",
@@ -127,7 +125,8 @@
 		"phone_number": "رقم الهاتف",
 		"country": "دولة",
 		"city": "مدينة",
-		"agency_name": "اسم الوكالة"
+		"agency_name": "اسم الوكالة",
+		"accordion_status": "الحالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
@@ -211,7 +210,7 @@
 		"benefits_and_deductions": " المزايا/ الخصومات ",
 		"interview_settings": "إعدادات المقابلة",
 		"interview_fields": "تخصيص حقول المقابلة",
-		"face_to_face_interview": "أسئلة المقابلة الحضورية",
+		"face_to_face_interview": "اسئلة المقابلة الحضورية",
 		"extra_fields_menu_item": "الحقول الاضافية للوظائف",
 		"interview_extra_fields_menu_item": "الحقول الإضافية للمقابلات",
 		"job_vacancy": "طلب شاغر وظيفي",

@@ -17,8 +17,8 @@ import {
 	ASSESSMENT_BUILDER_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	JOB_EXTRA_FIELDS_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -56,6 +56,12 @@ import {isAllowedToAccessAssessmentBuilderUpdate} from '@settings/(main-layout-w
 import {isAllowedToAccessAssessmentBuilderCreate} from '@settings/(main-layout-with-side-navigation)/assessment-builder/create/_guard/guard';
 import {isAllowedToAccessAssessmentBuilderList} from '@settings/(main-layout-with-side-navigation)/assessment-builder/_guard/guard';
 import {isAllowedToAccessOfferRequisition} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-requisition/_guards/guard';
+import {isAllowedToAccessFaceToFaceInterviewList} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/_guard/guard';
+import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/update/[id]/_guard/guard';
+import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
+import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/_guard/guard';
+import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
+import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
 import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
@@ -70,18 +76,11 @@ import {isAllowedToAccessOfferLetterUpdate} from '@settings/(main-layout-with-si
 import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';
-import {isAllowedToAccessFaceToFaceInterviewList} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/_guard/guard';
-import {isAllowedToAccessFaceToFaceInterviewUpdate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/update/[id]/_guard/guard';
-import {isAllowedToAccessFaceToFaceInterviewCreate} from '@settings/(main-layout-with-side-navigation)/interview-settings/face-to-face-interview/create/_guard/guard';
-import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/_guard/guard';
-import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
-import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
 import {isAllowedToAccessSalaryRange} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/salary-range/_guards/guard';
 import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
-import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessAdminUserList} from '@settings/(main-layout-with-side-navigation)/users/list/_guards/guard';
 import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/_guards/guard';
 import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
@@ -90,6 +89,7 @@ import {isAllowedToAccessSurveyBuilderThemeList} from '@settings/(main-layout-wi
 import {isAllowedToAccessSalaryScaleStructure} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/structure/_guards/guard';
 import {isAllowedToAccessSalaryScaleUnits} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/units/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
+import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -149,6 +149,10 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
 	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
+	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (
+		user: IUserFullData,
+		websiteSettings?: IWebsiteSettings
+	) => isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
 	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (
 		user: IUserFullData,
 		websiteSettings?: IWebsiteSettings
@@ -188,6 +192,9 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateJobExtraFields({user}),
 	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateJobExtraFields({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderList({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderCreate({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderUpdate({user}),
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessRoutingDocsList({user, websiteSettings}),
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
@@ -197,8 +204,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST]: (user: IUserFullData) => isAllowedToAccessOfferLetterList({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterCreate({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterUpdate({user}),
-	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-		isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderLayoutList({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_CREATE]: (user: IUserFullData) =>
@@ -212,9 +217,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessHiringProgramCreate({user, websiteSettings}),
 	[HIRING_PROGRAM_ROUTES.UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessHiringProgramUpdate({user, websiteSettings}),
-	[SETTINGS_SURVEY_BUILDER_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderList({user}),
-	[SETTINGS_SURVEY_BUILDER_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderCreate({user}),
-	[SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessSurveyBuilderUpdate({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderThemeList({user}),
 	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE]: (user: IUserFullData) =>

@@ -8,16 +8,11 @@ import {getInputBuilderIcon} from '@settings/_lib/utils/input-builder/input-buil
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {TranslationDetails} from '@bloovo/web-core/ui';
 
-export const FaceToFaceInterviewCard = ({
-	inputField
-}: {
-	inputField: IInputBuilderData;
-}): React.ReactElement => {
+export const FaceToFaceInterviewCard = ({inputField}: {inputField: IInputBuilderData}): React.ReactElement => {
 	const t = useTranslations('face_to_face_interview');
 	const tInputBuilder = useTranslations('input_builder');
 	const locale = useLocale();
-	const {onClickDeleteButton, onClickEditButton} =
-		useFaceToFaceInterviewActions();
+	const {onClickDeleteButton, onClickEditButton} = useFaceToFaceInterviewActions();
 
 	const translatedLabel =
 		getFieldTranslation({

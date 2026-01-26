@@ -109,92 +109,92 @@ export const getMainHeaderUserMenuItems = ({
 	return [
 		...(canSwitchUserAccountType
 			? [
-				{
-					key: 'switchUser',
-					label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
-					icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-					onClick: () => {
-						broadcast('user-type-change');
-						switchUser();
+					{
+						key: 'switchUser',
+						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
+						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick: () => {
+							broadcast('user-type-change');
+							switchUser();
+						}
 					}
-				}
-			]
+				]
 			: []),
 		...(showDelegationMenu
 			? [
-				{
-					key: 'delegations',
-					label: t('users_delegations'),
-					icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-					subItems: [
-						...(isDelegated
-							? [
-								{
-									key: 'mainAccount',
-									label: t('back_to_my_account'),
-									onClick: () => {
-										broadcast('delegation-change', {userId});
-										delegateUser({});
-									},
-									highlighted: true
-								}
-							]
-							: []),
-						...(delegationUsers?.map(({user: {_id, full_name}}) => ({
-							key: _id,
-							label: full_name,
-							onClick: () => delegateUser({userId: _id})
-						})) ?? [])
-					]
-				}
-			]
+					{
+						key: 'delegations',
+						label: t('users_delegations'),
+						icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						subItems: [
+							...(isDelegated
+								? [
+										{
+											key: 'mainAccount',
+											label: t('back_to_my_account'),
+											onClick: () => {
+												broadcast('delegation-change', {userId});
+												delegateUser({});
+											},
+											highlighted: true
+										}
+									]
+								: []),
+							...(delegationUsers?.map(({user: {_id, full_name}}) => ({
+								key: _id,
+								label: full_name,
+								onClick: () => delegateUser({userId: _id})
+							})) ?? [])
+						]
+					}
+				]
 			: []),
 		...(showGoToSystem
 			? [
-				{
-					key: 'toSystem',
-					label: t('to_the_system'),
-					icon: <IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-					onClick: () =>
-						redirectToDefaultPage({
-							userType,
-							router,
-							withLocale: false
-						})
-				}
-			]
+					{
+						key: 'toSystem',
+						label: t('to_the_system'),
+						icon: <IconHome2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick: () =>
+							redirectToDefaultPage({
+								userType,
+								router,
+								withLocale: false
+							})
+					}
+				]
 			: []),
 		...(isJobseeker
 			? [
-				{
-					key: 'profile',
-					label: t('profile'),
-					icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-					onClick: () => {
-						redirectToDefaultPage({
-							userType: USER_TYPE.JOBSEEKER,
-							router,
-							withLocale: false
-						});
+					{
+						key: 'profile',
+						label: t('profile'),
+						icon: <IconUserFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick: () => {
+							redirectToDefaultPage({
+								userType: USER_TYPE.JOBSEEKER,
+								router,
+								withLocale: false
+							});
+						}
 					}
-				}
-			]
+				]
 			: []),
 		...(showSettings
 			? [
-				{
-					key: 'settings',
-					label: t('settings'),
-					icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-					onClick() {
-						handleRouting({
-							targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
-							router,
-							withLocale: false
-						});
+					{
+						key: 'settings',
+						label: t('settings'),
+						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
+						onClick() {
+							handleRouting({
+								targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
+								router,
+								withLocale: false
+							});
+						}
 					}
-				}
-			]
+				]
 			: []),
 		{
 			key: 'signOut',

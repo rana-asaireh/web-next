@@ -10,112 +10,77 @@ import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {IUseFaceToFaceInterviewActionsReturn} from '@settings/_lib/models/interview-settings-face-to-face.interface';
 
-export const useFaceToFaceInterviewActions =
-	(): IUseFaceToFaceInterviewActionsReturn => {
-		const router = useRouter();
-		const [isLoading, setIsLoading] = useState(false);
-		const t = useTranslations('face_to_face_interview');
+export const useFaceToFaceInterviewActions = (): IUseFaceToFaceInterviewActionsReturn => {
+	const router = useRouter();
+	const [isLoading, setIsLoading] = useState(false);
+	const t = useTranslations('face_to_face_interview');
 
-		const faceToFaceInterviewActions = ({id}: {id?: string}) => {
-			return {
-				create: async ({...payload}: FieldValues) => {
-					await kbFetch(
-						FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.CREATE,
-						{
-							method: 'POST',
-							payload
-						}
-					);
-				},
-				update: async ({...payload}: FieldValues) => {
-					await kbFetch(
-						FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.UPDATE(id!),
-						{
-							method: 'PUT',
-							payload
-						}
-					);
-				},
-				delete: async ({...payload}: FieldValues) => {
-					await kbFetch(
-						FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.DELETE(
-							id!,
-							false
-						),
-						{
-							method: 'DELETE',
-							payload
-						}
-					);
-				},
-				restore: async ({...payload}: FieldValues) => {
-					await kbFetch(
-						FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.DELETE(
-							id!,
-							true
-						),
-						{
-							method: 'DELETE',
-							payload
-						}
-					);
-				}
-			};
-		};
-
-		const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
-			handleRouting({
-				targetUrl:
-					INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE.replace(
-						'[id]',
-						item._id
-					),
-				router
-			});
-		};
-
-		const onClickDeleteButton = async ({
-			actionType,
-			item
-		}: {
-			actionType: string;
-			item: IKbListCardItem;
-		}) => {
-			try {
-				setIsLoading(true);
-				const actions = faceToFaceInterviewActions({id: item._id});
-				await actions[actionType as 'delete' | 'restore']({...item});
-
-				const successMessageKey =
-					actionType === 'restore'
-						? 'restore_value_success'
-						: 'delete_value_success';
-				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.GET_ALL
-					]
+	const faceToFaceInterviewActions = ({id}: {id?: string}) => {
+		return {
+			create: async ({...payload}: FieldValues) => {
+				await kbFetch(FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.CREATE, {
+					method: 'POST',
+					payload
 				});
-				showSuccessToast({
-					message: t(successMessageKey, {value: item.name})
+			},
+			update: async ({...payload}: FieldValues) => {
+				await kbFetch(FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.UPDATE(id!), {
+					method: 'PUT',
+					payload
 				});
-			} finally {
-				setIsLoading(false);
+			},
+			delete: async ({...payload}: FieldValues) => {
+				await kbFetch(FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.DELETE(id!, false), {
+					method: 'DELETE',
+					payload
+				});
+			},
+			restore: async ({...payload}: FieldValues) => {
+				await kbFetch(FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.DELETE(id!, true), {
+					method: 'DELETE',
+					payload
+				});
 			}
 		};
-
-		const onClickCreateButton = () => {
-			handleRouting({
-				targetUrl:
-					INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE,
-				router
-			});
-		};
-
-		return {
-			faceToFaceInterviewActions,
-			onClickEditButton,
-			onClickDeleteButton,
-			onClickCreateButton,
-			isLoading
-		};
 	};
+
+	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
+		handleRouting({
+			targetUrl: INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE.replace('[id]', item._id),
+			router
+		});
+	};
+
+	const onClickDeleteButton = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
+		try {
+			setIsLoading(true);
+			const actions = faceToFaceInterviewActions({id: item._id});
+			await actions[actionType as 'delete' | 'restore']({...item});
+
+			const successMessageKey = actionType === 'restore' ? 'restore_value_success' : 'delete_value_success';
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS.GET_ALL]
+			});
+			showSuccessToast({
+				message: t(successMessageKey, {value: item.name})
+			});
+		} finally {
+			setIsLoading(false);
+		}
+	};
+
+	const onClickCreateButton = () => {
+		handleRouting({
+			targetUrl: INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE,
+			router
+		});
+	};
+
+	return {
+		faceToFaceInterviewActions,
+		onClickEditButton,
+		onClickDeleteButton,
+		onClickCreateButton,
+		isLoading
+	};
+};

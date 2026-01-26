@@ -16,8 +16,7 @@ export const InterviewSettingsCustomizingFieldsCard = ({
 	const t = useTranslations('interview_customizing_fields');
 	const tInputBuilder = useTranslations('input_builder');
 	const locale = useLocale();
-	const {onClickDeleteButton, onClickEditButton} =
-		useInterviewCustomizingFieldsActions();
+	const {onClickDeleteButton, onClickEditButton} = useInterviewCustomizingFieldsActions();
 
 	const translatedLabel =
 		getFieldTranslation({

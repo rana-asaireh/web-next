@@ -45,7 +45,6 @@ export const ADMIN_USERS_APIS = {
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',
 	GET_ORG_STRUCTURES: '/org-structures/current-user',
-	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`,
 	EXPORT_USERS_LIST_TO_EXCEL: '/admins/export',
 	CREATE_USER: '/admins',
 	UPDATE_USER: ({id}: {id: string}): string => `/admins/${id}`,
@@ -54,7 +53,8 @@ export const ADMIN_USERS_APIS = {
 	IMPORT_USERS: '/admins/bulk-users-update',
 	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
 	GET_USERS: '/admins',
-	GET_ADMINS_LIST: '/admins'
+	GET_ADMINS_LIST: '/admins',
+	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`
 };
 
 export const USERS_APIS = {

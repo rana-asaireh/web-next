@@ -23,11 +23,7 @@ import InputBuilderTranslatedLabels from '@settings/_lib/components/input-builde
  * @param {ITranslateFunction} params.t - The translation function for UI labels.
  * @returns {IInputBuilderSchema} A schema object that maps input types to their corresponding component and input configurations.
  */
-export const getInputBuilderSchemaFormFaceToFaceInterview = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): IInputBuilderSchema => {
+export const getInputBuilderSchemaFormFaceToFaceInterview = ({t}: {t: ITranslateFunction}): IInputBuilderSchema => {
 	return {
 		[InputBuilderTypes.TEXT_INPUT]: () => [
 			{

@@ -10,13 +10,7 @@ export interface IInterviewExtraFieldsResponse extends IElasticResponse {
 export interface IUseInterviewCustomizingFieldsActionsReturn {
 	interviewCustomizingActions: (params: {id?: string}) => FormActionHandlers;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
 	isLoading: boolean;
 }

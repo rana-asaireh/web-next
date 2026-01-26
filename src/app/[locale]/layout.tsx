@@ -17,8 +17,8 @@ import {getDirection} from '@core-adapter/_lib/utils/general';
 import {SocketProvider} from '@providers/socket-provider';
 import {SettingsProvider} from '@/providers/settings-provider';
 import '@mantine/dates/styles.css';
-import {KbAppBroadcastListener} from '@core-adapter/_lib/components/kb-app-broadcast-listener/kb-app-broadcast-listener';
 import {Notifications} from '@mantine/notifications';
+import {KbAppBroadcastListener} from '@core-adapter/_lib/components/kb-app-broadcast-listener/kb-app-broadcast-listener';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 

@@ -87,10 +87,10 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canDownloadAdminUsersTemplate: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
 	}),
-	canEditGrantedUsers: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
-	}),
 	canImportAdminUsers: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_IMPORT]
+	}),
+	canEditGrantedUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
 	})
 };

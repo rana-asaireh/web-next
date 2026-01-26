@@ -58,22 +58,20 @@ const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunct
 					<Text lh="1.2" size="sm" c="misc.5">
 						{t('phone_number')}
 					</Text>
-					<Box dir="ltr">
-						<KbTruncatedText
-							textSchema={{
-								size: 'sm',
-								lh: '1.2',
-								c: 'misc.4',
-								maw: '200'
-							}}
-							tooltipText={phone_number || t('not_available')}
-							tooltipSchema={{
-								dir: 'ltr'
-							}}
-						>
-							{phone_number || t('not_available')}
-						</KbTruncatedText>
-					</Box>
+					<KbTruncatedText
+						textSchema={{
+							size: 'sm',
+							lh: '1.2',
+							c: 'misc.4',
+							maw: '200'
+						}}
+						tooltipText={phone_number || t('not_available')}
+						tooltipSchema={{
+							dir: 'ltr'
+						}}
+					>
+						<Text dir="ltr">{phone_number || t('not_available')}</Text>
+					</KbTruncatedText>
 				</Flex>
 			</Box>
 		</Flex>

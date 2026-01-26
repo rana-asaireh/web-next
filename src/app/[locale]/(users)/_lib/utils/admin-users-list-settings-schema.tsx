@@ -150,19 +150,19 @@ export const getAdminUserModalBaseSchema = ({
 		// Conditionally show convert to admin checkbox above email field (only on create, not edit)
 		...(isInternalCandidate && !isEditMode
 			? [
-				{
-					inputType: INPUT_TYPE.CHECKBOX,
-					name: 'convert_internal_candidate',
-					options: [
-						{
-							id: 'convert_internal_candidate',
-							label: t('convert_to_admin'),
-							value: 'convert_internal_candidate'
-						}
-					],
-					columnsSpan: 12
-				}
-			]
+					{
+						inputType: INPUT_TYPE.CHECKBOX,
+						name: 'convert_internal_candidate',
+						options: [
+							{
+								id: 'convert_internal_candidate',
+								label: t('convert_to_admin'),
+								value: 'convert_internal_candidate'
+							}
+						],
+						columnsSpan: 12
+					}
+				]
 			: []),
 		{
 			inputType: INPUT_TYPE.TEXT,
@@ -174,12 +174,12 @@ export const getAdminUserModalBaseSchema = ({
 		},
 		...(isInternalCandidate && !isEditMode
 			? [
-				{
-					inputType: INPUT_TYPE.TEXT,
-					name: 'email_label',
-					label: t('convert_to_admin_label')
-				}
-			]
+					{
+						inputType: INPUT_TYPE.TEXT,
+						name: 'email_label',
+						label: t('convert_to_admin_label')
+					}
+				]
 			: []),
 		{
 			inputType: INPUT_TYPE.TEXT,

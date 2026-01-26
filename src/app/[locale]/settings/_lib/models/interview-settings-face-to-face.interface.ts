@@ -9,13 +9,7 @@ export interface IInterviewFaceToFaceResponse extends IElasticResponse {
 export interface IUseFaceToFaceInterviewActionsReturn {
 	faceToFaceInterviewActions: (params: {id?: string}) => FormActionHandlers;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	onClickCreateButton: () => void;
 	isLoading: boolean;
 }
