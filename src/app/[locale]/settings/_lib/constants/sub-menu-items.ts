@@ -14,8 +14,7 @@ import {
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
-	JOB_EXTRA_FIELDS_ROUTES,
-	SETTINGS_EVALUATION_FORM_ROUTES
+	JOB_EXTRA_FIELDS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -338,7 +337,7 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('evaluation_forms_new'),
 			routesToActivate: [
-				SETTINGS_EVALUATION_FORM_ROUTES.LIST,
+				EVALUATION_FORM_ROUTES.LIST,
 				ADMIN_SETTINGS_ROUTES.EVALUATION_FORM,
 				`${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/*`
 			],
@@ -347,9 +346,9 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('evaluation_forms_list'),
 					route: getRouteWithLocale({
-						route: SETTINGS_EVALUATION_FORM_ROUTES.LIST
+						route: EVALUATION_FORM_ROUTES.LIST
 					}),
-					routesToActivate: [SETTINGS_EVALUATION_FORM_ROUTES.LIST],
+					routesToActivate: [EVALUATION_FORM_ROUTES.LIST],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
 				},
 				{

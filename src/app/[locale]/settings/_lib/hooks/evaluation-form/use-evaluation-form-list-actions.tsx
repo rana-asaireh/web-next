@@ -5,7 +5,7 @@ import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {EVALUATION_FORM_API_LINKS} from '@settings/_lib/constants/api';
-import {SETTINGS_EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {IUseEvaluationFormActionsReturn} from '@settings/_lib/models/evaluation-form.interface';
@@ -46,7 +46,7 @@ export const useEvaluationFormListActions = (): IUseEvaluationFormActionsReturn 
 
 	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
 		handleRouting({
-			targetUrl: SETTINGS_EVALUATION_FORM_ROUTES.UPDATE.replace('[id]', item._id),
+			targetUrl: EVALUATION_FORM_ROUTES.UPDATE.replace('[id]', item._id),
 			router
 		});
 	};
@@ -70,7 +70,7 @@ export const useEvaluationFormListActions = (): IUseEvaluationFormActionsReturn 
 	};
 	const onClickCreateButton = () => {
 		handleRouting({
-			targetUrl: SETTINGS_EVALUATION_FORM_ROUTES.CREATE,
+			targetUrl: EVALUATION_FORM_ROUTES.CREATE,
 			router
 		});
 	};

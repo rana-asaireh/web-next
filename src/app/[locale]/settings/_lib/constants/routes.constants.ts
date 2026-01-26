@@ -118,9 +118,11 @@ export const EXTRA_FIELDS_ROUTES = {
 };
 
 export const EVALUATION_FORM_ROUTES = {
-	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
 	LAYOUT: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/layout`,
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`
+	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	LIST: '/settings/evaluation-form/list',
+	CREATE: '/settings/evaluation-form/list/create',
+	UPDATE: '/settings/evaluation-form/list/update/[id]'
 };
 
 export const SURVEY_BUILDER_ROUTES = {
@@ -171,11 +173,6 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
-export const SETTINGS_EVALUATION_FORM_ROUTES = {
-	LIST: '/settings/evaluation-form/list',
-	CREATE: '/settings/evaluation-form/list/create',
-	UPDATE: '/settings/evaluation-form/list/update/[id]'
-};
 
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
@@ -190,5 +187,5 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
-	SETTINGS_EVALUATION_FORM_ROUTES.UPDATE
+	EVALUATION_FORM_ROUTES.UPDATE
 ];

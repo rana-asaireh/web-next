@@ -7,7 +7,7 @@ import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {EVALUATION_FORM_API_LINKS} from '@settings/_lib/constants/api';
-import {SETTINGS_EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	IEvaluationForm,
 	IEvaluationFormCategory,
@@ -190,7 +190,7 @@ export const useEvaluationFormListForm = ({
 		showSuccessToast({message: t(messageKey)});
 
 		if (!isEditMode) {
-			redirectToPreviousRoute({defaultRoute: SETTINGS_EVALUATION_FORM_ROUTES.LIST});
+			redirectToPreviousRoute({defaultRoute: EVALUATION_FORM_ROUTES.LIST});
 		}
 	};
 
