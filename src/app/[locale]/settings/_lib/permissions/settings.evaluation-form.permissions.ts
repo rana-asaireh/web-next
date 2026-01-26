@@ -18,5 +18,25 @@ export const SETTINGS_EVALUATION_FORM_PERMISSIONS = {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_THEME_LIST]
 		};
+	},
+	canViewEvaluationFormList: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LIST]
+		};
+	},
+	canCreateEvaluationFormList: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_CREATE]
+		};
+	},
+	canUpdateEvaluationFormList: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_UPDATE]
+		};
+	},
+	canDeleteEvaluationFormList: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_DELETE]
+		};
 	}
 };

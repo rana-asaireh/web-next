@@ -19,7 +19,8 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
-	SETTINGS_EVALUATION_FORM_ROUTES
+	SETTINGS_EVALUATION_FORM_ROUTES,
+	EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -92,6 +93,9 @@ import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigati
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
+import {isAllowedToAccessEvaluationFormList} from '../(main-layout-with-side-navigation)/evaluation-form/list/_guards/guard';
+import {isAllowedToAccessEvaluationFormUpdate} from '../(main-layout-with-side-navigation)/evaluation-form/list/update/[id]/_guards/guard';
+import {isAllowedToAccessEvaluationFormCreate} from '../(main-layout-with-side-navigation)/evaluation-form/list/create/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -227,5 +231,8 @@ export const SETTINGS_GUARDS: IGuards = {
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessOrganizationStructureSettings({user}),
 	[SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES]: (user: IUserFullData) =>
-		isAllowedToAccessEvaluationFormThemeList({user})
+		isAllowedToAccessEvaluationFormThemeList({user}),
+	[EVALUATION_FORM_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessEvaluationFormList({user}),
+	[EVALUATION_FORM_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessEvaluationFormCreate({user}),
+	[EVALUATION_FORM_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessEvaluationFormUpdate({user})
 };
