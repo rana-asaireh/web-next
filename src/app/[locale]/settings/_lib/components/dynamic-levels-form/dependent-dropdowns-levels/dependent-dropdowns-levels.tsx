@@ -16,8 +16,8 @@ const DependentDropdownsLevels = ({
 				<DependentDropdownsLevelsItem
 					itemSchema={schema}
 					index={index}
-					previousSchemaName={levelSchemas[index - 1]?.name}
 					key={schema.name}
+					dependentDropdownsData={dependentDropdownsData}
 				/>
 			))}
 		</>

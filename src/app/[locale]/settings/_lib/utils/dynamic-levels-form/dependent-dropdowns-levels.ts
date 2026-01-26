@@ -16,7 +16,7 @@ export const filterUnitsByParent = (
 	if (previousValues.length === 0) return units;
 
 	// Get all valid (non-null/undefined/empty) previous selected values
-	const validPreviousValues = previousValues.filter((value): value is string => isNullable({value}));
+	const validPreviousValues = previousValues.filter((value): value is string => !isNullable({value}));
 
 	// If no valid previous values, return all units (or empty based on your needs)
 	if (validPreviousValues.length === 0) return units;
