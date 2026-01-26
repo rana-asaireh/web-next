@@ -1,6 +1,6 @@
 import {useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '../../../../constants/api';
+import {EVALUATION_FORM_LAYOUTS_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	IEvaluationFormLayout,
 	IEvaluationFormLayouts,
@@ -11,7 +11,7 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {EVALUATION_FORM_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.builder.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useEvaluationFormLayouts = (): IEvaluationFormLayouts => {
 	const router = useRouter();
