@@ -16,16 +16,26 @@ import {IKbBadgeProps} from '@core-adapter/_lib/model/kb-badge.interface';
  * @param {string} props.type - The type/color variant for the badge (e.g., 'primary', 'success').
  * @param {() => void} [props.onClick] - Callback function called when the badge is clicked.
  * @param {string | number} [props.w] - Width of the badge.
+ * @param {React.ReactNode} [props.rightSection] - Right section of the badge.
  *
  * @returns {React.ReactElement} - Returns a styled Badge with centered content.
  */
-export const KbBadge = ({title, children, miw, type, onClick, w, flex}: IKbBadgeProps): React.ReactElement => {
+export const KbBadge = ({
+	title,
+	children,
+	miw,
+	type,
+	onClick,
+	w,
+	flex,
+	rightSection
+}: IKbBadgeProps): React.ReactElement => {
 	return (
 		<Badge
 			color={`${type}`}
 			bg={`${type}.1`}
 			px="sm"
-			py="md"
+			h="34px"
 			miw={miw}
 			onClick={onClick}
 			className={onClick && 'cursor-pointer'}
@@ -33,6 +43,7 @@ export const KbBadge = ({title, children, miw, type, onClick, w, flex}: IKbBadge
 			tt="capitalize"
 			w={w || 'fit-content'}
 			flex={flex}
+			rightSection={rightSection}
 		>
 			<Center w="100%">
 				{children ? (

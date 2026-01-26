@@ -37,6 +37,9 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param span - Grid span configuration for loading cards (e.g. {sm: 12, lg: 6})
  * @param searchResetConfig- Configuration for resetting search parameters
  * @param searchCustomConfigs - Custom configurations for search functionality
+ * @param customPageKey - Custom query parameter key for pagination (default is 'page')
+ * @param numberOfLoadingActions - Number of loading actions in card to display during loading state
+ *
  *
  * example usage:
  * ```tsx
@@ -71,7 +74,8 @@ const KbPrimaryListLayout = ({
 	span = {sm: 12, lg: 6},
 	searchResetConfig,
 	searchCustomConfigs,
-	customPageKey = 'page'
+	customPageKey = 'page',
+	numberOfLoadingActions
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
@@ -92,7 +96,11 @@ const KbPrimaryListLayout = ({
 	});
 
 	const contentLoadingComponent = contentLoading || (
-		<KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />
+		<KbListSecondaryCardLoading
+			span={span}
+			numberOfCards={numberOfCards}
+			numberOfActions={numberOfLoadingActions}
+		/>
 	);
 
 	// Determine if a search is being performed based on the presence of search parameters
@@ -104,6 +112,7 @@ const KbPrimaryListLayout = ({
 				numberOfRightActions={numberOfRightActions}
 				contentLoading={contentLoading}
 				cardSpan={span}
+				numberOfActions={numberOfLoadingActions}
 			/>
 		);
 	}
