@@ -266,7 +266,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('folders'),
 			icon: IconFolder,
-			route: FOLDER_ROUTES.FOLDER_LIST,
+			route: getRouteWithLocale({route: FOLDER_ROUTES.FOLDER_LIST}),
 			routesToActivate: [],
 			...FOLDERS_PERMISSIONS.canViewFoldersPage()
 		},
