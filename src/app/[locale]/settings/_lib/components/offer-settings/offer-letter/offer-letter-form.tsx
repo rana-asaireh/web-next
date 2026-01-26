@@ -21,8 +21,8 @@ import {PreviewContentModalWrapper} from '@settings/_lib/components/offer-settin
 import {useDisclosure} from '@mantine/hooks';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {getLevelsFormSchema} from '@settings/_lib/utils/offer-settings/salary-scale-level-schema';
-import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
+import DependentDropdownsLevels from '@settings/_lib/components/dynamic-levels-form/dependent-dropdowns-levels/dependent-dropdowns-levels';
+import {getLevelsFormSchema} from '@settings/_lib/utils/dynamic-levels-form/dependent-dropdowns-levels-schema';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {
@@ -41,7 +41,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const t = useTranslations('offer_letter');
 
 	const mainSchema = getOfferLetterFormSchema({t});
-	const levelSchemas = getLevelsFormSchema({t, salaryScaleData, previousValues: []});
+	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData: salaryScaleData, previousValues: []});
 	const inputSchema = [...mainSchema, ...levelSchemas];
 
 	const methods = useZodForm<IOfferLetterFormValues>({
@@ -101,7 +101,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 							</Flex>
 							<Divider />
 							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								<SalaryScaleLevels salaryScaleData={salaryScaleData} />
+								<DependentDropdownsLevels dependentDropdownsData={salaryScaleData} />
 							</SimpleGrid>
 							<KbInputsRenderer inputSchema={mainSchema[1]} />
 						</SimpleGrid>
