@@ -206,7 +206,6 @@ export const EVALUATION_FORM_API_LINKS = {
 	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
 	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
 	GET_ALL_THEMES: '/evaluation-form-themes',
-	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
 };
 
