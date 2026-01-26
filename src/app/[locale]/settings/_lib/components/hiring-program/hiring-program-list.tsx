@@ -38,7 +38,7 @@ export const HiringProgramList = (): React.ReactElement => {
 			error={hiringProgramListError as Errors | null}
 			headerSecondaryChildren={<HiringProgramHeader onClickCreateButton={onClickCreateButton} />}
 			searchCustomConfigs={{customSearchKey: 'name'}}
-			searchResetConfig={{keepQueryParams: ['name'], keysToRevalidate: [HIRING_PROGRAM_API_LINKS.GET_ALL]}}
+			searchResetConfig={{keysToRevalidate: [HIRING_PROGRAM_API_LINKS.GET_ALL]}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 				{hiringPrograms?.map((item: IHiringProgram) => {

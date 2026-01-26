@@ -193,6 +193,17 @@ export const ASSESSMENT_BUILDER_ROUTES = {
 	CREATE: '/settings/assessment-builder/create',
 	UPDATE: '/settings/assessment-builder/update/[id]'
 };
+
+export const QUESTION_BUILDER_ROUTES = {
+	QUESTION_BUILDER_LIST: '/settings/question-builder',
+	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
+	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
+};
+export const JOB_EXTRA_FIELDS_ROUTES = {
+	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
+	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
+	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
+};
 export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	LIST: '/settings/survey-builder/list',
 	CREATE: '/settings/survey-builder/list/create',
@@ -201,18 +212,6 @@ export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	LAYOUT_CREATE: '/settings/survey-builder/layout/create',
 	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
 	THEME_LIST: '/settings/survey-builder/theme'
-};
-
-export const QUESTION_BUILDER_ROUTES = {
-	QUESTION_BUILDER_LIST: '/settings/question-builder',
-	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
-	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
-};
-
-export const JOB_EXTRA_FIELDS_ROUTES = {
-	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
-	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
-	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
 
 export const HIRING_PROGRAM_ROUTES = {
@@ -228,16 +227,15 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/roles/view/[id]',
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
 	SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE,
-	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE,
 	LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE,
 	VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA,
 	JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS,
-	HIRING_PROGRAM_ROUTES.UPDATE,
+	SETTINGS_ROUTES.USER_ROLES_VIEW,
 	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE,
 	SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS,
-	SETTINGS_ROUTES.USER_ROLES_VIEW,
+	HIRING_PROGRAM_ROUTES.UPDATE,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
