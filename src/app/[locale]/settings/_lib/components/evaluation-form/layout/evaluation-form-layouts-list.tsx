@@ -43,7 +43,9 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 							canRestore: layout?.deleted
 						}}
 						key={layout._id}
-						onClickDeleteButton={() => handleDeleteConfirm({item: layout, actionType: 'delete'})}
+						onClickDeleteButton={() =>
+							handleDeleteConfirm({item: layout, actionType: layout.deleted ? 'restore' : 'delete'})
+						}
 						onClickEditButton={() => handleEdit({item: layout})}
 						requiredPermissions={layoutsRequiredPermissions}
 						titleSchema={{fw: 500}}
