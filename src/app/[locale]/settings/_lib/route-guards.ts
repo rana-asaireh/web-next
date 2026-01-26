@@ -33,6 +33,9 @@ import {isAllowedToAccessVisaManagementList} from '@settings/(main-layout-with-s
 import {isAllowedToAccessVisaManagementCreate} from '@settings/(main-layout-with-side-navigation)/visa-management/create/_guards/guard';
 import {isAllowedToAccessVisaManagementUpdate} from '@settings/(main-layout-with-side-navigation)/visa-management/update/[id]/_guards/guard';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
+import {isAllowedToAccessEvaluationFormLayoutsList} from '@settings/(main-layout-with-side-navigation)/evaluation-form/layout/list/_guards/guard';
+import {isAllowedToAccessCreateEvaluationFormLayout} from '@settings/(main-layout-with-side-navigation)/evaluation-form/layout/create/_guards/guard';
+import {isAllowedToAccessUpdateEvaluationFormLayout} from '@settings/(main-layout-with-side-navigation)/evaluation-form/layout/update/_guards/guard';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
 import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
 import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
@@ -123,6 +126,11 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateDynamicDocument({user}),
+	[EVALUATION_FORM_ROUTES.LAYOUT]: (user: IUserFullData) => isAllowedToAccessEvaluationFormLayoutsList({user}),
+	[EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateEvaluationFormLayout({user}),
+	[EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateEvaluationFormLayout({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessCreateQuestionBuilder({user}),
 	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessBannedCandidates({user, websiteSettings}),

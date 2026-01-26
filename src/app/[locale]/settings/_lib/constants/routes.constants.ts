@@ -139,11 +139,13 @@ export const EXTRA_FIELDS_ROUTES = {
 };
 
 export const EVALUATION_FORM_ROUTES = {
-	LAYOUT: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/layout`,
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
-	LIST: '/settings/evaluation-form/list',
 	CREATE: '/settings/evaluation-form/list/create',
-	UPDATE: '/settings/evaluation-form/list/update/[id]'
+	UPDATE: '/settings/evaluation-form/list/update/[id]',
+	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
+	LAYOUT: '/settings/evaluation-form/layout/list',
+	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
+	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create'
 };
 
 // TODO:: TO BE REMOVED
@@ -247,7 +249,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
-	EVALUATION_FORM_ROUTES.UPDATE
+	EVALUATION_FORM_ROUTES.UPDATE,
+	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE
 ];
 
 export const ORG_STRUCTURE_SETTINGS_ROUTES = {
