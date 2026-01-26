@@ -10,7 +10,7 @@ import {setLocalStorage} from '@bloovo/web-core/utils';
  * @returns An object containing the current language, the next (toggle) language, and a toggle handler.
  * @returns {currentLang} - The currently selected language.
  * @returns {targetLang} - The language that will be switched to on toggle.
- * @returns {onToggleLanguage} - Handler to switch to the toggle language.
+ * @returns {changeLanguage} - Function to change the language and update local storage.
  */
 
 export const useSystemLanguageSelector = (): {
