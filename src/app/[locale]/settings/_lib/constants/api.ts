@@ -197,7 +197,10 @@ export const EVALUATION_FORM_API_LINKS = {
 		`/evaluation-form-layouts/${_id}?_restore=${deleted}`,
 	EVALUATION_FORM_LAYOUTS_CREATE: '/evaluation-form-layouts',
 	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
-	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`
+	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	GET_ALL_THEMES: '/evaluation-form-themes',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
 };
 
 export const VISA_MANAGEMENT_LINKS = {

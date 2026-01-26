@@ -18,7 +18,8 @@ import {
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
-	JOB_EXTRA_FIELDS_ROUTES
+	JOB_EXTRA_FIELDS_ROUTES,
+	SETTINGS_EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
 import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
@@ -90,6 +91,7 @@ import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-
 import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
+import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -223,5 +225,7 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessSalaryScaleStructure({user}),
 	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS]: (user: IUserFullData) => isAllowedToAccessSalaryScaleUnits({user}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
-		isAllowedToAccessOrganizationStructureSettings({user})
+		isAllowedToAccessOrganizationStructureSettings({user}),
+	[SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES]: (user: IUserFullData) =>
+		isAllowedToAccessEvaluationFormThemeList({user})
 };

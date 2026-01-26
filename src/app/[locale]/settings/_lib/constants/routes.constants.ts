@@ -219,6 +219,9 @@ export const HIRING_PROGRAM_ROUTES = {
 	CREATE: '/settings/hiring-program/create',
 	UPDATE: '/settings/hiring-program/update/[id]'
 };
+export const SETTINGS_EVALUATION_FORM_ROUTES = {
+	LIST_THEMES: '/settings/evaluation-form/theme'
+};
 
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',

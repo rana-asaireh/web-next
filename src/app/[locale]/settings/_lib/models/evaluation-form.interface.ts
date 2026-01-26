@@ -294,3 +294,39 @@ export interface IEvaluationFormLayoutFormReturn {
 	isSubmitLoading: boolean;
 	selectedLayout?: IEvaluationFormLayout;
 }
+
+// Evaluation Form Themes
+export interface IEvaluationFormTheme {
+	active: boolean;
+	content: string;
+	created_at: string;
+	created_by: ICreatedBy;
+	deleted: boolean;
+	name: string;
+	updated_at: string;
+	_id: string;
+	is_radio: boolean;
+}
+
+export interface IEvaluationFormThemeList extends IElasticResponse {
+	docs: IEvaluationFormTheme[];
+}
+
+export interface IEvaluationFormThemePreviewModalProps {
+	opened: boolean;
+	onClose: () => void;
+	themeContent: string;
+}
+
+export interface IEvaluationFormThemePreviewCategory {
+	_id: string;
+	name: string;
+	number_of_free_questions: number;
+	weight: number;
+	criteria: IEvaluationFormCategoryWithCriteria[];
+}
+
+export interface IEvaluationFormThemeFormProps {
+	methods: UseFormReturn;
+	themeContent: string;
+}
