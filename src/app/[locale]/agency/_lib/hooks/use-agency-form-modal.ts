@@ -10,6 +10,7 @@ import {
 } from '@agency/_lib/models/agency.interface';
 import {getAgencyFormSchema} from '@agency/_lib/utils/agency.schema';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {useEffect} from 'react';
 
 /**
  * Hook for managing agency form modal logic
@@ -53,12 +54,16 @@ export const useAgencyFormModal = ({
 	};
 
 	const form = useZodForm<IAgencyFormData>({
-		inputSchema,
-		defaultValues: getDefaultValues(agency)
+		inputSchema
 	});
 
-	const handleClose = () => {
+	useEffect(() => {
 		form.reset(getDefaultValues(agency));
+	}, [agency]);
+
+	const handleClose = () => {
+		form.reset({});
+		form.clearErrors();
 		onClose();
 	};
 
