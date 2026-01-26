@@ -26,7 +26,7 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 				<Title c="#000000" order={5}>
 					{t('rating_scale')}
 				</Title>
-				<SimpleGrid className="print-grid" cols={{base: 12, md: markingCriteria.length}} spacing="sm">
+				<SimpleGrid className="print-grid" cols={{base: 1, md: markingCriteria.length}} spacing="sm">
 					{markingCriteria.map(({name}, index) => (
 						<Text key={`rating-scale-${index}`} c="#000000" ta="center" p="sm" bdrs="md" bg="primary">
 							{name}
