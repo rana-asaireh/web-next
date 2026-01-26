@@ -113,7 +113,8 @@
 		"close": "اغلاق",
 		"accordion_role": "دور المستخدم",
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
-		"accordion_status": "الحالة"
+		"accordion_status": "الحالة",
+		"created_by": "تم الإنشاء بواسطة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
