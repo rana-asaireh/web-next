@@ -43,7 +43,6 @@ const SalaryRangePage = (): React.ReactElement => {
 					apiLink: OFFER_API_LINKS.GET_SALARY_RANGES_LIST
 				}}
 				searchResetConfig={{
-					keepQueryParams: ['term', 'range'],
 					keysToRevalidate: [OFFER_API_LINKS.GET_SALARY_RANGES_LIST]
 				}}
 				updateOnSubmit={false}
