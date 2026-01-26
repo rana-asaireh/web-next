@@ -8,7 +8,7 @@ const DependentDropdownsLevels = ({
 }: {
 	dependentDropdownsData?: IDependentDropdownsItem[];
 }): ReactNode => {
-	const {levelSchemas, resetDependentFields} = useDependentDropdownsLevels({dependentDropdownsData});
+	const {levelSchemas} = useDependentDropdownsLevels({dependentDropdownsData});
 
 	return (
 		<>
@@ -16,7 +16,6 @@ const DependentDropdownsLevels = ({
 				<DependentDropdownsLevelsItem
 					itemSchema={schema}
 					index={index}
-					resetDependentFields={resetDependentFields}
 					previousSchemaName={levelSchemas[index - 1]?.name}
 					key={schema.name}
 				/>
