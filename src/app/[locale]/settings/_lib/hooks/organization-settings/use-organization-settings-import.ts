@@ -61,7 +61,11 @@ export const useOrganizationSettingsImport = ({
 		data: (string | number)[][];
 		formValues: IOrgStructureBulkImportFormData;
 	}): IOrgStructureBulkImportPayload | null => {
-		if (!data || !data.length) return null;
+		if (!data || !data.length) {
+			setErrors(new Error(t('imported_file_is_empty')));
+
+			return null;
+		}
 
 		const headers = data[0] as (string | number)[];
 		const levels = extractHeaders({headers});
@@ -72,18 +76,32 @@ export const useOrganizationSettingsImport = ({
 			if (!row || row.length === 0) continue;
 
 			const rowItems: IOrgImportUnit[] = [];
-			let rowHasData = false;
+			let lastIndexWithData = -1;
 
 			for (let rowCell = 0; rowCell < levels.length; rowCell++) {
 				const unitData = extractUnitData({row, index: rowCell});
-
 				if (unitData) {
-					rowHasData = true;
-					rowItems.push(unitData);
+					lastIndexWithData = rowCell;
 				}
 			}
 
-			if (rowHasData) {
+			// If any data was found, fill rowItems up to lastIndexWithData
+			if (lastIndexWithData !== -1) {
+				for (let rowCell = 0; rowCell <= lastIndexWithData; rowCell++) {
+					const unitData = extractUnitData({row, index: rowCell});
+					if (unitData) {
+						rowItems.push(unitData);
+					} else {
+						// Fill intermediate empty levels with empty strings
+						rowItems.push({
+							name: '',
+							translation: {
+								EN: '',
+								AR: ''
+							}
+						});
+					}
+				}
 				rows.push(rowItems);
 			}
 		}
