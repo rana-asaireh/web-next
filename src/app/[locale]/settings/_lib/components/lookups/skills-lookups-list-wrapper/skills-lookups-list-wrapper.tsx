@@ -35,7 +35,6 @@ const SkillsLookupsListWrapper = ({
 			numberOfCards={30}
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
-				keepQueryParams: ['record_status'],
 				canReset: true,
 				keysToRevalidate: [url]
 			}}
