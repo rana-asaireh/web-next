@@ -1,7 +1,7 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
 import {IOrgImportUnit, IOrgLevel} from '@settings/_lib/models/org-structure/org-structure.interface';
-import {DATA_START_COL_INDEX} from '@settings/_lib/constants/org-structure.constant';
+import {DATA_START_COL_INDEX, LANG_SUFFIX_REGEX} from '@settings/_lib/constants/org-structure.constant';
 
 export const formatOrgStructureLevels = ({
 	levels,
@@ -19,10 +19,12 @@ export const formatOrgStructureLevels = ({
 	);
 };
 
-const LANG_SUFFIX_REGEX = /(_en|_ar| en| ar|إنجليزي|عربي|\(\s*(EN|AR)\s*\))$/i;
-
 /**
  * Removes language suffix from a header string to get the base level name.
+ *
+ * @example
+ * cleanHeaderName({header: 'Department_en'}); // returns 'Department'
+ * cleanHeaderName({header: 'Unit (AR)'}); // returns 'Unit'
  *
  * @param header - The header string to clean.
  * @returns The cleaned base name without language suffix.
@@ -123,4 +125,165 @@ export const extractUnitData = ({
 	}
 
 	return null;
+};
+
+/**
+ * Parses an Excel file and extracts all rows as a 2D array of cell values.
+ *
+ * @param file - The Excel file (File or Blob) to parse.
+ * @param getArrayBufferFromInput - Function to convert file to ArrayBuffer.
+ * @returns A promise that resolves to a 2D array of cell values.
+ */
+export const parseExcelFile = async ({
+	file,
+	getArrayBufferFromInput
+}: {
+	file: File | Blob;
+	getArrayBufferFromInput: ({input}: {input: File}) => Promise<ArrayBuffer>;
+}): Promise<(string | number)[][]> => {
+	const ExcelJS = await import('exceljs');
+	const workbook = new ExcelJS.Workbook();
+	const buffer = await getArrayBufferFromInput({input: file as File});
+	await workbook.xlsx.load(buffer);
+	const worksheet = workbook.worksheets[0];
+
+	const jsonData: (string | number)[][] = [];
+	worksheet.eachRow((row: import('exceljs').Row) => {
+		const rowValues = (row.values as (string | number)[]) || [];
+		// ExcelJS values are 1-based (index 0 is empty/undefined).
+		// We slice(1) to get a 0-based array of actual cell values.
+		jsonData.push(rowValues.slice(1));
+	});
+
+	return jsonData;
+};
+
+/**
+ * Builds a single row of IOrgImportUnit items from raw Excel row data.
+ *
+ * @param row - The raw row data from Excel.
+ * @param levels - The extracted level names.
+ * @returns An array of IOrgImportUnit or null if row is empty.
+ */
+const buildRowItems = ({
+	row,
+	levels
+}: {
+	row: (string | number | undefined)[];
+	levels: string[];
+}): IOrgImportUnit[] | null => {
+	if (!row || row.length === 0) return null;
+
+	const rowItems: IOrgImportUnit[] = [];
+	let lastIndexWithData = -1;
+
+	// Find the last index that has data
+	for (let rowCell = 0; rowCell < levels.length; rowCell++) {
+		const unitData = extractUnitData({row, index: rowCell});
+		if (unitData) {
+			lastIndexWithData = rowCell;
+		}
+	}
+
+	// If no data was found, return null
+	if (lastIndexWithData === -1) return null;
+
+	// Fill rowItems up to lastIndexWithData
+	for (let rowCell = 0; rowCell <= lastIndexWithData; rowCell++) {
+		const unitData = extractUnitData({row, index: rowCell});
+		if (unitData) {
+			rowItems.push(unitData);
+		} else {
+			// Fill intermediate empty levels with empty strings
+			rowItems.push({
+				name: '',
+				translation: {
+					EN: '',
+					AR: ''
+				}
+			});
+		}
+	}
+
+	return rowItems;
+};
+
+/**
+ * Transforms raw Excel data into the org structure bulk import payload format.
+ *
+ * @param data - The raw 2D array of Excel data.
+ * @param orgName - The organization name in English.
+ * @param orgNameAr - The organization name in Arabic.
+ * @returns An object with isValid flag, optional payload, and optional error key.
+ */
+export const transformExcelDataToPayload = ({
+	data,
+	orgName,
+	orgNameAr
+}: {
+	data: (string | number)[][];
+	orgName: string;
+	orgNameAr: string;
+}): {
+	isValid: boolean;
+	payload?: {
+		org_name: {
+			name: string;
+			translation: {
+				EN: string;
+				AR: string;
+			};
+		};
+		rows: (string[] | IOrgImportUnit[])[];
+	};
+	errorKey?: string;
+	errorParams?: Record<string, string>;
+} => {
+	if (!data || !data.length) {
+		return {isValid: false, errorKey: 'imported_file_is_empty'};
+	}
+
+	const headers = data[0] as (string | number)[];
+
+	// Validate that paired columns have matching base names
+	const headerValidation = validateHeaders({headers});
+	if (!headerValidation.isValid) {
+		if (headerValidation.expectedName && headerValidation.actualName) {
+			return {
+				isValid: false,
+				errorKey: 'header_mismatch_error',
+				errorParams: {
+					expected: headerValidation.expectedName,
+					actual: headerValidation.actualName
+				}
+			};
+		}
+
+		return {isValid: false, errorKey: 'invalid_header_format'};
+	}
+
+	const levels = extractHeaders({headers});
+	const rows: (string[] | IOrgImportUnit[])[] = [levels];
+
+	for (let sheetRow = 1; sheetRow < data.length; sheetRow++) {
+		const row = data[sheetRow] as (string | number | undefined)[];
+		const rowItems = buildRowItems({row, levels});
+		if (rowItems) {
+			rows.push(rowItems);
+		}
+	}
+
+	return {
+		isValid: true,
+		payload: {
+			org_name: {
+				name: orgName,
+				translation: {
+					EN: orgName,
+					AR: orgNameAr
+				}
+			},
+			rows
+		}
+	};
 };
