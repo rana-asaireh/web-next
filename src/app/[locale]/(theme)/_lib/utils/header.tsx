@@ -182,7 +182,7 @@ export const getMainHeaderUserMenuItems = ({
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
 							handleRouting({
-								targetUrl: ACCOUNT_SETTINGS_ROUTES.ACCOUNT_SETTINGS,
+								targetUrl: ACCOUNT_SETTINGS_ROUTES.CHANGE_PASSWORD,
 								router,
 								withLocale: true
 							});

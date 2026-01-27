@@ -17,13 +17,15 @@ export const ChangePassword = (): React.ReactNode => {
 	const changePasswordSchema = getChangePasswordSchema({t: tAuth});
 	const methods = useZodForm({
 		inputSchema: changePasswordSchema,
-		validateDependencyFields: true
-		// mode: 'onChange' // Enable validation on change so isValid updates in real-time
+		validateDependencyFields: true,
+		// mode: 'onBlur' // Validate on blur so required validation appears when field is touched
+		defaultValues: {
+			currentPassword: '',
+			newPassword: '',
+			confirmPassword: ''
+		} as FieldValues
 	});
 	const {changePassword, loading, error} = useChangePasswordForm({methods, t: tAuth});
-
-	// Use formState.isValid to check if all validations pass
-	const {isValid} = methods.formState;
 
 	const onSubmit = ({currentPassword, newPassword, confirmPassword}: FieldValues): void => {
 		changePassword({
@@ -58,7 +60,7 @@ export const ChangePassword = (): React.ReactNode => {
 								type: 'submit',
 								fullWidth: false,
 								loading,
-								disabled: loading || !isValid
+								disabled: loading
 							}}
 						/>
 					</Box>

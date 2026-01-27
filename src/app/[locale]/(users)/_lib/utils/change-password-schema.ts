@@ -14,6 +14,7 @@ export const getChangePasswordSchema = ({t}: {t: ITranslateFunction}): InputSche
 			label: currentPasswordLabel,
 			name: 'currentPassword',
 			placeholder: t('enter'),
+			// Validation order: 'required' must be first so it shows when field is touched and empty
 			validations: [
 				{
 					rule: 'required',
@@ -32,6 +33,8 @@ export const getChangePasswordSchema = ({t}: {t: ITranslateFunction}): InputSche
 			name: 'newPassword',
 			placeholder: t('enter'),
 			passwordAcceptanceList: PASSWORD_ACCEPTANCE_LIST,
+			// Validation order: 'required' must be first so it shows when field is touched and empty
+			// Note: 'min' validation is applied after 'required' to ensure required shows first when empty
 			validations: [
 				{
 					rule: 'required',
@@ -59,6 +62,7 @@ export const getChangePasswordSchema = ({t}: {t: ITranslateFunction}): InputSche
 			label: confirmPasswordLabel,
 			placeholder: t('enter'),
 			name: 'confirmPassword',
+			// Validation order: 'required' must be first so it shows when field is touched and empty
 			validations: [
 				{
 					rule: 'required',

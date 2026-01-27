@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
