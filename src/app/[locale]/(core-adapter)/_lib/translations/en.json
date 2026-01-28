@@ -109,7 +109,6 @@
 		"date_to": "Date to",
 		"action_type": "Action Type",
 		"salary_range": "Salary Range",
-		"created_by": "Created By",
 		"agency_name": "Agency Name",
 		"country": "Country",
 		"city": "City",
@@ -122,7 +121,8 @@
 		"category": "Category",
 		"accordion_role": "Role",
 		"accordion_organization_structure": "Organization Structure",
-		"accordion_status": "Status"
+		"accordion_status": "Status",
+		"created_by": "Created By"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

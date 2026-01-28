@@ -118,7 +118,6 @@
 		"role": "دور المستخدم",
 		"organization_structure": "الهيكل التنظيمي للمستخدم",
 		"salary_range": " نطاق الراتب",
-		"created_by": "تم الإنشاء بواسطة",
 		"first_name": "الاسم الأول",
 		"last_name": "اسم العائلة",
 		"email": "البريد الإلكتروني",
@@ -126,7 +125,8 @@
 		"country": "دولة",
 		"city": "مدينة",
 		"agency_name": "اسم الوكالة",
-		"accordion_status": "الحالة"
+		"accordion_status": "الحالة",
+		"created_by": "تم الإنشاء بواسطة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

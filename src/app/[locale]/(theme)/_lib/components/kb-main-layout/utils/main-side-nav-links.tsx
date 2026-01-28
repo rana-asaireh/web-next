@@ -58,6 +58,7 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -302,10 +303,7 @@ export const mainSideNavLinkAdminUser = ({
 		},
 		{
 			label: t('multi-employer'),
-			route: ADMIN_SETTINGS_ROUTES.ADMIN_USERS({
-				websiteSettings,
-				permissions: user?.permissions || []
-			}),
+			route: MULTI_EMPLOYER_ROUTES.MULTI_EMPLOYER_COMPANY,
 			icon: IconBuilding,
 			...MULTI_EMPLOYER_PERMISSIONS.canViewMultiEmployerCompanyPage({
 				user
