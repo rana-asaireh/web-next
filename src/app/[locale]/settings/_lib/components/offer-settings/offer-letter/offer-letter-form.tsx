@@ -101,7 +101,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 							</Flex>
 							<Divider />
 							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								<DependentDropdownsLevels dependentDropdownsData={salaryScaleData} />
+								<DependentDropdownsLevels dependentDropdownsData={salaryScaleData || []} />
 							</SimpleGrid>
 							<KbInputsRenderer inputSchema={mainSchema[1]} />
 						</SimpleGrid>
