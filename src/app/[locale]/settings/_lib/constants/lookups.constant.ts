@@ -359,9 +359,9 @@ const JOB_SEEKER_SPECIAL = {
 };
 
 // -------------------------------
-// EMPLOYER (MULTI-EMPLOYER) SPECIAL
+// MULTI-EMPLOYER SPECIAL
 // -------------------------------
-const EMPLOYER_SPECIAL = {
+const MULTI_EMPLOYER_SPECIAL = {
 	'company-sizes': {
 		name: 'company-sizes',
 		translationKey: 'company_sizes',
@@ -401,7 +401,7 @@ export const LOOKUPS_VALUES_CONFIG = {
 		...JOB_SEEKER_SPECIAL
 	},
 	employer: {
-		...EMPLOYER_SPECIAL
+		...MULTI_EMPLOYER_SPECIAL
 	}
 };
 

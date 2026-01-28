@@ -219,7 +219,7 @@ export const getSharedLookupItemProps = ({
 		item: {
 			...item,
 			canDeleted: canDeleteLookupItem,
-			canRestore: canDeleteLookupItem === false,
+			canRestore: !canDeleteLookupItem,
 			canEdit: canEditLookupItem
 		},
 		icon,
