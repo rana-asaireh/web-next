@@ -5,13 +5,12 @@ export const JOBSEEKER_ROUTES = {
 export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
 
 export const ACCOUNT_SETTINGS_ROUTES = {
-	// ACCOUNT_SETTINGS: '/account-settings',
+	ACCOUNT_SETTINGS: '/account-settings',
 	CHANGE_PASSWORD: '/account-settings/change-password',
-	//TODO: to be updated after refactoring their routes
-	CHANGE_PROFILE_PICTURE: '/user-settings/change-profile-picture',
-	CHANGE_SECURITY_SETTINGS: '/user-settings/change-security-settings',
-	CHANGE_PRIVACY_SETTINGS: '/user-settings/change-privacy-settings',
-	INTEGRATION_SETTINGS: '/user-settings/integration-settings',
-	UPDATE_EMPLOYER_PROFILE: '/user-settings/update-employer-profile',
-	LOGIN_ACTIVITY: '/user-settings/login-activity'
+	CHANGE_PROFILE_PICTURE: '/account-settings/change-profile-picture',
+	CHANGE_SECURITY_SETTINGS: '/account-settings/change-security-settings',
+	CHANGE_PRIVACY_SETTINGS: '/account-settings/change-privacy-settings',
+	INTEGRATION_SETTINGS: '/account-settings/integration-settings',
+	UPDATE_EMPLOYER_PROFILE: '/account-settings/update-employer-profile',
+	LOGIN_ACTIVITY: '/account-settings/login-activity'
 };

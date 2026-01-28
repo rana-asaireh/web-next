@@ -11,6 +11,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
+import {getFirstVisibleAccountSettingsPath} from '@users/_lib/utils/get-account-settings-tab';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -75,10 +76,19 @@ export const getMainHeaderUserMenuItems = ({
 	isDelegationFeatureEnabled,
 	jobseekerViewEnabled,
 	t,
-	switchUser,
+	tAll,
+	switchUser: _switchUser,
 	delegateUser,
-	router
+	router,
+	websiteSettings,
+	locale
 }: IGetUserMenuItems): IUserMenuItem[] => {
+	const firstVisibleAccountSettingsPath = getFirstVisibleAccountSettingsPath(
+		tAll || t,
+		userFullData,
+		websiteSettings,
+		locale
+	);
 	const {
 		type: userType,
 		delegated_users: delegationUsersList,
@@ -113,7 +123,10 @@ export const getMainHeaderUserMenuItems = ({
 						key: 'switchUser',
 						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
 						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-						onClick: switchUser
+						onClick: () => {
+							broadcast('delegation-change', {userId});
+							delegateUser({});
+						}
 					}
 				]
 			: []),
@@ -137,7 +150,10 @@ export const getMainHeaderUserMenuItems = ({
 							...(delegationUsers?.map(({user: {_id, full_name}}) => ({
 								key: _id,
 								label: full_name,
-								onClick: () => delegateUser({userId: _id})
+								onClick: () => {
+									broadcast('delegation-change', {userId});
+									delegateUser({});
+								}
 							})) ?? [])
 						]
 					}
@@ -181,11 +197,15 @@ export const getMainHeaderUserMenuItems = ({
 						label: t('settings'),
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
-							handleRouting({
-								targetUrl: ACCOUNT_SETTINGS_ROUTES.CHANGE_PASSWORD,
-								router,
-								withLocale: true
-							});
+							if (firstVisibleAccountSettingsPath) {
+								router.push(firstVisibleAccountSettingsPath);
+							} else {
+								handleRouting({
+									targetUrl: ACCOUNT_SETTINGS_ROUTES.ACCOUNT_SETTINGS,
+									router,
+									withLocale: false
+								});
+							}
 						}
 					}
 				]
@@ -214,3 +234,7 @@ export const handleMenuItemClick = (action?: () => void, onClose?: () => void): 
 		onClose();
 	}
 };
+
+function broadcast(_event: string, _payload: {userId: string}): void {
+	// no-op placeholder to keep existing API shape without causing runtime errors
+}

@@ -114,19 +114,19 @@ export function getAccountSettingsTabs(
 			value: 'change-profile-picture',
 			label: t('account_settings.change_profile_picture'),
 			showCondition: user ? !isSiteEmployer({user}) : false,
-			path: ACCOUNT_SETTINGS_ROUTES.CHANGE_PROFILE_PICTURE
+			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PROFILE_PICTURE)
 		},
 		{
 			value: 'change-security-settings',
 			label: t('account_settings.security_settings'),
 			showCondition: !websiteSettings?.enable_multi_factor_authentication_through_email,
-			path: ACCOUNT_SETTINGS_ROUTES.CHANGE_SECURITY_SETTINGS
+			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_SECURITY_SETTINGS)
 		},
 		{
 			value: 'change-privacy-settings',
 			label: t('account_settings.privacy_settings'),
 			showCondition: user ? isJobSeeker({userType: user.type}) : false,
-			path: ACCOUNT_SETTINGS_ROUTES.CHANGE_PRIVACY_SETTINGS
+			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PRIVACY_SETTINGS)
 		},
 		{
 			value: 'integration-settings',
@@ -135,19 +135,34 @@ export function getAccountSettingsTabs(
 				user && websiteSettings
 					? isAdmin({userType: user.type}) && !!websiteSettings?.microsoft_settings?.enabled
 					: false,
-			path: ACCOUNT_SETTINGS_ROUTES.INTEGRATION_SETTINGS
+			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.INTEGRATION_SETTINGS)
 		},
 		{
 			value: 'update-employer-profile',
 			label: t('account_settings.update_employer_profile'),
 			showCondition: user ? isSiteEmployer({user}) : false,
-			path: ACCOUNT_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE
+			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE)
 		},
 		{
 			value: 'login-activity',
 			label: t('account_settings.login_activity'),
 			showCondition: true,
-			path: ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY
+			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY)
 		}
 	];
+}
+
+export function getFirstVisibleAccountSettingsPath(
+	t: ITranslateFunction,
+	user?: IUserFullData,
+	websiteSettings?: IWebsiteSettings,
+	locale?: string
+): string | null {
+	const tabs = getAccountSettingsTabs(t, user, websiteSettings, locale);
+	const firstVisibleTab = tabs.find((tab) => tab.showCondition && !!tab.path);
+	const fallbackTab = tabs.find((tab) => tab.value === 'login-activity');
+	const targetPath = firstVisibleTab?.path || fallbackTab?.path;
+	if (!targetPath) return null;
+
+	return targetPath.startsWith(`/${locale}/`) ? targetPath : `/${locale}${targetPath}`;
 }

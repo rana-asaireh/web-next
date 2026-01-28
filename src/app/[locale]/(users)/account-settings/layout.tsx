@@ -31,13 +31,13 @@ const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) =
 					style={{flex: 1, display: 'flex', flexDirection: 'column'}}
 				>
 					<Stack gap="sm" style={{flex: 1}}>
-						<Stack px="lg" pt="lg" gap="md">
-							<Title order={2} fz="md" fw="bolder">
+						<Stack px="md" pt="md">
+							<Title order={2} fz="md" fw="bolder" mb="xs">
 								{t('account_settings')}
 							</Title>
 						</Stack>
 						<Divider my="xs" />
-						<Stack px="lg" pb="lg" gap="md" style={{flex: 1}}>
+						<Stack px="md" pb="md" gap="md" style={{flex: 1}}>
 							<AccountSettingsTabs />
 							{children}
 						</Stack>
