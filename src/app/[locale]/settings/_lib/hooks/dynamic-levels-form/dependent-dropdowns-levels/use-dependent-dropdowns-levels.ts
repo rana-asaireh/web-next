@@ -6,13 +6,13 @@ import {getLevelsFormSchema} from '@settings/_lib/utils/dynamic-levels-form/depe
 
 export const useDependentDropdownsLevels = ({
 	dependentDropdownsData,
-	index = 0
+	currentFieldIndex = 0
 }: {
 	dependentDropdownsData?: IDependentDropdownsItem[];
-	index?: number;
+	currentFieldIndex?: number;
 }): {
 	levelSchemas: InputSchema[];
-	resetDependentFields: ({index}: {index: number}) => void;
+	resetDependentFields: ({currentFieldIndex}: {currentFieldIndex: number}) => void;
 	valueOfPreviousField: string;
 } => {
 	const {setValue, control} = useFormContext();
@@ -21,13 +21,18 @@ export const useDependentDropdownsLevels = ({
 	// Get field names first (without filtering)
 	const fieldNames = dependentDropdownsData?.map((item) => item.name) || [];
 	const watchedValues = useWatch({control, name: fieldNames});
+
 	// Generate schemas with filtered options based on previous values
 	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData, previousValues: watchedValues});
-
-	const valueOfPreviousField = useWatch({control, name: levelSchemas[index - 1]?.name});
-	const resetDependentFields = ({index}: {index: number}) => {
-		if (levelSchemas[index + 1]) {
-			for (let levelSchemaIndex = index + 1; levelSchemaIndex < levelSchemas.length; levelSchemaIndex++) {
+	const previousFieldName = levelSchemas[currentFieldIndex - 1]?.name;
+	const valueOfPreviousField = useWatch({control, name: previousFieldName});
+	const resetDependentFields = ({currentFieldIndex}: {currentFieldIndex: number}) => {
+		if (levelSchemas[currentFieldIndex + 1]) {
+			for (
+				let levelSchemaIndex = currentFieldIndex + 1;
+				levelSchemaIndex < levelSchemas.length;
+				levelSchemaIndex++
+			) {
 				setValue(levelSchemas[levelSchemaIndex].name, null);
 			}
 		}

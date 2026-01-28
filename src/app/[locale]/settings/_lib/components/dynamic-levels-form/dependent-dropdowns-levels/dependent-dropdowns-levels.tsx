@@ -6,7 +6,7 @@ import {useDependentDropdownsLevels} from '@settings/_lib/hooks/dynamic-levels-f
 const DependentDropdownsLevels = ({
 	dependentDropdownsData
 }: {
-	dependentDropdownsData?: IDependentDropdownsItem[];
+	dependentDropdownsData: IDependentDropdownsItem[];
 }): ReactNode => {
 	const {levelSchemas} = useDependentDropdownsLevels({dependentDropdownsData});
 
@@ -15,7 +15,7 @@ const DependentDropdownsLevels = ({
 			{levelSchemas.map((schema, index) => (
 				<DependentDropdownsLevelsItem
 					itemSchema={schema}
-					index={index}
+					currentFieldIndex={index}
 					key={schema.name}
 					dependentDropdownsData={dependentDropdownsData}
 				/>
