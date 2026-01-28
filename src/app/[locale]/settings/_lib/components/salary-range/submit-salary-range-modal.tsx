@@ -63,7 +63,7 @@ export const SubmitSalaryRangeModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit)}>
 					<SimpleGrid spacing="md" cols={1}>
-						<DependentDropdownsLevels dependentDropdownsData={salaryScaleData} />
+						<DependentDropdownsLevels dependentDropdownsData={salaryScaleData || []} />
 						<KbInputsRenderer inputSchema={inputSchema} />
 					</SimpleGrid>
 					{error?.errors && error?.errors?.length > 0 && (
