@@ -81,8 +81,8 @@ export const useAuditLogModalChanges = (): IUseAuditLogModalChanges => {
 	// Use the original audit log if changes already exist, otherwise use fetched data
 	const getFinalAuditLog = (): IAuditLog | null => {
 		if (!selectedAuditLog) return null;
-		if (selectedAuditLog.operation === AUDIT_ACTION_TYPE.EXPORT) return selectedAuditLog;
-		if (selectedAuditLog.changes) return selectedAuditLog;
+		if (selectedAuditLog.operation === AUDIT_ACTION_TYPE.EXPORT || selectedAuditLog.changes)
+			return selectedAuditLog;
 
 		return auditLogWithChanges || null;
 	};
