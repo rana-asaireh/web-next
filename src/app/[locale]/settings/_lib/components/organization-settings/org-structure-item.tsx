@@ -8,8 +8,8 @@ import OrgStructureItemActions from './org-structure-item-actions';
 import {useTranslations} from 'next-intl';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {IconBuilding} from '@tabler/icons-react';
 import {KbImage, KbWorkflowStepper} from '@bloovo/web-core/ui';
+import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 
 const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
@@ -31,10 +31,19 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 							<Box w={80} miw={80} h={80}>
 								{!logoSrc ? (
 									<Avatar size={80} radius="sm" variant="default">
-										<IconBuilding size={36} stroke={1.5} color="var(--mantine-color-gray-6)" />
+										<KbLogo />
 									</Avatar>
 								) : (
-									<KbImage schema={{src: logoSrc, radius: 'sm', height: 80, width: 80}} />
+									<KbImage
+										schema={{
+											src: logoSrc,
+											radius: 'sm',
+											height: 80,
+											width: 80,
+											withBorder: true,
+											padding: 'sm'
+										}}
+									/>
 								)}
 							</Box>
 
