@@ -23,6 +23,8 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
+	queryString.replace('searchName', 'name');
+
 	const t = useTranslations('salary_scale_structure');
 	const {data: salaryScaleLevels} = useKbFetch<ISalaryScaleLevel[]>({
 		url: SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS

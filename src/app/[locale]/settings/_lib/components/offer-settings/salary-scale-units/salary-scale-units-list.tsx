@@ -56,7 +56,6 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 					totalDocs={totalDocs}
 					headerSecondaryChildren={<SalaryScaleUnitsHeaderActions />}
 					searchResetConfig={{
-						keepQueryParams: ['status', 'name'],
 						keysToRevalidate: revalidateDataURL
 					}}
 					searchCustomConfigs={{customSearchKey: 'name'}}
@@ -82,7 +81,7 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 									locale: locale,
 									field: unit
 								})}
-								subTitle={`${t('created_on')} ${formatDate({dateString: unit.created_at, locale})}`}
+								subTitle={`${t('created_on')} ${formatDate({dateString: unit?.created_by?.at || '', locale})}`}
 								item={{
 									...unit,
 									canDeleted: !unit?.deleted,

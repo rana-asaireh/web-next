@@ -36,6 +36,7 @@ export const SalaryScaleUnitsSubHeader = ({
 				p="md"
 				bdrs="lg"
 				direction={{base: 'column', md: 'row'}}
+				gap={'md'}
 			>
 				<Box w={isMediumScreen ? '100%' : '90%'}>
 					<KbWorkflowStepper
@@ -57,12 +58,14 @@ export const SalaryScaleUnitsSubHeader = ({
 						onClick={() => handleEditStructure()}
 					/>
 				) : (
-					<KbCardActionButton
-						color={LAYOUT_COLORS.BLACK}
-						icon={IconPencilMinus}
-						onClick={() => handleEditStructure()}
-						iconSize={20}
-					/>
+					<Flex align="baseline" mt={'sm'}>
+						<KbCardActionButton
+							color={LAYOUT_COLORS.BLACK}
+							icon={IconPencilMinus}
+							onClick={() => handleEditStructure()}
+							iconSize={20}
+						/>
+					</Flex>
 				)}
 			</Flex>
 			<Flex justify="space-between" align="center">

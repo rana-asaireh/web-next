@@ -35,7 +35,7 @@ export const useSalaryScaleUnitsActions = ({
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
-
+	queryString.replace('searchName', 'name');
 	const revalidateDataURL = [
 		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
 		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
@@ -45,18 +45,13 @@ export const useSalaryScaleUnitsActions = ({
 	const {setErrors, error, resetErrors} = useError();
 
 	const transformFormToPayload = (data: ISalaryScaleUnitFormValues): ISalaryScaleUnitSubmitPayload => {
-		const {unit_name_en, unit_name_ar, approvers, parent} = data;
+		const {approvers, parent} = data;
 
 		return {
 			...data,
-			name: unit_name_en,
 			translations: {
-				AR: {
-					name: unit_name_ar
-				},
-				EN: {
-					name: unit_name_en
-				}
+				EN: {name: data.name},
+				AR: {name: data.translations.AR.name}
 			},
 			...(parent ? {parent} : {parent: undefined}),
 			...(approvers?.length && {approvers})
@@ -170,7 +165,7 @@ export const useSalaryScaleUnitsActions = ({
 				showSuccessToast({
 					message: getSuccessMessage({
 						actionType,
-						unitName: formValue?.unit_name_en || ''
+						unitName: formValue?.translations.EN.name || ''
 					})
 				});
 				await revalidateUnitsData();

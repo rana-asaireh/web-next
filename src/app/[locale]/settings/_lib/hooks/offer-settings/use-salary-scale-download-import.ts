@@ -9,13 +9,10 @@ import {buildRowData, extractHeaders} from '@settings/_lib/utils/offer-settings/
 import {HEADER_ARABIC_MAPPING, HEADER_MAPPING} from '@settings/_lib/constants/offer-settings.constant';
 import {ISalaryScaleDownloadImportReturn} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {useDisclosure} from '@mantine/hooks';
-import {useDirection} from '@mantine/core';
 
 export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn => {
 	const {setErrors, error, resetErrors} = useError();
 	const [isModalOpened, {open: openModal, close: closeImportModal}] = useDisclosure(false);
-	const {dir} = useDirection();
-	const isRTL = dir === 'rtl';
 	const t = useTranslations('salary_scale_structure');
 	const [startDownload, setStartDownload] = useState(false);
 	const [isStartImport, setIsStartImport] = useState(false);
@@ -60,7 +57,7 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 			if (!result[level]) {
 				result[level] = [];
 			}
-			const mapping = isRTL ? HEADER_ARABIC_MAPPING : HEADER_MAPPING;
+			const mapping = headers[0] === 'unit name (english)' ? HEADER_MAPPING : HEADER_ARABIC_MAPPING;
 			const hasMatch = headers.some((key) => mapping[key] !== undefined);
 
 			if (!hasMatch) {
@@ -69,7 +66,7 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 				return;
 			}
 
-			result[level].push(buildRowData(rowCellsValues, headers, isRTL));
+			result[level].push(buildRowData(rowCellsValues, headers));
 		});
 
 		return result;
