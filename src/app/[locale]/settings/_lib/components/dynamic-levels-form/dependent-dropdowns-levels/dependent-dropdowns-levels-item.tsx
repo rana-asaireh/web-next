@@ -6,21 +6,21 @@ import {isNullable} from '@bloovo/web-core/utils';
 
 export const DependentDropdownsLevelsItem = ({
 	itemSchema,
-	index,
+	currentFieldIndex,
 	dependentDropdownsData
 }: {
 	itemSchema: InputSchema;
-	index: number;
+	currentFieldIndex: number;
 	dependentDropdownsData?: IDependentDropdownsItem[];
 }): React.ReactElement => {
 	const {resetDependentFields, valueOfPreviousField} = useDependentDropdownsLevels({
 		dependentDropdownsData,
-		index
+		currentFieldIndex
 	});
 
 	return (
 		<KbInputsRenderer
-			onInputChange={() => resetDependentFields({index})}
+			onInputChange={() => resetDependentFields({currentFieldIndex})}
 			inputSchema={{...itemSchema, disabled: isNullable({value: valueOfPreviousField})}}
 			key={itemSchema.name}
 		/>

@@ -21,7 +21,7 @@ export const getLevelsFormSchema = ({
 
 	return dependentDropdownsData.map((item, index) => {
 		// Pass all previous values up to this index for filtering
-		const prevValues = index === 0 ? [] : previousValues?.slice(0, index) || [];
+		const prevValues = previousValues?.slice(0, index) || [];
 		const filteredUnits = filterUnitsByParent(item.units, prevValues);
 
 		return {
@@ -30,7 +30,6 @@ export const getLevelsFormSchema = ({
 			label: item.name,
 			placeholder: t('select'),
 			SWRConfig,
-			columnsSpan: 6,
 			searchable: true,
 			isDebounced: false,
 			clearable: true,

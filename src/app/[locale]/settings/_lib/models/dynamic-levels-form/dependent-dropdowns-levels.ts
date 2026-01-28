@@ -6,9 +6,7 @@ export interface IDependentDropdownsItem {
 	order: number;
 	units: IDependentDropdownsUnit[];
 }
-export interface IDependentDropdownLevel extends IDependentDropdownsItem {
-	deleted: boolean;
-}
+
 export interface IDependentDropdownsUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
