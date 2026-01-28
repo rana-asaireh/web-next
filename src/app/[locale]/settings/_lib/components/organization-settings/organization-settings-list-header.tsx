@@ -38,8 +38,6 @@ const OrganizationSettingsListHeader = (): React.ReactNode => {
 					}}
 					onClick={() => setOpened(true)}
 				/>
-			</KbProtected>
-			<KbProtected requiredPermissions={requiredPermissions.add}>
 				<KbButton
 					schema={{
 						label: t('download_org_structure_template'),
