@@ -1,6 +1,6 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import {Flex} from '@mantine/core';
-import {IconDownload, IconFileDownload} from '@tabler/icons-react';
+import {IconArrowBarDown, IconArrowBarToUp} from '@tabler/icons-react';
 import {SalaryScaleDownloadImportModal} from '@settings/_lib/components/offer-settings/salary-scale-structure/salary-scale-download-import-modal';
 import {useTranslations} from 'next-intl';
 import {useSalaryScaleDownloadImport} from '@settings/_lib/hooks/offer-settings/use-salary-scale-download-import';
@@ -29,7 +29,16 @@ export const SalaryScaleDownloadImportHeader = (): React.ReactElement => {
 						size: 'lg',
 						loading: startDownload,
 						disabled: startDownload,
-						rightSection: <IconFileDownload size={20} stroke={2} />
+						leftSection: (
+							<IconArrowBarToUp
+								size={20}
+								stroke={2}
+								style={{
+									transform: 'rotate(180deg)'
+								}}
+							/>
+						),
+						variant: 'light'
 					}}
 					onClick={downloadSalaryScaleTemplate}
 				/>
@@ -37,8 +46,17 @@ export const SalaryScaleDownloadImportHeader = (): React.ReactElement => {
 					schema={{
 						label: t('import_salary_scale_structure'),
 						fullWidth: false,
-						rightSection: <IconDownload size={20} stroke={2} />,
-						size: 'lg'
+						leftSection: (
+							<IconArrowBarDown
+								size={20}
+								stroke={2}
+								style={{
+									transform: 'rotate(180deg)'
+								}}
+							/>
+						),
+						size: 'lg',
+						variant: 'light'
 					}}
 					onClick={openModal}
 				/>
