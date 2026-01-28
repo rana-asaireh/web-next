@@ -67,9 +67,11 @@ export const useHiringProgramActions = (): IUseHiringProgramActionsReturn => {
 			await actions[actionType](formValue);
 
 			showSuccessToast({
-				message: getSuccessMessage({
-					actionType
-				})
+				message: t(
+					getSuccessMessage({
+						actionType
+					})
+				)
 			});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
