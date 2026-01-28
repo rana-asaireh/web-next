@@ -858,6 +858,28 @@
 				}
 			}
 		},
+      {
+        "key": "routing_docs",
+        "translations": {
+          "AR": {
+            "name": "مستندات التوجيه"
+          },
+          "EN": {
+            "name": "Routing Docs"
+          }
+        }
+      },
+      {
+        "key": "granted_users",
+        "translations": {
+          "AR": {
+            "name": "المستخدمين الممنوحين"
+          },
+          "EN": {
+            "name": "Granted Users"
+          }
+        }
+		},
 		{
 			"key": "hiring_program",
 			"translations": {
@@ -868,6 +890,6 @@
 					"name": "Hiring Program"
 				}
 			}
-		}
+      }
 	]
 }

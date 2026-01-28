@@ -95,21 +95,24 @@
 		"active": "Active",
 		"deleted": "Deleted",
 		"close": "Close",
-		"confirm": "Confirm"
+		"confirm": "Confirm",
+      "preview": "Preview"
 	},
 	"filter": {
 		"search": "Search",
 		"reset": "Reset",
 		"filter": "Filter",
-		"category": "Category",
 		"module": "Module",
 		"date_from": "Date from",
 		"date_to": "Date to",
 		"action_type": "Action Type",
+		"role": "Role",
+		"organization_structure": "Organization Structure",
 		"category": "Category",
 		"accordion_role": "Role",
 		"accordion_organization_structure": "Organization Structure",
-		"accordion_status": "Status"
+		"accordion_status": "Status",
+		"created_by": "Created By"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

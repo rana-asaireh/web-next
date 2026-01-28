@@ -103,9 +103,12 @@ export const getSettingsSideMenuLinks = ({
 					},
 					{
 						label: t('granted_delegation'),
-						route: USERS_SETTINGS_ROUTES.GRANTED_USERS,
-						routesToActivate: [],
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.GRANTED_USERS
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS],
 						...SETTINGS_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage({
+							user,
 							websiteSettings
 						})
 					},
@@ -208,7 +211,13 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('offer_settings'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS, `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`],
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS,
+				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
 				{
@@ -219,8 +228,14 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('routing_docs'),
-					route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.ROUTING_DOCS],
+					route: getRouteWithLocale({
+						route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+					}),
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+					],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
 						user,
 						websiteSettings

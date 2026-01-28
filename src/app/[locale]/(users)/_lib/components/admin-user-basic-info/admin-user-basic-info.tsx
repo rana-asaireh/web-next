@@ -2,19 +2,17 @@ import {Box, Center, Flex, Text, useMantineTheme} from '@mantine/core';
 import React, {ReactNode} from 'react';
 import {IconUser} from '@tabler/icons-react';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 const AdminUserBasicInfo = ({user, t}: {user: IAdminUserData; t: ITranslateFunction}): ReactNode => {
 	const {full_name, job_title, email, phone_number} = user;
-	const {isSmallScreen} = useScreen();
 	const theme = useMantineTheme();
 
 	return (
 		<Flex gap="sm" align={{base: 'flex-start', sm: 'center'}} direction={{base: 'column', sm: 'row'}}>
 			<Center miw={{base: '50px', sm: '70px'}} h={{base: '50px', sm: '70px'}} bg="primary.1" bdrs="md">
-				<IconUser size={isSmallScreen ? 24 : 26} stroke={2} color={theme.colors.primary[6]} />
+				<IconUser size={26} stroke={2} color={theme.colors.primary[6]} />
 			</Center>
 			<Box>
 				<Box>

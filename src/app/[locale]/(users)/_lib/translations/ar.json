@@ -65,5 +65,30 @@
 		"convert_to_admin_checkbox_label":"تحويل إلى مسؤول",
 		"convert_to_admin_label":"المرشح موجود بالفعل كمستخدم داخلي",
 		"cancel":"الغاء"
+	},
+	"granted_users":{
+		"job_title":"المسمى الوظيفي:",
+		"email":"الإيميل:",
+		"phone_number":"رقم الهاتف:",
+		"roles_title":"مسمى أدوار المستخدم",
+		"org_structures_title":"لقب الهيكل التنظيمي",
+		"delegated_to":"يُفَوِّض إلى",
+		"delegated_roles_title":"حدد الدور",
+		"delegate_period":"فترة التفويض",
+		"start_date":"تاريخ البداية",
+		"end_date":"تاريخ النهاية",
+		"not_specified":"غير محدد المدة",
+		"update_modal_title":"تعديل تفويض المستخدم",
+		"delegation_period_label":"فترة التفويض",
+		"submit_label":"تحديث",
+		"close":"اغلاق",
+		"no_org_structures_assigned":"لا يوجد هيكل تنظيمي",
+		"not_available":"غير متاح",
+		"from":"من",
+		"to":"إلى",
+		"minimum_date_is_date":"الحد الأدنى للتاريخ هو {date}",
+		"field_must_be_less_than":"{field} يجب أن يكون أقل من {value}",
+		"field_must_be_more_than":"{field} يجب أن يكون أكثر من {value}",
+		"updated_successfully":"تم تحديث المستخدم بنجاح"
 	}
 }

@@ -9,6 +9,7 @@ import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 export const PermissionsForm = ({
 	form,
@@ -54,22 +55,23 @@ export const PermissionsForm = ({
 									field={field}
 									permissions={permissions}
 									getGroupedPermissions={getGroupedPermissions}
-									disabled={isViewMode}
+									isViewMode={isViewMode}
 								/>
 							)}
 						/>
 					)}
 					{!isViewMode && (
 						<Flex justify="flex-end">
-							<KbButton
-								schema={{
-									type: 'submit',
-									disabled: isSubmitDisabled || form.formState.isSubmitting,
-									loading: form.formState.isSubmitting,
-									label: t(isUpdate ? 'update_button' : 'create_button'),
-									fullWidth: false
-								}}
-							/>
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										type: 'submit',
+										disabled: isSubmitDisabled || form.formState.isSubmitting,
+										loading: form.formState.isSubmitting,
+										label: t(isUpdate ? 'update_button' : 'create_button')
+									}}
+								/>
+							</KbFormButtonWrapper>
 						</Flex>
 					)}
 				</KbListPrimaryCard>

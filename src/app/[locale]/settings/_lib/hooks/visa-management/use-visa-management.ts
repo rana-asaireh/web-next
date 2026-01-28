@@ -5,8 +5,8 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '../../constants/routes.constants';
 import {IUseVisaManagement, IUseVisaManagementProps} from '@settings/_lib/models/visa-management.interface';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
-import {revalidateByBaseApiKeys} from '@/app/[locale]/(core-adapter)/_lib/utils/swr';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useVisaManagement = ({
 	closeDeleteModal,
