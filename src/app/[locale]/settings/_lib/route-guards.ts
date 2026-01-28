@@ -72,12 +72,12 @@ import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
 import {isAllowedToAccessUpdateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/update/[id]/_guard/guard';
-import {isAllowedToAccessRoutingDocsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/_guards/guard';
-import {isAllowedToAccessRoutingDocsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/create/_guards/guard';
-import {isAllowedToAccessRoutingDocsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/update/_guards/guard';
 import {isAllowedToAccessOfferLetterList} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/_guards/guard';
 import {isAllowedToAccessOfferLetterCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/create/_guards/guard';
 import {isAllowedToAccessOfferLetterUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/update/_guards/guard';
+import {isAllowedToAccessRoutingDocsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/_guards/guard';
+import {isAllowedToAccessRoutingDocsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/create/_guards/guard';
+import {isAllowedToAccessRoutingDocsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/update/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';

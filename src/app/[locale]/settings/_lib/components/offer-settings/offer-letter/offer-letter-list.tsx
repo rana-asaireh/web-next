@@ -5,7 +5,7 @@ import {SimpleGrid} from '@mantine/core';
 import React from 'react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {OfferLetterHeaderActions} from '@settings/_lib/components/offer-settings/offer-letter/offer-letter-header-actions';
-import {useOfferLetter} from '@settings/_lib/hooks/offer-letter/use-offer-letter';
+import {useOfferLetter} from '@settings/_lib/hooks/offer-settings/offer-letter/use-offer-letter';
 import {OfferCard} from '@settings/_lib/components/offer-settings/offer-card/offer-card';
 import {OfferCardLoading} from '@settings/_lib/components/offer-settings/offer-card/offer-card-loading/offer-card-loading';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
@@ -32,7 +32,6 @@ export const OfferLetterList = (): React.ReactElement => {
 			totalDocs={totalDocs}
 			headerSecondaryChildren={<OfferLetterHeaderActions onClickCreateButton={onClickCreateButton} />}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'name'],
 				keysToRevalidate: [OFFER_API_LINKS.OFFER_LETTERS_LIST]
 			}}
 			searchCustomConfigs={{customSearchKey: 'name'}}

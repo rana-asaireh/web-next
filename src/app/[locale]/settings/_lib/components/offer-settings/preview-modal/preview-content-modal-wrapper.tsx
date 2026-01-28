@@ -1,8 +1,8 @@
 import {KbButton} from '@bloovo/web-core/ui';
 import React from 'react';
+import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 import {useTranslations} from 'next-intl';
 import {useFormContext, useWatch} from 'react-hook-form';
-import {PreviewContentModal} from '@settings/_lib/components/offer-settings/preview-modal/preview-content-modal';
 
 export const PreviewContentModalWrapper = ({
 	disabled = false,

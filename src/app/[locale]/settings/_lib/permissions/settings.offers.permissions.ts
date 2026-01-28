@@ -19,25 +19,6 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			USER_PERMISSIONS.ROUTING_DOC_LIST
 		]
 	}),
-
-	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
-		return {
-			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
-				userPermissions: user?.permissions
-			})
-		};
-	},
-	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
-	}),
-	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
-	}),
-	canDeleteOffersLetterSettings: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
-	}),
-
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.OFFER_REQUISITION_CREATE]
 	}),
@@ -164,5 +145,22 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	}),
 	canUpdateSalaryScaleStructure: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+	}),
+	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_LIST],
+				userPermissions: user?.permissions
+			})
+		};
+	},
+	canCreateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_CREATE]
+	}),
+	canUpdateOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_UPDATE]
+	}),
+	canDeleteOffersLetterSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.OFFER_LETTER_DELETE]
 	})
 };

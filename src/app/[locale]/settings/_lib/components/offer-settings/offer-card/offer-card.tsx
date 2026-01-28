@@ -86,8 +86,8 @@ export const OfferCard = ({
 				</Box>
 				<Flex justify="flex-start" align="center" gap="xs" p="md">
 					<KbListSecondaryCardActions
-						requiredPermissions={requiredPermissions}
 						item={item}
+						requiredPermissions={requiredPermissions}
 						itemTitle={itemTitle}
 						t={t}
 						onClickDeleteButton={onClickDeleteButton}
