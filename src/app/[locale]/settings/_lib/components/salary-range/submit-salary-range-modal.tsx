@@ -6,19 +6,20 @@ import {ISubmitSalaryRangeModalProps} from '@settings/_lib/models/offer-settings
 import {useSalaryRangeForm} from '@settings/_lib/hooks/offer-settings/salary-range/use-salary-range-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {SalaryScaleLevels} from '@settings/_lib/components/offer-settings/salary-scale-levels/salary-scale-levels';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getCreateSalaryRangeSchema} from '@settings/_lib/utils/offer-settings/salary-range/salary-range';
+import DependentDropdownsLevels from '@settings/_lib/components/dynamic-levels-form/dependent-dropdowns-levels/dependent-dropdowns-levels';
 
 export const SubmitSalaryRangeModal = ({
 	selectedSalaryRange,
 	onCloseSubmitModal,
 	isSubmitModalOpened
 }: ISubmitSalaryRangeModalProps): React.ReactElement => {
-	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel} = useSalaryRangeForm({
-		selectedSalaryRange,
-		closeModal: onCloseSubmitModal
-	});
+	const {modalTitle, onSubmit, submitLabel, isSubmittingSalaryRange, error, closeLabel, salaryScaleData} =
+		useSalaryRangeForm({
+			selectedSalaryRange,
+			closeModal: onCloseSubmitModal
+		});
 	const inputSchema = getCreateSalaryRangeSchema();
 	const methods = useZodForm({inputSchema: [inputSchema], defaultValues: {}});
 
@@ -62,7 +63,7 @@ export const SubmitSalaryRangeModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit)}>
 					<SimpleGrid spacing="md" cols={1}>
-						<SalaryScaleLevels />
+						<DependentDropdownsLevels dependentDropdownsData={salaryScaleData || []} />
 						<KbInputsRenderer inputSchema={inputSchema} />
 					</SimpleGrid>
 					{error?.errors && error?.errors?.length > 0 && (

@@ -53,7 +53,7 @@ export const DICTIONARY_LINKS = {
 	SYNC_TRANSLATION: '/v1/dictionary/sync'
 };
 export const BANNED_CANDIDATES_API = {
-	GET_BANNED_CANDIDATES_LIST: '/banned-candidates', // PLACEHOLDER
+	GET_BANNED_CANDIDATES_LIST: '/banned-candidates',
 	CREATE_BANNED_CANDIDATES_ITEM: '/banned-candidates',
 	UPDATE_BANNED_CANDIDATES_ITEM: ({candidateId}: {candidateId?: string}): string =>
 		`/banned-candidates/${candidateId}`,

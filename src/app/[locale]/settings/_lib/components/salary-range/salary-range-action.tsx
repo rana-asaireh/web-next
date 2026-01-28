@@ -19,7 +19,7 @@ export const SalaryRangeAction = ({
 
 	return (
 		<Flex gap="sm">
-			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangeSettings()}>
+			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangePositionSettings({websiteSettings, user})}>
 				<KbCardActionButton
 					color={LAYOUT_COLORS.HEADING}
 					icon={IconChartLine}
@@ -37,7 +37,7 @@ export const SalaryRangeAction = ({
 					}}
 				/>
 			</KbProtected>
-			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangePositionSettings({websiteSettings, user})}>
+			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canDeleteSalaryRangeSettings()}>
 				<KbCardActionButton
 					color={LAYOUT_COLORS.DANGER_COLOR}
 					icon={IconTrash}
