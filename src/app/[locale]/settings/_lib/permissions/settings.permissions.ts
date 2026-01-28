@@ -58,9 +58,6 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			USER_PERMISSIONS.SALARY_BENEFITS_LIST
 		]
 	}),
-	canViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
-	}),
 	canViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
 	}),
