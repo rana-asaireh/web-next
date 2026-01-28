@@ -66,12 +66,7 @@
 		position: static !important;
 		padding: 0.5rem !important;
 	}
-    * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        color-adjust: exact !important;
-    }
-	
+
 	.print-only,
 	.print-only * {
 		max-height: none !important;
@@ -81,6 +76,7 @@
 	* {
 		-webkit-print-color-adjust: exact !important;
 		print-color-adjust: exact !important;
+		color-adjust: exact !important;
 	}
 	@page {
 		size: A3 portrait;
