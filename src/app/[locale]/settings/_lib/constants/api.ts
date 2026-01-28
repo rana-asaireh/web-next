@@ -71,6 +71,8 @@ export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 export const LOOKUP_LINKS = {
 	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
+	NATIONALITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
 	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}`,
 	SECTORS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>

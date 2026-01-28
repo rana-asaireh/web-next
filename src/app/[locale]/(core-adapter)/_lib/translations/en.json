@@ -4,6 +4,7 @@
 		"comma": ",",
 		"access_denied": "Access denied.",
 		"select": "Select",
+		"conditional_validation":"Validation failed",
 		"invalid_type_validation": "Invalid type",
 		"required_validation": "Required Field",
 		"length_validation": "Invalid length, expected {value}",

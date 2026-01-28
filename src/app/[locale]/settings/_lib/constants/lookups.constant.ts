@@ -398,7 +398,9 @@ export enum LOOKUPS {
 	DEPARTMENTS = 'departments',
 	NOTICE_PERIODS = 'noticePeriods',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
-	CURRENCIES = 'currencies'
+	CURRENCIES = 'currencies',
+	NATIONALITIES = 'nationalities',
+	JOB_TYPES = 'jobTypes'
 }
 
 export const LOOKUPS_KEY_TO_API_MAP = {
@@ -421,5 +423,7 @@ export const LOOKUPS_KEY_TO_API_MAP = {
 	[LOOKUPS.DEPARTMENTS]: 'departments',
 	[LOOKUPS.NOTICE_PERIODS]: 'notice-periods',
 	[LOOKUPS.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES]: 'expected-salary-percentage-ranges',
-	[LOOKUPS.CURRENCIES]: 'currencies'
+	[LOOKUPS.CURRENCIES]: 'currencies',
+	[LOOKUPS.NATIONALITIES]: 'countries',
+	[LOOKUPS.JOB_TYPES]: 'job-types'
 } as const;

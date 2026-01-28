@@ -439,7 +439,8 @@ export const buildComparisonValuesDropdownConfig = ({
 		const baseUrl = buildLookupUrl({
 			lookupType: 'job_seeker' as LookupsType,
 			lookupValue,
-			queryString: ''
+			queryString: '',
+			listOrder: 'job_seeker:asc'
 		});
 
 		// Add country filter for country-dependent fields

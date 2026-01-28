@@ -3,6 +3,7 @@
 		"create_option": "إنشاء {value}",
 		"comma": "،",
 		"select": "اختر",
+		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
 		"required_validation": "حقل إجباري",
