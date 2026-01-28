@@ -178,10 +178,11 @@ const buildRowItems = ({
 	let lastIndexWithData = -1;
 
 	// Find the last index that has data
-	for (let rowCell = 0; rowCell < levels.length; rowCell++) {
+	for (let rowCell = levels.length - 1; rowCell >= 0; rowCell--) {
 		const unitData = extractUnitData({row, index: rowCell});
 		if (unitData) {
 			lastIndexWithData = rowCell;
+			break;
 		}
 	}
 
