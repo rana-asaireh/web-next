@@ -1,11 +1,5 @@
-import {IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
-export interface ISalaryScaleItem {
-	_id: string;
-	name: string;
-	order: number;
-	units: ISalaryScaleUnit[];
-}
 export interface ISalaryScaleLevel {
 	_id: string;
 	name: string;
@@ -17,7 +11,10 @@ export interface ISalaryScaleUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
-	translations: ITranslations;
+	translations: {
+		EN: {name: string};
+		AR: {name: string};
+	};
 	deleted: boolean;
 	created_at: string;
 	created_by?: ICreatedBy;
@@ -26,12 +23,15 @@ export interface ISalaryScaleUnitBase extends IKbListCardItem {
 export interface ISalaryScaleUnit extends ISalaryScaleUnitBase {
 	level?: string;
 }
+
 export interface IApprover {
 	_id: string;
 	full_name?: string;
 	name?: string;
 }
+
 export interface ICreatedBy {
 	_id: string;
 	name: string;
+	at: string;
 }
