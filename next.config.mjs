@@ -9,7 +9,6 @@ const internalApiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
 
 const nextConfig = {
 	images: {
-		dangerouslyAllowLocalIP: true,
 		remotePatterns: [
 			{
 				protocol: apiBaseUrl.protocol.split(':')[0],
