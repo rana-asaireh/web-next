@@ -17,7 +17,8 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 	const logoSrc = organization?.logo?.logo
 		? getStreamableFileUrl({
 				id: organization.logo.logo,
-				fileApiConfig: FILE_API_CONFIG
+				fileApiConfig: FILE_API_CONFIG,
+				isServerSide: true
 			})
 		: undefined;
 
