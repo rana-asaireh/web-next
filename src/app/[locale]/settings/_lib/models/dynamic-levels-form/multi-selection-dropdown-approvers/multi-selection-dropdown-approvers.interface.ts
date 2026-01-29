@@ -1,4 +1,4 @@
-import {FieldValues, Control, UseFormSetValue, FieldArrayWithId, ArrayPath} from 'react-hook-form';
+import {Control, UseFormSetValue, FieldArrayWithId, FieldValues} from 'react-hook-form';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export interface IApproverLevelDropdownConfig {
@@ -6,27 +6,27 @@ export interface IApproverLevelDropdownConfig {
 	searchTermKey: string;
 }
 
-export interface IMultiSelectionDropdownApproversProps<T extends FieldValues = FieldValues> {
+export interface IApproverStage {
+	admins: (string | {_id: string})[];
+	order?: number;
+}
+
+export interface IMultiSelectionDropdownApproversProps {
 	name: string;
 	counterName: string;
-	control: Control<T>;
-	appendValue?: Record<string, unknown>;
+	control: Control<FieldValues>;
+	appendValue?: IApproverStage;
 	label: string;
 	required?: boolean;
 	dropdownConfig?: IApproverLevelDropdownConfig;
-	setValue: UseFormSetValue<T>;
+	setValue: UseFormSetValue<FieldValues>;
 	t: ITranslateFunction;
 }
 
-export interface IMultiSelectionDropdownApproversReturn<T extends FieldValues = FieldValues> {
-	fields: FieldArrayWithId<T, ArrayPath<T>>[];
+export interface IMultiSelectionDropdownApproversReturn {
+	fields: FieldArrayWithId<FieldValues, string>[];
 	counterValue: number;
 	handleIncrement: () => void;
 	handleDecrement: () => void;
 	t: ITranslateFunction;
-}
-
-export interface IApproverStage {
-	admins: (string | {_id: string})[];
-	order?: number;
 }

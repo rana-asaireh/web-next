@@ -27,7 +27,7 @@ export const getApproverLevelSchema = ({
 		searchable: true,
 		validations: [{rule: 'required'}],
 		SWRConfig,
-		options: ({data}: {data?: unknown[]}) => {
+		options: ({data}) => {
 			return formatApproversToOptions({data: data as IAdminUserData[]});
 		},
 		dropdownConfig: {

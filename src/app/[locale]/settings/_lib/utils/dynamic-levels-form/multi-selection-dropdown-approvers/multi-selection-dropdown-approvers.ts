@@ -3,10 +3,10 @@ import {IKbOption} from '@bloovo/web-core/ui';
 
 export const formatApproversToOptions = ({data}: {data?: IAdminUserData[]}): IKbOption[] => {
 	return (
-		data?.map((item) => ({
-			label: item.full_name || item.name || '',
-			value: item._id || '',
-			id: item._id
+		data?.map(({full_name, name, _id}) => ({
+			label: full_name || name || '',
+			value: _id || '',
+			id: _id
 		})) || []
 	);
 };
