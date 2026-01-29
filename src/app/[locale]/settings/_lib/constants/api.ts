@@ -224,7 +224,6 @@ export const EXPORTABLE_FIELDS_API_LINKS = {
 	GET_EXPORTABLE_FIELDS: '/exportable-fields',
 	UPDATE_EXPORTABLE_FIELDS: '/exportable-fields'
 };
-
 export const FACE_TO_FACE_INTERVIEW_FIELDS_API_LINKS = {
 	CREATE: '/extra-fields/face-to-face-interview',
 	GET_ALL: '/extra-fields/face-to-face-interview',
@@ -367,6 +366,7 @@ export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
 		`/org-structures/${id}?_restore=${restore}`,
+	CREATE_ORG_STRUCTURE: '/org-structures',
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
 };

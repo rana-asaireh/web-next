@@ -1,91 +1,195 @@
-import {useRouter} from 'next/navigation';
-import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {useState, useEffect} from 'react';
 import {TranslationValues, useTranslations} from 'next-intl';
-import {downloadFile, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {useFieldArray, useWatch} from 'react-hook-form';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {
+	getOrgStructureNameEnSchema,
+	getOrgStructureNameArSchema,
+	getOrgStructureLogoSchema,
+	getOrgStructureLogoArSchema,
+	getOrgStructureCounterSchema
+} from '@settings/_lib/utils/org-structure/org-structure-schema';
+import {generateOrgStructurePayload, getLanguageTabs} from '@settings/_lib/utils/org-structure/org-structure';
+import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
+import {useRouter} from 'next/navigation';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	IOrgStructure,
-	IOrgStructureActionsHookReturn,
-	IUseOrgStructureActions
+	IOrgStructureFormData,
+	IOrgStructurePayload,
+	IUseOrgStructureActionsReturn
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {useTransition} from 'react';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
+import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
+import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
 
-export const useOrganizationSettingsActions = (): IUseOrgStructureActions => {
-	const router = useRouter();
-	const [isDownloadingOrganizationSettingsTemplate, startTransition] = useTransition();
-
-	const onClickEdit = (org: IOrgStructure) => {
-		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE.replace('[id]', org._id));
-	};
-
-	const onClickAddButton = () => {
-		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_CREATE);
-	};
-
-	const onClickDownloadTemplateButton = () => {
-		startTransition(async () => {
-			const {file_key} = await kbFetch<{file_key: string}>(
-				ORG_STRUCTURE_API_LINKS.DOWNLOAD_ORG_STRUCTURE_TEMPLATE
-			);
-			if (file_key) {
-				const fileUrl = `/be-api/${(FILE_API_CONFIG.getFileUrl as string).replace('{id}', file_key)}`;
-				await downloadFile({
-					fileUrl,
-					fileName: 'org-structure-template.xlsx'
-				});
-			}
-		});
-	};
-
-	return {
-		isDownloadingOrganizationSettingsTemplate,
-		onClickEdit,
-		onClickAddButton,
-		onClickDownloadTemplateButton
-	};
-};
-
-export const useOrgStructureItemActions = ({org}: {org?: IOrgStructure}): IOrgStructureActionsHookReturn => {
+export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
+	const router = useRouter();
+	const {languages, defaultLanguage} = useLanguages();
+	const {logoKey} = useKbLogo({});
+	const {error, setErrors, resetErrors} = useError();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
+	const [activeTab, setActiveTab] = useState<string>('EN');
+	const [activeStep, setActiveStep] = useState<string | number>(0);
+	const [isLoading, setIsLoading] = useState(false);
 
-	async function handleOrgStructureAction({actionType}: {actionType: string}) {
-		const actions = orgStructureCardActions(t, org);
-		await actions[actionType as keyof typeof actions]();
+	const defaultLangAbbr = defaultLanguage?.abbreviation;
+	const nameEnSchema = getOrgStructureNameEnSchema({t});
+	const nameArSchema = getOrgStructureNameArSchema({t});
+	const logoSchema = getOrgStructureLogoSchema({t});
+	const logoArSchema = getOrgStructureLogoArSchema({t});
+	const counterSchema = getOrgStructureCounterSchema({t});
 
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE]
-		});
-	}
+	const methods = useZodForm<IOrgStructureFormData>({
+		inputSchema: [logoSchema, logoArSchema, nameEnSchema, nameArSchema, counterSchema],
+		defaultValues: {
+			logo: undefined,
+			logo_ar: undefined,
+			name: '',
+			name_ar: '',
+			orgLevelsCounter: 1,
+			levels: [{name_en: '', name_ar: ''}]
+		}
+	});
 
-	function orgStructureCardActions(t: ITranslateFunction, org?: IOrgStructure) {
-		const orgId = org?._id ?? '';
-		const orgName = org?.name ?? '';
+	const {control, setValue} = methods;
 
+	const {fields, append, remove} = useFieldArray({
+		control,
+		name: 'levels'
+	});
+
+	const levelsCount = useWatch({
+		control,
+		name: 'orgLevelsCounter'
+	});
+
+	const levels = useWatch({
+		control,
+		name: 'levels'
+	});
+
+	const synchronizeLevels = ({targetCount}: {targetCount: number}) => {
+		const currentLength = fields.length;
+		const diff = targetCount - currentLength;
+
+		if (diff > 0) {
+			append({name_en: '', name_ar: ''});
+		} else if (diff < 0) {
+			remove(currentLength - 1);
+		}
+	};
+
+	useEffect(() => {
+		synchronizeLevels({targetCount: levelsCount || 0});
+	}, [levelsCount, fields.length, append, remove]);
+
+	const handleIncrement = () => {
+		const current = levelsCount || 0;
+		setValue('orgLevelsCounter', current + 1);
+	};
+
+	const handleDecrement = () => {
+		const current = levelsCount || 0;
+		if (current > 0) {
+			setValue('orgLevelsCounter', current - 1);
+		}
+	};
+
+	const orgStructureActions = ({payload, orgId}: {payload?: IOrgStructurePayload; orgId?: string}) => {
 		return {
-			delete: async () => {
-				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId, restore: false}), {
-					method: 'DELETE'
+			create: async () => {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.CREATE_ORG_STRUCTURE, {
+					method: 'POST',
+					payload
 				});
-				showSuccessToast({
-					message: t('delete_success_message', {name: orgName})
+			},
+			delete: async () => {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId ?? '', restore: false}), {
+					method: 'DELETE'
 				});
 			},
 			restore: async () => {
-				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId, restore: true}), {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId ?? '', restore: true}), {
 					method: 'DELETE'
-				});
-				showSuccessToast({
-					message: t('restore_success_message', {name: orgName})
 				});
 			}
 		};
-	}
+	};
 
-	const getModalTranslations = (key: string, values?: TranslationValues) => {
+	const getSuccessMessage = ({
+		actionType,
+		name = ''
+	}: {
+		actionType: OrgStructureActionType;
+		name?: string;
+	}): string => {
+		const messageKeys: Record<OrgStructureActionType, string> = {
+			create: 'new_org_structure_form_added_successfully',
+			delete: 'delete_success_message',
+			restore: 'restore_success_message'
+		};
+
+		return t(messageKeys[actionType], {name});
+	};
+
+	const getKeysToRevalidate = (): string[] => {
+		return [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE];
+	};
+
+	const onSubmit = async (data: IOrgStructureFormData): Promise<void> => {
+		setIsLoading(true);
+		resetErrors();
+
+		try {
+			const payload = generateOrgStructurePayload({data, defaultLangAbbr, logoKey});
+			const actions = orgStructureActions({payload});
+
+			await actions.create();
+
+			showSuccessToast({
+				message: getSuccessMessage({actionType: 'create'})
+			});
+
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: getKeysToRevalidate(),
+				revalidate: true
+			});
+
+			redirectToPreviousRoute({
+				defaultRoute: getRouteWithLocale({
+					route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
+				})
+			});
+		} catch (err) {
+			setErrors(err as Error);
+		} finally {
+			setIsLoading(false);
+		}
+	};
+
+	const handleOrgStructureAction = async ({actionType}: {actionType: OrgStructureActionType}): Promise<void> => {
+		const orgId = org?._id ?? '';
+		const actions = orgStructureActions({orgId});
+
+		await actions[actionType]();
+
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: getKeysToRevalidate()
+		});
+
+		showSuccessToast({
+			message: getSuccessMessage({actionType, name: org?.name ?? ''})
+		});
+	};
+
+	const getModalTranslations = (key: string, values?: TranslationValues): string => {
 		const orgName = org?.name ?? '';
 		const overrides: Record<string, () => string> = {
 			delete_content: () => t('delete_content', {name: orgName}),
@@ -102,7 +206,27 @@ export const useOrgStructureItemActions = ({org}: {org?: IOrgStructure}): IOrgSt
 	};
 
 	return {
+		t,
+		methods,
+		levelsCount,
+		activeTab,
+		levels,
+		fields,
+		activeStep,
+		isLoading,
+		error,
+		languages: getLanguageTabs({languages}),
+		nameEnSchema,
+		nameArSchema,
+		logoSchema,
+		logoArSchema,
+		defaultLangAbbr,
 		requiredPermissions,
+		setActiveTab,
+		setActiveStep,
+		handleIncrement,
+		handleDecrement,
+		onSubmit,
 		handleOrgStructureAction,
 		getModalTranslations
 	};

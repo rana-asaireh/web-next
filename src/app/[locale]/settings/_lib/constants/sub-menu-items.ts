@@ -15,8 +15,8 @@ import {
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES,
 	HIRING_PROGRAM_ROUTES,
 	SETTINGS_EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
@@ -149,7 +149,10 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('organization_settings'),
 			route: getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}),
-			routesToActivate: [ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE],
+			routesToActivate: [
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE
+			],
 			...SETTINGS_ORGANIZATIONS_PERMISSIONS.canViewOrganizationSettingsPage()
 		},
 		{
@@ -703,6 +706,16 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		}),
 		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES],
 		...SETTINGS_LOOKUPS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage({
+			websiteSettings
+		})
+	},
+	{
+		label: t('referral_relationship'),
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewReferralRelationshipSettingsPage({
 			websiteSettings
 		})
 	},

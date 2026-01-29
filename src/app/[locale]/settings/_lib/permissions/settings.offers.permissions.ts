@@ -40,7 +40,9 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 	canDeleteRoutingDocs: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_DELETE]
 	}),
-
+	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
+	}),
 	canViewRoutingDocsSettingsPage: ({
 		user,
 		websiteSettings
@@ -124,9 +126,6 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 				}) && !!enable_salary_position
 		};
 	},
-	canDeleteDynamicDocumentsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DYNAMIC_DOCUMENT_DELETE]
-	}),
 	canViewSalaryScaleStructurePage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
 	}),
