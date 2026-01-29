@@ -15,7 +15,7 @@
     "sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
   },
   "dependencies": {
-    "@bloovo/web-core": "^6.3.1-staging.2",
+    "@bloovo/web-core": "6.3.1-staging.4",
     "@mantine/carousel": "8.3.10",
     "@mantine/charts": "8.3.10",
     "@mantine/core": "8.3.10",
@@ -73,11 +73,9 @@
     "eslint": "9.39.2",
     "eslint-config-next": "16.1.0",
     "eslint-config-prettier": "9.1.0",
-    "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-prettier": "5.2.1",
     "eslint-plugin-react": "7.37.3",
-    "eslint-plugin-react-hooks": "^7.0.1",
     "husky": "9.0.11",
     "identity-obj-proxy": "3.0.0",
     "jest": "29.7.0",
