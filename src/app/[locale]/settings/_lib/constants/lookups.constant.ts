@@ -366,7 +366,6 @@ const MULTI_EMPLOYER_SPECIAL = {
 		name: 'company-sizes',
 		translationKey: 'company_sizes',
 		permissionsKey: 'company_size',
-		listOrder: 'order:asc',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
@@ -374,7 +373,6 @@ const MULTI_EMPLOYER_SPECIAL = {
 		name: 'company-classifications',
 		translationKey: 'company_classifications',
 		permissionsKey: 'company_classification',
-		listOrder: 'order:asc',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
@@ -382,7 +380,6 @@ const MULTI_EMPLOYER_SPECIAL = {
 		name: 'company-types',
 		translationKey: 'company_types',
 		permissionsKey: 'company_type',
-		listOrder: 'order:asc',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	}
