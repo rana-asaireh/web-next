@@ -192,6 +192,7 @@ export const QUESTION_BUILDER_ROUTES = {
 	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
 	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
 };
+
 export const JOB_EXTRA_FIELDS_ROUTES = {
 	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
@@ -206,6 +207,7 @@ export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	LAYOUT_UPDATE: '/settings/survey-builder/layout/update/[id]',
 	THEME_LIST: '/settings/survey-builder/theme'
 };
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -222,6 +224,11 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
-	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
-	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 ];
+
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	ORG_STRUCTURE_CREATE: '/admin/org-structure/create',
+	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
+};
