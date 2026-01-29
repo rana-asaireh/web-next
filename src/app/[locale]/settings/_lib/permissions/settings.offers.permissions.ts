@@ -121,7 +121,7 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 		return {
 			isVisible:
 				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_LIST],
+					requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST],
 					userPermissions: user?.permissions || []
 				}) && !!enable_salary_position
 		};

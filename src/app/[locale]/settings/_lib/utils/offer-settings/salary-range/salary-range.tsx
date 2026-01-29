@@ -13,7 +13,7 @@ export const getSalaryRangeTableHead = ({
 }: {
 	t: ITranslateFunction;
 	salaryScaleLevels?: ISalaryScaleLevel[];
-	salaryScaleRangePermission?: string[];
+	salaryScaleRangePermission?: boolean;
 }): ({value: string; key: string} | {key: string; value: React.JSX.Element})[] => {
 	if (!salaryScaleLevels) {
 		return [];
@@ -28,11 +28,10 @@ export const getSalaryRangeTableHead = ({
 			key: 'range',
 			value: <KbCurrencyDisplay t={t} labelSchema={{label: 'range', fz: 'md', fw: 'normal'}} />
 		},
-		salaryScaleRangePermission &&
-			salaryScaleRangePermission?.length > 0 && {
-				key: 'actions',
-				value: <Text>{t('actions')}</Text>
-			}
+		salaryScaleRangePermission && {
+			key: 'actions',
+			value: <Text>{t('actions')}</Text>
+		}
 	] as ({value: string; key: string} | {key: string; value: React.JSX.Element})[];
 };
 export const getCreateSalaryRangeSchema = (): InputSchema => {
