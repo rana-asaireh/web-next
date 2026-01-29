@@ -2,13 +2,14 @@ import {useState, useEffect} from 'react';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useFieldArray, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {IKbTab} from '@bloovo/web-core/ui';
 import {
 	getOrgStructureNameEnSchema,
 	getOrgStructureNameArSchema,
 	getOrgStructureLogoSchema,
+	getOrgStructureLogoArSchema,
 	getOrgStructureCounterSchema
 } from '@settings/_lib/utils/org-structure/org-structure-schema';
+import {generateOrgStructurePayload, getLanguageTabs} from '@settings/_lib/utils/org-structure/org-structure';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -25,11 +26,13 @@ import {
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
+import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
 
 export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
+	const {logoKey} = useKbLogo({});
 	const {error, setErrors, resetErrors} = useError();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const [activeTab, setActiveTab] = useState<string>('EN');
@@ -40,12 +43,14 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const nameEnSchema = getOrgStructureNameEnSchema({t});
 	const nameArSchema = getOrgStructureNameArSchema({t});
 	const logoSchema = getOrgStructureLogoSchema({t});
+	const logoArSchema = getOrgStructureLogoArSchema({t});
 	const counterSchema = getOrgStructureCounterSchema({t});
 
 	const methods = useZodForm<IOrgStructureFormData>({
-		inputSchema: [logoSchema, nameEnSchema, nameArSchema, counterSchema],
+		inputSchema: [logoSchema, logoArSchema, nameEnSchema, nameArSchema, counterSchema],
 		defaultValues: {
 			logo: undefined,
+			logo_ar: undefined,
 			name: '',
 			name_ar: '',
 			orgLevelsCounter: 1,
@@ -85,34 +90,16 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		synchronizeLevels({targetCount: levelsCount || 0});
 	}, [levelsCount, fields.length, append, remove]);
 
-	const handleLevelsCountChange = ({type}: {type: 'increment' | 'decrement'}) => {
+	const handleIncrement = () => {
 		const current = levelsCount || 0;
-		const next = type === 'increment' ? current + 1 : current - 1;
-		setValue('orgLevelsCounter', next);
+		setValue('orgLevelsCounter', current + 1);
 	};
 
-	const generateOrgStructurePayload = ({data}: {data: IOrgStructureFormData}): IOrgStructurePayload => {
-		const rootName = defaultLangAbbr === 'AR' ? data.name_ar : data.name;
-
-		return {
-			name: rootName,
-			orgLevelsCounter: data.orgLevelsCounter,
-			levels: data.levels.map((level, index) => ({
-				name: defaultLangAbbr === 'AR' ? level.name_ar : level.name_en,
-				order: index + 1
-			})),
-			logo: {
-				logo: data?.logo || '',
-				translations: {
-					EN: data?.logo || ''
-				}
-			},
-			main: false,
-			translations: {
-				AR: {name: data.name_ar},
-				EN: {name: data.name}
-			}
-		};
+	const handleDecrement = () => {
+		const current = levelsCount || 0;
+		if (current > 0) {
+			setValue('orgLevelsCounter', current - 1);
+		}
 	};
 
 	const orgStructureActions = ({payload, orgId}: {payload?: IOrgStructurePayload; orgId?: string}) => {
@@ -161,7 +148,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		resetErrors();
 
 		try {
-			const payload = generateOrgStructurePayload({data});
+			const payload = generateOrgStructurePayload({data, defaultLangAbbr, logoKey});
 			const actions = orgStructureActions({payload});
 
 			await actions.create();
@@ -212,13 +199,6 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		return overrides[key]?.() ?? t(key, values);
 	};
 
-	const getLanguageTabs = (): IKbTab[] => {
-		return languages.map((lang) => ({
-			label: lang.native_name,
-			value: lang.abbreviation
-		}));
-	};
-
 	const requiredPermissions = {
 		add: SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions ?? [],
 		edit: SETTINGS_ORGANIZATIONS_PERMISSIONS.canUpdateOrganization().requiredPermissions ?? [],
@@ -235,15 +215,17 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		activeStep,
 		isLoading,
 		error,
-		languages: getLanguageTabs(),
+		languages: getLanguageTabs({languages}),
 		nameEnSchema,
 		nameArSchema,
 		logoSchema,
+		logoArSchema,
 		defaultLangAbbr,
 		requiredPermissions,
 		setActiveTab,
 		setActiveStep,
-		handleLevelsCountChange,
+		handleIncrement,
+		handleDecrement,
 		onSubmit,
 		handleOrgStructureAction,
 		getModalTranslations

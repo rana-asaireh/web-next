@@ -85,13 +85,14 @@ export interface IOrgStructureFormData {
 	orgLevelsCounter: number;
 	levels: {name_en: string; name_ar: string}[];
 	logo?: string;
+	logo_ar?: string;
 }
 
 export interface IOrgStructurePayload {
 	name: string;
 	orgLevelsCounter: number;
 	levels: {name: string; order: number}[];
-	logo: {logo: string; translations: {EN: string}};
+	logo: {logo: string; translations: {EN: string; AR: string}};
 	main: boolean;
 	translations: ITranslations;
 }
@@ -110,10 +111,12 @@ export interface IUseOrgStructureActionsReturn {
 	nameEnSchema: InputSchema;
 	nameArSchema: InputSchema;
 	logoSchema: InputSchema;
+	logoArSchema: InputSchema;
 	defaultLangAbbr: string | undefined;
 	setActiveTab: Dispatch<SetStateAction<string>>;
 	setActiveStep: Dispatch<SetStateAction<string | number>>;
-	handleLevelsCountChange: ({type}: {type: 'increment' | 'decrement'}) => void;
+	handleIncrement: () => void;
+	handleDecrement: () => void;
 	onSubmit: (data: IOrgStructureFormData) => Promise<void>;
 	requiredPermissions: {
 		add: string[];

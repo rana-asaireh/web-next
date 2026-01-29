@@ -1,7 +1,13 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IkbWorkflowStepItem} from '@bloovo/web-core/ui';
-import {IOrgImportUnit, IOrgLevel} from '@settings/_lib/models/org-structure/org-structure.interface';
+import {IkbWorkflowStepItem, IKbTab} from '@bloovo/web-core/ui';
+import {
+	IOrgImportUnit,
+	IOrgLevel,
+	IOrgStructureFormData,
+	IOrgStructurePayload
+} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {DATA_START_COL_INDEX, LANG_SUFFIX_REGEX} from '@settings/_lib/constants/org-structure.constant';
+import {ILanguage} from '@settings/_lib/models/language';
 
 export const formatOrgStructureLevels = ({
 	levels,
@@ -287,4 +293,47 @@ export const transformExcelDataToPayload = ({
 			rows
 		}
 	};
+};
+
+export const generateOrgStructurePayload = ({
+	data,
+	defaultLangAbbr,
+	logoKey
+}: {
+	data: IOrgStructureFormData;
+	defaultLangAbbr: string | undefined;
+	logoKey: string | undefined;
+}): IOrgStructurePayload => {
+	const {name, name_ar, logo, logo_ar, levels, orgLevelsCounter} = data || {};
+	const rootName = defaultLangAbbr === 'AR' ? name_ar : name;
+	const logoAr = logo_ar || '';
+	const logoEn = logo || logoAr || logoKey || '';
+
+	return {
+		name: rootName,
+		orgLevelsCounter: orgLevelsCounter,
+		levels: levels.map((level, index) => ({
+			name: defaultLangAbbr === 'AR' ? level.name_ar : level.name_en,
+			order: index + 1
+		})),
+		logo: {
+			logo: logoEn,
+			translations: {
+				EN: logoEn,
+				AR: logoAr
+			}
+		},
+		main: false,
+		translations: {
+			AR: {name: name_ar},
+			EN: {name}
+		}
+	};
+};
+
+export const getLanguageTabs = ({languages}: {languages: ILanguage[]}): IKbTab[] => {
+	return languages.map((lang) => ({
+		label: lang.native_name,
+		value: lang.abbreviation
+	}));
 };

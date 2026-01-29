@@ -72,6 +72,23 @@ export const getOrgStructureLogoSchema = ({t}: {t: ITranslateFunction}): InputSc
 	};
 };
 
+export const getOrgStructureLogoArSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+	return {
+		inputType: INPUT_TYPE.FILE_UPLOAD,
+		name: 'logo_ar',
+		label: t('logo'),
+		accept: IMAGE_MIME_TYPES,
+		fileApiConfig: FILE_API_CONFIG,
+		fileInputType: FILE_INPUT_TYPE.DROPZONE,
+		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+		columnsSpan: 12,
+		dropzoneProps: {
+			maxSize: 3,
+			deleteOnSubmit: true
+		}
+	};
+};
+
 export const getOrgStructureCounterSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.NUMBER,

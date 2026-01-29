@@ -25,8 +25,10 @@ const OrgStructureForm = (): ReactNode => {
 		nameEnSchema,
 		nameArSchema,
 		logoSchema,
+		logoArSchema,
 		isLoading,
-		handleLevelsCountChange,
+		handleDecrement,
+		handleIncrement,
 		setActiveTab,
 		onSubmit
 	} = useOrgStructureActions();
@@ -47,7 +49,11 @@ const OrgStructureForm = (): ReactNode => {
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<Stack gap="lg" px="md">
 							<Box w={{base: '100%', md: '66.25%'}}>
-								<KbInputsRenderer inputSchema={logoSchema} />
+								{englishActiveTab ? (
+									<KbInputsRenderer inputSchema={logoSchema} key="logo" />
+								) : (
+									<KbInputsRenderer inputSchema={logoArSchema} key="logo_ar" />
+								)}
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
@@ -70,8 +76,8 @@ const OrgStructureForm = (): ReactNode => {
 													{...field}
 													value={field.value ?? 1}
 													min={1}
-													onIncrement={() => handleLevelsCountChange({type: 'increment'})}
-													onDecrement={() => handleLevelsCountChange({type: 'decrement'})}
+													onIncrement={handleIncrement}
+													onDecrement={handleDecrement}
 												/>
 											)}
 										/>
