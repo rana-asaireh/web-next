@@ -8,8 +8,8 @@ import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/stages-builder/apis';
-import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/stages-builder/routes.constants';
+import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
+import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	IStageTemplate,
 	ISubmitStageTemplateArgs,
@@ -140,7 +140,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		setSelectedTemplate(undefined);
 	};
 	const handleEditClick = (stage: IStageTemplate): void => {
-		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_Template_UPDATE(stage._id));
+		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE(stage._id));
 	};
 	const handleDeleteClick = async (params: {actionType: string; item: IKbListCardItem}): Promise<void> => {
 		const {actionType, item} = params;
@@ -149,7 +149,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		await submitStageTemplate({
 			actionType: actionType as ISubmitStageTemplateArgs['actionType'],
 			payload: {
-				...stageItem,
+				_id: stageItem._id,
 				name: itemName
 			}
 		});

@@ -2,6 +2,7 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -185,3 +186,20 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 ];
+
+const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
+const STAGES_BUILDER_LIST = '/admin/stages-builder';
+
+export const STAGES_BUILDER_ROUTES = {
+	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
+		if (websiteSettings?.stage_templates_enabled) {
+			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
+		}
+
+		return STAGES_BUILDER_LIST;
+	},
+	STAGES_BUILDER_TEMPLATE_LIST: STAGES_BUILDER_TEMPLATE_LIST,
+	STAGES_BUILDER_LIST: STAGES_BUILDER_LIST,
+	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
+		`/admin/stages-builder/templates/update/${templateId}`
+};

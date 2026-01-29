@@ -1530,15 +1530,13 @@
 		"submit": "Submit",
 		"cancel": "Cancel",
 		"created_on": "Created On",
-		"delete_title": "Delete template",
-		"delete_content": "Are you sure you want to delete this template?",
-		"restore_title": "Restore template",
-		"restore_content": "Are you sure you want to restore this template?",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
 		"template_en_name": "Name in English",
 		"template_ar_name": "Name in Arabic",
-		"template_created_msg": "New template was created succesfully!",
 		"copy": "Copy",
-		"copy_template": "Copy Template",
-		"copied_successfully": "Template {name} copied successfully"
+    	"copied_successfully": "Template {name} copied successfully"
 	}
 }

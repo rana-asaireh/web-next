@@ -6,10 +6,6 @@ export interface IStageTemplate extends IKbListCardItem {
 	deleted: boolean;
 	deletable: boolean;
 	created_at?: string | Date;
-	translations: {
-		EN?: {name: string};
-		AR?: {name: string};
-	};
 	stages?: FieldValues;
 }
 
@@ -27,6 +23,7 @@ export interface IStageTemplateModalProps {
 	modalTitle: string;
 	submitLabel: string;
 	onClose: () => void;
+	actionType?: keyof FormActionHandlers | 'copy';
 }
 
 export interface IStageTemplateFormValues {

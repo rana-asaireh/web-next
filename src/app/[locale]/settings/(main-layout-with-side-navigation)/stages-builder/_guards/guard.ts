@@ -1,7 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 /**
  * Checks if the user is allowed to access the stages builder list page.
@@ -10,16 +9,16 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
  * @returns {boolean} - Returns true if the user is allowed to access stages builder settings.
  */
 
-export const isAllowedToAccessStagesBuilder = ({user}: {user: IUserFullData}): boolean => {
+export const isAllowedToAccessStagesBuilder = ({
+	user,
+	websiteSettings
+}: {
+	user: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): boolean => {
 	if (!user || !user?.permissions) return false;
-	const {permissions} = user;
-	const {isVisible} = SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({user}) || {};
+	const {isVisible} =
+		SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({user, websiteSettings}) || {};
 
-	return (
-		!!isVisible &&
-		hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_LIST],
-			userPermissions: permissions
-		})
-	);
+	return !!isVisible;
 };

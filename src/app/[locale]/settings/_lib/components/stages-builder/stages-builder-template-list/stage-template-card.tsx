@@ -13,16 +13,14 @@ import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stage
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {StageTemplateModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-modal';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
 	const {deleted, created_at} = template;
 	const {settings: websiteSettings} = useWebsiteSettings();
-	const {userFullData} = useCurrentUserContext();
-	const user =
-		userFullData ??
-		({} as Parameters<typeof SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate>[0]['user']);
+	const {userFullData: user} = useCurrentUserContext() || {};
 	const formattedCreatedOn = created_at
 		? `${t('created_on')}: ${formatDate({
 				dateString: created_at,
@@ -48,16 +46,22 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 					canRestore: deleted
 				}}
 				icon={<IconSitemap />}
-				titleSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}
 				subTitle={formattedCreatedOn}
+				titleSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}
 				requiredPermissions={{
 					add: [],
-					edit: SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate({user, websiteSettings})
-						.requiredPermissions!,
-					deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStageBuilderTemplate({
-						user,
-						websiteSettings
-					}).requiredPermissions!
+					edit: user
+						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate({
+								user: user as IUserFullData,
+								websiteSettings
+							}).requiredPermissions || []
+						: [],
+					deleteRestore: user
+						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStageBuilderTemplate({
+								user: user as IUserFullData,
+								websiteSettings
+							}).requiredPermissions || []
+						: []
 				}}
 				t={t}
 				onClickEditButton={() => handleEditClick(template)}
@@ -66,14 +70,12 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 					closeLabel: t('close'),
 					submitLabel: t('submit')
 				}}
-				withBorder={true}
-				withTooltip={true}
 				extraActions={
 					<KbCardActionButton
-						color={LAYOUT_COLORS.HEADING}
+						color={LAYOUT_COLORS.BLACK}
 						icon={IconCopy}
 						onClick={() => handleCopyClick(template)}
-						tooltipTitle={t('copy_template')}
+						tooltipTitle={t('copy')}
 					/>
 				}
 			/>
@@ -82,9 +84,9 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 					isOpenTemplateModal={isOpenTemplateModal}
 					onClose={handleCloseModal}
 					template={selectedTemplate}
-					modalTitle={t('copy_template')}
+					modalTitle={t('copy')}
 					submitLabel={t('submit')}
-					isCopy={true}
+					actionType="copy"
 				/>
 			)}
 		</>

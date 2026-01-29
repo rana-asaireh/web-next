@@ -1536,15 +1536,13 @@
 		"submit": "إرسال",
 		"cancel": "إلغاء",
 		"created_on": "أُنشئ في",
-		"delete_title": "حذف القالب",
-		"delete_content": "هل أنت متأكد أنك تريد حذف القالب؟",
-		"restore_title": "استعادة القالب",
-		"restore_content": "هل أنت متأكد انك تريد استعادة القالب؟",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
 		"template_en_name": "الاسم باللغة الإنجليزية",
 		"template_ar_name": "الاسم باللغة العربية",
-		"template_created_msg": "تم إنشاء القالب بنجاح!",
 		"copy": "نسخ",
-		"copy_template": "نسخ القالب",
 		"copied_successfully": "تم نسخ القالب {name} بنجاح"
 	}
 }
