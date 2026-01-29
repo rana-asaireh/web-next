@@ -802,7 +802,7 @@
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
 		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
 		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين",
-		"admins_import_users":"استيراد المستخدمين"
+		"admins_import_users": "استيراد المستخدمين"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -891,8 +891,8 @@
 		"input_type_key": "نوع المدخل: {type}",
 		"multiple": "متعدد",
 		"label_in_language": "التسمية باللغة {language}",
-		"min_date_today":"أقل قيمة هي تاريخ اليوم",
-		"max_date_today":"أعلى قيمة هي تاريخ اليوم"
+		"min_date_today": "أقل قيمة هي تاريخ اليوم",
+		"max_date_today": "أعلى قيمة هي تاريخ اليوم"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
@@ -1128,7 +1128,8 @@
 		"un_banned_updated_successfully": "تم رفع الحظر عن المرشح بنجاح",
 		"cancel": "إغلاق",
 		"submit": "إضافة الآن",
-		"restore_title": ""    },
+		"restore_title": ""
+	},
 	"users_group": {
 		"create": "اضافة مجموعة مستخدمين ",
 		"update": "تحديث مجموعة المستخدمين",
@@ -1164,7 +1165,7 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
-    },
+	},
 	"face_to_face_interview": {
 		"face_to_face_interview": "الحقول الإضافية للمقابلات الحضورية",
 		"create_new_field": "إنشاء حقل إضافي جديد للمقابلة الحضورية",
@@ -1574,29 +1575,28 @@
 		"question_number": "السؤال {number}",
 		"comment": "تعليقات"
 	},
-  "routing_docs": {
-    "created_on": "أُنشى في ",
-    "create_new": "إنشاء جديد",
-    "delete_title": "حذف",
-    "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
-    "deleted_doc_success_body": "تم حذف {docName} بنجاح",
-    "preview": "معاينة",
-    "close": "إغلاق",
-    "restore_title": "استرجاع",
-    "restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
-    "restored_doc_success_body": "تم استرجاع {docName} بنجاح",
-    "cancel": "إلغاء",
-    "submit": "إرسال",
-    "save": "حفظ",
-    "update": "تحديث",
-    "list_of_variables": "قائمة المتغيرات",
-    "name": "اسم مستند التوجيه",
-    "enter": "ادخل",
-    "doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
-    "doc_created_successfully": "تم اضافة مستند توجيه بنجاح",
-    "routing_docs_title_update": "تعديل مستندات التوجيه",
-    "routing_docs_title_create": "انشاء مستندات التوجيه"
-
+	"routing_docs": {
+		"created_on": "أُنشى في ",
+		"create_new": "إنشاء جديد",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"deleted_doc_success_body": "تم حذف {docName} بنجاح",
+		"preview": "معاينة",
+		"close": "إغلاق",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
+		"restored_doc_success_body": "تم استرجاع {docName} بنجاح",
+		"cancel": "إلغاء",
+		"submit": "إرسال",
+		"save": "حفظ",
+		"update": "تحديث",
+		"list_of_variables": "قائمة المتغيرات",
+		"name": "اسم مستند التوجيه",
+		"enter": "ادخل",
+		"doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
+		"doc_created_successfully": "تم اضافة مستند توجيه بنجاح",
+		"routing_docs_title_update": "تعديل مستندات التوجيه",
+		"routing_docs_title_create": "انشاء مستندات التوجيه"
 	},
 	"org_structure_settings": {
 		"add_new_button": "إنشاء جديد",
@@ -1621,5 +1621,38 @@
 		"imported_file_is_empty": "الملف المستورد فارغ",
 		"header_mismatch_error": "عدم تطابق العنوان: المتوقع '{expected}' ولكن وجد '{actual}'. يجب أن يكون لكل زوج من الأعمدة نفس الاسم الأساسي (مثل 'Division_en', 'Division_ar')",
 		"invalid_header_format": "تنسيق العنوان غير صالح. يجب أن تأتي العناوين في أزواج بأسماء متطابقة (مثل 'Level1_en', 'Level1_ar')"
-  }
+	},
+		"benefits_and_deductions": {
+		"create_new": "إنشاء جديد",
+		"name": "الاسم",
+		"project_location": "موقع المشروع",
+		"candidate_nationality": "جنسية المرشح",
+		"all": "الكل",
+		"all_cities": "جميع المدن",
+		"all_countries": "جميع الدول",
+		"levels": "المستويات",
+		"benefits_and_deductions": "مزايا و خصومات",
+		"free_text": "نص حر",
+		"amount": "مقدار",
+		"combined": "مدمج",
+		"percentage": "النسبة المئوية",
+		"sub_benefits": "المزايا الفرعية",
+		"no_benefits_in_tab": "لم تتم إضافة مزايا لهذا النوع",
+		"no_benefits_for_selected_type": "لم يتم إضافة {type}",
+		"deleted": "محذوف",
+		"delete_value_success": "تم حذف {value} بنجاح",
+		"restore_value_success": "تم استعادة {value} بنجاح",
+		"active": "نشط",
+		"select": "اختر",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"submit": "إرسال",
+		"cancel": "إلغاء",
+		"no_free_text_added": "لم يتم إضافة نص حر",
+		"no_amount_added": "لم يتم إضافة مقدار",
+		"no_percentage_added": "لم يتم إضافة النسبة مئوية",
+		"no_combined_added": "لم يتم إضافة مدمجة"
+	}
 }

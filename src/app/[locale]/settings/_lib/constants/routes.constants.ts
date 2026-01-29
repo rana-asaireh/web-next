@@ -208,6 +208,12 @@ export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	THEME_LIST: '/settings/survey-builder/theme'
 };
 
+export const BENEFITS_AND_DEDUCTIONS_ROUTES = {
+	LIST: '/settings/offer-settings/salary-scale/benefits',
+	CREATE: '/settings/offer-settings/salary-scale/benefits/create',
+	UPDATE: '/settings/offer-settings/salary-scale/benefits/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -224,7 +230,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
-	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
 ];
 
 export const ORG_STRUCTURE_SETTINGS_ROUTES = {

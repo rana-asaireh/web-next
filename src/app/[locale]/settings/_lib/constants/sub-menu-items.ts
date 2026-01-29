@@ -17,7 +17,8 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	BENEFITS_AND_DEDUCTIONS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -51,6 +52,7 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
+import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -267,9 +269,9 @@ export const getSettingsSideMenuLinks = ({
 						},
 						{
 							label: t('benefits_and_deductions'),
-							route: OFFER_SETTINGS_ROUTES.BENEFITS,
-							routesToActivate: [OFFER_SETTINGS_ROUTES.BENEFITS],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
+							route: BENEFITS_AND_DEDUCTIONS_ROUTES.LIST,
+							routesToActivate: [BENEFITS_AND_DEDUCTIONS_ROUTES.LIST],
+							...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsList()
 						}
 					]
 				}

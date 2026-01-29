@@ -2,6 +2,7 @@
 	"core": {
 		"create_option": "create {value}",
 		"comma": ",",
+		"comma_with_space": ", ",
 		"access_denied": "Access denied.",
 		"select": "Select",
 		"invalid_type_validation": "Invalid type",
@@ -20,6 +21,7 @@
 		"negative_validation": "Value must be negative",
 		"multiple_of_validation": "Value must be a multiple of {value}",
 		"date_validation": "Invalid date",
+		"location_text":"{countryName}, {cityName}",
 		"time_validation": "Invalid time",
 		"match_validation": "Value does not match the required pattern",
 		"regex_validation": "Value does not match the required pattern",

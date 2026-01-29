@@ -301,3 +301,11 @@ export const ORG_STRUCTURE_API_LINKS = {
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
 };
+
+export const BENEFITS_AND_DEDUCTIONS_API_LINKS = {
+	GET_ALL: '/v2/job-benefits?sort=created_at:-1',
+	CREATE: '/v2/job-benefits',
+	GET_BY_ID: (id: string): string => `/v2/job-benefits/${id}`,
+	UPDATE: (id: string): string => `/v2/job-benefits/${id}`,
+	DELETE: (id: string, restore = false): string => `/job-benefits/${id}?_restore=${restore}`
+};
