@@ -177,6 +177,7 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('multi_employer'),
 					routesToActivate: [`${LOOKUPS_VALUES_ROUTES.MULTI_EMPLOYER}/*`],
+
 					...SETTINGS_LOOKUPS_PERMISSIONS.canViewMultiEmployerSettingsPage({
 						user
 					}),

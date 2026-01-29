@@ -60,7 +60,9 @@ export const SETTINGS_LOOKUPS_PERMISSIONS = {
 		};
 	}
 };
-
+/* ------------------------------------------------------------------
+ *     GENERIC CRUD BUILDER (reusable)
+ * ------------------------------------------------------------------ */
 export const buildLookupPermissionMethods = ({
 	lookupKey
 }: {
