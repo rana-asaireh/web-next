@@ -59,7 +59,7 @@ export const StageTemplateModal = ({
 			payload:
 				actionType === 'copy' && template
 					? {
-							_id: template._id || '',
+							stage_template_id: template._id || '',
 							name,
 							translations: {
 								EN: {name: values.translations.EN.name},
