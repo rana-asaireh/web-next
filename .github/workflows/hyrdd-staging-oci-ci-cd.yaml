@@ -143,6 +143,25 @@ jobs:
          echo "=== Recent Events ==="
          kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
 
+
+      # multiemployer-stg
+      - name: Restart multiemployer-stg web deployment
+        run: |
+         kubectl rollout restart deployment/web-core -n multiemployer-stg
+         kubectl rollout status deployment/web-core -n multiemployer-stg --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+         echo "=== Deployment Status ==="
+         kubectl get deployment web-core -n multiemployer-stg -o wide
+         echo "=== Pods Status ==="
+         kubectl get pods -n multiemployer-stg -l app=web-core
+         echo "=== Recent Events ==="
+         kubectl get events -n multiemployer-stg --sort-by='.lastTimestamp' | tail -10 
+
+      
+
          
       - name: Notify slack success
         if: success()
