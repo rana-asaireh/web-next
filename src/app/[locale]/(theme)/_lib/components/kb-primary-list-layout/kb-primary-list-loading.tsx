@@ -18,6 +18,7 @@ const KbPrimaryListPageLoading = ({
 	numberOfRightActions = 1,
 	cardSpan = {base: 12, sm: 6},
 	numberOfCards = 10,
+	numberOfActions,
 	contentLoading
 }: {
 	/** Whether to show filter button skeleton in header */
@@ -29,6 +30,7 @@ const KbPrimaryListPageLoading = ({
 	/** Number of card skeletons to display */
 	numberOfCards?: number;
 	contentLoading?: ReactNode;
+	numberOfActions?: number;
 }): ReactNode => {
 	const leftHeaderGroupCount = withFilter ? 4 : 3;
 
@@ -69,23 +71,10 @@ const KbPrimaryListPageLoading = ({
 
 				{/* Right group */}
 				{numberOfRightActions > 0 && (
-					<Flex
-						flex={1}
-						gap="xs"
-						wrap="nowrap"
-						w="100%"
-						justify={{base: 'flex-start', lg: 'flex-end'}}
-					>
-						{Array.from({length: numberOfRightActions}).map(
-							(_, i) => (
-								<Skeleton
-									key={i}
-									h={41}
-									w={{base: '100%', md: 150}}
-									radius="md"
-								/>
-							)
-						)}
+					<Flex flex={1} gap="xs" wrap="nowrap" w="100%" justify={{base: 'flex-start', lg: 'flex-end'}}>
+						{Array.from({length: numberOfRightActions}).map((_, i) => (
+							<Skeleton key={i} h={41} w={{base: '100%', md: 150}} radius="md" />
+						))}
 					</Flex>
 				)}
 			</Flex>
@@ -94,6 +83,7 @@ const KbPrimaryListPageLoading = ({
 			{contentLoading || (
 				<KbListSecondaryCardLoading
 					span={cardSpan}
+					numberOfActions={numberOfActions}
 					numberOfCards={numberOfCards}
 				/>
 			)}

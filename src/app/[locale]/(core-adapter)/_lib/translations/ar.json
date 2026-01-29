@@ -98,6 +98,7 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
+		"no_spaces_only": "لا مسافات فقط",
 		"confirm": "تأكيد"
 	},
 	"filter": {
@@ -109,7 +110,11 @@
 		"date_from": "من تاريخ",
 		"date_to": "إلى تاريخ",
 		"action_type": "نوع الإجراء",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"accordion_role": "دور المستخدم",
+		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
+		"accordion_status": "الحالة",
+		"created_by": "تم الإنشاء بواسطة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
@@ -165,6 +170,7 @@
 		"certificates": "الشهادات",
 		"age_groups": "الفئات العمرية",
 		"rejection_reasons": "أسباب الرفض",
+		"cancellation_reasons": "سبب الالغاء",
 		"hospitals": "المستشفيات",
 		"contract_types": "أنواع العقود",
 		"contract_periods": "مدة العقود",
@@ -194,6 +200,7 @@
 		"interview_fields": "تخصيص حقول المقابلة",
 		"face_to_face_interview": "اسئلة المقابلة الحضورية",
 		"extra_fields_menu_item": "الحقول الاضافية للوظائف",
+		"interview_extra_fields_menu_item": "الحقول الإضافية للمقابلات",
 		"job_vacancy": "طلب شاغر وظيفي",
 		"alert_templates": "قوالب الإشعارات",
 		"job_templates": "قوالب الوظائف",

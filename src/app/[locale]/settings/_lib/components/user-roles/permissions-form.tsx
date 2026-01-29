@@ -9,6 +9,7 @@ import {PermissionsFormSkeleton} from './permissions-form-skeleton';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getPermissionsFormSchema} from '@settings/_lib/utils/permissions-form-schema';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 export const PermissionsForm = ({
 	form,
@@ -16,10 +17,9 @@ export const PermissionsForm = ({
 	getGroupedPermissions,
 	isLoading,
 	isUpdate,
-	id: _id,
-	role: _role,
 	isSubmitDisabled,
-	handleSubmit
+	handleSubmit,
+	isViewMode = false
 }: IPermissionsFormProps): React.ReactElement => {
 	const t = useTranslations('user_roles_settings');
 	if (isLoading) {
@@ -33,7 +33,12 @@ export const PermissionsForm = ({
 				<KbListPrimaryCard>
 					<Grid>
 						<Grid.Col span={inputSchema.columnsSpan}>
-							<KbInputsRenderer inputSchema={inputSchema} />
+							<KbInputsRenderer
+								inputSchema={{
+									...inputSchema,
+									disabled: isViewMode
+								}}
+							/>
 						</Grid.Col>
 					</Grid>
 
@@ -50,21 +55,25 @@ export const PermissionsForm = ({
 									field={field}
 									permissions={permissions}
 									getGroupedPermissions={getGroupedPermissions}
+									isViewMode={isViewMode}
 								/>
 							)}
 						/>
 					)}
-					<Flex justify="flex-end">
-						<KbButton
-							schema={{
-								type: 'submit',
-								disabled: isSubmitDisabled || form.formState.isSubmitting,
-								loading: form.formState.isSubmitting,
-								label: t(isUpdate ? 'update_button' : 'create_button'),
-								fullWidth: false
-							}}
-						/>
-					</Flex>
+					{!isViewMode && (
+						<Flex justify="flex-end">
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										type: 'submit',
+										disabled: isSubmitDisabled || form.formState.isSubmitting,
+										loading: form.formState.isSubmitting,
+										label: t(isUpdate ? 'update_button' : 'create_button')
+									}}
+								/>
+							</KbFormButtonWrapper>
+						</Flex>
+					)}
 				</KbListPrimaryCard>
 			</form>
 		</FormProvider>
