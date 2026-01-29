@@ -22,7 +22,6 @@ export const useMultiSelectionDropdownApprovers = (
 
 	const handleIncrement = () => {
 		const nextValue = counterValue + 1;
-		setCounterValue(nextValue);
 		setValue(counterName, nextValue);
 		append(appendValue);
 	};
@@ -30,7 +29,6 @@ export const useMultiSelectionDropdownApprovers = (
 	const handleDecrement = () => {
 		if (counterValue > 0) {
 			const nextValue = counterValue - 1;
-			setCounterValue(nextValue);
 			setValue(counterName, nextValue);
 			remove(nextValue);
 		}
