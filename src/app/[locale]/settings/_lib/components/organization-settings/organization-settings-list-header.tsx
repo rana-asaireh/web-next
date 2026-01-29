@@ -26,24 +26,26 @@ const OrganizationSettingsListHeader = (): React.ReactNode => {
 			mb="sm"
 			w="100%"
 		>
-			<KbButton
-				schema={{
-					label: t('import_org_structure'),
-					variant: 'default',
-					rightSection: <IconFileDownload size={20} stroke={2} />,
-					size: 'lg'
-				}}
-				onClick={() => setOpened(true)}
-			/>
-			<KbButton
-				schema={{
-					label: t('download_org_structure_template'),
-					rightSection: <IconDownload size={20} stroke={2} />,
-					size: 'lg',
-					loading: isDownloadingOrganizationSettingsTemplate
-				}}
-				onClick={onClickDownloadTemplateButton}
-			/>
+			<KbProtected requiredPermissions={requiredPermissions.add}>
+				<KbButton
+					schema={{
+						label: t('import_org_structure'),
+						variant: 'default',
+						rightSection: <IconFileDownload size={20} stroke={2} />,
+						size: 'lg'
+					}}
+					onClick={() => setOpened(true)}
+				/>
+				<KbButton
+					schema={{
+						label: t('download_org_structure_template'),
+						rightSection: <IconDownload size={20} stroke={2} />,
+						size: 'lg',
+						loading: isDownloadingOrganizationSettingsTemplate
+					}}
+					onClick={onClickDownloadTemplateButton}
+				/>
+			</KbProtected>
 			<Box
 				w={{
 					base: '100%',
