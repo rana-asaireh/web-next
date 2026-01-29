@@ -14,11 +14,7 @@ const DateField = (label: string, value: string): React.ReactNode => (
 	</Flex>
 );
 
-const GrantedUsersDelegatePeriod = ({
-	grantedRoles
-}: {
-	grantedRoles: IGrantedUserRecord;
-}): React.ReactNode => {
+const GrantedUsersDelegatePeriod = ({grantedRoles}: {grantedRoles: IGrantedUserRecord}): React.ReactNode => {
 	const t = useTranslations('granted_users');
 	const locale = useLocale();
 	const startDate = formatDate({
@@ -28,9 +24,9 @@ const GrantedUsersDelegatePeriod = ({
 	const endDate = grantedRoles.not_specified
 		? t('not_specified')
 		: formatDate({
-			dateString: grantedRoles.delegation_to,
-			locale
-		});
+				dateString: grantedRoles.delegation_to,
+				locale
+			});
 
 	return (
 		<Stack gap={4}>
