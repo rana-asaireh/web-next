@@ -11,14 +11,16 @@ import {IFileUploadApiConfig} from '@bloovo/web-core/inputs';
  * @property {string} uploadedFileIdKey - The key used to identify the uploaded file ID in the response.
  * @property {string} getFileUrl - The URL for retrieving a file, with `{id}` as a placeholder for the file key.
  */
-export const FILE_API_CONFIG: IFileUploadApiConfig = {
-	uploadFileUrl: '/files',
+
+const BASE_FILE_API_CONFIG: Omit<IFileUploadApiConfig, 'uploadFileUrl'> = {
 	uploadedFileIdKey: 'file_key',
 	getFileUrl: '/files?fileKey={id}'
 };
-
+export const FILE_API_CONFIG: IFileUploadApiConfig = {
+	...BASE_FILE_API_CONFIG,
+	uploadFileUrl: '/files'
+};
 export const FILE_API_CONFIG_PUBLIC_BUCKET: IFileUploadApiConfig = {
-	uploadFileUrl: '/files?public=true',
-	uploadedFileIdKey: 'file_key',
-	getFileUrl: '/files?fileKey={id}'
+	...BASE_FILE_API_CONFIG,
+	uploadFileUrl: '/files?public=true'
 };

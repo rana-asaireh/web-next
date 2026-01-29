@@ -21,6 +21,7 @@ export interface IKbPrimaryListLayoutProps {
 	searchResetConfig: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	customPageKey?: string;
+	numberOfLoadingActions?: number;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;
