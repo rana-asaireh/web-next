@@ -18,6 +18,9 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 
 export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const t = useTranslations('salary_range');
@@ -39,6 +42,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	});
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext();
+	const {currentUserPermissions: permissions} = useCurrentUser();
 
 	const getTranslatedUnitName = (unit: ISalaryScaleLevel['units'][0]) =>
 		getFieldTranslation({
@@ -47,7 +51,7 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 		}) ?? unit.name;
 
 	const processedLevels =
-		salaryScaleLevels?.map((level) => ({
+		salaryScaleLevels?.map((level: ISalaryScaleLevel) => ({
 			...level,
 			units: level.units.map((unit) => ({
 				...unit,
@@ -55,9 +59,17 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 			}))
 		})) ?? [];
 	const salaryScaleRangePermission =
-		SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangeSettings().requiredPermissions ||
-		SETTINGS_OFFERS_PERMISSIONS.canDeleteSalaryRangeSettings().requiredPermissions ||
-		SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangePositionSettings({websiteSettings, user}).requiredPermissions;
+		hasPermissions({
+			requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_UPDATE, USER_PERMISSIONS.SALARY_RANGE_DELETE],
+			userPermissions: permissions
+		}) ||
+		hasPermissions({
+			requiredPermissions:
+				SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangePositionSettings({websiteSettings, user})
+					.requiredPermissions ?? [],
+			userPermissions: permissions
+		});
+
 	const salaryRangeTableHead = getSalaryRangeTableHead({
 		t,
 		salaryScaleLevels,
@@ -83,8 +95,8 @@ export const useSalaryRanges = (): ISalaryRangesReturns => {
 	const salaryRangeTableBody = () => {
 		if (!salaryRangesData?.docs?.length || !processedLevels?.length || !salaryRangeTableHead?.length) return [];
 		const rows =
-			salaryRangesData?.docs?.map((item) => {
-				return salaryRangeTableHead?.map((header) => {
+			salaryRangesData?.docs?.map((item: ISalaryRange) => {
+				return salaryRangeTableHead?.map((header: {key: string; value: string}) => {
 					const unit = item.units.find((unit) => unit.level.name === header.key);
 					const translatedUnit =
 						getFieldTranslation({
