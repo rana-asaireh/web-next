@@ -332,8 +332,8 @@ export const generateOrgStructurePayload = ({
 };
 
 export const getLanguageTabs = ({languages}: {languages: ILanguage[]}): IKbTab[] => {
-	return languages.map((lang) => ({
-		label: lang.native_name,
-		value: lang.abbreviation
+	return languages.map(({native_name, abbreviation}) => ({
+		label: native_name,
+		value: abbreviation
 	}));
 };
