@@ -60,8 +60,7 @@ const SalaryScaleStructureForm = (): ReactNode => {
 										schema={{
 											label: t('add_units'),
 											leftSection: <IconPlus size={20} stroke={2} />,
-											fullWidth: isSmallScreen,
-											size: 'lg'
+											fullWidth: isSmallScreen
 										}}
 										onClick={() =>
 											router.push(
@@ -84,21 +83,20 @@ const SalaryScaleStructureForm = (): ReactNode => {
 								</Box>
 							)}
 							{/* Submit Button */}
-							<Flex justify="flex-end">
-								<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryScaleStructure()}>
+							<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryScaleStructure()}>
+								<Flex justify="flex-end" p="md">
 									<KbFormButtonWrapper>
 										<KbButton
 											schema={{
 												label: t('update'),
 												type: 'submit',
 												loading: isSubmitLoading,
-												disabled: isSubmitFormDisabled,
-												size: 'lg'
+												disabled: isSubmitFormDisabled
 											}}
 										/>
 									</KbFormButtonWrapper>
-								</KbProtected>
-							</Flex>
+								</Flex>
+							</KbProtected>
 						</Stack>
 					</form>
 				</FormProvider>
