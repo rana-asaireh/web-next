@@ -1,4 +1,4 @@
-import {getAccountSettingsTabs} from '@users/_lib/utils/get-account-settings-tab';
+import {getAccountSettingsTabs} from '@users/_lib/utils/account-settings/get-account-settings-tab';
 import {redirect} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
@@ -14,7 +14,6 @@ export default async function AccountSettingsPage({params}: {params: Promise<{lo
 	const t = await getTranslations();
 	const userLightData = await getCurrentUser();
 	let websiteSettings: IWebsiteSettings | undefined;
-
 	try {
 		websiteSettings = await fetchServerApi<IWebsiteSettings>({
 			url: SETTINGS_API_LINKS.SETTINGS
@@ -22,9 +21,7 @@ export default async function AccountSettingsPage({params}: {params: Promise<{lo
 	} catch {
 		// Website settings fetch failed - continue with undefined
 	}
-
 	let userFullData: IUserFullData | undefined;
-
 	if (userLightData?.accessToken) {
 		try {
 			userFullData = await fetchServerApi<IUserFullData>({
@@ -39,7 +36,6 @@ export default async function AccountSettingsPage({params}: {params: Promise<{lo
 			// User fetch failed - fallback to light data logic below
 		}
 	}
-
 	// Use full user data if available, otherwise fallback to light data (just type)
 	// Full user data allows correct permission checks (e.g. isSiteEmployer)
 	const userForTabs =
@@ -49,10 +45,8 @@ export default async function AccountSettingsPage({params}: {params: Promise<{lo
 					type: userLightData.type
 				} as {type: string})
 			: undefined);
-
 	const allTabs = getAccountSettingsTabs(t, userForTabs as IUserFullData | undefined, websiteSettings, locale);
 	const firstVisibleTab = allTabs.find((tab) => tab.showCondition === true);
-
 	if (!firstVisibleTab) {
 		redirect(`/${locale}${ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY}`);
 	}

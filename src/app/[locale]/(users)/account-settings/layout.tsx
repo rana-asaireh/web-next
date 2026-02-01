@@ -12,7 +12,6 @@ import {Stack, Box, Title, Divider, Paper} from '@mantine/core';
 const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
-
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const settingsSideMenuLinks = getSettingsSideMenuLinks({
 		t,

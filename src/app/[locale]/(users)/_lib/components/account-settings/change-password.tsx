@@ -8,8 +8,8 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {InputSchema, KbInputsRenderer, KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useChangePasswordForm} from '@users/_lib/hooks/use-change-password-form';
-import {getChangePasswordSchema} from '@users/_lib/utils/change-password-schema';
+import {useChangePasswordForm} from '@users/_lib/hooks/account-settings/use-change-password-form';
+import {getChangePasswordSchema} from '@users/_lib/utils/account-settings/change-password-schema';
 
 export const ChangePassword = (): React.ReactNode => {
 	const t = useTranslations();
@@ -18,15 +18,13 @@ export const ChangePassword = (): React.ReactNode => {
 	const methods = useZodForm({
 		inputSchema: changePasswordSchema,
 		validateDependencyFields: true,
-		// mode: 'onBlur' // Validate on blur so required validation appears when field is touched
 		defaultValues: {
 			currentPassword: '',
 			newPassword: '',
 			confirmPassword: ''
 		} as FieldValues
 	});
-	const {changePassword, loading, error} = useChangePasswordForm({methods, t: tAuth});
-
+	const {changePassword, loading, error} = useChangePasswordForm({methods, t});
 	const onSubmit = ({currentPassword, newPassword, confirmPassword}: FieldValues): void => {
 		changePassword({
 			payload: {
@@ -42,7 +40,7 @@ export const ChangePassword = (): React.ReactNode => {
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
 					{changePasswordSchema.map((inputSchema: InputSchema) => (
-						<Box key={inputSchema.name}>
+						<Box key={inputSchema.name} style={{maxWidth: '450px'}}>
 							<KbInputsRenderer inputSchema={inputSchema} />
 						</Box>
 					))}
@@ -58,6 +56,7 @@ export const ChangePassword = (): React.ReactNode => {
 							schema={{
 								label: t('account_settings.change_password'),
 								type: 'submit',
+								size: 'lg',
 								fullWidth: false,
 								loading,
 								disabled: loading

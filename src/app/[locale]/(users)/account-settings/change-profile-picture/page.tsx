@@ -1,9 +1,10 @@
 'use client';
 
-import {ReactNode} from 'react';
+import React from 'react';
+import ChangeProfilePicture from '@users/_lib/components/account-settings/change-profile-picture';
 
-const ChangeProfilePicturePage = (): ReactNode => {
-	return <div>profile picture settings</div>;
+const ChangeProfilePicturePage = (): React.ReactElement => {
+	return <ChangeProfilePicture />;
 };
 
 export default ChangeProfilePicturePage;

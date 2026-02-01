@@ -1,9 +1,10 @@
 'use client';
 
-import {ReactNode} from 'react';
+import React from 'react';
+import LoginActivity from '@users/_lib/components/account-settings/login-activity';
 
-const ChangeLoginActivityPage = (): ReactNode => {
-	return <div>login activity</div>;
+const LoginActivityPage = (): React.ReactElement => {
+	return <LoginActivity />;
 };
 
-export default ChangeLoginActivityPage;
+export default LoginActivityPage;

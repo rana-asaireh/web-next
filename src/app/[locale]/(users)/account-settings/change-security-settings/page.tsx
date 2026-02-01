@@ -1,9 +1,10 @@
 'use client';
 
-import {ReactNode} from 'react';
+import React from 'react';
+import ChangeSecuritySettings from '@users/_lib/components/account-settings/change-security-settings';
 
-const ChangeSecuritySettingsPage = (): ReactNode => {
-	return <div>security settings</div>;
+const ChangeSecuritySettingsPage = (): React.ReactElement => {
+	return <ChangeSecuritySettings />;
 };
 
 export default ChangeSecuritySettingsPage;

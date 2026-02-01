@@ -22,6 +22,11 @@ export interface IUserData {
 	refreshToken: string;
 	permissions: string[];
 	roles: IRole[];
+	microsoft_authentication?: {
+		access_token?: string;
+		refresh_token?: string;
+		at: string;
+	};
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -33,6 +38,7 @@ export interface IJobseekerUserData extends IUserData {
 	driving_license: boolean;
 	confirmation_date: string;
 	is_user_switched: boolean;
+	consent_withdrawal_date?: string;
 }
 export interface IAdminUserData extends IUserData {
 	phone_number: string;

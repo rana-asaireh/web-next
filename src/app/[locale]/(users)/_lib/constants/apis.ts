@@ -45,5 +45,18 @@ export const ADMIN_USERS_APIS = {
 };
 
 export const ACCOUNT_SETTINGS_APIS = {
-	CHANGE_PASSWORD: '/users/change-password'
+	CHANGE_PASSWORD: '/users/change-password',
+	UPDATE_PROFILE_PICTURE: '/users/profile-picture',
+	GET_LOGIN_ACTIVITY: ({userId, page}: {userId: string; page: number}): string =>
+		`/users/${userId}/user-session?page=${page}&sort=created_at:-1`,
+	LOGOUT_SESSION: ({userId, sessionId}: {userId: string; sessionId: string}): string =>
+		`/users/${userId}/logout-user-session?session_id=${sessionId}`,
+	LOGOUT_ALL_SESSIONS: ({userId}: {userId: string}): string => `/users/${userId}/logout-user-sessions`,
+	ENABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/enable',
+	DISABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/disable',
+	VERIFY_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/',
+	UPDATE_MICROSOFT_AUTH: ({action}: {action: string}): string => `/users/microsoft-auth/${action}`,
+	WITHDRAW_CONSENT: '/job-seeker/withdraw',
+	DELETE_ACCOUNT: '/job-seeker/account',
+	UPDATE_EMPLOYER_PROFILE: ({employerId}: {employerId: string}): string => `/employers/${employerId}`
 };

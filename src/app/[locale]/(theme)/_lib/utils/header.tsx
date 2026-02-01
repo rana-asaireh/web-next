@@ -11,7 +11,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
-import {getFirstVisibleAccountSettingsPath} from '@users/_lib/utils/get-account-settings-tab';
+import {getFirstVisibleAccountSettingsPath} from '@users/_lib/utils/account-settings/get-account-settings-tab';
 
 /**
  * Filters out the current acting user from the list of delegation users.
