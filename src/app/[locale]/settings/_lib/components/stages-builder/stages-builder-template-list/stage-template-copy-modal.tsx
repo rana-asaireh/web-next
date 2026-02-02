@@ -6,22 +6,23 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
 import {useStageTemplateForm} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-form';
-import {IStageTemplateModalCreateProps} from '@settings/_lib/models/stages-builder/stage.interface';
+import {IStageTemplateModalCopyProps} from '@settings/_lib/models/stages-builder/stage.interface';
 import {StageTemplateForm} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-form';
 
-export const StageTemplateModalCreate = ({
-	isOpenCreateModal,
+export const StageTemplateCopyModal = ({
+	isOpenTemplateModal,
 	onClose,
-	modalTitle,
-	submitLabel
-}: IStageTemplateModalCreateProps): React.ReactElement => {
+	template,
+	modalTitle
+}: IStageTemplateModalCopyProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
 	const {methods, onSubmit} = useStageTemplateForm({
-		isOpenTemplateModal: isOpenCreateModal,
-		actionType: 'create',
+		isOpenTemplateModal,
+		actionType: 'copy',
 		submitStageTemplate,
-		onClose
+		onClose,
+		template
 	});
 	const {handleSubmit} = methods;
 
@@ -31,10 +32,9 @@ export const StageTemplateModalCreate = ({
 				title: modalTitle,
 				type: 'submit',
 				closeIcon: true,
-				closeLabel: t('close'),
-				submitLabel: submitLabel
+				closeLabel: t('close')
 			}}
-			opened={isOpenCreateModal}
+			opened={isOpenTemplateModal}
 			onCloseModal={onClose}
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}

@@ -18,9 +18,9 @@ export const StageTemplateForm = ({methods, onSubmit}: IStageTemplateFormProps):
 		<FormProvider {...methods}>
 			<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
-					{stageBuilderTemplateInputSchema?.map((inputSchema: InputSchema) => {
-						return <KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />;
-					})}
+					{stageBuilderTemplateInputSchema?.map((inputSchema: InputSchema) => (
+						<KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />
+					))}
 				</Stack>
 			</form>
 		</FormProvider>

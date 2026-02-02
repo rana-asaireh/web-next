@@ -13,7 +13,7 @@ import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
-import {StageTemplateModalCreate} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-modal-create';
+import {StageTemplateCreateModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-create-modal';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StagesTemplateHeader = (): React.ReactElement => {
@@ -55,11 +55,11 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<StageTemplateModalCreate
+			<StageTemplateCreateModal
 				isOpenCreateModal={isOpenCreateModal}
 				onClose={closeCreateModal}
 				modalTitle={t('create_new_template')}
-				submitLabel={t('create')}
+				submit={t('create')}
 			/>
 		</>
 	);

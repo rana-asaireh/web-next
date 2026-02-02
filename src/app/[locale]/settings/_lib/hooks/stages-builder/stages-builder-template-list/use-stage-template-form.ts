@@ -1,10 +1,9 @@
 import {useEffect} from 'react';
-import {UseFormReturn} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	IStageTemplateFormValues,
-	ISubmitStageTemplateArgs,
-	IStageTemplate
+	IUseStageTemplateFormParams,
+	IUseStageTemplateFormReturn
 } from '@settings/_lib/models/stages-builder/stage.interface';
 import {getStageBuilderTemplateInputSchema} from '@settings/_lib/utils/stages-builder/stages-builder-schema';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -17,16 +16,7 @@ export const useStageTemplateForm = ({
 	submitStageTemplate,
 	onClose,
 	template
-}: {
-	isOpenTemplateModal: boolean;
-	actionType: ISubmitStageTemplateArgs['actionType'];
-	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
-	onClose: () => void;
-	template?: IStageTemplate;
-}): {
-	methods: UseFormReturn<IStageTemplateFormValues>;
-	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
-} => {
+}: IUseStageTemplateFormParams): IUseStageTemplateFormReturn => {
 	const t = useTranslations('stages_builder');
 	const stageBuilderTemplateInputSchema = getStageBuilderTemplateInputSchema({t});
 	const methods = useZodForm<IStageTemplateFormValues>({

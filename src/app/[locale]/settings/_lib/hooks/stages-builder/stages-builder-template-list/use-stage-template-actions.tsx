@@ -25,12 +25,14 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const router = useRouter();
 	const [isOpenCreateModal, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
 	const [isOpenCopyModal, {open: openCopyModal, close: closeCopyModal}] = useDisclosure(false);
+
 	const successMessageMap: Partial<Record<ISubmitStageTemplateArgs['actionType'], (name: string) => string>> = {
 		create: (name) => t('added_successfully', {name}),
 		delete: (name) => t('deleted_successfully', {name}),
 		restore: (name) => t('restored_successfully', {name}),
 		copy: (name) => t('copied_successfully', {name})
 	};
+
 	const stageTemplateActions = ({
 		id
 	}: {
@@ -69,6 +71,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 			});
 		}
 	});
+
 	const submitStageTemplate = async ({
 		actionType,
 		payload,
