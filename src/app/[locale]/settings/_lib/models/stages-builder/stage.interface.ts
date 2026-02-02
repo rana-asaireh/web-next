@@ -40,7 +40,6 @@ export interface ISubmitStageTemplateArgs {
 export interface IUseStageTemplateActionsReturn {
 	isLoadingSubmitStageTemplate?: boolean;
 	isOpenTemplateModal: boolean;
-	selectedTemplate?: IStageTemplate;
 	isOpenCopyModal: boolean;
 	selectedTemplateForCopy?: IStageTemplate;
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;

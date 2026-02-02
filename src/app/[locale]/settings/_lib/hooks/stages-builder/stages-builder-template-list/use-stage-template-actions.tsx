@@ -24,7 +24,6 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const locale = useLocale();
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
-	const [selectedTemplate, setSelectedTemplate] = useState<IStageTemplate | undefined>(undefined);
 	const [isOpenTemplateModal, {open: openTemplateModal, close: closeTemplateModal}] = useDisclosure(false);
 	const [selectedTemplateForCopy, setSelectedTemplateForCopy] = useState<IStageTemplate | undefined>(undefined);
 	const [isOpenCopyModal, {open: openCopyModal, close: closeCopyModal}] = useDisclosure(false);
@@ -112,7 +111,6 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		}
 	};
 	const handleCreateClick = (): void => {
-		setSelectedTemplate(undefined);
 		openTemplateModal();
 	};
 	const handleCopyClick = (template: IStageTemplate): void => {
@@ -121,7 +119,6 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	};
 	const handleCloseModal = (): void => {
 		closeTemplateModal();
-		setSelectedTemplate(undefined);
 	};
 	const handleCloseCopyModal = (): void => {
 		closeCopyModal();
@@ -144,7 +141,6 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 
 	return {
 		isOpenTemplateModal,
-		selectedTemplate,
 		isOpenCopyModal,
 		selectedTemplateForCopy,
 		submitStageTemplate,
