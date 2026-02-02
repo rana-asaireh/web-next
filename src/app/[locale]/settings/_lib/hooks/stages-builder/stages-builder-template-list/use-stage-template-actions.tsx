@@ -17,15 +17,13 @@ import {
 } from '@settings/_lib/models/stages-builder/stage.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {useDisclosure} from '@mantine/hooks';
-import {useState} from 'react';
 
 export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
-	const [isOpenTemplateModal, {open: openTemplateModal, close: closeTemplateModal}] = useDisclosure(false);
-	const [selectedTemplateForCopy, setSelectedTemplateForCopy] = useState<IStageTemplate | undefined>(undefined);
+	const [isOpenCreateModal, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
 	const [isOpenCopyModal, {open: openCopyModal, close: closeCopyModal}] = useDisclosure(false);
 	const getSuccessMessage = ({
 		actionType,
@@ -93,7 +91,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	}: ISubmitStageTemplateArgs): Promise<void> => {
 		try {
 			resetErrors();
-			const actions = stageTemplateActions({id: payload._id});
+			const actions = stageTemplateActions({id: payload.stage_template_id});
 			await actions[actionType](payload);
 			showSuccessToast({
 				message: getSuccessMessage({
@@ -111,18 +109,16 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		}
 	};
 	const handleCreateClick = (): void => {
-		openTemplateModal();
+		openCreateModal();
 	};
-	const handleCopyClick = (template: IStageTemplate): void => {
-		setSelectedTemplateForCopy(template);
+	const handleCopyClick = (): void => {
 		openCopyModal();
 	};
 	const handleCloseModal = (): void => {
-		closeTemplateModal();
+		closeCreateModal();
 	};
 	const handleCloseCopyModal = (): void => {
 		closeCopyModal();
-		setSelectedTemplateForCopy(undefined);
 	};
 	const handleEditClick = (stage: IStageTemplate): void => {
 		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE(stage._id));
@@ -133,16 +129,15 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		await submitStageTemplate({
 			actionType: actionType as ISubmitStageTemplateArgs['actionType'],
 			payload: {
-				_id: stageItem._id,
+				stage_template_id: stageItem._id,
 				name: itemName
 			}
 		});
 	};
 
 	return {
-		isOpenTemplateModal,
+		isOpenCreateModal,
 		isOpenCopyModal,
-		selectedTemplateForCopy,
 		submitStageTemplate,
 		stageTemplateActions,
 		handleCreateClick,

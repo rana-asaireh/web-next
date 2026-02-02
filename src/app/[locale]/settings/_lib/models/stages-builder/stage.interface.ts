@@ -1,12 +1,12 @@
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
-import {FieldValues} from 'react-hook-form';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {ITranslations} from '@bloovo/web-core/ui';
+import {UseFormReturn} from 'react-hook-form';
 
 export interface IStageTemplate extends IKbListCardItem {
 	deleted: boolean;
 	deletable: boolean;
 	created_at?: string | Date;
-	stages?: Record<string, unknown>[];
 }
 
 export interface IStagesTemplateList extends IElasticResponse {
@@ -18,30 +18,27 @@ export interface IStageCardTemplateProps {
 }
 
 export interface IStageTemplateFormValues {
-	translations: {
-		AR: {
-			name: string;
-		};
-		EN: {
-			name: string;
-		};
-	};
+	translations: ITranslations;
 	name: string;
 	stages?: Record<string, unknown>[];
 }
 
+export interface ISubmitStageTemplatePayload extends Partial<IStageTemplateFormValues> {
+	stage_template_id?: string;
+	name: string;
+}
+
 export interface ISubmitStageTemplateArgs {
 	actionType: keyof FormActionHandlers | 'copy';
-	payload: FieldValues & {_id?: string; name: string};
+	payload: ISubmitStageTemplatePayload;
 	closeModal?: () => void;
 	resetForm?: () => void;
 }
 
 export interface IUseStageTemplateActionsReturn {
 	isLoadingSubmitStageTemplate?: boolean;
-	isOpenTemplateModal: boolean;
+	isOpenCreateModal: boolean;
 	isOpenCopyModal: boolean;
-	selectedTemplateForCopy?: IStageTemplate;
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
 	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers;
 	handleCreateClick: () => void;
@@ -49,11 +46,11 @@ export interface IUseStageTemplateActionsReturn {
 	handleCloseCopyModal: () => void;
 	handleDeleteClick: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	handleEditClick: (stage: IStageTemplate) => void;
-	handleCopyClick: (template: IStageTemplate) => void;
+	handleCopyClick: () => void;
 }
 
 export interface IStageTemplateModalCreateProps {
-	isOpenTemplateModal: boolean;
+	isOpenCreateModal: boolean;
 	modalTitle: string;
 	submitLabel: string;
 	onClose: () => void;
@@ -65,4 +62,10 @@ export interface IStageTemplateModalCopyProps {
 	modalTitle: string;
 	submitLabel: string;
 	onClose: () => void;
+}
+
+export interface IStageTemplateFormProps {
+	methods: UseFormReturn<IStageTemplateFormValues>;
+	stageBuilderTemplateInputSchema: InputSchema[];
+	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
 }

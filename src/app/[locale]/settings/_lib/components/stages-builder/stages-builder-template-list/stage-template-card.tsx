@@ -27,15 +27,8 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				locale
 			})}`
 		: '';
-	const {
-		handleEditClick,
-		handleDeleteClick,
-		handleCopyClick,
-		isOpenCopyModal,
-		selectedTemplateForCopy,
-		handleCloseCopyModal
-	} = useStageTemplateActions();
-	const isCopyMode = isOpenCopyModal && !!selectedTemplateForCopy && selectedTemplateForCopy._id === template._id;
+	const {handleEditClick, handleDeleteClick, handleCopyClick, isOpenCopyModal, handleCloseCopyModal} =
+		useStageTemplateActions();
 
 	return (
 		<>
@@ -74,20 +67,18 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 					<KbCardActionButton
 						color={LAYOUT_COLORS.BLACK}
 						icon={IconCopy}
-						onClick={() => handleCopyClick(template)}
+						onClick={handleCopyClick}
 						tooltipTitle={t('copy')}
 					/>
 				}
 			/>
-			{isCopyMode && (
-				<StageTemplateModalCopy
-					isOpenTemplateModal={isOpenCopyModal}
-					onClose={handleCloseCopyModal}
-					template={selectedTemplateForCopy}
-					modalTitle={t('copy')}
-					submitLabel={t('submit')}
-				/>
-			)}
+			<StageTemplateModalCopy
+				isOpenTemplateModal={isOpenCopyModal}
+				onClose={handleCloseCopyModal}
+				template={template}
+				modalTitle={t('copy')}
+				submitLabel={t('submit')}
+			/>
 		</>
 	);
 };

@@ -5,7 +5,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
 import {getStageBuilderTemplateInputSchema} from '@settings/_lib/utils/stages-builder/stages-builder-schema';
 
-export const useCreateStageTemplateForm = ({
+export const useStageTemplateForm = ({
 	isOpenTemplateModal
 }: {
 	isOpenTemplateModal: boolean;

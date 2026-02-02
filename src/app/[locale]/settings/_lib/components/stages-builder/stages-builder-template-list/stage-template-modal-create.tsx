@@ -2,42 +2,28 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {FormProvider} from 'react-hook-form';
-import {Stack} from '@mantine/core';
-import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
-import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {handleFormErrors} from '@bloovo/web-core/error';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
-import {useCreateStageTemplateForm} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-create-stage-template-form';
-import {IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {LANGUAGES} from '@bloovo/web-core/constants';
+import {useStageTemplateForm} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-form';
 import {IStageTemplateModalCreateProps} from '@settings/_lib/models/stages-builder/stage.interface';
+import {StageTemplateForm} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-form';
 
 export const StageTemplateModalCreate = ({
-	isOpenTemplateModal,
+	isOpenCreateModal,
 	onClose,
 	modalTitle,
 	submitLabel
 }: IStageTemplateModalCreateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
-	const {methods, stageBuilderTemplateInputSchema} = useCreateStageTemplateForm({
-		isOpenTemplateModal
+	const {methods, stageBuilderTemplateInputSchema, onSubmit} = useStageTemplateForm({
+		isOpenTemplateModal: isOpenCreateModal,
+		actionType: 'create',
+		submitStageTemplate,
+		onClose
 	});
-	const {handleSubmit, reset} = methods;
-	const onSubmit = async (values: IStageTemplateFormValues) => {
-		const name = getFieldTranslation({field: values, locale: LANGUAGES.en.abbreviation});
-		await submitStageTemplate({
-			actionType: 'create',
-			payload: {
-				...values,
-				name
-			},
-			closeModal: onClose,
-			resetForm: reset
-		});
-	};
+	const {handleSubmit} = methods;
 
 	return (
 		<KbModal
@@ -48,20 +34,16 @@ export const StageTemplateModalCreate = ({
 				closeLabel: t('close'),
 				submitLabel: submitLabel
 			}}
-			opened={isOpenTemplateModal}
+			opened={isOpenCreateModal}
 			onCloseModal={onClose}
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
-			<FormProvider {...methods}>
-				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
-					<Stack gap="md">
-						{stageBuilderTemplateInputSchema?.map((inputSchema: InputSchema) => {
-							return <KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />;
-						})}
-					</Stack>
-				</form>
-			</FormProvider>
+			<StageTemplateForm
+				methods={methods}
+				stageBuilderTemplateInputSchema={stageBuilderTemplateInputSchema}
+				onSubmit={onSubmit}
+			/>
 		</KbModal>
 	);
 };
