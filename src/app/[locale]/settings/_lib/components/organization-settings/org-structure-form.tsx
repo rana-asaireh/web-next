@@ -12,7 +12,7 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useOrgStructureSubmission} from '@settings/_lib/hooks/organization-settings/use-org-structure-submission';
+import {useOrgStructureActions} from '@settings/_lib/hooks/organization-settings/use-org-structure-actions';
 
 const OrgStructureForm = (): ReactNode => {
 	const {
@@ -28,10 +28,11 @@ const OrgStructureForm = (): ReactNode => {
 		logoArSchema,
 		isLoading,
 		orgId,
-		handleLevelsCountChange,
+		handleDecrement,
+		handleIncrement,
 		setActiveTab,
 		onSubmit
-	} = useOrgStructureSubmission();
+	} = useOrgStructureActions();
 	const englishActiveTab = activeTab === 'EN';
 	const isEditMode = Boolean(orgId);
 
@@ -77,8 +78,8 @@ const OrgStructureForm = (): ReactNode => {
 													{...field}
 													value={field.value ?? 0}
 													min={1}
-													onIncrement={() => handleLevelsCountChange({type: 'increment'})}
-													onDecrement={() => handleLevelsCountChange({type: 'decrement'})}
+													onIncrement={handleIncrement}
+													onDecrement={handleDecrement}
 												/>
 											)}
 										/>
@@ -86,7 +87,7 @@ const OrgStructureForm = (): ReactNode => {
 								)}
 							</SimpleGrid>
 
-							{fields.length > 0 && englishActiveTab && (
+							{!!fields.length && englishActiveTab && (
 								<OrgStructureLevelsList fields={fields} activeTab={activeTab} />
 							)}
 

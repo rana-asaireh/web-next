@@ -1,5 +1,5 @@
 import {ComponentType, ReactNode} from 'react';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {InputBuilderPropsType} from './input-builder.type';
 import {InputBuilderTypes} from '@settings/_lib/constants/input-builder/input-builder.constants';
 
@@ -67,12 +67,12 @@ export interface IChoiceOption {
 	option: string;
 	with_comment: boolean;
 }
-
 export interface IInputBuilderData {
 	_id?: string;
 	key?: string;
 	type: InputBuilderTypes;
 	label: string;
+	translations: ITranslations;
 	placeholder?: string;
 	validations: IInputBuilderValidations;
 	options?: IChoiceOption[]; // For single/multiple choice questions

@@ -2,9 +2,9 @@ import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations, IKbTab} from '@bloovo/web-core/ui';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {TranslationValues} from 'next-intl';
-import {ArrayPath, FieldArrayWithId, UseFormReturn} from 'react-hook-form';
+import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
-import {IDynamicFormArrayReturn} from '@core-adapter/_lib/model/kb-dynamic-form-array.interface';
+import {OrgStructureActionType} from './org-structure.type';
 
 export interface IOrganizationItemProps {
 	organization?: IOrgStructure;
@@ -107,17 +107,7 @@ export interface IOrgLogo {
 export interface IOrgStructureItemActionsProps {
 	org: IOrgStructure;
 	deleted: boolean;
-	withDeleteButton: boolean;
-}
-
-export interface IOrgStructureActionsHookReturn {
-	requiredPermissions: {
-		add: string[];
-		edit: string[];
-		deleteRestore: string[];
-	};
-	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
+	withDeleteButton?: boolean;
 }
 
 export interface IUseOrgStructureActions {
@@ -162,18 +152,20 @@ export interface IOrgStructureFormData {
 	orgLevelsCounter: number;
 	levels: {name_en: string; name_ar: string}[];
 	logos?: {[key: string]: string | undefined};
+	logo?: string;
+	logo_ar?: string;
 }
 
 export interface IOrgStructurePayload {
 	name: string;
 	orgLevelsCounter: number;
 	levels: {id?: string; name: string; order: number}[];
-	logo: {logo: string; translations: {[key: string]: string}};
+	logo: {logo: string; translations: {[key: string]: string; AR: string}};
 	main: boolean;
 	translations: ITranslations;
 }
 
-export interface IUseOrgStructureSubmission {
+export interface IUseOrgStructureActionsReturn {
 	t: ITranslateFunction;
 	methods: UseFormReturn<IOrgStructureFormData>;
 	levelsCount: number;
@@ -192,8 +184,16 @@ export interface IUseOrgStructureSubmission {
 	orgId?: string;
 	setActiveTab: Dispatch<SetStateAction<string>>;
 	setActiveStep: Dispatch<SetStateAction<string | number>>;
-	handleLevelsCountChange: ({type}: {type: 'increment' | 'decrement'}) => void;
+	handleIncrement: () => void;
+	handleDecrement: () => void;
 	onSubmit: (data: IOrgStructureFormData) => Promise<void>;
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	handleOrgStructureAction: ({actionType}: {actionType: OrgStructureActionType}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
 export interface IOrgUnitFormData {
 	name: string;
@@ -301,15 +301,26 @@ export interface IUseOrgUnitNodeReturn {
 	handleToggleExpand: () => Promise<void>;
 }
 
-type OrgUnitDynamicArrayReturn = IDynamicFormArrayReturn<IOrgUnitFormData, ArrayPath<IOrgUnitFormData>> & {
-	namePrefix: string;
-};
+export interface IApproverFieldConfig {
+	name: string;
+	counterName: string;
+	useOrgIdInApi: boolean;
+}
+
+export interface IOrgUnitApproverFieldProps {
+	schema: IProcessedSchema['schema'];
+	multiLevelSchema: IProcessedSchema['multiLevelSchema'];
+	approverConfig: IApproverFieldConfig | null;
+	form: UseFormReturn<IOrgUnitFormData>;
+	orgId: string;
+	t: ITranslateFunction;
+}
 
 export interface IUseOrgUnitFormReturn {
 	form: UseFormReturn<IOrgUnitFormData>;
 	orgId: string;
 	processedSchemas: IProcessedSchema[];
-	getDynamicArrayForField: ({fieldName}: {fieldName: string}) => OrgUnitDynamicArrayReturn | null;
+	getApproverFieldConfig: ({fieldName}: {fieldName: string}) => IApproverFieldConfig | null;
 	handleSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 	t: ITranslateFunction;
 }
@@ -322,13 +333,9 @@ export interface IUseOrgUnitExtraApproversProps {
 
 export interface IUseOrgUnitExtraApproversReturn {
 	methods: UseFormReturn<IOrgUnitExtraApproversFormData>;
-	fields: FieldArrayWithId<IOrgUnitExtraApproversFormData, 'currentFinalApprovers'>[];
 	watchedApprovers: IApproverStage[] | undefined;
 	t: ITranslateFunction;
 	orgId: string;
-	counterValue: number;
-	handleIncrement: () => void;
-	handleDecrement: () => void;
 	handleSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 

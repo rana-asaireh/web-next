@@ -4,17 +4,19 @@ import {
 	USERS_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SURVEY_BUILDER_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	ASSESSMENT_BUILDER_ROUTES,
+	INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES,
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
+	SETTINGS_SURVEY_BUILDER_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -43,6 +45,8 @@ import {
 import {VISA_MANAGEMENT_PERMISSIONS} from '../permissions/settings.visa-management.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
+import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
+import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
@@ -61,42 +65,46 @@ export const getSettingsSideMenuLinks = ({
 
 	return [
 		{
-			label: t('user_roles'),
-			route: getRouteWithLocale({route: SETTINGS_ROUTES.USER_ROLES}),
-			routesToActivate: [
-				SETTINGS_ROUTES.USER_ROLES,
-				SETTINGS_ROUTES.USER_ROLES_CREATE,
-				SETTINGS_ROUTES.USER_ROLES_UPDATE
-			],
-			...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
-		},
-		{
 			label: t('users'),
-			routesToActivate: [
-				USERS_SETTINGS_ROUTES.USERS,
-				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.USERS_GROUP
-			],
-			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-				user,
-				websiteSettings
-			}).requiredPermissions,
-			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
+			routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS, USERS_SETTINGS_ROUTES.USERS_GROUP],
+			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({user, websiteSettings})
+				.requiredPermissions,
+			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({
 				user,
 				websiteSettings
 			}).isVisible && {
 				subItems: [
 					{
 						label: t('users'),
-						route: USERS_SETTINGS_ROUTES.USERS_LIST,
-						routesToActivate: [],
-						isVisible: true
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.USERS_LIST
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
+						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
+							websiteSettings,
+							user
+						})
+					},
+					{
+						label: t('user_roles'),
+						route: getRouteWithLocale({
+							route: SETTINGS_ROUTES.USER_ROLES
+						}),
+						routesToActivate: [
+							SETTINGS_ROUTES.USER_ROLES,
+							SETTINGS_ROUTES.USER_ROLES_CREATE,
+							SETTINGS_ROUTES.USER_ROLES_UPDATE
+						],
+						...SETTINGS_USERS_PERMISSIONS.canViewUserRolesSettingsPage()
 					},
 					{
 						label: t('granted_delegation'),
-						route: USERS_SETTINGS_ROUTES.GRANTED_USERS,
-						routesToActivate: [],
+						route: getRouteWithLocale({
+							route: USERS_SETTINGS_ROUTES.GRANTED_USERS
+						}),
+						routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS],
 						...SETTINGS_USERS_PERMISSIONS.canViewGrantedUsersSettingsPage({
+							user,
 							websiteSettings
 						})
 					},
@@ -138,7 +146,9 @@ export const getSettingsSideMenuLinks = ({
 			route: getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}),
 			routesToActivate: [
 				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
-				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE
+				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 			],
 			...SETTINGS_ORGANIZATIONS_PERMISSIONS.canViewOrganizationSettingsPage()
 		},
@@ -202,7 +212,13 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('offer_settings'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS, `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`],
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS,
+				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
 				{
@@ -213,8 +229,14 @@ export const getSettingsSideMenuLinks = ({
 				},
 				{
 					label: t('routing_docs'),
-					route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.ROUTING_DOCS],
+					route: getRouteWithLocale({
+						route: OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+					}),
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+						OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+					],
 					...SETTINGS_OFFERS_PERMISSIONS.canViewRoutingDocsSettingsPage({
 						user,
 						websiteSettings
@@ -256,20 +278,35 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('interview_settings'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS, `${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/*`],
+			routesToActivate: [
+				INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS,
+				INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
+			],
 			...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewSettingsPage(),
 			subItems: [
 				{
 					label: t('interview_fields'),
-					route: EXTRA_FIELDS_ROUTES.INTERVIEW_FORM,
-					routesToActivate: [EXTRA_FIELDS_ROUTES.INTERVIEW_FORM],
-					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFieldSettingsPage()
+					route: getRouteWithLocale({
+						route: INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS
+					}),
+					routesToActivate: [
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS,
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS,
+						INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS
+					],
+					...INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS.canViewInterviewSettingsCustomizingFieldsList()
 				},
 				{
 					label: t('face_to_face_interview'),
-					route: EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW,
-					routesToActivate: [EXTRA_FIELDS_ROUTES.FACE_TO_FACE_INTERVIEW],
-					...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewFaceToFaceSettingsPage()
+					route: getRouteWithLocale({
+						route: INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
+					}),
+					routesToActivate: [
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST,
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE,
+						INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE
+					],
+					...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewList()
 				}
 			]
 		},
@@ -379,8 +416,14 @@ export const getSettingsSideMenuLinks = ({
 			subItems: [
 				{
 					label: t('survey_builder_list'),
-					route: SURVEY_BUILDER_ROUTES.LIST,
-					routesToActivate: [SURVEY_BUILDER_ROUTES.LIST],
+					route: getRouteWithLocale({
+						route: SETTINGS_SURVEY_BUILDER_ROUTES.LIST
+					}),
+					routesToActivate: [
+						SETTINGS_SURVEY_BUILDER_ROUTES.LIST,
+						SETTINGS_SURVEY_BUILDER_ROUTES.CREATE,
+						SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE
+					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewSurveyBuilderListPage()
 				},
 				{
@@ -633,6 +676,16 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		...SETTINGS_LOOKUPS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage({
 			websiteSettings
 		})
+	},
+	{
+		label: t('referral_relationship'),
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewReferralRelationshipSettingsPage({
+			websiteSettings
+		})
 	}
 ];
 
@@ -777,6 +830,14 @@ export const getSettingsJobPostDropdownRoutes = ({
 			route: JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS
 		}),
 		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.REJECTION_REASONS],
+		isVisible: true
+	},
+	{
+		label: t('cancellation_reasons'),
+		route: getRouteWithLocale({
+			route: JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS
+		}),
+		routesToActivate: [JOB_POST_LOOKUPS_ROUTES.CANCELLATION_REASONS],
 		isVisible: true
 	},
 	{

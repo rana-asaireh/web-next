@@ -2,6 +2,8 @@ import {IOrgUnitFormData} from '../models/org-structure/org-structure.interface'
 
 export const DATA_START_COL_INDEX = 2;
 
+export const LANG_SUFFIX_REGEX = /(_en|_ar| en| ar|إنجليزي|عربي|\(\s*(EN|AR)\s*\))$/i;
+
 export const ORG_UNIT_APPROVER_FIELDS = new Set([
 	'hiring_managers',
 	'approvers',

@@ -264,6 +264,50 @@
 				}
 			}
 		},
+        {
+            "key": "exportable_fields",
+            "translations": {
+                "AR": {
+                    "name": "الحقول القابلة للتصدير"
+                },
+                "EN": {
+                    "name": "Exportable Fields"
+                }
+            }
+		},
+		{
+			"key": "face_to_face_interview",
+			"translations": {
+				"AR": {
+					"name": "أسئلة المقابلة الوجاهية"
+				},
+				"EN": {
+					"name": "Face to Face Interview Questions"
+				}
+			}
+        },
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
+		},
+		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
+				}
+			}
+        },
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -793,6 +837,50 @@
 			}
 		},
 		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "قائمة المستخدمين"
+				},
+				"EN": {
+					"name": "Users List"
+				}
+			}
+		},
+		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
+				}
+			}
+		},
+      {
+        "key": "routing_docs",
+        "translations": {
+          "AR": {
+            "name": "مستندات التوجيه"
+          },
+          "EN": {
+            "name": "Routing Docs"
+          }
+        }
+      },
+      {
+        "key": "granted_users",
+        "translations": {
+          "AR": {
+            "name": "المستخدمين الممنوحين"
+          },
+          "EN": {
+            "name": "Granted Users"
+          }
+        }
+		},
+		{
 			"key": "org_structure_settings",
 			"translations": {
 				"AR": {
@@ -802,6 +890,6 @@
 					"name": "Org Structure Settings"
 				}
 			}
-		}
+      }
 	]
 }

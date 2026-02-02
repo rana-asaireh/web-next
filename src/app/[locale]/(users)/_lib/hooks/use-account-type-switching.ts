@@ -26,12 +26,9 @@ export const useAccountTypeSwitching = (): {
 	 */
 	const toggleUserAccountType = async () => {
 		if (!userLightData) return;
-		const apiResponse = await kbFetch<IUserApiResponse>(
-			CURRENT_USER_APIS.SWITCH_USER,
-			{
-				method: 'POST'
-			}
-		);
+		const apiResponse = await kbFetch<IUserApiResponse>(CURRENT_USER_APIS.SWITCH_USER, {
+			method: 'POST'
+		});
 
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,

@@ -2,7 +2,6 @@ import {useEffect} from 'react';
 import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useKbDynamicFormArray} from '@core-adapter/_lib/hooks/use-kb-dynamic-form-array';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {
@@ -24,7 +23,7 @@ export const useOrgUnitExtraApprovers = ({
 		inputSchema: []
 	});
 
-	const {control, handleSubmit, setValue, reset} = methods;
+	const {control, handleSubmit, reset} = methods;
 
 	useEffect(() => {
 		if (initialApproversLength) {
@@ -39,14 +38,6 @@ export const useOrgUnitExtraApprovers = ({
 			});
 		}
 	}, [initialApproversLength, initialApprovers, reset]);
-
-	const {fields, counterValue, handleIncrement, handleDecrement} = useKbDynamicFormArray({
-		control,
-		name: 'currentFinalApprovers',
-		counterName: 'approverLevelsCounter',
-		appendValue: undefined,
-		setValue
-	});
 
 	const watchedApprovers = useWatch({
 		control,
@@ -70,13 +61,9 @@ export const useOrgUnitExtraApprovers = ({
 
 	return {
 		methods,
-		fields,
 		watchedApprovers,
 		t,
 		orgId,
-		counterValue,
-		handleIncrement,
-		handleDecrement,
 		handleSubmit: handleSubmit(onSubmit, handleFormErrors)
 	};
 };

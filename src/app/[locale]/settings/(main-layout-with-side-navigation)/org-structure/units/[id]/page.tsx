@@ -3,13 +3,13 @@
 import {ReactNode} from 'react';
 import {Stack, Card, Flex, Text, Group} from '@mantine/core';
 import useOrgStructureUpdatePage from '@settings/_lib/hooks/organization-settings/org-structure/use-org-structure-update-page';
-import OrgStructureUnitsTree from '@settings/_lib/components/org-structure/org-structure-units-tree';
-import OrgUnitExtraApproversModal from '@settings/_lib/components/org-structure/org-unit-extra-approvers-modal';
+import OrgStructureUnitsTree from '@settings/_lib/components/organization-settings/org-structure-units-tree';
+import OrgUnitExtraApproversModal from '@settings/_lib/components/organization-settings/org-unit-extra-approvers-modal';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import OrgUnitForm from '@settings/_lib/components/org-structure/org-unit-form';
+import OrgUnitForm from '@settings/_lib/components/organization-settings/org-unit-form';
 import OrgStructureItem from '@settings/_lib/components/organization-settings/org-structure-item';
-import OrgStructureUpdatePageLoading from '@settings/_lib/components/org-structure/org-structure-update-page-loading';
+import OrgStructureUpdatePageLoading from '@settings/_lib/components/organization-settings/org-structure-update-page-loading';
 
 const OrgStructureUpdatePage = (): ReactNode => {
 	const {
