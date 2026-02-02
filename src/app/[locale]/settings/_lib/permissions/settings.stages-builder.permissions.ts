@@ -28,7 +28,6 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 		const {stage_templates_enabled} = websiteSettings || {};
 
 		return {
-			// requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_LIST],
 			isVisible:
 				!!stage_templates_enabled &&
 				(isSiteEmployer({user}) ||

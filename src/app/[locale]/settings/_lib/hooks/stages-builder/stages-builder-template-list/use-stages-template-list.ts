@@ -21,7 +21,7 @@ export const useStagesTemplateList = (): {
 		isLoading: isLoadingStagesTemplate,
 		error
 	} = useKbFetch<IStagesTemplateList>({
-		url: `${STAGES_TEMPLATE_APIS.GET_ALL_Templates}?${queryString}`
+		url: `${STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES}?${queryString}`
 	});
 
 	return {

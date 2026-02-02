@@ -6,7 +6,7 @@ export interface IStageTemplate extends IKbListCardItem {
 	deleted: boolean;
 	deletable: boolean;
 	created_at?: string | Date;
-	stages?: FieldValues;
+	stages?: Record<string, unknown>[];
 }
 
 export interface IStagesTemplateList extends IElasticResponse {
@@ -36,7 +36,7 @@ export interface IStageTemplateFormValues {
 		};
 	};
 	name: string;
-	stages?: FieldValues;
+	stages?: Record<string, unknown>[];
 }
 
 export interface ISubmitStageTemplateArgs {

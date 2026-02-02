@@ -22,7 +22,7 @@ import {useState} from 'react';
 export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
-	const {setErrors} = useError();
+	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const [selectedTemplate, setSelectedTemplate] = useState<IStageTemplate | undefined>(undefined);
 	const [isOpenTemplateModal, {open: openTemplateModal, close: closeTemplateModal}] = useDisclosure(false);
@@ -54,31 +54,31 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		copy: (payload: FieldValues) => Promise<void>;
 	} => ({
 		create: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.CREATE_Template, {
+			await kbFetch(STAGES_TEMPLATE_APIS.CREATE_TEMPLATE, {
 				method: 'POST',
 				payload
 			});
 		},
 		update: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_Template(id!), {
+			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_TEMPLATE(id!), {
 				method: 'PUT',
 				payload
 			});
 		},
 		delete: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, false), {
+			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_TEMPLATE(id!, false), {
 				method: 'DELETE',
 				payload
 			});
 		},
 		restore: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_Template(id!, true), {
+			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_TEMPLATE(id!, true), {
 				method: 'DELETE',
 				payload
 			});
 		},
 		copy: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.COPY_Template, {
+			await kbFetch(STAGES_TEMPLATE_APIS.COPY_TEMPLATE, {
 				method: 'POST',
 				payload
 			});
@@ -91,6 +91,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		resetForm
 	}: ISubmitStageTemplateArgs): Promise<void> => {
 		try {
+			resetErrors();
 			const actions = stageTemplateActions({id: payload._id});
 			await actions[actionType](payload);
 			showSuccessToast({
@@ -100,31 +101,13 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates],
+				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES],
 				revalidate: true
 			});
 			resetForm?.();
 			closeModal?.();
 		} catch (error) {
-			// For copy action, map "name" errors to translation fields cause the backend returns {"errors": [{ "param": "name", "msg": "Name already exists" }]}
-			if (actionType === 'copy' && error instanceof Errors && error.errors) {
-				setErrors(
-					new Errors({
-						errors: error.errors
-							.map((err) =>
-								err.property === 'name'
-									? [
-											{property: 'translations.EN.name', error: err.error},
-											{property: 'translations.AR.name', error: err.error}
-										]
-									: err
-							)
-							.flat()
-					})
-				);
-			} else {
-				setErrors(error as Errors);
-			}
+			setErrors(error as Errors);
 		}
 	};
 	const handleCreateClick = (): void => {
@@ -143,9 +126,8 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE(stage._id));
 	};
 	const handleDeleteClick = async (params: {actionType: string; item: IKbListCardItem}): Promise<void> => {
-		const {actionType, item} = params;
-		const stageItem = item as IStageTemplate;
-		const itemName = getFieldTranslation({locale, field: item}) || item.name || '';
+		const {actionType, item: stageItem} = params;
+		const itemName = getFieldTranslation({locale, field: stageItem}) || stageItem.name || '';
 		await submitStageTemplate({
 			actionType: actionType as ISubmitStageTemplateArgs['actionType'],
 			payload: {

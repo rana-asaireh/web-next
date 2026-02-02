@@ -252,10 +252,10 @@ export const QUESTION_BUILDER_API = {
 };
 
 export const STAGES_TEMPLATE_APIS = {
-	GET_ALL_Templates: '/stage-templates',
-	CREATE_Template: '/stage-templates',
-	COPY_Template: '/stage-templates/copy-stage-template',
-	UPDATE_Template: (id: string): string => `/stage-templates/${id}`,
-	DELETE_Template: (id: string, restore?: boolean): string =>
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
 		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
 };

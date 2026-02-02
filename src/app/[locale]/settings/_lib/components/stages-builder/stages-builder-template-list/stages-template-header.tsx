@@ -13,7 +13,7 @@ import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
-import {StageTemplateModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-modal';
+import {StageTemplateModalCreate} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-modal-create';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StagesTemplateHeader = (): React.ReactElement => {
@@ -34,7 +34,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					}}
 					miw={100}
 				>
-					<DropdownStatusSearch revalidateApiKey={STAGES_TEMPLATE_APIS.GET_ALL_Templates} />
+					<DropdownStatusSearch revalidateApiKey={STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES} />
 				</Box>
 				<KbProtected
 					{...SETTINGS_STAGE_BUILDER_PERMISSIONS.canCreateStagesBuilderTemplate({
@@ -55,12 +55,11 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<StageTemplateModal
+			<StageTemplateModalCreate
 				isOpenTemplateModal={isOpenTemplateModal}
 				onClose={handleCloseModal}
 				modalTitle={t('create_new_template')}
 				submitLabel={t('create')}
-				actionType="create"
 			/>
 		</>
 	);

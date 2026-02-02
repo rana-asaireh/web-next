@@ -24,7 +24,7 @@ export const StagesTemplateList = (): React.ReactElement => {
 			numberOfRightActions={2}
 			numberOfLoadingActions={3}
 			searchResetConfig={{
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_Templates]
+				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES]
 			}}
 			searchCustomConfigs={{
 				customSearchKey: 'query'

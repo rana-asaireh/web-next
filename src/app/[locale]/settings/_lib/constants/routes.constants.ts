@@ -71,7 +71,6 @@ export const ADMIN_SETTINGS_ROUTES = {
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
-	STAGES_BUILDER: '/settings/stages-builder',
 	THEME: '/admin/settings/theme',
 	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
@@ -198,8 +197,8 @@ export const STAGES_BUILDER_ROUTES = {
 
 		return STAGES_BUILDER_LIST;
 	},
-	STAGES_BUILDER_TEMPLATE_LIST: STAGES_BUILDER_TEMPLATE_LIST,
-	STAGES_BUILDER_LIST: STAGES_BUILDER_LIST,
+	STAGES_BUILDER_TEMPLATE_LIST,
+	STAGES_BUILDER_LIST,
 	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
 		`/admin/stages-builder/templates/update/${templateId}`
 };

@@ -12,7 +12,7 @@ import {IStageCardTemplateProps} from '@settings/_lib/models/stages-builder/stag
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {StageTemplateModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-modal';
+import {StageTemplateModalCopy} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-modal-copy';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
@@ -47,7 +47,7 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				}}
 				icon={<IconSitemap />}
 				subTitle={formattedCreatedOn}
-				titleSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}
+				titleSchema={{maw: 'fit-content'}}
 				requiredPermissions={{
 					add: [],
 					edit: user
@@ -80,13 +80,12 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				}
 			/>
 			{isCopyMode && (
-				<StageTemplateModal
+				<StageTemplateModalCopy
 					isOpenTemplateModal={isOpenTemplateModal}
 					onClose={handleCloseModal}
 					template={selectedTemplate}
 					modalTitle={t('copy')}
 					submitLabel={t('submit')}
-					actionType="copy"
 				/>
 			)}
 		</>
