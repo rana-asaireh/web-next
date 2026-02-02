@@ -17,7 +17,7 @@ export const StageTemplateModalCreate = ({
 }: IStageTemplateModalCreateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
-	const {methods, stageBuilderTemplateInputSchema, onSubmit} = useStageTemplateForm({
+	const {methods, onSubmit} = useStageTemplateForm({
 		isOpenTemplateModal: isOpenCreateModal,
 		actionType: 'create',
 		submitStageTemplate,
@@ -39,11 +39,7 @@ export const StageTemplateModalCreate = ({
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
-			<StageTemplateForm
-				methods={methods}
-				stageBuilderTemplateInputSchema={stageBuilderTemplateInputSchema}
-				onSubmit={onSubmit}
-			/>
+			<StageTemplateForm methods={methods} onSubmit={onSubmit} />
 		</KbModal>
 	);
 };

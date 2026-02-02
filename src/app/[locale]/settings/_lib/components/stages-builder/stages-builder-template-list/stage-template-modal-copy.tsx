@@ -18,7 +18,7 @@ export const StageTemplateModalCopy = ({
 }: IStageTemplateModalCopyProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
-	const {methods, stageBuilderTemplateInputSchema, onSubmit} = useStageTemplateForm({
+	const {methods, onSubmit} = useStageTemplateForm({
 		isOpenTemplateModal,
 		actionType: 'copy',
 		submitStageTemplate,
@@ -41,11 +41,7 @@ export const StageTemplateModalCopy = ({
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
-			<StageTemplateForm
-				methods={methods}
-				stageBuilderTemplateInputSchema={stageBuilderTemplateInputSchema}
-				onSubmit={onSubmit}
-			/>
+			<StageTemplateForm methods={methods} onSubmit={onSubmit} />
 		</KbModal>
 	);
 };

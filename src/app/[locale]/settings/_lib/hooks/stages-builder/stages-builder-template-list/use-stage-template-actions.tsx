@@ -108,18 +108,6 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 			setErrors(error as Errors);
 		}
 	};
-	const handleCreateClick = (): void => {
-		openCreateModal();
-	};
-	const handleCopyClick = (): void => {
-		openCopyModal();
-	};
-	const handleCloseModal = (): void => {
-		closeCreateModal();
-	};
-	const handleCloseCopyModal = (): void => {
-		closeCopyModal();
-	};
 	const handleEditClick = (stage: IStageTemplate): void => {
 		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE(stage._id));
 	};
@@ -140,11 +128,11 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		isOpenCopyModal,
 		submitStageTemplate,
 		stageTemplateActions,
-		handleCreateClick,
-		handleCloseModal,
-		handleCloseCopyModal,
+		openCreateModal,
+		closeCreateModal,
+		openCopyModal,
+		closeCopyModal,
 		handleDeleteClick,
-		handleEditClick,
-		handleCopyClick
+		handleEditClick
 	};
 };

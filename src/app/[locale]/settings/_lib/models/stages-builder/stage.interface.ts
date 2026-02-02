@@ -1,5 +1,5 @@
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
 
@@ -41,12 +41,12 @@ export interface IUseStageTemplateActionsReturn {
 	isOpenCopyModal: boolean;
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
 	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers;
-	handleCreateClick: () => void;
-	handleCloseModal: () => void;
-	handleCloseCopyModal: () => void;
+	openCreateModal: () => void;
+	closeCreateModal: () => void;
+	openCopyModal: () => void;
+	closeCopyModal: () => void;
 	handleDeleteClick: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	handleEditClick: (stage: IStageTemplate) => void;
-	handleCopyClick: () => void;
 }
 
 export interface IStageTemplateModalCreateProps {
@@ -66,6 +66,5 @@ export interface IStageTemplateModalCopyProps {
 
 export interface IStageTemplateFormProps {
 	methods: UseFormReturn<IStageTemplateFormValues>;
-	stageBuilderTemplateInputSchema: InputSchema[];
 	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
 }

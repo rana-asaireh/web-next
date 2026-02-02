@@ -21,7 +21,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 	const {isMediumScreen} = useScreen();
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext() || {};
-	const {isOpenCreateModal, handleCreateClick, handleCloseModal} = useStageTemplateActions();
+	const {isOpenCreateModal, openCreateModal, closeCreateModal} = useStageTemplateActions();
 
 	return (
 		<>
@@ -50,14 +50,14 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 								size: 'lg',
 								fullWidth: !!isMediumScreen
 							}}
-							onClick={handleCreateClick}
+							onClick={openCreateModal}
 						/>
 					</Box>
 				</KbProtected>
 			</Flex>
 			<StageTemplateModalCreate
 				isOpenCreateModal={isOpenCreateModal}
-				onClose={handleCloseModal}
+				onClose={closeCreateModal}
 				modalTitle={t('create_new_template')}
 				submitLabel={t('create')}
 			/>

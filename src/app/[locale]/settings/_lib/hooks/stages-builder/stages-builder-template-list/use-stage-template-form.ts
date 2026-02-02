@@ -25,7 +25,6 @@ export const useStageTemplateForm = ({
 	template?: IStageTemplate;
 }): {
 	methods: UseFormReturn<IStageTemplateFormValues>;
-	stageBuilderTemplateInputSchema: ReturnType<typeof getStageBuilderTemplateInputSchema>;
 	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
 } => {
 	const t = useTranslations('stages_builder');
@@ -67,7 +66,6 @@ export const useStageTemplateForm = ({
 
 	return {
 		methods,
-		stageBuilderTemplateInputSchema,
 		onSubmit
 	};
 };
