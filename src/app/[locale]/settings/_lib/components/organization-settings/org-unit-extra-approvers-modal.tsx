@@ -2,7 +2,7 @@ import {ReactNode} from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {IOrgUnitExtraApproversModalProps} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useOrgUnitExtraApprovers} from '@settings/_lib/hooks/organization-settings/org-structure/use-org-unit-extra-approvers';
-import {FormProvider} from 'react-hook-form';
+import {Control, FieldValues, FormProvider, UseFormSetValue} from 'react-hook-form';
 import OrgUnitExtraApproversForm from './org-unit-extra-approvers-form';
 
 const OrgUnitExtraApproversModal = ({
@@ -35,9 +35,8 @@ const OrgUnitExtraApproversModal = ({
 			<FormProvider {...methods}>
 				<form onSubmit={handleSubmit}>
 					<OrgUnitExtraApproversForm
-						orgId={orgId}
-						control={methods.control}
-						setValue={methods.setValue}
+						control={methods.control as unknown as Control<FieldValues>}
+						setValue={methods.setValue as unknown as UseFormSetValue<FieldValues>}
 						t={t}
 					/>
 				</form>
