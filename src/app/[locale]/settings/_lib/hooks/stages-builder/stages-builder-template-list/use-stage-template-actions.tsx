@@ -25,25 +25,11 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const router = useRouter();
 	const [isOpenCreateModal, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
 	const [isOpenCopyModal, {open: openCopyModal, close: closeCopyModal}] = useDisclosure(false);
-	const getSuccessMessage = ({
-		actionType,
-		name
-	}: {
-		actionType: ISubmitStageTemplateArgs['actionType'];
-		name: string;
-	}): string => {
-		switch (actionType) {
-			case 'create':
-				return t('added_successfully', {name});
-			case 'delete':
-				return t('deleted_successfully', {name});
-			case 'restore':
-				return t('restored_successfully', {name});
-			case 'copy':
-				return t('copied_successfully', {name});
-			default:
-				return '';
-		}
+	const successMessageMap: Partial<Record<ISubmitStageTemplateArgs['actionType'], (name: string) => string>> = {
+		create: (name) => t('added_successfully', {name}),
+		delete: (name) => t('deleted_successfully', {name}),
+		restore: (name) => t('restored_successfully', {name}),
+		copy: (name) => t('copied_successfully', {name})
 	};
 	const stageTemplateActions = ({
 		id
@@ -93,12 +79,12 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 			resetErrors();
 			const actions = stageTemplateActions({id: payload.stage_template_id});
 			await actions[actionType](payload);
-			showSuccessToast({
-				message: getSuccessMessage({
-					actionType,
-					name: payload.name
-				})
-			});
+			const successMessage = successMessageMap[actionType]?.(payload.name);
+			if (successMessage) {
+				showSuccessToast({
+					message: successMessage
+				});
+			}
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES]
 			});
