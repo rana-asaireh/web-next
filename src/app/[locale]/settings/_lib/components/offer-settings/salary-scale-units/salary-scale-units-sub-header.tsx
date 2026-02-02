@@ -77,8 +77,7 @@ export const SalaryScaleUnitsSubHeader = ({
 						<KbButton
 							schema={{
 								label: t('create_new'),
-								leftSection: <IconPlus size={20} stroke={2} />,
-								size: 'lg'
+								leftSection: <IconPlus size={20} stroke={2} />
 							}}
 							onClick={handleOpenCreateModal}
 						/>
