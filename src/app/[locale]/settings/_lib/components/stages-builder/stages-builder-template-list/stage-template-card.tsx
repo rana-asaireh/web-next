@@ -31,11 +31,11 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 		handleEditClick,
 		handleDeleteClick,
 		handleCopyClick,
-		isOpenTemplateModal,
-		selectedTemplate,
-		handleCloseModal
+		isOpenCopyModal,
+		selectedTemplateForCopy,
+		handleCloseCopyModal
 	} = useStageTemplateActions();
-	const isCopyMode = isOpenTemplateModal && !!selectedTemplate && selectedTemplate._id === template._id;
+	const isCopyMode = isOpenCopyModal && !!selectedTemplateForCopy && selectedTemplateForCopy._id === template._id;
 
 	return (
 		<>
@@ -81,9 +81,9 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 			/>
 			{isCopyMode && (
 				<StageTemplateModalCopy
-					isOpenTemplateModal={isOpenTemplateModal}
-					onClose={handleCloseModal}
-					template={selectedTemplate}
+					isOpenTemplateModal={isOpenCopyModal}
+					onClose={handleCloseCopyModal}
+					template={selectedTemplateForCopy}
 					modalTitle={t('copy')}
 					submitLabel={t('submit')}
 				/>

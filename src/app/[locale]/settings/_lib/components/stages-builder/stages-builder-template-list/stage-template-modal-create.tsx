@@ -12,13 +12,7 @@ import {useCreateStageTemplateForm} from '@settings/_lib/hooks/stages-builder/st
 import {IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
-
-export interface IStageTemplateModalCreateProps {
-	isOpenTemplateModal: boolean;
-	modalTitle: string;
-	submitLabel: string;
-	onClose: () => void;
-}
+import {IStageTemplateModalCreateProps} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const StageTemplateModalCreate = ({
 	isOpenTemplateModal,
@@ -32,7 +26,6 @@ export const StageTemplateModalCreate = ({
 		isOpenTemplateModal
 	});
 	const {handleSubmit, reset} = methods;
-
 	const onSubmit = async (values: IStageTemplateFormValues) => {
 		const name = getFieldTranslation({field: values, locale: LANGUAGES.en.abbreviation});
 		await submitStageTemplate({

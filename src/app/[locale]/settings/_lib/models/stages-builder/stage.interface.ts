@@ -17,15 +17,6 @@ export interface IStageCardTemplateProps {
 	template: IStageTemplate;
 }
 
-export interface IStageTemplateModalProps {
-	template?: IStageTemplate;
-	isOpenTemplateModal: boolean;
-	modalTitle: string;
-	submitLabel: string;
-	onClose: () => void;
-	actionType?: keyof FormActionHandlers | 'copy';
-}
-
 export interface IStageTemplateFormValues {
 	translations: {
 		AR: {
@@ -50,11 +41,29 @@ export interface IUseStageTemplateActionsReturn {
 	isLoadingSubmitStageTemplate?: boolean;
 	isOpenTemplateModal: boolean;
 	selectedTemplate?: IStageTemplate;
+	isOpenCopyModal: boolean;
+	selectedTemplateForCopy?: IStageTemplate;
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
 	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers;
 	handleCreateClick: () => void;
 	handleCloseModal: () => void;
+	handleCloseCopyModal: () => void;
 	handleDeleteClick: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	handleEditClick: (stage: IStageTemplate) => void;
 	handleCopyClick: (template: IStageTemplate) => void;
+}
+
+export interface IStageTemplateModalCreateProps {
+	isOpenTemplateModal: boolean;
+	modalTitle: string;
+	submitLabel: string;
+	onClose: () => void;
+}
+
+export interface IStageTemplateModalCopyProps {
+	isOpenTemplateModal: boolean;
+	template?: IStageTemplate;
+	modalTitle: string;
+	submitLabel: string;
+	onClose: () => void;
 }

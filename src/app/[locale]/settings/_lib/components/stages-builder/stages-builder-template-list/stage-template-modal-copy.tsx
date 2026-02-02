@@ -9,17 +9,10 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
 import {useCreateStageTemplateForm} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-create-stage-template-form';
-import {IStageTemplate, IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
+import {IStageTemplateFormValues} from '@settings/_lib/models/stages-builder/stage.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
-
-export interface IStageTemplateModalCopyProps {
-	isOpenTemplateModal: boolean;
-	template?: IStageTemplate;
-	modalTitle: string;
-	submitLabel: string;
-	onClose: () => void;
-}
+import {IStageTemplateModalCopyProps} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const StageTemplateModalCopy = ({
 	isOpenTemplateModal,
@@ -34,7 +27,6 @@ export const StageTemplateModalCopy = ({
 		isOpenTemplateModal
 	});
 	const {handleSubmit, reset} = methods;
-
 	const onSubmit = async (values: IStageTemplateFormValues) => {
 		const name = getFieldTranslation({field: values, locale: LANGUAGES.en.abbreviation});
 		await submitStageTemplate({

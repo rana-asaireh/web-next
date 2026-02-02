@@ -26,6 +26,8 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const router = useRouter();
 	const [selectedTemplate, setSelectedTemplate] = useState<IStageTemplate | undefined>(undefined);
 	const [isOpenTemplateModal, {open: openTemplateModal, close: closeTemplateModal}] = useDisclosure(false);
+	const [selectedTemplateForCopy, setSelectedTemplateForCopy] = useState<IStageTemplate | undefined>(undefined);
+	const [isOpenCopyModal, {open: openCopyModal, close: closeCopyModal}] = useDisclosure(false);
 	const getSuccessMessage = ({
 		actionType,
 		name
@@ -101,8 +103,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES],
-				revalidate: true
+				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES]
 			});
 			resetForm?.();
 			closeModal?.();
@@ -115,12 +116,16 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		openTemplateModal();
 	};
 	const handleCopyClick = (template: IStageTemplate): void => {
-		setSelectedTemplate(template);
-		openTemplateModal();
+		setSelectedTemplateForCopy(template);
+		openCopyModal();
 	};
 	const handleCloseModal = (): void => {
 		closeTemplateModal();
 		setSelectedTemplate(undefined);
+	};
+	const handleCloseCopyModal = (): void => {
+		closeCopyModal();
+		setSelectedTemplateForCopy(undefined);
 	};
 	const handleEditClick = (stage: IStageTemplate): void => {
 		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE(stage._id));
@@ -140,10 +145,13 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	return {
 		isOpenTemplateModal,
 		selectedTemplate,
+		isOpenCopyModal,
+		selectedTemplateForCopy,
 		submitStageTemplate,
 		stageTemplateActions,
 		handleCreateClick,
 		handleCloseModal,
+		handleCloseCopyModal,
 		handleDeleteClick,
 		handleEditClick,
 		handleCopyClick
