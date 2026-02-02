@@ -98,7 +98,7 @@ const LoginActivity = (): React.ReactElement => {
 				onSubmitClick={confirmLogout}
 				isModalFooterDisabled={loading}
 			>
-				<Text mt="md">{t('logout_modal_body')}</Text>
+				<Text>{t('logout_modal_body')}</Text>
 			</KbModal>
 			{/* Logout All Sessions Modal */}
 			<KbModal
@@ -116,7 +116,7 @@ const LoginActivity = (): React.ReactElement => {
 				onSubmitClick={confirmLogoutAll}
 				isModalFooterDisabled={loading}
 			>
-				<Text mt="md">{t('logout_all_modal_body')}</Text>
+				<Text>{t('logout_all_modal_body')}</Text>
 			</KbModal>
 		</>
 	);

@@ -77,7 +77,7 @@ export const getMainHeaderUserMenuItems = ({
 	jobseekerViewEnabled,
 	t,
 	tAll,
-	switchUser: _switchUser,
+	switchUser,
 	delegateUser,
 	router,
 	websiteSettings,
@@ -124,8 +124,7 @@ export const getMainHeaderUserMenuItems = ({
 						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
 						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick: () => {
-							broadcast('delegation-change', {userId});
-							delegateUser({});
+							switchUser();
 						}
 					}
 				]
