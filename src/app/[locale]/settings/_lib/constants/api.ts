@@ -290,3 +290,15 @@ export const SURVEY_BUILDER_API_LINKS = {
 	GET_ACTIVE_THEME: '/survey-theme/active',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
 };
+
+export const ALERT_TEMPLATES_API_LINKS = {
+	EMAIL_TEMPLATES: '/email-templates/?pre_defined=true',
+	CUSTOM_TEMPLATES: '/email-templates/?pre_defined=false',
+	RESET_ALL_EMAIL_TEMPLATES: '/email-templates/reset-all-email-template',
+	CREATE_TEMPLATE: '/email-templates',
+	UPDATE_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}`,
+	DELETE_RESTORE_TEMPLATE: ({templateId, restore}: {templateId: string; restore: boolean}): string =>
+		`/email-templates/${templateId}?_restore=${restore}`,
+	STAGE_ACTIONS: '/application-stages/actions',
+	CHECKLIST_VARIABLES: '/application-stages/checklist/variables'
+};
