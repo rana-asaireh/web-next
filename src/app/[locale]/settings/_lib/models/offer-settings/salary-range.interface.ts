@@ -84,6 +84,7 @@ export interface ISalaryRangeActionsReturns {
 	isSubmittingSalaryRange: boolean;
 	onSubmit: ({formValue, actionType}: ISalarySubmitFormProps) => Promise<void>;
 	error: Errors | null;
+	resetErrors: () => void;
 }
 export interface ISalaryRangeActions {
 	item: ISalaryRange;
@@ -110,6 +111,7 @@ export interface IUseSalaryPositionFormProps {
 	onSubmit: (data: FieldValues) => Promise<void>;
 	isSubmittingLoading: boolean;
 	error: Errors | null;
+	resetErrors: () => void;
 }
 export interface IUseSalaryRangeFormProps {
 	selectedSalaryRange?: ISalaryRange;

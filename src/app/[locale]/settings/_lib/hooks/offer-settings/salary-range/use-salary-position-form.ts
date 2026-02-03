@@ -15,7 +15,8 @@ export const useSalaryPositionForm = ({
 	const {
 		onSubmit: createPosition,
 		isSubmittingSalaryRange: isLoadingCreatePosition,
-		error
+		error,
+		resetErrors
 	} = useSalaryRangeActions({
 		closeModal: onClosePositionModal
 	});
@@ -40,6 +41,7 @@ export const useSalaryPositionForm = ({
 		submitLabel: t('ok'),
 		onSubmit,
 		isSubmittingLoading: isLoadingCreatePosition,
-		error
+		error,
+		resetErrors
 	};
 };
