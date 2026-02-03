@@ -879,17 +879,28 @@
             "name": "Granted Users"
           }
         }
-      },
+		},
 		{
-			"key": "offer_letter",
+			"key": "org_structure_settings",
 			"translations": {
 				"AR": {
-					"name": "خطاب العرض"
+					"name": "إعدادات هيكل المنظمة"
 				},
 				"EN": {
-					"name": "offer letter"
+					"name": "Org Structure Settings"
 				}
 			}
-		}
+      },
+      {
+        "key": "offer_letter",
+        "translations": {
+          "AR": {
+            "name": "خطاب العرض"
+          },
+          "EN": {
+            "name": "offer letter"
+          }
+        }
+      }
 	]
 }

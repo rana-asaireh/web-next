@@ -1,4 +1,4 @@
-import {IconCaretDown, IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
+import {IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
 import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
@@ -24,25 +24,18 @@ const filterDelegationUsers = (delegationUsersList: IAdminUserData['delegated_us
 
 export const getHeaderLanguageSelectorSchema = ({
 	t,
-	openedMenu,
-	currentLang
+	targetLang
 }: {
 	t: ITranslateFunction;
-	openedMenu: boolean;
-	currentLang: {name: string};
+	targetLang: {name: string};
 }): IKbButton => {
-	const color = openedMenu ? 'primary' : 'misc.2';
-	const variant = openedMenu ? 'filled' : 'outline';
-	const iconColor = openedMenu ? 'white' : 'misc.6';
-
 	return {
-		variant,
-		color,
+		variant: 'outline',
+		color: 'misc.2',
 		size: 'md',
-		rightSection: <IconCaretDown size="8" fill={iconColor} color={iconColor} />,
 		children: (
-			<Text pe="xs" c={iconColor}>
-				{t(currentLang?.name)}
+			<Text fw="500" c="misc.6">
+				{t(targetLang?.name)}
 			</Text>
 		)
 	};
