@@ -67,7 +67,8 @@ export const useSalaryScaleUnitsActions = ({
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
+						SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS
 					]
 				});
 			},
@@ -79,7 +80,8 @@ export const useSalaryScaleUnitsActions = ({
 				});
 				await revalidateByBaseApiKeys({
 					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`
+						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
+						SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS
 					]
 				});
 			},
