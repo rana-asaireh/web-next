@@ -1,14 +1,19 @@
 'use client';
 
-import {Stack} from '@mantine/core';
+import {Container, Stack} from '@mantine/core';
 import LoginForm from '@auth/_lib/components/login/login-form';
 import React from 'react';
+import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
 const Login: React.FC = () => {
 	return (
-		<Stack gap="lg">
-			<LoginForm />
-		</Stack>
+		<Container size="xs" p={{xs: 'xs', sm: 'xl'}}>
+			<KbListPrimaryCard>
+				<Stack gap="lg">
+					<LoginForm />
+				</Stack>
+			</KbListPrimaryCard>
+		</Container>
 	);
 };
 
