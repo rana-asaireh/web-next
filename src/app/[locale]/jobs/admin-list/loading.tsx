@@ -18,11 +18,7 @@ const JobsListLoading = (): React.ReactNode => {
 							<Skeleton height={20} width="30%" mb="md" />
 							<Group>
 								{[...Array(4)].map((_, btnIndex) => (
-									<Skeleton
-										key={btnIndex}
-										height={40}
-										width="25%"
-									/>
+									<Skeleton key={btnIndex} height={40} width="25%" />
 								))}
 							</Group>
 						</Paper>

@@ -290,14 +290,14 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('career_fair_events'),
 			route: getRouteWithLocale({
-				route: CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST
+				route: CAREER_FAIR_EVENTS_ROUTES.LIST
 			}),
 			icon: IconSchool,
 			...CAREER_FAIR_EVENTS_PERMISSIONS.canViewCareerFairEventsPage({
 				user,
 				websiteSettings
 			}),
-			routesToActivate: [CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST]
+			routesToActivate: [CAREER_FAIR_EVENTS_ROUTES.LIST]
 		},
 		{
 			label: t('multi-employer'),

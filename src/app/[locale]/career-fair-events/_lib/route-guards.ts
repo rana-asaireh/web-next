@@ -5,6 +5,6 @@ import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants
 import {isAllowedToAccessCareerFairEvents} from '@career/_guards/guard';
 
 export const CAREER_FAIR_EVENT_GUARDS: IGuards = {
-	[CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+	[CAREER_FAIR_EVENTS_ROUTES.LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessCareerFairEvents({user, websiteSettings})
 };

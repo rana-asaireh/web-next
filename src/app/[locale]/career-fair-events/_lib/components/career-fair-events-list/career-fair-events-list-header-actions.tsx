@@ -2,11 +2,11 @@ import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.assessment-builder.permissions';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {IconPlus} from '@tabler/icons-react';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
+import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 
 export const CareerFairEventsListHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
@@ -27,12 +27,9 @@ export const CareerFairEventsListHeaderActions = ({handleCreate}: {handleCreate:
 				}}
 				miw={100}
 			>
-				<DropdownStatusSearch
-					revalidateApiKey={CAREER_FAIR_EVENTS_API_LINKS.GET_CAREER_FAIR_EVENTS}
-					name="status"
-				/>
+				<DropdownStatusSearch revalidateApiKey={CAREER_FAIR_EVENTS_API_LINKS.GET_ALL} name="status" />
 			</Box>
-			<KbProtected {...SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder()}>
+			<KbProtected {...CAREER_FAIR_EVENTS_PERMISSIONS.canCreateCareerFairEvents()}>
 				<Box w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{

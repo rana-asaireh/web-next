@@ -1,5 +1,14 @@
 {
   "career_fair_events": {
-    "add_new_button": "إنشاء جديد"
+    "add_new_button": "إنشاء جديد",
+    "address": "العنوان",
+    "gender": "الجنس",
+    "start_date": "تاريخ البداية",
+    "end_date": "تاريخ النهاية",
+    "comma": ",",
+    "delete_title": "حذف",
+    "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+    "restore_title": "استرجاع",
+    "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟"
   }
 }
