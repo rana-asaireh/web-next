@@ -1,4 +1,4 @@
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 
 export interface ISalaryScaleLevel {
 	_id: string;
@@ -11,10 +11,7 @@ export interface ISalaryScaleUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
-	translations: {
-		EN: {name: string};
-		AR: {name: string};
-	};
+	translations: ITranslations;
 	deleted: boolean;
 	created_at: string;
 	created_by?: ICreatedBy;
