@@ -7,7 +7,7 @@ import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@m
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useOfferLetterForm} from '@settings/_lib/hooks/offer-settings/offer-letter/use-offer-letter-form';
 import {
@@ -39,9 +39,9 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	} = useOfferLetterForm({id});
 
 	const t = useTranslations('offer_letter');
-
+	const locale = useLocale();
 	const mainSchema = getOfferLetterFormSchema({t});
-	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData: salaryScaleData, previousValues: []});
+	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData: salaryScaleData, previousValues: [], locale});
 	const inputSchema = [...mainSchema, ...levelSchemas];
 
 	const methods = useZodForm<IOfferLetterFormValues>({
