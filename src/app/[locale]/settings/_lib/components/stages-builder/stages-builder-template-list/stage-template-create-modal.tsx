@@ -2,6 +2,7 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
+import {Title, Stack, Box, Divider} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
@@ -34,7 +35,17 @@ export const StageTemplateCreateModal = ({
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
-			<StageTemplateForm methods={methods} onSubmit={onSubmit} />
+			<Stack gap={0}>
+				<Box pt="lg" pb="md">
+					<Title fw="bold" c="gray.9" fz="lg">
+						{t('create')}
+					</Title>
+				</Box>
+				<Box pt="md" pb="lg" mx="-lg">
+					<Divider />
+				</Box>
+				<StageTemplateForm methods={methods} onSubmit={onSubmit} />
+			</Stack>
 		</KbModal>
 	);
 };

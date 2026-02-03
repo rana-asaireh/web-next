@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
-import {Stack} from '@mantine/core';
+import {Stack, Box} from '@mantine/core';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
@@ -19,7 +19,9 @@ export const StageTemplateForm = ({methods, onSubmit}: IStageTemplateFormProps):
 			<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
 					{stageBuilderTemplateInputSchema?.map((inputSchema: InputSchema) => (
-						<KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />
+						<Box key={inputSchema.name} pb="md">
+							<KbInputsRenderer inputSchema={inputSchema} />
+						</Box>
 					))}
 				</Stack>
 			</form>

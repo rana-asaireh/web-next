@@ -1522,7 +1522,6 @@
 	"stages_builder": {
 		"create": "Create",
 		"create_new": "Create New",
-		"create_new_template": "Create New Template",
 		"added_successfully": "Template {name} added successfully",
 		"deleted_successfully": "Template {name} deleted successfully",
 		"restored_successfully": "Template {name} restored successfully",

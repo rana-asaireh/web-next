@@ -2,6 +2,7 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
+import {Title, Stack, Box, Divider} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
@@ -28,8 +29,6 @@ export const StageTemplateCopyModal = ({
 	return (
 		<KbModal
 			modalSchema={{
-				// title: modalTitle,
-				// type: 'submit',
 				closeIcon: true,
 				closeLabel: t('close')
 			}}
@@ -38,7 +37,17 @@ export const StageTemplateCopyModal = ({
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
-			<StageTemplateForm methods={methods} onSubmit={onSubmit} />
+			<Stack gap={0}>
+				<Box pt="lg" pb="md">
+					<Title fw="bold" c="gray.9" fz="lg">
+						{t('copy')}
+					</Title>
+				</Box>
+				<Box pt="md" pb="lg" mx="-lg">
+					<Divider />
+				</Box>
+				<StageTemplateForm methods={methods} onSubmit={onSubmit} />
+			</Stack>
 		</KbModal>
 	);
 };
