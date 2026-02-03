@@ -77,7 +77,9 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {isAllowedToAccessBenefitsAndDeductionsList} from '../(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/create/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -181,5 +183,9 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessOrganizationStructureSettings({user}),
-	[BENEFITS_AND_DEDUCTIONS_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessBenefitsAndDeductionsList({user})
+	[BENEFITS_AND_DEDUCTIONS_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessBenefitsAndDeductionsList({user}),
+	[BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessBenefitsAndDeductionsCreate({user}),
+	[BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessBenefitsAndDeductionsUpdate({user})
 };

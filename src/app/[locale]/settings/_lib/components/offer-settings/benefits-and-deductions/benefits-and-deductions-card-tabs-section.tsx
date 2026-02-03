@@ -47,7 +47,12 @@ export const BenefitsAndDeductionsCardTabsSection = ({
 		<Stack gap="sm">
 			<Text fw={500}>{t('benefits_and_deductions')}</Text>
 			<BenefitsAndDeductionsTabsWrapper>
-				<KbTabs tabSchema={{p: 'md', fw: 'normal'}} tabs={tabs} activeTab={DEFAULT_BENEFIT_TAB} />
+				<KbTabs
+					tabsWrapperSchema={{fw: 'normal'}}
+					tabSchema={{p: 'md'}}
+					tabs={tabs}
+					activeTab={DEFAULT_BENEFIT_TAB}
+				/>
 			</BenefitsAndDeductionsTabsWrapper>
 		</Stack>
 	);

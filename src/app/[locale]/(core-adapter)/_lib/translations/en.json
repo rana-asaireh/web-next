@@ -2,6 +2,7 @@
 	"core": {
 		"create_option": "create {value}",
 		"comma": ",",
+		"conditional_validation":"Conditional validation",
 		"comma_with_space": ", ",
 		"access_denied": "Access denied.",
 		"select": "Select",
