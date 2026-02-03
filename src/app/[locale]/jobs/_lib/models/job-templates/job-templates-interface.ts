@@ -29,7 +29,6 @@ export interface IJobTemplatesReturns {
 }
 
 export interface IJobTemplatesActionsProps {
-	queryString?: string;
 	closeModal?: () => void;
 }
 export interface IJobTemplatesActionsReturns {

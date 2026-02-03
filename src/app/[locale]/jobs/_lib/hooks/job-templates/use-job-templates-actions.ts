@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useTransition} from 'react';
 import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -12,12 +12,9 @@ import {
 	IJobTemplatesActionsReturns
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
 
-export const useJobTemplatesActions = ({
-	queryString,
-	closeModal
-}: IJobTemplatesActionsProps): IJobTemplatesActionsReturns => {
+export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps): IJobTemplatesActionsReturns => {
 	const t = useTranslations('users_group');
-	const [isSubmittingJobTemplates, setIsSubmittingJobTemplates] = useState(false);
+	const [isSubmittingJobTemplates, setIsSubmittingJobTemplates] = useTransition();
 	const {setErrors} = useError();
 
 	const jobTemplatesActions = () => {
@@ -43,29 +40,34 @@ export const useJobTemplatesActions = ({
 						method: 'DELETE'
 					}
 				);
+			},
+			create: async () => {
+				/*  add logic to create here */
+			},
+			update: async () => {
+				/*  add logic to update here */
 			}
 		};
 	};
 	// will handle actionType as ActionsType when implement create and update actions
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: 'delete' | 'restore'}) => {
-		setIsSubmittingJobTemplates(true);
-		try {
-			const actions = jobTemplatesActions();
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
+		setIsSubmittingJobTemplates(async () => {
+			try {
+				const actions = jobTemplatesActions();
 
-			await actions[actionType](formValue);
+				await actions[actionType](formValue);
 
-			showSuccessToast({
-				message: successMessageMap[actionType](formValue.title)
-			});
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}?${queryString}`]
-			});
-			closeModal?.();
-		} catch (error) {
-			setErrors(error as Errors);
-		} finally {
-			setIsSubmittingJobTemplates(false);
-		}
+				showSuccessToast({
+					message: successMessageMap[actionType](formValue.title)
+				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}`]
+				});
+				closeModal?.();
+			} catch (error) {
+				setErrors(error as Errors);
+			}
+		});
 	};
 
 	const successMessageMap: Record<ActionsType, (name: string) => string> = {

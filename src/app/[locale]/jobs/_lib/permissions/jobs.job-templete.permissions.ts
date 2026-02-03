@@ -1,10 +1,10 @@
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {isSiteMangerSystem} from '@users/_lib/utils/user-type';
 
 export const USER_JOB_TEMPLATE_PERMISSIONS = {
-	canViewJobTemplatesPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_LIST]
-	}),
 	canCreateJobTemplates: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_CREATE]
 	}),
@@ -19,5 +19,16 @@ export const USER_JOB_TEMPLATE_PERMISSIONS = {
 	}),
 	canDownloadJobTemplates: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_DOWNLOAD]
-	})
+	}),
+	canViewJobTemplatesPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+		const {permissions: userPermissions} = user || {};
+
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_LIST],
+					userPermissions
+				}) && !isSiteMangerSystem({user})
+		};
+	}
 };
