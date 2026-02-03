@@ -1,11 +1,14 @@
 import {IKbOption} from '@bloovo/web-core/ui';
 import {IDependentDropdownsUnit} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
-import {isNullable} from '@bloovo/web-core/utils';
+import {getFieldTranslation, isNullable} from '@bloovo/web-core/utils';
 
-export const mapUnitToOption = ({name, _id}: {name: string; _id: string}): IKbOption => ({
-	label: name,
-	value: _id,
-	id: _id
+export const mapUnitToOption = ({locale, unit}: {locale: string; unit: IDependentDropdownsUnit}): IKbOption => ({
+	label: getFieldTranslation({
+		field: unit,
+		locale
+	}),
+	value: unit._id,
+	id: unit._id
 });
 
 export const filterUnitsByParent = (
