@@ -4,7 +4,7 @@ import {UpdateEmployerProfile} from '@users/_lib/components/account-settings/upd
 
 const UpdateEmployerProfilePage = (): ReactNode => {
 	return (
-		<Flex direction="column" gap="lg" maw={1000}>
+		<Flex direction="column" gap="lg" w="100%" px="lg">
 			<UpdateEmployerProfile />
 		</Flex>
 	);

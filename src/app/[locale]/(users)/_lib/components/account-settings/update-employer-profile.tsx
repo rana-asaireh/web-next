@@ -1,7 +1,7 @@
 'use client';
 
-import React, {useMemo} from 'react';
-import {Box, Stack, Title, Divider} from '@mantine/core';
+import React from 'react';
+import {Box, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -13,79 +13,112 @@ import {getUpdateEmployerProfileSchema} from '@users/_lib/utils/account-settings
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 
 export const UpdateEmployerProfile = (): React.ReactNode => {
-	const t = useTranslations();
+	const t = useTranslations('account_settings');
 	const {userFullData} = useCurrentUserContext();
 	const adminData = userFullData as IAdminUserData;
-	const sections = useMemo(() => getUpdateEmployerProfileSchema({t}), [t]);
-	// Flatten all fields from sections for the form schema
-	const allFields = useMemo(() => sections.flatMap((section) => section.fields), [sections]);
-	const defaultValues = useMemo(() => {
+
+	const sections = getUpdateEmployerProfileSchema({t});
+	const allFields = sections.flatMap((section) => section.fields);
+
+	// Map data from adminData to match field names in schema
+	// Based on fillFormData from master-web update-profile.component.ts
+	const getDefaultValues = () => {
 		if (!adminData) return {};
-		// Map data from adminData to match field names in schema
-		// Based on valuePath in update-employer-profile-schema.ts
-		const employer = adminData.employer_info || adminData;
-		const employerData = employer as unknown as Record<string, unknown> & {
-			translations?: {
-				EN?: {companyName?: string; aboutCompany?: string};
-				AR?: {companyName?: string; aboutCompany?: string};
-			};
-			country?: unknown;
-			city?: unknown;
-			sector?: unknown;
-			companyType?: unknown;
-			numberOfEmployees?: unknown;
-			crNumber?: string;
-			companyEmail?: string;
-			website?: string;
-			contactInfo?: {
-				firstNameOfContactPerson?: string;
-				lastNameOfContactPerson?: string;
-				phoneNumber?: string;
-				addressLine1?: string;
-				addressLine2?: string;
-				poBox?: string;
-			};
-			companyLogo?: string;
-			coverPicture?: string;
+		const userData = adminData;
+		const employerInfoUnknown = userData?.employer_info as unknown as Record<string, unknown> | undefined;
+		const employerCompany = employerInfoUnknown?.employer_company as Record<string, unknown> | undefined;
+		const employerInfo = (employerInfoUnknown || {}) as Record<string, unknown>;
+
+		const motherCompanyLocation = employerCompany?.mother_company_location as
+			| {mother_company_country?: unknown; mother_company_city?: unknown}
+			| undefined;
+		const employerInfoMotherLocation = employerInfo?.mother_company_location as
+			| {mother_company_country?: unknown; mother_company_city?: unknown}
+			| undefined;
+
+		// Extract IDs from Item objects (country, city, sector) or use direct values
+		const getItemId = (item: unknown): unknown => {
+			if (!item) return null;
+			if (typeof item === 'object' && item !== null && '_id' in item) {
+				return (item as {_id: unknown})._id;
+			}
+
+			return item;
 		};
-		const translations = employerData.translations || {};
 
 		return {
-			companyNameEn: translations.EN?.companyName || '',
-			companyNameAr: translations.AR?.companyName || '',
-			email: adminData.email || '',
-			country: employerData.country || null,
-			city: employerData.city || null,
-			sector: employerData.sector || null,
-			companyType: employerData.companyType || null,
-			numberOfEmployees: employerData.numberOfEmployees || null,
-			crNumber: employerData.crNumber || '',
-			companyEmail: employerData.companyEmail || adminData.email || '',
-			website: employerData.website || '',
-			firstNameOfContactPerson: employerData.contactInfo?.firstNameOfContactPerson || adminData.first_name || '',
-			lastNameOfContactPerson: employerData.contactInfo?.lastNameOfContactPerson || adminData.last_name || '',
-			phoneNumber: employerData.contactInfo?.phoneNumber || adminData.phone_number || '',
-			addressLine1: employerData.contactInfo?.addressLine1 || '',
-			addressLine2: employerData.contactInfo?.addressLine2 || '',
-			poBox: employerData.contactInfo?.poBox || '',
-			aboutCompanyEn: translations.EN?.aboutCompany || '',
-			aboutCompanyAr: translations.AR?.aboutCompany || '',
-			companyLogo: employerData.companyLogo || '',
-			coverPicture: employerData.coverPicture || ''
+			company_name: (employerCompany?.name as string) || '',
+			company_country: getItemId(employerCompany?.country) || getItemId(employerInfo?.company_country) || null,
+			company_city: getItemId(employerCompany?.city) || getItemId(employerInfo?.company_city) || null,
+			company_sector: getItemId(employerCompany?.sector) || getItemId(employerInfo?.company_sector) || null,
+			establishment_date:
+				(employerCompany?.establishment_date as unknown) ||
+				(employerInfo?.establishment_date as unknown) ||
+				null,
+			company_type: getItemId(employerCompany?.type) || getItemId(employerInfo?.company_type) || null,
+			company_classification:
+				getItemId(employerCompany?.classification) || getItemId(employerInfo?.company_classification) || null,
+			company_size: getItemId(employerCompany?.size) || getItemId(employerInfo?.company_size) || null,
+			cr_number: (employerCompany?.cr_number as string) || (employerInfo?.cr_number as string) || '',
+			website_url: (employerCompany?.website_url as string) || (employerInfo?.website_url as string) || '',
+			mother_company_country:
+				getItemId(motherCompanyLocation?.mother_company_country) ||
+				getItemId(employerInfoMotherLocation?.mother_company_country) ||
+				null,
+			mother_company_city:
+				getItemId(motherCompanyLocation?.mother_company_city) ||
+				getItemId(employerInfoMotherLocation?.mother_company_city) ||
+				null,
+			first_name: userData.first_name || '',
+			last_name: userData.last_name || '',
+			phone_number: userData.phone_number || '',
+			address_line_1: (employerInfo?.address_line_1 as string) || '',
+			address_line_2: (employerInfo?.address_line_2 as string) || '',
+			p_o_box: (employerInfo?.p_o_box as string) || '',
+			company_email:
+				(employerCompany?.email as string) || (employerInfo?.company_email as string) || userData.email || '',
+			email: userData.email || '',
+			profile_picture:
+				(employerCompany?.profile_picture as string) || (employerInfo?.profile_picture as string) || '',
+			cover_picture: (employerCompany?.cover_picture as string) || (employerInfo?.cover_picture as string) || ''
 		};
-	}, [adminData]);
+	};
+
+	const defaultValues = getDefaultValues();
 
 	const methods = useZodForm({
 		inputSchema: allFields,
 		defaultValues: defaultValues as Record<string, unknown>,
 		validateDependencyFields: true
 	});
+
 	const {handleUpdateProfile, loading} = useUpdateEmployerProfile({
 		t,
 		userFullData
 	});
+
 	const onSubmit = async (data: Record<string, unknown>) => {
-		await handleUpdateProfile(data);
+		// Format data to match backend expectations
+		// Based on formatStepSectionsFormToApiData from master-web
+		const formattedData: Record<string, unknown> = {...data};
+
+		// Format establishment_date if it's a Date object
+		if (formattedData.establishment_date instanceof Date) {
+			const date = formattedData.establishment_date;
+			formattedData.establishment_date = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+		}
+
+		// Format mother_company_location as composite field
+		if (formattedData.mother_company_country || formattedData.mother_company_city) {
+			formattedData.mother_company_location = {
+				mother_company_country: formattedData.mother_company_country,
+				mother_company_city: formattedData.mother_company_city
+			};
+			delete formattedData.mother_company_country;
+			delete formattedData.mother_company_city;
+		}
+
+		await handleUpdateProfile(formattedData);
 	};
 
 	return (
@@ -99,30 +132,60 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 									{section.title}
 								</Title>
 							)}
-							<Box style={{display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '1rem'}}>
-								{section.fields.map((field) => (
-									<Box
-										key={field.name}
-										style={{
-											gridColumn: `span ${
-												typeof field.columnsSpan === 'object' &&
-												field.columnsSpan !== null &&
-												'lg' in field.columnsSpan
-													? (field.columnsSpan as {lg: number}).lg
-													: typeof field.columnsSpan === 'number'
-														? field.columnsSpan
-														: 12
-											}`
-										}}
-									>
-										<KbInputsRenderer inputSchema={field} />
-									</Box>
-								))}
+							<Box
+								p={
+									section.fields.some(
+										(field) =>
+											field.name === 'mother_company_country' ||
+											field.name === 'mother_company_city'
+									)
+										? 'lg'
+										: undefined
+								}
+								style={{
+									display: 'grid',
+									gridTemplateColumns: 'repeat(12, 1fr)',
+									gap: '2rem',
+									backgroundColor: section.fields.some(
+										(field) =>
+											field.name === 'mother_company_country' ||
+											field.name === 'mother_company_city'
+									)
+										? 'var(--mantine-color-gray-0)'
+										: undefined,
+									borderRadius: section.fields.some(
+										(field) =>
+											field.name === 'mother_company_country' ||
+											field.name === 'mother_company_city'
+									)
+										? 'var(--mantine-radius-lg)'
+										: undefined
+								}}
+							>
+								{section.fields.map((field) => {
+									return (
+										<Box
+											key={field.name}
+											style={{
+												gridColumn: `span ${
+													typeof field.columnsSpan === 'object' &&
+													field.columnsSpan !== null &&
+													'lg' in field.columnsSpan
+														? (field.columnsSpan as {lg: number}).lg
+														: typeof field.columnsSpan === 'number'
+															? field.columnsSpan
+															: 12
+												}`
+											}}
+										>
+											<KbInputsRenderer inputSchema={field} />
+										</Box>
+									);
+								})}
 							</Box>
-							{index < sections.length - 1 && <Divider my="xl" variant="dashed" />}
 						</Box>
 					))}
-					<Box mt="xl" display="flex" style={{justifyContent: 'flex-end'}}>
+					<Box display="flex" style={{justifyContent: 'flex-end'}}>
 						<KbButton
 							schema={{
 								label: t('update'),
