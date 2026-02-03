@@ -30,6 +30,7 @@
 		"user_roles_title":"User Roles Title",
 		"org_structures_title":"Organization Structures",
 		"no_organization_structure_assigned":"No organization structure assigned",
+		"no_roles_assigned":"No Roles Assigned",
 		"modal_first_name_label":"First Name",
 		"modal_last_name_label":"Last Name",
 		"modal_email_id_label":"Email ID",
