@@ -1645,7 +1645,6 @@
 		"enter": "Enter",
 		"name_of_benefit_en": "Name of Benefit in English",
 		"name_of_benefit_ar": "Name of Benefit in Arabic",
-		"name_of_benefit_in_language": "Name of Benefit in {language}",
 		"n_benefit": "Benefit {number}",
 		"percentage_100": "Percentage (%)",
 		"formula": "Formula",

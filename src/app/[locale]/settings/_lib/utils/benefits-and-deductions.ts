@@ -1,21 +1,10 @@
 import {
-	BenefitTypeValue,
-	IBenefitFormItem,
 	IBenefitFormSubBenefit,
-	IBenefitPayloadItem,
-	IBenefitsAndDeductionsFormValues,
-	IBenefitsAndDeductionsPayload,
 	IBenefitsFormCategorized,
-	IBenefitVariable,
-	ISalaryScaleLevel
+	IBenefitVariable
 } from '@settings/_lib/models/benefits-and-deductions.interface';
 import {ITranslations, IConditionalValidationResult} from '@bloovo/web-core/ui';
-import {getSalaryScaleLevelsIdsFromFormData} from './salary-scales';
-import {
-	BENEFIT_TYPE_VALUES,
-	FORMULA_VARIABLE_REGEX,
-	SALARY_TO_BE_OFFERED_VARIABLE
-} from '../constants/benefits-and-deductions.constant';
+import {FORMULA_VARIABLE_REGEX, SALARY_TO_BE_OFFERED_VARIABLE} from '../constants/benefits-and-deductions.constant';
 import {convertToVariablePlaceholder} from '@core-adapter/_lib/utils/strings';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -153,72 +142,4 @@ export const hasDuplicateBenefitNames = (benefits: IBenefitsFormCategorized): bo
 	);
 
 	return hasDuplicateCombined;
-};
-
-/**
- * Transforms a single benefit to API payload format
- */
-const transformBenefitToPayload = (benefit: IBenefitFormItem, type: BenefitTypeValue): IBenefitPayloadItem => {
-	const arabicName = benefit.translations?.AR?.name || '';
-	const englishName = benefit.translations?.EN?.name || '';
-	const name = arabicName || englishName;
-
-	const payload: IBenefitPayloadItem = {
-		name,
-		translations: benefit.translations || {},
-		type,
-		details: {
-			percentage: type === BENEFIT_TYPE_VALUES.PERCENTAGE ? (benefit.details?.percentage ?? null) : null,
-			amount: type === BENEFIT_TYPE_VALUES.AMOUNT ? (benefit.details?.amount ?? null) : null,
-			formula: type === BENEFIT_TYPE_VALUES.COMBINED ? (benefit.details?.formula ?? null) : null
-		}
-	};
-
-	// Add sub_benefits for percentage type
-	if (type === BENEFIT_TYPE_VALUES.PERCENTAGE && benefit.sub_benefits?.length) {
-		payload.sub_benefits = benefit.sub_benefits.map((subBenefit) => ({
-			name: subBenefit.translations?.AR?.name || subBenefit.translations?.EN?.name || '',
-			translations: subBenefit.translations || {},
-			percentage: typeof subBenefit.percentage === 'number' ? subBenefit.percentage : 0
-		}));
-	}
-
-	return payload;
-};
-
-/**
- * Generates API payload from form values
- */
-export const generateBenefitsAndDeductionsPayload = ({
-	formData,
-	salaryScaleLevels
-}: {
-	formData: IBenefitsAndDeductionsFormValues;
-	salaryScaleLevels: ISalaryScaleLevel[];
-}): IBenefitsAndDeductionsPayload => {
-	const salaryScaleUnits = getSalaryScaleLevelsIdsFromFormData({formData, salaryScaleLevels});
-
-	const benefits: IBenefitPayloadItem[] = [
-		...(formData.benefits?.free_text || []).map((benefit) =>
-			transformBenefitToPayload(benefit, BENEFIT_TYPE_VALUES.FREE_TEXT)
-		),
-		...(formData.benefits?.amount || []).map((benefit) =>
-			transformBenefitToPayload(benefit, BENEFIT_TYPE_VALUES.AMOUNT)
-		),
-		...(formData.benefits?.percentage || []).map((benefit) =>
-			transformBenefitToPayload(benefit, BENEFIT_TYPE_VALUES.PERCENTAGE)
-		),
-		...(formData.benefits?.combined || []).map((benefit) =>
-			transformBenefitToPayload(benefit, BENEFIT_TYPE_VALUES.COMBINED)
-		)
-	];
-
-	return {
-		name: formData.name,
-		salary_scale_units: salaryScaleUnits,
-		country: formData.country || undefined,
-		city: formData.city || undefined,
-		candidate_nationalities: formData.candidate_nationalities || [],
-		benefits
-	};
 };

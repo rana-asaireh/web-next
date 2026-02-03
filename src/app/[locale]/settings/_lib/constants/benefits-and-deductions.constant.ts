@@ -51,18 +51,22 @@ export const BENEFIT_TYPE_COMPONENTS = {
 export const BENEFIT_DEFAULTS: Record<BenefitCategory, object> = {
 	amount: {
 		translations: {AR: '', EN: ''},
-		details: {amount: ''}
+		details: {amount: ''},
+		type: BENEFIT_TYPE_VALUES.AMOUNT
 	},
 	combined: {
 		translations: {AR: '', EN: ''},
-		details: {formula: ''}
+		details: {formula: ''},
+		type: BENEFIT_TYPE_VALUES.COMBINED
 	},
 	free_text: {
-		translations: {AR: '', EN: ''}
+		translations: {AR: '', EN: ''},
+		type: BENEFIT_TYPE_VALUES.FREE_TEXT
 	},
 	percentage: {
 		translations: {AR: '', EN: ''},
 		details: {percentage: ''},
-		sub_benefits: []
+		sub_benefits: [],
+		type: BENEFIT_TYPE_VALUES.PERCENTAGE
 	}
 };

@@ -4,7 +4,6 @@ import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {IBaseLookup} from './lookups.interface';
 import {Errors} from '@bloovo/web-core/models';
 import {UseFormReturn} from 'react-hook-form';
-import {BENEFIT_TYPE_VALUES} from '@settings/_lib/constants/benefits-and-deductions.constant';
 
 export interface IBenefitDetails {
 	percentage: string | null;
@@ -172,30 +171,7 @@ export interface IBenefitsAndDeductionsFormPercentageSubBenefitsItemProps {
 	fieldArrayIndex: number;
 	onRemove: (index: number) => void;
 }
-
-export type BenefitTypeValue = (typeof BENEFIT_TYPE_VALUES)[keyof typeof BENEFIT_TYPE_VALUES];
 export type BenefitCategory = 'free_text' | 'amount' | 'percentage' | 'combined';
-export interface IBenefitPayloadItem {
-	name: string;
-	translations: ITranslations;
-	type: BenefitTypeValue;
-	sub_benefits?: {
-		name: string;
-		translations: ITranslations;
-		percentage: number;
-	}[];
-	details: IBenefitFormItemDetails;
-}
-
-export interface IBenefitsAndDeductionsPayload {
-	name: string;
-	salary_scale_units: string[];
-	country?: string;
-	city?: string;
-	candidate_nationalities: string[];
-	benefits: IBenefitPayloadItem[];
-}
-
 export interface IBenefitVariable {
 	name: string;
 	variable: string;

@@ -7,6 +7,7 @@ import {getNameInputsSchema} from '@settings/_lib/utils/benefits-and-deductions.
 import {IBenefitsAndDeductionsFormBenefitsNameInputsProps} from '@settings/_lib/models/benefits-and-deductions.interface';
 import {useDisclosure} from '@mantine/hooks';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {useFormContext} from 'react-hook-form';
 
 export const BenefitsAndDeductionsFormBenefitsNameInputs = ({
 	fieldArrayIndex,
@@ -21,6 +22,11 @@ export const BenefitsAndDeductionsFormBenefitsNameInputs = ({
 		t,
 		namePrefix
 	});
+	const {setValue, getValues} = useFormContext();
+	const onChange = () => {
+		const currentNameARValue = getValues(inputSchemas[0].name);
+		setValue(`${namePrefix}.name`, currentNameARValue);
+	};
 
 	return (
 		<>
@@ -36,7 +42,10 @@ export const BenefitsAndDeductionsFormBenefitsNameInputs = ({
 				<Divider />
 				{inputSchemas?.map((inputSchema) => (
 					<Box key={`${namePrefix}-${inputSchema.name}`} w={{base: '100%', md: '50%', lg: '40%'}}>
-						<KbInputsRenderer inputSchema={inputSchema} />
+						<KbInputsRenderer
+							inputSchema={inputSchema}
+							{...(inputSchema.name.includes('AR') ? {onInputChange: () => onChange()} : {})}
+						/>
 					</Box>
 				))}
 				{children}

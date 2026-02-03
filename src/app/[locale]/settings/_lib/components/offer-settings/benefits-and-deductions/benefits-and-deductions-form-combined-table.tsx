@@ -35,7 +35,11 @@ export const BenefitsAndDeductionsFormCombinedTable = (): React.ReactElement => 
 					<Text fw={600} c="black" hiddenFrom="md">
 						{t('variable_name')}:
 					</Text>
-					<KbTruncatedText textSchema={{c: 'black'}} tooltipText={salaryToBeOfferedVariable}>
+					<KbTruncatedText
+						textSchema={{c: 'black', style: {direction: 'ltr'}}}
+						tooltipSchema={{dir: 'ltr'}}
+						tooltipText={salaryToBeOfferedVariable}
+					>
 						{salaryToBeOfferedVariable}
 					</KbTruncatedText>
 				</Flex>
