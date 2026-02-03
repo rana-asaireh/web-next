@@ -2,7 +2,7 @@
 
 import {CookieSameSite} from '@core-adapter/_lib/model/http.type';
 import {getCookie, setCookie} from '@core-adapter/_lib/utils/storage-managment';
-import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@users/_lib/constants/constants';
+import {LOGIN_COOKIE_EXPIRATION_PERIOD} from '@auth/_lib/constants/constants';
 import {IUserLightData, IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
