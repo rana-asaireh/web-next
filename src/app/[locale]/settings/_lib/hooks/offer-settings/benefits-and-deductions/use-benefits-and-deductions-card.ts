@@ -1,5 +1,6 @@
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IBenefitItem} from '@settings/_lib/models/benefits-and-deductions.interface';
+import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {useLocale, useTranslations} from 'next-intl';
 
 export const useBenefitsAndDeductionsCard = ({
@@ -14,16 +15,20 @@ export const useBenefitsAndDeductionsCard = ({
 	const getProjectLocationText = (benefitItem: IBenefitItem): string => {
 		const {city, country} = benefitItem;
 		if (city) {
-			const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
+			const cityName = getFieldTranslation({field: city as IBaseLookup, locale, translationKey: 'job_post'});
 			const countryName = country
-				? getFieldTranslation({field: country, locale, translationKey: 'job_post'})
+				? getFieldTranslation({field: country as IBaseLookup, locale, translationKey: 'job_post'})
 				: '';
 
 			return tCore('location_text', {countryName, cityName});
 		}
 
 		if (country) {
-			const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
+			const countryName = getFieldTranslation({
+				field: country as IBaseLookup,
+				locale,
+				translationKey: 'job_post'
+			});
 
 			return tCore('location_text', {countryName, cityName: t('all_cities')});
 		}
@@ -39,7 +44,7 @@ export const useBenefitsAndDeductionsCard = ({
 
 		const nationalities = candidate_nationalities
 			.map((nationality) => {
-				return getFieldTranslation({field: nationality, locale, translationKey: 'job_post'});
+				return getFieldTranslation({field: nationality as IBaseLookup, locale, translationKey: 'job_post'});
 			})
 			.join(tCore('comma_with_space'));
 
