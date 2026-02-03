@@ -11,7 +11,7 @@ import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {IUseCareerFairEventsActions} from '@career/_lib/models/career-fair-events.interface';
 
-const useCareerFairEventsActions = (): IUseCareerFairEventsActions => {
+const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const t = useTranslations('career_fair_events');
@@ -84,4 +84,4 @@ const useCareerFairEventsActions = (): IUseCareerFairEventsActions => {
 	};
 };
 
-export default useCareerFairEventsActions;
+export default useCareerFairEventActions;

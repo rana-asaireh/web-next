@@ -2,7 +2,7 @@ import {IElasticResponse, IKbListCardItem, ITranslatedEntity} from '@bloovo/web-
 import {IRegistrationForm} from '@users/_lib/models/user-data.interface';
 import {Errors} from '@bloovo/web-core/models';
 
-export interface ICareerFairEvents {
+export interface ICareerFairEvent {
 	_id: string;
 	job_title: string;
 	image: string;
@@ -20,13 +20,13 @@ export interface ICareerFairEvents {
 }
 
 export interface ICareerFairEventsResponse extends IElasticResponse {
-	docs: ICareerFairEvents[];
+	docs: ICareerFairEvent[];
 }
 
 export interface IUseCareerFairEventsCard {
 	requiredPermissions: {add: string[]; edit: string[]; deleteRestore: string[]};
 	imageSrc: string | undefined;
-	careerFairEventsCardSchema: {title: string; value: string}[];
+	careerFairEventCardSchema: {title: string; value: string}[];
 }
 
 export interface IUseCareerFairEventsListFetch {

@@ -1,30 +1,26 @@
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {CareerFairEventsCardSchema} from '@career/_lib/utils/career-fair-events-schema';
+import {CareerFairEventCardSchema} from '@career/_lib/utils/career-fair-events-schema';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {ICareerFairEvents, IUseCareerFairEventsCard} from '@career/_lib/models/career-fair-events.interface';
+import {ICareerFairEvent, IUseCareerFairEventsCard} from '@career/_lib/models/career-fair-events.interface';
 import {useLocale, useTranslations} from 'next-intl';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 
-const useCareerFairEventsCard = ({
-	careerFairEvents
-}: {
-	careerFairEvents: ICareerFairEvents;
-}): IUseCareerFairEventsCard => {
+const useCareerFairEventCard = ({careerFairEvent}: {careerFairEvent: ICareerFairEvent}): IUseCareerFairEventsCard => {
 	const t = useTranslations('career_fair_events');
 	const locale = useLocale();
 
-	const imageSrc = careerFairEvents.image
+	const imageSrc = careerFairEvent.image
 		? getStreamableFileUrl({
-				id: careerFairEvents.image,
+				id: careerFairEvent.image,
 				fileApiConfig: FILE_API_CONFIG,
 				isServerSide: true
 			})
 		: undefined;
 
-	const careerFairEventsCardSchema = CareerFairEventsCardSchema({
+	const careerFairEventCardSchema = CareerFairEventCardSchema({
 		t,
-		careerFairEvents,
+		careerFairEvent,
 		locale: locale as LanguagesAbbreviations
 	});
 
@@ -37,8 +33,8 @@ const useCareerFairEventsCard = ({
 	return {
 		requiredPermissions,
 		imageSrc,
-		careerFairEventsCardSchema
+		careerFairEventCardSchema
 	};
 };
 
-export default useCareerFairEventsCard;
+export default useCareerFairEventCard;

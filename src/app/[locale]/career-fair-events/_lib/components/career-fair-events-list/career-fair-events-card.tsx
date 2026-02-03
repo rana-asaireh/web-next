@@ -1,21 +1,21 @@
 import React from 'react';
 import {IconSchool} from '@tabler/icons-react';
-import {ICareerFairEvents} from '@career/_lib/models/career-fair-events.interface';
+import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {ThemeIcon, Box, Flex, Text, Group} from '@mantine/core';
 import {KbImage, KbTruncatedText} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import useCareerFairEventsActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-events-actions';
-import useCareerFairEventsCard from '@career/_lib/hooks/career-fair-events-list/use-career-fair-events-card';
+import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
+import useCareerFairEventCard from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-card';
 import {useTranslations} from 'next-intl';
 import CareerFairEventsCardExtraActions from './career-fair-events-card-actions';
 
-export const CareerFairEventsCard = ({careerFairEvents}: {careerFairEvents: ICareerFairEvents}): React.ReactElement => {
+export const CareerFairEventsCard = ({careerFairEvent}: {careerFairEvent: ICareerFairEvent}): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
-	const {deleted, job_title} = careerFairEvents;
-	const {imageSrc, careerFairEventsCardSchema, requiredPermissions} = useCareerFairEventsCard({careerFairEvents});
-	const {onClickDeleteButton, onClickEditButton} = useCareerFairEventsActions();
+	const {deleted, job_title} = careerFairEvent;
+	const {imageSrc, careerFairEventCardSchema, requiredPermissions} = useCareerFairEventCard({careerFairEvent});
+	const {onClickDeleteButton, onClickEditButton} = useCareerFairEventActions();
 
 	return (
 		<KbListPrimaryCard>
@@ -61,7 +61,7 @@ export const CareerFairEventsCard = ({careerFairEvents}: {careerFairEvents: ICar
 					>
 						{job_title}
 					</KbTruncatedText>
-					{careerFairEventsCardSchema.map(({title, value}: {title: string; value: string}) => (
+					{careerFairEventCardSchema.map(({title, value}: {title: string; value: string}) => (
 						<Text key={value} c={LAYOUT_COLORS.SUB_HEADING} size="sm">
 							{title && (
 								<Text key={value} component="span" me="xs">
@@ -77,8 +77,8 @@ export const CareerFairEventsCard = ({careerFairEvents}: {careerFairEvents: ICar
 						requiredPermissions={requiredPermissions}
 						t={t}
 						item={{
-							...careerFairEvents,
-							name: careerFairEvents.job_title,
+							...careerFairEvent,
+							name: careerFairEvent.job_title,
 							canDeleted: !deleted,
 							canRestore: !!deleted,
 							translations: {},

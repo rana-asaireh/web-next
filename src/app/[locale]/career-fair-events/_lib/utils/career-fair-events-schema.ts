@@ -1,24 +1,24 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {ICareerFairEvents} from '@career/_lib/models/career-fair-events.interface';
+import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 
-export const CareerFairEventsCardSchema = ({
+export const CareerFairEventCardSchema = ({
 	t,
-	careerFairEvents,
+	careerFairEvent,
 	locale
 }: {
 	t: ITranslateFunction;
-	careerFairEvents: ICareerFairEvents;
+	careerFairEvent: ICareerFairEvent;
 	locale: string;
 }): {title: string; value: string}[] => {
 	const cityName = getFieldTranslation({
-		field: careerFairEvents.city,
+		field: careerFairEvent.city,
 		locale,
 		translationKey: 'job_post'
 	});
 
 	const countryName = getFieldTranslation({
-		field: careerFairEvents.country,
+		field: careerFairEvent.country,
 		locale,
 		translationKey: 'job_post'
 	});
@@ -32,23 +32,23 @@ export const CareerFairEventsCardSchema = ({
 		},
 		{
 			title: t('address'),
-			value: careerFairEvents.address
+			value: careerFairEvent.address
 		},
 		{
 			title: t('gender'),
 			value: getFieldTranslation({
-				field: careerFairEvents.gender,
+				field: careerFairEvent.gender,
 				locale,
 				translationKey: 'job_post'
 			})
 		},
 		{
 			title: t('start_date'),
-			value: formatDate({locale, dateString: careerFairEvents.start_date})
+			value: formatDate({locale, dateString: careerFairEvent.start_date})
 		},
 		{
 			title: t('end_date'),
-			value: formatDate({locale, dateString: careerFairEvents.end_date})
+			value: formatDate({locale, dateString: careerFairEvent.end_date})
 		}
 	];
 };
