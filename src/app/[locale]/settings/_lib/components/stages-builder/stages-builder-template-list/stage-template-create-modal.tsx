@@ -1,0 +1,51 @@
+'use client';
+
+import React from 'react';
+import {useTranslations} from 'next-intl';
+import {Title, Stack, Box, Divider} from '@mantine/core';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
+import {useStageTemplateForm} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-form';
+import {IStageTemplateModalCreateProps} from '@settings/_lib/models/stages-builder/stage.interface';
+import {StageTemplateForm} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-form';
+
+export const StageTemplateCreateModal = ({
+	isOpenCreateModal,
+	onClose
+}: IStageTemplateModalCreateProps): React.ReactElement => {
+	const t = useTranslations('stages_builder');
+	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
+	const {methods, onSubmit} = useStageTemplateForm({
+		isOpenTemplateModal: isOpenCreateModal,
+		actionType: 'create',
+		submitStageTemplate,
+		onClose
+	});
+	const {handleSubmit} = methods;
+
+	return (
+		<KbModal
+			modalSchema={{
+				closeIcon: true,
+				closeLabel: t('close')
+			}}
+			opened={isOpenCreateModal}
+			onCloseModal={onClose}
+			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
+			isModalFooterDisabled={isLoadingSubmitStageTemplate}
+		>
+			<Stack gap={0}>
+				<Box pt="lg" pb="md">
+					<Title fw="bold" c="gray.9" fz="lg">
+						{t('create')}
+					</Title>
+				</Box>
+				<Box pt="md" pb="lg" mx="-lg">
+					<Divider />
+				</Box>
+				<StageTemplateForm methods={methods} onSubmit={onSubmit} />
+			</Stack>
+		</KbModal>
+	);
+};
