@@ -1,8 +1,7 @@
-import {KbButton} from '@bloovo/web-core/ui';
+import React from 'react';
 import {useTranslations} from 'next-intl';
-import {Box, Menu, MenuDropdown, MenuItem, MenuTarget} from '@mantine/core';
+import {KbButton} from '@bloovo/web-core/ui';
 import {useSystemLanguageSelector} from './hooks/use-system-language-selector';
-import {useState} from 'react';
 import {getHeaderLanguageSelectorSchema} from '@theme/_lib/utils/header';
 /**
  * Language selector component for authentication layout.
@@ -11,34 +10,15 @@ import {getHeaderLanguageSelectorSchema} from '@theme/_lib/utils/header';
 
 export const HeaderLanguageSelector: React.FC = () => {
 	const t = useTranslations('core');
-	const [openedMenu, setOpenedMenu] = useState(false);
-	const {languageList, currentLang} = useSystemLanguageSelector();
+	const {targetLang, changeLanguage} = useSystemLanguageSelector();
 
 	return (
-		<Menu width="target" opened={openedMenu} onChange={setOpenedMenu}>
-			<MenuTarget>
-				<Box>
-					<KbButton
-						schema={getHeaderLanguageSelectorSchema({
-							t,
-							openedMenu,
-							currentLang
-						})}
-					/>
-				</Box>
-			</MenuTarget>
-			<MenuDropdown>
-				{languageList.map(({label, onClick}, index) => (
-					<MenuItem
-						w="100%"
-						ta="center"
-						key={index}
-						onClick={onClick}
-					>
-						{label}
-					</MenuItem>
-				))}
-			</MenuDropdown>
-		</Menu>
+		<KbButton
+			schema={getHeaderLanguageSelectorSchema({
+				t,
+				targetLang
+			})}
+			onClick={() => changeLanguage({locale: targetLang.abbreviation})}
+		/>
 	);
 };

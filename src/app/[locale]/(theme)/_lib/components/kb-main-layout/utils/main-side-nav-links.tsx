@@ -41,7 +41,8 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	USERS_SETTINGS_ROUTES
+	USERS_SETTINGS_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -54,6 +55,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -296,10 +298,7 @@ export const mainSideNavLinkAdminUser = ({
 		},
 		{
 			label: t('multi-employer'),
-			route: ADMIN_SETTINGS_ROUTES.ADMIN_USERS({
-				websiteSettings,
-				permissions: user?.permissions || []
-			}),
+			route: MULTI_EMPLOYER_ROUTES.MULTI_EMPLOYER_COMPANY,
 			icon: IconBuilding,
 			...MULTI_EMPLOYER_PERMISSIONS.canViewMultiEmployerCompanyPage({
 				user
@@ -344,6 +343,7 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
 				SETTINGS_ROUTES.USER_ROLES_CREATE,
 				SETTINGS_ROUTES.USER_ROLES_UPDATE,
