@@ -3,7 +3,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	IStageTemplateFormValues,
 	IUseStageTemplateFormParams,
-	IUseStageTemplateFormReturn
+	IStageTemplateFormProps
 } from '@settings/_lib/models/stages-builder/stage.interface';
 import {getStageBuilderTemplateInputSchema} from '@settings/_lib/utils/stages-builder/stages-builder-schema';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -16,7 +16,7 @@ export const useStageTemplateForm = ({
 	submitStageTemplate,
 	onClose,
 	template
-}: IUseStageTemplateFormParams): IUseStageTemplateFormReturn => {
+}: IUseStageTemplateFormParams): IStageTemplateFormProps => {
 	const t = useTranslations('stages_builder');
 	const stageBuilderTemplateInputSchema = getStageBuilderTemplateInputSchema({t});
 	const methods = useZodForm<IStageTemplateFormValues>({

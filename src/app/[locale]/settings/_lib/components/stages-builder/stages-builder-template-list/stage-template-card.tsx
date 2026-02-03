@@ -76,8 +76,6 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				isOpenTemplateModal={isOpenCopyModal}
 				onClose={closeCopyModal}
 				template={template}
-				modalTitle={t('copy')}
-				submitLabel={t('submit')}
 			/>
 		</>
 	);

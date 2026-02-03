@@ -51,16 +51,12 @@ export interface IUseStageTemplateActionsReturn {
 
 export interface IStageTemplateModalCreateProps {
 	isOpenCreateModal: boolean;
-	modalTitle: string;
-	submit: string;
 	onClose: () => void;
 }
 
 export interface IStageTemplateModalCopyProps {
 	isOpenTemplateModal: boolean;
 	template?: IStageTemplate;
-	modalTitle: string;
-	submitLabel: string;
 	onClose: () => void;
 }
 
@@ -69,15 +65,7 @@ export interface IStageTemplateFormProps {
 	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
 }
 
-export interface IUseStageTemplateFormParams {
-	isOpenTemplateModal: boolean;
+export interface IUseStageTemplateFormParams extends IStageTemplateModalCopyProps {
 	actionType: ISubmitStageTemplateArgs['actionType'];
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
-	onClose: () => void;
-	template?: IStageTemplate;
-}
-
-export interface IUseStageTemplateFormReturn {
-	methods: UseFormReturn<IStageTemplateFormValues>;
-	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
 }

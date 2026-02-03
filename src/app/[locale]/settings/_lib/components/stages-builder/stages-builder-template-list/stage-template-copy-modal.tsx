@@ -12,8 +12,7 @@ import {StageTemplateForm} from '@settings/_lib/components/stages-builder/stages
 export const StageTemplateCopyModal = ({
 	isOpenTemplateModal,
 	onClose,
-	template,
-	modalTitle
+	template
 }: IStageTemplateModalCopyProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
@@ -29,8 +28,8 @@ export const StageTemplateCopyModal = ({
 	return (
 		<KbModal
 			modalSchema={{
-				title: modalTitle,
-				type: 'submit',
+				// title: modalTitle,
+				// type: 'submit',
 				closeIcon: true,
 				closeLabel: t('close')
 			}}

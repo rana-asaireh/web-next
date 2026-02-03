@@ -55,12 +55,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<StageTemplateCreateModal
-				isOpenCreateModal={isOpenCreateModal}
-				onClose={closeCreateModal}
-				modalTitle={t('create_new_template')}
-				submit={t('create')}
-			/>
+			<StageTemplateCreateModal isOpenCreateModal={isOpenCreateModal} onClose={closeCreateModal} />
 		</>
 	);
 };
