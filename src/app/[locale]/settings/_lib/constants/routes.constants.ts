@@ -168,7 +168,6 @@ export const JOB_EXTRA_FIELDS_ROUTES = {
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
 	LIST_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields'
 };
-
 export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	LIST: '/settings/survey-builder/list',
 	CREATE: '/settings/survey-builder/list/create',
