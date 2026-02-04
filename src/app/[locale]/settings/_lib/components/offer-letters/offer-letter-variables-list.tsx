@@ -21,10 +21,7 @@ const OfferLetterVariablesList = (): ReactNode => {
 				{data?.map((offerLetterVariable, index) => {
 					return (
 						<Flex direction="column" key={index}>
-							<KbCopy
-								fullWidth={true}
-								variable={offerLetterVariable?.name}
-							/>
+							<KbCopy fullWidth={true} variable={offerLetterVariable?.name} />
 							<Divider />
 						</Flex>
 					);

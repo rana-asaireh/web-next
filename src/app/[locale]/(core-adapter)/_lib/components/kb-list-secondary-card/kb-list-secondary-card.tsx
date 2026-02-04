@@ -43,6 +43,9 @@ import {useTranslations} from 'next-intl';
  * @param {Function} props.t - Translation function for internationalization
  * @param {Function} [props.onClickDeleteButton] - Callback function when delete button is clicked
  * @param {Function} [props.onClickEditButton] - Callback function when edit button is clicked
+ * @param {Object} [props.titleSchema] - Schema for customizing the title text style
+ * @param {Object} [props.subTitleSchema] - Schema for customizing the subtitle text style
+ * @param {ReactNode} [props.extraActions] - Additional action components to render on the card
  *
  * @returns {React.ReactElement} The rendered KbListSecondaryCard component
  */
@@ -61,7 +64,8 @@ export const KbListSecondaryCard = ({
 	onClickDeleteButton,
 	onClickEditButton,
 	titleSchema,
-	subTitleSchema
+	subTitleSchema,
+	extraActions
 }: Omit<IKbListSecondaryCardActions, 'hasPermission' | 'isAllowedUserTypeToPerformAction' | 'allowedUserTypes'> & {
 	allowedUserTypes?: string[];
 }): React.ReactElement => {
@@ -82,6 +86,7 @@ export const KbListSecondaryCard = ({
 			withTooltip={withTooltip}
 			iconImageSrc={iconImageSrc}
 			background={background}
+			extraActions={extraActions}
 			actionsModalSchema={{
 				...actionsModalSchema,
 				footer: (modalProps) => (

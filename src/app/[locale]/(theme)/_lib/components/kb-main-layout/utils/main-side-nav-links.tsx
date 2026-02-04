@@ -36,12 +36,13 @@ import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {
 	JOBSEEKER_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
-	USERS_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
-	OFFER_SETTINGS_ROUTES
+	OFFER_SETTINGS_ROUTES,
+	USERS_SETTINGS_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -54,6 +55,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getMainSideNavLinks = ({
@@ -299,10 +301,7 @@ export const mainSideNavLinkAdminUser = ({
 		},
 		{
 			label: t('multi-employer'),
-			route: ADMIN_SETTINGS_ROUTES.ADMIN_USERS({
-				websiteSettings,
-				permissions: user?.permissions || []
-			}),
+			route: MULTI_EMPLOYER_ROUTES.MULTI_EMPLOYER_COMPANY,
 			icon: IconBuilding,
 			...MULTI_EMPLOYER_PERMISSIONS.canViewMultiEmployerCompanyPage({
 				user
@@ -312,7 +311,11 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: USERS_SETTINGS_ROUTES.USERS,
+			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({
+				t,
+				user,
+				websiteSettings
+			}),
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -342,7 +345,15 @@ export const mainSideNavLinkAdminUser = ({
 				EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
 				ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
-				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE
+				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
+				USERS_SETTINGS_ROUTES.GRANTED_USERS,
+				SETTINGS_ROUTES.USER_ROLES_CREATE,
+				SETTINGS_ROUTES.USER_ROLES_UPDATE,
+				USERS_SETTINGS_ROUTES.USERS_LIST,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
