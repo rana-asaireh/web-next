@@ -19,13 +19,7 @@ export const useOfferLetters = ({
 }): {
 	handleAdd: () => void;
 	handleEdit: ({offerLetterId}: {offerLetterId: string}) => void;
-	handleDelete: ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}) => Promise<void>;
+	handleDelete: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 } => {
 	const router = useRouter();
 
@@ -34,21 +28,10 @@ export const useOfferLetters = ({
 	};
 
 	const handleEdit = ({offerLetterId}: {offerLetterId: string}) => {
-		router.push(
-			OFFER_SETTINGS_ROUTES.EDIT_OFFER_LETTER.replace(
-				'[offerLetterId]',
-				offerLetterId
-			)
-		);
+		router.push(OFFER_SETTINGS_ROUTES.EDIT_OFFER_LETTER.replace('[offerLetterId]', offerLetterId));
 	};
 
-	const handleDelete = async ({
-		actionType,
-		item
-	}: {
-		actionType: string;
-		item: IKbListCardItem;
-	}): Promise<void> => {
+	const handleDelete = async ({actionType, item}: {actionType: string; item: IKbListCardItem}): Promise<void> => {
 		await deleteRestoreOfferLetter({
 			offerLetterId: item?._id,
 			restore: actionType == 'restore',

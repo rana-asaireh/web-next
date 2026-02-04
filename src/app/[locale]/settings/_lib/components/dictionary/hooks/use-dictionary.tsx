@@ -125,8 +125,8 @@ const useDictionary = (): IUseDictionary => {
 	const getDictionaryTableBodyData = ({data}: {data: IDictionary[]}): IKbTableBodyRow =>
 		data.length
 			? data.map((item) => {
-				return getDictionaryTableRowData({item});
-			})
+					return getDictionaryTableRowData({item});
+				})
 			: [];
 
 	const getDictionaryTableRowData = ({item}: {item: IDictionary}) => {

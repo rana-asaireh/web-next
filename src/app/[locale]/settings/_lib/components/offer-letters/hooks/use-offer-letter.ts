@@ -3,14 +3,8 @@ import {useParams, useRouter} from 'next/navigation';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {OFFERS_SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
-import {
-	IOfferLetter,
-	IOfferLetterPayload
-} from '../models/offer-letter.interface';
-import {
-	revalidateOfferLettersList,
-	revalidateOfferLettersListByKeys
-} from '@settings/_lib/utils/offer-letters';
+import {IOfferLetter, IOfferLetterPayload} from '../models/offer-letter.interface';
+import {revalidateOfferLettersList, revalidateOfferLettersListByKeys} from '@settings/_lib/utils/offer-letters';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -24,11 +18,7 @@ const useOfferLetter = ({
 	error: Errors | null;
 	loadingOfferLetter: boolean;
 	loadingSubmit: boolean;
-	submitOfferLetter: ({
-		payload
-	}: {
-		payload: IOfferLetterPayload;
-	}) => Promise<void>;
+	submitOfferLetter: ({payload}: {payload: IOfferLetterPayload}) => Promise<void>;
 	deleteRestoreOfferLetter: ({
 		offerLetterId,
 		restore,
@@ -46,27 +36,17 @@ const useOfferLetter = ({
 	const {error, setErrors, resetErrors} = useError();
 
 	const {data, isLoading} = useKbFetch<IOfferLetter>({
-		url: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTER}`.replace(
-			'{id}',
-			offerLetterId
-		),
+		url: `${OFFERS_SETTINGS_API_LINKS.GET_OFFER_LETTER}`.replace('{id}', offerLetterId),
 		shouldHitApi: !!offerLetterId
 	});
 
-	const submitOfferLetter = async ({
-		payload
-	}: {
-		payload: IOfferLetterPayload;
-	}): Promise<void> => {
+	const submitOfferLetter = async ({payload}: {payload: IOfferLetterPayload}): Promise<void> => {
 		resetErrors();
 		setLoading(true);
 		try {
 			const response = await kbFetch<IOfferLetter>(
 				offerLetterId
-					? OFFERS_SETTINGS_API_LINKS.EDIT_OFFER_LETTER.replace(
-						'{id}',
-							offerLetterId as string
-					)
+					? OFFERS_SETTINGS_API_LINKS.EDIT_OFFER_LETTER.replace('{id}', offerLetterId as string)
 					: OFFERS_SETTINGS_API_LINKS.CREATE_OFFER_LETTER,
 				{
 					method: offerLetterId ? 'PUT' : 'POST',
@@ -106,9 +86,7 @@ const useOfferLetter = ({
 			await revalidateOfferLettersList({queryString});
 			showSuccessToast({
 				title: restore ? t('restored_title') : t('deleted_title'),
-				message: restore
-					? t('offer_letter_restored')
-					: t('offer_letter_deleted')
+				message: restore ? t('offer_letter_restored') : t('offer_letter_deleted')
 			});
 		} catch (error) {
 			setErrors(error as Errors);
