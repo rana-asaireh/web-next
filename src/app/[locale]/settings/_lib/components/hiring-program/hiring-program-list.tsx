@@ -40,7 +40,7 @@ export const HiringProgramList = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			searchResetConfig={{keysToRevalidate: [HIRING_PROGRAM_API_LINKS.GET_ALL]}}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{hiringPrograms?.map((item: IHiringProgram) => {
 					const name = getFieldTranslation({
 						locale: locale,
