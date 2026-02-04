@@ -32,7 +32,7 @@ export const useReminderFormModal = ({initialValues, opened}: IReminderFormModal
 	const {data: remindersActionList} = useKbFetch<IActionData[]>({
 		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
 	});
-	const actionSchema = getActionSchema({t, remindersActionList});
+	const actionSchema = getActionSchema({t, remindersActionList, locale: local});
 	const inputSchema = [...actionSchema, ...startFromSchema, ...repeatSchema, ...limitSchema];
 	const methods = useZodForm<IReminder>({
 		inputSchema
