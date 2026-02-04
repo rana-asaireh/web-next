@@ -38,7 +38,7 @@ export const OfferLetterList = (): React.ReactElement => {
 			contentLoading={<OfferCardLoading />}
 			error={offerDataError}
 		>
-			<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
+			<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="md">
 				{documents?.map((doc) => (
 					<OfferCard
 						key={doc._id}
