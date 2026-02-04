@@ -3,7 +3,7 @@
 import React from 'react';
 import {Box, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {useTranslations} from 'next-intl';
+import {useTranslations, useLocale} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
 import {formatDateByPattern} from '@bloovo/web-core/utils';
@@ -17,10 +17,11 @@ import dayjs from 'dayjs';
 export const UpdateEmployerProfile = (): React.ReactNode => {
 	const t = useTranslations('account_settings');
 	const tFields = useTranslations('fields_list');
+	const locale = useLocale();
 	const {userFullData} = useCurrentUserContext();
 	const adminData = userFullData as IAdminUserData;
 
-	const sections = getUpdateEmployerProfileSchema({t, tFields});
+	const sections = getUpdateEmployerProfileSchema({t, tFields, locale: locale.toUpperCase()});
 	const allFields = sections.flatMap((section) => section.fields);
 
 	// Map data from adminData to match field names in schema
