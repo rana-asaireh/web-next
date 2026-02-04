@@ -55,7 +55,7 @@ export const ChangePassword = (): React.ReactNode => {
 					<Box mt="md">
 						<KbButton
 							schema={{
-								label: t('account_settings.change_password'),
+								label: t('user_settings.change_password'),
 								type: 'submit',
 								size: 'lg',
 								fullWidth: false,
