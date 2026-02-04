@@ -30,7 +30,7 @@ export const StagesTemplateList = (): React.ReactElement => {
 				customSearchKey: 'query'
 			}}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
 				{stages.map((template: IStageTemplate) => (
 					<StageTemplateCard key={template._id} template={template} />
 				))}
