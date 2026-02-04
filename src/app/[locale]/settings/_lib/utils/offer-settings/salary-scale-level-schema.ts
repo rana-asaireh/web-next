@@ -1,9 +1,9 @@
 import {FILE_UPLOAD_CATEGORY, FILE_UPLOAD_PREVIEW_ACTIONS, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
-import {ISalaryScaleItem} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {ISalaryScaleItem} from '@settings/_lib/models/offer-letter.interface';
 
 export const getLevelsFormSchema = ({
 	t,
