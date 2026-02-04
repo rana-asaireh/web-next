@@ -145,7 +145,7 @@ export const getUpdateEmployerProfileSchema = ({
 				validations: [
 					{
 						rule: 'regex',
-						value: /^(https?:\/\/)?(www\.)?[a-zA-Z0-9]+([a-zA-Z0-9-]*[a-zA-Z0-9]+)*\.[a-zA-Z]{2,}(\/.*)?$/
+						value: /^$|^(https?:\/\/)?(www\.)?[a-zA-Z0-9]+([a-zA-Z0-9-]*[a-zA-Z0-9]+)*\.[a-zA-Z]{2,}(\/.*)?$/
 					}
 				],
 				valuePath: 'website_url'
