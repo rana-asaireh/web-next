@@ -1,6 +1,4 @@
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '../models/website-settings.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -43,62 +41,29 @@ export const USERS_SETTINGS_ROUTES = {
 	}): string => {
 		return getDefaultSettingsPage(t, user!, websiteSettings) || '';
 	},
-	USER_ROLES: '/admin/roles',
 	USERS_LIST: '/settings/users/list',
-	USERS: '/admin/users',
 	GRANTED_USERS: '/settings/users/granted-users',
-	USERS_GROUP: '/settings/users/users-group',
-	USER_ROLES_UPDATE: '/admin/roles/update',
-	USER_ROLES_CREATE: '/admin/roles/create'
+	USERS_GROUP: '/settings/users/users-group'
 };
 
 export const ADMIN_SETTINGS_ROUTES = {
-	ADMIN_USERS: ({
-		websiteSettings,
-		permissions
-	}: {
-		websiteSettings?: IWebsiteSettings;
-		permissions: string[];
-	}): string => {
-		const {delegation_feature} = websiteSettings || {};
-		const isHasViewUsersGroup = hasPermissions({
-			requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
-			userPermissions: permissions
-		});
-
-		return delegation_feature && isHasViewUsersGroup
-			? USERS_SETTINGS_ROUTES.USERS_LIST
-			: USERS_SETTINGS_ROUTES.USERS;
-	},
 	ACCESS_REQUESTS: '/settings/access-requests',
 	HIRING_PROGRAM: '/admin/hiring-program',
-	ORG_STRUCTURE: '/admin/org-structure',
-	DROPDOWN_VALUES: '/admin/dropdown-values',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	BASE_OFFER_SETTINGS: '/settings/offer-settings',
-	EXTRA_FIELDS: '/admin/extra-fields',
-	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	ALERT_TEMPLATES: '/admin/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
 	STAGES_BUILDER: '/admin/stages-builder',
-	THEME: '/admin/settings/theme',
-	JOB_QUESTION_BUILDER: '/admin/job-question-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
 	INVIEWS: '/settings/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
-	VISA_MANAGEMENT: '/admin/visa-management',
 	REMINDERS: '/settings/reminders',
-	JOB_EXTRA_FIELDS: '/admin/job-extra-fields',
 	EXPORTABLE_FIELDS: '/settings/exportable-fields',
-	SORTING_CRITERIA: '/settings/sorting-criteria',
-	DICTIONARY: '/admin/dictionary',
-	ASSESSMENT_BUILDER: '/admin/assessment-builder',
-	AUDIT_LOG: '/admin/audit-log',
-	AUDIT_LOG_SECURITY: '/admin/audit-log/security'
+	SORTING_CRITERIA: '/settings/sorting-criteria'
 };
 
 export const JOBSEEKER_SETTINGS_ROUTES = {
@@ -122,15 +87,9 @@ export const OFFER_SETTINGS_ROUTES = {
 	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
 	SALARY_RANGE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/salary-range`,
 	BENEFITS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/benefits`,
-	// TODO:: TO BE REMOVED (OLD)
 	OFFER_LETTERS: '/settings/offer-letters/list',
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
 	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]'
-};
-
-export const EXTRA_FIELDS_ROUTES = {
-	INTERVIEW_FORM: `${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/interview-form`,
-	FACE_TO_FACE_INTERVIEW: `${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/face-to-face-interview`
 };
 
 export const EVALUATION_FORM_ROUTES = {
@@ -140,7 +99,6 @@ export const EVALUATION_FORM_ROUTES = {
 };
 
 export const SURVEY_BUILDER_ROUTES = {
-	LIST: `${ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER}/survey-builder-list`,
 	LAYOUT: `${ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER}/layout`,
 	THEME: `${ADMIN_SETTINGS_ROUTES.SURVEY_BUILDER}/theme`
 };
@@ -192,6 +150,7 @@ export const QUESTION_BUILDER_ROUTES = {
 	CREATE_QUESTION_BUILDER: '/settings/question-builder/create',
 	EDIT_QUESTION_BUILDER: '/settings/question-builder/update/[id]'
 };
+
 export const JOB_EXTRA_FIELDS_ROUTES = {
 	CREATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/create',
 	UPDATE_JOB_EXTRA_FIELDS: '/settings/job-post-extra-fields/update/[id]',
@@ -233,3 +192,9 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
 ];
+
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	ORG_STRUCTURE_CREATE: '/admin/org-structure/create',
+	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
+};

@@ -17,6 +17,7 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES,
 	HIRING_PROGRAM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -66,11 +67,7 @@ export const getSettingsSideMenuLinks = ({
 	return [
 		{
 			label: t('users'),
-			routesToActivate: [
-				USERS_SETTINGS_ROUTES.USERS,
-				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.USERS_GROUP
-			],
+			routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS, USERS_SETTINGS_ROUTES.USERS_GROUP],
 			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({user, websiteSettings})
 				.requiredPermissions,
 			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({
@@ -84,10 +81,7 @@ export const getSettingsSideMenuLinks = ({
 							route: USERS_SETTINGS_ROUTES.USERS_LIST
 						}),
 						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
-						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-							websiteSettings,
-							user
-						})
+						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage()
 					},
 					{
 						label: t('user_roles'),
@@ -147,8 +141,8 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('organization_settings'),
-			route: ADMIN_SETTINGS_ROUTES.ORG_STRUCTURE,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.ORG_STRUCTURE],
+			route: getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}),
+			routesToActivate: [ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE],
 			...SETTINGS_ORGANIZATIONS_PERMISSIONS.canViewOrganizationSettingsPage()
 		},
 		{
@@ -277,7 +271,10 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('interview_settings'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS, `${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/*`],
+			routesToActivate: [
+				INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS,
+				INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
+			],
 			...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewSettingsPage(),
 			subItems: [
 				{
@@ -670,6 +667,16 @@ export const getSettingsJobSeekerDropdownRoutes = ({
 		}),
 		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.EXPECTED_SALARY_PERCENTAGE_RANGES],
 		...SETTINGS_LOOKUPS_PERMISSIONS.canViewExpectedMonthlySalarySettingsPage({
+			websiteSettings
+		})
+	},
+	{
+		label: t('referral_relationship'),
+		route: getRouteWithLocale({
+			route: JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP
+		}),
+		routesToActivate: [JOB_SEEKER_LOOKUPS_ROUTES.REFERRAL_RELATIONSHIP],
+		...SETTINGS_LOOKUPS_PERMISSIONS.canViewReferralRelationshipSettingsPage({
 			websiteSettings
 		})
 	}

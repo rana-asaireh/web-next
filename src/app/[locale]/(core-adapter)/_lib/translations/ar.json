@@ -99,8 +99,8 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"no_spaces_only": "لا مسافات فقط",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"preview": "معاينة"
 	},
 	"filter": {
 		"search": "بحث",
@@ -121,6 +121,7 @@
 		"profile": "حساب تعريفي",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
+		"referral_relationship": "نوع العلاقة مع المرشح",
 		"candidate_search": "البحث عن المرشحين",
 		"algorithmus": "الخوارزمي",
 		"challenges": "التحديات",

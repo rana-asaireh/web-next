@@ -881,6 +881,17 @@
         }
 		},
 		{
+			"key": "org_structure_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات هيكل المنظمة"
+				},
+				"EN": {
+					"name": "Org Structure Settings"
+				}
+			}
+		},
+		{
 			"key": "hiring_program",
 			"translations": {
 				"AR": {
