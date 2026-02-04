@@ -31,7 +31,7 @@ export const EvaluationFormLayoutsList = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			error={layoutsError}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{layouts?.map((layout: IEvaluationFormLayout) => (
 					<KbListSecondaryCard
 						t={t}
