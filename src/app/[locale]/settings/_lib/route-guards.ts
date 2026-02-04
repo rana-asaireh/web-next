@@ -4,7 +4,6 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
 	INVIEWS_SETTINGS_ROUTES,
-	JOB_TEMPLATE_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	THEME_SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
@@ -17,10 +16,9 @@ import {
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES,
 	EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {isAllowedToAccessJobTemplatesSettings} from '@settings/job-templates/list/_guards/guard';
-import {isAllowedToAccessEditJobTemplateSettings} from '@settings/job-templates/edit-job-template/[jobTemplateId]/_guards/guards';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
@@ -47,7 +45,6 @@ import {isAllowedToAccessSecurityAuditLogListPage} from '@settings/(base-layout)
 import {isAllowedToAccessExportableFieldsSettings} from '@settings/(main-layout-with-side-navigation)/exportable-fields/_guards/guard';
 import {isAllowedToAccessUsersGroupSettings} from '@settings/(main-layout-with-side-navigation)/users/users-group/_guards/guard';
 import {isAllowedToAccessThemeSettings} from '@settings/(main-layout-with-side-navigation)/branding-theme/logo-and-theme/_guards/guard';
-import {isAllowedToAccessNewJobTemplateSettings} from '@settings/job-templates/add-job-template/_guards/guard';
 import {isAllowedToAccessInviewsTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/_guards/guard';
 import {isAllowedToAccessInviewsAddTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/add/_guards/guard';
 import {isAllowedToAccessInviewsEditTargetProfiles} from '@settings/(main-layout-with-side-navigation)/inviews/edit/[targetProfileId]/_guards/guard';
@@ -75,18 +72,13 @@ import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-si
 import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
+import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
 import {isAllowedToAccessEvaluationFormList} from '../(main-layout-with-side-navigation)/evaluation-form/list/_guards/guard';
 import {isAllowedToAccessEvaluationFormUpdate} from '../(main-layout-with-side-navigation)/evaluation-form/list/update/[id]/_guards/guard';
 import {isAllowedToAccessEvaluationFormCreate} from '../(main-layout-with-side-navigation)/evaluation-form/list/create/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) =>
-		isAllowedToAccessJobTemplatesSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.EDIT_JOB_TEMPLATE]: (user: IUserFullData) =>
-		isAllowedToAccessEditJobTemplateSettings({user}),
-	[JOB_TEMPLATE_SETTINGS_ROUTES.ADD_JOB_TEMPLATE]: (user: IUserFullData) =>
-		isAllowedToAccessNewJobTemplateSettings({user}),
 	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) => isAllowedToAccessPasswordAndSecurity({user}),
 	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
@@ -179,6 +171,8 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
+	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
+		isAllowedToAccessOrganizationStructureSettings({user}),
 	[EVALUATION_FORM_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessEvaluationFormList({user}),
 	[EVALUATION_FORM_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessEvaluationFormCreate({user}),
 	[EVALUATION_FORM_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessEvaluationFormUpdate({user})
