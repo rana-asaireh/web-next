@@ -8,15 +8,21 @@ import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IconUser} from '@tabler/icons-react';
 import {InputSchema} from '@bloovo/web-core/ui';
 
-export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IEmployerProfileSection[] => {
+export const getUpdateEmployerProfileSchema = ({
+	t,
+	tFields
+}: {
+	t: ITranslateFunction;
+	tFields: ITranslateFunction;
+}): IEmployerProfileSection[] => {
 	const generalInformationSchema: IEmployerProfileSection = {
 		title: undefined,
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: t('company_name'),
+				label: tFields('company_name'),
 				name: 'company_name',
-				placeholder: t('enter'),
+				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
 				valuePath: 'company_name'
@@ -24,9 +30,9 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 			{
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
-				label: t('country'),
+				label: tFields('country'),
 				name: 'company_country',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				valuePath: 'company_country',
 				columnsSpan: {lg: 6},
 				options: [],
@@ -40,9 +46,9 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
 				name: 'company_city',
-				label: t('city'),
+				label: tFields('city'),
 				valuePath: 'company_city',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: [],
 				lookup: {
@@ -56,11 +62,11 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
 				name: 'company_sector',
-				label: t('sector'),
+				label: tFields('sector'),
 				valuePath: 'company_sector',
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				lookup: {
 					key: LOOKUP_LINKS.SECTORS,
 					type: 'job_post' as UserType
@@ -70,8 +76,8 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 			{
 				inputType: INPUT_TYPE.DATE_PICKER,
 				name: 'establishment_date',
-				label: t('establishment_date'),
-				placeholder: t('select'),
+				label: tFields('establishment_date'),
+				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
 				valuePath: 'establishment_date'
@@ -80,9 +86,9 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
 				name: 'company_type',
-				label: t('company_type'),
+				label: tFields('company_type'),
 				valuePath: 'company_type',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: [],
 				lookup: {
@@ -95,9 +101,9 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
 				name: 'company_classification',
-				label: t('classification'),
+				label: tFields('classification'),
 				valuePath: 'company_classification',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: [],
 				lookup: {
@@ -110,9 +116,9 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
 				name: 'company_size',
-				label: t('number_of_employees'),
+				label: tFields('number_of_employees'),
 				valuePath: 'company_size',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				validations: [{rule: 'required'}],
 				lookup: {
 					key: LOOKUP_LINKS.COMPANY_SIZES,
@@ -124,17 +130,17 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'cr_number',
-				label: t('cr_number'),
-				placeholder: t('enter'),
+				label: tFields('cr_number'),
+				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
 				valuePath: 'cr_number'
 			},
 			{
-				inputType: INPUT_TYPE.URL,
+				inputType: INPUT_TYPE.TEXT,
 				name: 'website_url',
-				label: t('company_website_url'),
-				placeholder: t('enter'),
+				label: tFields('website_url'),
+				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
 				validations: [
 					{
@@ -148,14 +154,14 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 	};
 
 	const motherCompanyLocationSchema: IEmployerProfileSection = {
-		title: t('mother_company_location'),
+		title: tFields('mother_company_location'),
 		fields: [
 			{
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
-				label: t('country'),
+				label: tFields('country'),
 				name: 'mother_company_country',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				valuePath: 'mother_company_location.mother_company_country',
 				columnsSpan: {lg: 6},
 				options: [],
@@ -168,9 +174,9 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.LOOKUP,
 				SWRConfig,
 				name: 'mother_company_city',
-				label: t('city'),
+				label: tFields('city'),
 				valuePath: 'mother_company_location.mother_company_city',
-				placeholder: t('select'),
+				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: [],
 				lookup: {
@@ -186,25 +192,25 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: t('first_name_of_contact_person'),
+				label: tFields('first_name_of_contact_person_v1'),
 				name: 'first_name',
 				valuePath: 'first_name',
-				placeholder: t('enter'),
+				placeholder: tFields('enter'),
 				validations: [{rule: 'required'}],
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: t('last_name_of_contact_person'),
+				label: tFields('last_name_of_contact_person'),
 				valuePath: 'last_name',
 				name: 'last_name',
-				placeholder: t('enter'),
+				placeholder: tFields('enter'),
 				validations: [{rule: 'required'}],
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.PHONE,
-				label: t('phone_number'),
+				label: tFields('mobile_number'),
 				name: 'phone_number',
 				placeholder: '+971',
 				valuePath: 'phone_number',
@@ -214,33 +220,33 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'address_line_1',
-				placeholder: t('enter'),
+				placeholder: tFields('enter'),
 				valuePath: 'address_line_1',
 				validations: [{rule: 'required'}],
-				label: t('address_line_1'),
+				label: tFields('address_line_1'),
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'address_line_2',
 				valuePath: 'address_line_2',
-				placeholder: t('enter'),
-				label: t('address_line_2'),
+				placeholder: tFields('enter'),
+				label: tFields('address_line_2'),
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'p_o_box',
 				valuePath: 'p_o_box',
-				placeholder: t('enter'),
-				label: t('po_box'),
+				placeholder: tFields('enter'),
+				label: tFields('po_box'),
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'company_email',
 				label: t('company_email_id'),
-				placeholder: t('enter'),
+				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}, {rule: 'email'}],
 				valuePath: 'company_email'
@@ -249,7 +255,7 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				inputType: INPUT_TYPE.TEXT,
 				name: 'email',
 				label: t('login_email'),
-				placeholder: t('enter'),
+				placeholder: tFields('enter'),
 				disabled: true,
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}, {rule: 'email'}],
@@ -261,7 +267,7 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 		fields: [
 			{
 				inputType: INPUT_TYPE.FILE_UPLOAD,
-				label: t('profile_picture'),
+				label: tFields('profile_picture'),
 				name: 'profile_picture',
 				fileInputType: FILE_INPUT_TYPE.DROPZONE,
 				fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
@@ -282,7 +288,7 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 			} as InputSchema,
 			{
 				inputType: INPUT_TYPE.FILE_UPLOAD,
-				label: t('cover_picture'),
+				label: tFields('cover_picture'),
 
 				fileInputType: FILE_INPUT_TYPE.DROPZONE,
 				fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,

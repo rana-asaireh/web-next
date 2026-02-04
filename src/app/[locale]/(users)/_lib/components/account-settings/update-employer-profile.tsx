@@ -6,18 +6,21 @@ import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
+import {formatDateByPattern} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useUpdateEmployerProfile} from '@users/_lib/hooks/account-settings/use-update-employer-profile';
 import {getUpdateEmployerProfileSchema} from '@users/_lib/utils/account-settings/update-employer-profile-schema';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import dayjs from 'dayjs';
 
 export const UpdateEmployerProfile = (): React.ReactNode => {
 	const t = useTranslations('account_settings');
+	const tFields = useTranslations('fields_list');
 	const {userFullData} = useCurrentUserContext();
 	const adminData = userFullData as IAdminUserData;
 
-	const sections = getUpdateEmployerProfileSchema({t});
+	const sections = getUpdateEmployerProfileSchema({t, tFields});
 	const allFields = sections.flatMap((section) => section.fields);
 
 	// Map data from adminData to match field names in schema
@@ -52,9 +55,11 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 			company_city: getItemId(employerCompany?.city) || getItemId(employerInfo?.company_city) || null,
 			company_sector: getItemId(employerCompany?.sector) || getItemId(employerInfo?.company_sector) || null,
 			establishment_date:
-				(employerCompany?.establishment_date as unknown) ||
-				(employerInfo?.establishment_date as unknown) ||
-				null,
+				employerCompany?.establishment_date || employerInfo?.establishment_date
+					? dayjs(
+							(employerCompany?.establishment_date || employerInfo?.establishment_date) as string | Date
+						).toDate()
+					: null,
 			company_type: getItemId(employerCompany?.type) || getItemId(employerInfo?.company_type) || null,
 			company_classification:
 				getItemId(employerCompany?.classification) || getItemId(employerInfo?.company_classification) || null,
@@ -102,10 +107,12 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 		// Based on formatStepSectionsFormToApiData from master-web
 		const formattedData: Record<string, unknown> = {...data};
 
-		// Format establishment_date if it's a Date object
-		if (formattedData.establishment_date instanceof Date) {
-			const date = formattedData.establishment_date;
-			formattedData.establishment_date = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+		// Format establishment_date to YYYY-MM-DD format (same as granted-users-utils.ts)
+		if (formattedData.establishment_date) {
+			formattedData.establishment_date = formatDateByPattern({
+				date: formattedData.establishment_date as Date | string,
+				pattern: 'YYYY-MM-DD'
+			});
 		}
 
 		// Format mother_company_location as composite field
