@@ -28,7 +28,7 @@ export const FoldersList = (): React.ReactElement => {
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS]
 			}}
 		>
-			<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="sm">
+			<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="md">
 				{folders.map((folder: IFolder) => (
 					<FolderCard key={folder._id} folder={folder} />
 				))}
