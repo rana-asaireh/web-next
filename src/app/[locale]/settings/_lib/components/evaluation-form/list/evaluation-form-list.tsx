@@ -27,7 +27,7 @@ export const EvaluationFormList = (): React.ReactElement => {
 			searchResetConfig={{keysToRevalidate: [EVALUATION_FORM_API_LINKS.GET_ALL]}}
 			searchCustomConfigs={{customSearchKey: 'name'}}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{evaluationForms?.map((evaluationForm: IEvaluationForm) => (
 					<EvaluationFormListCard key={evaluationForm._id} evaluationForm={evaluationForm} />
 				))}
