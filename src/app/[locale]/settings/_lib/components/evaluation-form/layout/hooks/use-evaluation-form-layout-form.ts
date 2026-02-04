@@ -32,7 +32,7 @@ export const useEvaluationFormLayoutForm = ({
 		shouldHitApi: isUpdateMode
 	});
 	useEffect(() => {
-		const {name, content, active} = selectedLayout || {};
+		const {name, content, active = false} = selectedLayout || {};
 		methods?.reset({
 			name,
 			content,
@@ -41,7 +41,8 @@ export const useEvaluationFormLayoutForm = ({
 	}, [selectedLayout, methods]);
 	const revalidateEvaluationFormLayoutsRequestsData = async () => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
+			keysToRevalidate: [EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST],
+			revalidate: true
 		});
 	};
 
