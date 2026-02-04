@@ -73,7 +73,7 @@ export const SalaryScaleUnitsList = (): React.ReactElement => {
 						)
 					}
 				>
-					<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+					<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
 						{unitsList?.map((unit: ISalaryScaleUnit) => (
 							<KbListSecondaryCard
 								t={t}
