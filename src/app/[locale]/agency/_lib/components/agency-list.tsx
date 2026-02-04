@@ -40,7 +40,7 @@ const AgencyList = (): React.ReactNode => {
 			contentLoading={<AgencyListLoading />}
 			searchResetConfig={{keysToRevalidate: [AGENCY_APIS.SEARCH()]}}
 		>
-			<SimpleGrid mt="md" cols={{base: 1, sm: 2}} spacing="sm">
+			<SimpleGrid mt="md" cols={{base: 1, sm: 2}}>
 				{agencyDocs.map((agency: IAgency) => (
 					<AgencyListItem key={agency._id} agency={agency} queryString={queryString} />
 				))}
