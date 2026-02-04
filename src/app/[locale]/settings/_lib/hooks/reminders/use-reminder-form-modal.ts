@@ -17,11 +17,9 @@ import {useCallback, useEffect, useState} from 'react';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {REMINDERS_API_LINKS} from '@settings/_lib/constants/api';
+import {useWatch} from 'react-hook-form';
 
-export const useReminderFormModal = ({
-	initialValues,
-	opened
-}: IReminderFormModal): IReminderFormModalReturns => {
+export const useReminderFormModal = ({initialValues, opened}: IReminderFormModal): IReminderFormModalReturns => {
 	const t = useTranslations('reminders');
 	const startFromSchema = getStartFromSchema({t});
 	const repeatSchema = getRepeatSchema({t});
@@ -35,16 +33,11 @@ export const useReminderFormModal = ({
 		url: `${REMINDERS_API_LINKS.REMINDERS_ACTIONS_API}`
 	});
 	const actionSchema = getActionSchema({t, remindersActionList});
-	const inputSchema = [
-		...actionSchema,
-		...startFromSchema,
-		...repeatSchema,
-		...limitSchema
-	];
+	const inputSchema = [...actionSchema, ...startFromSchema, ...repeatSchema, ...limitSchema];
 	const methods = useZodForm<IReminder>({
 		inputSchema
 	});
-	const selectedActionId = methods.watch('action');
+	const selectedActionId = useWatch({control: methods.control, name: 'action'});
 
 	const [selectedAction, setSelectedAction] = useState<IActionData>();
 
@@ -62,11 +55,7 @@ export const useReminderFormModal = ({
 
 	const getRemindersActionsList = useCallback(
 		({actionId}: {actionId: string}) => {
-			setSelectedAction(
-				remindersActionList?.find(
-					(action) => action._id === actionId
-				) || undefined
-			);
+			setSelectedAction(remindersActionList?.find((action) => action._id === actionId) || undefined);
 		},
 		[remindersActionList]
 	);

@@ -5,7 +5,7 @@ import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
 const VisaManagementListLoading = (): React.ReactNode => {
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+		<SimpleGrid cols={{base: 1, lg: 2}}>
 			{[...Array(10)].map((_, index) => (
 				<KbListPrimaryCard key={index}>
 					<Flex direction={{base: 'column', md: 'row'}} gap="sm" justify="space-between">

@@ -65,7 +65,8 @@ export const useEvaluationFormLayoutsActions = (): IUseEvaluationFormActionsRetu
 					? 'evaluation_form_layout_restored_successfully'
 					: 'evaluation_form_layout_deleted_successfully';
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST]
+				keysToRevalidate: [EVALUATION_FORM_API_LINKS.EVALUATION_FORM_LAYOUTS_LIST],
+				revalidate: true
 			});
 			showSuccessToast({
 				message: t(successMessageKey)
