@@ -9,7 +9,7 @@ import {formatDateTime} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 export const IntegrationSettings = (): React.ReactElement => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const locale = useLocale();
 	const {loading, redirectToMicrosoftLogin, revokeMicrosoftAuth, user, websiteSettings} = useIntegrationSettings();
 	const isMicrosoftEnabled = websiteSettings?.microsoft_settings?.enabled;
@@ -23,7 +23,7 @@ export const IntegrationSettings = (): React.ReactElement => {
 		<Stack gap="md">
 			<Box>
 				<Title order={2} fz="sm" my="xs">
-					{t('microsoft_authentication')}
+					{t('mircosot_authentication')}
 				</Title>
 				{microsoftAuth?.at && (
 					<Text size="xs" c="dimmed">

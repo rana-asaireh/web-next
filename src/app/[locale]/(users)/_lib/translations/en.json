@@ -91,7 +91,7 @@
 		"field_must_be_more_than": "{field} must be more than {value}",
 		"updated_successfully": "User updated successfully"
 	},
-	"account_settings": {
+	"user_settings": {
 		"account_settings": "Account Settings",
 		"change_password": "Change Password",
 		"change_profile_picture": "Change Profile Picture",
@@ -102,13 +102,10 @@
 		"privacy_settings": "Privacy Settings",
 		"new_password": "New Password",
 		"confirm_new_password": "Confirm New Password",
-		"passwords_must_match": "Passwords must match",
-		"set_password": "Set Password",
 		"password_changed_successfully": "Password Changed Successfully",
 		"profile_picture_updated_successfully": "Profile picture has been updated successfully!",
 		"profile_picture_removed_successfully": "Profile picture has been removed successfully!",
 		"update": "Update",
-		"remove": "Remove",
 		"current_session": "Current Session",
 		"active": "Active",
 		"expired": "Expired",
@@ -130,22 +127,20 @@
 		"qr_message": "QR code that needs to be scanned through Google Authenticator",
 		"multi_factor_authentication_code": "Authentication Code",
 		"multi_factor_authentication_code_placeholder": "Enter 6-digit code",
-		"verify": "Verify",
 		"save_changes": "Save Changes",
-		"microsoft_authentication": "Microsoft Authentication",
+		"mircosot_authentication": "Microsoft Authentication",
 		"authenticated_at": "Authenticated at",
 		"login": "Login",
 		"account_connected_successfully": "Account connected successfully",
 		"account_disconnected_successfully": "Account disconnected successfully",
 		"error_while_logging_in_to_microsoft": "Error while logging in to Microsoft",
 		"withdraw_consent": "Withdraw Consent",
-		"withdraw_consent_modal_body": "Are you sure you want to withdraw your consent?",
+		"are_you_sure_you_want_to_withdraw": "Are you sure you want to withdraw the consent?",
 		"withdraw_my_consent": "Withdraw my consent",
 		"delete_account": "Delete My Account",
-		"delete_account_modal_body": "Are you sure you want to delete your account?",
-		"delete_account_hint": "If you delete the data, your account will be immediately deactivated.",
+		"are_you_sure_you_want_to_delete_account": "Are you sure you want to delete your account?",
+		"if_you_delete_the_data": "If you delete the data, your account will be immediately deactivated",
 		"enter_your_password_to_confirm": "Enter your password to confirm",
-		"password": "Password",
 		"password_placeholder": "Enter your password",
 		"no_privacy_settings_for_employer": "Privacy settings are only available for jobseekers.",
 		"yes": "Yes",
@@ -173,6 +168,16 @@
 		"about_our_company_ar": "About Our Company (AR)",
 		"visual_information": "Visual Information",
 		"company_logo": "Company Logo",
-		"invalid_url": "Invalid URL"
+		"cover_picture": "Cover Picture",
+		"enter": "Enter",
+		"select": "Select",
+		"email": "Email",
+		"new_password_must_be_different_current_password": "New password must be different from current password"
+	},
+	"validation": {
+		"is_required": "Required Field",
+		"should_be_at_least_characters": "should be at least {value} characters",
+		"should_match": "Should be matched with",
+		"password_strength_validation_new": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character"
 	}
 }

@@ -14,7 +14,8 @@ import {getChangePasswordSchema} from '@users/_lib/utils/account-settings/change
 export const ChangePassword = (): React.ReactNode => {
 	const t = useTranslations();
 	const tAuth = useTranslations('auth');
-	const changePasswordSchema = getChangePasswordSchema({t: tAuth});
+	const tValidation = useTranslations('validation');
+	const changePasswordSchema = getChangePasswordSchema({t: tAuth, tValidation});
 	const methods = useZodForm({
 		inputSchema: changePasswordSchema,
 		validateDependencyFields: true,

@@ -28,31 +28,31 @@ export function getAccountSettingsTabs(
 	return [
 		{
 			value: 'change-password',
-			label: t('account_settings.change_password'),
+			label: t('user_settings.change_password'),
 			showCondition: !!websiteSettings?.login_and_signup_section_visibility,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PASSWORD)
 		},
 		{
 			value: 'change-profile-picture',
-			label: t('account_settings.change_profile_picture'),
+			label: t('user_settings.change_profile_picture'),
 			showCondition: user ? !isSiteEmployer({user}) : false,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PROFILE_PICTURE)
 		},
 		{
 			value: 'change-security-settings',
-			label: t('account_settings.security_settings'),
+			label: t('user_settings.security_settings'),
 			showCondition: !websiteSettings?.enable_multi_factor_authentication_through_email,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_SECURITY_SETTINGS)
 		},
 		{
 			value: 'change-privacy-settings',
-			label: t('account_settings.privacy_settings'),
+			label: t('user_settings.privacy_settings'),
 			showCondition: user ? isJobSeeker({userType: user.type}) : false,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PRIVACY_SETTINGS)
 		},
 		{
 			value: 'integration-settings',
-			label: t('account_settings.integration_settings'),
+			label: t('user_settings.integration_settings'),
 			showCondition:
 				user && websiteSettings
 					? isAdmin({userType: user.type}) && !!websiteSettings?.microsoft_settings?.enabled
@@ -61,13 +61,13 @@ export function getAccountSettingsTabs(
 		},
 		{
 			value: 'update-employer-profile',
-			label: t('account_settings.update_employer_profile'),
+			label: t('user_settings.update_employer_profile'),
 			showCondition: user ? isSiteEmployer({user}) : false,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE)
 		},
 		{
 			value: 'login-activity',
-			label: t('account_settings.login_activity'),
+			label: t('user_settings.login_activity'),
 			showCondition: true,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY)
 		}

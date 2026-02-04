@@ -11,7 +11,7 @@ import {RecaptchaActionEnum} from '@core-adapter/_lib/constant/recaptcha.enum';
 import MfaVerificationModal from '@users/_lib/components/account-settings/mfa-verification-modal';
 
 const ChangeSecuritySettings = (): React.ReactElement => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const {userFullData} = useCurrentUserContext();
 	const {
 		enableMultiFactorAuthentication,
