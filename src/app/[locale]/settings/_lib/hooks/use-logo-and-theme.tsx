@@ -102,12 +102,12 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 					inputSchema={
 						lang.is_default
 							? getLogoAndThemeInputEnSchema({
-								t
-							})
+									t
+								})
 							: getLogoAndThemeInputOtherLanguagesSchema({
-								t,
-								lang: lang.abbreviation
-							})
+									t,
+									lang: lang.abbreviation
+								})
 					}
 					onFileUploadStart={onFileUploadStart}
 					onFileUploadEnd={onFileUploadEnd}

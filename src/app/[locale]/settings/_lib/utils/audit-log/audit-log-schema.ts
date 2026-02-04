@@ -4,6 +4,8 @@ import {InputSchema, IKbTableHead} from '@bloovo/web-core/ui';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
 import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {ADMIN_USERS_APIS} from '@/app/[locale]/(users)/_lib/constants/apis';
+import {IUserGroupAdmin} from '@/app/[locale]/(users)/_lib/models/users-group/users-group.interface';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -16,6 +18,25 @@ export const AUDIT_ACTION_TYPE = {
 
 export const getAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
+		{
+			name: 'created_by',
+			filterConfig: {
+				accordianLabel: 'created_by',
+				isFilterInput: true
+			},
+			SWRConfig,
+			inputType: INPUT_TYPE.DROPDOWN,
+			dropdownConfig: {
+				api: ADMIN_USERS_APIS.GET_USERS,
+				searchTermKey: 'name'
+			},
+			options: ({data}) =>
+				(Array.isArray(data) ? (data as IUserGroupAdmin[]) : []).map((adminUser: IUserGroupAdmin) => ({
+					id: adminUser?._id,
+					value: adminUser?._id,
+					label: adminUser?.full_name
+				}))
+		},
 		{
 			name: 'module',
 			filterConfig: {
