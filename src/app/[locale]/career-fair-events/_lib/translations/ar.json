@@ -6,9 +6,27 @@
     "start_date": "تاريخ البداية",
     "end_date": "تاريخ النهاية",
     "comma": ",",
+    "country": "الدولة",
+    "city": "المدينة",
     "delete_title": "حذف",
     "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
     "restore_title": "استرجاع",
-    "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟"
+    "job_title": "عنوان الوظيفة",
+    "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+    "create_new_event": "إنشاء معرض جديد",
+    "create": "إنشاء معرض",
+    "update": "تعديل المعرض",
+    "inactive": "غير فعال",
+    "active": "فعال",
+    "event_image": "صورة المعرض",
+    "career_fair_events": "معارض الوظائف",
+    "minimum_date_is_date": "الحد الأدنى للتاريخ هو {date}",
+    "field_must_be_less_than": "{field} يجب أن يكون أقل من {value}",
+    "field_must_be_more_than": "{field} يجب أن يكون أكثر من {value}",
+    "select": "اختر",
+    "enter": "أدخل",
+    "status":"الحالة",
+    "updated_successfully":"تم تعديل معرض الوظائف!",
+    "created_successfully": "تم إضافة معرض الوظائف الجديد"
   }
 }

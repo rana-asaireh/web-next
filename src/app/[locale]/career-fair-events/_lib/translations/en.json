@@ -6,9 +6,27 @@
     "start_date": "Start Date",
     "end_date": "End Date",
     "comma": ",",
+    "country": "Country",
+    "city": "City",
     "delete_title": "Delete",
     "delete_content": "Are you sure you want to delete {name}?",
     "restore_title": "Restore",
-    "restore_content": "Are you sure you want to restore {name}?"
+    "job_title": "Job Title",
+    "restore_content": "Are you sure you want to restore {name}?",
+    "create_new_event": "Create New Event",
+    "create": "Create event",
+    "update": "Update event",
+    "inactive": "Inactive",
+    "active": "Active",
+    "event_image": "Event Image",
+    "career_fair_events": "Career Fair Events",
+    "minimum_date_is_date": "Minimum date is {date}",
+    "field_must_be_less_than": "{field} must be less than {value}",
+    "field_must_be_more_than": "{field} must be more than {value}",
+    "select": "Select",
+    "enter": "Enter",
+    "status":"Status",
+    "updated_successfully":"Career fair event updated successfully!",
+    "created_successfully": "New career fair event created successfully!"
   }
 }

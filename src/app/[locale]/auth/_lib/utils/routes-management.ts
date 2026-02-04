@@ -9,6 +9,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
+import {CAREER_FAIR_EVENTS_DYNAMIC_ROUTES} from '@career/_lib/constants/constant';
 
 export const getDefaultRoute = ({
 	type,
@@ -42,9 +43,12 @@ export const findMatchedDynamicRoute = ({route, path}: {route: string; path: str
 
 // Find the first route pattern that matches the current path
 export const getMatchedDynamicRoutesIndex = ({currentPath}: {currentPath: string}): string | undefined => {
-	return [...SETTINGS_DYNAMIC_ROUTES, ...USERS_DYNAMIC_ROUTES, ...JOBS_DYNAMIC_ROUTES].find((route) =>
-		findMatchedDynamicRoute({route, path: currentPath})
-	);
+	return [
+		...SETTINGS_DYNAMIC_ROUTES,
+		...USERS_DYNAMIC_ROUTES,
+		...JOBS_DYNAMIC_ROUTES,
+		...CAREER_FAIR_EVENTS_DYNAMIC_ROUTES
+	].find((route) => findMatchedDynamicRoute({route, path: currentPath}));
 };
 
 /**

@@ -77,6 +77,7 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 	};
 
 	return {
+		careerFairEventsActions,
 		onClickCreateButton,
 		onClickDeleteButton,
 		onClickEditButton,
