@@ -6,7 +6,7 @@ import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IEmployerProfileSection} from '@users/_lib/models/account-settings.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IconUser} from '@tabler/icons-react';
-import {Box} from '@mantine/core';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IEmployerProfileSection[] => {
 	const generalInformationSchema: IEmployerProfileSection = {
@@ -265,6 +265,7 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				name: 'profile_picture',
 				fileInputType: FILE_INPUT_TYPE.DROPZONE,
 				fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+				fileUploadIcon: <IconUser />,
 				columnsSpan: {lg: 6},
 				dropzoneProps: {
 					maxSize: 5,
@@ -275,28 +276,16 @@ export const getUpdateEmployerProfileSchema = ({t}: {t: ITranslateFunction}): IE
 				placeholder: t('drag_and_drop_or_browse'),
 				description: t('file_upload_restrictions'),
 				valuePath: 'profile_picture',
-				fileApiConfig: FILE_API_CONFIG
-			},
+				// fileApiConfig: FILE_API_CONFIG
+				fileApiConfig: FILE_API_CONFIG,
+				variant: 'default'
+			} as InputSchema,
 			{
 				inputType: INPUT_TYPE.FILE_UPLOAD,
-				// label: t('cover_picture'),
-				// label: (
-				// 	<Stack justify="center" align="center" gap="sm">
-				// 		<ThemeIcon size="xl" mb="xs" variant="transparent">
-				// 			<IconUser />
-				// 		</ThemeIcon>
-				// 		{/* <Text c={LAYOUT_COLORS.SUB_HEADING} ta="center" fw="bold" size="sm">
-				// 			{t('cover_picture')}
-				// 		</Text> */}
-				// 	</Stack>
-				// ),,
-				label: (
-					<Box>
-						<IconUser />{' '}
-					</Box>
-				),
+				label: t('cover_picture'),
+
 				fileInputType: FILE_INPUT_TYPE.DROPZONE,
-				// fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
+				fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 				columnsSpan: {lg: 6},
 				name: 'cover_picture',
 				placeholder: t('drag_and_drop_or_browse'),
