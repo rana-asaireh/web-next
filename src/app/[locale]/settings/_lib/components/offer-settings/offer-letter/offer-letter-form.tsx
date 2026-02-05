@@ -53,7 +53,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		useDisclosure(false);
 
 	useEffect(() => {
-		if (selectedDoc && id && salaryScaleData) {
+		if (selectedDoc && id) {
 			// Build salary_scale_units object: {L1: "id1", L2: "id2", L3: "id3"}
 			const salaryScaleUnitsObj: Record<string, string> = {};
 			selectedDoc.salary_scale_units?.forEach((unit) => {
@@ -69,7 +69,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		}
 
 		return () => methods.reset({});
-	}, [selectedDoc, id, salaryScaleData]);
+	}, [selectedDoc, id]);
 
 	return (
 		<>
