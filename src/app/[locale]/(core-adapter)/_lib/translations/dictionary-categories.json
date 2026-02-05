@@ -890,6 +890,16 @@
 					"name": "Org Structure Settings"
 				}
 			}
-      }
+      },{
+			"key": "validation",
+			"translations": {
+				"AR": {
+					"name": "المصادقة"
+				},
+				"EN": {
+					"name": "Validation"
+				}
+			}
+		}
 	]
 }
