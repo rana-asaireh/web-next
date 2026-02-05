@@ -791,6 +791,17 @@
 					"name": "Survey Builder"
 				}
 			}
+		},
+		{
+			"key": "validation",
+			"translations": {
+				"AR": {
+					"name": "المصادقة"
+				},
+				"EN": {
+					"name": "Validation"
+				}
+			}
 		}
 	]
 }
