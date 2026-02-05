@@ -13,6 +13,7 @@ import LoginActivityItem from '@users/_lib/components/account-settings/login-act
 
 const LoginActivity = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
+	const tOthers = useTranslations('others');
 	const searchParams = useSearchParams();
 	const [logoutModalOpened, setLogoutModalOpened] = useState(false);
 	const [logoutAllModalOpened, setLogoutAllModalOpened] = useState(false);
@@ -85,7 +86,7 @@ const LoginActivity = (): React.ReactElement => {
 					title: t('logout_modal_title'),
 					size: 'md',
 					type: 'danger' as TypeModal,
-					closeLabel: t('cancel'),
+					closeLabel: tOthers('cancel'),
 					submitLabel: t('logout')
 				}}
 				opened={logoutModalOpened}
@@ -106,7 +107,7 @@ const LoginActivity = (): React.ReactElement => {
 					title: t('logout_all_modal_title'),
 					size: 'md',
 					type: 'danger' as TypeModal,
-					closeLabel: t('cancel'),
+					closeLabel: tOthers('cancel'),
 					submitLabel: t('logout')
 				}}
 				opened={logoutAllModalOpened}

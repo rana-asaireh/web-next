@@ -10,11 +10,12 @@ import {AccountSettingsTabs} from '@users/_lib/components/account-settings/accou
 import {Stack, Box, Title, Divider, Paper} from '@mantine/core';
 
 const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
-	const t = useTranslations('side_navigation');
+	const tSideNav = useTranslations('side_navigation');
+	const tUserSettings = useTranslations('user_settings');
 	const {userFullData: user} = useCurrentUserContext();
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const settingsSideMenuLinks = getSettingsSideMenuLinks({
-		t,
+		t: tSideNav,
 		user,
 		websiteSettings
 	});
@@ -32,7 +33,7 @@ const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) =
 					<Stack gap="sm" style={{flex: 1}}>
 						<Stack px="md" pt="md">
 							<Title order={2} fz="md" fw="bolder" mb="xs">
-								{t('account_settings')}
+								{tUserSettings('user_settings')}
 							</Title>
 						</Stack>
 						<Divider my="xs" />

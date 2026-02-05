@@ -20,8 +20,10 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	loading,
 	isDisable = false
 }) => {
-	const t = useTranslations('user_settings');
-	const mfaVerificationSchema = getMfaVerificationSchema({t});
+	const tLogin = useTranslations('login');
+	const tOthers = useTranslations('others');
+	const tUserSettings = useTranslations('user_settings');
+	const mfaVerificationSchema = getMfaVerificationSchema({t: tUserSettings});
 	const methods = useZodForm({
 		inputSchema: mfaVerificationSchema,
 		defaultValues: {
@@ -48,11 +50,11 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	return (
 		<KbModal
 			modalSchema={{
-				title: t('mfa_header'),
+				title: tLogin('mfa_header'),
 				size: 'md',
 				type: (isDisable ? 'danger' : 'info') as TypeModal,
-				closeLabel: t('cancel'),
-				submitLabel: t('save_changes')
+				closeLabel: tOthers('cancel'),
+				submitLabel: tOthers('save_changes')
 			}}
 			opened={opened}
 			setOpened={setOpened}
@@ -67,15 +69,15 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 						{qrCode ? (
 							<>
 								<Text size="sm" c="dimmed">
-									{t('scan_qr_code_v1')}
+									{tLogin('scan_qr_code_v1')}
 								</Text>
 								<Flex justify="center">
-									<Image src={qrCode} alt={t('qr_message')} w={200} h={200} />
+									<Image src={qrCode} alt={tLogin('qr_message')} w={200} h={200} />
 								</Flex>
 							</>
 						) : (
 							<Text size="sm" c="dimmed">
-								{t('enter_code_v1')}
+								{tLogin('enter_code_v1')}
 							</Text>
 						)}
 						<Box>

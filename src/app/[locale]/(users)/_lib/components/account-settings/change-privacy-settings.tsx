@@ -10,7 +10,7 @@ import PasswordVerificationModal from '@users/_lib/components/account-settings/p
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 
 export const ChangePrivacySettings = (): React.ReactNode => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('job_seeker');
 	const {loading, withdrawConsent, deleteAccount, user} = useChangePrivacySettings();
 	const [withdrawConsentModalOpened, setWithdrawConsentModalOpened] = useState(false);
 	const [deleteAccountModalOpened, setDeleteAccountModalOpened] = useState(false);
@@ -30,14 +30,6 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 	const handleDeleteAccountSubmit = async (password: string) => {
 		await deleteAccount(password);
 	};
-	// Privacy settings are only for jobseekers in legacy code
-	if (!isJobseeker) {
-		return (
-			<Text size="sm" c="dimmed">
-				{t('no_privacy_settings_for_employer')}
-			</Text>
-		);
-	}
 
 	return (
 		<Stack gap="xl">

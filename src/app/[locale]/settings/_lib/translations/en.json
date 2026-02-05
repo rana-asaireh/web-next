@@ -1517,5 +1517,9 @@
 		"field_required": "Required Field",
 		"question_number":"Question {number}",
 		"comment":"Comment"
+	},
+	"technical_settings": {
+		"security_settings_v1": "Security Settings",
+		"privacy_settings": "Privacy Settings"
 	}
 }

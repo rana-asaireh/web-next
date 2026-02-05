@@ -11,6 +11,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {getFirstVisibleAccountSettingsPath} from '@users/_lib/utils/account-settings/get-account-settings-tab';
 
 /**
@@ -200,7 +201,7 @@ export const getMainHeaderUserMenuItems = ({
 								router.push(firstVisibleAccountSettingsPath);
 							} else {
 								handleRouting({
-									targetUrl: ACCOUNT_SETTINGS_ROUTES.ACCOUNT_SETTINGS,
+									targetUrl: ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY,
 									router,
 									withLocale: false
 								});
@@ -233,7 +234,3 @@ export const handleMenuItemClick = (action?: () => void, onClose?: () => void): 
 		onClose();
 	}
 };
-
-function broadcast(_event: string, _payload: {userId: string}): void {
-	// no-op placeholder to keep existing API shape without causing runtime errors
-}

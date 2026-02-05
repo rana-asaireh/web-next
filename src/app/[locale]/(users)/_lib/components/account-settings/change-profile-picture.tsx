@@ -15,7 +15,7 @@ import {FieldValues} from 'react-hook-form';
 // import {getChangeProfilePictureSchema} from '@users/_lib/utils/account-settings/change-profile-picture-schema';
 
 const ChangeProfilePicture = (): ReactNode => {
-	const t = useTranslations('user_settings');
+	const t = useTranslations();
 	const {userFullData} = useCurrentUserContext();
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {

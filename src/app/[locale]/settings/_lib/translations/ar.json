@@ -1523,5 +1523,9 @@
 		"field_required":"حقل إجباري",
 		"question_number":"السؤال {number}",
 		"comment": "تعليقات"
+	},
+	"technical_settings": {
+		"security_settings_v1": "إعدادات الأمان",
+		"privacy_settings": "إعدادات الخصوصية"
 	}
 }

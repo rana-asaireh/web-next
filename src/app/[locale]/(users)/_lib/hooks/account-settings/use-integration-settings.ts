@@ -17,7 +17,7 @@ export const useIntegrationSettings = (): {
 	user: IUserFullData | undefined;
 	websiteSettings: ReturnType<typeof useWebsiteSettings>['settings'];
 } => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const searchParams = useSearchParams();
 	const router = useRouter();
 	const {settings: websiteSettings} = useWebsiteSettings();
