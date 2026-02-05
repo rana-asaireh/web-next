@@ -22,7 +22,7 @@ export const AdminUserBaseFieldsForm = ({
 					>
 						{schema.name === 'convert_internal_candidate' ? (
 							<Box pos="relative">
-								<Flex justify="flex-start" pos="absolute" top={10} style={{insetInlineEnd: '10px'}}>
+								<Flex pos="absolute" top={10} style={{insetInlineEnd: '10px'}}>
 									<KbInputsRenderer inputSchema={schema} />
 								</Flex>
 							</Box>
