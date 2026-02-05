@@ -100,9 +100,11 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 								</ScrollArea>
 							</Flex>
 							<Divider />
-							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								<DependentDropdownsLevels dependentDropdownsData={salaryScaleData || []} />
-							</SimpleGrid>
+							{salaryScaleData && salaryScaleData?.length > 0 && (
+								<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
+									<DependentDropdownsLevels dependentDropdownsData={salaryScaleData || []} />
+								</SimpleGrid>
+							)}
 							<KbInputsRenderer inputSchema={mainSchema[1]} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">

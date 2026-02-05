@@ -97,7 +97,6 @@ export const OfferCard = ({
 								color={LAYOUT_COLORS.HEADING}
 								icon={IconEye}
 								onClick={openPreviewModalContent}
-								tooltipTitle="View"
 							/>
 						}
 					/>
