@@ -25,10 +25,13 @@
     "field_must_be_more_than": "{field} must be more than {value}",
     "select": "Select",
     "enter": "Enter",
-    "status":"Status",
-    "updated_successfully":"Career fair event updated successfully!",
+    "status": "Status",
+    "updated_successfully": "Career fair event updated successfully!",
     "created_successfully": "New career fair event created successfully!",
-    "copy_url_title": "Copy URL",
-    "registration_link_label": "Registration link"
+    "copy_url": "Copy URL",
+    "registration_link_label": "Registration link",
+    "qr_code": "QR Code",
+    "download_qr_code": "Download QR Code",
+    "generate_qr_failed": "Generating QR code failed"
   }
 }

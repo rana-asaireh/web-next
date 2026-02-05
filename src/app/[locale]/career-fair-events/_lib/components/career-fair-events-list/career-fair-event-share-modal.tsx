@@ -24,7 +24,7 @@ const CareerFairEventShareModal = ({
 			onCloseModal={onClose}
 			allowedUserTypes={[]}
 			modalSchema={{
-				title: t('copy_url_title'),
+				title: t('copy_url'),
 				type: 'info',
 				closeIcon: true
 			}}
@@ -40,7 +40,7 @@ const CareerFairEventShareModal = ({
 					colorLabel={'#fff'}
 					bg={'var(--mantine-primary-color-filled)'}
 					align={'center'}
-					label={t('copy_url_title')}
+					label={t('copy_url')}
 					variable={shareUrl}
 				/>
 			</Grid>

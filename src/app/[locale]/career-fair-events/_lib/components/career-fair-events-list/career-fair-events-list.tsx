@@ -12,11 +12,14 @@ import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
 import useCareerFairEventShareModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-share-modal';
 import CareerFairEventShareModal from '@career/_lib/components/career-fair-events-list/career-fair-event-share-modal';
+import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-qr-modal';
+import CareerFairEventQrModal from './career-fair-event-qr-modal';
 
 const CareerFairEventsList = (): ReactNode => {
 	const {careerFairEventsList, isLoading, error} = useCareerFairEventsListFetch();
 	const {onClickCreateButton} = useCareerFairEventActions();
 	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
+	const {opened: isQrModalOpened, qrUrl, openQrModal, closeQrModal} = useCareerFairEventQrModal();
 
 	return (
 		<KbPrimaryListLayout
@@ -42,11 +45,13 @@ const CareerFairEventsList = (): ReactNode => {
 							key={careerFairEvent._id}
 							careerFairEvent={careerFairEvent}
 							onShareLinkClick={openShareModal}
+							onQrCodeClick={openQrModal}
 						/>
 					))}
 				</SimpleGrid>
 			)}
 			<CareerFairEventShareModal opened={isShareModalOpened} shareUrl={shareUrl} onClose={closeShareModal} />
+			<CareerFairEventQrModal opened={isQrModalOpened} qrUrl={qrUrl} onClose={closeQrModal} />
 		</KbPrimaryListLayout>
 	);
 };

@@ -60,3 +60,18 @@ export interface IUseCareerFairEventShareModal {
 	openShareModal: (event: ICareerFairEvent) => void;
 	closeShareModal: () => void;
 }
+
+export interface ICareerFairEventsCard {
+	careerFairEvent: ICareerFairEvent;
+	onShareLinkClick: (event: ICareerFairEvent) => void;
+	onQrCodeClick: (event: ICareerFairEvent) => void;
+}
+
+export type ICareerFairEventsCardExtraActions = ICareerFairEventsCard;
+
+export interface IUseCareerFairEventQrModal {
+	opened: boolean;
+	qrUrl: string;
+	openQrModal: (event: ICareerFairEvent) => void;
+	closeQrModal: () => void;
+}

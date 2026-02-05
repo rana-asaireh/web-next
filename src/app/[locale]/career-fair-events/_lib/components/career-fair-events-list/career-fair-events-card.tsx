@@ -1,6 +1,6 @@
 import React from 'react';
 import {IconSchool} from '@tabler/icons-react';
-import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
+import {ICareerFairEventsCard} from '@career/_lib/models/career-fair-events.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {ThemeIcon, Box, Flex, Text, Group} from '@mantine/core';
@@ -11,15 +11,11 @@ import useCareerFairEventCard from '@career/_lib/hooks/career-fair-events-list/u
 import {useTranslations} from 'next-intl';
 import CareerFairEventsCardExtraActions from './career-fair-events-card-actions';
 
-type CareerFairEventsCardProps = {
-	careerFairEvent: ICareerFairEvent;
-	onShareLinkClick: (event: ICareerFairEvent) => void;
-};
-
 export const CareerFairEventsCard = ({
 	careerFairEvent,
-	onShareLinkClick
-}: CareerFairEventsCardProps): React.ReactElement => {
+	onShareLinkClick,
+	onQrCodeClick
+}: ICareerFairEventsCard): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 	const {deleted, job_title} = careerFairEvent;
 	const {imageSrc, careerFairEventCardSchema, requiredPermissions} = useCareerFairEventCard({careerFairEvent});
@@ -98,6 +94,7 @@ export const CareerFairEventsCard = ({
 							<CareerFairEventsCardExtraActions
 								careerFairEvent={careerFairEvent}
 								onShareLinkClick={onShareLinkClick}
+								onQrCodeClick={onQrCodeClick}
 							/>
 						}
 					/>

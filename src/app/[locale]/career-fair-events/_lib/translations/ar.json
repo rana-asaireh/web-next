@@ -25,10 +25,13 @@
     "field_must_be_more_than": "{field} يجب أن يكون أكثر من {value}",
     "select": "اختر",
     "enter": "أدخل",
-    "status":"الحالة",
-    "updated_successfully":"تم تعديل معرض الوظائف!",
+    "status": "الحالة",
+    "updated_successfully": "تم تعديل معرض الوظائف!",
     "created_successfully": "تم إضافة معرض الوظائف الجديد",
-    "copy_url_title": "نسخ الرابط",
-    "registration_link_label": "رابط التسجيل"
+    "copy_url": "نسخ الرابط",
+    "registration_link_label": "رابط التسجيل",
+    "qr_code": "رمز الاستجابة السريعة",
+    "download_qr_code": "تحميل رمز الاستجابة السريع",
+    "generate_qr_failed": "فشل إنشاء رمز الاستجابة السريعة"
   }
 }
