@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
@@ -36,17 +36,25 @@ export const useCareerFairEventForm = ({
 	const firstColSchema = CareerFairEventFormFirstColSchema({t, baseDate});
 	const secondColSchema = CareerFairEventFormSecondColSchema({t});
 	const allCareerFairEventFormSchema = [...firstColSchema, ...secondColSchema];
-	const defaultFormValues = careerFairEventData
-		? {
-				...careerFairEventData,
-				active: mapActiveBooleanToFormValue(careerFairEventData.active)
-			}
-		: {};
+
+	const defaultFormValues = useMemo(() => {
+		return careerFairEventData
+			? {
+					...careerFairEventData,
+					active: mapActiveBooleanToFormValue(careerFairEventData.active)
+				}
+			: {};
+	}, [careerFairEventData]); // Only re-calculates if data changes
 	const methods = useZodForm<ICareerFairEvent>({
 		inputSchema: allCareerFairEventFormSchema,
-		defaultValues: defaultFormValues,
 		validateDependencyFields: true
 	});
+
+	useEffect(() => {
+		if (careerFairEventData) {
+			methods.reset(defaultFormValues);
+		}
+	}, [careerFairEventData]);
 
 	const handleSubmit = async ({formValues}: {formValues: ICareerFairEvent}) => {
 		resetErrors();

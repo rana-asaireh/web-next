@@ -75,12 +75,20 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 			router
 		});
 	};
+	const onClickViewDetailsButton = ({id}: {id: string}) => {
+		handleRouting({
+			withLocale: false,
+			targetUrl: CAREER_FAIR_EVENTS_ROUTES.DETAILS.replace('[id]', id),
+			router
+		});
+	};
 
 	return {
 		careerFairEventsActions,
 		onClickCreateButton,
 		onClickDeleteButton,
 		onClickEditButton,
+		onClickViewDetailsButton,
 		isLoading
 	};
 };

@@ -27,6 +27,8 @@
     "enter": "أدخل",
     "status":"الحالة",
     "updated_successfully":"تم تعديل معرض الوظائف!",
-    "created_successfully": "تم إضافة معرض الوظائف الجديد"
+    "created_successfully": "تم إضافة معرض الوظائف الجديد",
+    "copy_url_title": "نسخ الرابط",
+    "registration_link_label": "رابط التسجيل"
   }
 }

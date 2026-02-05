@@ -10,10 +10,13 @@ import CareerFairEventsListLoading from '@career/_lib/components/career-fair-eve
 import {CareerFairEventsCard} from '@career/_lib/components/career-fair-events-list/career-fair-events-card';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
+import useCareerFairEventShareModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-share-modal';
+import CareerFairEventShareModal from '@career/_lib/components/career-fair-events-list/career-fair-event-share-modal';
 
 const CareerFairEventsList = (): ReactNode => {
 	const {careerFairEventsList, isLoading, error} = useCareerFairEventsListFetch();
 	const {onClickCreateButton} = useCareerFairEventActions();
+	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
 
 	return (
 		<KbPrimaryListLayout
@@ -35,10 +38,15 @@ const CareerFairEventsList = (): ReactNode => {
 			{!!careerFairEventsList?.docs?.length && (
 				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
 					{careerFairEventsList.docs.map((careerFairEvent: ICareerFairEvent) => (
-						<CareerFairEventsCard key={careerFairEvent._id} careerFairEvent={careerFairEvent} />
+						<CareerFairEventsCard
+							key={careerFairEvent._id}
+							careerFairEvent={careerFairEvent}
+							onShareLinkClick={openShareModal}
+						/>
 					))}
 				</SimpleGrid>
 			)}
+			<CareerFairEventShareModal opened={isShareModalOpened} shareUrl={shareUrl} onClose={closeShareModal} />
 		</KbPrimaryListLayout>
 	);
 };

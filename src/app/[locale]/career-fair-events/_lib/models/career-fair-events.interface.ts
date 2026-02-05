@@ -41,6 +41,7 @@ export interface IUseCareerFairEventsActions {
 	careerFairEventsActions: ({id}: {id?: string}) => FormActionHandlers;
 	onClickCreateButton: () => void;
 	onClickEditButton: (args: {item: IKbListCardItem}) => void;
+	onClickViewDetailsButton: ({id}: {id: string}) => void;
 	onClickDeleteButton: (args: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	isLoading: boolean;
 }
@@ -51,4 +52,11 @@ export interface IUseCareerFairEventsFormReturn {
 	methods: UseFormReturn<ICareerFairEvent>;
 	firstColSchema: InputSchema[];
 	secondColSchema: InputSchema[];
+}
+
+export interface IUseCareerFairEventShareModal {
+	opened: boolean;
+	shareUrl: string;
+	openShareModal: (event: ICareerFairEvent) => void;
+	closeShareModal: () => void;
 }

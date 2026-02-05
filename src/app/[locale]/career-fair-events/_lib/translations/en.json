@@ -27,6 +27,8 @@
     "enter": "Enter",
     "status":"Status",
     "updated_successfully":"Career fair event updated successfully!",
-    "created_successfully": "New career fair event created successfully!"
+    "created_successfully": "New career fair event created successfully!",
+    "copy_url_title": "Copy URL",
+    "registration_link_label": "Registration link"
   }
 }

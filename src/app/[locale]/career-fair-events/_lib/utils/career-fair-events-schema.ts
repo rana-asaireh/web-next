@@ -6,7 +6,8 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import dayjs from 'dayjs';
-import {MIME_TYPES} from '@mantine/dropzone';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 
 export const CareerFairEventCardSchema = ({
 	t,
@@ -178,12 +179,13 @@ export const CareerFairEventFormSecondColSchema = ({t}: {t: ITranslateFunction})
 			inputType: INPUT_TYPE.FILE_UPLOAD,
 			label: t('event_image'),
 			name: 'image',
+			fileApiConfig: FILE_API_CONFIG,
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 			dropzoneProps: {
 				maxSize: 5
 			},
-			accept: [MIME_TYPES.jpeg, MIME_TYPES.png, MIME_TYPES.webp, MIME_TYPES.avif],
+			accept: IMAGE_MIME_TYPES,
 			multiple: false
 		},
 		{

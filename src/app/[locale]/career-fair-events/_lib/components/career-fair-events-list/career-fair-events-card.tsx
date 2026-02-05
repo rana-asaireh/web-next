@@ -11,7 +11,15 @@ import useCareerFairEventCard from '@career/_lib/hooks/career-fair-events-list/u
 import {useTranslations} from 'next-intl';
 import CareerFairEventsCardExtraActions from './career-fair-events-card-actions';
 
-export const CareerFairEventsCard = ({careerFairEvent}: {careerFairEvent: ICareerFairEvent}): React.ReactElement => {
+type CareerFairEventsCardProps = {
+	careerFairEvent: ICareerFairEvent;
+	onShareLinkClick: (event: ICareerFairEvent) => void;
+};
+
+export const CareerFairEventsCard = ({
+	careerFairEvent,
+	onShareLinkClick
+}: CareerFairEventsCardProps): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 	const {deleted, job_title} = careerFairEvent;
 	const {imageSrc, careerFairEventCardSchema, requiredPermissions} = useCareerFairEventCard({careerFairEvent});
@@ -86,7 +94,12 @@ export const CareerFairEventsCard = ({careerFairEvent}: {careerFairEvent: ICaree
 						}}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
-						extraActions={<CareerFairEventsCardExtraActions />}
+						extraActions={
+							<CareerFairEventsCardExtraActions
+								careerFairEvent={careerFairEvent}
+								onShareLinkClick={onShareLinkClick}
+							/>
+						}
 					/>
 				</Flex>
 			</Flex>
