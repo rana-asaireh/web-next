@@ -100,7 +100,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 								</ScrollArea>
 							</Flex>
 							<Divider />
-							{salaryScaleData && salaryScaleData?.length > 0 && (
+							{!!salaryScaleData?.length && (
 								<SimpleGrid cols={{base: 1, md: 2}}>
 									<DependentDropdownsLevels dependentDropdownsData={salaryScaleData} />
 								</SimpleGrid>
