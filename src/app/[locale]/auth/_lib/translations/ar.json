@@ -34,7 +34,7 @@
 		"confirm_new_password": "تأكيد كلمة المرور الجديدة",
 		"passwords_must_match": "يجب أن تتطابق كلمات المرور",
 		"set_password": "تعيين كلمة المرور",
-		"current_password": "كلمة المرور الحالية",
+		"current_password_v1": "كلمة المرور الحالية",
 		"enter": "أدخل",
 		"new_password_must_be_different_current_password": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية"
 

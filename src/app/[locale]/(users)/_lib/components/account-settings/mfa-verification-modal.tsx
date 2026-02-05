@@ -20,7 +20,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	loading,
 	isDisable = false
 }) => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const mfaVerificationSchema = getMfaVerificationSchema({t});
 	const methods = useZodForm({
 		inputSchema: mfaVerificationSchema,

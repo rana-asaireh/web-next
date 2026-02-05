@@ -74,7 +74,7 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				opened={withdrawConsentModalOpened}
 				setOpened={setWithdrawConsentModalOpened}
 				title={t('withdraw_consent')}
-				body={t('withdraw_consent_modal_body')}
+				body={t('are_you_sure_you_want_to_withdraw')}
 				onSubmit={handleWithdrawConsentSubmit}
 				loading={loading}
 				type="danger"
@@ -83,8 +83,8 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				opened={deleteAccountModalOpened}
 				setOpened={setDeleteAccountModalOpened}
 				title={t('delete_account')}
-				body={t('delete_account_modal_body')}
-				hint={t('delete_account_hint')}
+				body={t('are_you_sure_you_want_to_delete_account')}
+				hint={t('if_you_delete_the_data')}
 				onSubmit={handleDeleteAccountSubmit}
 				loading={loading}
 				type="danger"

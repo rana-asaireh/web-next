@@ -21,7 +21,7 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	loading,
 	type = 'info'
 }) => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const passwordVerificationSchema = getPasswordVerificationSchema({t});
 	const methods = useZodForm({
 		inputSchema: passwordVerificationSchema,

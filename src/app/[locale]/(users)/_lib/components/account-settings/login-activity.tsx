@@ -12,7 +12,7 @@ import {useLoginActivity} from '@users/_lib/hooks/account-settings/use-login-act
 import LoginActivityItem from '@users/_lib/components/account-settings/login-activity-item';
 
 const LoginActivity = (): React.ReactElement => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const searchParams = useSearchParams();
 	const [logoutModalOpened, setLogoutModalOpened] = useState(false);
 	const [logoutAllModalOpened, setLogoutAllModalOpened] = useState(false);

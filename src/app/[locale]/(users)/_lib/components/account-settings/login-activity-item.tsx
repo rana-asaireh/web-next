@@ -10,7 +10,7 @@ import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, showBorder = true, onLogout}) => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('user_settings');
 	const locale = useLocale();
 	const isActiveSession = session?.status === 'active';
 	const isCurrentSession = session?.is_current;
