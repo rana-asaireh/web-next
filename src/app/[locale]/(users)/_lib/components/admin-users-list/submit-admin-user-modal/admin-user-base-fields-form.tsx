@@ -1,4 +1,4 @@
-import {Box, Flex, Grid, Text, useDirection} from '@mantine/core';
+import {Box, Flex, Grid, Text} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Fragment, ReactNode} from 'react';
 import {useWatch} from 'react-hook-form';
@@ -11,7 +11,6 @@ export const AdminUserBaseFieldsForm = ({
 }: IAdminUserBaseFieldsFormProps): ReactNode => {
 	const selectedRoles = useWatch({name: 'roles'});
 	const isHiringManager = isHiringManagerSelected(selectedRoles);
-	const {dir} = useDirection();
 
 	return (
 		<>
@@ -23,12 +22,7 @@ export const AdminUserBaseFieldsForm = ({
 					>
 						{schema.name === 'convert_internal_candidate' ? (
 							<Box pos="relative">
-								<Flex
-									justify="flex-start"
-									pos="absolute"
-									top={10}
-									{...(dir === 'ltr' ? {right: 10} : {left: 10})}
-								>
+								<Flex justify="flex-start" pos="absolute" top={10} style={{insetInlineEnd: '10px'}}>
 									<KbInputsRenderer inputSchema={schema} />
 								</Flex>
 							</Box>

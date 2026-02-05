@@ -170,9 +170,8 @@ export const getAdminUserModalBaseSchema = ({
 					{
 						inputType: INPUT_TYPE.SWITCH,
 						name: 'convert_internal_candidate',
-						label: t('convert_to_admin'),
-						size: 'sm'
-					} as InputSchema
+						label: t('convert_to_admin')
+					}
 				]
 			: []),
 		{
