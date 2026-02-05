@@ -39,7 +39,8 @@ export const useChangePasswordForm = ({
 				}
 			});
 			showSuccessToast({
-				title: t('account_settings.password_changed_successfully'),
+				// Match master-web: job_seeker.password_changed_successfully
+				title: t('job_seeker.password_changed_successfully'),
 				message: '',
 				t
 			});

@@ -22,6 +22,7 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	type = 'info'
 }) => {
 	const t = useTranslations('user_settings');
+	const tOthers = useTranslations('others');
 	const passwordVerificationSchema = getPasswordVerificationSchema({t});
 	const methods = useZodForm({
 		inputSchema: passwordVerificationSchema,
@@ -52,8 +53,8 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 				title: title,
 				size: 'md',
 				type: type,
-				closeLabel: t('no'),
-				submitLabel: t('yes')
+				closeLabel: tOthers('no'),
+				submitLabel: tOthers('yes')
 			}}
 			opened={opened}
 			setOpened={setOpened}

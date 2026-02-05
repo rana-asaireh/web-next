@@ -179,18 +179,18 @@ export const getVisaBasicInfoSchema = ({
 		label: t('issue_date'),
 		value: visaItem.visa_issue_date
 			? formatDate({
-				dateString: visaItem.visa_issue_date,
-				locale
-			})
+					dateString: visaItem.visa_issue_date,
+					locale
+				})
 			: '-'
 	},
 	{
 		label: t('end_date'),
 		value: visaItem.visa_end_date
 			? formatDate({
-				dateString: visaItem.visa_end_date,
-				locale
-			})
+					dateString: visaItem.visa_end_date,
+					locale
+				})
 			: '-'
 	}
 ];
@@ -224,14 +224,14 @@ export const getVisaDetailsSchema = ({
 			value:
 				allowed_nationality && allowed_nationality.length > 0
 					? allowed_nationality
-						?.map((nat) =>
-							getFieldTranslation({
-								field: nat,
-								locale,
-								translationKey: 'job_post'
-							})
-						)
-						.join(', ')
+							?.map((nat) =>
+								getFieldTranslation({
+									field: nat,
+									locale,
+									translationKey: 'job_post'
+								})
+							)
+							.join(', ')
 					: '-'
 		}
 	];
@@ -240,18 +240,18 @@ export const getVisaDetailsSchema = ({
 			label: t('issue_date'),
 			value: visa_issue_date
 				? formatDate({
-					dateString: visa_issue_date,
-					locale
-				})
+						dateString: visa_issue_date,
+						locale
+					})
 				: '-'
 		},
 		{
 			label: t('end_date'),
 			value: visa_end_date
 				? formatDate({
-					dateString: visa_end_date,
-					locale
-				})
+						dateString: visa_end_date,
+						locale
+					})
 				: '-'
 		},
 		{

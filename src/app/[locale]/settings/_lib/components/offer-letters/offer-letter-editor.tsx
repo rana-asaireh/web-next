@@ -4,11 +4,7 @@ import {ReactNode} from 'react';
 import {getOfferLetterEditorSchema} from '@settings/_lib/utils/offer-letter-schema';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 
-const OfferLetterEditor = ({
-	isFixed = false
-}: {
-	isFixed?: boolean;
-}): ReactNode => {
+const OfferLetterEditor = ({isFixed = false}: {isFixed?: boolean}): ReactNode => {
 	const t = useTranslations('offer_letters');
 	const offerLetterEditorSchema = getOfferLetterEditorSchema({
 		t,

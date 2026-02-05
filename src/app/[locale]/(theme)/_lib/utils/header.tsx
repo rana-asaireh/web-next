@@ -1,4 +1,4 @@
-import {IconCaretDown, IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
+import {IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
 import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
@@ -11,6 +11,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {getFirstVisibleAccountSettingsPath} from '@users/_lib/utils/account-settings/get-account-settings-tab';
 
 /**
@@ -25,25 +26,18 @@ const filterDelegationUsers = (delegationUsersList: IAdminUserData['delegated_us
 
 export const getHeaderLanguageSelectorSchema = ({
 	t,
-	openedMenu,
-	currentLang
+	targetLang
 }: {
 	t: ITranslateFunction;
-	openedMenu: boolean;
-	currentLang: {name: string};
+	targetLang: {name: string};
 }): IKbButton => {
-	const color = openedMenu ? 'primary' : 'misc.2';
-	const variant = openedMenu ? 'filled' : 'outline';
-	const iconColor = openedMenu ? 'white' : 'misc.6';
-
 	return {
-		variant,
-		color,
+		variant: 'outline',
+		color: 'misc.2',
 		size: 'md',
-		rightSection: <IconCaretDown size="8" fill={iconColor} color={iconColor} />,
 		children: (
-			<Text pe="xs" c={iconColor}>
-				{t(currentLang?.name)}
+			<Text fw="500" c="misc.6">
+				{t(targetLang?.name)}
 			</Text>
 		)
 	};
@@ -124,6 +118,7 @@ export const getMainHeaderUserMenuItems = ({
 						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
 						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick: () => {
+							broadcast('user-type-change');
 							switchUser();
 						}
 					}
@@ -141,7 +136,11 @@ export const getMainHeaderUserMenuItems = ({
 										{
 											key: 'mainAccount',
 											label: t('back_to_my_account'),
-											onClick: () => delegateUser({}),
+
+											onClick: () => {
+												broadcast('delegation-change', {userId});
+												delegateUser({});
+											},
 											highlighted: true
 										}
 									]
@@ -149,10 +148,7 @@ export const getMainHeaderUserMenuItems = ({
 							...(delegationUsers?.map(({user: {_id, full_name}}) => ({
 								key: _id,
 								label: full_name,
-								onClick: () => {
-									broadcast('delegation-change', {userId});
-									delegateUser({});
-								}
+								onClick: () => delegateUser({userId: _id})
 							})) ?? [])
 						]
 					}
@@ -200,7 +196,7 @@ export const getMainHeaderUserMenuItems = ({
 								router.push(firstVisibleAccountSettingsPath);
 							} else {
 								handleRouting({
-									targetUrl: ACCOUNT_SETTINGS_ROUTES.ACCOUNT_SETTINGS,
+									targetUrl: ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY,
 									router,
 									withLocale: false
 								});
@@ -233,7 +229,3 @@ export const handleMenuItemClick = (action?: () => void, onClose?: () => void): 
 		onClose();
 	}
 };
-
-function broadcast(_event: string, _payload: {userId: string}): void {
-	// no-op placeholder to keep existing API shape without causing runtime errors
-}

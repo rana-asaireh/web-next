@@ -28,7 +28,7 @@ export function getAccountSettingsTabs(
 	return [
 		{
 			value: 'change-password',
-			label: t('user_settings.change_password'),
+			label: t('user_settings.change_password_v1'),
 			showCondition: !!websiteSettings?.login_and_signup_section_visibility,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PASSWORD)
 		},
@@ -40,13 +40,13 @@ export function getAccountSettingsTabs(
 		},
 		{
 			value: 'change-security-settings',
-			label: t('user_settings.security_settings'),
+			label: t('technical_settings.security_settings_v1'),
 			showCondition: !websiteSettings?.enable_multi_factor_authentication_through_email,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_SECURITY_SETTINGS)
 		},
 		{
 			value: 'change-privacy-settings',
-			label: t('user_settings.privacy_settings'),
+			label: t('technical_settings.privacy_settings'),
 			showCondition: user ? isJobSeeker({userType: user.type}) : false,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.CHANGE_PRIVACY_SETTINGS)
 		},
@@ -61,7 +61,7 @@ export function getAccountSettingsTabs(
 		},
 		{
 			value: 'update-employer-profile',
-			label: t('user_settings.update_employer_profile'),
+			label: t('user_settings.update_profile'),
 			showCondition: user ? isSiteEmployer({user}) : false,
 			path: getLocalizedRoute(ACCOUNT_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE)
 		},

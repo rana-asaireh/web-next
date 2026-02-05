@@ -80,7 +80,8 @@ export const useChangeProfilePicture = ({
 			// Refetch user data to update context and header
 			await mutate(CURRENT_USER_APIS.ME);
 			showSuccessToast({
-				title: t('profile_picture_updated_successfully'),
+				// Use generic success message that exists in master-web/core
+				title: t('core.successfully_updated'),
 				message: '',
 				t
 			});
@@ -107,7 +108,8 @@ export const useChangeProfilePicture = ({
 			// Refetch user data to update context and header
 			await mutate(CURRENT_USER_APIS.ME);
 			showSuccessToast({
-				title: t('profile_picture_removed_successfully'),
+				// Use generic success message that exists in master-web/core
+				title: t('core.successfully_updated'),
 				message: '',
 				t
 			});
