@@ -4,10 +4,7 @@ import {Box, Card, Divider, Grid, GridCol} from '@mantine/core';
 import {ReactNode, useEffect} from 'react';
 import OfferLetterVariablesList from '@settings/_lib/components/offer-letters/offer-letter-variables-list';
 import {FormProvider} from 'react-hook-form';
-import {
-	getOfferLetterEditorSchema,
-	getOfferLetterNameSchema
-} from '@settings/_lib/utils/offer-letter-schema';
+import {getOfferLetterEditorSchema, getOfferLetterNameSchema} from '@settings/_lib/utils/offer-letter-schema';
 import {useTranslations} from 'next-intl';
 import OfferLetterEditor from '../offer-letter-editor';
 import useOfferLetter from '../hooks/use-offer-letter';
@@ -48,9 +45,7 @@ const EditOfferLetterForm = (): ReactNode => {
 					<GridCol span={{sm: 5, md: 3.5}}>
 						<Card shadow="sm" radius="md" px={0}>
 							<Box px="lg" mb="md">
-								<KbInputsRenderer
-									inputSchema={offerLetterNameSchema}
-								/>
+								<KbInputsRenderer inputSchema={offerLetterNameSchema} />
 							</Box>
 							<Divider />
 							<OfferLetterVariablesList />

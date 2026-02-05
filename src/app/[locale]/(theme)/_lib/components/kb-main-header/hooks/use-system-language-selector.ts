@@ -1,22 +1,24 @@
 import {LANGUAGES} from '@bloovo/web-core/constants';
 import {useLocaleSwitch} from '@bloovo/web-core/hooks';
-import {MenuItem} from '@bloovo/web-core/ui';
-import {useLocale, useTranslations} from 'next-intl';
+import {useLocale} from 'next-intl';
 import {ISystemLanguage} from '@theme/_lib/model/langauge.interface';
 import {setLocalStorage} from '@bloovo/web-core/utils';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 
 /**
- * Custom hook to manage language selection.
- * @returns An object containing the list of languages and the current language.
- * @returns {languageList} - The list of available languages.
+ * Custom hook to manage system language toggling (Arabic/English).
+ *
+ * @returns An object containing the current language, the next (toggle) language, and a toggle handler.
  * @returns {currentLang} - The currently selected language.
+ * @returns {targetLang} - The language that will be switched to on toggle.
+ * @returns {changeLanguage} - Function to change the language and update local storage.
  */
 
 export const useSystemLanguageSelector = (): {
-	languageList: MenuItem[];
 	currentLang: ISystemLanguage;
+	targetLang: ISystemLanguage;
+	changeLanguage: ({locale}: {locale: string}) => void;
 } => {
-	const t = useTranslations('core');
 	const locale = useLocale();
 	const {switchLocale} = useLocaleSwitch();
 
@@ -27,21 +29,16 @@ export const useSystemLanguageSelector = (): {
 			withStringify: false
 		});
 		switchLocale({locale});
+		broadcast('locale-change', {newLocale: locale});
 	};
 
-	const languageList = Object.values(LANGUAGES)
-		.filter(({abbreviation}) => abbreviation !== locale)
-		.map(({abbreviation, name}) => ({
-			onClick: () => {
-				changeLanguage({locale: abbreviation});
-			},
-			label: t(name)
-		}));
-
-	const currentLang = LANGUAGES?.[locale as keyof typeof LANGUAGES];
+	const currentLang = LANGUAGES?.[locale as keyof typeof LANGUAGES] ?? LANGUAGES.en;
+	const targetLocale = locale === LANGUAGES.ar.abbreviation ? LANGUAGES.en.abbreviation : LANGUAGES.ar.abbreviation;
+	const targetLang = LANGUAGES?.[targetLocale as keyof typeof LANGUAGES];
 
 	return {
-		languageList,
-		currentLang
+		currentLang,
+		targetLang,
+		changeLanguage
 	};
 };

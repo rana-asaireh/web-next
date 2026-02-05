@@ -1,4 +1,4 @@
-import {IconCaretDown, IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
+import {IconEyeFilled, IconHome2, IconLogout2, IconSettings, IconUserFilled} from '@tabler/icons-react';
 import {Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton} from '@bloovo/web-core/ui';
@@ -26,25 +26,18 @@ const filterDelegationUsers = (delegationUsersList: IAdminUserData['delegated_us
 
 export const getHeaderLanguageSelectorSchema = ({
 	t,
-	openedMenu,
-	currentLang
+	targetLang
 }: {
 	t: ITranslateFunction;
-	openedMenu: boolean;
-	currentLang: {name: string};
+	targetLang: {name: string};
 }): IKbButton => {
-	const color = openedMenu ? 'primary' : 'misc.2';
-	const variant = openedMenu ? 'filled' : 'outline';
-	const iconColor = openedMenu ? 'white' : 'misc.6';
-
 	return {
-		variant,
-		color,
+		variant: 'outline',
+		color: 'misc.2',
 		size: 'md',
-		rightSection: <IconCaretDown size="8" fill={iconColor} color={iconColor} />,
 		children: (
-			<Text pe="xs" c={iconColor}>
-				{t(currentLang?.name)}
+			<Text fw="500" c="misc.6">
+				{t(targetLang?.name)}
 			</Text>
 		)
 	};
@@ -125,6 +118,7 @@ export const getMainHeaderUserMenuItems = ({
 						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
 						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick: () => {
+							broadcast('user-type-change');
 							switchUser();
 						}
 					}
@@ -142,7 +136,11 @@ export const getMainHeaderUserMenuItems = ({
 										{
 											key: 'mainAccount',
 											label: t('back_to_my_account'),
-											onClick: () => delegateUser({}),
+
+											onClick: () => {
+												broadcast('delegation-change', {userId});
+												delegateUser({});
+											},
 											highlighted: true
 										}
 									]
@@ -150,10 +148,7 @@ export const getMainHeaderUserMenuItems = ({
 							...(delegationUsers?.map(({user: {_id, full_name}}) => ({
 								key: _id,
 								label: full_name,
-								onClick: () => {
-									broadcast('delegation-change', {userId});
-									delegateUser({});
-								}
+								onClick: () => delegateUser({userId: _id})
 							})) ?? [])
 						]
 					}

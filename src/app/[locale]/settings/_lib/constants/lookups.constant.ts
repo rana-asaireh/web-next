@@ -11,6 +11,7 @@ import {
 	getLocationsSchema,
 	getJobPostCompanySchema,
 	getRejectionReasonsSchema,
+	getJobCancellationReasonsSchema,
 	getCountriesSchema
 } from '../utils/lookups-schema';
 import DefaultLookupsListWrapper from '../components/lookups/default-lookups-list-wrapper/default-lookups-list-wrapper';
@@ -216,11 +217,17 @@ const JOB_POST_SPECIAL = {
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
-	'rejection-reasons': {
-		name: 'rejection-reasons',
+	[COMMON_LOOKUPS_FIELDS.REJECTION_REASONS]: {
+		name: COMMON_LOOKUPS_FIELDS.REJECTION_REASONS,
 		translationKey: 'rejection_reasons',
 		...SHARED_LOOKUPS_COMPONENTS,
 		formInputsSchema: getRejectionReasonsSchema
+	},
+	[COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS]: {
+		name: COMMON_LOOKUPS_FIELDS.CANCELLATION_REASONS,
+		translationKey: 'cancellation_reasons',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getJobCancellationReasonsSchema
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
@@ -255,6 +262,13 @@ const JOB_SEEKER_SPECIAL = {
 				hint: 'alpha_num_space_hint'
 			}),
 		LookupListComponentWrapper: ExperienceLevelsListWrapper
+	},
+	[COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP]: {
+		name: COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP,
+		translationKey: 'referral_relationship',
+		permissionsKey: 'referral_relationship',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
 	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
@@ -391,5 +405,6 @@ export enum LOOKUPS {
 	DEPARTMENTS = 'departments',
 	NOTICE_PERIODS = 'noticePeriods',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
-	CURRENCIES = 'currencies'
+	CURRENCIES = 'currencies',
+	REFERRAL_RELATIONSHIP = 'referralRelationship'
 }
