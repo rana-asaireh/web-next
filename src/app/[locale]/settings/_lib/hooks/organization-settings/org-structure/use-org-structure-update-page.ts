@@ -1,14 +1,17 @@
 import {useState, useEffect} from 'react';
 import {useParams, useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import useOrgStructureDetails from './use-org-structure-details';
-import useOrgUnits from './use-org-units';
 import {useOrgUnitActions} from './use-org-unit-actions';
 import {
+	IOrgStructure,
 	IOrgUnit,
 	IOrgUnitPayload,
+	IOrgUnitResponse,
 	IUseOrgStructureUpdatePageReturn
 } from '@settings/_lib/models/org-structure/org-structure.interface';
+import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
+import {formatOrgUnitsToOptions} from '@settings/_lib/utils/org-structure/org-structure';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 	const t = useTranslations('org_structure_settings');
@@ -22,8 +25,14 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 	const [selectedParentId, setSelectedParentId] = useState<string | null>(null);
 	const [activeLevelId, setActiveLevelId] = useState<string>('');
 
-	const {organization, isLoading: isOrgLoading} = useOrgStructureDetails({id: orgId});
-	const {units, isLoading: isUnitsLoading} = useOrgUnits({levelId: activeLevelId});
+	const {data: organization, isLoading: isOrgLoading} = useKbFetch<IOrgStructure>({
+		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId)
+	});
+	const {data, isLoading: isUnitsLoading} = useKbFetch<IOrgUnitResponse>({
+		url: `${ORG_STRUCTURE_API_LINKS.GET_UNITS_BY_LEVEL(activeLevelId)}?limit=4000`,
+		shouldHitApi: !!activeLevelId
+	});
+	const units = data?.docs || [];
 	const {
 		isLoading: isActionLoading,
 		error: actionError,
@@ -34,7 +43,7 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 
 	// Set initial active level to the first one
 	useEffect(() => {
-		if (organization?.levels && organization.levels.length > 0 && !activeLevelId) {
+		if (organization?.levels && !!organization.levels.length && !activeLevelId) {
 			setActiveLevelId(organization.levels[0]._id);
 		}
 	}, [organization, activeLevelId]);
@@ -54,13 +63,18 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 		setModalOpened(true);
 	};
 
-	const handleSubmit = async (payload: IOrgUnitPayload) => {
+	const handleSubmit = async (payload: IOrgUnitPayload): Promise<boolean> => {
+		let success: boolean;
 		if (selectedUnit) {
-			await onUpdateUnit(selectedUnit._id, payload);
+			success = await onUpdateUnit(selectedUnit._id, payload);
 		} else {
-			await onAddUnit(payload);
+			success = await onAddUnit(payload);
 		}
-		setModalOpened(false);
+		if (success) {
+			setModalOpened(false);
+		}
+
+		return success;
 	};
 
 	const handleCloseModal = () => {
@@ -79,7 +93,7 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 		router.push(`/settings/org-structure/update?id=${orgId}`);
 	};
 
-	const parentUnitsOptions = units.map((unit) => ({value: unit._id, label: unit.name}));
+	const parentUnitsOptions = formatOrgUnitsToOptions({data: units});
 
 	return {
 		t,

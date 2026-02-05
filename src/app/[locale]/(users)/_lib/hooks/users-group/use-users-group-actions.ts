@@ -6,8 +6,8 @@ import {Errors} from '@bloovo/web-core/models';
 import {USERS_GROUP_APIS} from '@users/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {IUseUserGroupActionsReturn} from '@users/_lib/models/users-group/users-group.interface';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useError} from '@bloovo/web-core/hooks';
+import {FormAction} from '@core-adapter/_lib/model/form.type';
 
 /**
  * Hook for managing user group actions like create, update, delete, and restore.
@@ -72,7 +72,7 @@ export const useUserGroupActions = ({
 		};
 	};
 
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: FormAction}) => {
 		setIsSubmittingUserGroup(true);
 		try {
 			const actions = usersGroupActions();
@@ -97,7 +97,7 @@ export const useUserGroupActions = ({
 		}
 	};
 
-	const getSuccessMessage = ({actionType, groupName}: {actionType: ActionsType; groupName: string}): string => {
+	const getSuccessMessage = ({actionType, groupName}: {actionType: FormAction; groupName: string}): string => {
 		switch (actionType) {
 			case 'create':
 				return t('users_group_created_successfully', {groupName});

@@ -1,4 +1,4 @@
-import {useEffect, useState, useMemo, useCallback} from 'react';
+import {useEffect, useState, useMemo, useCallback, useRef} from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -8,35 +8,32 @@ import {
 	IOrgUnitFormData,
 	IUseOrgUnitFormProps,
 	IOrgUnitResponse,
-	IOrgLevel,
 	IUseOrgUnitFormReturn
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
-import {ORG_STRUCTURE_UNIT_API_LINKS} from '@settings/_lib/constants/api';
+import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {DEFAULT_ORG_UNIT_FORM_VALUES} from '@settings/_lib/constants/org-structure.constant';
 import {
-	orgUnitSchemas,
 	mapOrgUnitInitialValuesToFormData,
-	mapOrgUnitFormDataToPayload,
-	getFieldId
+	mapOrgUnitFormDataToPayload
 } from '@settings/_lib/utils/org-structure/org-structure';
 
 export const useOrgUnitForm = ({
 	initialValues,
 	orgId,
 	levels,
-	onSubmit
+	onSubmit,
+	opened
 }: IUseOrgUnitFormProps): IUseOrgUnitFormReturn => {
 	const t = useTranslations('org_structure_settings');
 	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const {settings} = useWebsiteSettings();
 	const [showParent, setShowParent] = useState(true);
 
-	const initialLevelId =
-		initialValues?.level_id || getFieldId({field: initialValues?.level as IOrgLevel | string | undefined});
+	const initialLevelId = initialValues?.level;
 	const [selectedLevelId, setSelectedLevelId] = useState<string | null>(initialLevelId || null);
 
 	const inputSchema = useMemo(
@@ -45,7 +42,7 @@ export const useOrgUnitForm = ({
 				t,
 				orgId,
 				showParent,
-				selectedLevelId: selectedLevelId || '',
+				selectedLevelId: selectedLevelId ?? '',
 				websiteSettings: settings
 			}),
 		[orgId, levels, showParent, selectedLevelId, settings]
@@ -63,11 +60,13 @@ export const useOrgUnitForm = ({
 	}, [watchedLevelId]);
 
 	const {data: parentsData} = useKbFetch<IOrgUnitResponse>({
-		url: `${ORG_STRUCTURE_UNIT_API_LINKS.GET_UNIT_PARENTS(selectedLevelId ?? '')}?limit=4000`,
+		url: `${ORG_STRUCTURE_API_LINKS.GET_UNIT_PARENTS(selectedLevelId ?? '')}?limit=4000`,
 		shouldHitApi: !!selectedLevelId
 	});
 
-	const processedSchemas = useMemo(() => orgUnitSchemas({schemas: inputSchema}), [inputSchema]);
+	const schemas = inputSchema;
+
+	const prevInitialValuesIdRef = useRef<string | undefined>(initialValues?._id);
 
 	useEffect(() => {
 		if (selectedLevelId) {
@@ -78,48 +77,43 @@ export const useOrgUnitForm = ({
 	}, [parentsData, selectedLevelId]);
 
 	useEffect(() => {
-		if (!initialValues || !initialValues._id) {
-			form.reset(DEFAULT_ORG_UNIT_FORM_VALUES);
+		const currentId = initialValues?._id;
+		const prevId = prevInitialValuesIdRef.current;
+
+		if (currentId === prevId) {
+			if (!opened && !currentId) {
+				form.reset();
+			}
 
 			return;
 		}
 
-		const formData = mapOrgUnitInitialValuesToFormData({initialValues});
+		prevInitialValuesIdRef.current = currentId;
+
+		if (!currentId) {
+			form.reset();
+
+			return;
+		}
+
+		const formData = mapOrgUnitInitialValuesToFormData({initialValues: initialValues!});
 		prepareFormData(formData as unknown as Record<string, unknown>, locale, '' as LookupsType);
 		form.reset(formData);
-	}, [initialValues, locale]);
+	}, [initialValues, locale, opened]);
 
 	const handleFormSubmit = useCallback(
-		(values: IOrgUnitFormData) => {
+		async (values: IOrgUnitFormData) => {
 			const payload = mapOrgUnitFormDataToPayload({values});
-			onSubmit(payload);
+			await onSubmit(payload);
 		},
 		[onSubmit]
 	);
 
-	const getApproverFieldConfig = useCallback(({fieldName}: {fieldName: string}) => {
-		const configMap: Record<string, {name: string; counterName: string; useOrgIdInApi: boolean} | null> = {
-			approvers: {name: 'approvers_levels', counterName: 'approvers_counter', useOrgIdInApi: false},
-			job_vacancy_approvers: {
-				name: 'job_vacancy_approvers_levels',
-				counterName: 'job_vacancy_approvers_counter',
-				useOrgIdInApi: false
-			},
-			offer_requisition_approvers: {
-				name: 'offer_requisition_approvers_levels',
-				counterName: 'offer_requisition_approvers_counter',
-				useOrgIdInApi: false
-			}
-		};
-
-		return configMap[fieldName] || null;
-	}, []);
-
 	return {
 		form,
 		orgId,
-		processedSchemas,
-		getApproverFieldConfig,
+		schemas,
+		websiteSettings: settings,
 		handleSubmit: form.handleSubmit(handleFormSubmit),
 		t
 	};

@@ -23,7 +23,7 @@ const OrgUnitNodeActions: React.FC<IOrgUnitNodeActionsProps & {orgId: string}> =
 			actionsModalSchema={{
 				submitLabel: t('submit')
 			}}
-			onClickEditButton={({item}) => onEdit(item as unknown as IOrgUnit)}
+			onClickEditButton={({item}) => onEdit(item as IOrgUnit)}
 			onClickDeleteButton={async ({item}) => {
 				await onDeleteUnit(item._id);
 			}}

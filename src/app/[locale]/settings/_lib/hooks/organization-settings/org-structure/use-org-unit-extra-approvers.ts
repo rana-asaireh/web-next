@@ -20,7 +20,11 @@ export const useOrgUnitExtraApprovers = ({
 	const initialApproversLength = initialApprovers?.length || 0;
 
 	const methods = useZodForm<IOrgUnitExtraApproversFormData>({
-		inputSchema: []
+		inputSchema: [],
+		defaultValues: {
+			approverLevelsCounter: 0,
+			currentFinalApprovers: []
+		}
 	});
 
 	const {control, handleSubmit, reset} = methods;
@@ -29,11 +33,9 @@ export const useOrgUnitExtraApprovers = ({
 		if (initialApproversLength) {
 			reset({
 				approverLevelsCounter: initialApproversLength,
-				currentFinalApprovers: initialApprovers.map((approver) => ({
-					order: approver.order,
-					admins: approver.admins.map((admin) =>
-						typeof admin === 'object' ? (admin as {_id: string})._id : admin
-					)
+				currentFinalApprovers: initialApprovers.map(({order, admins}) => ({
+					order: order,
+					admins: admins.map((admin) => admin._id)
 				}))
 			});
 		}
@@ -42,7 +44,7 @@ export const useOrgUnitExtraApprovers = ({
 	const watchedApprovers = useWatch({
 		control,
 		name: 'currentFinalApprovers'
-	});
+	}) as {admins: string[]; order?: number}[] | undefined;
 
 	const onSubmit = async (values: IOrgUnitExtraApproversFormData) => {
 		const finalApprovers = values.currentFinalApprovers.map((level, index) => ({

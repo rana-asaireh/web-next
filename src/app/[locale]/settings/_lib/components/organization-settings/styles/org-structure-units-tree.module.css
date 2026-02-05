@@ -32,7 +32,7 @@
 	content: '';
 	position: absolute;
 	top: -1.2px;
-	inset-inline-start: -1.5px;
+	inset-inline-start: -1.6px;
 	/* Geometry: 32px (node padding) + 16px (half icon box) = 48px to center.
 	   Use 50px to ensure it goes under the dot. 
 	*/
@@ -46,16 +46,16 @@
 
 /* RTL adjustment for L-Connector */
 :global([dir='rtl']) .node::before {
-	inset-inline-start: -2px;
+	inset-inline-start: -1.5px;
 }
 
 /* Drop Line for Parents */
-.hasChildren::after {
+.hasChildrenUnits::after {
 	content: '';
 	position: absolute;
 	top: 34px; /* Start below toggle button */
 	/* OVERLAP FIX: Extend well below the container boundary to ensure connection with children */
-	bottom: -33px;
+	bottom: -25px;
 	inset-inline-start: 15px; /* Center of toggle (32px / 2 approx 15px for line width) */
 	width: 2px;
 	background-color: var(--mantine-color-primary-filled);

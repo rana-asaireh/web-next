@@ -1,12 +1,8 @@
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	DATA_START_COL_INDEX,
-	LANG_SUFFIX_REGEX,
-	ORG_UNIT_APPROVER_FIELDS
-} from '@settings/_lib/constants/org-structure.constant';
+import {DATA_START_COL_INDEX, LANG_SUFFIX_REGEX} from '@settings/_lib/constants/org-structure.constant';
 import {ILanguage} from '@settings/_lib/models/language';
-import {IKbOption, IkbWorkflowStepItem, InputSchema, IKbTab} from '@bloovo/web-core/ui';
+import {IKbOption, IkbWorkflowStepItem, IKbTab} from '@bloovo/web-core/ui';
 import {
 	IApproverData,
 	IBuildApproverPayloadParams,
@@ -16,7 +12,6 @@ import {
 	IOrgUnit,
 	IOrgUnitFormData,
 	IOrgUnitPayload,
-	IProcessedSchema,
 	IOrgStructureFormData,
 	IOrgStructurePayload
 } from '@settings/_lib/models/org-structure/org-structure.interface';
@@ -314,32 +309,25 @@ export const generateOrgStructurePayload = ({
 }: {
 	data: IOrgStructureFormData;
 	defaultLangAbbr: string | undefined;
-	logoKey: string | undefined;
+	logoKey?: string;
 }): IOrgStructurePayload => {
-	const {name, name_ar, logo, logo_ar, levels, orgLevelsCounter} = data || {};
-	const rootName = defaultLangAbbr === 'AR' ? name_ar : name;
-	const logoAr = logo_ar || '';
-	const logoEn = logo || logoAr || logoKey || '';
+	const {translations, logo, levels, orgLevelsCounter} = data;
 
 	return {
-		name: rootName,
-		orgLevelsCounter: orgLevelsCounter,
+		name: translations[defaultLangAbbr || 'EN']?.name || translations['EN']?.name || '',
+		orgLevelsCounter,
 		levels: levels.map((level, index) => ({
-			name: defaultLangAbbr === 'AR' ? level.name_ar : level.name_en,
-			order: index + 1
+			id: level.id,
+			name: level.translations[defaultLangAbbr || 'EN']?.name || level.translations['EN']?.name || '',
+			order: index + 1,
+			translations: level.translations
 		})),
 		logo: {
-			logo: logoEn,
-			translations: {
-				EN: logoEn,
-				AR: logoAr
-			}
+			...logo,
+			logo: logo.logo || logoKey || ''
 		},
 		main: false,
-		translations: {
-			AR: {name: name_ar},
-			EN: {name}
-		}
+		translations
 	};
 };
 
@@ -352,24 +340,35 @@ export const mapOrgStructureToFormData = ({
 }): IOrgStructureFormData => {
 	const {translations, levels, logo, name} = organization;
 
-	const englishName = translations?.EN?.name ?? name ?? '';
-	const arabicName = translations?.AR?.name ?? '';
-
-	const orgLevels = levels?.length ? levels : [{name: ''}];
+	const orgLevels = levels?.length ? levels : [{name: '', _id: ''}];
 
 	const logoEn = logo?.translations?.EN || logo?.logo || logoKey || '';
 	const logoAr = logo?.translations?.AR || '';
 
 	return {
-		logo: logoEn,
-		logo_ar: logoAr,
-		name: englishName,
-		name_ar: arabicName,
 		orgLevelsCounter: orgLevels.length,
-		levels: orgLevels.map((level: IOrgLevel | {name: string}) => ({
-			name_en: level?.name || '',
-			name_ar: level?.name || ''
-		}))
+		levels: orgLevels.map((level: IOrgLevel) => {
+			const levelTranslations: Record<string, {name: string}> = {};
+			if (level.translations) {
+				Object.entries(level.translations).forEach(([lang, trans]) => {
+					levelTranslations[lang] = {name: trans.name};
+				});
+			} else {
+				// Fallback if translations are missing but name is present
+				levelTranslations['EN'] = {name: level.name || ''};
+			}
+
+			return {
+				id: level._id || '',
+				translations: levelTranslations
+			};
+		}),
+		logo: {
+			logo: logoEn,
+			translations: logo?.translations || {EN: logoEn, AR: logoAr}
+		},
+		main: false,
+		translations: (translations as Record<string, {name: string}>) || {EN: {name: name ?? ''}, AR: {name: ''}}
 	};
 };
 
@@ -402,28 +401,10 @@ export const formatOrgUnitsToOptions = ({data}: {data?: unknown[]}): IKbOption[]
 	}));
 
 /**
- * Extracts the ID from a field that can be either a string ID or an object with _id property
- */
-export const getFieldId = ({field}: {field: string | {_id: string} | null | undefined}): string | null => {
-	if (!field) return null;
-
-	return typeof field === 'object' ? field._id : field;
-};
-
-/**
- * Extracts IDs from an array of items that can be either string IDs or objects with _id property
- */
-export const extractIds = ({items}: {items: (string | {_id: string})[] | undefined}): string[] => {
-	return (items || []).map((item) => (typeof item === 'object' ? item._id : item));
-};
-
-/**
  * Extracts flat list of approver IDs from approver data structure
  */
 export const extractApproverIds = ({approverData}: {approverData: IApproverData | undefined}): string[] => {
-	return (approverData?.approvers || [])
-		.flatMap((stage) => stage.admins || [])
-		.map((admin) => (typeof admin === 'object' ? admin._id : admin));
+	return (approverData?.approvers || []).flatMap((stage) => stage.admins?.map((admin) => admin._id) || []);
 };
 
 /**
@@ -436,7 +417,7 @@ export const extractApproverLevels = ({
 }): {order: number; admins: string[]}[] => {
 	return (approverData?.approvers || []).map((stage, index) => ({
 		order: stage.order || index + 1,
-		admins: (stage.admins || []).map((admin) => (typeof admin === 'object' ? admin._id : admin))
+		admins: stage.admins?.map((admin) => admin._id) || []
 	}));
 };
 
@@ -454,9 +435,12 @@ export const buildApproverPayload = ({
 	approversLevelsCounter: number;
 } => {
 	const approvers = isMultiLevel
-		? levels.map((level, index) => ({order: index + 1, admins: extractIds({items: level.admins})}))
+		? levels.map((level, index) => ({
+				order: level.order || index + 1,
+				admins: level.admins
+			}))
 		: singleLevelApprovers.length
-			? [{order: 1, admins: extractIds({items: singleLevelApprovers})}]
+			? [{order: 1, admins: singleLevelApprovers}]
 			: [];
 
 	const approversLevelsCounter = isMultiLevel ? counter : singleLevelApprovers.length ? 1 : 0;
@@ -468,25 +452,6 @@ export const buildApproverPayload = ({
 	};
 };
 
-export const orgUnitSchemas = ({schemas}: {schemas: InputSchema[]}): IProcessedSchema[] => {
-	const multiLevelMap = new Map<string, InputSchema>();
-
-	schemas.forEach((schema) => {
-		if (schema.name.endsWith('_multi_level')) {
-			const baseName = schema.name.replace('_multi_level', '');
-			multiLevelMap.set(baseName, schema);
-		}
-	});
-
-	return schemas
-		.filter((schema) => !schema.name.endsWith('_multi_level'))
-		.map((schema) => ({
-			schema,
-			multiLevelSchema: multiLevelMap.get(schema.name),
-			isApproverField: ORG_UNIT_APPROVER_FIELDS.has(schema.name)
-		}));
-};
-
 export const mapOrgUnitInitialValuesToFormData = ({
 	initialValues
 }: {
@@ -495,10 +460,10 @@ export const mapOrgUnitInitialValuesToFormData = ({
 	return {
 		name: initialValues.name || '',
 		name_ar: initialValues.translations?.AR?.name || '',
-		level_id: getFieldId({field: initialValues.level}) || getFieldId({field: initialValues.level_id}) || '',
-		parent_id: getFieldId({field: initialValues.parent}) || getFieldId({field: initialValues.parent_id}) || null,
-		hiring_managers: extractIds({items: initialValues.hiring_managers || initialValues.hiringManagers}),
-		business_partners: extractIds({items: initialValues.business_partners}),
+		level_id: initialValues.level || '',
+		parent_id: initialValues.parent || null,
+		hiring_managers: initialValues.hiring_managers?.map((hiringManager) => hiringManager._id) || [],
+		business_partners: initialValues.business_partners?.map((businessPartner) => businessPartner._id) || [],
 		approvers: extractApproverIds({approverData: initialValues.approvers}),
 		approvers_multi_level: !!initialValues.approvers?.multi_level,
 		approvers_levels: extractApproverLevels({approverData: initialValues.approvers}),

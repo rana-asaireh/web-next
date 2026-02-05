@@ -13,6 +13,7 @@ const OrgStructureUpdatePage = (): ReactNode => {
 			<KbBackWithTitle
 				title={t('edit_organization_structure')}
 				withBack
+				withLocale
 				route={ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}
 			/>
 

@@ -1,7 +1,7 @@
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {ActionsType} from './users-group.types';
 import {IRole} from '../user-data.interface';
+import {FormAction} from '@core-adapter/_lib/model/form.type';
 
 /**
  * Interface for useUserGroupForm hook return value
@@ -16,7 +16,7 @@ export interface IUseUseGroupFormReturn {
  */
 export interface IUseUserGroupActionsReturn {
 	isSubmittingUserGroup: boolean;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: FormAction}) => Promise<void>;
 }
 
 /**

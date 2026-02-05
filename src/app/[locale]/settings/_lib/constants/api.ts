@@ -303,10 +303,7 @@ export const ORG_STRUCTURE_API_LINKS = {
 	UPDATE_ORG_STRUCTURE: (id: string): string => `/org-structures/${id}`,
 	PATCH_ORG_STRUCTURE: (id: string): string => `/org-structures/${id}`,
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
-	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
-};
-
-export const ORG_STRUCTURE_UNIT_API_LINKS = {
+	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import',
 	GET_UNITS: (id: string): string => `/org-structures/${id}/units`,
 	GET_CHILDREN: (id: string): string => `/org-structure-units/${id}/children`,
 	GET_UNITS_BY_LEVEL: (levelId: string): string => `/org-structure-units/level/${levelId}`,

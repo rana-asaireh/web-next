@@ -8,6 +8,10 @@ import OrgStructureStepper from './org-structure-stepper';
 import OrgStructureLevelsList from './org-structure-levels-list';
 import {SimpleGrid, InputLabel} from '@mantine/core';
 import {FormProvider, Controller} from 'react-hook-form';
+import {
+	getOrgStructureNameSchema,
+	getOrgStructureLogoSchema
+} from '@settings/_lib/utils/org-structure/org-structure-schema';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
@@ -22,10 +26,6 @@ const OrgStructureForm = (): ReactNode => {
 		fields,
 		levels,
 		languages,
-		nameEnSchema,
-		nameArSchema,
-		logoSchema,
-		logoArSchema,
 		isLoading,
 		orgId,
 		handleDecrement,
@@ -51,19 +51,17 @@ const OrgStructureForm = (): ReactNode => {
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<Stack gap="lg" px="md">
 							<Box w={{base: '100%', md: '66.25%'}}>
-								{englishActiveTab ? (
-									<KbInputsRenderer inputSchema={logoSchema} key="logo" />
-								) : (
-									<KbInputsRenderer inputSchema={logoArSchema} key="logo_ar" />
-								)}
+								<KbInputsRenderer
+									inputSchema={getOrgStructureLogoSchema({t, lang: activeTab})}
+									key={`logo_${activeTab}`}
+								/>
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
-								{englishActiveTab ? (
-									<KbInputsRenderer inputSchema={nameEnSchema} key="name" />
-								) : (
-									<KbInputsRenderer inputSchema={nameArSchema} key="name_ar" />
-								)}
+								<KbInputsRenderer
+									inputSchema={getOrgStructureNameSchema({t, lang: activeTab})}
+									key={`name_${activeTab}`}
+								/>
 
 								{englishActiveTab && (
 									<Stack gap="0">

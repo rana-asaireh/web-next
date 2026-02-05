@@ -8,3 +8,5 @@ export type FormActionHandlers = {
 	delete: FormActionHandlerType;
 	restore: FormActionHandlerType;
 };
+
+export type FormAction = 'create' | 'update' | 'delete' | 'restore';

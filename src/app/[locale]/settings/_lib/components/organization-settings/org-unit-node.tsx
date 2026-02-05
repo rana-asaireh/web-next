@@ -22,7 +22,7 @@ const OrgUnitNode: React.FC<IOrgUnitNodeProps> = ({
 	onDeleteUnit
 }) => {
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
-	const {isExpanded, isLoadingChildren, childUnits, hasChildren, shouldRenderChildren, handleToggleExpand} =
+	const {isExpanded, isLoadingChildren, childUnits, hasChildrenUnits, shouldRenderChildren, handleToggleExpand} =
 		useOrgUnitNode({orgUnit, allOrgUnits});
 	const {settings} = useWebsiteSettings();
 	const orgUnitName = getFieldTranslation({field: orgUnit, locale});
@@ -36,13 +36,13 @@ const OrgUnitNode: React.FC<IOrgUnitNodeProps> = ({
 		>
 			<Flex
 				className={`${classes.nodeContent} ${
-					hasChildren && isExpanded && shouldRenderChildren ? classes.hasChildren : ''
+					hasChildrenUnits && isExpanded && shouldRenderChildren ? classes.hasChildrenUnits : ''
 				}`}
 				pos="relative"
 				gap="sm"
 			>
 				<Flex w={32} h={32} align="center" justify="center">
-					{hasChildren ? (
+					{hasChildrenUnits ? (
 						<ActionIcon
 							onClick={handleToggleExpand}
 							variant={isExpanded ? 'default' : 'filled'}

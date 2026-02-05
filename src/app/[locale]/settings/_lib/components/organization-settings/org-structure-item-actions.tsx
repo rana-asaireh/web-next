@@ -9,7 +9,7 @@ import {useOrgStructureHeaderButtonsActions} from '@settings/_lib/hooks/organiza
 import {useOrgStructureActions} from '@settings/_lib/hooks/organization-settings/use-org-structure-actions';
 import {useTranslations} from 'next-intl';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
+import {FormAction} from '@core-adapter/_lib/model/form.type';
 
 const OrgStructureItemActions = ({org, deleted, withDeleteButton = true}: IOrgStructureItemActionsProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
@@ -27,7 +27,7 @@ const OrgStructureItemActions = ({org, deleted, withDeleteButton = true}: IOrgSt
 				}}
 				t={getModalTranslations as ITranslateFunction}
 				onClickDeleteButton={({actionType, item: _item}) =>
-					handleOrgStructureAction({actionType: actionType as OrgStructureActionType})
+					handleOrgStructureAction({actionType: actionType as FormAction})
 				}
 				onClickEditButton={({item: _item}) => onClickEdit(org)}
 				actionsModalSchema={{

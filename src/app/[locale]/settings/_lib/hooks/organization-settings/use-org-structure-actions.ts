@@ -2,10 +2,8 @@ import {useState, useEffect} from 'react';
 import {useFieldArray, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
-	getOrgStructureNameEnSchema,
-	getOrgStructureNameArSchema,
+	getOrgStructureNameSchema,
 	getOrgStructureLogoSchema,
-	getOrgStructureLogoArSchema,
 	getOrgStructureCounterSchema
 } from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {
@@ -19,7 +17,6 @@ import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useParams, useRouter} from 'next/navigation';
-import useOrgStructureDetails from './org-structure/use-org-structure-details';
 import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {
@@ -30,8 +27,9 @@ import {
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
-import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
 import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
+import {FormAction} from '@core-adapter/_lib/model/form.type';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
@@ -46,24 +44,42 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
 
-	const {organization, isLoading: isOrgLoading} = useOrgStructureDetails({id: orgId || ''});
+	const {data: organization, isLoading: isOrgLoading} = useKbFetch<IOrgStructure>({
+		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId ?? '')
+	});
 
 	const defaultLangAbbr = defaultLanguage?.abbreviation;
-	const nameEnSchema = getOrgStructureNameEnSchema({t});
-	const nameArSchema = getOrgStructureNameArSchema({t});
-	const logoSchema = getOrgStructureLogoSchema({t});
-	const logoArSchema = getOrgStructureLogoArSchema({t});
+
+	const translationsDefaults: Record<string, {name: string}> = {};
+	const logoTranslationsDefaults: Record<string, string> = {};
+	const levelTranslationsDefaults: Record<string, {name: string}> = {};
+
+	languages?.forEach((lang) => {
+		const abbr = lang.abbreviation;
+		translationsDefaults[abbr] = {name: ''};
+		logoTranslationsDefaults[abbr] = '';
+		levelTranslationsDefaults[abbr] = {name: ''};
+	});
+
 	const counterSchema = getOrgStructureCounterSchema({t});
+	const inputSchema =
+		languages?.flatMap((lang) => [
+			getOrgStructureNameSchema({t, lang: lang.abbreviation}),
+			getOrgStructureLogoSchema({t, lang: lang.abbreviation})
+		]) || [];
+	inputSchema.push(counterSchema);
 
 	const methods = useZodForm<IOrgStructureFormData>({
-		inputSchema: [logoSchema, logoArSchema, nameEnSchema, nameArSchema, counterSchema],
+		inputSchema,
 		defaultValues: {
-			logo: undefined,
-			logo_ar: undefined,
-			name: '',
-			name_ar: '',
+			logo: {
+				logo: '',
+				translations: logoTranslationsDefaults
+			},
+			main: false,
 			orgLevelsCounter: 1,
-			levels: [{name_en: '', name_ar: ''}]
+			levels: [{id: '', translations: levelTranslationsDefaults}],
+			translations: translationsDefaults
 		}
 	});
 
@@ -96,7 +112,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		const diff = targetCount - currentLength;
 
 		if (diff > 0) {
-			append({name_en: '', name_ar: ''});
+			append({id: '', translations: levelTranslationsDefaults});
 		} else if (diff < 0) {
 			remove(currentLength - 1);
 		}
@@ -147,14 +163,8 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		};
 	};
 
-	const getSuccessMessage = ({
-		actionType,
-		name = ''
-	}: {
-		actionType: OrgStructureActionType;
-		name?: string;
-	}): string => {
-		const messageKeys: Record<OrgStructureActionType, string> = {
+	const getSuccessMessage = ({actionType, name = ''}: {actionType: FormAction; name?: string}): string => {
+		const messageKeys: Record<FormAction, string> = {
 			create: 'new_org_structure_form_added_successfully',
 			update: 'org_structure_updated_successfully',
 			delete: 'delete_success_message',
@@ -164,7 +174,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		return t(messageKeys[actionType], {name});
 	};
 
-	const getKeysToRevalidate = ({actionType}: {actionType?: OrgStructureActionType} = {}): string[] => {
+	const getKeysToRevalidate = ({actionType}: {actionType?: FormAction} = {}): string[] => {
 		if (actionType === 'update' && orgId) {
 			return [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE, ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId)];
 		}
@@ -205,7 +215,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		}
 	};
 
-	const handleOrgStructureAction = async ({actionType}: {actionType: OrgStructureActionType}): Promise<void> => {
+	const handleOrgStructureAction = async ({actionType}: {actionType: FormAction}): Promise<void> => {
 		const actionOrgId = org?._id ?? '';
 		const actions = orgStructureActions({orgId: actionOrgId});
 
@@ -247,10 +257,6 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		isLoading,
 		error,
 		languages: getLanguageTabs({languages}),
-		nameEnSchema,
-		nameArSchema,
-		logoSchema,
-		logoArSchema,
 		defaultLangAbbr,
 		orgId,
 		requiredPermissions,

@@ -2,13 +2,15 @@
 
 import {ReactNode} from 'react';
 import {Box, Stack, Text} from '@mantine/core';
-import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbBlockquoteMessage, KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {IOrgUnitFormProps} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useOrgUnitForm} from '@settings/_lib/hooks/organization-settings/org-structure/use-org-unit-form';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import OrgUnitApproverField from './org-unit-approver-field';
+import OrgUnitApprovers from './org-unit-approvers';
+import OrgUnitJobVacancyApprovers from './org-unit-job-vacancy-approvers';
+import OrgUnitOfferRequisitionApprovers from './org-unit-offer-requisition-approvers';
 
 const OrgUnitForm = ({
 	initialValues,
@@ -20,12 +22,16 @@ const OrgUnitForm = ({
 	onSubmit,
 	onCancel
 }: IOrgUnitFormProps): ReactNode => {
-	const {form, processedSchemas, getApproverFieldConfig, handleSubmit, t} = useOrgUnitForm({
+	const {form, schemas, websiteSettings, handleSubmit, t} = useOrgUnitForm({
 		initialValues,
 		orgId,
 		levels,
-		onSubmit
+		onSubmit,
+		opened
 	});
+
+	const {enable_multi_level_approvals, approver_cycle_for_offer_requisition, job_vacancy_approver_cycle_enabled} =
+		websiteSettings || {};
 
 	return (
 		<KbModal
@@ -37,27 +43,26 @@ const OrgUnitForm = ({
 				size: 'lg',
 				submitLabel: initialValues?._id ? t('update') : t('create'),
 				disabled: isLoading,
-				closeLabel: t('cancel')
+				closeLabel: t('cancel'),
+				closeIcon: true
 			}}
 			onSubmitClick={handleSubmit}
 		>
 			<FormProvider {...form}>
 				<form onSubmit={handleSubmit}>
 					<Stack>
-						{processedSchemas.map((processed) =>
-							processed.isApproverField ? (
-								<OrgUnitApproverField
-									key={processed.schema.name}
-									schema={processed.schema}
-									multiLevelSchema={processed.multiLevelSchema}
-									approverConfig={getApproverFieldConfig({fieldName: processed.schema.name})}
-									form={form}
-									orgId={orgId}
-									t={t}
-								/>
-							) : (
-								<KbInputsRenderer key={processed.schema.name} inputSchema={processed.schema} />
-							)
+						{schemas.map((schema: InputSchema) => (
+							<KbInputsRenderer key={schema.name} inputSchema={schema} />
+						))}
+
+						{enable_multi_level_approvals && <OrgUnitApprovers />}
+
+						{enable_multi_level_approvals && job_vacancy_approver_cycle_enabled && (
+							<OrgUnitJobVacancyApprovers />
+						)}
+
+						{enable_multi_level_approvals && approver_cycle_for_offer_requisition && (
+							<OrgUnitOfferRequisitionApprovers />
 						)}
 					</Stack>
 					{error?.message && (
