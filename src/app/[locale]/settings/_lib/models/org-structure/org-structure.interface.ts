@@ -1,5 +1,5 @@
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations, IKbTab} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, IKbTab} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
 import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
@@ -25,11 +25,14 @@ export interface IOrgStructure extends IKbListCardItem {
 }
 
 export interface IOrgLevel {
+	_id: string;
 	name: string;
+	translations?: Record<string, {name: string}>;
 }
 
 export interface IOrgLogo {
 	logo: string;
+	translations?: Record<string, string>;
 }
 
 export interface IOrgStructureItemActionsProps {
@@ -80,21 +83,19 @@ export interface IUseOrgStructureImport {
 }
 
 export interface IOrgStructureFormData {
-	name: string;
-	name_ar: string;
+	translations: Record<string, {name: string}>;
+	logoTranslations: Record<string, string>;
 	orgLevelsCounter: number;
-	levels: {name_en: string; name_ar: string}[];
-	logo?: string;
-	logo_ar?: string;
+	levels: {translations: Record<string, {name: string}>}[];
 }
 
 export interface IOrgStructurePayload {
 	name: string;
 	orgLevelsCounter: number;
-	levels: {name: string; order: number}[];
-	logo: {logo: string; translations: {EN: string; AR: string}};
+	levels: {name: string; order: number; translations: Record<string, {name: string}>}[];
+	logo: {logo: string; translations: Record<string, string>};
 	main: boolean;
-	translations: ITranslations;
+	translations: Record<string, {name: string}>;
 }
 
 export interface IUseOrgStructureActionsReturn {
@@ -108,10 +109,8 @@ export interface IUseOrgStructureActionsReturn {
 	isLoading: boolean;
 	error: Error | null;
 	languages: IKbTab[];
-	nameEnSchema: InputSchema;
-	nameArSchema: InputSchema;
+	nameSchema: InputSchema;
 	logoSchema: InputSchema;
-	logoArSchema: InputSchema;
 	defaultLangAbbr: string | undefined;
 	setActiveTab: Dispatch<SetStateAction<string>>;
 	setActiveStep: Dispatch<SetStateAction<string | number>>;

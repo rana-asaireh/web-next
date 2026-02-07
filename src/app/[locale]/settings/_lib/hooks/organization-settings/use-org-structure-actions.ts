@@ -1,15 +1,17 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useMemo} from 'react';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useFieldArray, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
-	getOrgStructureNameEnSchema,
-	getOrgStructureNameArSchema,
+	getOrgStructureNameSchema,
 	getOrgStructureLogoSchema,
-	getOrgStructureLogoArSchema,
 	getOrgStructureCounterSchema
 } from '@settings/_lib/utils/org-structure/org-structure-schema';
-import {generateOrgStructurePayload, getLanguageTabs} from '@settings/_lib/utils/org-structure/org-structure';
+import {
+	generateOrgStructurePayload,
+	getLanguageTabs,
+	mapOrgStructureToFormData
+} from '@settings/_lib/utils/org-structure/org-structure';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -40,25 +42,42 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const [isLoading, setIsLoading] = useState(false);
 
 	const defaultLangAbbr = defaultLanguage?.abbreviation;
-	const nameEnSchema = getOrgStructureNameEnSchema({t});
-	const nameArSchema = getOrgStructureNameArSchema({t});
-	const logoSchema = getOrgStructureLogoSchema({t});
-	const logoArSchema = getOrgStructureLogoArSchema({t});
+
+	const translationsDefaults: Record<string, {name: string}> = {};
+	const logoTranslationsDefaults: Record<string, string> = {};
+
+	languages?.forEach((lang) => {
+		const abbr = lang.abbreviation;
+		translationsDefaults[abbr] = {name: ''};
+		logoTranslationsDefaults[abbr] = '';
+	});
+
+	const nameSchema = getOrgStructureNameSchema({t, lang: activeTab});
+	const logoSchema = getOrgStructureLogoSchema({t, lang: activeTab});
 	const counterSchema = getOrgStructureCounterSchema({t});
 
+	const initialValues = useMemo(
+		() => mapOrgStructureToFormData({org, languages}) as IOrgStructureFormData,
+		[org, languages]
+	);
+
 	const methods = useZodForm<IOrgStructureFormData>({
-		inputSchema: [logoSchema, logoArSchema, nameEnSchema, nameArSchema, counterSchema],
+		inputSchema: [logoSchema, nameSchema, counterSchema],
 		defaultValues: {
-			logo: undefined,
-			logo_ar: undefined,
-			name: '',
-			name_ar: '',
+			translations: translationsDefaults,
+			logoTranslations: logoTranslationsDefaults,
 			orgLevelsCounter: 1,
-			levels: [{name_en: '', name_ar: ''}]
+			levels: [{translations: translationsDefaults}]
 		}
 	});
 
-	const {control, setValue} = methods;
+	const {control, setValue, reset} = methods;
+
+	useEffect(() => {
+		if (initialValues && Object.keys(initialValues).length > 0) {
+			reset(initialValues);
+		}
+	}, [initialValues, reset]);
 
 	const {fields, append, remove} = useFieldArray({
 		control,
@@ -80,7 +99,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		const diff = targetCount - currentLength;
 
 		if (diff > 0) {
-			append({name_en: '', name_ar: ''});
+			append({translations: translationsDefaults});
 		} else if (diff < 0) {
 			remove(currentLength - 1);
 		}
@@ -216,10 +235,8 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		isLoading,
 		error,
 		languages: getLanguageTabs({languages}),
-		nameEnSchema,
-		nameArSchema,
+		nameSchema,
 		logoSchema,
-		logoArSchema,
 		defaultLangAbbr,
 		requiredPermissions,
 		setActiveTab,

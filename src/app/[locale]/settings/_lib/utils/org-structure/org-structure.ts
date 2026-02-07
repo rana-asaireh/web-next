@@ -3,6 +3,7 @@ import {IkbWorkflowStepItem, IKbTab} from '@bloovo/web-core/ui';
 import {
 	IOrgImportUnit,
 	IOrgLevel,
+	IOrgStructure,
 	IOrgStructureFormData,
 	IOrgStructurePayload
 } from '@settings/_lib/models/org-structure/org-structure.interface';
@@ -304,30 +305,70 @@ export const generateOrgStructurePayload = ({
 	defaultLangAbbr: string | undefined;
 	logoKey: string | undefined;
 }): IOrgStructurePayload => {
-	const {name, name_ar, logo, logo_ar, levels, orgLevelsCounter} = data || {};
-	const rootName = defaultLangAbbr === 'AR' ? name_ar : name;
-	const logoAr = logo_ar || '';
-	const logoEn = logo || logoAr || logoKey || '';
+	const {translations, logoTranslations, levels, orgLevelsCounter} = data || {};
+
+	const defaultTranslation = translations[defaultLangAbbr || 'EN'] || Object.values(translations)[0];
+	const rootName = defaultTranslation?.name || '';
+
+	const defaultLogo = logoTranslations[defaultLangAbbr || 'EN'] || logoKey || '';
 
 	return {
 		name: rootName,
 		orgLevelsCounter: orgLevelsCounter,
-		levels: levels.map((level, index) => ({
-			name: defaultLangAbbr === 'AR' ? level.name_ar : level.name_en,
-			order: index + 1
-		})),
+		levels: levels.map((level, index) => {
+			const levelDefaultTranslation =
+				level.translations[defaultLangAbbr || 'EN'] || Object.values(level.translations)[0];
+
+			return {
+				name: levelDefaultTranslation?.name || '',
+				order: index + 1,
+				translations: level.translations
+			};
+		}),
 		logo: {
-			logo: logoEn,
-			translations: {
-				EN: logoEn,
-				AR: logoAr
-			}
+			logo: defaultLogo,
+			translations: logoTranslations
 		},
 		main: false,
-		translations: {
-			AR: {name: name_ar},
-			EN: {name}
-		}
+		translations: translations
+	};
+};
+
+export const mapOrgStructureToFormData = ({
+	org,
+	languages
+}: {
+	org?: IOrgStructure;
+	languages?: ILanguage[];
+}): Partial<IOrgStructureFormData> => {
+	if (!org) return {};
+
+	const translations = org.translations as Record<string, {name: string}> | undefined;
+	const logoTranslations = org.logo?.translations as Record<string, string> | undefined;
+
+	const translationsDefaults: Record<string, {name: string}> = {};
+	const logoTranslationsDefaults: Record<string, string> = {};
+
+	languages?.forEach((lang) => {
+		const abbr = lang.abbreviation;
+		translationsDefaults[abbr] = {name: translations?.[abbr]?.name || ''};
+		logoTranslationsDefaults[abbr] = logoTranslations?.[abbr] || '';
+	});
+
+	return {
+		translations: translationsDefaults,
+		logoTranslations: logoTranslationsDefaults,
+		orgLevelsCounter: org.levels?.length || 1,
+		levels: org.levels?.map((level: IOrgLevel) => {
+			const levelTranslations = level.translations as Record<string, {name: string}> | undefined;
+			const levelTranslationsObj: Record<string, {name: string}> = {};
+			languages?.forEach((lang) => {
+				const abbr = lang.abbreviation;
+				levelTranslationsObj[abbr] = {name: levelTranslations?.[abbr]?.name || ''};
+			});
+
+			return {translations: levelTranslationsObj};
+		}) || [{translations: translationsDefaults}]
 	};
 };
 
