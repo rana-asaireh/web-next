@@ -115,7 +115,10 @@
 		"logout_modal_title": "Logout Session",
 		"logout_modal_body": "Are you sure you want to logout from this session?",
 		"logout_all_modal_title": "Logout from All Sessions",
-		"logout_all_modal_body": " This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?"
+		"logout_all_modal_body": " This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?",
+		"close": "Close",
+		"multi_factor_authentication_enabled_successfully": "Multi-factor authentication enabled successfully",
+		"multi_factor_authentication_disabled_successfully": "Multi-factor authentication disabled successfully"
 	},
 	"validation": {
 		"is_required": "Required Field",

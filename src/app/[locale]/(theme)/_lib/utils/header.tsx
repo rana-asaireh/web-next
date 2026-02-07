@@ -136,7 +136,6 @@ export const getMainHeaderUserMenuItems = ({
 										{
 											key: 'mainAccount',
 											label: t('back_to_my_account'),
-
 											onClick: () => {
 												broadcast('delegation-change', {userId});
 												delegateUser({});

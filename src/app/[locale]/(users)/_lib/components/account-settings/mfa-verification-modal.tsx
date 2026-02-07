@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Stack, Text, Image, Flex} from '@mantine/core';
+import {Text, Image, Flex} from '@mantine/core';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -23,13 +23,14 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	const tLogin = useTranslations('login');
 	const tOthers = useTranslations('others');
 	const tUserSettings = useTranslations('user_settings');
-	const mfaVerificationSchema = getMfaVerificationSchema({t: tUserSettings});
+	const mfaVerificationSchema = getMfaVerificationSchema({t: tLogin});
 	const methods = useZodForm({
 		inputSchema: mfaVerificationSchema,
 		defaultValues: {
 			multi_factor_authentication_code: ''
 		} as FieldValues
 	});
+
 	const handleSubmit = async (data: FieldValues): Promise<void> => {
 		try {
 			await onVerify({code: data.multi_factor_authentication_code});
@@ -39,10 +40,12 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 			// handled by hook
 		}
 	};
+
 	const handleClose = (): void => {
 		methods.reset();
 		setOpened(false);
 	};
+
 	const handleFormSubmit = (): void => {
 		methods.handleSubmit(handleSubmit, handleFormErrors)();
 	};
@@ -52,40 +55,35 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 			modalSchema={{
 				title: tLogin('mfa_header'),
 				size: 'md',
-				type: (isDisable ? 'danger' : 'info') as TypeModal,
-				closeLabel: tOthers('cancel'),
+				type: (isDisable ? 'danger' : 'submit') as TypeModal,
+				closeLabel: tUserSettings('close'),
 				submitLabel: tOthers('save_changes')
 			}}
 			opened={opened}
 			setOpened={setOpened}
-			allowedUserTypes={[]}
 			onCloseModal={handleClose}
 			onSubmitClick={handleFormSubmit}
 			isModalFooterDisabled={loading}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(handleSubmit, handleFormErrors)}>
-					<Stack gap="md">
-						{qrCode ? (
-							<>
-								<Text size="sm" c="dimmed">
-									{tLogin('scan_qr_code_v1')}
-								</Text>
-								<Flex justify="center">
-									<Image src={qrCode} alt={tLogin('qr_message')} w={200} h={200} />
-								</Flex>
-							</>
-						) : (
+					{qrCode ? (
+						<>
 							<Text size="sm" c="dimmed">
-								{tLogin('enter_code_v1')}
+								{tLogin('scan_qr_code_v1')}
 							</Text>
-						)}
-						<Box>
-							{mfaVerificationSchema.map((inputSchema: InputSchema) => (
-								<KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />
-							))}
-						</Box>
-					</Stack>
+							<Flex justify="center">
+								<Image src={qrCode} alt={tLogin('qr_message')} w={200} h={200} />
+							</Flex>
+						</>
+					) : (
+						<Text size="sm" c="dimmed" pb="md">
+							{tLogin('enter_code_v1')}
+						</Text>
+					)}
+					{mfaVerificationSchema.map((inputSchema: InputSchema) => (
+						<KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />
+					))}
 				</form>
 			</FormProvider>
 		</KbModal>

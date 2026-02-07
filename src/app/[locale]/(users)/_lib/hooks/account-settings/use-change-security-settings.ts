@@ -4,7 +4,7 @@ import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ACCOUNT_SETTINGS_APIS} from '@users/_lib/constants/apis';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import {mutate} from 'swr';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 
 export const useChangeSecuritySettings = ({
@@ -21,6 +21,10 @@ export const useChangeSecuritySettings = ({
 	const [loading, setLoading] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const {userFullData} = useCurrentUserContext();
+	const {mutate} = useKbFetch({
+		url: CURRENT_USER_APIS.ME,
+		shouldHitApi: false
+	});
 	const enableMultiFactorAuthentication = async (): Promise<Record<string, unknown> | undefined> => {
 		if (!userFullData?._id) return undefined;
 		resetErrors();
@@ -59,7 +63,7 @@ export const useChangeSecuritySettings = ({
 				message: translatedMessage
 			});
 			// Refresh user data
-			await mutate(CURRENT_USER_APIS.ME);
+			mutate?.();
 			setLoading(false);
 		} catch (err) {
 			setErrors(err as Errors);
@@ -85,7 +89,7 @@ export const useChangeSecuritySettings = ({
 				message: translatedMessage
 			});
 			// Refresh user data
-			await mutate(CURRENT_USER_APIS.ME);
+			mutate?.();
 			setLoading(false);
 		} catch (err) {
 			setErrors(err as Errors);
