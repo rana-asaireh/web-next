@@ -26,27 +26,15 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 	const [qrCode, setQrCode] = useState<string | undefined>(undefined);
 	const [isDisableAction, setIsDisableAction] = useState(false);
 	const isMfaEnabled = userFullData?.multi_factor_authentication_enabled || false;
+
 	const handleEnable = async (): Promise<void> => {
 		try {
 			const data = await enableMultiFactorAuthentication();
 			// The API returns QR code data - check multiple possible keys
 			const responseData = data as Record<string, unknown> & {
 				qr_code?: string;
-				qrCode?: string;
-				qr_code_url?: string;
-				data?: {
-					qr_code?: string;
-					qrCode?: string;
-					qr_code_url?: string;
-				};
 			};
-			const qr =
-				responseData?.qr_code ||
-				responseData?.data?.qr_code ||
-				responseData?.qrCode ||
-				responseData?.data?.qrCode ||
-				responseData?.qr_code_url ||
-				responseData?.data?.qr_code_url;
+			const qr = responseData?.qr_code;
 			setQrCode(qr);
 			setIsDisableAction(false);
 			setMfaModalOpened(true);
@@ -54,11 +42,13 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 			// Error handled by hook
 		}
 	};
+
 	const handleDisable = (): void => {
 		setQrCode(undefined);
 		setIsDisableAction(true);
 		setMfaModalOpened(true);
 	};
+
 	const handleVerify = async ({code}: {code: string}): Promise<void> => {
 		if (isDisableAction) {
 			await disableMultiFactorAuthentication({code});

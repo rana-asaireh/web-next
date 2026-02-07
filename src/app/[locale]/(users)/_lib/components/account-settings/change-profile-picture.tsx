@@ -1,6 +1,6 @@
 'use client';
 
-import React, {ReactNode, useEffect, useRef} from 'react';
+import {ReactNode, useEffect, useRef} from 'react';
 import {Stack, Grid, GridCol} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useChangeProfilePicture} from '@users/_lib/hooks/account-settings/use-change-profile-picture';
@@ -12,7 +12,6 @@ import {Text} from '@mantine/core';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {FieldValues} from 'react-hook-form';
-// import {getChangeProfilePictureSchema} from '@users/_lib/utils/account-settings/change-profile-picture-schema';
 
 const ChangeProfilePicture = (): ReactNode => {
 	const t = useTranslations();
