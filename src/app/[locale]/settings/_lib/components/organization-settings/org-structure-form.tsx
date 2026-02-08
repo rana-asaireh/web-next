@@ -26,13 +26,13 @@ const OrgStructureForm = (): ReactNode => {
 		logoSchema,
 		isLoading,
 		isUploading,
+		defaultLangAbbr,
 		onFileUploadStart,
 		onFileUploadEnd,
 		handleDecrement,
 		handleIncrement,
 		setActiveTab,
-		onSubmit,
-		defaultLangAbbr
+		onSubmit
 	} = useOrgStructureActions();
 	const isDefaultLang = activeTab?.toUpperCase() === defaultLangAbbr?.toUpperCase();
 
@@ -44,7 +44,12 @@ const OrgStructureForm = (): ReactNode => {
 				</Box>
 				<Divider />
 				<Box px="md" mb="-1rem">
-					<KbTabs tabs={languages} activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
+					<KbTabs
+						key={activeTab}
+						tabs={languages}
+						activeTab={activeTab}
+						onTabChange={(tab) => setActiveTab(tab)}
+					/>
 				</Box>
 
 				<FormProvider {...methods}>
@@ -85,11 +90,7 @@ const OrgStructureForm = (): ReactNode => {
 							</SimpleGrid>
 
 							{!!fields.length && isDefaultLang && (
-								<OrgStructureLevelsList
-									fields={fields}
-									activeTab={activeTab}
-									key={`levels-${activeTab}`}
-								/>
+								<OrgStructureLevelsList fields={fields} key={`levels-${activeTab}`} />
 							)}
 
 							<KbProtected

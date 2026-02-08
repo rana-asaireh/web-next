@@ -10,7 +10,8 @@ import {
 import {
 	generateOrgStructurePayload,
 	getLanguageTabs,
-	mapOrgStructureToFormData
+	mapOrgStructureToFormData,
+	getTranslationsDefaults
 } from '@settings/_lib/utils/org-structure/org-structure';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
@@ -35,22 +36,17 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
-	const defaultLangAbbr = defaultLanguage?.abbreviation || 'EN';
+	let defaultLangAbbr = defaultLanguage?.abbreviation;
 	const {logoKey} = useKbLogo({});
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {error, setErrors, resetErrors} = useError();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
-	const [activeTab, setActiveTab] = useState<string>(defaultLangAbbr);
+	const [activeTab, setActiveTab] = useState<string>('EN');
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
 
-	const translationsDefaults: Record<string, {name: string}> = {};
-	const logoTranslationsDefaults: Record<string, string> = {};
-
-	languages?.forEach((lang) => {
-		const abbr = lang.abbreviation;
-		translationsDefaults[abbr] = {name: ''};
-		logoTranslationsDefaults[abbr] = '';
+	const {translations: translationsDefaults, logoTranslations: logoTranslationsDefaults} = getTranslationsDefaults({
+		languages
 	});
 
 	const nameSchema = getOrgStructureNameSchema({t, lang: activeTab, defaultLangAbbr});
@@ -68,11 +64,18 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 			translations: translationsDefaults,
 			logoTranslations: logoTranslationsDefaults,
 			orgLevelsCounter: 1,
-			levels: [{translations: translationsDefaults}]
+			levels: [{name: ''}]
 		}
 	});
 
 	const {control, setValue, reset} = methods;
+
+	useEffect(() => {
+		if (!!defaultLanguage) {
+			defaultLangAbbr = defaultLanguage?.abbreviation;
+			setActiveTab(defaultLangAbbr);
+		}
+	}, [defaultLanguage]);
 
 	useEffect(() => {
 		if (initialValues && Object.keys(initialValues).length > 0) {
@@ -100,7 +103,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		const diff = targetCount - currentLength;
 
 		if (diff > 0) {
-			append({translations: translationsDefaults});
+			append({name: ''});
 		} else if (diff < 0) {
 			remove(currentLength - 1);
 		}
@@ -170,7 +173,6 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		try {
 			const payload = generateOrgStructurePayload({data, defaultLangAbbr, logoKey});
 			const actions = orgStructureActions({payload});
-
 			await actions.create();
 
 			showSuccessToast({
@@ -197,7 +199,6 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const handleOrgStructureAction = async ({actionType}: {actionType: OrgStructureActionType}): Promise<void> => {
 		const orgId = org?._id ?? '';
 		const actions = orgStructureActions({orgId});
-
 		await actions[actionType]();
 
 		await revalidateByBaseApiKeys({

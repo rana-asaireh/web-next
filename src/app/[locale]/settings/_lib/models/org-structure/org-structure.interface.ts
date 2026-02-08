@@ -27,7 +27,6 @@ export interface IOrgStructure extends IKbListCardItem {
 export interface IOrgLevel {
 	_id: string;
 	name: string;
-	translations?: Record<string, {name: string}>;
 }
 
 export interface IOrgLogo {
@@ -86,13 +85,13 @@ export interface IOrgStructureFormData {
 	translations: Record<string, {name: string}>;
 	logoTranslations: Record<string, string>;
 	orgLevelsCounter: number;
-	levels: {translations: Record<string, {name: string}>}[];
+	levels: {name: string}[];
 }
 
 export interface IOrgStructurePayload {
 	name: string;
 	orgLevelsCounter: number;
-	levels: {name: string; order: number; translations: Record<string, {name: string}>}[];
+	levels: {name: string; order: number}[];
 	logo: {logo: string; translations: Record<string, string>};
 	main: boolean;
 	translations: Record<string, {name: string}>;

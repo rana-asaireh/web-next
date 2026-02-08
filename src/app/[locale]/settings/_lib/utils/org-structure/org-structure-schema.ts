@@ -85,18 +85,10 @@ export const getOrgStructureCounterSchema = ({t}: {t: ITranslateFunction}): Inpu
 	};
 };
 
-export const getOrgStructureLevelSchema = ({
-	t,
-	index,
-	lang
-}: {
-	t: ITranslateFunction;
-	index: number;
-	lang: string;
-}): InputSchema => {
+export const getOrgStructureLevelSchema = ({t, index}: {t: ITranslateFunction; index: number}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.TEXT,
-		name: `levels.${index}.translations.${lang}.name`,
+		name: `levels.${index}.name`,
 		label: `${t('level')} ${index + 1}`,
 		placeholder: t('enter'),
 		validations: [{rule: 'required'}],
