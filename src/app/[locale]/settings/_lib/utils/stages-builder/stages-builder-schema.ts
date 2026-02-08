@@ -6,15 +6,15 @@ export const getStageBuilderTemplateInputSchema = ({t}: {t: ITranslateFunction})
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'translations.AR.name',
-		label: t('template_ar_name'),
-		placeholder: t('template_ar_name'),
+		label: t('templates.ar_name'),
+		placeholder: t('templates.ar_name'),
 		validations: [{rule: 'required'}]
 	},
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'translations.EN.name',
-		label: t('template_en_name'),
-		placeholder: t('template_en_name'),
+		label: t('templates.en_name'),
+		placeholder: t('templates.en_name'),
 		validations: [{rule: 'required'}]
 	}
 ];

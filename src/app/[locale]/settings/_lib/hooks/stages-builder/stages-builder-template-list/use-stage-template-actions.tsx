@@ -29,10 +29,10 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const [isLoadingSubmitStageTemplate, setIsLoadingSubmitStageTemplate] = useState(false);
 
 	const successMessageMap: Partial<Record<ISubmitStageTemplateArgs['actionType'], (name: string) => string>> = {
-		create: (name) => t('added_successfully', {name}),
-		delete: (name) => t('deleted_successfully', {name}),
-		restore: (name) => t('restored_successfully', {name}),
-		copy: (name) => t('copied_successfully', {name})
+		create: (name) => t('templates.template_created_msg', {name}),
+		delete: (name) => t('templates.template_delete_successfully', {name}),
+		restore: (name) => t('templates.template_restore_successfully', {name}),
+		copy: (name) => t('templates.copied_successfully', {name})
 	};
 
 	const stageTemplateActions = ({

@@ -17,12 +17,13 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
+	const tOthers = useTranslations('others');
 	const locale = useLocale();
 	const {deleted, created_at} = template;
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext() || {};
 	const formattedCreatedOn = created_at
-		? `${t('created_on')}: ${formatDate({
+		? `${t('templates.created_on')}: ${formatDate({
 				dateString: created_at,
 				locale
 			})}`
@@ -60,15 +61,15 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				onClickEditButton={() => handleEditClick(template)}
 				onClickDeleteButton={handleDeleteClick}
 				actionsModalSchema={{
-					closeLabel: t('close'),
-					submitLabel: t('submit')
+					closeLabel: tOthers('close'),
+					submitLabel: tOthers('submit')
 				}}
 				extraActions={
 					<KbCardActionButton
 						color={LAYOUT_COLORS.BLACK}
 						icon={IconCopy}
 						onClick={openCopyModal}
-						tooltipTitle={t('copy')}
+						tooltipTitle={t('templates.copy_template')}
 					/>
 				}
 			/>

@@ -1520,22 +1520,23 @@
 		"comment": "Comment"
 	},
 	"stages_builder": {
-		"create": "Create",
-		"create_new": "Create New",
-		"added_successfully": "Template {name} added successfully",
-		"deleted_successfully": "Template {name} deleted successfully",
-		"restored_successfully": "Template {name} restored successfully",
-		"close": "Close",
-		"submit": "Submit",
-		"cancel": "Cancel",
-		"created_on": "Created On",
 		"delete_title": "Delete",
 		"delete_content": "Are you sure you want to delete {name}?",
 		"restore_title": "Restore",
 		"restore_content": "Are you sure you want to restore {name}?",
-		"template_en_name": "Name in English",
-		"template_ar_name": "Name in Arabic",
-		"copy": "Copy",
-    	"copied_successfully": "Template {name} copied successfully"
+		"submit": "Submit",
+		"cancel": "Cancel",
+		"templates": {
+			"create": "Create",
+			"create_new_templeate": "Create new",
+			"template_created_msg": "Template {name} added successfully",
+			"template_delete_successfully": "Template {name} deleted successfully",
+			"template_restore_successfully": "Template {name} restored successfully",
+			"ar_name": "Name in Arabic",
+			"en_name": "Name in English",
+			"copy_template": "Copy",
+			"copied_successfully": "Template {name} copied successfully",
+			"created_on": "Created On"
+		}
 	}
 }

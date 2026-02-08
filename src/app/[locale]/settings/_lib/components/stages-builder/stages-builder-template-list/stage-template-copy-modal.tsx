@@ -16,6 +16,7 @@ export const StageTemplateCopyModal = ({
 	template
 }: IStageTemplateModalCopyProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
+	const tOthers = useTranslations('others');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
 	const {methods, onSubmit} = useStageTemplateForm({
 		isOpenTemplateModal,
@@ -30,7 +31,7 @@ export const StageTemplateCopyModal = ({
 		<KbModal
 			modalSchema={{
 				closeIcon: true,
-				closeLabel: t('close')
+				closeLabel: tOthers('close')
 			}}
 			opened={isOpenTemplateModal}
 			onCloseModal={onClose}
@@ -40,7 +41,7 @@ export const StageTemplateCopyModal = ({
 			<Stack gap={0}>
 				<Box pt="lg" pb="md">
 					<Title fw="bold" c="gray.9" fz="lg">
-						{t('copy')}
+						{t('templates.copy_template')}
 					</Title>
 				</Box>
 				<Box pt="md" pb="lg" mx="-lg">
