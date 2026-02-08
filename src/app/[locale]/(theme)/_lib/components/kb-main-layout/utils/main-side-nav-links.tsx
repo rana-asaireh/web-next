@@ -297,7 +297,11 @@ export const mainSideNavLinkAdminUser = ({
 				user,
 				websiteSettings
 			}),
-			routesToActivate: [CAREER_FAIR_EVENTS_ROUTES.LIST]
+			routesToActivate: [
+				CAREER_FAIR_EVENTS_ROUTES.LIST,
+				CAREER_FAIR_EVENTS_ROUTES.CREATE,
+				CAREER_FAIR_EVENTS_ROUTES.UPDATE
+			]
 		},
 		{
 			label: t('multi-employer'),
