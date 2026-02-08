@@ -76,11 +76,6 @@ export const CareerFairEventsCard = ({
 							withTruncated?: boolean;
 						}) => (
 							<Flex direction={'row'} key={value}>
-								{title && (
-									<Text c={LAYOUT_COLORS.SUB_HEADING} size="sm" me="xs">
-										{title}:
-									</Text>
-								)}
 								<KbTruncatedText
 									tooltipText={withTruncated ? value : undefined}
 									textSchema={{
@@ -89,6 +84,11 @@ export const CareerFairEventsCard = ({
 										lineClamp: 1
 									}}
 								>
+									{title && (
+										<Text me="xs" component="span">
+											{title}:
+										</Text>
+									)}
 									{value}
 								</KbTruncatedText>
 							</Flex>

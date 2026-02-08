@@ -25,7 +25,7 @@ const CareerFairEventsListLoading = (): ReactNode => {
 							))}
 						</Flex>
 						<Group gap="xs">
-							{Array.from({length: 5}).map((__, actionIndex) => (
+							{Array.from({length: 3}).map((__, actionIndex) => (
 								<Skeleton
 									key={`career-fair-events-action-${index}-${actionIndex}`}
 									h={36}
