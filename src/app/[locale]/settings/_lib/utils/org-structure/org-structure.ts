@@ -3,6 +3,7 @@ import {IkbWorkflowStepItem, IKbTab} from '@bloovo/web-core/ui';
 import {
 	IOrgImportUnit,
 	IOrgLevel,
+	IOrgStructure,
 	IOrgStructureFormData,
 	IOrgStructurePayload
 } from '@settings/_lib/models/org-structure/org-structure.interface';
@@ -295,6 +296,28 @@ export const transformExcelDataToPayload = ({
 	};
 };
 
+export const getOrgStructureMultiTabsTranslationsDefaults = ({
+	languages,
+	translations,
+	logoTranslations
+}: {
+	languages?: ILanguage[];
+	translations?: Record<string, {name: string}>;
+	logoTranslations?: Record<string, string>;
+}): {
+	translations: Record<string, {name: string}>;
+	logoTranslations: Record<string, string>;
+} => {
+	return {
+		translations: Object.fromEntries(
+			(languages || []).map((lang) => [lang.abbreviation, {name: translations?.[lang.abbreviation]?.name || ''}])
+		),
+		logoTranslations: Object.fromEntries(
+			(languages || []).map((lang) => [lang.abbreviation, logoTranslations?.[lang.abbreviation] || ''])
+		)
+	};
+};
+
 export const generateOrgStructurePayload = ({
 	data,
 	defaultLangAbbr,
@@ -304,30 +327,52 @@ export const generateOrgStructurePayload = ({
 	defaultLangAbbr: string | undefined;
 	logoKey: string | undefined;
 }): IOrgStructurePayload => {
-	const {name, name_ar, logo, logo_ar, levels, orgLevelsCounter} = data || {};
-	const rootName = defaultLangAbbr === 'AR' ? name_ar : name;
-	const logoAr = logo_ar || '';
-	const logoEn = logo || logoAr || logoKey || '';
+	const {translations, logoTranslations, levels, orgLevelsCounter} = data;
+	const defaultLang = defaultLangAbbr ?? 'EN';
+	const defaultTranslation = translations[defaultLang] ?? Object.values(translations)[0];
+	const rootName = defaultTranslation?.name ?? '';
+	const defaultLogo = logoTranslations[defaultLang] ?? logoKey ?? '';
+	const logoTranslationsObj = {
+		...logoTranslations,
+		[defaultLang]: logoTranslations[defaultLang] ?? defaultLogo
+	};
 
 	return {
 		name: rootName,
 		orgLevelsCounter: orgLevelsCounter,
 		levels: levels.map((level, index) => ({
-			name: defaultLangAbbr === 'AR' ? level.name_ar : level.name_en,
+			name: level.name,
 			order: index + 1
 		})),
 		logo: {
-			logo: logoEn,
-			translations: {
-				EN: logoEn,
-				AR: logoAr
-			}
+			logo: defaultLogo,
+			translations: logoTranslationsObj
 		},
 		main: false,
-		translations: {
-			AR: {name: name_ar},
-			EN: {name}
-		}
+		translations: translations
+	};
+};
+
+export const mapOrgStructureToFormData = ({
+	org,
+	languages
+}: {
+	org?: IOrgStructure;
+	languages?: ILanguage[];
+}): Partial<IOrgStructureFormData> => {
+	const {translations, logoTranslations} = getOrgStructureMultiTabsTranslationsDefaults({
+		languages,
+		translations: org?.translations as Record<string, {name: string}>,
+		logoTranslations: org?.logo?.translations
+	});
+
+	return {
+		translations,
+		logoTranslations,
+		orgLevelsCounter: org?.levels?.length ?? 1,
+		levels: org?.levels?.map((level: IOrgLevel) => ({
+			name: level.name
+		})) ?? [{name: ''}]
 	};
 };
 

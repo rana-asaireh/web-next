@@ -13,6 +13,7 @@ const OrgStructureCreatePage = (): ReactNode => {
 			<KbBackWithTitle
 				title={t('create_new_organization_structure')}
 				withBack
+				withLocale
 				route={ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}
 			/>
 

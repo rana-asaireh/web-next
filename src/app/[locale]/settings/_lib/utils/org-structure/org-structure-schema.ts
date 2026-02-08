@@ -36,52 +36,37 @@ export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): Input
 	];
 };
 
-export const getOrgStructureNameEnSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getOrgStructureNameSchema = ({
+	t,
+	lang,
+	defaultLangAbbr
+}: {
+	t: ITranslateFunction;
+	lang: string;
+	defaultLangAbbr: string | undefined;
+}): InputSchema => {
+	const isDefaultLang = lang?.toUpperCase() === defaultLangAbbr?.toUpperCase();
+
 	return {
 		inputType: INPUT_TYPE.TEXT,
-		name: 'name',
+		name: `translations.${lang}.name`,
 		label: t('name_of_organization'),
 		placeholder: t('enter'),
-		validations: [{rule: 'required'}]
+		validations: isDefaultLang ? [{rule: 'required'}] : []
 	};
 };
 
-export const getOrgStructureNameArSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
-	return {
-		inputType: INPUT_TYPE.TEXT,
-		name: 'name_ar',
-		label: t('name_of_organization'),
-		placeholder: t('enter')
-	};
-};
-
-export const getOrgStructureLogoSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getOrgStructureLogoSchema = ({t, lang}: {t: ITranslateFunction; lang: string}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.FILE_UPLOAD,
-		name: 'logo',
+		name: `logoTranslations.${lang}`,
 		label: t('logo'),
 		accept: IMAGE_MIME_TYPES,
 		fileApiConfig: FILE_API_CONFIG,
 		fileInputType: FILE_INPUT_TYPE.DROPZONE,
 		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 		columnsSpan: 12,
-		dropzoneProps: {
-			maxSize: 3,
-			deleteOnSubmit: true
-		}
-	};
-};
-
-export const getOrgStructureLogoArSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
-	return {
-		inputType: INPUT_TYPE.FILE_UPLOAD,
-		name: 'logo_ar',
-		label: t('logo'),
-		accept: IMAGE_MIME_TYPES,
-		fileApiConfig: FILE_API_CONFIG,
-		fileInputType: FILE_INPUT_TYPE.DROPZONE,
-		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
-		columnsSpan: 12,
+		placeholder: t('enter'),
 		dropzoneProps: {
 			maxSize: 3,
 			deleteOnSubmit: true
@@ -100,21 +85,10 @@ export const getOrgStructureCounterSchema = ({t}: {t: ITranslateFunction}): Inpu
 	};
 };
 
-export const getOrgStructureLevelSchema = ({
-	t,
-	index,
-	lang
-}: {
-	t: ITranslateFunction;
-	index: number;
-	lang: string;
-}): InputSchema => {
-	const isEnglish = lang === 'EN';
-	const nameField = isEnglish ? 'name_en' : 'name_ar';
-
+export const getOrgStructureLevelSchema = ({t, index}: {t: ITranslateFunction; index: number}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.TEXT,
-		name: `levels.${index}.${nameField}`,
+		name: `levels.${index}.name`,
 		label: `${t('level')} ${index + 1}`,
 		placeholder: t('enter'),
 		validations: [{rule: 'required'}],

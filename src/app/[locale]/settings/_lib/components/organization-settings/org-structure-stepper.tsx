@@ -6,12 +6,10 @@ import {KbWorkflowStepper} from '@bloovo/web-core/ui';
 
 const OrgStructureStepper = ({
 	fields,
-	levels,
-	activeTab
+	levels
 }: {
 	fields: FieldArrayWithId<IOrgStructureFormData, 'levels', 'id'>[];
 	levels: IOrgStructureFormData['levels'];
-	activeTab: string;
 }): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 
@@ -19,7 +17,7 @@ const OrgStructureStepper = ({
 		_id: field.id || index.toString(),
 		value: index.toString(),
 		label: t('level'),
-		subLabel: levels?.[index]?.[activeTab === 'EN' ? 'name_en' : 'name_ar'] || ''
+		subLabel: levels?.[index]?.name || ''
 	}));
 
 	if (stepperSteps.length === 0) return null;

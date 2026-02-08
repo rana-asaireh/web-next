@@ -22,48 +22,52 @@ const OrgStructureForm = (): ReactNode => {
 		fields,
 		levels,
 		languages,
-		nameEnSchema,
-		nameArSchema,
+		nameSchema,
 		logoSchema,
-		logoArSchema,
 		isLoading,
+		isUploading,
+		defaultLangAbbr,
+		onFileUploadStart,
+		onFileUploadEnd,
 		handleDecrement,
 		handleIncrement,
 		setActiveTab,
 		onSubmit
 	} = useOrgStructureActions();
-	const englishActiveTab = activeTab === 'EN';
+	const isDefaultLang = activeTab?.toUpperCase() === defaultLangAbbr?.toUpperCase();
 
 	return (
 		<Card radius="md" px={0}>
 			<Stack>
 				<Box px="md">
-					<OrgStructureStepper fields={fields} levels={levels} activeTab={activeTab} />
+					<OrgStructureStepper fields={fields} levels={levels} />
 				</Box>
 				<Divider />
 				<Box px="md" mb="-1rem">
-					<KbTabs tabs={languages} activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
+					<KbTabs
+						key={activeTab}
+						tabs={languages}
+						activeTab={activeTab}
+						onTabChange={(tab) => setActiveTab(tab)}
+					/>
 				</Box>
 
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<Stack gap="lg" px="md">
 							<Box w={{base: '100%', md: '66.25%'}}>
-								{englishActiveTab ? (
-									<KbInputsRenderer inputSchema={logoSchema} key="logo" />
-								) : (
-									<KbInputsRenderer inputSchema={logoArSchema} key="logo_ar" />
-								)}
+								<KbInputsRenderer
+									inputSchema={logoSchema}
+									key={`logo-${activeTab}`}
+									onFileUploadStart={onFileUploadStart}
+									onFileUploadEnd={onFileUploadEnd}
+								/>
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
-								{englishActiveTab ? (
-									<KbInputsRenderer inputSchema={nameEnSchema} key="name" />
-								) : (
-									<KbInputsRenderer inputSchema={nameArSchema} key="name_ar" />
-								)}
+								<KbInputsRenderer inputSchema={nameSchema} key={`name-${activeTab}`} />
 
-								{englishActiveTab && (
+								{isDefaultLang && (
 									<Stack gap="0">
 										<InputLabel fw="normal" required>
 											{t('number_of_levels')}
@@ -85,8 +89,8 @@ const OrgStructureForm = (): ReactNode => {
 								)}
 							</SimpleGrid>
 
-							{!!fields.length && englishActiveTab && (
-								<OrgStructureLevelsList fields={fields} activeTab={activeTab} />
+							{!!fields.length && isDefaultLang && (
+								<OrgStructureLevelsList fields={fields} key={`levels-${activeTab}`} />
 							)}
 
 							<KbProtected
@@ -100,7 +104,8 @@ const OrgStructureForm = (): ReactNode => {
 											schema={{
 												type: 'submit',
 												label: t('create'),
-												loading: isLoading
+												loading: isLoading,
+												disabled: isLoading || isUploading
 											}}
 										/>
 									</KbFormButtonWrapper>
