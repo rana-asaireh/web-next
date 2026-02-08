@@ -77,11 +77,15 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							</Text>
 							<Text size="sm" c="gray.6">
 								{created_by?.full_name}
-								{created_at &&
-									formatDateTime({
-										locale: locale.toUpperCase() as LanguagesAbbreviations,
-										date: new Date(created_at)
-									})}
+								{created_at && (
+									<>
+										{' '}
+										{formatDateTime({
+											locale: locale.toUpperCase() as LanguagesAbbreviations,
+											date: new Date(created_at)
+										})}
+									</>
+								)}
 							</Text>
 						</>
 					)}
@@ -92,11 +96,15 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							</Text>
 							<Text size="sm" c="gray.6">
 								{updated_by?.full_name || created_by?.full_name}
-								{updated_at &&
-									formatDateTime({
-										locale: locale.toUpperCase() as LanguagesAbbreviations,
-										date: new Date(updated_at)
-									})}
+								{updated_at && (
+									<>
+										{' '}
+										{formatDateTime({
+											locale: locale.toUpperCase() as LanguagesAbbreviations,
+											date: new Date(updated_at)
+										})}
+									</>
+								)}
 							</Text>
 						</>
 					)}
