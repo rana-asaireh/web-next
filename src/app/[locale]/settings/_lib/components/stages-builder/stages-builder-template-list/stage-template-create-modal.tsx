@@ -39,7 +39,7 @@ export const StageTemplateCreateModal = ({
 			<Stack gap={0}>
 				<Box pt="lg" pb="md">
 					<Title fw="bold" c="gray.9" fz="lg">
-						{t('templates.create_new_templeate')}
+						{t('create_new_templeate')}
 					</Title>
 				</Box>
 				<Box pt="md" pb="lg" mx="-lg">

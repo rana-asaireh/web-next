@@ -41,7 +41,7 @@ export const StageTemplateCopyModal = ({
 			<Stack gap={0}>
 				<Box pt="lg" pb="md">
 					<Title fw="bold" c="gray.9" fz="lg">
-						{t('templates.copy_template')}
+						{t('copy_template')}
 					</Title>
 				</Box>
 				<Box pt="md" pb="lg" mx="-lg">

@@ -23,7 +23,7 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext() || {};
 	const formattedCreatedOn = created_at
-		? `${t('templates.created_on')}: ${formatDate({
+		? `${t('created_on')}: ${formatDate({
 				dateString: created_at,
 				locale
 			})}`
@@ -69,7 +69,7 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 						color={LAYOUT_COLORS.BLACK}
 						icon={IconCopy}
 						onClick={openCopyModal}
-						tooltipTitle={t('templates.copy_template')}
+						tooltipTitle={t('copy_template')}
 					/>
 				}
 			/>
