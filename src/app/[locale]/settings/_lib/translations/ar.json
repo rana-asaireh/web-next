@@ -1859,22 +1859,21 @@
 		"average_must_be_between_min_and_max": "يجب أن يكون متوسط الراتب بين الحد الأدنى والحد الأعلى."
 	},
 	"stages_builder": {
-		"create": "إنشاء",
-		"create_new": "إنشاء جديد",
-		"added_successfully": "تم إضافة القالب {name} بنجاح",
-		"deleted_successfully": "تم حذف القالب {name} بنجاح",
-		"restored_successfully": "تم استعادة القالب {name} بنجاح",
-		"close": "إغلاق",
-		"submit": "إرسال",
-		"cancel": "إلغاء",
 		"created_on": "أُنشئ في",
 		"delete_title": "حذف",
 		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
 		"restore_title": "استعادة",
 		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
-		"template_en_name": "الاسم باللغة الإنجليزية",
-		"template_ar_name": "الاسم باللغة العربية",
-		"copy": "نسخ",
+		"submit": "إرسال",
+		"cancel": "إلغاء",
+		"create": "انشاء جديد",
+		"create_new_templeate": "انشاء",
+		"template_created_msg": "تم إضافة القالب {name} بنجاح",
+		"template_delete_successfully": "تم حذف القالب {name} بنجاح",
+		"template_restore_successfully": "تم استعادة القالب {name} بنجاح",
+		"ar_name": "الاسم باللغة العربية",
+		"en_name": "الاسم باللغة الإنجليزية",
+		"copy_template": "نسخ",
 		"copied_successfully": "تم نسخ القالب {name} بنجاح"
 	}
 }
