@@ -13,7 +13,7 @@ export const useJobTemplatesActions = ({
 	queryString,
 	closeModal
 }: IJobTemplatesActionsProps): IJobTemplatesActionsReturns => {
-	const t = useTranslations('users_group');
+	const t = useTranslations('job_templates');
 	const [isSubmittingJobTemplates, setIsSubmittingJobTemplates] = useState(false);
 	const {setErrors} = useError();
 

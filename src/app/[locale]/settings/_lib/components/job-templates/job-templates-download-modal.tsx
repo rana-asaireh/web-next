@@ -6,7 +6,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import {IDownloadJobTemplatesForm} from '@users/_lib/models/job-templates.interface';
 import {Box, Text} from '@mantine/core';
-import {getJobTemplatesDownloadSchema} from '@settings/_lib/utils/job-templates/job-templates';
+import {getJobTemplatesDownloadSchema} from '@settings/_lib/utils/job-templates/job-templates.schema';
 
 export const JobTemplatesDownloadModal = ({
 	closeDownloadModal,

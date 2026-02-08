@@ -1,19 +1,35 @@
 import {useTranslations} from 'next-intl';
-import {IconDownload, IconFileDownload, IconPlus} from '@tabler/icons-react';
+import {IconFileDownload, IconPlus} from '@tabler/icons-react';
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
-import {KbButton} from '@bloovo/web-core/ui';
+import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useJobTemplatesHeader} from '@settings/_lib/hooks/job-templates/use-job-templates-header';
 import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates/job-templates-download-modal';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
+import {FormProvider} from 'react-hook-form';
+import {JobValidationErrorsModal} from '@settings/_lib/components/job-templates/job-templates-validation-errors-modal';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');
-	const {isDownloadModalOpened, openDownloadModal, closeDownloadModal, onDownloadSubmit, isSubmitting, error} =
-		useJobTemplatesHeader();
+	const {
+		isDownloadModalOpened,
+		openDownloadModal,
+		closeDownloadModal,
+		onDownloadSubmit,
+		isSubmitting,
+		error,
+		methods,
+		onFileUpload,
+		inputSchema,
+		onFileUploadStart,
+		onFileUploadEnd,
+		isValidationModalOpened,
+		validationErrorsMessage,
+		closeValidationModal
+	} = useJobTemplatesHeader();
 
 	return (
 		<>
@@ -37,13 +53,18 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 						onClick={openDownloadModal}
 					/>
 
-					<KbButton
-						schema={{
-							fullWidth: false,
-							children: <IconDownload size={20} stroke={2} />,
-							size: 'lg'
-						}}
-					/>
+					<FormProvider {...methods}>
+						<form>
+							<KbInputsRenderer
+								inputSchema={inputSchema}
+								onFileUploadEnd={({key}) => {
+									onFileUploadEnd({key});
+									onFileUpload();
+								}}
+								onFileUploadStart={onFileUploadStart}
+							/>
+						</form>
+					</FormProvider>
 				</Flex>
 				<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
 					<Box
@@ -70,6 +91,11 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 				onSubmit={onDownloadSubmit}
 				isSubmitting={isSubmitting}
 				error={error}
+			/>
+			<JobValidationErrorsModal
+				isValidationModalOpened={isValidationModalOpened}
+				validationErrorsMessage={validationErrorsMessage}
+				closeValidationModal={closeValidationModal}
 			/>
 		</>
 	);

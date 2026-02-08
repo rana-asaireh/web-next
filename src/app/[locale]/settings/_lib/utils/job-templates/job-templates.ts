@@ -1,33 +1,275 @@
-import {InputSchema} from '@bloovo/web-core/ui';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IOrgItems} from '@users/_lib/models/job-templates.interface';
-import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
+import ExcelJS from 'exceljs';
+import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
+import {IBulkJobTemplateObject, IExcelOrgStructureAdminsUnit} from '@users/_lib/models/job-templates.interface';
 
-export const getJobTemplatesDownloadSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
-	return [
-		{
-			inputType: INPUT_TYPE.DROPDOWN,
-			SWRConfig,
-			name: 'orgStructureId',
-			label: t('org_structure'),
-			validations: [{rule: 'required'}],
-			placeholder: t('select'),
-			searchable: false,
-			clearable: true,
-			options: ({data}) => {
-				const organisations = data as IOrgItems[];
+/**
+ * Parses an Excel file and extracts job template data
+ */
+export const parseJobTemplateExcelFile = async (file: File): Promise<IBulkJobTemplateObject[]> => {
+	const ExcelJS = await import('exceljs');
+	const buffer = await getArrayBufferFromInput({input: file});
 
-				return organisations.map((org) => ({
-					label: org.name,
-					value: org._id,
-					id: org._id
-				}));
-			},
-			dropdownConfig: {
-				api: JOB_TEMPLATES_APIS.GET_ORGANIZATIONS_LIST
+	const workbook = new ExcelJS.Workbook();
+	await workbook.xlsx.load(buffer);
+	const sheet = workbook.worksheets[0];
+
+	const rows = [] as IBulkJobTemplateObject[];
+	let header: ExcelJS.Row | undefined;
+
+	sheet.eachRow((row, index) => {
+		if (index > 1) {
+			rows.push(parseRow(row, header));
+		} else {
+			header = row;
+		}
+	});
+
+	return rows || [];
+};
+
+/**
+ * Parses a single row from the Excel file
+ */
+const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObject => {
+	const values: string[] = [];
+	row.eachCell({includeEmpty: true}, (cell: ExcelJS.Cell) => {
+		let cellValue = cell.value;
+		if (cellValue === 'TRUE' || cellValue === 'FALSE') {
+			cellValue = cellValue === 'TRUE';
+		}
+		values.push(cellValue?.toString() || '');
+	});
+
+	const headers: string[] = (header?.values as string[]) || [];
+
+	// Find org structure column indices
+	const orgStructureColIndex = headers.findIndex((col) =>
+		['Org Structure  / optional', 'الهياكل التنظيمية / اختياري']?.includes(col)
+	);
+	const salaryScaleColIndex = headers.findIndex((col) =>
+		[
+			'Salary Scale Units (comma separated) / optional',
+			'تفاصيل وحدات جداول الرواتب (تجزئة بالفاصلة)/ اختياري'
+		]?.includes(col)
+	);
+
+	const orgStructColsCount = salaryScaleColIndex - orgStructureColIndex - 1;
+
+	// Remove units headers
+	headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+
+	// Get units values
+	const orgStructureUnitsData = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+
+	const {
+		orgStructureUnits,
+		approversOrgStructureUnits,
+		hiringManagersOrgStructureUnits,
+		businessPartnersOrgStructureUnits
+	} = fillUnitsData(orgStructureUnitsData);
+
+	const [
+		title,
+		functionalArea,
+		sector,
+		minimumEducation,
+		languages,
+		skills,
+		yearsOfExperienceFrom,
+		yearsOfExperienceTo,
+		orgStructure,
+		salaryScaleUnits,
+		jobCode,
+		jobTitle,
+		jobRequirements,
+		jobDescription
+	] = values;
+
+	return {
+		title,
+		sector: sector || undefined,
+		languages: languages
+			? languages
+					.split(',')
+					.map((item) => item.trim())
+					.filter((item) => item)
+			: [],
+		skills: skills
+			? skills
+					.split(',')
+					.map((item) => item.trim())
+					.filter((item) => item)
+			: [],
+		salary_scale_units: salaryScaleUnits
+			? salaryScaleUnits
+					.split(',')
+					.map((item) => item.trim())
+					.filter((item) => item)
+			: [],
+		functional_area: functionalArea || '',
+		minimum_education: minimumEducation || '',
+		years_of_experience_from: yearsOfExperienceFrom || undefined,
+		years_of_experience_to: yearsOfExperienceTo || undefined,
+		org_structure: orgStructure || undefined,
+		org_structure_units: orgStructureUnits.length ? orgStructureUnits : undefined,
+		approvers: approversOrgStructureUnits.length ? approversOrgStructureUnits : [],
+		hiring_managers: hiringManagersOrgStructureUnits.length ? hiringManagersOrgStructureUnits : [],
+		job_requirements: jobRequirements || undefined,
+		job_description: jobDescription || undefined,
+		job_code: jobCode || undefined,
+		job_title: jobTitle || undefined,
+		translations: generateTranslationsFromImports({headers, values}),
+		business_partners: businessPartnersOrgStructureUnits.length ? businessPartnersOrgStructureUnits : []
+	};
+};
+
+/**
+ * Gets unit admin structure from unit and admins string
+ * Ported from Angular's jobPostImportService.getUnitsAdmin
+ */
+const getUnitsAdmin = (unit: string, admins: string): IExcelOrgStructureAdminsUnit => {
+	return {
+		unit_id: unit,
+		admins: admins
+			?.split(',')
+			?.map((item) => item.trim())
+			.filter((item) => item)
+	};
+};
+
+/**
+ * Fills org structure units data from Excel columns
+ * Ported from Angular's jobPostImportService.fillUnitsData
+ *
+ * Data structure:
+ * - index i: OrgStructureUnit
+ * - index i+1: Approvers for i OrgStructureUnit
+ * - index i+2: HiringManagers for i OrgStructureUnit
+ * - index i+3: BusinessPartners for i OrgStructureUnit (optional)
+ */
+const fillUnitsData = (
+	data: string[]
+): {
+	orgStructureUnits: string[];
+	approversOrgStructureUnits: IExcelOrgStructureAdminsUnit[];
+	hiringManagersOrgStructureUnits: IExcelOrgStructureAdminsUnit[];
+	businessPartnersOrgStructureUnits: IExcelOrgStructureAdminsUnit[];
+} => {
+	const orgStructureUnits: string[] = [];
+	const approversOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
+	const hiringManagersOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
+	const businessPartnersOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
+
+	// Process data in chunks of 3 (or 4 with business partners)
+	// index i: OrgStructureUnit
+	// index i+1: Approvers
+	// index i+2: HiringManagers
+	// index i+3: BusinessPartners (optional)
+	for (let i = 0; i <= data.length - 3; i += 3) {
+		if (data[i]) {
+			orgStructureUnits.push(data[i]);
+
+			if (data[i + 1]) {
+				approversOrgStructureUnits.push(getUnitsAdmin(data[i], data[i + 1]));
+			}
+
+			if (data[i + 2]) {
+				hiringManagersOrgStructureUnits.push(getUnitsAdmin(data[i], data[i + 2]));
+			}
+
+			if (data[i + 3]) {
+				businessPartnersOrgStructureUnits.push(getUnitsAdmin(data[i], data[i + 3]));
 			}
 		}
+	}
+
+	return {
+		orgStructureUnits,
+		approversOrgStructureUnits,
+		hiringManagersOrgStructureUnits,
+		businessPartnersOrgStructureUnits
+	};
+};
+
+/**
+ * Generates translations from header and values
+ * Ported from Angular's generateTranslationsFromImports
+ */
+const generateTranslationsFromImports = ({
+	headers,
+	values,
+	isJobPost = false
+}: {
+	headers: string[];
+	values: string[];
+	isJobPost?: boolean;
+}): Record<string, {job_description?: string; job_requirements?: string; job_title?: string}> | undefined => {
+	const translations: Record<string, {job_description?: string; job_requirements?: string; job_title?: string}> = {};
+	const map = new Map<string[], string>();
+
+	const translationKeywords = [
+		['job requirements', 'تفصايل متطلبات الوظيفة', 'متطلبات العمل'],
+		['job description', 'الوصف الوظيفي'],
+		['job title', 'عنوان الوظيفة', 'المسمى الوظيفي']
 	];
+
+	map.set(translationKeywords[0], 'job_requirements');
+	map.set(translationKeywords[1], 'job_description');
+	map.set(translationKeywords[2], isJobPost ? 'title' : 'job_title');
+
+	translationKeywords.forEach((translationKeywordItem) => {
+		headers
+			.filter(
+				(header) => header && translationKeywordItem.some((keyword) => header.toLowerCase().includes(keyword))
+			)
+			.forEach((header) => {
+				const headerValueIndex = headers.findIndex((item) => item === header) - 1;
+				// Follow custom template format to extract language from header
+				// Format: "... - LANG" (e.g., "Job Title - EN", "Job Description - AR")
+				const langIndex = header.lastIndexOf('-') + 2;
+				const lang = header.slice(langIndex).trim();
+
+				if (lang && headerValueIndex >= 0 && values[headerValueIndex]) {
+					translations[lang] = {
+						...translations[lang],
+						[map.get(translationKeywordItem) as string]: values[headerValueIndex]
+					};
+				}
+			});
+	});
+
+	return Object.keys(translations).length > 0 ? translations : undefined;
+};
+
+/**
+ * Parses validation errors from API response and formats them for display
+ */
+export const parseValidationErrors = (
+	errors: Array<{error: {message?: string; row?: number}}> | string[]
+): Map<number, string[]> => {
+	const errorsMap = new Map<number, string[]>();
+	errors?.forEach((error) => {
+		let message: string;
+		let rowNumber: number;
+		if (typeof error === 'string') {
+			message = error;
+			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
+			rowNumber = numberMatch ? +numberMatch[0] : 0;
+		} else {
+			message = error.error.message || '';
+			rowNumber = error.error.row || 0;
+		}
+
+		// Remove row number from message
+		const regularExpression = new RegExp(`at row: ${rowNumber}`);
+		message = message.replace(regularExpression, '').trim();
+
+		if (message) {
+			const existing = errorsMap.get(rowNumber) || [];
+			existing.push(message);
+			errorsMap.set(rowNumber, existing);
+		}
+	});
+
+	return errorsMap;
 };
