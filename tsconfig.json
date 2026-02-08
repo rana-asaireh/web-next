@@ -31,9 +31,6 @@
       "@emails/*": [
         "./src/app/[locale]/(emails)/*"
       ],
-      "@career-fair-events/*": [
-        "./src/app/[locale]/career-fair-events/*"
-      ],
       "@users/*": [
         "./src/app/[locale]/(users)/*"
       ],

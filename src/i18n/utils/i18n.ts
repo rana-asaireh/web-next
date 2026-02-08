@@ -37,7 +37,7 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		import(`@settings/_lib/translations/${locale}.json`),
 		import(`@dashboard/_lib/translations/${locale}.json`),
 		import(`@public-module/_lib/translations/${locale}.json`),
-		import(`@career-fair-events/_lib/translations/${locale}.json`)
+		import(`@career/_lib/translations/${locale}.json`)
 	]);
 
 	return {
