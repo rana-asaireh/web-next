@@ -40,7 +40,7 @@ const OrgStructureForm = (): ReactNode => {
 		<Card radius="md" px={0}>
 			<Stack>
 				<Box px="md">
-					<OrgStructureStepper fields={fields} levels={levels} activeTab={activeTab} />
+					<OrgStructureStepper fields={fields} levels={levels} />
 				</Box>
 				<Divider />
 				<Box px="md" mb="-1rem">
