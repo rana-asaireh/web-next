@@ -296,7 +296,7 @@ export const transformExcelDataToPayload = ({
 	};
 };
 
-export const getTranslationsDefaults = ({
+export const getOrgStructureMultiTabsTranslationsDefaults = ({
 	languages,
 	translations,
 	logoTranslations
@@ -341,7 +341,7 @@ export const generateOrgStructurePayload = ({
 		name: rootName,
 		orgLevelsCounter: orgLevelsCounter,
 		levels: levels.map((level, index) => ({
-			name: level.name || '',
+			name: level.name,
 			order: index + 1
 		})),
 		logo: {
@@ -360,7 +360,7 @@ export const mapOrgStructureToFormData = ({
 	org?: IOrgStructure;
 	languages?: ILanguage[];
 }): Partial<IOrgStructureFormData> => {
-	const {translations, logoTranslations} = getTranslationsDefaults({
+	const {translations, logoTranslations} = getOrgStructureMultiTabsTranslationsDefaults({
 		languages,
 		translations: org?.translations as Record<string, {name: string}>,
 		logoTranslations: org?.logo?.translations
@@ -371,7 +371,7 @@ export const mapOrgStructureToFormData = ({
 		logoTranslations,
 		orgLevelsCounter: org?.levels?.length || 1,
 		levels: org?.levels?.map((level: IOrgLevel) => ({
-			name: level.name || ''
+			name: level.name
 		})) || [{name: ''}]
 	};
 };

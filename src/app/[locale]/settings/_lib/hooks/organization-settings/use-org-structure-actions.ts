@@ -11,7 +11,7 @@ import {
 	generateOrgStructurePayload,
 	getLanguageTabs,
 	mapOrgStructureToFormData,
-	getTranslationsDefaults
+	getOrgStructureMultiTabsTranslationsDefaults
 } from '@settings/_lib/utils/org-structure/org-structure';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
@@ -45,9 +45,10 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
 
-	const {translations: translationsDefaults, logoTranslations: logoTranslationsDefaults} = getTranslationsDefaults({
-		languages
-	});
+	const {translations: translationsDefaults, logoTranslations: logoTranslationsDefaults} =
+		getOrgStructureMultiTabsTranslationsDefaults({
+			languages
+		});
 
 	const nameSchema = getOrgStructureNameSchema({t, lang: activeTab, defaultLangAbbr});
 	const logoSchema = getOrgStructureLogoSchema({t, lang: activeTab});
