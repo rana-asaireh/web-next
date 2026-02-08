@@ -47,6 +47,24 @@ export interface IPasswordVerificationModalProps {
 	type?: TypeModal;
 }
 
+//MFA verification modal hook
+export interface IUseMfaVerificationModalReturn {
+	opened: boolean;
+	open: () => void;
+	close: () => void;
+	qrCode: string | undefined;
+	setQrCode: (qrCode: string | undefined) => void;
+	isDisable: boolean;
+	setIsDisable: (isDisable: boolean) => void;
+}
+
+//password verification modal hook
+export interface IUsePasswordVerificationModalReturn {
+	opened: boolean;
+	open: () => void;
+	close: () => void;
+}
+
 //change-password
 export interface IChangePasswordFormPayload {
 	currentPassword: string;

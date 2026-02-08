@@ -1,12 +1,9 @@
 'use client';
 
 import {useDisclosure} from '@mantine/hooks';
+import {IUsePasswordVerificationModalReturn} from '@users/_lib/models/account-settings.interface';
 
-export const usePasswordVerificationModal = (): {
-	opened: boolean;
-	open: () => void;
-	close: () => void;
-} => {
+export const usePasswordVerificationModal = (): IUsePasswordVerificationModalReturn => {
 	const [opened, {open, close}] = useDisclosure(false);
 
 	return {

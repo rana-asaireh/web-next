@@ -119,7 +119,17 @@
 		"logout_all_modal_body": "سيتم تسجيل خروجك من جميع الجلسات النشطة على جميع الأجهزة، باستثناء جهازك الحالي. هل أنت متأكد أنك تريد المتابعة؟",
 		"close": "إغلاق",
 		"multi_factor_authentication_enabled_successfully": "تم تفعيل المصادقة متعددة العوامل بنجاح",
-		"multi_factor_authentication_disabled_successfully": "تم تعطيل المصادقة متعددة العوامل بنجاح"
+		"multi_factor_authentication_disabled_successfully": "تم تعطيل المصادقة متعددة العوامل بنجاح",
+		"enter_your_password_to_confirm": "أدخل كلمة المرور لتأكيد هذا الإجراء",
+		"password_placeholder": "أدخل كلمة المرور"
+	},
+	"job_seeker": {
+		"withdraw_consent": "سحب الموافقة",
+		"withdraw_my_consent": "سحب موافقتي",
+		"are_you_sure_you_want_to_withdraw": "هل أنت متأكد أنك تريد سحب الموافقة؟",
+		"delete_account": "حذف حسابي",
+		"are_you_sure_you_want_to_delete_account": "هل أنت متأكدأنك تريد حذف الحساب؟",
+		"if_you_delete_the_data": "إذا قمت بحذف البيانات، سيتم تعطيل حسابك فوراً"
 	},
 	"validation": {
 		"is_required": "حقل إجباري",

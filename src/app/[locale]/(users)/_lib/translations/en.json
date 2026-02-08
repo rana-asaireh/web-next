@@ -118,7 +118,17 @@
 		"logout_all_modal_body": " This will log you out from all active sessions on all devices, except your current one. Are you sure you want to continue?",
 		"close": "Close",
 		"multi_factor_authentication_enabled_successfully": "Multi-factor authentication enabled successfully",
-		"multi_factor_authentication_disabled_successfully": "Multi-factor authentication disabled successfully"
+		"multi_factor_authentication_disabled_successfully": "Multi-factor authentication disabled successfully",
+		"enter_your_password_to_confirm": "Enter your password to confirm",
+		"password_placeholder": "Enter Password"
+	},
+	"job_seeker": {
+		"withdraw_consent": "Withdraw Consent",
+		"withdraw_my_consent": "Withdraw my consent",
+		"are_you_sure_you_want_to_withdraw": "Are you sure you want to withdraw the consent?",
+		"delete_account": "Delete My Account",
+		"are_you_sure_you_want_to_delete_account": "Are you sure you want to delete your account?",
+		"if_you_delete_the_data": " If you delete the data, your account will be immediately deactivated"
 	},
 	"validation": {
 		"is_required": "Required Field",

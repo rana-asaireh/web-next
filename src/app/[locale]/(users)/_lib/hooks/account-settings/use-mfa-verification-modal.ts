@@ -2,16 +2,9 @@
 
 import {useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
+import {IUseMfaVerificationModalReturn} from '@users/_lib/models/account-settings.interface';
 
-export const useMfaVerificationModal = (): {
-	opened: boolean;
-	open: () => void;
-	close: () => void;
-	qrCode: string | undefined;
-	setQrCode: (qrCode: string | undefined) => void;
-	isDisable: boolean;
-	setIsDisable: (isDisable: boolean) => void;
-} => {
+export const useMfaVerificationModal = (): IUseMfaVerificationModalReturn => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const [qrCode, setQrCode] = useState<string | undefined>(undefined);
 	const [isDisable, setIsDisable] = useState(false);
