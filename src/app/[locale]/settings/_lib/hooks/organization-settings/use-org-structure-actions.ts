@@ -29,19 +29,20 @@ import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/set
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
 import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
+	const defaultLangAbbr = defaultLanguage?.abbreviation || 'EN';
 	const {logoKey} = useKbLogo({});
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {error, setErrors, resetErrors} = useError();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
-	const [activeTab, setActiveTab] = useState<string>('EN');
+	const [activeTab, setActiveTab] = useState<string>(defaultLangAbbr);
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
-
-	const defaultLangAbbr = defaultLanguage?.abbreviation;
 
 	const translationsDefaults: Record<string, {name: string}> = {};
 	const logoTranslationsDefaults: Record<string, string> = {};
@@ -52,7 +53,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		logoTranslationsDefaults[abbr] = '';
 	});
 
-	const nameSchema = getOrgStructureNameSchema({t, lang: activeTab});
+	const nameSchema = getOrgStructureNameSchema({t, lang: activeTab, defaultLangAbbr});
 	const logoSchema = getOrgStructureLogoSchema({t, lang: activeTab});
 	const counterSchema = getOrgStructureCounterSchema({t});
 
@@ -233,6 +234,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		fields,
 		activeStep,
 		isLoading,
+		isUploading,
 		error,
 		languages: getLanguageTabs({languages}),
 		nameSchema,
@@ -245,6 +247,8 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		handleDecrement,
 		onSubmit,
 		handleOrgStructureAction,
-		getModalTranslations
+		getModalTranslations,
+		onFileUploadStart,
+		onFileUploadEnd
 	};
 };

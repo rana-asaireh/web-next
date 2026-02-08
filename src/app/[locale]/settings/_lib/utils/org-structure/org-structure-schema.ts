@@ -36,15 +36,23 @@ export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): Input
 	];
 };
 
-export const getOrgStructureNameSchema = ({t, lang}: {t: ITranslateFunction; lang: string}): InputSchema => {
-	const isEnglish = lang?.toUpperCase() === 'EN';
+export const getOrgStructureNameSchema = ({
+	t,
+	lang,
+	defaultLangAbbr
+}: {
+	t: ITranslateFunction;
+	lang: string;
+	defaultLangAbbr: string | undefined;
+}): InputSchema => {
+	const isDefaultLang = lang?.toUpperCase() === defaultLangAbbr?.toUpperCase();
 
 	return {
 		inputType: INPUT_TYPE.TEXT,
 		name: `translations.${lang}.name`,
 		label: t('name_of_organization'),
 		placeholder: t('enter'),
-		validations: isEnglish ? [{rule: 'required'}] : []
+		validations: isDefaultLang ? [{rule: 'required'}] : []
 	};
 };
 
@@ -86,14 +94,12 @@ export const getOrgStructureLevelSchema = ({
 	index: number;
 	lang: string;
 }): InputSchema => {
-	const isEnglish = lang?.toUpperCase() === 'EN';
-
 	return {
 		inputType: INPUT_TYPE.TEXT,
 		name: `levels.${index}.translations.${lang}.name`,
 		label: `${t('level')} ${index + 1}`,
 		placeholder: t('enter'),
-		validations: isEnglish ? [{rule: 'required'}] : [],
+		validations: [{rule: 'required'}],
 		isDebounced: true
 	};
 };

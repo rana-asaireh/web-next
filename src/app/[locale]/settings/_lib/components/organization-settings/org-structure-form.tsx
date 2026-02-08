@@ -25,12 +25,16 @@ const OrgStructureForm = (): ReactNode => {
 		nameSchema,
 		logoSchema,
 		isLoading,
+		isUploading,
+		onFileUploadStart,
+		onFileUploadEnd,
 		handleDecrement,
 		handleIncrement,
 		setActiveTab,
-		onSubmit
+		onSubmit,
+		defaultLangAbbr
 	} = useOrgStructureActions();
-	const isEnglish = activeTab === 'EN';
+	const isDefaultLang = activeTab?.toUpperCase() === defaultLangAbbr?.toUpperCase();
 
 	return (
 		<Card radius="md" px={0}>
@@ -47,13 +51,18 @@ const OrgStructureForm = (): ReactNode => {
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<Stack gap="lg" px="md">
 							<Box w={{base: '100%', md: '66.25%'}}>
-								<KbInputsRenderer inputSchema={logoSchema} key={`logo-${activeTab}`} />
+								<KbInputsRenderer
+									inputSchema={logoSchema}
+									key={`logo-${activeTab}`}
+									onFileUploadStart={onFileUploadStart}
+									onFileUploadEnd={onFileUploadEnd}
+								/>
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
 								<KbInputsRenderer inputSchema={nameSchema} key={`name-${activeTab}`} />
 
-								{isEnglish && (
+								{isDefaultLang && (
 									<Stack gap="0">
 										<InputLabel fw="normal" required>
 											{t('number_of_levels')}
@@ -75,7 +84,7 @@ const OrgStructureForm = (): ReactNode => {
 								)}
 							</SimpleGrid>
 
-							{!!fields.length && isEnglish && (
+							{!!fields.length && isDefaultLang && (
 								<OrgStructureLevelsList
 									fields={fields}
 									activeTab={activeTab}
@@ -94,7 +103,8 @@ const OrgStructureForm = (): ReactNode => {
 											schema={{
 												type: 'submit',
 												label: t('create'),
-												loading: isLoading
+												loading: isLoading,
+												disabled: isLoading || isUploading
 											}}
 										/>
 									</KbFormButtonWrapper>

@@ -107,6 +107,7 @@ export interface IUseOrgStructureActionsReturn {
 	fields: FieldArrayWithId<IOrgStructureFormData, 'levels', 'id'>[];
 	activeStep: string | number;
 	isLoading: boolean;
+	isUploading: boolean;
 	error: Error | null;
 	languages: IKbTab[];
 	nameSchema: InputSchema;
@@ -124,4 +125,6 @@ export interface IUseOrgStructureActionsReturn {
 	};
 	handleOrgStructureAction: ({actionType}: {actionType: OrgStructureActionType}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
+	onFileUploadStart: ({key}: {key: string}) => void;
+	onFileUploadEnd: ({key}: {key: string}) => void;
 }
