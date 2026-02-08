@@ -253,16 +253,16 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
 		},
 		{
 			"key": "face_to_face_interview",
@@ -869,27 +869,27 @@
 				}
 			}
 		},
-      {
-        "key": "routing_docs",
-        "translations": {
-          "AR": {
-            "name": "مستندات التوجيه"
-          },
-          "EN": {
-            "name": "Routing Docs"
-          }
-        }
-      },
-      {
-        "key": "granted_users",
-        "translations": {
-          "AR": {
-            "name": "المستخدمين الممنوحين"
-          },
-          "EN": {
-            "name": "Granted Users"
-          }
-        }
+		{
+			"key": "routing_docs",
+			"translations": {
+				"AR": {
+					"name": "مستندات التوجيه"
+				},
+				"EN": {
+					"name": "Routing Docs"
+				}
+			}
+		},
+		{
+			"key": "granted_users",
+			"translations": {
+				"AR": {
+					"name": "المستخدمين الممنوحين"
+				},
+				"EN": {
+					"name": "Granted Users"
+				}
+			}
 		},
 		{
 			"key": "org_structure_settings",
@@ -901,7 +901,7 @@
 					"name": "Org Structure Settings"
 				}
 			}
-      },
+		},
 		{
 			"key": "evaluation_form",
 			"translations": {
@@ -910,6 +910,17 @@
 				},
 				"AR": {
 					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
 				}
 			}
 		}

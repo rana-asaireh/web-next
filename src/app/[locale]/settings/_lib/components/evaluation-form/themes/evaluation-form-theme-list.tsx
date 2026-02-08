@@ -25,7 +25,7 @@ const EvaluationFormThemeList = (): React.ReactElement => {
 			}}
 			numberOfRightActions={0}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{themesDocs?.map((theme: IEvaluationFormTheme) => (
 					<EvaluationFormThemeCard key={theme._id} evaluationFormTheme={theme} />
 				))}

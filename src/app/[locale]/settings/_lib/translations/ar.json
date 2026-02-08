@@ -802,7 +802,7 @@
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
 		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
 		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين",
-		"admins_import_users":"استيراد المستخدمين"
+		"admins_import_users": "استيراد المستخدمين"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -891,8 +891,8 @@
 		"input_type_key": "نوع المدخل: {type}",
 		"multiple": "متعدد",
 		"label_in_language": "التسمية باللغة {language}",
-		"min_date_today":"أقل قيمة هي تاريخ اليوم",
-		"max_date_today":"أعلى قيمة هي تاريخ اليوم"
+		"min_date_today": "أقل قيمة هي تاريخ اليوم",
+		"max_date_today": "أعلى قيمة هي تاريخ اليوم"
 	},
 	"lookups": {
 		"add_new_button": "إنشاء جديد",
@@ -1165,7 +1165,7 @@
 		"include_selected": "تضمين المحدد",
 		"updated_successfully_message": "تم التحديث بنجاح",
 		"failed_to_update_message": "فشل التحديث"
-    },
+	},
 	"face_to_face_interview": {
 		"face_to_face_interview": "الحقول الإضافية للمقابلات الحضورية",
 		"create_new_field": "إنشاء حقل إضافي جديد للمقابلة الحضورية",
@@ -1655,29 +1655,28 @@
 		"question_number": "السؤال {number}",
 		"comment": "تعليقات"
 	},
-  "routing_docs": {
-    "created_on": "أُنشى في ",
-    "create_new": "إنشاء جديد",
-    "delete_title": "حذف",
-    "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
-    "deleted_doc_success_body": "تم حذف {docName} بنجاح",
-    "preview": "معاينة",
-    "close": "إغلاق",
-    "restore_title": "استرجاع",
-    "restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
-    "restored_doc_success_body": "تم استرجاع {docName} بنجاح",
-    "cancel": "إلغاء",
-    "submit": "إرسال",
-    "save": "حفظ",
-    "update": "تحديث",
-    "list_of_variables": "قائمة المتغيرات",
-    "name": "اسم مستند التوجيه",
-    "enter": "ادخل",
-    "doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
-    "doc_created_successfully": "تم اضافة مستند توجيه بنجاح",
-    "routing_docs_title_update": "تعديل مستندات التوجيه",
-    "routing_docs_title_create": "انشاء مستندات التوجيه"
-
+	"routing_docs": {
+		"created_on": "أُنشى في ",
+		"create_new": "إنشاء جديد",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"deleted_doc_success_body": "تم حذف {docName} بنجاح",
+		"preview": "معاينة",
+		"close": "إغلاق",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استرجاع {name}؟",
+		"restored_doc_success_body": "تم استرجاع {docName} بنجاح",
+		"cancel": "إلغاء",
+		"submit": "إرسال",
+		"save": "حفظ",
+		"update": "تحديث",
+		"list_of_variables": "قائمة المتغيرات",
+		"name": "اسم مستند التوجيه",
+		"enter": "ادخل",
+		"doc_updated_successfully": "تم تحديث مستند التوجيه بنجاح",
+		"doc_created_successfully": "تم اضافة مستند توجيه بنجاح",
+		"routing_docs_title_update": "تعديل مستندات التوجيه",
+		"routing_docs_title_create": "انشاء مستندات التوجيه"
 	},
 	"offer_letter": {
 		"created_on": "أُنشى في ",
@@ -1858,5 +1857,24 @@
 		"min_must_be_less_than_max": "يجب أن يكون الحد الأدنى للراتب أقل من الحد الأعلى.",
 		"max_must_be_greater_than_min": "يجب أن يكون الحد الأعلى للراتب أكبر من الحد الأدنى.",
 		"average_must_be_between_min_and_max": "يجب أن يكون متوسط الراتب بين الحد الأدنى والحد الأعلى."
+	},
+	"stages_builder": {
+		"create": "إنشاء",
+		"create_new": "إنشاء جديد",
+		"added_successfully": "تم إضافة القالب {name} بنجاح",
+		"deleted_successfully": "تم حذف القالب {name} بنجاح",
+		"restored_successfully": "تم استعادة القالب {name} بنجاح",
+		"close": "إغلاق",
+		"submit": "إرسال",
+		"cancel": "إلغاء",
+		"created_on": "أُنشئ في",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
+		"template_en_name": "الاسم باللغة الإنجليزية",
+		"template_ar_name": "الاسم باللغة العربية",
+		"copy": "نسخ",
+		"copied_successfully": "تم نسخ القالب {name} بنجاح"
 	}
 }

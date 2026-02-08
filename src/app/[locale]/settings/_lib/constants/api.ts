@@ -370,3 +370,11 @@ export const ORG_STRUCTURE_API_LINKS = {
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
 };
+export const STAGES_TEMPLATE_APIS = {
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
+		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
+};

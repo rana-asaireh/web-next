@@ -3,12 +3,6 @@ import {Errors} from '@bloovo/web-core/models';
 import {FieldArrayWithId, UseFieldArrayAppend, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
-export interface ISalaryScaleItem {
-	_id: string;
-	name: string;
-	order: number;
-	units: ISalaryScaleUnit[];
-}
 export interface ISalaryScaleLevel {
 	_id: string;
 	name: string;

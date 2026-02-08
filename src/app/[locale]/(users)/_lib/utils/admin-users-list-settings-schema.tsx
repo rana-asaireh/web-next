@@ -1,6 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
-import {IconPlus, IconFileExcel, IconDownload, IconFileDownload} from '@tabler/icons-react';
+import {IconPlus, IconFileExcel, IconArrowBarToUp, IconArrowBarDown} from '@tabler/icons-react';
 import {getDefaultOptions} from '@theme/_lib/components/dropdown-status-search/utils/dropdown-status-search';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -14,9 +14,17 @@ import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 export const getImportAdminUsersButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('button_import_users'),
-		rightSection: <IconFileDownload size={20} stroke={2} />,
+		leftSection: (
+			<IconArrowBarDown
+				size={20}
+				stroke={2}
+				style={{
+					transform: 'rotate(180deg)'
+				}}
+			/>
+		),
 		size: 'lg',
-		variant: 'outline'
+		variant: 'light'
 	};
 };
 
@@ -30,9 +38,18 @@ export const getAdminUsersDownloadTemplateButtonSchema = ({
 }): IKbButton => {
 	return {
 		label: t('button_download_template'),
-		rightSection: <IconDownload size={20} stroke={2} />,
+		leftSection: (
+			<IconArrowBarToUp
+				size={20}
+				stroke={2}
+				style={{
+					transform: 'rotate(180deg)'
+				}}
+			/>
+		),
 		size: 'lg',
-		loading
+		loading,
+		variant: 'light'
 	};
 };
 
@@ -151,16 +168,9 @@ export const getAdminUserModalBaseSchema = ({
 		...(isInternalCandidate && !isEditMode
 			? [
 					{
-						inputType: INPUT_TYPE.CHECKBOX,
+						inputType: INPUT_TYPE.SWITCH,
 						name: 'convert_internal_candidate',
-						options: [
-							{
-								id: 'convert_internal_candidate',
-								label: t('convert_to_admin'),
-								value: 'convert_internal_candidate'
-							}
-						],
-						columnsSpan: 12
+						label: t('convert_to_admin')
 					}
 				]
 			: []),

@@ -7,7 +7,7 @@ import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@m
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useOfferLetterForm} from '@settings/_lib/hooks/offer-settings/offer-letter/use-offer-letter-form';
 import {
@@ -39,9 +39,9 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	} = useOfferLetterForm({id});
 
 	const t = useTranslations('offer_letter');
-
+	const locale = useLocale();
 	const mainSchema = getOfferLetterFormSchema({t});
-	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData: salaryScaleData, previousValues: []});
+	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData: salaryScaleData, previousValues: [], locale});
 	const inputSchema = [...mainSchema, ...levelSchemas];
 
 	const methods = useZodForm<IOfferLetterFormValues>({
@@ -53,7 +53,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		useDisclosure(false);
 
 	useEffect(() => {
-		if (selectedDoc && id && salaryScaleData) {
+		if (selectedDoc && id) {
 			// Build salary_scale_units object: {L1: "id1", L2: "id2", L3: "id3"}
 			const salaryScaleUnitsObj: Record<string, string> = {};
 			selectedDoc.salary_scale_units?.forEach((unit) => {
@@ -69,7 +69,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 		}
 
 		return () => methods.reset({});
-	}, [selectedDoc, id, salaryScaleData]);
+	}, [selectedDoc, id]);
 
 	return (
 		<>
@@ -100,9 +100,11 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 								</ScrollArea>
 							</Flex>
 							<Divider />
-							<SimpleGrid spacing="md" cols={{base: 1, md: 2}}>
-								<DependentDropdownsLevels dependentDropdownsData={salaryScaleData || []} />
-							</SimpleGrid>
+							{!!salaryScaleData?.length && (
+								<SimpleGrid cols={{base: 1, md: 2}}>
+									<DependentDropdownsLevels dependentDropdownsData={salaryScaleData} />
+								</SimpleGrid>
+							)}
 							<KbInputsRenderer inputSchema={mainSchema[1]} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">

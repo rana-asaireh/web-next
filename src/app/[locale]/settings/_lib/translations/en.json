@@ -959,8 +959,8 @@
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobPost_list_applicants_weighted_forms_scores": "View All Applicants Score",
-		"jobOffer_show_hiring_process_documents_under_offer":  "Job Offer - Show Hiring process Documents Under Offer",
-		"admins_import_users":"Admins - Import Users"
+		"jobOffer_show_hiring_process_documents_under_offer": "Job Offer - Show Hiring process Documents Under Offer",
+		"admins_import_users": "Admins - Import Users"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
@@ -1120,8 +1120,8 @@
 		"input_type_key": "Input Type: {type}",
 		"multiple": "Multiple",
 		"label_in_language": "Label in {language}",
-		"min_date_today":"Min Date is Today",
-		"max_date_today":"Max Date is Today"
+		"min_date_today": "Min Date is Today",
+		"max_date_today": "Max Date is Today"
 	},
 	"banned_candidate": {
 		"candidate_id": "Candidate ID",
@@ -1850,5 +1850,24 @@
 		"min_must_be_less_than_max": "Minimum salary must be less than the maximum salary.",
 		"max_must_be_greater_than_min": "Maximum salary must be greater than the minimum salary.",
 		"average_must_be_between_min_and_max": "Average salary must be between the minimum and maximum salary."
+	},
+	"stages_builder": {
+		"create": "Create",
+		"create_new": "Create New",
+		"added_successfully": "Template {name} added successfully",
+		"deleted_successfully": "Template {name} deleted successfully",
+		"restored_successfully": "Template {name} restored successfully",
+		"close": "Close",
+		"submit": "Submit",
+		"cancel": "Cancel",
+		"created_on": "Created On",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"template_en_name": "Name in English",
+		"template_ar_name": "Name in Arabic",
+		"copy": "Copy",
+		"copied_successfully": "Template {name} copied successfully"
 	}
 }

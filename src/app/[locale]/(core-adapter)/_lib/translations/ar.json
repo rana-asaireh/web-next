@@ -100,9 +100,9 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"preview": "معاينة",
 		"import": "استيراد",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"preview": "معاينة"
 	},
 	"filter": {
 		"search": "بحث",
