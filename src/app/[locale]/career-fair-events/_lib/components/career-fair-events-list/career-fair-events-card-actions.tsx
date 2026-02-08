@@ -4,6 +4,8 @@ import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {ICareerFairEventsCardExtraActions} from '@career/_lib/models/career-fair-events.interface';
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 
 const CareerFairEventsCardExtraActions = ({
 	careerFairEvent,
@@ -24,11 +26,18 @@ const CareerFairEventsCardExtraActions = ({
 				color={LAYOUT_COLORS.BLACK}
 				onClick={() => onShareLinkClick?.(careerFairEvent)}
 			/>
-			<KbCardActionButton
-				icon={IconEye}
-				color={LAYOUT_COLORS.BLACK}
-				onClick={() => onClickViewDetailsButton({id: careerFairEvent._id})}
-			/>
+			<KbProtected
+				requiredPermissions={
+					CAREER_FAIR_EVENTS_PERMISSIONS.canShowCareerFairEventsDetails().requiredPermissions
+				}
+				allowedUserTypes={[]}
+			>
+				<KbCardActionButton
+					icon={IconEye}
+					color={LAYOUT_COLORS.BLACK}
+					onClick={() => onClickViewDetailsButton({id: careerFairEvent._id})}
+				/>
+			</KbProtected>
 		</>
 	);
 };

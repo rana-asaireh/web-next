@@ -48,5 +48,8 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_DELETE]
 		};
-	}
+	},
+	canShowCareerFairEventsDetails: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_DETAILS]
+	})
 };
