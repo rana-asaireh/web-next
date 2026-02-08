@@ -327,7 +327,7 @@ export const generateOrgStructurePayload = ({
 	defaultLangAbbr: string | undefined;
 	logoKey: string | undefined;
 }): IOrgStructurePayload => {
-	const {translations, logoTranslations, levels, orgLevelsCounter} = data || {};
+	const {translations, logoTranslations, levels, orgLevelsCounter} = data;
 	const defaultLang = defaultLangAbbr || 'EN';
 	const defaultTranslation = translations[defaultLang] || Object.values(translations)[0];
 	const rootName = defaultTranslation?.name || '';
