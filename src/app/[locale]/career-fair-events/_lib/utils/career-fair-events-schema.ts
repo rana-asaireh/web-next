@@ -23,14 +23,12 @@ export const CareerFairEventCardSchema = ({
 		locale,
 		translationKey: 'job_post'
 	});
-
 	const countryName = getFieldTranslation({
 		field: careerFairEvent.country,
 		locale,
 		translationKey: 'job_post'
 	});
-
-	const countryAndCity = [cityName, countryName].filter(Boolean).join(t('comma') + ' ');
+	const countryAndCity = [countryName, cityName].filter(Boolean).join(t('comma') + ' ');
 
 	return [
 		{
