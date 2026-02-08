@@ -328,13 +328,13 @@ export const generateOrgStructurePayload = ({
 	logoKey: string | undefined;
 }): IOrgStructurePayload => {
 	const {translations, logoTranslations, levels, orgLevelsCounter} = data;
-	const defaultLang = defaultLangAbbr || 'EN';
-	const defaultTranslation = translations[defaultLang] || Object.values(translations)[0];
-	const rootName = defaultTranslation?.name || '';
-	const defaultLogo = logoTranslations[defaultLang] || logoKey || '';
+	const defaultLang = defaultLangAbbr ?? 'EN';
+	const defaultTranslation = translations[defaultLang] ?? Object.values(translations)[0];
+	const rootName = defaultTranslation?.name ?? '';
+	const defaultLogo = logoTranslations[defaultLang] ?? logoKey ?? '';
 	const logoTranslationsObj = {
 		...logoTranslations,
-		[defaultLang]: logoTranslations[defaultLang] || defaultLogo
+		[defaultLang]: logoTranslations[defaultLang] ?? defaultLogo
 	};
 
 	return {
@@ -369,10 +369,10 @@ export const mapOrgStructureToFormData = ({
 	return {
 		translations,
 		logoTranslations,
-		orgLevelsCounter: org?.levels?.length || 1,
+		orgLevelsCounter: org?.levels?.length ?? 1,
 		levels: org?.levels?.map((level: IOrgLevel) => ({
 			name: level.name
-		})) || [{name: ''}]
+		})) ?? [{name: ''}]
 	};
 };
 
