@@ -136,5 +136,30 @@
 		"should_be_at_least_characters": "يجب أن يكون على الأقل {value} أحرف",
 		"should_match": "يجب أن تتطابق مع",
 		"password_strength_validation_new": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد و حرف كبير واحد و رقم واحد و حرف خاص واحد"
+	},
+	"fields_list": {
+		"company_name": "اسم الشركة",
+		"country": "دولة",
+		"city": "مدينة",
+		"sector": "قطاع",
+		"establishment_date": "تاريخ التأسيس",
+		"company_type": "نوع الشركة",
+		"classification": "التصنيف",
+		"number_of_employees": "عدد الموظفين",
+		"cr_number": "رقم السجل التجاري",
+		"website_url": "عنوان موقع الشركة الإلكتروني",
+		"mother_company_location": "موقع الشركة الأم",
+		"first_name_of_contact_person_v1": "الاسم الأول للمسؤول عن الاتصال",
+		"last_name_of_contact_person": "الاسم الاخير للشخص المسؤول",
+		"mobile_number": "رقم الهاتف المحمول",
+		"address_line_1": "العنوان الأول",
+		"address_line_2": "العنوان الثاني",
+		"po_box": "صندوق البريد",
+		"profile_picture": "الصورة الشخصيه",
+		"cover_picture": "صورة الغلاف",
+		"enter": "أدخل",
+		"select": "اختر",
+		"company_email": "البريد الإلكتروني للشركة",
+		"login_email": "البريد الإلكتروني لتسجيل الدخول"
 	}
 }

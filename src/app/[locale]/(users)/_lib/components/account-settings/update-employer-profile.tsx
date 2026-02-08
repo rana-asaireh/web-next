@@ -15,7 +15,7 @@ import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import dayjs from 'dayjs';
 
 export const UpdateEmployerProfile = (): React.ReactNode => {
-	const t = useTranslations('account_settings');
+	const t = useTranslations('others');
 	const tFields = useTranslations('fields_list');
 	const locale = useLocale();
 	const {userFullData} = useCurrentUserContext();

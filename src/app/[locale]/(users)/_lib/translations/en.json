@@ -135,5 +135,30 @@
 		"should_be_at_least_characters": "should be at least {value} characters",
 		"should_match": "Should be matched with",
 		"password_strength_validation_new": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character"
+	},
+	"fields_list": {
+		"company_name": "Company Name",
+		"country": "Country",
+		"city": "City",
+		"sector": "Sector",
+		"establishment_date": "Establishment Date",
+		"company_type": "Company Type",
+		"classification": "Classification",
+		"number_of_employees": "Number Of Employees",
+		"cr_number": "CR Number",
+		"website_url": "Company Website Url",
+		"mother_company_location": "Mother Company Location",
+		"first_name_of_contact_person_v1": "First Name Of Contact Person",
+		"last_name_of_contact_person": "Last Name Of Contact Person",
+		"mobile_number": "Mobile Number",
+		"address_line_1": "Address Line 1",
+		"address_line_2": "Address Line 2",
+		"po_box": "P.O Box",
+		"profile_picture": "Profile Picture",
+		"cover_picture": "Cover Picture",
+		"enter": "Enter",
+		"select": "Select",
+		"company_email": "Company Email",
+		"login_email": "Login Email"
 	}
 }

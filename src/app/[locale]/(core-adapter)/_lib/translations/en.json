@@ -259,6 +259,12 @@
 		"session_interrupted": "Session interrupted, please login again",
 		"save_changes": "Save Changes",
 		"no": "no",
-		"yes": "yes"
+		"yes": "yes",
+		"drag": "Drag and drop or",
+		"browse": "browse",
+		"your_files": "your files",
+		"update": "Update",
+		"drag_and_drop_or_browse": "Drag and drop or browse",
+		"file_upload_restrictions": "Only image files (JPG, PNG, WEBP, AVIF) with max size of 5MB are accepted"
 	}
 }

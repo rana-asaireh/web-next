@@ -289,7 +289,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'company_email',
-				label: t('company_email_id'),
+				label: tFields('company_email'),
 				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}, {rule: 'email'}],
@@ -298,7 +298,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'email',
-				label: t('login_email'),
+				label: tFields('login_email'),
 				placeholder: tFields('enter'),
 				disabled: true,
 				columnsSpan: {lg: 6},

@@ -269,6 +269,12 @@
 		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
 		"save_changes": "حفظ التغييرات",
 		"no": "لا",
-		"yes": "نعم"
+		"yes": "نعم",
+		"drag": "اسحب وأفلت أو",
+		"browse": "تصفح",
+		"your_files": "ملفاتك",
+		"update": "تحديث",
+		"drag_and_drop_or_browse": "اسحب وأفلت أو تصفح",
+		"file_upload_restrictions": "يتم قبول ملفات الصور فقط (JPG، PNG، WEBP، AVIF) بحجم أقصى 5 ميجابايت"
 	}
 }
