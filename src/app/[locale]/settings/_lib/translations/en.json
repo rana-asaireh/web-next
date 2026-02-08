@@ -1526,17 +1526,15 @@
 		"restore_content": "Are you sure you want to restore {name}?",
 		"submit": "Submit",
 		"cancel": "Cancel",
-		"templates": {
-			"create": "Create new",
-			"create_new_templeate": "Create",
-			"template_created_msg": "Template {name} added successfully",
-			"template_delete_successfully": "Template {name} deleted successfully",
-			"template_restore_successfully": "Template {name} restored successfully",
-			"ar_name": "Name in Arabic",
-			"en_name": "Name in English",
-			"copy_template": "Copy",
-			"copied_successfully": "Template {name} copied successfully",
-			"created_on": "Created On"
-		}
+		"create": "Create new",
+		"create_new_templeate": "Create",
+		"template_created_msg": "Template {name} added successfully",
+		"template_delete_successfully": "Template {name} deleted successfully",
+		"template_restore_successfully": "Template {name} restored successfully",
+		"ar_name": "Name in Arabic",
+		"en_name": "Name in English",
+		"copy_template": "Copy",
+		"copied_successfully": "Template {name} copied successfully",
+		"created_on": "Created On"
 	}
 }

@@ -1532,16 +1532,14 @@
 		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
 		"submit": "إرسال",
 		"cancel": "إلغاء",
-		"templates": {
-			"create": "انشاء جديد",
-			"create_new_templeate": "انشاء",
-			"template_created_msg": "تم إضافة القالب {name} بنجاح",
-			"template_delete_successfully": "تم حذف القالب {name} بنجاح",
-			"template_restore_successfully": "تم استعادة القالب {name} بنجاح",
-			"ar_name": "الاسم باللغة العربية",
-			"en_name": "الاسم باللغة الإنجليزية",
-			"copy_template": "نسخ",
-			"copied_successfully": "تم نسخ القالب {name} بنجاح"
-		}
+		"create": "انشاء جديد",
+		"create_new_templeate": "انشاء",
+		"template_created_msg": "تم إضافة القالب {name} بنجاح",
+		"template_delete_successfully": "تم حذف القالب {name} بنجاح",
+		"template_restore_successfully": "تم استعادة القالب {name} بنجاح",
+		"ar_name": "الاسم باللغة العربية",
+		"en_name": "الاسم باللغة الإنجليزية",
+		"copy_template": "نسخ",
+		"copied_successfully": "تم نسخ القالب {name} بنجاح"
 	}
 }
