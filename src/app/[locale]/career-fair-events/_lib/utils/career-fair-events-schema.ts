@@ -17,7 +17,7 @@ export const CareerFairEventCardSchema = ({
 	t: ITranslateFunction;
 	careerFairEvent: ICareerFairEvent;
 	locale: string;
-}): {title: string; value: string}[] => {
+}): {title: string; value: string; withTruncated?: boolean}[] => {
 	const cityName = getFieldTranslation({
 		field: careerFairEvent.city,
 		locale,
@@ -39,7 +39,8 @@ export const CareerFairEventCardSchema = ({
 		},
 		{
 			title: t('address'),
-			value: careerFairEvent.address
+			value: careerFairEvent.address,
+			withTruncated: true
 		},
 		{
 			title: t('gender'),
@@ -128,13 +129,6 @@ export const CareerFairEventFormFirstColSchema = ({
 			validations: [
 				{rule: 'required'},
 				{
-					rule: 'minDate',
-					value: todayDate,
-					message: t('minimum_date_is_date', {
-						date: todayDate
-					})
-				},
-				{
 					rule: 'dateEarlierThan',
 					message: t('field_must_be_less_than', {
 						field: t('start_date'),
@@ -154,16 +148,10 @@ export const CareerFairEventFormFirstColSchema = ({
 			validations: [
 				{rule: 'required'},
 				{
-					rule: 'minDate',
-					value: tomorrowDate,
-					message: t('minimum_date_is_date', {
-						date: tomorrowDate
-					})
-				},
-				{
 					rule: 'dateLaterThan',
 					message: t('field_must_be_more_than', {
-						field: t('end_date')
+						field: t('end_date'),
+						value: ''
 					}),
 					matchField: 'start_date',
 					isWithValue: true

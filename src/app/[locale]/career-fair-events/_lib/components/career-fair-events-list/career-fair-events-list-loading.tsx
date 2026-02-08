@@ -6,7 +6,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 
 const CareerFairEventsListLoading = (): ReactNode => {
 	return (
-		<SimpleGrid spacing="sm" cols={{sm: 1, lg: 2}}>
+		<SimpleGrid cols={{sm: 1, lg: 2}}>
 			{Array.from({length: 5}).map((_, index) => (
 				<KbListPrimaryCard key={`career-fair-events-loading-${index}`}>
 					<Flex align="flex-start" gap="sm">

@@ -39,7 +39,7 @@ const CareerFairEventsList = (): ReactNode => {
 			headerSecondaryChildren={<CareerFairEventsListHeaderActions handleCreate={onClickCreateButton} />}
 		>
 			{!!careerFairEventsList?.docs?.length && (
-				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+				<SimpleGrid cols={{base: 1, lg: 2}}>
 					{careerFairEventsList.docs.map((careerFairEvent: ICareerFairEvent) => (
 						<CareerFairEventsCard
 							key={careerFairEvent._id}

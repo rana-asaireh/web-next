@@ -65,16 +65,35 @@ export const CareerFairEventsCard = ({
 					>
 						{job_title}
 					</KbTruncatedText>
-					{careerFairEventCardSchema.map(({title, value}: {title: string; value: string}) => (
-						<Text key={value} c={LAYOUT_COLORS.SUB_HEADING} size="sm">
-							{title && (
-								<Text key={value} component="span" me="xs">
-									{title}:
-								</Text>
-							)}
-							{value}
-						</Text>
-					))}
+					{careerFairEventCardSchema.map(
+						({
+							title,
+							value,
+							withTruncated = false
+						}: {
+							title: string;
+							value: string;
+							withTruncated?: boolean;
+						}) => (
+							<Flex direction={'row'} key={value}>
+								{title && (
+									<Text c={LAYOUT_COLORS.SUB_HEADING} size="sm" me="xs">
+										{title}:
+									</Text>
+								)}
+								<KbTruncatedText
+									tooltipText={withTruncated ? value : undefined}
+									textSchema={{
+										size: 'sm',
+										c: LAYOUT_COLORS.SUB_HEADING,
+										lineClamp: 1
+									}}
+								>
+									{value}
+								</KbTruncatedText>
+							</Flex>
+						)
+					)}
 				</Flex>
 				<Flex>
 					<KbListSecondaryCardActions
@@ -88,6 +107,7 @@ export const CareerFairEventsCard = ({
 							translations: {},
 							type: ''
 						}}
+						itemTitle={careerFairEvent.job_title}
 						onClickDeleteButton={onClickDeleteButton}
 						onClickEditButton={onClickEditButton}
 						extraActions={

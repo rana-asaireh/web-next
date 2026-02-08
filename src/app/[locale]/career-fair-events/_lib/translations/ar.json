@@ -20,7 +20,6 @@
     "active": "فعال",
     "event_image": "صورة المعرض",
     "career_fair_events": "معارض الوظائف",
-    "minimum_date_is_date": "الحد الأدنى للتاريخ هو {date}",
     "field_must_be_less_than": "{field} يجب أن يكون أقل من {value}",
     "field_must_be_more_than": "{field} يجب أن يكون أكثر من {value}",
     "select": "اختر",
@@ -32,6 +31,10 @@
     "registration_link_label": "رابط التسجيل",
     "qr_code": "رمز الاستجابة السريعة",
     "download_qr_code": "تحميل رمز الاستجابة السريع",
-    "generate_qr_failed": "فشل إنشاء رمز الاستجابة السريعة"
+    "generate_qr_failed": "فشل إنشاء رمز الاستجابة السريعة",
+    "delete_value_success": "تم حذف {value} بنجاح",
+    "restore_value_success": "تمت استعادة {value} بنجاح",
+    "cancel": "إلغاء",
+    "submit": "تأكيد"
   }
 }

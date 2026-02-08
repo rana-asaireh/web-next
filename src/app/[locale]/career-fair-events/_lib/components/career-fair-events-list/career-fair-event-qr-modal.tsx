@@ -22,17 +22,21 @@ const CareerFairEventQrModal = ({
 	const [qrSource, setQrSource] = useState<string>('');
 
 	useEffect(() => {
-		if (qrUrl) {
-			QRCode.toDataURL(qrUrl, {width: 400, margin: 2})
-				.then(({url}: {url: string}) => {
-					setQrSource(url);
-				})
-				.catch(() => {
-					showDangerToast({
-						message: t('generate_qr_failed')
-					});
-				});
+		if (!qrUrl) {
+			setQrSource('');
+
+			return;
 		}
+
+		QRCode.toDataURL(qrUrl, {width: 400, margin: 2})
+			.then((url: string) => {
+				setQrSource(url);
+			})
+			.catch(() => {
+				showDangerToast({
+					message: t('generate_qr_failed')
+				});
+			});
 	}, [qrUrl]);
 
 	const handleDownload = () => {
@@ -73,11 +77,10 @@ const CareerFairEventQrModal = ({
 						label: t('download_qr_code'),
 						fullWidth: false,
 						leftSection: <IconDownload />,
-						type: 'submit',
-						disabled: !qrSource,
-						onClick: {handleDownload}
+						disabled: !qrSource
 					}}
-				></KbButton>
+					onClick={handleDownload}
+				/>
 			</Flex>
 		</KbModal>
 	);
