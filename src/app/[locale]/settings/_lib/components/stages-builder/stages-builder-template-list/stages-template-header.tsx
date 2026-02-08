@@ -45,7 +45,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					<Box w={{base: '100%', lg: 'auto'}}>
 						<KbButton
 							schema={{
-								label: t('templates.create_new_templeate'),
+								label: t('templates.create'),
 								leftSection: <IconPlus size={20} stroke={2} />,
 								size: 'lg',
 								fullWidth: !!isMediumScreen

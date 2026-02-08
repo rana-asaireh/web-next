@@ -1533,8 +1533,8 @@
 		"submit": "إرسال",
 		"cancel": "إلغاء",
 		"templates": {
-			"create": "إنشاء",
-			"create_new_templeate": "انشاء جديد",
+			"create": "انشاء جديد",
+			"create_new_templeate": "انشاء",
 			"template_created_msg": "تم إضافة القالب {name} بنجاح",
 			"template_delete_successfully": "تم حذف القالب {name} بنجاح",
 			"template_restore_successfully": "تم استعادة القالب {name} بنجاح",
