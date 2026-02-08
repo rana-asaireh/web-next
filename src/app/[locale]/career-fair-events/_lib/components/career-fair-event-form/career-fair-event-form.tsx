@@ -32,7 +32,7 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 				<KbBackWithTitle
 					withBack
 					withLocale
-					title={t('create_new_event')}
+					title={t(isEditMode ? 'update_event' : 'create_new_event')}
 					route={CAREER_FAIR_EVENTS_ROUTES.LIST}
 				/>
 

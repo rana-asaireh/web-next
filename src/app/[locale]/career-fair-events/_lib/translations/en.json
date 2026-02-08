@@ -14,6 +14,7 @@
     "job_title": "Job Title",
     "restore_content": "Are you sure you want to restore {name}?",
     "create_new_event": "Create New Event",
+    "update_event": "Update event",
     "create": "Create event",
     "update": "Update event",
     "inactive": "Inactive",

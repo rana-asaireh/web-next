@@ -14,6 +14,7 @@
     "job_title": "عنوان الوظيفة",
     "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
     "create_new_event": "إنشاء معرض جديد",
+    "update_event": "تعديل المعرض",
     "create": "إنشاء معرض",
     "update": "تعديل المعرض",
     "inactive": "غير فعال",
