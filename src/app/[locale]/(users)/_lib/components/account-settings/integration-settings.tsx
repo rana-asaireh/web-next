@@ -11,26 +11,22 @@ import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 export const IntegrationSettings = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
 	const locale = useLocale();
-	const {loading, redirectToMicrosoftLogin, revokeMicrosoftAuth, user, websiteSettings} = useIntegrationSettings();
-	const isMicrosoftEnabled = websiteSettings?.microsoft_settings?.enabled;
+	const {loading, redirectToMicrosoftLogin, revokeMicrosoftAuth, user} = useIntegrationSettings();
 	const microsoftAuth = user?.microsoft_authentication;
 
-	if (!isMicrosoftEnabled) {
-		return <></>;
-	}
-
 	return (
-		<Stack gap="md">
+		<Stack>
 			<Box>
 				<Title order={2} fz="sm" my="xs">
-					{t('mircosot_authentication')}
+					{t('microsoft_authentication')}
 				</Title>
 				{microsoftAuth?.at && (
 					<Text size="xs" c="dimmed">
-						{t('authenticated_at')}{' '}
-						{formatDateTime({
-							locale: locale.toUpperCase() as LanguagesAbbreviations,
-							date: new Date(microsoftAuth.at)
+						{t('authenticated_at', {
+							date: formatDateTime({
+								locale: locale.toUpperCase() as LanguagesAbbreviations,
+								date: new Date(microsoftAuth.at)
+							})
 						})}
 					</Text>
 				)}

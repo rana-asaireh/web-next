@@ -9,13 +9,14 @@ import {ACCOUNT_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/ap
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const useIntegrationSettings = (): {
 	loading: boolean;
 	redirectToMicrosoftLogin: () => void;
 	revokeMicrosoftAuth: () => Promise<void>;
-	user: IUserFullData | undefined;
-	websiteSettings: ReturnType<typeof useWebsiteSettings>['settings'];
+	user: IUserFullData;
+	websiteSettings: IWebsiteSettings;
 } => {
 	const t = useTranslations('user_settings');
 	const searchParams = useSearchParams();
@@ -56,7 +57,6 @@ export const useIntegrationSettings = (): {
 			handleMicrosoftAuth(code);
 		} else if (error) {
 			// Show error toast and stay on the page (don't redirect)
-			// This matches the old Angular behavior where error params remain in URL
 			// The error params (error, error_description, error_subcode, state) should remain in the URL
 			const errorMessage = errorDescription || error || t('error_while_logging_in_to_microsoft');
 			showDangerToast({message: errorMessage});
@@ -73,7 +73,6 @@ export const useIntegrationSettings = (): {
 			| undefined;
 		if (!requiredFields || !requiredFields.client_id || !requiredFields.scope) return;
 		// Use current pathname for redirect_uri to match what's registered in Azure AD
-		// This matches the old Angular behavior: window.location.origin + window.location.pathname
 		// Note: For external OAuth redirects, we must use window.location.href as Next.js router only works for internal routes
 		const origin = typeof window !== 'undefined' ? window.location.origin : '';
 		const redirectUri = origin + pathname;
@@ -101,7 +100,7 @@ export const useIntegrationSettings = (): {
 		loading,
 		redirectToMicrosoftLogin,
 		revokeMicrosoftAuth,
-		user: userFullData,
-		websiteSettings
+		user: userFullData!,
+		websiteSettings: websiteSettings!
 	};
 };
