@@ -13,7 +13,7 @@ import {IPasswordVerificationModalProps} from '@users/_lib/models/account-settin
 
 const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	opened,
-	setOpened,
+	close,
 	title,
 	body,
 	hint,
@@ -34,14 +34,14 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 		try {
 			await onSubmit(data.password);
 			methods.reset();
-			setOpened(false);
+			close();
 		} catch (_error) {
 			// handled by hook
 		}
 	};
 	const handleClose = (): void => {
 		methods.reset();
-		setOpened(false);
+		close();
 	};
 	const handleFormSubmit = (): void => {
 		methods.handleSubmit(handleSubmit, handleFormErrors)();
@@ -57,8 +57,7 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 				submitLabel: tOthers('yes')
 			}}
 			opened={opened}
-			setOpened={setOpened}
-			allowedUserTypes={[]}
+			setOpened={close}
 			onCloseModal={handleClose}
 			onSubmitClick={handleFormSubmit}
 			isModalFooterDisabled={loading}

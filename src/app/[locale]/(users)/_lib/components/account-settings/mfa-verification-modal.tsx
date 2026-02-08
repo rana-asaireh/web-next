@@ -14,7 +14,7 @@ import {IMfaVerificationModalProps} from '@users/_lib/models/account-settings.in
 
 const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	opened,
-	setOpened,
+	close,
 	qrCode,
 	onVerify,
 	loading,
@@ -35,7 +35,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 		try {
 			await onVerify({code: data.multi_factor_authentication_code});
 			methods.reset();
-			setOpened(false);
+			close();
 		} catch (_error) {
 			// handled by hook
 		}
@@ -43,7 +43,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 
 	const handleClose = (): void => {
 		methods.reset();
-		setOpened(false);
+		close();
 	};
 
 	const handleFormSubmit = (): void => {
@@ -60,7 +60,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 				submitLabel: tOthers('save_changes')
 			}}
 			opened={opened}
-			setOpened={setOpened}
+			setOpened={close}
 			onCloseModal={handleClose}
 			onSubmitClick={handleFormSubmit}
 			isModalFooterDisabled={loading}

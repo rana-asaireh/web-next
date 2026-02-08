@@ -28,7 +28,7 @@ export interface ILoginActivityItemProps {
 //MFA verification modal
 export interface IMfaVerificationModalProps {
 	opened: boolean;
-	setOpened: (opened: boolean) => void;
+	close: () => void;
 	qrCode?: string;
 	onVerify: ({code}: {code: string}) => Promise<void>;
 	loading: boolean;
@@ -38,7 +38,7 @@ export interface IMfaVerificationModalProps {
 //password verification modal
 export interface IPasswordVerificationModalProps {
 	opened: boolean;
-	setOpened: (opened: boolean) => void;
+	close: () => void;
 	title: string;
 	body: string;
 	hint?: string;

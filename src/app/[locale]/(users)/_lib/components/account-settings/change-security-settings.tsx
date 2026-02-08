@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useState} from 'react';
+import React from 'react';
 import {Box, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
@@ -9,6 +9,7 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import useRecaptcha from '@core-adapter/_lib/hooks/use-recaptcha';
 import {RecaptchaActionEnum} from '@core-adapter/_lib/constant/recaptcha.enum';
 import MfaVerificationModal from '@users/_lib/components/account-settings/mfa-verification-modal';
+import {useMfaVerificationModal} from '@users/_lib/hooks/account-settings/use-mfa-verification-modal';
 
 const ChangeSecuritySettings = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
@@ -22,9 +23,15 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.VERIFY_TOKEN
 	});
-	const [mfaModalOpened, setMfaModalOpened] = useState(false);
-	const [qrCode, setQrCode] = useState<string | undefined>(undefined);
-	const [isDisableAction, setIsDisableAction] = useState(false);
+	const {
+		opened: mfaModalOpened,
+		open: openMfaModal,
+		close: closeMfaModal,
+		qrCode,
+		setQrCode,
+		isDisable: isDisableAction,
+		setIsDisable
+	} = useMfaVerificationModal();
 	const isMfaEnabled = userFullData?.multi_factor_authentication_enabled || false;
 
 	const handleEnable = async (): Promise<void> => {
@@ -36,8 +43,8 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 			};
 			const qr = responseData?.qr_code;
 			setQrCode(qr);
-			setIsDisableAction(false);
-			setMfaModalOpened(true);
+			setIsDisable(false);
+			openMfaModal();
 		} catch (_error) {
 			// Error handled by hook
 		}
@@ -45,8 +52,8 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 
 	const handleDisable = (): void => {
 		setQrCode(undefined);
-		setIsDisableAction(true);
-		setMfaModalOpened(true);
+		setIsDisable(true);
+		openMfaModal();
 	};
 
 	const handleVerify = async ({code}: {code: string}): Promise<void> => {
@@ -97,7 +104,7 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 			</Stack>
 			<MfaVerificationModal
 				opened={mfaModalOpened}
-				setOpened={setMfaModalOpened}
+				close={closeMfaModal}
 				qrCode={qrCode}
 				onVerify={handleVerify}
 				loading={loading}
