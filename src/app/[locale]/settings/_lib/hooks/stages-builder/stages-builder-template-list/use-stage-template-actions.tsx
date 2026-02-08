@@ -1,5 +1,6 @@
 'use client';
 
+import {useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {useRouter} from 'next/navigation';
 import {useTranslations, useLocale} from 'next-intl';
@@ -25,6 +26,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	const router = useRouter();
 	const [isOpenCreateModal, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
 	const [isOpenCopyModal, {open: openCopyModal, close: closeCopyModal}] = useDisclosure(false);
+	const [isLoadingSubmitStageTemplate, setIsLoadingSubmitStageTemplate] = useState(false);
 
 	const successMessageMap: Partial<Record<ISubmitStageTemplateArgs['actionType'], (name: string) => string>> = {
 		create: (name) => t('added_successfully', {name}),
@@ -79,6 +81,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		resetForm
 	}: ISubmitStageTemplateArgs): Promise<void> => {
 		try {
+			setIsLoadingSubmitStageTemplate(true);
 			resetErrors();
 			const actions = stageTemplateActions({id: payload.stage_template_id});
 			await actions[actionType](payload);
@@ -95,6 +98,8 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);
+		} finally {
+			setIsLoadingSubmitStageTemplate(false);
 		}
 	};
 	const handleEditClick = (stage: IStageTemplate): void => {
@@ -113,6 +118,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 	};
 
 	return {
+		isLoadingSubmitStageTemplate,
 		isOpenCreateModal,
 		isOpenCopyModal,
 		submitStageTemplate,
