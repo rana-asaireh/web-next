@@ -15,6 +15,7 @@ export const StageTemplateCreateModal = ({
 	onClose
 }: IStageTemplateModalCreateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
+	const tOthers = useTranslations('others');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
 	const {methods, onSubmit} = useStageTemplateForm({
 		isOpenTemplateModal: isOpenCreateModal,
@@ -28,7 +29,8 @@ export const StageTemplateCreateModal = ({
 		<KbModal
 			modalSchema={{
 				closeIcon: true,
-				closeLabel: t('close')
+				closeLabel: tOthers('close'),
+				submitLabel: tOthers('submit')
 			}}
 			opened={isOpenCreateModal}
 			onCloseModal={onClose}
@@ -38,7 +40,7 @@ export const StageTemplateCreateModal = ({
 			<Stack gap={0}>
 				<Box pt="lg" pb="md">
 					<Title fw="bold" c="gray.9" fz="lg">
-						{t('create')}
+						{t('create_new_templeate')}
 					</Title>
 				</Box>
 				<Box pt="md" pb="lg" mx="-lg">

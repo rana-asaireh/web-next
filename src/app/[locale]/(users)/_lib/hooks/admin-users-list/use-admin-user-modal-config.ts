@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
 import {isSiteManager as isSiteManagerUtil} from '@users/_lib/utils/user-type';
 
@@ -14,6 +14,7 @@ import {
 	getAdminUsersHiringManagerConfigSchema,
 	getAdminUserModalBaseSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 /**
  * Configures the admin user modal for create/edit operations.
@@ -31,7 +32,7 @@ import {
  */
 export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalConfigReturn => {
 	const t = useTranslations('users_list');
-
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	// Determines whether the modal is editing an existing user or creating a new one
 	const isEditMode = !!userId;
 
@@ -84,7 +85,8 @@ export const useAdminUserModalConfig = ({userId}: IUseUserModal): IUseUserModalC
 				t,
 				isEditMode,
 				isSiteManager,
-				isInternalCandidate
+				isInternalCandidate,
+				locale
 			}),
 		[t, isEditMode, isSiteManager, isInternalCandidate]
 	);
