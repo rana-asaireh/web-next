@@ -7,11 +7,9 @@ import {IOrgStructureFormData} from '@settings/_lib/models/org-structure/org-str
 import {ReactNode} from 'react';
 
 const OrgStructureLevelsList = ({
-	fields,
-	activeTab
+	fields
 }: {
 	fields: FieldArrayWithId<IOrgStructureFormData, 'levels', 'id'>[];
-	activeTab: string;
 }): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 
@@ -20,8 +18,7 @@ const OrgStructureLevelsList = ({
 			{fields.map((field, index) => {
 				const schema = getOrgStructureLevelSchema({
 					t,
-					index,
-					lang: activeTab
+					index
 				});
 
 				return (

@@ -1,15 +1,18 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useMemo} from 'react';
 import {TranslationValues, useTranslations} from 'next-intl';
 import {useFieldArray, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
-	getOrgStructureNameEnSchema,
-	getOrgStructureNameArSchema,
+	getOrgStructureNameSchema,
 	getOrgStructureLogoSchema,
-	getOrgStructureLogoArSchema,
 	getOrgStructureCounterSchema
 } from '@settings/_lib/utils/org-structure/org-structure-schema';
-import {generateOrgStructurePayload, getLanguageTabs} from '@settings/_lib/utils/org-structure/org-structure';
+import {
+	generateOrgStructurePayload,
+	getLanguageTabs,
+	mapOrgStructureToFormData,
+	getOrgStructureMultiTabsTranslationsDefaults
+} from '@settings/_lib/utils/org-structure/org-structure';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -27,38 +30,59 @@ import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/set
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
 import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
+	let defaultLangAbbr = defaultLanguage?.abbreviation;
 	const {logoKey} = useKbLogo({});
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {error, setErrors, resetErrors} = useError();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const [activeTab, setActiveTab] = useState<string>('EN');
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
 
-	const defaultLangAbbr = defaultLanguage?.abbreviation;
-	const nameEnSchema = getOrgStructureNameEnSchema({t});
-	const nameArSchema = getOrgStructureNameArSchema({t});
-	const logoSchema = getOrgStructureLogoSchema({t});
-	const logoArSchema = getOrgStructureLogoArSchema({t});
+	const {translations: translationsDefaults, logoTranslations: logoTranslationsDefaults} =
+		getOrgStructureMultiTabsTranslationsDefaults({
+			languages
+		});
+
+	const nameSchema = getOrgStructureNameSchema({t, lang: activeTab, defaultLangAbbr});
+	const logoSchema = getOrgStructureLogoSchema({t, lang: activeTab});
 	const counterSchema = getOrgStructureCounterSchema({t});
 
+	const initialValues = useMemo(
+		() => mapOrgStructureToFormData({org, languages}) as IOrgStructureFormData,
+		[org, languages]
+	);
+
 	const methods = useZodForm<IOrgStructureFormData>({
-		inputSchema: [logoSchema, logoArSchema, nameEnSchema, nameArSchema, counterSchema],
+		inputSchema: [logoSchema, nameSchema, counterSchema],
 		defaultValues: {
-			logo: undefined,
-			logo_ar: undefined,
-			name: '',
-			name_ar: '',
+			translations: translationsDefaults,
+			logoTranslations: logoTranslationsDefaults,
 			orgLevelsCounter: 1,
-			levels: [{name_en: '', name_ar: ''}]
+			levels: [{name: ''}]
 		}
 	});
 
-	const {control, setValue} = methods;
+	const {control, setValue, reset} = methods;
+
+	useEffect(() => {
+		if (!!defaultLanguage) {
+			defaultLangAbbr = defaultLanguage?.abbreviation;
+			setActiveTab(defaultLangAbbr);
+		}
+	}, [defaultLanguage]);
+
+	useEffect(() => {
+		if (initialValues && Object.keys(initialValues).length > 0) {
+			reset(initialValues);
+		}
+	}, [initialValues, reset]);
 
 	const {fields, append, remove} = useFieldArray({
 		control,
@@ -80,7 +104,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		const diff = targetCount - currentLength;
 
 		if (diff > 0) {
-			append({name_en: '', name_ar: ''});
+			append({name: ''});
 		} else if (diff < 0) {
 			remove(currentLength - 1);
 		}
@@ -150,7 +174,6 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		try {
 			const payload = generateOrgStructurePayload({data, defaultLangAbbr, logoKey});
 			const actions = orgStructureActions({payload});
-
 			await actions.create();
 
 			showSuccessToast({
@@ -177,7 +200,6 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const handleOrgStructureAction = async ({actionType}: {actionType: OrgStructureActionType}): Promise<void> => {
 		const orgId = org?._id ?? '';
 		const actions = orgStructureActions({orgId});
-
 		await actions[actionType]();
 
 		await revalidateByBaseApiKeys({
@@ -214,12 +236,11 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		fields,
 		activeStep,
 		isLoading,
+		isUploading,
 		error,
 		languages: getLanguageTabs({languages}),
-		nameEnSchema,
-		nameArSchema,
+		nameSchema,
 		logoSchema,
-		logoArSchema,
 		defaultLangAbbr,
 		requiredPermissions,
 		setActiveTab,
@@ -228,6 +249,8 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		handleDecrement,
 		onSubmit,
 		handleOrgStructureAction,
-		getModalTranslations
+		getModalTranslations,
+		onFileUploadStart,
+		onFileUploadEnd
 	};
 };
