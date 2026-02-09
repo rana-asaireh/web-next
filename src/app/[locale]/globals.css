@@ -1,4 +1,6 @@
 @import './(core-adapter)/_lib/styles/variables.css';
+@import './(core-adapter)/_lib/styles/tabs.css';
+
 
 /* border radius */
 .radius-top-0 {
@@ -14,8 +16,6 @@
 .radius-0 {
 	border-radius: 0;
 }
-
-
 
 .text-wrap {
 	word-break: break-all;

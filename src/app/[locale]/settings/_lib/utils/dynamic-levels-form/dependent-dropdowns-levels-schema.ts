@@ -12,12 +12,16 @@ export const getLevelsFormSchema = ({
 	t,
 	dependentDropdownsData,
 	previousValues,
-	locale
+	locale,
+	inputSchemaNamePrefix = '',
+	dataAccessorForInputName
 }: {
 	t: ITranslateFunction;
 	dependentDropdownsData?: IDependentDropdownsItem[];
 	previousValues?: string[];
 	locale: string;
+	inputSchemaNamePrefix?: string;
+	dataAccessorForInputName: string;
 }): InputSchema[] => {
 	if (!dependentDropdownsData?.length) return [];
 
@@ -25,10 +29,11 @@ export const getLevelsFormSchema = ({
 		// Pass all previous values up to this index for filtering
 		const prevValues = previousValues?.slice(0, index) || [];
 		const filteredUnits = filterUnitsByParent(item.units, prevValues);
+		const accessorValue = item[dataAccessorForInputName as keyof IDependentDropdownsItem];
 
 		return {
 			inputType: INPUT_TYPE.DROPDOWN,
-			name: item.name,
+			name: inputSchemaNamePrefix ? `${inputSchemaNamePrefix}.${accessorValue}` : accessorValue,
 			label: item.name,
 			placeholder: t('select'),
 			SWRConfig,
