@@ -23,9 +23,13 @@ export const useSalaryPositionForm = ({
 
 	const onSubmit = async (data: FieldValues) => {
 		const {_id, units, range_from, range_to} = selectedSalaryRange || {};
+		const {name, min, max, average} = data || {};
 		const formValue = {
 			salary_position: {
-				...data,
+				name,
+				min: min === '' ? undefined : min,
+				max: max === '' ? undefined : max,
+				average: average === '' ? undefined : average,
 				_id
 			},
 			units: units?.map(({_id}) => _id),
