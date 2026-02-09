@@ -18,11 +18,11 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 	const [isValidationModalOpened, {open: openValidationModal, close: closeValidationModal}] = useDisclosure(false);
 	const [validationErrorsMessage, setValidationErrors] = useState('');
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
-
 	const {error, setErrors, resetErrors} = useError();
 	const [isSubmitting, setIsSubmitting] = useTransition();
 	const [isImporting, setIsImporting] = useTransition();
 	const inputSchema = getJobTemplatesUploadSchema();
+
 	const methods = useZodForm<IJobTemplatesDownload>({
 		inputSchema: [inputSchema]
 	});
@@ -47,7 +47,6 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 		setIsImporting(async () => {
 			try {
 				const file = methods.getValues('import_file');
-
 				const payload = await parseJobTemplateExcelFile(file);
 				await kbFetch(JOB_TEMPLATES_APIS.UPLOAD_JOB_TEMPLATE, {
 					method: 'POST',
@@ -63,7 +62,9 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 					message += ` ${error} \n`;
 				});
 				setValidationErrors(message);
-				openValidationModal();
+				if (message !== '') openValidationModal();
+			} finally {
+				methods.reset({import_file: undefined});
 			}
 		});
 	};

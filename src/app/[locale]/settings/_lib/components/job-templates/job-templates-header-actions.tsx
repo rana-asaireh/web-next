@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import {IconDownload, IconFileDownload, IconPlus} from '@tabler/icons-react';
+import {IconArrowBarDown, IconArrowBarToUp, IconPlus} from '@tabler/icons-react';
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
@@ -41,10 +41,10 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 					justify={{base: 'flex-start', md: 'flex-end'}}
 					mb="sm"
 					direction={{base: 'column', md: 'row'}}
-					w={'100%'}
+					w="100%"
 				>
 					<Flex gap="sm" align="center" w={isMediumScreen ? '100%' : 'min-content'}>
-						<Box w={'50%'} miw={'166px'}>
+						<Box w="50%" miw="166px">
 							<DropdownStatusSearch
 								revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}
 								name="status"
@@ -58,9 +58,23 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 									children: isMediumScreen ? (
 										t('download_job_templates')
 									) : (
-										<IconFileDownload size={20} stroke={2} />
+										<IconArrowBarToUp
+											size={20}
+											stroke={2}
+											style={{
+												transform: 'rotate(180deg)'
+											}}
+										/>
 									),
-									leftSection: isMediumScreen && <IconDownload size={20} stroke={2} />
+									leftSection: isMediumScreen && (
+										<IconArrowBarToUp
+											size={20}
+											stroke={2}
+											style={{
+												transform: 'rotate(180deg)'
+											}}
+										/>
+									)
 								}}
 								onClick={openDownloadModal}
 							/>
@@ -78,7 +92,15 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 									inputSchema={{
 										...inputSchema,
 										label: isMediumScreen ? t('import_job_templates') : undefined,
-										leftSection: <IconDownload size={20} stroke={2} />
+										leftSection: (
+											<IconArrowBarDown
+												size={20}
+												stroke={2}
+												style={{
+													transform: 'rotate(180deg)'
+												}}
+											/>
+										)
 									}}
 									onFileUploadEnd={({key}) => {
 										onFileUploadEnd({key});
@@ -89,7 +111,7 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 							</Box>
 						</FormProvider>
 						<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
-							<Box w={'100%'}>
+							<Box w="100%">
 								<KbButton
 									schema={{
 										fullWidth: isMediumScreen,
