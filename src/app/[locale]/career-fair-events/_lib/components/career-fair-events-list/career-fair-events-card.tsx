@@ -14,7 +14,9 @@ import CareerFairEventsCardExtraActions from './career-fair-events-card-actions'
 export const CareerFairEventsCard = ({
 	careerFairEvent,
 	onShareLinkClick,
-	onQrCodeClick
+	onQrCodeClick,
+	canViewDetails = true,
+	showDeleteButton = true
 }: ICareerFairEventsCard): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 	const {deleted, job_title} = careerFairEvent;
@@ -102,8 +104,8 @@ export const CareerFairEventsCard = ({
 						item={{
 							...careerFairEvent,
 							name: careerFairEvent.job_title,
-							canDeleted: !deleted,
-							canRestore: !!deleted,
+							canDeleted: !deleted && showDeleteButton,
+							canRestore: !!deleted && showDeleteButton,
 							translations: {},
 							type: ''
 						}}
@@ -112,6 +114,7 @@ export const CareerFairEventsCard = ({
 						onClickEditButton={onClickEditButton}
 						extraActions={
 							<CareerFairEventsCardExtraActions
+								canViewDetails={canViewDetails}
 								careerFairEvent={careerFairEvent}
 								onShareLinkClick={onShareLinkClick}
 								onQrCodeClick={onQrCodeClick}

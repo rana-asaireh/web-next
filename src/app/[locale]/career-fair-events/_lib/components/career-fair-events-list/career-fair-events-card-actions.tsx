@@ -10,7 +10,8 @@ import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fa
 const CareerFairEventsCardExtraActions = ({
 	careerFairEvent,
 	onShareLinkClick,
-	onQrCodeClick
+	onQrCodeClick,
+	canViewDetails
 }: ICareerFairEventsCardExtraActions): ReactElement => {
 	const {onClickViewDetailsButton} = useCareerFairEventActions();
 
@@ -27,10 +28,10 @@ const CareerFairEventsCardExtraActions = ({
 				onClick={() => onShareLinkClick?.(careerFairEvent)}
 			/>
 			<KbProtected
-				requiredPermissions={
-					CAREER_FAIR_EVENTS_PERMISSIONS.canShowCareerFairEventsDetails().requiredPermissions
+				isVisible={
+					CAREER_FAIR_EVENTS_PERMISSIONS.canShowCareerFairEventsDetails().requiredPermissions &&
+					canViewDetails
 				}
-				allowedUserTypes={[]}
 			>
 				<KbCardActionButton
 					icon={IconEye}

@@ -65,6 +65,8 @@ export interface ICareerFairEventsCard {
 	careerFairEvent: ICareerFairEvent;
 	onShareLinkClick: (event: ICareerFairEvent) => void;
 	onQrCodeClick: (event: ICareerFairEvent) => void;
+	canViewDetails?: boolean;
+	showDeleteButton?: boolean;
 }
 
 export type ICareerFairEventsCardExtraActions = ICareerFairEventsCard;

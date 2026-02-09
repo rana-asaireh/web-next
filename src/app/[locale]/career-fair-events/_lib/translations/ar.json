@@ -36,6 +36,7 @@
     "delete_value_success": "تم حذف {value} بنجاح",
     "restore_value_success": "تمت استعادة {value} بنجاح",
     "cancel": "إلغاء",
-    "submit": "تأكيد"
+    "submit": "تأكيد",
+    "career_fair_Event_details": "تفاصيل معرض الوظائف"
   }
 }

@@ -36,6 +36,7 @@
     "restore_value_success": "{value} restored successfully",
     "delete_value_success": "{value} deleted successfully",
     "cancel": "Cancel",
-    "submit":"Submit"
+    "submit":"Submit",
+    "career_fair_Event_details": "Career Fair Event Details"
   }
 }
