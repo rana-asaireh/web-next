@@ -53,7 +53,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	OFFER_SETTINGS: '/admin/offer-settings',
 	BASE_OFFER_SETTINGS: '/settings/offer-settings',
 	ALERT_TEMPLATES: '/admin/alert-templates',
-	JOB_TEMPLATES: '/admin/job-templates',
+	JOB_TEMPLATES: '/settings/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
@@ -194,5 +194,5 @@ export const ORG_STRUCTURE_SETTINGS_ROUTES = {
 export const JOB_TEMPLATES_ROUTES = {
 	JOB_TEMPLATES: '/settings/job-templates',
 	JOB_TEMPLATES_CREATE: '/admin/job-templates/create',
-	JOB_TEMPLATES_UPDATE: ({jobTemplateId}: {jobTemplateId: string}): string => `/admin/job-templates/${jobTemplateId}`
+	JOB_TEMPLATES_UPDATE: `/admin/job-templates/[jobTemplateId]`
 };

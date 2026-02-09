@@ -26,7 +26,7 @@ export const useJobTemplates = (): IJobTemplatesReturns => {
 		edit: USER_JOB_TEMPLATE_PERMISSIONS.canUpdateJobTemplates().requiredPermissions || []
 	};
 	const onClickEditButton = ({jobTemplateId}: {jobTemplateId: string}) => {
-		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE({jobTemplateId}));
+		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE.replace('[jobTemplateId]', jobTemplateId));
 	};
 	const handleCreateDoc = () => {
 		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE);
