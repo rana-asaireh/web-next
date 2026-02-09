@@ -40,22 +40,23 @@ export const useJobTemplatesActions = ({
 						method: 'DELETE'
 					}
 				);
+			},
+			create: async () => {
+				/*  add logic to create here */
+			},
+			update: async () => {
+				/*  add logic to update here */
 			}
 		};
 	};
 	// will handle actionType as ActionsType when implement create and update actions
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: 'delete' | 'restore'}) => {
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
 		setIsSubmittingJobTemplates(true);
 		try {
 			const actions = jobTemplatesActions();
-
 			await actions[actionType](formValue);
-
 			showSuccessToast({
-				message: getSuccessMessage({
-					actionType,
-					groupName: formValue.title
-				})
+				message: successMessageMap[actionType](formValue.title)
 			});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}?${queryString}`]
@@ -68,17 +69,11 @@ export const useJobTemplatesActions = ({
 		}
 	};
 
-	const getSuccessMessage = ({actionType, groupName}: {actionType: ActionsType; groupName: string}): string => {
-		switch (actionType) {
-			case 'create':
-				return t('users_group_created_successfully', {groupName});
-			case 'update':
-				return t('users_group_updated_successfully', {groupName});
-			case 'delete':
-				return t('users_group_deleted_successfully', {groupName});
-			case 'restore':
-				return t('users_group_restored_successfully', {groupName});
-		}
+	const successMessageMap: Record<ActionsType, (name: string) => string> = {
+		create: (name) => t('job_templates_created_successfully', {name}),
+		update: (name) => t('job_templates_update_successfully', {name}),
+		delete: (name) => t('job_template_deleted_successfully', {name}),
+		restore: (name) => t('job_template_restored_successfully', {name})
 	};
 
 	return {

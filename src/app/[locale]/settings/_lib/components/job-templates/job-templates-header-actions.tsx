@@ -36,36 +36,49 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 	return (
 		<>
 			<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
-				<Flex gap="sm" justify={{base: 'flex-start', md: 'flex-end'}} mb="sm" wrap={'wrap'}>
-					<Box
-						w={{
-							base: '50%',
-							md: 166
-						}}
-					>
-						<DropdownStatusSearch
-							revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}
-							name="status"
-						/>
-					</Box>
-					<KbButton
-						schema={{
-							fullWidth: false,
-							size: 'lg',
-							label: isMediumScreen ? t('import') : undefined,
-							leftSection: !isMediumScreen && <IconFileDownload size={20} stroke={2} />
-						}}
-						onClick={openDownloadModal}
-					/>
-
-					<FormProvider {...methods}>
-						<form>
-							<Box>
+				<Flex
+					gap="sm"
+					justify={{base: 'flex-start', md: 'flex-end'}}
+					mb="sm"
+					direction={{base: 'column', md: 'row'}}
+					w={'100%'}
+				>
+					<Flex gap="sm" align="center" w={isMediumScreen ? '100%' : 'min-content'}>
+						<Box w={'50%'} miw={'166px'}>
+							<DropdownStatusSearch
+								revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}
+								name="status"
+							/>
+						</Box>
+						<Box w={isMediumScreen ? '50%' : 'auto'}>
+							<KbButton
+								schema={{
+									fullWidth: isMediumScreen,
+									size: 'lg',
+									children: isMediumScreen ? (
+										t('download_job_templates')
+									) : (
+										<IconFileDownload size={20} stroke={2} />
+									),
+									leftSection: isMediumScreen && <IconDownload size={20} stroke={2} />
+								}}
+								onClick={openDownloadModal}
+							/>
+						</Box>
+					</Flex>
+					<Flex gap="sm" align="center">
+						<FormProvider {...methods}>
+							<Box
+								w={{
+									base: '100%',
+									md: '100%'
+								}}
+							>
 								<KbInputsRenderer
 									inputSchema={{
 										...inputSchema,
-										label: isMediumScreen ? t('import') : undefined,
-										leftSection: !isMediumScreen && <IconDownload size={20} stroke={2} />
+										label: isMediumScreen ? t('import_job_templates') : undefined,
+										leftSection: <IconDownload size={20} stroke={2} />
 									}}
 									onFileUploadEnd={({key}) => {
 										onFileUploadEnd({key});
@@ -74,25 +87,21 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 									onFileUploadStart={onFileUploadStart}
 								/>
 							</Box>
-						</form>
-					</FormProvider>
-					<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
-						<Box
-							w={{
-								base: '50%',
-								md: 137
-							}}
-						>
-							<KbButton
-								schema={{
-									label: t('create_new'),
-									leftSection: <IconPlus size={20} stroke={2} />,
-									size: 'lg'
-								}}
-								onClick={handleCreateDoc}
-							/>
-						</Box>
-					</KbProtected>
+						</FormProvider>
+						<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+							<Box w={'100%'}>
+								<KbButton
+									schema={{
+										fullWidth: isMediumScreen,
+										label: t('create_new'),
+										leftSection: <IconPlus size={20} stroke={2} />,
+										size: 'lg'
+									}}
+									onClick={handleCreateDoc}
+								/>
+							</Box>
+						</KbProtected>
+					</Flex>
 				</Flex>
 			</Flex>
 			<JobTemplatesDownloadModal

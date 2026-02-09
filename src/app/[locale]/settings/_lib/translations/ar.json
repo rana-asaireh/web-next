@@ -1621,5 +1621,23 @@
 		"imported_file_is_empty": "الملف المستورد فارغ",
 		"header_mismatch_error": "عدم تطابق العنوان: المتوقع '{expected}' ولكن وجد '{actual}'. يجب أن يكون لكل زوج من الأعمدة نفس الاسم الأساسي (مثل 'Division_en', 'Division_ar')",
 		"invalid_header_format": "تنسيق العنوان غير صالح. يجب أن تأتي العناوين في أزواج بأسماء متطابقة (مثل 'Level1_en', 'Level1_ar')"
-  }
+  },
+	"job_templates": {
+		"download_job_templates": "تحميل قوالب الوظيفة",
+		"import_job_templates": "تحميل استرداد القوالب",
+		"create_new": "إنشاء جديد",
+		"job_templates_download_title": "اختيار الهيكل التنظيمي",
+		"org_structure": "الهيكل التنظيمي",
+		"select": "اختر",
+		"created_on": "أُنشى في ",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استرجاع",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+ 		"submit": "إرسال",
+		"cancel": "إلغاء",
+		"job_template_deleted_successfully": "تم حذف {name} بنجاح",
+		"job_template_restored_successfully": "تمت استعادة {name} بنجاح"
+	}
+
 }

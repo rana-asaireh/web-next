@@ -10,6 +10,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useJobTemplates} from '@settings/_lib/hooks/job-templates/use-job-templates';
 import {JobTemplatesHeaderActions} from '@settings/_lib/components/job-templates/job-templates-header-actions';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
+import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
 const JobTemplates = (): React.ReactElement => {
 	const locale = useLocale();
@@ -39,7 +40,7 @@ const JobTemplates = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			error={jobTemplatesError}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
 				{jobTemplates?.map((jobTemplate) => (
 					<KbListSecondaryCard
 						t={t}
@@ -54,7 +55,7 @@ const JobTemplates = (): React.ReactElement => {
 						onClickDeleteButton={({item, actionType}) =>
 							onSubmit({
 								formValue: item,
-								actionType: actionType as 'delete' | 'restore'
+								actionType: actionType as ActionsType
 							})
 						}
 						actionsModalSchema={{

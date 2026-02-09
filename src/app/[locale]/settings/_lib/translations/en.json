@@ -1617,5 +1617,22 @@
 		"imported_file_is_empty": "The imported file is empty",
 		"header_mismatch_error": "Header mismatch: expected '{expected}' but found '{actual}'. Each column pair must have the same base name (e.g., 'Division_en', 'Division_ar')",
 		"invalid_header_format": "Invalid header format. Headers must come in pairs with matching names (e.g., 'Level1_en', 'Level1_ar')"
-  }
+  },
+	"job_templates": {
+		"download_job_templates": "Download Job Templates",
+		"import_job_templates": "Import Job Templates",
+		"create_new": "Create New",
+		"job_templates_download_title": "Organization structure selection",
+		"org_structure": "Org Structure",
+		"select": "Select",
+		"created_on": "Created On",
+ 		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+ 		"submit": "Submit",
+		"cancel": "Cancel",
+		"job_template_deleted_successfully": "{name} has been deleted successfully",
+		"job_template_restored_successfully": "{name} has been restored successfully"
+	}
 }

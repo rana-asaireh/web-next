@@ -890,6 +890,17 @@
 					"name": "Org Structure Settings"
 				}
 			}
+      },
+      {
+        "key": "job_templates",
+        "translations": {
+          "AR": {
+            "name": "قوالب الوظائف"
+          },
+          "EN": {
+            "name": "Job templates"
+          }
+        }
       }
 	]
 }

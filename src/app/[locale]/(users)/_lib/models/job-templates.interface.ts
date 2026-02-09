@@ -1,6 +1,7 @@
 import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
+import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
 export interface IJobTemplatesInterfaceList extends IElasticResponse {
 	docs: IJobTemplates[];
@@ -24,7 +25,7 @@ export interface IJobTemplatesReturns {
 	};
 	onClickEditButton: ({jobTemplateId}: {jobTemplateId: string}) => void;
 	handleCreateDoc: () => void;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: 'delete' | 'restore'}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
 
@@ -33,7 +34,7 @@ export interface IJobTemplatesActionsProps {
 	closeModal?: () => void;
 }
 export interface IJobTemplatesActionsReturns {
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: 'delete' | 'restore'}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
 export interface IOrgItems {

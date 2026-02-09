@@ -32,7 +32,7 @@ export const JobTemplatesDownloadModal = ({
 		<KbModal
 			modalSchema={{
 				closeIcon: true,
-				title: 'Organization structure selection',
+				title: t('job_templates_download_title'),
 				type: 'submit',
 				disabled: isSubmitting
 			}}
