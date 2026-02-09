@@ -32,7 +32,6 @@ export const useOrgUnitForm = ({
 	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const {settings} = useWebsiteSettings();
 	const [showParent, setShowParent] = useState(true);
-
 	const initialLevelId = initialValues?.level;
 	const [selectedLevelId, setSelectedLevelId] = useState<string | null>(initialLevelId || null);
 

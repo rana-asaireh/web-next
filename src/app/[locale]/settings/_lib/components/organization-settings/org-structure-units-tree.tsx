@@ -5,17 +5,15 @@ import classes from './styles/org-structure-units-tree.module.css';
 import OrgUnitNode from './org-unit-node';
 
 const OrgStructureUnitsTree = ({units, orgId, onAdd, onEdit, onDelete}: IOrgStructureUnitsTreeProps): ReactNode => {
-	const rootUnits = units;
-
 	return (
 		<Box component="ul" className={classes.treeContainer}>
-			{rootUnits.map((unit, index) => (
+			{units.map((unit, index) => (
 				<OrgUnitNode
 					key={unit._id}
 					orgUnit={unit}
 					allOrgUnits={units}
 					orgId={orgId}
-					isLastChild={index === rootUnits.length - 1}
+					isLastChild={index === units.length - 1}
 					isRootNode={true}
 					onAddChildUnit={onAdd}
 					onEditUnit={onEdit}

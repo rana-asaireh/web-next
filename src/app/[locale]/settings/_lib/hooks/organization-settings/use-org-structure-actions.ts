@@ -30,7 +30,7 @@ import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/set
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
 import {useFileUpload} from '@bloovo/web-core/inputs';
-import {FormAction} from '@core-adapter/_lib/model/form.type';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
@@ -169,8 +169,8 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		};
 	};
 
-	const getSuccessMessage = ({actionType, name = ''}: {actionType: FormAction; name?: string}): string => {
-		const messageKeys: Record<FormAction, string> = {
+	const getSuccessMessage = ({actionType, name = ''}: {actionType: ActionType; name?: string}): string => {
+		const messageKeys: Record<ActionType, string> = {
 			create: 'new_org_structure_form_added_successfully',
 			update: 'org_structure_updated_successfully',
 			delete: 'delete_success_message',
@@ -180,7 +180,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		return t(messageKeys[actionType], {name});
 	};
 
-	const getKeysToRevalidate = ({actionType}: {actionType?: FormAction} = {}): string[] => {
+	const getKeysToRevalidate = ({actionType}: {actionType?: ActionType} = {}): string[] => {
 		if (actionType === 'update' && orgId) {
 			return [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE, ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId)];
 		}
@@ -208,11 +208,13 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 				revalidate: true
 			});
 
-			redirectToPreviousRoute({
-				defaultRoute: getRouteWithLocale({
-					route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
-				})
-			});
+			if (!orgId) {
+				redirectToPreviousRoute({
+					defaultRoute: getRouteWithLocale({
+						route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
+					})
+				});
+			}
 		} catch (err) {
 			setErrors(err as Error);
 		} finally {
@@ -220,7 +222,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		}
 	};
 
-	const handleOrgStructureAction = async ({actionType}: {actionType: FormAction}): Promise<void> => {
+	const handleOrgStructureAction = async ({actionType}: {actionType: ActionType}): Promise<void> => {
 		const actionOrgId = org?._id ?? '';
 		const actions = orgStructureActions({orgId: actionOrgId});
 		await actions[actionType]();

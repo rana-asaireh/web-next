@@ -123,7 +123,7 @@ export const getOrgUnitFormSchema = ({
 }): InputSchema[] => {
 	const {enable_business_partner, can_assign_recruiter, filter_by_org} = websiteSettings || {};
 
-	const baseAdminApiUrl = `${JOB_VACANCY_REQUISITION_API_LINKS.APPROVERS}?limit=4000&status=active`;
+	const baseAdminApiUrl = ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS;
 	const adminApiListUrl = filter_by_org ? `${baseAdminApiUrl}&org_structures=${orgId}` : baseAdminApiUrl;
 
 	const schemas: InputSchema[] = [

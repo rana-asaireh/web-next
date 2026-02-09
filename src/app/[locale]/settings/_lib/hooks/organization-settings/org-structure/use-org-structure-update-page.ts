@@ -29,7 +29,7 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId)
 	});
 	const {data, isLoading: isUnitsLoading} = useKbFetch<IOrgUnitResponse>({
-		url: `${ORG_STRUCTURE_API_LINKS.GET_UNITS_BY_LEVEL(activeLevelId)}?limit=4000`,
+		url: `${ORG_STRUCTURE_API_LINKS.GET_UNITS_BY_LEVEL(activeLevelId)}`,
 		shouldHitApi: !!activeLevelId
 	});
 	const units = data?.docs || [];

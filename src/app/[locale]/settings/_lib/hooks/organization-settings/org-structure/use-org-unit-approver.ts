@@ -5,7 +5,7 @@ import {
 	IUseOrgUnitApproverProps,
 	IUseOrgUnitApproverReturn
 } from '@settings/_lib/models/org-structure/org-structure.interface';
-import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
+import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 
 export const useOrgUnitApprover = ({
 	name,
@@ -22,7 +22,7 @@ export const useOrgUnitApprover = ({
 		name: multiLevelFieldName
 	});
 
-	const apiUrl = `${JOB_VACANCY_REQUISITION_API_LINKS.APPROVERS}?limit=4000&status=active`;
+	const apiUrl = ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS;
 
 	return {
 		t,

@@ -2,7 +2,7 @@
 
 import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
-import {Box, Flex, InputLabel} from '@mantine/core';
+import {Flex, InputLabel, Stack} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -21,7 +21,7 @@ const OrgUnitApprovers = (): ReactNode => {
 	});
 
 	return (
-		<Box>
+		<Stack gap="xs">
 			<Flex justify="space-between" align="center">
 				<InputLabel>{`${config.label} (${t('you_can_select_multiple')})`}</InputLabel>
 				<KbInputsRenderer
@@ -40,7 +40,6 @@ const OrgUnitApprovers = (): ReactNode => {
 					control={control as unknown as Control<FieldValues>}
 					setValue={setValue as unknown as UseFormSetValue<FieldValues>}
 					label={t('number_of_approvers')}
-					required
 					dropdownConfig={{
 						api: apiUrl,
 						searchTermKey: 'name'
@@ -66,7 +65,7 @@ const OrgUnitApprovers = (): ReactNode => {
 					}}
 				/>
 			)}
-		</Box>
+		</Stack>
 	);
 };
 

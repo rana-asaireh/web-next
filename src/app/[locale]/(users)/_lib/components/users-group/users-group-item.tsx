@@ -7,7 +7,7 @@ import {formatCreatedOn} from '@users/_lib/utils/users-group/users-group';
 import {Locale} from '@/i18n/i18n-config';
 import {IUserGroupItemProps} from '@users/_lib/models/users-group/users-group.interface';
 import {USERS_GROUP_PERMISSIONS} from '@settings/_lib/permissions/settings.users-group.permissions';
-import {FormAction} from '@core-adapter/_lib/model/form.type';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export function UserGroupItem({userGroup, queryString, onEditClick}: IUserGroupItemProps): ReactNode {
 	const t = useTranslations('users_group');
@@ -39,7 +39,7 @@ export function UserGroupItem({userGroup, queryString, onEditClick}: IUserGroupI
 			onClickDeleteButton={({item, actionType}) =>
 				onSubmit({
 					formValue: item,
-					actionType: actionType as FormAction
+					actionType: actionType as ActionType
 				})
 			}
 			requiredPermissions={{

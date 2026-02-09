@@ -3,7 +3,7 @@ import {Control, FieldValues, UseFormSetValue} from 'react-hook-form';
 import {IOrgUnitExtraApproversFormData} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import MultiSelectionDropdownApprovers from '@settings/_lib/components/dynamic-levels-form/multi-selection-dropdown-approvers/multi-selection-dropdown-approvers';
-import {JOB_VACANCY_REQUISITION_API_LINKS} from '@settings/_lib/constants/api';
+import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 
 const OrgUnitExtraApproversForm = ({
 	control,
@@ -23,7 +23,7 @@ const OrgUnitExtraApproversForm = ({
 			label={t('number_of_approvers')}
 			required
 			dropdownConfig={{
-				api: `${JOB_VACANCY_REQUISITION_API_LINKS.APPROVERS}?limit=4000&status=active`,
+				api: ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS,
 				searchTermKey: 'name'
 			}}
 			t={t}

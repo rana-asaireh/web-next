@@ -5,7 +5,7 @@ import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {TranslationValues} from 'next-intl';
 import {Control, FieldArrayWithId, UseFormReturn, UseFormSetValue} from 'react-hook-form';
 import {Dispatch, SetStateAction} from 'react';
-import {FormAction} from '@core-adapter/_lib/model/form.type';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export interface IOrganizationItemProps {
 	organization?: IOrgStructure;
@@ -124,13 +124,13 @@ export interface IOrgStructureFormData {
 	translations: Record<string, {name: string}>;
 	logoTranslations: Record<string, string>;
 	orgLevelsCounter: number;
-	levels: {name: string}[];
+	levels: {name: string; id?: string}[];
 }
 
 export interface IOrgStructurePayload {
 	name: string;
 	orgLevelsCounter: number;
-	levels: {name: string; order: number}[];
+	levels: {name: string; order: number; id?: string}[];
 	logo: {logo: string; translations: Record<string, string>};
 	main: boolean;
 	translations: Record<string, {name: string}>;
@@ -162,7 +162,7 @@ export interface IUseOrgStructureActionsReturn {
 		edit: string[];
 		deleteRestore: string[];
 	};
-	handleOrgStructureAction: ({actionType}: {actionType: FormAction}) => Promise<void>;
+	handleOrgStructureAction: ({actionType}: {actionType: ActionType}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
 	onFileUploadStart: ({key}: {key: string}) => void;
 	onFileUploadEnd: ({key}: {key: string}) => void;

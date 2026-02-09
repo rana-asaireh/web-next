@@ -1640,7 +1640,7 @@
 		"name_too_short": "Name is too short.",
 		"level_required": "Level is required.",
 		"units_tree": "Units Tree",
-		"no_units_found": "No units found.",
+		"no_units_found": "No units found",
 		"organization_not_found": "Organization not found.",
 		"update": "Update",
 		"hiring_managers": "Hiring Managers",

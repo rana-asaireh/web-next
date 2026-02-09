@@ -1,9 +1,10 @@
 import {Box, Group, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IOrgUnitDetailDisplayProps} from '@settings/_lib/models/org-structure/org-structure.interface';
-import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {miscColorsArray} from '@bloovo/web-core/theme';
 import {ReactNode} from 'react';
+import {isNullable} from '@bloovo/web-core/utils';
+import {formatOrgUnitApprovers} from '@settings/_lib/utils/org-structure/org-structure';
 
 const OrgUnitDetailDisplay = ({
 	labelKey,
@@ -12,31 +13,24 @@ const OrgUnitDetailDisplay = ({
 }: IOrgUnitDetailDisplayProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 
-	const renderDetails = () => {
-		if (!details || (Array.isArray(details) && !details.length)) {
+	const NoApproversMessage = () => {
+		if (isNullable({value: details})) {
 			return (
-				<Text size="sm" c={miscColorsArray[5]}>
+				<Text size="sm" c="#6c757d">
 					{t(`no_${labelKey}`)}
 				</Text>
 			);
 		}
 
 		return (
-			<Group gap="xs">
+			<Group gap="sm">
 				{Array.isArray(details) &&
 					details.map((detail, index) => {
-						let label = detail;
-						if (typeof detail === 'object') {
-							if (isApproversDisplay && detail.admins) {
-								label = detail.admins.map((admin: IAdminUserData) => admin.full_name).join(', ');
-							} else {
-								label = detail.full_name || detail.name || detail;
-							}
-						}
+						const labels = formatOrgUnitApprovers({detail, isApproversDisplay});
 
-						return (
+						return labels.map((label, labelIndex) => (
 							<Box
-								key={detail?._id || index}
+								key={`${detail?._id || index}-${labelIndex}`}
 								px="sm"
 								py="xs"
 								bg="#1f1f1f1a"
@@ -46,7 +40,7 @@ const OrgUnitDetailDisplay = ({
 							>
 								{label}
 							</Box>
-						);
+						));
 					})}
 			</Group>
 		);
@@ -57,7 +51,7 @@ const OrgUnitDetailDisplay = ({
 			<Text size="sm" c={miscColorsArray[5]} fw={500}>
 				{t(labelKey)}:
 			</Text>
-			{renderDetails()}
+			{NoApproversMessage()}
 		</Stack>
 	);
 };

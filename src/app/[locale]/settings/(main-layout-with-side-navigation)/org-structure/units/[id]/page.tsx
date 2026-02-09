@@ -10,6 +10,8 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import OrgUnitForm from '@settings/_lib/components/organization-settings/org-unit-form';
 import OrgStructureItem from '@settings/_lib/components/organization-settings/org-structure-item';
 import OrgStructureUpdatePageLoading from '@settings/_lib/components/organization-settings/org-structure-update-page-loading';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 
 const OrgStructureUpdatePage = (): ReactNode => {
 	const {
@@ -52,14 +54,16 @@ const OrgStructureUpdatePage = (): ReactNode => {
 					<Flex align="center" justify="space-between" my="md">
 						<Text>{t('organization_details')}</Text>
 						<Group>
-							<KbButton
-								schema={{
-									label: t('add_extra_approvers'),
-									variant: 'default',
-									fullWidth: false
-								}}
-								onClick={handleOpenExtraApprovers}
-							/>
+							{!!units.length && (
+								<KbButton
+									schema={{
+										label: t('add_extra_approvers'),
+										variant: 'default',
+										fullWidth: false
+									}}
+									onClick={handleOpenExtraApprovers}
+								/>
+							)}
 							<KbButton
 								schema={{
 									label: t('add_new_unit'),
@@ -70,15 +74,20 @@ const OrgStructureUpdatePage = (): ReactNode => {
 						</Group>
 					</Flex>
 
-					<Card radius="md">
-						<Stack p="md">
-							{!!units.length && (
+					<Card radius="md" mih="50vh">
+						<Stack px="md" mih="inherit" justify={!units.length ? 'center' : 'flex-start'}>
+							{!!units.length ? (
 								<OrgStructureUnitsTree
 									units={units}
 									orgId={orgId}
 									onAdd={handleAdd}
 									onEdit={handleEdit}
 									onDelete={onDeleteUnit}
+								/>
+							) : (
+								<KbNoResultWrapper
+									label={t('no_units_found')}
+									labelSchema={{c: LAYOUT_COLORS.HEADING, fw: 500, fz: 'lg'}}
 								/>
 							)}
 						</Stack>
