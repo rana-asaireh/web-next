@@ -11,8 +11,9 @@ import CareerFairEventQrModal from '@career/_lib/components/career-fair-events-l
 import useCareerFairEventShareModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-share-modal';
 import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-qr-modal';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 
-const CareerFairEventDetails: React.FC<{careerFairEventData: ICareerFairEvent}> = ({careerFairEventData}) => {
+const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_events');
 	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
 	const {opened: isQrModalOpened, qrUrl, openQrModal, closeQrModal} = useCareerFairEventQrModal();
@@ -25,16 +26,26 @@ const CareerFairEventDetails: React.FC<{careerFairEventData: ICareerFairEvent}> 
 				</Text>
 				<KbBack route={CAREER_FAIR_EVENTS_ROUTES.LIST} withLocale={true} />
 			</Flex>
-			<CareerFairEventsCard
-				key={careerFairEventData._id}
-				showDeleteButton={false}
-				canViewDetails={false}
-				careerFairEvent={careerFairEventData}
-				onShareLinkClick={openShareModal}
-				onQrCodeClick={openQrModal}
-			/>
-			<CareerFairEventShareModal opened={isShareModalOpened} shareUrl={shareUrl} onClose={closeShareModal} />
-			<CareerFairEventQrModal opened={isQrModalOpened} qrUrl={qrUrl} onClose={closeQrModal} />
+			{!careerFairEventData ? (
+				<KbNoResultWrapper />
+			) : (
+				<>
+					<CareerFairEventsCard
+						key={careerFairEventData._id}
+						showDeleteButton={false}
+						canViewDetails={false}
+						careerFairEvent={careerFairEventData}
+						onShareLinkClick={openShareModal}
+						onQrCodeClick={openQrModal}
+					/>
+					<CareerFairEventShareModal
+						opened={isShareModalOpened}
+						shareUrl={shareUrl}
+						onClose={closeShareModal}
+					/>
+					<CareerFairEventQrModal opened={isQrModalOpened} qrUrl={qrUrl} onClose={closeQrModal} />
+				</>
+			)}
 		</Stack>
 	);
 };
