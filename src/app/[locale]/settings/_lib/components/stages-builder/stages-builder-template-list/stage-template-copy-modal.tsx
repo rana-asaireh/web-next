@@ -31,7 +31,8 @@ export const StageTemplateCopyModal = ({
 		<KbModal
 			modalSchema={{
 				closeIcon: true,
-				closeLabel: tOthers('close')
+				closeLabel: tOthers('close'),
+				submitLabel: tOthers('submit')
 			}}
 			opened={isOpenTemplateModal}
 			onCloseModal={onClose}

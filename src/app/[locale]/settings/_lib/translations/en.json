@@ -1527,13 +1527,13 @@
 		"submit": "Submit",
 		"cancel": "Cancel",
 		"create": "Create new",
-		"create_new_templeate": "Create",
+		"create_new_templeate": "Create Template",
 		"template_created_msg": "Template {name} added successfully",
 		"template_delete_successfully": "Template {name} deleted successfully",
 		"template_restore_successfully": "Template {name} restored successfully",
 		"ar_name": "Name in Arabic",
 		"en_name": "Name in English",
-		"copy_template": "Copy",
+		"copy_template": "Copy Template",
 		"copied_successfully": "Template {name} copied successfully",
 		"created_on": "Created On"
 	}
