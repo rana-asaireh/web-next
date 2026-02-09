@@ -70,7 +70,7 @@ export const getMainHeaderUserMenuItems = ({
 	isDelegationFeatureEnabled,
 	jobseekerViewEnabled,
 	t,
-	tAll,
+	tUserSettings,
 	switchUser,
 	delegateUser,
 	router,
@@ -78,7 +78,7 @@ export const getMainHeaderUserMenuItems = ({
 	locale
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const firstVisibleAccountSettingsPath = getFirstVisibleAccountSettingsPath(
-		tAll || t,
+		tUserSettings,
 		userFullData,
 		websiteSettings,
 		locale

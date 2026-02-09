@@ -28,7 +28,7 @@ export const useHeaderUserMenu = (): {
 } => {
 	const t = useTranslations('auth');
 	const tCore = useTranslations('core');
-	const tAll = useTranslations(); // General translator for account settings
+	const tUserSettings = useTranslations(); // General translator for account settings
 	const locale = useLocale();
 	const {settings} = useWebsiteSettings();
 	const pathname = usePathname();
@@ -60,7 +60,7 @@ export const useHeaderUserMenu = (): {
 				isDelegationFeatureEnabled,
 				jobseekerViewEnabled,
 				t,
-				tAll,
+				tUserSettings,
 				switchUser: toggleUserAccountType,
 				delegateUser,
 				router,

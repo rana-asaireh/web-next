@@ -26,7 +26,7 @@ export interface IGetUserMenuItems {
 	jobseekerViewEnabled?: boolean;
 	router: AppRouterInstance;
 	t: ITranslateFunction;
-	tAll?: ITranslateFunction; // General translator for account settings (without namespace)
+	tUserSettings: ITranslateFunction; // General translator for account settings (without namespace)
 	switchUser: () => Promise<void>;
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
 	websiteSettings?: IWebsiteSettings;
