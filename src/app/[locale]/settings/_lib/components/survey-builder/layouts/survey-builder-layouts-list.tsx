@@ -28,7 +28,7 @@ const SurveyBuilderLayoutsList = (): React.ReactElement => {
 				keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS]
 			}}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{docs?.map((layout: ISurveyBuilderLayout) => (
 					<SurveyBuilderLayoutCard key={layout._id} layoutData={layout} />
 				))}
