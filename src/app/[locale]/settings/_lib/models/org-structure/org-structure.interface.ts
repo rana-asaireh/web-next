@@ -1,5 +1,5 @@
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations, IKbTab, IKbOption} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, IKbTab, IKbOption, ITranslations} from '@bloovo/web-core/ui';
 import {IWebsiteSettings} from '../website-settings.interface';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {TranslationValues} from 'next-intl';
@@ -52,7 +52,6 @@ export interface IOrgUnit extends IKbListCardItem {
 	level: string;
 	hiring_managers: IAdminUserData[];
 	business_partners: IAdminUserData[];
-	hiringManagers?: IAdminUserData[];
 	approvers: IOrgUnitApprover;
 	offer_requisition_approvers: IOrgUnitApprover;
 	job_vacancy_approvers: IOrgUnitApprover;
@@ -122,23 +121,16 @@ export interface IUseOrgStructureImport {
 }
 
 export interface IOrgStructureFormData {
-	logo: {
-		logo: string;
-		translations: Record<string, string>;
-	};
-	main: boolean;
-	orgLevelsCounter: number;
-	levels: {
-		id?: string;
-		translations: Record<string, {name: string}>;
-	}[];
 	translations: Record<string, {name: string}>;
+	logoTranslations: Record<string, string>;
+	orgLevelsCounter: number;
+	levels: {name: string}[];
 }
 
 export interface IOrgStructurePayload {
 	name: string;
 	orgLevelsCounter: number;
-	levels: {id?: string; name: string; order: number; translations: Record<string, {name: string}>}[];
+	levels: {name: string; order: number}[];
 	logo: {logo: string; translations: Record<string, string>};
 	main: boolean;
 	translations: Record<string, {name: string}>;
@@ -153,8 +145,11 @@ export interface IUseOrgStructureActionsReturn {
 	fields: FieldArrayWithId<IOrgStructureFormData, 'levels', 'id'>[];
 	activeStep: string | number;
 	isLoading: boolean;
+	isUploading: boolean;
 	error: Error | null;
 	languages: IKbTab[];
+	nameSchema: InputSchema;
+	logoSchema: InputSchema;
 	defaultLangAbbr: string | undefined;
 	orgId?: string;
 	setActiveTab: Dispatch<SetStateAction<string>>;
@@ -169,6 +164,8 @@ export interface IUseOrgStructureActionsReturn {
 	};
 	handleOrgStructureAction: ({actionType}: {actionType: FormAction}) => Promise<void>;
 	getModalTranslations: (key: string, values?: TranslationValues) => string;
+	onFileUploadStart: ({key}: {key: string}) => void;
+	onFileUploadEnd: ({key}: {key: string}) => void;
 }
 export interface IOrgUnitFormData {
 	name: string;
@@ -276,12 +273,6 @@ export interface IUseOrgUnitNodeReturn {
 	hasChildrenUnits: boolean;
 	shouldRenderChildren: boolean;
 	handleToggleExpand: () => Promise<void>;
-}
-
-export interface IApproverFieldConfig {
-	name: string;
-	counterName: string;
-	useOrgIdInApi: boolean;
 }
 
 export interface IUseOrgUnitFormReturn {

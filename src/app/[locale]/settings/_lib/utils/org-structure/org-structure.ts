@@ -302,6 +302,28 @@ export const transformExcelDataToPayload = ({
 	};
 };
 
+export const getOrgStructureMultiTabsTranslationsDefaults = ({
+	languages,
+	translations,
+	logoTranslations
+}: {
+	languages?: ILanguage[];
+	translations?: Record<string, {name: string}>;
+	logoTranslations?: Record<string, string>;
+}): {
+	translations: Record<string, {name: string}>;
+	logoTranslations: Record<string, string>;
+} => {
+	return {
+		translations: Object.fromEntries(
+			(languages || []).map((lang) => [lang.abbreviation, {name: translations?.[lang.abbreviation]?.name || ''}])
+		),
+		logoTranslations: Object.fromEntries(
+			(languages || []).map((lang) => [lang.abbreviation, logoTranslations?.[lang.abbreviation] || ''])
+		)
+	};
+};
+
 export const generateOrgStructurePayload = ({
 	data,
 	defaultLangAbbr,
@@ -309,66 +331,54 @@ export const generateOrgStructurePayload = ({
 }: {
 	data: IOrgStructureFormData;
 	defaultLangAbbr: string | undefined;
-	logoKey?: string;
+	logoKey: string | undefined;
 }): IOrgStructurePayload => {
-	const {translations, logo, levels, orgLevelsCounter} = data;
+	const {translations, logoTranslations, levels, orgLevelsCounter} = data;
+	const defaultLang = defaultLangAbbr ?? 'EN';
+	const defaultTranslation = translations[defaultLang] ?? Object.values(translations)[0];
+	const rootName = defaultTranslation?.name ?? '';
+	const defaultLogo = logoTranslations[defaultLang] ?? logoKey ?? '';
+	const logoTranslationsObj = {
+		...logoTranslations,
+		[defaultLang]: logoTranslations[defaultLang] ?? defaultLogo
+	};
 
 	return {
-		name: translations[defaultLangAbbr || 'EN']?.name || translations['EN']?.name || '',
-		orgLevelsCounter,
+		name: rootName,
+		orgLevelsCounter: orgLevelsCounter,
 		levels: levels.map((level, index) => ({
-			id: level.id,
-			name: level.translations[defaultLangAbbr || 'EN']?.name || level.translations['EN']?.name || '',
-			order: index + 1,
-			translations: level.translations
+			name: level.name,
+			order: index + 1
 		})),
 		logo: {
-			...logo,
-			logo: logo.logo || logoKey || ''
+			logo: defaultLogo,
+			translations: logoTranslationsObj
 		},
 		main: false,
-		translations
+		translations: translations
 	};
 };
 
 export const mapOrgStructureToFormData = ({
-	organization,
-	logoKey
+	org,
+	languages
 }: {
-	organization: IOrgStructure;
-	logoKey?: string;
-}): IOrgStructureFormData => {
-	const {translations, levels, logo, name} = organization;
-
-	const orgLevels = levels?.length ? levels : [{name: '', _id: ''}];
-
-	const logoEn = logo?.translations?.EN || logo?.logo || logoKey || '';
-	const logoAr = logo?.translations?.AR || '';
+	org?: IOrgStructure;
+	languages?: ILanguage[];
+}): Partial<IOrgStructureFormData> => {
+	const {translations, logoTranslations} = getOrgStructureMultiTabsTranslationsDefaults({
+		languages,
+		translations: org?.translations as Record<string, {name: string}>,
+		logoTranslations: org?.logo?.translations
+	});
 
 	return {
-		orgLevelsCounter: orgLevels.length,
-		levels: orgLevels.map((level: IOrgLevel) => {
-			const levelTranslations: Record<string, {name: string}> = {};
-			if (level.translations) {
-				Object.entries(level.translations).forEach(([lang, trans]) => {
-					levelTranslations[lang] = {name: trans.name};
-				});
-			} else {
-				// Fallback if translations are missing but name is present
-				levelTranslations['EN'] = {name: level.name || ''};
-			}
-
-			return {
-				id: level._id || '',
-				translations: levelTranslations
-			};
-		}),
-		logo: {
-			logo: logoEn,
-			translations: logo?.translations || {EN: logoEn, AR: logoAr}
-		},
-		main: false,
-		translations: (translations as Record<string, {name: string}>) || {EN: {name: name ?? ''}, AR: {name: ''}}
+		translations,
+		logoTranslations,
+		orgLevelsCounter: org?.levels?.length ?? 1,
+		levels: org?.levels?.map((level: IOrgLevel) => ({
+			name: level.name
+		})) ?? [{name: ''}]
 	};
 };
 

@@ -48,22 +48,30 @@ export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): Input
 	];
 };
 
-export const getOrgStructureNameSchema = ({t, lang}: {t: ITranslateFunction; lang: string}): InputSchema => {
+export const getOrgStructureNameSchema = ({
+	t,
+	lang,
+	defaultLangAbbr
+}: {
+	t: ITranslateFunction;
+	lang: string;
+	defaultLangAbbr: string | undefined;
+}): InputSchema => {
+	const isDefaultLang = lang?.toUpperCase() === defaultLangAbbr?.toUpperCase();
+
 	return {
 		inputType: INPUT_TYPE.TEXT,
 		name: `translations.${lang}.name`,
 		label: t('name_of_organization'),
 		placeholder: t('enter'),
-		validations: lang === 'EN' ? [{rule: 'required'}] : []
+		validations: isDefaultLang ? [{rule: 'required'}] : []
 	};
 };
-
-// getOrgStructureNameArSchema is removed in favor of getOrgStructureNameSchema
 
 export const getOrgStructureLogoSchema = ({t, lang}: {t: ITranslateFunction; lang: string}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.FILE_UPLOAD,
-		name: lang === 'EN' ? 'logo.logo' : `logo.translations.${lang}`,
+		name: `logoTranslations.${lang}`,
 		label: t('logo'),
 		accept: IMAGE_MIME_TYPES,
 		fileApiConfig: FILE_API_CONFIG,
@@ -78,8 +86,6 @@ export const getOrgStructureLogoSchema = ({t, lang}: {t: ITranslateFunction; lan
 	};
 };
 
-// getOrgStructureLogoArSchema is removed in favor of getOrgStructureLogoSchema
-
 export const getOrgStructureCounterSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.NUMBER,
@@ -91,18 +97,10 @@ export const getOrgStructureCounterSchema = ({t}: {t: ITranslateFunction}): Inpu
 	};
 };
 
-export const getOrgStructureLevelSchema = ({
-	t,
-	index,
-	lang
-}: {
-	t: ITranslateFunction;
-	index: number;
-	lang: string;
-}): InputSchema => {
+export const getOrgStructureLevelSchema = ({t, index}: {t: ITranslateFunction; index: number}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.TEXT,
-		name: `levels.${index}.translations.${lang}.name`,
+		name: `levels.${index}.name`,
 		label: `${t('level')} ${index + 1}`,
 		placeholder: t('enter'),
 		validations: [{rule: 'required'}],
