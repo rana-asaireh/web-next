@@ -15,6 +15,7 @@ import {useScreen} from '@bloovo/web-core/hooks';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');
+	const {isMediumScreen} = useScreen();
 	const {
 		isDownloadModalOpened,
 		openDownloadModal,
@@ -31,7 +32,6 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 		validationErrorsMessage,
 		closeValidationModal
 	} = useJobTemplatesHeader();
-	const {isMediumScreen} = useScreen();
 
 	return (
 		<>
@@ -74,7 +74,8 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 												transform: 'rotate(180deg)'
 											}}
 										/>
-									)
+									),
+									variant: 'light'
 								}}
 								onClick={openDownloadModal}
 							/>
