@@ -1637,7 +1637,11 @@
  		"submit": "إرسال",
 		"cancel": "إلغاء",
 		"job_template_deleted_successfully": "تم حذف {name} بنجاح",
-		"job_template_restored_successfully": "تمت استعادة {name} بنجاح"
+		"job_template_restored_successfully": "تمت استعادة {name} بنجاح",
+		"import_job_template": "استيراد قالب الوظيفة",
+		"job_template": "قالب الوظيفة",
+		"upload_job_template": "رفع قالب الوظيفة",
+		"job_template_imported_successfully":"اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل"
 	}
 
 }

@@ -1633,6 +1633,10 @@
  		"submit": "Submit",
 		"cancel": "Cancel",
 		"job_template_deleted_successfully": "{name} has been deleted successfully",
-		"job_template_restored_successfully": "{name} has been restored successfully"
+		"job_template_restored_successfully": "{name} has been restored successfully",
+		"import_job_template": "Import Job Templates",
+		"job_template": "Job Template",
+		"upload_job_template": "Upload Job Template",
+		"job_template_imported_successfully": "Bulk upload completed successfully check your email for detailed report"
 	}
 }

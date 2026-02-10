@@ -1,10 +1,10 @@
-import {InputSchema} from '@bloovo/web-core/ui';
-import {FILE_INPUT_TYPE, INPUT_TYPE} from '@bloovo/web-core/constants';
+import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
+import {FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IOrgItems} from '@users/_lib/models/job-templates.interface';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
-import {IconDownload} from '@tabler/icons-react';
+import {IconArrowBarDown, IconArrowBarToUp} from '@tabler/icons-react';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 
 export const getJobTemplatesDownloadSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
@@ -33,12 +33,93 @@ export const getJobTemplatesDownloadSchema = ({t}: {t: ITranslateFunction}): Inp
 		}
 	];
 };
-export const getJobTemplatesUploadSchema = (): InputSchema => {
+
+export const getJobTemplatesDownload = ({
+	t,
+	isMediumScreen
+}: {
+	t: ITranslateFunction;
+	isMediumScreen?: boolean;
+}): IKbButton => {
 	return {
-		label: <IconDownload size={20} stroke={2} />,
-		name: 'import_file',
-		inputType: INPUT_TYPE.FILE_UPLOAD,
-		fileInputType: FILE_INPUT_TYPE.BUTTON,
-		fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET
+		fullWidth: isMediumScreen,
+		size: 'lg',
+		children: isMediumScreen ? (
+			t('download_job_templates')
+		) : (
+			<IconArrowBarToUp
+				size={20}
+				stroke={2}
+				style={{
+					transform: 'rotate(180deg)'
+				}}
+			/>
+		),
+		leftSection: isMediumScreen && (
+			<IconArrowBarToUp
+				size={20}
+				stroke={2}
+				style={{
+					transform: 'rotate(180deg)'
+				}}
+			/>
+		),
+		variant: 'light'
 	};
+};
+export const getJobTemplatesImport = ({
+	t,
+	isMediumScreen
+}: {
+	t: ITranslateFunction;
+	isMediumScreen?: boolean;
+}): IKbButton => {
+	return {
+		fullWidth: isMediumScreen,
+		size: 'lg',
+		children: isMediumScreen ? (
+			t('download_job_templates')
+		) : (
+			<IconArrowBarDown
+				size={20}
+				stroke={2}
+				style={{
+					transform: 'rotate(180deg)'
+				}}
+			/>
+		),
+		leftSection: isMediumScreen && (
+			<IconArrowBarDown
+				size={20}
+				stroke={2}
+				style={{
+					transform: 'rotate(180deg)'
+				}}
+			/>
+		),
+		variant: 'light'
+	};
+};
+
+export const getJobTemplatesUploadSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+	return [
+		{
+			name: 'import_file',
+			inputType: INPUT_TYPE.FILE_UPLOAD,
+			label: t('job_template'),
+			placeholder: t('upload_job_template'),
+			fileInputType: 'DROPZONE',
+			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
+			accept: ['.xlsx'],
+			variant: 'outline',
+			validations: [{rule: 'required'}],
+			dropzoneProps: {
+				maxFiles: 1,
+				maxSize: 10,
+				deleteOnSubmit: true
+			},
+			fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
+			multiple: false
+		}
+	];
 };

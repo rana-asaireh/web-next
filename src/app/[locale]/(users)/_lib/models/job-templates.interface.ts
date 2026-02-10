@@ -1,5 +1,5 @@
-import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
-import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {FieldValues} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 
@@ -51,16 +51,12 @@ export interface IJobTemplatesHeaderReturns {
 	onDownloadSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
 	isSubmitting: boolean;
 	error: Error | null;
-	methods: UseFormReturn<IJobTemplatesDownload>;
-	onFileUpload: () => void;
-	inputSchema: InputSchema;
-	isImporting: boolean;
-	isUploading: boolean;
-	onFileUploadStart: ({key}: {key: string}) => void;
-	onFileUploadEnd: ({key}: {key: string}) => void;
 	isValidationModalOpened: boolean;
-	validationErrorsMessage: string;
 	closeValidationModal: () => void;
+	isImportModalOpened: boolean;
+	openImportModal: () => void;
+	closeImportModal: () => void;
+	openValidationModal: () => void;
 }
 export interface IJobTemplatesDownload {
 	import_file: File;

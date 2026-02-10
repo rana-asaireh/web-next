@@ -119,7 +119,7 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 		job_code: jobCode || undefined,
 		job_title: jobTitle || undefined,
 		translations: generateTranslationsFromImports({headers, values}),
-		business_partners: businessPartnersOrgStructureUnits.length ? businessPartnersOrgStructureUnits : []
+		business_partners: businessPartnersOrgStructureUnits.length ? businessPartnersOrgStructureUnits : undefined
 	};
 };
 
