@@ -148,7 +148,13 @@ export const handleRouting = ({
 	router: AppRouterInstance;
 	withLocale?: boolean;
 }): void => {
-	const route = withLocale ? getRouteWithLocale({route: targetUrl}) : targetUrl;
+	// For Angular routes, we need to use window.location.href to ensure a full page reload
+	if (!withLocale) {
+		window.location.href = targetUrl;
+
+		return;
+	}
+	const route = getRouteWithLocale({route: targetUrl});
 	router.push(route);
 };
 
