@@ -8,6 +8,7 @@ import {useTranslations} from 'next-intl';
 import {getJobTemplatesUploadSchema} from '@settings/_lib/utils/job-templates/job-templates.schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {InputSchema} from '@bloovo/web-core/ui';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useImportJobTemplates = ({
 	openValidationModal,
@@ -47,6 +48,7 @@ export const useImportJobTemplates = ({
 				showSuccessToast({
 					message: t('job_template_imported_successfully')
 				});
+				await revalidateByBaseApiKeys({keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST]});
 				closeImportModal();
 			} catch (error) {
 				const errors =
