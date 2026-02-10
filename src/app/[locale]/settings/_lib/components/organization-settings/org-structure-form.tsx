@@ -1,7 +1,7 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Stack, Flex, Divider, Card, Box} from '@mantine/core';
+import {Stack, Flex, Divider, Card, Box, InputError} from '@mantine/core';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {KbInputsRenderer, KbCounter, KbButton} from '@bloovo/web-core/ui';
 import OrgStructureStepper from './org-structure-stepper';
@@ -65,8 +65,10 @@ const OrgStructureForm = (): ReactNode => {
 							</Box>
 
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
-								<KbInputsRenderer inputSchema={nameSchema} key={`name-${activeTab}`} />
-
+								<Stack gap="xs">
+									<KbInputsRenderer inputSchema={nameSchema} key={`name-${activeTab}`} />
+									<InputError key={`input-error-name-${activeTab}`} id="name" />
+								</Stack>
 								{isDefaultLang && (
 									<Stack gap="0">
 										<InputLabel fw="normal" required>
@@ -93,24 +95,26 @@ const OrgStructureForm = (): ReactNode => {
 								<OrgStructureLevelsList fields={fields} key={`levels-${activeTab}`} />
 							)}
 
-							<KbProtected
-								requiredPermissions={
-									SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
-								}
-							>
-								<Flex justify="flex-end" p="md">
-									<KbFormButtonWrapper>
-										<KbButton
-											schema={{
-												type: 'submit',
-												label: t('create'),
-												loading: isLoading,
-												disabled: isLoading || isUploading
-											}}
-										/>
-									</KbFormButtonWrapper>
-								</Flex>
-							</KbProtected>
+							{isDefaultLang && (
+								<KbProtected
+									requiredPermissions={
+										SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
+									}
+								>
+									<Flex justify="flex-end" p="md">
+										<KbFormButtonWrapper>
+											<KbButton
+												schema={{
+													type: 'submit',
+													label: t('create'),
+													loading: isLoading,
+													disabled: isLoading || isUploading
+												}}
+											/>
+										</KbFormButtonWrapper>
+									</Flex>
+								</KbProtected>
+							)}
 						</Stack>
 					</form>
 				</FormProvider>

@@ -2,8 +2,8 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {INPUT_TYPE, FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {MIME_TYPES} from '@mantine/dropzone';
 
 export const getImportOrgStructureSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
@@ -61,7 +61,7 @@ export const getOrgStructureLogoSchema = ({t, lang}: {t: ITranslateFunction; lan
 		inputType: INPUT_TYPE.FILE_UPLOAD,
 		name: `logoTranslations.${lang}`,
 		label: t('logo'),
-		accept: IMAGE_MIME_TYPES,
+		accept: [MIME_TYPES.jpeg, MIME_TYPES.png, 'image/jfif', 'image/jpg', 'image/ico'],
 		fileApiConfig: FILE_API_CONFIG,
 		fileInputType: FILE_INPUT_TYPE.DROPZONE,
 		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
