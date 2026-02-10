@@ -23,7 +23,7 @@ export const CareerFairEventsCard = ({
 
 	return (
 		<KbListPrimaryCard>
-			<Flex align="flex-start" gap="sm">
+			<Flex align="flex-start" gap="md">
 				{imageSrc && (
 					<Box w={123}>
 						<KbImage
