@@ -12,8 +12,8 @@ import {
 } from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useSalaryScaleStructure} from '@settings/_lib/hooks/offer-settings/use-salary-scale-structure';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 /**
  * Custom hook for managing salary scale units.
@@ -109,7 +109,7 @@ export const useSalaryScaleUnitsActions = ({
 	/**
 	 * Returns the appropriate success message based on action type.
 	 */
-	const getSuccessMessage = ({actionType, unitName}: {actionType: ActionsType; unitName: string}): string => {
+	const getSuccessMessage = ({actionType, unitName}: {actionType: ActionType; unitName: string}): string => {
 		switch (actionType) {
 			case 'create':
 				return t('unit_created_successfully', {unitName});
@@ -131,7 +131,7 @@ export const useSalaryScaleUnitsActions = ({
 		item
 	}: {
 		formValue?: ISalaryScaleUnitFormValues;
-		actionType: ActionsType;
+		actionType: ActionType;
 		item?: ISalaryScaleUnit;
 	}) => {
 		resetErrors();

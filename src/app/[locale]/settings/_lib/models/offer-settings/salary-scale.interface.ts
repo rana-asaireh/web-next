@@ -1,7 +1,7 @@
 import {IElasticResponse, IKbListCardItem, InputSchema, IkbWorkflowStepItem} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {FieldArrayWithId, UseFieldArrayAppend, UseFieldArrayRemove, UseFormReturn} from 'react-hook-form';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export interface ISalaryScaleLevel {
 	_id: string;
@@ -102,7 +102,7 @@ export interface IUseSalaryScaleUnitsActionReturn {
 	error: Errors | null;
 	onSubmit: (params: {
 		formValue?: ISalaryScaleUnitFormValues;
-		actionType: ActionsType;
+		actionType: ActionType;
 		item?: ISalaryScaleUnit;
 	}) => Promise<void>;
 	revalidateDataURL: string[];
