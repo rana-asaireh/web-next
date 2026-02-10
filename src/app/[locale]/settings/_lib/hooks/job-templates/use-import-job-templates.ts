@@ -54,9 +54,11 @@ export const useImportJobTemplates = ({
 				const parseErrors =
 					parseValidationErrors(errors as Array<{error: {message?: string; row?: number}}> | string[]) || [];
 				let message = '';
-				parseErrors.values().forEach((error) => {
-					message += ` ${error} \n`;
-				});
+				if (parseErrors) {
+					for (const errs of parseErrors.values()) {
+						message += ` ${errs.join('\n')} \n`;
+					}
+				}
 				setValidationErrorsMessage(message);
 				if (message !== '') openValidationModal();
 			}

@@ -12,12 +12,12 @@ export const USER_JOB_TEMPLATE_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_UPDATE]
 	}),
 	canDeleteJobTemplates: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_UPDATE]
+		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_DELETE]
 	}),
 	canUploadJobTemplates: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_UPLOAD]
 	}),
 	canDownloadJobTemplates: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_UPLOAD]
+		requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_DOWNLOAD]
 	})
 };

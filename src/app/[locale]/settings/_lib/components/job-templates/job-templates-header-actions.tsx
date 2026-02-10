@@ -4,7 +4,6 @@ import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useJobTemplatesHeader} from '@settings/_lib/hooks/job-templates/use-job-templates-header';
 import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates/job-templates-download-modal';
@@ -12,6 +11,7 @@ import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates.schema';
 import {JobTemplatesImportModal} from '@settings/_lib/components/job-templates/job-templates-import-modal';
+import {USER_JOB_TEMPLATE_PERMISSIONS} from '@users/_lib/constants/user.job-templete.permissions';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');
@@ -51,9 +51,13 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 							name="status"
 						/>
 					</Box>
-					<KbButton schema={getJobTemplatesDownload({t, isMediumScreen})} onClick={openDownloadModal} />
-					<KbButton schema={getJobTemplatesImport({t, isMediumScreen})} onClick={openImportModal} />
-					<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
+						<KbButton schema={getJobTemplatesDownload({t, isMediumScreen})} onClick={openDownloadModal} />
+					</KbProtected>
+					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
+						<KbButton schema={getJobTemplatesImport({t, isMediumScreen})} onClick={openImportModal} />
+					</KbProtected>
+					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
 						<KbButton
 							schema={{
 								fullWidth: isMediumScreen,
