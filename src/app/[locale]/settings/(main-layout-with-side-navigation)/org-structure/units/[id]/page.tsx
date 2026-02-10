@@ -12,12 +12,16 @@ import OrgStructureItem from '@settings/_lib/components/organization-settings/or
 import OrgStructureUpdatePageLoading from '@settings/_lib/components/organization-settings/org-structure-update-page-loading';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 
 const OrgStructureUpdatePage = (): ReactNode => {
 	const {
 		t,
 		organization,
 		units,
+		unitsPage,
+		unitsPages,
+		queryString,
 		isOrgLoading,
 		isActionLoading,
 		modalOpened,
@@ -26,6 +30,7 @@ const OrgStructureUpdatePage = (): ReactNode => {
 		activeLevelId,
 		orgId,
 		actionError,
+		isUnitsLoading,
 		handleLevelChange,
 		handleAdd,
 		handleEdit,
@@ -77,18 +82,25 @@ const OrgStructureUpdatePage = (): ReactNode => {
 					<Card radius="md" mih="50vh">
 						<Stack px="md" mih="inherit" justify={!units.length ? 'center' : 'flex-start'}>
 							{!!units.length ? (
-								<OrgStructureUnitsTree
-									units={units}
-									orgId={orgId}
-									onAdd={handleAdd}
-									onEdit={handleEdit}
-									onDelete={onDeleteUnit}
-								/>
+								<>
+									<OrgStructureUnitsTree
+										units={units}
+										orgId={orgId}
+										onAdd={handleAdd}
+										onEdit={handleEdit}
+										onDelete={onDeleteUnit}
+									/>
+									<Flex justify="flex-end">
+										<KbPagination page={unitsPage} pages={unitsPages} queryString={queryString} />
+									</Flex>
+								</>
 							) : (
-								<KbNoResultWrapper
-									label={t('no_units_found')}
-									labelSchema={{c: LAYOUT_COLORS.HEADING, fw: 500, fz: 'lg'}}
-								/>
+								!isUnitsLoading && (
+									<KbNoResultWrapper
+										label={t('no_units_found')}
+										labelSchema={{c: LAYOUT_COLORS.HEADING, fw: 500, fz: 'lg'}}
+									/>
+								)
 							)}
 						</Stack>
 					</Card>

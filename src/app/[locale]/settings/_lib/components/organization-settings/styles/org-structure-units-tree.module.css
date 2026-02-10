@@ -43,7 +43,7 @@
 
 /* RTL adjustment for L-Connector */
 :global([dir='rtl']) .node::before {
-	inset-inline-start: -1.5px;
+	inset-inline-start: -1.6px;
 }
 
 /* Drop Line for Parents */

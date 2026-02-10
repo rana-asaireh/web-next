@@ -312,6 +312,9 @@ export interface IUseOrgStructureUpdatePageReturn {
 	orgId: string;
 	organization: IOrgStructure | undefined;
 	units: IOrgUnit[];
+	unitsPages: number;
+	unitsPage: number;
+	queryString: string;
 	isOrgLoading: boolean;
 	isUnitsLoading: boolean;
 	isActionLoading: boolean;
