@@ -12,27 +12,28 @@ import {Errors} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const EmailTemplateForm = ({
-	usageType,
+	alertType,
 	selectedLanguage,
 	isSubmitting,
 	isCustomTemplate,
-	isCreating,
+	isAddTemplateMode,
 	error,
 	onReset,
 	onPreview
 }: {
-	usageType: string;
+	alertType: string;
 	selectedLanguage: string;
 	isSubmitting: boolean;
 	isCustomTemplate: boolean;
-	isCreating: boolean;
+	isAddTemplateMode: boolean;
 	error: Errors | null;
 	onReset: () => void;
 	onPreview: () => void;
 }): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {subjectSchema, contentSchema, isResetModalOpen, openResetModal, closeResetModal, handleResetConfirm} =
-		useEmailTemplateFormActions({usageType, selectedLanguage, onReset});
+		useEmailTemplateFormActions({alertType, selectedLanguage, onReset});
+	const isEmailAlertType = alertType === 'email-templates';
 
 	return (
 		<>
@@ -51,7 +52,7 @@ const EmailTemplateForm = ({
 					requiredPermissions={ALERT_TEMPLATES_PERMISSIONS.canUpdateAlertTemplates().requiredPermissions}
 				>
 					<Flex justify="flex-end" gap="sm">
-						{!isCustomTemplate && (
+						{!isCustomTemplate && isEmailAlertType && (
 							<KbFormButtonWrapper>
 								<KbButton
 									schema={{
@@ -62,20 +63,22 @@ const EmailTemplateForm = ({
 								/>
 							</KbFormButtonWrapper>
 						)}
-						<KbFormButtonWrapper>
-							<KbButton
-								schema={{
-									label: t('preview'),
-									variant: 'light'
-								}}
-								onClick={onPreview}
-							/>
-						</KbFormButtonWrapper>
+						{isEmailAlertType && (
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										label: t('preview'),
+										variant: 'light'
+									}}
+									onClick={onPreview}
+								/>
+							</KbFormButtonWrapper>
+						)}
 						<KbFormButtonWrapper>
 							<KbButton
 								schema={{
 									type: 'submit',
-									label: t(isCreating ? 'create' : 'update'),
+									label: t(isAddTemplateMode ? 'create' : 'update'),
 									variant: 'filled',
 									loading: isSubmitting
 								}}

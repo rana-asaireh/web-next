@@ -1,12 +1,12 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {
 	IUseDateTimeCounterModal,
 	IUseDateTimeCounterModalProps
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
 
-export const useDateTimeCounterModal = ({
+export const useAutomatedDateTimeCounterModal = ({
 	initialDays = 0,
 	initialHours = 0,
 	onSubmit,
@@ -14,6 +14,11 @@ export const useDateTimeCounterModal = ({
 }: IUseDateTimeCounterModalProps): IUseDateTimeCounterModal => {
 	const [days, setDays] = useState(initialDays);
 	const [hours, setHours] = useState(initialHours);
+
+	useEffect(() => {
+		setDays(initialDays);
+		setHours(initialHours);
+	}, [initialDays, initialHours]);
 
 	const handleSubmit = (): void => {
 		onSubmit({days, hours});

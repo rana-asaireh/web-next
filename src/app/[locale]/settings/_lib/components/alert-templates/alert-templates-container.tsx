@@ -10,22 +10,21 @@ import {
 } from '@settings/_lib/constants/alert-templates.constant';
 import {IEmailTemplate} from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import EmailTemplateDetails from './email-template-details/email-template-details';
+import EmailTemplateDetails from './email-template-details';
 
 const AlertTemplatesContainer = ({
 	selectedTemplate,
-	isCreating
+	isAddTemplateMode
 }: {
 	selectedTemplate: IEmailTemplate | null;
-	isCreating: boolean;
+	isAddTemplateMode: boolean;
 }): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {settings} = useWebsiteSettings();
 	const [activeTab, setActiveTab] = useState<string>(ALERT_TEMPLATES_USAGE_TAB_VALUES.EMAIL_TEMPLATES);
-
 	const isSmsEnabled = settings?.sms_settings?.enabled ?? false;
 
-	if (!selectedTemplate && !isCreating) {
+	if (!selectedTemplate && !isAddTemplateMode) {
 		return null;
 	}
 
@@ -43,7 +42,11 @@ const AlertTemplatesContainer = ({
 				/>
 			</Box>
 			<Divider my="lg" />
-			<EmailTemplateDetails selectedTemplate={selectedTemplate} usageType={activeTab} isCreating={isCreating} />
+			<EmailTemplateDetails
+				selectedTemplate={selectedTemplate}
+				alertType={activeTab}
+				isAddTemplateMode={isAddTemplateMode}
+			/>
 		</Card>
 	);
 };

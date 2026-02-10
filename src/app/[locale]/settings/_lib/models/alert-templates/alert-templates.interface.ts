@@ -3,13 +3,28 @@ import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbListCardItem, IKbListSecondaryCardActions, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
 
+export interface IAuditMetadata {
+	created_at: string;
+	updated_at: string;
+	created_by: ICreatedBy;
+	updated_by: ICreatedBy;
+}
+export interface ICommonEmailStatuses {
+	email_enabled: boolean;
+	sms_enabled: boolean;
+	notification_enabled: boolean;
+}
+export interface IPreviewFields {
+	subject: string;
+	content: string;
+	layoutContent?: string;
+}
 export interface IScheduleEmailConfig {
 	when: string;
 	reference_point: string;
 	days: number;
 	hours: number;
 }
-
 export interface ICreatedBy {
 	type: string;
 	_id: string;
@@ -18,47 +33,39 @@ export interface ICreatedBy {
 	last_name: string;
 	full_name: string;
 }
-
-export interface IAlertTemplatesTranslation {
-	name: string;
+export interface IEmailTemplateFields {
 	subject: string;
 	content: string;
-	notification_content: string;
+	sms_content: string;
 	notification_title: string;
+	notification_content: string;
 }
-
+export interface IAlertTemplatesTranslation extends IEmailTemplateFields {
+	name: string;
+}
 export interface IAlertTemplatesTranslations {
 	[key: string]: IAlertTemplatesTranslation;
 	EN: IAlertTemplatesTranslation;
 	AR: IAlertTemplatesTranslation;
 }
-
 export interface IDateTimeCounterBase {
 	initialDays?: number;
 	initialHours?: number;
 	onClose: () => void;
 	onSubmit: (values: {days: number; hours: number}) => void;
 }
-
-export interface IEmailTemplate {
+export interface IEmailTemplate extends ICommonEmailStatuses, IAuditMetadata {
 	_id: string;
-	email_enabled: boolean;
 	email_variables: string[];
-	sms_enabled: boolean;
 	category: string;
 	name: string;
 	lang?: string;
 	subject: string;
 	content: string;
 	notification_content: string;
-	notification_enabled: boolean;
 	notification_title: string;
-	created_at: string;
-	updated_at: string;
 	translations: ITranslations;
 	pre_defined: boolean;
-	created_by: ICreatedBy;
-	updated_by: ICreatedBy;
 	deleted: boolean;
 	updatedAt?: string;
 	notification_translations: IAlertTemplatesTranslations;
@@ -73,7 +80,6 @@ export interface IEmailTemplate {
 	enable_send_email?: boolean;
 	dateTime?: string;
 }
-
 export interface IEmailsTemplates {
 	agency_emails: IEmailTemplate[];
 	job_application_emails: IEmailTemplate[];
@@ -91,80 +97,61 @@ export interface IEmailsTemplates {
 	candidate_dashboard_emails: IEmailTemplate[];
 	general: IEmailTemplate[];
 }
-
-export interface IEmailTemplateLanguageFields {
-	subject: string;
-	content: string;
-	sms_content: string;
-	notification_title: string;
-	notification_content: string;
-}
-
-export interface IEmailTemplateFormData {
-	email_enabled: boolean;
-	sms_enabled: boolean;
-	notification_enabled: boolean;
+export interface IEmailTemplateFormData extends ICommonEmailStatuses {
 	name: string;
 	action: string;
 	delay_enabled: boolean;
 	delay: string;
 	schedule_email_enabled: boolean;
 	schedule_email_config: IScheduleEmailConfig;
-	EN: IEmailTemplateLanguageFields;
-	AR: IEmailTemplateLanguageFields;
+	EN?: IEmailTemplateFields;
+	AR?: IEmailTemplateFields;
 }
-
-export interface IStageAction {
+export interface IStageAction extends IAuditMetadata {
 	_id: string;
 	name: string;
 	translations: ITranslations;
-	created_at: string;
-	updated_at: string;
 }
 export interface IEmailTemplateDetailsProps {
 	selectedTemplate: IEmailTemplate | null;
-	usageType: string;
-	isCreating: boolean;
+	alertType: string;
+	isAddTemplateMode: boolean;
 }
-
-export interface IEmailTemplatePreviewProps {
-	subject: string;
-	content: string;
+export interface IEmailTemplatePreviewProps extends IPreviewFields {
 	onExitPreview: () => void;
 	isCustom: boolean;
-	layoutContent?: string;
 }
-
 export interface IDateTimeCounterModalProps extends IDateTimeCounterBase {
 	opened: boolean;
 }
 export interface IUseEmailTemplateFormActionsProps {
-	usageType: string;
+	alertType: string;
 	selectedLanguage: string;
 	onReset: () => void;
 }
-
-export interface IUseEmailTemplatePreviewProps {
-	subject: string;
-	content: string;
+export interface IUseEmailTemplatePreviewProps extends IPreviewFields {
 	isCustom: boolean;
-	layoutContent?: string;
 	t: ITranslateFunction;
 }
 
 export type IUseDateTimeCounterModalProps = IDateTimeCounterBase;
 export interface IUseSelectedTemplate {
 	selectedTemplate: IEmailTemplate | null;
-	isCreating: boolean;
+	isAddTemplateMode: boolean;
 	setSelectedTemplate: (template: IEmailTemplate | null) => void;
 	handleTemplateSelect: (template: IEmailTemplate) => void;
 	clearSelectedTemplate: () => void;
-	startCreating: () => void;
+	handleAddTemplate: () => void;
 	stopCreating: () => void;
 }
-
-export interface IUseEmailTemplateForm {
+export interface AutomatedEmailConfigsProps {
+	automatedEmailToggleSchema: InputSchema;
+	emailTimingSchema: InputSchema;
+	referencePointSchema: InputSchema;
 	methods: UseFormReturn<IEmailTemplateFormData>;
+	onDateTimeSubmit: (values: {days: number; hours: number}) => void;
+}
+export interface IUseEmailTemplateForm extends AutomatedEmailConfigsProps {
 	selectedLanguage: string;
 	languageTabs: {label: string; value: string}[];
 	isLoadingLanguages: boolean;
@@ -175,26 +162,19 @@ export interface IUseEmailTemplateForm {
 	customTemplateSchema: InputSchema[];
 	delayEnabledToggleSchema: InputSchema;
 	delaySchema: InputSchema;
-	automatedEmailToggleSchema: InputSchema;
-	emailTimingSchema: InputSchema;
-	referencePointSchema: InputSchema;
 	isPreviewOpen: boolean;
 	previewData: {subject: string; content: string};
 	isCustomTemplate: boolean;
 	layoutContent: string | undefined;
 	isDelayShown: boolean;
 	delayEnabled: boolean;
-	scheduleEmailEnabled: boolean;
-	emailScheduleLabel: string;
 	error: Errors | null;
 	setSelectedLanguage: (language: string) => void;
 	onSubmit: (data: IEmailTemplateFormData) => Promise<void>;
 	onReset: () => void;
 	onPreview: () => void;
 	onExitPreview: () => void;
-	onDateTimeSubmit: (values: {days: number; hours: number}) => void;
 }
-
 export interface IUseAlertTemplates {
 	emailTemplates: IEmailsTemplates | undefined;
 	customTemplates: IEmailsTemplates | undefined;
@@ -203,14 +183,12 @@ export interface IUseAlertTemplates {
 	emailTemplatesError: Errors | null;
 	customTemplatesError: Errors | null;
 }
-
 export interface IUseCustomEmailTemplatesActions {
 	requiredPermissions: IKbListSecondaryCardActions['requiredPermissions'];
 	buildTemplateActionsItem: (template: IEmailTemplate) => IKbListSecondaryCardActions['item'];
 	handleCustomEmailActions: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	handleEmailTemplateActions: (params: {id?: string}) => FormActionHandlers;
 }
-
 export interface IUseEmailTemplateFormActions {
 	subjectSchema: InputSchema | null;
 	contentSchema: InputSchema;
@@ -219,13 +197,11 @@ export interface IUseEmailTemplateFormActions {
 	closeResetModal: () => void;
 	handleResetConfirm: () => void;
 }
-
 export interface IUseEmailTemplatePreview {
 	displaySubject: string;
 	displayContent: string;
 	processedLayoutContent: string | null;
 }
-
 export interface IUseDateTimeCounterModal {
 	days: number;
 	hours: number;
@@ -235,4 +211,24 @@ export interface IUseDateTimeCounterModal {
 	decrementDays: () => void;
 	incrementHours: () => void;
 	decrementHours: () => void;
+}
+export interface IUseAlertTemplatesMenu {
+	activeTab: string;
+	isEmailTemplatesTab: boolean;
+	isResettingAll: boolean;
+	isResetModalOpen: boolean;
+	isCustomEmailsEnabled: boolean;
+	isSmsEnabled: boolean;
+	setActiveTab: (value: string) => void;
+	toggleResetModal: () => void;
+	resetAllEmailTemplates: ({t}: {t: ITranslateFunction}) => Promise<void>;
+}
+export interface IUseAutomatedEmailConfigs {
+	isModalOpen: boolean;
+	scheduleEmailEnabled: boolean;
+	scheduleEmailConfig: IScheduleEmailConfig;
+	emailScheduleLabel: string;
+	openModal: () => void;
+	closeModal: () => void;
+	handleDateTimeSubmit: (values: {days: number; hours: number}) => void;
 }

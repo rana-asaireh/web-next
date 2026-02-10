@@ -1,7 +1,6 @@
 'use client';
 
-import {Box, Divider, Flex, Group, InputLabel, SimpleGrid, Stack, TextInput, Title} from '@mantine/core';
-import {useDisclosure} from '@mantine/hooks';
+import {Box, Divider, Flex, Group, SimpleGrid, Stack, Title} from '@mantine/core';
 import {ReactNode} from 'react';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
@@ -9,16 +8,18 @@ import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {IEmailTemplateDetailsProps} from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {useEmailTemplateForm} from '@settings/_lib/hooks/alert-templates/use-email-template-form';
-import EmailTemplateVariables from './email-template-variables';
 import EmailTemplateForm from './email-template-form';
 import EmailTemplatePreview from './email-template-preview';
-import DateTimeCounterModal from '../date-time-counter-modal/date-time-counter-modal';
+import AutomatedEmailConfigs from './automated-email-configs';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import EmailTemplateVariables from './email-template-variables';
 
-const EmailTemplateDetails = ({selectedTemplate, usageType, isCreating}: IEmailTemplateDetailsProps): ReactNode => {
+const EmailTemplateDetails = ({
+	selectedTemplate,
+	alertType,
+	isAddTemplateMode
+}: IEmailTemplateDetailsProps): ReactNode => {
 	const t = useTranslations('alert_templates');
-	const [isDateTimeModalOpen, {open: openDateTimeModal, close: closeDateTimeModal}] = useDisclosure(false);
-
 	const {
 		methods,
 		selectedLanguage,
@@ -38,8 +39,6 @@ const EmailTemplateDetails = ({selectedTemplate, usageType, isCreating}: IEmailT
 		layoutContent,
 		isDelayShown,
 		delayEnabled,
-		scheduleEmailEnabled,
-		emailScheduleLabel,
 		error,
 		setSelectedLanguage,
 		onSubmit,
@@ -47,12 +46,7 @@ const EmailTemplateDetails = ({selectedTemplate, usageType, isCreating}: IEmailT
 		onPreview,
 		onExitPreview,
 		onDateTimeSubmit
-	} = useEmailTemplateForm({selectedTemplate, usageType, t, isCreating});
-
-	const handleDateTimeSubmit = (values: {days: number; hours: number}): void => {
-		onDateTimeSubmit(values);
-		closeDateTimeModal();
-	};
+	} = useEmailTemplateForm({selectedTemplate, alertType, t, isAddTemplateMode});
 
 	if (isPreviewOpen) {
 		return (
@@ -94,55 +88,45 @@ const EmailTemplateDetails = ({selectedTemplate, usageType, isCreating}: IEmailT
 						/>
 					</Box>
 					{isDelayShown && (
-						<Box px="md">
-							<SimpleGrid cols={1}>
-								<Box w="fit-content">
+						<>
+							<Box px="md">
+								<Group gap="lg" align="center">
 									<KbInputsRenderer inputSchema={delayEnabledToggleSchema} />
-								</Box>
-								{delayEnabled && (
-									<Group gap="lg" align="center">
-										<InputLabel required>{t('after')}</InputLabel>
-										<Box w="fit-content">
+									{delayEnabled && (
+										<Box w="180px">
 											<KbInputsRenderer inputSchema={delaySchema} />
 										</Box>
-									</Group>
-								)}
-							</SimpleGrid>
-						</Box>
+									)}
+								</Group>
+							</Box>
+							<Divider />
+						</>
 					)}
-					{isDelayShown && <Divider />}
 					{isCustomTemplate && (
-						<Box px="md">
-							<Stack gap="md">
-								<KbInputsRenderer inputSchema={automatedEmailToggleSchema} />
-								{scheduleEmailEnabled && (
-									<SimpleGrid cols={{base: 1, sm: 3}}>
-										<KbInputsRenderer inputSchema={emailTimingSchema} />
-										<KbInputsRenderer inputSchema={referencePointSchema} />
-										<TextInput
-											label={t('configure_timing_for_email')}
-											value={emailScheduleLabel}
-											readOnly
-											onClick={openDateTimeModal}
-											styles={{input: {cursor: 'pointer'}}}
-										/>
-									</SimpleGrid>
-								)}
-							</Stack>
-						</Box>
+						<>
+							<Box px="md">
+								<AutomatedEmailConfigs
+									automatedEmailToggleSchema={automatedEmailToggleSchema}
+									emailTimingSchema={emailTimingSchema}
+									referencePointSchema={referencePointSchema}
+									methods={methods}
+									onDateTimeSubmit={onDateTimeSubmit}
+								/>
+							</Box>
+							<Divider />
+						</>
 					)}
-					{isCustomTemplate && scheduleEmailEnabled && <Divider />}
 					<Box px="md">
 						<EmailTemplateVariables variables={templateVariables} />
 					</Box>
 					<Divider />
 					<Box px="md">
 						<EmailTemplateForm
-							usageType={usageType}
+							alertType={alertType}
 							selectedLanguage={selectedLanguage}
 							isSubmitting={isSubmitting}
 							isCustomTemplate={isCustomTemplate}
-							isCreating={isCreating}
+							isAddTemplateMode={isAddTemplateMode}
 							error={error}
 							onReset={onReset}
 							onPreview={onPreview}
@@ -150,13 +134,6 @@ const EmailTemplateDetails = ({selectedTemplate, usageType, isCreating}: IEmailT
 					</Box>
 				</Stack>
 			</form>
-			<DateTimeCounterModal
-				opened={isDateTimeModalOpen}
-				onClose={closeDateTimeModal}
-				onSubmit={handleDateTimeSubmit}
-				initialDays={methods.getValues('schedule_email_config.days')}
-				initialHours={methods.getValues('schedule_email_config.hours')}
-			/>
 		</FormProvider>
 	);
 };

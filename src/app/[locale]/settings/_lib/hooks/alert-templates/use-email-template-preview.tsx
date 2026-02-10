@@ -1,11 +1,10 @@
 import {useMemo} from 'react';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {getStreamableFileUrl} from '@bloovo/web-core/utils';
-import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {
 	IUseEmailTemplatePreview,
 	IUseEmailTemplatePreviewProps
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
+import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 
 export const useEmailTemplatePreview = ({
 	subject,
@@ -15,7 +14,7 @@ export const useEmailTemplatePreview = ({
 	t
 }: IUseEmailTemplatePreviewProps): IUseEmailTemplatePreview => {
 	const {settings} = useWebsiteSettings();
-
+	const {company_name, logo} = settings || {};
 	const displaySubject = subject || t('no_subject');
 	const displayContent = content || t('no_content');
 
@@ -26,11 +25,9 @@ export const useEmailTemplatePreview = ({
 		}
 
 		const currentYear = new Date().getFullYear().toString();
-		const companyName = settings?.company_name || '';
-		const logoId = settings?.logo?.logo;
-		const logoUrl = logoId
-			? `<img src="${getStreamableFileUrl({id: logoId, fileApiConfig: FILE_API_CONFIG})}" alt="${companyName}" class="logo-img" />`
-			: '';
+		const companyName = company_name || '';
+		const logoId = logo?.logo;
+		const logoUrl = logoId ? `${(<KbLogo />)}` : '';
 
 		return layoutContent
 			.replace(/\$\{logo_url\}/g, logoUrl)

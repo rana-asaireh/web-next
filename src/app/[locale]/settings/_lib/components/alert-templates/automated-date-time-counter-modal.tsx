@@ -6,9 +6,9 @@ import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import KbCounter from '@core-adapter/_lib/components/kb-counter/kb-counter';
 import {IDateTimeCounterModalProps} from '@settings/_lib/models/alert-templates/alert-templates.interface';
-import {useDateTimeCounterModal} from '@settings/_lib/hooks/alert-templates/use-date-time-counter-modal';
+import {useAutomatedDateTimeCounterModal} from '@settings/_lib/hooks/alert-templates/use-automated-date-time-counter-modal';
 
-const DateTimeCounterModal = ({
+const AutomatedDateTimeCounterModal = ({
 	opened,
 	initialDays = 0,
 	initialHours = 0,
@@ -17,7 +17,7 @@ const DateTimeCounterModal = ({
 }: IDateTimeCounterModalProps): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {days, hours, handleSubmit, handleClose, incrementDays, decrementDays, incrementHours, decrementHours} =
-		useDateTimeCounterModal({initialDays, initialHours, onSubmit, onClose});
+		useAutomatedDateTimeCounterModal({initialDays, initialHours, onSubmit, onClose});
 
 	return (
 		<KbModal
@@ -53,4 +53,4 @@ const DateTimeCounterModal = ({
 	);
 };
 
-export default DateTimeCounterModal;
+export default AutomatedDateTimeCounterModal;

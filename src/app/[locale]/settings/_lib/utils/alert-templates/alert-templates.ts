@@ -2,11 +2,11 @@ import {
 	IEmailTemplate,
 	IEmailTemplateFormData,
 	IAlertTemplatesTranslation,
-	IEmailTemplateLanguageFields
+	IEmailTemplateFields
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {ILanguage} from '@settings/_lib/models/language';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {IKbTab, InputSchema} from '@bloovo/web-core/ui';
+import {ITranslateFunction, LANGUAGES_ABBREVIATION, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {
 	getEmailTemplateEnabledSchema,
 	getEmailTemplateSubjectSchema,
@@ -14,16 +14,7 @@ import {
 	getCustomTemplateSchema
 } from '@settings/_lib/utils/alert-templates/email-template-details.schema';
 
-/** Formats category key to readable name (e.g., "user_emails" -> "User Emails") */
-export const formatEmailTemplateCategoryName = ({categoryKey}: {categoryKey: string}): string => {
-	return categoryKey
-		.split('_')
-		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-		.join(' ');
-};
-
-/** Returns empty language fields */
-const getEmptyLanguageFields = (): IEmailTemplateLanguageFields => ({
+const getDefaultTemplateValues = (): IEmailTemplateFields => ({
 	subject: '',
 	content: '',
 	sms_content: '',
@@ -31,16 +22,14 @@ const getEmptyLanguageFields = (): IEmailTemplateLanguageFields => ({
 	notification_content: ''
 });
 
-/** Returns empty schedule email config */
-const getEmptyScheduleEmailConfig = () => ({
+const getDefaultAutomatedEmailConfigsValues = () => ({
 	when: '',
 	reference_point: '',
 	days: 0,
 	hours: 0
 });
 
-/** Returns empty form data with default values */
-export const getEmailTemplateEmptyFormData = (): IEmailTemplateFormData => ({
+export const getDefaultEmailTemplateFormValues = (): IEmailTemplateFormData => ({
 	email_enabled: true,
 	sms_enabled: false,
 	notification_enabled: false,
@@ -49,12 +38,11 @@ export const getEmailTemplateEmptyFormData = (): IEmailTemplateFormData => ({
 	delay_enabled: false,
 	delay: '',
 	schedule_email_enabled: false,
-	schedule_email_config: getEmptyScheduleEmailConfig(),
-	EN: getEmptyLanguageFields(),
-	AR: getEmptyLanguageFields()
+	schedule_email_config: getDefaultAutomatedEmailConfigsValues(),
+	EN: getDefaultTemplateValues(),
+	AR: getDefaultTemplateValues()
 });
 
-/** Gets translation for specific language from translations object */
 const getTranslationByLanguage = <T>({
 	translations,
 	languageCode
@@ -67,71 +55,87 @@ const getTranslationByLanguage = <T>({
 	return translations[languageCode] || {};
 };
 
-/** Extracts language-specific fields from template */
 const extractLanguageFields = ({
 	template,
 	languageCode
 }: {
 	template: IEmailTemplate;
 	languageCode: LanguagesAbbreviations;
-}): IEmailTemplateLanguageFields => {
-	const emailTranslation = getTranslationByLanguage<IAlertTemplatesTranslation>({
+}): IEmailTemplateFields => {
+	const {subject, content} = getTranslationByLanguage<IAlertTemplatesTranslation>({
 		translations: template.translations as Record<string, IAlertTemplatesTranslation>,
 		languageCode
 	});
-	const smsTranslation = getTranslationByLanguage<IAlertTemplatesTranslation>({
+	const {content: smsContent} = getTranslationByLanguage<IAlertTemplatesTranslation>({
 		translations: template.sms_translations as Record<string, IAlertTemplatesTranslation>,
 		languageCode
 	});
-	const notificationTranslation = getTranslationByLanguage<IAlertTemplatesTranslation>({
+	const {notification_title, notification_content} = getTranslationByLanguage<IAlertTemplatesTranslation>({
 		translations: template.notification_translations as Record<string, IAlertTemplatesTranslation>,
 		languageCode
 	});
 
-	// For English, fallback to default template values
-	// For other languages, only use values from translation data
-	const isDefaultLanguage = languageCode === 'EN';
-
 	return {
-		subject: emailTranslation.subject || (isDefaultLanguage ? template.subject : '') || '',
-		content: emailTranslation.content || (isDefaultLanguage ? template.content : '') || '',
-		sms_content: smsTranslation.content || (isDefaultLanguage ? template.sms_content : '') || '',
-		notification_title:
-			notificationTranslation.notification_title || (isDefaultLanguage ? template.notification_title : '') || '',
-		notification_content:
-			notificationTranslation.notification_content ||
-			(isDefaultLanguage ? template.notification_content : '') ||
-			''
+		subject: subject,
+		content: content,
+		sms_content: smsContent,
+		notification_title: notification_title,
+		notification_content: notification_content
 	};
 };
 
 /** Extracts form data from template for all languages */
-export const extractTemplateFormData = ({template}: {template: IEmailTemplate}): IEmailTemplateFormData => {
-	return {
-		email_enabled: template.email_enabled ?? true,
-		sms_enabled: template.sms_enabled ?? false,
-		notification_enabled: template.notification_enabled ?? false,
-		name: template.name || '',
-		action: template.action || '',
-		delay_enabled: Boolean(template.delay),
-		delay: template.delay ? String(template.delay) : '',
-		schedule_email_enabled: template.schedule_email_enabled ?? false,
+export const extractTemplateFormData = ({
+	template,
+	languageTabs = []
+}: {
+	template: IEmailTemplate;
+	languageTabs?: IKbTab[];
+}): IEmailTemplateFormData => {
+	const {
+		schedule_email_config: config,
+		email_enabled,
+		sms_enabled,
+		notification_enabled,
+		name,
+		action,
+		delay,
+		schedule_email_enabled
+	} = template;
+
+	let formData: IEmailTemplateFormData = {
+		email_enabled: email_enabled ?? true,
+		sms_enabled: sms_enabled ?? false,
+		notification_enabled: notification_enabled ?? false,
+		name: name,
+		action: action ?? '',
+		delay_enabled: Boolean(delay),
+		delay: delay ? String(delay) : '',
+		schedule_email_enabled: schedule_email_enabled ?? false,
 		schedule_email_config: {
-			when: template.schedule_email_config?.when || '',
-			reference_point: template.schedule_email_config?.reference_point || '',
-			days: template.schedule_email_config?.days || 0,
-			hours: template.schedule_email_config?.hours || 0
-		},
-		EN: extractLanguageFields({template, languageCode: 'EN'}),
-		AR: extractLanguageFields({template, languageCode: 'AR'})
+			when: config?.when ?? '',
+			reference_point: config?.reference_point ?? '',
+			days: config?.days ?? 0,
+			hours: config?.hours ?? 0
+		}
 	};
+
+	languageTabs?.forEach((tab) => {
+		const langCode = tab.value as LANGUAGES_ABBREVIATION;
+		(formData[langCode] as IEmailTemplateFields) = extractLanguageFields({
+			template,
+			languageCode: langCode as LANGUAGES_ABBREVIATION
+		});
+	});
+
+	return formData;
 };
 
 /** Converts languages array to tab options format */
 export const formatLanguagesAsTabs = ({languages}: {languages: ILanguage[]}): {label: string; value: string}[] => {
-	return languages.map((lang) => ({
-		label: lang.native_name,
-		value: lang.abbreviation.toUpperCase()
+	return languages.map(({native_name, abbreviation}) => ({
+		label: native_name,
+		value: abbreviation.toUpperCase()
 	}));
 };
 
@@ -146,54 +150,51 @@ export const formatTemplateVariables = ({variables}: {variables: string[] | unde
 export const buildEmailTemplateInputSchema = ({
 	t,
 	locale,
-	usageType,
+	alertType,
 	selectedLanguage,
-	isCreating,
+	isAddTemplateMode,
 	isCustomTemplate = false
 }: {
 	t: ITranslateFunction;
 	locale: string;
-	usageType: string;
+	alertType: string;
 	selectedLanguage: string;
-	isCreating: boolean;
+	isAddTemplateMode: boolean;
 	isCustomTemplate?: boolean;
 }): InputSchema[] => {
 	const schemas: InputSchema[] = [];
 
 	// Include custom template fields for both creating and editing custom templates
-	if (isCreating || isCustomTemplate) {
+	if (isAddTemplateMode || isCustomTemplate) {
 		schemas.push(...getCustomTemplateSchema({t, locale}));
 	}
 
-	schemas.push(getEmailTemplateEnabledSchema({usageType}));
-
-	const subjectSchema = getEmailTemplateSubjectSchema({t, usageType, selectedLanguage});
+	schemas.push(getEmailTemplateEnabledSchema({alertType}));
+	const subjectSchema = getEmailTemplateSubjectSchema({t, alertType, selectedLanguage});
 	if (subjectSchema) {
 		schemas.push(subjectSchema);
 	}
-
-	schemas.push(getEmailTemplateContentSchema({t, usageType, selectedLanguage}));
+	schemas.push(getEmailTemplateContentSchema({t, alertType, selectedLanguage}));
 
 	return schemas;
 };
 
-/** Builds the API payload for email template create/update */
 export const buildEmailTemplatePayload = ({
 	formData,
 	selectedTemplate,
 	selectedLanguage,
-	usageType,
-	isCreating
+	alertType,
+	isAddTemplateMode
 }: {
 	formData: IEmailTemplateFormData;
 	selectedTemplate: IEmailTemplate | null;
 	selectedLanguage: string;
-	usageType: string;
-	isCreating: boolean;
+	alertType: string;
+	isAddTemplateMode: boolean;
 }): Partial<IEmailTemplate> => {
-	const isNotification = usageType === 'NOTIFICATIONS_TEMPLATES';
+	const isNotification = alertType === 'NOTIFICATIONS_TEMPLATES';
 	const langKey = selectedLanguage as keyof Pick<IEmailTemplateFormData, 'EN' | 'AR'>;
-	const {content, subject, notification_content, notification_title} = formData[langKey];
+	const {content, subject, notification_content, notification_title} = formData[langKey] || {};
 	const {name, action, email_enabled, notification_enabled, delay_enabled, delay, schedule_email_enabled} = formData;
 	const {when, reference_point, days, hours} = formData.schedule_email_config;
 
@@ -203,7 +204,7 @@ export const buildEmailTemplatePayload = ({
 	// Calculate delay value
 	const delayValue = delay_enabled ? Number(delay) : null;
 
-	if (isCreating) {
+	if (isAddTemplateMode) {
 		// CREATE payload - only include necessary fields
 		const createPayload: Partial<IEmailTemplate> = {
 			name,
@@ -257,8 +258,8 @@ export const buildEmailTemplatePayload = ({
 			...payload.notification_translations,
 			[selectedLanguage]: {
 				...payload.notification_translations?.[selectedLanguage],
-				notification_content,
-				notification_title
+				notification_content: notification_content ?? '',
+				notification_title: notification_title ?? ''
 			}
 		};
 	} else {

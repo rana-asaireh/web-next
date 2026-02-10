@@ -99,31 +99,3 @@ export const DELAY_OPTIONS = ({t}: {t: ITranslateFunction}): IKbOption[] => [
 	{id: '14', value: '14', label: t('fourteen_days')},
 	{id: '15', value: '15', label: t('fifteen_days')}
 ];
-
-export const DEFAULT_EMAIL_TEMPLATE_VARIABLES = [
-	'user_name',
-	'company_name',
-	'position_title',
-	'job_title',
-	'stage_name',
-	'job_title_ar',
-	'my_jobs',
-	'arabic_my_jobs',
-	'job_code',
-	'job_reference_id',
-	'jobseeker_myjobs_page_link',
-	'candidate_name',
-	'candidate_refrence_id',
-	'hospital_name',
-	'hospital_location',
-	'coordinator_name',
-	'coordinator_phone_number',
-	'recruiter_name',
-	'application_link',
-	'check_list_link',
-	'item_list',
-	'organization_name',
-	'candidate_joining_date',
-	'applicant_name_ar',
-	'short_candidate_joining_time'
-];

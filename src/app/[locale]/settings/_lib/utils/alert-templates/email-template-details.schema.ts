@@ -15,7 +15,7 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IStageAction} from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 
-export const getEmailTemplateEnabledSchema = ({usageType}: {usageType: string}): InputSchema => {
+export const getEmailTemplateEnabledSchema = ({alertType}: {alertType: string}): InputSchema => {
 	const fieldNames: Record<string, string> = {
 		[ALERT_TEMPLATES_USAGE_TAB_VALUES.EMAIL_TEMPLATES]: 'email_enabled',
 		[ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES]: 'sms_enabled',
@@ -24,7 +24,7 @@ export const getEmailTemplateEnabledSchema = ({usageType}: {usageType: string}):
 
 	return {
 		inputType: INPUT_TYPE.SWITCH,
-		name: fieldNames[usageType] || 'email_enabled',
+		name: fieldNames[alertType] || 'email_enabled',
 		label: '',
 		size: 'sm'
 	};
@@ -32,15 +32,15 @@ export const getEmailTemplateEnabledSchema = ({usageType}: {usageType: string}):
 
 export const getEmailTemplateSubjectSchema = ({
 	t,
-	usageType,
+	alertType,
 	selectedLanguage
 }: {
 	t: ITranslateFunction;
-	usageType: string;
+	alertType: string;
 	selectedLanguage: string;
 }): InputSchema | null => {
-	const isSms = usageType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES;
-	const isNotification = usageType === ALERT_TEMPLATES_USAGE_TAB_VALUES.NOTIFICATIONS_TEMPLATES;
+	const isSms = alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES;
+	const isNotification = alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.NOTIFICATIONS_TEMPLATES;
 
 	// SMS templates don't have a subject field
 	if (isSms) {
@@ -64,15 +64,15 @@ export const getEmailTemplateSubjectSchema = ({
 
 export const getEmailTemplateContentSchema = ({
 	t,
-	usageType,
+	alertType,
 	selectedLanguage
 }: {
 	t: ITranslateFunction;
-	usageType: string;
+	alertType: string;
 	selectedLanguage: string;
 }): InputSchema => {
-	const isSms = usageType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES;
-	const isNotification = usageType === ALERT_TEMPLATES_USAGE_TAB_VALUES.NOTIFICATIONS_TEMPLATES;
+	const isSms = alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES;
+	const isNotification = alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.NOTIFICATIONS_TEMPLATES;
 
 	if (isSms) {
 		return {
@@ -170,7 +170,7 @@ export const getDelaySchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'delay',
-		label: '',
+		label: t('after'),
 		placeholder: t('select'),
 		options: () => DELAY_OPTIONS({t}),
 		validations: [

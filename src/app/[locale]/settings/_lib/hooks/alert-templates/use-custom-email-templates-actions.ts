@@ -20,14 +20,19 @@ export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesAction
 		deleteRestore: ALERT_TEMPLATES_PERMISSIONS.canViewAlertTemplates().requiredPermissions ?? []
 	};
 
-	const buildTemplateActionsItem = (template: IEmailTemplate): IKbListSecondaryCardActions['item'] => {
+	const buildTemplateActionsItem = ({
+		_id,
+		name,
+		translations,
+		deleted
+	}: IEmailTemplate): IKbListSecondaryCardActions['item'] => {
 		return {
-			_id: template._id,
+			_id,
 			type: 'custom_email_template',
-			name: template.name,
-			translations: template.translations ?? {},
-			canDeleted: !template.deleted,
-			canRestore: !!template.deleted,
+			name,
+			translations: translations ?? {},
+			canDeleted: !deleted,
+			canRestore: !!deleted,
 			canEdit: false
 		} as IKbListSecondaryCardActions['item'];
 	};

@@ -12,6 +12,8 @@ import {IEmailTemplate} from '@settings/_lib/models/alert-templates/alert-templa
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import EmailTemplatesList from './email-templates-list';
 import CustomEmailTemplatesList from './custom-email-templates-list';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {ALERT_TEMPLATES_PERMISSIONS} from '@settings/_lib/permissions/settings.alert-templates.permssions';
 
 const AlertTemplatesMenu = ({
 	selectedTemplate,
@@ -30,8 +32,7 @@ const AlertTemplatesMenu = ({
 		isResetModalOpen,
 		isCustomEmailsEnabled,
 		setActiveTab,
-		openResetModal,
-		closeResetModal,
+		toggleResetModal,
 		resetAllEmailTemplates
 	} = useAlertTemplatesMenu();
 
@@ -51,14 +52,20 @@ const AlertTemplatesMenu = ({
 								onTabChange={(value) => setActiveTab(value)}
 							/>
 						)}
-						<KbButton
-							schema={{
-								label: t('reset_all_email_templates'),
-								rightSection: <IconRefresh />,
-								variant: 'light'
-							}}
-							onClick={openResetModal}
-						/>
+						<KbProtected
+							requiredPermissions={
+								ALERT_TEMPLATES_PERMISSIONS.canResetAlertTemplates().requiredPermissions
+							}
+						>
+							<KbButton
+								schema={{
+									label: t('reset_all_email_templates'),
+									rightSection: <IconRefresh />,
+									variant: 'light'
+								}}
+								onClick={toggleResetModal}
+							/>
+						</KbProtected>
 						{isEmailTemplatesTab && (
 							<EmailTemplatesList
 								selectedTemplate={selectedTemplate}
@@ -85,7 +92,7 @@ const AlertTemplatesMenu = ({
 
 			<KbModal
 				opened={isResetModalOpen}
-				onCloseModal={closeResetModal}
+				onCloseModal={toggleResetModal}
 				onSubmitClick={() => resetAllEmailTemplates({t})}
 				isModalFooterDisabled={isResettingAll}
 				modalSchema={{

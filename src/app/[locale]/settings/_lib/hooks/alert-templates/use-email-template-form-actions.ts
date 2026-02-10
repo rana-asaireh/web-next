@@ -10,15 +10,15 @@ import {
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
 
 export const useEmailTemplateFormActions = ({
-	usageType,
+	alertType,
 	selectedLanguage,
 	onReset
 }: IUseEmailTemplateFormActionsProps): IUseEmailTemplateFormActions => {
 	const t = useTranslations('alert_templates');
 	const [isResetModalOpen, setIsResetModalOpen] = useState(false);
 
-	const subjectSchema = getEmailTemplateSubjectSchema({t, usageType, selectedLanguage});
-	const contentSchema = getEmailTemplateContentSchema({t, usageType, selectedLanguage});
+	const subjectSchema = getEmailTemplateSubjectSchema({t, alertType, selectedLanguage});
+	const contentSchema = getEmailTemplateContentSchema({t, alertType, selectedLanguage});
 
 	const openResetModal = (): void => {
 		setIsResetModalOpen(true);
