@@ -67,7 +67,7 @@ const OrgStructureForm = (): ReactNode => {
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
 								<Stack gap="xs">
 									<KbInputsRenderer inputSchema={nameSchema} key={`name-${activeTab}`} />
-									{isDefaultLang && <InputError id="name" />}
+									<InputError key={`input-error-name-${activeTab}`} id="name" />
 								</Stack>
 								{isDefaultLang && (
 									<Stack gap="0">
