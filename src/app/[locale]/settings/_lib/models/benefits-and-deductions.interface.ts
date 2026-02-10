@@ -95,7 +95,7 @@ export interface IUseBenefitsAndDeductionsActionsReturn {
 export interface IBenefitsAndDeductionsCardProps {
 	benefitItem: IBenefitItem;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({actionType, item}: {actionType: ActionType; item: IKbListCardItem}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 }
 
 export interface IBenefitsAndDeductionsTabBenefitCardProps {

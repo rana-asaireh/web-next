@@ -21,10 +21,10 @@ export const BenefitsAndDeductionsList = (): React.ReactElement => {
 	const {benefitsListData, isLoadingBenefitsList, benefitsListError} = useBenefitsAndDeductionsList();
 	const {handleNavigateToCreate, handleNavigateToEdit, onSubmit} = useBenefitsAndDeductionsActions();
 
-	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: ActionType}) => {
+	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
 		await onSubmit({
 			payload: item,
-			actionType
+			actionType: actionType as ActionType
 		});
 	};
 
