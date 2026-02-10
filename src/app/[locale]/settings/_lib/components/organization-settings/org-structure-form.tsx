@@ -67,7 +67,7 @@ const OrgStructureForm = (): ReactNode => {
 							<SimpleGrid cols={{base: 1, xs: 2, md: 3}}>
 								<Stack gap="xs">
 									<KbInputsRenderer inputSchema={nameSchema} key={`name-${activeTab}`} />
-									<InputError id="name" />
+									{isDefaultLang && <InputError id="name" />}
 								</Stack>
 								{isDefaultLang && (
 									<Stack gap="0">
@@ -95,24 +95,26 @@ const OrgStructureForm = (): ReactNode => {
 								<OrgStructureLevelsList fields={fields} key={`levels-${activeTab}`} />
 							)}
 
-							<KbProtected
-								requiredPermissions={
-									SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
-								}
-							>
-								<Flex justify="flex-end" p="md">
-									<KbFormButtonWrapper>
-										<KbButton
-											schema={{
-												type: 'submit',
-												label: t('create'),
-												loading: isLoading,
-												disabled: isLoading || isUploading
-											}}
-										/>
-									</KbFormButtonWrapper>
-								</Flex>
-							</KbProtected>
+							{isDefaultLang && (
+								<KbProtected
+									requiredPermissions={
+										SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
+									}
+								>
+									<Flex justify="flex-end" p="md">
+										<KbFormButtonWrapper>
+											<KbButton
+												schema={{
+													type: 'submit',
+													label: t('create'),
+													loading: isLoading,
+													disabled: isLoading || isUploading
+												}}
+											/>
+										</KbFormButtonWrapper>
+									</Flex>
+								</KbProtected>
+							)}
 						</Stack>
 					</form>
 				</FormProvider>
