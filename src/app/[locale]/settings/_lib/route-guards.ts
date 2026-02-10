@@ -18,6 +18,7 @@ import {
 	JOB_EXTRA_FIELDS_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
@@ -72,6 +73,8 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
+import {isAllowedToAccessJobTemplatesCreate} from '@settings/(main-layout-with-side-navigation)/job-templates/create/_guards/guard';
+import {isAllowedToAccessJobTemplatesUpdate} from '@settings/(main-layout-with-side-navigation)/job-templates/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -168,5 +171,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
-		isAllowedToAccessOrganizationStructureSettings({user})
+		isAllowedToAccessOrganizationStructureSettings({user}),
+	[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE]: (user: IUserFullData) => isAllowedToAccessJobTemplatesCreate({user}),
+	[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE]: (user: IUserFullData) => isAllowedToAccessJobTemplatesUpdate({user})
 };

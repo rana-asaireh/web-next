@@ -53,5 +53,6 @@ export const ADMIN_USERS_APIS = {
 	IMPORT_USERS: '/admins/bulk-users-update',
 	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
 	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`,
-	GET_USERS: '/admins'
+	GET_USERS: '/admins',
+	GET_ADMIN_BY_ROLE_KEY: ({roleKey}: {roleKey: string}): string => `/admins?role_key=${roleKey}`
 };

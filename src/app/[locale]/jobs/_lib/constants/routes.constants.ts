@@ -105,6 +105,6 @@ export const JOBS_DYNAMIC_ROUTES = [
 
 export const JOB_TEMPLATES_ROUTES = {
 	JOB_TEMPLATES: '/settings/job-templates',
-	JOB_TEMPLATES_CREATE: '/admin/job-templates/create',
-	JOB_TEMPLATES_UPDATE: ({jobTemplateId}: {jobTemplateId: string}): string => `/admin/job-templates/${jobTemplateId}`
+	JOB_TEMPLATES_CREATE: '/settings/job-templates/create',
+	JOB_TEMPLATES_UPDATE: '/settings/job-templates/update/[id]'
 };

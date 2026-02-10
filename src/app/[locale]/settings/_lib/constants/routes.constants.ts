@@ -3,6 +3,7 @@ import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.con
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -183,7 +184,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
-	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
+	JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE
 ];
 
 export const ORG_STRUCTURE_SETTINGS_ROUTES = {
