@@ -323,7 +323,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('job_templates'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES,
+			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES],
 			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewJobTemplatesSettingsPage({
 				user
