@@ -11,7 +11,12 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {KbImage, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 
-const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => {
+const OrgStructureItem = ({
+	organization,
+	activeStep,
+	withDeleteButton = true,
+	onLevelChange
+}: IOrganizationItemProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 
 	const logoSrc = organization?.logo?.logo
@@ -57,11 +62,20 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 							</Stack>
 						</Group>
 
-						<OrgStructureItemActions org={organization} deleted={organization.deleted} />
+						<OrgStructureItemActions
+							org={organization}
+							deleted={organization.deleted}
+							withDeleteButton={withDeleteButton}
+						/>
 					</Flex>
 				)}
 
-				<KbWorkflowStepper stepsList={formatOrgStructureLevels({levels: organization?.levels, t})} disabled />
+				<KbWorkflowStepper
+					activeStep={activeStep || organization?.levels?.[0]?._id}
+					activeStepBackground="var(--mantine-color-primary-filled)"
+					onClick={({stageId}) => onLevelChange?.(stageId)}
+					stepsList={formatOrgStructureLevels({levels: organization?.levels, t})}
+				/>
 			</Flex>
 		</KbListPrimaryCard>
 	);

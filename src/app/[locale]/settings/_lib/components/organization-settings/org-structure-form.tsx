@@ -22,11 +22,12 @@ const OrgStructureForm = (): ReactNode => {
 		fields,
 		levels,
 		languages,
-		nameSchema,
-		logoSchema,
 		isLoading,
 		isUploading,
 		defaultLangAbbr,
+		orgId,
+		nameSchema,
+		logoSchema,
 		onFileUploadStart,
 		onFileUploadEnd,
 		handleDecrement,
@@ -35,6 +36,7 @@ const OrgStructureForm = (): ReactNode => {
 		onSubmit
 	} = useOrgStructureActions();
 	const isDefaultLang = activeTab?.toUpperCase() === defaultLangAbbr?.toUpperCase();
+	const isEditMode = Boolean(orgId);
 
 	return (
 		<Card radius="md" px={0}>
@@ -80,7 +82,7 @@ const OrgStructureForm = (): ReactNode => {
 											render={({field}) => (
 												<KbCounter
 													{...field}
-													value={field.value ?? 1}
+													value={field.value ?? 0}
 													min={1}
 													onIncrement={handleIncrement}
 													onDecrement={handleDecrement}
@@ -95,26 +97,26 @@ const OrgStructureForm = (): ReactNode => {
 								<OrgStructureLevelsList fields={fields} key={`levels-${activeTab}`} />
 							)}
 
-							{isDefaultLang && (
-								<KbProtected
-									requiredPermissions={
-										SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
-									}
-								>
-									<Flex justify="flex-end" p="md">
-										<KbFormButtonWrapper>
-											<KbButton
-												schema={{
-													type: 'submit',
-													label: t('create'),
-													loading: isLoading,
-													disabled: isLoading || isUploading
-												}}
-											/>
-										</KbFormButtonWrapper>
-									</Flex>
-								</KbProtected>
-							)}
+							<KbProtected
+								requiredPermissions={
+									isEditMode
+										? SETTINGS_ORGANIZATIONS_PERMISSIONS.canUpdateOrganization().requiredPermissions
+										: SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
+								}
+							>
+								<Flex justify="flex-end" p="md">
+									<KbFormButtonWrapper>
+										<KbButton
+											schema={{
+												type: 'submit',
+												label: isEditMode ? t('update') : t('create'),
+												loading: isLoading,
+												disabled: isLoading || isUploading
+											}}
+										/>
+									</KbFormButtonWrapper>
+								</Flex>
+							</KbProtected>
 						</Stack>
 					</form>
 				</FormProvider>

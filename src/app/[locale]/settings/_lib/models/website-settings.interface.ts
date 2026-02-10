@@ -289,6 +289,8 @@ export interface IGeneralSettings {
 	enable_testing_mode: boolean;
 	career_fair_enabled: boolean;
 	currencyLabel: string;
+	enable_business_partner?: boolean;
+	enable_multi_level_approvals?: boolean;
 }
 
 // Refactored IWebsiteSettings

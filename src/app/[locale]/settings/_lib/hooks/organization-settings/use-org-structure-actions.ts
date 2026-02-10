@@ -1,5 +1,4 @@
 import {useState, useEffect, useMemo} from 'react';
-import {TranslationValues, useTranslations} from 'next-intl';
 import {useFieldArray, useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
@@ -14,12 +13,13 @@ import {
 	getOrgStructureMultiTabsTranslationsDefaults
 } from '@settings/_lib/utils/org-structure/org-structure';
 import {showSuccessToast, kbFetch} from '@bloovo/web-core/utils';
-import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useParams, useRouter} from 'next/navigation';
+import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {TranslationValues, useTranslations} from 'next-intl';
 import {
 	IOrgStructure,
 	IOrgStructureFormData,
@@ -28,13 +28,16 @@ import {
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {SETTINGS_ORGANIZATIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.organizations.permissions';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
-import {OrgStructureActionType} from '@settings/_lib/models/org-structure/org-structure.type';
 import {useKbLogo} from '@core-adapter/_lib/components/kb-logo/hooks/use-kb-logo';
 import {useFileUpload} from '@bloovo/web-core/inputs';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseOrgStructureActionsReturn => {
 	const t = useTranslations('org_structure_settings');
 	const router = useRouter();
+	const params = useParams();
+	const orgId = params?.orgId as string | undefined;
 	const {languages, defaultLanguage} = useLanguages();
 	let defaultLangAbbr = defaultLanguage?.abbreviation;
 	const {logoKey} = useKbLogo({});
@@ -44,6 +47,10 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 	const [activeTab, setActiveTab] = useState<string>('EN');
 	const [activeStep, setActiveStep] = useState<string | number>(0);
 	const [isLoading, setIsLoading] = useState(false);
+
+	const {data: organization, isLoading: isOrgLoading} = useKbFetch<IOrgStructure>({
+		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId ?? '')
+	});
 
 	const {translations: translationsDefaults, logoTranslations: logoTranslationsDefaults} =
 		getOrgStructureMultiTabsTranslationsDefaults({
@@ -83,6 +90,13 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 			reset(initialValues);
 		}
 	}, [initialValues, reset]);
+
+	useEffect(() => {
+		if (orgId && organization?._id && !isOrgLoading) {
+			const formData = mapOrgStructureToFormData({org: organization, languages});
+			reset(formData);
+		}
+	}, [orgId, organization?._id, isOrgLoading]);
 
 	const {fields, append, remove} = useFieldArray({
 		control,
@@ -126,7 +140,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		}
 	};
 
-	const orgStructureActions = ({payload, orgId}: {payload?: IOrgStructurePayload; orgId?: string}) => {
+	const orgStructureActions = ({payload, orgId: actionOrgId}: {payload?: IOrgStructurePayload; orgId?: string}) => {
 		return {
 			create: async () => {
 				await kbFetch(ORG_STRUCTURE_API_LINKS.CREATE_ORG_STRUCTURE, {
@@ -134,28 +148,31 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 					payload
 				});
 			},
+			update: async () => {
+				if (!orgId) return;
+
+				await kbFetch(ORG_STRUCTURE_API_LINKS.UPDATE_ORG_STRUCTURE(orgId), {
+					method: 'PUT',
+					payload
+				});
+			},
 			delete: async () => {
-				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId ?? '', restore: false}), {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: actionOrgId ?? '', restore: false}), {
 					method: 'DELETE'
 				});
 			},
 			restore: async () => {
-				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: orgId ?? '', restore: true}), {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_ORG_STRUCTURE({id: actionOrgId ?? '', restore: true}), {
 					method: 'DELETE'
 				});
 			}
 		};
 	};
 
-	const getSuccessMessage = ({
-		actionType,
-		name = ''
-	}: {
-		actionType: OrgStructureActionType;
-		name?: string;
-	}): string => {
-		const messageKeys: Record<OrgStructureActionType, string> = {
+	const getSuccessMessage = ({actionType, name = ''}: {actionType: ActionType; name?: string}): string => {
+		const messageKeys: Record<ActionType, string> = {
 			create: 'new_org_structure_form_added_successfully',
+			update: 'org_structure_updated_successfully',
 			delete: 'delete_success_message',
 			restore: 'restore_success_message'
 		};
@@ -163,7 +180,11 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		return t(messageKeys[actionType], {name});
 	};
 
-	const getKeysToRevalidate = (): string[] => {
+	const getKeysToRevalidate = ({actionType}: {actionType?: ActionType} = {}): string[] => {
+		if (actionType === 'update' && orgId) {
+			return [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE, ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId)];
+		}
+
 		return [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE];
 	};
 
@@ -171,25 +192,29 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		setIsLoading(true);
 		resetErrors();
 
+		const actionType = orgId ? 'update' : 'create';
+
 		try {
 			const payload = generateOrgStructurePayload({data, defaultLangAbbr, logoKey});
 			const actions = orgStructureActions({payload});
-			await actions.create();
+			await actions[actionType]();
 
 			showSuccessToast({
-				message: getSuccessMessage({actionType: 'create'})
+				message: getSuccessMessage({actionType})
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: getKeysToRevalidate(),
+				keysToRevalidate: getKeysToRevalidate({actionType}),
 				revalidate: true
 			});
 
-			redirectToPreviousRoute({
-				defaultRoute: getRouteWithLocale({
-					route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
-				})
-			});
+			if (!orgId) {
+				redirectToPreviousRoute({
+					defaultRoute: getRouteWithLocale({
+						route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE
+					})
+				});
+			}
 		} catch (err) {
 			setErrors(err as Error);
 		} finally {
@@ -197,9 +222,9 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		}
 	};
 
-	const handleOrgStructureAction = async ({actionType}: {actionType: OrgStructureActionType}): Promise<void> => {
-		const orgId = org?._id ?? '';
-		const actions = orgStructureActions({orgId});
+	const handleOrgStructureAction = async ({actionType}: {actionType: ActionType}): Promise<void> => {
+		const actionOrgId = org?._id ?? '';
+		const actions = orgStructureActions({orgId: actionOrgId});
 		await actions[actionType]();
 
 		await revalidateByBaseApiKeys({
@@ -242,6 +267,7 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		nameSchema,
 		logoSchema,
 		defaultLangAbbr,
+		orgId,
 		requiredPermissions,
 		setActiveTab,
 		setActiveStep,

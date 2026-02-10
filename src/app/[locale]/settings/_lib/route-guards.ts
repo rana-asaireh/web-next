@@ -98,6 +98,8 @@ import {isAllowedToAccessEvaluationFormList} from '../(main-layout-with-side-nav
 import {isAllowedToAccessEvaluationFormUpdate} from '../(main-layout-with-side-navigation)/evaluation-form/list/update/[id]/_guards/guard';
 import {isAllowedToAccessEvaluationFormCreate} from '../(main-layout-with-side-navigation)/evaluation-form/list/create/_guards/guard';
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {isAllowedToAccessOrganizationUnitsUpdate} from '@settings/(main-layout-with-side-navigation)/org-structure/units/[id]/_guards/guard';
+import {isAllowedToAccessUpdateOrganizationStructure} from '@settings/(main-layout-with-side-navigation)/org-structure/update/[orgId]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -263,5 +265,9 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderThemeList({user}),
 	[STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-		isAllowedToAccessStagesBuilder({user, websiteSettings})
+		isAllowedToAccessStagesBuilder({user, websiteSettings}),
+	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessOrganizationUnitsUpdate({user}),
+	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateOrganizationStructure({user})
 };
