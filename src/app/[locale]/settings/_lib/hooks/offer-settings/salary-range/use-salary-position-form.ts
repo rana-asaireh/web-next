@@ -15,16 +15,21 @@ export const useSalaryPositionForm = ({
 	const {
 		onSubmit: createPosition,
 		isSubmittingSalaryRange: isLoadingCreatePosition,
-		error
+		error,
+		resetErrors
 	} = useSalaryRangeActions({
 		closeModal: onClosePositionModal
 	});
 
 	const onSubmit = async (data: FieldValues) => {
 		const {_id, units, range_from, range_to} = selectedSalaryRange || {};
+		const {name, min, max, average} = data || {};
 		const formValue = {
 			salary_position: {
-				...data,
+				name,
+				min: min === '' ? undefined : min,
+				max: max === '' ? undefined : max,
+				average: average === '' ? undefined : average,
 				_id
 			},
 			units: units?.map(({_id}) => _id),
@@ -40,6 +45,7 @@ export const useSalaryPositionForm = ({
 		submitLabel: t('ok'),
 		onSubmit,
 		isSubmittingLoading: isLoadingCreatePosition,
-		error
+		error,
+		resetErrors
 	};
 };
