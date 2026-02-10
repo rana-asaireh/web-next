@@ -16,6 +16,7 @@ import JobTemplatesFormOrgStructureSection from './job-templates-form-org-struct
 import JobTemplatesFormAdminRolesSection from './job-templates-form-admin-roles-section';
 import JobTemplatesFormSalaryScaleSection from './job-templates-form-salary-scale-section';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const JobTemplatesForm = ({
 	jobTemplateData,
@@ -69,15 +70,16 @@ const JobTemplatesForm = ({
 					{isDefaultLanguageTab && <JobTemplatesFormLanguagesSection />}
 					<JobTemplatesFormDescriptionSection activeTab={activeTab} />
 					<Flex justify="flex-end">
-						<KbButton
-							schema={{
-								type: 'submit',
-								disabled: isSubmitting,
-								loading: isSubmitting,
-								label: isUpdateMode ? t('update') : t('create'),
-								fullWidth: false
-							}}
-						/>
+						<KbFormButtonWrapper>
+							<KbButton
+								schema={{
+									type: 'submit',
+									disabled: isSubmitting,
+									loading: isSubmitting,
+									label: isUpdateMode ? t('update') : t('create')
+								}}
+							/>
+						</KbFormButtonWrapper>
 					</Flex>
 				</Stack>
 			</form>
