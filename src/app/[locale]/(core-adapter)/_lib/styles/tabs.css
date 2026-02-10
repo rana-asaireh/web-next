@@ -1,7 +1,0 @@
-.tabsWrapperLightPrimaryBg .mantine-Tabs-list {
-	background-color: color-mix(in srgb, var(--mantine-color-primary-6), transparent 95%);
-}
-
-.mantine-Tabs-root {
-	padding-block: 0 !important;
-}
