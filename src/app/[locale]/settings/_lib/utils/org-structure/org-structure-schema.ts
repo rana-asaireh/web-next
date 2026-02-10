@@ -61,7 +61,7 @@ export const getOrgStructureLogoSchema = ({t, lang}: {t: ITranslateFunction; lan
 		inputType: INPUT_TYPE.FILE_UPLOAD,
 		name: `logoTranslations.${lang}`,
 		label: t('logo'),
-		accept: [MIME_TYPES.jpeg, MIME_TYPES.png, 'image/jfif', 'image/jpg', 'image/ico'],
+		accept: [MIME_TYPES.jpeg, MIME_TYPES.png, 'image/jfif', 'image/jpg'],
 		fileApiConfig: FILE_API_CONFIG,
 		fileInputType: FILE_INPUT_TYPE.DROPZONE,
 		fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
