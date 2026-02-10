@@ -47,7 +47,7 @@ export interface IUserModalFormValues {
 	admin_org_structures?: string[];
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
-	convert_internal_candidate?: string[];
+	convert_internal_candidate?: boolean;
 	is_delegated?: boolean;
 	delegation_roles?: string[];
 	delegation_delegatee?: string;
