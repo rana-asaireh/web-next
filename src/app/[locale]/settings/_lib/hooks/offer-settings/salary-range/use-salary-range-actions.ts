@@ -114,6 +114,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 	return {
 		onSubmit,
 		isSubmittingSalaryRange,
-		error
+		error,
+		resetErrors
 	};
 };

@@ -17,7 +17,7 @@ export const SalaryPositionModal = ({
 	onClosePositionModal,
 	selectedSalaryRange
 }: ISalaryPositionModalProps): React.ReactElement => {
-	const {title, submitLabel, onSubmit, isSubmittingLoading, error} = useSalaryPositionForm({
+	const {title, submitLabel, onSubmit, isSubmittingLoading, error, resetErrors} = useSalaryPositionForm({
 		selectedSalaryRange,
 		onClosePositionModal
 	});
@@ -42,6 +42,7 @@ export const SalaryPositionModal = ({
 
 		return () => {
 			methods.reset();
+			resetErrors();
 		};
 	}, [selectedSalaryRange, local, methods]);
 
