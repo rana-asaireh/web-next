@@ -27,23 +27,9 @@ export const SETTINGS_USERS_PERMISSIONS = {
 				})
 		};
 	},
-	canViewUserSettingsPage: ({
-		user,
-		websiteSettings
-	}: {
-		user: IUserFullData;
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
-		const {delegation_feature} = websiteSettings || {};
-
+	canViewUserSettingsPage: (): IKbProtectedItem => {
 		return {
-			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
-			isVisible:
-				delegation_feature ||
-				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
-					userPermissions: user.permissions || []
-				})
+			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
 		};
 	},
 	canViewGrantedUsersSettingsPage: ({
@@ -69,9 +55,6 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST]
 	}),
 	//users list permissions
-	canViewAdminUsersListPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
-	}),
 	canUpdateAdminUser: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
 	}),

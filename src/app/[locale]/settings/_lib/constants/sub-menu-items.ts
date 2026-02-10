@@ -68,11 +68,7 @@ export const getSettingsSideMenuLinks = ({
 	return [
 		{
 			label: t('users'),
-			routesToActivate: [
-				USERS_SETTINGS_ROUTES.USERS,
-				USERS_SETTINGS_ROUTES.GRANTED_USERS,
-				USERS_SETTINGS_ROUTES.USERS_GROUP
-			],
+			routesToActivate: [USERS_SETTINGS_ROUTES.GRANTED_USERS, USERS_SETTINGS_ROUTES.USERS_GROUP],
 			requiredPermissions: SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({user, websiteSettings})
 				.requiredPermissions,
 			...(SETTINGS_USERS_PERMISSIONS.canViewUserSettingsList({
@@ -86,10 +82,7 @@ export const getSettingsSideMenuLinks = ({
 							route: USERS_SETTINGS_ROUTES.USERS_LIST
 						}),
 						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
-						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-							websiteSettings,
-							user
-						})
+						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage()
 					},
 					{
 						label: t('user_roles'),
@@ -279,7 +272,10 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('interview_settings'),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS, `${ADMIN_SETTINGS_ROUTES.EXTRA_FIELDS}/*`],
+			routesToActivate: [
+				INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS,
+				INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST
+			],
 			...SETTINGS_INTERVIEWS_PERMISSIONS.canViewInterviewSettingsPage(),
 			subItems: [
 				{

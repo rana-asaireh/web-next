@@ -23,6 +23,7 @@ export interface IOrgStructure extends IKbListCardItem {
 }
 
 export interface IOrgLevel {
+	_id: string;
 	name: string;
 }
 
