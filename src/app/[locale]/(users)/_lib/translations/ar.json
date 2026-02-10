@@ -98,7 +98,7 @@
     "restore_title": "استرجاع",
     "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
     "create_new": "إنشاء جديد",
-    "org_structure": "Org Structure",
-    "select": "Select"
+    "org_structure": "الهياكل التنظيمية",
+    "select": "اختر"
   }
 }
