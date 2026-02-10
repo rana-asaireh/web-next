@@ -30,13 +30,13 @@ export const BenefitsAndDeductionsFormAddNewBenefit = ({
 				<ActionIcon
 					mt="lg"
 					variant="outline"
-					color="#8080805e"
+					color="misc.2"
 					size={115}
 					radius="100%"
 					onClick={onAdd}
 					aria-label={t('add_variable', {variable: t(benefitType)})}
 				>
-					<IconPlus color="#8080805e" stroke={2} size={40} />
+					<IconPlus color="var(--mantine-color-misc-2)" stroke={2} size={40} />
 				</ActionIcon>
 				<Text c="black">{t('add_variable', {variable: t(benefitType)})}</Text>
 			</Stack>

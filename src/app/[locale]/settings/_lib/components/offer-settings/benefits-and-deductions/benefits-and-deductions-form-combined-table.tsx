@@ -1,5 +1,5 @@
 import {KbTruncatedText} from '@bloovo/web-core/ui';
-import {convertToVariablePlaceholder} from '@core-adapter/_lib/utils/strings';
+import {convertToVariablePlaceholder} from '@bloovo/web-core/utils';
 import {Box, Flex, SimpleGrid, Text} from '@mantine/core';
 import {useBenefitsAndDeductionsFormCombinedTable} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-form-combined-table';
 import React from 'react';

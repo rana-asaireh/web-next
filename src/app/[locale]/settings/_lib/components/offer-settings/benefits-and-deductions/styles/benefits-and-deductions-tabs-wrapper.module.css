@@ -1,4 +1,0 @@
-.tabsWrapper :global(.mantine-Tabs-list) {
-    background-color: var(--mantine-color-primary-1);
-    border-radius: var(--mantine-radius-lg);
-}

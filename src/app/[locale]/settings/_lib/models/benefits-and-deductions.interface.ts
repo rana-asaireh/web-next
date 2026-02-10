@@ -1,9 +1,9 @@
 import {IElasticResponse, IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
-import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
+import {ActionType, FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {IBaseLookup} from './lookups.interface';
 import {Errors} from '@bloovo/web-core/models';
-import {UseFormReturn} from 'react-hook-form';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
 
 export interface IBenefitDetails {
 	percentage: string | null;
@@ -61,7 +61,7 @@ export interface IBenefitItem extends IKbListCardItem {
 	city?: IBaseLookup | string;
 	organization_structure?: IBenefitOrganizationStructure | null;
 	candidate_nationalities: IBaseLookup[] | string[];
-	salary_scale_units: IBenefitItemSalaryScaleUnit[];
+	salary_scale_units: IBenefitItemSalaryScaleUnit[] | Record<string, string>;
 	benefits: IBenefitsCategorized;
 	created_by?: ICreatedBy;
 }
@@ -80,14 +80,22 @@ export interface IUseBenefitsAndDeductionsActionsReturn {
 	benefitsAndDeductionsActions: ({id}: {id?: string}) => FormActionHandlers;
 	handleNavigateToCreate: () => void;
 	handleNavigateToEdit: ({item}: {item: IKbListCardItem}) => void;
-	handleDeleteOrRestore: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
-	isActionLoading: boolean;
+	onSubmit: ({
+		payload,
+		actionType,
+		onSuccess
+	}: {
+		payload: FieldValues | IKbListCardItem;
+		actionType: ActionType;
+		onSuccess?: () => void;
+	}) => Promise<void>;
+	successMessageMap: Record<ActionType, (name: string) => string>;
 }
 
 export interface IBenefitsAndDeductionsCardProps {
 	benefitItem: IBenefitItem;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	onClickDeleteButton: ({actionType, item}: {actionType: ActionType; item: IKbListCardItem}) => Promise<void>;
 }
 
 export interface IBenefitsAndDeductionsTabBenefitCardProps {
@@ -149,7 +157,6 @@ export interface ISalaryScaleLevel {
 export interface IUseBenefitsAndDeductionsFormReturn {
 	form: UseFormReturn<IBenefitsAndDeductionsFormValues>;
 	onSubmit: (data: IBenefitsAndDeductionsFormValues) => Promise<void>;
-	isSubmitting: boolean;
 }
 
 export interface IUseBenefitsFieldArrayReturn {

@@ -22,11 +22,10 @@ export const BenefitsAndDeductionsForm = ({
 	salaryScaleLevels: ISalaryScaleLevel[];
 }): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
-	const {form, isSubmitting, onSubmit} = useBenefitsAndDeductionsForm({
-		benefitData,
-		salaryScaleLevels
+	const {form, onSubmit} = useBenefitsAndDeductionsForm({
+		benefitData
 	});
-	const createUpdatePermissions = !!benefitData
+	const createViewSubmitButton = !!benefitData
 		? BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions()
 		: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductions();
 	const submitLabel = benefitData ? t('update_benefits') : t('create_new_benefits');
@@ -42,13 +41,13 @@ export const BenefitsAndDeductionsForm = ({
 						<KbListPrimaryCard>
 							<BenefitsAndDeductionsFormBenefitsSection
 								submitButton={
-									<KbProtected {...createUpdatePermissions}>
+									<KbProtected {...createViewSubmitButton}>
 										<KbButton
 											schema={{
 												label: submitLabel,
 												type: 'submit',
 												fullWidth: false,
-												loading: isSubmitting
+												loading: form.formState.isSubmitting
 											}}
 										/>
 									</KbProtected>

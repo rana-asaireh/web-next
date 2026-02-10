@@ -5,9 +5,8 @@ import {
 } from '@settings/_lib/models/benefits-and-deductions.interface';
 import {ITranslations, IConditionalValidationResult} from '@bloovo/web-core/ui';
 import {FORMULA_VARIABLE_REGEX, SALARY_TO_BE_OFFERED_VARIABLE} from '../constants/benefits-and-deductions.constant';
-import {convertToVariablePlaceholder} from '@core-adapter/_lib/utils/strings';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {convertToVariablePlaceholder, getFieldTranslation} from '@bloovo/web-core/utils';
 
 /**
  * Collects all benefit variables from the form for display in Combined benefits table

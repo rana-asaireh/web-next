@@ -1,6 +1,10 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS, OFFER_API_LINKS} from '@settings/_lib/constants/api';
-import {IBenefitItem, ISalaryScaleLevel} from '@settings/_lib/models/benefits-and-deductions.interface';
+import {
+	IBenefitItem,
+	IBenefitItemSalaryScaleUnit,
+	ISalaryScaleLevel
+} from '@settings/_lib/models/benefits-and-deductions.interface';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {formatSalaryScaleLevelsDataToFormData} from '@settings/_lib/utils/salary-scales';
 
@@ -28,7 +32,9 @@ export const useBenefitsAndDeductionsData = ({
 		if (!!benefitData?.salary_scale_units?.length) {
 			benefitData = {
 				...benefitData,
-				...formatSalaryScaleLevelsDataToFormData(benefitData.salary_scale_units)
+				salary_scale_units: formatSalaryScaleLevelsDataToFormData(
+					benefitData.salary_scale_units as IBenefitItemSalaryScaleUnit[]
+				)
 			};
 		}
 	}

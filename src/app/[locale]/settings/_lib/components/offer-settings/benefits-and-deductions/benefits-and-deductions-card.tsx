@@ -6,7 +6,10 @@ import {useTranslations} from 'next-intl';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
-import {IBenefitsAndDeductionsCardProps} from '@settings/_lib/models/benefits-and-deductions.interface';
+import {
+	IBenefitItemSalaryScaleUnit,
+	IBenefitsAndDeductionsCardProps
+} from '@settings/_lib/models/benefits-and-deductions.interface';
 import {BenefitsAndDeductionsCardLevelsSection} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-card-levels-section';
 import {BenefitsAndDeductionsCardTabsSection} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-card-tabs-section';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -20,7 +23,8 @@ export const BenefitsAndDeductionsCard = ({
 	const t = useTranslations('benefits_and_deductions');
 	const {name, salary_scale_units, benefits, deleted} = benefitItem;
 	const {location, nationalities} = useBenefitsAndDeductionsCard({benefitItem});
-	const hasSalaryScaleLevels = salary_scale_units && salary_scale_units.length > 0;
+	const salaryScaleUnits = salary_scale_units as IBenefitItemSalaryScaleUnit[];
+	const hasSalaryScaleLevels = salaryScaleUnits && salaryScaleUnits.length > 0;
 	const actionsPermissionsConfig = {
 		add: [],
 		edit: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions().requiredPermissions || [],
@@ -61,9 +65,7 @@ export const BenefitsAndDeductionsCard = ({
 					</Flex>
 				</Flex>
 
-				{hasSalaryScaleLevels && (
-					<BenefitsAndDeductionsCardLevelsSection salaryScaleUnits={salary_scale_units} />
-				)}
+				{hasSalaryScaleLevels && <BenefitsAndDeductionsCardLevelsSection salaryScaleUnits={salaryScaleUnits} />}
 
 				{benefits && <BenefitsAndDeductionsCardTabsSection benefits={benefits} />}
 			</Stack>

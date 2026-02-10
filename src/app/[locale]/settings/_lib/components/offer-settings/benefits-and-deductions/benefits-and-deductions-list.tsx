@@ -7,6 +7,8 @@ import {useBenefitsAndDeductionsList} from '@settings/_lib/hooks/offer-settings/
 import {useBenefitsAndDeductionsActions} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-actions';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
 import {IBenefitItem} from '@settings/_lib/models/benefits-and-deductions.interface';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {BenefitsAndDeductionsCard} from './benefits-and-deductions-card';
 import {BenefitsAndDeductionsHeader} from './benefits-and-deductions-header';
 import {BenefitsAndDeductionsListSkeleton} from './benefits-and-deductions-list-skeleton';
@@ -17,7 +19,14 @@ import {BenefitsAndDeductionsListSkeleton} from './benefits-and-deductions-list-
  */
 export const BenefitsAndDeductionsList = (): React.ReactElement => {
 	const {benefitsListData, isLoadingBenefitsList, benefitsListError} = useBenefitsAndDeductionsList();
-	const {handleNavigateToCreate, handleNavigateToEdit, handleDeleteOrRestore} = useBenefitsAndDeductionsActions();
+	const {handleNavigateToCreate, handleNavigateToEdit, onSubmit} = useBenefitsAndDeductionsActions();
+
+	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: ActionType}) => {
+		await onSubmit({
+			payload: item,
+			actionType
+		});
+	};
 
 	const {docs: benefitItems = [], totalDocs, page, totalPages} = benefitsListData || {};
 

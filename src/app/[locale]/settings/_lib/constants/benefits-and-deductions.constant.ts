@@ -41,7 +41,7 @@ export const BENEFIT_TYPE_CARDS = {
 	[BENEFIT_TYPES.PERCENTAGE]: BenefitsAndDeductionsListPercentageCard
 };
 
-export const BENEFIT_TYPE_COMPONENTS = {
+export const BENEFIT_TYPE_FORM_COMPONENTS = {
 	[BENEFIT_TYPES.FREE_TEXT]: BenefitsAndDeductionsFormFreeText,
 	[BENEFIT_TYPES.AMOUNT]: BenefitsAndDeductionsFormAmount,
 	[BENEFIT_TYPES.PERCENTAGE]: BenefitsAndDeductionsFormPercentage,

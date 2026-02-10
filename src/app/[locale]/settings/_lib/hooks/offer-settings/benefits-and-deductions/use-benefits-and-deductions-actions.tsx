@@ -1,7 +1,6 @@
 import {useRouter} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
@@ -9,11 +8,13 @@ import {BENEFITS_AND_DEDUCTIONS_ROUTES} from '@settings/_lib/constants/routes.co
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {IUseBenefitsAndDeductionsActionsReturn} from '@settings/_lib/models/benefits-and-deductions.interface';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {useError} from '@bloovo/web-core/hooks';
 
 export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActionsReturn => {
 	const router = useRouter();
-	const [isActionLoading, setIsActionLoading] = useState(false);
 	const t = useTranslations('benefits_and_deductions');
+	const {setErrors, resetErrors} = useError();
 
 	const benefitsAndDeductionsActions = ({id}: {id?: string}) => {
 		return {
@@ -58,30 +59,40 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 		});
 	};
 
-	const handleDeleteOrRestore = async ({
-		item,
-		actionType
+	const successMessageMap: Record<ActionType, (name: string) => string> = {
+		create: () => t('benefit_created_successfully'),
+		update: () => t('benefit_updated_successfully'),
+		delete: (name) => t('delete_value_success', {name}),
+		restore: (name) => t('restore_value_success', {name})
+	};
+
+	const onSubmit = async ({
+		payload,
+		actionType,
+		onSuccess
 	}: {
-		item: IKbListCardItem;
-		actionType: string;
+		payload: FieldValues | IKbListCardItem;
+		actionType: ActionType;
+		onSuccess?: () => void;
 	}): Promise<void> => {
 		try {
-			setIsActionLoading(true);
-			const actions = benefitsAndDeductionsActions({id: item._id});
-			await actions[actionType as 'delete' | 'restore']({...item});
-
-			const isRestoreAction = actionType === 'restore';
-			const successMessageKey = isRestoreAction ? 'restore_value_success' : 'delete_value_success';
-
+			resetErrors();
+			const actions = benefitsAndDeductionsActions({id: payload['_id']});
+			await actions[actionType](payload);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL]
+				keysToRevalidate: [BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL],
+				revalidate: true
 			});
 
 			showSuccessToast({
-				message: t(successMessageKey, {value: item.name})
+				message: successMessageMap[actionType](payload?.name)
 			});
-		} finally {
-			setIsActionLoading(false);
+
+			if (onSuccess) {
+				onSuccess();
+			}
+		} catch (e) {
+			setErrors(e as Error);
 		}
 	};
 
@@ -89,7 +100,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 		benefitsAndDeductionsActions,
 		handleNavigateToCreate,
 		handleNavigateToEdit,
-		handleDeleteOrRestore,
-		isActionLoading
+		onSubmit,
+		successMessageMap
 	};
 };
