@@ -54,12 +54,12 @@ import {
 } from '@system-admin/_lib/constants/routes.constants';
 import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
-import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -369,8 +369,11 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
-			requiredPermissions: []
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				t,
+				user,
+				websiteSettings
+			})
 		}
 	];
 };
