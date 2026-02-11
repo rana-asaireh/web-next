@@ -17,16 +17,10 @@ const ChangeProfilePicture = (): ReactNode => {
 	const t = useTranslations();
 	const {userFullData} = useCurrentUserContext();
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
-	const {
-		error,
-		handleUpdateProfilePicture,
-		handleRemoveProfilePicture,
-		loading,
-		loadingRemove,
-		changeProfilePictureSchema
-	} = useChangeProfilePicture({
-		t
-	});
+	const {error, handleUpdateProfilePicture, handleRemoveProfilePicture, loading, changeProfilePictureSchema} =
+		useChangeProfilePicture({
+			t
+		});
 	const methods = useZodForm({
 		inputSchema: changeProfilePictureSchema,
 		defaultValues: {
@@ -73,7 +67,7 @@ const ChangeProfilePicture = (): ReactNode => {
 		// Skip during deletion to prevent triggering update after deletion
 		if (isDeletingRef.current) return;
 		// Skip if uploading or loading
-		if (isUploading || loading || loadingRemove) return;
+		if (isUploading || loading) return;
 		// Skip if value hasn't changed
 		if (uploadedFile === previousFileValueRef.current) return;
 		// Skip if it matches current user profile picture (already synced)
@@ -127,7 +121,6 @@ const ChangeProfilePicture = (): ReactNode => {
 		userFullData?.profile_picture,
 		isUploading,
 		loading,
-		loadingRemove,
 		handleUpdateProfilePicture,
 		handleRemoveProfilePicture,
 		methods

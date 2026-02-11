@@ -1,11 +1,14 @@
 'use client';
 
-import {useState, useEffect, useCallback} from 'react';
+import {useTransition, useEffect} from 'react';
 import {useSearchParams, useRouter, usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {mutate} from 'swr';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ACCOUNT_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/apis';
+import {INTEGRATION_URLS} from '@users/_lib/constants/integration.constant';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -13,6 +16,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 
 export const useIntegrationSettings = (): {
 	loading: boolean;
+	error: Errors | null;
 	redirectToMicrosoftLogin: () => void;
 	revokeMicrosoftAuth: () => Promise<void>;
 	user: IUserFullData;
@@ -24,45 +28,56 @@ export const useIntegrationSettings = (): {
 	const pathname = usePathname();
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData} = useCurrentUserContext();
-	const [loading, setLoading] = useState(false);
-	const handleMicrosoftAuth = useCallback(
-		async (code: string) => {
-			setLoading(true);
-			try {
-				await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_MICROSOFT_AUTH({action: 'LOGIN'}), {
-					method: 'PUT',
-					payload: {code}
-				});
-				showSuccessToast({message: t('account_connected_successfully')});
-				await mutate(CURRENT_USER_APIS.ME);
-				// Clean up query params
-				const params = new URLSearchParams(searchParams.toString());
-				params.delete('code');
-				params.delete('session_state');
-				const queryString = params.toString();
-				router.replace(queryString ? `${pathname}?${queryString}` : pathname);
-			} catch (_error) {
-				// Error handled by toast
-			} finally {
-				setLoading(false);
-			}
-		},
-		[searchParams, router, t, pathname]
-	);
+	const [isPending, startTransition] = useTransition();
+	const {error, setErrors, resetErrors} = useError();
+
+	const runAsTransition = (fn: () => Promise<void>): Promise<void> =>
+		new Promise<void>((resolve, reject) => {
+			startTransition(() => {
+				fn()
+					.then(resolve)
+					.catch((err) => reject(err));
+			});
+		});
 	useEffect(() => {
+		// Extract OAuth callback parameters from URL: Microsoft redirects back with 'code' on success
+		// or 'error'/'error_description' on failure after user authorizes/denies the app
 		const code = searchParams.get('code');
 		const error = searchParams.get('error');
 		const errorDescription = searchParams.get('error_description');
 		if (code) {
+			const handleMicrosoftAuth = async (authCode: string) => {
+				resetErrors();
+
+				await runAsTransition(async () => {
+					try {
+						await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_MICROSOFT_AUTH({action: 'LOGIN'}), {
+							method: 'PUT',
+							payload: {code: authCode}
+						});
+						showSuccessToast({message: t('account_connected_successfully')});
+						await revalidateByBaseApiKeys({
+							keysToRevalidate: [CURRENT_USER_APIS.ME]
+						});
+						// Clean up query params: Remove OAuth callback parameters (code, session_state) from URL
+						// after successful authentication to prevent re-processing on page refresh/navigation
+						const params = new URLSearchParams(searchParams.toString());
+						params.delete('code');
+						params.delete('session_state');
+						const queryString = params.toString();
+						router.replace(queryString ? `${pathname}?${queryString}` : pathname);
+					} catch (err) {
+						setErrors(err as Errors);
+						throw err;
+					}
+				});
+			};
 			handleMicrosoftAuth(code);
 		} else if (error) {
-			// Show error toast and stay on the page (don't redirect)
-			// The error params (error, error_description, error_subcode, state) should remain in the URL
 			const errorMessage = errorDescription || error || t('error_while_logging_in_to_microsoft');
 			showDangerToast({message: errorMessage});
-			// Don't redirect - stay on the current page with error params, matching old Angular behavior
 		}
-	}, [searchParams, handleMicrosoftAuth, t]);
+	}, [searchParams, router, t, pathname]);
 
 	const redirectToMicrosoftLogin = () => {
 		const requiredFields = websiteSettings?.microsoft_settings?.required_fields as
@@ -76,28 +91,37 @@ export const useIntegrationSettings = (): {
 		// Note: For external OAuth redirects, we must use window.location.href as Next.js router only works for internal routes
 		const origin = typeof window !== 'undefined' ? window.location.origin : '';
 		const redirectUri = origin + pathname;
-		const auth_url = `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=${encodeURIComponent(requiredFields.client_id || '')}&scope=${encodeURIComponent(requiredFields.scope || '')}&redirect_uri=${encodeURIComponent(redirectUri)}&client-request-id=36d95f04-0dd6-4971-b331-55f9c69a6ccf&response_mode=query&response_type=code&x-client-SKU=msal.js.browser&x-client-VER=2.16.1&x-client-OS=&x-client-CPU=&client_info=1&code_challenge=TMl5OOHRzL0cqLwoIO1LPHf_ke5ISqtFMhpdhLJ8Kpw&code_challenge_method=S256&nonce=4380f20e-44ce-47ec-850d-41f8059b332b&state=eyJpZCI6IjJhNWY0MTYyLTQ1NTctNDVmMC05NjVlLWExMmU4NmY0ZDM1OCIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D`;
+		const authUrl = INTEGRATION_URLS.MICROSOFT({
+			clientId: requiredFields.client_id,
+			scope: requiredFields.scope,
+			redirectUri
+		});
 		// External redirect requires window.location.href (router.push doesn't work for external URLs)
-		window.location.href = auth_url;
+		window.location.href = authUrl;
 	};
 	const revokeMicrosoftAuth = async () => {
-		setLoading(true);
-		try {
-			await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_MICROSOFT_AUTH({action: 'LOGOUT'}), {
-				method: 'PUT',
-				payload: {}
-			});
-			showSuccessToast({message: t('account_disconnected_successfully')});
-			await mutate(CURRENT_USER_APIS.ME);
-		} catch (_error) {
-			// Error handled by toast
-		} finally {
-			setLoading(false);
-		}
+		resetErrors();
+
+		await runAsTransition(async () => {
+			try {
+				await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_MICROSOFT_AUTH({action: 'LOGOUT'}), {
+					method: 'PUT',
+					payload: {}
+				});
+				showSuccessToast({message: t('account_disconnected_successfully')});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [CURRENT_USER_APIS.ME]
+				});
+			} catch (err) {
+				setErrors(err as Errors);
+				throw err;
+			}
+		});
 	};
 
 	return {
-		loading,
+		loading: isPending,
+		error,
 		redirectToMicrosoftLogin,
 		revokeMicrosoftAuth,
 		user: userFullData!,

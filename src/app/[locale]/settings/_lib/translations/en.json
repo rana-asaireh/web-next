@@ -1572,7 +1572,7 @@
 		"comment":"Comment"
 	},
 	"technical_settings": {
-		"security_settings_v1": "Security Settings",
+		"security_settings": "Security Settings",
 		"privacy_settings": "Privacy Settings"
 	}
 }

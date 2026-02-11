@@ -18,8 +18,8 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	body,
 	hint,
 	onSubmit,
-	loading,
-	type = 'info'
+	loading
+	// type = 'info'
 }) => {
 	const t = useTranslations('user_settings');
 	const tOthers = useTranslations('others');
@@ -31,13 +31,8 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 		} as FieldValues
 	});
 	const handleSubmit = async (data: FieldValues): Promise<void> => {
-		try {
-			await onSubmit(data.password);
-			methods.reset();
-			close();
-		} catch (_error) {
-			// handled by hook
-		}
+		await onSubmit(data.password);
+		handleClose();
 	};
 	const handleClose = (): void => {
 		methods.reset();
@@ -52,19 +47,18 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 			modalSchema={{
 				title: title,
 				size: 'md',
-				type: type,
+				// type: type,
 				closeLabel: tOthers('no'),
 				submitLabel: tOthers('yes')
 			}}
 			opened={opened}
-			setOpened={close}
 			onCloseModal={handleClose}
 			onSubmitClick={handleFormSubmit}
 			isModalFooterDisabled={loading}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(handleSubmit, handleFormErrors)}>
-					<Stack gap="sm">
+				<form onSubmit={handleFormSubmit}>
+					<Stack gap="xs">
 						<Text size="md">{body}</Text>
 						{hint && (
 							<Text size="md" c="dimmed">

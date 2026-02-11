@@ -1,4 +1,6 @@
-import {useState} from 'react';
+'use client';
+
+import {useTransition} from 'react';
 import {UseFormReturn} from 'react-hook-form';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
@@ -18,42 +20,47 @@ export const useChangePasswordForm = ({
 	error: Errors | null;
 	changePassword: ({payload}: {payload: IChangePasswordFormPayload}) => Promise<void>;
 } => {
-	const [loading, setLoading] = useState(false);
+	const [isPending, startTransition] = useTransition();
 	const {error, setErrors, resetErrors} = useError();
 	const changePassword = async ({payload}: {payload: IChangePasswordFormPayload}): Promise<void> => {
 		resetErrors();
-		setLoading(true);
-		try {
-			// Encrypt all passwords before sending
-			const [encryptedOldPassword, encryptedNewPassword, encryptedConfirmPassword] = await Promise.all([
-				encryptPassword({password: payload.currentPassword}),
-				encryptPassword({password: payload.newPassword}),
-				encryptPassword({password: payload.confirmPassword})
-			]);
-			await kbFetch(ACCOUNT_SETTINGS_APIS.CHANGE_PASSWORD, {
-				method: 'PUT',
-				payload: {
-					old_password: encryptedOldPassword,
-					password: encryptedNewPassword,
-					confirmation_password: encryptedConfirmPassword
-				}
+
+		await new Promise<void>((resolve, reject) => {
+			startTransition(() => {
+				(async () => {
+					try {
+						const [encryptedOldPassword, encryptedNewPassword, encryptedConfirmPassword] =
+							await Promise.all([
+								encryptPassword({password: payload.currentPassword}),
+								encryptPassword({password: payload.newPassword}),
+								encryptPassword({password: payload.confirmPassword})
+							]);
+						await kbFetch(ACCOUNT_SETTINGS_APIS.CHANGE_PASSWORD, {
+							method: 'PUT',
+							payload: {
+								old_password: encryptedOldPassword,
+								password: encryptedNewPassword,
+								confirmation_password: encryptedConfirmPassword
+							}
+						});
+						showSuccessToast({
+							title: t('job_seeker.password_changed_successfully'),
+							message: '',
+							t
+						});
+						methods.reset();
+						resolve();
+					} catch (error) {
+						setErrors(error as Errors);
+						reject(error as Error);
+					}
+				})();
 			});
-			showSuccessToast({
-				// Match master-web: job_seeker.password_changed_successfully
-				title: t('job_seeker.password_changed_successfully'),
-				message: '',
-				t
-			});
-			setLoading(false);
-			methods.reset();
-		} catch (error) {
-			setErrors(error as Errors);
-			setLoading(false);
-		}
+		});
 	};
 
 	return {
-		loading,
+		loading: isPending,
 		error,
 		changePassword
 	};

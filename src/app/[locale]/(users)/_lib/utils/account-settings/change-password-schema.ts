@@ -10,7 +10,7 @@ export const getChangePasswordSchema = ({
 	t: ITranslateFunction;
 	tValidation: ITranslateFunction;
 }): InputSchema[] => {
-	const currentPasswordLabel = t('current_password_v1');
+	const currentPasswordLabel = t('current_password');
 	const newPasswordLabel = t('new_password');
 	const confirmPasswordLabel = t('confirm_new_password');
 

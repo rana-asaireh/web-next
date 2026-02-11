@@ -1,11 +1,12 @@
 'use client';
 
 import React from 'react';
-import {Text, Image, Flex} from '@mantine/core';
+import {Text, Flex} from '@mantine/core';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {handleFormErrors} from '@bloovo/web-core/error';
-import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {InputSchema, KbInputsRenderer, KbImage} from '@bloovo/web-core/ui';
 import {TypeModal} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -23,6 +24,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	const tLogin = useTranslations('login');
 	const tOthers = useTranslations('others');
 	const tUserSettings = useTranslations('user_settings');
+	const {setErrors, resetErrors} = useError();
 	const mfaVerificationSchema = getMfaVerificationSchema({t: tLogin});
 	const methods = useZodForm({
 		inputSchema: mfaVerificationSchema,
@@ -32,22 +34,19 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 	});
 
 	const handleSubmit = async (data: FieldValues): Promise<void> => {
+		resetErrors();
 		try {
 			await onVerify({code: data.multi_factor_authentication_code});
-			methods.reset();
-			close();
-		} catch (_error) {
-			// handled by hook
+			handleClose();
+		} catch (error) {
+			setErrors(error as Errors);
 		}
 	};
 
 	const handleClose = (): void => {
 		methods.reset();
+		resetErrors();
 		close();
-	};
-
-	const handleFormSubmit = (): void => {
-		methods.handleSubmit(handleSubmit, handleFormErrors)();
 	};
 
 	return (
@@ -62,23 +61,30 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 			opened={opened}
 			setOpened={close}
 			onCloseModal={handleClose}
-			onSubmitClick={handleFormSubmit}
+			onSubmitClick={methods.handleSubmit(handleSubmit)}
 			isModalFooterDisabled={loading}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(handleSubmit, handleFormErrors)}>
+				<form onSubmit={methods.handleSubmit(handleSubmit)}>
 					{qrCode ? (
 						<>
 							<Text size="sm" c="dimmed">
-								{tLogin('scan_qr_code_v1')}
+								{tLogin('scan_qr_code')}
 							</Text>
 							<Flex justify="center">
-								<Image src={qrCode} alt={tLogin('qr_message')} w={200} h={200} />
+								<KbImage
+									schema={{
+										src: qrCode,
+										alt: tLogin('qr_message'),
+										width: 200,
+										height: 200
+									}}
+								/>
 							</Flex>
 						</>
 					) : (
 						<Text size="sm" c="dimmed" pb="md">
-							{tLogin('enter_code_v1')}
+							{tLogin('enter_code')}
 						</Text>
 					)}
 					{mfaVerificationSchema.map((inputSchema: InputSchema) => (

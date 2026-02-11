@@ -5,12 +5,6 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 
 export const ACCOUNT_SETTINGS_PERMISSIONS = {
-	canViewAccountSettingsPage: ({_user}: {_user: IUserFullData}): IKbProtectedItem => {
-		return {
-			requiredPermissions: [],
-			isVisible: true
-		};
-	},
 	canViewChangePassword: ({
 		_user,
 		websiteSettings

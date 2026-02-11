@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import ChangeSecuritySettings from '@users/_lib/components/account-settings/change-security-settings';
 

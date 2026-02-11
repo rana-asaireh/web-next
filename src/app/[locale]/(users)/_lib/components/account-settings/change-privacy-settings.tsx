@@ -26,12 +26,9 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 	const isJobseeker = user ? isJobSeeker({userType: user.type}) : false;
 	const isConsentWithdrawn = isJobseeker && user ? (user as IJobseekerUserData).consent_withdrawal_date : undefined;
 	const handleWithdrawConsentToggle = (event: React.ChangeEvent<HTMLInputElement>) => {
-		// If switching to ON (withdrawing consent)
 		if (event.currentTarget.checked) {
 			openWithdrawConsentModal();
 		}
-		// If switching to OFF (undoing withdrawal), we might need another API call
-		// but legacy code seems to only handle the withdrawal.
 	};
 	const handleWithdrawConsentSubmit = async (password: string) => {
 		await withdrawConsent(password);
@@ -60,13 +57,10 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				<KbButton
 					schema={{
 						label: t('delete_account'),
-						type: 'button',
 						size: 'lg',
 						fullWidth: false,
 						loading,
-						disabled: loading,
-						variant: 'filled',
-						color: 'primary'
+						disabled: loading
 					}}
 					onClick={openDeleteAccountModal}
 				/>
@@ -78,7 +72,7 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				body={t('are_you_sure_you_want_to_withdraw')}
 				onSubmit={handleWithdrawConsentSubmit}
 				loading={loading}
-				type="danger"
+				// type="danger"
 			/>
 			<PasswordVerificationModal
 				opened={deleteAccountModalOpened}
@@ -88,7 +82,7 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				hint={t('if_you_delete_the_data')}
 				onSubmit={handleDeleteAccountSubmit}
 				loading={loading}
-				type="danger"
+				// type="danger"
 			/>
 		</Stack>
 	);

@@ -31,35 +31,19 @@ export const IntegrationSettings = (): React.ReactElement => {
 					</Text>
 				)}
 			</Box>
-			{!microsoftAuth?.at ? (
-				<Box>
-					<KbButton
-						schema={{
-							label: t('login'),
-							type: 'button',
-							size: 'lg',
-							fullWidth: false,
-							loading,
-							disabled: loading
-						}}
-						onClick={redirectToMicrosoftLogin}
-					/>
-				</Box>
-			) : (
-				<Box>
-					<KbButton
-						schema={{
-							label: t('logout'),
-							type: 'button',
-							size: 'lg',
-							fullWidth: false,
-							loading,
-							disabled: loading
-						}}
-						onClick={revokeMicrosoftAuth}
-					/>
-				</Box>
-			)}
+			<Box>
+				<KbButton
+					schema={{
+						label: microsoftAuth?.at ? t('logout') : t('login'),
+						type: 'button',
+						size: 'lg',
+						fullWidth: false,
+						loading,
+						disabled: loading
+					}}
+					onClick={microsoftAuth?.at ? revokeMicrosoftAuth : redirectToMicrosoftLogin}
+				/>
+			</Box>
 		</Stack>
 	);
 };

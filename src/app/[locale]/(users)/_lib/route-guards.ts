@@ -10,7 +10,6 @@ import {isAllowedToAccessUpdateEmployerProfile} from '@users/account-settings/up
 import {isAllowedToAccessLoginActivity} from '@users/account-settings/login-activity/_guards/guard';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
-import {isAllowedToAccessAccountSettingsPage} from '@/app/[locale]/(users)/account-settings/_guards/guard';
 
 export const USERS_GUARD: IGuards = {
 	'/jobseeker/profile/[jobseekerId]': (user: IUserFullData) => isAllowedToAccessEmployerProfileShowProfile({user}),
@@ -26,6 +25,5 @@ export const USERS_GUARD: IGuards = {
 		isAllowedToAccessIntegrationSettings({user, websiteSettings}),
 	[ACCOUNT_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateEmployerProfile({user}),
-	[ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY]: (_user: IUserFullData) => isAllowedToAccessLoginActivity({_user}),
-	[ACCOUNT_SETTINGS_ROUTES.ACCOUNT_SETTINGS]: (_user: IUserFullData) => isAllowedToAccessAccountSettingsPage({_user})
+	[ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY]: (_user: IUserFullData) => isAllowedToAccessLoginActivity({_user})
 };

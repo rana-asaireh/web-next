@@ -4,6 +4,7 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IEmployerProfileSection} from '@users/_lib/models/account-settings.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {REGEX_PATTERNS} from '@core-adapter/_lib/constant/regex';
 import {IconUser} from '@tabler/icons-react';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
@@ -179,10 +180,9 @@ export const getUpdateEmployerProfileSchema = ({
 				validations: [
 					{
 						rule: 'regex',
-						value: /^$|^(https?:\/\/)?(www\.)?[a-zA-Z0-9]+([a-zA-Z0-9-]*[a-zA-Z0-9]+)*\.[a-zA-Z]{2,}(\/.*)?$/
+						value: REGEX_PATTERNS.URL
 					}
-				],
-				valuePath: 'website_url'
+				]
 			}
 		]
 	};
@@ -236,7 +236,7 @@ export const getUpdateEmployerProfileSchema = ({
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: tFields('first_name_of_contact_person_v1'),
+				label: tFields('first_name_of_contact_person'),
 				name: 'first_name',
 				valuePath: 'first_name',
 				placeholder: tFields('enter'),
@@ -326,7 +326,6 @@ export const getUpdateEmployerProfileSchema = ({
 				placeholder: t('drag_and_drop_or_browse'),
 				description: t('file_upload_restrictions'),
 				valuePath: 'profile_picture',
-				// fileApiConfig: FILE_API_CONFIG
 				fileApiConfig: FILE_API_CONFIG,
 				variant: 'default'
 			} as InputSchema,

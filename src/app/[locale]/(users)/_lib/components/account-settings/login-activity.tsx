@@ -1,55 +1,35 @@
 'use client';
 
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import {Box, Flex, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {TypeModal} from '@bloovo/web-core/ui';
 import {useLoginActivity} from '@users/_lib/hooks/account-settings/use-login-activity';
 import LoginActivityItem from '@users/_lib/components/account-settings/login-activity-item';
+import LoginActivityLogoutModal from '@users/_lib/components/account-settings/login-activity-logout-modal';
 
 const LoginActivity = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
-	const tCore = useTranslations('core');
 	const searchParams = useSearchParams();
-	const [logoutModalOpened, setLogoutModalOpened] = useState(false);
-	const [logoutAllModalOpened, setLogoutAllModalOpened] = useState(false);
-	const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
-	const {loading, sessions, totalPages, currentPage, getLoginActivityList, logoutSession, logoutAllSessions} =
-		useLoginActivity();
-
-	// Initialize pagination from URL params
-	useEffect(() => {
-		const page = parseInt(searchParams.get('page') || '1', 10);
-		getLoginActivityList({page});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [searchParams]);
-
-	const handleLogout = (sessionId: string): void => {
-		setSelectedSessionId(sessionId);
-		setLogoutModalOpened(true);
-	};
-	const handleLogoutAll = (): void => {
-		setLogoutAllModalOpened(true);
-	};
-	const confirmLogout = async (): Promise<void> => {
-		if (selectedSessionId) {
-			await logoutSession({sessionId: selectedSessionId});
-			setLogoutModalOpened(false);
-			setSelectedSessionId(null);
-		}
-	};
-	const confirmLogoutAll = async (): Promise<void> => {
-		await logoutAllSessions();
-		setLogoutAllModalOpened(false);
-	};
+	const queryString = searchParams.toString();
+	const {
+		loading,
+		sessions,
+		totalPages,
+		currentPage,
+		logoutModalOpened,
+		isLogoutAll,
+		handleLogout,
+		handleLogoutAll,
+		handleCloseModal,
+		handleSubmit
+	} = useLoginActivity({queryString});
 
 	return (
 		<>
-			<Stack gap="md" h="100%">
+			<Stack>
 				<Flex justify="space-between" align="center" pt="md" mb="xs">
 					<Text fw={500} size="lg">
 						{t('current_session')}
@@ -64,61 +44,30 @@ const LoginActivity = (): React.ReactElement => {
 						onClick={handleLogoutAll}
 					/>
 				</Flex>
-				<Box style={{flexGrow: 1}}>
+				<Box>
 					{sessions.map((session, index) => (
 						<LoginActivityItem
 							key={session._id}
 							session={session}
-							showBorder={index < sessions.length - 1}
 							onLogout={() => handleLogout(session._id)}
+							isLast={index === sessions.length - 1}
 						/>
 					))}
 				</Box>
 				{sessions.length > 0 && (
 					<Flex justify="flex-end" mb="md">
-						<KbPagination page={currentPage} pages={totalPages} queryString="" />
+						<KbPagination page={currentPage} pages={totalPages} queryString={queryString} />
 					</Flex>
 				)}
 			</Stack>
-			{/* Logout Single Session Modal */}
-			<KbModal
-				modalSchema={{
-					title: t('logout_modal_title'),
-					size: 'md',
-					type: 'danger' as TypeModal,
-					closeLabel: tCore('cancel'),
-					submitLabel: t('logout')
-				}}
+			<LoginActivityLogoutModal
 				opened={logoutModalOpened}
-				setOpened={setLogoutModalOpened}
-				allowedUserTypes={[]}
-				onCloseModal={() => {
-					setLogoutModalOpened(false);
-					setSelectedSessionId(null);
-				}}
-				onSubmitClick={confirmLogout}
-				isModalFooterDisabled={loading}
-			>
-				<Text>{t('logout_modal_body')}</Text>
-			</KbModal>
-			{/* Logout All Sessions Modal */}
-			<KbModal
-				modalSchema={{
-					title: t('logout_all_modal_title'),
-					size: 'md',
-					type: 'danger' as TypeModal,
-					closeLabel: tCore('cancel'),
-					submitLabel: t('logout')
-				}}
-				opened={logoutAllModalOpened}
-				setOpened={setLogoutAllModalOpened}
-				allowedUserTypes={[]}
-				onCloseModal={() => setLogoutAllModalOpened(false)}
-				onSubmitClick={confirmLogoutAll}
-				isModalFooterDisabled={loading}
-			>
-				<Text>{t('logout_all_modal_body')}</Text>
-			</KbModal>
+				onClose={handleCloseModal}
+				onSubmit={handleSubmit}
+				title={isLogoutAll ? t('logout_all_modal_title') : t('logout_modal_title')}
+				body={isLogoutAll ? t('logout_all_modal_body') : t('logout_modal_body')}
+				loading={loading}
+			/>
 		</>
 	);
 };

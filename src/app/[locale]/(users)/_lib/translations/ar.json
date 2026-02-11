@@ -93,7 +93,7 @@
 	},
 	"user_settings": {
 		"user_settings": "إعدادات الحساب",
-		"change_password_v1": "تعديل كلمة المرور",
+		"change_password": "تعديل كلمة المرور",
 		"change_profile_picture": "تغيير الصورة الشخصية",
 		"multi_factor_settings": "اعدادت المصادقة متعددة العوامل",
 		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
@@ -149,7 +149,7 @@
 		"cr_number": "رقم السجل التجاري",
 		"website_url": "عنوان موقع الشركة الإلكتروني",
 		"mother_company_location": "موقع الشركة الأم",
-		"first_name_of_contact_person_v1": "الاسم الأول للمسؤول عن الاتصال",
+		"first_name_of_contact_person": "الاسم الأول للمسؤول عن الاتصال",
 		"last_name_of_contact_person": "الاسم الاخير للشخص المسؤول",
 		"mobile_number": "رقم الهاتف المحمول",
 		"address_line_1": "العنوان الأول",

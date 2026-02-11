@@ -39,23 +39,19 @@ export const ChangePassword = (): React.ReactNode => {
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
-				<Stack gap="md">
+				<Stack gap="md" maw="450px">
 					{changePasswordSchema.map((inputSchema: InputSchema) => (
-						<Box key={inputSchema.name} style={{maxWidth: '450px'}}>
-							<KbInputsRenderer inputSchema={inputSchema} />
-						</Box>
+						<KbInputsRenderer inputSchema={inputSchema} key={inputSchema.name} />
 					))}
 					{error?.message && (
-						<Box mt="md">
-							<KbBlockquoteMessage>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
-							</KbBlockquoteMessage>
-						</Box>
+						<KbBlockquoteMessage>
+							<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
+						</KbBlockquoteMessage>
 					)}
 					<Box mt="md">
 						<KbButton
 							schema={{
-								label: t('user_settings.change_password_v1'),
+								label: t('user_settings.change_password'),
 								type: 'submit',
 								size: 'lg',
 								fullWidth: false,

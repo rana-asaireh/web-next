@@ -12,6 +12,7 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useUpdateEmployerProfile} from '@users/_lib/hooks/account-settings/use-update-employer-profile';
 import {getUpdateEmployerProfileSchema} from '@users/_lib/utils/account-settings/update-employer-profile-schema';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
+import {IUpdateEmployerProfilePayload} from '@users/_lib/models/account-settings.interface';
 import dayjs from 'dayjs';
 
 export const UpdateEmployerProfile = (): React.ReactNode => {
@@ -100,22 +101,18 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 
 	const {handleUpdateProfile, loading} = useUpdateEmployerProfile({
 		t,
-		userFullData
+		userFullData: userFullData!
 	});
 
 	const onSubmit = async (data: Record<string, unknown>) => {
-		// Format data to match backend expectations
-		// Based on formatStepSectionsFormToApiData from master-web
-		const formattedData: Record<string, unknown> = {...data};
-
-		// Format establishment_date to YYYY-MM-DD format (same as granted-users-utils.ts)
+		const formattedData = {...data} as unknown as IUpdateEmployerProfilePayload;
+		// Format establishment_date to YYYY-MM-DD
 		if (formattedData.establishment_date) {
 			formattedData.establishment_date = formatDateByPattern({
 				date: formattedData.establishment_date as Date | string,
 				pattern: 'YYYY-MM-DD'
 			});
 		}
-
 		// Format mother_company_location as composite field
 		if (formattedData.mother_company_country || formattedData.mother_company_city) {
 			formattedData.mother_company_location = {
@@ -126,7 +123,11 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 			delete formattedData.mother_company_city;
 		}
 
-		await handleUpdateProfile(formattedData);
+		try {
+			await handleUpdateProfile(formattedData);
+		} catch {
+			// Error is already handled by setErrors in the hook
+		}
 	};
 
 	return (

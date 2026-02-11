@@ -93,7 +93,7 @@
 	},
 	"user_settings": {
 		"user_settings": "Account Settings",
-		"change_password_v1": "Change Password",
+		"change_password": "Change Password",
 		"change_profile_picture": "Change profile picture",
 		"multi_factor_settings": "Multi-Factor Authentication Settings",
 		"multi_factor_authentication_enable_button_label": "Enable Multi-Factor authentication",
@@ -148,7 +148,7 @@
 		"cr_number": "CR Number",
 		"website_url": "Company Website Url",
 		"mother_company_location": "Mother Company Location",
-		"first_name_of_contact_person_v1": "First Name Of Contact Person",
+		"first_name_of_contact_person": "First Name Of Contact Person",
 		"last_name_of_contact_person": "Last Name Of Contact Person",
 		"mobile_number": "Mobile Number",
 		"address_line_1": "Address Line 1",
