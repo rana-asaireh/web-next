@@ -105,6 +105,7 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 		units,
 		unitsPages: data?.totalPages || 1,
 		unitsPage: data?.page || 1,
+		unitsTotalDocs: data?.totalDocs || 0,
 		queryString,
 		isOrgLoading,
 		isUnitsLoading,

@@ -314,6 +314,7 @@ export interface IUseOrgStructureUpdatePageReturn {
 	units: IOrgUnit[];
 	unitsPages: number;
 	unitsPage: number;
+	unitsTotalDocs: number;
 	queryString: string;
 	isOrgLoading: boolean;
 	isUnitsLoading: boolean;

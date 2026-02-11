@@ -12,7 +12,7 @@ import OrgStructureItem from '@settings/_lib/components/organization-settings/or
 import OrgStructureUpdatePageLoading from '@settings/_lib/components/organization-settings/org-structure-update-page-loading';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
-import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import KbSecondaryListLayout from '@theme/_lib/components/kb-secondary-list-layout/kb-secondary-list-layout';
 
 const OrgStructureUpdatePage = (): ReactNode => {
 	const {
@@ -21,6 +21,7 @@ const OrgStructureUpdatePage = (): ReactNode => {
 		units,
 		unitsPage,
 		unitsPages,
+		unitsTotalDocs,
 		queryString,
 		isOrgLoading,
 		isActionLoading,
@@ -82,7 +83,13 @@ const OrgStructureUpdatePage = (): ReactNode => {
 					<Card radius="md" mih="50vh">
 						<Stack px="md" mih="inherit" justify={!units.length ? 'center' : 'flex-start'}>
 							{!!units.length ? (
-								<>
+								<KbSecondaryListLayout
+									queryString={queryString}
+									contentLoading={<OrgStructureUpdatePageLoading />}
+									page={unitsPage}
+									pages={unitsPages}
+									totalDocs={unitsTotalDocs}
+								>
 									<OrgStructureUnitsTree
 										units={units}
 										orgId={orgId}
@@ -90,10 +97,7 @@ const OrgStructureUpdatePage = (): ReactNode => {
 										onEdit={handleEdit}
 										onDelete={onDeleteUnit}
 									/>
-									<Flex justify="flex-end">
-										<KbPagination page={unitsPage} pages={unitsPages} queryString={queryString} />
-									</Flex>
-								</>
+								</KbSecondaryListLayout>
 							) : (
 								!isUnitsLoading && (
 									<KbNoResultWrapper
