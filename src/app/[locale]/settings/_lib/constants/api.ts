@@ -296,7 +296,9 @@ export const ALERT_TEMPLATES_API_LINKS = {
 	CUSTOM_TEMPLATES: '/email-templates/?pre_defined=false',
 	RESET_ALL_EMAIL_TEMPLATES: '/email-templates/reset-all-email-template',
 	CREATE_TEMPLATE: '/email-templates',
-	UPDATE_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}`,
+	UPDATE_EMAIL_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}`,
+	UPDATE_SMS_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}/sms`,
+	UPDATE_NOTIFICATION_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}/notification`,
 	DELETE_RESTORE_TEMPLATE: ({templateId, restore}: {templateId: string; restore: boolean}): string =>
 		`/email-templates/${templateId}?_restore=${restore}`,
 	STAGE_ACTIONS: '/application-stages/actions',

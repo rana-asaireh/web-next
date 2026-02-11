@@ -2,7 +2,7 @@ import {useState, useEffect} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {showSuccessToast} from '@bloovo/web-core/utils';
+import {showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import {Errors, ITranslateFunction, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {
 	IEmailTemplate,
@@ -134,10 +134,16 @@ export const useEmailTemplateForm = ({
 				selectedTemplate,
 				selectedLanguage,
 				alertType,
-				isAddTemplateMode
+				isAddTemplateMode,
+				languageTabs,
+				defaultLanguage: defaultLanguage?.abbreviation.toUpperCase() as LANGUAGES_ABBREVIATION,
+				checklistVariables: checklistVariables || []
 			});
 
-			const actions = handleEmailTemplateActions({id: selectedTemplate?._id});
+			const actions = handleEmailTemplateActions({
+				id: selectedTemplate?._id,
+				alertType
+			});
 
 			if (isAddTemplateMode) {
 				await actions.create(payload);
@@ -154,8 +160,13 @@ export const useEmailTemplateForm = ({
 			showSuccessToast({
 				message: isAddTemplateMode ? successMessages.create : successMessages.update
 			});
-		} catch (err) {
-			setError(err as Errors);
+		} catch (error) {
+			const apiError = error as Errors;
+			const errorMessage = apiError?.errors?.[0]?.error?.message;
+			if (errorMessage) {
+				showDangerToast({message: errorMessage});
+			}
+			setError(apiError);
 		} finally {
 			setIsSubmitting(false);
 		}

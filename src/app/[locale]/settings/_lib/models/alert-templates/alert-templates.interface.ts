@@ -187,7 +187,7 @@ export interface IUseCustomEmailTemplatesActions {
 	requiredPermissions: IKbListSecondaryCardActions['requiredPermissions'];
 	buildTemplateActionsItem: (template: IEmailTemplate) => IKbListSecondaryCardActions['item'];
 	handleCustomEmailActions: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
-	handleEmailTemplateActions: (params: {id?: string}) => FormActionHandlers;
+	handleEmailTemplateActions: (params: {id?: string; alertType?: string}) => FormActionHandlers;
 }
 export interface IUseEmailTemplateFormActions {
 	subjectSchema: InputSchema | null;

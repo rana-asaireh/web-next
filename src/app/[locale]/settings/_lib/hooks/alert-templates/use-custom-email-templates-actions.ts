@@ -4,6 +4,7 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {FieldValues} from 'react-hook-form';
 import {ALERT_TEMPLATES_PERMISSIONS} from '@settings/_lib/permissions/settings.alert-templates.permssions';
 import {ALERT_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
+import {ALERT_TEMPLATES_USAGE_TAB_VALUES} from '@settings/_lib/constants/alert-templates.constant';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {
@@ -37,7 +38,7 @@ export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesAction
 		} as IKbListSecondaryCardActions['item'];
 	};
 
-	const handleEmailTemplateActions = ({id}: {id?: string}): FormActionHandlers => {
+	const handleEmailTemplateActions = ({id, alertType}: {id?: string; alertType?: string}): FormActionHandlers => {
 		return {
 			create: async ({...payload}: FieldValues) => {
 				await kbFetch(ALERT_TEMPLATES_API_LINKS.CREATE_TEMPLATE, {
@@ -46,7 +47,8 @@ export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesAction
 				});
 			},
 			update: async ({...payload}: FieldValues) => {
-				await kbFetch(ALERT_TEMPLATES_API_LINKS.UPDATE_TEMPLATE(id!), {
+				const endpoint = getUpdateEndpoint({id: id!, alertType});
+				await kbFetch(endpoint, {
 					method: 'PUT',
 					payload
 				});
@@ -62,6 +64,17 @@ export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesAction
 				});
 			}
 		};
+	};
+
+	const getUpdateEndpoint = ({id, alertType}: {id: string; alertType?: string}): string => {
+		if (alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES) {
+			return ALERT_TEMPLATES_API_LINKS.UPDATE_SMS_TEMPLATE(id);
+		}
+		if (alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.NOTIFICATIONS_TEMPLATES) {
+			return ALERT_TEMPLATES_API_LINKS.UPDATE_NOTIFICATION_TEMPLATE(id);
+		}
+
+		return ALERT_TEMPLATES_API_LINKS.UPDATE_EMAIL_TEMPLATE(id);
 	};
 
 	const successMessages: Record<string, string> = {
