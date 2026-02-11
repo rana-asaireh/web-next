@@ -1,15 +1,19 @@
 import {useFormContext, useWatch} from 'react-hook-form';
 import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {getLevelsFormSchema} from '@settings/_lib/utils/dynamic-levels-form/dependent-dropdowns-levels-schema';
 
 export const useDependentDropdownsLevels = ({
 	dependentDropdownsData,
-	currentFieldIndex = 0
+	currentFieldIndex = 0,
+	valueAttribute,
+	levelsGroupName
 }: {
 	dependentDropdownsData?: IDependentDropdownsItem[];
 	currentFieldIndex?: number;
+	levelsGroupName: string;
+	valueAttribute: string;
 }): {
 	levelSchemas: InputSchema[];
 	resetDependentFields: ({currentFieldIndex}: {currentFieldIndex: number}) => void;
@@ -17,13 +21,20 @@ export const useDependentDropdownsLevels = ({
 } => {
 	const {setValue, control} = useFormContext();
 	const t = useTranslations('core');
-
+	const locale = useLocale();
 	// Get field names first (without filtering)
 	const fieldNames = dependentDropdownsData?.map((item) => item.name) || [];
 	const watchedValues = useWatch({control, name: fieldNames});
 
 	// Generate schemas with filtered options based on previous values
-	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData, previousValues: watchedValues});
+	const levelSchemas = getLevelsFormSchema({
+		t,
+		dependentDropdownsData,
+		previousValues: watchedValues,
+		locale,
+		levelsGroupName,
+		valueAttribute
+	});
 	const previousFieldName = levelSchemas[currentFieldIndex - 1]?.name;
 	const valueOfPreviousField = useWatch({control, name: previousFieldName});
 	const resetDependentFields = ({currentFieldIndex}: {currentFieldIndex: number}) => {
