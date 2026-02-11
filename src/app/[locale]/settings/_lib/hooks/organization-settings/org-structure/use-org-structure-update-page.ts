@@ -12,7 +12,6 @@ import {
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {formatOrgUnitsToOptions} from '@settings/_lib/utils/org-structure/org-structure';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 	const t = useTranslations('org_structure_settings');
@@ -20,7 +19,9 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 	const orgId = id as string;
 	const router = useRouter();
 	const searchParams = useSearchParams();
-	const queryString = convertSearchParamsToQueryString({searchParams});
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.set('page', '1');
+	const queryString = params.toString();
 	const [modalOpened, setModalOpened] = useState(false);
 	const [extraApproversModalOpened, setExtraApproversModalOpened] = useState(false);
 	const [selectedUnit, setSelectedUnit] = useState<IOrgUnit | null>(null);
