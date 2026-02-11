@@ -1,7 +1,5 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ICareerFairEvent, ICareerFairInfoItem} from '@career/_lib/models/career-fair-events.interface';
 import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
