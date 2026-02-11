@@ -14,9 +14,11 @@ RUN npm install && rm ~/.npmrc
 
 
 COPY . ./
+ENV NODE_OPTIONS=--max-old-space-size=8192
+
 RUN npm run build 
 
-FROM node:20.15.1-slim AS Production
+FROM node:20.15.1-slim AS production
 
 RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list
 RUN apt-get update &&\
