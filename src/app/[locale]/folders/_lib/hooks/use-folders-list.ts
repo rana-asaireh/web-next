@@ -15,8 +15,6 @@ export const useFoldersList = (): {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
-	const term = params.get('term');
-	if (term) params.set('name', term);
 	const queryString = params.toString();
 	const {
 		data: foldersData,
