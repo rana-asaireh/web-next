@@ -9,7 +9,7 @@ A modern, multilingual web application foundation built with TypeScript, React, 
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg) ![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue) ![React](https://img.shields.io/badge/React-19.0+-61DAFB) ![Next.js](https://img.shields.io/badge/Next.js-15.0+-black)
 
-## 📋 Table of Contents
+## 📋 Table of Contents 
 
 -   [Overview](#overview)
 -   [Key Features](#key-features)
