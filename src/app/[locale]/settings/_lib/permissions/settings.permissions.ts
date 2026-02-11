@@ -8,7 +8,16 @@ import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewAdminSettingsPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.ADMIN]
+		// The settings menu should only show if user can access at least one settings sub-item
+		// hasPermissions uses .some() so it will return true if user has at least one of these permissions
+		requiredPermissions: [
+			USER_PERMISSIONS.ROLES_LIST,
+			USER_PERMISSIONS.ADMINS_LIST,
+			USER_PERMISSIONS.USERS_GROUP_LIST,
+			USER_PERMISSIONS.DICTIONARY_LIST,
+			USER_PERMISSIONS.AUDIT_LOG_LIST,
+			USER_PERMISSIONS.AUDIT_LOG_SECURITY_LIST
+		]
 	}),
 	canViewAccessRequestSettingsPage: ({
 		user,

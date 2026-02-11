@@ -20,6 +20,7 @@ import FolderIcon from '@folders/_lib/components/folder-icon';
 export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 	const {handleClickEdit, submitFolder, isOpenFolderModal, selectedFolder, handleCloseModal} = useFolderActions();
 	const t = useTranslations('folders');
+	const tOthers = useTranslations('others');
 	const locale = useLocale() as Locale;
 	const {name = '', created_at, updated_at, created_by, updated_by, deleted, _id} = folder;
 	const createdLabel = created_by?.full_name ? t('created_by') : t('created_at');
@@ -77,7 +78,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							</Text>
 							<Text size="sm" c="gray.6">
 								{created_by?.full_name}
-								{created_by?.full_name && created_at && ' on '}
+								{created_by?.full_name && created_at && ` ${tOthers('on')} `}
 								{created_at &&
 									formatDateTime({
 										locale: locale.toUpperCase() as LanguagesAbbreviations,
@@ -93,7 +94,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 							</Text>
 							<Text size="sm" c="gray.6">
 								{updated_by?.full_name || created_by?.full_name}
-								{(updated_by?.full_name || created_by?.full_name) && updated_at && ' on '}
+								{(updated_by?.full_name || created_by?.full_name) && updated_at && ` ${tOthers('on')} `}
 								{updated_at &&
 									formatDateTime({
 										locale: locale.toUpperCase() as LanguagesAbbreviations,

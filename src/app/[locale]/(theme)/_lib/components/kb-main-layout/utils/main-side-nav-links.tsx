@@ -342,8 +342,7 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
-			requiredPermissions: []
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage()
 		}
 	];
 };
