@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {useEffect} from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {Box, Text} from '@mantine/core';
+import {Box, List} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useImportJobTemplates} from '@settings/_lib/hooks/job-templates/use-import-job-templates';
 
@@ -33,7 +33,7 @@ export const JobTemplatesImportModal = ({
 
 	useEffect(() => {
 		methods.reset();
-		setValidationErrorsMessage('');
+		setValidationErrorsMessage([]);
 	}, [isImportModalOpened]);
 
 	return (
@@ -63,7 +63,13 @@ export const JobTemplatesImportModal = ({
 					{validationErrorsMessage && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
-								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{validationErrorsMessage}</Text>
+								<List>
+									{validationErrorsMessage.map((message) => (
+										<List.Item c={LAYOUT_COLORS.DANGER_COLOR} key={message}>
+											{message}
+										</List.Item>
+									))}
+								</List>
 							</KbBlockquoteMessage>
 						</Box>
 					)}

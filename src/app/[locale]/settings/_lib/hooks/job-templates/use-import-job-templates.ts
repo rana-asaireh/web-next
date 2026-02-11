@@ -18,9 +18,9 @@ export const useImportJobTemplates = ({
 	closeImportModal: () => void;
 }): {
 	onFileUpload: (values: IJobTemplatesDownload) => Promise<void>;
-	validationErrorsMessage: string;
+	validationErrorsMessage: string[];
 	isImporting: boolean;
-	setValidationErrorsMessage: React.Dispatch<React.SetStateAction<string>>;
+	setValidationErrorsMessage: React.Dispatch<React.SetStateAction<string[]>>;
 	isUploading: boolean;
 	handleOnFileUploadStart: ({key}: {key: string}) => void;
 	onFileUploadEnd: ({key}: {key: string}) => void;
@@ -29,7 +29,7 @@ export const useImportJobTemplates = ({
 } => {
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const [isImporting, setIsImporting] = useTransition();
-	const [validationErrorsMessage, setValidationErrorsMessage] = useState('');
+	const [validationErrorsMessage, setValidationErrorsMessage] = useState<string[]>([]);
 	const t = useTranslations('job_templates');
 
 	const inputSchema = getJobTemplatesUploadSchema({t});
@@ -39,7 +39,7 @@ export const useImportJobTemplates = ({
 	const onFileUpload = async (values: IJobTemplatesDownload) => {
 		setIsImporting(async () => {
 			try {
-				setValidationErrorsMessage('');
+				setValidationErrorsMessage([]);
 				const {import_file} = values || {};
 				const payload = await parseJobTemplateExcelFile(import_file);
 				await kbFetch(JOB_TEMPLATES_APIS.UPLOAD_JOB_TEMPLATE, {
@@ -56,19 +56,19 @@ export const useImportJobTemplates = ({
 					(error as {errors?: Array<{error: {message?: string; row?: number}}> | string[]})?.errors || [];
 				const parseErrors =
 					parseValidationErrors(errors as Array<{error: {message?: string; row?: number}}> | string[]) || [];
-				let message = '';
+				let message = [] as string[];
 				if (parseErrors) {
 					for (const errs of parseErrors.values()) {
-						message += ` ${errs.join('\n')} \n`;
+						message.push(...errs);
 					}
 				}
 				setValidationErrorsMessage(message);
-				if (message !== '') openValidationModal();
+				if (!message.length) openValidationModal();
 			}
 		});
 	};
 	const handleOnFileUploadStart = ({key}: {key: string}) => {
-		setValidationErrorsMessage('');
+		setValidationErrorsMessage([]);
 		onFileUploadStart({key});
 	};
 
