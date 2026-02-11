@@ -11,11 +11,13 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 export const getLevelsFormSchema = ({
 	t,
 	dependentDropdownsData,
-	previousValues
+	previousValues,
+	locale
 }: {
 	t: ITranslateFunction;
 	dependentDropdownsData?: IDependentDropdownsItem[];
 	previousValues?: string[];
+	locale: string;
 }): InputSchema[] => {
 	if (!dependentDropdownsData?.length) return [];
 
@@ -33,7 +35,7 @@ export const getLevelsFormSchema = ({
 			searchable: true,
 			isDebounced: false,
 			clearable: true,
-			options: () => filteredUnits.map(mapUnitToOption)
+			options: () => filteredUnits.map((unit) => mapUnitToOption({locale, unit}))
 		} as InputSchema;
 	});
 };

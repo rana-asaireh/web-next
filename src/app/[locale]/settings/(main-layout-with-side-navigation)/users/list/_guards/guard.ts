@@ -11,7 +11,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 export const isAllowedToAccessAdminUserList = ({user}: {user: IUserFullData}): boolean => {
 	if (!user || !user?.permissions) return false;
 	const {permissions} = user;
-	const {requiredPermissions = []} = SETTINGS_USERS_PERMISSIONS.canViewAdminUsersListPage();
+	const {requiredPermissions = []} = SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage();
 
 	return hasPermissions({
 		requiredPermissions: requiredPermissions,
