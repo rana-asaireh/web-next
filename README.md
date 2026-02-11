@@ -1,4 +1,3 @@
-
 <div style="display: flex; justify-content: center; align-items: center; margin-top: 60px;">
   <img src="https://kabi.ai/wp-content/themes/vesta-child/img/logo.svg" alt="Project Logo" />
 </div>
