@@ -5,10 +5,11 @@ import {Box, Flex, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
 import {KbButton} from '@bloovo/web-core/ui';
-import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
+import KbSecondaryListLayout from '@theme/_lib/components/kb-secondary-list-layout/kb-secondary-list-layout';
 import {useLoginActivity} from '@users/_lib/hooks/account-settings/use-login-activity';
 import LoginActivityItem from '@users/_lib/components/account-settings/login-activity-item';
 import LoginActivityLogoutModal from '@users/_lib/components/account-settings/login-activity-logout-modal';
+import LoginActivityListLoading from '@users/_lib/components/account-settings/login-activity-list-loading';
 
 const LoginActivity = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
@@ -16,6 +17,7 @@ const LoginActivity = (): React.ReactElement => {
 	const queryString = searchParams.toString();
 	const {
 		loading,
+		error,
 		sessions,
 		totalPages,
 		currentPage,
@@ -29,37 +31,42 @@ const LoginActivity = (): React.ReactElement => {
 
 	return (
 		<>
-			<Stack>
-				<Flex justify="space-between" align="center" pt="md" mb="xs">
-					<Text fw={500} size="lg">
-						{t('current_session')}
-					</Text>
-					<KbButton
-						schema={{
-							label: t('logout_all'),
-							type: 'button',
-							size: 'lg',
-							fullWidth: false
-						}}
-						onClick={handleLogoutAll}
-					/>
-				</Flex>
-				<Box>
-					{sessions.map((session, index) => (
-						<LoginActivityItem
-							key={session._id}
-							session={session}
-							onLogout={() => handleLogout(session._id)}
-							isLast={index === sessions.length - 1}
+			<KbSecondaryListLayout
+				error={error}
+				page={currentPage}
+				pages={totalPages}
+				isLoading={loading}
+				totalDocs={sessions.length}
+				contentLoading={<LoginActivityListLoading numberOfItems={5} />}
+				queryString={queryString}
+			>
+				<Stack>
+					<Flex justify="space-between" align="center" pt="md" mb="xs">
+						<Text fw={500} size="lg">
+							{t('current_session')}
+						</Text>
+						<KbButton
+							schema={{
+								label: t('logout_all'),
+								type: 'button',
+								size: 'lg',
+								fullWidth: false
+							}}
+							onClick={handleLogoutAll}
 						/>
-					))}
-				</Box>
-				{sessions.length > 0 && (
-					<Flex justify="flex-end" mb="md">
-						<KbPagination page={currentPage} pages={totalPages} queryString={queryString} />
 					</Flex>
-				)}
-			</Stack>
+					<Box>
+						{sessions.map((session, index) => (
+							<LoginActivityItem
+								key={session._id}
+								session={session}
+								onLogout={() => handleLogout(session._id)}
+								isLast={index === sessions.length - 1}
+							/>
+						))}
+					</Box>
+				</Stack>
+			</KbSecondaryListLayout>
 			<LoginActivityLogoutModal
 				opened={logoutModalOpened}
 				onClose={handleCloseModal}
