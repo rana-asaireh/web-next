@@ -97,7 +97,7 @@ export interface ISalaryScaleUnitSubmitPayload {
 	level: string;
 	name: string;
 	translations: Record<string, {name: string}>;
-	parent?: string;
+	parent?: string | null;
 	approvers?: string[];
 }
 
