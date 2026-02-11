@@ -364,7 +364,7 @@ export const CUSTOM_DROPDOWN_API = {
 
 export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
-	GET_ORG_STRUCTURE_BY_ID: (id: string): string => `/org-structures/${id}`,
+	GET_ORG_STRUCTURE_BY_ID: (id?: string): string => `/org-structures/${id}`,
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
 		`/org-structures/${id}?_restore=${restore}`,
 	CREATE_ORG_STRUCTURE: '/org-structures',

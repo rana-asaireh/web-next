@@ -54,7 +54,19 @@
 	unicode-bidi: plaintext;
 }
 
+.mantine-Tabs-root {
+	padding-block: 0 !important;
+}
+
+.radius-lg {
+	border-radius: var(--mantine-radius-lg) !important;
+}
+
+.bg-primary-light {
+	background-color: color-mix(in srgb, var(--mantine-color-primary-6), transparent 95%) !important;
+}
 /* Print styles */
+
 @media print {
 	.hide-on-print {
 		display: none !important;
