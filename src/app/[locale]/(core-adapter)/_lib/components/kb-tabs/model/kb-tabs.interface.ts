@@ -1,7 +1,7 @@
 import {IKbTabsProps} from '@bloovo/web-core/ui';
 import {TabsProps} from '@mantine/core';
 
-export type KbTabsBgType = 'light' | 'normal' | 'none';
+export type KbTabsBgType = 'light' | 'none';
 
 export interface IKbTabsWrapperSchema extends Omit<TabsProps, 'value' | 'onChange' | 'children'> {
 	bgType?: KbTabsBgType;

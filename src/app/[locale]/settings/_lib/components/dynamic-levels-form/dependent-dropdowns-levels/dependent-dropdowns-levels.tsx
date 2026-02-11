@@ -8,19 +8,21 @@ import {useDependentDropdownsLevels} from '@settings/_lib/hooks/dynamic-levels-f
 
 const DependentDropdownsLevels = ({
 	dependentDropdownsData,
-	dataAccessorForInputName = 'name',
-	inputSchemaNamePrefix = '',
+	//the level attribute key that i want its value to be as key
+	//for example " if valueAttribute = "_id" then the key will be its value
+	valueAttribute = 'name',
+	levelsGroupName = '', //payload attribute to group the levels dynamically
 	onLevelChange
 }: {
 	dependentDropdownsData: IDependentDropdownsItem[];
-	inputSchemaNamePrefix?: string;
+	levelsGroupName?: string;
 	onLevelChange?: onLevelChangeType;
-	dataAccessorForInputName?: string;
+	valueAttribute?: string;
 }): ReactNode => {
 	const {levelSchemas} = useDependentDropdownsLevels({
 		dependentDropdownsData,
-		inputSchemaNamePrefix,
-		dataAccessorForInputName
+		levelsGroupName,
+		valueAttribute
 	});
 
 	return (
@@ -32,8 +34,8 @@ const DependentDropdownsLevels = ({
 					key={schema.name}
 					dependentDropdownsData={dependentDropdownsData}
 					onLevelChange={onLevelChange}
-					inputSchemaNamePrefix={inputSchemaNamePrefix}
-					dataAccessorForInputName={dataAccessorForInputName}
+					levelsGroupName={levelsGroupName}
+					valueAttribute={valueAttribute}
 				/>
 			))}
 		</>

@@ -16,7 +16,7 @@ const KbTabs = ({
 	const router = useRouter();
 	const {bgType = 'none', bgRadius = false, ...restWrapperSchema} = tabsWrapperSchema ?? {};
 	const radiusClass = bgRadius ? 'radius-lg' : '';
-	const bgClass = bgType === 'light' ? 'bg-primary-light' : bgType === 'normal' ? 'bg-primary' : '';
+	const bgClass = bgType === 'light' ? 'bg-primary-light' : '';
 
 	const wrapperClasses =
 		radiusClass || bgClass
