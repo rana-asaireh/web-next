@@ -1,8 +1,8 @@
 import {useEffect, useMemo, useState} from 'react';
 import {showSuccessToast} from '@bloovo/web-core/utils';
-import {Errors} from '@bloovo/web-core/models';
+import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -15,10 +15,6 @@ import {
 	CareerFairEventFormSecondColSchema
 } from '@career/_lib/utils/career-fair-events-schema';
 import dayjs from 'dayjs';
-
-const mapActiveBooleanToFormValue = (value?: boolean): string => {
-	return value ? 'true' : 'false';
-};
 
 export const useCareerFairEventForm = ({
 	careerFairEventData
@@ -33,18 +29,23 @@ export const useCareerFairEventForm = ({
 	const [isLoading, setIsLoading] = useState(false);
 	const isEditMode = Boolean(careerFairEventData?._id);
 	const baseDate = isEditMode ? careerFairEventData?.start_date : undefined;
-	const firstColSchema = CareerFairEventFormFirstColSchema({t, baseDate});
-	const secondColSchema = CareerFairEventFormSecondColSchema({t});
-	const allCareerFairEventFormSchema = [...firstColSchema, ...secondColSchema];
+	const locale = useLocale();
+	const careerFairEventFormFirstColSchema = CareerFairEventFormFirstColSchema({
+		t,
+		baseDate,
+		locale: locale as LanguagesAbbreviations
+	});
+	const careerFairEventFormSecondColSchema = CareerFairEventFormSecondColSchema({t});
+	const allCareerFairEventFormSchema = [...careerFairEventFormFirstColSchema, ...careerFairEventFormSecondColSchema];
 
 	const defaultFormValues = useMemo(() => {
 		return careerFairEventData
 			? {
 					...careerFairEventData,
-					active: mapActiveBooleanToFormValue(careerFairEventData.active)
+					active: `${careerFairEventData.active}`
 				}
 			: {};
-	}, [careerFairEventData]); // Only re-calculates if data changes
+	}, [careerFairEventData]);
 	const methods = useZodForm<ICareerFairEvent>({
 		inputSchema: allCareerFairEventFormSchema,
 		validateDependencyFields: true
@@ -89,7 +90,7 @@ export const useCareerFairEventForm = ({
 		isLoading,
 		handleSubmit,
 		methods,
-		firstColSchema,
-		secondColSchema
+		careerFairEventFormFirstColSchema,
+		careerFairEventFormSecondColSchema
 	};
 };

@@ -4,7 +4,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {UseFormReturn} from 'react-hook-form';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
-export interface ICareerFairEvent {
+export interface ICareerFairEvent extends IKbListCardItem {
 	_id: string;
 	job_title: string;
 	image: string;
@@ -50,8 +50,12 @@ export interface IUseCareerFairEventsFormReturn {
 	isLoading: boolean;
 	handleSubmit: (args: {formValues: ICareerFairEvent}) => Promise<void>;
 	methods: UseFormReturn<ICareerFairEvent>;
-	firstColSchema: InputSchema[];
-	secondColSchema: InputSchema[];
+	careerFairEventFormFirstColSchema: InputSchema[];
+	careerFairEventFormSecondColSchema: InputSchema[];
+}
+export interface IUseCareerFairEventQr {
+	qrSource: string;
+	handleDownload: () => void;
 }
 
 export interface IUseCareerFairEventShareModal {
@@ -63,8 +67,8 @@ export interface IUseCareerFairEventShareModal {
 
 export interface ICareerFairEventsCard {
 	careerFairEvent: ICareerFairEvent;
-	onShareLinkClick: (event: ICareerFairEvent) => void;
-	onQrCodeClick: (event: ICareerFairEvent) => void;
+	handleShareLinkClick: (event: ICareerFairEvent) => void;
+	handleQrCodeClick: (event: ICareerFairEvent) => void;
 }
 
 export type ICareerFairEventsCardExtraActions = ICareerFairEventsCard;

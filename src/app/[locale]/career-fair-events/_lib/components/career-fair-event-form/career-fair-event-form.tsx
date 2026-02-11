@@ -18,9 +18,10 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const isEditMode = !!careerFairEventData?._id;
 	const t = useTranslations('career_fair_events');
-	const {isLoading, methods, handleSubmit, firstColSchema, secondColSchema} = useCareerFairEventForm({
-		careerFairEventData
-	});
+	const {isLoading, methods, handleSubmit, careerFairEventFormFirstColSchema, careerFairEventFormSecondColSchema} =
+		useCareerFairEventForm({
+			careerFairEventData
+		});
 
 	const onSubmit = async (data: ICareerFairEvent) => {
 		await handleSubmit({formValues: {...data}});
@@ -40,7 +41,7 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 					<Grid>
 						<Grid.Col span={{base: 12, lg: 6, xxl: 4}}>
 							<Flex gap="md" direction="column">
-								{firstColSchema.map((schema) => (
+								{careerFairEventFormFirstColSchema.map((schema) => (
 									<Box key={schema.name}>
 										<KbInputsRenderer inputSchema={schema} />
 									</Box>
@@ -49,7 +50,7 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 						</Grid.Col>
 						<Grid.Col span={{base: 12, lg: 6, xxl: 4}}>
 							<Flex gap="md" direction="column">
-								{secondColSchema.map((schema) => (
+								{careerFairEventFormSecondColSchema.map((schema) => (
 									<Box key={schema.name} h={schema.name === 'image' ? '250px' : 'auto'}>
 										<KbInputsRenderer inputSchema={schema} />
 									</Box>
@@ -58,13 +59,12 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 						</Grid.Col>
 					</Grid>
 				</KbListPrimaryCard>
-
-				<Flex justify="flex-end" mt="md">
-					<KbProtected
-						{...(isEditMode
-							? CAREER_FAIR_EVENTS_PERMISSIONS.canUpdateCareerFairEvents()
-							: CAREER_FAIR_EVENTS_PERMISSIONS.canCreateCareerFairEvents())}
-					>
+				<KbProtected
+					{...(isEditMode
+						? CAREER_FAIR_EVENTS_PERMISSIONS.canUpdateCareerFairEvents()
+						: CAREER_FAIR_EVENTS_PERMISSIONS.canCreateCareerFairEvents())}
+				>
+					<Flex justify="flex-end" mt="md">
 						<KbFormButtonWrapper>
 							<KbButton
 								schema={{
@@ -74,8 +74,8 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 								}}
 							/>
 						</KbFormButtonWrapper>
-					</KbProtected>
-				</Flex>
+					</Flex>
+				</KbProtected>
 			</form>
 		</FormProvider>
 	);

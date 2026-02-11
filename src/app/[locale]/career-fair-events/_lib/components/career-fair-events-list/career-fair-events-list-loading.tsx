@@ -7,19 +7,19 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 const CareerFairEventsListLoading = (): ReactNode => {
 	return (
 		<SimpleGrid cols={{sm: 1, lg: 2}}>
-			{Array.from({length: 5}).map((_, index) => (
+			{Array.from({length: 10}).map((_, index) => (
 				<KbListPrimaryCard key={`career-fair-events-loading-${index}`}>
 					<Flex align="flex-start" gap="sm">
 						<Box w={123}>
 							<Skeleton h={123} radius="md" />
 						</Box>
 						<Flex gap="xs" direction="column" flex={1} miw={0}>
-							<Skeleton h={18} w="45%" radius="sm" />
+							<Skeleton h={13} w="40%" radius="sm" />
 							{Array.from({length: 6}).map((__, detailIndex) => (
 								<Skeleton
 									key={`career-fair-events-detail-${index}-${detailIndex}`}
 									h={13}
-									w={`${80 - detailIndex * 10}%`}
+									w="25%"
 									radius="sm"
 								/>
 							))}

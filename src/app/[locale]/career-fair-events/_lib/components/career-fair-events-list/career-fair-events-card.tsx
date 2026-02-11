@@ -3,7 +3,7 @@ import {IconSchool} from '@tabler/icons-react';
 import {ICareerFairEventsCard} from '@career/_lib/models/career-fair-events.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {ThemeIcon, Box, Flex, Text, Group} from '@mantine/core';
+import {ThemeIcon, Box, Flex, Text, Group, Card} from '@mantine/core';
 import {KbImage, KbTruncatedText} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
@@ -13,8 +13,8 @@ import CareerFairEventsCardExtraActions from './career-fair-events-card-actions'
 
 export const CareerFairEventsCard = ({
 	careerFairEvent,
-	onShareLinkClick,
-	onQrCodeClick
+	handleShareLinkClick,
+	handleQrCodeClick
 }: ICareerFairEventsCard): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 	const {deleted, job_title} = careerFairEvent;
@@ -39,19 +39,13 @@ export const CareerFairEventsCard = ({
 					</Box>
 				)}
 				{!imageSrc && (
-					<Box bdrs={'md'} bd="1px solid misc.8" w={123} h={123} p={8}>
-						<Group
-							justify="center"
-							w={'100%'}
-							h={'100%'}
-							bdrs={'md'}
-							bg="var(--mantine-color-primary-light)"
-						>
-							<ThemeIcon color={'var(--mantine-color-primary-filled)'} size={60} variant="subtle">
+					<Card withBorder={true} w={123} h={123} p={8}>
+						<Group justify="center" w="100%" h="100%" bdrs="md" bg="var(--mantine-color-primary-light)">
+							<ThemeIcon color="var(--mantine-color-primary-filled)" size={60} variant="subtle">
 								<IconSchool stroke={2} size={60} />
 							</ThemeIcon>
 						</Group>
-					</Box>
+					</Card>
 				)}
 				<Flex gap={0} direction="column" flex={1} miw={0}>
 					<KbTruncatedText
@@ -103,9 +97,7 @@ export const CareerFairEventsCard = ({
 							...careerFairEvent,
 							name: careerFairEvent.job_title,
 							canDeleted: !deleted,
-							canRestore: !!deleted,
-							translations: {},
-							type: ''
+							canRestore: !!deleted
 						}}
 						itemTitle={careerFairEvent.job_title}
 						onClickDeleteButton={onClickDeleteButton}
@@ -113,8 +105,8 @@ export const CareerFairEventsCard = ({
 						extraActions={
 							<CareerFairEventsCardExtraActions
 								careerFairEvent={careerFairEvent}
-								onShareLinkClick={onShareLinkClick}
-								onQrCodeClick={onQrCodeClick}
+								handleShareLinkClick={handleShareLinkClick}
+								handleQrCodeClick={handleQrCodeClick}
 							/>
 						}
 					/>

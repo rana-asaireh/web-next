@@ -1,13 +1,16 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
+import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import dayjs from 'dayjs';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
+import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
+import {getLookupOptions} from '@settings/_lib/utils/lookups';
 
 export const CareerFairEventCardSchema = ({
 	t,
@@ -18,13 +21,14 @@ export const CareerFairEventCardSchema = ({
 	careerFairEvent: ICareerFairEvent;
 	locale: string;
 }): {title: string; value: string; withTruncated?: boolean}[] => {
+	const {city, country, address, gender, start_date, end_date} = careerFairEvent || {};
 	const cityName = getFieldTranslation({
-		field: careerFairEvent.city,
+		field: city,
 		locale,
 		translationKey: 'job_post'
 	});
 	const countryName = getFieldTranslation({
-		field: careerFairEvent.country,
+		field: country,
 		locale,
 		translationKey: 'job_post'
 	});
@@ -37,37 +41,38 @@ export const CareerFairEventCardSchema = ({
 		},
 		{
 			title: t('address'),
-			value: careerFairEvent.address,
+			value: address,
 			withTruncated: true
 		},
 		{
 			title: t('gender'),
 			value: getFieldTranslation({
-				field: careerFairEvent.gender,
+				field: gender,
 				locale,
 				translationKey: 'job_post'
 			})
 		},
 		{
 			title: t('start_date'),
-			value: formatDate({locale, dateString: careerFairEvent.start_date})
+			value: formatDate({locale, dateString: start_date})
 		},
 		{
 			title: t('end_date'),
-			value: formatDate({locale, dateString: careerFairEvent.end_date})
+			value: formatDate({locale, dateString: end_date})
 		}
 	];
 };
 
 export const CareerFairEventFormFirstColSchema = ({
 	t,
-	baseDate
+	baseDate,
+	locale
 }: {
 	t: ITranslateFunction;
+	locale: LanguagesAbbreviations;
 	baseDate?: string;
 }): InputSchema[] => {
 	const date = baseDate ?? new Date();
-
 	const todayDate = dayjs(date).toDate();
 	const tomorrowDate = dayjs(date).add(1, 'day').toDate();
 
@@ -76,47 +81,75 @@ export const CareerFairEventFormFirstColSchema = ({
 			name: 'job_title',
 			inputType: INPUT_TYPE.TEXT,
 			label: t('job_title'),
+			placeholder: t('enter'),
 			validations: [{rule: 'required'}]
 		},
 		{
-			inputType: INPUT_TYPE.LOOKUP,
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
 			name: 'country',
 			label: t('country'),
 			placeholder: t('select'),
-			options: [],
-			lookup: {
-				key: LOOKUP_LINKS.COUNTRIES,
-				type: 'job_post'
+			searchable: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: LOOKUP_LINKS.COUNTRIES({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+				})
 			},
-			validations: [{rule: 'required'}],
-			SWRConfig
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+				return getLookupOptions({
+					data,
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					locale
+				});
+			},
+			validations: [{rule: 'required'}]
 		},
 		{
-			inputType: INPUT_TYPE.LOOKUP,
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
 			name: 'city',
 			label: t('city'),
 			placeholder: t('select'),
-			options: [],
-			lookup: {
-				key: LOOKUP_LINKS.CITIES,
-				dependentKey: 'country',
-				dependentPreferredKey: 'country',
-				type: 'job_post'
+			searchable: true,
+			isDebounced: true,
+			dropdownConfig: {
+				affectingFieldKey: 'country',
+				api: LOOKUP_LINKS.CITIES({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+				})
 			},
-			validations: [{rule: 'required'}],
-			SWRConfig
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+				return getLookupOptions({
+					data,
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					locale
+				});
+			},
+			validations: [{rule: 'required'}]
 		},
 		{
-			inputType: INPUT_TYPE.LOOKUP,
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
 			name: 'gender',
 			label: t('gender'),
-			options: [],
-			lookup: {
-				key: LOOKUP_LINKS.GENDERS,
-				type: 'job_post'
+			placeholder: t('select'),
+			searchable: true,
+			isDebounced: true,
+			dropdownConfig: {
+				api: LOOKUP_LINKS.GENDERS({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+				})
 			},
-			validations: [{rule: 'required'}],
-			SWRConfig
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+				return getLookupOptions({
+					data,
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					locale
+				});
+			},
+			validations: [{rule: 'required'}]
 		},
 		{
 			name: 'start_date',

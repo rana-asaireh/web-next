@@ -2,6 +2,7 @@ import {useMemo, useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
 import {ICareerFairEvent, IUseCareerFairEventShareModal} from '@career/_lib/models/career-fair-events.interface';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
+import {isClient} from '@bloovo/web-core/utils';
 
 const useCareerFairEventShareModal = (): IUseCareerFairEventShareModal => {
 	const [selectedEvent, setSelectedEvent] = useState<ICareerFairEvent | null>(null);
@@ -22,7 +23,7 @@ const useCareerFairEventShareModal = (): IUseCareerFairEventShareModal => {
 			return '';
 		}
 
-		const origin = typeof window !== 'undefined' ? window.location.origin : '';
+		const origin = isClient ? window.location.origin : '';
 		const localizedRoute = CAREER_FAIR_EVENTS_ROUTES.REGISTRATION.replace('[id]', selectedEvent._id);
 
 		return `${origin}${localizedRoute}`;

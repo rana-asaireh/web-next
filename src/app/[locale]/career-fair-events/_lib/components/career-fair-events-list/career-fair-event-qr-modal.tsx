@@ -1,13 +1,12 @@
 'use client';
 
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import QRCode from 'qrcode';
 import {IconDownload} from '@tabler/icons-react';
 import {KbButton, KbImage} from '@bloovo/web-core/ui';
-import {showDangerToast} from '@bloovo/web-core/utils';
+import {useQrCode} from '@career/_lib/hooks/career-fair-events-list/use-qr-code';
 
 const CareerFairEventQrModal = ({
 	opened,
@@ -19,43 +18,13 @@ const CareerFairEventQrModal = ({
 	onClose: () => void;
 }): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
-	const [qrSource, setQrSource] = useState<string>('');
-
-	useEffect(() => {
-		if (!qrUrl) {
-			setQrSource('');
-
-			return;
-		}
-
-		QRCode.toDataURL(qrUrl, {width: 400, margin: 2})
-			.then((url: string) => {
-				setQrSource(url);
-			})
-			.catch(() => {
-				showDangerToast({
-					message: t('generate_qr_failed')
-				});
-			});
-	}, [qrUrl]);
-
-	const handleDownload = () => {
-		if (qrSource) {
-			const link = document.createElement('a');
-			link.href = qrSource;
-			link.download = 'career-fair-event-qr.png';
-			document.body.appendChild(link);
-			link.click();
-			document.body.removeChild(link);
-		}
-	};
+	const {qrSource, handleDownload} = useQrCode({qrUrl});
 
 	return (
 		<KbModal
 			opened={opened}
 			setOpened={onClose}
 			onCloseModal={onClose}
-			allowedUserTypes={[]}
 			modalSchema={{
 				title: t('qr_code'),
 				type: 'info',
