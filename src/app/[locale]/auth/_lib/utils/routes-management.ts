@@ -1,7 +1,7 @@
 import {DEFAULT_ROUTES, PROTECTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {excludeLocaleFromPath, getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {excludeLocaleFromPath, getRouteWithLocale, isClient} from '@core-adapter/_lib/utils/general';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
@@ -9,7 +9,6 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
-import {isClient} from '@bloovo/web-core/utils';
 
 export const getDefaultRoute = ({
 	type,

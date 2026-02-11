@@ -64,3 +64,5 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 
 	return `/${locale}${route}`;
 };
+
+export const isClient = typeof window !== 'undefined';
