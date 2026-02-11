@@ -87,7 +87,7 @@ export interface IUseBenefitsAndDeductionsActionsReturn {
 	}: {
 		payload: FieldValues | IKbListCardItem;
 		actionType: ActionType;
-		onSuccess?: () => void;
+		onSuccess?: () => Promise<void>;
 	}) => Promise<void>;
 	successMessageMap: Record<ActionType, (name: string) => string>;
 }

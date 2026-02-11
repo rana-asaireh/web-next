@@ -13,6 +13,8 @@ import {hasDuplicateBenefitNames} from '@settings/_lib/utils/benefits-and-deduct
 import {useBenefitsAndDeductionsActions} from './use-benefits-and-deductions-actions';
 import {BENEFITS_AND_DEDUCTIONS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
 
 export const useBenefitsAndDeductionsForm = ({
 	benefitData
@@ -48,7 +50,13 @@ export const useBenefitsAndDeductionsForm = ({
 		await handleAction({
 			payload: {...payloadData, _id: benefitId},
 			actionType,
-			onSuccess: () => {
+			onSuccess: async () => {
+				if (isUpdateMode) {
+					await revalidateByBaseApiKeys({
+						keysToRevalidate: [BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_BY_ID(benefitId!)],
+						revalidate: true
+					});
+				}
 				redirectToPreviousRoute({
 					defaultRoute: getRouteWithLocale({
 						route: BENEFITS_AND_DEDUCTIONS_ROUTES.LIST

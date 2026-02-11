@@ -28,8 +28,8 @@ export const BenefitsAndDeductionsFormMainInputs = ({
 				{salaryScaleLevels.length > 0 && (
 					<DependentDropdownsLevels
 						dependentDropdownsData={(salaryScaleLevels || []) as IDependentDropdownsItem[]}
-						inputSchemaNamePrefix="salary_scale_units"
-						dataAccessorForInputName="_id"
+						levelsGroupName="salary_scale_units"
+						valueAttribute="_id"
 					/>
 				)}
 			</Stack>

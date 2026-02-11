@@ -31,7 +31,7 @@ export const BenefitsAndDeductionsFormBenefitsSection = ({
 		<Stack gap="sm">
 			<Text fw="bold">{t('add_benefits_list')}</Text>
 			<KbTabs
-				tabsWrapperSchema={{fw: 'normal', bgType: 'normal', bgRadius: true}}
+				tabsWrapperSchema={{fw: 'normal', bgType: 'light', bgRadius: true}}
 				tabSchema={{px: 'md', py: 'lg'}}
 				tabs={tabs}
 				activeTab={DEFAULT_BENEFIT_TAB}

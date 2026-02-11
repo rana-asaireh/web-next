@@ -73,7 +73,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 	}: {
 		payload: FieldValues | IKbListCardItem;
 		actionType: ActionType;
-		onSuccess?: () => void;
+		onSuccess?: () => Promise<void>;
 	}): Promise<void> => {
 		try {
 			resetErrors();
@@ -89,7 +89,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 			});
 
 			if (onSuccess) {
-				onSuccess();
+				await onSuccess();
 			}
 		} catch (e) {
 			setErrors(e as Error);
