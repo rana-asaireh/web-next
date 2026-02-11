@@ -9,6 +9,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
+import {isClient} from '@bloovo/web-core/utils';
 
 export const getDefaultRoute = ({
 	type,
@@ -148,7 +149,13 @@ export const handleRouting = ({
 	router: AppRouterInstance;
 	withLocale?: boolean;
 }): void => {
-	const route = withLocale ? getRouteWithLocale({route: targetUrl}) : targetUrl;
+	// For Angular routes, we need to use window.location.href to ensure a full page reload
+	if (isClient && !withLocale) {
+		window.location.href = targetUrl;
+
+		return;
+	}
+	const route = getRouteWithLocale({route: targetUrl});
 	router.push(route);
 };
 
