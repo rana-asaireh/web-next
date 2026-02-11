@@ -41,7 +41,7 @@ export const SalaryPositionModal = ({
 		}
 
 		return () => {
-			methods.reset();
+			methods.reset({});
 			resetErrors();
 		};
 	}, [selectedSalaryRange, local, methods]);
