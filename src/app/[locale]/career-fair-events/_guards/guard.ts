@@ -10,7 +10,8 @@ export const isAllowedToAccessCareerFairEvents = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	if (!user || !user?.permissions) return false;
+	const {permissions} = user;
+	if (!user || !permissions) return false;
 	const {requiredPermissions = []} = CAREER_FAIR_EVENTS_PERMISSIONS.canViewCareerFairEventsPage({
 		user,
 		websiteSettings
@@ -18,6 +19,6 @@ export const isAllowedToAccessCareerFairEvents = ({
 
 	return hasPermissions({
 		requiredPermissions,
-		userPermissions: user.permissions
+		userPermissions: permissions
 	});
 };

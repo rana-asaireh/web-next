@@ -3,7 +3,7 @@
 import React, {ReactNode} from 'react';
 import {SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import useCareerFairEventsListFetch from '@career/_lib/hooks/career-fair-events-list/use-career-fair-events-list-fetch';
+import useCareerFairEventsList from '@career/_lib/hooks/career-fair-events-list/use-career-fair-events-list';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
 import {CareerFairEventsListHeaderActions} from '@career/_lib/components/career-fair-events-list/career-fair-events-list-header-actions';
 import CareerFairEventsListLoading from '@career/_lib/components/career-fair-events-list/career-fair-events-list-loading';
@@ -16,17 +16,18 @@ import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-lis
 import CareerFairEventQrModal from './career-fair-event-qr-modal';
 
 const CareerFairEventsList = (): ReactNode => {
-	const {careerFairEventsList, isLoading, error} = useCareerFairEventsListFetch();
+	const {careerFairEventsList, isLoading, error} = useCareerFairEventsList();
 	const {onClickCreateButton} = useCareerFairEventActions();
 	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
 	const {opened: isQrModalOpened, qrUrl, openQrModal, closeQrModal} = useCareerFairEventQrModal();
+	const {docs: careerFairEventsDocs, page, totalPages} = careerFairEventsList || {};
 
 	return (
 		<KbPrimaryListLayout
 			isLoading={isLoading}
-			totalDocs={careerFairEventsList?.docs?.length}
-			page={careerFairEventsList?.page}
-			pages={careerFairEventsList?.totalPages}
+			totalDocs={careerFairEventsDocs?.length}
+			page={page}
+			pages={totalPages}
 			searchResetConfig={{
 				keepQueryParams: ['status'],
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL]
@@ -44,8 +45,8 @@ const CareerFairEventsList = (): ReactNode => {
 						<CareerFairEventsCard
 							key={careerFairEvent._id}
 							careerFairEvent={careerFairEvent}
-							onShareLinkClick={openShareModal}
-							onQrCodeClick={openQrModal}
+							handleShareLinkClick={openShareModal}
+							handleQrCodeClick={openQrModal}
 						/>
 					))}
 				</SimpleGrid>

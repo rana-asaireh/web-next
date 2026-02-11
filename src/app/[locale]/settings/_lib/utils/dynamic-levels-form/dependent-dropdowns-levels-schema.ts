@@ -11,11 +11,17 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 export const getLevelsFormSchema = ({
 	t,
 	dependentDropdownsData,
-	previousValues
+	previousValues,
+	locale,
+	levelsGroupName = '',
+	valueAttribute
 }: {
 	t: ITranslateFunction;
 	dependentDropdownsData?: IDependentDropdownsItem[];
 	previousValues?: string[];
+	locale: string;
+	levelsGroupName?: string;
+	valueAttribute: string;
 }): InputSchema[] => {
 	if (!dependentDropdownsData?.length) return [];
 
@@ -23,17 +29,18 @@ export const getLevelsFormSchema = ({
 		// Pass all previous values up to this index for filtering
 		const prevValues = previousValues?.slice(0, index) || [];
 		const filteredUnits = filterUnitsByParent(item.units, prevValues);
+		const accessorValue = item[valueAttribute as keyof IDependentDropdownsItem];
 
 		return {
 			inputType: INPUT_TYPE.DROPDOWN,
-			name: item.name,
+			name: levelsGroupName ? `${levelsGroupName}.${accessorValue}` : accessorValue,
 			label: item.name,
 			placeholder: t('select'),
 			SWRConfig,
 			searchable: true,
 			isDebounced: false,
 			clearable: true,
-			options: () => filteredUnits.map(mapUnitToOption)
+			options: () => filteredUnits.map((unit) => mapUnitToOption({locale, unit}))
 		} as InputSchema;
 	});
 };

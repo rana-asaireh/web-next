@@ -9,8 +9,8 @@ import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fa
 
 const CareerFairEventsCardExtraActions = ({
 	careerFairEvent,
-	onShareLinkClick,
-	onQrCodeClick,
+	handleShareLinkClick,
+	handleQrCodeClick,
 	canViewDetails
 }: ICareerFairEventsCardExtraActions): ReactElement => {
 	const {onClickViewDetailsButton} = useCareerFairEventActions();
@@ -20,12 +20,12 @@ const CareerFairEventsCardExtraActions = ({
 			<KbCardActionButton
 				icon={IconQrcode}
 				color={LAYOUT_COLORS.BLACK}
-				onClick={() => onQrCodeClick?.(careerFairEvent)}
+				onClick={() => handleQrCodeClick?.(careerFairEvent)}
 			/>
 			<KbCardActionButton
 				icon={IconLink}
 				color={LAYOUT_COLORS.BLACK}
-				onClick={() => onShareLinkClick?.(careerFairEvent)}
+				onClick={() => handleShareLinkClick?.(careerFairEvent)}
 			/>
 			<KbProtected
 				isVisible={

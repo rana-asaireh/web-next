@@ -6,7 +6,7 @@ import {
 	IUseCareerFairEventsListFetch
 } from '@career/_lib/models/career-fair-events.interface';
 
-const useCareerFairEventsListFetch = (): IUseCareerFairEventsListFetch => {
+const useCareerFairEventsList = (): IUseCareerFairEventsListFetch => {
 	const searchParams = useSearchParams();
 	const page = searchParams.get('page') ?? '1';
 	const params = new URLSearchParams(searchParams.toString());
@@ -29,4 +29,4 @@ const useCareerFairEventsListFetch = (): IUseCareerFairEventsListFetch => {
 	};
 };
 
-export default useCareerFairEventsListFetch;
+export default useCareerFairEventsList;

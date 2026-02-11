@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {Box, Grid, Text} from '@mantine/core';
+import {Card, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbCopy} from '@bloovo/web-core/ui';
 
@@ -22,7 +22,6 @@ const CareerFairEventShareModal = ({
 			opened={opened}
 			setOpened={onClose}
 			onCloseModal={onClose}
-			allowedUserTypes={[]}
 			modalSchema={{
 				title: t('copy_url'),
 				type: 'info',
@@ -30,16 +29,16 @@ const CareerFairEventShareModal = ({
 			}}
 		>
 			<Grid gutter="md" justify="center">
-				<Box bd="1px solid misc.8" bdrs="md" p="md" my={'md'}>
+				<Card withBorder={true} my="md">
 					<Text size="sm" className="text-wrap">
 						{shareUrl}
 					</Text>
-				</Box>
+				</Card>
 				<KbCopy
 					bdrs="md"
-					colorLabel={'#fff'}
+					colorLabel="white"
 					bg={'var(--mantine-primary-color-filled)'}
-					align={'center'}
+					align="center"
 					label={t('copy_url')}
 					variable={shareUrl}
 				/>

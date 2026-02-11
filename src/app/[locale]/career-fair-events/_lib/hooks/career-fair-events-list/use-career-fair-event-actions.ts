@@ -2,7 +2,7 @@ import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
-import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
+import {ActionType, FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
@@ -50,19 +50,21 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 			router
 		});
 	};
+	const successMessageMap: Partial<Record<ActionType, ({value}: {value: string}) => string>> = {
+		delete: ({value}: {value: string}) => t('delete_value_success', {value}),
+		restore: ({value}: {value: string}) => t('restore_value_success', {value})
+	};
 
 	const onClickDeleteButton = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
 		try {
 			setIsLoading(true);
 			const actions = careerFairEventsActions({id: item._id});
 			await actions[actionType as 'delete' | 'restore']({...item});
-
-			const successMessageKey = actionType === 'restore' ? 'restore_value_success' : 'delete_value_success';
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL]
 			});
 			showSuccessToast({
-				message: t(successMessageKey, {value: item.name})
+				message: successMessageMap[actionType as keyof typeof successMessageMap]!({value: item.name})
 			});
 		} finally {
 			setIsLoading(false);
