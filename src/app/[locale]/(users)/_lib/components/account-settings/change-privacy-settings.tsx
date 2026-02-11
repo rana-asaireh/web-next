@@ -2,27 +2,21 @@
 
 import React from 'react';
 import {Box, Stack, Text, Switch} from '@mantine/core';
+import {useDisclosure} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useChangePrivacySettings} from '@users/_lib/hooks/account-settings/use-change-privacy-settings';
 import {isJobSeeker} from '@users/_lib/utils/user-type';
 import PasswordVerificationModal from '@users/_lib/components/account-settings/password-verification-modal';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
-import {usePasswordVerificationModal} from '@users/_lib/hooks/account-settings/use-password-verification-modal';
 
 export const ChangePrivacySettings = (): React.ReactNode => {
 	const t = useTranslations('job_seeker');
 	const {loading, withdrawConsent, deleteAccount, user} = useChangePrivacySettings();
-	const {
-		opened: withdrawConsentModalOpened,
-		open: openWithdrawConsentModal,
-		close: closeWithdrawConsentModal
-	} = usePasswordVerificationModal();
-	const {
-		opened: deleteAccountModalOpened,
-		open: openDeleteAccountModal,
-		close: closeDeleteAccountModal
-	} = usePasswordVerificationModal();
+	const [withdrawConsentModalOpened, {open: openWithdrawConsentModal, close: closeWithdrawConsentModal}] =
+		useDisclosure(false);
+	const [deleteAccountModalOpened, {open: openDeleteAccountModal, close: closeDeleteAccountModal}] =
+		useDisclosure(false);
 	const isJobseeker = user ? isJobSeeker({userType: user.type}) : false;
 	const isConsentWithdrawn = isJobseeker && user ? (user as IJobseekerUserData).consent_withdrawal_date : undefined;
 	const handleWithdrawConsentToggle = (event: React.ChangeEvent<HTMLInputElement>) => {

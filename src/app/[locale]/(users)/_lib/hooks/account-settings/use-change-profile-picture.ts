@@ -97,9 +97,7 @@ export const useChangeProfilePicture = ({t}: IUseChangeProfilePictureParams): IU
 				updateUserDataInStorage(fileKey);
 				await mutate(CURRENT_USER_APIS.ME);
 				showSuccessToast({
-					title: t('core.successfully_updated'),
-					message: '',
-					t
+					message: t('core.successfully_updated')
 				});
 			} catch (error) {
 				setErrors(error as Errors);
@@ -125,9 +123,7 @@ export const useChangeProfilePicture = ({t}: IUseChangeProfilePictureParams): IU
 				// Refetch user data to update context and header
 				await mutate(CURRENT_USER_APIS.ME);
 				showSuccessToast({
-					title: t('core.successfully_updated'),
-					message: '',
-					t
+					message: t('core.successfully_updated')
 				});
 			} catch (error) {
 				setErrors(error as Errors);

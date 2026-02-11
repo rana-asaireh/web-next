@@ -28,7 +28,7 @@ export const useLoginActivity = ({
 	handleCloseModal: () => void;
 	handleSubmit: () => Promise<void>;
 } => {
-	const {error, setErrors, resetErrors} = useError();
+	const {setErrors, resetErrors} = useError();
 	const {userFullData} = useCurrentUserContext();
 	const params = new URLSearchParams(queryString);
 	const page = parseInt(params.get('page') || '1', 10);
@@ -36,28 +36,22 @@ export const useLoginActivity = ({
 	urlParams.set('page', page.toString());
 	urlParams.set('sort', 'created_at:-1');
 	const url = userFullData?._id ? `/users/${userFullData._id}/user-session?${urlParams.toString()}` : null;
-	const {
-		data,
-		error: fetchError,
-		isLoading
-	} = useKbFetch<ILoginActivityResponse>({
+	const {data, error} = useKbFetch<ILoginActivityResponse>({
 		url: url || '',
 		shouldHitApi: !!url
 	});
-	const sessions = data?.docs || [];
-	const totalPages = data?.totalPages || 0;
-	const currentPage = data?.page || page;
 	const [logoutModalOpened, {open: openLogoutModal, close: closeLogoutModal}] = useDisclosure(false);
 	const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
 	const [isLogoutAll, setIsLogoutAll] = useState(false);
+	const [loading, setLoading] = useState(false);
 
 	const logoutSession = async ({sessionId}: {sessionId: string}): Promise<void> => {
-		if (!userFullData?._id) return;
 		resetErrors();
+		setLoading(true);
 		try {
 			await kbFetch(
 				ACCOUNT_SETTINGS_APIS.LOGOUT_SESSION({
-					userId: userFullData._id,
+					userId: userFullData!._id,
 					sessionId
 				}),
 				{
@@ -69,15 +63,17 @@ export const useLoginActivity = ({
 			});
 		} catch (error) {
 			setErrors(error as Errors);
+		} finally {
+			setLoading(false);
 		}
 	};
 	const logoutAllSessions = async (): Promise<void> => {
-		if (!userFullData?._id) return;
 		resetErrors();
+		setLoading(true);
 		try {
 			await kbFetch(
 				ACCOUNT_SETTINGS_APIS.LOGOUT_ALL_SESSIONS({
-					userId: userFullData._id
+					userId: userFullData!._id
 				}),
 				{
 					method: 'PUT'
@@ -88,6 +84,8 @@ export const useLoginActivity = ({
 			});
 		} catch (error) {
 			setErrors(error as Errors);
+		} finally {
+			setLoading(false);
 		}
 	};
 
@@ -116,11 +114,11 @@ export const useLoginActivity = ({
 	};
 
 	return {
-		loading: isLoading,
-		error: error || fetchError,
-		sessions,
-		totalPages,
-		currentPage,
+		loading,
+		error,
+		sessions: data?.docs || [],
+		totalPages: data?.totalPages || 0,
+		currentPage: data?.page || page,
 		logoutModalOpened,
 		isLogoutAll,
 		handleLogout,

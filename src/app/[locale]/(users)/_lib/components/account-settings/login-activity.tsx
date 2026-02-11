@@ -37,7 +37,7 @@ const LoginActivity = (): React.ReactElement => {
 				pages={totalPages}
 				isLoading={loading}
 				totalDocs={sessions.length}
-				contentLoading={<LoginActivityListLoading numberOfItems={5} />}
+				contentLoading={<LoginActivityListLoading />}
 				queryString={queryString}
 			>
 				<Stack>

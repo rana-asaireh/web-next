@@ -44,9 +44,7 @@ export const useChangePasswordForm = ({
 							}
 						});
 						showSuccessToast({
-							title: t('job_seeker.password_changed_successfully'),
-							message: '',
-							t
+							message: t('job_seeker.password_changed_successfully')
 						});
 						methods.reset();
 						resolve();
