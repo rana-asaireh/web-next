@@ -879,6 +879,17 @@
             "name": "Granted Users"
           }
         }
+		},
+		{
+			"key": "org_structure_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات هيكل المنظمة"
+				},
+				"EN": {
+					"name": "Org Structure Settings"
+				}
+			}
       },
       {
         "key": "salary_scale_structure",

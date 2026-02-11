@@ -118,7 +118,9 @@ export const LOOKUP_LINKS = {
 	REJECTION_REASONS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/rejection-reasons?type=${lookupType}`,
 	NOTICE_PERIODS: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
-		`${BASE_LOOKUPS_API_LINK}/notice-periods?type=${lookupType}`
+		`${BASE_LOOKUPS_API_LINK}/notice-periods?type=${lookupType}`,
+	REFERRAL_RELATIONSHIP: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/referral-relationship?type=${lookupType}`
 };
 
 export const SETTINGS_LOOKUPS_API_LINKS = {
@@ -259,7 +261,6 @@ export const SALARY_SCALE_API_LINKS = {
 	BULK_SALARY_SCALE_TEMPLATE_FILE: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
 	IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE: '/salary-scale-units/bulk-salary-scale-import'
 };
-
 export const OFFER_API_LINKS = {
 	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
@@ -303,4 +304,12 @@ export const SURVEY_BUILDER_API_LINKS = {
 	GET_ALL_THEMES: '/survey-theme',
 	GET_ACTIVE_THEME: '/survey-theme/active',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/survey-theme/${themeId}`
+};
+
+export const ORG_STRUCTURE_API_LINKS = {
+	GET_ORG_STRUCTURE: '/org-structures',
+	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
+		`/org-structures/${id}?_restore=${restore}`,
+	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
+	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
 };

@@ -72,6 +72,14 @@ export const buttonVariables: IVars = {
 
 // represents action icon button variables.
 export const actionIconVariables: IVars = {
+	[BREAK_POINTS.XS]: (): IItemVars => {
+		return {
+			root: {
+				'--ai-size': '1.7rem',
+				'--ai-radius': radiusValues[BREAK_POINTS.XS]
+			}
+		};
+	},
 	[BREAK_POINTS.SM]: (): IItemVars => {
 		return {
 			root: {
