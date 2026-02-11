@@ -37,6 +37,20 @@
     "restore_value_success": "تمت استعادة {value} بنجاح",
     "cancel": "إلغاء",
     "submit": "تأكيد",
-    "career_fair_Event_details": "تفاصيل معرض الوظائف"
+    "career_fair_Event_details": "تفاصيل معرض الوظائف",
+    "applied_candidates_using_the_career_fair":"المرشحين المتقدمين عن طريق معرض الوظائف",
+    "email": "البريد الإلكتروني",
+    "nationality": "الجنسية",
+    "mobile_number": "رقم الهاتف المحمول",
+    "experience_level": "مستوى الخبرة",
+    "field_of_study": "مجال الدراسة",
+    "registered_date":"تاريخ التسجيل",
+    "not_available":"غير متاح",
+    "completed": "مكتمل",
+    "not_completed": "غير مكتمل",
+    "download_career_fair_report": "تحميل تقرير معرض الوظائف",
+    "name": "الاسم",
+    "registration_date_to": "تاريخ التسجيل إلى",
+    "registration_date_from": "تاريخ التسجيل من"
   }
 }

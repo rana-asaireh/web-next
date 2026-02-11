@@ -1,3 +1,5 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ICareerFairEvent, ICareerFairInfoItem} from '@career/_lib/models/career-fair-events.interface';
 import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
@@ -20,7 +22,7 @@ export const CareerFairEventCardSchema = ({
 	t: ITranslateFunction;
 	careerFairEvent: ICareerFairEvent;
 	locale: string;
-}): {title: string; value: string; withTruncated?: boolean}[] => {
+}): ICareerFairInfoItem[] => {
 	const {city, country, address, gender, start_date, end_date} = careerFairEvent || {};
 	const cityName = getFieldTranslation({
 		field: city,

@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Stack, Text} from '@mantine/core';
+import {Stack} from '@mantine/core';
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
@@ -10,34 +10,56 @@ import CareerFairEventShareModal from '@career/_lib/components/career-fair-event
 import CareerFairEventQrModal from '@career/_lib/components/career-fair-events-list/career-fair-event-qr-modal';
 import useCareerFairEventShareModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-share-modal';
 import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-qr-modal';
-import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
-import {KbNoResultWrapper} from '@bloovo/web-core/ui';
+import useCandidateSearchFetch from '@search/_lib/hooks/use-candidate-fetch';
+import CareerFairAppliedCandidates from '@career/_lib/components/career-fair-event-details/career-fair-applied-candidates';
+import {useCareerFairEventDetails} from '@career/_lib/hooks/career-fair-event-details/use-career-fair-event-details';
+import {useScreen} from '@bloovo/web-core/hooks';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_events');
 	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
 	const {opened: isQrModalOpened, qrUrl, openQrModal, closeQrModal} = useCareerFairEventQrModal();
+	const careerFairEventId = careerFairEventData?._id || '';
+	const {candidateListData} = useCandidateSearchFetch({
+		additionalParams: {
+			career_fair_event: careerFairEventId
+		}
+	});
+	const {isDownloadCareerFairReportLoading, handleDownloadCareerFairReport} = useCareerFairEventDetails({
+		careerFairEventId,
+		jobTitle: careerFairEventData?.job_title || ''
+	});
+	const {isMediumScreen} = useScreen();
 
 	return (
-		<Stack gap={0}>
-			<Flex w="100%" justify="space-between" align="center" mb={{base: 'sm', sm: 'md'}}>
-				<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>
-					{t('career_fair_Event_details')}
-				</Text>
-				<KbBack route={CAREER_FAIR_EVENTS_ROUTES.LIST} withLocale={true} />
-			</Flex>
+		<>
+			<KbBackWithTitle title={t('career_fair_Event_details')} withBack route={CAREER_FAIR_EVENTS_ROUTES.LIST}>
+				<KbButton
+					schema={{
+						label: t('download_career_fair_report'),
+						size: isMediumScreen ? 'sm' : 'md',
+						fullWidth: false,
+						isDownloadCareerFairReportLoading
+					}}
+					onClick={handleDownloadCareerFairReport}
+				/>
+			</KbBackWithTitle>
 			{!careerFairEventData ? (
 				<KbNoResultWrapper />
 			) : (
 				<>
-					<CareerFairEventsCard
-						key={careerFairEventData._id}
-						showDeleteButton={false}
-						canViewDetails={false}
-						careerFairEvent={careerFairEventData}
-						handleShareLinkClick={openShareModal}
-						handleQrCodeClick={openQrModal}
-					/>
+					<Stack>
+						<CareerFairEventsCard
+							key={careerFairEventData._id}
+							showDeleteButton={!candidateListData?.docs?.length}
+							canViewDetails={false}
+							careerFairEvent={careerFairEventData}
+							handleShareLinkClick={openShareModal}
+							handleQrCodeClick={openQrModal}
+						/>
+						<CareerFairAppliedCandidates careerFairEventData={careerFairEventData} />
+					</Stack>
 					<CareerFairEventShareModal
 						opened={isShareModalOpened}
 						shareUrl={shareUrl}
@@ -46,7 +68,7 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 					<CareerFairEventQrModal opened={isQrModalOpened} qrUrl={qrUrl} onClose={closeQrModal} />
 				</>
 			)}
-		</Stack>
+		</>
 	);
 };
 

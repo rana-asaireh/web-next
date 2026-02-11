@@ -81,3 +81,20 @@ export interface IUseCareerFairEventQrModal {
 	openQrModal: (event: ICareerFairEvent) => void;
 	closeQrModal: () => void;
 }
+
+export interface ICareerFairInfoItem {
+	title: string;
+	value: string;
+	withTruncated?: boolean;
+}
+export interface IUseCareerFairEventDetails {
+	handleDownloadCareerFairReport: () => void;
+	isDownloadCareerFairReportLoading: boolean;
+}
+
+export interface IUseCareerFairEventCandidateItem {
+	fullName: string;
+	imageSrc: string | undefined;
+	careerFaiAppliedCandidateSchema: ICareerFairInfoItem[];
+	viewCandidateProfile: () => void;
+}

@@ -37,6 +37,20 @@
     "delete_value_success": "{value} deleted successfully",
     "cancel": "Cancel",
     "submit":"Submit",
-    "career_fair_Event_details": "Career Fair Event Details"
+    "career_fair_Event_details": "Career Fair Event Details",
+    "applied_candidates_using_the_career_fair":"Applied Candidates Using The Career Fair",
+    "email": "Email",
+    "nationality": "Nationality",
+    "mobile_number": "Mobile Number",
+    "experience_level": "Experience Level",
+    "field_of_study": "Field Of Study",
+    "registered_date":"Registered Date",
+    "not_available":"N/A",
+    "completed": "Completed",
+    "not_completed": "Not Completed",
+    "download_career_fair_report": "Download Career Fair Report",
+    "name": "name",
+    "registration_date_to": "Registration Date To",
+    "registration_date_from": "Registration Date From"
   }
 }
