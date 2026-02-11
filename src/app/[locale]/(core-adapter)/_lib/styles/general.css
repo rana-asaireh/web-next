@@ -66,10 +66,6 @@
 	background-color: color-mix(in srgb, var(--mantine-color-primary-6), transparent 95%) !important;
 }
 
-.bg-primary {
-	background-color: var(--mantine-color-primary-1) !important;
-}
-
 @media print {
 	.hide-on-print {
 		display: none !important;
