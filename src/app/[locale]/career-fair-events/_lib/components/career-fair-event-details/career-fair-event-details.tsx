@@ -35,8 +35,8 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 						showDeleteButton={false}
 						canViewDetails={false}
 						careerFairEvent={careerFairEventData}
-						onShareLinkClick={openShareModal}
-						onQrCodeClick={openQrModal}
+						handleShareLinkClick={openShareModal}
+						handleQrCodeClick={openQrModal}
 					/>
 					<CareerFairEventShareModal
 						opened={isShareModalOpened}
