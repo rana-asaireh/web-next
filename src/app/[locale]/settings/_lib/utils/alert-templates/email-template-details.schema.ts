@@ -157,11 +157,11 @@ export const getAutomatedEmailToggleSchema = ({t}: {t: ITranslateFunction}): Inp
 	};
 };
 
-export const getDelayEnabledToggleSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getDelayEnabledToggleSchema = (): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.SWITCH,
 		name: 'delay_enabled',
-		label: t('is_delay'),
+		label: '',
 		size: 'sm'
 	};
 };

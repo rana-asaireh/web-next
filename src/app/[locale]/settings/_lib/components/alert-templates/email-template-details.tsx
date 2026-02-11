@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Divider, Flex, Group, SimpleGrid, Stack, Title} from '@mantine/core';
+import {Box, Divider, Flex, Group, InputLabel, SimpleGrid, Stack, Title} from '@mantine/core';
 import {ReactNode} from 'react';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
@@ -78,7 +78,7 @@ const EmailTemplateDetails = ({
 					{isCustomTemplate && <Divider />}
 					<Flex justify="space-between" align="center" px="md">
 						<Title order={5}>{t('template_editor')}</Title>
-						<KbInputsRenderer inputSchema={enabledSchema} />
+						<KbInputsRenderer inputSchema={enabledSchema} key={enabledSchema.name} />
 					</Flex>
 					<Box bg="var(--mantine-color-primary-1)" p="md">
 						<KbTabs
@@ -90,11 +90,14 @@ const EmailTemplateDetails = ({
 					{isDelayShown && (
 						<>
 							<Box px="md">
-								<Group gap="lg" align="center">
-									<KbInputsRenderer inputSchema={delayEnabledToggleSchema} />
+								<Group gap="lg" align="flex-start">
+									<Stack justify="center" gap="sm">
+										<InputLabel>{t('is_delay')}</InputLabel>
+										<KbInputsRenderer inputSchema={delayEnabledToggleSchema} />
+									</Stack>
 									{delayEnabled && (
 										<Box w="180px">
-											<KbInputsRenderer inputSchema={delaySchema} />
+											<KbInputsRenderer inputSchema={{...delaySchema, size: 'md'}} />
 										</Box>
 									)}
 								</Group>

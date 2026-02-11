@@ -79,7 +79,7 @@ export const useEmailTemplateForm = ({
 	});
 	const enabledSchema = getEmailTemplateEnabledSchema({alertType});
 	const customTemplateSchema = getCustomTemplateSchema({t, locale});
-	const delayEnabledToggleSchema = getDelayEnabledToggleSchema({t});
+	const delayEnabledToggleSchema = getDelayEnabledToggleSchema();
 	const delaySchema = getDelaySchema({t});
 	const automatedEmailToggleSchema = getAutomatedEmailToggleSchema({t});
 	const emailTimingSchema = getEmailTimingSchema({t});
@@ -116,6 +116,7 @@ export const useEmailTemplateForm = ({
 	// Reset form when template changes or when creating new template
 	useEffect(() => {
 		methods.reset({...getFormData()});
+		setIsPreviewOpen(false);
 	}, [selectedTemplate, isAddTemplateMode, languages]);
 
 	const successMessages: Record<string, string> = {

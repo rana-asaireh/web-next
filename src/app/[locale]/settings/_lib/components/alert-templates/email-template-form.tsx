@@ -41,8 +41,8 @@ const EmailTemplateForm = ({
 				<Flex justify="center" mt="md">
 					<KbLogo />
 				</Flex>
-				{subjectSchema && <KbInputsRenderer inputSchema={subjectSchema} />}
-				<KbInputsRenderer inputSchema={contentSchema} />
+				{subjectSchema && <KbInputsRenderer inputSchema={subjectSchema} key={subjectSchema.name} />}
+				<KbInputsRenderer inputSchema={contentSchema} key={contentSchema.name} />
 				{error?.message && (
 					<KbBlockquoteMessage>
 						<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>

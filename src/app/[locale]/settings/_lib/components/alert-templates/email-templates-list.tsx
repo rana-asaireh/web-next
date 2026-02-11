@@ -16,7 +16,7 @@ const EmailTemplatesList = ({
 }): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {emailTemplates, isLoadingEmailTemplates} = useAlertTemplates();
-	const allTemplates = [...Object.entries(emailTemplates || {})];
+	const allTemplates = Object.entries(emailTemplates || {}).sort();
 
 	return isLoadingEmailTemplates ? (
 		<EmailTemplatesListSkeleton />

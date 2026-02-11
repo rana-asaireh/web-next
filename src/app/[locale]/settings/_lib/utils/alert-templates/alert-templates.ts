@@ -192,7 +192,7 @@ export const buildEmailTemplatePayload = ({
 	alertType: string;
 	isAddTemplateMode: boolean;
 }): Partial<IEmailTemplate> => {
-	const isNotification = alertType === 'NOTIFICATIONS_TEMPLATES';
+	const isNotification = alertType === 'notifications-templates';
 	const langKey = selectedLanguage as keyof Pick<IEmailTemplateFormData, 'EN' | 'AR'>;
 	const {content, subject, notification_content, notification_title} = formData[langKey] || {};
 	const {name, action, email_enabled, notification_enabled, delay_enabled, delay, schedule_email_enabled} = formData;
