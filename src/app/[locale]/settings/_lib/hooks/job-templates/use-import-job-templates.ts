@@ -22,7 +22,7 @@ export const useImportJobTemplates = ({
 	isImporting: boolean;
 	setValidationErrorsMessage: React.Dispatch<React.SetStateAction<string>>;
 	isUploading: boolean;
-	onFileUploadStart: ({key}: {key: string}) => void;
+	handleOnFileUploadStart: ({key}: {key: string}) => void;
 	onFileUploadEnd: ({key}: {key: string}) => void;
 	methods: ReturnType<typeof useZodForm<IJobTemplatesDownload>>;
 	inputSchema: InputSchema[];
@@ -39,6 +39,7 @@ export const useImportJobTemplates = ({
 	const onFileUpload = async (values: IJobTemplatesDownload) => {
 		setIsImporting(async () => {
 			try {
+				setValidationErrorsMessage('');
 				const {import_file} = values || {};
 				const payload = await parseJobTemplateExcelFile(import_file);
 				await kbFetch(JOB_TEMPLATES_APIS.UPLOAD_JOB_TEMPLATE, {
@@ -66,6 +67,10 @@ export const useImportJobTemplates = ({
 			}
 		});
 	};
+	const handleOnFileUploadStart = ({key}: {key: string}) => {
+		setValidationErrorsMessage('');
+		onFileUploadStart({key});
+	};
 
 	return {
 		onFileUpload,
@@ -73,7 +78,7 @@ export const useImportJobTemplates = ({
 		isImporting,
 		setValidationErrorsMessage,
 		isUploading,
-		onFileUploadStart,
+		handleOnFileUploadStart,
 		onFileUploadEnd,
 		methods,
 		inputSchema

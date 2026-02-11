@@ -23,7 +23,7 @@ export const JobTemplatesImportModal = ({
 		validationErrorsMessage,
 		onFileUpload,
 		isUploading,
-		onFileUploadStart,
+		handleOnFileUploadStart,
 		onFileUploadEnd,
 		inputSchema,
 		methods
@@ -56,7 +56,7 @@ export const JobTemplatesImportModal = ({
 						<KbInputsRenderer
 							key={schema.name}
 							inputSchema={schema}
-							onFileUploadStart={onFileUploadStart}
+							onFileUploadStart={handleOnFileUploadStart}
 							onFileUploadEnd={onFileUploadEnd}
 						/>
 					))}
