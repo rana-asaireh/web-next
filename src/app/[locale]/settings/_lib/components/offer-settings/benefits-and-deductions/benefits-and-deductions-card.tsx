@@ -14,13 +14,11 @@ import {BenefitsAndDeductionsCardLevelsSection} from '@settings/_lib/components/
 import {BenefitsAndDeductionsCardTabsSection} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-card-tabs-section';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useBenefitsAndDeductionsCard} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-card';
+import {useBenefitsAndDeductionsActions} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-actions';
 
-export const BenefitsAndDeductionsCard = ({
-	benefitItem,
-	onClickEditButton,
-	onClickDeleteButton
-}: IBenefitsAndDeductionsCardProps): React.ReactElement => {
+export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsCardProps): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
+	const {handleNavigateToEdit, handleDeleteOrRestore} = useBenefitsAndDeductionsActions();
 	const {name, salary_scale_units, benefits, deleted} = benefitItem;
 	const {location, nationalities} = useBenefitsAndDeductionsCard({benefitItem});
 	const salaryScaleUnits = salary_scale_units as IBenefitItemSalaryScaleUnit[];
@@ -57,10 +55,9 @@ export const BenefitsAndDeductionsCard = ({
 								canDeleted: !deleted,
 								canRestore: deleted
 							}}
-							itemTitle={name}
 							t={t}
-							onClickDeleteButton={onClickDeleteButton}
-							onClickEditButton={onClickEditButton}
+							onClickDeleteButton={handleDeleteOrRestore}
+							onClickEditButton={handleNavigateToEdit}
 						/>
 					</Flex>
 				</Flex>

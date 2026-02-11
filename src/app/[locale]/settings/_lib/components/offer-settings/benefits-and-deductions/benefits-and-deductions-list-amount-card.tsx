@@ -5,8 +5,8 @@ import {Paper, Stack, Text} from '@mantine/core';
 import {useLocale} from 'next-intl';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IBenefitsAndDeductionsTabBenefitCardProps} from '@settings/_lib/models/benefits-and-deductions.interface';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import BenefitsAndDeductionsCardSubTitle from './benefits-and-deductions-card-sub-title';
 
 export const BenefitsAndDeductionsListAmountCard = ({
 	benefit
@@ -19,15 +19,9 @@ export const BenefitsAndDeductionsListAmountCard = ({
 		locale == 'ar'
 			? getFieldTranslation({
 					field: default_currency,
-					locale,
-					translationKey: 'name'
+					locale
 				})
 			: default_currency?.abbreviation;
-	const benefitName = getFieldTranslation({
-		field: benefit,
-		locale,
-		translationKey: 'name'
-	});
 
 	return (
 		<Paper withBorder radius="md" p="md">
@@ -35,9 +29,7 @@ export const BenefitsAndDeductionsListAmountCard = ({
 				<Text fz="sm" fw="bold">
 					{defaultCurrency} {details.amount}
 				</Text>
-				<Text fz="sm" c={LAYOUT_COLORS.HEADING} tt="capitalize">
-					{benefitName}
-				</Text>
+				<BenefitsAndDeductionsCardSubTitle benefit={benefit} />
 			</Stack>
 		</Paper>
 	);

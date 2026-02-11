@@ -45,17 +45,17 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 		};
 	};
 
-	const handleNavigateToCreate = (): void => {
-		handleRouting({
-			targetUrl: BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
-			router
-		});
-	};
-
 	const handleNavigateToEdit = ({item}: {item: IKbListCardItem}): void => {
 		handleRouting({
 			targetUrl: BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE.replace('[id]', item._id),
 			router
+		});
+	};
+
+	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
+		await onSubmit({
+			payload: item,
+			actionType: actionType as ActionType
 		});
 	};
 
@@ -98,8 +98,8 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 
 	return {
 		benefitsAndDeductionsActions,
-		handleNavigateToCreate,
 		handleNavigateToEdit,
+		handleDeleteOrRestore,
 		onSubmit,
 		successMessageMap
 	};
