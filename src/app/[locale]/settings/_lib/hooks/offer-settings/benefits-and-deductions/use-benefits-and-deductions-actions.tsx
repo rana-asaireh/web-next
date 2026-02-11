@@ -44,13 +44,6 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 		};
 	};
 
-	const handleNavigateToCreate = (): void => {
-		handleRouting({
-			targetUrl: BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
-			router
-		});
-	};
-
 	const handleNavigateToEdit = ({item}: {item: IKbListCardItem}): void => {
 		handleRouting({
 			targetUrl: BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE.replace('[id]', item._id),
@@ -87,7 +80,6 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 
 	return {
 		benefitsAndDeductionsActions,
-		handleNavigateToCreate,
 		handleNavigateToEdit,
 		handleDeleteOrRestore,
 		isActionLoading

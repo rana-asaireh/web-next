@@ -11,11 +11,11 @@ import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/se
  */
 export const isAllowedToAccessBenefitsAndDeductionsList = ({user}: {user: IUserData}): boolean => {
 	if (!user || !user?.permissions) return false;
-	const {permissions} = user;
+	const {permissions: userPermissions} = user;
 
 	return hasPermissions({
 		requiredPermissions:
-			BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsList().requiredPermissions ?? [],
-		userPermissions: permissions
+			BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsPage().requiredPermissions ?? [],
+		userPermissions
 	});
 };

@@ -11,7 +11,6 @@ import {
 	DEFAULT_BENEFIT_TAB
 } from '@settings/_lib/constants/benefits-and-deductions.constant';
 import {IBenefitsCategorized} from '@settings/_lib/models/benefits-and-deductions.interface';
-import BenefitsAndDeductionsTabsWrapper from './benefits-and-deductions-tabs-wrapper';
 import {BenefitsAndDeductionsListTab} from './benefits-and-deductions-list-tab';
 
 /**
@@ -46,9 +45,7 @@ export const BenefitsAndDeductionsCardTabsSection = ({
 	return (
 		<Stack gap="sm">
 			<Text fw={500}>{t('benefits_and_deductions')}</Text>
-			<BenefitsAndDeductionsTabsWrapper>
-				<KbTabs tabSchema={{p: 'md', fw: 'normal'}} tabs={tabs} activeTab={DEFAULT_BENEFIT_TAB} />
-			</BenefitsAndDeductionsTabsWrapper>
+			<KbTabs tabSchema={{p: 'md', fw: 'normal'}} tabs={tabs} activeTab={DEFAULT_BENEFIT_TAB} />
 		</Stack>
 	);
 };

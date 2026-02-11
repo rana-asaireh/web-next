@@ -9,13 +9,19 @@ import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/se
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
 import {IconPlus} from '@tabler/icons-react';
+import {BENEFITS_AND_DEDUCTIONS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
+import {useRouter} from 'next/navigation';
 
-export const BenefitsAndDeductionsHeader = ({
-	onClickCreateButton
-}: {
-	onClickCreateButton: () => void;
-}): React.ReactElement => {
+export const BenefitsAndDeductionsHeader = (): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
+	const router = useRouter();
+	const handleNavigateToCreate = (): void => {
+		handleRouting({
+			targetUrl: BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
+			router
+		});
+	};
 
 	return (
 		<Flex
@@ -32,7 +38,7 @@ export const BenefitsAndDeductionsHeader = ({
 					md: 166
 				}}
 			>
-				<DropdownStatusSearch revalidateApiKey={BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL} name="status" />
+				<DropdownStatusSearch revalidateApiKey={BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL} />
 			</Box>
 			<KbProtected {...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductions()}>
 				<Box
@@ -48,7 +54,7 @@ export const BenefitsAndDeductionsHeader = ({
 							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg'
 						}}
-						onClick={onClickCreateButton}
+						onClick={handleNavigateToCreate}
 					/>
 				</Box>
 			</KbProtected>

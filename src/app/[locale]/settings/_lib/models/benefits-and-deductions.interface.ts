@@ -10,12 +10,9 @@ export interface IBenefitDetails {
 	formula: string | null;
 }
 
-export interface ISubBenefit {
-	_id: string;
-	name: string;
+export interface ISubBenefit extends IKbListCardItem {
 	value?: number;
 	percentage: number;
-	translations: ITranslations;
 }
 
 export interface IBenefit {
@@ -38,11 +35,8 @@ export interface ISalaryScaleUnitLevel {
 	order?: number;
 }
 
-export interface IBenefitItemSalaryScaleUnit {
-	_id?: string;
-	name: string;
+export interface IBenefitItemSalaryScaleUnit extends IKbListCardItem {
 	level: ISalaryScaleUnitLevel;
-	translations?: ITranslations;
 }
 
 export interface IBenefitsCategorized {
@@ -53,8 +47,6 @@ export interface IBenefitsCategorized {
 }
 
 export interface IBenefitItem extends IKbListCardItem {
-	_id: string;
-	name: string;
 	deleted: boolean;
 	country?: IBaseLookup;
 	city?: IBaseLookup;
@@ -77,7 +69,6 @@ export interface IUseBenefitsAndDeductionsListReturn {
 
 export interface IUseBenefitsAndDeductionsActionsReturn {
 	benefitsAndDeductionsActions: ({id}: {id?: string}) => FormActionHandlers;
-	handleNavigateToCreate: () => void;
 	handleNavigateToEdit: ({item}: {item: IKbListCardItem}) => void;
 	handleDeleteOrRestore: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
 	isActionLoading: boolean;
@@ -85,8 +76,6 @@ export interface IUseBenefitsAndDeductionsActionsReturn {
 
 export interface IBenefitsAndDeductionsCardProps {
 	benefitItem: IBenefitItem;
-	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
-	onClickDeleteButton: ({actionType, item}: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 }
 
 export interface IBenefitsAndDeductionsTabBenefitCardProps {
