@@ -7,7 +7,7 @@ import {Divider, Flex, Group, ScrollArea, SimpleGrid, Text, Typography} from '@m
 import {KbButton, KbCopy, KbError, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useOfferLetterForm} from '@settings/_lib/hooks/offer-settings/offer-letter/use-offer-letter-form';
 import {
@@ -22,7 +22,6 @@ import {useDisclosure} from '@mantine/hooks';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {OFFER_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import DependentDropdownsLevels from '@settings/_lib/components/dynamic-levels-form/dependent-dropdowns-levels/dependent-dropdowns-levels';
-import {getLevelsFormSchema} from '@settings/_lib/utils/dynamic-levels-form/dependent-dropdowns-levels-schema';
 
 export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	const {
@@ -39,11 +38,9 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 	} = useOfferLetterForm({id});
 
 	const t = useTranslations('offer_letter');
-	const locale = useLocale();
-	const mainSchema = getOfferLetterFormSchema({t});
-	const levelSchemas = getLevelsFormSchema({t, dependentDropdownsData: salaryScaleData, previousValues: [], locale});
-	const inputSchema = [...mainSchema, ...levelSchemas];
-
+	const inputSchema = getOfferLetterFormSchema({t});
+	const letterName = inputSchema[0];
+	const letterContent = inputSchema[1];
 	const methods = useZodForm<IOfferLetterFormValues>({
 		inputSchema,
 		validateDependencyFields: true
@@ -78,7 +75,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<SimpleGrid spacing="sm" verticalSpacing="lg">
-							<KbInputsRenderer inputSchema={mainSchema[0]} />
+							<KbInputsRenderer inputSchema={letterName} />
 							<Flex gap="md" direction="column">
 								<Typography>{t('list_of_variables')}</Typography>
 								<ScrollArea h="150px" type="auto" dir="horizontal" scrollbarSize="7px">
@@ -105,7 +102,7 @@ export const OfferLetterForm = ({id}: {id?: string}): React.ReactElement => {
 									<DependentDropdownsLevels dependentDropdownsData={salaryScaleData} />
 								</SimpleGrid>
 							)}
-							<KbInputsRenderer inputSchema={mainSchema[1]} />
+							<KbInputsRenderer inputSchema={letterContent} />
 						</SimpleGrid>
 						<Group justify="flex-end" mt="md">
 							<KbButton schema={getBackButtonSchema({t})} onClick={goBack} />
