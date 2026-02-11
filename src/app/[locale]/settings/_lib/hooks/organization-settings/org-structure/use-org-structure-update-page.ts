@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import {useParams, useRouter} from 'next/navigation';
+import {useParams, useRouter, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {useOrgUnitActions} from './use-org-unit-actions';
 import {
@@ -18,7 +18,10 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 	const {id} = useParams();
 	const orgId = id as string;
 	const router = useRouter();
-
+	const searchParams = useSearchParams();
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.set('page', '1');
+	const queryString = params.toString();
 	const [modalOpened, setModalOpened] = useState(false);
 	const [extraApproversModalOpened, setExtraApproversModalOpened] = useState(false);
 	const [selectedUnit, setSelectedUnit] = useState<IOrgUnit | null>(null);
@@ -29,7 +32,7 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(orgId)
 	});
 	const {data, isLoading: isUnitsLoading} = useKbFetch<IOrgUnitResponse>({
-		url: `${ORG_STRUCTURE_API_LINKS.GET_UNITS_BY_LEVEL(activeLevelId)}`,
+		url: `${ORG_STRUCTURE_API_LINKS.GET_UNITS_BY_LEVEL(activeLevelId)}?${queryString}`,
 		shouldHitApi: !!activeLevelId
 	});
 	const units = data?.docs || [];
@@ -100,6 +103,10 @@ const useOrgStructureUpdatePage = (): IUseOrgStructureUpdatePageReturn => {
 		orgId,
 		organization,
 		units,
+		unitsPages: data?.totalPages || 1,
+		unitsPage: data?.page || 1,
+		unitsTotalDocs: data?.totalDocs || 0,
+		queryString,
 		isOrgLoading,
 		isUnitsLoading,
 		isActionLoading,

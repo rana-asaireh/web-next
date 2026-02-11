@@ -97,26 +97,30 @@ const OrgStructureForm = (): ReactNode => {
 								<OrgStructureLevelsList fields={fields} key={`levels-${activeTab}`} />
 							)}
 
-							<KbProtected
-								requiredPermissions={
-									isEditMode
-										? SETTINGS_ORGANIZATIONS_PERMISSIONS.canUpdateOrganization().requiredPermissions
-										: SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization().requiredPermissions
-								}
-							>
-								<Flex justify="flex-end" p="md">
-									<KbFormButtonWrapper>
-										<KbButton
-											schema={{
-												type: 'submit',
-												label: isEditMode ? t('update') : t('create'),
-												loading: isLoading,
-												disabled: isLoading || isUploading
-											}}
-										/>
-									</KbFormButtonWrapper>
-								</Flex>
-							</KbProtected>
+							{isDefaultLang && (
+								<KbProtected
+									requiredPermissions={
+										isEditMode
+											? SETTINGS_ORGANIZATIONS_PERMISSIONS.canUpdateOrganization()
+													.requiredPermissions
+											: SETTINGS_ORGANIZATIONS_PERMISSIONS.canCreateOrganization()
+													.requiredPermissions
+									}
+								>
+									<Flex justify="flex-end" p="md">
+										<KbFormButtonWrapper>
+											<KbButton
+												schema={{
+													type: 'submit',
+													label: isEditMode ? t('update') : t('create'),
+													loading: isLoading,
+													disabled: isLoading || isUploading
+												}}
+											/>
+										</KbFormButtonWrapper>
+									</Flex>
+								</KbProtected>
+							)}
 						</Stack>
 					</form>
 				</FormProvider>

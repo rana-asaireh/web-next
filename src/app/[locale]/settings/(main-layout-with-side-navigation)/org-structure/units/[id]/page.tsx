@@ -12,12 +12,17 @@ import OrgStructureItem from '@settings/_lib/components/organization-settings/or
 import OrgStructureUpdatePageLoading from '@settings/_lib/components/organization-settings/org-structure-update-page-loading';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
+import KbSecondaryListLayout from '@theme/_lib/components/kb-secondary-list-layout/kb-secondary-list-layout';
 
 const OrgStructureUpdatePage = (): ReactNode => {
 	const {
 		t,
 		organization,
 		units,
+		unitsPage,
+		unitsPages,
+		unitsTotalDocs,
+		queryString,
 		isOrgLoading,
 		isActionLoading,
 		modalOpened,
@@ -26,6 +31,7 @@ const OrgStructureUpdatePage = (): ReactNode => {
 		activeLevelId,
 		orgId,
 		actionError,
+		isUnitsLoading,
 		handleLevelChange,
 		handleAdd,
 		handleEdit,
@@ -77,18 +83,28 @@ const OrgStructureUpdatePage = (): ReactNode => {
 					<Card radius="md" mih="50vh">
 						<Stack px="md" mih="inherit" justify={!units.length ? 'center' : 'flex-start'}>
 							{!!units.length ? (
-								<OrgStructureUnitsTree
-									units={units}
-									orgId={orgId}
-									onAdd={handleAdd}
-									onEdit={handleEdit}
-									onDelete={onDeleteUnit}
-								/>
+								<KbSecondaryListLayout
+									queryString={queryString}
+									contentLoading={<OrgStructureUpdatePageLoading />}
+									page={unitsPage}
+									pages={unitsPages}
+									totalDocs={unitsTotalDocs}
+								>
+									<OrgStructureUnitsTree
+										units={units}
+										orgId={orgId}
+										onAdd={handleAdd}
+										onEdit={handleEdit}
+										onDelete={onDeleteUnit}
+									/>
+								</KbSecondaryListLayout>
 							) : (
-								<KbNoResultWrapper
-									label={t('no_units_found')}
-									labelSchema={{c: LAYOUT_COLORS.HEADING, fw: 500, fz: 'lg'}}
-								/>
+								!isUnitsLoading && (
+									<KbNoResultWrapper
+										label={t('no_units_found')}
+										labelSchema={{c: LAYOUT_COLORS.HEADING, fw: 500, fz: 'lg'}}
+									/>
+								)
 							)}
 						</Stack>
 					</Card>
