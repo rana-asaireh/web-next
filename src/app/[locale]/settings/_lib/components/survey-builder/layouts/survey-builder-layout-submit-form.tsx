@@ -97,7 +97,7 @@ export const SurveyBuilderLayoutSubmitForm = ({id}: ISurveyBuilderLayoutSubmitFo
 											label: submitLabel,
 											variant: 'filled',
 											loading: isSubmitLoading,
-											disabled: !methods.formState.isValid || !methods.formState.isDirty
+											disabled: !methods.formState.isValid
 										}}
 									/>
 								</KbFormButtonWrapper>
