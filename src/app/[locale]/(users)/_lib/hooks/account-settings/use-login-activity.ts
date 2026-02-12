@@ -8,7 +8,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {ACCOUNT_SETTINGS_APIS} from '@users/_lib/constants/apis';
-import {ILoginActivityResponse, ISession} from '@users/_lib/models/account-settings.interface';
+import {ILoginActivityResponse} from '@users/_lib/models/account-settings.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const useLoginActivity = ({
@@ -16,11 +16,10 @@ export const useLoginActivity = ({
 }: {
 	queryString: string;
 }): {
-	loading: boolean;
+	data: ILoginActivityResponse | undefined;
 	error: Errors | null;
-	sessions: ISession[];
-	totalPages: number;
-	currentPage: number;
+	isLoading: boolean;
+	loading: boolean;
 	logoutModalOpened: boolean;
 	isLogoutAll: boolean;
 	handleLogout: (sessionId: string) => void;
@@ -36,7 +35,7 @@ export const useLoginActivity = ({
 	urlParams.set('page', page.toString());
 	urlParams.set('sort', 'created_at:-1');
 	const url = userFullData?._id ? `/users/${userFullData._id}/user-session?${urlParams.toString()}` : null;
-	const {data, error} = useKbFetch<ILoginActivityResponse>({
+	const {data, error, isLoading} = useKbFetch<ILoginActivityResponse>({
 		url: url || '',
 		shouldHitApi: !!url
 	});
@@ -114,11 +113,10 @@ export const useLoginActivity = ({
 	};
 
 	return {
-		loading,
+		data,
 		error,
-		sessions: data?.docs || [],
-		totalPages: data?.totalPages || 0,
-		currentPage: data?.page || page,
+		isLoading,
+		loading,
 		logoutModalOpened,
 		isLogoutAll,
 		handleLogout,

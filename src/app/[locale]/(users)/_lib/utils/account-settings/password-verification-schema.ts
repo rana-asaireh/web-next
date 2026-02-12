@@ -10,8 +10,7 @@ export const getPasswordVerificationSchema = ({t}: {t: ITranslateFunction}): Inp
 		placeholder: t('password_placeholder'),
 		validations: [
 			{
-				rule: 'required',
-				message: ''
+				rule: 'required'
 			}
 		]
 	}

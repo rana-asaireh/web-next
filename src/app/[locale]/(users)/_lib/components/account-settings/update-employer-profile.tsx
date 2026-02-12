@@ -28,6 +28,9 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 				<Stack>
 					{sections.map((section, index) => {
 						const isMotherSection = isMotherCompanySection(section.fields);
+						const hasFileUpload = section.fields.some(
+							(field) => field.name === 'profile_picture' || field.name === 'cover_picture'
+						);
 
 						return (
 							<Box key={index}>
@@ -38,6 +41,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 								)}
 								<Box
 									p={isMotherSection ? 'lg' : undefined}
+									py={hasFileUpload ? 'md' : undefined}
 									style={{
 										backgroundColor: isMotherSection ? 'var(--mantine-color-gray-0)' : undefined,
 										borderRadius: isMotherSection ? 'var(--mantine-radius-lg)' : undefined

@@ -1,7 +1,7 @@
 import {IElasticResponse} from '@bloovo/web-core/ui';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {UseFormReturn} from 'react-hook-form';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {IUserFullData, IUserData} from '@users/_lib/models/user-data.interface';
 
 //Login Activity Interfaces
@@ -81,14 +81,16 @@ export interface IUserStorageData {
 
 export interface IUseChangeProfilePictureParams {
 	t: ITranslateFunction;
+	userFullData: IUserFullData | null | undefined;
+	isUploading: boolean;
 }
 
 export interface IUseChangeProfilePictureReturn {
 	loading: boolean;
 	error: Errors | null;
 	changeProfilePictureSchema: InputSchema[];
-	handleUpdateProfilePicture: ({fileKey}: {fileKey: string}) => Promise<void>;
-	handleRemoveProfilePicture: ({methods}: {methods: UseFormReturn}) => Promise<void>;
+	methods: UseFormReturn<FieldValues>;
+	handleFileDeleted: (_data: {fileId: string}) => Promise<void>;
 }
 
 //update-employer-profile

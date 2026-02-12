@@ -16,11 +16,10 @@ const LoginActivity = (): React.ReactElement => {
 	const searchParams = useSearchParams();
 	const queryString = searchParams.toString();
 	const {
-		loading,
+		data,
 		error,
-		sessions,
-		totalPages,
-		currentPage,
+		isLoading,
+		loading,
 		logoutModalOpened,
 		isLogoutAll,
 		handleLogout,
@@ -29,13 +28,17 @@ const LoginActivity = (): React.ReactElement => {
 		handleSubmit
 	} = useLoginActivity({queryString});
 
+	const sessions = data?.docs || [];
+	const totalPages = data?.totalPages || data?.pages || 0;
+	const currentPage = data?.page || 1;
+
 	return (
 		<>
 			<KbSecondaryListLayout
 				error={error}
 				page={currentPage}
 				pages={totalPages}
-				isLoading={loading}
+				isLoading={isLoading}
 				totalDocs={sessions.length}
 				contentLoading={<LoginActivityListLoading />}
 				queryString={queryString}

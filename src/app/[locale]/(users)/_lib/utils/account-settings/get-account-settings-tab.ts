@@ -60,14 +60,7 @@ export function getAccountSettingsTabs(
 export function getFirstVisibleAccountSettingsPath(
 	t: ITranslateFunction,
 	user?: IUserFullData,
-	websiteSettings?: IWebsiteSettings,
-	locale?: string
-): string | null {
-	const tabs = getAccountSettingsTabs(t, user, websiteSettings);
-	const firstVisibleTab = tabs.find((tab) => tab.showCondition && !!tab.path);
-	const fallbackTab = tabs.find((tab) => tab.value === 'login-activity');
-	const targetPath = firstVisibleTab?.path || fallbackTab?.path;
-	if (!targetPath) return null;
-
-	return targetPath.startsWith(`/${locale}/`) ? targetPath : `/${locale}${targetPath}`;
+	websiteSettings?: IWebsiteSettings
+): IAccountSettingsTab | undefined {
+	return getAccountSettingsTabs(t, user, websiteSettings).find((tab) => tab.showCondition && !!tab.path);
 }
