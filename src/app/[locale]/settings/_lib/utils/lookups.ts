@@ -208,9 +208,7 @@ export const getSharedLookupItemProps = ({
 	// For employer lookups, the `deleted` flag determines whether the action is delete or restore:
 	// - active (not deleted) => can delete
 	// - deleted => can restore
-	const isDeleted = item.deleted === true;
-	const isNotDeleted = isDeleted === false;
-	const canDeleteLookupItem = lookupType === 'employer' ? isNotDeleted : (lookupItemTypeStatus ?? isNotDeleted);
+	const canDeleteLookupItem = !item.deleted && (lookupType === 'employer' || lookupItemTypeStatus);
 	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
 	const isRejectionReasonsLookup = lookupValue === 'rejection-reasons';
 	const canEditLookupItem = ageGroupLookupItemSpecialCaseEdit === false;
