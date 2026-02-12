@@ -21,7 +21,7 @@ const EmailTemplateForm = ({
 	onReset,
 	onPreview
 }: {
-	alertType: string;
+	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
 	selectedLanguage: string;
 	isSubmitting: boolean;
 	isCustomTemplate: boolean;

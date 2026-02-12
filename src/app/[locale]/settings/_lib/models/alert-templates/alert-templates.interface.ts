@@ -114,7 +114,7 @@ export interface IStageAction extends IAuditMetadata {
 }
 export interface IEmailTemplateDetailsProps {
 	selectedTemplate: IEmailTemplate | null;
-	alertType: string;
+	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
 	isAddTemplateMode: boolean;
 }
 export interface IEmailTemplatePreviewProps extends IPreviewFields {
@@ -125,7 +125,7 @@ export interface IDateTimeCounterModalProps extends IDateTimeCounterBase {
 	opened: boolean;
 }
 export interface IUseEmailTemplateFormActionsProps {
-	alertType: string;
+	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
 	selectedLanguage: string;
 	onReset: () => void;
 }

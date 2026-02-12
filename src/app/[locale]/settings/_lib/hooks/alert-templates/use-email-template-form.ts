@@ -41,7 +41,7 @@ export const useEmailTemplateForm = ({
 	t
 }: {
 	selectedTemplate: IEmailTemplate | null;
-	alertType: string;
+	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
 	isAddTemplateMode?: boolean;
 	t: ITranslateFunction;
 }): IUseEmailTemplateForm => {

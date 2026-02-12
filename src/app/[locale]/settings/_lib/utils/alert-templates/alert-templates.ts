@@ -202,7 +202,7 @@ export const buildEmailTemplateInputSchema = ({
 }: {
 	t: ITranslateFunction;
 	locale: string;
-	alertType: string;
+	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
 	selectedLanguage: string;
 	isAddTemplateMode: boolean;
 	isCustomTemplate?: boolean;
@@ -470,7 +470,7 @@ export const buildEmailTemplatePayload = ({
 	formData: IEmailTemplateFormData;
 	selectedTemplate: IEmailTemplate | null;
 	selectedLanguage: string;
-	alertType: string;
+	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
 	isAddTemplateMode: boolean;
 	languageTabs: IKbTab[];
 	defaultLanguage: LANGUAGES_ABBREVIATION;
