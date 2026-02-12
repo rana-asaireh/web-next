@@ -38,6 +38,8 @@
 		"update": "Update",
 		"create_new_agency": "Create New Agency",
 		"phone_number":"Phone number",
-		"email_id":"Email ID"
+		"email_id":"Email ID",
+		"select_country":"Select Country",
+		"select_city":"Select City"
 	}
 }

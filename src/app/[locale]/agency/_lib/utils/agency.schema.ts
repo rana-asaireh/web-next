@@ -16,6 +16,7 @@ export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSc
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'country',
+		placeholder: t('select_country'),
 		multiselect: true,
 		SWRConfig,
 		options: () => [],
@@ -27,6 +28,7 @@ export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSc
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'city',
+		placeholder: t('select_city'),
 		multiselect: true,
 		SWRConfig,
 		options: () => [],
@@ -92,7 +94,7 @@ export const getAgencyFormSchema = ({
 		name: 'country',
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('country'),
-		placeholder: t('country'),
+		placeholder: t('select_country'),
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		dropdownConfig: {
@@ -113,7 +115,7 @@ export const getAgencyFormSchema = ({
 		name: 'city',
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('city'),
-		placeholder: t('city'),
+		placeholder: t('select_city'),
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		dropdownConfig: {
