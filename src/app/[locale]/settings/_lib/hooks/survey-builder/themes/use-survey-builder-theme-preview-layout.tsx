@@ -25,7 +25,7 @@ export const useSurveyBuilderThemePreviewLayout = ({
 		: '';
 
 	const surveyBuilderThemeVariables = {
-		companyName,
+		company_name: companyName,
 		logo: <KbLogo />,
 		content: <SurveyBuilderThemeForm methods={methods} themeContent={themeContent} />
 	};
