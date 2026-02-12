@@ -33,6 +33,7 @@ import {useCustomEmailTemplatesActions} from '@settings/_lib/hooks/alert-templat
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useLocale} from 'next-intl';
 import {useWatch} from 'react-hook-form';
+import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/alert-templates.type';
 
 export const useEmailTemplateForm = ({
 	selectedTemplate,
@@ -41,7 +42,7 @@ export const useEmailTemplateForm = ({
 	t
 }: {
 	selectedTemplate: IEmailTemplate | null;
-	alertType: string;
+	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode?: boolean;
 	t: ITranslateFunction;
 }): IUseEmailTemplateForm => {

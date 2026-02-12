@@ -10,6 +10,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useEmailTemplateFormActions} from '@settings/_lib/hooks/alert-templates/use-email-template-form-actions';
 import {Errors} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/alert-templates.type';
 
 const EmailTemplateForm = ({
 	alertType,
@@ -21,7 +22,7 @@ const EmailTemplateForm = ({
 	onReset,
 	onPreview
 }: {
-	alertType: string;
+	alertType: AlertTemplatesTabValues;
 	selectedLanguage: string;
 	isSubmitting: boolean;
 	isCustomTemplate: boolean;

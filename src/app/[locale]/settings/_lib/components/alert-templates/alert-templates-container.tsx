@@ -11,6 +11,7 @@ import {
 import {IEmailTemplate} from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import EmailTemplateDetails from './email-template-details';
+import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/alert-templates.type';
 
 const AlertTemplatesContainer = ({
 	selectedTemplate,
@@ -21,7 +22,9 @@ const AlertTemplatesContainer = ({
 }): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {settings} = useWebsiteSettings();
-	const [activeTab, setActiveTab] = useState<string>(ALERT_TEMPLATES_USAGE_TAB_VALUES.EMAIL_TEMPLATES);
+	const [activeTab, setActiveTab] = useState<AlertTemplatesTabValues>(
+		ALERT_TEMPLATES_USAGE_TAB_VALUES.EMAIL_TEMPLATES as AlertTemplatesTabValues
+	);
 	const isSmsEnabled = settings?.sms_settings?.enabled ?? false;
 
 	if (!selectedTemplate && !isAddTemplateMode) {
@@ -38,7 +41,7 @@ const AlertTemplatesContainer = ({
 				<KbTabs
 					tabs={ALERT_TEMPLATES_USAGE_TYPES({t, isSmsEnabled})}
 					activeTab={activeTab}
-					onTabChange={(value) => setActiveTab(value as string)}
+					onTabChange={(value) => setActiveTab(value as AlertTemplatesTabValues)}
 				/>
 			</Box>
 			<Divider my="lg" />

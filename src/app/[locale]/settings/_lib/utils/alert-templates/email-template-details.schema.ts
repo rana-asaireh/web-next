@@ -14,8 +14,9 @@ import {ALERT_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IStageAction} from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/alert-templates.type';
 
-export const getEmailTemplateEnabledSchema = ({alertType}: {alertType: string}): InputSchema => {
+export const getEmailTemplateEnabledSchema = ({alertType}: {alertType: AlertTemplatesTabValues}): InputSchema => {
 	const fieldNames: Record<string, string> = {
 		[ALERT_TEMPLATES_USAGE_TAB_VALUES.EMAIL_TEMPLATES]: 'email_enabled',
 		[ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES]: 'sms_enabled',
@@ -36,7 +37,7 @@ export const getEmailTemplateSubjectSchema = ({
 	selectedLanguage
 }: {
 	t: ITranslateFunction;
-	alertType: string;
+	alertType: AlertTemplatesTabValues;
 	selectedLanguage: string;
 }): InputSchema | null => {
 	const isSms = alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES;
@@ -68,7 +69,7 @@ export const getEmailTemplateContentSchema = ({
 	selectedLanguage
 }: {
 	t: ITranslateFunction;
-	alertType: string;
+	alertType: AlertTemplatesTabValues;
 	selectedLanguage: string;
 }): InputSchema => {
 	const isSms = alertType === ALERT_TEMPLATES_USAGE_TAB_VALUES.SMS_TEMPLATES;
