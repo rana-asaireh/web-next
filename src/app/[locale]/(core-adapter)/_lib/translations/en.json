@@ -270,6 +270,7 @@
 		"session_interrupted": "Session interrupted, please login again",
 		"submit": "Submit",
 		"close": "Close",
-		"force_logout": "Your session has expired. Please log in again"
+		"force_logout": "Your session has expired. Please log in again",
+		"on": "on"
 	}
 }
