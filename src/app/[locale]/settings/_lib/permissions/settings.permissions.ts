@@ -5,19 +5,20 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
+import {USERS_SETTINGS_ROUTES} from '../constants/routes.constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
-	canViewAdminSettingsPage: (): IKbProtectedItem => ({
-		// The settings menu should only show if user can access at least one settings sub-item
-		// hasPermissions uses .some() so it will return true if user has at least one of these permissions
-		requiredPermissions: [
-			USER_PERMISSIONS.ROLES_LIST,
-			USER_PERMISSIONS.ADMINS_LIST,
-			USER_PERMISSIONS.USERS_GROUP_LIST,
-			USER_PERMISSIONS.DICTIONARY_LIST,
-			USER_PERMISSIONS.AUDIT_LOG_LIST,
-			USER_PERMISSIONS.AUDIT_LOG_SECURITY_LIST
-		]
+	canViewAdminSettingsPage: ({
+		t,
+		user,
+		websiteSettings
+	}: {
+		t: ITranslateFunction;
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => ({
+		isVisible: !!USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings})
 	}),
 	canViewAccessRequestSettingsPage: ({
 		user,
