@@ -257,6 +257,6 @@
 		"expired_system": "Your system license is expired please contact the administrator",
 		"account_banned": "This profile has been restricted. Please contact support for further information.",
 		"session_interrupted": "Session interrupted, please login again",
-		"force_logout": "You have been logged out"
+		"force_logout": "Your session has expired. Please log in again"
 	}
 }
