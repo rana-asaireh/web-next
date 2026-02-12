@@ -74,14 +74,12 @@ export const getMainHeaderUserMenuItems = ({
 	switchUser,
 	delegateUser,
 	router,
-	websiteSettings,
-	locale
+	websiteSettings
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const firstVisibleAccountSettingsPath = getFirstVisibleAccountSettingsPath(
 		tUserSettings,
 		userFullData,
-		websiteSettings,
-		locale
+		websiteSettings
 	);
 	const {
 		type: userType,
@@ -192,7 +190,7 @@ export const getMainHeaderUserMenuItems = ({
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
 							if (firstVisibleAccountSettingsPath) {
-								router.push(firstVisibleAccountSettingsPath);
+								router.push(firstVisibleAccountSettingsPath.path);
 							} else {
 								handleRouting({
 									targetUrl: ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY,
