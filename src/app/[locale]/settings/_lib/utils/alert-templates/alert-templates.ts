@@ -14,6 +14,7 @@ import {
 	getEmailTemplateContentSchema,
 	getCustomTemplateSchema
 } from '@settings/_lib/utils/alert-templates/email-template-details.schema';
+import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/alert-templates.type';
 
 const getDefaultTemplateValues = (): IEmailTemplateFields => ({
 	subject: '',
@@ -202,7 +203,7 @@ export const buildEmailTemplateInputSchema = ({
 }: {
 	t: ITranslateFunction;
 	locale: string;
-	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
+	alertType: AlertTemplatesTabValues;
 	selectedLanguage: string;
 	isAddTemplateMode: boolean;
 	isCustomTemplate?: boolean;
@@ -470,7 +471,7 @@ export const buildEmailTemplatePayload = ({
 	formData: IEmailTemplateFormData;
 	selectedTemplate: IEmailTemplate | null;
 	selectedLanguage: string;
-	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
+	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode: boolean;
 	languageTabs: IKbTab[];
 	defaultLanguage: LANGUAGES_ABBREVIATION;

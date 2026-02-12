@@ -2,6 +2,7 @@ import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbListCardItem, IKbListSecondaryCardActions, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
+import {AlertTemplatesTabValues} from './alert-templates.type';
 
 export interface IAuditMetadata {
 	created_at: string;
@@ -114,7 +115,7 @@ export interface IStageAction extends IAuditMetadata {
 }
 export interface IEmailTemplateDetailsProps {
 	selectedTemplate: IEmailTemplate | null;
-	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
+	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode: boolean;
 }
 export interface IEmailTemplatePreviewProps extends IPreviewFields {
@@ -125,7 +126,7 @@ export interface IDateTimeCounterModalProps extends IDateTimeCounterBase {
 	opened: boolean;
 }
 export interface IUseEmailTemplateFormActionsProps {
-	alertType: 'email-templates' | 'sms-templates' | 'notifications-templates';
+	alertType: AlertTemplatesTabValues;
 	selectedLanguage: string;
 	onReset: () => void;
 }
