@@ -3,23 +3,18 @@
 import React from 'react';
 import {Box, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {useTranslations, useLocale} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
-import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useUpdateEmployerProfile} from '@users/_lib/hooks/account-settings/use-update-employer-profile';
 
 export const UpdateEmployerProfile = (): React.ReactNode => {
 	const t = useTranslations('others');
 	const tFields = useTranslations('fields_list');
-	const locale = useLocale();
-	const {userFullData} = useCurrentUserContext();
 
 	const {methods, sections, loading, handleUpdateProfile, isMotherCompanySection} = useUpdateEmployerProfile({
 		t,
-		tFields,
-		locale: locale.toUpperCase(),
-		userFullData: userFullData!
+		tFields
 	});
 
 	return (
@@ -33,7 +28,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 						);
 
 						return (
-							<Box key={index}>
+							<Box key={`section-${index}`}>
 								{section.title && (
 									<Title order={3} fz="md" mb="md" fw={600}>
 										{section.title}
@@ -42,10 +37,8 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 								<Box
 									p={isMotherSection ? 'lg' : undefined}
 									py={hasFileUpload ? 'md' : undefined}
-									style={{
-										backgroundColor: isMotherSection ? 'var(--mantine-color-gray-0)' : undefined,
-										borderRadius: isMotherSection ? 'var(--mantine-radius-lg)' : undefined
-									}}
+									bg={isMotherSection ? 'var(--mantine-color-gray-0)' : undefined}
+									bdrs={isMotherSection ? 'var(--mantine-radius-lg)' : undefined}
 								>
 									<Grid gutter={{base: 'md', lg: '2rem'}}>
 										{section.fields.map((field) => (

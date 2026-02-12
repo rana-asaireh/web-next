@@ -35,8 +35,8 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 								: t('multi_factor_authentication_enable_button_label'),
 							size: 'lg',
 							fullWidth: false,
-							loading,
-							disabled: loading
+							loading: false,
+							disabled: loading && !mfaModalOpened
 						}}
 						onClick={isMfaEnabled ? handleDisable : handleEnable}
 					/>
@@ -47,7 +47,6 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 				close={closeMfaModal}
 				qrCode={qrCode}
 				onVerify={handleVerify}
-				loading={loading}
 				isDisable={isDisableAction}
 			/>
 		</>

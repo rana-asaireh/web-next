@@ -17,9 +17,7 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	title,
 	body,
 	hint,
-	onSubmit,
-	loading
-	// type = 'info'
+	onSubmit
 }) => {
 	const t = useTranslations('user_settings');
 	const tOthers = useTranslations('others');
@@ -47,14 +45,13 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 			modalSchema={{
 				title: title,
 				size: 'md',
-				// type: type,
 				closeLabel: tOthers('no'),
 				submitLabel: tOthers('yes')
 			}}
 			opened={opened}
 			onCloseModal={handleClose}
 			onSubmitClick={handleFormSubmit}
-			isModalFooterDisabled={loading}
+			isModalFooterDisabled={methods.formState.isSubmitting}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={handleFormSubmit}>

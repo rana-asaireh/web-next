@@ -26,8 +26,8 @@ export const ChangePassword = (): React.ReactNode => {
 		} as FieldValues
 	});
 	const {changePassword, loading, error} = useChangePasswordForm({methods, t});
-	const onSubmit = ({currentPassword, newPassword, confirmPassword}: FieldValues): void => {
-		changePassword({
+	const onSubmit = async ({currentPassword, newPassword, confirmPassword}: FieldValues): Promise<void> => {
+		await changePassword({
 			payload: {
 				currentPassword: currentPassword,
 				newPassword: newPassword,

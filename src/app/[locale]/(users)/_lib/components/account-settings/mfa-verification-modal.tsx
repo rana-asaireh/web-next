@@ -7,20 +7,12 @@ import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {InputSchema, KbInputsRenderer, KbImage} from '@bloovo/web-core/ui';
-import {TypeModal} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getMfaVerificationSchema} from '@users/_lib/utils/account-settings/mfa-verification-schema';
 import {IMfaVerificationModalProps} from '@users/_lib/models/account-settings.interface';
 
-const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
-	opened,
-	close,
-	qrCode,
-	onVerify,
-	loading,
-	isDisable = false
-}) => {
+const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, close, qrCode, onVerify}) => {
 	const tLogin = useTranslations('login');
 	const tOthers = useTranslations('others');
 	const tUserSettings = useTranslations('user_settings');
@@ -54,7 +46,6 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 			modalSchema={{
 				title: tLogin('mfa_header'),
 				size: 'md',
-				type: (isDisable ? 'danger' : 'submit') as TypeModal,
 				closeLabel: tUserSettings('close'),
 				submitLabel: tOthers('save_changes')
 			}}
@@ -62,7 +53,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({
 			setOpened={close}
 			onCloseModal={handleClose}
 			onSubmitClick={methods.handleSubmit(handleSubmit)}
-			isModalFooterDisabled={loading}
+			isModalFooterDisabled={methods.formState.isSubmitting}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(handleSubmit)}>

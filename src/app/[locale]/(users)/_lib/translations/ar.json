@@ -121,7 +121,8 @@
 		"multi_factor_authentication_enabled_successfully": "تم تفعيل المصادقة متعددة العوامل بنجاح",
 		"multi_factor_authentication_disabled_successfully": "تم تعطيل المصادقة متعددة العوامل بنجاح",
 		"enter_your_password_to_confirm": "أدخل كلمة المرور لتأكيد هذا الإجراء",
-		"password_placeholder": "أدخل كلمة المرور"
+		"password_placeholder": "أدخل كلمة المرور",
+		"password_changed_successfully": "!تم تغيير كلمة المرور بنجاح"
 	},
 	"job_seeker": {
 		"withdraw_consent": "سحب الموافقة",

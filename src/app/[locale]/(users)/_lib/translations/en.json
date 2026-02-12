@@ -120,7 +120,8 @@
 		"multi_factor_authentication_enabled_successfully": "Multi-factor authentication enabled successfully",
 		"multi_factor_authentication_disabled_successfully": "Multi-factor authentication disabled successfully",
 		"enter_your_password_to_confirm": "Enter your password to confirm",
-		"password_placeholder": "Enter Password"
+		"password_placeholder": "Enter Password",
+		"password_changed_successfully": "Password Changed Successfully"
 	},
 	"job_seeker": {
 		"withdraw_consent": "Withdraw Consent",

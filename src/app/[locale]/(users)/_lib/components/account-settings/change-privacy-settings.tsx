@@ -41,7 +41,7 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 					label={t('withdraw_my_consent')}
 					checked={!!isConsentWithdrawn}
 					onChange={handleWithdrawConsentToggle}
-					disabled={loading || !!isConsentWithdrawn}
+					disabled={(loading && !withdrawConsentModalOpened) || !!isConsentWithdrawn}
 				/>
 			</Box>
 			<Box>
@@ -53,8 +53,8 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 						label: t('delete_account'),
 						size: 'lg',
 						fullWidth: false,
-						loading,
-						disabled: loading
+						loading: false,
+						disabled: loading && !deleteAccountModalOpened && !withdrawConsentModalOpened
 					}}
 					onClick={openDeleteAccountModal}
 				/>
@@ -65,8 +65,6 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				title={t('withdraw_consent')}
 				body={t('are_you_sure_you_want_to_withdraw')}
 				onSubmit={handleWithdrawConsentSubmit}
-				loading={loading}
-				// type="danger"
 			/>
 			<PasswordVerificationModal
 				opened={deleteAccountModalOpened}
@@ -75,8 +73,6 @@ export const ChangePrivacySettings = (): React.ReactNode => {
 				body={t('are_you_sure_you_want_to_delete_account')}
 				hint={t('if_you_delete_the_data')}
 				onSubmit={handleDeleteAccountSubmit}
-				loading={loading}
-				// type="danger"
 			/>
 		</Stack>
 	);

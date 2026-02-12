@@ -1,15 +1,16 @@
 'use client';
 
-import {useTransition} from 'react';
 import {UseFormReturn} from 'react-hook-form';
+import {useLocale} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {formatDateByPattern, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {ACCOUNT_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {IAdminUserData, IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {
 	IEmployerInfo,
 	IEmployerProfileSection,
@@ -21,14 +22,10 @@ import dayjs from 'dayjs';
 
 export const useUpdateEmployerProfile = ({
 	t,
-	tFields,
-	locale,
-	userFullData
+	tFields
 }: {
 	t: ITranslateFunction;
 	tFields: ITranslateFunction;
-	locale: string;
-	userFullData: IUserFullData;
 }): {
 	loading: boolean;
 	error: Errors | null;
@@ -37,8 +34,9 @@ export const useUpdateEmployerProfile = ({
 	handleUpdateProfile: (data: IUpdateEmployerProfileFormValues) => Promise<void>;
 	isMotherCompanySection: (fields: InputSchema[]) => boolean;
 } => {
-	const [isPending, startTransition] = useTransition();
 	const {error, setErrors, resetErrors} = useError();
+	const locale = useLocale();
+	const {userFullData} = useCurrentUserContext();
 	const adminData = userFullData as IAdminUserData;
 
 	const sections = getUpdateEmployerProfileSchema({t, tFields, locale: locale.toUpperCase()});
@@ -134,39 +132,31 @@ export const useUpdateEmployerProfile = ({
 			};
 		}
 
-		await new Promise<void>((resolve) => {
-			startTransition(() => {
-				(async () => {
-					try {
-						const employerId = userFullData._id;
-						await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_EMPLOYER_PROFILE({employerId}), {
-							method: 'PUT',
-							payload: {
-								step: 2,
-								...formattedData
-							}
-						});
-						await revalidateByBaseApiKeys({
-							keysToRevalidate: [CURRENT_USER_APIS.ME]
-						});
-						showSuccessToast({
-							message: t('employer_profile_updated_successfully')
-						});
-						resolve();
-					} catch (error) {
-						setErrors(error as Errors);
-						resolve();
-					}
-				})();
+		try {
+			const employerId = userFullData!._id;
+			await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_EMPLOYER_PROFILE({employerId}), {
+				method: 'PUT',
+				payload: {
+					step: 2,
+					...formattedData
+				}
 			});
-		});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [CURRENT_USER_APIS.ME]
+			});
+			showSuccessToast({
+				message: t('employer_profile_updated_successfully')
+			});
+		} catch (error) {
+			setErrors(error as Errors);
+		}
 	};
 
 	const isMotherCompanySection = (fields: InputSchema[]): boolean =>
 		fields.some((field) => field.name === 'mother_company_country' || field.name === 'mother_company_city');
 
 	return {
-		loading: isPending,
+		loading: methods.formState.isSubmitting,
 		error,
 		methods,
 		sections,

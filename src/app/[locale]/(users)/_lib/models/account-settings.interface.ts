@@ -39,7 +39,6 @@ export interface IMfaVerificationModalProps {
 	close: () => void;
 	qrCode?: string;
 	onVerify: ({code}: {code: string}) => Promise<void>;
-	loading: boolean;
 	isDisable?: boolean;
 }
 
@@ -51,7 +50,6 @@ export interface IPasswordVerificationModalProps {
 	body: string;
 	hint?: string;
 	onSubmit: (password: string) => Promise<void>;
-	loading: boolean;
 }
 
 //MFA verification modal hook

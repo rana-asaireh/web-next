@@ -4,7 +4,6 @@ import React from 'react';
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {TypeModal} from '@bloovo/web-core/ui';
 import {ILoginActivityLogoutModalProps} from '@users/_lib/models/account-settings.interface';
 
 const LoginActivityLogoutModal: React.FC<ILoginActivityLogoutModalProps> = ({
@@ -22,7 +21,6 @@ const LoginActivityLogoutModal: React.FC<ILoginActivityLogoutModalProps> = ({
 		<KbModal
 			modalSchema={{
 				title,
-				type: 'danger' as TypeModal,
 				closeLabel: tCore('cancel'),
 				submitLabel: t('logout')
 			}}
