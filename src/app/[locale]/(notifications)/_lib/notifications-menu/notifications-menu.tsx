@@ -9,7 +9,7 @@ import {useDisclosure} from '@mantine/hooks';
 import classes from './styles/notifications-menu.module.css';
 
 const NotificationsMenu = (): ReactNode => {
-	const {notificationCounter, revalidateUnseenCounter} = useNotifications();
+	const {notificationCounter, isReceivingNotification, revalidateUnseenCounter} = useNotifications();
 	const [isNotificationDrawerOpened, {open: openNotificationDrawer, close: closeNotificationDrawer}] =
 		useDisclosure(false);
 
@@ -32,6 +32,7 @@ const NotificationsMenu = (): ReactNode => {
 					disabled={!notificationCounter || isNotificationDrawerOpened}
 					color={COLORS.DANGER}
 					zIndex={0}
+					processing={isReceivingNotification}
 				>
 					<IconBell />
 				</Indicator>
