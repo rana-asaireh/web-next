@@ -29,7 +29,15 @@ export const AccountSettingsTabs = (): ReactNode => {
 		router.push(selectedTab.path);
 	};
 
-	return <KbTabs tabs={visibleTabs} pathname={pathname} onTabChange={onTabChange} />;
+	return (
+		<KbTabs
+			tabs={visibleTabs}
+			pathname={pathname}
+			onTabChange={onTabChange}
+			tabsWrapperSchema={{fw: 'normal', bgType: 'light'}}
+			tabSchema={{p: 'md'}}
+		/>
+	);
 };
 
 export default AccountSettingsTabs;
