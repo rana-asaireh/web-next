@@ -27,6 +27,9 @@ export const FoldersList = (): React.ReactElement => {
 			searchResetConfig={{
 				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS]
 			}}
+			searchCustomConfigs={{
+				customSearchKey: 'name'
+			}}
 		>
 			<SimpleGrid cols={{base: 1, sm: 2, md: 3, lg: 4}} spacing="md">
 				{folders.map((folder: IFolder) => (
