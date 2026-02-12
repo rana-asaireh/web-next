@@ -65,6 +65,7 @@ import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-
 import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
+import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
@@ -76,7 +77,6 @@ import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-w
 import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';
 import {isAllowedToAccessSalaryRange} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/salary-range/_guards/guard';
-import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessSurveyBuilderThemeList} from '@settings/(main-layout-with-side-navigation)/survey-builder/theme/_guards/guard';
 import {isAllowedToAccessSalaryScaleStructure} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/structure/_guards/guard';
 import {isAllowedToAccessSalaryScaleUnits} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/units/_guards/guard';
@@ -100,6 +100,8 @@ import {isAllowedToAccessEvaluationFormCreate} from '../(main-layout-with-side-n
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
 import {isAllowedToAccessOrganizationUnitsUpdate} from '@settings/(main-layout-with-side-navigation)/org-structure/units/[id]/_guards/guard';
 import {isAllowedToAccessUpdateOrganizationStructure} from '@settings/(main-layout-with-side-navigation)/org-structure/update/[orgId]/_guards/guard';
+import {isAllowedToAccessAlertTemplates} from '../(base-layout)/alert-templates/_guards/guard';
+import {ALERT_TEMPLATES_ROUTES} from './constants/alert-templates.constant';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -202,8 +204,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user: IUserFullData) => isAllowedToAccessAdminUserList({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION]: (user: IUserFullData) => isAllowedToAccessOfferRequisition({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE]: (user: IUserFullData) => isAllowedToAccessOfferRequisition({user}),
-	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user: IUserFullData) =>
-		isAllowedToAccessCreateQuestionBuilder({user}),
 	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateQuestionBuilder({user}),
 	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user: IUserFullData) =>
@@ -269,5 +269,6 @@ export const SETTINGS_GUARDS: IGuards = {
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessOrganizationUnitsUpdate({user}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE]: (user: IUserFullData) =>
-		isAllowedToAccessUpdateOrganizationStructure({user})
+		isAllowedToAccessUpdateOrganizationStructure({user}),
+	[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user})
 };
