@@ -111,8 +111,10 @@ export const getAdminUsersListFilterSettingsSchema = ({
 			name: 'status',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
-				accordianLabel: 'accordion_status'
-			},
+				accordianLabel: 'accordion_status',
+				// Triggers hasPendingRevalidation revalidation when filter is applied (set by kb-fetch on DELETE).
+				revalidateApiKey: ADMIN_USERS_APIS.GET_USERS_LIST
+			} as {accordianLabel: string; revalidateApiKey?: string},
 			SWRConfig,
 			options: () => getDefaultOptions({t})
 		}
