@@ -17,11 +17,11 @@ export const AgencyListHeader = ({queryString}: IAgencyListHeaderProps): ReactNo
 
 	return (
 		<>
-			<Flex gap="sm" direction={{base: 'column', sm: 'row'}}>
+			<Flex w={'100%'} gap="sm" direction={{base: 'column', sm: 'row'}}>
 				<Box
 					w={{
 						base: '100%',
-						sm: '50%',
+						sm: '100%',
 						md: 166
 					}}
 				>
@@ -31,7 +31,7 @@ export const AgencyListHeader = ({queryString}: IAgencyListHeaderProps): ReactNo
 					<Box
 						w={{
 							base: '100%',
-							sm: '50%',
+							sm: '100%',
 							md: 166
 						}}
 					>
