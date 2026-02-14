@@ -16,11 +16,7 @@
 		"restore_value_success": "{value} restored successfully",
 		"create_value_success": "{value} created successfully",
 		"update_value_success": "{value} updated successfully",
-		"enter_agency_name": "Enter Agency Name",
-		"enter_first_name": "Enter First Name",
-		"enter_last_name": "Enter Last Name",
-		"enter_email": "Enter Email",
-		"enter_phone": "Enter Phone Number",
+		"enter":"Enter",
 		"general_information": "General Information",
 		"first_name": "First Name",
 		"last_name": "Last Name",
@@ -39,7 +35,6 @@
 		"create_new_agency": "Create New Agency",
 		"phone_number":"Phone number",
 		"email_id":"Email ID",
-		"select_country":"Select Country",
-		"select_city":"Select City"
+		"select":"Select"
 	}
 }

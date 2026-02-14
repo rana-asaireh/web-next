@@ -16,7 +16,7 @@ export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSc
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'country',
-		placeholder: t('select_country'),
+		placeholder: t('select'),
 		multiselect: true,
 		SWRConfig,
 		options: () => [],
@@ -28,7 +28,7 @@ export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSc
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'city',
-		placeholder: t('select_city'),
+		placeholder: t('select'),
 		multiselect: true,
 		SWRConfig,
 		options: () => [],
@@ -40,35 +40,35 @@ export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSc
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'agency_name',
-		placeholder: t('enter_agency_name'),
+		placeholder: t('enter'),
 		isDebounced: true,
 		filterConfig: {accordianLabel: 'agency_name'}
 	},
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'first_name',
-		placeholder: t('enter_first_name'),
+		placeholder: t('enter'),
 		isDebounced: true,
 		filterConfig: {accordianLabel: 'first_name'}
 	},
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'last_name',
-		placeholder: t('enter_last_name'),
+		placeholder: t('enter'),
 		isDebounced: true,
 		filterConfig: {accordianLabel: 'last_name'}
 	},
 	{
 		inputType: INPUT_TYPE.PHONE,
 		name: 'phone_number',
-		placeholder: t('enter_phone'),
+		placeholder: t('enter'),
 		isDebounced: true,
 		filterConfig: {accordianLabel: 'phone_number'}
 	},
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'email',
-		placeholder: t('enter_email'),
+		placeholder: t('enter'),
 		validations: [{rule: 'email'}],
 		isDebounced: true,
 		filterConfig: {accordianLabel: 'email'}
@@ -88,14 +88,14 @@ export const getAgencyFormSchema = ({
 		name: 'name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('name'),
-		placeholder: t('enter_agency_name'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	},
 	{
 		name: 'country',
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('country'),
-		placeholder: t('select_country'),
+		placeholder: t('select'),
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		dropdownConfig: {
@@ -116,7 +116,7 @@ export const getAgencyFormSchema = ({
 		name: 'city',
 		inputType: INPUT_TYPE.DROPDOWN,
 		label: t('city'),
-		placeholder: t('select_city'),
+		placeholder: t('select'),
 		SWRConfig,
 		validations: [{rule: 'required'}],
 		dropdownConfig: {
@@ -138,21 +138,21 @@ export const getAgencyFormSchema = ({
 		name: 'first_name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('first_name'),
-		placeholder: t('enter_first_name'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	},
 	{
 		name: 'last_name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('last_name'),
-		placeholder: t('enter_last_name'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	},
 	{
 		name: 'email',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('email_id'),
-		placeholder: t('enter_email'),
+		placeholder: t('enter'),
 		disabled: isEditMode,
 		validations: [{rule: 'required'}, {rule: 'email'}]
 	},
@@ -160,7 +160,7 @@ export const getAgencyFormSchema = ({
 		name: 'phone_number',
 		inputType: INPUT_TYPE.PHONE,
 		label: t('phone_number'),
-		placeholder: t('enter_phone'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	}
 ];
