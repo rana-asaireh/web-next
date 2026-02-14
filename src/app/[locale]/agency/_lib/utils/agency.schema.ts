@@ -69,6 +69,7 @@ export const getAgencyListFilterSchema = ({t}: {t: ITranslateFunction}): InputSc
 		inputType: INPUT_TYPE.TEXT,
 		name: 'email',
 		placeholder: t('enter_email'),
+		validations: [{rule: 'email'}],
 		isDebounced: true,
 		filterConfig: {accordianLabel: 'email'}
 	}
