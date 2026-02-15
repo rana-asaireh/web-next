@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Flex, Grid} from '@mantine/core';
+import {Box, Flex, SimpleGrid} from '@mantine/core';
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
@@ -32,26 +32,22 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 				<KbBackWithTitle withBack withLocale title={t(isEditMode ? 'update_event' : 'create_new_event')} />
 
 				<KbListPrimaryCard>
-					<Grid>
-						<Grid.Col span={{base: 12, lg: 6, xxl: 4}}>
-							<Flex gap="md" direction="column">
-								{careerFairEventFormFirstColSchema.map((schema) => (
-									<Box key={schema.name}>
-										<KbInputsRenderer inputSchema={schema} />
-									</Box>
-								))}
-							</Flex>
-						</Grid.Col>
-						<Grid.Col span={{base: 12, lg: 6, xxl: 4}}>
-							<Flex gap="md" direction="column">
-								{careerFairEventFormSecondColSchema.map((schema) => (
-									<Box key={schema.name} h={schema.name === 'image' ? '250px' : 'auto'}>
-										<KbInputsRenderer inputSchema={schema} />
-									</Box>
-								))}
-							</Flex>
-						</Grid.Col>
-					</Grid>
+					<SimpleGrid cols={{base: 1, lg: 2, xxl: 3}}>
+						<Flex gap="md" direction="column">
+							{careerFairEventFormFirstColSchema.map((schema) => (
+								<Box key={schema.name}>
+									<KbInputsRenderer inputSchema={schema} />
+								</Box>
+							))}
+						</Flex>
+						<Flex gap="md" direction="column">
+							{careerFairEventFormSecondColSchema.map((schema) => (
+								<Box key={schema.name} h={schema.name === 'image' ? '250px' : 'auto'}>
+									<KbInputsRenderer inputSchema={schema} />
+								</Box>
+							))}
+						</Flex>
+					</SimpleGrid>
 				</KbListPrimaryCard>
 				<KbProtected
 					{...(isEditMode
