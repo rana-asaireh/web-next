@@ -42,7 +42,7 @@ const JobTemplatesForm = ({
 					<CardWrapperWithTitle title={t('job_information')}>
 						{languageTabs.length > 1 && (
 							<KbTabs
-								tabsWrapperSchema={{className: 'tabsWrapperLightPrimaryBg', fw: 'normal', p: 0}}
+								tabsWrapperSchema={{bgType: 'light', fw: 'normal', p: 0}}
 								tabSchema={{px: 'md', py: 'lg'}}
 								tabs={languageTabs}
 								activeTab={activeTab}
