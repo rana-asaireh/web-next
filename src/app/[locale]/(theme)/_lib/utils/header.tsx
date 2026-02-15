@@ -6,9 +6,8 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
 import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {handleRouting, redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
+import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
-import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
@@ -189,15 +188,7 @@ export const getMainHeaderUserMenuItems = ({
 						label: t('settings'),
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
-							if (firstVisibleAccountSettingsPath) {
-								router.push(firstVisibleAccountSettingsPath.path);
-							} else {
-								handleRouting({
-									targetUrl: ACCOUNT_SETTINGS_ROUTES.LOGIN_ACTIVITY,
-									router,
-									withLocale: false
-								});
-							}
+							router.push(firstVisibleAccountSettingsPath!.path);
 						}
 					}
 				]

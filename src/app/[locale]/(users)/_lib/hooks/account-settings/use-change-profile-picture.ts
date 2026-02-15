@@ -87,16 +87,7 @@ export const useChangeProfilePicture = ({
 	// Track if we're currently reuploading to prevent interference
 	const [isReuploading, setIsReuploading] = useState<boolean>(false);
 	// Track previous value to detect changes
-	const [previousFileValue, setPreviousFileValue] = useState<string | object | undefined>(
-		userFullData?.profile_picture || ''
-	);
-	// Helper to extract file key from value
-	const getFileKey = (value: string | object | undefined) => {
-		if (!value) return undefined;
-		if (typeof value === 'string') return value;
-
-		return (value as {file_key?: string})?.file_key;
-	};
+	const [previousFileValue, setPreviousFileValue] = useState<string | undefined>(userFullData?.profile_picture || '');
 
 	// Shared logic for updating profile picture
 	const updateProfilePictureApi = async (fileKey: string): Promise<void> => {
@@ -138,7 +129,6 @@ export const useChangeProfilePicture = ({
 	};
 
 	const handleReuploadProfilePicture = async ({
-		oldFileKey,
 		newFileKey
 	}: {
 		oldFileKey: string;
@@ -148,13 +138,8 @@ export const useChangeProfilePicture = ({
 		setLoading(true);
 		setIsReuploading(true);
 		try {
-			// Delete old file first
-			if (oldFileKey && oldFileKey !== newFileKey) {
-				await updateProfilePictureApi('');
-			}
-			// Upload new file
+			// Replace directly with new file (backend handles old file cleanup)
 			await updateProfilePictureApi(newFileKey);
-			// Optimistically set to false immediately after operations complete
 			setIsReuploading(false);
 		} catch (error) {
 			setErrors(error as Error);
@@ -223,38 +208,28 @@ export const useChangeProfilePicture = ({
 
 		// Handle removal (empty string or null)
 		if (!uploadedFile || uploadedFile === '' || uploadedFile === null || uploadedFile === undefined) {
-			const previousFileKey = getFileKey(previousValue);
-			if (previousFileKey && previousFileKey !== '' && previousFileKey !== currentProfilePicture && !isDeleting) {
+			if (previousValue && previousValue !== '' && previousValue !== currentProfilePicture && !isDeleting) {
 				handleRemoveProfilePicture();
 			}
 
 			return;
 		}
-		// Handle file upload response with file_key (object)
-		if (typeof uploadedFile === 'object' && uploadedFile !== null) {
-			const fileKey = getFileKey(uploadedFile);
-			if (fileKey) {
-				const previousFileKey = getFileKey(previousValue);
-				// Detect reupload: previous value was existing file and matches current profile picture
-				const isReupload =
-					previousFileKey &&
-					typeof previousFileKey === 'string' &&
-					previousFileKey !== '' &&
-					previousFileKey !== fileKey &&
-					previousFileKey === currentProfilePicture;
+		// Handle file upload (string file key)
+		if (typeof uploadedFile === 'string' && uploadedFile) {
+			// Detect reupload: previous value was existing file and matches current profile picture
+			const isReupload =
+				previousValue &&
+				typeof previousValue === 'string' &&
+				previousValue !== '' &&
+				previousValue !== uploadedFile &&
+				previousValue === currentProfilePicture;
 
-				if (isReupload) {
-					handleReuploadProfilePicture({
-						oldFileKey: previousFileKey,
-						newFileKey: fileKey
-					});
-				} else {
-					handleUpdateProfilePicture({fileKey});
-				}
-			}
-		} else if (typeof uploadedFile === 'string' && uploadedFile) {
-			// Handle existing file key (when form is initialized or changed)
-			if (uploadedFile !== currentProfilePicture && uploadedFile !== '') {
+			if (isReupload) {
+				handleReuploadProfilePicture({
+					oldFileKey: previousValue,
+					newFileKey: uploadedFile
+				});
+			} else if (uploadedFile !== currentProfilePicture && uploadedFile !== '') {
 				handleUpdateProfilePicture({fileKey: uploadedFile});
 			}
 		}
