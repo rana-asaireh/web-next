@@ -11,22 +11,22 @@ export const DependentDropdownsLevelsItem = ({
 	itemSchema,
 	currentFieldIndex,
 	dependentDropdownsData,
-	inputSchemaNamePrefix = '',
-	dataAccessorForInputName,
+	levelsGroupName = '',
+	valueAttribute,
 	onLevelChange
 }: {
 	itemSchema: InputSchema;
 	currentFieldIndex: number;
 	dependentDropdownsData?: IDependentDropdownsItem[];
-	inputSchemaNamePrefix?: string;
-	dataAccessorForInputName: string;
+	levelsGroupName?: string;
+	valueAttribute: string;
 	onLevelChange?: onLevelChangeType;
 }): React.ReactElement => {
 	const {resetDependentFields, valueOfPreviousField} = useDependentDropdownsLevels({
 		dependentDropdownsData,
 		currentFieldIndex,
-		inputSchemaNamePrefix,
-		dataAccessorForInputName
+		levelsGroupName,
+		valueAttribute
 	});
 
 	const onChange = ({inputName}: {inputName: string}) => {

@@ -7,13 +7,13 @@ import {getLevelsFormSchema} from '@settings/_lib/utils/dynamic-levels-form/depe
 export const useDependentDropdownsLevels = ({
 	dependentDropdownsData,
 	currentFieldIndex = 0,
-	dataAccessorForInputName,
-	inputSchemaNamePrefix
+	valueAttribute,
+	levelsGroupName
 }: {
 	dependentDropdownsData?: IDependentDropdownsItem[];
 	currentFieldIndex?: number;
-	inputSchemaNamePrefix: string;
-	dataAccessorForInputName: string;
+	levelsGroupName: string;
+	valueAttribute: string;
 }): {
 	levelSchemas: InputSchema[];
 	resetDependentFields: ({currentFieldIndex}: {currentFieldIndex: number}) => void;
@@ -32,8 +32,8 @@ export const useDependentDropdownsLevels = ({
 		dependentDropdownsData,
 		previousValues: watchedValues,
 		locale,
-		inputSchemaNamePrefix,
-		dataAccessorForInputName
+		levelsGroupName,
+		valueAttribute
 	});
 	const previousFieldName = levelSchemas[currentFieldIndex - 1]?.name;
 	const valueOfPreviousField = useWatch({control, name: previousFieldName});
