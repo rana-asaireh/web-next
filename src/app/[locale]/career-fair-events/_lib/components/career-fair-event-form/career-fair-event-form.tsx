@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Flex, Grid} from '@mantine/core';
+import {Box, Flex, SimpleGrid} from '@mantine/core';
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
@@ -10,7 +10,6 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
-import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 import {useCareerFairEventForm} from '@career/_lib/hooks/career-fair-event-form/use-career-fair-event-form';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
@@ -30,34 +29,25 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
-				<KbBackWithTitle
-					withBack
-					withLocale
-					title={t(isEditMode ? 'update_event' : 'create_new_event')}
-					route={CAREER_FAIR_EVENTS_ROUTES.LIST}
-				/>
+				<KbBackWithTitle withBack withLocale title={t(isEditMode ? 'update_event' : 'create_new_event')} />
 
 				<KbListPrimaryCard>
-					<Grid>
-						<Grid.Col span={{base: 12, lg: 6, xxl: 4}}>
-							<Flex gap="md" direction="column">
-								{careerFairEventFormFirstColSchema.map((schema) => (
-									<Box key={schema.name}>
-										<KbInputsRenderer inputSchema={schema} />
-									</Box>
-								))}
-							</Flex>
-						</Grid.Col>
-						<Grid.Col span={{base: 12, lg: 6, xxl: 4}}>
-							<Flex gap="md" direction="column">
-								{careerFairEventFormSecondColSchema.map((schema) => (
-									<Box key={schema.name} h={schema.name === 'image' ? '250px' : 'auto'}>
-										<KbInputsRenderer inputSchema={schema} />
-									</Box>
-								))}
-							</Flex>
-						</Grid.Col>
-					</Grid>
+					<SimpleGrid cols={{base: 1, lg: 2, xxl: 3}}>
+						<Flex gap="md" direction="column">
+							{careerFairEventFormFirstColSchema.map((schema) => (
+								<Box key={schema.name}>
+									<KbInputsRenderer inputSchema={schema} />
+								</Box>
+							))}
+						</Flex>
+						<Flex gap="md" direction="column">
+							{careerFairEventFormSecondColSchema.map((schema) => (
+								<Box key={schema.name} h={schema.name === 'image' ? '250px' : 'auto'}>
+									<KbInputsRenderer inputSchema={schema} />
+								</Box>
+							))}
+						</Flex>
+					</SimpleGrid>
 				</KbListPrimaryCard>
 				<KbProtected
 					{...(isEditMode
