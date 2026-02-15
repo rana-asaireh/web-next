@@ -11,6 +11,11 @@ import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {IUseCareerFairEventsActions} from '@career/_lib/models/career-fair-events.interface';
 
+const SUPPORTED_ACTION_TYPES: ActionType[] = ['create', 'update', 'delete', 'restore'];
+
+const isSupportedActionType = (value: string): value is ActionType =>
+	SUPPORTED_ACTION_TYPES.includes(value as ActionType);
+
 const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
@@ -57,7 +62,10 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		restore: (value) => t('restore_value_success', {value})
 	};
 
-	const onClickDeleteButton = async ({actionType, item}: {actionType: ActionType; item: IKbListCardItem}) => {
+	const onClickDeleteButton = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
+		if (!isSupportedActionType(actionType)) {
+			return;
+		}
 		try {
 			setIsLoading(true);
 			const actions = careerFairEventsActions({id: item._id});

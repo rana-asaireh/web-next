@@ -4,12 +4,13 @@ import {ICareerFairEventsCard} from '@career/_lib/models/career-fair-events.inte
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {ThemeIcon, Box, Flex, Text, Group, Card, Stack} from '@mantine/core';
-import {KbImage, KbTruncatedText} from '@bloovo/web-core/ui';
+import {IKbListCardItem, KbImage, KbTruncatedText} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
 import useCareerFairEventCard from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-card';
 import {useTranslations} from 'next-intl';
 import CareerFairEventsCardExtraActions from './career-fair-events-card-actions';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const CareerFairEventsCard = ({
 	careerFairEvent,
@@ -20,6 +21,13 @@ export const CareerFairEventsCard = ({
 	const {deleted, job_title} = careerFairEvent;
 	const {imageSrc, careerFairEventCardSchema, requiredPermissions} = useCareerFairEventCard({careerFairEvent});
 	const {onClickDeleteButton, onClickEditButton} = useCareerFairEventActions();
+
+	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
+		await onClickDeleteButton({
+			item,
+			actionType: actionType as ActionType
+		});
+	};
 
 	return (
 		<KbListPrimaryCard>
@@ -97,7 +105,7 @@ export const CareerFairEventsCard = ({
 							canRestore: !!deleted
 						}}
 						itemTitle={careerFairEvent.job_title}
-						onClickDeleteButton={onClickDeleteButton}
+						onClickDeleteButton={handleDeleteOrRestore}
 						onClickEditButton={onClickEditButton}
 						extraActions={
 							<CareerFairEventsCardExtraActions
