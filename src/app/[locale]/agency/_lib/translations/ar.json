@@ -16,11 +16,6 @@
 		"restore_value_success": "تمت استعادة {value} بنجاح",
 		"create_value_success": "تم إنشاء {value} بنجاح",
 		"update_value_success": "تم تحديث {value} بنجاح",
-		"enter_agency_name": "أدخل اسم الوكالة",
-		"enter_first_name": "أدخل الاسم الأول",
-		"enter_last_name": "إدخال اسم آخر",
-		"enter_email": "أدخل البريد الإلكتروني",
-		"enter_phone": "أدخل رقم الهاتف المتحرك",
 		"general_information": "معلومات عامة",
 		"first_name": "الاسم الأول",
 		"last_name": "الكنية",
@@ -38,8 +33,7 @@
 		"update": "تحديث",
 		"create_new_agency": "إنشاء وكالة جديدة",
 		"phone_number":"رقم الهاتف المحمول",
-		"email_id":"عنوان البريد الإلكتروني",
-		"select_country":"اختر الدولة",
-		"select_city":"اختر المدينة"
+		"select":"اختر",
+		"enter":"أدخل"
 	}
 }
