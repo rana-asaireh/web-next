@@ -42,12 +42,8 @@ export const useUpdateEmployerProfile = ({
 	const sections = getUpdateEmployerProfileSchema({t, tFields, locale: locale.toUpperCase()});
 	const allFields = sections.flatMap((section) => section.fields);
 
-	const getItemId = (item: {_id: string} | string | null | undefined): string | null => {
-		if (!item) return null;
-		if (typeof item === 'string') return item;
-
-		return item._id || null;
-	};
+	const getItemId = (item: {_id: string} | string | null | undefined) =>
+		!item ? null : typeof item === 'string' ? item : item._id;
 
 	const getDefaultValues = (): IUpdateEmployerProfileFormValues => {
 		const employerInfo = adminData.employer_info as IEmployerInfo | undefined;

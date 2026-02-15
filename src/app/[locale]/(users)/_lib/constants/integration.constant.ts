@@ -4,6 +4,7 @@ export const INTEGRATION_URLS = {
 			client_id: clientId,
 			scope,
 			redirect_uri: redirectUri,
-			response_type: 'code'
+			response_type: 'code',
+			response_mode: 'query'
 		}).toString()}`
 };
