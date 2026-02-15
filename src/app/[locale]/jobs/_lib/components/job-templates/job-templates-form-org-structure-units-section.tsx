@@ -40,8 +40,8 @@ const JobTemplatesFormOrgStructureUnitsSection = (): ReactNode => {
 						}
 					});
 				}}
-				inputSchemaNamePrefix="org_structure_units"
-				dataAccessorForInputName="_id"
+				levelsGroupName="org_structure_units"
+				valueAttribute="_id"
 				dependentDropdownsData={orgStructureLevels as IDependentDropdownsItem[]}
 			/>
 		</SimpleGrid>

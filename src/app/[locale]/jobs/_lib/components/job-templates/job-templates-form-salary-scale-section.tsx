@@ -22,9 +22,9 @@ const JobTemplatesFormSalaryScaleSection = ({
 				</Text>
 				<SimpleGrid cols={{base: 1, md: 2, lg: 3}} mb="md">
 					<DependentDropdownsLevels
-						inputSchemaNamePrefix="salary_scale_units"
+						levelsGroupName="salary_scale_units"
 						dependentDropdownsData={salaryScaleLevels}
-						dataAccessorForInputName="_id"
+						valueAttribute="_id"
 					/>
 				</SimpleGrid>
 			</Box>
