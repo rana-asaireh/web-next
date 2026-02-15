@@ -2,7 +2,7 @@ import {IElasticResponse, IKbListCardItem, IKbTab, ITranslations} from '@bloovo/
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
-import {ActionsType} from '@core-adapter/_lib/model/form.type';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 
@@ -109,7 +109,7 @@ export interface IJobTemplatesActionsProps {
 	closeModal?: () => void;
 }
 export interface IJobTemplatesActionsReturns {
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
 export interface IUseJobTemplatesDataReturn {

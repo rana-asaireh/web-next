@@ -10,7 +10,7 @@ import {
 	IJobTemplatesActionsProps,
 	IJobTemplatesActionsReturns
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
-import {ActionsType} from '@core-adapter/_lib/model/form.type';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {useRouter} from 'next/navigation';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
@@ -60,8 +60,8 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 			}
 		};
 	};
-	// will handle actionType as ActionsType when implement create and update actions
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
+	// will handle actionType as ActionType when implement create and update actions
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => {
 		setIsSubmittingJobTemplates(async () => {
 			try {
 				const actions = jobTemplatesActions();
@@ -86,7 +86,7 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 		});
 	};
 
-	const successMessageMap: Record<ActionsType, (name: string) => string> = {
+	const successMessageMap: Record<ActionType, (name: string) => string> = {
 		create: (name) => t('job_templates_created_successfully', {name}),
 		update: (name) => t('job_templates_updated_successfully', {name}),
 		delete: (name) => t('job_templates_delete_successfully', {name}),
