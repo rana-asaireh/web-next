@@ -4,7 +4,6 @@ import {Stack} from '@mantine/core';
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
-import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 import {CareerFairEventsCard} from '@career/_lib/components/career-fair-events-list/career-fair-events-card';
 import CareerFairEventShareModal from '@career/_lib/components/career-fair-events-list/career-fair-event-share-modal';
 import CareerFairEventQrModal from '@career/_lib/components/career-fair-events-list/career-fair-event-qr-modal';
@@ -33,7 +32,7 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 
 	return (
 		<>
-			<KbBackWithTitle title={t('career_fair_Event_details')} withBack route={CAREER_FAIR_EVENTS_ROUTES.LIST}>
+			<KbBackWithTitle title={t('career_fair_Event_details')} withBack>
 				<KbButton
 					schema={{
 						label: t('download_career_fair_report'),
