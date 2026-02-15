@@ -13,7 +13,6 @@ import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-lis
 import useCandidateSearchFetch from '@search/_lib/hooks/use-candidate-fetch';
 import CareerFairAppliedCandidates from '@career/_lib/components/career-fair-event-details/career-fair-applied-candidates';
 import {useCareerFairEventDetails} from '@career/_lib/hooks/career-fair-event-details/use-career-fair-event-details';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {KbButton, KbNoResultWrapper} from '@bloovo/web-core/ui';
 
@@ -31,7 +30,6 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 		careerFairEventId,
 		jobTitle: careerFairEventData?.job_title || ''
 	});
-	const {isMediumScreen} = useScreen();
 
 	return (
 		<>
@@ -39,7 +37,7 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 				<KbButton
 					schema={{
 						label: t('download_career_fair_report'),
-						size: isMediumScreen ? 'sm' : 'md',
+						size: 'lg',
 						fullWidth: false,
 						isDownloadCareerFairReportLoading
 					}}
