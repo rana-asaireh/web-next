@@ -17,22 +17,26 @@ export const AgencyListHeader = ({queryString}: IAgencyListHeaderProps): ReactNo
 
 	return (
 		<>
-			<Flex w={'100%'} gap="sm" direction={{base: 'column', sm: 'row'}}>
+			<Flex w="100%" gap="sm" direction={{base: 'column', xs: 'row'}}>
 				<Box
+					flex={1}
 					w={{
 						base: '100%',
-						sm: '100%',
-						md: 166
+						xs: '100%',
+						md: '50%',
+						lg: 166
 					}}
 				>
 					<DropdownStatusSearch name="status" revalidateApiKey={AGENCY_APIS.SEARCH()} />
 				</Box>
 				<KbProtected {...AGENCY_PERMISSIONS.canCreateAgency()}>
 					<Box
+						flex={1}
 						w={{
 							base: '100%',
-							sm: '100%',
-							md: 166
+							xs: '100%',
+							md: '50%',
+							lg: 166
 						}}
 					>
 						<KbButton
