@@ -1,6 +1,6 @@
 'use client';
 
-import {useTransition, useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {useError} from '@bloovo/web-core/hooks';
 import {kbFetch, showSuccessToast, getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
@@ -21,7 +21,6 @@ const updateUserDataInStorage = (fileKey: string): void => {
 	const sessionUser = getSessionStorage({name: 'user'});
 	const storedUser = (localUser || sessionUser) as IUserStorageData | null;
 	const rememberMe = !!localUser;
-
 	if (storedUser && storedUser.user) {
 		const updatedUserData = {
 			...storedUser.user,
@@ -35,7 +34,6 @@ const updateUserDataInStorage = (fileKey: string): void => {
 			user: updatedStoredUser,
 			remember: rememberMe
 		});
-
 		(async () => {
 			try {
 				// Read existing CURRENT_USER cookie from the cookie API
@@ -74,7 +72,8 @@ export const useChangeProfilePicture = ({
 	userFullData,
 	isUploading
 }: IUseChangeProfilePictureParams): IUseChangeProfilePictureReturn => {
-	const [isPending, startTransition] = useTransition();
+	const [loading, setLoading] = useState<boolean>(false);
+	const [loadingRemove, setLoadingRemove] = useState<boolean>(false);
 	const {error, setErrors, resetErrors} = useError();
 	const changeProfilePictureSchema = getChangeProfilePictureSchema();
 	const methods = useZodForm({
@@ -83,61 +82,86 @@ export const useChangeProfilePicture = ({
 			uploadedFile: userFullData?.profile_picture || ''
 		} as FieldValues
 	});
-
 	// Track if we're currently deleting to prevent update from triggering
 	const isDeletingRef = useRef<boolean>(false);
+	// Track if we're currently reuploading to prevent interference
+	const isReuploadingRef = useRef<boolean>(false);
 	// Track previous value to detect changes
 	const previousFileValueRef = useRef<string | object | undefined>(userFullData?.profile_picture || '');
+	// Helper to extract file key from value
+	const getFileKey = (value: string | object | undefined): string | undefined => {
+		if (!value) return undefined;
+		if (typeof value === 'string') return value;
 
-	const runAsTransition = (fn: () => Promise<void>): Promise<void> =>
-		new Promise<void>((resolve, reject) => {
-			startTransition(() => {
-				fn()
-					.then(resolve)
-					.catch((err) => reject(err));
-			});
+		return (
+			(value as {file_key?: string})?.file_key || (value as {_id?: string})?._id || (value as {id?: string})?.id
+		);
+	};
+
+	// Shared logic for updating profile picture
+	const updateProfilePictureApi = async (fileKey: string): Promise<void> => {
+		await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_PROFILE_PICTURE, {
+			method: 'PUT',
+			payload: {
+				profile_picture: fileKey
+			}
 		});
+		updateUserDataInStorage(fileKey);
+		await mutate(CURRENT_USER_APIS.ME);
+		showSuccessToast({
+			message: t('core.successfully_updated')
+		});
+	};
 
 	const handleUpdateProfilePicture = async ({fileKey}: {fileKey: string}): Promise<void> => {
 		resetErrors();
-		await runAsTransition(async () => {
-			try {
-				await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_PROFILE_PICTURE, {
-					method: 'PUT',
-					payload: {
-						profile_picture: fileKey
-					}
-				});
-				updateUserDataInStorage(fileKey);
-				await mutate(CURRENT_USER_APIS.ME);
-				showSuccessToast({
-					message: t('core.successfully_updated')
-				});
-			} catch (error) {
-				setErrors(error as Error);
-			}
-		});
+		setLoading(true);
+		try {
+			await updateProfilePictureApi(fileKey);
+		} catch (error) {
+			setErrors(error as Error);
+		} finally {
+			setLoading(false);
+		}
 	};
 
 	const handleRemoveProfilePicture = async (): Promise<void> => {
 		resetErrors();
-		await runAsTransition(async () => {
-			try {
-				await kbFetch(ACCOUNT_SETTINGS_APIS.UPDATE_PROFILE_PICTURE, {
-					method: 'PUT',
-					payload: {
-						profile_picture: ''
-					}
-				});
-				updateUserDataInStorage('');
-				await mutate(CURRENT_USER_APIS.ME);
-				showSuccessToast({
-					message: t('core.successfully_updated')
-				});
-			} catch (error) {
-				setErrors(error as Error);
+		setLoadingRemove(true);
+		try {
+			await updateProfilePictureApi('');
+		} catch (error) {
+			setErrors(error as Error);
+		} finally {
+			setLoadingRemove(false);
+		}
+	};
+
+	const handleReuploadProfilePicture = async ({
+		oldFileKey,
+		newFileKey
+	}: {
+		oldFileKey: string;
+		newFileKey: string;
+	}): Promise<void> => {
+		resetErrors();
+		setLoading(true);
+		isReuploadingRef.current = true;
+		try {
+			// Delete old file first
+			if (oldFileKey && oldFileKey !== newFileKey) {
+				await updateProfilePictureApi('');
 			}
-		});
+			// Upload new file
+			await updateProfilePictureApi(newFileKey);
+		} catch (error) {
+			setErrors(error as Error);
+		} finally {
+			setLoading(false);
+			setTimeout(() => {
+				isReuploadingRef.current = false;
+			}, 500);
+		}
 	};
 
 	// Sync form when userFullData changes
@@ -171,28 +195,34 @@ export const useChangeProfilePicture = ({
 	// Handle file upload/removal automatically
 	const uploadedFile = methods.watch('uploadedFile');
 	useEffect(() => {
-		// Skip during deletion to prevent triggering update after deletion
-		if (isDeletingRef.current) return;
-		// Skip if uploading or loading
-		if (isUploading || isPending) return;
-		// Skip if value hasn't changed
-		if (uploadedFile === previousFileValueRef.current) return;
-		// Skip if it matches current user profile picture (already synced)
+		// Early returns: skip if conditions not met
+		if (
+			isDeletingRef.current ||
+			isReuploadingRef.current ||
+			isUploading ||
+			loading ||
+			loadingRemove ||
+			uploadedFile === previousFileValueRef.current
+		)
+			return;
+		// Skip if already synced
 		if (uploadedFile === userFullData?.profile_picture) {
 			previousFileValueRef.current = uploadedFile;
 
 			return;
 		}
-		// Store previous value
 		const previousValue = previousFileValueRef.current;
+		const currentProfilePicture = userFullData?.profile_picture;
+		// Update previous value
 		previousFileValueRef.current = uploadedFile;
-		// Handle file removal (empty string or null)
-		if (uploadedFile === '' || uploadedFile === null || uploadedFile === undefined) {
-			// Only trigger if there was a previous value (not initial load) and we're not deleting
+
+		// Handle removal (empty string or null)
+		if (!uploadedFile || uploadedFile === '' || uploadedFile === null || uploadedFile === undefined) {
+			const previousFileKey = getFileKey(previousValue);
 			if (
-				previousValue &&
-				previousValue !== '' &&
-				previousValue !== userFullData?.profile_picture &&
+				previousFileKey &&
+				previousFileKey !== '' &&
+				previousFileKey !== currentProfilePicture &&
 				!isDeletingRef.current
 			) {
 				handleRemoveProfilePicture();
@@ -200,42 +230,53 @@ export const useChangeProfilePicture = ({
 
 			return;
 		}
-		// Handle file upload response with file_key
+		// Handle file upload response with file_key (object)
 		if (typeof uploadedFile === 'object' && uploadedFile !== null) {
-			const fileKey =
-				(uploadedFile as {file_key?: string})?.file_key ||
-				(uploadedFile as {_id?: string})?._id ||
-				(uploadedFile as {id?: string})?.id;
+			const fileKey = getFileKey(uploadedFile);
+			if (fileKey) {
+				const previousFileKey = getFileKey(previousValue);
+				// Detect reupload: previous value was existing file and matches current profile picture
+				const isReupload =
+					previousFileKey &&
+					typeof previousFileKey === 'string' &&
+					previousFileKey !== '' &&
+					previousFileKey !== fileKey &&
+					previousFileKey === currentProfilePicture;
 
-			if (fileKey && typeof fileKey === 'string') {
-				handleUpdateProfilePicture({
-					fileKey
-				});
+				if (isReupload) {
+					handleReuploadProfilePicture({
+						oldFileKey: previousFileKey,
+						newFileKey: fileKey
+					});
+				} else {
+					handleUpdateProfilePicture({fileKey});
+				}
 			}
 		} else if (typeof uploadedFile === 'string' && uploadedFile) {
 			// Handle existing file key (when form is initialized or changed)
-			// Only update if it's different from current profile picture and not empty
-			if (uploadedFile !== userFullData?.profile_picture && uploadedFile !== '') {
-				handleUpdateProfilePicture({
-					fileKey: uploadedFile
-				});
+			if (uploadedFile !== currentProfilePicture && uploadedFile !== '') {
+				handleUpdateProfilePicture({fileKey: uploadedFile});
 			}
 		}
 	}, [
 		uploadedFile,
 		userFullData?.profile_picture,
 		isUploading,
-		isPending,
+		loading,
+		loadingRemove,
 		handleUpdateProfilePicture,
 		handleRemoveProfilePicture,
-		methods
+		handleReuploadProfilePicture
 	]);
 
 	return {
-		loading: isPending,
+		loading,
+		loadingRemove,
 		error,
 		changeProfilePictureSchema,
 		methods,
+		handleUpdateProfilePicture,
+		handleRemoveProfilePicture,
 		handleFileDeleted
 	};
 };

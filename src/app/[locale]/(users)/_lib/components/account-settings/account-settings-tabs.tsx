@@ -35,7 +35,7 @@ export const AccountSettingsTabs = (): ReactNode => {
 			pathname={pathname}
 			onTabChange={onTabChange}
 			tabsWrapperSchema={{fw: 'normal', bgType: 'light'}}
-			tabSchema={{p: 'md'}}
+			tabSchema={{px: 'md', py: 'lg'}}
 		/>
 	);
 };

@@ -85,9 +85,12 @@ export interface IUseChangeProfilePictureParams {
 
 export interface IUseChangeProfilePictureReturn {
 	loading: boolean;
+	loadingRemove: boolean;
 	error: Errors | null;
 	changeProfilePictureSchema: InputSchema[];
 	methods: UseFormReturn<FieldValues>;
+	handleUpdateProfilePicture: ({fileKey}: {fileKey: string}) => Promise<void>;
+	handleRemoveProfilePicture: () => Promise<void>;
 	handleFileDeleted: (_data: {fileId: string}) => Promise<void>;
 }
 

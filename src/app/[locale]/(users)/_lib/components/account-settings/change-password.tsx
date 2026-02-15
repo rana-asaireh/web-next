@@ -48,7 +48,7 @@ export const ChangePassword = (): React.ReactNode => {
 							<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
 						</KbBlockquoteMessage>
 					)}
-					<Box mt="md">
+					<Box mt="xs">
 						<KbButton
 							schema={{
 								label: t('user_settings.change_password'),
