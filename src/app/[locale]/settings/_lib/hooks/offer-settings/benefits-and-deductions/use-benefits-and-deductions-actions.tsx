@@ -101,6 +101,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 		handleNavigateToEdit,
 		handleDeleteOrRestore,
 		onSubmit,
+		setErrors,
 		successMessageMap
 	};
 };

@@ -72,6 +72,7 @@ export interface IUseBenefitsAndDeductionsActionsReturn {
 	benefitsAndDeductionsActions: ({id}: {id?: string}) => FormActionHandlers;
 	handleDeleteOrRestore: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
 	handleNavigateToEdit: ({item}: {item: IKbListCardItem}) => void;
+	setErrors: (error: Error, propertyName?: string | undefined) => void;
 	onSubmit: ({
 		payload,
 		actionType,

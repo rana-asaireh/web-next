@@ -1,7 +1,6 @@
 import {useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {useRouteHistory} from '@bloovo/web-core/hooks';
-import {showDangerToast} from '@bloovo/web-core/utils';
 import {
 	IBenefitItem,
 	IBenefitsAndDeductionsFormValues,
@@ -15,6 +14,7 @@ import {BENEFITS_AND_DEDUCTIONS_ROUTES} from '@settings/_lib/constants/routes.co
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
+import {Errors} from '@bloovo/web-core/models';
 
 export const useBenefitsAndDeductionsForm = ({
 	benefitData
@@ -24,7 +24,7 @@ export const useBenefitsAndDeductionsForm = ({
 	const t = useTranslations('benefits_and_deductions');
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
-	const {onSubmit: handleAction} = useBenefitsAndDeductionsActions();
+	const {onSubmit: handleAction, setErrors} = useBenefitsAndDeductionsActions();
 	const benefitId = benefitData?._id;
 	const isUpdateMode = !!benefitId;
 	const form = useZodForm<IBenefitsAndDeductionsFormValues>({
@@ -37,7 +37,14 @@ export const useBenefitsAndDeductionsForm = ({
 	const onSubmit = async (data: IBenefitsAndDeductionsFormValues): Promise<void> => {
 		// Check for duplicate variable names before submission
 		if (hasDuplicateBenefitNames(data.benefits)) {
-			showDangerToast({message: t('duplicate_benefits_error'), t});
+			setErrors({
+				errors: [
+					{
+						property: 'benefits',
+						error: {message: t('duplicate_benefits_error')}
+					}
+				]
+			} as Errors);
 
 			return;
 		}

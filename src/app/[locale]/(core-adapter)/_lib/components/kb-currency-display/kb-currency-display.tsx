@@ -24,9 +24,11 @@ import {useKbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-di
 
 export const KbCurrencyDisplay = ({
 	t,
-	labelSchema
+	labelSchema,
+	wrapCurrencyWithParentheses = true
 }: {
 	t: ITranslateFunction;
+	wrapCurrencyWithParentheses?: boolean;
 	labelSchema: {
 		label: string;
 		fz?: string;
@@ -44,7 +46,7 @@ export const KbCurrencyDisplay = ({
 				</Text>
 			)}
 			<Text className={isCustomSarCurrency ? riyalSaudiFs.className : ''} fz={fz} fw={fw}>
-				({decodedCurrency})
+				{wrapCurrencyWithParentheses ? `(${decodedCurrency})` : decodedCurrency}
 			</Text>
 		</Flex>
 	);
