@@ -18,11 +18,17 @@ export const KbBackWithTitle = ({
 	children?: React.ReactNode;
 }): React.ReactElement => {
 	return (
-		<Flex w="100%" justify="space-between" align="center" mb={{base: 'sm', sm: 'md'}}>
+		<Flex
+			w="100%"
+			justify="space-between"
+			align={{base: 'flex-start', sm: 'center'}}
+			mb={{base: 'sm', sm: 'md'}}
+			direction={{base: 'column', sm: 'row'}}
+		>
 			<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>
 				{title}
 			</Text>
-			<Group gap="sm">
+			<Group gap="sm" justify="space-between" w={{base: '100%', sm: 'auto'}}>
 				{children}
 				{withBack && <KbBack route={route} withLocale={withLocale} />}
 			</Group>
