@@ -26,7 +26,8 @@ export const KbDrawerFilterWrapper = ({
 	filterSchema,
 	apiLink,
 	searchParamsUrl,
-	buttonSchema
+	buttonSchema,
+	updateOnSubmit
 }: IKbDrawerFilterWrapperProps): React.ReactElement => {
 	return (
 		<KbDrawerFilterWrapperCore
@@ -38,6 +39,7 @@ export const KbDrawerFilterWrapper = ({
 			router={useRouter()}
 			SWRConfig={SWRConfig}
 			buttonSchema={{...getDefaultFilterButtonSchema(), ...buttonSchema}}
+			updateOnSubmit={updateOnSubmit}
 		/>
 	);
 };
