@@ -1,7 +1,7 @@
 <div style="display: flex; justify-content: center; align-items: center; margin-top: 60px;">
   <img src="https://kabi.ai/wp-content/themes/vesta-child/img/logo.svg" alt="Project Logo" />
 </div>
- 
+  
 # 🚀 master-web-v2
 
 A modern, multilingual web application foundation built with TypeScript, React, and Next.js.
