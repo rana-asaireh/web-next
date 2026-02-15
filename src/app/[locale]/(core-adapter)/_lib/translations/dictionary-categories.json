@@ -879,6 +879,17 @@
             "name": "Granted Users"
           }
         }
+      },
+      {
+        "key": "alert_templates",
+        "translations": {
+          "AR": {
+            "name": "قوالب الإشعارات"
+          },
+          "EN": {
+            "name": "Alert Templates"
+          }
+        }
       }
 	]
 }
