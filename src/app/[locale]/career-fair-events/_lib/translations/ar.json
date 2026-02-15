@@ -5,7 +5,7 @@
     "gender": "الجنس",
     "start_date": "تاريخ البداية",
     "end_date": "تاريخ النهاية",
-    "comma": ",",
+    "comma": "،",
     "country": "الدولة",
     "city": "المدينة",
     "delete_title": "حذف",

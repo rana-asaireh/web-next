@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect} from 'react';
 import {showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
@@ -15,6 +15,7 @@ import {
 	CareerFairEventFormSecondColSchema
 } from '@career/_lib/utils/career-fair-events-schema';
 import dayjs from 'dayjs';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const useCareerFairEventForm = ({
 	careerFairEventData
@@ -25,9 +26,8 @@ export const useCareerFairEventForm = ({
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
-	const {careerFairEventsActions} = useCareerFairEventActions();
-	const [isLoading, setIsLoading] = useState(false);
-	const isEditMode = Boolean(careerFairEventData?._id);
+	const {careerFairEventsActions, successMessageMap} = useCareerFairEventActions();
+	const isEditMode = !!careerFairEventData?._id;
 	const baseDate = isEditMode ? careerFairEventData?.start_date : undefined;
 	const locale = useLocale();
 	const careerFairEventFormFirstColSchema = CareerFairEventFormFirstColSchema({
@@ -38,14 +38,13 @@ export const useCareerFairEventForm = ({
 	const careerFairEventFormSecondColSchema = CareerFairEventFormSecondColSchema({t});
 	const allCareerFairEventFormSchema = [...careerFairEventFormFirstColSchema, ...careerFairEventFormSecondColSchema];
 
-	const defaultFormValues = useMemo(() => {
-		return careerFairEventData
-			? {
-					...careerFairEventData,
-					active: `${careerFairEventData.active}`
-				}
-			: {};
-	}, [careerFairEventData]);
+	const defaultFormValues = careerFairEventData
+		? {
+				...careerFairEventData,
+				active: `${careerFairEventData.active}`
+			}
+		: {};
+
 	const methods = useZodForm<ICareerFairEvent>({
 		inputSchema: allCareerFairEventFormSchema,
 		validateDependencyFields: true
@@ -57,12 +56,10 @@ export const useCareerFairEventForm = ({
 		}
 	}, [careerFairEventData]);
 
-	const handleSubmit = async ({formValues}: {formValues: ICareerFairEvent}) => {
+	const handleSubmit = async ({formValues, actionType}: {formValues: ICareerFairEvent; actionType: ActionType}) => {
 		resetErrors();
-		setIsLoading(true);
 		try {
 			const actions = careerFairEventsActions({id: careerFairEventData?._id});
-			const actionType = isEditMode ? 'update' : 'create';
 			const payload = {
 				...formValues,
 				start_date: dayjs(formValues.start_date).format('YYYY-MM-DD'),
@@ -70,24 +67,20 @@ export const useCareerFairEventForm = ({
 			};
 			await actions[actionType](payload);
 
-			const successMessageKey = isEditMode ? 'updated_successfully' : 'created_successfully';
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL],
 				revalidate: true
 			});
 			redirectToPreviousRoute({defaultRoute: CAREER_FAIR_EVENTS_ROUTES.LIST});
 			showSuccessToast({
-				message: t(successMessageKey)
+				message: successMessageMap[actionType](payload?.name)
 			});
 		} catch (error) {
 			setErrors(error as Errors);
-		} finally {
-			setIsLoading(false);
 		}
 	};
 
 	return {
-		isLoading,
 		handleSubmit,
 		methods,
 		careerFairEventFormFirstColSchema,

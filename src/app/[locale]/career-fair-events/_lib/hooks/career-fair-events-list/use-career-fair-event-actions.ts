@@ -50,21 +50,23 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 			router
 		});
 	};
-	const successMessageMap: Partial<Record<ActionType, ({value}: {value: string}) => string>> = {
-		delete: ({value}: {value: string}) => t('delete_value_success', {value}),
-		restore: ({value}: {value: string}) => t('restore_value_success', {value})
+	const successMessageMap: Record<ActionType, (name: string) => string> = {
+		create: () => t('created_successfully'),
+		update: () => t('updated_successfully'),
+		delete: (value) => t('delete_value_success', {value}),
+		restore: (value) => t('restore_value_success', {value})
 	};
 
-	const onClickDeleteButton = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
+	const onClickDeleteButton = async ({actionType, item}: {actionType: ActionType; item: IKbListCardItem}) => {
 		try {
 			setIsLoading(true);
 			const actions = careerFairEventsActions({id: item._id});
-			await actions[actionType as 'delete' | 'restore']({...item});
+			await actions[actionType](item);
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL]
 			});
 			showSuccessToast({
-				message: successMessageMap[actionType as keyof typeof successMessageMap]!({value: item.name})
+				message: successMessageMap[actionType](item?.name)
 			});
 		} finally {
 			setIsLoading(false);
@@ -90,6 +92,7 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		onClickCreateButton,
 		onClickDeleteButton,
 		onClickEditButton,
+		successMessageMap,
 		onClickViewDetailsButton,
 		isLoading
 	};

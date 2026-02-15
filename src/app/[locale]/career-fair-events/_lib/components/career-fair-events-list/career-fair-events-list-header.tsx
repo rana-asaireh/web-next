@@ -8,7 +8,7 @@ import {IconPlus} from '@tabler/icons-react';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 
-export const CareerFairEventsListHeaderActions = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
+export const CareerFairEventsListHeader = ({handleCreate}: {handleCreate: () => void}): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 
 	return (
@@ -17,6 +17,8 @@ export const CareerFairEventsListHeaderActions = ({handleCreate}: {handleCreate:
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
+			mb="sm"
+			w="100%"
 		>
 			<Box
 				w={{
@@ -26,10 +28,17 @@ export const CareerFairEventsListHeaderActions = ({handleCreate}: {handleCreate:
 				}}
 				miw={100}
 			>
-				<DropdownStatusSearch revalidateApiKey={CAREER_FAIR_EVENTS_API_LINKS.GET_ALL} name="status" />
+				<DropdownStatusSearch revalidateApiKey={CAREER_FAIR_EVENTS_API_LINKS.GET_ALL} />
 			</Box>
 			<KbProtected {...CAREER_FAIR_EVENTS_PERMISSIONS.canCreateCareerFairEvents()}>
-				<Box w={{base: '100%', lg: 'auto'}}>
+				<Box
+					flex={1}
+					w={{
+						base: '100%',
+						sm: '50%',
+						md: 166
+					}}
+				>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
