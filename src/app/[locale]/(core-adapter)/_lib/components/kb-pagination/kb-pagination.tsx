@@ -20,12 +20,14 @@ export const KbPagination = ({
 	page,
 	pages,
 	queryString,
-	customPageKey
+	customPageKey,
+	keysToRevalidate
 }: {
 	page: number;
 	pages: number;
 	queryString: string;
 	customPageKey?: string;
+	keysToRevalidate?: string[];
 }): React.ReactElement => {
 	return (
 		<KbPaginationCore
@@ -35,6 +37,7 @@ export const KbPagination = ({
 			customPageKey={customPageKey}
 			searchParams={useSearchParams()}
 			router={useRouter()}
+			keysToRevalidate={keysToRevalidate}
 		/>
 	);
 };

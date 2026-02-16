@@ -136,7 +136,13 @@ const KbPrimaryListLayout = ({
 			)}
 			{!!pages && !!page && (
 				<Flex justify="flex-end" mt="auto" pt="md">
-					<KbPagination page={page} pages={pages} queryString={queryString} customPageKey={customPageKey} />
+					<KbPagination
+						page={page}
+						pages={pages}
+						queryString={queryString}
+						customPageKey={customPageKey}
+						keysToRevalidate={searchResetConfig?.keysToRevalidate}
+					/>
 				</Flex>
 			)}
 			{error?.message && (
