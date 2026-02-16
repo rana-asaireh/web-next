@@ -84,7 +84,7 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [
 					SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS,
-					SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS
+					SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS
 				]
 			});
 
