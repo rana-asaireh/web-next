@@ -56,7 +56,7 @@ export const useSalaryScaleUnits = (): IUseSalaryScaleUnitsReturn => {
 	};
 	// Fetch units by level
 	const {data: units, isLoading: isLoadingUnits} = useKbFetch<ISalaryScaleUnitsModel>({
-		url: `${SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
+		url: `${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}/${selectedLevel}/units?${queryString}`,
 		shouldHitApi: !!selectedLevel
 	});
 

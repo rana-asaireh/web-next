@@ -250,7 +250,6 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 };
 export const SALARY_SCALE_API_LINKS = {
 	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
-	UPDATE_SALARY_SCALE_LEVELS: '/salary-scale-levels',
 	GET_SALARY_SCALE_UNITS_BY_LEVEL: ({levelId}: {levelId: string}): string => `/salary-scale-levels/${levelId}/units`,
 	GET_SALARY_SCALE_UNITS: '/salary-scale-units',
 	DELETE_SALARY_SCALE_UNITS: (unitId: string, restore: boolean): string =>

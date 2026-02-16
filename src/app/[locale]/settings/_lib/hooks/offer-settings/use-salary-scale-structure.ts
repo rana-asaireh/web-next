@@ -53,7 +53,7 @@ export const useSalaryScaleStructure = (): IUseSalaryScaleStructureReturn => {
 				main: false
 			};
 
-			await kbFetch(SALARY_SCALE_API_LINKS.UPDATE_SALARY_SCALE_LEVELS, {
+			await kbFetch(SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS, {
 				method: 'PUT',
 				payload
 			});
