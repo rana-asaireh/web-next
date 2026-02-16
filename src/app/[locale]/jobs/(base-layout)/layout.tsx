@@ -10,7 +10,6 @@ import KbProtectedBaseLayout from '@theme/_lib/components/kb-main-layout/kb-prot
 const JobsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
-
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const jobsSideMenuLinks = getAdminJobsSideMenuLinks({
 		t,
