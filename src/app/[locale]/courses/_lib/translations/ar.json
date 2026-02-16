@@ -1,0 +1,29 @@
+{
+  "courses": {
+    "add_new_course": "إضافة دورة جديدة",
+    "job_information": "معلومات الوظيفة",
+    "course_title": "عنوان الدورة",
+    "course_id": "معرّف الدورة",
+    "organisation_structure": "الهيكل التنظيمي",
+    "country": "الدولة",
+    "city": "المدينة",
+    "sector": "القطاع",
+    "functional_area": "المجال الوظيفي",
+    "start_date": "تاريخ البدء",
+    "end_date": "تاريخ الانتهاء",
+    "enter": "أدخل",
+    "select": "اختر",
+    "select_date": "اختر التاريخ",
+    "languages": "اللغات",
+    "add_more": "إضافة المزيد",
+    "visible_to_candidates": "مرئي للمرشحين",
+    "yes": "نعم",
+    "no": "لا",
+    "internal_courses": "دورات داخلية",
+    "both": "كلاهما",
+    "terms_and_conditions": "الشروط والأحكام",
+    "privacy_policy": "سياسة الخصوصية",
+    "course_requirements": "متطلبات الدورة",
+    "publish": "نشر"
+  }
+}
