@@ -23,7 +23,6 @@ const CareerFairEventQrModal = ({
 	return (
 		<KbModal
 			opened={opened}
-			setOpened={onClose}
 			onCloseModal={onClose}
 			modalSchema={{
 				title: t('qr_code'),

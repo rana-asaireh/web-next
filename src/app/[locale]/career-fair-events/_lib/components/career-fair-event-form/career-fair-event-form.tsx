@@ -17,13 +17,14 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const isEditMode = !!careerFairEventData?._id;
 	const t = useTranslations('career_fair_events');
-	const {isLoading, methods, handleSubmit, careerFairEventFormFirstColSchema, careerFairEventFormSecondColSchema} =
+	const {methods, handleSubmit, careerFairEventFormFirstColSchema, careerFairEventFormSecondColSchema} =
 		useCareerFairEventForm({
 			careerFairEventData
 		});
 
 	const onSubmit = async (data: ICareerFairEvent) => {
-		await handleSubmit({formValues: {...data}});
+		const actionType = isEditMode ? 'update' : 'create';
+		await handleSubmit({formValues: {...data}, actionType});
 	};
 
 	return (
@@ -60,7 +61,7 @@ const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = 
 								schema={{
 									label: isEditMode ? t('update') : t('create'),
 									type: 'submit',
-									loading: isLoading
+									loading: methods.formState.isLoading
 								}}
 							/>
 						</KbFormButtonWrapper>

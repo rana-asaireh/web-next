@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
 import {ICareerFairEvent, IUseCareerFairEventQrModal} from '@career/_lib/models/career-fair-events.interface';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
@@ -18,15 +18,12 @@ const useCareerFairEventQrModal = (): IUseCareerFairEventQrModal => {
 		setSelectedEvent(null);
 	};
 
-	const qrUrl = useMemo(() => {
-		if (!selectedEvent) {
-			return '';
-		}
-		const origin = isClient ? window.location.origin : '';
-		const localizedRoute = CAREER_FAIR_EVENTS_ROUTES.REGISTRATION.replace('[id]', selectedEvent._id);
-
-		return `${origin}${localizedRoute}`;
-	}, [selectedEvent]);
+	const qrUrl = selectedEvent
+		? `${isClient ? window.location.origin : ''}${CAREER_FAIR_EVENTS_ROUTES.REGISTRATION.replace(
+				'[id]',
+				selectedEvent._id
+			)}`
+		: '';
 
 	return {
 		opened,

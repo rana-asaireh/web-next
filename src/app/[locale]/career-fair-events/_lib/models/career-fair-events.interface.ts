@@ -2,10 +2,9 @@ import {IElasticResponse, IKbListCardItem, ITranslatedEntity, InputSchema} from 
 import {IRegistrationForm} from '@users/_lib/models/user-data.interface';
 import {Errors} from '@bloovo/web-core/models';
 import {UseFormReturn} from 'react-hook-form';
-import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
+import {ActionType, FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 
 export interface ICareerFairEvent extends IKbListCardItem {
-	_id: string;
 	job_title: string;
 	image: string;
 	country: ITranslatedEntity;
@@ -42,13 +41,13 @@ export interface IUseCareerFairEventsActions {
 	onClickCreateButton: () => void;
 	onClickEditButton: (args: {item: IKbListCardItem}) => void;
 	onClickViewDetailsButton: ({id}: {id: string}) => void;
-	onClickDeleteButton: (args: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	onClickDeleteButton: (args: {actionType: ActionType; item: IKbListCardItem}) => Promise<void>;
+	successMessageMap: Record<ActionType, (name: string) => string>;
 	isLoading: boolean;
 }
 
 export interface IUseCareerFairEventsFormReturn {
-	isLoading: boolean;
-	handleSubmit: (args: {formValues: ICareerFairEvent}) => Promise<void>;
+	handleSubmit: (args: {formValues: ICareerFairEvent; actionType: ActionType}) => Promise<void>;
 	methods: UseFormReturn<ICareerFairEvent>;
 	careerFairEventFormFirstColSchema: InputSchema[];
 	careerFairEventFormSecondColSchema: InputSchema[];

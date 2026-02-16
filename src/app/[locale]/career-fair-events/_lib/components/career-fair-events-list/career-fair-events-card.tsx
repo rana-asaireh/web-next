@@ -3,13 +3,14 @@ import {IconSchool} from '@tabler/icons-react';
 import {ICareerFairEventsCard} from '@career/_lib/models/career-fair-events.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {ThemeIcon, Box, Flex, Text, Group, Card} from '@mantine/core';
-import {KbImage, KbTruncatedText} from '@bloovo/web-core/ui';
+import {ThemeIcon, Box, Flex, Text, Group, Card, Stack} from '@mantine/core';
+import {IKbListCardItem, KbImage, KbTruncatedText} from '@bloovo/web-core/ui';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
 import useCareerFairEventCard from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-card';
 import {useTranslations} from 'next-intl';
 import CareerFairEventsCardExtraActions from './career-fair-events-card-actions';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const CareerFairEventsCard = ({
 	careerFairEvent,
@@ -23,10 +24,17 @@ export const CareerFairEventsCard = ({
 	const {imageSrc, careerFairEventCardSchema, requiredPermissions} = useCareerFairEventCard({careerFairEvent});
 	const {onClickDeleteButton, onClickEditButton} = useCareerFairEventActions();
 
+	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
+		await onClickDeleteButton({
+			item,
+			actionType: actionType as ActionType
+		});
+	};
+
 	return (
 		<KbListPrimaryCard>
 			<Flex align="flex-start" gap="md">
-				{imageSrc && (
+				{imageSrc ? (
 					<Box w={123}>
 						<KbImage
 							schema={{
@@ -39,8 +47,7 @@ export const CareerFairEventsCard = ({
 							}}
 						/>
 					</Box>
-				)}
-				{!imageSrc && (
+				) : (
 					<Card withBorder={true} w={123} h={123} p={8}>
 						<Group justify="center" w="100%" h="100%" bdrs="md" bg="var(--mantine-color-primary-light)">
 							<ThemeIcon color="var(--mantine-color-primary-filled)" size={60} variant="subtle">
@@ -49,14 +56,13 @@ export const CareerFairEventsCard = ({
 						</Group>
 					</Card>
 				)}
-				<Flex gap={0} direction="column" flex={1} miw={0}>
+				<Stack gap={0} flex={1} miw={0}>
 					<KbTruncatedText
 						tooltipText={job_title}
 						textSchema={{
 							fw: 500,
 							c: LAYOUT_COLORS.HEADING,
-							size: 'sm',
-							lineClamp: 1
+							size: 'sm'
 						}}
 					>
 						{job_title}
@@ -71,13 +77,12 @@ export const CareerFairEventsCard = ({
 							value: string;
 							withTruncated?: boolean;
 						}) => (
-							<Flex direction={'row'} key={value}>
+							<Flex direction="row" key={value}>
 								<KbTruncatedText
 									tooltipText={withTruncated ? value : undefined}
 									textSchema={{
 										size: 'sm',
-										c: LAYOUT_COLORS.SUB_HEADING,
-										lineClamp: 1
+										c: LAYOUT_COLORS.SUB_HEADING
 									}}
 								>
 									{title && (
@@ -90,7 +95,7 @@ export const CareerFairEventsCard = ({
 							</Flex>
 						)
 					)}
-				</Flex>
+				</Stack>
 				<Flex>
 					<KbListSecondaryCardActions
 						requiredPermissions={requiredPermissions}
@@ -102,7 +107,7 @@ export const CareerFairEventsCard = ({
 							canRestore: !!deleted && showDeleteButton
 						}}
 						itemTitle={careerFairEvent.job_title}
-						onClickDeleteButton={onClickDeleteButton}
+						onClickDeleteButton={handleDeleteOrRestore}
 						onClickEditButton={onClickEditButton}
 						extraActions={
 							<CareerFairEventsCardExtraActions

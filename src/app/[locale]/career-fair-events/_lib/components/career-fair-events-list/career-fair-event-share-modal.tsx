@@ -20,7 +20,6 @@ const CareerFairEventShareModal = ({
 	return (
 		<KbModal
 			opened={opened}
-			setOpened={onClose}
 			onCloseModal={onClose}
 			modalSchema={{
 				title: t('copy_url'),
@@ -29,7 +28,7 @@ const CareerFairEventShareModal = ({
 			}}
 		>
 			<Grid gutter="md" justify="center">
-				<Card withBorder={true} my="md">
+				<Card withBorder my="md">
 					<Text size="sm" className="text-wrap">
 						{shareUrl}
 					</Text>
@@ -37,7 +36,7 @@ const CareerFairEventShareModal = ({
 				<KbCopy
 					bdrs="md"
 					colorLabel="white"
-					bg={'var(--mantine-primary-color-filled)'}
+					bg="primary"
 					align="center"
 					label={t('copy_url')}
 					variable={shareUrl}
