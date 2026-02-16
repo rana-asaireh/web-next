@@ -10,8 +10,6 @@ export const useQrCode = ({qrUrl}: {qrUrl: string}): IUseCareerFairEventQr => {
 
 	useEffect(() => {
 		if (!qrUrl) {
-			setQrSource('');
-
 			return;
 		}
 
@@ -22,7 +20,7 @@ export const useQrCode = ({qrUrl}: {qrUrl: string}): IUseCareerFairEventQr => {
 					message: t('generate_qr_failed')
 				});
 			});
-	}, [qrUrl, t]);
+	}, [qrUrl]);
 
 	const handleDownload = () => {
 		downloadFileByUrl({fileName: 'career-fair-event-qr.png', fileUrl: qrSource});

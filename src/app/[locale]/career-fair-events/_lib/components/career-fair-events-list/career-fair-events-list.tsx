@@ -5,7 +5,7 @@ import {SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import useCareerFairEventsList from '@career/_lib/hooks/career-fair-events-list/use-career-fair-events-list';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
-import {CareerFairEventsListHeaderActions} from '@career/_lib/components/career-fair-events-list/career-fair-events-list-header-actions';
+import {CareerFairEventsListHeader} from '@career/_lib/components/career-fair-events-list/career-fair-events-list-header';
 import CareerFairEventsListLoading from '@career/_lib/components/career-fair-events-list/career-fair-events-list-loading';
 import {CareerFairEventsCard} from '@career/_lib/components/career-fair-events-list/career-fair-events-card';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
@@ -37,7 +37,7 @@ const CareerFairEventsList = (): ReactNode => {
 			}}
 			error={error}
 			contentLoading={<CareerFairEventsListLoading />}
-			headerSecondaryChildren={<CareerFairEventsListHeaderActions handleCreate={onClickCreateButton} />}
+			headerSecondaryChildren={<CareerFairEventsListHeader handleCreate={onClickCreateButton} />}
 		>
 			{!!careerFairEventsList?.docs?.length && (
 				<SimpleGrid cols={{base: 1, lg: 2}}>

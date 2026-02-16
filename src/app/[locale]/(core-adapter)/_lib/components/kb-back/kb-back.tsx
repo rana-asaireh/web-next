@@ -31,7 +31,7 @@ export const KbBack = ({route, withLocale = false}: {route?: string; withLocale?
 	return (
 		<KbBackCore route={redirectTo} router={useRouter()}>
 			<ActionIcon.Group>
-				<ActionIcon variant="linkOutline" size="lg" radius="md" w="fit-content">
+				<ActionIcon component="div" variant="linkOutline" size="lg" radius="md" w="fit-content">
 					<Group p={{base: 'md', md: 0}} gap="xs" align="center" c="black">
 						<IconArrowLeft size={iconSize} />
 						{isMediumScreen && <Text>{t('back')}</Text>}

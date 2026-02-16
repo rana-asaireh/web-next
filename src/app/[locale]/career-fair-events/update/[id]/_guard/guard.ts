@@ -8,8 +8,7 @@ import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fa
  * @returns {boolean} - Returns true if the user is allowed to access update career fair events page.
  */
 export const isAllowedToAccessCareerFairEventsUpdate = ({user}: {user: IUserFullData}): boolean => {
-	if (!user || !user?.permissions) return false;
-	const {requiredPermissions = []} = CAREER_FAIR_EVENTS_PERMISSIONS.canUpdateCareerFairEvents();
+	const requiredPermissions = CAREER_FAIR_EVENTS_PERMISSIONS.canUpdateCareerFairEvents().requiredPermissions || [];
 
 	return hasPermissions({
 		requiredPermissions,

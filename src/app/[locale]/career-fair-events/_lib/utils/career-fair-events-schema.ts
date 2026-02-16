@@ -9,8 +9,8 @@ import dayjs from 'dayjs';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
-import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
-import {getLookupOptions} from '@settings/_lib/utils/lookups';
+import {getLookupOptions, buildLookupUrl} from '@settings/_lib/utils/lookups';
+import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 export const CareerFairEventCardSchema = ({
 	t,
@@ -32,12 +32,11 @@ export const CareerFairEventCardSchema = ({
 		locale,
 		translationKey: 'job_post'
 	});
-	const countryAndCity = [countryName, cityName].filter(Boolean).join(t('comma') + ' ');
 
 	return [
 		{
 			title: '',
-			value: countryAndCity
+			value: `${countryName}${t('comma')} ${cityName}`
 		},
 		{
 			title: t('address'),
@@ -89,21 +88,20 @@ export const CareerFairEventFormFirstColSchema = ({
 			SWRConfig,
 			name: 'country',
 			label: t('country'),
-			placeholder: t('select'),
-			searchable: true,
-			isDebounced: true,
 			dropdownConfig: {
-				api: LOOKUP_LINKS.COUNTRIES({
-					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: LOOKUPS.COUNTRIES,
+					queryString: '',
+					listOrder: 'job_post:asc'
 				})
 			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] =>
+				getLookupOptions({
 					data,
 					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
 					locale
-				});
-			},
+				}),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -111,22 +109,21 @@ export const CareerFairEventFormFirstColSchema = ({
 			SWRConfig,
 			name: 'city',
 			label: t('city'),
-			placeholder: t('select'),
-			searchable: true,
-			isDebounced: true,
 			dropdownConfig: {
-				affectingFieldKey: 'country',
-				api: LOOKUP_LINKS.CITIES({
-					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
-				})
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: LOOKUPS.CITIES,
+					queryString: '',
+					listOrder: 'job_post:asc'
+				}),
+				affectingFieldKey: 'country'
 			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] =>
+				getLookupOptions({
 					data,
 					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
 					locale
-				});
-			},
+				}),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -134,21 +131,20 @@ export const CareerFairEventFormFirstColSchema = ({
 			SWRConfig,
 			name: 'gender',
 			label: t('gender'),
-			placeholder: t('select'),
-			searchable: true,
-			isDebounced: true,
 			dropdownConfig: {
-				api: LOOKUP_LINKS.GENDERS({
-					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: LOOKUPS.GENDERS,
+					queryString: '',
+					listOrder: 'job_post:asc'
 				})
 			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
+			options: ({data}: IKbOptionsCallBackParams): IKbOption[] =>
+				getLookupOptions({
 					data,
 					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
 					locale
-				});
-			},
+				}),
 			validations: [{rule: 'required'}]
 		},
 		{
@@ -213,6 +209,7 @@ export const CareerFairEventFormSecondColSchema = ({t}: {t: ITranslateFunction})
 			label: t('address'),
 			placeholder: t('enter'),
 			minRows: 5,
+			resize: 'vertical',
 			validations: [{rule: 'required'}]
 		},
 		{
