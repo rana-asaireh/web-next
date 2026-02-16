@@ -12,7 +12,7 @@ export const useChangePasswordForm = ({
 	methods,
 	t
 }: {
-	methods: UseFormReturn;
+	methods: UseFormReturn<IChangePasswordFormPayload>;
 	t: ITranslateFunction;
 }): {
 	loading: boolean;

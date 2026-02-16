@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {Box, Stack, Text} from '@mantine/core';
-import {FieldValues, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {handleFormErrors} from '@bloovo/web-core/error';
@@ -10,30 +10,20 @@ import {InputSchema, KbInputsRenderer, KbBlockquoteMessage, KbButton} from '@blo
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useChangePasswordForm} from '@users/_lib/hooks/account-settings/use-change-password-form';
 import {getChangePasswordSchema} from '@users/_lib/utils/account-settings/change-password-schema';
+import {IChangePasswordFormPayload} from '@users/_lib/models/account-settings.interface';
 
 export const ChangePassword = (): React.ReactNode => {
 	const t = useTranslations();
 	const tAuth = useTranslations('auth');
 	const tValidation = useTranslations('validation');
 	const changePasswordSchema = getChangePasswordSchema({t: tAuth, tValidation});
-	const methods = useZodForm({
+	const methods = useZodForm<IChangePasswordFormPayload>({
 		inputSchema: changePasswordSchema,
-		validateDependencyFields: true,
-		defaultValues: {
-			currentPassword: '',
-			newPassword: '',
-			confirmPassword: ''
-		} as FieldValues
+		validateDependencyFields: true
 	});
 	const {changePassword, loading, error} = useChangePasswordForm({methods, t});
-	const onSubmit = async ({currentPassword, newPassword, confirmPassword}: FieldValues): Promise<void> => {
-		await changePassword({
-			payload: {
-				currentPassword: currentPassword,
-				newPassword: newPassword,
-				confirmPassword: confirmPassword
-			}
-		});
+	const onSubmit = async (payload: IChangePasswordFormPayload): Promise<void> => {
+		await changePassword({payload});
 	};
 
 	return (

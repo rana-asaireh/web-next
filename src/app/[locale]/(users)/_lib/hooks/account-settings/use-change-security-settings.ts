@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useTransition} from 'react';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -10,111 +10,17 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {
 	IEnableMultiFactorAuthenticationResponse,
 	IUseChangeSecuritySettingsParams,
-	IUseChangeSecuritySettingsReturn,
 	IUseChangeSecuritySettingsHandlersReturn
 } from '@users/_lib/models/account-settings.interface';
 import useRecaptcha from '@core-adapter/_lib/hooks/use-recaptcha';
 import {RecaptchaActionEnum} from '@core-adapter/_lib/constant/recaptcha.enum';
 import {useMfaVerificationModal} from './use-mfa-verification-modal';
 
-export const useChangeSecuritySettings = ({t}: IUseChangeSecuritySettingsParams): IUseChangeSecuritySettingsReturn => {
-	const [loading, setLoading] = useState(false);
-	const {error, setErrors, resetErrors} = useError();
-	const {userFullData} = useCurrentUserContext();
-
-	const enableMultiFactorAuthentication = async (): Promise<IEnableMultiFactorAuthenticationResponse | undefined> => {
-		resetErrors();
-		setLoading(true);
-		try {
-			const data = await kbFetch<IEnableMultiFactorAuthenticationResponse>(
-				ACCOUNT_SETTINGS_APIS.ENABLE_MULTI_FACTOR_AUTHENTICATION,
-				{
-					method: 'PUT',
-					payload: {
-						user: userFullData
-					}
-				}
-			);
-			setLoading(false);
-
-			return data;
-		} catch (err) {
-			setErrors(err as Errors);
-			setLoading(false);
-		}
-	};
-
-	const disableMultiFactorAuthentication = async ({code}: {code: string}): Promise<void> => {
-		if (!userFullData?._id) return;
-		resetErrors();
-		setLoading(true);
-		try {
-			await kbFetch(ACCOUNT_SETTINGS_APIS.DISABLE_MULTI_FACTOR_AUTHENTICATION, {
-				method: 'PUT',
-				payload: {
-					id: userFullData._id,
-					code
-				}
-			});
-
-			showSuccessToast({
-				message: t('multi_factor_authentication_disabled_successfully')
-			});
-			// Update user data without page refresh
-			await mutate(CURRENT_USER_APIS.ME);
-			setLoading(false);
-		} catch (err) {
-			setErrors(err as Errors);
-			setLoading(false);
-		}
-	};
-
-	const verifyMultiFactorAuthentication = async ({code, token}: {code: string; token: string}): Promise<void> => {
-		if (!userFullData?._id) return;
-		resetErrors();
-		setLoading(true);
-		try {
-			const trimmedCode = code?.trim() || '';
-			await kbFetch(ACCOUNT_SETTINGS_APIS.VERIFY_MULTI_FACTOR_AUTHENTICATION, {
-				method: 'PUT',
-				payload: {
-					id: userFullData._id,
-					code: trimmedCode,
-					token
-				}
-			});
-
-			showSuccessToast({
-				message: t('multi_factor_authentication_enabled_successfully')
-			});
-			// Update user data without page refresh
-			await mutate(CURRENT_USER_APIS.ME);
-			setLoading(false);
-		} catch (err) {
-			setErrors(err as Errors);
-			setLoading(false);
-		}
-	};
-
-	return {
-		loading,
-		error,
-		enableMultiFactorAuthentication,
-		disableMultiFactorAuthentication,
-		verifyMultiFactorAuthentication
-	};
-};
-
 export const useChangeSecuritySettingsHandlers = ({
 	t
 }: IUseChangeSecuritySettingsParams): IUseChangeSecuritySettingsHandlersReturn => {
-	const {
-		enableMultiFactorAuthentication,
-		disableMultiFactorAuthentication,
-		verifyMultiFactorAuthentication,
-		loading,
-		error
-	} = useChangeSecuritySettings({t});
+	const [isPending, startTransition] = useTransition();
+	const {error, setErrors, resetErrors} = useError();
 	const {userFullData} = useCurrentUserContext();
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.VERIFY_TOKEN
@@ -130,16 +36,87 @@ export const useChangeSecuritySettingsHandlers = ({
 	} = useMfaVerificationModal();
 	const isMfaEnabled = !!userFullData?.multi_factor_authentication_enabled;
 
+	const enableMultiFactorAuthentication = async (): Promise<IEnableMultiFactorAuthenticationResponse | undefined> => {
+		resetErrors();
+		try {
+			const data = await kbFetch<IEnableMultiFactorAuthenticationResponse>(
+				ACCOUNT_SETTINGS_APIS.ENABLE_MULTI_FACTOR_AUTHENTICATION,
+				{
+					method: 'PUT',
+					payload: {
+						user: userFullData
+					}
+				}
+			);
+
+			return data;
+		} catch (err) {
+			setErrors(err as Errors);
+		}
+	};
+
+	const disableMultiFactorAuthentication = async ({code}: {code: string}): Promise<void> => {
+		if (!userFullData?._id) return;
+		resetErrors();
+		try {
+			await kbFetch(ACCOUNT_SETTINGS_APIS.DISABLE_MULTI_FACTOR_AUTHENTICATION, {
+				method: 'PUT',
+				payload: {
+					id: userFullData._id,
+					code
+				}
+			});
+
+			startTransition(() => {
+				showSuccessToast({
+					message: t('multi_factor_authentication_disabled_successfully')
+				});
+			});
+			// Update user data without page refresh
+			await mutate(CURRENT_USER_APIS.ME);
+		} catch (err) {
+			setErrors(err as Errors);
+		}
+	};
+
+	const verifyMultiFactorAuthentication = async ({code, token}: {code: string; token: string}): Promise<void> => {
+		if (!userFullData?._id) return;
+		resetErrors();
+		try {
+			const trimmedCode = code?.trim() || '';
+			await kbFetch(ACCOUNT_SETTINGS_APIS.VERIFY_MULTI_FACTOR_AUTHENTICATION, {
+				method: 'PUT',
+				payload: {
+					id: userFullData._id,
+					code: trimmedCode,
+					token
+				}
+			});
+
+			startTransition(() => {
+				showSuccessToast({
+					message: t('multi_factor_authentication_enabled_successfully')
+				});
+			});
+			// Update user data without page refresh
+			await mutate(CURRENT_USER_APIS.ME);
+		} catch (err) {
+			setErrors(err as Errors);
+		}
+	};
+
 	const handleEnable = async (): Promise<void> => {
 		try {
 			const data = await enableMultiFactorAuthentication();
 			if (data) {
-				setQrCode(data.qr_code);
-				setIsDisable(false);
-				openMfaModal();
+				startTransition(() => {
+					setQrCode(data.qr_code);
+					setIsDisable(false);
+					openMfaModal();
+				});
 			}
-		} catch (_error) {
-			// Error handled by hook
+		} catch (err) {
+			setErrors(err as Errors);
 		}
 	};
 
@@ -160,7 +137,7 @@ export const useChangeSecuritySettingsHandlers = ({
 	};
 
 	return {
-		loading,
+		loading: isPending,
 		error,
 		isMfaEnabled,
 		handleEnable,

@@ -5,7 +5,7 @@ import {Box, Stack, Text} from '@mantine/core';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getPasswordVerificationSchema} from '@users/_lib/utils/account-settings/password-verification-schema';
@@ -23,10 +23,7 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	const tOthers = useTranslations('others');
 	const passwordVerificationSchema = getPasswordVerificationSchema({t});
 	const methods = useZodForm({
-		inputSchema: passwordVerificationSchema,
-		defaultValues: {
-			password: ''
-		} as FieldValues
+		inputSchema: passwordVerificationSchema
 	});
 	const handleSubmit = async (data: FieldValues): Promise<void> => {
 		await onSubmit(data.password);
@@ -63,9 +60,7 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 							</Text>
 						)}
 						<Box>
-							{passwordVerificationSchema.map((inputSchema: InputSchema) => (
-								<KbInputsRenderer key={inputSchema.name} inputSchema={inputSchema} />
-							))}
+							<KbInputsRenderer inputSchema={passwordVerificationSchema[0]} />
 						</Box>
 					</Stack>
 				</form>

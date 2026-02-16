@@ -3,54 +3,61 @@
 import React from 'react';
 import {Box, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
 import {useUpdateEmployerProfile} from '@users/_lib/hooks/account-settings/use-update-employer-profile';
 
 export const UpdateEmployerProfile = (): React.ReactNode => {
-	const t = useTranslations('others');
-	const tFields = useTranslations('fields_list');
-
-	const {methods, sections, loading, handleUpdateProfile, isMotherCompanySection} = useUpdateEmployerProfile({
-		t,
-		tFields
-	});
+	const {
+		methods,
+		companyBasicDetails,
+		motherCompanyLocation,
+		employerDetailsSchema,
+		loading,
+		handleUpdateProfile,
+		t
+	} = useUpdateEmployerProfile();
 
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(handleUpdateProfile, handleFormErrors)}>
 				<Stack>
-					{sections.map((section, index) => {
-						const isMotherSection = isMotherCompanySection(section.fields);
-						const hasFileUpload = section.fields.some(
-							(field) => field.name === 'profile_picture' || field.name === 'cover_picture'
-						);
-
-						return (
-							<Box key={`section-${index}`}>
-								{section.title && (
-									<Title order={3} fz="md" mb="md" fw={600}>
-										{section.title}
-									</Title>
-								)}
-								<Box
-									p={isMotherSection ? 'lg' : undefined}
-									py={hasFileUpload ? 'md' : undefined}
-									bg={isMotherSection ? 'var(--mantine-color-gray-0)' : undefined}
-									bdrs={isMotherSection ? 'var(--mantine-radius-lg)' : undefined}
-								>
-									<Grid gutter={{base: 'md', lg: '2rem'}}>
-										{section.fields.map((field) => (
-											<GridCol key={field.name} span={field.columnsSpan ?? {lg: 12}}>
-												<KbInputsRenderer inputSchema={field} />
-											</GridCol>
-										))}
-									</Grid>
-								</Box>
-							</Box>
-						);
-					})}
+					<Box>
+						<Grid gutter={{base: 'md', lg: '2rem'}}>
+							{companyBasicDetails.fields.map((field) => (
+								<GridCol key={field.name} span={field.columnsSpan ?? {lg: 12}}>
+									<KbInputsRenderer inputSchema={field} />
+								</GridCol>
+							))}
+						</Grid>
+					</Box>
+					<Box>
+						{motherCompanyLocation.title && (
+							<Title order={3} fz="md" mb="md" fw={600}>
+								{motherCompanyLocation.title}
+							</Title>
+						)}
+						<Box p="lg" bg="var(--mantine-color-gray-0)" bdrs="var(--mantine-radius-lg)">
+							<Grid gutter={{base: 'md', lg: '2rem'}}>
+								{motherCompanyLocation.fields.map((field) => (
+									<GridCol key={field.name} span={field.columnsSpan ?? {lg: 12}}>
+										<KbInputsRenderer inputSchema={field} />
+									</GridCol>
+								))}
+							</Grid>
+						</Box>
+					</Box>
+					<Box>
+						<Box py="md">
+							<Grid gutter={{base: 'md', lg: '2rem'}}>
+								{employerDetailsSchema.fields.map((field) => (
+									<GridCol key={field.name}>
+										<KbInputsRenderer inputSchema={field} />
+									</GridCol>
+								))}
+							</Grid>
+						</Box>
+					</Box>
 					<Box display="flex" style={{justifyContent: 'flex-end'}}>
 						<KbButton
 							schema={{

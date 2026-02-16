@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Flex, Stack, Text} from '@mantine/core';
+import {Box, Divider, Flex, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
 import {KbButton} from '@bloovo/web-core/ui';
@@ -28,9 +28,7 @@ const LoginActivity = (): React.ReactElement => {
 		handleSubmit
 	} = useLoginActivity({queryString});
 
-	const sessions = data?.docs || [];
-	const totalPages = data?.totalPages || data?.pages || 0;
-	const currentPage = data?.page || 1;
+	const {docs: sessions = [], totalPages = 0, page: currentPage = 1} = data || {};
 
 	return (
 		<>
@@ -60,12 +58,10 @@ const LoginActivity = (): React.ReactElement => {
 					</Flex>
 					<Box>
 						{sessions.map((session, index) => (
-							<LoginActivityItem
-								key={session._id}
-								session={session}
-								onLogout={() => handleLogout(session._id)}
-								isLast={index === sessions.length - 1}
-							/>
+							<React.Fragment key={session._id}>
+								<LoginActivityItem session={session} onLogout={() => handleLogout(session._id)} />
+								{index < sessions.length - 1 && <Divider />}
+							</React.Fragment>
 						))}
 					</Box>
 				</Stack>

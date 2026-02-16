@@ -1,10 +1,9 @@
 'use client';
 
 import {UseFormReturn} from 'react-hook-form';
-import {useLocale} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
-import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
 import {formatDateByPattern, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
@@ -20,26 +19,29 @@ import {
 import {getUpdateEmployerProfileSchema} from '@users/_lib/utils/account-settings/update-employer-profile-schema';
 import dayjs from 'dayjs';
 
-export const useUpdateEmployerProfile = ({
-	t,
-	tFields
-}: {
-	t: ITranslateFunction;
-	tFields: ITranslateFunction;
-}): {
+export const useUpdateEmployerProfile = (): {
 	loading: boolean;
 	error: Errors | null;
 	methods: UseFormReturn<IUpdateEmployerProfileFormValues>;
-	sections: IEmployerProfileSection[];
+	companyBasicDetails: IEmployerProfileSection;
+	motherCompanyLocation: IEmployerProfileSection;
+	employerDetailsSchema: IEmployerProfileSection;
 	handleUpdateProfile: (data: IUpdateEmployerProfileFormValues) => Promise<void>;
-	isMotherCompanySection: (fields: InputSchema[]) => boolean;
+	t: ReturnType<typeof useTranslations<'others'>>;
 } => {
+	const t = useTranslations('others');
+	const tFields = useTranslations('fields_list');
 	const {error, setErrors, resetErrors} = useError();
 	const locale = useLocale();
 	const {userFullData} = useCurrentUserContext();
 	const adminData = userFullData as IAdminUserData;
 
 	const sections = getUpdateEmployerProfileSchema({t, tFields, locale: locale.toUpperCase()});
+	const [companyBasicDetails, motherCompanyLocation, contactInformationSchema, visualInformationSchema] = sections;
+	const employerDetailsSchema: IEmployerProfileSection = {
+		title: undefined,
+		fields: [...contactInformationSchema.fields, ...visualInformationSchema.fields]
+	};
 	const allFields = sections.flatMap((section) => section.fields);
 
 	const getItemId = (item: {_id: string} | string | null | undefined) =>
@@ -148,15 +150,14 @@ export const useUpdateEmployerProfile = ({
 		}
 	};
 
-	const isMotherCompanySection = (fields: InputSchema[]): boolean =>
-		fields.some((field) => field.name === 'mother_company_country' || field.name === 'mother_company_city');
-
 	return {
 		loading: methods.formState.isSubmitting,
 		error,
 		methods,
-		sections,
+		companyBasicDetails,
+		motherCompanyLocation,
+		employerDetailsSchema,
 		handleUpdateProfile,
-		isMotherCompanySection
+		t
 	};
 };

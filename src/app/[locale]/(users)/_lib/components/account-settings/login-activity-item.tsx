@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Flex, Text, Divider} from '@mantine/core';
+import {Box, Flex, Text} from '@mantine/core';
 import {ILoginActivityItemProps} from '@users/_lib/models/account-settings.interface';
 import {KbButton, ITranslations} from '@bloovo/web-core/ui';
 import {useTranslations, useLocale} from 'next-intl';
@@ -9,45 +9,39 @@ import {formatDateTime, getFieldTranslation} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout, isLast}) => {
+const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout}) => {
 	const t = useTranslations('user_settings');
 	const locale = useLocale();
-	const isActiveSession = session?.status === 'active';
-	const isCurrentSession = session?.is_current;
-	const handleLogout = (): void => {
-		onLogout();
-	};
+
+	const {
+		status = 'expired',
+		is_current: isCurrentSession = false,
+		country = '',
+		ip = '',
+		created_at: createdAt = ''
+	} = session || {};
+	const isActiveSession = status === 'active';
+
 	const getStatusText = (): string => {
-		if (isCurrentSession) {
-			return t('current_session');
-		}
+		if (isCurrentSession) return t('current_session');
+		const statusKey = session?.status === 'active' ? 'active' : 'expired';
 
-		const status = session?.status || 'expired';
-		// Map known statuses to translation keys, fallback to 'expired' for unknown statuses
-		const statusMap: Record<string, string> = {
-			active: 'active',
-			expired: 'expired',
-			force_logout: 'expired' // Map force_logout to expired since translation doesn't exist
-		};
-		const translationKey = statusMap[status] || 'expired';
-
-		return t(translationKey);
+		return t(statusKey);
 	};
 
 	const statusText = getStatusText();
 	const statusColor = isActiveSession ? LAYOUT_COLORS.SUCCESS_COLOR : LAYOUT_COLORS.DANGER_COLOR;
 	const countryText =
-		typeof session?.country === 'object' && session?.country !== null
+		typeof country === 'object' && country !== null
 			? getFieldTranslation({
-					field: session.country as {translations?: ITranslations},
+					field: country as {translations?: ITranslations},
 					locale: locale
 				}) || ''
-			: session?.country || '';
-	const ipText = session?.ip || '';
-	const createdAtText = session?.created_at
+			: country;
+	const createdAtText = createdAt
 		? formatDateTime({
 				locale: locale.toUpperCase() as LanguagesAbbreviations,
-				date: new Date(session.created_at)
+				date: new Date(createdAt)
 			})
 		: '';
 
@@ -59,7 +53,7 @@ const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout
 						{statusText}
 					</Text>
 					<Text fw={700}>{countryText}</Text>
-					<Text>{ipText}</Text>
+					<Text>{ip}</Text>
 					<Text>{createdAtText}</Text>
 				</Box>
 				{isActiveSession && !isCurrentSession && (
@@ -72,12 +66,11 @@ const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout
 								fullWidth: false,
 								variant: 'outline'
 							}}
-							onClick={handleLogout}
+							onClick={onLogout}
 						/>
 					</Box>
 				)}
 			</Flex>
-			{!isLast && <Divider />}
 		</Box>
 	);
 };

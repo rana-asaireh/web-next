@@ -2,19 +2,17 @@
 
 import {useEffect, useState} from 'react';
 import {FieldValues} from 'react-hook-form';
+import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {kbFetch, showSuccessToast, getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
-import {mutate} from 'swr';
 import {ACCOUNT_SETTINGS_APIS} from '@users/_lib/constants/apis';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {getChangeProfilePictureSchema} from '@users/_lib/utils/account-settings/change-profile-picture-schema';
-import {
-	IUserStorageData,
-	IUseChangeProfilePictureParams,
-	IUseChangeProfilePictureReturn
-} from '@users/_lib/models/account-settings.interface';
+import {IUserStorageData, IUseChangeProfilePictureReturn} from '@users/_lib/models/account-settings.interface';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 const updateUserDataInStorage = (fileKey: string): void => {
 	const localUser = getLocalStorage({name: 'user'});
@@ -67,11 +65,9 @@ const updateUserDataInStorage = (fileKey: string): void => {
 	}
 };
 
-export const useChangeProfilePicture = ({
-	t,
-	userFullData,
-	isUploading
-}: IUseChangeProfilePictureParams): IUseChangeProfilePictureReturn => {
+export const useChangeProfilePicture = ({isUploading}: {isUploading: boolean}): IUseChangeProfilePictureReturn => {
+	const t = useTranslations();
+	const {userFullData} = useCurrentUserContext();
 	const [loading, setLoading] = useState<boolean>(false);
 	const [loadingRemove, setLoadingRemove] = useState<boolean>(false);
 	const {error, setErrors, resetErrors} = useError();
@@ -84,8 +80,6 @@ export const useChangeProfilePicture = ({
 	});
 	// Track if we're currently deleting to prevent update from triggering
 	const [isDeleting, setIsDeleting] = useState<boolean>(false);
-	// Track if we're currently reuploading to prevent interference
-	const [isReuploading, setIsReuploading] = useState<boolean>(false);
 	// Track previous value to detect changes
 	const [previousFileValue, setPreviousFileValue] = useState<string | undefined>(userFullData?.profile_picture || '');
 
@@ -98,7 +92,9 @@ export const useChangeProfilePicture = ({
 			}
 		});
 		updateUserDataInStorage(fileKey);
-		await mutate(CURRENT_USER_APIS.ME);
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [CURRENT_USER_APIS.ME]
+		});
 		showSuccessToast({
 			message: t('core.successfully_updated')
 		});
@@ -125,27 +121,6 @@ export const useChangeProfilePicture = ({
 			setErrors(error as Error);
 		} finally {
 			setLoadingRemove(false);
-		}
-	};
-
-	const handleReuploadProfilePicture = async ({
-		newFileKey
-	}: {
-		oldFileKey: string;
-		newFileKey: string;
-	}): Promise<void> => {
-		resetErrors();
-		setLoading(true);
-		setIsReuploading(true);
-		try {
-			// Replace directly with new file (backend handles old file cleanup)
-			await updateProfilePictureApi(newFileKey);
-			setIsReuploading(false);
-		} catch (error) {
-			setErrors(error as Error);
-			setIsReuploading(false);
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -186,15 +161,7 @@ export const useChangeProfilePicture = ({
 	const uploadedFile = methods.watch('uploadedFile');
 	useEffect(() => {
 		// Early returns: skip if conditions not met
-		if (
-			isDeleting ||
-			isReuploading ||
-			isUploading ||
-			loading ||
-			loadingRemove ||
-			uploadedFile === previousFileValue
-		)
-			return;
+		if (isDeleting || isUploading || loading || loadingRemove || uploadedFile === previousFileValue) return;
 		// Skip if already synced
 		if (uploadedFile === userFullData?.profile_picture) {
 			setPreviousFileValue(uploadedFile);
@@ -216,20 +183,7 @@ export const useChangeProfilePicture = ({
 		}
 		// Handle file upload (string file key)
 		if (typeof uploadedFile === 'string' && uploadedFile) {
-			// Detect reupload: previous value was existing file and matches current profile picture
-			const isReupload =
-				previousValue &&
-				typeof previousValue === 'string' &&
-				previousValue !== '' &&
-				previousValue !== uploadedFile &&
-				previousValue === currentProfilePicture;
-
-			if (isReupload) {
-				handleReuploadProfilePicture({
-					oldFileKey: previousValue,
-					newFileKey: uploadedFile
-				});
-			} else if (uploadedFile !== currentProfilePicture && uploadedFile !== '') {
+			if (uploadedFile !== currentProfilePicture && uploadedFile !== '') {
 				handleUpdateProfilePicture({fileKey: uploadedFile});
 			}
 		}
@@ -240,11 +194,9 @@ export const useChangeProfilePicture = ({
 		loading,
 		loadingRemove,
 		isDeleting,
-		isReuploading,
 		previousFileValue,
 		handleUpdateProfilePicture,
-		handleRemoveProfilePicture,
-		handleReuploadProfilePicture
+		handleRemoveProfilePicture
 	]);
 
 	return {

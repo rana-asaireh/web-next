@@ -12,15 +12,12 @@ import {INTEGRATION_URLS} from '@users/_lib/constants/integration.constant';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const useIntegrationSettings = (): {
 	loading: boolean;
-	error: Errors | null;
 	redirectToMicrosoftLogin: () => void;
 	revokeMicrosoftAuth: () => Promise<void>;
 	user: IUserFullData;
-	websiteSettings: IWebsiteSettings;
 } => {
 	const t = useTranslations('user_settings');
 	const searchParams = useSearchParams();
@@ -29,7 +26,7 @@ export const useIntegrationSettings = (): {
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData} = useCurrentUserContext();
 	const [isPending, startTransition] = useTransition();
-	const {error, setErrors, resetErrors} = useError();
+	const {setErrors, resetErrors} = useError();
 
 	const runAsTransition = (fn: () => Promise<void>): Promise<void> =>
 		new Promise<void>((resolve, reject) => {
@@ -68,7 +65,6 @@ export const useIntegrationSettings = (): {
 						router.replace(queryString ? `${pathname}?${queryString}` : pathname);
 					} catch (err) {
 						setErrors(err as Errors);
-						throw err;
 					}
 				});
 			};
@@ -114,17 +110,14 @@ export const useIntegrationSettings = (): {
 				});
 			} catch (err) {
 				setErrors(err as Errors);
-				throw err;
 			}
 		});
 	};
 
 	return {
 		loading: isPending,
-		error,
 		redirectToMicrosoftLogin,
 		revokeMicrosoftAuth,
-		user: userFullData!,
-		websiteSettings: websiteSettings!
+		user: userFullData!
 	};
 };

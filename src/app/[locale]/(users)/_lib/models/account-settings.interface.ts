@@ -3,12 +3,13 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {IUserFullData, IUserData} from '@users/_lib/models/user-data.interface';
+import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 
 //Login Activity Interfaces
 export interface ISession {
 	_id: string;
 	ip: string;
-	country: string;
+	country: IBaseLookup;
 	status: 'active' | 'expired';
 	is_current: boolean;
 	created_at: string;
@@ -21,7 +22,6 @@ export interface ILoginActivityResponse extends IElasticResponse {
 export interface ILoginActivityItemProps {
 	session: ISession;
 	onLogout: () => void;
-	isLast?: boolean;
 }
 
 export interface ILoginActivityLogoutModalProps {
@@ -75,12 +75,6 @@ export interface IUserStorageData {
 	user?: IUserFullData;
 	token: string;
 	refresh_token: string;
-}
-
-export interface IUseChangeProfilePictureParams {
-	t: ITranslateFunction;
-	userFullData: IUserFullData | null | undefined;
-	isUploading: boolean;
 }
 
 export interface IUseChangeProfilePictureReturn {
@@ -236,4 +230,10 @@ export interface IAccountSettingsTab {
 	label: string;
 	showCondition: boolean;
 	path: string;
+}
+
+export interface IFormMethods {
+	formState: {
+		isSubmitting: boolean;
+	};
 }

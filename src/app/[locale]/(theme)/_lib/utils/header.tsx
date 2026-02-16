@@ -188,7 +188,7 @@ export const getMainHeaderUserMenuItems = ({
 						label: t('settings'),
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
-							router.push(firstVisibleAccountSettingsPath!.path);
+							router.push(firstVisibleAccountSettingsPath);
 						}
 					}
 				]

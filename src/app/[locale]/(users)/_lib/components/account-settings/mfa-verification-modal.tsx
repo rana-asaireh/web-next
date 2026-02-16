@@ -11,6 +11,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getMfaVerificationSchema} from '@users/_lib/utils/account-settings/mfa-verification-schema';
 import {IMfaVerificationModalProps} from '@users/_lib/models/account-settings.interface';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, close, qrCode, onVerify}) => {
 	const tLogin = useTranslations('login');
@@ -50,13 +51,12 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, clo
 				submitLabel: tOthers('save_changes')
 			}}
 			opened={opened}
-			setOpened={close}
 			onCloseModal={handleClose}
-			onSubmitClick={methods.handleSubmit(handleSubmit)}
+			onSubmitClick={methods.handleSubmit(handleSubmit, handleFormErrors)}
 			isModalFooterDisabled={methods.formState.isSubmitting}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(handleSubmit)}>
+				<form onSubmit={methods.handleSubmit(handleSubmit, handleFormErrors)}>
 					{qrCode ? (
 						<>
 							<Text size="sm" c="dimmed">

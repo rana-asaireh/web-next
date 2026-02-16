@@ -5,6 +5,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {isSiteEmployer, isJobSeeker, isAdmin} from '@users/_lib/utils/user-type';
 import {IAccountSettingsTab} from '@users/_lib/models/account-settings.interface';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {IKbTab} from '@bloovo/web-core/ui';
 
 export function getAccountSettingsTabs(
 	t: ITranslateFunction,
@@ -57,10 +58,26 @@ export function getAccountSettingsTabs(
 	];
 }
 
+export function getAccountSettingsVisibleTabs(
+	t: ITranslateFunction,
+	user?: IUserFullData,
+	websiteSettings?: IWebsiteSettings
+): IKbTab[] {
+	const allTabs = getAccountSettingsTabs(t, user, websiteSettings);
+
+	return allTabs
+		.filter((tab) => tab.showCondition)
+		.map(({value, label, path}) => ({
+			value,
+			label,
+			path
+		}));
+}
+
 export function getFirstVisibleAccountSettingsPath(
 	t: ITranslateFunction,
 	user?: IUserFullData,
 	websiteSettings?: IWebsiteSettings
-): IAccountSettingsTab | undefined {
-	return getAccountSettingsTabs(t, user, websiteSettings).find((tab) => tab.showCondition && !!tab.path);
+): string {
+	return getAccountSettingsTabs(t, user, websiteSettings).find((tab) => tab.showCondition && !!tab.path)!.path;
 }
