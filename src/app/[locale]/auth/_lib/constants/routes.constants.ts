@@ -52,7 +52,8 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/settings',
 	'/folders',
 	'/agency',
-	'/jobseeker'
+	'/jobseeker',
+	'/jobs'
 ];
 
 export const DEFAULT_ROUTES = {
