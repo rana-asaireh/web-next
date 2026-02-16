@@ -9,7 +9,6 @@ import {isAllowedToAccessEmployerEditJob} from '@jobs/edit-job/[jobId]/_guards/g
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminJobsList} from '../admin-list/_guards/guard';
 import {isAllowedToAccessCoursesCreatePage} from '@jobs/(base-layout)/courses/create/_guards/guard';
-import {isAllowedToAccessCoursesListPage} from '@jobs/(main-layout-with-side-navigation)/courses/_guards/guard';
 import {isAllowedToAccessCoursesUpdatePage} from '@jobs/(base-layout)/courses/update/[id]/_guards/guard';
 
 export const JOBS_GUARD: IGuards = {
@@ -21,7 +20,6 @@ export const JOBS_GUARD: IGuards = {
 	[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) => isAllowedToAccessEmployerAddJob({user}),
 	'/jobs/edit-job/[jobId]': (user: IUserFullData) => isAllowedToAccessEmployerEditJob({user}),
 	[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) => isAllowedToAccessAdminJobsList({user}),
-	[COURSES_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessCoursesListPage({user}),
 	[COURSES_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessCoursesCreatePage({user}),
 	[COURSES_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessCoursesUpdatePage({user})
 };

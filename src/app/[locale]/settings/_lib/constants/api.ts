@@ -302,3 +302,24 @@ export const ORG_STRUCTURE_API_LINKS = {
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
 };
+
+export const STAGE_TEMPLATES_API_LINKS = {
+	GET_STAGE_TEMPLATES: '/stage-templates',
+	GET_STAGE_TEMPLATE_APPLICATION_STAGES: ({
+		templateId,
+		limit = 10,
+		sort = 'order:asc'
+	}: {
+		templateId: string;
+		limit?: number;
+		sort?: string;
+	}): string => {
+		const params = new URLSearchParams({
+			template: templateId,
+			limit: String(limit),
+			sort
+		});
+
+		return `/application-stages?${params.toString()}`;
+	}
+};
