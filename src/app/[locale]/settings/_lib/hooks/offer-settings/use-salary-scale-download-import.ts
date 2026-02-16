@@ -81,7 +81,12 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 				method: 'POST',
 				payload
 			});
-			await revalidateByBaseApiKeys({keysToRevalidate: [SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS]});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS,
+					SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS
+				]
+			});
 
 			showSuccessToast({
 				message: t('import_successful')
