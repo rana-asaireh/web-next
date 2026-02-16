@@ -49,7 +49,12 @@ import {
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
-import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES,
+	COURSES_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
@@ -259,7 +264,10 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
 				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS
+				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
+				COURSES_ROUTES.LIST,
+				COURSES_ROUTES.CREATE,
+				COURSES_ROUTES.UPDATE
 			]
 		},
 		{

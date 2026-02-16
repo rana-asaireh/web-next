@@ -116,6 +116,7 @@
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
+		"courses": "Courses",
 		"jobs": "Jobs",
 		"candidate_search": "Candidate Search",
 		"password_and_security": "Password & Security",

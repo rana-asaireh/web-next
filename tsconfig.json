@@ -76,6 +76,9 @@
       "@system-admin/*": [
         "./src/app/[locale]/system-admin/*"
       ],
+      "@courses/*": [
+        "./src/app/[locale]/courses/*"
+      ],
       "@locale/*": [
         "./src/app/[locale]/*"
       ],

@@ -1,13 +1,14 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
-import {ADMIN_JOBS_ROUTES, JOBSEEKER_JOB_ROUTES} from './routes.constants';
+import {ADMIN_JOBS_ROUTES, COURSES_ROUTES, JOBSEEKER_JOB_ROUTES} from './routes.constants';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 import {JOBS_INTERVIEWS_PERMISSIONS} from '../permissions/jobs.interviews.permissions';
 import {JOBS_OFFERS_PERMISSIONS} from '../permissions/jobs.offers.permissions';
 import {JOBS_ONBOARDING_PERMISSIONS} from '../permissions/jobs.onboarding.permissions';
 import {JOBS_JOBSEEKER_PERMISSIONS} from '../permissions/jobs.jobseeker.permissions';
+import {COURSES_PERMISSIONS} from '@courses/_lib/permissions/courses.permissions';
 
 export const getAdminJobsSideMenuLinks = ({
 	t,
@@ -44,6 +45,12 @@ export const getAdminJobsSideMenuLinks = ({
 			route: ADMIN_JOBS_ROUTES.PUBLISHED_JOBS,
 			routesToActivate: [ADMIN_JOBS_ROUTES.PUBLISHED_JOBS],
 			...JOBS_PERMISSIONS.canViewPublishedJobsPage({user})
+		},
+		{
+			label: t('courses'),
+			route: COURSES_ROUTES.LIST,
+			routesToActivate: [COURSES_ROUTES.LIST],
+			...COURSES_PERMISSIONS.canViewCoursesListPage()
 		},
 		{
 			label: t('interviews'),
