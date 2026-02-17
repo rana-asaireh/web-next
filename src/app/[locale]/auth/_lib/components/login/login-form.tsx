@@ -10,7 +10,6 @@ import {useTranslations} from 'next-intl';
 import {ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useSignIn} from '@auth/_lib/hooks/use-signin';
 import {ISignInPayload} from '@auth/_lib/models/signin.interface';
-import KbTokenWrapper from '@auth/_lib/components/kb-token-wrapper/kb-token-wrapper';
 import {RecaptchaActionEnum} from '@core-adapter/_lib/constant/recaptcha.enum';
 import useRecaptcha from '@core-adapter/_lib/hooks/use-recaptcha';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
@@ -35,9 +34,7 @@ const LoginForm: React.FC = () => {
 		validateDependencyFields: true
 	});
 
-	const onSubmit: SubmitHandler<ISignInPayload> = async (
-		data: ISignInPayload
-	) => {
+	const onSubmit: SubmitHandler<ISignInPayload> = async (data: ISignInPayload) => {
 		executeRecaptcha().then(async (recaptchaToken: string) => {
 			methods.setValue('email', data?.email?.trim());
 			await signIn({data, recaptchaToken});
@@ -47,23 +44,19 @@ const LoginForm: React.FC = () => {
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit)}>
-				<KbTokenWrapper t={t}>
-					<LoginInputs loginInputsSchema={loginSchema}>
-						<KbLink href={ROUTES.FORGET_PASSWORD}>
-							{t('forget_password')}
-						</KbLink>
-					</LoginInputs>
-					{error?.message && (
-						<Box mt="lg">
-							<KbBlockquoteMessage>
-								<Text c="danger.5">{error?.message}</Text>
-							</KbBlockquoteMessage>
-						</Box>
-					)}
+				<LoginInputs loginInputsSchema={loginSchema}>
+					<KbLink href={ROUTES.FORGET_PASSWORD}>{t('forget_password')}</KbLink>
+				</LoginInputs>
+				{error?.message && (
 					<Box mt="lg">
-						<KbButton schema={loginButtonSchema} />
+						<KbBlockquoteMessage>
+							<Text c="danger.5">{error?.message}</Text>
+						</KbBlockquoteMessage>
 					</Box>
-				</KbTokenWrapper>
+				)}
+				<Box mt="lg">
+					<KbButton schema={loginButtonSchema} />
+				</Box>
 			</form>
 		</FormProvider>
 	);

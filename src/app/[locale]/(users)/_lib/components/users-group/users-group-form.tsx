@@ -1,6 +1,6 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {FieldValues, FormProvider, UseFormReturn} from 'react-hook-form';
-import {getUsersGroupInputSchema} from '@users/_lib/utils/users-group/users-group';
+import {getUsersGroupInputSchema} from '@users/_lib/utils/users-group';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Grid, GridCol} from '@mantine/core';
 import {ReactNode} from 'react';
