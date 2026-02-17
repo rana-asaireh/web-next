@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {Card, Group, Stack, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
@@ -7,7 +7,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
  * It displays a label on top and a pill-styled box containing an icon and a value.
  *
  * @param {IKbDetailItemProps} props - The component props.
- * @returns {React.ReactElement}
+ * @returns {ReactNode}
  */
 export const KbDetailItem = ({
 	label,
@@ -17,7 +17,7 @@ export const KbDetailItem = ({
 	label: string;
 	value: string | ReactNode;
 	icon: ReactNode;
-}): React.ReactElement => {
+}): ReactNode => {
 	return (
 		<Stack gap="sm">
 			<Text size="sm" fw={500} c="gray.6" tt="uppercase">
