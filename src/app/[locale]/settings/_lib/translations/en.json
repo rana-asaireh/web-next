@@ -1526,7 +1526,7 @@
 		"restore_content": "Are you sure you want to restore {name}?",
 		"submit": "Submit",
 		"cancel": "Cancel",
-		"create": "Create new",
+		"create_new": "Create new",
 		"create_new_templeate": "Create Template",
 		"template_created_msg": "Template {name} added successfully",
 		"template_delete_successfully": "Template {name} deleted successfully",

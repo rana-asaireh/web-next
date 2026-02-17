@@ -1532,7 +1532,7 @@
 		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
 		"submit": "إرسال",
 		"cancel": "إلغاء",
-		"create": "انشاء جديد",
+		"create_new": "انشاء جديد",
 		"create_new_templeate": "انشاء قالب جديد ",
 		"template_created_msg": "تم إضافة القالب {name} بنجاح",
 		"template_delete_successfully": "تم حذف القالب {name} بنجاح",
