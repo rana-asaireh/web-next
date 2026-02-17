@@ -15,7 +15,7 @@ const KbCardFormWrapperWithTitle = ({
 	return (
 		<KbListPrimaryCard
 			headerChildren={
-				<Flex px="md" pt="md" align="center" justify="space-between">
+				<Flex w="100%" px="md" pt="md" align="center" justify="space-between">
 					<Title c={LAYOUT_COLORS.BLACK} order={6}>
 						{title}
 					</Title>
