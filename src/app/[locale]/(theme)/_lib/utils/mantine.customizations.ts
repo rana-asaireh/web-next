@@ -10,6 +10,7 @@ import {
 	Modal,
 	ModalContent,
 	PillsInput,
+	Switch,
 	Textarea
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
@@ -185,4 +186,13 @@ export const customizeMantineTextarea = (): MantineThemeComponent =>
 
 			return {wrapper: {}};
 		}
+	});
+
+export const customizeMantineSwitch = (): MantineThemeComponent =>
+	Switch.extend({
+		styles: () => ({
+			body: {
+				alignItems: 'center'
+			}
+		})
 	});

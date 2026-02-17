@@ -1,0 +1,19 @@
+{
+    "screen_visibility": {
+        "title": "Screen Visibility",
+        "dashboard": "Dashboard",
+        "job": "Job",
+        "display_job_screen": "Display Job screen",
+        "display_interviews_screen": "Display Interviews screen",
+        "display_shared_profiles_screen": "Display Shared Profiles screen",
+        "display_shared_offers_screen": "Display Shared Offers screen",
+        "display_shared_applicants_screen": "Display Shared Applicants screen",
+        "courses": "Courses",
+        "candidates": "Candidates",
+        "agencies": "Agencies",
+        "folders": "Folders",
+        "graduates": "Graduates",
+        "settings": "Settings",
+        "submit": "Submit"
+    }
+}
