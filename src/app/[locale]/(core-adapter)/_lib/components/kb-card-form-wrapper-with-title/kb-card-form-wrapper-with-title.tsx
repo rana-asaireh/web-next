@@ -3,7 +3,7 @@ import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {Flex, Title} from '@mantine/core';
 import React, {ReactNode} from 'react';
 
-const CardWrapperWithTitle = ({
+const KbCardFormWrapperWithTitle = ({
 	children,
 	title,
 	cardActions
@@ -29,4 +29,4 @@ const CardWrapperWithTitle = ({
 	);
 };
 
-export default CardWrapperWithTitle;
+export default KbCardFormWrapperWithTitle;
