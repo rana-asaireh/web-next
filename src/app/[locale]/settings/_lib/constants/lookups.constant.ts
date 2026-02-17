@@ -263,6 +263,13 @@ const JOB_SEEKER_SPECIAL = {
 			}),
 		LookupListComponentWrapper: ExperienceLevelsListWrapper
 	},
+	[COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP]: {
+		name: COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP,
+		translationKey: 'referral_relationship',
+		permissionsKey: 'referral_relationship',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
 		translationKey: 'languages',
@@ -428,5 +435,6 @@ export enum LOOKUPS {
 	DEPARTMENTS = 'departments',
 	NOTICE_PERIODS = 'noticePeriods',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
-	CURRENCIES = 'currencies'
+	CURRENCIES = 'currencies',
+	REFERRAL_RELATIONSHIP = 'referralRelationship'
 }
