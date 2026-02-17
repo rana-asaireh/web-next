@@ -53,7 +53,7 @@ const CompanyItem = ({company, onEdit, onDelete}: ICompanyItemProps): ReactNode 
 					/>
 				</Flex>
 				<Divider />
-				<SimpleGrid cols={{base: 1, sm: 2, md: 4}} spacing="sm" px="md">
+				<SimpleGrid cols={1} spacing="sm" px="md">
 					<Stack gap="0">
 						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
 							{t('cr_number')}
